@@ -19,7 +19,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 
 const CATEGORY_RULES = [
-  { label: 'US & Regional Standardized Testing', tracks: ['sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2'] },
+  { label: 'US & Regional Standardized Testing', tracks: ['sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2', 'gmat'] },
   { label: 'Saudi National Exams (ETEC / Qiyas)', tracks: ['qudrat', 'tahsili', 'gaten'] },
   { label: 'Advanced Placement (College Board AP)', tracks: ['apab', 'apbc', 'appc', 'apstats'] },
   { label: 'Cambridge & Pearson Edexcel (IGCSE / A-Level)', tracks: ['igcse', 'edexcel', 'addmath', 'aslevel', 'a2level'] },

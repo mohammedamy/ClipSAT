@@ -1,0 +1,516 @@
+{
+  "id": "gmat-percents-ratios-rates",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Percents, Ratios, Mixtures, Work & Motion Rates",
+    "ar": "النسب المئوية والتناسب والخلطات ومعدلات العمل والحركة"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Quantitative Reasoning · Applied Arithmetic",
+    "weightBadge": "~26% of QR · No Calc",
+    "topics": [
+      "Successive Percent Multipliers",
+      "Revenue, Cost & Margin",
+      "Weighted Averages & Alligation",
+      "Combined Work & Catch-Up Motion"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Percents, Ratios, Mixtures, Work & Motion Rates</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>النسب المئوية والتناسب والخلطات ومعدلات العمل والحركة</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Percents, Ratios, Mixtures, Work & Motion Rates",
+          "ar": "● المبادئ الأساسية — النسب المئوية والتناسب والخلطات ومعدلات العمل والحركة"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Successive Percent Multipliers, Revenue, Cost & Margin, Weighted Averages & Alligation, Combined Work & Catch-Up Motion reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Two-Stage Margin Adjustment on Base Cost $100",
+          "xlabel": "Pricing Phase",
+          "ylabel": "Dollar Amount ($)",
+          "bars": [
+            {
+              "label": "Wholesale Cost",
+              "value": 100
+            },
+            {
+              "label": "+40% Retail Markup",
+              "value": 140
+            },
+            {
+              "label": "-15% Promo Discount",
+              "value": 119,
+              "highlight": true
+            }
+          ]
+        },
+        "caption": {
+          "en": "A 40% markup followed by a 15% discount multiplies base cost by \\(1.40 \\times 0.85 = 1.19\\), leaving a 19% net profit margin (not 25%).",
+          "ar": "رفع السعر بنسبة ٤٠٪ ثم خصم ١٥٪ يعطي معاملاً كلياً قدره \\(1.40 \\times 0.85 = 1.19\\)، أي ربحاً صافياً ١٩٪ وليس ٢٥٪."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Mixture Concentration & Weighted Average Balance",
+          "ar": "⊙ مستكشف · اتزان الخلطات والمتوسط الموزون"
+        },
+        "canvasId": "gmatRatesCanvas",
+        "ariaLabel": {
+          "en": "Mixture Concentration and Weighted Average Explorer",
+          "ar": "مستكشف تركيز الخلطات والمتوسط الموزون"
+        },
+        "dataPanel": {
+          "btnId": "gmatRatesDataBtn",
+          "panelId": "gmatRatesDataPanel",
+          "descId": "gmatRatesDataDesc",
+          "rowsId": "gmatRatesDataRows",
+          "caption": {
+            "en": "Mixture mass balance summary",
+            "ar": "ملخص اتزان الكتل والنسب في الخليط"
+          },
+          "columns": [
+            {
+              "en": "Component",
+              "ar": "المكوّن"
+            },
+            {
+              "en": "Quantity / Share",
+              "ar": "الكمية / النسبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatMixC1",
+            "label": {
+              "en": "Solution A Conc <b>\\(c_1 =\\)</b>",
+              "ar": "تركيز المحلول أ <b>\\(c_1 =\\)</b>"
+            },
+            "min": 5,
+            "max": 45,
+            "value": 15,
+            "step": 5,
+            "valueDisplayId": "gmatMixC1V",
+            "valueDisplay": "15%",
+            "ariaLabel": {
+              "en": "Concentration A",
+              "ar": "تركيز أ"
+            }
+          },
+          {
+            "id": "gmatMixC2",
+            "label": {
+              "en": "Solution B Conc <b>\\(c_2 =\\)</b>",
+              "ar": "تركيز المحلول ب <b>\\(c_2 =\\)</b>"
+            },
+            "min": 55,
+            "max": 95,
+            "value": 75,
+            "step": 5,
+            "valueDisplayId": "gmatMixC2V",
+            "valueDisplay": "75%",
+            "ariaLabel": {
+              "en": "Concentration B",
+              "ar": "تركيز ب"
+            }
+          },
+          {
+            "id": "gmatMixW",
+            "label": {
+              "en": "Share of A <b>\\(w_A =\\)</b>",
+              "ar": "حصة أ <b>\\(w_A =\\)</b>"
+            },
+            "min": 10,
+            "max": 90,
+            "value": 40,
+            "step": 10,
+            "valueDisplayId": "gmatMixWV",
+            "valueDisplay": "40%",
+            "ariaLabel": {
+              "en": "Weight of Solution A",
+              "ar": "وزن المحلول أ"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatMixOut",
+            "label": {
+              "en": "Blended Conc",
+              "ar": "التركيز الناتج"
+            },
+            "colorClass": "indigo",
+            "value": "51.0%"
+          },
+          {
+            "id": "gmatMixRatio",
+            "label": {
+              "en": "Ratio A : B",
+              "ar": "النسبة أ : ب"
+            },
+            "colorClass": "amber",
+            "value": "2 : 3"
+          }
+        ],
+        "note": {
+          "en": "GMAT Focus Weighted-Average Seesaw: the volume ratio A:B equals the inverse ratio of distances to the target concentration \\(|c_2 - c_{\\text{mix}}| : |c_{\\text{mix}} - c_1|\\).",
+          "ar": "قاعدة الأرجوحة على GMAT: نسبة حجمي المحلولين تساوي عكس نسبة بعديهما عن التركيز الناتج، مما يلغي الحاجة لمعادلات طويلة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Harmonic vs. Arithmetic Average Speed Across v₂ (with v₁ = 40 mph)",
+          "xrange": [
+            10,
+            100
+          ],
+          "yrange": [
+            15,
+            75
+          ],
+          "fns": [
+            {
+              "fn": "(40 + x)/2",
+              "color": "var(--fig-amber)",
+              "dash": "4,4",
+              "label": "Trap: (40+v₂)/2"
+            },
+            {
+              "fn": "2*40*x/(40 + x)",
+              "color": "var(--fig-indigo)",
+              "label": "True: 2·40·v₂/(40+v₂)"
+            }
+          ],
+          "points": [
+            {
+              "x": 60,
+              "y": 48,
+              "label": "(60, 48 mph)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "For equal out-and-back distances at 40 mph and 60 mph, the true average speed is always strictly less than 50 mph: \\(\\frac{2(40)(60)}{40+60} = 48\\) mph.",
+          "ar": "عند قطع مسافتين متساويتين ذهاباً وإياباً بسرعتين مختلفتين، يكون المتوسط الحقيقي للسرعة دائماً هو المتوسط التوافقي الأصغر من المتوسط الحسابي."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Percents, Ratios, Mixtures, Work & Motion Rates",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — النسب المئوية والتناسب والخلطات ومعدلات العمل والحركة"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Percents, Ratios, Mixtures, Work & Motion Rates",
+          "ar": "◆ البرهان والمبدأ التحليلي — النسب المئوية والتناسب والخلطات ومعدلات العمل والحركة"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "High-Yield Word Problem Translations on GMAT Quantitative Reasoning",
+          "ar": "ترجمات المسائل اللفظية الأساسية في الاستدلال الكمي"
+        },
+        "columns": [
+          {
+            "en": "Problem Family",
+            "ar": "نوع المسألة"
+          },
+          {
+            "en": "Core Equation",
+            "ar": "المعادلة الأساسية"
+          },
+          {
+            "en": "Key Insight",
+            "ar": "الفكرة الجوهرية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Combined Work",
+              "ar": "العمل المشترك"
+            },
+            {
+              "en": "\\(\\frac{1}{t_1} + \\frac{1}{t_2} = \\frac{1}{T}\\)",
+              "ar": "\\(\\frac{1}{t_1} + \\frac{1}{t_2} = \\frac{1}{T}\\)"
+            },
+            {
+              "en": "Rates add; completion times never add directly",
+              "ar": "المعدلات تُجمع مباشرة، أما الأزمنة فلا تُجمع"
+            }
+          ],
+          [
+            {
+              "en": "Relative Motion",
+              "ar": "الحركة النسبية"
+            },
+            {
+              "en": "\\(v_{\\text{rel}} = v_1 \\pm v_2\\)",
+              "ar": "\\(v_{\\text{rel}} = v_1 \\pm v_2\\)"
+            },
+            {
+              "en": "Add speeds when opposite; subtract when same direction",
+              "ar": "نجمع السرعتين في الاتجاهين المتعاكسين ونطرحهما في نفس الاتجاه"
+            }
+          ],
+          [
+            {
+              "en": "Margin vs Markup",
+              "ar": "هامش الربح مقابل الزيادة"
+            },
+            {
+              "en": "\\(\\text{Profit} = \\text{Revenue} - \\text{Cost}\\)",
+              "ar": "\\(\\text{Profit} = \\text{Revenue} - \\text{Cost}\\)"
+            },
+            {
+              "en": "Check whether % is taken over Cost or Selling Price",
+              "ar": "تحقق دائماً مما إذا كانت النسبة منسوبة للتكلفة أم لسعر البيع"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 — Ratio Addition via Multiplier",
+          "ar": "مثال محلول ٢.١ — تعديل النسب المئوية والكسور"
+        },
+        "problem": {
+          "en": "Two numbers are in the ratio \\(3:5\\). If 12 is added to both numbers, the new ratio becomes \\(5:7\\). What is the sum of the original numbers?",
+          "ar": "عددان النسبة بينهما \\(3:5\\). إذا أُضيف ١٢ إلى كل منهما أصبحت النسبة \\(5:7\\). ما مجموع العددين الأصليين؟"
+        },
+        "solution": {
+          "en": "Write the originals as \\(3k\\) and \\(5k\\). Since adding 12 shifts both ratio parts identically by \\(+2\\) parts (\\(3\\to 5\\) and \\(5\\to 7\\)), \\(2k = 12 \\implies k = 6\\). Original sum: \\(3k + 5k = 8(6) = \\mathbf{48}\\).",
+          "ar": "نكتب العددين بصيغة \\(3k\\) و\\(5k\\). نلاحظ زيادة كل من البسط والمقام بمقدار جزأين، لذا \\(2k = 12 \\implies k = 6\\)، والمجموع \\(8 \\times 6 = \\mathbf{48}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 — Multi-Machine Combined Work Rate",
+          "ar": "مثال محلول ٢.٢ — معدلات العمل الجماعي للآلات"
+        },
+        "problem": {
+          "en": "Machine A produces a batch in 6 hours, and Machine B produces the same batch in 4 hours. Working together for 1 hour before Machine B breaks down, how many additional hours does Machine A need to finish the remaining work?",
+          "ar": "تُنجز الآلة أ دفعة في ٦ ساعات، وتُنجزها الآلة ب في ٤ ساعات. إذا عملتا معاً ساعة واحدة ثم توقفت ب، فكم ساعة إضافية تحتاجها أ لإكمال الباقي؟"
+        },
+        "solution": {
+          "en": "1. Hourly rate of A + B: \\(\\frac{1}{6} + \\frac{1}{4} = \\frac{5}{12}\\) batch/hr.<br>2. Work left after 1 hour: \\(1 - \\frac{5}{12} = \\frac{7}{12}\\).<br>3. Time for A alone at rate \\(\\frac{1}{6}\\): \\(\\frac{7/12}{1/6} = \\frac{7}{2} = \\mathbf{3.5}\\text{ hours}\\).",
+          "ar": "١. المعدل المشترك: \\(\\frac{1}{6} + \\frac{1}{4} = \\frac{5}{12}\\).<br>٢. العمل المتبقي: \\(1 - \\frac{5}{12} = \\frac{7}{12}\\).<br>٣. الزمن اللازم للآلة أ: \\(\\frac{7/12}{1/6} = \\mathbf{3.5}\\) ساعة."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 — Evaporation Concentration",
+          "ar": "مثال محلول ٢.٣ — تركيز الخلطات بعد التبخير"
+        },
+        "problem": {
+          "en": "A 40-liter brine solution is 15% salt by volume. How many liters of pure water must evaporate to raise the salt concentration to 25%?",
+          "ar": "محلول ملحي حجمه ٤٠ لتراً بتركيز ١٥٪ ملح. كم لتراً من الماء النقي يجب تبخيره ليصبح التركيز ٢٥٪؟"
+        },
+        "solution": {
+          "en": "1. Salt mass stays invariant: \\(0.15 \\times 40 = 6\\) liters.<br>2. Set final total volume \\(V_f\\) such that \\(\\frac{6}{V_f} = 0.25 \\implies V_f = 24\\) liters.<br>3. Water evaporated: \\(40 - 24 = \\mathbf{16}\\text{ liters}\\).",
+          "ar": "١. كمية الملح ثابتة: \\(0.15 \\times 40 = 6\\) لترات.<br>٢. الحجم النهائي للمحلول: \\(\\frac{6}{0.25} = 24\\) لتراً.<br>٣. الماء المتبخر: \\(40 - 24 = \\mathbf{16}\\) لتراً."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 — Catch-Up Relative Motion",
+          "ar": "مثال محلول ٢.٤ — اللحاق في مسائل الحركة النسبية"
+        },
+        "problem": {
+          "en": "Train X leaves a station at 60 mph. Exactly 45 minutes later, Train Y departs on a parallel track at 75 mph. How many miles from the station does Train Y catch Train X?",
+          "ar": "انطلق القطار X بسرعة ٦٠ ميلاً/ساعة، وبعد ٤٥ دقيقة انطلق القطار Y في نفس الاتجاه بسرعة ٧٥ ميلاً/ساعة. على أي مسافة من المحطة يلحق القطار Y بالقطار X؟"
+        },
+        "solution": {
+          "en": "1. Head-start distance of X in \\(0.75\\) hr: \\(60 \\times 0.75 = 45\\) miles.<br>2. Relative catch-up speed: \\(75 - 60 = 15\\) mph.<br>3. Catch-up time for Y: \\(\\frac{45}{15} = 3\\) hours.<br>4. Distance: \\(75 \\times 3 = \\mathbf{225}\\text{ miles}\\).",
+          "ar": "١. المسافة التي سبق بها القطار الأول في ٤٥ دقيقة: \\(60 \\times 0.75 = 45\\) ميلاً.<br>٢. السرعة النسبية: \\(75 - 60 = 15\\) ميلاً/ساعة.<br>٣. زمن اللحاق: \\(\\frac{45}{15} = 3\\) ساعات.<br>٤. المسافة الكلية: \\(75 \\times 3 = \\mathbf{225}\\) ميلاً."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.1: A portfolio falls 20% in Q1 and rises 25% in Q2. What is the net percentage change?",
+          "ar": "تمرين ٢.١: انخفضت محفظة بنسبة ٢٠٪ في الربع الأول ثم ارتفعت ٢٥٪ في الربع الثاني. ما صافي التغير المئوي؟"
+        },
+        "solution": {
+          "en": "Net multiplier: \\(0.80 \\times 1.25 = 1.00\\), giving a <strong>0%</strong> net change.",
+          "ar": "المعامل الكلي \\(0.80 \\times 1.25 = 1.00\\)، أي صافي التغير <strong>0%</strong>."
+        },
+        "hints": [
+          {
+            "en": "Convert -20% and +25% into multipliers 0.80 and 1.25.",
+            "ar": "حوّل التغيرين إلى المعاملين 0.80 و1.25."
+          },
+          {
+            "en": "Multiply the two factors.",
+            "ar": "اضرب المعاملين معاً."
+          },
+          {
+            "en": "Subtract 1 and convert to percentage.",
+            "ar": "اطرح ١ وحوّل الناتج إلى نسبة مئوية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.2: Pipe A fills a tank in 5 hours; Pipe B empties it in 10 hours. Starting empty with both open, how many hours until the tank is full?",
+          "ar": "تمرين ٢.٢: يملأ الصنبور أ خزاناً في ٥ ساعات، ويفرغه الصنبور ب في ١٠ ساعات. كم ساعة تلزم لملء الخزان عند فتحهما معاً؟"
+        },
+        "solution": {
+          "en": "Net fill rate: \\(\\frac{1}{5} - \\frac{1}{10} = \\frac{1}{10}\\) tank/hr, taking <strong>10 hours</strong>.",
+          "ar": "صافي معدل الملء \\(\\frac{1}{5} - \\frac{1}{10} = \\frac{1}{10}\\)، لذا يستغرق <strong>١٠ ساعات</strong>."
+        },
+        "hints": [
+          {
+            "en": "Write fill rate +1/5 and drain rate -1/10.",
+            "ar": "اكتب معدل الملء +١/٥ ومعدل التفريغ -١/١٠."
+          },
+          {
+            "en": "Subtract the drain rate from the fill rate.",
+            "ar": "اطرح معدل التفريغ من معدل الملء."
+          },
+          {
+            "en": "Take the reciprocal to find total fill time.",
+            "ar": "اقلب صافي المعدل لإيجاد الزمن."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.3: In a 10% acid solution (30 L) mixed with a 40% acid solution (20 L), what is the resulting acid concentration?",
+          "ar": "تمرين ٢.٣: خُلط ٣٠ لتراً من محلول تركيزه ١٠٪ مع ٢٠ لتراً من محلول تركيزه ٤٠٪. ما التركيز الناتج؟"
+        },
+        "solution": {
+          "en": "Acid volume: \\(0.10(30) + 0.40(20) = 3 + 8 = 11\\) L out of 50 L, giving \\(\\frac{11}{50} = \\mathbf{22\\%}\\).",
+          "ar": "كمية الحمض ١١ لتراً من إجمالي ٥٠ لتراً، أي <strong>22%</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find total acid mass in liters.",
+            "ar": "احسب كمية الحمض باللترات في كل محلول."
+          },
+          {
+            "en": "Divide total acid by total volume (50 L).",
+            "ar": "اقسم إجمالي الحمض على الحجم الكلي (٥٠ لتراً)."
+          },
+          {
+            "en": "Convert the fraction to a percent.",
+            "ar": "حوّل الكسر إلى نسبة مئوية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.4: A car travels 120 miles at 60 mph and returns along the same route at 40 mph. Find the average speed for the round trip.",
+          "ar": "تمرين ٢.٤: قطعت سيارة ١٢٠ ميلاً بسرعة ٦٠ ميلاً/ساعة وعادت بسرعة ٤٠ ميلاً/ساعة. ما السرعة المتوسطة للرحلة كاملة؟"
+        },
+        "solution": {
+          "en": "Total distance \\(= 240\\) miles; total time \\(= 2 + 3 = 5\\) hours; average speed \\(= \\frac{240}{5} = \\mathbf{48\\text{ mph}}\\).",
+          "ar": "المسافة الكلية ٢٤٠ والزمن الكلي ٥ ساعات، إذن السرعة المتوسطة <strong>48 ميلاً/ساعة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find time taken on each leg.",
+            "ar": "احسب زمن الذهاب وزمن الإياب."
+          },
+          {
+            "en": "Compute total distance (240 miles).",
+            "ar": "اجمع المسافتين (٢٤٠ ميلاً)."
+          },
+          {
+            "en": "Divide total distance by total time.",
+            "ar": "اقسم المسافة الكلية على الزمن الكلي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.5: Dividing \\$540 in the ratio \\(2:3:4\\), what is the difference between the largest and smallest shares?",
+          "ar": "تمرين ٢.٥: قُسّم ٥٤٠ دولاراً بنسبة \\(2:3:4\\). ما الفرق بين أكبر حصة وأصغر حصة؟"
+        },
+        "solution": {
+          "en": "Total parts \\(= 2 + 3 + 4 = 9 \\implies 60\\) per part. Difference: \\((4 - 2) \\times 60 = \\mathbf{\\$120}\\).",
+          "ar": "قيمة الجزء ٦٠ دولاراً، والفرق جزآن يساوي <strong>120 دولاراً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sum the ratio parts (2+3+4).",
+            "ar": "اجمع أجزاء النسبة."
+          },
+          {
+            "en": "Divide 540 by total parts.",
+            "ar": "اقسم ٥٤٠ على مجموع الأجزاء."
+          },
+          {
+            "en": "Multiply difference in parts by value per part.",
+            "ar": "اضرب فرق الأجزاء في قيمة الجزء الواحد."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Arithmetic & Number Properties",
+            "chapterId": "gmat-number-properties",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Two-Part Analysis & Multi-Source Reasoning",
+            "chapterId": "gmat-two-part-msr",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Percents, Ratios & Rates"
+    ],
+    "enabled": true
+  }
+}

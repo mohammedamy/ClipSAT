@@ -71,7 +71,7 @@ check('public/js/engine.js is strictly < 350,000 bytes and < 350,000 chars with 
   }
 });
 
-check('All split & deferred JS bundles exist, parse cleanly, and inject 31 IX tracks into ix-engine.js', () => {
+check('All split & deferred JS bundles exist, parse cleanly, and inject 32 IX tracks into ix-engine.js', () => {
   const requiredBundles = [
     'mock-exam.js',
     'formula-modal.js',
@@ -92,7 +92,7 @@ check('All split & deferred JS bundles exist, parse cleanly, and inject 31 IX tr
 
   const ixEngine = fs.readFileSync(path.join(ROOT, 'public', 'js', 'ix-engine.js'), 'utf8');
   assert.strictEqual(ixEngine.includes('/*@IX_TRACKS@*/'), false, 'Unreplaced IX_TRACKS placeholder in ix-engine.js');
-  for (const t of ['calculus', 'sat', 'qudrat', 'olympiad', 'mathai']) {
+  for (const t of ['calculus', 'sat', 'qudrat', 'olympiad', 'mathai', 'gmat']) {
     assert.ok(ixEngine.includes(`"${t}"`), `ix-engine.js missing track "${t}" in IX_TRACKS`);
   }
 });

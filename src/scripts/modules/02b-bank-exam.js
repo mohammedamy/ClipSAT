@@ -244,6 +244,42 @@
          domains:['Complex Numbers','Functions & Graphs','Introductory Calculus','Matrices & Vectors','Probability','Sequences & Series'],
          parts:[{label:'',q:50,time:'60 min',calc:true,type:'mcq',note:'Calculator permitted.',letters:['A','B','C','D']}]}]},
 
+    gmat:{
+      title:'GMAT™ Focus Quantitative & Data Insights',totalTime:'90 min',
+      bankId:'gmat',
+      logo:'GMAT™ Focus',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['This assessment comprises two timed 45-minute GMAT Focus sections (41 questions total).',
+        'Section 1 — Quantitative Reasoning: 21 Problem Solving questions in 45 minutes. NO calculator permitted.',
+        'Section 2 — Data Insights: 20 questions (Data Sufficiency, Table/Graphics Interpretation, Two-Part Analysis, Multi-Source Reasoning) in 45 minutes. On-screen calculator permitted.',
+        'Answer every question: unanswered items incur a heavier penalty on GMAT Focus than an educated guess.',
+        'Section scores run on the official 60–90 GMAC scale.'],
+      sections:[
+        {title:'Section 1 — Quantitative Reasoning (No Calculator)',time:'45 min',
+         note:'21 questions · 45 minutes · Calculator NOT permitted.',
+         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics'],
+         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]},
+        {title:'Section 2 — Data Insights (Calculator Permitted)',time:'45 min',
+         note:'20 questions · 45 minutes · On-screen calculator allowed.',
+         domains:['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'],
+         parts:[{label:'Data Insights',q:20,time:'45 min',calc:true,type:'mcq',note:'On-screen calculator allowed.',letters:['A','B','C','D']}]}]},
+
+    'GMAT™ Focus Quantitative & Data Insights':{
+      title:'GMAT™ Focus Quantitative & Data Insights',totalTime:'90 min',
+      bankId:'gmat',
+      logo:'GMAT™ Focus',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['This assessment comprises two timed 45-minute GMAT Focus sections (41 questions total).',
+        'Section 1 — Quantitative Reasoning: 21 Problem Solving questions in 45 minutes. NO calculator permitted.',
+        'Section 2 — Data Insights: 20 questions in 45 minutes. On-screen calculator permitted.'],
+      sections:[
+        {title:'Section 1 — Quantitative Reasoning (No Calculator)',time:'45 min',
+         note:'21 questions · 45 minutes · Calculator NOT permitted.',
+         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics'],
+         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]},
+        {title:'Section 2 — Data Insights (Calculator Permitted)',time:'45 min',
+         note:'20 questions · 45 minutes · On-screen calculator allowed.',
+         domains:['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'],
+         parts:[{label:'Data Insights',q:20,time:'45 min',calc:true,type:'mcq',note:'On-screen calculator allowed.',letters:['A','B','C','D']}]}]},
+
     'EST II — Mathematics Level 2':{
       title:'EST II — Mathematics Level 2',totalTime:'60 min',
       bankId:'est2l2',

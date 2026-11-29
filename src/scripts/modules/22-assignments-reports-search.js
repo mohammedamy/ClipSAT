@@ -17,6 +17,7 @@ var VIEW_META = {
   act:{label:'ACT Math',board:'ACT'},
   act2:{label:'ACT 2 Math Level 1',board:'ACT'},
   act2l2:{label:'ACT 2 Math Level 2',board:'ACT'},
+  gmat:{label:'GMAT™ Focus Math & Data Insights',board:'GMAC'},
   est:{label:'EST I Math',board:'EST'},
   est2:{label:'EST 2 Math Level 1',board:'EST'},
   est2l2:{label:'EST 2 Math Level 2',board:'EST'},

@@ -31,7 +31,7 @@ function stripProtected(s) {
 
 function testBanksWave6() {
   const files = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(files.length, 31, 'Expected 31 question banks');
+  assert.strictEqual(files.length, 32, 'Expected 32 question banks');
 
   let totalItems = 0;
   let mismatches = 0;
@@ -95,7 +95,7 @@ const WAVE6_PRIORITY_BANKS = new Set(['olympiad.json', 'act.json', 'act2.json', 
     }
   }
 
-  assert.strictEqual(mismatches, 0, `Expected 0 subskill_id mismatches across 31 banks, found ${mismatches}`);
+  assert.strictEqual(mismatches, 0, `Expected 0 subskill_id mismatches across 32 banks, found ${mismatches}`);
   assert.strictEqual(missingSubskill, 0, `Expected 0 missing subskill_ids when topic_id present, found ${missingSubskill}`);
   assert(bilingualItems >= 24000, `Expected >= 24,000 clean bilingual items, found ${bilingualItems}`);
   assert(explicitEqLabels >= 180, `Expected >= 180 upgraded safe fn labels, found ${explicitEqLabels}`);

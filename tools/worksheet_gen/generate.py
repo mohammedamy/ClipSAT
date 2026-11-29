@@ -1051,8 +1051,20 @@ def _normalize_fig_spec(raw):
     elif isinstance(s.get("yrange"), (list, tuple)) and len(s["yrange"]) == 2:
         s.setdefault("ymin", s["yrange"][0])
         s.setdefault("ymax", s["yrange"][1])
-    if s["type"] == "scatter" and not s.get("pts") and isinstance(s.get("points"), list):
-        s["pts"] = s["points"]
+    if s["type"] == "scatter":
+        if not s.get("pts") and isinstance(s.get("points"), list):
+            s["pts"] = s["points"]
+        if isinstance(s.get("pts"), list) and s["pts"] and isinstance(s["pts"][0], dict):
+            s["pts"] = [[p["x"], p["y"]] for p in s["pts"]]
+    if s["type"] == "venn" and isinstance(s.get("sets"), list) and len(s["sets"]) >= 2:
+        s.setdefault("label_a", s["sets"][0].get("label", "A"))
+        s.setdefault("only_a", s["sets"][0].get("only", ""))
+        s.setdefault("label_b", s["sets"][1].get("label", "B"))
+        s.setdefault("only_b", s["sets"][1].get("only", ""))
+        if "both" not in s and "intersection" in s:
+            s["both"] = s["intersection"]
+        if "neither" not in s and "outside" in s:
+            s["neither"] = s["outside"]
     if s["type"] == "plot":
         fns_norm = []
         for f in s.get("fns", []):
@@ -1113,6 +1125,9 @@ def _normalize_fig_spec(raw):
         if s.get("centralDeg") is not None and not s.get("sector"):
             s["sector"] = {"start_deg": 0, "end_deg": float(s["centralDeg"]), "label": s.get("angleLabel", "")}
     elif s["type"] == "bars":
+        if isinstance(s.get("bars"), list) and s["bars"] and not s.get("categories"):
+            s["categories"] = [str(d.get("label", "")) for d in s["bars"]]
+            s["values"] = [float(d.get("val") if d.get("val") is not None else d.get("value", 0)) for d in s["bars"]]
         if s.get("labels") and not s.get("categories"):
             s["categories"] = s["labels"]
         if isinstance(s.get("data"), list):

@@ -11,7 +11,7 @@
   var VALID_BANK_TRACKS = {
     calculus:1, algebra:1, apab:1, apbc:1, igcse:1, alg2:1, geo:1,
     qudrat:1, tahsili:1, sat:1, act:1, aslevel:1, a2level:1,
-    est:1, est2:1, est2l2:1, act2:1, act2l2:1, precalc:1,
+    est:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1, precalc:1,
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
     addmath:1, mathai:1, edexcel:1, gaten:1, olympiad:1
   };
@@ -419,6 +419,12 @@
       {id:'act2-alg', label:'Algebra, Functions & Systems', tags:['algebra','quadratic','polynomial','system'], examWeight:40, chapterId:'act2-algebra'},
       {id:'act2-geo', label:'Plane, Coordinate & 3D Geometry', tags:['geometry','coordinate','circle','triangle'], examWeight:35, chapterId:'act2-plane-geo'},
       {id:'act2-trig-stat', label:'Trigonometry, Statistics & Probability', tags:['trigonometry','statistics','probability'], examWeight:25, chapterId:'act2-trig'}
+    ]});
+
+    R({viewId:'gmat', name:'GMAT™ Focus Quant & DI', topics:[
+      {id:'gmat-qr-alg', label:'Number Properties, Percents & Algebra', tags:['number-properties','percents','rates','algebra','inequalities'], examWeight:35, chapterId:'gmat-number-properties'},
+      {id:'gmat-qr-fn-prob', label:'Functions, Sequences & Combinatorics', tags:['functions','sequences','combinatorics','probability','statistics'], examWeight:30, chapterId:'gmat-counting-probability-stats'},
+      {id:'gmat-di', label:'Data Sufficiency & Data Insights', tags:['data-sufficiency','table-analysis','graphics','two-part','msr'], examWeight:35, chapterId:'gmat-data-sufficiency'}
     ]});
 
     R({viewId:'act2l2', name:'ACT Subject Test Math 2', topics:[

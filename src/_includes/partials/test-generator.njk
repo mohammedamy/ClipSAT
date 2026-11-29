@@ -199,6 +199,12 @@
       <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
       <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
     </select>
+    {% elif trackId == 'gmat' %}
+    <select id="tg-gmat-cbt-select" class="tg-cbt-paper" aria-label="Select GMAT Focus CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "GMAT™ Focus Quant & DI — Full CBT (21 QR + 20 DI · 90 min)", "ar": "GMAT™ Focus الكامل — 21 كمي + 20 تحليل بيانات (90 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (820 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (820 سؤالًا)"}) }}</option>
+    </select>
     {% endif %}
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
@@ -245,7 +251,7 @@
       </div>
     </div>
   </div>
-  {% elif trackId in ['qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2'] %}
+  {% elif trackId in ['qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat'] %}
   {% include "partials/book-packs-grid.njk" %}
   {% endif %}
   <div class="tg-out" aria-live="polite"></div>

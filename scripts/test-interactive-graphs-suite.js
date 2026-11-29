@@ -185,13 +185,13 @@ test('All 23 full-trig tracks include 6-trig & 6-inverse-trig explorers; SAT sta
   }
 });
 
-// 3. Verify all 31 tracks have Main Functions interactive explorers (7 CB families on SAT, all 9 elsewhere)
-test('All 31 curriculum tracks include the Main Functions interactive explorer (7 CB families on SAT, 9 elsewhere)', () => {
+// 3. Verify all 32 tracks have Main Functions interactive explorers (7 CB families on SAT, all 9 elsewhere)
+test('All 32 curriculum tracks include the Main Functions interactive explorer (7 CB families on SAT, 9 elsewhere)', () => {
   const allTracks = fs.readdirSync(CONTENT_DIR).filter(d =>
     fs.statSync(path.join(CONTENT_DIR, d)).isDirectory() &&
     fs.existsSync(path.join(CONTENT_DIR, d, '_meta.json'))
   ).sort();
-  assert.strictEqual(allTracks.length, 31, `Expected 31 tracks, found ${allTracks.length}`);
+  assert.strictEqual(allTracks.length, 32, `Expected 32 tracks, found ${allTracks.length}`);
 
   const nineFamilies = [
     'constant', 'linear', 'quadratic', 'cubic', 'absolute',

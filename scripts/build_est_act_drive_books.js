@@ -20,6 +20,7 @@ const { chromium } = require('@playwright/test');
 const ROOT = path.resolve(__dirname, '..');
 const GDRIVE_SRC_DOCX = '/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/Qudrat GAT ClipSAT/Qudrat_1_GAT_ClipSAT.docx';
 const OUT_GDRIVE_DIR = '/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/EST & ACT Math ClipSAT';
+const OUT_GMAT_GDRIVE_DIR = '/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/GMAT Math ClipSAT';
 const TMP_DIR = '/tmp/clipsat_est_act_books';
 
 // Load ClipSAT SVG / table figure engine & figure verifier (answer-leak protection)
@@ -106,6 +107,22 @@ const TRACK_CONFIGS = {
     splitNoCalc: 0,
     minutesPerExam: 60,
     calcNote: 'Graphing or Scientific Calculator permitted.',
+    prepQPerChapter: 25
+  },
+  gmat: {
+    prefix: 'GMAT_Focus_Math',
+    brandTitle: 'GMAT™ Focus Quant & Data Insights',
+    prepSub: 'Complete GMAT™ Focus Quantitative Reasoning & Data Insights Textbook',
+    prepSub2: 'Complete Edition · 9 Chapters · Data Sufficiency, Table/Graphics DI, Rules & 225 Practice Questions',
+    examsSub: 'Twenty Complete Timed Model Tests (Section 1 QR No-Calc & Section 2 DI Calc)',
+    examsSub2: 'Model Tests 1–20 · 41 Questions per Test (820 Questions) · Complete Answer Keys & Worked Solutions',
+    questionsPerExam: 41,
+    splitNoCalc: 21,
+    sec1Tag: 'Section 1 · Quantitative Reasoning (21 Qs · 45 min · No Calculator)',
+    sec2Tag: 'Section 2 · Data Insights (20 Qs · 45 min · On-Screen Calculator)',
+    secSplitIntro: '41 questions (Section 1: 21 Quantitative Reasoning No-Calculator · Section 2: 20 Data Insights Calculator Permitted) · Suggested time: 90 minutes.',
+    minutesPerExam: 90,
+    calcNote: 'Section 1: Quantitative Reasoning (21 Qs · 45 min · No Calculator) + Section 2: Data Insights (20 Qs · 45 min · On-Screen Calculator).',
     prepQPerChapter: 25
   }
 };
@@ -411,6 +428,10 @@ const SISTER_SOURCES = {
     allowCalculusDomains: new Set(['Limits and Continuity', 'Limits', 'Continuity', 'Precalculus']),
     allowLinalgDomains: new Set(['Matrices & Matrix Algebra', 'Determinants', 'Vectors', 'Systems of Linear Equations']),
     allowApstatsDomains: new Set(['Unit 3 · Probability, Random Variables & Distributions'])
+  },
+  gmat: {
+    banks: ['sat', 'algebra', 'alg2', 'apstats', 'gaten'],
+    rejectDomainRe: /geometry|trigonometry|trig|circle|polygon|triangle|complex|conic|vector|polar|limits/i
   }
 };
 
@@ -454,11 +475,12 @@ function registerFigure(rawFig, figMap, qCtx) {
       let rows = Array.isArray(fig.rows) ? fig.rows.map((r) => (Array.isArray(r) ? r.map((c) => cleanDisplayText(c)) : [cleanDisplayText(r)])) : [];
       if (fig.type === 'two_way_table') {
         const rLbls = fig.rowLabels || fig.row_labels || (Array.isArray(fig.rows) && !Array.isArray(fig.rows[0]) ? fig.rows : null) || fig.categories || fig.labels;
-        const cLbls = fig.colLabels || fig.col_labels || fig.cols || fig.columns || fig.column_labels || fig.columnLabels || fig.headers;
+        const cLblsRaw = fig.colLabels || fig.col_labels || fig.cols || fig.columns || fig.column_labels || fig.columnLabels || fig.headers;
+        const cLbls = Array.isArray(cLblsRaw) ? cLblsRaw : [];
         const matrix = fig.data || fig.cell_values || fig.observed;
         if (Array.isArray(rLbls) && Array.isArray(matrix)) {
           const corner = cleanDisplayText(fig.corner || 'Category') || 'Category';
-          headers = [corner, ...(cLbls || [])].map((x) => cleanDisplayText(x));
+          headers = [corner, ...cLbls].map((x) => cleanDisplayText(x));
           rows = matrix.map((r, ri) => [cleanDisplayText(rLbls[ri] || ''), ...(Array.isArray(r) ? r : []).map((c) => cleanDisplayText(String(c)))]);
         }
       }
@@ -918,10 +940,10 @@ function buildExamsBook(track, cfg, figMap, remainingPool) {
     if (cfg.splitNoCalc > 0) {
       const p1 = drawUnique(ringNoCalc, cfg.splitNoCalc)
         .sort((a, b) => (diffOrder[a.difficulty] ?? 1) - (diffOrder[b.difficulty] ?? 1))
-        .map((q) => Object.assign({}, q, { sectionTag: 'Section 3 · No Calculator' }));
+        .map((q) => Object.assign({}, q, { sectionTag: cfg.sec1Tag || 'Section 3 · No Calculator' }));
       const p2 = drawUnique(ringCalc, qPerExam - cfg.splitNoCalc)
         .sort((a, b) => (diffOrder[a.difficulty] ?? 1) - (diffOrder[b.difficulty] ?? 1))
-        .map((q) => Object.assign({}, q, { sectionTag: 'Section 4 · Calculator Permitted' }));
+        .map((q) => Object.assign({}, q, { sectionTag: cfg.sec2Tag || 'Section 4 · Calculator Permitted' }));
       qs = p1.concat(p2);
     } else {
       qs = drawUnique(ringAll, qPerExam)
@@ -936,7 +958,7 @@ function buildExamsBook(track, cfg, figMap, remainingPool) {
       qCount: qs.length,
       figCount,
       intro: cfg.splitNoCalc > 0
-        ? `${qs.length} questions (Section 3: ${cfg.splitNoCalc} No-Calculator · Section 4: ${qs.length - cfg.splitNoCalc} Calculator Permitted) · Suggested time: ${cfg.minutesPerExam} minutes.`
+        ? (cfg.secSplitIntro || `${qs.length} questions (Section 3: ${cfg.splitNoCalc} No-Calculator · Section 4: ${qs.length - cfg.splitNoCalc} Calculator Permitted) · Suggested time: ${cfg.minutesPerExam} minutes.`)
         : `${qs.length} questions · Suggested time: ${cfg.minutesPerExam} minutes · ${cfg.calcNote}`,
       questions: qs
     });
@@ -1302,8 +1324,13 @@ body {
 
 async function main() {
   const jsonOnly = process.argv.includes('--json-only');
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const onlyTrack = onlyArg ? onlyArg.split('=')[1].trim() : null;
   fs.mkdirSync(TMP_DIR, { recursive: true });
-  if (!jsonOnly) fs.mkdirSync(OUT_GDRIVE_DIR, { recursive: true });
+  if (!jsonOnly) {
+    if (!onlyTrack || onlyTrack !== 'gmat') fs.mkdirSync(OUT_GDRIVE_DIR, { recursive: true });
+    if (!onlyTrack || onlyTrack === 'gmat') fs.mkdirSync(OUT_GMAT_GDRIVE_DIR, { recursive: true });
+  }
 
   let logoUri = '';
   let katexCssText = '';
@@ -1325,6 +1352,8 @@ async function main() {
 
   try {
     for (const [track, cfg] of Object.entries(TRACK_CONFIGS)) {
+      if (onlyTrack && track !== onlyTrack) continue;
+      const trackDriveDir = track === 'gmat' ? OUT_GMAT_GDRIVE_DIR : OUT_GDRIVE_DIR;
       const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', track, '_meta.json'), 'utf8'));
       const figMap = {};
 
@@ -1346,7 +1375,7 @@ async function main() {
       ]) {
         const htmlName = `${cfg.prefix}_${suffix}.html`;
         const htmlPath = path.join(TMP_DIR, htmlName);
-        const pdfPath = path.join(OUT_GDRIVE_DIR, `${cfg.prefix}_${suffix}.pdf`);
+        const pdfPath = path.join(trackDriveDir, `${cfg.prefix}_${suffix}.pdf`);
         fs.writeFileSync(htmlPath, buildBookHtml(bookObj, figMap, logoUri, katexBaseUri, katexCssText), 'utf8');
 
         const page = await browser.newPage();

@@ -95,8 +95,8 @@ if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_SKIP_LOCAL_SHARDS !== '
     errors.push('Missing _site/downloads/sat/manifest.json when CLIPSAT_CDN_BASE is unset');
   }
 }
-if (htmlCount < 670) {
-  errors.push(`Expected >= 670 built HTML routes (612 chapters + 62 EN/AR track hubs + core pages), found ${htmlCount}`);
+if (htmlCount < 694) {
+  errors.push(`Expected >= 694 built HTML routes (630 chapters + 64 EN/AR track hubs + core pages), found ${htmlCount}`);
 }
 
 const enginePath = path.join(ROOT, 'public', 'js', 'engine.js');

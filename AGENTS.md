@@ -7,18 +7,18 @@ Read this first, every session. All curriculum counts and track tables below are
 ClipSAT (`https://clipsat.org`) is a free, bilingual (English LTR + Arabic RTL) mathematics platform maintained by Mr. Mohamed Abdallah.
 
 <!-- @AUTOGEN:STATS_START -->
-- **Curriculum Tracks:** **31** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **306** chapters → **612** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **50,169** items (**40,605** executable SymPy certificates + **9,564** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **3,064** bilingual interactive activities, **1,550** chapter practice-set items, **384** topic worksheets, and **768** printable PDFs
+- **Curriculum Tracks:** **32** tracks (`content/{track}/_meta.json`)
+- **Chapters & Locale-Split SSG Routes:** **315** chapters → **630** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **51,449** items (**41,634** executable SymPy certificates + **9,815** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **3,154** bilingual interactive activities, **1,600** chapter practice-set items, **393** topic worksheets, and **786** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (31 Tracks · 306 Chapters · 50,169 Bank Questions)
+### Supported Curriculum Tracks (32 Tracks · 315 Chapters · 51,449 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
-| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) |
+| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) · GMAT™ Focus Math & Data Insights (`gmat`, 9 ch, 1,280 Qs) |
 | **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
 | **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,393 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,200 Qs) · AP Precalculus (`appc`, 8 ch, 1,201 Qs) · AP Statistics (`apstats`, 8 ch, 1,222 Qs) |
 | **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE (4MA1) (`edexcel`, 8 ch, 1,200 Qs) · Additional Mathematics (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (`aslevel`, 20 ch, 2,875 Qs) · A2 Level Mathematics (`a2level`, 16 ch, 2,767 Qs) |
@@ -30,12 +30,12 @@ ClipSAT (`https://clipsat.org`) is a free, bilingual (English LTR + Arabic RTL) 
 
 ## Current Architecture (ClipSAT 2.0)
 
-All **31 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapter Locale-Split SSG architecture (zero legacy inline track HTML):
+All **32 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapter Locale-Split SSG architecture (zero legacy inline track HTML):
 
 1. **Curriculum Store (`content/{track}/`):**
    - `content/{track}/_meta.json` defines `chapterOrder`, bilingual titles/subtitles, `examBoard`, `officialLinks`, `scopeNotice`, and `testGenerator` settings.
    - `content/{track}/{chapter-slug}.json` stores structured `blocks[]` (`callout`, `workedExampleCard`, `practiceProblem`, `table`, `cards`, `text`, `figure`, `explorer`, `syllabusMap`, `seeAlso`) validated against `course_schema.json`.
-   - `src/_data/chapterPages.js` + `src/_includes/layouts/chapter-page.njk` generate **612 single-chapter routes** (`/{track}/{chapter}/` in English LTR and `/ar/{track}/{chapter}/` in Arabic RTL, each `< 95 KB` HTML and `< 3,500` DOM nodes), plus lightweight track syllabus hubs (`/{track}/` and `/ar/{track}/`).
+   - `src/_data/chapterPages.js` + `src/_includes/layouts/chapter-page.njk` generate **630 single-chapter routes** (`/{track}/{chapter}/` in English LTR and `/ar/{track}/{chapter}/` in Arabic RTL, each `< 95 KB` HTML and `< 3,500` DOM nodes), plus lightweight track syllabus hubs (`/{track}/` and `/ar/{track}/`).
 2. **Question Banks & Topic Shards (`bank-data/{track}.json` → `public/bank-shards/{track}/`):**
    - Every bank uses **Canonical Schema v2** (`{ schemaVersion: 2, track, pool }`), validated by `scripts/validate-banks.js` and `scripts/quality_engine/verify_bank_sympy.py`.
    - Every item carries an executable SymPy proof certificate (`sympy_cert`) or signed SHA-256 `educator_review_hash`, calibrated 3PL IRT parameters (`irt: { a, b, c }`), and `calc: boolean`.
@@ -53,7 +53,7 @@ All **31 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapte
 npm run build        # Full validation + shard/bundle build + Eleventy SSG (_site/ < 70 MiB)
 npm run test:unit    # All 28 unit, psychometric, security & Wave 0–4 verification suites
 npm run test:e2e     # Playwright Desktop / Mobile / RTL + axe-core WCAG 2.2 AA suite
-npm run docs:sync    # Sync @AUTOGEN stats & 31-track table in README/AGENTS/ARCHITECTURE
+npm run docs:sync    # Sync @AUTOGEN stats & 32-track table in README/AGENTS/ARCHITECTURE
 npm run studio       # Educator Studio CLI (stats | scaffold-item | validate-item | add-item | scaffold-chapter)
 npm run item:add     # Shortcut for `node scripts/studio-cli.js add-item`
 ```

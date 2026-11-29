@@ -24,7 +24,7 @@
 
   var TRACK_NAMES = {
     a2level: 'A2 Level Mathematics', act: 'ACT Math', act2: 'ACT Math Level 1',
-    act2l2: 'ACT Math Level 2', addmath: 'IGCSE Add Math (0606 / 4PM1)',
+    act2l2: 'ACT Math Level 2', addmath: 'IGCSE Add Math (0606 / 4PM1)', gmat: 'GMAT™ Focus Math & Data Insights',
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     aslevel: 'AS Level Mathematics', calculus: 'Calculus',
@@ -41,7 +41,7 @@
 
   var TRACK_NAMES_AR = {
     a2level: 'الرياضيات المستوى المتقدم A2', act: 'رياضيات ACT', act2: 'رياضيات ACT المستوى الأول',
-    act2l2: 'رياضيات ACT المستوى الثاني', addmath: 'الرياضيات الإضافية (0606 / 4PM1)',
+    act2l2: 'رياضيات ACT المستوى الثاني', addmath: 'الرياضيات الإضافية (0606 / 4PM1)', gmat: 'جيمات (GMAT™ Focus) — الكمي ورؤى البيانات',
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
     aslevel: 'الرياضيات المستوى المتقدم التكميلي AS', calculus: 'حساب التفاضل والتكامل',
@@ -139,6 +139,10 @@
     act2l2: [
       { domain: /complex|matrix|vector|seq/i, title: 'ACT Subject Test 2 — Complex, Matrices & Vectors', titleAr: 'الأعداد المركبة والمصفوفات والمتجهات', url: '/act2l2/', ix: 'Matrix & Vector Explorer' },
       { domain: /func|trig|polar|conic|limit/i, title: 'ACT Subject Test 2 — Advanced Functions, Polar & Limits', titleAr: 'الدوال المتقدمة والإحداثيات القطبية والنهايات', url: '/act2l2/', ix: 'Polar & Limit Explorer' }
+    ],
+    gmat: [
+      { domain: /number|ratio|percent|rate|algebra|func|seq|prob|stat|comb/i, title: 'GMAT™ Focus — Quantitative Reasoning Foundations', titleAr: 'جيمات — أسس الاستدلال الكمي', url: '/gmat/', ix: 'GMAT Quantitative Explorer' },
+      { domain: /suffic|table|graph|two-part|multi-source|insight/i, title: 'GMAT™ Focus — Data Sufficiency & Data Insights', titleAr: 'جيمات — كفاية المعطيات ورؤى البيانات', url: '/gmat/', ix: 'GMAT Data Insights Explorer' }
     ],
     est: [
       { domain: /linear|algebra|system|ineq/i, title: 'EST I — Heart of Algebra & Linear Systems', titleAr: 'الجبر والمعادلات الخطية (EST I)', url: '/est/', ix: 'Linear Explorer' },
@@ -670,6 +674,10 @@
     if (trackId === 'act' || trackId === 'act2' || trackId === 'act2l2') {
       var actScore = Math.min(36, Math.max(14, Math.round(14 + (pct / 100) * 22)));
       return actScore + ' / 36 (ACT Scale)';
+    }
+    if (trackId === 'gmat') {
+      var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));
+      return gmatScore + ' / 805 (GMAT Focus Scale)';
     }
     if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);

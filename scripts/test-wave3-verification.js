@@ -51,8 +51,8 @@ for (const bf of bankFiles) {
 }
 
 // ── WP-33: SymPy Verification & Errata Log ──
-check('WP-33: All 31 banks (>= 47,500 deduplicated items) carry executable sympy_cert or signed 64-hex educator_review_hash', () => {
-  assert.strictEqual(bankFiles.length, 31, 'Expected 31 bank files');
+check('WP-33: All 32 banks (>= 47,500 deduplicated items) carry executable sympy_cert or signed 64-hex educator_review_hash', () => {
+  assert.strictEqual(bankFiles.length, 32, 'Expected 32 bank files');
   assert.ok(totalItems >= 47500, `Expected >= 47,500 items, got ${totalItems}`);
   let sympyCount = 0;
   let reviewCount = 0;
@@ -101,7 +101,7 @@ check('WP-34: 100% of items have 3 Socratic hints with zero generic boilerplate 
 });
 
 // ── WP-35: AST Bilingual Parity & Zero Regex Corruption ──
-check('WP-35: Legacy regex Arabic translator is deleted and all 306 chapters have zero midword or Arabglish corruption', () => {
+check('WP-35: Legacy regex Arabic translator is deleted and all 315 chapters have zero midword or Arabglish corruption', () => {
   assert.ok(
     !fs.existsSync(path.join(ROOT, 'scripts', 'populate_all_chapter_blocks_arabic.js')),
     'populate_all_chapter_blocks_arabic.js must be deleted'
@@ -113,7 +113,7 @@ check('WP-35: Legacy regex Arabic translator is deleted and all 306 chapters hav
   const midwordRe = /(?:[A-Za-z][\u0621-\u063A\u0641-\u064A]|[\u0621-\u063A\u0641-\u064A][A-Za-z])/;
   const arabglishRe = /\b(?:solve\s+for|find\s+the\s+value|which\s+of\s+the\s+following|calculate\s+the)\b/i;
   const trackDirs = fs.readdirSync(CONTENT_DIR).filter(d => fs.statSync(path.join(CONTENT_DIR, d)).isDirectory()).sort();
-  assert.strictEqual(trackDirs.length, 31, 'Expected 31 content track directories');
+  assert.strictEqual(trackDirs.length, 32, 'Expected 32 content track directories');
 
   let chapterCount = 0;
   function stripProtected(s) {
@@ -149,7 +149,7 @@ check('WP-35: Legacy regex Arabic translator is deleted and all 306 chapters hav
       walkAr(data, `${td}/${f}`);
     }
   }
-  assert.strictEqual(chapterCount, 306, `Expected 306 chapters, found ${chapterCount}`);
+  assert.strictEqual(chapterCount, 315, `Expected 315 chapters, found ${chapterCount}`);
 });
 
 // ── WP-36: MENA Bilingual Tracks, Tahsili Scope Notice & GAT-EN / SAAT-EN Subtracks ──

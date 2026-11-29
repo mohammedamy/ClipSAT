@@ -45,8 +45,8 @@ console.log('── Pillar 1: Question Banks, Mathematical Validity & Skeletons 
 const bankDir = path.join(__dirname, '..', 'bank-data');
 const bankFiles = fs.readdirSync(bankDir).filter(f => f.endsWith('.json'));
 
-audit(`Catalog contains all 31 verified question banks`, () => {
-  assert.strictEqual(bankFiles.length, 31, `Expected 31 banks, found ${bankFiles.length}`);
+audit(`Catalog contains all 32 verified question banks`, () => {
+  assert.strictEqual(bankFiles.length, 32, `Expected 32 banks, found ${bankFiles.length}`);
 });
 
 let totalQuestions = 0;
@@ -182,8 +182,8 @@ console.log('\n── Pillar 3: Interactive Practice & 100% Bilingual Arabic Par
 const ixDir = path.join(__dirname, '..', 'src', 'scripts', 'ix-data');
 const ixFiles = fs.readdirSync(ixDir).filter(f => f.endsWith('.js'));
 
-audit(`Interactive practice data files exist for all 31 curriculum tracks`, () => {
-  assert.strictEqual(ixFiles.length, 31, `Expected 31 ix-data files, found ${ixFiles.length}`);
+audit(`Interactive practice data files exist for all 32 curriculum tracks`, () => {
+  assert.strictEqual(ixFiles.length, 32, `Expected 32 ix-data files, found ${ixFiles.length}`);
 });
 
 let totalActivities = 0;
@@ -271,8 +271,8 @@ audit(`Floating calculator implements Desmos API, regression modeling, and exam 
   assert.ok(calcCode.includes('openFloatingCalc'), 'Must support openFloatingCalc');
 });
 
-audit(`All 31 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.js), CAT Diagnostic (27-diagnostic-test.js), Teacher Assignments & Search (22-assignments-reports-search.js), AI Test Prompts (05a-ai-test.js), Blueprints (05c-exam-blueprints.js), Homepage Catalog (home.html), and Bilingual i18n (20c-i18n.js / 20e-i18n-ar.js)`, () => {
-  const all31 = fs.readdirSync(path.join(__dirname, '..', 'content')).filter(f => fs.statSync(path.join(__dirname, '..', 'content', f)).isDirectory());
+audit(`All 32 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.js), CAT Diagnostic (27-diagnostic-test.js), Teacher Assignments & Search (22-assignments-reports-search.js), AI Test Prompts (05a-ai-test.js), Blueprints (05c-exam-blueprints.js), Homepage Catalog (home.html), and Bilingual i18n (20c-i18n.js / 20e-i18n-ar.js)`, () => {
+  const all32 = fs.readdirSync(path.join(__dirname, '..', 'content')).filter(f => fs.statSync(path.join(__dirname, '..', 'content', f)).isDirectory());
   const mockCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17-mock-exam-mode.js'), 'utf8');
   const diagCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '27-diagnostic-test.js'), 'utf8');
   const assignCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '22-assignments-reports-search.js'), 'utf8');
@@ -287,7 +287,7 @@ audit(`All 31 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.j
   assert.ok(buildJs.includes('data-curriculum="olympiad"'), 'build.js must include olympiad formula tab');
   assert.ok(buildJs.includes('data-curriculum="univ"'), 'build.js must include univ formula tab');
 
-  all31.forEach(t => {
+  all32.forEach(t => {
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(mockCode), `17-mock-exam-mode.js PAPERS must define ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:`).test(diagCode), `27-diagnostic-test.js TRACK_NAMES must define ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(diagCode), `27-diagnostic-test.js TRACK_CHAPTER_MAP must define ${t}`);
@@ -311,8 +311,8 @@ console.log('\n── Pillar 5: Curriculum Coverage & Multi-Page SSG Structure �
 const contentDir = path.join(__dirname, '..', 'content');
 const contentTracks = fs.readdirSync(contentDir).filter(f => fs.statSync(path.join(contentDir, f)).isDirectory());
 
-audit(`Curriculum directory covers 31 complete tracks with _meta.json, >= 8 chapters per track (302 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
-  assert.strictEqual(contentTracks.length, 31, `Expected 31 content tracks, found ${contentTracks.length}`);
+audit(`Curriculum directory covers 32 complete tracks with _meta.json, >= 8 chapters per track (315 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
+  assert.strictEqual(contentTracks.length, 32, `Expected 32 content tracks, found ${contentTracks.length}`);
   let totalChapters = 0;
   contentTracks.forEach(t => {
     const metaP = path.join(contentDir, t, '_meta.json');
@@ -342,10 +342,10 @@ audit(`Curriculum directory covers 31 complete tracks with _meta.json, >= 8 chap
     assert.ok(Array.isArray(meta.meta.officialLinks) && meta.meta.officialLinks.length >= 1, `Track ${t} _meta.json must define >= 1 officialLinks`);
     assert.ok(meta.meta.testGenerator && meta.meta.testGenerator.hasFullExam !== false && meta.meta.testGenerator.examTitle, `Track ${t} _meta.json must enable full exam generation`);
   });
-  assert.ok(totalChapters >= 302, `Expected >= 302 chapters across 31 tracks, found ${totalChapters}`);
+  assert.ok(totalChapters >= 311, `Expected >= 311 chapters across 32 tracks, found ${totalChapters}`);
 });
 
-audit(`Every chapter across all 302 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
+audit(`Every chapter across all 315 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
   contentTracks.forEach(t => {
     const meta = JSON.parse(fs.readFileSync(path.join(contentDir, t, '_meta.json'), 'utf8'));
     const bank = JSON.parse(fs.readFileSync(path.join(bankDir, `${t}.json`), 'utf8'));
@@ -418,7 +418,7 @@ audit(`Every chapter across all 302 chapters meets Gold-Standard Block Parity (>
   });
 });
 
-audit(`Every curriculum track has a 50-question _practice-set.json (1,550 total practice-set items)`, () => {
+audit(`Every curriculum track has a 50-question _practice-set.json (1,600 total practice-set items)`, () => {
   let totalPracticeItems = 0;
   let totalPracticeFigs = 0;
   contentTracks.forEach(t => {
@@ -442,13 +442,13 @@ audit(`Every curriculum track has a 50-question _practice-set.json (1,550 total 
     assert.ok(trackFigs >= 12, `Expected >= 12 diagrams in content/${t}/_practice-set.json, found ${trackFigs}`);
     totalPracticeItems += ps.items.length;
   });
-  assert.strictEqual(totalPracticeItems, 1550, `Expected 1,550 total practice-set items, found ${totalPracticeItems}`);
-  assert.ok(totalPracticeFigs >= 500, `Expected >= 500 practice-set diagrams across 31 tracks, found ${totalPracticeFigs}`);
+  assert.strictEqual(totalPracticeItems, 1600, `Expected 1,600 total practice-set items, found ${totalPracticeItems}`);
+  assert.ok(totalPracticeFigs >= 500, `Expected >= 500 practice-set diagrams across 32 tracks, found ${totalPracticeFigs}`);
 });
 
 const siteDir = path.join(__dirname, '..', '_site');
 if (fs.existsSync(siteDir)) {
-  audit(`Compiled _site contains entrypoints for all 31 tracks and index.html`, () => {
+  audit(`Compiled _site contains entrypoints for all 32 tracks and index.html`, () => {
     assert.ok(fs.existsSync(path.join(siteDir, 'index.html')), 'index.html must exist in _site');
     contentTracks.forEach(t => {
       const pageP = path.join(siteDir, t, 'index.html');

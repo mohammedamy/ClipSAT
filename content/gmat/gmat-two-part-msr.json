@@ -1,0 +1,509 @@
+{
+  "id": "gmat-two-part-msr",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Data Insights: Two-Part Analysis & Multi-Source Reasoning",
+    "ar": "تحليل البيانات: التحليل ثنائي الأجزاء والاستدلال متعدد المصادر"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Data Insights · TPA & MSR",
+    "weightBadge": "~35% of DI · Calc Allowed",
+    "topics": [
+      "Coupled Linear Trade-Offs (X, Y)",
+      "Executive Budget & Break-Even Constraints",
+      "Multi-Tab Quantitative Synthesis",
+      "Yes/No Consistency Across Memos"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Data Insights: Two-Part Analysis & Multi-Source Reasoning</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>تحليل البيانات: التحليل ثنائي الأجزاء والاستدلال متعدد المصادر</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Data Insights: Two-Part Analysis & Multi-Source Reasoning",
+          "ar": "● المبادئ الأساسية — تحليل البيانات: التحليل ثنائي الأجزاء والاستدلال متعدد المصادر"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Coupled Linear Trade-Offs (X, Y), Executive Budget & Break-Even Constraints, Multi-Tab Quantitative Synthesis, Yes/No Consistency Across Memos reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Two-Part Analysis Feasible Trade-Off: 120X + 80Y = 1,440",
+          "xrange": [
+            0,
+            14
+          ],
+          "yrange": [
+            0,
+            20
+          ],
+          "fns": [
+            {
+              "fn": "(1440 - 120*x)/80",
+              "color": "var(--fig-indigo)",
+              "label": "Budget Line: 120X + 80Y = 1440"
+            }
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 12,
+              "label": "(4, 12)"
+            },
+            {
+              "x": 8,
+              "y": 6,
+              "label": "(8, 6)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Two-Part Analysis (TPA) asks you to select one value for Column 1 (X) and one for Column 2 (Y) from a shared 5- or 6-row table satisfying coupled equations simultaneously.",
+          "ar": "يطلب التحليل ثنائي الأجزاء اختيار قيمة للعمود الأول (X) وقيمة للعمود الثاني (Y) تحققان معادلتين مرتبطتين في وقت واحد."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Two-Part Linear Feasibility & Break-Even Solver",
+          "ar": "⊙ مستكشف · حل المعادلات ثنائية الأجزاء ونقطة التعادل"
+        },
+        "canvasId": "gmatTpaCanvas",
+        "ariaLabel": {
+          "en": "Two-Part Analysis Feasibility and Break-Even Explorer",
+          "ar": "مستكشف التحليل ثنائي الأجزاء ونقطة التعادل"
+        },
+        "dataPanel": {
+          "btnId": "gmatTpaDataBtn",
+          "panelId": "gmatTpaDataPanel",
+          "descId": "gmatTpaDataDesc",
+          "rowsId": "gmatTpaDataRows",
+          "caption": {
+            "en": "Vendor break-even quantity and valid integer TPA pairs",
+            "ar": "نقطة التعادل والأزواج الصحيحة الممكنة"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Computed Value",
+              "ar": "القيمة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatTpaFixed",
+            "label": {
+              "en": "Fixed Cost Delta <b>\\(\\Delta F =\\)</b>",
+              "ar": "فرق التكلفة الثابتة <b>\\(\\Delta F =\\)</b>"
+            },
+            "min": 200,
+            "max": 1200,
+            "value": 600,
+            "step": 100,
+            "valueDisplayId": "gmatTpaFixedV",
+            "valueDisplay": "$600",
+            "ariaLabel": {
+              "en": "Fixed cost difference",
+              "ar": "فرق التكلفة الثابتة"
+            }
+          },
+          {
+            "id": "gmatTpaUnit",
+            "label": {
+              "en": "Unit Saving <b>\\(\\Delta c =\\)</b>",
+              "ar": "الوفر للوحدة <b>\\(\\Delta c =\\)</b>"
+            },
+            "min": 2,
+            "max": 12,
+            "value": 6,
+            "step": 1,
+            "valueDisplayId": "gmatTpaUnitV",
+            "valueDisplay": "$6",
+            "ariaLabel": {
+              "en": "Per-unit cost saving",
+              "ar": "الوفر لكل وحدة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatTpaBe",
+            "label": {
+              "en": "Break-Even Units",
+              "ar": "نقطة التعادل بالوحدات"
+            },
+            "colorClass": "indigo",
+            "value": "100 units"
+          },
+          {
+            "id": "gmatTpaGain",
+            "label": {
+              "en": "Net Saving @ 150",
+              "ar": "صافي الوفر عند ١٥٠"
+            },
+            "colorClass": "amber",
+            "value": "+$300"
+          }
+        ],
+        "note": {
+          "en": "Break-even quantity equals Fixed Premium divided by Per-Unit Savings: \\(Q^* = \\Delta F / \\Delta c\\).",
+          "ar": "تساوي كمية التعادل فرق التكلفة الثابتة مقسوماً على الوفر لكل وحدة: \\(Q^* = \\Delta F / \\Delta c\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "two_way_table",
+          "corner": "Option",
+          "rows": [
+            "Vendor Alpha",
+            "Vendor Beta",
+            "Vendor Gamma"
+          ],
+          "cols": [
+            "Fixed Setup ($)",
+            "Unit Cost ($)",
+            "Min Units"
+          ],
+          "data": [
+            [
+              "1,200",
+              "18",
+              "50"
+            ],
+            [
+              "600",
+              "24",
+              "20"
+            ],
+            [
+              "0",
+              "32",
+              "1"
+            ]
+          ],
+          "caption": "Multi-Source Reasoning (MSR) Cost Schedule Comparison"
+        },
+        "caption": {
+          "en": "In Multi-Source Reasoning (MSR), cross-reference threshold minimums, fixed fees, and discount tiers across tabs before running calculator comparisons.",
+          "ar": "في الاستدلال متعدد المصادر، اجمع شروط الحد الأدنى والتكاليف الثابتة والمتغيرة من علامات التبويب قبل حساب نقطة التعادل."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Data Insights: Two-Part Analysis & Multi-Source Reasoning",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — تحليل البيانات: التحليل ثنائي الأجزاء والاستدلال متعدد المصادر"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Data Insights: Two-Part Analysis & Multi-Source Reasoning",
+          "ar": "◆ البرهان والمبدأ التحليلي — تحليل البيانات: التحليل ثنائي الأجزاء والاستدلال متعدد المصادر"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Structured Workflow for Two-Part Analysis & MSR Questions",
+          "ar": "منهجية الحل السريع لأسئلة التحليل ثنائي الأجزاء والاستدلال متعدد المصادر"
+        },
+        "columns": [
+          {
+            "en": "DI Format",
+            "ar": "صيغة السؤال"
+          },
+          {
+            "en": "First Action (0–20s)",
+            "ar": "الخطوة الأولى"
+          },
+          {
+            "en": "Execution Strategy",
+            "ar": "استراتيجية التنفيذ"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Two-Part Math (Coupled X, Y)",
+              "ar": "تحليل ثنائي الأجزاء"
+            },
+            {
+              "en": "Express Y explicitly in terms of X",
+              "ar": "اكتب Y بدلالة X أو بسّط العلاقة الخطية"
+            },
+            {
+              "en": "Scan the shared 5–6 candidate numbers for matching pairs",
+              "ar": "اختبر القيم الخمس المحدودة لتحديد الزوج الوحيد المطابق"
+            }
+          ],
+          [
+            {
+              "en": "Multi-Source Tab Synthesis",
+              "ar": "الاستدلال متعدد المصادر"
+            },
+            {
+              "en": "Index which tab holds rates vs rules",
+              "ar": "حدّد في كل تبويب مكان القوانين مقابل الجداول"
+            },
+            {
+              "en": "Verify conditional exceptions (\"unless / minimum order\") before judging",
+              "ar": "راجع الاستثناءات والشروط الحدية قبل الحكم بصحة العبارة"
+            }
+          ],
+          [
+            {
+              "en": "Break-Even Allocation",
+              "ar": "نقطة التعادل والتخصيص"
+            },
+            {
+              "en": "Compute Fixed Delta / Margin Delta",
+              "ar": "احسب فرق الثابت على فرق الربح الوحدي"
+            },
+            {
+              "en": "Check direction of inequality above vs below threshold",
+              "ar": "تحقق من أي الخيارين أفضل فوق نقطة التعادل أو تحتها"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 — Two-Part Coupled Linear Selection",
+          "ar": "مثال محلول ٨.١ — اختيار الزوج المرتب في التحليل ثنائي الأجزاء"
+        },
+        "problem": {
+          "en": "A consultant chooses \\(x\\) hours of Strategy Work at \\$150/hr and \\(y\\) hours of Modeling at \\$100/hr for a 10-hour engagement billing exactly \\$1,300. Select \\((x, y)\\) from the candidate list \\(\\{3, 4, 5, 6, 7\\}\\).",
+          "ar": "يعمل مستشار \\(x\\) ساعة استراتيجية بسعر ١٥٠ دولاراً للساعة و\\(y\\) ساعة نمذجة بسعر ١٠٠ دولار لمدة ١٠ ساعات بإجمالي ١٣٠٠ دولار. حدّد الزوج \\((x, y)\\)."
+        },
+        "solution": {
+          "en": "1. \\(x + y = 10\\) and \\(150x + 100y = 1300 \\implies 3x + 2y = 26\\).<br>2. Subtract \\(2(x+y)=20\\): \\(x = 6\\), hence \\(y = 4\\). Unique pair: <strong>\\((X=6, Y=4)\\)</strong>.",
+          "ar": "بطرح ضعف معادلة الساعات من معادلة التكلفة نحصل مباشرة على \\(x = 6\\) و\\(y = 4\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 — Vendor Break-Even Switching Point",
+          "ar": "مثال محلول ٨.٢ — نقطة التعادل بين خطتي تسعير"
+        },
+        "problem": {
+          "en": "Using the MSR vendor table (Vendor Alpha: \\$1,200 fixed + \\$18/unit; Vendor Beta: \\$600 fixed + \\$24/unit), above what unit quantity is Vendor Alpha strictly cheaper?",
+          "ar": "من جدول الموردين أعلاه، عند أي عدد من الوحدات يصبح المورد ألفا أقل تكلفة من المورد بيتا؟"
+        },
+        "solution": {
+          "en": "Set costs equal: \\(1200 + 18u = 600 + 24u \\implies 600 = 6u \\implies u = 100\\). Above <strong>100 units</strong>, Alpha’s lower unit cost makes it strictly cheaper.",
+          "ar": "بمساواة التكلفة الكلية: \\(600 = 6u \\implies u = 100\\). فوق ١٠٠ وحدة يصبح ألفا أرخص تكلفة."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 — Percentage Growth Two-Part Equation",
+          "ar": "مثال محلول ٨.٣ — التحليل ثنائي الأجزاء للنمو المتتالي"
+        },
+        "problem": {
+          "en": "From 2023 to 2024, Division R grew by \\(r\\%\\) and in 2025 grew by another \\(r\\%\\), resulting in a total 44% gain over 2023. Simultaneously \\(s = r + 15\\). Find \\((r, s)\\).",
+          "ar": "نما قسم بنسبة \\(r\\%\\) عامين متتاليين فكان النمو الإجمالي ٤٤٪، وكان \\(s = r + 15\\). أوجد \\((r, s)\\)."
+        },
+        "solution": {
+          "en": "\\((1 + r/100)^2 = 1.44 \\implies 1 + r/100 = 1.20 \\implies r = \\mathbf{20}\\), so \\(s = 20 + 15 = \\mathbf{35}\\).",
+          "ar": "نأخذ الجذر التربيعي لمعامل النمو: \\(\\sqrt{1.44} = 1.20\\)، إذن \\(r = \\mathbf{20}\\) و\\(s = \\mathbf{35}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 — Multi-Source Minimum Order Trap",
+          "ar": "مثال محلول ٨.٤ — فخ الحد الأدنى للطلب في المصادر المتعددة"
+        },
+        "problem": {
+          "en": "A buyer needs 35 units. Vendor Alpha charges \\$1,200 + \\$18/unit (min 50 units); Vendor Gamma charges \\$32/unit (min 1 unit). Ignoring total unit count constraint gives Alpha as cheaper? Wait: for 35 units, Gamma costs \\(35 \\times 32 = \\$1,120\\), whereas Alpha requires buying at least 50 units (\\$2,100) — check ALL tab eligibility rules first!",
+          "ar": "ملاحظة مهمة في الاستدلال متعدد المصادر: تحقق دائماً من الحد الأدنى المسموح للطلب قبل مقارنة التكلفة، فالمورد غير المستوفي للحد الأدنى غير مؤهل أصلاً أو يفرض شراء الحد الأدنى."
+        },
+        "solution": {
+          "en": "Always evaluate eligibility constraints (min volume = 50 for Alpha) alongside unit price: Gamma is both eligible and cheaper (\\$1,120 vs \\$2,100).",
+          "ar": "عند ٣٥ وحدة، المورد جاما مؤهل بتكلفة ١١٢٠ دولاراً بينما المورد ألفا يشترط شراء ٥٠ وحدة على الأقل."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 8.1: Two-Part Analysis — Candidate integers are \\(\\{4, 6, 8, 10, 12\\}\\). Pick \\((X, Y)\\) such that \\(X + Y = 18\\) and \\(X^2 - Y^2 = 108\\).",
+          "ar": "تمرين ٨.١: التحليل ثنائي الأجزاء — من القائمة \\(\\{4, 6, 8, 10, 12\\}\\) اختر \\((X, Y)\\) بحيث \\(X + Y = 18\\) و\\(X^2 - Y^2 = 108\\)."
+        },
+        "solution": {
+          "en": "Since \\(X^2 - Y^2 = (X+Y)(X-Y)\\), divide \\(108 / 18 = 6 \\implies X - Y = 6\\). Solving \\(X+Y=18\\) and \\(X-Y=6\\) gives <strong>\\(X = 12, Y = 6\\)</strong> (both in candidate list).",
+          "ar": "بتحليل الفرق بين مربعين: \\(108 / 18 = 6 = X - Y\\). بحل المعادلتين ينتج الزوج <strong>(١٢، ٦)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Factor X² - Y² = (X + Y)(X - Y).",
+            "ar": "حلل الفرق بين مربعين."
+          },
+          {
+            "en": "Divide 108 by 18 to find X - Y.",
+            "ar": "اقسم ١٠٨ على ١٨ لإيجاد X - Y."
+          },
+          {
+            "en": "Solve the linear system for X and Y.",
+            "ar": "حل النظام الخطي لإيجاد X و Y."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 8.2: Break-Even Choice — Plan 1 costs \\$400/mo + \\$5/order; Plan 2 costs \\$250/mo + \\$8/order. At how many monthly orders do costs tie?",
+          "ar": "تمرين ٨.٢: نقطة التعادل — الخطة ١ تكلف ٤٠٠ + ٥ لكل طلب، والخطة ٢ تكلف ٢٥٠ + ٨ لكل طلب. عند كم طلباً تتساوى التكلفة؟"
+        },
+        "solution": {
+          "en": "\\(\\Delta F / \\Delta c = (400 - 250)/(8 - 5) = 150 / 3 = \\mathbf{50\\text{ orders}}\\).",
+          "ar": "فرق التكلفة الثابتة ١٥٠ مقسوماً على فرق تكلفة الطلب ٣ يساوي <strong>٥٠ طلباً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find difference in fixed monthly cost.",
+            "ar": "احسب الفرق في التكلفة الثابتة الشهرية."
+          },
+          {
+            "en": "Find difference in per-order variable cost.",
+            "ar": "احسب الفرق في التكلفة المتغيرة للطلب الواحد."
+          },
+          {
+            "en": "Divide fixed delta by variable delta.",
+            "ar": "اقسم فرق الثابت على فرق المتغير."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 8.3: MSR Eligibility Check — Tab 1 states discounts apply only to orders \\(\\ge 200\\) units. Tab 2 prices units at \\$12 (or 15% off if discounted). What is the invoice for 180 units?",
+          "ar": "تمرين ٨.٣: الاستدلال متعدد المصادر — يسري خصم ١٥٪ فقط للطلبات من ٢٠٠ وحدة فأكثر، وسعر الوحدة ١٢ دولاراً. ما قيمة فاتورة ١٨٠ وحدة؟"
+        },
+        "solution": {
+          "en": "Since \\(180 < 200\\), NO discount applies: \\(180 \\times 12 = \\mathbf{\\$2,160}\\).",
+          "ar": "لأن ١٨٠ أقل من ٢٠٠ لا ينطبق الخصم؛ التكلفة \\(180 \\times 12 = \\mathbf{\\$2,160}\\)."
+        },
+        "hints": [
+          {
+            "en": "Check the discount threshold against 180 units.",
+            "ar": "تحقق من استيفاء شرط الـ ٢٠٠ وحدة."
+          },
+          {
+            "en": "Apply full unit price $12 without the 15% markdown.",
+            "ar": "اضرب في السعر الكامل دون خصم."
+          },
+          {
+            "en": "Calculate 180 × 12.",
+            "ar": "احسب ١٨٠ × ١٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 8.4: Two-Part Mixture Allocation — Mix X liters of 20% juice and Y liters of 50% juice to produce 30 L of 30% juice. Select \\((X, Y)\\).",
+          "ar": "تمرين ٨.٤: التحليل ثنائي الأجزاء — اخلط \\(X\\) لتراً من عصير ٢٠٪ مع \\(Y\\) لتراً من عصير ٥٠٪ لإنتاج ٣٠ لتراً بتركيز ٣٠٪."
+        },
+        "solution": {
+          "en": "By seesaw ratio: distance from 30% to 20% is 10, and to 50% is 20, so \\(X:Y = 20:10 = 2:1\\). Splitting 30 L gives <strong>\\((X = 20, Y = 10)\\)</strong>.",
+          "ar": "نسبة الأرجوحة ٢:١ من إجمالي ٣٠ لتراً تعطي <strong>X = 20 و Y = 10</strong>."
+        },
+        "hints": [
+          {
+            "en": "Use total volume X + Y = 30.",
+            "ar": "استفد من أن الحجم الكلي X + Y = 30."
+          },
+          {
+            "en": "Compare distances from target 30% to 20% and 50%.",
+            "ar": "قارن بُعدي التركيزين عن التركيز المستهدف ٣٠٪."
+          },
+          {
+            "en": "Allocate 30 L in the inverse 2:1 ratio.",
+            "ar": "وزّع الـ ٣٠ لتراً بنسبة ٢:١."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 8.5: Two-Part Profit & Volume Pair — Revenue per unit is \\$45, variable cost is \\$25, and fixed overhead is \\$1,600. Find break-even volume \\(V\\) and profit at \\(V + 30\\) units.",
+          "ar": "تمرين ٨.٥: إذا كان سعر الوحدة ٤٥ والتكلفة المتغيرة ٢٥ والتكلفة الثابتة ١٦٠٠، فأوجد حجم التعادل \\(V\\) والربح عند \\(V + 30\\) وحدة."
+        },
+        "solution": {
+          "en": "Contribution margin \\(= 45 - 25 = \\$20/\\text{unit}\\), so \\(V = 1600 / 20 = \\mathbf{80}\\). At \\(80 + 30\\) units, profit is \\(30 \\times 20 = \\mathbf{\\$600}\\).",
+          "ar": "هامش المساهمة ٢٠، لذا نقطة التعادل <strong>٨٠ وحدة</strong> والربح عند ٣٠ وحدة إضافية <strong>٦٠٠ دولار</strong>."
+        },
+        "hints": [
+          {
+            "en": "Subtract variable cost from unit price to get margin ($20).",
+            "ar": "اطرح التكلفة المتغيرة من السعر لإيجاد هامش الوحدة."
+          },
+          {
+            "en": "Divide fixed overhead by unit margin for V.",
+            "ar": "اقسم التكلفة الثابتة على هامش الوحدة لإيجاد V."
+          },
+          {
+            "en": "Multiply the extra 30 units by the unit margin.",
+            "ar": "اضرب الـ ٣٠ وحدة الإضافية في هامش الوحدة."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Table & Graphics Interpretation",
+            "chapterId": "gmat-table-graphics-di",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Data Sufficiency Logic",
+            "chapterId": "gmat-data-sufficiency",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Two-Part & Multi-Source Reasoning"
+    ],
+    "enabled": true
+  }
+}

@@ -39,7 +39,7 @@ console.log('\n── Test Suite: 100% Interactives & Figures Relevance, Respons
 const tracks = fs.readdirSync(CONTENT_DIR)
   .filter((d) => fs.statSync(path.join(CONTENT_DIR, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 31, 'Expected 31 curriculum tracks');
+assert.strictEqual(tracks.length, 32, 'Expected 32 curriculum tracks');
 
 let totalChapters = 0;
 let totalExplorers = 0;
@@ -217,7 +217,7 @@ for (const track of tracks) {
   });
 }
 
-pass(`Verified ${totalPsFigs} practice-set figures & ${totalBankFigs} question-bank figures across all 31 tracks (0 figureProblem mismatches)`);
+pass(`Verified ${totalPsFigs} practice-set figures & ${totalBankFigs} question-bank figures across all 32 tracks (0 figureProblem mismatches)`);
 
 // ─── 3. Audit All 2,816 Interactive Practice Activities (IX) ──────────────────
 let totalIxActivities = 0;

@@ -1,6 +1,6 @@
 # ClipSAT 📐
 
-**ClipSAT** is a comprehensive, free, bilingual (English LTR & Arabic RTL) mathematics platform created by **Mr. Mohamed Abdallah** (Head of Mathematics). It provides rigorous curriculum notes, progressive-reveal worked examples, interactive HTML5 Canvas explorers, symbolically verified question banks, 3PL Bayesian adaptive diagnostic tests, Bluebook-style 2-stage adaptive CBT simulators, and server-verified classroom assignment tools across **31 international, standardized, olympiad, and university mathematics tracks**.
+**ClipSAT** is a comprehensive, free, bilingual (English LTR & Arabic RTL) mathematics platform created by **Mr. Mohamed Abdallah** (Head of Mathematics). It provides rigorous curriculum notes, progressive-reveal worked examples, interactive HTML5 Canvas explorers, symbolically verified question banks, 3PL Bayesian adaptive diagnostic tests, Bluebook-style 2-stage adaptive CBT simulators, and server-verified classroom assignment tools across **32 international, standardized, olympiad, and university mathematics tracks**.
 
 Live at: **[https://clipsat.org](https://clipsat.org)** (and **[https://mohammedamy.github.io/ClipSAT/](https://mohammedamy.github.io/ClipSAT/)**)
 
@@ -9,18 +9,18 @@ Live at: **[https://clipsat.org](https://clipsat.org)** (and **[https://mohammed
 ## 📊 Live Corpus & Platform Metrics
 
 <!-- @AUTOGEN:STATS_START -->
-- **Curriculum Tracks:** **31** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **306** chapters → **612** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **50,169** items (**40,605** executable SymPy certificates + **9,564** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **3,064** bilingual interactive activities, **1,550** chapter practice-set items, **384** topic worksheets, and **768** printable PDFs
+- **Curriculum Tracks:** **32** tracks (`content/{track}/_meta.json`)
+- **Chapters & Locale-Split SSG Routes:** **315** chapters → **630** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **51,449** items (**41,634** executable SymPy certificates + **9,815** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **3,154** bilingual interactive activities, **1,600** chapter practice-set items, **393** topic worksheets, and **786** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (31 Tracks · 306 Chapters · 50,169 Bank Questions)
+### Supported Curriculum Tracks (32 Tracks · 315 Chapters · 51,449 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
-| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) |
+| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) · GMAT™ Focus Math & Data Insights (`gmat`, 9 ch, 1,280 Qs) |
 | **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
 | **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,393 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,200 Qs) · AP Precalculus (`appc`, 8 ch, 1,201 Qs) · AP Statistics (`apstats`, 8 ch, 1,222 Qs) |
 | **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE (4MA1) (`edexcel`, 8 ch, 1,200 Qs) · Additional Mathematics (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (`aslevel`, 20 ch, 2,875 Qs) · A2 Level Mathematics (`a2level`, 16 ch, 2,767 Qs) |
@@ -67,7 +67,7 @@ npm start
 ### Educator Studio CLI (`WP-48`)
 Add or validate curriculum items and keep documentation synchronized with single commands:
 ```bash
-# View live corpus statistics across all 31 tracks:
+# View live corpus statistics across all 32 tracks:
 npm run studio -- stats
 
 # Scaffold a canonical Schema v2 question template (mcq | spr | structured | proof):

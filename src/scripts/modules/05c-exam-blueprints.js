@@ -127,6 +127,11 @@
       topics:[
         T('Algebra II',50,'complex numbers, matrices and vectors, sequences and series, polynomial, rational, exponential and logarithmic equations and functions',['Complex Numbers','Matrices & Vectors','Sequences & Series','Advanced Functions & Equations']),
         T('Precalculus',50,'trigonometric functions, identities and equations, polar coordinates, limits, function analysis',['Trigonometry & Polar Coordinates','Limits','Advanced Functions & Equations'])]},
+    gmat:{source:'GMAC GMAT™ Focus Edition: Quantitative Reasoning (21 Problem Solving Qs · 45 min · No Calculator) + Data Insights (20 Qs · 45 min · Calc)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Quantitative Reasoning',51,'arithmetic, number properties, percents, ratios, rates, algebra, inequalities, functions, sequences, counting, probability, statistics',['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics']),
+        T('Data Insights',49,'data sufficiency, table analysis, graphics interpretation, two-part analysis, multi-source reasoning',['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'])]},
     /* EST II subject tests (Academic Assessment Ltd., EST Description Document). The document gives
        Numerations and Operations 10–14% (both levels) and Algebra and Functions 32–42% (Level 1) /
        46–50% (Level 2); the remaining share is split evenly over its other listed areas until their
@@ -689,6 +694,9 @@
     'act2l2':'act2l2',
     'act international subject test — mathematics 2':'act2l2',
     'act international subject test mathematics 2':'act2l2',
+    'gmat':'gmat',
+    'gmat focus':'gmat',
+    'gmat™ focus quantitative & data insights':'gmat',
     'apab':'apab',
     'ap calculus ab':'apab',
     'apbc':'apbc',
@@ -795,6 +803,7 @@
     if(/0580|igcse/.test(norm)) return 'igcse';
     if(/sat/.test(norm)) return 'sat';
     if(/act\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'act2l2';
+    if(/\bgmat\b/.test(norm)) return 'gmat';
     if(/act\s*2|subject\s*test\s*1/.test(norm)) return 'act2';
     if(/\bact\b/.test(norm)) return 'act';
     if(/calculus\s*ab\b|apab/.test(norm)) return 'apab';

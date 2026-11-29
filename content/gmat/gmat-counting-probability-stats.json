@@ -1,0 +1,503 @@
+{
+  "id": "gmat-counting-probability-stats",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Combinatorics, Probability, Overlapping Sets & Statistics",
+    "ar": "التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Quantitative Reasoning · Combinatorics & Stats",
+    "weightBadge": "~16% of QR · No Calc",
+    "topics": [
+      "Permutations & Combinations",
+      "Complement & Conditional Probability",
+      "2- & 3-Set Overlapping Matrix",
+      "Mean, Median & Standard Deviation Shift"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Combinatorics, Probability, Overlapping Sets & Statistics</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Combinatorics, Probability, Overlapping Sets & Statistics",
+          "ar": "● المبادئ الأساسية — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Permutations & Combinations, Complement & Conditional Probability, 2- & 3-Set Overlapping Matrix, Mean, Median & Standard Deviation Shift reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "venn",
+          "title": "Executive Cohort Overlap: Finance (F) vs Analytics (A)",
+          "sets": [
+            {
+              "label": "Finance",
+              "only": 34,
+              "color": "var(--fig-indigo)"
+            },
+            {
+              "label": "Analytics",
+              "only": 26,
+              "color": "var(--fig-teal)"
+            }
+          ],
+          "intersection": 18,
+          "outside": 12
+        },
+        "caption": {
+          "en": "Using inclusion-exclusion on this 90-analyst cohort: \\(34 + 18 + 26 = 78\\) hold at least one track and \\(12\\) hold neither.",
+          "ar": "بتطبيق مبدأ التضمين والاستبعاد: \\(34 + 18 + 26 = 78\\) محللاً في مسار واحد على الأقل، بينما \\(12\\) خارج المسارين."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Two-Set Venn Inclusion-Exclusion & At-Least-One Probability",
+          "ar": "⊙ مستكشف · المجموعات المتداخلة واحتمال الاتحاد"
+        },
+        "canvasId": "gmatProbCanvas",
+        "ariaLabel": {
+          "en": "Two-Set Overlapping Inclusion-Exclusion Explorer",
+          "ar": "مستكشف المجموعات المتداخلة واحتمال الاتحاد"
+        },
+        "dataPanel": {
+          "btnId": "gmatProbDataBtn",
+          "panelId": "gmatProbDataPanel",
+          "descId": "gmatProbDataDesc",
+          "rowsId": "gmatProbDataRows",
+          "caption": {
+            "en": "Venn set counts and conditional probability ratios",
+            "ar": "توزيع المجموعات والنسب الاحتمالية"
+          },
+          "columns": [
+            {
+              "en": "Region",
+              "ar": "المنطقة"
+            },
+            {
+              "en": "Count",
+              "ar": "العدد"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatProbA",
+            "label": {
+              "en": "|A| <b>\\(=\\)</b>",
+              "ar": "|أ| <b>\\(=\\)</b>"
+            },
+            "min": 20,
+            "max": 70,
+            "value": 52,
+            "step": 2,
+            "valueDisplayId": "gmatProbAV",
+            "valueDisplay": "52",
+            "ariaLabel": {
+              "en": "Size of set A",
+              "ar": "حجم المجموعة أ"
+            }
+          },
+          {
+            "id": "gmatProbB",
+            "label": {
+              "en": "|B| <b>\\(=\\)</b>",
+              "ar": "|ب| <b>\\(=\\)</b>"
+            },
+            "min": 20,
+            "max": 70,
+            "value": 44,
+            "step": 2,
+            "valueDisplayId": "gmatProbBV",
+            "valueDisplay": "44",
+            "ariaLabel": {
+              "en": "Size of set B",
+              "ar": "حجم المجموعة ب"
+            }
+          },
+          {
+            "id": "gmatProbBoth",
+            "label": {
+              "en": "|A ∩ B| <b>\\(=\\)</b>",
+              "ar": "|أ ∩ ب| <b>\\(=\\)</b>"
+            },
+            "min": 4,
+            "max": 30,
+            "value": 18,
+            "step": 2,
+            "valueDisplayId": "gmatProbBothV",
+            "valueDisplay": "18",
+            "ariaLabel": {
+              "en": "Intersection count",
+              "ar": "عدد التقاطع"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatProbUnion",
+            "label": {
+              "en": "|A ∪ B|",
+              "ar": "|أ ∪ ب|"
+            },
+            "colorClass": "indigo",
+            "value": "78"
+          },
+          {
+            "id": "gmatProbNeither",
+            "label": {
+              "en": "Neither (of 100)",
+              "ar": "لا شيء (من ١٠٠)"
+            },
+            "colorClass": "amber",
+            "value": "22"
+          },
+          {
+            "id": "gmatProbCond",
+            "label": {
+              "en": "P(A | B)",
+              "ar": "P(A | B)"
+            },
+            "value": "0.409"
+          }
+        ],
+        "note": {
+          "en": "GMAT Total Formula: \\(\\text{Total} = |A| + |B| - |A \\cap B| + \\text{Neither}\\); conditional probability \\(P(A|B) = |A \\cap B| / |B|\\).",
+          "ar": "قانون المجموعتين: \\(\\text{Total} = |A| + |B| - |A \\cap B| + \\text{Neither}\\)، والاحتمال الشرطي يقسم التقاطع على حجم الشرط فقط."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "boxplot",
+          "title": "Standard Deviation & IQR Comparison Across Two Compensation Cohorts",
+          "boxes": [
+            {
+              "label": "Cohort A",
+              "min": 45,
+              "q1": 60,
+              "med": 72,
+              "q3": 84,
+              "max": 98
+            }
+          ]
+        },
+        "caption": {
+          "en": "Adding a constant \\(+k\\) shifts min, Q1, median, Q3, and max equally while keeping IQR and standard deviation unchanged.",
+          "ar": "إضافة ثابت \\(+k\\) لجميع القيم تنقل الوسيط والربيعات بالمقدار نفسه مع بقاء المدى الربيعي والانحراف المعياري ثابتين."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Combinatorics, Probability, Overlapping Sets & Statistics",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Combinatorics, Probability, Overlapping Sets & Statistics",
+          "ar": "◆ البرهان والمبدأ التحليلي — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Counting & Descriptive Statistics Invariance Rules",
+          "ar": "قواعد العد وثبات مقاييس التشتت في الإحصاء"
+        },
+        "columns": [
+          {
+            "en": "Transformation",
+            "ar": "التحويل"
+          },
+          {
+            "en": "Mean & Median",
+            "ar": "المتوسط والوسيط"
+          },
+          {
+            "en": "Range & Standard Deviation",
+            "ar": "المدى والانحراف المعياري"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Add constant c: x + c",
+              "ar": "إضافة ثابت c"
+            },
+            {
+              "en": "Shift by +c",
+              "ar": "يتغيران بمقدار +c"
+            },
+            {
+              "en": "Unchanged (0 spread change)",
+              "ar": "ثابتان تماماً دون أي تغير"
+            }
+          ],
+          [
+            {
+              "en": "Multiply by k: k·x",
+              "ar": "الضرب في ثابت k"
+            },
+            {
+              "en": "Multiplied by k",
+              "ar": "يُضربان في k"
+            },
+            {
+              "en": "Multiplied by |k|",
+              "ar": "يُضربان في |k|"
+            }
+          ],
+          [
+            {
+              "en": "Move point toward mean",
+              "ar": "تقريب قيمة من المتوسط"
+            },
+            {
+              "en": "Mean unchanged",
+              "ar": "المتوسط ثابت"
+            },
+            {
+              "en": "Standard deviation strictly decreases",
+              "ar": "الانحراف المعياري ينقص بالضرورة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Committee Combinations With Exclusion",
+          "ar": "مثال محلول ٥.١ — التوافيق مع شرط الاستثناء"
+        },
+        "problem": {
+          "en": "From 6 finance analysts and 4 engineers, how many 4-person committees contain at least 1 engineer?",
+          "ar": "من بين ٦ محللين ماليين و٤ مهندسين، بكم طريقة يمكن تكوين لجنة من ٤ أشخاص تضم مهندساً واحداً على الأقل؟"
+        },
+        "solution": {
+          "en": "Total 4-person committees minus all-analyst committees: \\[\\binom{10}{4} - \\binom{6}{4} = 210 - 15 = \\mathbf{195}.\\]",
+          "ar": "نستخدم طريقة المتمم: إجمالي اللجان ناقص لجان المحللين فقط: \\(\\binom{10}{4} - \\binom{6}{4} = 210 - 15 = \\mathbf{195}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Circular / Grouped Permutation",
+          "ar": "مثال محلول ٥.٢ — التباديل مع قيد التجاور"
+        },
+        "problem": {
+          "en": "In how many distinct ways can 5 executives be seated in a row if the CEO and CFO must sit next to each other?",
+          "ar": "بكم طريقة يمكن جلوس ٥ مديرين في صف واحد بشرط أن يجلس الرئيس والمدير المالي متجاورين دائماً؟"
+        },
+        "solution": {
+          "en": "Treat the CEO-CFO pair as 1 super-block. There are \\(4! = 24\\) block orders and \\(2! = 2\\) internal swaps: \\(24 \\times 2 = \\mathbf{48}\\).",
+          "ar": "نعتبر المديرين المتجاورين كتلة واحدة فنرتب ٤ وحدات في \\(4! = 24\\) طريقة، ونضرب في \\(2!\\) لتبديل ترتيبهما الداخلي، فالناتج <strong>48</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Bayes Conditional Probability",
+          "ar": "مثال محلول ٥.٣ — الاحتمال الشرطي ونظرية بايز"
+        },
+        "problem": {
+          "en": "Plant A supplies 60% of units with a 2% defect rate; Plant B supplies 40% with a 5% defect rate. Given that a randomly chosen unit is defective, what is the probability it came from Plant B?",
+          "ar": "ينتج المصنع أ ٦٠٪ من الوحدات بنسبة عيب ٢٪، والمصنع ب ٤٠٪ بنسبة عيب ٥٪. إذا اختيرت وحدة تالفة عشوائياً، فما احتمال أنها من المصنع ب؟"
+        },
+        "solution": {
+          "en": "P(Defective & B) \\(= 0.40 \\times 0.05 = 0.020\\). P(Defective & A) \\(= 0.60 \\times 0.02 = 0.012\\).<br>\\[P(B \\mid \\text{Defective}) = \\frac{0.020}{0.020 + 0.012} = \\frac{20}{32} = \\mathbf{\\frac{5}{8}}.\\]",
+          "ar": "نحسب احتمال التلف من المصنع ب: \\(0.40 \\times 0.05 = 0.020\\) ونقسمه على إجمالي احتمال التلف \\(0.020 + 0.012 = 0.032\\)، فينتج \\(\\mathbf{\\frac{5}{8}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Linear Rescaling of Standard Deviation",
+          "ar": "مثال محلول ٥.٤ — تأثير التحويل الخطي على الانحراف المعياري"
+        },
+        "problem": {
+          "en": "Dataset \\(X\\) has mean 40 and standard deviation 6. Every value \\(x_i\\) is transformed to \\(y_i = 2x_i - 15\\). Find the new mean and standard deviation.",
+          "ar": "مجموعة بيانات وسطها ٤٠ وانحرافها المعياري ٦. إذا حُوّلت كل قيمة إلى \\(y_i = 2x_i - 15\\)، فما الوسط والانحراف المعياري الجديدان؟"
+        },
+        "solution": {
+          "en": "Mean scales and shifts: \\(2(40) - 15 = \\mathbf{65}\\).<br>Standard deviation ignores shifts and scales by factor \\(|2|\\): \\(2 \\times 6 = \\mathbf{12}\\).",
+          "ar": "الوسط يتأثر بالضرب والطرح ليصبح \\(2(40) - 15 = \\mathbf{65}\\)، بينما الانحراف المعياري يُضرب في ٢ فقط ليصبح <strong>12</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: How many distinct 5-letter arrangements can be formed from the word `LEVEL`?",
+          "ar": "تمرين ٥.١: كم ترتيباً مختلفاً مكوناً من ٥ أحرف يمكن تكوينه من أحرف كلمة LEVEL؟"
+        },
+        "solution": {
+          "en": "\\(5! / (2! \\cdot 2!) = 120 / 4 = \\mathbf{30}\\) distinguishable permutations (2 L’s and 2 E’s).",
+          "ar": "\\(\\frac{5!}{2! \\cdot 2!} = \\mathbf{30}\\) ترتيباً مختلفاً."
+        },
+        "hints": [
+          {
+            "en": "Count total letters (5).",
+            "ar": "عدّ إجمالي الأحرف (٥)."
+          },
+          {
+            "en": "Identify repeated letters: L appears twice, E twice.",
+            "ar": "حدّد الحروف المكررة (الحرف \\(L\\) مرتان والحرف \\(E\\) مرتان)."
+          },
+          {
+            "en": "Divide 5! by 2!·2!.",
+            "ar": "اقسم مضروب ٥ على مضروب ٢ في مضروب ٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: A fair die is rolled twice. What is the probability that at least one roll shows a 6?",
+          "ar": "تمرين ٥.٢: أُلقي حجر نرد متوازن مرتين. ما احتمال ظهور العدد ٦ مرة واحدة على الأقل؟"
+        },
+        "solution": {
+          "en": "Complement rule: \\(1 - \\left(\\frac{5}{6}\\right)^2 = 1 - \\frac{25}{36} = \\mathbf{\\frac{11}{36}}\\).",
+          "ar": "المتمم: \\(1 - (\\frac{5}{6})^2 = \\mathbf{\\frac{11}{36}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find probability that neither roll is a 6.",
+            "ar": "احسب احتمال عدم ظهور ٦ في المرتين."
+          },
+          {
+            "en": "Compute (5/6)² = 25/36.",
+            "ar": "احسب (٥/٦)² = ٢٥/٣٦."
+          },
+          {
+            "en": "Subtract from 1.",
+            "ar": "اطرح الناتج من ١."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: In a cohort of 80 students, 50 take Quant, 45 take Verbal, and 10 take neither. How many take both?",
+          "ar": "تمرين ٥.٣: من بين ٨٠ طالباً، يدرس ٥٠ الكمي و٤٥ اللفظي و١٠ لا يدرسون أياً منهما. كم طالباً يدرس الاثنين معاً؟"
+        },
+        "solution": {
+          "en": "\\(80 = 50 + 45 - B + 10 \\implies B = 105 - 80 = \\mathbf{25}\\).",
+          "ar": "\\(50 + 45 + 10 - 80 = \\mathbf{25}\\) طالباً."
+        },
+        "hints": [
+          {
+            "en": "Apply Total = |A| + |B| - |A ∩ B| + Neither.",
+            "ar": "طبّق قانون المجموعتين المتداخلتين."
+          },
+          {
+            "en": "Substitute 80, 50, 45, and 10.",
+            "ar": "عوّض بالأعداد المعطاة."
+          },
+          {
+            "en": "Solve for |A ∩ B|.",
+            "ar": "احسب قيمة التقاطع."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: Adding one extra score to 4 tests raises the mean from 82 to 85. What was the 5th test score?",
+          "ar": "تمرين ٥.٤: إضافة اختبار خامس رفعت المتوسط من ٨٢ إلى ٨٥. ما درجة الاختبار الخامس؟"
+        },
+        "solution": {
+          "en": "New total minus old total: \\(5(85) - 4(82) = 425 - 328 = \\mathbf{97}\\).",
+          "ar": "المجموع الجديد ٤٢٥ ناقص القديم ٣٢٨ يساوي <strong>٩٧</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute initial sum of 4 tests: 4 × 82.",
+            "ar": "احسب مجموع الاختبارات الأربعة الأولى."
+          },
+          {
+            "en": "Compute new sum of 5 tests: 5 × 85.",
+            "ar": "احسب المجموع الجديد للخمسة اختبارات."
+          },
+          {
+            "en": "Take the difference.",
+            "ar": "اطرح المجموعين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: Which list of 5 numbers has the SMALLEST standard deviation: `{2,4,6,8,10}`, `{10,12,14,16,18}`, `{5,5,6,7,7}`, or `{0,0,10,10,20}`?",
+          "ar": "تمرين ٥.٥: أي مجموعة من القيم الخمس التالية لها أصغر انحراف معياري؟"
+        },
+        "solution": {
+          "en": "<strong>{5,5,6,7,7}</strong> has the tightest spread around its mean of 6 (only \\(\\pm 1\\) maximum deviation).",
+          "ar": "المجموعة <strong>{5,5,6,7,7}</strong> لأن تشتت قيمها حول الوسط هو الأصغر."
+        },
+        "hints": [
+          {
+            "en": "Remember standard deviation measures spread around the mean, not the size of the mean.",
+            "ar": "الانحراف المعياري يقيس التشتت لا كبر الأعداد."
+          },
+          {
+            "en": "Notice `{2,4,6,8,10}` and `{10,12,14,16,18}` are shifts with equal spread.",
+            "ar": "تذكر أن إزاحة مجموعة لا تغيّر انحرافها المعياري."
+          },
+          {
+            "en": "Compare deviations from the center across sets.",
+            "ar": "قارن تباعد القيم عن الوسط في المجموعات."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Table Analysis & Graphics Interpretation",
+            "chapterId": "gmat-table-graphics-di",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Data Sufficiency Logic",
+            "chapterId": "gmat-data-sufficiency",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Counting, Probability & Statistics"
+    ],
+    "enabled": true
+  }
+}

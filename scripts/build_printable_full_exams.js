@@ -2331,6 +2331,20 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── GMAT Focus Edition (20 Full Exams: 21 QR + 20 DI) ──
+  {
+    trackId: 'gmat',
+    papers: [
+      {
+        specKey: 'gmat',
+        slug: 'gmat-focus',
+        count: 20,
+        unitTitle: 'Official Full Practice Exams — GMAT™ Focus Edition Quantitative & Data Insights (21 QR + 20 DI · 90 Minutes)',
+        shortTitle: 'GMAT™ Focus (QR + DI) — Full Practice Exam'
+      }
+    ]
+  },
+
   // ── AP Tracks (10 Full Exams each) ──
   {
     trackId: 'apab',

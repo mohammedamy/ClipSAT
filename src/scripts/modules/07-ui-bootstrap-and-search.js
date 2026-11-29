@@ -122,7 +122,7 @@ document.addEventListener('click',function(e){
   try { visited = JSON.parse(localStorage.getItem('clipsat_visited')||'{}') || {}; } catch(e){}
   var CANONICAL_TRACKS = {
     calculus:1,algebra:1,apab:1,apbc:1,igcse:1,alg2:1,geo:1,qudrat:1,tahsili:1,
-    sat:1,act:1,aslevel:1,a2level:1,est:1,est2:1,est2l2:1,act2:1,act2l2:1,
+    sat:1,act:1,aslevel:1,a2level:1,est:1,est2:1,est2l2:1,act2:1,act2l2:1,gmat:1,
     precalc:1,appc:1,apstats:1,ibsl:1,ibhl:1,linalg:1,mvc:1,odes:1,
     addmath:1,mathai:1,edexcel:1,gaten:1,olympiad:1
   };
@@ -166,7 +166,7 @@ document.addEventListener('click',function(e){
     'calculus':'Calculus','algebra':'Algebra','apab':'AP Calculus AB','apbc':'AP Calculus BC',
     'igcse':'IGCSE 0580','alg2':'Algebra 2','geo':'Geometry','qudrat':'GAT Qudrat',
     'tahsili':'SAAT Tahsili','sat':'Digital SAT','act':'ACT Math','aslevel':'AS Level',
-    'a2level':'A2 Level','est':'EST Math','est2':'EST 2 Math Level 1','est2l2':'EST 2 Math Level 2','act2':'ACT 2 Math Level 1','act2l2':'ACT 2 Math Level 2',
+    'a2level':'A2 Level','est':'EST Math','est2':'EST 2 Math Level 1','est2l2':'EST 2 Math Level 2','act2':'ACT 2 Math Level 1','act2l2':'ACT 2 Math Level 2','gmat':'GMAT™ Focus Quant & DI',
     'precalc':'Pre-Calculus','appc':'AP Precalculus','apstats':'AP Statistics',
     'ibsl':'IB SL Math','ibhl':'IB HL Math','linalg':'Linear Algebra','mvc':'Multivariable Calculus','odes':'Differential Equations',
     'addmath':'Additional Mathematics (0606/4PM1)','mathai':'Math for AI & Data Science',

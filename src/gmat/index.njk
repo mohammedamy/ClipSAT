@@ -1,0 +1,38 @@
+---
+layout: base.njk
+trackId: gmat
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/gmat/"
+enAltPath: "/gmat/"
+arAltPath: "/ar/gmat/"
+title: "GMAT™ Focus Math & Data Insights · ClipSAT"
+description: "Complete GMAT Focus Edition Quantitative Reasoning (21 Qs · 45 min · No Calculator) & Data Insights (20 Qs · 45 min · On-Screen Calculator) with Data Sufficiency, Table & Graphics Analysis, Two-Part Analysis, and 20 full practice exams."
+---
+{% set trackData = migratedContent.gmat %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'gmat-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '§' %}
+{% set testGeneratorId = 'gmat-testgen' %}
+{% set downloadsId = 'gmat-downloads' %}
+<main id="view-gmat" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'gmat-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'gmat-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

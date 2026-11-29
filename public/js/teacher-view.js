@@ -128,6 +128,7 @@
     act: 'ACT Math',
     act2: 'ACT Math Level 1',
     act2l2: 'ACT Math Level 2',
+    gmat: 'GMAT™ Focus Math & Data Insights',
     addmath: 'IGCSE Additional Mathematics (0606)',
     alg2: 'Algebra 2',
     algebra: 'Algebra 1',

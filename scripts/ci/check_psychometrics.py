@@ -43,8 +43,8 @@ def skeleton_stem(s: str) -> str:
 
 def main() -> int:
     files = sorted(glob.glob(os.path.join(BANK_DIR, '*.json')))
-    if len(files) != 31:
-        print(f'❌ Expected 31 bank files, found {len(files)}', file=sys.stderr)
+    if len(files) != 32:
+        print(f'❌ Expected 32 bank files, found {len(files)}', file=sys.stderr)
         return 1
 
     errors: list[str] = []
@@ -159,7 +159,7 @@ def main() -> int:
         return 1
 
     print(
-        f'✅ CI Gate #3 PASSED: All 31 banks ({total_items:,} items) satisfy chi^2 < 4.0, '
+        f'✅ CI Gate #3 PASSED: All 32 banks ({total_items:,} items) satisfy chi^2 < 4.0, '
         f'0 hint leaks, <5% overlap, 100% 3PL IRT & exact SAT blueprint.'
     )
     return 0

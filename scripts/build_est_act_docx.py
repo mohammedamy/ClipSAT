@@ -15,6 +15,7 @@ import html as html_lib
 import json
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -22,6 +23,7 @@ import fitz  # PyMuPDF
 
 TMP_DIR = "/tmp/clipsat_est_act_books"
 OUT_DIR = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/EST & ACT Math ClipSAT"
+GMAT_OUT_DIR = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/GMAT Math ClipSAT"
 QUD_TEMPLATE = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/Qudrat GAT ClipSAT/Qudrat_1_GAT_ClipSAT.docx"
 TAH_TEMPLATE = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/Qudrat GAT ClipSAT/Tahsili_Math_Part3_ClipSAT.docx"
 
@@ -648,7 +650,12 @@ def merge_styles(qud_styles_bytes: bytes, tah_styles_bytes: bytes) -> bytes:
 
 
 def main():
+    only_track = None
+    for a in sys.argv[1:]:
+        if a.startswith("--only="):
+            only_track = a.split("=", 1)[1].strip()
     os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(GMAT_OUT_DIR, exist_ok=True)
     with zipfile.ZipFile(QUD_TEMPLATE, "r") as zq:
         tpl_files = {n: zq.read(n) for n in zq.namelist()}
     with zipfile.ZipFile(TAH_TEMPLATE, "r") as zt:
@@ -656,13 +663,17 @@ def main():
     merged_styles = merge_styles(tpl_files["word/styles.xml"], tah_styles)
 
     media_bytes = {}
-    for tr in ("est", "est2", "est2l2", "act", "act2", "act2l2"):
+    tracks = ("est", "est2", "est2l2", "act", "act2", "act2l2", "gmat")
+    for tr in tracks:
+        if only_track and tr != only_track:
+            continue
         p = os.path.join(TMP_DIR, f"{tr}.json")
         data = json.load(open(p, "r", encoding="utf-8"))
         cfg = data["cfg"]
         fig_map = data["figMap"]
+        tr_out_dir = GMAT_OUT_DIR if tr == "gmat" else OUT_DIR
         for key, suffix in (("prepBook", "Preparation_Book_ClipSAT"), ("examsBook", "20_Practice_Exams_ClipSAT")):
-            out_docx = os.path.join(OUT_DIR, f"{cfg['prefix']}_{suffix}.docx")
+            out_docx = os.path.join(tr_out_dir, f"{cfg['prefix']}_{suffix}.docx")
             build_docx_file(data[key], fig_map, out_docx, tpl_files, merged_styles, media_bytes)
             sz_mb = os.path.getsize(out_docx) / (1024 * 1024)
             print(f"✓ DOCX built: {os.path.basename(out_docx)} ({sz_mb:.2f} MB)")

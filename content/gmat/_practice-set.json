@@ -1,0 +1,978 @@
+{
+  "heading": "GMAT™ Focus 50-Problem Practice Set",
+  "icon": "📊",
+  "introText": "Fifty authentic GMAT™ Focus Edition Quantitative Reasoning & Data Insights problems spanning Number Properties, Percents & Rates, Algebra, Functions, Combinatorics, Data Sufficiency, Table & Graphics Analysis, and Two-Part Analysis.",
+  "items": [
+    {
+      "number": 1,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "From the two-way customer cohort table above (GMAT-PS01), if one enterprise client is selected at random from Tier A, what fraction renewed their annual contract?",
+        "ar": "من الجدول الثنائي أعلاه، إذا اختير عميل عشوائياً من الفئة أ، فما الكسر الذي يمثل العملاء المجددين؟"
+      },
+      "solution": {
+        "en": "<p>From row Tier A, there are \\(24\\) renewed clients and \\(6\\) non-renewed clients, giving \\(24 + 6 = 30\\) total Tier A clients. Therefore the probability fraction is \\(\\frac{24}{30} = \\frac{4}{5}\\) (or \\(80\\%\\)). Verification: confirm totals across rows before dividing by the conditional row subtotal. <strong>Final Answer: \\(\\frac{4}{5}\\)</strong></p>",
+        "ar": "<p>يضم صف الفئة أ ٢٤ عميلاً مجدداً و٦ غير مجددين بمجموع ٣٠ عميلاً؛ إذن النسبة هي \\(\\frac{24}{30} = \\frac{4}{5}\\). <strong>الإجابة النهائية: \\(\\frac{4}{5}\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Tier",
+        "rows": [
+          "Tier A",
+          "Tier B"
+        ],
+        "cols": [
+          "Renewed",
+          "Churned"
+        ],
+        "data": [
+          [
+            "24",
+            "6"
+          ],
+          [
+            "18",
+            "12"
+          ]
+        ],
+        "caption": "Annual Client Renewal Outcomes"
+      }
+    },
+    {
+      "number": 2,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "Using the quarterly revenue bar chart above (GMAT-PS02), by what percent did Q4 revenue exceed Q1 revenue?",
+        "ar": "باستخدام مخطط الأعمدة الربعي أعلاه، ما النسبة المئوية لزيادة إيرادات الربع الرابع عن الربع الأول؟"
+      },
+      "solution": {
+        "en": "<p>Read Q1 revenue = \\$40M and Q4 revenue = \\$58M directly from the bar chart. The absolute dollar increase is \\(58 - 40 = \\$18\\text{M}\\). Divide by the Q1 baseline: \\(\\frac{18}{40} = \\frac{9}{20} = 45\\%\\). Verification: \\(40 \\times 1.45 = 58\\) confirms the baseline division. <strong>Final Answer: \\(45\\%\\)</strong></p>",
+        "ar": "<p>ارتفعت الإيرادات من ٤٠ إلى ٥٨ بزيادة قدرها ١٨ على أساس ٤٠، فتكون نسبة الزيادة \\(\\frac{18}{40} = 45\\%\\). <strong>الإجابة النهائية: \\(45\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "bars",
+        "title": "Quarterly Revenue ($M)",
+        "xlabel": "Quarter",
+        "ylabel": "Revenue ($M)",
+        "bars": [
+          {
+            "label": "Q1",
+            "value": 40
+          },
+          {
+            "label": "Q2",
+            "value": 46
+          },
+          {
+            "label": "Q3",
+            "value": 51
+          },
+          {
+            "label": "Q4",
+            "value": 58,
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "In the Venn diagram above showing 100 MBA applicants, how many applicants hold NEITHER a CFA nor a PMP certification?",
+        "ar": "في شكل فن أعلاه الذي يمثل ١٠٠ متقدم، كم متقدماً لا يحمل أياً من الشهادتين؟"
+      },
+      "solution": {
+        "en": "<p>Apply two-set inclusion-exclusion across all three visible inside regions: CFA-only (38) + Both (17) + PMP-only (29) = \\(84\\) applicants holding at least one certification. Subtracting from the 100-applicant total gives \\(100 - 84 = 16\\) applicants holding neither. <strong>Final Answer: \\(16\\)</strong></p>",
+        "ar": "<p>مجموع من يحملون شهادة واحدة على الأقل يساوي \\(38 + 17 + 29 = 84\\)، وبذلك يبقى \\(100 - 84 = 16\\) دون أي شهادة. <strong>الإجابة النهائية: \\(16\\)</strong></p>"
+      },
+      "fig": {
+        "type": "venn",
+        "title": "MBA Applicant Certifications (N = 100)",
+        "sets": [
+          {
+            "label": "CFA",
+            "only": 38,
+            "color": "var(--fig-indigo)"
+          },
+          {
+            "label": "PMP",
+            "only": 29,
+            "color": "var(--fig-teal)"
+          }
+        ],
+        "intersection": 17,
+        "outside": 16
+      }
+    },
+    {
+      "number": 4,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "From the histogram above recording weekly billable hours across analysts (GMAT-PS04), what fraction of analysts billed at least 40 hours?",
+        "ar": "من المدرج التكراري أعلاه لساعات العمل الأسبوعية، ما نسبة المحللين الذين سجلوا ٤٠ ساعة فأكثر؟"
+      },
+      "solution": {
+        "en": "<p>Sum all four bar frequencies: \\(4 + 10 + 16 + 10 = 40\\) total analysts. The bins representing at least 40 hours contain \\(16 + 10 = 26\\) analysts. Divide to find the fraction: \\(\\frac{26}{40} = \\frac{13}{20} = 65\\%\\). Always check inclusive interval boundaries on histograms. <strong>Final Answer: \\(\\frac{13}{20}\\)</strong></p>",
+        "ar": "<p>إجمالي المحللين ٤٠، وعدد من سجلوا ٤٠ ساعة فأكثر يساوي \\(16 + 10 = 26\\)، فتكون النسبة \\(\\frac{13}{20}\\). <strong>الإجابة النهائية: \\(\\frac{13}{20}\\)</strong></p>"
+      },
+      "fig": {
+        "type": "histogram",
+        "title": "Weekly Billable Hours Distribution",
+        "bins": [
+          {
+            "label": "20-29",
+            "count": 4
+          },
+          {
+            "label": "30-39",
+            "count": 10
+          },
+          {
+            "label": "40-49",
+            "count": 16
+          },
+          {
+            "label": "50-59",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "Using the box plot above summarizing fund annual returns (%), what is the interquartile range (IQR) and how does it compare to the full range?",
+        "ar": "باستخدام المخطط الصندوقي لعوائد الصندوق أعلاه، أوجد المدى الربيعي (IQR) وقارنه بالمدى الكلي."
+      },
+      "solution": {
+        "en": "<p>Read the five-number summary from the box plot: \\(\\text{Min} = 2\\), \\(Q_1 = 8\\), \\(\\text{Median} = 13\\), \\(Q_3 = 19\\), and \\(\\text{Max} = 31\\). Therefore \\(\\text{IQR} = Q_3 - Q_1 = 19 - 8 = 11\\) percentage points, while the full range is \\(31 - 2 = 29\\) percentage points. <strong>Final Answer: \\(\\text{IQR} = 11\\)</strong></p>",
+        "ar": "<p>من المخطط الصندوقي \\(Q_1 = 8\\) و\\(Q_3 = 19\\)، فيكون المدى الربيعي \\(19 - 8 = 11\\) بينما المدى الكلي ٢٩. <strong>الإجابة النهائية: \\(\\text{IQR} = 11\\)</strong></p>"
+      },
+      "fig": {
+        "type": "boxplot",
+        "title": "Fund Returns Summary (%)",
+        "boxes": [
+          {
+            "label": "Fund Returns",
+            "min": 2,
+            "q1": 8,
+            "med": 13,
+            "q3": 19,
+            "max": 31
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "From the scatterplot trendline \\(\\hat{y} = 3x + 20\\) shown above (GMAT-PS06), compute the residual at \\(x = 15\\) if the observed point is \\((15, 59)\\).",
+        "ar": "من شكل الانتشار وخط الاتجاه \\(\\hat{y} = 3x + 20\\)، احسب الباقي عند \\(x = 15\\) إذا كانت القيمة الفعلية ٥٩."
+      },
+      "solution": {
+        "en": "<p>Evaluate the trendline at \\(x = 15\\): \\(\\hat{y} = 3(15) + 20 = 45 + 20 = 65\\). Subtract predicted from observed: \\(\\text{Residual} = y - \\hat{y} = 59 - 65 = -6\\). A negative residual indicates actual output sits 6 units below the regression prediction. <strong>Final Answer: \\(-6\\)</strong></p>",
+        "ar": "<p>القيمة المتوقعة \\(\\hat{y} = 65\\)، والباقي يساوي \\(59 - 65 = -6\\). <strong>الإجابة النهائية: \\(-6\\)</strong></p>"
+      },
+      "fig": {
+        "type": "scatter",
+        "title": "Training Hours vs Output Index",
+        "xlabel": "Hours (x)",
+        "ylabel": "Output (y)",
+        "points": [
+          {
+            "x": 5,
+            "y": 36
+          },
+          {
+            "x": 10,
+            "y": 52
+          },
+          {
+            "x": 15,
+            "y": 59
+          },
+          {
+            "x": 20,
+            "y": 81
+          }
+        ],
+        "line": {
+          "m": 3,
+          "b": 20,
+          "color": "var(--fig-amber)",
+          "label": "y = 3x + 20"
+        }
+      }
+    },
+    {
+      "number": 7,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "In the coordinate graph above (GMAT-PS07), line \\(L_1\\) has equation \\(y = -\\frac{2}{3}x + 6\\) and line \\(L_2\\) is perpendicular to \\(L_1\\) passing through the origin. Find the x-coordinate where they intersect.",
+        "ar": "في التمثيل الإحداثي أعلاه، معادلة المستقيم الأول \\(y = -\\frac{2}{3}x + 6\\) والمستقيم الثاني عمودي عليه ويمر بنقطة الأصل. أوجد الإحداثي السيني لنقطة التقاطع."
+      },
+      "solution": {
+        "en": "<p>The perpendicular slope is the negative reciprocal of \\(-\\frac{2}{3}\\), which is \\(\\frac{3}{2}\\). Since \\(L_2\\) passes through \\((0,0)\\), its equation is \\(y = \\frac{3}{2}x\\). Equate both equations: \\(\\frac{3}{2}x = -\\frac{2}{3}x + 6\\). Multiply by 6: \\(9x = -4x + 36 \\implies 13x = 36 \\implies x = \\frac{36}{13}\\). <strong>Final Answer: \\(\\frac{36}{13}\\)</strong></p>",
+        "ar": "<p>ميل المستقيم العمودي \\(\\frac{3}{2}\\) ومعادلته \\(y = \\frac{3}{2}x\\). بمساواة المعادلتين نجد \\(13x = 36 \\implies x = \\frac{36}{13}\\). <strong>الإجابة النهائية: \\(\\frac{36}{13}\\)</strong></p>"
+      },
+      "fig": {
+        "type": "fn",
+        "title": "Perpendicular Lines in the Coordinate Plane",
+        "xrange": [
+          -2,
+          10
+        ],
+        "yrange": [
+          -2,
+          8
+        ],
+        "fns": [
+          {
+            "fn": "-2*x/3 + 6",
+            "color": "var(--fig-indigo)",
+            "label": "L₁"
+          },
+          {
+            "fn": "1.5*x",
+            "color": "var(--fig-teal)",
+            "label": "L₂"
+          }
+        ],
+        "points": [
+          {
+            "x": 2.77,
+            "y": 4.15,
+            "label": "Intersection"
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "The number line above displays the solution interval for \\(|x - 3| < 5\\). How many prime integers lie strictly inside this open interval?",
+        "ar": "يمثل خط الأعداد أعلاه فترة الحل للمتباينة \\(|x - 3| < 5\\). كم عدداً أولياً يقع داخل هذه الفترة المفتوحة؟"
+      },
+      "solution": {
+        "en": "<p>Rewrite \\(|x - 3| \\lt 5\\) as \\(-5 \\lt x - 3 \\lt 5\\), which simplifies to \\(-2 \\lt x \\lt 8\\). The prime integers strictly between \\(-2\\) and \\(8\\) are \\(2, 3, 5,\\) and \\(7\\) (remember 1 and negatives are NOT prime). Counting gives exactly 4 primes. <strong>Final Answer: \\(4\\)</strong></p>",
+        "ar": "<p>فترة الحل هي \\(-2 \\lt x \\lt 8\\)، والأعداد الأولية داخلها هي ٢ و٣ و٥ و٧، وعددها ٤ أعداد. <strong>الإجابة النهائية: \\(4\\)</strong></p>"
+      },
+      "fig": {
+        "type": "numberline",
+        "min": -4,
+        "max": 10,
+        "intervals": [
+          {
+            "from": -2,
+            "to": 8,
+            "openStart": true,
+            "openEnd": true,
+            "color": "var(--fig-indigo)"
+          }
+        ],
+        "points": [
+          {
+            "val": -2,
+            "label": "-2"
+          },
+          {
+            "val": 8,
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 5 hours and Pump B fills it in 7 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 5 ساعات، وتملؤه المضخة ب في 7 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{35}{12} \\approx 2.92\\) hours. <strong>Final Answer: \\(\\frac{35}{12}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{35}{12}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{35}{12}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 10,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(5x - y\\)? Statement (1): \\(10x - 2y = 18\\). Statement (2): \\(x + y = 11\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(5x - y\\)؟ العبارة (١): \\(10x - 2y = 18\\). العبارة (٢): \\(x + y = 11\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(5x - y = 9\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(5x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(5x - y = 9\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 11,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 11). What percentage of all 69 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 69 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(13 + 18 = 31\\) out of \\(69\\) total records across both channels. Dividing \\(\\frac{31}{69} \\times 100\\% \\approx 44.9\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(44.9\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(31\\) من الإجمالي \\(69\\)، فتكون النسبة تقريباً \\(44.9\\%\\). <strong>الإجابة النهائية: \\(44.9\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "13",
+            "18"
+          ],
+          [
+            "23",
+            "15"
+          ]
+        ],
+        "caption": "Channel Volume Summary (11)"
+      }
+    },
+    {
+      "number": 12,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 8 hours and Pump B fills it in 10 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 8 ساعات، وتملؤه المضخة ب في 10 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{80}{18} \\approx 4.44\\) hours. <strong>Final Answer: \\(\\frac{80}{18}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{80}{18}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{80}{18}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 13,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 4 hours and Pump B fills it in 6 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 4 ساعات، وتملؤه المضخة ب في 6 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{24}{10} \\approx 2.40\\) hours. <strong>Final Answer: \\(\\frac{24}{10}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{24}{10}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{24}{10}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 14,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(4x - y\\)? Statement (1): \\(8x - 2y = 14\\). Statement (2): \\(x + y = 9\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(4x - y\\)؟ العبارة (١): \\(8x - 2y = 14\\). العبارة (٢): \\(x + y = 9\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(4x - y = 7\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(4x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(4x - y = 7\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 15,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(49!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(49!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(49!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 49/5 \\rfloor + \\lfloor 49/25 \\rfloor = 9 + 1 = 10\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(10\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(49!\\): \\(9 + 1 + 0 = 10\\). <strong>الإجابة النهائية: \\(10\\)</strong></p>"
+      }
+    },
+    {
+      "number": 16,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 16). What percentage of all 82 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 82 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(18 + 23 = 41\\) out of \\(82\\) total records across both channels. Dividing \\(\\frac{41}{82} \\times 100\\% \\approx 50.0\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(50.0\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(41\\) من الإجمالي \\(82\\)، فتكون النسبة تقريباً \\(50.0\\%\\). <strong>الإجابة النهائية: \\(50.0\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "18",
+            "23"
+          ],
+          [
+            "28",
+            "13"
+          ]
+        ],
+        "caption": "Channel Volume Summary (16)"
+      }
+    },
+    {
+      "number": 17,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 8 hours and Pump B fills it in 10 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 8 ساعات، وتملؤه المضخة ب في 10 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{80}{18} \\approx 4.44\\) hours. <strong>Final Answer: \\(\\frac{80}{18}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{80}{18}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{80}{18}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 18,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(3x - y\\)? Statement (1): \\(6x - 2y = 22\\). Statement (2): \\(x + y = 13\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(3x - y\\)؟ العبارة (١): \\(6x - 2y = 22\\). العبارة (٢): \\(x + y = 13\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(3x - y = 11\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(3x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(3x - y = 11\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 19,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(57!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(57!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(57!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 57/5 \\rfloor + \\lfloor 57/25 \\rfloor = 11 + 2 = 13\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(13\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(57!\\): \\(11 + 2 + 0 = 13\\). <strong>الإجابة النهائية: \\(13\\)</strong></p>"
+      }
+    },
+    {
+      "number": 20,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 6 hours and Pump B fills it in 8 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 6 ساعات، وتملؤه المضخة ب في 8 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{48}{14} \\approx 3.43\\) hours. <strong>Final Answer: \\(\\frac{48}{14}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{48}{14}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{48}{14}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 21,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 21). What percentage of all 82 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 82 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(23 + 19 = 42\\) out of \\(82\\) total records across both channels. Dividing \\(\\frac{42}{82} \\times 100\\% \\approx 51.2\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(51.2\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(42\\) من الإجمالي \\(82\\)، فتكون النسبة تقريباً \\(51.2\\%\\). <strong>الإجابة النهائية: \\(51.2\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "23",
+            "19"
+          ],
+          [
+            "22",
+            "18"
+          ]
+        ],
+        "caption": "Channel Volume Summary (21)"
+      }
+    },
+    {
+      "number": 22,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(7x - y\\)? Statement (1): \\(14x - 2y = 18\\). Statement (2): \\(x + y = 11\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(7x - y\\)؟ العبارة (١): \\(14x - 2y = 18\\). العبارة (٢): \\(x + y = 11\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(7x - y = 9\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(7x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(7x - y = 9\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 23,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(65!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(65!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(65!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 65/5 \\rfloor + \\lfloor 65/25 \\rfloor = 13 + 2 = 15\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(15\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(65!\\): \\(13 + 2 + 0 = 15\\). <strong>الإجابة النهائية: \\(15\\)</strong></p>"
+      }
+    },
+    {
+      "number": 24,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 5 hours and Pump B fills it in 7 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 5 ساعات، وتملؤه المضخة ب في 7 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{35}{12} \\approx 2.92\\) hours. <strong>Final Answer: \\(\\frac{35}{12}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{35}{12}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{35}{12}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 25,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 6 hours and Pump B fills it in 8 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 6 ساعات، وتملؤه المضخة ب في 8 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{48}{14} \\approx 3.43\\) hours. <strong>Final Answer: \\(\\frac{48}{14}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{48}{14}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{48}{14}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 26,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 26). What percentage of all 86 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 86 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(28 + 15 = 43\\) out of \\(86\\) total records across both channels. Dividing \\(\\frac{43}{86} \\times 100\\% \\approx 50.0\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(50.0\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(43\\) من الإجمالي \\(86\\)، فتكون النسبة تقريباً \\(50.0\\%\\). <strong>الإجابة النهائية: \\(50.0\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "28",
+            "15"
+          ],
+          [
+            "27",
+            "16"
+          ]
+        ],
+        "caption": "Channel Volume Summary (26)"
+      }
+    },
+    {
+      "number": 27,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(73!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(73!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(73!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 73/5 \\rfloor + \\lfloor 73/25 \\rfloor = 14 + 2 = 16\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(16\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(73!\\): \\(14 + 2 + 0 = 16\\). <strong>الإجابة النهائية: \\(16\\)</strong></p>"
+      }
+    },
+    {
+      "number": 28,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 4 hours and Pump B fills it in 6 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 4 ساعات، وتملؤه المضخة ب في 6 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{24}{10} \\approx 2.40\\) hours. <strong>Final Answer: \\(\\frac{24}{10}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{24}{10}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{24}{10}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 29,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 5 hours and Pump B fills it in 7 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 5 ساعات، وتملؤه المضخة ب في 7 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{35}{12} \\approx 2.92\\) hours. <strong>Final Answer: \\(\\frac{35}{12}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{35}{12}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{35}{12}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 30,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(5x - y\\)? Statement (1): \\(10x - 2y = 22\\). Statement (2): \\(x + y = 13\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(5x - y\\)؟ العبارة (١): \\(10x - 2y = 22\\). العبارة (٢): \\(x + y = 13\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(5x - y = 11\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(5x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(5x - y = 11\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 31,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 31). What percentage of all 88 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 88 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(33 + 20 = 53\\) out of \\(88\\) total records across both channels. Dividing \\(\\frac{53}{88} \\times 100\\% \\approx 60.2\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(60.2\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(53\\) من الإجمالي \\(88\\)، فتكون النسبة تقريباً \\(60.2\\%\\). <strong>الإجابة النهائية: \\(60.2\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "33",
+            "20"
+          ],
+          [
+            "21",
+            "14"
+          ]
+        ],
+        "caption": "Channel Volume Summary (31)"
+      }
+    },
+    {
+      "number": 32,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 8 hours and Pump B fills it in 10 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 8 ساعات، وتملؤه المضخة ب في 10 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{80}{18} \\approx 4.44\\) hours. <strong>Final Answer: \\(\\frac{80}{18}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{80}{18}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{80}{18}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 33,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 4 hours and Pump B fills it in 6 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 4 ساعات، وتملؤه المضخة ب في 6 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{24}{10} \\approx 2.40\\) hours. <strong>Final Answer: \\(\\frac{24}{10}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{24}{10}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{24}{10}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 34,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(4x - y\\)? Statement (1): \\(8x - 2y = 18\\). Statement (2): \\(x + y = 11\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(4x - y\\)؟ العبارة (١): \\(8x - 2y = 18\\). العبارة (٢): \\(x + y = 11\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(4x - y = 9\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(4x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(4x - y = 9\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 35,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(89!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(89!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(89!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 89/5 \\rfloor + \\lfloor 89/25 \\rfloor = 17 + 3 = 20\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(20\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(89!\\): \\(17 + 3 + 0 = 20\\). <strong>الإجابة النهائية: \\(20\\)</strong></p>"
+      }
+    },
+    {
+      "number": 36,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 36). What percentage of all 92 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 92 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(38 + 16 = 54\\) out of \\(92\\) total records across both channels. Dividing \\(\\frac{54}{92} \\times 100\\% \\approx 58.7\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(58.7\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(54\\) من الإجمالي \\(92\\)، فتكون النسبة تقريباً \\(58.7\\%\\). <strong>الإجابة النهائية: \\(58.7\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "38",
+            "16"
+          ],
+          [
+            "26",
+            "12"
+          ]
+        ],
+        "caption": "Channel Volume Summary (36)"
+      }
+    },
+    {
+      "number": 37,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 8 hours and Pump B fills it in 10 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 8 ساعات، وتملؤه المضخة ب في 10 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{80}{18} \\approx 4.44\\) hours. <strong>Final Answer: \\(\\frac{80}{18}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{8} + \\frac{1}{10} = \\frac{18}{80}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{80}{18}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{80}{18}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 38,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(3x - y\\)? Statement (1): \\(6x - 2y = 14\\). Statement (2): \\(x + y = 9\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(3x - y\\)؟ العبارة (١): \\(6x - 2y = 14\\). العبارة (٢): \\(x + y = 9\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(3x - y = 7\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(3x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(3x - y = 7\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 39,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(97!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(97!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(97!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 97/5 \\rfloor + \\lfloor 97/25 \\rfloor = 19 + 3 = 22\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(22\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(97!\\): \\(19 + 3 + 0 = 22\\). <strong>الإجابة النهائية: \\(22\\)</strong></p>"
+      }
+    },
+    {
+      "number": 40,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 6 hours and Pump B fills it in 8 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 6 ساعات، وتملؤه المضخة ب في 8 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{48}{14} \\approx 3.43\\) hours. <strong>Final Answer: \\(\\frac{48}{14}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{48}{14}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{48}{14}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 41,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 41). What percentage of all 101 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 101 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(43 + 21 = 64\\) out of \\(101\\) total records across both channels. Dividing \\(\\frac{64}{101} \\times 100\\% \\approx 63.4\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(63.4\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(64\\) من الإجمالي \\(101\\)، فتكون النسبة تقريباً \\(63.4\\%\\). <strong>الإجابة النهائية: \\(63.4\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "43",
+            "21"
+          ],
+          [
+            "20",
+            "17"
+          ]
+        ],
+        "caption": "Channel Volume Summary (41)"
+      }
+    },
+    {
+      "number": 42,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(7x - y\\)? Statement (1): \\(14x - 2y = 22\\). Statement (2): \\(x + y = 13\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(7x - y\\)؟ العبارة (١): \\(14x - 2y = 22\\). العبارة (٢): \\(x + y = 13\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(7x - y = 11\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(7x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(7x - y = 11\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    },
+    {
+      "number": 43,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(105!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(105!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(105!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 105/5 \\rfloor + \\lfloor 105/25 \\rfloor = 21 + 4 = 25\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(25\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(105!\\): \\(21 + 4 + 0 = 25\\). <strong>الإجابة النهائية: \\(25\\)</strong></p>"
+      }
+    },
+    {
+      "number": 44,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 5 hours and Pump B fills it in 7 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 5 ساعات، وتملؤه المضخة ب في 7 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{35}{12} \\approx 2.92\\) hours. <strong>Final Answer: \\(\\frac{35}{12}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{35}{12}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{35}{12}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 45,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 6 hours and Pump B fills it in 8 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 6 ساعات، وتملؤه المضخة ب في 8 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{48}{14} \\approx 3.43\\) hours. <strong>Final Answer: \\(\\frac{48}{14}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{6} + \\frac{1}{8} = \\frac{14}{48}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{48}{14}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{48}{14}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 46,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "Refer to the two-way approval table above (Item 46). What percentage of all 105 applications came from the Online channel?",
+        "ar": "بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي 105 طلباً؟"
+      },
+      "solution": {
+        "en": "<p>Online applications total \\(48 + 17 = 65\\) out of \\(105\\) total records across both channels. Dividing \\(\\frac{65}{105} \\times 100\\% \\approx 61.9\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(61.9\\%\\)</strong></p>",
+        "ar": "<p>مجموع القناة الإلكترونية يساوي \\(65\\) من الإجمالي \\(105\\)، فتكون النسبة تقريباً \\(61.9\\%\\). <strong>الإجابة النهائية: \\(61.9\\%\\)</strong></p>"
+      },
+      "fig": {
+        "type": "two_way_table",
+        "corner": "Segment",
+        "rows": [
+          "Online",
+          "Direct"
+        ],
+        "cols": [
+          "Approved",
+          "Pending"
+        ],
+        "data": [
+          [
+            "48",
+            "17"
+          ],
+          [
+            "25",
+            "15"
+          ]
+        ],
+        "caption": "Channel Volume Summary (46)"
+      }
+    },
+    {
+      "number": 47,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(113!\\)?",
+        "ar": "[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(113!\\)؟"
+      },
+      "solution": {
+        "en": "<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(113!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor 113/5 \\rfloor + \\lfloor 113/25 \\rfloor = 22 + 4 = 26\\). Verify higher powers \\(125\\) contribute \\(0\\). <strong>Final Answer: \\(26\\)</strong></p>",
+        "ar": "<p>نحسب مجموع قوى العدد ٥ في \\(113!\\): \\(22 + 4 + 0 = 26\\). <strong>الإجابة النهائية: \\(26\\)</strong></p>"
+      }
+    },
+    {
+      "number": 48,
+      "difficulty": "Challenge",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 4 hours and Pump B fills it in 6 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 4 ساعات، وتملؤه المضخة ب في 6 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{24}{10} \\approx 2.40\\) hours. <strong>Final Answer: \\(\\frac{24}{10}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{10}{24}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{24}{10}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{24}{10}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 49,
+      "difficulty": "Foundational",
+      "question": {
+        "en": "[Quantitative Reasoning] Pump A fills an industrial reservoir in 5 hours and Pump B fills it in 7 hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?",
+        "ar": "[الاستدلال الكمي] تملأ المضخة أ خزاناً في 5 ساعات، وتملؤه المضخة ب في 7 ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟"
+      },
+      "solution": {
+        "en": "<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{35}{12} \\approx 2.92\\) hours. <strong>Final Answer: \\(\\frac{35}{12}\\) hours</strong></p>",
+        "ar": "<p>نجمع المعدلين: \\(\\frac{1}{5} + \\frac{1}{7} = \\frac{12}{35}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{35}{12}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{35}{12}\\)</strong></p>"
+      }
+    },
+    {
+      "number": 50,
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(5x - y\\)? Statement (1): \\(10x - 2y = 14\\). Statement (2): \\(x + y = 9\\).",
+        "ar": "[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(5x - y\\)؟ العبارة (١): \\(10x - 2y = 14\\). العبارة (٢): \\(x + y = 9\\)."
+      },
+      "solution": {
+        "en": "<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(5x - y = 7\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(5x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>",
+        "ar": "<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(5x - y = 7\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>"
+      }
+    }
+  ]
+}

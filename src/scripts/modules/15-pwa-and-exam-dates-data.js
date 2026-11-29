@@ -63,6 +63,8 @@ if('serviceWorker' in navigator){
                '2027-02-06','2027-04-17','2027-06-12'],
     act2l2:  ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
                '2027-02-06','2027-04-17','2027-06-12'],
+    gmat:    ['2026-06-15','2026-07-15','2026-08-15','2026-09-15','2026-10-15','2026-11-15','2026-12-15',
+               '2027-01-15','2027-02-15','2027-03-15','2027-04-15','2027-05-15'],
     // ── College Board: AP (May exam week — exact dates vary ±1 day each year)
     apab:    ['2027-05-03'],
     apbc:    ['2027-05-10'],
@@ -101,7 +103,7 @@ if('serviceWorker' in navigator){
 
   /* Label shown beside the number */
   var LABEL = {
-    sat:'Digital SAT', act:'ACT', act2:'ACT Subject', act2l2:'ACT Math 2',
+    sat:'Digital SAT', act:'ACT', act2:'ACT Subject', act2l2:'ACT Math 2', gmat:'GMAT Focus',
     apab:'AP Calc AB', apbc:'AP Calc BC', appc:'AP Precalc', apstats:'AP Stats',
     igcse:'Cambridge IGCSE', edexcel:'Edexcel 4MA1', addmath:'Add Math 0606',
     aslevel:'AS Level', a2level:'A2 Level',

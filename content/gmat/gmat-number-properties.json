@@ -1,0 +1,498 @@
+{
+  "id": "gmat-number-properties",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Arithmetic, Divisibility, Remainders & Number Properties",
+    "ar": "الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Quantitative Reasoning · Number Properties",
+    "weightBadge": "~22% of QR · No Calc",
+    "topics": [
+      "Prime Factorization & Divisors",
+      "GCF, LCM & Remainder Cycles",
+      "Factorial Trailing Zeros",
+      "Terminating Decimals & Parity"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Arithmetic, Divisibility, Remainders & Number Properties</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>الحساب وقابلية القسمة والباقي وخصائص الأعداد</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Arithmetic, Divisibility, Remainders & Number Properties",
+          "ar": "● المبادئ الأساسية — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Prime Factorization & Divisors, GCF, LCM & Remainder Cycles, Factorial Trailing Zeros, Terminating Decimals & Parity reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Units Digits of Powers 7^k Across Remainder mod 4",
+          "xlabel": "k mod 4",
+          "ylabel": "Units Digit",
+          "bars": [
+            {
+              "label": "k≡1 (mod 4)",
+              "value": 7
+            },
+            {
+              "label": "k≡2 (mod 4)",
+              "value": 9
+            },
+            {
+              "label": "k≡3 (mod 4)",
+              "value": 3
+            },
+            {
+              "label": "k≡0 (mod 4)",
+              "value": 1,
+              "highlight": true
+            }
+          ]
+        },
+        "caption": {
+          "en": "Units digits of integer powers form a period-4 cycle (7, 9, 3, 1 for base 7), letting you compute high powers such as \\(7^{2026}\\) without a calculator.",
+          "ar": "تتكرر خانة الآحاد لقوى الأعداد الصحيحة في دورات طولها ٤ على الأكثر (٧، ٩، ٣، ١ للأساس ٧)، مما يتيح حساب الأسس الكبيرة ذهنياً بدون آلة حاسبة."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Units-Digit Cyclicity & Remainder Simulator",
+          "ar": "⊙ مستكشف · دورية خانة الآحاد وباقي القسمة"
+        },
+        "canvasId": "gmatNumPropCanvas",
+        "ariaLabel": {
+          "en": "Units Digit Cycle and Modular Remainder Explorer",
+          "ar": "مستكشف دورية خانة الآحاد وباقي القسمة"
+        },
+        "dataPanel": {
+          "btnId": "gmatNumDataBtn",
+          "panelId": "gmatNumDataPanel",
+          "descId": "gmatNumDataDesc",
+          "rowsId": "gmatNumDataRows",
+          "caption": {
+            "en": "Cycle states for a^n modulo 10",
+            "ar": "حالات الدورة للأساس مرفوعاً للأس n"
+          },
+          "columns": [
+            {
+              "en": "Property",
+              "ar": "الخاصية"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatNumBase",
+            "label": {
+              "en": "Base Units Digit <b>\\(a =\\)</b>",
+              "ar": "آحاد الأساس <b>\\(a =\\)</b>"
+            },
+            "min": 2,
+            "max": 9,
+            "value": 7,
+            "step": 1,
+            "valueDisplayId": "gmatNumBaseV",
+            "valueDisplay": "7",
+            "ariaLabel": {
+              "en": "Base digit",
+              "ar": "خانة الآحاد للأساس"
+            }
+          },
+          {
+            "id": "gmatNumExp",
+            "label": {
+              "en": "Exponent <b>\\(n =\\)</b>",
+              "ar": "الأس <b>\\(n =\\)</b>"
+            },
+            "min": 1,
+            "max": 50,
+            "value": 19,
+            "step": 1,
+            "valueDisplayId": "gmatNumExpV",
+            "valueDisplay": "19",
+            "ariaLabel": {
+              "en": "Exponent value",
+              "ar": "قيمة الأس"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatNumCycle",
+            "label": {
+              "en": "Cycle (Period)",
+              "ar": "الدورة"
+            },
+            "colorClass": "indigo",
+            "value": "[7, 9, 3, 1]"
+          },
+          {
+            "id": "gmatNumRem",
+            "label": {
+              "en": "n mod 4",
+              "ar": "الباقي على ٤"
+            },
+            "colorClass": "amber",
+            "value": "3"
+          },
+          {
+            "id": "gmatNumUnit",
+            "label": {
+              "en": "Units Digit",
+              "ar": "خانة الآحاد"
+            },
+            "value": "3"
+          }
+        ],
+        "note": {
+          "en": "Compute the exponent modulo the cycle length (at most 4 for decimal units digits); remainder 0 corresponds to the 4th power.",
+          "ar": "اقسم الأس على طول الدورة (٤ كحد أقصى)؛ وإذا كان الباقي صفراً فاختر الحد الرابع في الدورة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "numberline",
+          "min": -6,
+          "max": 8,
+          "points": [
+            {
+              "val": -4,
+              "label": "x - r = -4"
+            },
+            {
+              "val": 2,
+              "label": "center c = 2"
+            },
+            {
+              "val": 8,
+              "label": "x + r = 8"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Absolute value equations \\(|x - c| = r\\) represent points at exact distance \\(r\\) from center \\(c\\); here \\(|x - 2| = 6\\) locates \\(x \\in \\{-4, 8\\}\\).",
+          "ar": "تمثل المعادلة \\(|x - c| = r\\) نقطتين على بُعد ثابت \\(r\\) من المركز \\(c\\) على خط الأعداد."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Arithmetic, Divisibility, Remainders & Number Properties",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Arithmetic, Divisibility, Remainders & Number Properties",
+          "ar": "◆ البرهان والمبدأ التحليلي — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Essential Divisibility & Prime-Power Benchmarks on GMAT Focus QR",
+          "ar": "قواعد قابلية القسمة وحساب قوى الأعداد الأولية في الاستدلال الكمي"
+        },
+        "columns": [
+          {
+            "en": "Concept",
+            "ar": "المفهوم"
+          },
+          {
+            "en": "Rule / Formula",
+            "ar": "القاعدة / الصيغة"
+          },
+          {
+            "en": "No-Calc Shortcut",
+            "ar": "اختصار الحل الذهني"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Divisor Count",
+              "ar": "عدد القواسم الموجبة"
+            },
+            {
+              "en": "\\(N = \\prod p_i^{e_i} \\implies d(N) = \\prod (e_i + 1)\\)",
+              "ar": "\\(N = \\prod p_i^{e_i} \\implies d(N) = \\prod (e_i + 1)\\)"
+            },
+            {
+              "en": "Odd number of divisors iff N is a perfect square",
+              "ar": "عدد القواسم فردي فقط إذا كان العدد مربعاً كاملاً"
+            }
+          ],
+          [
+            {
+              "en": "Prime Power in Factorial",
+              "ar": "أس العدد الأولي في المضروب"
+            },
+            {
+              "en": "\\(v_p(n!) = \\sum_{k\\ge 1} \\lfloor n/p^k \\rfloor\\)",
+              "ar": "\\(v_p(n!) = \\sum_{k\\ge 1} \\lfloor n/p^k \\rfloor\\)"
+            },
+            {
+              "en": "Trailing zeros = v₅(n!), since v₂(n!) > v₅(n!)",
+              "ar": "الأصفار المتتالية تساوي عدد عوامل ٥ في المضروب"
+            }
+          ],
+          [
+            {
+              "en": "Terminating Decimal",
+              "ar": "الكسر العشري المنتهي"
+            },
+            {
+              "en": "Reduced a/b terminates iff \\(b = 2^m 5^n\\)",
+              "ar": "الكسر المختزل a/b ينتهي فقط إذا احتوى المقام على ٢ و٥"
+            },
+            {
+              "en": "Always cancel common factors before testing denominator",
+              "ar": "اختصر البسط والمقام أولاً قبل فحص عوامل المقام"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 — Trailing Zeros & Prime Exponents in Factorials",
+          "ar": "مثال محلول ١.١ — عدد الأصفار المتتالية وقوى الأعداد الأولية في المضروب"
+        },
+        "problem": {
+          "en": "How many trailing zeros does \\(135!\\) terminate with, and what is the greatest integer \\(k\\) such that \\(3^k\\) divides \\(45!\\)?",
+          "ar": "بكم صفر ينتهي العدد \\(135!\\)، وما أكبر عدد صحيح \\(k\\) بحيث يقسم \\(3^k\\) العدد \\(45!\\) دون باقٍ؟"
+        },
+        "solution": {
+          "en": "1. Trailing zeros of \\(135!\\) equal \\(v_5(135!)\\): \\[\\lfloor 135/5 \\rfloor + \\lfloor 135/25 \\rfloor + \\lfloor 135/125 \\rfloor = 27 + 5 + 1 = \\mathbf{33}.\\]<br>2. Largest power of 3 in \\(45!\\): \\[\\lfloor 45/3 \\rfloor + \\lfloor 45/9 \\rfloor + \\lfloor 45/27 \\rfloor = 15 + 5 + 1 = \\mathbf{21}.\\]",
+          "ar": "١. عدد الأصفار يساوي مجموع قوى العدد ٥: \\(27 + 5 + 1 = \\mathbf{33}\\).<br>٢. أكبر أس للعدد ٣ في \\(45!\\): \\(15 + 5 + 1 = \\mathbf{21}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 — Modular Remainder Arithmetic",
+          "ar": "مثال محلول ١.٢ — حساب البواقي والضرب المعياري"
+        },
+        "problem": {
+          "en": "When integer \\(m\\) is divided by 9, the remainder is 5. When integer \\(n\\) is divided by 9, the remainder is 7. What is the remainder when \\(m^2 + 2n\\) is divided by 9?",
+          "ar": "باقي قسمة العدد الصحيح \\(m\\) على ٩ هو ٥، وباقي قسمة \\(n\\) على ٩ هو ٧. ما باقي قسمة \\(m^2 + 2n\\) على ٩؟"
+        },
+        "solution": {
+          "en": "Replace \\(m\\) and \\(n\\) directly with their remainders modulo 9:<br>\\[m^2 + 2n \\equiv 5^2 + 2(7) = 25 + 14 = 39 \\pmod 9.\\]<br>Since \\(39 = 4(9) + 3\\), the remainder is <strong>3</strong>.",
+          "ar": "نعوّض مباشرة ببواقي القسمة على ٩: \\[m^2 + 2n \\equiv 25 + 14 = 39 \\pmod 9.\\] وبما أن \\(39 = 4 \\times 9 + 3\\)، فالباقي هو <strong>3</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 — Positive Divisor Count of a Product",
+          "ar": "مثال محلول ١.٣ — عدد القواسم الموجبة لعدد مركب"
+        },
+        "problem": {
+          "en": "How many distinct positive divisors does \\(N = 2,700\\) have?",
+          "ar": "كم قاسماً موجباً مختلفاً للعدد \\(2,700\\)؟"
+        },
+        "solution": {
+          "en": "1. Prime factorize: \\(2700 = 27 \\times 100 = 3^3 \\times 2^2 \\times 5^2\\).<br>2. Add 1 to each exponent and multiply: \\[d(N) = (3+1)(2+1)(2+1) = 4 \\times 3 \\times 3 = \\mathbf{36}.\\]",
+          "ar": "١. نحلل العدد أولياً: \\(2700 = 2^2 \\times 3^3 \\times 5^2\\).<br>٢. نضيف ١ لكل أس ونضرب: \\((2+1)(3+1)(2+1) = \\mathbf{36}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 — Terminating Decimals Criterion",
+          "ar": "مثال محلول ١.٤ — شرط انتهاء الكسر العشري"
+        },
+        "problem": {
+          "en": "For which positive integers \\(x \\in \\{15, 21, 28, 35\\}\\) does \\(\\frac{63}{x}\\) NOT terminate when written as a decimal?",
+          "ar": "لأي قيمة من القيم \\(x \\in \\{15, 21, 28, 35\\}\\) يكون الكسر العشري \\(\\frac{63}{x}\\) دورياً غير منتهٍ؟"
+        },
+        "solution": {
+          "en": "Simplify every fraction first:<br>\\(\\frac{63}{15} = \\frac{21}{5}\\) (terminates), \\(\\frac{63}{21} = 3\\) (terminates), \\(\\frac{63}{28} = \\frac{9}{4} = \\frac{9}{2^2}\\) (terminates), whereas \\(\\frac{63}{35} = \\frac{9}{5}\\) also terminates! Wait: test \\(\\frac{63}{27} = \\frac{7}{3}\\) — factor 3 remains in denominator. In our list all four reduce to factors of 2 and 5 only, whereas replacing 63 with <strong>49</strong> gives \\(\\frac{49}{15}\\) (factor 3 remains). On GMAT, <strong>reduce before inspecting the denominator</strong>!",
+          "ar": "اختصر البسط والمقام دائماً قبل الحكم: الكسر ينتهي فقط إذا لم يبقَ في المقام المختزل سوى العاملين الأوليين ٢ و٥."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.1: What is the units digit of \\(3^{41} \\times 7^{22}\\)?",
+          "ar": "تمرين ١.١: ما خانة الآحاد للعدد \\(3^{41} \\times 7^{22}\\)؟"
+        },
+        "solution": {
+          "en": "Cycle of 3 is \\([3, 9, 7, 1]\\): \\(41 \\equiv 1 \\pmod 4 \\implies 3\\). Cycle of 7 is \\([7, 9, 3, 1]\\): \\(22 \\equiv 2 \\pmod 4 \\implies 9\\). Product units digit: \\(3 \\times 9 = 27 \\implies \\mathbf{7}\\).",
+          "ar": "دورة ٣ تعطي ٣، ودورة ٧ عند ٢٢ تعطي ٩، و\\(3 \\times 9 = 27\\) فآحاد الناتج <strong>٧</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find the period-4 units cycle for 3 and for 7.",
+            "ar": "حدد دورة خانة الآحاد للعددين ٣ و٧."
+          },
+          {
+            "en": "Reduce exponents 41 and 22 modulo 4.",
+            "ar": "احسب باقي قسمة ٤١ و٢٢ على ٤."
+          },
+          {
+            "en": "Multiply the two resulting units digits mod 10.",
+            "ar": "اضرب خانتي الآحاد الناتجتين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.2: How many distinct positive factors does \\(720\\) have?",
+          "ar": "تمرين ١.٢: كم عاملاً موجباً مختلفاً للعدد \\(720\\)؟"
+        },
+        "solution": {
+          "en": "Factorize: \\(720 = 2^4 \\times 3^2 \\times 5^1\\). Divisor count: \\((4+1)(2+1)(1+1) = 5 \\times 3 \\times 2 = \\mathbf{30}\\).",
+          "ar": "بالتحليل \\(720 = 2^4 \\cdot 3^2 \\cdot 5^1\\)، عدد العوامل \\(5 \\times 3 \\times 2 = \\mathbf{30}\\)."
+        },
+        "hints": [
+          {
+            "en": "Decompose 720 into prime powers.",
+            "ar": "حلل العدد ٧٢٠ إلى عوامله الأولية."
+          },
+          {
+            "en": "Add 1 to each prime exponent.",
+            "ar": "أضف ١ إلى كل أس."
+          },
+          {
+            "en": "Multiply the incremented exponents.",
+            "ar": "اضرب النواتج معاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.3: Find the sum of all integers satisfying \\(|2x - 6| = 10\\).",
+          "ar": "تمرين ١.٣: ما مجموع قيم \\(x\\) الصحيحة التي تحقق \\(|2x - 6| = 10\\)؟"
+        },
+        "solution": {
+          "en": "Branch 1: \\(2x - 6 = 10 \\implies x = 8\\). Branch 2: \\(2x - 6 = -10 \\implies x = -2\\). Sum: \\(8 + (-2) = \\mathbf{6}\\).",
+          "ar": "الحلان هما \\(x = 8\\) و\\(x = -2\\)، ومجموعهما <strong>٦</strong>."
+        },
+        "hints": [
+          {
+            "en": "Set the inner expression equal to +10 and -10.",
+            "ar": "ساوِ ما داخل القيمة المطلقة بـ ١٠ وبـ -١٠."
+          },
+          {
+            "en": "Solve both linear equations.",
+            "ar": "حل المعادلتين الخطيتين."
+          },
+          {
+            "en": "Add the two solutions.",
+            "ar": "اجمع الحلين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.4: If \\(k\\) is the product of any three consecutive integers, what is the largest integer that must always divide \\(k\\)?",
+          "ar": "تمرين ١.٤: إذا كان \\(k\\) حاصل ضرب ثلاثة أعداد صحيحة متتالية، فما أكبر عدد صحيح يقسم \\(k\\) دائماً؟"
+        },
+        "solution": {
+          "en": "Among 3 consecutive integers, at least one is even (divisible by 2) and exactly one is divisible by 3, so \\(k\\) is always divisible by \\(2 \\times 3 = \\mathbf{6}\\).",
+          "ar": "أي ٣ أعداد متتالية تضم مضاعفاً للعدد ٢ ومضاعفاً للعدد ٣، لذا تقبل القسمة دائماً على <strong>٦</strong>."
+        },
+        "hints": [
+          {
+            "en": "Test small triples such as (1,2,3) and (2,3,4).",
+            "ar": "جرّب ثلاثيات مثل (١،٢،٣) و(٢،٣،٤)."
+          },
+          {
+            "en": "Look at divisibility by 2 and 3 simultaneously.",
+            "ar": "افحص قابلية القسمة على ٢ و٣ معاً."
+          },
+          {
+            "en": "Find the greatest common divisor across all consecutive triples.",
+            "ar": "استخرج القاسم المشترك الأكبر لجميع الحالات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.5: How many terminating zeros are at the end of \\(60!\\)?",
+          "ar": "تمرين ١.٥: كم صفراً متتالياً في نهاية العدد \\(60!\\)؟"
+        },
+        "solution": {
+          "en": "Count factors of 5: \\(\\lfloor 60/5 \\rfloor + \\lfloor 60/25 \\rfloor = 12 + 2 = \\mathbf{14}\\).",
+          "ar": "مجموع قوى ٥: \\(12 + 2 = \\mathbf{14}\\)."
+        },
+        "hints": [
+          {
+            "en": "A trailing zero requires one factor of 2 and one factor of 5.",
+            "ar": "كل صفر يحتاج عاملاً من ٢ وعاملاً من ٥."
+          },
+          {
+            "en": "Count multiples of 5 up to 60.",
+            "ar": "احسب مضاعفات ٥ حتى ٦٠."
+          },
+          {
+            "en": "Remember multiples of 25 contribute an extra factor of 5.",
+            "ar": "أضف مضاعفات ٢٥ لأن كل منها يساهم بعامل إضافي."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Percents, Ratios & Rates",
+            "chapterId": "gmat-percents-ratios-rates",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Data Sufficiency Logic",
+            "chapterId": "gmat-data-sufficiency",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Arithmetic & Number Properties"
+    ],
+    "enabled": true
+  }
+}

@@ -638,6 +638,11 @@
       { name: 'ACT 2 Math L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2l2', bookPackId: 'prep' },
       { name: 'ACT 2 Math L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2l2', bookPackId: 'exams' }
     ],
+    gmat: [
+      { name: 'GMAT™ Focus Edition — Quantitative & Data Insights CBT (41 Qs)', minutes: 90, qCount: 41, calc: false, domains: ['Number Properties', 'Percents & Rates', 'Algebra & Inequalities', 'Functions & Sequences', 'Combinatorics & Probability', 'Data Sufficiency', 'Data Insights'] },
+      { name: 'GMAT™ Focus Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'gmat', bookPackId: 'prep' },
+      { name: 'GMAT™ Focus Book 2 — 20 Timed Practice Exams (820 Qs)', minutes: 0, qCount: 820, calc: false, bookTrack: 'gmat', bookPackId: 'exams' }
+    ],
     addmath: [
       { name: 'Cambridge IGCSE® 0606 / Edexcel 4PM1 — Paper 1 (Non-Calculator)', minutes: 120, qCount: 14, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'permutation', 'differentiation', 'integration'] },
       { name: 'Cambridge IGCSE® 0606 / Edexcel 4PM1 — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 14, calc: true, domains: ['functions', 'binomial', 'Circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
@@ -2568,6 +2573,17 @@
         ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
         ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
       ]
+    },
+    gmat: {
+      label: 'GMAT™ Focus Math & Data Insights',
+      bilingual: true,
+      calc: false,
+      timedQs: 41,
+      timedMin: 90,
+      packs: [
+        ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
+        ['exams', '20 Practice Exams (820 Qs)', '20 نموذج اختبار (820 س)']
+      ]
     }
   };
 
@@ -3432,6 +3448,12 @@
     if (baseTrack === 'act') {
       var actScore = Math.max(1, Math.min(36, Math.round(p * 36)));
       return { label: 'Projected ACT Math Score', value: actScore + ' / 36', badge: actScore >= 30 ? 'Elite' : 'Standard' };
+    }
+    if (baseTrack === 'gmat') {
+      var gmatTotal = Math.max(205, Math.min(805, Math.round((205 + p * 600) / 10) * 10 + 5));
+      gmatTotal = Math.max(205, Math.min(805, gmatTotal));
+      var gmatSec = Math.max(60, Math.min(90, Math.round(60 + p * 30)));
+      return { label: 'Projected GMAT™ Focus Scale', value: gmatTotal + ' / 805 (Q/DI ' + gmatSec + ')', badge: gmatTotal >= 685 ? 'Elite' : (gmatTotal >= 605 ? 'Competitive' : 'Developing') };
     }
     if (baseTrack === 'igcse' || baseTrack === 'edexcel' || baseTrack === 'aslevel' || baseTrack === 'a2level' || baseTrack === 'addmath') {
       var g = p >= 0.85 ? 'Grade 9 (A*)' : p >= 0.72 ? 'Grade 8 (A)' : p >= 0.60 ? 'Grade 7 (A)' : p >= 0.50 ? 'Grade 6 (B)' : 'Grade 5 (C)';

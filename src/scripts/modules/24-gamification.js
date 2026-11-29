@@ -1064,7 +1064,7 @@
       var allowedTracks = {
         'reveal-precalc':   ['algebra', 'geo', 'alg2', 'precalc', 'calculus'],
         'cambridge-igcse':  ['algebra', 'geo', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'olympiad'],
-        'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2', 'apab', 'apbc', 'appc', 'apstats'],
+        'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2', 'apab', 'apbc', 'appc', 'apstats', 'gmat'],
         'ib-diploma':       ['algebra', 'geo', 'alg2', 'precalc', 'calculus', 'ibsl', 'ibhl', 'olympiad'],
         'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'olympiad'],
         'university-stem':  ['precalc', 'calculus', 'mvc', 'linalg', 'odes', 'mathai', 'apab', 'apbc', 'apstats', 'olympiad']

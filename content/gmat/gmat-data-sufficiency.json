@@ -1,0 +1,494 @@
+{
+  "id": "gmat-data-sufficiency",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Data Sufficiency (DS): Logic, Value vs. Yes/No & C-Trap Mastery",
+    "ar": "كفاية البيانات (DS): المنطق وأسئلة القيمة مقابل نعم/لا وفخ الخيار C"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Data Insights · Data Sufficiency",
+    "weightBadge": "~30% of DI · Calc Allowed",
+    "topics": [
+      "Single-Value Uniqueness",
+      "Yes vs No Consistency",
+      "Elimination Grid (12TEN)",
+      "Avoiding the C-Trap"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Data Sufficiency (DS): Logic, Value vs. Yes/No & C-Trap Mastery</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>كفاية البيانات (DS): المنطق وأسئلة القيمة مقابل نعم/لا وفخ الخيار C</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Data Sufficiency (DS): Logic, Value vs. Yes/No & C-Trap Mastery",
+          "ar": "● المبادئ الأساسية — كفاية البيانات (DS): المنطق وأسئلة القيمة مقابل نعم/لا وفخ الخيار C"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Single-Value Uniqueness, Yes vs No Consistency, Elimination Grid (12TEN), Avoiding the C-Trap reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "two_way_table",
+          "corner": "DS Step",
+          "rows": [
+            "Stmt (1) Alone Sufficient",
+            "Stmt (1) Alone Insufficient"
+          ],
+          "cols": [
+            "Action",
+            "Outcome Set"
+          ],
+          "data": [
+            [
+              "Eliminate (2)-only / Both / Neither",
+              "Answer is Stmt (1) alone OR Each alone"
+            ],
+            [
+              "Keep (2)-only / Both / Neither",
+              "Test Stmt (2) completely alone first"
+            ]
+          ],
+          "caption": "GMAT Focus Data Sufficiency Logical Decision Tree"
+        },
+        "caption": {
+          "en": "Never carry information from Statement (1) into Statement (2) while testing Statement (2) alone; only combine statements after BOTH fail individually.",
+          "ar": "لا تنقل أي معطى من العبارة (١) عند اختبار العبارة (٢) منفردة؛ ولا تجمعهما معاً إلا بعد إثبات عدم كفاية كل منهما على حدة."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Data Sufficiency Single- vs. Multi-Solution Tester",
+          "ar": "⊙ مستكشف · اختبار التفرد والكفاية في أسئلة كفاية البيانات"
+        },
+        "canvasId": "gmatDsCanvas",
+        "ariaLabel": {
+          "en": "Data Sufficiency Constraint Intersection Explorer",
+          "ar": "مستكشف تقاطع شروط كفاية البيانات"
+        },
+        "dataPanel": {
+          "btnId": "gmatDsDataBtn",
+          "panelId": "gmatDsDataPanel",
+          "descId": "gmatDsDataDesc",
+          "rowsId": "gmatDsDataRows",
+          "caption": {
+            "en": "Valid integer solutions under Statements (1) & (2)",
+            "ar": "الحلول الممكنة تحت العبارة (١) والعبارة (٢)"
+          },
+          "columns": [
+            {
+              "en": "Constraint",
+              "ar": "الشرط"
+            },
+            {
+              "en": "Solution Set / Sufficiency",
+              "ar": "مجموعة الحل / الكفاية"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatDsS1",
+            "label": {
+              "en": "Stmt (1): Upper bound <b>\\(n \\le\\)</b>",
+              "ar": "العبارة (١): الحد الأعلى <b>\\(n \\le\\)</b>"
+            },
+            "min": 2,
+            "max": 8,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "gmatDsS1V",
+            "valueDisplay": "5",
+            "ariaLabel": {
+              "en": "Statement 1 bound",
+              "ar": "حد العبارة ١"
+            }
+          },
+          {
+            "id": "gmatDsS2",
+            "label": {
+              "en": "Stmt (2): Prime divisor filter <b>\\(p =\\)</b>",
+              "ar": "العبارة (٢): الشرط الأولي <b>\\(p =\\)</b>"
+            },
+            "min": 2,
+            "max": 5,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "gmatDsS2V",
+            "valueDisplay": "3",
+            "ariaLabel": {
+              "en": "Statement 2 filter",
+              "ar": "مرشح العبارة ٢"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatDsVerdict",
+            "label": {
+              "en": "DS Verdict",
+              "ar": "الحكم المنطقي"
+            },
+            "colorClass": "indigo",
+            "value": "Together Sufficient"
+          },
+          {
+            "id": "gmatDsSet",
+            "label": {
+              "en": "Combined Solutions",
+              "ar": "القيم المشتركة"
+            },
+            "colorClass": "amber",
+            "value": "{3}"
+          }
+        ],
+        "note": {
+          "en": "In a Value DS question, a condition is Sufficient iff it narrows the valid solutions to EXACTLY 1 unique value; in a Yes/No DS question, a condition is Sufficient iff all valid cases yield the SAME answer (\"Always Yes\" OR \"Always No\").",
+          "ar": "في سؤال القيمة تكفي العبارة فقط إذا حصرت الإجابة في قيمة واحدة فريدة؛ وفي سؤال نعم/لا تكفي العبارة إذا أعطت جميع الحالات الممكنة الجواب نفسه (دائماً نعم أو دائماً لا)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Two-Case Proof in Data Sufficiency: Testing Multiple Values",
+          "xlabel": "Candidate Value Test",
+          "ylabel": "Resulting Expression",
+          "bars": [
+            {
+              "label": "Case 1: x = 2",
+              "value": 4
+            },
+            {
+              "label": "Case 2: x = -2",
+              "value": 4,
+              "highlight": true
+            },
+            {
+              "label": "Value Test: x + 3 (Case 1)",
+              "value": 5
+            },
+            {
+              "label": "Value Test: x + 3 (Case 2)",
+              "value": 1
+            }
+          ]
+        },
+        "caption": {
+          "en": "Knowing \\(x^2 = 4\\) is sufficient for \\(|x|\\) (always 2) or \\(x^2+1\\) (always 5), but INSUFFICIENT for \\(x+3\\) because \\(x=2\\) yields 5 while \\(x=-2\\) yields 1.",
+          "ar": "معرفة \\(x^2 = 4\\) كافية لتحديد \\(|x|\\) لأن الناتج ثابت دائماً، لكنها غير كافية لتحديد \\(x + 3\\) لاختلاف الناتج بين ٥ و١."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Data Sufficiency (DS): Logic, Value vs. Yes/No & C-Trap Mastery",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — كفاية البيانات (DS): المنطق وأسئلة القيمة مقابل نعم/لا وفخ الخيار C"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Data Sufficiency (DS): Logic, Value vs. Yes/No & C-Trap Mastery",
+          "ar": "◆ البرهان والمبدأ التحليلي — كفاية البيانات (DS): المنطق وأسئلة القيمة مقابل نعم/لا وفخ الخيار C"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Distinguishing Value DS vs. Yes/No DS Questions",
+          "ar": "التمييز بين أسئلة القيمة وأسئلة نعم/لا في كفاية البيانات"
+        },
+        "columns": [
+          {
+            "en": "DS Question Type",
+            "ar": "نوع السؤال"
+          },
+          {
+            "en": "Sufficient Condition",
+            "ar": "شرط الكفاية"
+          },
+          {
+            "en": "Insufficient Condition",
+            "ar": "عدم الكفاية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Value (\"What is x?\")",
+              "ar": "سؤال القيمة (ما قيمة x؟)"
+            },
+            {
+              "en": "Exactly ONE numerical value possible",
+              "ar": "قيمة عددية وحيدة ممكنة فقط"
+            },
+            {
+              "en": "Two or more distinct numbers satisfy all constraints",
+              "ar": "وجود قيمتين مختلفتين على الأقل تحققان الشروط"
+            }
+          ],
+          [
+            {
+              "en": "Yes/No (\"Is x > 0?\")",
+              "ar": "سؤال نعم/لا (هل x > 0؟)"
+            },
+            {
+              "en": "100% Yes OR 100% No across all valid cases",
+              "ar": "الإجابة نعم دائماً أو لا دائماً لكل القيم الممكنة"
+            },
+            {
+              "en": "At least one valid case gives Yes AND another gives No",
+              "ar": "إمكانية الحصول على نعم لحالة وعلى لا لحالة أخرى"
+            }
+          ],
+          [
+            {
+              "en": "C-Trap Recognition",
+              "ar": "اكتشاف فخ الخيار C"
+            },
+            {
+              "en": "Combined equations look standard, yet one hidden rule solves it alone",
+              "ar": "عندما تبدو المعادلتان بحاجة للجمع بينما تحلها معادلة واحدة بسبب قيد صحيح أو نسبي"
+            },
+            {
+              "en": "Always re-check integer constraints & variable cancellations",
+              "ar": "افحص قيود الأعداد الصحيحة والموجبة واختصار المجاهيل أولاً"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 — The Classic C-Trap Avoidance",
+          "ar": "مثال محلول ٦.١ — تجنب فخ الخيار C"
+        },
+        "problem": {
+          "en": "What is the value of \\(3x + 2y\\)?<br>(1) \\(6x + 4y = 26\\)<br>(2) \\(x - y = 3\\)",
+          "ar": "ما قيمة \\(3x + 2y\\)؟<br>(١) \\(6x + 4y = 26\\)<br>(٢) \\(x - y = 3\\)"
+        },
+        "solution": {
+          "en": "Do NOT rush to combine two equations for two variables! Dividing Statement (1) by 2 immediately yields \\(3x + 2y = 13\\), which is a single unique value. Statement (2) alone does not fix \\(3x + 2y\\). Therefore, <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "لا تتسرع في جمع المعادلتين! بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(3x + 2y = 13\\). إذن العبارة (١) وحدها كافية."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 — Yes/No Sufficiency With Parity",
+          "ar": "مثال محلول ٦.٢ — كفاية البيانات في أسئلة نعم/لا"
+        },
+        "problem": {
+          "en": "If \\(n\\) is an integer, is \\(n^2 - n\\) divisible by 6?<br>(1) \\(n\\) is divisible by 3.<br>(2) \\(n\\) is even.",
+          "ar": "إذا كان \\(n\\) عدداً صحيحاً، هل يقبل \\(n^2 - n\\) القسمة على ٦؟<br>(١) \\(n\\) يقبل القسمة على ٣.<br>(٢) \\(n\\) عدد زوجي."
+        },
+        "solution": {
+          "en": "Factor: \\(n^2 - n = n(n - 1)\\), the product of two consecutive integers, so it is <em>always divisible by 2</em>.<br>From Statement (1), since \\(3 \\mid n\\), the product is divisible by both 2 and 3, hence always divisible by 6 (\"Yes\"). Statement (2) leaves \\(n=2\\) (gives 2, No) vs \\(n=4\\) (gives 12, Yes). Thus <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "الحد \\(n(n-1)\\) هو حاصل ضرب عددين صحيحين متتاليين، فهو يقبل القسمة على ٢ دائماً. وبإضافة قابلية القسمة على ٣ من العبارة (١) يقبل الناتج القسمة على ٦ دائماً، لذا العبارة (١) وحدها كافية."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 — Positive Constraint vs. Zero/Negative Trap",
+          "ar": "مثال محلول ٦.٣ — قيد الإشارة الموجبة في المتباينات"
+        },
+        "problem": {
+          "en": "Is \\(x > y\\)?<br>(1) \\(x^2 > y^2\\)<br>(2) \\(x > 0\\) and \\(y < 0\\)",
+          "ar": "هل \\(x > y\\)؟<br>(١) \\(x^2 > y^2\\)<br>(٢) \\(x > 0\\) و\\(y < 0\\)"
+        },
+        "solution": {
+          "en": "Statement (1) fails: test \\((x,y) = (3,1)\\) (Yes) vs \\((-3,1)\\) (No).<br>Statement (2) succeeds directly because every positive number exceeds every negative number (100% Yes). Thus <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "العبارة (١) غير كافية لاحتمال كون \\(x\\) سالباً. أما العبارة (٢) فكافية لأن كل عدد موجب أكبر من أي عدد سالب."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 — Together Sufficient When Constraints Lock",
+          "ar": "مثال محلول ٦.٤ — اجتماع العبارتين لتحقيق الكفاية"
+        },
+        "problem": {
+          "en": "A bag contains only red and blue marbles. How many red marbles are in the bag?<br>(1) Adding 4 red marbles raises the probability of drawing a red marble to \\(\\frac{3}{5}\\).<br>(2) Initially, the ratio of red marbles to blue marbles is \\(1:2\\).",
+          "ar": "يحتوي كيس على كرات حمراء وزرقاء فقط. ما عدد الكرات الحمراء؟<br>(١) إضافة ٤ كرات حمراء يجعل احتمال سحب كرة حمراء \\(\\frac{3}{5}\\).<br>(٢) النسبة الأولية بين الحمراء والزرقاء هي \\(1:2\\)."
+        },
+        "solution": {
+          "en": "Neither statement alone supplies two independent equations for \\((R, B)\\). Combined: \\(B = 2R\\) and \\(\\frac{R+4}{R+B+4} = \\frac{3}{5} \\implies \\frac{R+4}{3R+4} = \\frac{3}{5} \\implies 5R+20 = 9R+12 \\implies R = 2\\) (unique). Hence <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "كل عبارة وحدها غير كافية لوجود مجهولين، لكن عند دمجهما ينتج معادلتان خطيتان مستقلتان تعطيان \\(R = 2\\) بشكل وحيد."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.1: DS — What is the integer \\(n\\)?<br>(1) \\(10 < n < 14\\)<br>(2) \\(n\\) is a prime number.",
+          "ar": "تمرين ٦.١: كفاية البيانات — ما قيمة العدد الصحيح \\(n\\)؟<br>(١) \\(10 < n < 14\\)<br>(٢) \\(n\\) عدد أولي."
+        },
+        "solution": {
+          "en": "Stmt (1) allows \\(\\{11, 12, 13\\}\\) (insufficient). Stmt (2) has infinitely many primes (insufficient). Combined: BOTH 11 and 13 are primes between 10 and 14, so STILL 2 valid numbers remain — <strong>Statements (1) and (2) TOGETHER are NOT sufficient</strong>!",
+          "ar": "حتى بعد الجمع يظل كل من ١١ و١٣ أولياً ومحصوراً بين ١٠ و١٤، لذا فالمعطيات <strong>غير كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Check integer candidates under Statement (1) alone: {11, 12, 13}.",
+            "ar": "حدد الأعداد الصحيحة في العبارة (١)."
+          },
+          {
+            "en": "Apply prime filter from Statement (2) to {11, 12, 13}.",
+            "ar": "اختر الأعداد الأولية من تلك القائمة."
+          },
+          {
+            "en": "Notice whether exactly ONE number survives.",
+            "ar": "تحقق هل تبقى قيمة وحيدة أم أكثر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.2: DS — Is integer \\(k\\) even?<br>(1) \\(k + 3\\) is odd.<br>(2) \\(5k\\) is odd.",
+          "ar": "تمرين ٦.٢: كفاية البيانات — هل العدد الصحيح \\(k\\) زوجي؟<br>(١) \\(k + 3\\) فردي.<br>(٢) \\(5k\\) فردي."
+        },
+        "solution": {
+          "en": "Stmt (1) forces \\(k\\) to be even (Always Yes). Stmt (2) forces \\(k\\) to be odd (Always No — still deterministic!). Hence <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "العبارة (١) تثبت دائماً أن k زوجي، والعبارة (٢) تثبت دائماً أنه فردي (لا). فكل عبارة وحدها كافية!"
+        },
+        "hints": [
+          {
+            "en": "Remember a definitive \"No\" in Yes/No DS is just as sufficient as \"Yes\".",
+            "ar": "تذكر أن الجواب القاطع بـ \"لا\" يُعد كفاية تامة مثل \"نعم\"."
+          },
+          {
+            "en": "Analyze parity of k under Statement (1) alone.",
+            "ar": "حلل زوجية k من العبارة (١)."
+          },
+          {
+            "en": "Analyze parity of k under Statement (2) alone.",
+            "ar": "حلل زوجية k من العبارة (٢)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.3: DS — What is the average of \\(a, b, c\\)?<br>(1) \\(2a + 2b + 2c = 54\\)<br>(2) \\(a = 5, b = 10\\)",
+          "ar": "تمرين ٦.٣: كفاية البيانات — ما متوسط الأعداد \\(a, b, c\\)؟<br>(١) \\(2a + 2b + 2c = 54\\)<br>(٢) \\(a = 5, b = 10\\)"
+        },
+        "solution": {
+          "en": "From (1): divide by 6 to obtain \\(\\frac{a+b+c}{3} = 9\\) immediately. From (2): \\(c\\) is unknown. Thus <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "بقسمة العبارة (١) على ٦ نحصل على المتوسط ٩ مباشرة، لذا العبارة (١) وحدها كافية."
+        },
+        "hints": [
+          {
+            "en": "Write what you need: (a+b+c)/3.",
+            "ar": "اكتب المطلوب وهو (a+b+c)/3."
+          },
+          {
+            "en": "Simplify Statement (1) without finding a, b, c individually.",
+            "ar": "بسّط العبارة (١) للحصول على المجموع مباشرة."
+          },
+          {
+            "en": "Check whether Statement (2) constrains c.",
+            "ar": "تحقق مما إذا كانت العبارة (٢) تحدد قيمة c."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.4: DS — What percent of total employees at Firm Z are managers?<br>(1) The ratio of non-managers to managers is \\(7:1\\).<br>(2) There are 140 non-managers at Firm Z.",
+          "ar": "تمرين ٦.٤: كفاية البيانات — ما النسبة المئوية للمديرين في الشركة؟<br>(١) نسبة غير المديرين إلى المديرين هي \\(7:1\\).<br>(٢) عدد غير المديرين ١٤٠."
+        },
+        "solution": {
+          "en": "Percent questions require only ratios, not absolute headcounts. Statement (1) directly determines \\(\\frac{1}{7+1} = 12.5\\%\\). Statement (2) gives no count of managers. Thus <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "حساب النسبة المئوية يحتاج النسبة فقط لا الأعداد المطلقة؛ العبارة (١) تعطي ١٢٫٥٪ مباشرة."
+        },
+        "hints": [
+          {
+            "en": "Distinguish percentage share from absolute headcount.",
+            "ar": "ميّز بين طلب النسبة المئوية وطلب العدد المطلق."
+          },
+          {
+            "en": "Convert 7:1 ratio into manager fraction 1/(7+1).",
+            "ar": "حوّل النسبة إلى كسر من الإجمالي."
+          },
+          {
+            "en": "Verify whether knowing 140 alone determines total employees.",
+            "ar": "تحقق مما إذا كان العدد ١٤٠ وحده يحدد إجمالي الموظفين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.5: DS — If \\(xy \\neq 0\\), is \\(\\frac{x}{y} > 0\\)?<br>(1) \\(x^2 y > 0\\)<br>(2) \\(x + y > 0\\)",
+          "ar": "تمرين ٦.٥: كفاية البيانات — إذا كان \\(xy \\neq 0\\)، هل \\(\\frac{x}{y} > 0\\)؟<br>(١) \\(x^2 y > 0\\)<br>(٢) \\(x + y > 0\\)"
+        },
+        "solution": {
+          "en": "Stmt (1) tells us only \\(y > 0\\); sign of \\(x\\) is free. Stmt (2) allows \\((3, 1)\\) (same sign) or \\((3, -1)\\) (opposite signs). Combined: \\(y > 0\\) and \\(x + y > 0\\) STILL permits \\((x, y) = (-1, 5)\\) vs \\((1, 5)\\). Therefore <strong>TOGETHER NOT sufficient</strong>.",
+          "ar": "حتى عند الجمع يظل ممكناً أن تكون \\(x\\) موجبة أو سالبة، فالمعطيات <strong>غير كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Notice x² is always positive when x ≠ 0.",
+            "ar": "تذكر أن x² موجب دائماً طالما x لا يساوي صفراً."
+          },
+          {
+            "en": "Test a negative x and positive y under BOTH statements together.",
+            "ar": "اختبر قيمة سالبة لـ x وقيمة موجبة لـ y تحققان العبارتين معاً."
+          },
+          {
+            "en": "Compare with positive x and positive y.",
+            "ar": "قارن مع حالة كون x و y موجبين معاً."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Algebra, Exponents & Inequalities",
+            "chapterId": "gmat-algebra-equations",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Two-Part & Multi-Source Reasoning",
+            "chapterId": "gmat-two-part-msr",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Data Sufficiency"
+    ],
+    "enabled": true
+  }
+}

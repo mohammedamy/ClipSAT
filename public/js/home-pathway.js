@@ -193,6 +193,7 @@ var TRACK_DESCRIPTORS = {
   mathai: { code: 'AI', icon: '🤖', name: 'Math for AI & Data Science', desc: 'Vectors, embeddings, gradient descent, Bayes & PCA' },
   edexcel: { code: '4MA1', icon: '🇬🇧', name: 'Pearson Edexcel IGCSE (4MA1)', desc: 'Higher Tier 4MA1 Paper 1H & 2H: surds, calculus, 3D trig & vectors' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
+  gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
 };
 

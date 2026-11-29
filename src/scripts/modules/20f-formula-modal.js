@@ -267,7 +267,7 @@
   };
 
   var TRACK_TO_FORMULA_TAB = {
-    sat: 'sat', act: 'sat', act2: 'sat', act2l2: 'sat',
+    sat: 'sat', act: 'sat', act2: 'sat', act2l2: 'sat', gmat: 'sat',
     est: 'sat', est2: 'sat', est2l2: 'sat',
     algebra: 'sat', geo: 'sat', alg2: 'sat', precalc: 'sat',
     igcse: 'cambridge', edexcel: 'cambridge',

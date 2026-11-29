@@ -12,10 +12,12 @@ import json
 import os
 import re
 import shutil
+import sys
 import fitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRIVE_DIR = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/EST & ACT Math ClipSAT"
+GMAT_DRIVE_DIR = "/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/GMAT Math ClipSAT"
 TMP_DIR = "/tmp/clipsat_est_act_books"
 SHARD_SIZE = 50
 
@@ -85,6 +87,17 @@ TRACK_META = {
         "examsTitleAr": "اختبار ACT II المستوى الثاني — 20 نموذج اختبار موقّت (800 سؤال)",
         "examsSub": "Model Tests 1–20 (40 questions · 60 minutes each)",
         "examsSubAr": "النماذج 1–20 (40 سؤالًا · 60 دقيقة لكل نموذج)",
+    },
+    "gmat": {
+        "prefix": "GMAT_Focus_Math",
+        "prepTitle": "GMAT™ Focus Quant & DI — Complete Preparation Book (225 Qs)",
+        "prepTitleAr": "اختبار GMAT™ Focus — كتاب التأسيس والشرح الكامل (225 سؤالًا)",
+        "prepSub": "9 chapters covering QR & Data Insights with Data Sufficiency & 225 unique Qs",
+        "prepSubAr": "9 فصول تغطي الاستدلال الكمي وتحليل البيانات وكفاية البيانات مع 225 سؤال تدريب",
+        "examsTitle": "GMAT™ Focus Quant & DI — 20 Timed Practice Exams (820 Qs)",
+        "examsTitleAr": "اختبار GMAT™ Focus — 20 نموذج اختبار موقّت (820 سؤالًا)",
+        "examsSub": "Model Tests 1–20 (21 QR No-Calc + 20 DI Calc · 90 minutes each)",
+        "examsSubAr": "النماذج 1–20 (21 سؤالاً كمياً بدون حاسبة + 20 تحليل بيانات بالحاسبة · 90 دقيقة)",
     },
 }
 
@@ -159,8 +172,9 @@ def optimize_and_copy_files(track: str, prefix: str, out_dir: str):
     for suffix, key in (("Preparation_Book_ClipSAT", "prep"), ("20_Practice_Exams_ClipSAT", "exams")):
         pdf_name = f"{prefix}_{suffix}.pdf"
         docx_name = f"{prefix}_{suffix}.docx"
-        src_pdf = os.path.join(DRIVE_DIR, pdf_name)
-        src_docx = os.path.join(DRIVE_DIR, docx_name)
+        src_dir = GMAT_DRIVE_DIR if track == "gmat" else DRIVE_DIR
+        src_pdf = os.path.join(src_dir, pdf_name)
+        src_docx = os.path.join(src_dir, docx_name)
         dest_pdf = os.path.join(out_dir, pdf_name)
         dest_docx = os.path.join(out_dir, docx_name)
 
@@ -374,8 +388,14 @@ def process_track(track: str, png_cache: dict):
 
 
 def main():
+    only_track = None
+    for a in sys.argv[1:]:
+        if a.startswith("--only="):
+            only_track = a.split("=", 1)[1].strip()
     png_cache = {}
-    for tr in ("est", "est2", "est2l2", "act", "act2", "act2l2"):
+    for tr in ("est", "est2", "est2l2", "act", "act2", "act2l2", "gmat"):
+        if only_track and tr != only_track:
+            continue
         process_track(tr, png_cache)
 
 

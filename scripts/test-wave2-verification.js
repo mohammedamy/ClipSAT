@@ -42,7 +42,7 @@ const tracks = fs
   .readdirSync(contentDir)
   .filter((d) => fs.statSync(path.join(contentDir, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 31, `Expected 31 tracks in content/, found ${tracks.length}`);
+assert.strictEqual(tracks.length, 32, `Expected 32 tracks in content/, found ${tracks.length}`);
 
 // ── WP-21: Per-Chapter Locale-Split Eleventy SSG (< 95 KB HTML, < 3,500 DOM nodes)
 {
@@ -92,13 +92,13 @@ assert.strictEqual(tracks.length, 31, `Expected 31 tracks in content/, found ${t
     }
   }
 
-  assert.strictEqual(enChapters + arChapters, 612, `WP-21: Expected 612 EN+AR chapter routes, found ${enChapters + arChapters}`);
+  assert.strictEqual(enChapters + arChapters, 630, `WP-21: Expected 630 EN+AR chapter routes, found ${enChapters + arChapters}`);
   const scriptsNjk = read('src/_includes/shell/scripts.njk');
   assert(scriptsNjk.includes("link.rel = 'prefetch'"), 'WP-21: Hover/focus chapter prefetch must be wired in shell/scripts.njk');
   const pkg = JSON.parse(read('package.json'));
   assert(pkg.scripts.build.includes('--max-old-space-size=512'), 'WP-21: Eleventy build must run under --max-old-space-size=512');
   console.log(
-    `  ✓ WP-21: 612 EN+AR chapter pages + 62 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
+    `  ✓ WP-21: 630 EN+AR chapter pages + 64 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
   );
 }
 
@@ -300,7 +300,7 @@ assert.strictEqual(tracks.length, 31, `Expected 31 tracks in content/, found ${t
       totalWeCards += weCount;
     }
   }
-  assert(totalWeCards >= 918, `WP-32: Expected >= 918 workedExampleCard blocks across 306 chapters, found ${totalWeCards}`);
+  assert(totalWeCards >= 945, `WP-32: Expected >= 945 workedExampleCard blocks across 315 chapters, found ${totalWeCards}`);
   console.log(`  ✓ WP-31/32: Guest AI demo, responsive Teacher Mode & ${totalWeCards.toLocaleString()} workedExampleCards across ${chapterCount} chapters verified`);
 }
 

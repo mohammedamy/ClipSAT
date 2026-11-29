@@ -11,7 +11,7 @@
 
 const { stripHtmlAndMath, countChapterFlashcards, parseTrackUtilityIds } = require('./chapterPages');
 
-const ITEMS_PER_PART = 8;
+const ITEMS_PER_PART = 17;
 
 module.exports = function () {
   const migrated = require('./migratedContent')();

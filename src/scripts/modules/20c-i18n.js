@@ -179,6 +179,8 @@
         'home.cat.act2.p':'Deep-dive ACT practice — advanced algebra, functions, coordinate geometry and trigonometry with timed section strategy and full-length drills.',
         'home.cat.act2l2.ct':'ACT · SUBJECT TEST','home.cat.act2l2.h3':'ACT 2 Math Level 2',
         'home.cat.act2l2.p':'The advanced AIST Math 2 test — complex numbers, matrices and vectors, advanced functions, limits, and polar/trigonometric precalculus.',
+        'home.cat.gmat.ct':'GMAC · GRADUATE ADMISSIONS','home.cat.gmat.h3':'GMAT™ Focus Edition Math & Data Insights',
+        'home.cat.gmat.p':'Graduate Management Admission Test — Quantitative Reasoning (No Calculator) and Data Insights (Data Sufficiency, Table Analysis, Graphics Interpretation, Two-Part & Multi-Source Reasoning).',
         'home.cat.est.ct':'EST I · EGYPT','home.cat.est.h3':'EST Math',
         'home.cat.est.p':'The Electronic Scholastic Test — algebra, functions, geometry and data analysis, for American Diploma students seeking Egyptian university admission.',
         'home.cat.est2.ct':'EST II · LEVEL 1','home.cat.est2.h3':'EST 2 Math Level 1',

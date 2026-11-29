@@ -507,7 +507,8 @@ const combinedShellSrc = [
             { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'اختبار SAT الرقمي' },
             { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'اختبار ACT للرياضيات' },
             { id: 'act2', code: 'ACT-L1', en: 'ACT II Math Level 1', ar: 'اختبار ACT II المستوى 1' },
-            { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' }
+            { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' },
+            { id: 'gmat', code: 'GMAT', en: 'GMAT™ Focus Quant & DI', ar: 'اختبار GMAT™ Focus' }
           ]
         },
         {
@@ -1166,7 +1167,7 @@ const combinedShellSrc = [
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
       igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
-      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',precalc:'precalc',
+      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
       addmath:'addmath',mathai:'mathai',edexcel:'edexcel',gaten:'gaten',olympiad:'olympiad',home:''
     };
@@ -1250,7 +1251,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/gaten/"', 'href="/olympiad/"',
+  'href="/edexcel/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   if (!combinedShellSrc.includes(marker)) {
@@ -1397,7 +1398,7 @@ if (fs.existsSync(BANK_DATA_DIR)) {
     );
   });
 }
-console.log(`  ✓  public/bank-shards/  (${shardCount} topic shards across 31 tracks)`);
+console.log(`  ✓  public/bank-shards/  (${shardCount} topic shards across 32 tracks)`);
 
 // ─── Done ─────────────────────────────────────────────────────────────────────
 console.log('\n✅  Build complete!\n');

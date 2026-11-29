@@ -1,0 +1,518 @@
+{
+  "id": "gmat-table-graphics-di",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Data Insights: Table Analysis & Graphics Interpretation",
+    "ar": "تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📊",
+    "category": "Data Insights · Table & Graphics Analysis",
+    "weightBadge": "~35% of DI · Calc Allowed",
+    "topics": [
+      "Sorting Multi-Column Tables",
+      "Medians & Weighted Ratios",
+      "Scatterplots, Residuals & Trendlines",
+      "Box Plots & Histograms"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Data Insights: Table Analysis & Graphics Interpretation</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
+          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Principles — Data Insights: Table Analysis & Graphics Interpretation",
+          "ar": "● المبادئ الأساسية — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+        },
+        "body": {
+          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Sorting Multi-Column Tables, Medians & Weighted Ratios, Scatterplots, Residuals & Trendlines, Box Plots & Histograms reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
+          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "scatter",
+          "title": "Quarterly Ad Spend (USD K) vs. Pipeline Revenue (USD K)",
+          "xlabel": "Ad Spend (USD K)",
+          "ylabel": "Revenue (USD K)",
+          "points": [
+            {
+              "x": 10,
+              "y": 42
+            },
+            {
+              "x": 20,
+              "y": 65
+            },
+            {
+              "x": 30,
+              "y": 95
+            },
+            {
+              "x": 40,
+              "y": 112
+            },
+            {
+              "x": 50,
+              "y": 148
+            }
+          ],
+          "line": {
+            "m": 2.6,
+            "b": 14,
+            "color": "var(--fig-amber)",
+            "label": "Trend: y = 2.6x + 14"
+          }
+        },
+        "caption": {
+          "en": "Compare vertical distance from the dashed line of best fit to rank positive and negative residuals quickly without computing full least-squares formulas.",
+          "ar": "قارن المسافة الرأسية بين النقاط وخط الاتجاه لتحديد أكبر بواقي موجبة أو سالبة بدقة عالية."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Scatterplot Line of Best Fit & Residual Analyzer",
+          "ar": "⊙ مستكشف · خط الاتجاه والانحدار والبواقي في تحليل البيانات"
+        },
+        "canvasId": "gmatDiTableCanvas",
+        "ariaLabel": {
+          "en": "Scatterplot Regression and Residual Explorer",
+          "ar": "مستكشف الانحدار الخطي والبواقي"
+        },
+        "dataPanel": {
+          "btnId": "gmatDiDataBtn",
+          "panelId": "gmatDiDataPanel",
+          "descId": "gmatDiDataDesc",
+          "rowsId": "gmatDiDataRows",
+          "caption": {
+            "en": "Observed vs. predicted y and residual y - y_hat",
+            "ar": "القيم الفعلية والمتنبأ بها ومقدار البواقي"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatDiSlope",
+            "label": {
+              "en": "Slope <b>\\(m =\\)</b>",
+              "ar": "الميل <b>\\(m =\\)</b>"
+            },
+            "min": 1,
+            "max": 4,
+            "value": 2.5,
+            "step": 0.25,
+            "valueDisplayId": "gmatDiSlopeV",
+            "valueDisplay": "2.50",
+            "ariaLabel": {
+              "en": "Trend slope",
+              "ar": "ميل خط الاتجاه"
+            }
+          },
+          {
+            "id": "gmatDiPt",
+            "label": {
+              "en": "Inspect Point <b>\\(x =\\)</b>",
+              "ar": "النقطة المختبرة <b>\\(x =\\)</b>"
+            },
+            "min": 10,
+            "max": 50,
+            "value": 30,
+            "step": 10,
+            "valueDisplayId": "gmatDiPtV",
+            "valueDisplay": "30",
+            "ariaLabel": {
+              "en": "Data point x",
+              "ar": "إحداثي النقطة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatDiPred",
+            "label": {
+              "en": "Predicted ŷ",
+              "ar": "القيمة المتوقعة ŷ"
+            },
+            "colorClass": "indigo",
+            "value": "90.0"
+          },
+          {
+            "id": "gmatDiResid",
+            "label": {
+              "en": "Residual (y - ŷ)",
+              "ar": "الباقي (y - ŷ)"
+            },
+            "colorClass": "amber",
+            "value": "+5.0"
+          }
+        ],
+        "note": {
+          "en": "Use the On-Screen Calculator in Data Insights to verify exact percent changes, weighted ratios across table rows, and residual thresholds.",
+          "ar": "استخدم الآلة الحاسبة على الشاشة في قسم تحليل البيانات للتحقق الدقيق من النسب المئوية والانحدار والوسيط."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "two_way_table",
+          "corner": "Region",
+          "rows": [
+            "North America",
+            "EMEA",
+            "APAC",
+            "LATAM"
+          ],
+          "cols": [
+            "Units (K)",
+            "Margin (%)",
+            "YoY Growth"
+          ],
+          "data": [
+            [
+              120,
+              "28%",
+              "+14%"
+            ],
+            [
+              95,
+              "24%",
+              "+9%"
+            ],
+            [
+              140,
+              "21%",
+              "+22%"
+            ],
+            [
+              45,
+              "19%",
+              "+6%"
+            ]
+          ],
+          "caption": "Global Division Performance Table (GMAT Focus Table Analysis)"
+        },
+        "caption": {
+          "en": "Sorting a Table Analysis dataset mentally by any column immediately exposes the median row (average of 2nd and 3rd values for 4 regions) and rank correlation.",
+          "ar": "فرز صفوف الجدول بحسب العمود المطلوب يكشف مباشرة الوسيط والارتباط الترتيبي بين المتغيرات."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Classic GMAT Focus Traps — Data Insights: Table Analysis & Graphics Interpretation",
+          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+        },
+        "body": {
+          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
+          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ First-Principles Derivation — Data Insights: Table Analysis & Graphics Interpretation",
+          "ar": "◆ البرهان والمبدأ التحليلي — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+        },
+        "body": {
+          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
+          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "High-Frequency Data Insights Visual Patterns",
+          "ar": "الأنماط البصرية الأكثر تكراراً في تحليل الجداول والرسوم"
+        },
+        "columns": [
+          {
+            "en": "DI Chart / Table Type",
+            "ar": "نوع التمثيل البياني"
+          },
+          {
+            "en": "Primary Pitfall",
+            "ar": "الخطأ المتكرر"
+          },
+          {
+            "en": "Verification Rule",
+            "ar": "قاعدة التحقق"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Multi-Column Sort Table",
+              "ar": "جدول متعدد الأعمدة"
+            },
+            {
+              "en": "Averaging unweighted % margins across unequal revenue bases",
+              "ar": "أخذ المتوسط البسيط للنسب مع اختلاف القواعد"
+            },
+            {
+              "en": "Weight every rate by its dollar or unit volume column",
+              "ar": "اضرب كل نسبة في حجم قاعدتها ثم اقسم على المجموع"
+            }
+          ],
+          [
+            {
+              "en": "Dual-Axis Chart",
+              "ar": "رسم ثنائي المحاور"
+            },
+            {
+              "en": "Reading left axis tick marks for the right-axis series",
+              "ar": "قراءة قيم محور اليسار لبيانات محور اليمين"
+            },
+            {
+              "en": "Check legend colors/axes before computing differences",
+              "ar": "تحقق من المحور المخصص لكل سلسلة قبل الطرح أو المقارنة"
+            }
+          ],
+          [
+            {
+              "en": "Grouped Histogram / Boxplot",
+              "ar": "المدرج التكراري والصندوقي"
+            },
+            {
+              "en": "Treating median as mean in skewed distributions",
+              "ar": "افتراض تساوي الوسيط والمتوسط في التوزيعات الملتوية"
+            },
+            {
+              "en": "Mean pulls toward the longer tail; median equals 50th percentile count",
+              "ar": "ينجذب المتوسط نحو الذيل الأطول بينما يظل الوسيط عند المئين ٥٠"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 — Weighted Average Across Table Rows",
+          "ar": "مثال محلول ٧.١ — المتوسط الموزون عبر صفوف الجدول"
+        },
+        "problem": {
+          "en": "Using the 4-region table above (120K @ 28% margin, 95K @ 24%, 140K @ 21%, 45K @ 19%), find the company-wide weighted average margin.",
+          "ar": "باستخدام جدول المناطق الأربع أعلاه، احسب متوسط هامش الربح الموزون على مستوى الشركة."
+        },
+        "solution": {
+          "en": "Total units \\(= 120 + 95 + 140 + 45 = 400\\text{K}\\). Weighted numerator: \\(120(28) + 95(24) + 140(21) + 45(19) = 3360 + 2280 + 2940 + 855 = 9435\\). Weighted average: \\(\\frac{9435}{400} = \\mathbf{23.59\\%}\\).",
+          "ar": "إجمالي الوحدات ٤٠٠ ألف؛ نضرب كل نسبة في حجمها ونقسم على ٤٠٠ فينتج <strong>23.59%</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 — Median From Sorted Column",
+          "ar": "مثال محلول ٧.٢ — استخراج الوسيط بعد فرز العمود"
+        },
+        "problem": {
+          "en": "Five warehouses record daily shipments of 410, 625, 380, 540, and 495 units. After sorting, what is the median daily shipment?",
+          "ar": "سجلت خمسة مستودعات شحنات يومية مقدارها ٤١٠، ٦٢٥، ٣٨٠، ٥٤٠، ٤٩٥. ما الوسيط بعد الترتيب؟"
+        },
+        "solution": {
+          "en": "Sorted order: \\(380, 410, \\mathbf{495}, 540, 625\\). The middle (3rd of 5) entry is <strong>495 units</strong>.",
+          "ar": "بعد الترتيب: \\(380, 410, \\mathbf{495}, 540, 625\\)، فالوسيط هو القيمة الثالثة <strong>495</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 — Largest Scatterplot Residual",
+          "ar": "مثال محلول ٧.٣ — أكبر باقٍ موجب عن خط الاتجاه"
+        },
+        "problem": {
+          "en": "In the Ad Spend vs. Revenue chart above (trend line \\(\\hat{y} = 2.6x + 14\\)), compute the residual for the point \\((x, y) = (50, 148)\\).",
+          "ar": "في رسم الإنفاق الإعلاني مقابل الإيرادات أعلاه (خط الاتجاه \\(\\hat{y} = 2.6x + 14\\))، احسب الباقي عند النقطة \\((50, 148)\\)."
+        },
+        "solution": {
+          "en": "Predicted revenue: \\(\\hat{y} = 2.6(50) + 14 = 144\\). Residual: \\(y - \\hat{y} = 148 - 144 = \\mathbf{+4\\text{K}}\\).",
+          "ar": "القيمة المتوقعة \\(\\hat{y} = 144\\)، والباقي يساوي الفعلي ناقص المتوقع أي <strong>+4</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 — Percent Share Comparison",
+          "ar": "مثال محلول ٧.٤ — مقارنة الحصة النسبية في الجداول"
+        },
+        "problem": {
+          "en": "If APAC volume (140K) increases by 20% next year while total volume remains 400K, what is APAC’s new percentage share?",
+          "ar": "إذا ارتفع حجم مبيعات APAC (١٤٠ ألفاً) بنسبة ٢٠٪ مع ثبات الإجمالي عند ٤٠٠ ألف، فكم تصبح نسبته؟"
+        },
+        "solution": {
+          "en": "New APAC volume: \\(140 \\times 1.20 = 168\\text{K}\\). New share: \\(\\frac{168}{400} = \\mathbf{42\\%}\\).",
+          "ar": "الحجم الجديد \\(140 \\times 1.2 = 168\\)، وحصته من ٤٠٠ تساوي <strong>42%</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.1: Table Analysis — Five divisions show annual profits (in $M) of 12, 19, 15, 24, and 18. Which division sits at the median?",
+          "ar": "تمرين ٧.١: تحليل الجداول — خمسة أقسام حققت أرباحاً (بالمليون): ١٢، ١٩، ١٥، ٢٤، ١٨. ما قيمة الربح الوسيط؟"
+        },
+        "solution": {
+          "en": "Sorted profits: \\(12, 15, \\mathbf{18}, 19, 24\\). The median is <strong>\\$18M</strong>.",
+          "ar": "بعد الترتيب: ١٢، ١٥، <strong>١٨</strong>، ١٩، ٢٤؛ فالوسيط <strong>١٨ مليون دولار</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sort the 5 profit values in ascending order.",
+            "ar": "رتّب القيم الخمس تصاعدياً."
+          },
+          {
+            "en": "Select the 3rd value of 5.",
+            "ar": "اختر القيمة الثالثة من خمس قيم."
+          },
+          {
+            "en": "Verify equal counts above and below.",
+            "ar": "تأكد من تساوي عدد القيم فوقها وتحتها."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.2: Graphics Interpretation — Revenue rises from \\$80M in 2022 to \\$104M in 2025. What was the percent increase?",
+          "ar": "تمرين ٧.٢: الرسوم البيانية — ارتفعت الإيرادات من ٨٠ مليوناً إلى ١٠٤ ملايين. ما نسبة الزيادة المئوية؟"
+        },
+        "solution": {
+          "en": "\\(\\frac{104 - 80}{80} \\times 100\\% = \\frac{24}{80} \\times 100\\% = \\mathbf{30\\%}\\).",
+          "ar": "\\(\\frac{24}{80} = \\mathbf{30\\%}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute dollar gain 104 - 80.",
+            "ar": "احسب مقدار الزيادة ١٠٤ - ٨٠."
+          },
+          {
+            "en": "Divide by the starting value 80.",
+            "ar": "اقسم على القيمة الأصلية ٨٠."
+          },
+          {
+            "en": "Convert decimal 0.30 to percent.",
+            "ar": "حوّل الناتج إلى نسبة مئوية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.3: Box Plot Interpretation — A box plot has min 18, Q1 = 30, median = 42, Q3 = 56, max = 79. Calculate the IQR.",
+          "ar": "تمرين ٧.٣: المخطط الصندوقي — الربيع الأول ٣٠ والوسيط ٤٢ والربيع الثالث ٥٦. ما المدى الربيعي IQR؟"
+        },
+        "solution": {
+          "en": "\\(\\text{IQR} = Q_3 - Q_1 = 56 - 30 = \\mathbf{26}\\).",
+          "ar": "\\(\\text{IQR} = 56 - 30 = \\mathbf{26}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall IQR equals Q3 - Q1.",
+            "ar": "المدى الربيعي يساوي Q3 - Q1."
+          },
+          {
+            "en": "Ignore median, min, and max for IQR.",
+            "ar": "استبعد القيم الطرفية والوسيط عند حساب IQR."
+          },
+          {
+            "en": "Compute 56 - 30.",
+            "ar": "احسب ٥٦ - ٣٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.4: Scatterplot Trendline — Given best-fit line \\(\\hat{y} = 1.8x + 22\\), an observed point is \\((20, 52)\\). Is the residual positive or negative, and by how much?",
+          "ar": "تمرين ٧.٤: معادلة خط الاتجاه \\(\\hat{y} = 1.8x + 22\\) والنقطة الفعلية \\((20, 52)\\). احسب الباقي."
+        },
+        "solution": {
+          "en": "\\(\\hat{y}(20) = 36 + 22 = 58\\). Residual \\(= y - \\hat{y} = 52 - 58 = \\mathbf{-6}\\) (negative; point lies 6 units below line).",
+          "ar": "\\(\\hat{y} = 58\\)، فالباقي \\(52 - 58 = \\mathbf{-6}\\)."
+        },
+        "hints": [
+          {
+            "en": "Evaluate predicted y at x = 20.",
+            "ar": "احسب القيمة المتوقعة عند x = 20."
+          },
+          {
+            "en": "Compute observed minus predicted (y - ŷ).",
+            "ar": "اطرح القيمة المتوقعة من القيمة الفعلية."
+          },
+          {
+            "en": "Keep the minus sign when observed lies below trend.",
+            "ar": "حافظ على الإشارة السالبة لأن النقطة أسفل الخط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.5: Histogram Percentile — Frequencies across 4 score bins are 6, 14, 18, 12. Which bin contains the median?",
+          "ar": "تمرين ٧.٥: المدرج التكراري — تكرارات أربع فئات هي ٦، ١٤، ١٨، ١٢. أي فئة تحوي الوسيط؟"
+        },
+        "solution": {
+          "en": "Total \\(N = 50\\); median lies between the 25th and 26th observations. Cumulative counts: Bin 1 (6), Bin 2 (20), Bin 3 (38). Both 25th and 26th sit inside <strong>Bin 3</strong>.",
+          "ar": "الإجمالي ٥٠ والوسيط بين الترتيبين ٢٥ و٢٦؛ التراكمي يصل ٢٠ بنهاية الفئة الثانية و٣٨ في <strong>الفئة الثالثة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sum all bin frequencies to get N.",
+            "ar": "اجمع التكرارات لإيجاد العدد الكلي."
+          },
+          {
+            "en": "Find middle observation rank(s) around N/2.",
+            "ar": "حدّد موقع الوسيط حول نصف الإجمالي."
+          },
+          {
+            "en": "Accumulate counts from left to right.",
+            "ar": "احسب التكرار المتجمع الصاعد من اليسار."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Counting, Probability & Statistics",
+            "chapterId": "gmat-counting-probability-stats",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Two-Part & Multi-Source Reasoning",
+            "chapterId": "gmat-two-part-msr",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Table & Graphics Interpretation"
+    ],
+    "enabled": true
+  }
+}

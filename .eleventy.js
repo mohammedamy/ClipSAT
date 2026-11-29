@@ -55,7 +55,7 @@ module.exports = function (eleventyConfig) {
           let next = raw;
           if (next.indexOf("\\(") !== -1 || next.indexOf("\\[") !== -1) {
             next = renderChapterMath(next, rel, {
-              maxExpressions: isDeepRoute ? 2 : 10,
+              maxExpressions: isDeepRoute ? 1 : 6,
               maxTexLength: 65,
               skipHiddenContainers: true,
             });
