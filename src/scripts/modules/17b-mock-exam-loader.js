@@ -42,6 +42,7 @@
   _forward('openSatBankCBT');
   _forward('openQudratBankCBT');
   _forward('openTahsiliBankCBT');
+  _forward('openBookPackCBT');
   _forward('closeMockExam');
   _forward('exitMockExam');
   _forward('submitMockExam');

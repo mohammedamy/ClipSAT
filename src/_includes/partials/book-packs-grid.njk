@@ -48,3 +48,46 @@
   {% endfor %}
 </div>
 {% endif %}
+
+{% set estActBooksMap = {
+  'est': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'EST I Math — Complete Preparation Book (225 Qs)', titleAr: 'EST I الرياضيات — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters with core rules, worked examples, scale diagrams & 225 unique practice questions.', descAr: '9 فصول بالقوانين والأمثلة المحلولة والرسوم الدقيقة و225 سؤال تدريب فريد.', file: 'EST_1_Math_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'EST I Math — 20 Timed Practice Exams (760 Qs)', titleAr: 'EST I الرياضيات — 20 نموذج اختبار موقّت (760 سؤالًا)', descEn: 'Model Tests 1–20 (Section 3 No-Calc + Section 4 Calc, 38 Qs each) with full solutions & keys.', descAr: '20 نموذج اختبار كامل (القسم الثالث بدون حاسبة والرابع بالحاسبة، 38 سؤالًا لكل نموذج) مع الحلول.', file: 'EST_1_Math_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ],
+  'est2': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'EST II Math Level 1 — Complete Preparation Book (225 Qs)', titleAr: 'EST II المستوى الأول — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters covering Algebra, Functions, Sequences, Geometry, Trig, Solids & 225 practice Qs.', descAr: '9 فصول تغطي الجبر والدوال والمتتابعات والهندسة والمثلثات والمجسمات مع 225 سؤالًا.', file: 'EST_2_Math_Level_1_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'EST II Math Level 1 — 20 Timed Practice Exams (800 Qs)', titleAr: 'EST II المستوى الأول — 20 نموذج اختبار موقّت (800 سؤال)', descEn: '20 distinct Model Tests (40 Qs · 60 min each) with diagrams, 12-column keys & solutions.', descAr: '20 نموذج اختبار فريد (40 سؤالًا · 60 دقيقة لكل نموذج) مع مفاتيح الإجابة والحلول التفصيلية.', file: 'EST_2_Math_Level_1_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ],
+  'est2l2': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'EST II Math Level 2 — Complete Preparation Book (200 Qs)', titleAr: 'EST II المستوى الثاني — كتاب التأسيس والشرح الكامل (200 سؤال)', descEn: '8 advanced chapters on Complex Numbers, Vectors, Matrices, Conics, Polar & Intro Calculus.', descAr: '8 فصول متقدمة في الأعداد المركبة والمتجهات والمصفوفات والقطوع والإحداثيات القطبية والتفاضل.', file: 'EST_2_Math_Level_2_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'EST II Math Level 2 — 20 Timed Practice Exams (800 Qs)', titleAr: 'EST II المستوى الثاني — 20 نموذج اختبار موقّت (800 سؤال)', descEn: '20 full Model Tests (40 Qs · 60 min each) with zero overlap and full worked solutions.', descAr: '20 نموذج اختبار متكامل (40 سؤالًا · 60 دقيقة لكل نموذج) بدون أي تكرار مع الحلول التفصيلية.', file: 'EST_2_Math_Level_2_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ],
+  'act': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'ACT® Math — Complete Preparation Book (225 Qs)', titleAr: 'ACT® الرياضيات — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters from Pre-Algebra & Coordinate Geometry through Trig, Matrices & 225 unique Qs.', descAr: '9 فصول تغطي الجبر والهندسة الإحداثية والمثلثات والمصفوفات مع 225 سؤالًا.', file: 'ACT_Math_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'ACT® Math — 20 Timed Practice Exams (800 Qs)', titleAr: 'ACT® الرياضيات — 20 نموذج اختبار موقّت (800 سؤال)', descEn: 'Enhanced ACT Model Tests 1–20 (40 Qs · 50 min each) with diagrams & full worked solutions.', descAr: '20 نموذج اختبار ACT مطوّر (40 سؤالًا · 50 دقيقة لكل نموذج) مع الرسوم والحلول الكاملة.', file: 'ACT_Math_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ],
+  'act2': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'ACT 2 Math Level 1 — Complete Preparation Book (225 Qs)', titleAr: 'ACT 2 المستوى الأول — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters for the ACT International Subject Test Math 1 with formulas & 225 unique Qs.', descAr: '9 فصول لاختبار ACT الدولي المستوى الأول مع الصيغ والأمثلة و225 سؤالًا.', file: 'ACT_2_Math_Level_1_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'ACT 2 Math Level 1 — 20 Timed Practice Exams (800 Qs)', titleAr: 'ACT 2 المستوى الأول — 20 نموذج اختبار موقّت (800 سؤال)', descEn: '20 unique Model Tests (40 Qs · 60 min each) with 12-column answer keys & step-by-step keys.', descAr: '20 نموذج اختبار فريد (40 سؤالًا · 60 دقيقة لكل نموذج) مع مفاتيح الإجابة والحلول الكاملة.', file: 'ACT_2_Math_Level_1_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ],
+  'act2l2': [
+    { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'ACT 2 Math Level 2 — Complete Preparation Book (200 Qs)', titleAr: 'ACT 2 المستوى الثاني — كتاب التأسيس والشرح الكامل (200 سؤال)', descEn: '8 advanced chapters on Complex Numbers, Matrices, Sequences, Trig, Limits & Conics.', descAr: '8 فصول متقدمة في الأعداد المركبة والمصفوفات والمتتابعات والنهايات والقطوع مع 200 سؤال.', file: 'ACT_2_Math_Level_2_Preparation_Book_ClipSAT', cls: 'easy' },
+    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'ACT 2 Math Level 2 — 20 Timed Practice Exams (800 Qs)', titleAr: 'ACT 2 المستوى الثاني — 20 نموذج اختبار موقّت (800 سؤال)', descEn: '20 distinct Model Tests (40 Qs · 60 min each) with zero clones & full worked explanations.', descAr: '20 نموذج اختبار متكامل (40 سؤالًا · 60 دقيقة لكل نموذج) مع الحلول التفصيلية الكاملة.', file: 'ACT_2_Math_Level_2_20_Practice_Exams_ClipSAT', cls: 'hard' }
+  ]
+} %}
+{% if estActBooksMap[trackId] %}
+<div class="cs-sat-packs-grid" aria-label="{{ trackId | upper }} Complete Preparation & 20 Practice Exams Books">
+  {% for bk in estActBooksMap[trackId] %}
+  <div class="cs-sat-pack-card">
+    <span class="cs-sat-pack-badge {{ bk.cls }}">{{ bl.text({"en": bk.badgeEn, "ar": bk.badgeAr}) }}</span>
+    <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
+    <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
+    <div class="cs-sat-pack-actions">
+      <button type="button" class="btn primary" onclick="openBookPackCBT('{{ trackId }}','{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
+      <a class="btn" href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">{{ bl.text({"en": "📄 Book PDF", "ar": "📄 الكتاب PDF"}) }}</a>
+      <a class="btn ghost" href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">{{ bl.text({"en": "📝 Word", "ar": "📝 وورد DOCX"}) }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

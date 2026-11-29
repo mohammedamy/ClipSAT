@@ -162,6 +162,43 @@
       <option value="11">SAAT Part 3 — Full Exam Papers (400 Qs)</option>
       <option value="12">SAAT Part 4 — Intensive Review (250 Qs)</option>
     </select>
+    {% elif trackId == 'est' %}
+    <select id="tg-est-cbt-select" class="tg-cbt-paper" aria-label="Select EST I CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST I — Section 3: No Calculator (20 Qs)", "ar": "EST I — القسم 3: بدون حاسبة (20 سؤالًا)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "EST I — Section 4: Calculator Permitted (38 Qs)", "ar": "EST I — القسم 4: مسموح بالحاسبة (38 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (760 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (760 سؤالًا)"}) }}</option>
+    </select>
+    {% elif trackId == 'est2' %}
+    <select id="tg-est2-cbt-select" class="tg-cbt-paper" aria-label="Select EST II Level 1 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST II Math Level 1 — Full CBT (50 Qs)", "ar": "EST II المستوى 1 — اختبار CBT كامل (50 سؤالًا)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'est2l2' %}
+    <select id="tg-est2l2-cbt-select" class="tg-cbt-paper" aria-label="Select EST II Level 2 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST II Math Level 2 — Full CBT (50 Qs)", "ar": "EST II المستوى 2 — اختبار CBT كامل (50 سؤالًا)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'act' %}
+    <select id="tg-act-cbt-select" class="tg-cbt-paper" aria-label="Select ACT CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT® Mathematics — Enhanced CBT (45 Qs · 50 min)", "ar": "ACT® الرياضيات — محاكاة كاملة (45 سؤالًا · 50 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'act2' %}
+    <select id="tg-act2-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Level 1 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT 2 Math Level 1 — Full CBT (50 Qs · 60 min)", "ar": "ACT 2 المستوى 1 — محاكاة كاملة (50 سؤالًا · 60 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'act2l2' %}
+    <select id="tg-act2l2-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Level 2 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT 2 Math Level 2 — Full CBT (50 Qs · 60 min)", "ar": "ACT 2 المستوى 2 — محاكاة كاملة (50 سؤالًا · 60 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
     {% endif %}
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
@@ -208,7 +245,7 @@
       </div>
     </div>
   </div>
-  {% elif trackId == 'qudrat' or trackId == 'tahsili' or trackId == 'gaten' %}
+  {% elif trackId in ['qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2'] %}
   {% include "partials/book-packs-grid.njk" %}
   {% endif %}
   <div class="tg-out" aria-live="polite"></div>

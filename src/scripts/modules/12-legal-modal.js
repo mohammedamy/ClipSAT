@@ -106,7 +106,8 @@
     if(ev && ev.altKey) return true;
     if(ev) ev.preventDefault();
     var isPdf = /\.pdf(?:$|[?#])/i.test(rawUrl || '');
-    var win = window.open('', '_blank');
+    var isDocx = /\.docx(?:$|[?#])/i.test(rawUrl || '');
+    var win = isDocx ? null : window.open('', '_blank');
     if(win){
       win.document.open();
       win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + _esc(docTitle || (isPdf ? 'Loading PDF…' : 'Loading Exam…')) + '</title></head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#334155"><p>' + (isPdf ? 'Loading PDF in browser…' : 'Loading printable exam…') + '</p></body></html>');
@@ -126,6 +127,21 @@
       });
     }
     fetchFirst(0).then(function(r){
+      if(isDocx){
+        return r.arrayBuffer().then(function(buf){
+          var blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+          var blobUrl = URL.createObjectURL(blob);
+          var fileName = (rel ? rel.split('/').pop() : 'clipsat-book.docx').replace(/[^a-zA-Z0-9._-]/g, '');
+          var a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = fileName;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function(){ try{ URL.revokeObjectURL(blobUrl); }catch(_){} }, 60000);
+        });
+      }
       if(isPdf){
         return r.arrayBuffer().then(function(buf){
           var blob = new Blob([buf], { type: 'application/pdf' });

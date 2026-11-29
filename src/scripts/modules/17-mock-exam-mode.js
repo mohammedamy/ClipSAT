@@ -563,17 +563,25 @@
       { name: 'Cambridge IGCSE® 0580 — Paper 4 (Calculator Allowed)', minutes: 120, qCount: 24, calc: true, domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] }
     ],
     act: [
-      { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] }
+      { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
+      { name: 'ACT® Math Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'act', bookPackId: 'prep' },
+      { name: 'ACT® Math Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act', bookPackId: 'exams' }
     ],
     est: [
       { name: 'EST I — Section 3: Mathematics (No Calculator)', minutes: 25, qCount: 20, calc: false, domains: ['algebra', 'functions', 'geometry'] },
-      { name: 'EST I — Section 4: Mathematics (Calculator Permitted)', minutes: 55, qCount: 38, calc: true, domains: ['algebra', 'functions', 'geometry', 'statistics'] }
+      { name: 'EST I — Section 4: Mathematics (Calculator Permitted)', minutes: 55, qCount: 38, calc: true, domains: ['algebra', 'functions', 'geometry', 'statistics'] },
+      { name: 'EST I Math Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'est', bookPackId: 'prep' },
+      { name: 'EST I Math Book 2 — 20 Timed Practice Exams (760 Qs)', minutes: 0, qCount: 760, calc: true, bookTrack: 'est', bookPackId: 'exams' }
     ],
     est2: [
-      { name: 'EST II — Mathematics Level 1', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'geometry', 'trigonometry', 'statistics'] }
+      { name: 'EST II — Mathematics Level 1', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'EST II L1 Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'est2', bookPackId: 'prep' },
+      { name: 'EST II L1 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2', bookPackId: 'exams' }
     ],
     est2l2: [
-      { name: 'EST II — Mathematics Level 2 (Advanced)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'complex', 'vectors', 'matrices', 'calculus', 'trigonometry'] }
+      { name: 'EST II — Mathematics Level 2 (Advanced)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'complex', 'vectors', 'matrices', 'calculus', 'trigonometry'] },
+      { name: 'EST II L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'est2l2', bookPackId: 'prep' },
+      { name: 'EST II L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2l2', bookPackId: 'exams' }
     ],
     apab: [
       { name: 'AP® Calculus AB — Section I Part A (Non-Calculator)', minutes: 60, qCount: 28, calc: false, typeFilter: 'mcq', domains: ['limits', 'derivatives', 'integrals', 'applications'] },
@@ -621,10 +629,14 @@
       { name: 'IB Math AI HL — Paper 3 (Investigation · GDC Required)', minutes: 60, qCount: 2, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P3' }
     ],
     act2: [
-      { name: 'ACT® International Subject Test — Mathematics 1 (CBT)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'functions', 'geometry', 'trigonometry', 'statistics'] }
+      { name: 'ACT® International Subject Test — Mathematics 1 (CBT)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'functions', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'ACT 2 Math L1 Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'act2', bookPackId: 'prep' },
+      { name: 'ACT 2 Math L1 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2', bookPackId: 'exams' }
     ],
     act2l2: [
-      { name: 'ACT® International Subject Test — Mathematics 2 (Advanced CBT)', minutes: 60, qCount: 50, calc: true, domains: ['complex', 'matrices', 'vectors', 'functions', 'trigonometry', 'limits'] }
+      { name: 'ACT® International Subject Test — Mathematics 2 (Advanced CBT)', minutes: 60, qCount: 50, calc: true, domains: ['complex', 'matrices', 'vectors', 'functions', 'trigonometry', 'limits'] },
+      { name: 'ACT 2 Math L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2l2', bookPackId: 'prep' },
+      { name: 'ACT 2 Math L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2l2', bookPackId: 'exams' }
     ],
     addmath: [
       { name: 'Cambridge IGCSE® 0606 / Edexcel 4PM1 — Paper 1 (Non-Calculator)', minutes: 120, qCount: 14, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'permutation', 'differentiation', 'integration'] },
@@ -1646,6 +1658,9 @@
     }
     if (PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
       var bp = PAPERS[trackId][pidx];
+      if (typeof window.openBookPackCBT === 'function') {
+        return window.openBookPackCBT(bp.bookTrack || trackId, bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
+      }
       if (bp.bookTrack === 'tahsili' && typeof window.openTahsiliBankCBT === 'function') {
         return window.openTahsiliBankCBT(bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
       }
@@ -2458,8 +2473,106 @@
     return str.replace(/<script[\s\S]*?<\/script>/gi, '');
   }
 
+  var BOOK_TRACK_META = {
+    qudrat: {
+      label: 'Qudrat GAT',
+      bilingual: true,
+      calc: false,
+      timedQs: 25,
+      timedMin: 25,
+      packs: [
+        ['q1', 'Book 1 (1,313 Qs)', 'الكتاب 1 (1,313 س)'],
+        ['q2', 'Book 2 (575 Qs)', 'الكتاب 2 (575 س)'],
+        ['q3', 'Book 3 (370 Qs)', 'الكتاب 3 (370 س)'],
+        ['q4', 'Book 4 (2,162 Qs)', 'الكتاب 4 (2,162 س)'],
+        ['q5', 'Book 5 (604 Qs)', 'الكتاب 5 (604 س)'],
+        ['q6', 'Book 6 (2,572 Qs)', 'الكتاب 6 (2,572 س)'],
+        ['q7', 'Book 7 (476 Qs)', 'الكتاب 7 (476 س)']
+      ]
+    },
+    tahsili: {
+      label: 'Tahsili SAAT',
+      bilingual: true,
+      calc: false,
+      timedQs: 25,
+      timedMin: 25,
+      packs: [
+        ['p1', 'Part 1 (1,427 Qs)', 'الجزء 1 (1,427 س)'],
+        ['p2', 'Part 2 (1,322 Qs)', 'الجزء 2 (1,322 س)'],
+        ['p3', 'Part 3 (400 Qs)', 'الجزء 3 (400 س)'],
+        ['p4', 'Part 4 (250 Qs)', 'الجزء 4 (250 س)']
+      ]
+    },
+    est: {
+      label: 'EST I Math',
+      bilingual: false,
+      calc: true,
+      timedQs: 38,
+      timedMin: 80,
+      packs: [
+        ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
+        ['exams', '20 Practice Exams (760 Qs)', '20 نموذج اختبار (760 س)']
+      ]
+    },
+    est2: {
+      label: 'EST II Math Level 1',
+      bilingual: false,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    est2l2: {
+      label: 'EST II Math Level 2',
+      bilingual: false,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    act: {
+      label: 'ACT Mathematics',
+      bilingual: false,
+      calc: true,
+      timedQs: 40,
+      timedMin: 50,
+      packs: [
+        ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    act2: {
+      label: 'ACT 2 Math Level 1',
+      bilingual: false,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    act2l2: {
+      label: 'ACT 2 Math Level 2',
+      bilingual: false,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    }
+  };
+
   function _bookBankBaseUrls(bookTrack) {
-    var tr = (bookTrack === 'tahsili') ? 'tahsili' : 'qudrat';
+    var tr = BOOK_TRACK_META[bookTrack] ? bookTrack : 'qudrat';
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
     var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
     var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
@@ -2570,12 +2683,11 @@
     var mode = _bookBankState.mode;
     var chFilter = _bookBankState.chapterFilter || 'all';
     var secFilter = _bookBankState.sectionFilter || 'all';
-    var lang = _activeExamLang(_trackId);
+    var trackMeta = BOOK_TRACK_META[bt] || BOOK_TRACK_META.qudrat;
+    var lang = trackMeta.bilingual ? _activeExamLang(_trackId) : 'en';
     var isAr = (lang === 'ar');
 
-    var packIds = (bt === 'qudrat')
-      ? [['q1', 'Book 1 (1,313 Qs)', 'الكتاب 1 (1,313 س)'], ['q2', 'Book 2 (575 Qs)', 'الكتاب 2 (575 س)'], ['q3', 'Book 3 (370 Qs)', 'الكتاب 3 (370 س)'], ['q4', 'Book 4 (2,162 Qs)', 'الكتاب 4 (2,162 س)'], ['q5', 'Book 5 (604 Qs)', 'الكتاب 5 (604 س)'], ['q6', 'Book 6 (2,572 Qs)', 'الكتاب 6 (2,572 س)'], ['q7', 'Book 7 (476 Qs)', 'الكتاب 7 (476 س)']]
-      : [['p1', 'Part 1 (1,427 Qs)', 'الجزء 1 (1,427 س)'], ['p2', 'Part 2 (1,322 Qs)', 'الجزء 2 (1,322 س)'], ['p3', 'Part 3 (400 Qs)', 'الجزء 3 (400 س)'], ['p4', 'Part 4 (250 Qs)', 'الجزء 4 (250 س)']];
+    var packIds = trackMeta.packs || [];
     var packOpts = packIds.map(function (p) {
       return '<option value="' + p[0] + '"' + (p[0] === pid ? ' selected' : '') + '>' + _bookEsc(isAr ? p[2] : p[1]) + '</option>';
     }).join('');
@@ -2596,22 +2708,26 @@
     var baseDl = '/downloads/' + bt + '/bank-packs/';
     var pdfHref = baseDl + _bookEsc(idxData.pdf || '');
     var docxHref = baseDl + _bookEsc(idxData.docx || '');
+    var timedLabelEn = 'Timed Mock (' + trackMeta.timedQs + ' Qs · ' + trackMeta.timedMin + ' min' + (trackMeta.calc ? ' · Calc' : ' · No Calc') + ')';
+    var timedLabelAr = 'اختبار موقوت (' + trackMeta.timedQs + ' سؤال · ' + trackMeta.timedMin + ' د · بدون حاسبة)';
 
     return '<div id="cs-sat-bank-bar" class="cs-sat-bank-bar">'
       + '<div class="cs-sat-bar-primary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
       + '  <select aria-label="Book Pack Selector" onchange="window.cbtSwitchBookPack(\'' + bt + '\',this.value)">' + packOpts + '</select>'
       + '  <select aria-label="CBT Mode" onchange="window.cbtSetBookBankMode(this.value)">'
-      + '    <option value="full"' + (mode === 'full' ? ' selected' : '') + '>' + (isAr ? 'وضع التدريب (مفتوح + التحقق + القوانين)' : 'Practice Mode (Untimed · Check + Rules)') + '</option>'
-      + '    <option value="timed"' + (mode === 'timed' ? ' selected' : '') + '>' + (isAr ? 'اختبار موقوت (25 سؤال · 25 د · بدون حاسبة)' : 'Timed Mock (25 Qs · 25 min · No Calc)') + '</option>'
+      + '    <option value="full"' + (mode === 'full' ? ' selected' : '') + '>' + (isAr ? 'وضع التدريب (مفتوح + التحقق + القوانين)' : 'Practice Mode (Untimed · Check Answer)') + '</option>'
+      + '    <option value="timed"' + (mode === 'timed' ? ' selected' : '') + '>' + (isAr ? timedLabelAr : timedLabelEn) + '</option>'
       + '  </select>'
+      + (mode === 'full' || pid === 'exams'
+        ? ('  <select aria-label="Chapter Filter" style="max-width:230px" onchange="window.cbtSetBookBankChapter(this.value)">' + chOpts + '</select>')
+        : '')
       + (mode === 'full'
-        ? ('  <select aria-label="Chapter Filter" style="max-width:230px" onchange="window.cbtSetBookBankChapter(this.value)">' + chOpts + '</select>'
-          + '  <select aria-label="Section Filter" onchange="window.cbtSetBookBankSection(this.value)">' + secOpts + '</select>')
+        ? ('  <select aria-label="Section Filter" onchange="window.cbtSetBookBankSection(this.value)">' + secOpts + '</select>')
         : '')
       + '</div>'
       + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
       + (idxData.pdf ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + _bookEsc(idxData.title) + ' PDF\'):true">📄<span class="cbt-hide-sm"> Book PDF</span></a>') : '')
-      + (idxData.docx ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener">📝<span class="cbt-hide-sm"> Word DOCX</span></a>') : '')
+      + (idxData.docx ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + _bookEsc(idxData.title) + ' DOCX\'):true">📝<span class="cbt-hide-sm"> Word DOCX</span></a>') : '')
       + '  <span style="display:inline-flex;align-items:center;gap:4px">'
       + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Q#</label>'
       + '    <input type="number" id="cs-book-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpBookBankInput();}">'
@@ -2625,7 +2741,9 @@
   }
 
   function _buildBookBankQCardHtml(q, i, itemData, isVisible) {
-    var lang = _activeExamLang(_trackId);
+    var bt = (_bookBankState && _bookBankState.bookTrack) || 'qudrat';
+    var trackMeta = BOOK_TRACK_META[bt] || BOOK_TRACK_META.qudrat;
+    var lang = trackMeta.bilingual ? _activeExamLang(_trackId) : 'en';
     var isArOnly = (lang === 'ar');
     var dirAttr = isArOnly ? 'rtl' : 'ltr';
     var letters = isArOnly ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
@@ -2641,11 +2759,12 @@
     var secLbl = q.section || '';
     var qLabelBadge = q.qLabel || ('#' + (q.origIdx + 1));
 
+    var hasArStem = Boolean(itemData.text_ar && itemData.text_ar !== itemData.text);
     var stemHtml = '';
-    if (lang === 'ar') {
-      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.08rem;line-height:1.7">' + _bookHtml(itemData.text_ar || itemData.text) + '</div>';
-    } else if (lang === 'both') {
-      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.06rem;line-height:1.7;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#e2e8f0)">' + _bookHtml(itemData.text_ar || itemData.text) + '</div>'
+    if (lang === 'ar' && hasArStem) {
+      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.08rem;line-height:1.7">' + _bookHtml(itemData.text_ar) + '</div>';
+    } else if (lang === 'both' && hasArStem) {
+      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.06rem;line-height:1.7;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#e2e8f0)">' + _bookHtml(itemData.text_ar) + '</div>'
         + '<div dir="ltr" class="cs-q-en" style="font-size:.98rem;line-height:1.6;color:var(--muted,#334155)">' + _bookHtml(itemData.text) + '</div>';
     } else {
       stemHtml = '<div dir="ltr" class="cs-q-en" style="font-size:1.04rem;line-height:1.65">' + _bookHtml(itemData.text) + '</div>';
@@ -2654,13 +2773,16 @@
     // Rule Reference Box
     var ruleHtml = '';
     if (itemData.rule_title || itemData.rule_body) {
-      var rTitle = lang === 'ar'
-        ? (itemData.rule_title_ar || itemData.rule_title)
-        : (lang === 'both' ? ((itemData.rule_title_ar || '') + (itemData.rule_title ? ' · ' + itemData.rule_title : '')) : itemData.rule_title);
-      var rBody = lang === 'ar'
-        ? _bookHtml(itemData.rule_body_ar || itemData.rule_body)
-        : (lang === 'both'
-          ? ('<div dir="rtl" style="margin-bottom:6px">' + _bookHtml(itemData.rule_body_ar || '') + '</div><div dir="ltr" style="color:var(--muted,#475569)">' + _bookHtml(itemData.rule_body || '') + '</div>')
+      var hasArRule = Boolean(itemData.rule_body_ar && itemData.rule_body_ar !== itemData.rule_body);
+      var rTitle = (lang === 'ar' && itemData.rule_title_ar)
+        ? itemData.rule_title_ar
+        : ((lang === 'both' && itemData.rule_title_ar && itemData.rule_title_ar !== itemData.rule_title)
+          ? (itemData.rule_title_ar + (itemData.rule_title ? ' · ' + itemData.rule_title : ''))
+          : (itemData.rule_title || itemData.rule_title_ar || ''));
+      var rBody = (lang === 'ar' && hasArRule)
+        ? _bookHtml(itemData.rule_body_ar)
+        : ((lang === 'both' && hasArRule)
+          ? ('<div dir="rtl" style="margin-bottom:6px">' + _bookHtml(itemData.rule_body_ar) + '</div><div dir="ltr" style="color:var(--muted,#475569)">' + _bookHtml(itemData.rule_body || '') + '</div>')
           : _bookHtml(itemData.rule_body));
       ruleHtml = '<details class="cs-book-rule-box" style="margin:10px 0 14px;background:var(--paper-2,#f8fafc);border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:8px 12px">'
         + '<summary style="cursor:pointer;font-weight:700;font-size:.86rem;color:var(--indigo,#1e3a6e)">📘 ' + _bookEsc(isArOnly ? 'القاعدة والقانون: ' : 'Rule & Law Reference: ') + _bookEsc(rTitle) + '</summary>'
@@ -2747,10 +2869,11 @@
       var wasAnswered = _isQuestionAnswered(i);
       var okNow = wasAnswered && (parseInt(currentAns, 10) === itemData.answer);
       var ansText = (isArOnly ? choicesArList : choicesList)[itemData.answer] || '';
-      var solContent = lang === 'ar'
-        ? '<div dir="rtl">' + _bookHtml(itemData.sol_ar || itemData.sol) + '</div>'
-        : (lang === 'both'
-          ? ('<div dir="rtl" style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#cbd5e1)">' + _bookHtml(itemData.sol_ar || itemData.sol) + '</div><div dir="ltr" style="color:var(--muted,#334155)">' + _bookHtml(itemData.sol) + '</div>')
+      var hasArSol = Boolean(itemData.sol_ar && itemData.sol_ar !== itemData.sol);
+      var solContent = (lang === 'ar' && hasArSol)
+        ? '<div dir="rtl">' + _bookHtml(itemData.sol_ar) + '</div>'
+        : ((lang === 'both' && hasArSol)
+          ? ('<div dir="rtl" style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#cbd5e1)">' + _bookHtml(itemData.sol_ar) + '</div><div dir="ltr" style="color:var(--muted,#334155)">' + _bookHtml(itemData.sol) + '</div>')
           : ('<div dir="ltr">' + _bookHtml(itemData.sol) + '</div>'));
       var fbStyle = !wasAnswered
         ? 'background:#eef2ff;border:1px solid #93c5fd;color:#1e3a8a'
@@ -2830,36 +2953,44 @@
     _bookBankState.sectionFilter = sectionFilter || 'all';
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
 
+    var bt = _bookBankState.bookTrack;
+    var trackMeta = BOOK_TRACK_META[bt] || BOOK_TRACK_META.qudrat;
     var allWrapped = (idxData.items || []).map(function (it) {
       return Object.assign({}, it, {
         origIdx: it.idx,
         type: 'mcq',
         fixedChoices: Boolean(it.isQC),
-        calc: false
+        calc: Boolean(trackMeta.calc)
       });
     });
 
     if (_bookBankState.mode === 'timed') {
-      // Sample 25 balanced questions from current filters for 25-minute Qiyas simulation
+      var targetTimedQs = trackMeta.timedQs || 25;
+      var targetTimedMin = trackMeta.timedMin || 25;
       var cand = allWrapped.filter(function (it) {
         if (_bookBankState.chapterFilter !== 'all' && it.chapter !== _bookBankState.chapterFilter) return false;
         if (_bookBankState.sectionFilter !== 'all' && it.section !== _bookBankState.sectionFilter) return false;
         return true;
       });
       if (!cand.length) cand = allWrapped;
-      var step = Math.max(1, Math.floor(cand.length / 25));
       var picked = [];
-      for (var k = 0; k < cand.length && picked.length < 25; k += step) {
-        picked.push(cand[k]);
+      if (_bookBankState.packId === 'exams') {
+        // Contiguous full-length Model Test (38 or 40 sequential questions)
+        picked = cand.slice(0, targetTimedQs);
+      } else {
+        var step = Math.max(1, Math.floor(cand.length / targetTimedQs));
+        for (var k = 0; k < cand.length && picked.length < targetTimedQs; k += step) {
+          picked.push(cand[k]);
+        }
       }
-      _paper = Object.assign({}, _paper, { bookBankMode: 'timed', minutes: 25, qCount: picked.length });
+      _paper = Object.assign({}, _paper, { bookBankMode: 'timed', minutes: targetTimedMin, qCount: picked.length });
       _pool = picked;
       _answers = {};
       _flags = {};
       _curIdx = 0;
       _viewMode = 'cbt';
       _isSubmitted = false;
-      _secs = 25 * 60;
+      _secs = targetTimedMin * 60;
       _totalSecs = _secs;
       _hydrateBookBankItems(_pool.map(function (_q, idx) { return idx; })).then(function () {
         _renderBookBankActiveQuestion();
@@ -2951,8 +3082,9 @@
 
   function _openBookPackCBT(bookTrack, packId, opts) {
     opts = opts || {};
-    bookTrack = (bookTrack === 'tahsili') ? 'tahsili' : 'qudrat';
-    packId = String(packId || (bookTrack === 'qudrat' ? 'q1' : 'p1')).toLowerCase().trim();
+    bookTrack = BOOK_TRACK_META[bookTrack] ? bookTrack : 'qudrat';
+    var trackMeta = BOOK_TRACK_META[bookTrack];
+    packId = String(packId || (trackMeta.packs[0] && trackMeta.packs[0][0]) || 'q1').toLowerCase().trim();
     _trackId = opts.hostTrack || bookTrack;
     _pidx = 0;
     _curIdx = 0;
@@ -2974,13 +3106,13 @@
     if (body) {
       body.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)">'
         + '<div class="ai-spinner" style="margin:0 auto 16px"></div>'
-        + '<p style="font-size:1.05rem;font-weight:600;margin-bottom:6px">Preparing ' + (bookTrack === 'qudrat' ? 'Qudrat GAT' : 'Tahsili SAAT') + ' Complete Book CBT (' + packId.toUpperCase() + ')…</p>'
-        + '<p style="font-size:.85rem;color:var(--muted,#64748b)">Loading rules, high-resolution diagrams, and bilingual solutions</p>'
+        + '<p style="font-size:1.05rem;font-weight:600;margin-bottom:6px">Preparing ' + _bookEsc(trackMeta.label) + ' Complete Book CBT (' + _bookEsc(packId.toUpperCase()) + ')…</p>'
+        + '<p style="font-size:.85rem;color:var(--muted,#64748b)">Loading rules, diagrams, and worked solutions</p>'
         + '</div>';
     }
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Qudrat and Tahsili Complete Book CBT Simulator');
+    overlay.setAttribute('aria-label', trackMeta.label + ' Complete Book CBT Simulator');
     overlay.classList.add('show');
     _enterCBTModalLock();
 
@@ -2998,12 +3130,13 @@
         fullFlags: saved.flags || {},
         lastOrigIdx: saved.lastOrigIdx || 0
       };
-      var langNow = _activeExamLang(_trackId);
+      var langNow = trackMeta.bilingual ? _activeExamLang(_trackId) : 'en';
+      var hasCalc = Boolean(trackMeta.calc);
       _paper = {
         name: (langNow === 'ar' && idxData.title_ar) ? idxData.title_ar : idxData.title,
         minutes: 0,
         qCount: idxData.total,
-        calc: false,
+        calc: hasCalc,
         isBookBank: true,
         bookTrack: bookTrack,
         bookPackId: packId,
@@ -3011,10 +3144,13 @@
       };
       var titleEl = document.getElementById('mock-exam-title');
       if (titleEl) {
-        titleEl.innerHTML = '<span>' + _bookEsc(_paper.name) + '</span> <span style="background:#b91c1c;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0">🚫 No Calc</span>';
+        var badgeHtml = hasCalc
+          ? '<span style="background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600;white-space:nowrap;flex-shrink:0">🖩 Calc</span>'
+          : '<span style="background:#b91c1c;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0">🚫 No Calc</span>';
+        titleEl.innerHTML = '<span>' + _bookEsc(_paper.name) + '</span> ' + badgeHtml;
       }
       if (typeof window.setFloatingCalcLocked === 'function') {
-        window.setFloatingCalcLocked(true, _paper.name);
+        window.setFloatingCalcLocked(!hasCalc, _paper.name);
       }
       var hdr = document.getElementById('mock-exam-header');
       if (hdr) {
@@ -3026,13 +3162,19 @@
           var timerEl = document.getElementById('mock-exam-timer');
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
-        var curLang = _activeExamLang(_trackId);
-        var langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
-          + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
-          + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-          + '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>'
-          + '</div>';
-        toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, '');
+        var calcBtnHtml = hasCalc
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
+          : '';
+        var langToggleHtml = '';
+        if (trackMeta.bilingual) {
+          var curLang = _activeExamLang(_trackId);
+          langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
+            + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
+            + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
+            + '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>'
+            + '</div>';
+        }
+        toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);
       }
       _applyBookBankPool(_bookBankState.mode, _bookBankState.chapterFilter, _bookBankState.sectionFilter);
     }).catch(function (err) {
@@ -3045,6 +3187,10 @@
       }
     });
   }
+
+  window.openBookPackCBT = function (bookTrack, packId, opts) {
+    return _openBookPackCBT(bookTrack, packId, opts);
+  };
 
   window.openQudratBankCBT = function (packId, opts) {
     return _openBookPackCBT('qudrat', packId || 'q1', opts);
@@ -3446,7 +3592,8 @@
       var bbSubPool = [];
       var bbSubAnswers = {};
       var bbSubFlags = {};
-      var bbLang = _activeExamLang(_trackId);
+      var bbMeta = BOOK_TRACK_META[_bookBankState.bookTrack] || BOOK_TRACK_META.qudrat;
+      var bbLang = bbMeta.bilingual ? _activeExamLang(_trackId) : 'en';
       bTargetIdxs.forEach(function (origPos, newPos) {
         var qObj = _pool[origPos];
         var bItem = _getCachedBookBankItem(qObj) || {};
@@ -3454,10 +3601,11 @@
         if (_answers[origPos] !== undefined) bbSubAnswers[newPos] = _answers[origPos];
         if (_flags[origPos]) bbSubFlags[newPos] = true;
         bbHtml += _buildBookBankQCardHtml(qObj, newPos, bItem, true);
-        var bSol = (bbLang === 'ar')
-          ? _bookHtml(bItem.sol_ar || bItem.sol || '')
-          : (bbLang === 'both'
-            ? (_bookHtml(bItem.sol_ar || '') + '<hr style="border:none;border-top:1px dashed #cbd5e1;margin:6px 0">' + _bookHtml(bItem.sol || ''))
+        var hasArS = Boolean(bItem.sol_ar && bItem.sol_ar !== bItem.sol);
+        var bSol = (bbLang === 'ar' && hasArS)
+          ? _bookHtml(bItem.sol_ar)
+          : ((bbLang === 'both' && hasArS)
+            ? (_bookHtml(bItem.sol_ar) + '<hr style="border:none;border-top:1px dashed #cbd5e1;margin:6px 0">' + _bookHtml(bItem.sol || ''))
             : _bookHtml(bItem.sol || ''));
         bbPoolMeta.push({
           answer: typeof bItem.answer === 'number' ? bItem.answer : qObj.answer,
