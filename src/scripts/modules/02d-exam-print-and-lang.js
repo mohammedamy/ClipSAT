@@ -50,6 +50,21 @@
     document.querySelectorAll('.cs-lt-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-lang') === lang);
     });
+    if (typeof window._renderFig === 'function') {
+      document.querySelectorAll('[data-fig-spec]').forEach(function (el) {
+        try {
+          var raw = el.getAttribute('data-fig-spec');
+          if (!raw) return;
+          var spec = JSON.parse(raw);
+          if (lang === 'ar') spec._lang = 'ar';
+          else if (lang === 'en') spec._lang = 'en';
+          var rendered = window._renderFig(spec);
+          if (rendered && !el.querySelector('.cs-live-slopefield')) {
+            el.innerHTML = rendered;
+          }
+        } catch (_e) { }
+      });
+    }
   }
   window.ClipSATSetExamLang = setExamLang;
 

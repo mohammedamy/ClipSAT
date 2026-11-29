@@ -1226,6 +1226,7 @@
     function _hydrateSlot(el) {
       if (!el || !el.hasAttribute('data-lazy-fig')) return Promise.resolve();
       var raw = el.getAttribute('data-lazy-fig');
+      el.setAttribute('data-fig-spec', raw || '');
       el.removeAttribute('data-lazy-fig');
       if (!raw) return Promise.resolve();
       if (typeof window._renderFig === 'function') {

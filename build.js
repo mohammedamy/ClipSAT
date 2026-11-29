@@ -252,7 +252,7 @@ if (ixTracks.length && !ixInjected) {
   let before = 0, after = 0;
   exTracks.forEach((t) => {
     const src = fs.readFileSync(path.join(exDir, t + '.js'), 'utf8').trim();
-    const minified = UglifyJS.minify(src, { compress: false, mangle: false });
+    const minified = UglifyJS.minify(src, MINIFY_OPTS);
     if (minified.error) throw new Error(`explorers/${t}.js failed to minify: ${minified.error.message}`);
     write(path.join(outDir, t + '.js'), minified.code);
     before += src.length; after += minified.code.length;

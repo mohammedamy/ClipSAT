@@ -85,7 +85,7 @@ var PATHWAYS = {
       { id: 'mvc', code: '∇', name: 'Multivariable Calculus', tag: 'Vector Fields' },
       { id: 'odes', code: 'dy/dx', name: 'Differential Equations', tag: 'Modeling' }
     ],
-    features: 'Dedicated NSMO of KSA & KAUST KMC subsections, 15 interactive Olympiad labs, 3D vector fields, matrix transformation visualizers, and 1,440 Olympiad problems.',
+    features: 'Dedicated NSMO of KSA & KAUST KMC subsections, 15 interactive Olympiad labs, 3D vector fields, matrix transformation visualizers, and 1,910 Olympiad problems.',
     cat: 'univ'
   },
   foundation: {
@@ -183,7 +183,7 @@ var TRACK_DESCRIPTORS = {
   alg2: { code: 'ALG-2', icon: 'f(x)', name: 'Algebra 2', desc: 'Rational, radical, exponential/logarithmic functions' },
   precalc: { code: 'PRECALC', icon: 'sin', name: 'Pre-Calculus', desc: 'Unit circle, vectors, complex numbers & limits' },
   calculus: { code: 'CALC', icon: '∫', name: 'Calculus', desc: 'Differential & integral calculus foundations' },
-  act: { code: 'ACT', icon: '36', name: 'ACT Math', desc: '60 questions in 60 minutes pacing & strategies' },
+  act: { code: 'ACT', icon: '36', name: 'ACT Math', desc: '45 questions in 50 minutes pacing & strategies' },
   est: { code: 'EST-1', icon: '🇪🇬', name: 'EST I Math', desc: 'Egyptian Scholastic Test Part 1 (Calc & Non-Calc)' },
   est2: { code: 'EST-2', icon: 'EST²', name: 'EST II Math (Level 1 & 2)', desc: 'Advanced subject tests in Math 1 & Math 2' },
   linalg: { code: '[A]', icon: ' матрицы', name: 'Linear Algebra', desc: 'Vectors, matrices, eigenvalues & linear maps' },

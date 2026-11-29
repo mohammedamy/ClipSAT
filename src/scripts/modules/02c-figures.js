@@ -6040,28 +6040,156 @@ function renderTwoWayTable(s){
     return out;
   }
 
+  function _stripFigDebugSuffix(s) {
+    if (typeof s !== 'string') return s;
+    return s
+      .replace(/\s*\((?:Model|Card|Item|Branch|Exhibit)?\s*#?\d+\)/gi, '')
+      .replace(/\s*\((?:نموذج|مقارنة|فرع|تدريب)\s*#?\d+\)/g, '')
+      .replace(/\s+#\d+\b/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  var _FIG_AR_FALLBACKS = {
+    'Total': 'المجموع',
+    'Mean': 'المتوسط',
+    'Median': 'الوسيط',
+    'Mode': 'المنوال',
+    'Frequency': 'التكرار',
+    'Shaded Region': 'المنطقة المظللة',
+    'Shaded Area': 'المساحة المظللة',
+    'Mathematical Figure': 'شكل هندسي',
+    'Mathematical Diagram': 'شكل رياضي',
+    'Polygon Diagram': 'مضلع هندسي',
+    'Normal Distribution': 'التوزيع الطبيعي',
+    'First Share': 'النصيب الأول',
+    'Second Share': 'النصيب الثاني',
+    'Pass': 'ناجح',
+    'Fail': 'راسب',
+    'Science': 'علمي',
+    'Engineering': 'هندسي',
+    'Literary': 'أدبي',
+    'Angle': 'الزاوية',
+    'Radius': 'نصف القطر',
+    'Diameter': 'القطر',
+    'Perimeter': 'المحيط',
+    'Area': 'المساحة',
+    'Volume': 'الحجم',
+    'Height': 'الارتفاع',
+    'Base': 'القاعدة',
+    'Length': 'الطول',
+    'Width': 'العرض',
+    'Probability': 'الاحتمال',
+    'Value': 'القيمة',
+    'Count': 'العدد',
+    'Score': 'الدرجة',
+    'Distance': 'المسافة',
+    'Speed': 'السرعة',
+    'Time': 'الزمن',
+    'Profit': 'الربح',
+    'Loss': 'الخسارة',
+    'Year': 'السنة',
+    'Month': 'الشهر',
+    'Day': 'اليوم',
+    'Quantity A': 'القيمة الأولى',
+    'Quantity B': 'القيمة الثانية',
+    'Column A': 'العمود أ',
+    'Column B': 'العمود ب',
+    'Line': 'المستقيم',
+    'Boys': 'الطلاب',
+    'Girls': 'الطالبات',
+    'Male': 'ذكور',
+    'Female': 'إناث',
+    'Students': 'الطلاب',
+    'Teachers': 'المعلمون',
+    'Sales': 'المبيعات',
+    'Revenue': 'الإيرادات',
+    'Cost': 'التكلفة',
+    'Group': 'الفئة',
+    'Case': 'الحالة'
+  };
+
+  function _translateFigTextAr(val) {
+    if (typeof val !== 'string' || !val) return val;
+    var s = _stripFigDebugSuffix(val);
+    if (/[\u0600-\u06FF]/.test(s)) return s;
+    if (_FIG_AR_FALLBACKS[s]) return _FIG_AR_FALLBACKS[s];
+    var out = s;
+    out = out
+      .replace(/\bFirst Share\b/g, 'النصيب الأول')
+      .replace(/\bSecond Share\b/g, 'النصيب الثاني')
+      .replace(/\bRatio Split\b/g, 'توزيع النسبة')
+      .replace(/\bComparing\b/g, 'مقارنة')
+      .replace(/\bNormal Distribution\b/g, 'التوزيع الطبيعي')
+      .replace(/\bPolygon\b/g, 'مضلع')
+      .replace(/\bTriangle\b/g, 'مثلث')
+      .replace(/\bCircle\b/g, 'دائرة')
+      .replace(/\bRectangle\b/g, 'مستطيل')
+      .replace(/\bSquare\b/g, 'مربع')
+      .replace(/\bQuarterly Output\b/g, 'الإنتاج الربع سنوي')
+      .replace(/\bQuarterly\b/g, 'ربع سنوي')
+      .replace(/\bBoys\b/g, 'الطلاب')
+      .replace(/\bGirls\b/g, 'الطالبات')
+      .replace(/\bGroup\b/g, 'الفئة')
+      .replace(/\bCase\b/g, 'الحالة')
+      .replace(/\bBranch\b/g, 'الفرع')
+      .replace(/\bTotal\b/g, 'المجموع')
+      .replace(/\bMean\b/g, 'المتوسط')
+      .replace(/\bMedian\b/g, 'الوسيط')
+      .replace(/\bFrequency\b/g, 'التكرار')
+      .replace(/\bparts\b/g, 'أجزاء')
+      .replace(/\bSAR\b/g, 'ريال');
+    return out;
+  }
+
   function _localizeFigSpec(spec) {
     if (!spec || typeof spec !== 'object') return spec;
-    var isAr = (typeof document !== 'undefined' && document.documentElement && (
-      document.documentElement.lang === 'ar' ||
-      document.documentElement.dir === 'rtl' ||
-      (document.body && document.body.classList.contains('ar'))
-    ));
-    if (!isAr) return spec;
+    var isAr = (spec._lang === 'en') ? false : (Boolean(spec._lang === 'ar') ||
+      (typeof window !== 'undefined' && window.CLIPSAT_LOCALE === 'ar') ||
+      (typeof document !== 'undefined' && document.documentElement && (
+        document.documentElement.lang === 'ar' ||
+        document.documentElement.dir === 'rtl' ||
+        (document.body && (
+          document.body.classList.contains('ar') ||
+          document.body.classList.contains('rtl') ||
+          document.body.classList.contains('cs-lang-ar')
+        ))
+      )));
     var out = Object.assign({}, spec);
-    if (out.title_ar) out.title = out.title_ar;
+    if (typeof out.title === 'string') out.title = _stripFigDebugSuffix(out.title);
+    if (typeof out.caption === 'string') out.caption = _stripFigDebugSuffix(out.caption);
+    if (!isAr) return out;
+    if (out.title_ar) out.title = _stripFigDebugSuffix(out.title_ar);
+    else if (typeof out.title === 'string') out.title = _translateFigTextAr(out.title);
     if (out.xlabel_ar) out.xlabel = out.xlabel_ar;
+    else if (typeof out.xlabel === 'string') out.xlabel = _translateFigTextAr(out.xlabel);
     if (out.ylabel_ar) out.ylabel = out.ylabel_ar;
+    else if (typeof out.ylabel === 'string') out.ylabel = _translateFigTextAr(out.ylabel);
+    if (out.caption_ar) out.caption = _stripFigDebugSuffix(out.caption_ar);
+    else if (typeof out.caption === 'string') out.caption = _translateFigTextAr(out.caption);
+    if (out.corner_ar) out.corner = out.corner_ar;
+    if (out.labelA_ar) out.labelA = out.labelA_ar;
+    if (out.labelB_ar) out.labelB = out.labelB_ar;
+    if (out.uLabel_ar) out.uLabel = out.uLabel_ar;
+    if (Array.isArray(out.headers_ar)) out.headers = out.headers_ar;
+    if (Array.isArray(out.categories_ar)) out.categories = out.categories_ar;
     if (Array.isArray(out.rows_ar)) out.rows = out.rows_ar;
     if (Array.isArray(out.cols_ar)) out.cols = out.cols_ar;
-    var arrKeys = ['points', 'curves', 'functions', 'fns', 'segments', 'bars', 'slices', 'vlines', 'hlines', 'labels', 'annotations'];
+    var arrKeys = ['points', 'curves', 'functions', 'fns', 'segments', 'bars', 'data', 'slices', 'series', 'vlines', 'hlines', 'labels', 'annotations', 'shapes', 'groups'];
     arrKeys.forEach(function (ak) {
       if (Array.isArray(out[ak])) {
         out[ak] = out[ak].map(function (el) {
-          if (el && typeof el === 'object' && el.label_ar) {
+          if (el && typeof el === 'object') {
             var c = Object.assign({}, el);
-            c.label = el.label_ar;
+            if (el.label_ar) c.label = el.label_ar;
+            else if (typeof el.label === 'string') c.label = _translateFigTextAr(el.label);
+            if (el.name_ar) c.name = el.name_ar;
+            if (el.text_ar) c.text = el.text_ar;
+            if (el.caption_ar) c.caption = el.caption_ar;
             return c;
+          }
+          if (typeof el === 'string' && ak === 'labels') {
+            return _translateFigTextAr(el);
           }
           return el;
         });

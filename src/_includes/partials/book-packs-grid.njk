@@ -1,0 +1,50 @@
+{% import "partials/_bilingual.njk" as bl with context %}
+{% set qudratBooks = [
+  { id: 'q1', badgeEn: 'Book 1 · Foundations', badgeAr: 'الكتاب 1 · التأسيس', titleEn: 'Qudrat Book 1 — Arithmetic, Algebra & Foundations (1,313 Qs)', titleAr: 'القدرات الكتاب 1 — التأسيس والحساب والجبر والهندسة (1,313 سؤالًا)', descEn: '94 authentic laws · 60 diagrams · 210 Quantitative Comparisons · 1,313 solved questions.', descAr: '94 قاعدة معتمدة · 60 شكلًا توضيحيًا · 210 مقارنة كمية · 1,313 سؤالًا محلولًا.', file: 'Qudrat_1_GAT_ClipSAT', cls: 'easy' },
+  { id: 'q2', badgeEn: 'Book 2 · Standard Bank', badgeAr: 'الكتاب 2 · بنك الاختبارات', titleEn: 'Qudrat Book 2 — Complete Timed Bank & Diagrams (575 Qs)', titleAr: 'القدرات الكتاب 2 — بنك الاختبارات القياسي والرسوم (575 سؤالًا)', descEn: '128 high-res diagrams · 82 Quantitative Comparisons · 23 structured practice tests.', descAr: '128 رسمًا هندسيًا عالي الدقة · 82 مقارنة كمية · 23 نموذج اختبار قياسي.', file: 'Qudrat_2_GAT_ClipSAT', cls: 'medium' },
+  { id: 'q3', badgeEn: 'Book 3 · Visual Data', badgeAr: 'الكتاب 3 · البيانات والرسوم', titleEn: 'Qudrat Book 3 — Charts, Graphs & Tables Mastery (370 Qs)', titleAr: 'القدرات الكتاب 3 — إتقان الرسوم البيانية والجداول (370 سؤالًا)', descEn: '370 visual chart & graph problems (100% diagram coverage) · 7 core chart rules.', descAr: '370 سؤالًا بالرسوم البيانية والأعمدة والقطاعات الدائرية · 7 قواعد تحليلية.', file: 'Qudrat_3_GAT_ClipSAT', cls: 'easy' },
+  { id: 'q4', badgeEn: 'Book 4 · Master Guide', badgeAr: 'الكتاب 4 · الدليل الشامل', titleEn: 'Qudrat Book 4 — Complete Mastery & Laws Compendium (2,162 Qs)', titleAr: 'القدرات الكتاب 4 — الدليل الشامل والقوانين المتكاملة (2,162 سؤالًا)', descEn: '143 core rules · 415 diagrams · 450 Quantitative Comparisons · worked shortcuts.', descAr: '143 قانونًا أساسيًا · 415 شكلًا توضيحيًا · 450 مقارنة كمية · طرق حل سريعة.', file: 'Qudrat_4_GAT_ClipSAT', cls: 'medium' },
+  { id: 'q5', badgeEn: 'Book 5 · Mock Models', badgeAr: 'الكتاب 5 · نماذج حديثة', titleEn: 'Qudrat Book 5 — Computerized Exam Models Bank (604 Qs)', titleAr: 'القدرات الكتاب 5 — نماذج اختبارات المحوسب الحديثة (604 أسئلة)', descEn: '155 diagrams · 128 Quantitative Comparisons · authentic 24-question Qiyas sets.', descAr: '155 رسمًا توضيحيًا · 128 مقارنة كمية · نماذج محوسب حديثة متكاملة.', file: 'Qudrat_5_GAT_ClipSAT', cls: 'hard' },
+  { id: 'q6', badgeEn: 'Book 6 · Extended Bank', badgeAr: 'الكتاب 6 · المنهج الموسع', titleEn: 'Qudrat Book 6 — Extended Quantitative Encyclopedia (2,572 Qs)', titleAr: 'القدرات الكتاب 6 — الموسوعة الكمية الكاملة والشاملة (2,572 سؤالًا)', descEn: '144 comprehensive rules · 382 diagrams · 593 Quantitative Comparisons · full proofs.', descAr: '144 قاعدة شاملة · 382 رسمًا هندسيًا · 593 مقارنة كمية · شروحات تفصيلية.', file: 'Qudrat_6_GAT_ClipSAT', cls: 'medium' },
+  { id: 'q7', badgeEn: 'Book 7 · Intensive Drill', badgeAr: 'الكتاب 7 · مراجعة مكثفة', titleEn: 'Qudrat Book 7 — Intensive Final Tajmeeat Bank (476 Qs)', titleAr: 'القدرات الكتاب 7 — بنك التجميعات النهائي المكثف (476 سؤالًا)', descEn: '126 diagrams · 111 Quantitative Comparisons · high-yield speed drills.', descAr: '126 شكلًا هندسيًا · 111 مقارنة كمية · تدريبات سرعة عالية التركيز.', file: 'Qudrat_7_GAT_ClipSAT', cls: 'hard' }
+] %}
+{% set tahsiliBooks = [
+  { id: 'p1', badgeEn: 'Part 1 · Core Syllabus', badgeAr: 'الجزء 1 · المنهج الأساسي', titleEn: 'Tahsili Part 1 — Logic, Geometry, Polygons & Matrices (1,427 Qs)', titleAr: 'التحصيلي الجزء 1 — المنطق والهندسة والمصفوفات والقطوع (1,427 سؤالًا)', descEn: '89 SAAT curriculum rules · 244 diagrams · step-by-step proofs & distractors.', descAr: '89 قانونًا منهجيًا · 244 رسمًا هندسيًا وبيانيًا · حلول تفصيلية محققة.', file: 'Tahsili_Math_Part1_ClipSAT', cls: 'easy' },
+  { id: 'p2', badgeEn: 'Part 2 · Advanced Math', badgeAr: 'الجزء 2 · الرياضيات المتقدمة', titleEn: 'Tahsili Part 2 — Logs, Conics, Trig, Vectors & Calculus (1,322 Qs)', titleAr: 'التحصيلي الجزء 2 — اللوغاريتمات والمتجهات والتفاضل والتكامل (1,322 سؤالًا)', descEn: '81 core SAAT laws · 174 graphs & curves · limits, derivatives, and integrals.', descAr: '81 قاعدة متقدمة · 174 منحنى وتمثيلًا بيانيًا · النهايات والمشتقات والتكامل.', file: 'Tahsili_Math_Part2_ClipSAT', cls: 'medium' },
+  { id: 'p3', badgeEn: 'Part 3 · Full Mocks', badgeAr: 'الجزء 3 · اختبارات شاملة', titleEn: 'Tahsili Part 3 — Complete Timed SAAT Exam Papers (400 Qs)', titleAr: 'التحصيلي الجزء 3 — بنوك الاختبارات التحصيلية الكاملة (400 سؤال)', descEn: '111 diagrams · balanced difficulty across secondary Grades 10–12 mathematics.', descAr: '111 رسمًا بيانيًا · نماذج تحصيلية شاملة للصفوف الثانوية الثلاثة.', file: 'Tahsili_Math_Part3_ClipSAT', cls: 'hard' },
+  { id: 'p4', badgeEn: 'Part 4 · Intensive Review', badgeAr: 'الجزء 4 · مراجعة نهائية', titleEn: 'Tahsili Part 4 — High-Yield Sprint & Final Mocks (250 Qs)', titleAr: 'التحصيلي الجزء 4 — المراجعة السريعة والاختبارات النهائية (250 سؤالًا)', descEn: '70 diagrams · high-frequency ETEC exam items & rapid verification steps.', descAr: '70 شكلًا توضيحيًا · أهم تجميعات قياس المتكررة مع خطوات التحقق السريع.', file: 'Tahsili_Math_Part4_ClipSAT', cls: 'hard' }
+] %}
+
+{% if trackId == 'qudrat' or trackId == 'gaten' %}
+<div class="cs-sat-packs-grid" aria-label="Qudrat Complete Books 1 to 7">
+  {% for bk in qudratBooks %}
+  <div class="cs-sat-pack-card">
+    <span class="cs-sat-pack-badge {{ bk.cls }}">{{ bl.text({"en": bk.badgeEn, "ar": bk.badgeAr}) }}</span>
+    <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
+    <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
+    <div class="cs-sat-pack-actions">
+      <button type="button" class="btn primary" onclick="openQudratBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
+      <a class="btn" href="/downloads/qudrat/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">{{ bl.text({"en": "📄 Book PDF", "ar": "📄 الكتاب PDF"}) }}</a>
+      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener">{{ bl.text({"en": "📝 Word", "ar": "📝 وورد DOCX"}) }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if trackId == 'tahsili' or trackId == 'gaten' %}
+<div class="cs-sat-packs-grid" aria-label="Tahsili Complete Parts 1 to 4" style="{% if trackId == 'gaten' %}margin-top:16px{% endif %}">
+  {% for bk in tahsiliBooks %}
+  <div class="cs-sat-pack-card">
+    <span class="cs-sat-pack-badge {{ bk.cls }}">{{ bl.text({"en": bk.badgeEn, "ar": bk.badgeAr}) }}</span>
+    <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
+    <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
+    <div class="cs-sat-pack-actions">
+      <button type="button" class="btn primary" onclick="openTahsiliBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
+      <a class="btn" href="/downloads/tahsili/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">{{ bl.text({"en": "📄 Book PDF", "ar": "📄 الكتاب PDF"}) }}</a>
+      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener">{{ bl.text({"en": "📝 Word", "ar": "📝 وورد DOCX"}) }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

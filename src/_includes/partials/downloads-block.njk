@@ -130,7 +130,28 @@
         <button type="button" class="btn ghost" onclick="openSatBankCBT('hard')">{{ bl.text({"en": "💻 Open CBT", "ar": "💻 محاكي CBT"}) }}</button>
       </div>
     </div>
+    <div class="cs-sat-pack-card">
+      <span class="cs-sat-pack-badge easy">{{ bl.text({"en": "★ Complete Course", "ar": "★ الكتاب الشامل"}) }}</span>
+      <h4>{{ bl.text({"en": "Digital SAT® Math Complete Course Book", "ar": "الكتاب الكامل لمنهج رياضيات Digital SAT®"}) }}</h4>
+      <p>{{ bl.text({"en": "Full ClipSAT Digital SAT® Math textbook with worked examples, formulas, and practice sets (PDF & Word).", "ar": "المرجع الكامل لمنهج رياضيات Digital SAT® مع الأمثلة المحلولة والقوانين والتدريبات (PDF و Word)."}) }}</p>
+      <div class="cs-sat-pack-actions">
+        <a class="btn primary" href="/downloads/sat/bank-packs/ClipSAT_Digital_SAT_Math_Complete_Course.pdf" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'ClipSAT Digital SAT Math Complete Course PDF'):true">{{ bl.text({"en": "📄 Course PDF", "ar": "📄 الكتاب PDF"}) }}</a>
+        <a class="btn ghost" href="/downloads/sat/bank-packs/ClipSAT_Digital_SAT_Math_Complete_Course.docx" target="_blank" rel="noopener">{{ bl.text({"en": "📝 Word DOCX", "ar": "📝 ملف وورد"}) }}</a>
+      </div>
+    </div>
   </div>
+  {% elif trackId == 'qudrat' %}
+  <h3 style="margin-top:26px">{{ bl.text({"en": "Qudrat GAT Complete Books 1–7 (8,072 Questions · Interactive CBT + PDF & DOCX)", "ar": "سلسلة كتب القدرات الكمي الكاملة 1–7 (8,072 سؤالًا · محاكي CBT + PDF و Word)"}) }}</h3>
+  <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Solve every question from all 7 Qudrat books directly inside the bilingual CBT simulator (388 rules & 1,636 diagrams) or download printable PDF/Word editions.", "ar": "تدرّب على جميع أسئلة كتب القدرات السبعة داخل المحاكي التفاعلي CBT (388 قانونًا و1,636 رسمًا توضيحيًا) أو نزّل الكتب بصيغة PDF و Word."}) }}</p>
+  {% include "partials/book-packs-grid.njk" %}
+  {% elif trackId == 'tahsili' %}
+  <h3 style="margin-top:26px">{{ bl.text({"en": "Tahsili SAAT Complete Parts 1–4 (3,399 Questions · Interactive CBT + PDF & DOCX)", "ar": "سلسلة كتب التحصيلي رياضيات الكاملة أجزاء 1–4 (3,399 سؤالًا · محاكي CBT + PDF و Word)"}) }}</h3>
+  <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Practice all 4 Tahsili Math volumes in bilingual CBT mode (170 SAAT rules & 599 high-res graphs) or download printable PDF/Word editions.", "ar": "تدرّب على أجزاء التحصيلي الأربعة كاملة داخل المحاكي التفاعلي CBT (170 قانونًا و599 رسمًا بيانيًا) أو نزّل الكتب بصيغة PDF و Word."}) }}</p>
+  {% include "partials/book-packs-grid.njk" %}
+  {% elif trackId == 'gaten' %}
+  <h3 style="margin-top:26px">{{ bl.text({"en": "Complete English GAT & SAAT Books 1–11 (11,471 Questions · Interactive CBT + PDF & DOCX)", "ar": "جميع كتب القدرات والتحصيلي باللغة الإنجليزية (11,471 سؤالًا · محاكي CBT + PDF و Word)"}) }}</h3>
+  <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Full interactive CBT access and downloadable PDF/DOCX packs for Qudrat GAT Books 1–7 (8,072 Qs) and Tahsili SAAT Parts 1–4 (3,399 Qs).", "ar": "وصول كامل إلى جميع كتب القدرات (1–7) والتحصيلي (1–4) عبر محاكي CBT وملفات PDF و Word."}) }}</p>
+  {% include "partials/book-packs-grid.njk" %}
   {% endif %}
 
   {% if info.worksheetHeadingPlain %}

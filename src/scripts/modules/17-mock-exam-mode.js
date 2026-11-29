@@ -28,10 +28,16 @@
   var _satBankState = null;
   var _satBankIndexCache = {};
   var _satBankShardCache = {};
+  var _bookBankState = null;
+  var _bookBankIndexCache = {};
+  var _bookBankShardCache = {};
 
   function _isTestingMode() {
     if (_paper && _paper.isSatBank) {
       return Boolean(_satBankState && _satBankState.mode === 'module');
+    }
+    if (_paper && _paper.isBookBank) {
+      return Boolean(_bookBankState && _bookBankState.mode === 'timed');
     }
     return !_cbtPracticeMode;
   }
@@ -527,10 +533,21 @@
   var PAPERS = {
     qudrat: [
       { name: 'القسم الكمي — اختبار محوسب كامل (Qudrat CBT)', minutes: 25, qCount: 24, calc: false, qcRatio: 0.292, domains: ['arithmetic', 'algebra', 'geometry', 'ratio', 'percent', 'speed', 'comparison'] },
-      { name: 'قسم المقارنات الرياضية (Quantitative Comparisons)', minutes: 20, qCount: 20, calc: false, qcOnly: true, domains: ['comparison', 'arithmetic', 'geometry'] }
+      { name: 'قسم المقارنات الرياضية (Quantitative Comparisons)', minutes: 20, qCount: 20, calc: false, qcOnly: true, domains: ['comparison', 'arithmetic', 'geometry'] },
+      { name: 'القدرات الكتاب 1: التأسيس والحساب المتقدم (1,313 Qs)', minutes: 0, qCount: 1313, calc: false, bookTrack: 'qudrat', bookPackId: 'q1' },
+      { name: 'القدرات الكتاب 2: بنك الاختبارات القياسي (575 Qs)', minutes: 0, qCount: 575, calc: false, bookTrack: 'qudrat', bookPackId: 'q2' },
+      { name: 'القدرات الكتاب 3: الرسوم البيانية والبيانات (370 Qs)', minutes: 0, qCount: 370, calc: false, bookTrack: 'qudrat', bookPackId: 'q3' },
+      { name: 'القدرات الكتاب 4: الدليل المتقن الشامل (2,162 Qs)', minutes: 0, qCount: 2162, calc: false, bookTrack: 'qudrat', bookPackId: 'q4' },
+      { name: 'القدرات الكتاب 5: نماذج محوسبة حديثة (604 Qs)', minutes: 0, qCount: 604, calc: false, bookTrack: 'qudrat', bookPackId: 'q5' },
+      { name: 'القدرات الكتاب 6: المنهج الكامل الموسّع (2,572 Qs)', minutes: 0, qCount: 2572, calc: false, bookTrack: 'qudrat', bookPackId: 'q6' },
+      { name: 'القدرات الكتاب 7: تجميعات المحوسب المكثفة (476 Qs)', minutes: 0, qCount: 476, calc: false, bookTrack: 'qudrat', bookPackId: 'q7' }
     ],
     tahsili: [
-      { name: 'رياضيات التحصيلي — اختبار محوسب تجريبي (SAAT Math CBT)', minutes: 25, qCount: 22, calc: false, domains: ['functions', 'algebra', 'trig', 'vectors', 'matrices', 'calculus', 'probability'] }
+      { name: 'رياضيات التحصيلي — اختبار محوسب تجريبي (SAAT Math CBT)', minutes: 25, qCount: 22, calc: false, domains: ['functions', 'algebra', 'trig', 'vectors', 'matrices', 'calculus', 'probability'] },
+      { name: 'التحصيلي الجزء 1: المنطق والهندسة والمصفوفات (1,427 Qs)', minutes: 0, qCount: 1427, calc: false, bookTrack: 'tahsili', bookPackId: 'p1' },
+      { name: 'التحصيلي الجزء 2: الدوال والتفاضل والتكامل (1,322 Qs)', minutes: 0, qCount: 1322, calc: false, bookTrack: 'tahsili', bookPackId: 'p2' },
+      { name: 'التحصيلي الجزء 3: بنوك الاختبارات المحوسبة (400 Qs)', minutes: 0, qCount: 400, calc: false, bookTrack: 'tahsili', bookPackId: 'p3' },
+      { name: 'التحصيلي الجزء 4: المراجعة النهائية الشاملة (250 Qs)', minutes: 0, qCount: 250, calc: false, bookTrack: 'tahsili', bookPackId: 'p4' }
     ],
     sat: [
       { name: 'Digital SAT® Math — Full 2-Stage Adaptive Test (Module 1 + Module 2)', minutes: 35, qCount: 22, calc: true, adaptiveTwoStage: true, satStratified: true, stage: 1, domains: ['algebra', 'advanced', 'problem-solving', 'geometry'] },
@@ -619,7 +636,18 @@
     ],
     gaten: [
       { name: 'ETEC / Qiyas English GAT — Quantitative Aptitude CBT', minutes: 25, qCount: 24, calc: false, subtrackFilter: 'gat-en', domains: ['GAT Arithmetic', 'GAT Ratios', 'GAT Quantitative', 'GAT Data'] },
-      { name: 'ETEC / Qiyas English SAAT — Mathematics Achievement CBT', minutes: 25, qCount: 24, calc: false, subtrackFilter: 'saat-en', domains: ['SAAT Logic', 'SAAT Functions', 'SAAT Trigonometry', 'SAAT Differential'] }
+      { name: 'ETEC / Qiyas English SAAT — Mathematics Achievement CBT', minutes: 25, qCount: 24, calc: false, subtrackFilter: 'saat-en', domains: ['SAAT Logic', 'SAAT Functions', 'SAAT Trigonometry', 'SAAT Differential'] },
+      { name: 'English GAT Book 1: Foundations & Number Sense (1,313 Qs)', minutes: 0, qCount: 1313, calc: false, bookTrack: 'qudrat', bookPackId: 'q1' },
+      { name: 'English GAT Book 2: Complete Test Bank (575 Qs)', minutes: 0, qCount: 575, calc: false, bookTrack: 'qudrat', bookPackId: 'q2' },
+      { name: 'English GAT Book 3: Data Charts & Graphs (370 Qs)', minutes: 0, qCount: 370, calc: false, bookTrack: 'qudrat', bookPackId: 'q3' },
+      { name: 'English GAT Book 4: Complete Guide & Rules (2,162 Qs)', minutes: 0, qCount: 2162, calc: false, bookTrack: 'qudrat', bookPackId: 'q4' },
+      { name: 'English GAT Book 5: Advanced Problem Models (604 Qs)', minutes: 0, qCount: 604, calc: false, bookTrack: 'qudrat', bookPackId: 'q5' },
+      { name: 'English GAT Book 6: Comprehensive Mastery (2,572 Qs)', minutes: 0, qCount: 2572, calc: false, bookTrack: 'qudrat', bookPackId: 'q6' },
+      { name: 'English GAT Book 7: Intensive Past Questions (476 Qs)', minutes: 0, qCount: 476, calc: false, bookTrack: 'qudrat', bookPackId: 'q7' },
+      { name: 'English SAAT Part 1: Logic, Geometry & Algebra (1,427 Qs)', minutes: 0, qCount: 1427, calc: false, bookTrack: 'tahsili', bookPackId: 'p1' },
+      { name: 'English SAAT Part 2: Functions, Trig & Calculus (1,322 Qs)', minutes: 0, qCount: 1322, calc: false, bookTrack: 'tahsili', bookPackId: 'p2' },
+      { name: 'English SAAT Part 3: Full Exam Papers Bank (400 Qs)', minutes: 0, qCount: 400, calc: false, bookTrack: 'tahsili', bookPackId: 'p3' },
+      { name: 'English SAAT Part 4: Intensive Timed Reviews (250 Qs)', minutes: 0, qCount: 250, calc: false, bookTrack: 'tahsili', bookPackId: 'p4' }
     ],
     olympiad: [
       { name: 'NSMO of KSA (Mawhiba) — National Olympiad CBT Simulation', minutes: 90, qCount: 25, calc: false, typeFilter: 'mcq', domains: ['NSMO of KSA', 'Olympiad Algebra', 'Modular Arithmetic', 'Diophantine', 'Circle Geometry', 'Invariants'] },
@@ -890,6 +918,15 @@
       return;
     }
 
+    if (_paper && _paper.isBookBank && !_isSubmitted && _viewMode === 'cbt') {
+      _renderBookBankActiveQuestion();
+      _updateHeaderTools();
+      _updateFooterNav();
+      _saveBookBankProgress();
+      body.scrollTop = 0;
+      return;
+    }
+
     var qs = body.querySelectorAll('.mock-q');
     qs.forEach(function (el, i) {
       if (_viewMode === 'all') {
@@ -991,12 +1028,13 @@
     }
 
     var isSatBank = Boolean(_paper && _paper.isSatBank);
-    var isSatFull = Boolean(isSatBank && _paper.satBankMode === 'full');
+    var isBookBank = Boolean(_paper && _paper.isBookBank);
+    var isSatFull = Boolean((isSatBank && _paper.satBankMode === 'full') || (isBookBank && _paper.bookBankMode === 'full'));
     var showCheck = !_isTestingMode();
     var checkBtnHtml = showCheck
       ? '<button type="button" class="cbt-nav-btn cbt-footer-check-btn" style="padding:6px 12px;font-size:.78rem;background:#eef2ff;color:#1e3a8a;border-color:#93c5fd" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>'
       : '';
-    var viewAllBtnHtml = isSatBank
+    var viewAllBtnHtml = (isSatBank || isBookBank)
       ? ''
       : '<button type="button" class="cbt-nav-btn" style="padding:6px 12px;font-size:.78rem" onclick="window.cbtToggleViewMode()">' + (_viewMode === 'cbt' ? '📄<span class="cbt-hide-sm"> View All</span>' : '🎯<span class="cbt-hide-sm"> Single Q</span>') + '</button>';
 
@@ -1168,6 +1206,13 @@
       _updateFooterNav();
       return;
     }
+    if (_paper && _paper.isBookBank && _viewMode === 'cbt') {
+      _curIdx = idx || 0;
+      _renderBookBankActiveQuestion();
+      _updateHeaderTools();
+      _updateFooterNav();
+      return;
+    }
     // Re-render questions into body and jump
     _renderQuestionsDOM();
     _goToQuestion(idx || 0);
@@ -1213,6 +1258,12 @@
       });
     }
     if (!_isSubmitted && typeof document !== 'undefined' && document.body && document.body.classList.contains('cbt-open') && _pool && _pool.length) {
+      if (_paper && _paper.isBookBank && _bookBankState) {
+        _renderBookBankActiveQuestion();
+        _updateHeaderTools();
+        _updateFooterNav();
+        return;
+      }
       _renderQuestionsDOM();
       _goToQuestion(_curIdx);
     }
@@ -1451,6 +1502,13 @@
       _syncFullStateFromActive();
       _saveSatBankProgress();
     }
+    if (_paper && _paper.isBookBank) {
+      if (_bookBankState && _bookBankState.fullChecked && _pool[qIdx]) {
+        delete _bookBankState.fullChecked[_pool[qIdx].origIdx];
+      }
+      _syncBookFullStateFromActive();
+      _saveBookBankProgress();
+    }
   };
 
   function _enterCBTModalLock(){
@@ -1562,6 +1620,10 @@
       _syncFullStateFromActive();
       _saveSatBankProgress();
     }
+    if (_paper && _paper.isBookBank) {
+      _syncBookFullStateFromActive();
+      _saveBookBankProgress();
+    }
   };
 
   window.openMockExam = function (viewId, pidx, opts) {
@@ -1582,6 +1644,15 @@
     if (trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
       return window.openSatBankCBT(PAPERS.sat[pidx].satBankTier, opts);
     }
+    if (PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
+      var bp = PAPERS[trackId][pidx];
+      if (bp.bookTrack === 'tahsili' && typeof window.openTahsiliBankCBT === 'function') {
+        return window.openTahsiliBankCBT(bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
+      }
+      if (typeof window.openQudratBankCBT === 'function') {
+        return window.openQudratBankCBT(bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
+      }
+    }
     _trackId = trackId;
     _pidx = pidx;
     _curIdx = 0;
@@ -1596,6 +1667,8 @@
       window.CSStructuredFRQ.resetStore();
     }
     _bindStructuredFRQHook();
+    _satBankState = null;
+    _bookBankState = null;
 
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
@@ -2146,6 +2219,13 @@
       window.cbtSetSatBankMode(target);
       return;
     }
+    if (_paper.isBookBank && _bookBankState) {
+      var targetB = typeof forcePractice === 'boolean'
+        ? (forcePractice ? 'full' : 'timed')
+        : (_isTestingMode() ? 'full' : 'timed');
+      window.cbtSetBookBankMode(targetB);
+      return;
+    }
     _cbtPracticeMode = (typeof forcePractice === 'boolean') ? forcePractice : !_cbtPracticeMode;
     _unansweredCheckWarnIdx = -1;
     if (_cbtPracticeMode) {
@@ -2197,6 +2277,8 @@
       _unansweredCheckWarnIdx = _curIdx;
       if (_paper && _paper.isSatBank && _satBankState) {
         _renderSatBankActiveQuestion();
+      } else if (_paper && _paper.isBookBank && _bookBankState) {
+        _renderBookBankActiveQuestion();
       } else {
         var qEl = document.getElementById('mock-q-' + _curIdx);
         var slot = qEl ? qEl.querySelector('.cbt-check-feedback-slot') : null;
@@ -2216,6 +2298,14 @@
       _syncFullStateFromActive();
       _saveSatBankProgress();
       _renderSatBankActiveQuestion();
+      return true;
+    }
+    if (_paper && _paper.isBookBank && _bookBankState) {
+      _bookBankState.fullChecked = _bookBankState.fullChecked || {};
+      _bookBankState.fullChecked[_pool[_curIdx].origIdx] = true;
+      _syncBookFullStateFromActive();
+      _saveBookBankProgress();
+      _renderBookBankActiveQuestion();
       return true;
     }
     _checkedItems[_curIdx] = true;
@@ -2276,6 +2366,7 @@
     _unansweredCheckWarnIdx = -1;
     _lastDownloadArgs = null;
     _satAdaptiveState = null;
+    _bookBankState = null;
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
 
     var overlay = document.getElementById('mock-exam-overlay');
@@ -2347,6 +2438,620 @@
           + '</div>';
       }
     });
+  };
+
+  /* ═══════════════════════════════════════════════════════════════════
+     QUDRAT (BOOKS 1–7: 8,072 Qs) & TAHSILI (PARTS 1–4: 3,399 Qs)
+     VIRTUALIZED BOOK-PACK CBT ENGINE (Bilingual AR/EN + Rule Cards)
+     ═══════════════════════════════════════════════════════════════════ */
+  function _bookEsc(s) {
+    return s != null && s !== ''
+      ? String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+      : '';
+  }
+
+  function _bookHtml(s) {
+    var str = String(s || '');
+    if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+      return window.DOMPurify.sanitize(str);
+    }
+    return str.replace(/<script[\s\S]*?<\/script>/gi, '');
+  }
+
+  function _bookBankBaseUrls(bookTrack) {
+    var tr = (bookTrack === 'tahsili') ? 'tahsili' : 'qudrat';
+    var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
+    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
+    return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
+  }
+
+  function _fetchBookBankJson(bookTrack, relPath) {
+    var urls = _bookBankBaseUrls(bookTrack);
+    function tryIdx(idx) {
+      return fetch(urls[idx] + relPath).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function (err) {
+        if (idx + 1 < urls.length) return tryIdx(idx + 1);
+        throw err;
+      });
+    }
+    return tryIdx(0);
+  }
+
+  function _loadBookBankIndex(bookTrack, packId) {
+    var cacheKey = bookTrack + ':' + packId;
+    if (_bookBankIndexCache[cacheKey]) return Promise.resolve(_bookBankIndexCache[cacheKey]);
+    return _fetchBookBankJson(bookTrack, 'cbt/' + packId + '-index.json').then(function (data) {
+      _bookBankIndexCache[cacheKey] = data;
+      return data;
+    });
+  }
+
+  function _loadBookBankShard(bookTrack, packId, shardId) {
+    var pad = shardId < 10 ? ('0' + shardId) : String(shardId);
+    var key = bookTrack + ':' + packId + '-' + pad;
+    if (_bookBankShardCache[key]) return Promise.resolve(_bookBankShardCache[key]);
+    return _fetchBookBankJson(bookTrack, 'cbt/' + packId + '-' + pad + '.json').then(function (data) {
+      _bookBankShardCache[key] = data;
+      return data;
+    });
+  }
+
+  function _saveBookBankProgress() {
+    if (!_bookBankState || _bookBankState.mode !== 'full') return;
+    try {
+      localStorage.setItem('clipsat_book_cbt_v1_' + _bookBankState.bookTrack + '_' + _bookBankState.packId, JSON.stringify({
+        answers: _bookBankState.fullAnswers || {},
+        checked: _bookBankState.fullChecked || {},
+        flags: _bookBankState.fullFlags || {},
+        chapterFilter: _bookBankState.chapterFilter || 'all',
+        sectionFilter: _bookBankState.sectionFilter || 'all',
+        lastOrigIdx: (_pool[_curIdx] && typeof _pool[_curIdx].origIdx === 'number') ? _pool[_curIdx].origIdx : 0
+      }));
+    } catch (_e) { }
+  }
+
+  function _loadBookBankProgress(bookTrack, packId) {
+    try {
+      var raw = localStorage.getItem('clipsat_book_cbt_v1_' + bookTrack + '_' + packId);
+      if (raw) return JSON.parse(raw);
+    } catch (_e) { }
+    return null;
+  }
+
+  function _syncBookFullStateFromActive() {
+    if (!_bookBankState || _bookBankState.mode !== 'full') return;
+    _bookBankState.fullAnswers = _bookBankState.fullAnswers || {};
+    _bookBankState.fullFlags = _bookBankState.fullFlags || {};
+    _bookBankState.fullChecked = _bookBankState.fullChecked || {};
+    for (var i = 0; i < _pool.length; i++) {
+      var oid = _pool[i].origIdx;
+      if (_answers[i] !== undefined && _answers[i] !== null && String(_answers[i]).trim() !== '') {
+        _bookBankState.fullAnswers[oid] = _answers[i];
+      } else {
+        delete _bookBankState.fullAnswers[oid];
+      }
+      if (_flags[i]) _bookBankState.fullFlags[oid] = true;
+      else delete _bookBankState.fullFlags[oid];
+    }
+  }
+
+  function _getCachedBookBankItem(q) {
+    if (!_bookBankState || !q) return null;
+    var shSize = _bookBankState.indexData.shardSize || 50;
+    var shId = Math.floor(q.origIdx / shSize);
+    var pad = shId < 10 ? ('0' + shId) : String(shId);
+    var shard = _bookBankShardCache[_bookBankState.bookTrack + ':' + _bookBankState.packId + '-' + pad];
+    return shard && shard.items ? shard.items[String(q.origIdx)] : null;
+  }
+
+  function _hydrateBookBankItems(indices) {
+    if (!_bookBankState) return Promise.resolve();
+    var shSize = _bookBankState.indexData.shardSize || 50;
+    var needed = {};
+    indices.forEach(function (i) {
+      var q = _pool[i];
+      if (!q) return;
+      needed[Math.floor(q.origIdx / shSize)] = true;
+    });
+    return Promise.all(Object.keys(needed).map(function (shId) {
+      return _loadBookBankShard(_bookBankState.bookTrack, _bookBankState.packId, parseInt(shId, 10));
+    }));
+  }
+
+  function _buildBookBankControlBarHtml() {
+    if (!_bookBankState) return '';
+    var bt = _bookBankState.bookTrack;
+    var pid = _bookBankState.packId;
+    var idxData = _bookBankState.indexData;
+    var mode = _bookBankState.mode;
+    var chFilter = _bookBankState.chapterFilter || 'all';
+    var secFilter = _bookBankState.sectionFilter || 'all';
+    var lang = _activeExamLang(_trackId);
+    var isAr = (lang === 'ar');
+
+    var packIds = (bt === 'qudrat')
+      ? [['q1', 'Book 1 (1,313 Qs)', 'الكتاب 1 (1,313 س)'], ['q2', 'Book 2 (575 Qs)', 'الكتاب 2 (575 س)'], ['q3', 'Book 3 (370 Qs)', 'الكتاب 3 (370 س)'], ['q4', 'Book 4 (2,162 Qs)', 'الكتاب 4 (2,162 س)'], ['q5', 'Book 5 (604 Qs)', 'الكتاب 5 (604 س)'], ['q6', 'Book 6 (2,572 Qs)', 'الكتاب 6 (2,572 س)'], ['q7', 'Book 7 (476 Qs)', 'الكتاب 7 (476 س)']]
+      : [['p1', 'Part 1 (1,427 Qs)', 'الجزء 1 (1,427 س)'], ['p2', 'Part 2 (1,322 Qs)', 'الجزء 2 (1,322 س)'], ['p3', 'Part 3 (400 Qs)', 'الجزء 3 (400 س)'], ['p4', 'Part 4 (250 Qs)', 'الجزء 4 (250 س)']];
+    var packOpts = packIds.map(function (p) {
+      return '<option value="' + p[0] + '"' + (p[0] === pid ? ' selected' : '') + '>' + _bookEsc(isAr ? p[2] : p[1]) + '</option>';
+    }).join('');
+
+    var chOpts = '<option value="all"' + (chFilter === 'all' ? ' selected' : '') + '>' + (isAr ? 'جميع الفصول والاختبارات (' + idxData.total + ' س)' : 'All Chapters & Tests (' + idxData.total + ' Qs)') + '</option>';
+    (idxData.chapters || []).forEach(function (ch) {
+      var lbl = isAr ? (ch.title_ar || ch.title) : ch.title;
+      chOpts += '<option value="' + _bookEsc(ch.title) + '"' + (chFilter === ch.title ? ' selected' : '') + '>' + _bookEsc(lbl) + '</option>';
+    });
+
+    var secNames = {};
+    (idxData.items || []).forEach(function (it) { if (it.section) secNames[it.section] = (secNames[it.section] || 0) + 1; });
+    var secOpts = '<option value="all"' + (secFilter === 'all' ? ' selected' : '') + '>' + (isAr ? 'كل الأقسام' : 'All Sections') + '</option>';
+    Object.keys(secNames).forEach(function (sn) {
+      secOpts += '<option value="' + _bookEsc(sn) + '"' + (secFilter === sn ? ' selected' : '') + '>' + _bookEsc(sn) + ' (' + secNames[sn] + ')</option>';
+    });
+
+    var baseDl = '/downloads/' + bt + '/bank-packs/';
+    var pdfHref = baseDl + _bookEsc(idxData.pdf || '');
+    var docxHref = baseDl + _bookEsc(idxData.docx || '');
+
+    return '<div id="cs-sat-bank-bar" class="cs-sat-bank-bar">'
+      + '<div class="cs-sat-bar-primary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+      + '  <select aria-label="Book Pack Selector" onchange="window.cbtSwitchBookPack(\'' + bt + '\',this.value)">' + packOpts + '</select>'
+      + '  <select aria-label="CBT Mode" onchange="window.cbtSetBookBankMode(this.value)">'
+      + '    <option value="full"' + (mode === 'full' ? ' selected' : '') + '>' + (isAr ? 'وضع التدريب (مفتوح + التحقق + القوانين)' : 'Practice Mode (Untimed · Check + Rules)') + '</option>'
+      + '    <option value="timed"' + (mode === 'timed' ? ' selected' : '') + '>' + (isAr ? 'اختبار موقوت (25 سؤال · 25 د · بدون حاسبة)' : 'Timed Mock (25 Qs · 25 min · No Calc)') + '</option>'
+      + '  </select>'
+      + (mode === 'full'
+        ? ('  <select aria-label="Chapter Filter" style="max-width:230px" onchange="window.cbtSetBookBankChapter(this.value)">' + chOpts + '</select>'
+          + '  <select aria-label="Section Filter" onchange="window.cbtSetBookBankSection(this.value)">' + secOpts + '</select>')
+        : '')
+      + '</div>'
+      + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+      + (idxData.pdf ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + _bookEsc(idxData.title) + ' PDF\'):true">📄<span class="cbt-hide-sm"> Book PDF</span></a>') : '')
+      + (idxData.docx ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener">📝<span class="cbt-hide-sm"> Word DOCX</span></a>') : '')
+      + '  <span style="display:inline-flex;align-items:center;gap:4px">'
+      + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Q#</label>'
+      + '    <input type="number" id="cs-book-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpBookBankInput();}">'
+      + '    <button type="button" class="cbt-nav-btn" style="padding:4px 9px;font-size:.75rem;min-height:32px" onclick="window.cbtJumpBookBankInput()">Go</button>'
+      + '  </span>'
+      + (mode === 'full'
+        ? '  <button type="button" class="cbt-nav-btn" style="padding:4px 9px;font-size:.75rem;min-height:32px" onclick="window.cbtResetBookBankProgress()">↺</button>'
+        : '')
+      + '</div>'
+      + '</div>';
+  }
+
+  function _buildBookBankQCardHtml(q, i, itemData, isVisible) {
+    var lang = _activeExamLang(_trackId);
+    var isArOnly = (lang === 'ar');
+    var dirAttr = isArOnly ? 'rtl' : 'ltr';
+    var letters = isArOnly ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
+    var currentAns = _answers[i];
+    var isTesting = _isTestingMode();
+    var isChecked = Boolean(!isTesting && !_isSubmitted && _bookBankState && _bookBankState.fullChecked && _bookBankState.fullChecked[q.origIdx]);
+
+    if (!itemData) {
+      return '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + dirAttr + '"><div style="padding:28px;color:var(--muted)">Loading question…</div></div>';
+    }
+
+    var chLbl = (isArOnly ? (q.chapter_ar || q.chapter) : q.chapter) || '';
+    var secLbl = q.section || '';
+    var qLabelBadge = q.qLabel || ('#' + (q.origIdx + 1));
+
+    var stemHtml = '';
+    if (lang === 'ar') {
+      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.08rem;line-height:1.7">' + _bookHtml(itemData.text_ar || itemData.text) + '</div>';
+    } else if (lang === 'both') {
+      stemHtml = '<div dir="rtl" class="cs-q-ar" style="font-size:1.06rem;line-height:1.7;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#e2e8f0)">' + _bookHtml(itemData.text_ar || itemData.text) + '</div>'
+        + '<div dir="ltr" class="cs-q-en" style="font-size:.98rem;line-height:1.6;color:var(--muted,#334155)">' + _bookHtml(itemData.text) + '</div>';
+    } else {
+      stemHtml = '<div dir="ltr" class="cs-q-en" style="font-size:1.04rem;line-height:1.65">' + _bookHtml(itemData.text) + '</div>';
+    }
+
+    // Rule Reference Box
+    var ruleHtml = '';
+    if (itemData.rule_title || itemData.rule_body) {
+      var rTitle = lang === 'ar'
+        ? (itemData.rule_title_ar || itemData.rule_title)
+        : (lang === 'both' ? ((itemData.rule_title_ar || '') + (itemData.rule_title ? ' · ' + itemData.rule_title : '')) : itemData.rule_title);
+      var rBody = lang === 'ar'
+        ? _bookHtml(itemData.rule_body_ar || itemData.rule_body)
+        : (lang === 'both'
+          ? ('<div dir="rtl" style="margin-bottom:6px">' + _bookHtml(itemData.rule_body_ar || '') + '</div><div dir="ltr" style="color:var(--muted,#475569)">' + _bookHtml(itemData.rule_body || '') + '</div>')
+          : _bookHtml(itemData.rule_body));
+      ruleHtml = '<details class="cs-book-rule-box" style="margin:10px 0 14px;background:var(--paper-2,#f8fafc);border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:8px 12px">'
+        + '<summary style="cursor:pointer;font-weight:700;font-size:.86rem;color:var(--indigo,#1e3a6e)">📘 ' + _bookEsc(isArOnly ? 'القاعدة والقانون: ' : 'Rule & Law Reference: ') + _bookEsc(rTitle) + '</summary>'
+        + '<div style="margin-top:8px;font-size:.88rem;line-height:1.6">' + rBody + '</div>'
+        + '</details>';
+    }
+
+    // Diagram Block (PNG inside clean white card + tap-to-zoom + Arabic legend)
+    var figHtml = '';
+    if (itemData.fig && itemData.fig.src) {
+      var figSz = _cbtScaleCrop(itemData.fig, 'stem');
+      var figZoomBtn = (itemData.fig.w >= 300)
+        ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">' + (isArOnly ? '🔍 تكبير الشكل' : '🔍 Tap diagram to zoom') + '</button>'
+        : '';
+      var legendHtml = (itemData.fig.legend_ar && (lang === 'ar' || lang === 'both'))
+        ? '<div dir="rtl" style="margin-top:6px;font-size:.8rem;color:var(--muted,#475569);font-weight:600">📌 ' + _bookEsc(itemData.fig.legend_ar) + '</div>'
+        : '';
+      figHtml = '<div class="mq-fig" style="margin:12px 0;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:10px;text-align:center">'
+        + figZoomBtn
+        + '<img class="cs-cbt-crop-img" src="' + _bookEsc(itemData.fig.src) + '" width="' + figSz.w + '" height="' + figSz.h + '" style="width:' + figSz.w + 'px;max-width:100%;height:auto;display:inline-block;border-radius:6px" onclick="if(window.cbtToggleMobileCropZoom)window.cbtToggleMobileCropZoom(this)" alt="Diagram ' + (i + 1) + '">'
+        + legendHtml
+        + '</div>';
+    }
+
+    // Side-by-side Quantitative Comparison boxes
+    var qcHtml = '';
+    if (itemData.isQC && (itemData.qc_col_a || itemData.qc_col_b)) {
+      var colA = lang === 'ar' ? (itemData.qc_col_a_ar || itemData.qc_col_a)
+        : (lang === 'both' ? (_bookHtml(itemData.qc_col_a_ar || itemData.qc_col_a) + '<div style="font-size:.84rem;color:var(--muted,#64748b);margin-top:4px">' + _bookHtml(itemData.qc_col_a) + '</div>') : _bookHtml(itemData.qc_col_a));
+      var colB = lang === 'ar' ? (itemData.qc_col_b_ar || itemData.qc_col_b)
+        : (lang === 'both' ? (_bookHtml(itemData.qc_col_b_ar || itemData.qc_col_b) + '<div style="font-size:.84rem;color:var(--muted,#64748b);margin-top:4px">' + _bookHtml(itemData.qc_col_b) + '</div>') : _bookHtml(itemData.qc_col_b));
+      qcHtml = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0">'
+        + '<div style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:10px;padding:12px;text-align:center">'
+        + '  <div style="font-size:.78rem;font-weight:800;color:var(--indigo,#1e3a6e);margin-bottom:6px">' + (isArOnly ? 'القيمة الأولى (أ)' : (lang === 'both' ? 'القيمة الأولى · Column A' : 'Column A')) + '</div>'
+        + '  <div style="font-size:1rem;font-weight:600">' + _bookHtml(colA) + '</div>'
+        + '</div>'
+        + '<div style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:10px;padding:12px;text-align:center">'
+        + '  <div style="font-size:.78rem;font-weight:800;color:var(--indigo,#1e3a6e);margin-bottom:6px">' + (isArOnly ? 'القيمة الثانية (ب)' : (lang === 'both' ? 'القيمة الثانية · Column B' : 'Column B')) + '</div>'
+        + '  <div style="font-size:1rem;font-weight:600">' + _bookHtml(colB) + '</div>'
+        + '</div>'
+        + '</div>';
+    }
+
+    // 4-Choice MCQ List
+    var choicesList = (itemData.choices || []);
+    var choicesArList = (itemData.choices_ar || choicesList);
+    var choicesHtml = '<div class="mock-choices-list" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">';
+    choicesList.forEach(function (chEn, ci) {
+      var chAr = choicesArList[ci] || chEn;
+      var chDisp = (lang === 'ar') ? _bookHtml(chAr)
+        : (lang === 'both' && chAr !== chEn ? (_bookHtml(chAr) + ' <span style="color:var(--muted,#64748b);margin:0 4px">·</span> ' + _bookHtml(chEn)) : _bookHtml(chEn));
+      var letLabel = letters[ci] || String.fromCharCode(65 + ci);
+      var isSel = (currentAns === ci);
+      var rowBg = isSel ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)';
+      var rowBorder = isSel ? '#3b82f6' : 'var(--border,#e2e8f0)';
+      if (isChecked) {
+        if (ci === itemData.answer) { rowBg = '#f0fdf4'; rowBorder = '#22c55e'; }
+        else if (isSel && ci !== itemData.answer) { rowBg = '#fef2f2'; rowBorder = '#ef4444'; }
+      }
+      choicesHtml += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
+        + '<label class="mock-choice-row" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + rowBorder + ';border-radius:8px;cursor:pointer;background:' + rowBg + ';transition:all .15s ease">'
+        + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="Choice ' + letLabel + '" ' + (isSel ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
+        + '<span style="font-weight:800;font-size:1rem;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
+        + '<span class="mock-choice-text" style="flex:1;font-size:.98rem">' + chDisp + '</span>'
+        + '</label>'
+        + '<button type="button" class="cbt-strike-btn" title="Cross out option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>'
+        + '</div>';
+    });
+    choicesHtml += '</div>';
+
+    var actionsHtml = '';
+    if (!isTesting && !_isSubmitted) {
+      actionsHtml += '<div class="cbt-practice-actions" style="margin-top:12px">'
+        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArOnly ? '✓ تحقّق من الإجابة' : '✓ Check Answer') + '</button>';
+      if (_unansweredCheckWarnIdx === i && !isChecked) {
+        actionsHtml += '<span style="font-size:.84rem;color:#b45309;font-weight:600">' + (isArOnly ? 'اختر إجابة أولاً أو' : 'Select an option first, or') + '</span>'
+          + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">' + (isArOnly ? '👁️ إظهار الحل' : '👁️ Show Solution') + '</button>';
+      }
+      actionsHtml += '</div>';
+    }
+
+    var feedbackHtml = '';
+    if (isChecked) {
+      var wasAnswered = _isQuestionAnswered(i);
+      var okNow = wasAnswered && (parseInt(currentAns, 10) === itemData.answer);
+      var ansText = (isArOnly ? choicesArList : choicesList)[itemData.answer] || '';
+      var solContent = lang === 'ar'
+        ? '<div dir="rtl">' + _bookHtml(itemData.sol_ar || itemData.sol) + '</div>'
+        : (lang === 'both'
+          ? ('<div dir="rtl" style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border,#cbd5e1)">' + _bookHtml(itemData.sol_ar || itemData.sol) + '</div><div dir="ltr" style="color:var(--muted,#334155)">' + _bookHtml(itemData.sol) + '</div>')
+          : ('<div dir="ltr">' + _bookHtml(itemData.sol) + '</div>'));
+      var fbStyle = !wasAnswered
+        ? 'background:#eef2ff;border:1px solid #93c5fd;color:#1e3a8a'
+        : (okNow ? 'background:#f0fdf4;border:1px solid #86efac;color:#166534' : 'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b');
+      var fbHead = !wasAnswered
+        ? (isArOnly ? '📖 الإجابة المعتمدة: ' : '📖 Official Answer: ') + letters[itemData.answer] + ' — ' + _bookHtml(ansText)
+        : ((okNow ? (isArOnly ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArOnly ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + letters[itemData.answer] + ' — ' + _bookHtml(ansText));
+      feedbackHtml = '<div class="mock-res-feedback" style="margin-top:14px;padding:12px 16px;border-radius:8px;font-size:.92rem;line-height:1.65;' + fbStyle + '">'
+        + '<div style="font-weight:700;font-size:.98rem;margin-bottom:6px">' + fbHead + '</div>'
+        + '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;background:var(--panel,#fff);padding:10px;border-radius:6px;color:var(--ink,#0f172a)">'
+        + '<div style="font-weight:700;margin-bottom:4px">' + (isArOnly ? 'الشرح التفصيلي:' : 'Step-by-Step Solution:') + '</div>'
+        + solContent
+        + '</div></div>';
+    }
+
+    return '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + dirAttr + '">'
+      + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
+      + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
+      + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
+      + (chLbl ? ('<span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + _bookEsc(chLbl) + '</span>') : '')
+      + (secLbl ? ('<span style="font-size:.72rem;background:#eef2ff;color:#1e40af;padding:2px 8px;border-radius:4px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
+      + (itemData.isQC ? '<span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#fef3c7;color:#92400e">QC · مقارنة</span>' : '')
+      + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="mq-text" style="margin-bottom:12px">' + stemHtml + '</div>'
+      + ruleHtml
+      + figHtml
+      + qcHtml
+      + choicesHtml
+      + actionsHtml
+      + feedbackHtml
+      + '</div>';
+  }
+
+  function _renderBookBankActiveQuestion() {
+    var body = document.getElementById('mock-exam-body');
+    if (!body || !_bookBankState || !_pool.length) return;
+    var q = _pool[_curIdx];
+    var shSize = _bookBankState.indexData.shardSize || 50;
+    var shId = Math.floor(q.origIdx / shSize);
+    var cached = _getCachedBookBankItem(q);
+
+    if (cached) {
+      body.innerHTML = _buildBookBankControlBarHtml() + _buildBookBankQCardHtml(q, _curIdx, cached, true);
+      _typesetMath(body);
+      if (_curIdx + 1 < _pool.length) {
+        _loadBookBankShard(_bookBankState.bookTrack, _bookBankState.packId, Math.floor(_pool[_curIdx + 1].origIdx / shSize)).catch(function () { });
+      }
+      return;
+    }
+
+    body.innerHTML = _buildBookBankControlBarHtml()
+      + '<div style="text-align:center;padding:48px 20px;color:var(--muted)"><div class="ai-spinner" style="margin:0 auto 12px"></div><p>Loading Question ' + (_curIdx + 1) + '…</p></div>';
+
+    var renderIdx = _curIdx;
+    _loadBookBankShard(_bookBankState.bookTrack, _bookBankState.packId, shId).then(function () {
+      if (_curIdx !== renderIdx || _isSubmitted || !_bookBankState) return;
+      var itemData = _getCachedBookBankItem(q);
+      body.innerHTML = _buildBookBankControlBarHtml() + _buildBookBankQCardHtml(q, renderIdx, itemData, true);
+      _typesetMath(body);
+      if (renderIdx + 1 < _pool.length) {
+        _loadBookBankShard(_bookBankState.bookTrack, _bookBankState.packId, Math.floor(_pool[renderIdx + 1].origIdx / shSize)).catch(function () { });
+      }
+    }).catch(function (err) {
+      body.innerHTML = _buildBookBankControlBarHtml()
+        + '<div style="text-align:center;padding:40px;color:#dc2626">Failed to load book shard: ' + _bookEsc(err && err.message || err) + '</div>';
+    });
+  }
+
+  function _applyBookBankPool(mode, chapterFilter, sectionFilter) {
+    if (!_bookBankState) return;
+    _syncBookFullStateFromActive();
+    var idxData = _bookBankState.indexData;
+    _bookBankState.mode = (mode === 'timed') ? 'timed' : 'full';
+    _bookBankState.chapterFilter = chapterFilter || 'all';
+    _bookBankState.sectionFilter = sectionFilter || 'all';
+    if (_tmr) { clearInterval(_tmr); _tmr = null; }
+
+    var allWrapped = (idxData.items || []).map(function (it) {
+      return Object.assign({}, it, {
+        origIdx: it.idx,
+        type: 'mcq',
+        fixedChoices: Boolean(it.isQC),
+        calc: false
+      });
+    });
+
+    if (_bookBankState.mode === 'timed') {
+      // Sample 25 balanced questions from current filters for 25-minute Qiyas simulation
+      var cand = allWrapped.filter(function (it) {
+        if (_bookBankState.chapterFilter !== 'all' && it.chapter !== _bookBankState.chapterFilter) return false;
+        if (_bookBankState.sectionFilter !== 'all' && it.section !== _bookBankState.sectionFilter) return false;
+        return true;
+      });
+      if (!cand.length) cand = allWrapped;
+      var step = Math.max(1, Math.floor(cand.length / 25));
+      var picked = [];
+      for (var k = 0; k < cand.length && picked.length < 25; k += step) {
+        picked.push(cand[k]);
+      }
+      _paper = Object.assign({}, _paper, { bookBankMode: 'timed', minutes: 25, qCount: picked.length });
+      _pool = picked;
+      _answers = {};
+      _flags = {};
+      _curIdx = 0;
+      _viewMode = 'cbt';
+      _isSubmitted = false;
+      _secs = 25 * 60;
+      _totalSecs = _secs;
+      _hydrateBookBankItems(_pool.map(function (_q, idx) { return idx; })).then(function () {
+        _renderBookBankActiveQuestion();
+        _updateHeaderTools();
+        _updateFooterNav();
+        _renderTimer();
+        _tmr = setInterval(function () {
+          _secs--;
+          _renderTimer();
+          if (_secs <= 0) {
+            clearInterval(_tmr);
+            _tmr = null;
+            submitMockExam();
+          }
+        }, 1000);
+      });
+      return;
+    }
+
+    _paper = Object.assign({}, _paper, { bookBankMode: 'full', minutes: 0 });
+    _pool = allWrapped.filter(function (it) {
+      if (_bookBankState.chapterFilter !== 'all' && it.chapter !== _bookBankState.chapterFilter) return false;
+      if (_bookBankState.sectionFilter !== 'all' && it.section !== _bookBankState.sectionFilter) return false;
+      return true;
+    });
+    if (!_pool.length) _pool = allWrapped;
+    _paper.qCount = _pool.length;
+    _answers = {};
+    _flags = {};
+    var restoredIdx = 0;
+    var targetOrig = _bookBankState.lastOrigIdx || 0;
+    _pool.forEach(function (q, i) {
+      if (_bookBankState.fullAnswers && _bookBankState.fullAnswers[q.origIdx] !== undefined) {
+        _answers[i] = _bookBankState.fullAnswers[q.origIdx];
+      }
+      if (_bookBankState.fullFlags && _bookBankState.fullFlags[q.origIdx]) {
+        _flags[i] = true;
+      }
+      if (q.origIdx === targetOrig) restoredIdx = i;
+    });
+    _curIdx = restoredIdx;
+    _viewMode = 'cbt';
+    _isSubmitted = false;
+    _secs = 0;
+    _totalSecs = 0;
+    var timerEl = document.getElementById('mock-exam-timer');
+    if (timerEl) { timerEl.textContent = 'Practice · Untimed'; timerEl.style.color = '#fde68a'; }
+    _renderBookBankActiveQuestion();
+    _updateHeaderTools();
+    _updateFooterNav();
+  }
+
+  window.cbtSwitchBookPack = function (bookTrack, packId) {
+    _openBookPackCBT(bookTrack, packId, { hostTrack: _trackId });
+  };
+  window.cbtSetBookBankMode = function (mode) {
+    if (!_bookBankState) return;
+    _unansweredCheckWarnIdx = -1;
+    _applyBookBankPool(mode === 'timed' ? 'timed' : 'full', _bookBankState.chapterFilter || 'all', _bookBankState.sectionFilter || 'all');
+  };
+  window.cbtSetBookBankChapter = function (ch) {
+    if (!_bookBankState) return;
+    _bookBankState.lastOrigIdx = 0;
+    _applyBookBankPool('full', ch || 'all', _bookBankState.sectionFilter || 'all');
+    _saveBookBankProgress();
+  };
+  window.cbtSetBookBankSection = function (sec) {
+    if (!_bookBankState) return;
+    _bookBankState.lastOrigIdx = 0;
+    _applyBookBankPool('full', _bookBankState.chapterFilter || 'all', sec || 'all');
+    _saveBookBankProgress();
+  };
+  window.cbtJumpBookBankInput = function () {
+    var inp = document.getElementById('cs-book-jump-inp');
+    if (!inp) return;
+    var n = parseInt(inp.value, 10);
+    if (!isNaN(n) && n >= 1 && n <= _pool.length) _goToQuestion(n - 1);
+  };
+  window.cbtResetBookBankProgress = function () {
+    if (!_bookBankState) return;
+    if (!confirm('Reset your saved answers and flags for this book pack?')) return;
+    _bookBankState.fullAnswers = {};
+    _bookBankState.fullChecked = {};
+    _bookBankState.fullFlags = {};
+    _bookBankState.lastOrigIdx = 0;
+    try { localStorage.removeItem('clipsat_book_cbt_v1_' + _bookBankState.bookTrack + '_' + _bookBankState.packId); } catch (_e) { }
+    _applyBookBankPool('full', _bookBankState.chapterFilter || 'all', _bookBankState.sectionFilter || 'all');
+  };
+
+  function _openBookPackCBT(bookTrack, packId, opts) {
+    opts = opts || {};
+    bookTrack = (bookTrack === 'tahsili') ? 'tahsili' : 'qudrat';
+    packId = String(packId || (bookTrack === 'qudrat' ? 'q1' : 'p1')).toLowerCase().trim();
+    _trackId = opts.hostTrack || bookTrack;
+    _pidx = 0;
+    _curIdx = 0;
+    _answers = {};
+    _flags = {};
+    _viewMode = 'cbt';
+    _isSubmitted = false;
+    _cbtPracticeMode = false;
+    _checkedItems = {};
+    _unansweredCheckWarnIdx = -1;
+    _lastDownloadArgs = null;
+    _satAdaptiveState = null;
+    _satBankState = null;
+    if (_tmr) { clearInterval(_tmr); _tmr = null; }
+
+    var overlay = document.getElementById('mock-exam-overlay');
+    if (!overlay) return;
+    var body = document.getElementById('mock-exam-body');
+    if (body) {
+      body.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)">'
+        + '<div class="ai-spinner" style="margin:0 auto 16px"></div>'
+        + '<p style="font-size:1.05rem;font-weight:600;margin-bottom:6px">Preparing ' + (bookTrack === 'qudrat' ? 'Qudrat GAT' : 'Tahsili SAAT') + ' Complete Book CBT (' + packId.toUpperCase() + ')…</p>'
+        + '<p style="font-size:.85rem;color:var(--muted,#64748b)">Loading rules, high-resolution diagrams, and bilingual solutions</p>'
+        + '</div>';
+    }
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Qudrat and Tahsili Complete Book CBT Simulator');
+    overlay.classList.add('show');
+    _enterCBTModalLock();
+
+    return _loadBookBankIndex(bookTrack, packId).then(function (idxData) {
+      var saved = _loadBookBankProgress(bookTrack, packId) || {};
+      _bookBankState = {
+        bookTrack: bookTrack,
+        packId: packId,
+        indexData: idxData,
+        mode: opts.mode === 'timed' ? 'timed' : 'full',
+        chapterFilter: saved.chapterFilter || 'all',
+        sectionFilter: saved.sectionFilter || 'all',
+        fullAnswers: saved.answers || {},
+        fullChecked: saved.checked || {},
+        fullFlags: saved.flags || {},
+        lastOrigIdx: saved.lastOrigIdx || 0
+      };
+      var langNow = _activeExamLang(_trackId);
+      _paper = {
+        name: (langNow === 'ar' && idxData.title_ar) ? idxData.title_ar : idxData.title,
+        minutes: 0,
+        qCount: idxData.total,
+        calc: false,
+        isBookBank: true,
+        bookTrack: bookTrack,
+        bookPackId: packId,
+        bookBankMode: _bookBankState.mode
+      };
+      var titleEl = document.getElementById('mock-exam-title');
+      if (titleEl) {
+        titleEl.innerHTML = '<span>' + _bookEsc(_paper.name) + '</span> <span style="background:#b91c1c;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0">🚫 No Calc</span>';
+      }
+      if (typeof window.setFloatingCalcLocked === 'function') {
+        window.setFloatingCalcLocked(true, _paper.name);
+      }
+      var hdr = document.getElementById('mock-exam-header');
+      if (hdr) {
+        var toolsDiv = hdr.querySelector('.mock-tools-wrap');
+        if (!toolsDiv) {
+          toolsDiv = document.createElement('div');
+          toolsDiv.className = 'mock-tools-wrap';
+          toolsDiv.style.cssText = 'display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:8px';
+          var timerEl = document.getElementById('mock-exam-timer');
+          if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
+        }
+        var curLang = _activeExamLang(_trackId);
+        var langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
+          + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
+          + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
+          + '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>'
+          + '</div>';
+        toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, '');
+      }
+      _applyBookBankPool(_bookBankState.mode, _bookBankState.chapterFilter, _bookBankState.sectionFilter);
+    }).catch(function (err) {
+      if (body) {
+        body.innerHTML = '<div style="text-align:center;padding:60px 20px">'
+          + '<h3 style="color:#dc2626">Unable to Load ' + _bookEsc(packId.toUpperCase()) + ' Book CBT Pack</h3>'
+          + '<p style="color:var(--muted)">' + _bookEsc((err && err.message) || err) + '</p>'
+          + '<button type="button" class="cbt-nav-btn" onclick="window.closeMockExam()">✕ Close</button>'
+          + '</div>';
+      }
+    });
+  }
+
+  window.openQudratBankCBT = function (packId, opts) {
+    return _openBookPackCBT('qudrat', packId || 'q1', opts);
+  };
+
+  window.openTahsiliBankCBT = function (packId, opts) {
+    return _openBookPackCBT('tahsili', packId || 'p1', opts);
   };
 
   window.openDownloadExamCBT = function (trackId, examFilename, examTitle, lang, opts) {
@@ -2537,6 +3242,12 @@
       } else {
         window.openSatBankCBT(_satBankState.tier);
       }
+    } else if (_paper && _paper.isBookBank && _bookBankState) {
+      if (_bookBankState.mode === 'timed') {
+        _applyBookBankPool('timed', _bookBankState.chapterFilter || 'all', _bookBankState.sectionFilter || 'all');
+      } else {
+        _openBookPackCBT(_bookBankState.bookTrack, _bookBankState.packId, { hostTrack: _trackId });
+      }
     } else if (_lastDownloadArgs && _lastDownloadArgs.length >= 2) {
       window.openDownloadExamCBT(_lastDownloadArgs[0], _lastDownloadArgs[1], _lastDownloadArgs[2], _lastDownloadArgs[3]);
     } else {
@@ -2711,6 +3422,59 @@
       _flags = sbSubFlags;
       body.innerHTML = sbHtml;
       body.setAttribute('data-pool', JSON.stringify(sbPoolMeta));
+    }
+
+    if (_paper && _paper.isBookBank && _bookBankState) {
+      var bTargetIdxs = [];
+      if (_bookBankState.mode === 'timed') {
+        for (var bti = 0; bti < _pool.length; bti++) bTargetIdxs.push(bti);
+      } else {
+        for (var bfi = 0; bfi < _pool.length; bfi++) {
+          if (_isQuestionAnswered(bfi)) bTargetIdxs.push(bfi);
+        }
+        if (!bTargetIdxs.length) {
+          for (var bd0 = 0; bd0 < Math.min(10, _pool.length); bd0++) bTargetIdxs.push(bd0);
+        }
+      }
+      var allBookCached = bTargetIdxs.every(function (idx) { return Boolean(_getCachedBookBankItem(_pool[idx])); });
+      if (!allBookCached) {
+        _hydrateBookBankItems(bTargetIdxs).then(function () { submitMockExam(); });
+        return;
+      }
+      var bbHtml = '';
+      var bbPoolMeta = [];
+      var bbSubPool = [];
+      var bbSubAnswers = {};
+      var bbSubFlags = {};
+      var bbLang = _activeExamLang(_trackId);
+      bTargetIdxs.forEach(function (origPos, newPos) {
+        var qObj = _pool[origPos];
+        var bItem = _getCachedBookBankItem(qObj) || {};
+        bbSubPool.push(qObj);
+        if (_answers[origPos] !== undefined) bbSubAnswers[newPos] = _answers[origPos];
+        if (_flags[origPos]) bbSubFlags[newPos] = true;
+        bbHtml += _buildBookBankQCardHtml(qObj, newPos, bItem, true);
+        var bSol = (bbLang === 'ar')
+          ? _bookHtml(bItem.sol_ar || bItem.sol || '')
+          : (bbLang === 'both'
+            ? (_bookHtml(bItem.sol_ar || '') + '<hr style="border:none;border-top:1px dashed #cbd5e1;margin:6px 0">' + _bookHtml(bItem.sol || ''))
+            : _bookHtml(bItem.sol || ''));
+        bbPoolMeta.push({
+          answer: typeof bItem.answer === 'number' ? bItem.answer : qObj.answer,
+          type: 'mcq',
+          marks: 1,
+          domain: qObj.chapter || 'Mathematics',
+          sol: bSol,
+          sol_ar: _bookHtml(bItem.sol_ar || ''),
+          choices: bbLang === 'ar' ? (bItem.choices_ar || bItem.choices || []) : (bItem.choices || []),
+          choices_ar: bItem.choices_ar || bItem.choices || []
+        });
+      });
+      _pool = bbSubPool;
+      _answers = bbSubAnswers;
+      _flags = bbSubFlags;
+      body.innerHTML = bbHtml;
+      body.setAttribute('data-pool', JSON.stringify(bbPoolMeta));
     }
 
     _isSubmitted = true;

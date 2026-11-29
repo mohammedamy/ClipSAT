@@ -158,6 +158,9 @@ module.exports = function (eleventyConfig) {
           var mime = ext === ".pdf" ? "application/pdf"
             : ext === ".json" ? "application/json; charset=utf-8"
             : ext === ".html" ? "text/html; charset=utf-8"
+            : ext === ".png" ? "image/png"
+            : ext === ".svg" ? "image/svg+xml"
+            : ext === ".docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             : "application/octet-stream";
           res.setHeader("Content-Type", mime);
           res.end(buf);
