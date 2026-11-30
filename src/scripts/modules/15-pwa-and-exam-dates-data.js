@@ -218,8 +218,15 @@ window.CSOfflinePack = (function(){
     return Boolean(trackId && _getSavedMap()[trackId]);
   }
 
+  var SUBTRACK_HOST_MAP = {
+    'edexcel-4ma1-f': 'edexcel', 'edexcel-4ma1-h': 'edexcel', 'edexcel-4xma1': 'edexcel', 'edexcel-4mb1': 'edexcel', 'edexcel-4pm1': 'addmath',
+    'alevel-p1': 'aslevel', 'alevel-p2': 'aslevel', 'alevel-m': 'aslevel', 'alevel-s1': 'aslevel',
+    'alevel-p3': 'a2level', 'alevel-s2': 'a2level'
+  };
+
   function getUrlsForTrack(trackId){
     if(!trackId || trackId === 'home') return [];
+    var dataTrack = SUBTRACK_HOST_MAP[trackId] || trackId;
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
     var urls = [
       '/' + trackId + '/',
@@ -227,11 +234,11 @@ window.CSOfflinePack = (function(){
       '/js/study-hub-extras.js',
       '/js/ix-engine.js',
       '/js/universal-graph-explorers.js',
-      '/js/ix/' + trackId + '.js',
-      '/js/ex/' + trackId + '.js',
-      '/data/flashcards/' + trackId + '.json',
-      cdnPrefix + '/bank-shards/' + trackId + '/_index.json',
-      cdnPrefix + '/downloads/' + trackId + '/manifest.json',
+      '/js/ix/' + dataTrack + '.js',
+      '/js/ex/' + dataTrack + '.js',
+      '/data/flashcards/' + dataTrack + '.json',
+      cdnPrefix + '/bank-shards/' + dataTrack + '/_index.json',
+      cdnPrefix + '/downloads/' + dataTrack + '/manifest.json',
       '/js/figures.js',
       '/js/bank-exam.js',
       '/js/practice-quiz.js',

@@ -434,26 +434,32 @@
 
     _coursePackCache: {},
     _coursePackFetching: {},
+    _fcHostMap: {
+      'edexcel-4ma1-f': 'edexcel', 'edexcel-4ma1-h': 'edexcel', 'edexcel-4xma1': 'edexcel', 'edexcel-4mb1': 'edexcel', 'edexcel-4pm1': 'addmath',
+      'alevel-p1': 'aslevel', 'alevel-p2': 'aslevel', 'alevel-m': 'aslevel', 'alevel-s1': 'aslevel',
+      'alevel-p3': 'a2level', 'alevel-s2': 'a2level'
+    },
     _ensureCourseDeck: function() {
       var track = window.CLIPSAT_TRACK || '';
       if (!track || track === 'home' || track === 'calculator' || track === 'pricing' || track === 'account') return;
-      if (this._coursePackCache[track]) {
-        this._mergeCoursePack(track, this._coursePackCache[track]);
+      var packTrack = this._fcHostMap[track] || track;
+      if (this._coursePackCache[packTrack]) {
+        this._mergeCoursePack(track, this._coursePackCache[packTrack]);
         return;
       }
-      if (this._coursePackFetching[track]) return;
+      if (this._coursePackFetching[packTrack]) return;
       var self = this;
-      this._coursePackFetching[track] = true;
-      fetch('/data/flashcards/' + encodeURIComponent(track) + '.json')
+      this._coursePackFetching[packTrack] = true;
+      fetch('/data/flashcards/' + encodeURIComponent(packTrack) + '.json')
         .then(function(r) { return r.ok ? r.json() : []; })
         .then(function(list) {
-          self._coursePackFetching[track] = false;
+          self._coursePackFetching[packTrack] = false;
           if (!Array.isArray(list) || !list.length) return;
-          self._coursePackCache[track] = list;
+          self._coursePackCache[packTrack] = list;
           self._mergeCoursePack(track, list);
           self.loadFlashcard();
         })
-        .catch(function() { self._coursePackFetching[track] = false; });
+        .catch(function() { self._coursePackFetching[packTrack] = false; });
     },
     _mergeCoursePack: function(track, list) {
       if (this._deckTrack !== track) return;

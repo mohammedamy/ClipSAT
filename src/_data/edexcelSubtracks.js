@@ -285,9 +285,11 @@ module.exports = function () {
       .filter((item) => item && item.isFullExam && def.examPrefixes.some((pfx) => String(item.worksheet || '').startsWith(pfx)))
       .slice(0, 20)
       .map((item) => ({
+        track: 'edexcel',
         num: item.num,
         title: item.title,
         unitTitle: item.unitTitle || '',
+        worksheet: item.worksheet,
         examHref: `/downloads/edexcel/${item.worksheet}`,
         keyHref: `/downloads/edexcel/${item.answerkey}`
       }));

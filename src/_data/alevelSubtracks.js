@@ -371,9 +371,11 @@ module.exports = function () {
         .filter((item) => item && item.isFullExam && String(item.worksheet || '').startsWith(src.prefix))
         .slice(0, src.limit || 10)
         .map((item) => ({
+          track: src.track,
           num: item.num,
           title: item.title,
           unitTitle: item.unitTitle || '',
+          worksheet: item.worksheet,
           examHref: `/downloads/${src.track}/${item.worksheet}`,
           keyHref: `/downloads/${src.track}/${item.answerkey}`
         }));

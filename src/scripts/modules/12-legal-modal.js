@@ -103,8 +103,12 @@
   }
 
   window._openDownloadInBrowser = function(ev, rawUrl, docTitle){
-    if(ev && ev.altKey) return true;
-    if(ev) ev.preventDefault();
+    if(ev && ev.__csDlHandled) return false;
+    if(ev){
+      if(ev.altKey) return true;
+      ev.__csDlHandled = true;
+      ev.preventDefault();
+    }
     var isPdf = /\.pdf(?:$|[?#])/i.test(rawUrl || '');
     var isDocx = /\.docx(?:$|[?#])/i.test(rawUrl || '');
     var win = isDocx ? null : window.open('', '_blank');
@@ -116,7 +120,11 @@
     var m = String(rawUrl || '').match(/\/downloads\/([^?#]+)$/i);
     var rel = m ? m[1] : '';
     var rawGh = rel ? ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + rel) : rawUrl;
-    var urls = (rawUrl.indexOf('raw.githubusercontent.com') !== -1 || rawGh === rawUrl) ? [rawUrl] : [rawUrl, rawGh];
+    var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var urls = (rawUrl.indexOf('raw.githubusercontent.com') !== -1 || rawGh === rawUrl)
+      ? [rawUrl]
+      : (isProdNoCdn ? [rawGh, rawUrl] : [rawUrl, rawGh]);
     function fetchFirst(idx){
       return fetch(urls[idx]).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);
@@ -198,6 +206,15 @@
         .catch(function(){ el.innerHTML = '<div class="wl-empty">Worksheet library failed to load. Please refresh the page.</div>'; });
     });
   }
+
+  document.addEventListener('click', function(ev){
+    if(ev.defaultPrevented || ev.__csDlHandled || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="/downloads/"]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(!/\/downloads\/(?!.*manifest\.json(?:$|[?#]))/i.test(href)) return;
+    window._openDownloadInBrowser(ev, a.href, a.getAttribute('data-dl-title') || (a.textContent || '').replace(/\s+/g, ' ').trim());
+  }, true);
 
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', function(){ setTimeout(initLibraries, 400); });

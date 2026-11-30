@@ -15,6 +15,7 @@
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
     addmath:1, mathai:1, edexcel:1, gaten:1, olympiad:1
   };
+  var SUB_BANK={'edexcel-4ma1-f':'edexcel','edexcel-4ma1-h':'edexcel','edexcel-4xma1':'edexcel','edexcel-4mb1':'edexcel','edexcel-4pm1':'addmath','alevel-p1':'aslevel','alevel-p2':'aslevel','alevel-m':'aslevel','alevel-s1':'aslevel','alevel-p3':'a2level','alevel-s2':'a2level'};
   window.VALID_BANK_TRACKS = VALID_BANK_TRACKS;
   window.fullExamBank = {};
   window.CS_BANK_LOADED = {};
@@ -67,6 +68,7 @@
   }
 
   window.CS_loadTrackBank = function(trackId){
+    trackId = SUB_BANK[trackId] || trackId;
     if(!trackId || !VALID_BANK_TRACKS[trackId]) return Promise.resolve(null);
     if(window.CS_BANK_LOADED[trackId]) return window.CS_BANK_LOADED[trackId];
     var p = fetch(_cdnUrl('/bank-shards/' + trackId + '/_index.json?v=20261117a'))
@@ -123,6 +125,7 @@
 
   /* Lightweight per-chapter shard loader (~15-60 KB vs ~2 MB full bank) for instant topic drills */
   window.CS_loadTopicShard = function(trackId, topicId){
+    trackId = SUB_BANK[trackId] || trackId;
     if(!trackId || !VALID_BANK_TRACKS[trackId] || !topicId) return window.CS_loadTrackBank(trackId);
     var full = window.fullExamBank && window.fullExamBank[trackId];
     if(full && Array.isArray(full.pool)){
