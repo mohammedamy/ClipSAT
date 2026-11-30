@@ -24,20 +24,20 @@
       {
         "kind": "text",
         "body": {
-          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Combinatorics, Probability, Overlapping Sets & Statistics</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
-          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+          "en": "<p><strong>Combinatorics: Permutations, Combinations &amp; Complement Counting:</strong> Distinguish order-sensitive selections \\(_n P_r = \\frac{n!}{(n-r)!}\\) from order-blind groups \\(\\binom{n}{r} = \\frac{n!}{r!(n-r)!}\\). Repeated objects divide out identical swaps \\(\\frac{n!}{k_1! k_2!\\dots}\\), adjacent constraints glue members into a single super-block, non-adjacent placements insert into gaps, and \"at least one\" conditions invert cleanly via Total minus None.</p>",
+          "ar": "<p><strong>التوافيق والتباديل وطريقة المتمم:</strong> فرّق بين التباديل التي تراعي الترتيب والتوافيق التي تختار المجموعات دون ترتيب. وعند تكرار العناصر نقسم على مضروب التكرارات، وفي قيود \"واحد على الأقل\" نحسب الإجمالي مطروحاً منه حالة العدم لتوفير نصف الوقت.</p>"
         }
       },
       {
         "kind": "callout",
-        "style": "def",
+        "style": "note",
         "label": {
-          "en": "● Core Principles — Combinatorics, Probability, Overlapping Sets & Statistics",
-          "ar": "● المبادئ الأساسية — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+          "en": "🔑 Inclusion-Exclusion & At-Least-One Rule",
+          "ar": "🔑 قاعدة التضمين والاستثناء وشرط المتمم"
         },
         "body": {
-          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Permutations & Combinations, Complement & Conditional Probability, 2- & 3-Set Overlapping Matrix, Mean, Median & Standard Deviation Shift reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
-          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+          "en": "<p>Two sets: \\(\\text{Total} = |A| + |B| - |A\\cap B| + \\text{Neither}\\). Probability complement: \\(P(\\text{at least one}) = 1 - P(\\text{none})\\).</p>",
+          "ar": "<p>في المجموعتين المتداخلتين: الإجمالي يساوي الأول + الثاني − المشترك + لا شيء، وفي الاحتمالات احتمال واحد على الأقل يساوي \\(1 - P(\\text{لا شيء})\\).</p>"
         }
       },
       {
@@ -63,6 +63,25 @@
         "caption": {
           "en": "Using inclusion-exclusion on this 90-analyst cohort: \\(34 + 18 + 26 = 78\\) hold at least one track and \\(12\\) hold neither.",
           "ar": "بتطبيق مبدأ التضمين والاستبعاد: \\(34 + 18 + 26 = 78\\) محللاً في مسار واحد على الأقل، بينما \\(12\\) خارج المسارين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Conditional Probability, Bayes &amp; Independent Events:</strong> Sequential draws without replacement update denominators at every step. For conditional updates \\(P(B\\mid A) = \\frac{P(A \\cap B)}{P(A)}\\), converting percentages onto a concrete 1,000-unit 2×2 contingency grid eliminates formula slips. Remember: independent events satisfy \\(P(A\\cup B) = P(A)+P(B)-P(A)P(B)\\), whereas mutually exclusive events have \\(P(A\\cap B) = 0\\).</p>",
+          "ar": "<p><strong>الاحتمال الشرطي ونظرية بايز:</strong> في السحب دون إرجاع يتناقص المقام في كل خطوة. وفي مسائل بايز والاحتمال الشرطي، يحوّل افتراض عينة افتراضية من ١٬٠٠٠ عنصر في جدول رباعي المسألة إلى قسمة بسيطة مباشرة دون أخطاء.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Standard Deviation Shift & Scale Invariance",
+          "ar": "📐 ثبات الانحراف المعياري تحت الإزاحة"
+        },
+        "body": {
+          "en": "<p>Adding a constant \\(c\\) to every number shifts the mean and median by \\(+c\\), while keeping standard deviation, variance, range, and IQR strictly <strong>unchanged</strong>. Zero standard deviation occurs iff all entries are identical.</p>",
+          "ar": "<p>إضافة ثابت لجميع البيانات تنقل الوسط والوسيط بنفس المقدار وتترك التشتت والانحراف المعياري ثابتين تماماً، ويكون الانحراف صفراً فقط إذا تساوت جميع القيم.</p>"
         }
       },
       {
@@ -205,26 +224,45 @@
       },
       {
         "kind": "callout",
-        "style": "warn",
+        "style": "tip",
         "label": {
-          "en": "⚠️ Classic GMAT Focus Traps — Combinatorics, Probability, Overlapping Sets & Statistics",
-          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+          "en": "💡 Non-Adjacent Seating (Gap Method)",
+          "ar": "💡 طريقة الفجوات لمنع التجاور"
         },
         "body": {
-          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
-          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+          "en": "<p>To arrange \\(n\\) items so that \\(k\\) special items never sit adjacent, arrange the remaining \\(n-k\\) items first in \\((n-k)!\\) ways, creating \\(n - k + 1\\) slots, then place the \\(k\\) special items into those slots via \\(_ {n-k+1}P_k\\).</p>",
+          "ar": "<p>لمنع تجاور عناصر محددة، رتب بقية العناصر أولاً لتنشأ بينها فجوات، ثم وزّع العناصر المستثناة على تلك الفجوات.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Descriptive Statistics, Weighted Groups &amp; Standard Deviation:</strong> Mean moves with every data point (\\(\\sum x_i = n\\bar{x}\\)), while median depends solely on the sorted middle rank (resistant to outliers). Under linear transformation \\(y = ax + b\\), range, IQR, and standard deviation multiply only by \\(|a|\\)—adding constant \\(b\\) translates every point equally without altering spread.</p>",
+          "ar": "<p><strong>الإحصاء الوصفي والوسط الموزون والانحراف المعياري:</strong> يتأثر الوسط الحسابي بجميع القيم وتُحسب قيمته من المجموع، بينما يعتمد الوسيط على الترتيب ولا يتأثر بالقيم الشاذة. كما لا يتأثر المدى أو الانحراف المعياري بجمع أو طرح مقدار ثابت بل بالضرب أو القسمة فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Independent vs. Mutually Exclusive Confusion",
+          "ar": "⚠️ الخلط بين الاستقلال والتنافي"
+        },
+        "body": {
+          "en": "<p>Two non-zero probability events CANNOT be both independent and mutually exclusive: if mutually exclusive, knowing A occurred forces B’s probability to drop to 0, making them strongly dependent!</p>",
+          "ar": "<p>لا يمكن لحدثين احتمالهما موجب أن يكونا مستقلين ومتنافيين في آنٍ واحد؛ لأن التنافي يعني أن وقوع أحدهما يمنع الآخر تماماً.</p>"
         }
       },
       {
         "kind": "callout",
         "style": "pf",
         "label": {
-          "en": "◆ First-Principles Derivation — Combinatorics, Probability, Overlapping Sets & Statistics",
-          "ar": "◆ البرهان والمبدأ التحليلي — التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
+          "en": "◆ Circular Permutations Symmetry Factor",
+          "ar": "◆ معامل التناظر في التباديل الدائرية"
         },
         "body": {
-          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
-          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+          "en": "<p>Around a circular table with no fixed reference seat, \\(n\\) rotations represent the same cyclic order, reducing \\(n!\\) linear arrangements to \\((n - 1)!\\).</p>",
+          "ar": "<p>في الجلوس حول طاولة دائرية دون مقعد مرجعي تتكافأ \\(n\\) دورانات، لذا يساوي عدد الترتيبات \\((n - 1)!\\).</p>"
         }
       },
       {
@@ -353,6 +391,21 @@
         }
       },
       {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Weighted Subgroup Rebalance Mean",
+          "ar": "مثال محلول ٥.٥ — دمج مجموعتين لإيجاد المتوسط الكلي"
+        },
+        "problem": {
+          "en": "Team A has 12 analysts averaging 75 points, and Team B has 18 analysts averaging 85 points. What is the combined 30-analyst mean?",
+          "ar": "يضم الفريق أ ١٢ محللاً بمتوسط ٧٥ نقطة، والفريق ب ١٨ محللاً بمتوسط ٨٥ نقطة. ما المتوسط الإجمالي للفريقين معاً؟"
+        },
+        "solution": {
+          "en": "Sum points rather than averaging averages: \\(12(75) + 18(85) = 900 + 1530 = 2430\\). Divide by \\(12 + 18 = 30\\): \\(\\frac{2430}{30} = \\mathbf{81}\\). Weight ratio 2:3 pulls the mean 3/5 of the way from 75 toward 85.",
+          "ar": "نحسب المجموع الكلي \\(12(75) + 18(85) = 2430\\) ونقسم على ٣٠ محللاً لنحصل على المتوسط الموزون <strong>81</strong>."
+        }
+      },
+      {
         "kind": "practiceProblem",
         "question": {
           "en": "Practice 5.1: How many distinct 5-letter arrangements can be formed from the word `LEVEL`?",
@@ -474,6 +527,31 @@
           {
             "en": "Compare deviations from the center across sets.",
             "ar": "قارن تباعد القيم عن الوسط في المجموعات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: Set S consists of 7 consecutive odd integers with median 31. What is the range of Set S?",
+          "ar": "تمرين ٦: تتكون المجموعة S من ٧ أعداد فردية متتالية وسيطها ٣١. ما مدى هذه المجموعة؟"
+        },
+        "solution": {
+          "en": "In 7 consecutive odd integers, the gap from smallest to largest is \\(6 \\times 2 = \\mathbf{12}\\) (regardless of where 31 sits). Explicitly: \\(\\{25, 27, 29, 31, 33, 35, 37\\}\\), range \\(37 - 25 = 12\\).",
+          "ar": "الفرق بين ٧ أعداد فردية متتالية هو ٦ فواصل زوجية، إذن المدى \\(6 \\times 2 = \\mathbf{12}\\)."
+        },
+        "hints": [
+          {
+            "en": "Consecutive odd integers step by +2 each.",
+            "ar": "الأعداد الفردية المتتالية تزيد بمقدار ٢ في كل خطوة."
+          },
+          {
+            "en": "Count how many steps lie between 1st and 7th item.",
+            "ar": "عدّ الفواصل بين الحد الأول والسابع (٦ فواصل)."
+          },
+          {
+            "en": "Multiply 6 steps by 2.",
+            "ar": "اضرب ٦ × ٢."
           }
         ]
       },

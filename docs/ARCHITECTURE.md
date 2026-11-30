@@ -6,9 +6,9 @@ System design, data flow, runtime module boundaries, and security invariants. Me
 
 <!-- @AUTOGEN:STATS_START -->
 - **Curriculum Tracks:** **32** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **315** chapters → **630** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **51,449** items (**41,634** executable SymPy certificates + **9,815** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **3,154** bilingual interactive activities, **1,600** chapter practice-set items, **393** topic worksheets, and **786** printable PDFs
+- **Chapters & Locale-Split SSG Routes:** **317** chapters → **634** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **51,769** items (**41,788** executable SymPy certificates + **9,981** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **3,172** bilingual interactive activities, **1,600** chapter practice-set items, **395** topic worksheets, and **790** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 ## 1. Per-Chapter Locale-Split Static Site Generation (SSG)
@@ -56,14 +56,14 @@ bank-data/{track}.json (Schema v2 + sympy_cert + 3PL irt + calc)
 - **Automated Checkout & Entitlements (`supabase/functions/billing-webhook/`):** Verifies Stripe (`Stripe-Signature` with 300s replay window) and Moyasar SAR (`X-Moyasar-Signature` for Mada / Apple Pay / STC Pay) webhooks in constant time, records idempotency in `public.billing_webhook_events`, and provisions Plus (`tier = 'paid'`, `daily_credits = 200`, 30-day trial support) in `public.ai_plans`.
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (32 Tracks · 315 Chapters · 51,449 Bank Questions)
+### Supported Curriculum Tracks (32 Tracks · 317 Chapters · 51,769 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
-| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) · GMAT™ Focus Math & Data Insights (`gmat`, 9 ch, 1,280 Qs) |
+| **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) · GMAT™ Focus Math & Data Insights (`gmat`, 9 ch, 1,360 Qs) |
 | **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
 | **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,393 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,200 Qs) · AP Precalculus (`appc`, 8 ch, 1,201 Qs) · AP Statistics (`apstats`, 8 ch, 1,222 Qs) |
-| **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE (4MA1) (`edexcel`, 8 ch, 1,200 Qs) · Additional Mathematics (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (`aslevel`, 20 ch, 2,875 Qs) · A2 Level Mathematics (`a2level`, 16 ch, 2,767 Qs) |
+| **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1 · 4PM1) (`edexcel`, 10 ch, 1,440 Qs) · Additional Mathematics (0606 / 4PM1) (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (`aslevel`, 20 ch, 2,875 Qs) · A2 Level Mathematics (`a2level`, 16 ch, 2,767 Qs) |
 | **International Baccalaureate (IBO)** | IB Math SL (AA/AI) (`ibsl`, 8 ch, 1,212 Qs) · IB Math HL (AA/AI) (`ibhl`, 8 ch, 1,201 Qs) |
 | **Mathematical Olympiad & Competitions** | Mathematical Olympiad · NSMO of KSA & KAUST (`olympiad`, 12 ch, 1,910 Qs) |
 | **Secondary Mathematics Foundations** | Algebra (`algebra`, 11 ch, 1,686 Qs) · Algebra 2 (`alg2`, 11 ch, 1,732 Qs) · Geometry (`geo`, 11 ch, 1,831 Qs) · Pre-Calculus (`precalc`, 8 ch, 3,021 Qs) |

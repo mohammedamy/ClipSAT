@@ -1770,7 +1770,9 @@ function _buildFN(cfg,box){
     redraw();
   });
 
+  box._ixRedraw=redraw;
   redraw();
+  setTimeout(redraw,60);
   if(window.ResizeObserver){
     var fnRo=new ResizeObserver(function(){redraw();});
     fnRo.observe(wrap);
@@ -2235,6 +2237,7 @@ function _buildGP(cfg,box){
     _mjax(res);
   });
 
+  box._ixRedraw=redraw;
   redraw();
   setTimeout(redraw,60);
   if(window.ResizeObserver){
@@ -2666,7 +2669,13 @@ function _inject(chId){
   var qWrap = sec.querySelector('.ch-quiz-wrap');
   if (qWrap) sec.insertBefore(wrap, qWrap);
   else sec.appendChild(wrap);
-  _mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);setTimeout(function(){_mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);},900);
+  var _flushIxCanvases = function(){
+    var boxes = wrap.querySelectorAll('.ix-box');
+    for(var bi=0; bi<boxes.length; bi++){ if(boxes[bi]._ixRedraw) boxes[bi]._ixRedraw(); }
+  };
+  _flushIxCanvases();
+  if(typeof requestAnimationFrame==='function') requestAnimationFrame(_flushIxCanvases);
+  _mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);setTimeout(function(){_flushIxCanvases();_mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);},900);
 }
 
 /* Inject every chapter on this page that has data */

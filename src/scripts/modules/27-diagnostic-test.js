@@ -28,7 +28,7 @@
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     aslevel: 'AS Level Mathematics', calculus: 'Calculus',
-    edexcel: 'Edexcel IGCSE Math A (4MA1)', est: 'EST I Math',
+    edexcel: 'Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1)', est: 'EST I Math',
     est2: 'EST II Math Level 1', est2l2: 'EST II Math Level 2',
     gaten: 'English GAT & SAAT (Qiyas)', geo: 'Geometry',
     ibhl: 'IB Math HL (AA/AI)', ibsl: 'IB Math SL (AA/AI)',
@@ -45,7 +45,7 @@
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
     aslevel: 'الرياضيات المستوى المتقدم التكميلي AS', calculus: 'حساب التفاضل والتكامل',
-    edexcel: 'رياضيات إدكسل الدولية IGCSE 4MA1', est: 'رياضيات EST I (مصر)',
+    edexcel: 'رياضيات إدكسل الدولية IGCSE (4MA1 · 4XMA1 · 4MB1)', est: 'رياضيات EST I (مصر)',
     est2: 'رياضيات EST II المستوى الأول', est2l2: 'رياضيات EST II المستوى الثاني',
     gaten: 'القدرات والتحصيلي باللغة الإنجليزية (GAT & SAAT)', geo: 'الهندسة الإقليدية',
     ibhl: 'رياضيات البكالوريا الدولية المستوى العالي IB HL',
@@ -99,10 +99,12 @@
       { domain: /integ|ftc|series/i, title: 'Integrals & Fundamental Theorem', titleAr: 'التكامل والنظرية الأساسية', url: '/calculus/?ch=ch-integrals', ix: 'Riemann Sums & Area' }
     ],
     edexcel: [
-      { domain: /number|surd|bound|set/i, title: 'Number, Surds, Bounds & Set Theory', titleAr: 'الأعداد والجذور والحدود والمجموعات', url: '/edexcel/?ch=edx-number', ix: 'Bounds & Venn Explorer' },
-      { domain: /algebra|quad|function|series/i, title: 'Algebra, Functions & Series', titleAr: 'الجبر والدوال والمتسلسلات', url: '/edexcel/?ch=edx-algebra', ix: 'Quadratic & Function Explorer' },
-      { domain: /circle|trig|vector|coord/i, title: 'Geometry, Circle Theorems & Vectors', titleAr: 'الهندسة ونظريات الدائرة والمتجهات', url: '/edexcel/?ch=edx-geometry', ix: 'Circle & 3D Trig Explorer' },
-      { domain: /diff|kinemat|stat|prob|hist/i, title: 'Calculus, Kinematics & Statistics', titleAr: 'التفاضل والحركة والإحصاء', url: '/edexcel/?ch=edx-calculus', ix: 'Kinematics & Histogram Explorer' }
+      { domain: /foundation|ratio|percent|hcf|lcm|polygon/i, title: 'Foundation Core (1F / 2F)', titleAr: 'أساسيات المستوى التأسيسي (1F / 2F)', url: '/edexcel/edx-foundation-core/', ix: 'Compound Growth Explorer' },
+      { domain: /number|surd|bound|set/i, title: 'Number, Surds, Bounds & Set Theory', titleAr: 'الأعداد والجذور والحدود والمجموعات', url: '/edexcel/edx-number-surds-sets/', ix: 'Bounds & Venn Explorer' },
+      { domain: /algebra|quad|function|series/i, title: 'Algebra, Functions & Series', titleAr: 'الجبر والدوال والمتسلسلات', url: '/edexcel/edx-algebra-quadratics/', ix: 'Quadratic & Function Explorer' },
+      { domain: /circle|trig|vector|coord/i, title: 'Geometry, Circle Theorems & Vectors', titleAr: 'الهندسة ونظريات الدائرة والمتجهات', url: '/edexcel/edx-geometry-circles/', ix: 'Circle & 3D Trig Explorer' },
+      { domain: /diff|kinemat|stat|prob|hist/i, title: 'Calculus, Kinematics & Statistics', titleAr: 'التفاضل والحركة والإحصاء', url: '/edexcel/edx-calculus-kinematics/', ix: 'Kinematics & Histogram Explorer' },
+      { domain: /matri|factor|remainder|4mb1/i, title: 'Matrices & Factor Theorem (4MB1)', titleAr: 'المصفوفات ونظرية العامل (4MB1)', url: '/edexcel/edx-matrices-factor-4mb1/', ix: 'Matrix Transformation Explorer' }
     ],
     gaten: [
       { domain: /arithmetic|ratio|percent|work|motion/i, title: 'GAT Arithmetic, Ratios & Speed Shortcuts', titleAr: 'الحساب والنسب والسرعة (GAT)', url: '/gaten/?ch=gaten-arith', ix: 'Speed & Ratio Explorer' },

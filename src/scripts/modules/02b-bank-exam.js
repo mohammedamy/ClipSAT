@@ -1681,6 +1681,175 @@
   window.examSpecs['ib-aa-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AA)'], { ibCourseSlug: 'ib-aa-hl' });
   window.examSpecs['ib-ai-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AI)'], { ibCourseSlug: 'ib-ai-hl' });
 
+  (function _registerAdditionalIGCSESpecs() {
+    var DOM_H = [
+      'Number, Surds, Bounds & Set Theory',
+      'Algebraic Fractions, Quadratics & Simultaneous Systems',
+      'Functions, Transformations & Arithmetic Series',
+      'Coordinate Geometry & Linear Programming',
+      'Circle Theorems, Similar Solids & Mensuration',
+      'Sine/Cosine Rules, 3D Trigonometry & Vectors',
+      'Differentiation, Stationary Points & Kinematics',
+      'Histograms, Cumulative Frequency & Conditional Probability'
+    ];
+    var DOM_F = ['Foundation Number, Ratio, Algebra, Geometry & Data', DOM_H[0], DOM_H[1], DOM_H[3], DOM_H[4]];
+    var DOM_U1F = ['Foundation Number, Ratio, Algebra, Geometry & Data', DOM_H[0], DOM_H[1], DOM_H[3]];
+    var DOM_U2F = ['Foundation Number, Ratio, Algebra, Geometry & Data', DOM_H[2], DOM_H[4], DOM_H[7]];
+    var DOM_U1H = [DOM_H[0], DOM_H[1], DOM_H[3], DOM_H[4]];
+    var DOM_U2H = [DOM_H[2], DOM_H[5], DOM_H[6], DOM_H[7]];
+    var DOM_4MB1 = ['Matrices, Matrix Transformations & Factor Theorem (4MB1)'];
+
+    function _edx(title, secTitle, doms, calc, totalTime, qCount, diffs, noteStr) {
+      var calcRule = calc ? 'Scientific calculator permitted.' : 'Calculators must NOT be used.';
+      return {
+        title: title,
+        totalTime: totalTime || '2 hr',
+        totalMarks: 100,
+        bankId: 'edexcel',
+        logo: 'Edexcel IGCSE',
+        org: 'Pearson Edexcel International Examinations',
+        instructions: [
+          'Answer ALL questions.',
+          'Write your answers in the spaces provided and show all stages in your working.',
+          calcRule,
+          'Diagrams are NOT accurately drawn, unless otherwise indicated.'
+        ],
+        sections: [{
+          title: secTitle,
+          time: totalTime || '2 hr',
+          note: '100 marks. ' + (noteStr || calcRule) + ' Show all stages in your working.',
+          domains: doms,
+          parts: [{
+            label: '',
+            q: qCount || 20,
+            time: totalTime === '1 hr 30 min' ? '90 min' : (totalTime === '2 hr 30 min' ? '150 min' : '120 min'),
+            calc: calc,
+            type: 'frq',
+            difficulties: diffs || null,
+            note: calcRule + ' Show all necessary working.'
+          }]
+        }]
+      };
+    }
+
+    window.examSpecs['Edexcel IGCSE (4MA1) — Paper 1F'] = _edx(
+      'Pearson Edexcel International GCSE Mathematics A (4MA1) — Paper 1F (Foundation Non-Calculator)',
+      'Paper 1F — Foundation Tier Non-Calculator (4MA1/1F)',
+      DOM_F, false, '2 hr', 20, ['easy', 'medium']
+    );
+    window.examSpecs['Edexcel IGCSE (4MA1) — Paper 2F'] = _edx(
+      'Pearson Edexcel International GCSE Mathematics A (4MA1) — Paper 2F (Foundation Calculator)',
+      'Paper 2F — Foundation Tier Calculator (4MA1/2F)',
+      DOM_F, true, '2 hr', 20, ['easy', 'medium']
+    );
+    window.examSpecs['Edexcel IGCSE Modular (4WM1) — Unit 1F'] = _edx(
+      'Pearson Edexcel IGCSE Mathematics A Modular (4XMA1) — Unit 1F (4WM1/1F · Non-Calculator)',
+      'Unit 1F — Modular Foundation Non-Calculator (4WM1/1F)',
+      DOM_U1F, false, '2 hr', 20, ['easy', 'medium']
+    );
+    window.examSpecs['Edexcel IGCSE Modular (4WM2) — Unit 2F'] = _edx(
+      'Pearson Edexcel IGCSE Mathematics A Modular (4XMA1) — Unit 2F (4WM2/2F · Calculator)',
+      'Unit 2F — Modular Foundation Calculator (4WM2/2F)',
+      DOM_U2F, true, '2 hr', 20, ['easy', 'medium']
+    );
+    window.examSpecs['Edexcel IGCSE Modular (4WM1) — Unit 1H'] = _edx(
+      'Pearson Edexcel IGCSE Mathematics A Modular (4XMA1) — Unit 1H (4WM1/1H · Non-Calculator)',
+      'Unit 1H — Modular Higher Non-Calculator (4WM1/1H)',
+      DOM_U1H, false, '2 hr', 20, null
+    );
+    window.examSpecs['Edexcel IGCSE Modular (4WM2) — Unit 2H'] = _edx(
+      'Pearson Edexcel IGCSE Mathematics A Modular (4XMA1) — Unit 2H (4WM2/2H · Calculator)',
+      'Unit 2H — Modular Higher Calculator (4WM2/2H)',
+      DOM_U2H, true, '2 hr', 20, null
+    );
+    window.examSpecs['Edexcel IGCSE Math B (4MB1) — Paper 1'] = {
+      title: 'Pearson Edexcel International GCSE Mathematics B (4MB1) — Paper 1 (Non-Calculator)',
+      totalTime: '1 hr 30 min',
+      totalMarks: 100,
+      bankId: 'edexcel',
+      logo: 'Edexcel Math B (4MB1)',
+      org: 'Pearson Edexcel International Examinations',
+      instructions: [
+        'Answer ALL questions.',
+        'Calculators must NOT be used on Paper 1 (4MB1/01).',
+        'Show all stages in your working clearly.'
+      ],
+      sections: [{
+        title: 'Paper 1 — Compulsory Short-Response Questions (4MB1/01 · 1 hr 30 min)',
+        time: '1 hr 30 min',
+        note: '100 marks across Matrices, Factor Theorem, Vectors, Calculus, Circles & Core Algebra (Non-Calculator).',
+        domains: DOM_4MB1.concat(DOM_H),
+        parts: [
+          { label: 'Section A — Matrices, Factor Theorem & 3-Set Algebra', q: 6, time: '25 min', calc: false, type: 'frq', domains: DOM_4MB1, note: '4MB1 exclusive short compulsory items.' },
+          { label: 'Section B — Higher Core Number, Algebra, Trig & Calculus', q: 20, time: '65 min', calc: false, type: 'frq', domains: DOM_H, note: 'No calculator permitted.' }
+        ]
+      }]
+    };
+    window.examSpecs['Edexcel IGCSE Math B (4MB1) — Paper 2'] = {
+      title: 'Pearson Edexcel International GCSE Mathematics B (4MB1) — Paper 2 (Extended Calculator)',
+      totalTime: '2 hr 30 min',
+      totalMarks: 100,
+      bankId: 'edexcel',
+      logo: 'Edexcel Math B (4MB1)',
+      org: 'Pearson Edexcel International Examinations',
+      instructions: [
+        'Answer ALL 11 extended structured questions.',
+        'Calculators are permitted on Paper 2 (4MB1/02).',
+        'Show all working; answers without method may lose method marks.'
+      ],
+      sections: [{
+        title: 'Paper 2 — Compulsory Extended Structured Questions (4MB1/02 · 2 hr 30 min)',
+        time: '2 hr 30 min',
+        note: '100 marks. Extended multi-part problems including 2×2 Matrix Transformations & Cubic Factor Theorem.',
+        domains: DOM_4MB1.concat(DOM_H),
+        parts: [
+          { label: 'Part A — Matrix Transformations, Inverse Systems & Cubic Factor Theorem', q: 4, time: '55 min', calc: true, type: 'frq', domains: DOM_4MB1, note: '4MB1 exclusive extended structured problems.' },
+          { label: 'Part B — Vectors, Circle Theorems, 3D Trigonometry & Kinematics', q: 7, time: '95 min', calc: true, type: 'frq', domains: DOM_H, note: 'Calculator permitted.' }
+        ]
+      }]
+    };
+    window.examSpecs['Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)'] = {
+      title: 'Cambridge IGCSE 0580 — Paper 1 Core (Non-Calculator)',
+      totalTime: '1 hr 30 min',
+      totalMarks: 80,
+      bankId: 'igcse',
+      logo: 'Cambridge IGCSE™',
+      org: 'Cambridge Assessment International Education',
+      instructions: [
+        'Answer ALL questions.',
+        'Calculators must NOT be used on Paper 1 (0580/1).',
+        'Show all necessary working clearly.'
+      ],
+      sections: [{
+        title: 'Paper 1 — Core Non-Calculator (0580/1)',
+        time: '1 hr 30 min',
+        note: '80 marks. Calculators must NOT be used.',
+        domains: ['Number', 'Algebra & Graphs', 'Coordinate Geometry', 'Geometry', 'Mensuration', 'Probability & Statistics', 'Sets & Venn Diagrams', 'Trigonometry'],
+        parts: [{ label: '', q: 18, time: '90 min', calc: false, type: 'frq', difficulties: ['easy', 'medium'], note: 'Non-calculator Core paper.' }]
+      }]
+    };
+    window.examSpecs['Cambridge IGCSE 0580 — Paper 3 (Core Calculator)'] = {
+      title: 'Cambridge IGCSE 0580 — Paper 3 Core (Calculator Allowed)',
+      totalTime: '1 hr 30 min',
+      totalMarks: 80,
+      bankId: 'igcse',
+      logo: 'Cambridge IGCSE™',
+      org: 'Cambridge Assessment International Education',
+      instructions: [
+        'Answer ALL questions.',
+        'A scientific calculator should be used.',
+        'Show all necessary working clearly.'
+      ],
+      sections: [{
+        title: 'Paper 3 — Core Calculator (0580/3)',
+        time: '1 hr 30 min',
+        note: '80 marks. Scientific calculator required.',
+        domains: ['Number', 'Algebra & Graphs', 'Coordinate Geometry', 'Geometry', 'Mensuration', 'Probability & Statistics', 'Sets & Venn Diagrams', 'Trigonometry'],
+        parts: [{ label: '', q: 18, time: '90 min', calc: true, type: 'frq', difficulties: ['easy', 'medium'], note: 'Core calculator paper.' }]
+      }]
+    };
+  })();
+
 
   /* ===================== FULL EXAM GENERATOR ===================== */
   var bankGenFullExam=function(btn,examName,viewId,sectionTitles,qPerSection){
@@ -2238,6 +2407,10 @@
         if(effCourseSlug){
           var crsMatched = strictPool.filter(function(q){ return q.course === effCourseSlug; });
           if(crsMatched.length >= part.q) strictPool = crsMatched;
+        }
+        if(part.difficulties && part.difficulties.length){
+          var diffMatched = strictPool.filter(function(q){ return part.difficulties.indexOf((q.difficulty || 'medium').toLowerCase()) !== -1; });
+          if(diffMatched.length >= part.q) strictPool = diffMatched;
         }
         var partDomains = part.domains || sec.domains;
         var poolToUse = (partDomains && partDomains.length) ? strictPool.filter(function(q){

@@ -107,7 +107,7 @@ const META = {
         { label: b('Exam Board', 'الجهة المنظمة'), value: b('GMAC (mba.com)', 'مؤسسة GMAC الرسمية') },
         { label: b('QR + DI Format', 'الهيكل الرياضي'), value: b('21 QR + 20 DI · 90 min', '٢١ كمي + ٢٠ تحليل بيانات · ٩٠ دقيقة') },
         { label: b('Score Scale', 'سلم الدرجات'), value: b('60–90 / section (205–805 total)', '٦٠–٩٠ للقسم (٢٠٥–٨٠٥ إجمالي)') },
-        { label: b('Chapters', 'الفصول'), value: b('9 Core Units · 1,280 Qs', '٩ وحدات أساسية · ١٬٢٨٠ سؤالاً') },
+        { label: b('Chapters', 'الفصول'), value: b('9 Core Units · 1,360 Qs', '٩ وحدات أساسية · ١٬٣٦٠ سؤالاً') },
       ],
     },
     testGenerator: {
@@ -118,8 +118,8 @@ const META = {
         'Section 2: Data Insights (20 Qs · 45 min · On-Screen Calculator)',
       ],
       introText: b(
-        'Generate a randomized GMAT™ Focus Edition practice test from ClipSAT’s 1,280-item verified bank (including Data Sufficiency, Table/Graphics Interpretation, Two-Part Analysis, and Multi-Source Reasoning), or launch the official 41-question CBT simulation.',
-        'أنشئ اختبار GMAT™ Focus عشوائياً من بنك ClipSAT المحقق المكوّن من 1,280 سؤالاً (شاملاً كفاية البيانات وتحليل الجداول والرسوم والتحليل ثنائي الأجزاء)، أو افتح محاكي الاختبار الكامل المكوّن من 41 سؤالاً.'
+        'Generate a randomized GMAT™ Focus Edition practice test from ClipSAT’s 1,360-item verified bank (including Data Sufficiency, Table/Graphics Interpretation, Two-Part Analysis, and Multi-Source Reasoning), or launch the official 41-question CBT simulation.',
+        'أنشئ اختبار GMAT™ Focus عشوائياً من بنك ClipSAT المحقق المكوّن من 1,360 سؤالاً (شاملاً كفاية البيانات وتحليل الجداول والرسوم والتحليل ثنائي الأجزاء)، أو افتح محاكي الاختبار الكامل المكوّن من 41 سؤالاً.'
       ),
       examDescription: b(
         'Mirrors official GMAC Focus Edition timing & calculator rules: 21 Quantitative Reasoning questions (45 min, No Calculator) followed by 20 Data Insights questions (45 min, On-Screen Calculator), scored on the 60–90 section scale.',
@@ -1199,66 +1199,50 @@ PRACTICE_BY_CH['gmat-two-part-msr'][0] = [
   [['Factor X² - Y² = (X + Y)(X - Y).', 'حلل الفرق بين مربعين.'], ['Divide 108 by 18 to find X - Y.', 'اقسم ١٠٨ على ١٨ لإيجاد X - Y.'], ['Solve the linear system for X and Y.', 'حل النظام الخطي لإيجاد X و Y.']],
 ];
 
-// Build 9 chapters
+// Build 9 rich chapters (3 chapter-specific texts, 5 callouts, 5 WEs, 6 PPs each)
+const { CH_RICH, CH_EXTRA_WE, CLEAN_REPLACE_WE, CH_EXTRA_PP, PS_50 } = require('./gmat_curriculum_rich_data');
+
 for (const sp of CHAPTER_SPECS) {
-  const shortKey =
-    sp.id === 'gmat-about' ? 'about'
-      : sp.id === 'gmat-number-properties' ? 'num'
-        : sp.id === 'gmat-percents-ratios-rates' ? 'pct'
-          : sp.id === 'gmat-algebra-equations' ? 'alg'
-            : sp.id === 'gmat-functions-sequences' ? 'fn'
-              : sp.id === 'gmat-counting-probability-stats' ? 'prob'
-                : sp.id === 'gmat-data-sufficiency' ? 'ds'
-                  : sp.id === 'gmat-table-graphics-di' ? 'di'
-                    : 'tpa';
+  const rich = CH_RICH[sp.id];
+  const weList = [...EXAMPLES_BY_CH[sp.id]];
+  if (CLEAN_REPLACE_WE[sp.id]) {
+    for (const [idxStr, row] of Object.entries(CLEAN_REPLACE_WE[sp.id])) {
+      weList[Number(idxStr)] = row;
+    }
+  }
+  if (CH_EXTRA_WE[sp.id]) weList.push(CH_EXTRA_WE[sp.id]);
+
+  const ppList = [...PRACTICE_BY_CH[sp.id]];
+  if (CH_EXTRA_PP[sp.id]) ppList.push(CH_EXTRA_PP[sp.id]);
+
+  const [c0, c1, c2, c3, c4] = rich.callouts.map(([style, label, body]) => ({
+    kind: 'callout',
+    style,
+    label,
+    body,
+  }));
 
   const blocks = [
-    {
-      kind: 'text',
-      body: b(
-        `This GMAT™ Focus Edition unit builds analytical fluency in <strong>${sp.titleEn}</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.`,
-        `تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>${sp.titleAr}</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة.`
-      ),
-    },
+    { kind: 'text', body: rich.texts[0] },
     ...(sp.syllabusMap ? [{ kind: 'syllabusMap', ...sp.syllabusMap }] : []),
-    {
-      kind: 'callout',
-      style: 'def',
-      label: b(`● Core Principles — ${sp.titleEn}`, `● المبادئ الأساسية — ${sp.titleAr}`),
-      body: b(
-        `<p><strong>GMAT Focus Mastery Framework:</strong> Every item in ${sp.topics.join(', ')} reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>`,
-        `<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>`
-      ),
-    },
+    c0,
     { kind: 'figure', figure: sp.fig1, caption: b(sp.fig1CapEn, sp.fig1CapAr) },
+    { kind: 'text', body: rich.texts[1] },
+    c1,
     { kind: 'explorer', ...sp.explorer },
     { kind: 'figure', figure: sp.fig2, caption: b(sp.fig2CapEn, sp.fig2CapAr) },
-    {
-      kind: 'callout',
-      style: 'warn',
-      label: b(`⚠️ Classic GMAT Focus Traps — ${sp.titleEn}`, `⚠️ الفخاخ الشائعة في GMAT Focus — ${sp.titleAr}`),
-      body: b(
-        `<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states "integer" or "positive", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>`,
-        `<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>`
-      ),
-    },
-    {
-      kind: 'callout',
-      style: 'pf',
-      label: b(`◆ First-Principles Derivation — ${sp.titleEn}`, `◆ البرهان والمبدأ التحليلي — ${sp.titleAr}`),
-      body: b(
-        `<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>`,
-        `<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>`
-      ),
-    },
+    c2,
+    { kind: 'text', body: rich.texts[2] },
+    c3,
+    c4,
     {
       kind: 'table',
       caption: b(sp.tableCaptionEn, sp.tableCaptionAr),
       columns: sp.headers,
       rows: sp.rows,
     },
-    ...EXAMPLES_BY_CH[sp.id].map(([le, la, pe, pa, se, sa]) => makeWe(le, la, pe, pa, se, sa)),
-    ...PRACTICE_BY_CH[sp.id].map(([qe, qa, se, sa, hs]) => makePp(qe, qa, se, sa, hs)),
+    ...weList.map(([le, la, pe, pa, se, sa]) => makeWe(le, la, pe, pa, se, sa)),
+    ...ppList.map(([qe, qa, se, sa, hs]) => makePp(qe, qa, se, sa, hs)),
     { kind: 'seeAlso', links: sp.seeAlso },
   ];
 
@@ -1285,126 +1269,22 @@ for (const sp of CHAPTER_SPECS) {
   fs.writeFileSync(path.join(OUT_DIR, `${sp.id}.json`), JSON.stringify(chapterObj, null, 2) + '\n', 'utf8');
 }
 
-// Build 50-item _practice-set.json (>= 16 figs, solutions >= 180 chars)
-const PS_ITEMS = [];
-const psSeeds = [
-  // 1-20 with genuine rich figures
-  { q: 'From the two-way customer cohort table above (GMAT-PS01), if one enterprise client is selected at random from Tier A, what fraction renewed their annual contract?',
-    qa: 'من الجدول الثنائي أعلاه، إذا اختير عميل عشوائياً من الفئة أ، فما الكسر الذي يمثل العملاء المجددين؟',
-    s: '<p>From row Tier A, there are \\(24\\) renewed clients and \\(6\\) non-renewed clients, giving \\(24 + 6 = 30\\) total Tier A clients. Therefore the probability fraction is \\(\\frac{24}{30} = \\frac{4}{5}\\) (or \\(80\\%\\)). Verification: confirm totals across rows before dividing by the conditional row subtotal. <strong>Final Answer: \\(\\frac{4}{5}\\)</strong></p>',
-    sa: '<p>يضم صف الفئة أ ٢٤ عميلاً مجدداً و٦ غير مجددين بمجموع ٣٠ عميلاً؛ إذن النسبة هي \\(\\frac{24}{30} = \\frac{4}{5}\\). <strong>الإجابة النهائية: \\(\\frac{4}{5}\\)</strong></p>',
-    diff: 'Foundational',
-    fig: { type: 'two_way_table', corner: 'Tier', rows: ['Tier A', 'Tier B'], cols: ['Renewed', 'Churned'], data: [['24', '6'], ['18', '12']], caption: 'Annual Client Renewal Outcomes' } },
-  { q: 'Using the quarterly revenue bar chart above (GMAT-PS02), by what percent did Q4 revenue exceed Q1 revenue?',
-    qa: 'باستخدام مخطط الأعمدة الربعي أعلاه، ما النسبة المئوية لزيادة إيرادات الربع الرابع عن الربع الأول؟',
-    s: '<p>Read Q1 revenue = \\$40M and Q4 revenue = \\$58M directly from the bar chart. The absolute dollar increase is \\(58 - 40 = \\$18\\text{M}\\). Divide by the Q1 baseline: \\(\\frac{18}{40} = \\frac{9}{20} = 45\\%\\). Verification: \\(40 \\times 1.45 = 58\\) confirms the baseline division. <strong>Final Answer: \\(45\\%\\)</strong></p>',
-    sa: '<p>ارتفعت الإيرادات من ٤٠ إلى ٥٨ بزيادة قدرها ١٨ على أساس ٤٠، فتكون نسبة الزيادة \\(\\frac{18}{40} = 45\\%\\). <strong>الإجابة النهائية: \\(45\\%\\)</strong></p>',
-    diff: 'Foundational',
-    fig: { type: 'bars', title: 'Quarterly Revenue ($M)', xlabel: 'Quarter', ylabel: 'Revenue ($M)', bars: [{ label: 'Q1', value: 40 }, { label: 'Q2', value: 46 }, { label: 'Q3', value: 51 }, { label: 'Q4', value: 58, highlight: true }] } },
-  { q: 'In the Venn diagram above showing 100 MBA applicants, how many applicants hold NEITHER a CFA nor a PMP certification?',
-    qa: 'في شكل فن أعلاه الذي يمثل ١٠٠ متقدم، كم متقدماً لا يحمل أياً من الشهادتين؟',
-    s: '<p>Apply two-set inclusion-exclusion across all three visible inside regions: CFA-only (38) + Both (17) + PMP-only (29) = \\(84\\) applicants holding at least one certification. Subtracting from the 100-applicant total gives \\(100 - 84 = 16\\) applicants holding neither. <strong>Final Answer: \\(16\\)</strong></p>',
-    sa: '<p>مجموع من يحملون شهادة واحدة على الأقل يساوي \\(38 + 17 + 29 = 84\\)، وبذلك يبقى \\(100 - 84 = 16\\) دون أي شهادة. <strong>الإجابة النهائية: \\(16\\)</strong></p>',
-    diff: 'Intermediate',
-    fig: { type: 'venn', title: 'MBA Applicant Certifications (N = 100)', sets: [{ label: 'CFA', only: 38, color: 'var(--fig-indigo)' }, { label: 'PMP', only: 29, color: 'var(--fig-teal)' }], intersection: 17, outside: 16 } },
-  { q: 'From the histogram above recording weekly billable hours across analysts (GMAT-PS04), what fraction of analysts billed at least 40 hours?',
-    qa: 'من المدرج التكراري أعلاه لساعات العمل الأسبوعية، ما نسبة المحللين الذين سجلوا ٤٠ ساعة فأكثر؟',
-    s: '<p>Sum all four bar frequencies: \\(4 + 10 + 16 + 10 = 40\\) total analysts. The bins representing at least 40 hours contain \\(16 + 10 = 26\\) analysts. Divide to find the fraction: \\(\\frac{26}{40} = \\frac{13}{20} = 65\\%\\). Always check inclusive interval boundaries on histograms. <strong>Final Answer: \\(\\frac{13}{20}\\)</strong></p>',
-    sa: '<p>إجمالي المحللين ٤٠، وعدد من سجلوا ٤٠ ساعة فأكثر يساوي \\(16 + 10 = 26\\)، فتكون النسبة \\(\\frac{13}{20}\\). <strong>الإجابة النهائية: \\(\\frac{13}{20}\\)</strong></p>',
-    diff: 'Intermediate',
-    fig: { type: 'histogram', title: 'Weekly Billable Hours Distribution', bins: [{ label: '20-29', count: 4 }, { label: '30-39', count: 10 }, { label: '40-49', count: 16 }, { label: '50-59', count: 10 }] } },
-  { q: 'Using the box plot above summarizing fund annual returns (%), what is the interquartile range (IQR) and how does it compare to the full range?',
-    qa: 'باستخدام المخطط الصندوقي لعوائد الصندوق أعلاه، أوجد المدى الربيعي (IQR) وقارنه بالمدى الكلي.',
-    s: '<p>Read the five-number summary from the box plot: \\(\\text{Min} = 2\\), \\(Q_1 = 8\\), \\(\\text{Median} = 13\\), \\(Q_3 = 19\\), and \\(\\text{Max} = 31\\). Therefore \\(\\text{IQR} = Q_3 - Q_1 = 19 - 8 = 11\\) percentage points, while the full range is \\(31 - 2 = 29\\) percentage points. <strong>Final Answer: \\(\\text{IQR} = 11\\)</strong></p>',
-    sa: '<p>من المخطط الصندوقي \\(Q_1 = 8\\) و\\(Q_3 = 19\\)، فيكون المدى الربيعي \\(19 - 8 = 11\\) بينما المدى الكلي ٢٩. <strong>الإجابة النهائية: \\(\\text{IQR} = 11\\)</strong></p>',
-    diff: 'Foundational',
-    fig: { type: 'boxplot', title: 'Fund Returns Summary (%)', boxes: [{ label: 'Fund Returns', min: 2, q1: 8, med: 13, q3: 19, max: 31 }] } },
-  { q: 'From the scatterplot trendline \\(\\hat{y} = 3x + 20\\) shown above (GMAT-PS06), compute the residual at \\(x = 15\\) if the observed point is \\((15, 59)\\).',
-    qa: 'من شكل الانتشار وخط الاتجاه \\(\\hat{y} = 3x + 20\\)، احسب الباقي عند \\(x = 15\\) إذا كانت القيمة الفعلية ٥٩.',
-    s: '<p>Evaluate the trendline at \\(x = 15\\): \\(\\hat{y} = 3(15) + 20 = 45 + 20 = 65\\). Subtract predicted from observed: \\(\\text{Residual} = y - \\hat{y} = 59 - 65 = -6\\). A negative residual indicates actual output sits 6 units below the regression prediction. <strong>Final Answer: \\(-6\\)</strong></p>',
-    sa: '<p>القيمة المتوقعة \\(\\hat{y} = 65\\)، والباقي يساوي \\(59 - 65 = -6\\). <strong>الإجابة النهائية: \\(-6\\)</strong></p>',
-    diff: 'Intermediate',
-    fig: { type: 'scatter', title: 'Training Hours vs Output Index', xlabel: 'Hours (x)', ylabel: 'Output (y)', points: [{ x: 5, y: 36 }, { x: 10, y: 52 }, { x: 15, y: 59 }, { x: 20, y: 81 }], line: { m: 3, b: 20, color: 'var(--fig-amber)', label: 'y = 3x + 20' } } },
-  { q: 'In the coordinate graph above (GMAT-PS07), line \\(L_1\\) has equation \\(y = -\\frac{2}{3}x + 6\\) and line \\(L_2\\) is perpendicular to \\(L_1\\) passing through the origin. Find the x-coordinate where they intersect.',
-    qa: 'في التمثيل الإحداثي أعلاه، معادلة المستقيم الأول \\(y = -\\frac{2}{3}x + 6\\) والمستقيم الثاني عمودي عليه ويمر بنقطة الأصل. أوجد الإحداثي السيني لنقطة التقاطع.',
-    s: '<p>The perpendicular slope is the negative reciprocal of \\(-\\frac{2}{3}\\), which is \\(\\frac{3}{2}\\). Since \\(L_2\\) passes through \\((0,0)\\), its equation is \\(y = \\frac{3}{2}x\\). Equate both equations: \\(\\frac{3}{2}x = -\\frac{2}{3}x + 6\\). Multiply by 6: \\(9x = -4x + 36 \\implies 13x = 36 \\implies x = \\frac{36}{13}\\). <strong>Final Answer: \\(\\frac{36}{13}\\)</strong></p>',
-    sa: '<p>ميل المستقيم العمودي \\(\\frac{3}{2}\\) ومعادلته \\(y = \\frac{3}{2}x\\). بمساواة المعادلتين نجد \\(13x = 36 \\implies x = \\frac{36}{13}\\). <strong>الإجابة النهائية: \\(\\frac{36}{13}\\)</strong></p>',
-    diff: 'Challenge',
-    fig: { type: 'fn', title: 'Perpendicular Lines in the Coordinate Plane', xrange: [-2, 10], yrange: [-2, 8], fns: [{ fn: '-2*x/3 + 6', color: 'var(--fig-indigo)', label: 'L₁' }, { fn: '1.5*x', color: 'var(--fig-teal)', label: 'L₂' }], points: [{ x: 2.77, y: 4.15, label: 'Intersection' }] } },
-  { q: 'The number line above displays the solution interval for \\(|x - 3| < 5\\). How many prime integers lie strictly inside this open interval?',
-    qa: 'يمثل خط الأعداد أعلاه فترة الحل للمتباينة \\(|x - 3| < 5\\). كم عدداً أولياً يقع داخل هذه الفترة المفتوحة؟',
-    s: '<p>Rewrite \\(|x - 3| \\lt 5\\) as \\(-5 \\lt x - 3 \\lt 5\\), which simplifies to \\(-2 \\lt x \\lt 8\\). The prime integers strictly between \\(-2\\) and \\(8\\) are \\(2, 3, 5,\\) and \\(7\\) (remember 1 and negatives are NOT prime). Counting gives exactly 4 primes. <strong>Final Answer: \\(4\\)</strong></p>',
-    sa: '<p>فترة الحل هي \\(-2 \\lt x \\lt 8\\)، والأعداد الأولية داخلها هي ٢ و٣ و٥ و٧، وعددها ٤ أعداد. <strong>الإجابة النهائية: \\(4\\)</strong></p>',
-    diff: 'Foundational',
-    fig: { type: 'numberline', min: -4, max: 10, intervals: [{ from: -2, to: 8, openStart: true, openEnd: true, color: 'var(--fig-indigo)' }], points: [{ val: -2, label: '-2' }, { val: 8, label: '8' }] } },
-];
-
-for (let i = 0; i < 50; i++) {
-  if (i < psSeeds.length) {
-    const it = psSeeds[i];
-    PS_ITEMS.push({
-      number: i + 1,
-      difficulty: it.diff,
-      question: b(it.q, it.qa),
-      solution: b(it.s, it.sa),
-      ...(it.fig ? { fig: it.fig } : {}),
-    });
-    continue;
-  }
-  const n = i + 1;
-  const k = i - 7; // 1..42
-  let qEn, qAr, sEn, sAr, diff = (n % 3 === 0 ? 'Challenge' : n % 2 === 0 ? 'Intermediate' : 'Foundational');
-  let fig = null;
-  if (i % 5 === 0) {
-    // Table item with figure (ensures >= 16 figures total!)
-    const a = 10 + k, b1 = 15 + (k % 9), c = 20 + (k % 11), d = 12 + (k % 7);
-    const tot = a + b1 + c + d;
-    fig = { type: 'two_way_table', corner: 'Segment', rows: ['Online', 'Direct'], cols: ['Approved', 'Pending'], data: [[String(a), String(b1)], [String(c), String(d)]], caption: `Channel Volume Summary (${n})` };
-    qEn = `Refer to the two-way approval table above (Item ${n}). What percentage of all ${tot} applications came from the Online channel?`;
-    qAr = `بالرجوع إلى الجدول أعلاه، ما النسبة المئوية للطلبات القادمة عبر القناة الإلكترونية من إجمالي ${tot} طلباً؟`;
-    const pct = (((a + b1) / tot) * 100).toFixed(1);
-    sEn = `<p>Online applications total \\(${a} + ${b1} = ${a + b1}\\) out of \\(${tot}\\) total records across both channels. Dividing \\(\\frac{${a + b1}}{${tot}} \\times 100\\% \\approx ${pct}\\%\\). Always sum both cells across the row before dividing by the grand total. <strong>Final Answer: \\(${pct}\\%\\)</strong></p>`;
-    sAr = `<p>مجموع القناة الإلكترونية يساوي \\(${a + b1}\\) من الإجمالي \\(${tot}\\)، فتكون النسبة تقريباً \\(${pct}\\%\\). <strong>الإجابة النهائية: \\(${pct}\\%\\)</strong></p>`;
-  } else if (i % 4 === 1) {
-    // DS Problem
-    const r = 3 + (k % 5), t = 4 + (k % 6);
-    qEn = `[Data Sufficiency] If \\(x\\) and \\(y\\) are integers, what is the value of \\(${r}x - y\\)? Statement (1): \\(${2 * r}x - 2y = ${2 * t + 6}\\). Statement (2): \\(x + y = ${t + 5}\\).`;
-    qAr = `[كفاية البيانات] إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(${r}x - y\\)؟ العبارة (١): \\(${2 * r}x - 2y = ${2 * t + 6}\\). العبارة (٢): \\(x + y = ${t + 5}\\).`;
-    sEn = `<p>Test Statement (1) alone: divide every term by \\(2\\) to obtain \\(${r}x - y = ${t + 3}\\) directly without solving for \\(x\\) or \\(y\\) individually. Statement (2) gives \\(x + y\\), which leaves \\(${r}x - y\\) undetermined across multiple integer pairs. Hence Statement (1) ALONE is sufficient. <strong>Final Answer: Statement (1) ALONE</strong></p>`;
-    sAr = `<p>بقسمة العبارة (١) على ٢ نحصل مباشرة على \\(${r}x - y = ${t + 3}\\)، بينما العبارة (٢) غير كافية؛ لذا العبارة (١) وحدها كافية. <strong>الإجابة النهائية: العبارة (١) وحدها</strong></p>`;
-  } else if (i % 4 === 2) {
-    // Number properties: factorial / divisors / remainders
-    const m = 35 + k * 2;
-    const v5 = Math.floor(m / 5) + Math.floor(m / 25) + Math.floor(m / 125);
-    qEn = `[Quantitative Reasoning · No Calc] How many consecutive trailing zeros terminate the decimal representation of \\(${m}!\\)?`;
-    qAr = `[الاستدلال الكمي · بدون حاسبة] كم صفراً متتالياً في نهاية العدد \\(${m}!\\)؟`;
-    sEn = `<p>Each trailing zero requires a pair \\(2 \\times 5\\). Because multiples of \\(2\\) far outnumber multiples of \\(5\\) in \\(${m}!\\), count prime factors of \\(5\\) using Legendre’s formula: \\(\\lfloor ${m}/5 \\rfloor + \\lfloor ${m}/25 \\rfloor = ${Math.floor(m / 5)} + ${Math.floor(m / 25)} = ${v5}\\). Verify higher powers \\(125\\) contribute \\(${Math.floor(m / 125)}\\). <strong>Final Answer: \\(${v5}\\)</strong></p>`;
-    sAr = `<p>نحسب مجموع قوى العدد ٥ في \\(${m}!\\): \\(${Math.floor(m / 5)} + ${Math.floor(m / 25)} + ${Math.floor(m / 125)} = ${v5}\\). <strong>الإجابة النهائية: \\(${v5}\\)</strong></p>`;
-  } else {
-    // Rates / Algebra word problem
-    const h1 = 4 + (k % 5), h2 = h1 + 2;
-    const num = h1 * h2, den = h1 + h2;
-    qEn = `[Quantitative Reasoning] Pump A fills an industrial reservoir in ${h1} hours and Pump B fills it in ${h2} hours. Working simultaneously, how many hours do both pumps take to fill the entire reservoir?`;
-    qAr = `[الاستدلال الكمي] تملأ المضخة أ خزاناً في ${h1} ساعات، وتملؤه المضخة ب في ${h2} ساعات. كم ساعة تستغرقان معاً لملء الخزان كاملاً؟`;
-    sEn = `<p>Add the individual hourly work rates rather than the times: combined rate \\(= \\frac{1}{${h1}} + \\frac{1}{${h2}} = \\frac{${den}}{${num}}\\) reservoir per hour. Taking the reciprocal gives total fill time \\(T = \\frac{${num}}{${den}} \\approx ${(num / den).toFixed(2)}\\) hours. <strong>Final Answer: \\(\\frac{${num}}{${den}}\\) hours</strong></p>`;
-    sAr = `<p>نجمع المعدلين: \\(\\frac{1}{${h1}} + \\frac{1}{${h2}} = \\frac{${den}}{${num}}\\)، وبقلب الكسر يكون الزمن الكلي \\(\\frac{${num}}{${den}}\\) ساعة. <strong>الإجابة النهائية: \\(\\frac{${num}}{${den}}\\)</strong></p>`;
-  }
-  PS_ITEMS.push({
-    number: n,
-    difficulty: diff,
-    question: b(qEn, qAr),
-    solution: b(sEn, sAr),
-    ...(fig ? { fig } : {}),
-  });
-}
+// Build 50-item zero-redundancy _practice-set.json (20 rich figures, >=170 char solutions, 0 repeats)
+const PS_ITEMS = PS_50.slice(0, 50).map((it, i) => ({
+  number: i + 1,
+  difficulty: it.diff,
+  question: b(it.q, it.qa),
+  solution: b(it.s, it.sa),
+  ...(it.fig ? { fig: it.fig } : {}),
+}));
 
 const PRACTICE_SET = {
   heading: 'GMAT™ Focus 50-Problem Practice Set',
   icon: '📊',
   introText:
-    'Fifty authentic GMAT™ Focus Edition Quantitative Reasoning & Data Insights problems spanning Number Properties, Percents & Rates, Algebra, Functions, Combinatorics, Data Sufficiency, Table & Graphics Analysis, and Two-Part Analysis.',
+    'Fifty unique GMAT™ Focus Edition Quantitative Reasoning & Data Insights problems spanning Number Properties, Percents & Rates, Algebra, Functions, Combinatorics, Data Sufficiency, Table & Graphics Analysis, and Two-Part Analysis.',
   items: PS_ITEMS,
 };
 
 fs.writeFileSync(path.join(OUT_DIR, '_practice-set.json'), JSON.stringify(PRACTICE_SET, null, 2) + '\n', 'utf8');
-console.log(`✅ Wrote content/gmat/: 9 chapters, _meta.json, and ${PS_ITEMS.length}-item _practice-set.json`);
+console.log(`✅ Wrote content/gmat/: 9 rich chapters, _meta.json, and ${PS_ITEMS.length}-item zero-redundancy _practice-set.json`);

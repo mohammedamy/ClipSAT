@@ -8,6 +8,9 @@
     <p style="margin:4px 0 0">{{ bl.text(_hubMeta.scopeNotice, 'span', pageLocale) }}</p>
   </div>
   {% endif %}
+  {% if trackId == 'igcse' or trackId == 'edexcel' or trackId == 'addmath' %}
+  {% include "partials/igcse-pathways.njk" %}
+  {% endif %}
   <div class="chead">
     <span class="cn">\( \Sigma \)</span>
     <h2>{% if pageLocale == 'ar' %}الفصول التفاعلية وخارطة المنهج ({{ chapters | length }} فصول){% else %}Course Syllabus &amp; Interactive Chapters ({{ chapters | length }} Chapters){% endif %}</h2>

@@ -246,6 +246,15 @@
     var c=this.ctx; c.beginPath(); c.arc(this.X(x),this.Y(y),r||5,0,2*Math.PI);
     c.fillStyle=WHITE; c.fill(); c.lineWidth=2; c.strokeStyle=color; c.stroke();
   };
+  Plot.prototype.circle=function(cx,cy,r,stroke,width,fill,dash){
+    var c=this.ctx,p=this.pad,rx=Math.abs(this.X(cx+r)-this.X(cx)),ry=Math.abs(this.Y(cy+r)-this.Y(cy));
+    if(!(rx>0&&ry>0)) return;
+    c.save(); c.beginPath(); c.rect(p.l,p.t,this.w-p.l-p.r,this.h-p.t-p.b); c.clip();
+    c.beginPath(); c.ellipse(this.X(cx),this.Y(cy),rx,ry,0,0,2*Math.PI);
+    if(fill){ c.fillStyle=fill; c.fill(); }
+    if(stroke!==null){ c.lineWidth=width||2; c.strokeStyle=stroke||INDIGO; if(dash) c.setLineDash(dash); c.stroke(); }
+    c.restore();
+  };
   Plot.prototype.vline=function(x,color,dash,width){
     var c=this.ctx,p=this.pad; c.save(); c.beginPath(); c.moveTo(this.X(x),p.t); c.lineTo(this.X(x),this.h-p.b);
     c.lineWidth=width||1.4; c.strokeStyle=color; if(dash) c.setLineDash(dash); c.stroke(); c.restore();
@@ -730,9 +739,11 @@
   function drawWidget(wd){
     if(!wd || !wd.canvas || wd.canvas.offsetParent===null) return false;
     var s=sizeOf(wd.canvas); if(!s) return false;
+    var ok=true;
     try {
       wd.draw(s.ctx, s.w, s.h);
     } catch(err) {
+      ok=false;
       if(window.console && console.warn) console.warn('Explorer draw error:', wd.canvas.id, err);
     }
     if(wd.canvas.closest){
@@ -741,9 +752,11 @@
       if(exEl) _syncAllRanges(exEl);
     }
     _syncLiveSummary(wd.canvas);
-    wd.seen=true;
-    if(_io){ try { _io.unobserve(wd.canvas); } catch(_){} }
-    return true;
+    if(ok){
+      wd.seen=true;
+      if(_io){ try { _io.unobserve(wd.canvas); } catch(_){} }
+    }
+    return ok;
   }
   var _io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
     entries.forEach(function(entry){

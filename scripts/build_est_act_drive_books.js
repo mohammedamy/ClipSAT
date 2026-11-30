@@ -16,6 +16,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const katex = require('katex');
 const { chromium } = require('@playwright/test');
+const Red = require('./../src/scripts/modules/05e-redundancy-check.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const GDRIVE_SRC_DOCX = '/Users/mohammedamy/Library/CloudStorage/GoogleDrive-mr.mohammed.abdallah@gmail.com/My Drive/Qudrat GAT ClipSAT/Qudrat_1_GAT_ClipSAT.docx';
@@ -590,9 +591,9 @@ function loadExpandedTrackPool(track, meta, figMap) {
     if (item) candidates.push(item);
   }
 
-  // Tier 1b: Track worksheet question bank (rich curated prose, minimal template noise)
+  // Tier 1b: Track worksheet question bank (skip for GMAT so Prep Book stays 100% disjoint from Worksheets)
   const wsDir = path.join(ROOT, 'tools', 'worksheet_gen', 'topics', track);
-  if (fs.existsSync(wsDir)) {
+  if (track !== 'gmat' && fs.existsSync(wsDir)) {
     const chOrder = meta.chapterOrder || [];
     for (const fname of fs.readdirSync(wsDir).filter((f) => f.endsWith('.json')).sort()) {
       const ws = JSON.parse(fs.readFileSync(path.join(wsDir, fname), 'utf8'));
@@ -622,8 +623,8 @@ function loadExpandedTrackPool(track, meta, figMap) {
     }
   }
 
-  // Tier 2: Domain-aligned sister banks to replace removed minimal-change clones cleanly
-  const sisterCfg = SISTER_SOURCES[track];
+  // Tier 2: Domain-aligned sister banks (skip for GMAT which has 1,360 pure GMAT Focus items)
+  const sisterCfg = track === 'gmat' ? null : SISTER_SOURCES[track];
   if (sisterCfg) {
     for (const sbTrack of sisterCfg.banks) {
       const sbPath = path.join(ROOT, 'bank-data', `${sbTrack}.json`);
@@ -650,15 +651,18 @@ function loadExpandedTrackPool(track, meta, figMap) {
     return a.id.localeCompare(b.id);
   });
 
-  // Strict MAX_PER_SKELETON = 1 deduplication across the entire track pool
+  // Strict MAX_PER_SKELETON = 1 deduplication (+ ClipSATRedundancy check for GMAT)
   const seenStems = new Set();
   const seenSkels = new Set();
+  const redTracker = track === 'gmat' ? Red.tracker() : null;
   const uniquePool = [];
   for (const item of candidates) {
     if (!item.stemNorm || !item.skel || item.skel.length < 12) continue;
     if (seenStems.has(item.stemNorm) || seenSkels.has(item.skel)) continue;
+    if (redTracker && !redTracker.accepts(item)) continue;
     seenStems.add(item.stemNorm);
     seenSkels.add(item.skel);
+    if (redTracker) redTracker.add(item);
     uniquePool.push(item);
   }
   return uniquePool;
@@ -681,6 +685,21 @@ function buildPrepBook(track, cfg, meta, figMap, expandedPool) {
   const diffOrder = { easy: 0, medium: 1, hard: 2 };
   const qTarget = cfg.prepQPerChapter || 25;
   const usedInPrepIds = new Set();
+  const wsStemSet = new Set();
+  if (track === 'gmat') {
+    const gmatWsDir = path.join(ROOT, 'tools', 'worksheet_gen', 'topics', 'gmat');
+    if (fs.existsSync(gmatWsDir)) {
+      for (const fname of fs.readdirSync(gmatWsDir).filter((f) => f.endsWith('.json'))) {
+        const ws = JSON.parse(fs.readFileSync(path.join(gmatWsDir, fname), 'utf8'));
+        for (const sec of ws.sections || []) {
+          for (const q of sec.questions || []) {
+            const ns = normStem(cleanQuestionStem(q.q || q.text || ''));
+            if (ns) wsStemSet.add(ns);
+          }
+        }
+      }
+    }
+  }
   const seenCalloutHashes = new Set();
   const seenTableHashes = new Set();
 
@@ -786,21 +805,23 @@ function buildPrepBook(track, cfg, meta, figMap, expandedPool) {
       }
     }
 
-    // Select qTarget disjoint practice questions for this chapter (preferring Tier 0/1 own-track matching domain)
+    // Select qTarget disjoint practice questions for this chapter (excluding Worksheet stems for GMAT)
     const doms = new Set((chData.quizWidget && chData.quizWidget.domains) || []);
-    const available = expandedPool.filter((q) => !usedInPrepIds.has(q.id));
+    const available = expandedPool.filter((q) => !usedInPrepIds.has(q.id) && !wsStemSet.has(q.stemNorm));
     let chBank = available.filter((q) => q.topic_id === chSlug || doms.has(q.domain));
     if (chBank.length < qTarget) {
       const chKeyword = chSlug.replace(`${track}-`, '').replace(/-/g, '|');
       const kwRe = chKeyword ? new RegExp(chKeyword, 'i') : null;
       const picked = new Set(chBank.map((q) => q.id));
       for (const q of available) {
+        if (track === 'gmat' && chIdx < 6 && q.calc !== false) continue;
         if (!picked.has(q.id) && kwRe && (kwRe.test(q.domain) || kwRe.test(q.topic_id))) {
           chBank.push(q);
           picked.add(q.id);
         }
       }
       for (const q of available) {
+        if (track === 'gmat' && chIdx < 6 && q.calc !== false) continue;
         if (!picked.has(q.id)) {
           chBank.push(q);
           picked.add(q.id);

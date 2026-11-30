@@ -92,13 +92,13 @@ assert.strictEqual(tracks.length, 32, `Expected 32 tracks in content/, found ${t
     }
   }
 
-  assert.strictEqual(enChapters + arChapters, 630, `WP-21: Expected 630 EN+AR chapter routes, found ${enChapters + arChapters}`);
+  assert.strictEqual(enChapters + arChapters, 634, `WP-21: Expected 634 EN+AR chapter routes, found ${enChapters + arChapters}`);
   const scriptsNjk = read('src/_includes/shell/scripts.njk');
   assert(scriptsNjk.includes("link.rel = 'prefetch'"), 'WP-21: Hover/focus chapter prefetch must be wired in shell/scripts.njk');
   const pkg = JSON.parse(read('package.json'));
   assert(pkg.scripts.build.includes('--max-old-space-size=512'), 'WP-21: Eleventy build must run under --max-old-space-size=512');
   console.log(
-    `  ✓ WP-21: 630 EN+AR chapter pages + 64 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
+    `  ✓ WP-21: 634 EN+AR chapter pages + 64 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
   );
 }
 

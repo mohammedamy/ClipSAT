@@ -1,0 +1,561 @@
+{
+  "id": "edx-matrices-factor-4mb1",
+  "chapterNumber": "10",
+  "railGroupLabel": {
+    "en": "Mathematics B Exclusive (4MB1)",
+    "ar": "موضوعات رياضيات B الخاصة (4MB1)"
+  },
+  "title": {
+    "en": "Mathematics B: 2×2 Matrices, Matrix Transformations & Factor Theorem (4MB1)",
+    "ar": "رياضيات B: المصفوفات 2×2 والتحويلات المصفوفية ونظرية العامل (4MB1)"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "igcse-tag",
+    "emoji": "🇬🇧",
+    "category": "4MB1 Exclusive — Paper 1 (90m) & Paper 2 (2h 30m)",
+    "badges": [
+      {
+        "text": "4MB1 Higher B",
+        "className": "tier-e"
+      }
+    ],
+    "topics": [
+      "2×2 Matrix multiplication & inverses",
+      "Matrix geometry transformations & area factor",
+      "Remainder & Factor Theorems (cubics)",
+      "3-Set Venn algebra & vector proofs"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "Dedicated mastery chapter for the topics unique to <strong>Pearson Edexcel International GCSE Mathematics B (4MB1)</strong>: \\(2\\times 2\\) matrix algebra and geometric transformations, solving \\(2\\times 2\\) linear systems via inverse matrices, cubic polynomial division with the Factor and Remainder Theorems, and three-set algebra.",
+          "ar": "فصل متخصص يغطي الموضوعات الحصرية لمنهج <strong>رياضيات إدكسل الدولية B (4MB1)</strong>: جبر المصفوفات \\(2\\times 2\\) والتحويلات الهندسية، وحل أنظمة المعادلات بالنظير الضربي، وقسمة كثيرات الحدود التكعيبية بنظريتي العامل والباقي."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Theorems — 2×2 Matrices, Inverses, Area Scaling & Factor Theorem",
+          "ar": "● النظريات الأساسية — المصفوفات 2×2، المعكوس الضربي، معامل المساحة ونظرية العامل"
+        },
+        "body": {
+          "en": "<p><strong>1. Determinant &amp; Inverse of a \\(2\\times 2\\) Matrix:</strong> For \\(\\mathbf{M} = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\), the determinant is \\(\\det(\\mathbf{M}) = ad - bc\\). When \\(ad - bc \\neq 0\\), the inverse is \\(\\mathbf{M}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\). If \\(ad - bc = 0\\), \\(\\mathbf{M}\\) is <em>singular</em> and has no inverse.</p><p><strong>2. Geometric Matrix Transformations:</strong> Image of \\((x, y)\\) is \\(\\mathbf{M}\\begin{pmatrix}x \\\\ y\\end{pmatrix}\\). Columns of \\(\\mathbf{M}\\) are the images of \\(\\mathbf{i}=\\begin{pmatrix}1\\\\0\\end{pmatrix}\\) and \\(\\mathbf{j}=\\begin{pmatrix}0\\\\1\\end{pmatrix}\\). Composite transformation \\(T_1\\) followed by \\(T_2\\) has matrix \\(\\mathbf{M}_2\\mathbf{M}_1\\), and any transformed polygon has \\(\\text{Area'} = |\\det(\\mathbf{M})| \\times \\text{Area}\\).</p><p><strong>3. Remainder &amp; Factor Theorems:</strong> When polynomial \\(f(x)\\) is divided by \\((ax - b)\\), the remainder is \\(f\\!\\left(\\frac{b}{a}\\right)\\). Thus \\((ax - b)\\) is a factor of \\(f(x)\\) if and only if \\(f\\!\\left(\\frac{b}{a}\\right) = 0\\).</p>",
+          "ar": "<p><strong>1. المحدد والمعكوس الضربي للمصفوفة \\(2\\times 2\\):</strong> للمصفوفة \\(\\mathbf{M} = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\) يكون المحدد \\(\\det(\\mathbf{M}) = ad - bc\\)، وإذا لم يساوِ صفراً فإن المعكوس هو \\(\\mathbf{M}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\).</p><p><strong>2. التحويلات الهندسية المصفوفية:</strong> الأعمدة تمثل صور متجهي الوحدة الأساسية، ومعامل تكبير المساحة يساوي \\(|\\det(\\mathbf{M})|\\)، وتُضرب المصفوفات المركبة بالترتيب العكسي \\(\\mathbf{M}_2\\mathbf{M}_1\\).</p><p><strong>3. نظريتا الباقي والعامل:</strong> باقي قسمة \\(f(x)\\) على \\((ax-b)\\) هو \\(f(b/a)\\)، ويكون عاملاً لها إذا كان الباقي صفراً.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Cubic Polynomial f(x) = x^3 - 6x^2 + 11x - 6 with Linear Factors",
+          "xrange": [
+            -0.5,
+            4.2
+          ],
+          "yrange": [
+            -3,
+            3
+          ],
+          "fns": [
+            {
+              "fn": "x*x*x - 6*x*x + 11*x - 6",
+              "color": "var(--fig-indigo)",
+              "label": "f(x) = (x-1)(x-2)(x-3)"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": 0,
+              "label": "(1, 0)"
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "label": "(2, 0)"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "label": "(3, 0)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Cubic curve \\(f(x) = (x-1)(x-2)(x-3)\\) illustrating the Factor Theorem zeros \\(f(1)=f(2)=f(3)=0\\).",
+          "ar": "منحنى كثيرة الحدود التكعيبية \\(f(x) = (x-1)(x-2)(x-3)\\) يوضح أصفار نظرية العامل عند \\(x=1, 2, 3\\)."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "2×2 Determinant & Area",
+              "ar": "المحدد ومعامل المساحة"
+            },
+            "value": {
+              "en": "\\(\\text{Area'} = |ad - bc| \\cdot \\text{Area}\\)",
+              "ar": "\\(\\text{Area'} = |ad - bc| \\cdot \\text{Area}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Composite Order",
+              "ar": "ترتيب التحويل المركب"
+            },
+            "value": {
+              "en": "\\(\\mathbf{A}\\) then \\(\\mathbf{B} \\implies \\mathbf{BA}\\)",
+              "ar": "\\(\\mathbf{A}\\) ثم \\(\\mathbf{B} \\implies \\mathbf{BA}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Singular Condition",
+              "ar": "شرط المصفوفة المنفردة"
+            },
+            "value": {
+              "en": "\\(ad - bc = 0\\) (no inverse)",
+              "ar": "\\(ad - bc = 0\\) (لا نظير لها)"
+            }
+          },
+          {
+            "label": {
+              "en": "Factor Theorem",
+              "ar": "نظرية العامل"
+            },
+            "value": {
+              "en": "\\((x - k) \\mid f(x) \\iff f(k) = 0\\)",
+              "ar": "\\((x - k) \\mid f(x) \\iff f(k) = 0\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "venn",
+          "title": "Inclusion-Exclusion Cardinalities for 4MB1 Set Algebra",
+          "onlyA": 14,
+          "both": 9,
+          "onlyB": 17,
+          "neither": 10,
+          "labelA": "Set A",
+          "labelB": "Set B"
+        },
+        "title": {
+          "en": "Venn Regions in 4MB1 Set Algebra & Probability",
+          "ar": "مخطط فن للمجموعات والاحتمالات في منهج \\(4\\text{MB}1\\)"
+        },
+        "caption": {
+          "en": "Here \\(n(A) = 23\\), \\(n(B) = 26\\), \\(n(A \\cap B) = 9\\), and \\(n((A \\cup B)') = 10\\) within universal set \\(n(\\mathscr{E}) = 50\\).",
+          "ar": "في هذا المخطط \\(n(A) = 23\\) و\\(n(B) = 26\\) والتقاطع \\(n(A \\cap B) = 9\\) والمتممة \\(10\\) من أصل \\(50\\) عنصراً."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Why It Works — Proof of the 2×2 Inverse Matrix & Remainder Theorem",
+          "ar": "◆ لماذا تعمل هذه القاعدة — برهان المعكوس الضربي للمصفوفة ونظرية الباقي"
+        },
+        "body": {
+          "en": "<p><strong>1. Adjugate Identity for \\(2\\times 2\\) Matrices:</strong> Direct matrix multiplication gives:</p>\\[\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} ad-bc & 0 \\\\ 0 & ad-bc \\end{pmatrix} = (ad-bc)\\mathbf{I}.\\]<p>Dividing by \\(\\Delta = ad - bc\\) whenever \\(\\Delta \\neq 0\\) yields \\(\\mathbf{M}\\cdot\\mathbf{M}^{-1} = \\mathbf{I}\\).</p><p><strong>2. Remainder Theorem Proof:</strong> Writing \\(f(x) = (ax - b)Q(x) + R\\) with constant remainder \\(R\\) and substituting \\(x = \\frac{b}{a}\\) annihilates the factor \\((ax - b)\\), leaving \\(R = f\\!\\left(\\frac{b}{a}\\right)\\).</p>",
+          "ar": "<p><strong>1. برهان معكوس المصفوفة \\(2\\times 2\\):</strong> بضرب المصفوفة في مصفوفتها المرافقة ينتج \\(\\det(\\mathbf{M})\\,\\mathbf{I}\\)؛ وبقسمة الطرفين على المحدد غير الصفري نحصل على النظير الضربي \\(\\mathbf{M}^{-1}\\).</p><p><strong>2. برهان نظرية الباقي:</strong> بكتابة \\(f(x) = (ax-b)Q(x) + R\\) والتعويض بـ \\(x = \\frac{b}{a}\\) يتلاشى الحد الأول ويبقى الباقي \\(R = f\\!\\left(\\frac{b}{a}\\right)\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · 2×2 Matrix Transformation & Determinant Area Scaling Lab (4MB1)",
+          "ar": "⊙ مستكشف تفاعلي · مختبر التحويلات المصفوفية 2×2 ومعامل المساحة (4MB1)"
+        },
+        "canvasId": "edxMatrixTransCanvas",
+        "ariaLabel": {
+          "en": "Interactive 2 by 2 matrix linear transformation of a unit square canvas",
+          "ar": "لوحة تفاعلية للتحويل المصفوفي 2×2 لمربع الوحدة"
+        },
+        "dataPanel": {
+          "btnId": "edxMatrixTransCanvas_dataBtn",
+          "panelId": "edxMatrixTransCanvas_dataPanel",
+          "descId": "edxMatrixTransCanvas_dataDesc",
+          "rowsId": "edxMatrixTransCanvas_dataRows",
+          "caption": {
+            "en": "Basis images, determinant, and area scaling for the active 2×2 matrix",
+            "ar": "صور متجهي الوحدة والمحدد ومعامل المساحة للمصفوفة 2×2"
+          },
+          "columns": [
+            {
+              "en": "Matrix Property",
+              "ar": "خاصية المصفوفة"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "edxMatrixTransCanvas_s0",
+            "label": {
+              "en": "Diagonal Scale <b>\\(a =\\)</b>",
+              "ar": "عامل التمدد <b>\\(a =\\)</b>"
+            },
+            "min": -2,
+            "max": 3,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "edxMatrixTransCanvas_v0",
+            "ariaLabel": {
+              "en": "Matrix entry a",
+              "ar": "عنصر المصفوفة a"
+            }
+          },
+          {
+            "id": "edxMatrixTransCanvas_s1",
+            "label": {
+              "en": "Off-Diagonal Shear <b>\\(k =\\)</b>",
+              "ar": "معامل القص <b>\\(k =\\)</b>"
+            },
+            "min": -2,
+            "max": 2,
+            "value": 1,
+            "step": 0.5,
+            "valueDisplayId": "edxMatrixTransCanvas_v1",
+            "ariaLabel": {
+              "en": "Matrix shear parameter k",
+              "ar": "معامل القص للمصفوفة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "edxMatrixTransCanvas_r0",
+            "label": {
+              "en": "Determinant \\(\\det(\\mathbf{M})\\)",
+              "ar": "المحدد \\(\\det(\\mathbf{M})\\)"
+            },
+            "colorClass": "indigo",
+            "value": "3.00"
+          },
+          {
+            "id": "edxMatrixTransCanvas_r1",
+            "label": {
+              "en": "Area Factor \\(|\\det(\\mathbf{M})|\\)",
+              "ar": "معامل تكبير المساحة"
+            },
+            "colorClass": "amber",
+            "value": "3.00×"
+          },
+          {
+            "id": "edxMatrixTransCanvas_r2",
+            "label": {
+              "en": "Invertibility",
+              "ar": "وجود المعكوس"
+            },
+            "colorClass": "teal",
+            "value": "Invertible"
+          }
+        ],
+        "note": {
+          "en": "Transforms the unit square under \\(\\mathbf{M}=\\begin{pmatrix}a & k \\\\ 0.5k & 1.5\\end{pmatrix}\\), displaying basis vectors \\(\\mathbf{i}',\\mathbf{j}'\\), orientation, and area factor \\(|\\det(\\mathbf{M})|\\).",
+          "ar": "يحوّل مربع الوحدة تحت تأثير المصفوفة \\(2\\times 2\\) ويعرض متجهي الأساس الجديد والاتجاه ومعامل المساحة."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1 · Inverse Matrix & Solving Simultaneous Equations (4MB1)",
+          "ar": "مثال محلول 1 · النظير الضربي للمصفوفة وحل نظام خطي (4MB1)"
+        },
+        "problem": {
+          "en": "Given \\(\\mathbf{A} = \\begin{pmatrix} 5 & 2 \\\\ 3 & 2 \\end{pmatrix}\\), find \\(\\mathbf{A}^{-1}\\) and hence solve \\(5x + 2y = 11\\), \\(3x + 2y = 7\\).",
+          "ar": "إذا كانت \\(\\mathbf{A} = \\begin{pmatrix} 5 & 2 \\\\ 3 & 2 \\end{pmatrix}\\)، فأوجد \\(\\mathbf{A}^{-1}\\) ثم حل النظام \\(5x + 2y = 11\\) و \\(3x + 2y = 7\\)."
+        },
+        "solution": {
+          "en": "<p>First compute \\(\\det(\\mathbf{A}) = 5(2) - 2(3) = 4\\). Then \\(\\mathbf{A}^{-1} = \\frac{1}{4}\\begin{pmatrix} 2 & -2 \\\\ -3 & 5 \\end{pmatrix}\\).</p><p>Multiplying on the left gives \\(\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\frac{1}{4}\\begin{pmatrix} 2 & -2 \\\\ -3 & 5 \\end{pmatrix}\\begin{pmatrix} 11 \\\\ 7 \\end{pmatrix} = \\frac{1}{4}\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 0.5 \\end{pmatrix}\\).</p>",
+          "ar": "<p>المحدد \\(\\det(\\mathbf{A}) = 10 - 6 = 4\\)، إذن \\(\\mathbf{A}^{-1} = \\frac{1}{4}\\begin{pmatrix} 2 & -2 \\\\ -3 & 5 \\end{pmatrix}\\).</p><p>بالضرب نحصل على \\(\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 0.5 \\end{pmatrix}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2 · Finding a Transformation Matrix & Transformed Area",
+          "ar": "مثال محلول 2 · إيجاد مصفوفة التحويل الهندسي ومساحة الصورة"
+        },
+        "problem": {
+          "en": "Matrix \\(\\mathbf{M}\\) maps \\((1,0)\\) to \\((0,2)\\) and \\((0,1)\\) to \\((-3,1)\\). Write down \\(\\mathbf{M}\\) and find the area of the image of a triangle of area \\(14\\text{ cm}^2\\).",
+          "ar": "مصفوفة التحويل \\(\\mathbf{M}\\) تنقل \\((1,0)\\) إلى \\((0,2)\\) و\\((0,1)\\) إلى \\((-3,1)\\). اكتب \\(\\mathbf{M}\\) وأوجد مساحة صورة مثلث مساحته \\(14\\text{ cm}^2\\)."
+        },
+        "solution": {
+          "en": "<p>The columns are the images of \\((1,0)\\) and \\((0,1)\\): \\(\\mathbf{M} = \\begin{pmatrix} 0 & -3 \\\\ 2 & 1 \\end{pmatrix}\\).</p><p>Determinant \\(\\det(\\mathbf{M}) = 0(1) - (-3)(2) = 6\\), so the image area is \\(|6| \\times 14 = 84\\text{ cm}^2\\).</p>",
+          "ar": "<p>الأعمدة هي صور متجهي الوحدة: \\(\\mathbf{M} = \\begin{pmatrix} 0 & -3 \\\\ 2 & 1 \\end{pmatrix}\\).</p><p>المحدد \\(\\det(\\mathbf{M}) = 6\\)، ومن ثم مساحة الصورة تساوي \\(6 \\times 14 = 84\\text{ cm}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3 · Factor & Remainder Theorem for Unknown Coefficients",
+          "ar": "مثال محلول 3 · نظريتا العامل والباقي لإيجاد معاملات مجهولة"
+        },
+        "problem": {
+          "en": "Let \\(f(x) = 2x^3 + px^2 + qx - 6\\). Given that \\((x - 2)\\) is a factor of \\(f(x)\\) and dividing \\(f(x)\\) by \\((x + 1)\\) leaves remainder \\(12\\), find \\(p\\) and \\(q\\).",
+          "ar": "لتكن \\(f(x) = 2x^3 + px^2 + qx - 6\\). إذا كان \\((x - 2)\\) عاملاً لـ \\(f(x)\\) وباقي القسمة على \\((x + 1)\\) هو \\(12\\)، فأوجد \\(p\\) و\\(q\\)."
+        },
+        "solution": {
+          "en": "<p>From \\(f(2) = 0\\): \\(16 + 4p + 2q - 6 = 0 \\implies 2p + q = -5\\).</p><p>From \\(f(-1) = 12\\): \\(-2 + p - q - 6 = 12 \\implies p - q = 20\\).</p><p>Adding gives \\(3p = 15 \\implies p = 5\\), hence \\(q = 5 - 20 = -15\\).</p>",
+          "ar": "<p>من \\(f(2)=0\\) ينتج \\(2p+q=-5\\)، ومن \\(f(-1)=12\\) ينتج \\(p-q=20\\).</p><p>بالجمع \\(3p = 15 \\implies p = 5\\) ثم \\(q = -15\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4 · Composite Transformations & Invariant Points (4MB1)",
+          "ar": "مثال محلول 4 · تركيب التحويلات المصفوفية والنقاط الثابتة (\\(4\\text{MB}1\\))"
+        },
+        "problem": {
+          "en": "Matrix \\(\\mathbf{A} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}\\) reflects in the \\(x\\)-axis, and \\(\\mathbf{B} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}\\) shears and enlarges. Find the matrix for \\(\\mathbf{A}\\) followed by \\(\\mathbf{B}\\), and find all points invariant under \\(\\mathbf{C} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}\\).",
+          "ar": "تمثل المصفوفة \\(\\mathbf{A} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}\\) انعكاساً حول المحور السيني، و\\(\\mathbf{B} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}\\) تحويلاً ثانياً. أوجد مصفوفة التحويل المركب (\\(\\mathbf{A}\\) ثم \\(\\mathbf{B}\\))، ثم حدد النقاط الثابتة للتحويل \\(\\mathbf{C} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}\\)."
+        },
+        "solution": {
+          "en": "<p>For \\(\\mathbf{A}\\) followed by \\(\\mathbf{B}\\), compute \\(\\mathbf{BA}\\):</p>\\[\\mathbf{BA} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = \\begin{pmatrix} 2 & -1 \\\\ 0 & -2 \\end{pmatrix}.\\]<p>Invariant points satisfy \\(\\mathbf{C}\\begin{pmatrix}x\\\\y\\end{pmatrix} = \\begin{pmatrix}x\\\\y\\end{pmatrix}\\), giving \\(x + 2y = x \\implies y = 0\\). Every point along the \\(x\\)-axis \\((t, 0)\\) is invariant.</p>",
+          "ar": "<p>بما أن التحويل \\(\\mathbf{A}\\) يسبق \\(\\mathbf{B}\\) نحسب الضرب \\(\\mathbf{BA}\\):</p>\\[\\mathbf{BA} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = \\begin{pmatrix} 2 & -1 \\\\ 0 & -2 \\end{pmatrix}.\\]<p>النقاط الثابتة تحقق \\(x + 2y = x \\implies y = 0\\)، أي جميع نقاط المحور السيني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Common 4MB1 Traps — Matrix Multiplication Order, Determinants & Signs",
+          "ar": "⚠️ أخطاء شائعة في منهج \\(4\\text{MB}1\\) — ترتيب الضرب والمحدد وإشارة الجذر"
+        },
+        "body": {
+          "en": "<p><strong>1. Reverse Order of Composite Transformations:</strong> Performing \\(\\mathbf{A}\\) followed by \\(\\mathbf{B}\\) means applying \\(\\mathbf{B}(\\mathbf{A}\\mathbf{v}) = (\\mathbf{BA})\\mathbf{v}\\); reversing to \\(\\mathbf{AB}\\) almost always gives the wrong matrix.</p><p><strong>2. Negative Determinants &amp; Area Scaling:</strong> Always take \\(|\\det(\\mathbf{M})|\\) for area ratio—a negative determinant indicates an orientation-reversing reflection, not negative area.</p><p><strong>3. Factor Theorem Sign Error:</strong> Dividing by \\((x + k)\\) tests \\(f(-k)\\), NOT \\(f(+k)\\).</p>",
+          "ar": "<p><strong>1. الترتيب العكسي للتركيب:</strong> تطبيق \\(\\mathbf{A}\\) أولاً ثم \\(\\mathbf{B}\\) يقابل المصفوفة \\(\\mathbf{BA}\\) وليس \\(\\mathbf{AB}\\).</p><p><strong>2. المحدد السالب والمساحة:</strong> استعمل القيمة المطلقة \\(|\\det(\\mathbf{M})|\\) لمعامل المساحة لأن الإشارة السالبة تعني انقلاب الاتجاه فقط.</p><p><strong>3. إشارة المقسوم عليه:</strong> القسمة على \\((x + k)\\) تتطلب التعويض بـ \\(x = -k\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Error Diagnosis — Frequent 4MB1 Pitfalls vs. Mark-Scheme Method",
+          "ar": "تشخيص الأخطاء — مقارنة الأخطاء الشائعة في \\(4\\text{MB}1\\) بالطريقة المعتمدة"
+        },
+        "columns": [
+          {
+            "en": "Common Student Trap",
+            "ar": "الخطأ الشائع للطالب"
+          },
+          {
+            "en": "Why It Fails Mathematically",
+            "ar": "السبب الرياضي للخطأ"
+          },
+          {
+            "en": "Correct Exam-Board Method",
+            "ar": "الطريقة الصحيحة المعتمدة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Multiplying \\(\\mathbf{AB}\\) when transformation \\(\\mathbf{A}\\) occurs before \\(\\mathbf{B}\\)",
+              "ar": "حساب \\(\\mathbf{AB}\\) عندما يسبق التحويل \\(\\mathbf{A}\\) التحويل \\(\\mathbf{B}\\)"
+            },
+            {
+              "en": "Column vectors act on the right of matrices, so \\(\\mathbf{A}\\) acts first only in \\(\\mathbf{B}(\\mathbf{A}\\mathbf{v})\\).",
+              "ar": "متجه العمود يقع يمين المصفوفة، لذلك يؤثر التحويل الأيمن أولاً في \\(\\mathbf{B}(\\mathbf{A}\\mathbf{v})\\)."
+            },
+            {
+              "en": "Always evaluate right-to-left: \\(\\mathbf{A}\\) then \\(\\mathbf{B} \\implies \\mathbf{BA}\\).",
+              "ar": "رتّب الضرب من اليمين إلى اليسار دائماً: \\(\\mathbf{BA}\\)."
+            }
+          ],
+          [
+            {
+              "en": "Using \\(\\det(\\mathbf{M})\\) directly without modulus for image area",
+              "ar": "إهمال القيمة المطلقة للمحدد عند حساب مساحة الصورة"
+            },
+            {
+              "en": "Reflections have \\(\\det(\\mathbf{M}) < 0\\), whereas geometric area is strictly non-negative.",
+              "ar": "الانعكاسات محددها سالب بينما المساحة كمية موجبة دائماً."
+            },
+            {
+              "en": "Compute \\(\\text{Area'} = |\\det(\\mathbf{M})| \\times \\text{Area}\\).",
+              "ar": "احسب مساحة الصورة باستخدام \\(|\\det(\\mathbf{M})| \\times \\text{Area}\\)."
+            }
+          ],
+          [
+            {
+              "en": "Plugging \\(x = 3\\) instead of \\(x = \\frac{3}{2}\\) into \\(f(x)\\) for divisor \\((2x - 3)\\)",
+              "ar": "التعويض بـ \\(x = 3\\) بدلاً من \\(x = \\frac{3}{2}\\) عند القسمة على \\((2x - 3)\\)"
+            },
+            {
+              "en": "The Remainder Theorem evaluates at the zero of the linear divisor \\(2x - 3 = 0\\).",
+              "ar": "نظرية الباقي تتطلب التعويض بجذر المقسوم الخطي \\(2x - 3 = 0\\)."
+            },
+            {
+              "en": "Solve the divisor equal to zero first (\\(x = \\frac{3}{2}\\)), then evaluate \\(f\\!\\left(\\frac{3}{2}\\right)\\).",
+              "ar": "حل معادلة المقسوم بالصفر أولاً ثم عوّض الجذر في كثيرة الحدود."
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 1 · 4MB1 Matrices]</strong> Find the positive value of \\(k\\) for which \\(\\mathbf{P} = \\begin{pmatrix} k + 1 & 4 \\\\ 3 & k + 2 \\end{pmatrix}\\) is singular.",
+          "ar": "<strong>[تدريب 1 · مصفوفات 4MB1]</strong> أوجد القيمة الموجبة لـ \\(k\\) التي تجعل المصفوفة \\(\\mathbf{P} = \\begin{pmatrix} k + 1 & 4 \\\\ 3 & k + 2 \\end{pmatrix}\\) منفردة."
+        },
+        "hints": [
+          {
+            "en": "A singular \\(2\\times 2\\) matrix has determinant equal to zero.",
+            "ar": "المصفوفة المنفردة محددها يساوي صفراً."
+          },
+          {
+            "en": "Set up \\((k+1)(k+2) - 12 = 0\\) and expand into a quadratic equation.",
+            "ar": "كوّن المعادلة \\((k+1)(k+2) - 12 = 0\\) وبسّطها."
+          },
+          {
+            "en": "Factorize \\(k^2 + 3k - 10 = 0\\) and select the positive root.",
+            "ar": "حلل \\(k^2 + 3k - 10 = 0\\) واختر الجذر الموجب."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\((k+1)(k+2) - 12 = k^2 + 3k - 10 = (k+5)(k-2) = 0\\), giving positive root \\(k = 2\\).</p>",
+          "ar": "<p>\\(k^2 + 3k - 10 = (k+5)(k-2) = 0\\)، إذن القيمة الموجبة هي \\(k = 2\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 2 · 4MB1 Transformations]</strong> Find the \\(2\\times 2\\) matrix representing a rotation of \\(90^\\circ\\) anticlockwise about \\((0,0)\\) followed by an enlargement scale factor \\(3\\) centre \\((0,0)\\).",
+          "ar": "<strong>[تدريب 2 · تحويلات 4MB1]</strong> أوجد مصفوفة التحويل التي تمثل دوراناً بزاوية \\(90^\\circ\\) عكس عقارب الساعة حول نقطة الأصل متبوعاً بتمدد معامله \\(3\\)."
+        },
+        "hints": [
+          {
+            "en": "Write rotation \\(\\mathbf{R} = \\begin{pmatrix}0 & -1 \\\\ 1 & 0\\end{pmatrix}\\) and enlargement \\(\\mathbf{E} = \\begin{pmatrix}3 & 0 \\\\ 0 & 3\\end{pmatrix}\\).",
+            "ar": "اكتب مصفوفة الدوران ومصفوفة التمدد أولاً."
+          },
+          {
+            "en": "Remember composition order: \\(\\mathbf{R}\\) followed by \\(\\mathbf{E}\\) is \\(\\mathbf{ER}\\).",
+            "ar": "تذكّر أن تركيب \\(\\mathbf{R}\\) يليه \\(\\mathbf{E}\\) يعطي الضرب \\(\\mathbf{ER}\\)."
+          },
+          {
+            "en": "Multiply \\(3\\mathbf{I}\\mathbf{R}\\).",
+            "ar": "اضرب المصفوفتين بالترتيب الصحيح."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(\\mathbf{ER} = \\begin{pmatrix}3 & 0 \\\\ 0 & 3\\end{pmatrix}\\begin{pmatrix}0 & -1 \\\\ 1 & 0\\end{pmatrix} = \\begin{pmatrix}0 & -3 \\\\ 3 & 0\\end{pmatrix}\\).</p>",
+          "ar": "<p>\\(\\mathbf{ER} = \\begin{pmatrix}0 & -3 \\\\ 3 & 0\\end{pmatrix}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 3 · 4MB1 Factor Theorem]</strong> Show that \\((x - 3)\\) is a factor of \\(x^3 - 4x^2 + x + 6\\) and solve \\(x^3 - 4x^2 + x + 6 = 0\\).",
+          "ar": "<strong>[تدريب 3 · نظرية العامل 4MB1]</strong> أثبت أن \\((x - 3)\\) عامل لـ \\(x^3 - 4x^2 + x + 6\\) ثم حل المعادلة \\(x^3 - 4x^2 + x + 6 = 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Evaluate \\(f(3)\\) to apply the Factor Theorem.",
+            "ar": "احسب قيمة \\(f(3)\\) لتطبيق نظرية العامل."
+          },
+          {
+            "en": "Divide by \\((x - 3)\\) to obtain a quadratic quotient.",
+            "ar": "اقسم على \\((x - 3)\\) لإيجاد ناتج القسمة التربيعي."
+          },
+          {
+            "en": "Factorize the remaining quadratic \\(x^2 - x - 2\\).",
+            "ar": "حلل العبارة التربيعية الناتجة \\(x^2 - x - 2\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(f(3) = 27 - 36 + 3 + 6 = 0\\). Factorizing gives \\((x-3)(x^2 - x - 2) = (x-3)(x-2)(x+1) = 0\\), so \\(x = -1, 2, 3\\).</p>",
+          "ar": "<p>\\(f(3) = 0\\)، والتحليل الكامل يعطي \\((x-3)(x-2)(x+1)=0\\) ومنها \\(x = -1, 2, 3\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 4 · 4MB1 Matrix Equation]</strong> Given \\(\\mathbf{A} = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}\\) and \\(\\mathbf{B} = \\begin{pmatrix} 4 & 1 \\\\ 7 & 2 \\end{pmatrix}\\), find matrix \\(\\mathbf{X}\\) such that \\(\\mathbf{AX} = \\mathbf{B}\\).",
+          "ar": "<strong>[تدريب 4 · معادلة مصفوفية \\(4\\text{MB}1\\)]</strong> إذا كانت \\(\\mathbf{A} = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}\\) و\\(\\mathbf{B} = \\begin{pmatrix} 4 & 1 \\\\ 7 & 2 \\end{pmatrix}\\)، فأوجد المصفوفة \\(\\mathbf{X}\\) حيث \\(\\mathbf{AX} = \\mathbf{B}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute \\(\\det(\\mathbf{A}) = 3(2) - 1(5) = 1\\).",
+            "ar": "احسب المحدد \\(\\det(\\mathbf{A}) = 3(2) - 1(5) = 1\\)."
+          },
+          {
+            "en": "Write \\(\\mathbf{A}^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}\\).",
+            "ar": "اكتب النظير الضربي \\(\\mathbf{A}^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}\\)."
+          },
+          {
+            "en": "Left-multiply \\(\\mathbf{B}\\) by \\(\\mathbf{A}^{-1}\\): \\(\\mathbf{X} = \\mathbf{A}^{-1}\\mathbf{B}\\).",
+            "ar": "اضرب من اليسار: \\(\\mathbf{X} = \\mathbf{A}^{-1}\\mathbf{B}\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(\\mathbf{X} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}\\begin{pmatrix} 4 & 1 \\\\ 7 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}\\).</p>",
+          "ar": "<p>\\(\\mathbf{X} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}\\begin{pmatrix} 4 & 1 \\\\ 7 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 5 · 4MB1 Linear Divisor Remainder]</strong> Find the remainder when \\(g(x) = 4x^3 - 6x^2 + 5x + 1\\) is divided by \\((2x - 1)\\).",
+          "ar": "<strong>[تدريب 5 · باقي القسمة على عامل خطي \\(4\\text{MB}1\\)]</strong> أوجد باقي قسمة \\(g(x) = 4x^3 - 6x^2 + 5x + 1\\) على \\((2x - 1)\\)."
+        },
+        "hints": [
+          {
+            "en": "Set \\(2x - 1 = 0\\) to find the test value \\(x = \\frac{1}{2}\\).",
+            "ar": "ساوِ المقسوم بالصفر لإيجاد قيمة التعويض \\(x = \\frac{1}{2}\\)."
+          },
+          {
+            "en": "Substitute \\(x = \\frac{1}{2}\\) carefully into each term of \\(g(x)\\).",
+            "ar": "عوّض \\(x = \\frac{1}{2}\\) في كل حد من حدود الدالة \\(g(x)\\)."
+          },
+          {
+            "en": "Combine \\(\\frac{1}{2} - \\frac{3}{2} + \\frac{5}{2} + 1\\).",
+            "ar": "اجمع الحدود الكسرية الناتجة بدقة."
+          }
+        ],
+        "solution": {
+          "en": "<p>Remainder \\(= g\\!\\left(\\frac{1}{2}\\right) = 4\\left(\\frac{1}{8}\\right) - 6\\left(\\frac{1}{4}\\right) + 5\\left(\\frac{1}{2}\\right) + 1 = \\frac{1}{2} - \\frac{3}{2} + \\frac{5}{2} + 1 = 2.5\\).</p>",
+          "ar": "<p>الباقي \\(= g\\!\\left(\\frac{1}{2}\\right) = \\frac{1}{2} - \\frac{3}{2} + \\frac{5}{2} + 1 = 2.5\\).</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Functions, Graphs, Transformations & Arithmetic Series",
+            "chapterId": "edx-functions-sequences",
+            "trackId": "edexcel"
+          },
+          {
+            "label": "3D Trigonometry, Sine/Cosine Rules & Vector Proofs",
+            "chapterId": "edx-trig-3d-vectors",
+            "trackId": "edexcel"
+          },
+          {
+            "label": "Additional Maths (0606 / 4PM1): Polynomials & Binomial",
+            "chapterId": "am-polynomials-binomial",
+            "trackId": "addmath"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "enabled": true,
+    "domains": [
+      "Matrices, Matrix Transformations & Factor Theorem (4MB1)"
+    ]
+  }
+}

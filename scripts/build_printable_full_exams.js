@@ -289,6 +289,9 @@ function formatMarkdownAndMath(raw, langMode) {
   s = s.replace(/(?<![0-9.\\a-zA-Z])1([x-z])\b/g, '$1');
   s = s.replace(/\n\n+/g, '<br><br>').replace(/\n/g, '<br>');
 
+  // Unescape currency dollars outside rendered KaTeX slots (e.g. \$35M -> $35M)
+  s = s.replace(/\\\$/g, '$');
+
   // Restore rendered KaTeX HTML
   s = s.replace(/\u0000MATH_(\d+)\u0000/g, (_, idx) => mathSlots[Number(idx)] || '');
 
@@ -309,8 +312,8 @@ function renderQuestionFigure(q, langMode) {
   if (!f) return '';
   if (typeof f === 'string') return f;
 
-  // Table figure
-  if (f.type === 'table' || Array.isArray(f.headers) || Array.isArray(f.rows)) {
+  // Simple inline array-row table figure (skip structured two_way_table so _renderFig handles it)
+  if ((f.type === 'table' || Array.isArray(f.headers) || Array.isArray(f.rows)) && !(Array.isArray(f.data) || Array.isArray(f.values) || Array.isArray(f.cells) || f.type === 'two_way_table' || f.type === 'twoWayTable' || (Array.isArray(f.rows) && f.rows[0] && typeof f.rows[0] === 'object' && !Array.isArray(f.rows[0])))) {
     const hdrs = (Array.isArray(f.headers) ? f.headers : [])
       .map(th => `<th>${formatMarkdownAndMath(th != null ? String(th) : '', langMode)}</th>`)
       .join('');
@@ -355,11 +358,11 @@ function renderQuestionFigure(q, langMode) {
   } catch (e) {
     svg = '';
   }
-  if (svg && (!svg.includes('<svg') || /NaN/.test(svg))) {
+  if (svg && ((!svg.includes('<svg') && !svg.includes('<table')) || /NaN/.test(svg))) {
     svg = '';
   }
   // If any \(...\) or $...$ exists inside SVG text/captions, render or clean it
-  if (svg && (svg.includes('\\(') || svg.includes('$'))) {
+  if (svg && svg.includes('<svg') && (svg.includes('\\(') || svg.includes('$'))) {
     svg = svg.replace(/\\\(([\s\S]+?)\\\)/g, (_, inner) => sanitizeMathExpr(inner));
   }
   figCache.set(key, svg);
@@ -1233,6 +1236,15 @@ function drawQuestionsForPaper(pool, spec, trackId, paperSlug, examIndex, langMo
         candidates = pool.slice();
       }
 
+      if (part.calc === false) {
+        const noCalc = candidates.filter(q => q.calc === false);
+        if (noCalc.length >= part.q) candidates = noCalc;
+      }
+      if (part.difficulties && part.difficulties.length) {
+        const dMatch = candidates.filter(q => part.difficulties.includes((q.difficulty || 'medium').toLowerCase()));
+        if (dMatch.length >= part.q) candidates = dMatch;
+      }
+
       const isFreePart = part.type === 'frq' || part.type === 'spr';
       if (!isFreePart) {
         const mcqOnly = candidates.filter(q => q.type !== 'frq' && q.type !== 'spr' && Array.isArray(q.choices) && q.choices.length >= 4);
@@ -1261,6 +1273,16 @@ function drawQuestionsForPaper(pool, spec, trackId, paperSlug, examIndex, langMo
 
       const isLaterSection = (si > 0 && spec.sections.length > 1) || part.ibSection === 'Section B' || part.ibSection === 'Paper 3';
       const quotas = getPastPaperDifficultyQuotas(part.q, isLaterSection);
+      if (part.difficulties && part.difficulties.length) {
+        if (!part.difficulties.includes('hard')) {
+          quotas.medium += quotas.hard;
+          quotas.hard = 0;
+        }
+        if (!part.difficulties.includes('medium')) {
+          quotas.easy += quotas.medium;
+          quotas.medium = 0;
+        }
+      }
       const figRatio = 0.18;
 
       const pickedEasy = pickFromBucketWithDiagrams(easyBucket, quotas.easy, figRatio, usedInThisExam, usedFigInThisExam, usedSkeletons, figTypeCounts)
@@ -2371,14 +2393,22 @@ const EXAM_CATALOG = [
     ]
   },
 
-  // ── IGCSE 0580 & Edexcel 4MA1 (Every Paper — 10 Full Exams per paper) ──
+  // ── IGCSE 0580 (Core & Extended) + Edexcel IGCSE Showcase (Every Paper — 10 Full Exams per paper) ──
   {
     trackId: 'igcse',
     papers: [
-      { specKey: 'Cambridge IGCSE 0580 — Paper 2 (Extended Non-Calculator)', slug: 'cambridge-0580-paper-2', sub: 'Cambridge IGCSE Mathematics (0580)', unitTitle: 'Cambridge IGCSE 0580 — Paper 2 (Extended Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 2 (Non-Calculator) — Full Exam' },
-      { specKey: 'Cambridge IGCSE 0580 — Paper 4 (Extended Calculator)', slug: 'cambridge-0580-paper-4', sub: 'Cambridge IGCSE Mathematics (0580)', unitTitle: 'Cambridge IGCSE 0580 — Paper 4 (Extended Calculator · 2 hr · 100 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 4 (Calculator) — Full Exam' },
-      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1H', slug: 'edexcel-4ma1-paper-1h', sub: 'Pearson Edexcel International GCSE (4MA1)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 1H — Full Exam' },
-      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2H', slug: 'edexcel-4ma1-paper-2h', sub: 'Pearson Edexcel International GCSE (4MA1)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 2H — Full Exam' }
+      { specKey: 'Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)', slug: 'cambridge-0580-paper-1-core', sub: 'Cambridge IGCSE Mathematics (0580 Core)', unitTitle: 'Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator · 1 hr 30 min · 80 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 1 (Core No-Calc) — Full Exam' },
+      { specKey: 'Cambridge IGCSE 0580 — Paper 3 (Core Calculator)', slug: 'cambridge-0580-paper-3-core', sub: 'Cambridge IGCSE Mathematics (0580 Core)', unitTitle: 'Cambridge IGCSE 0580 — Paper 3 (Core Calculator · 1 hr 30 min · 80 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 3 (Core Calc) — Full Exam' },
+      { specKey: 'Cambridge IGCSE 0580 — Paper 2 (Extended Non-Calculator)', slug: 'cambridge-0580-paper-2', sub: 'Cambridge IGCSE Mathematics (0580 Extended)', unitTitle: 'Cambridge IGCSE 0580 — Paper 2 (Extended Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 2 (Non-Calculator) — Full Exam' },
+      { specKey: 'Cambridge IGCSE 0580 — Paper 4 (Extended Calculator)', slug: 'cambridge-0580-paper-4', sub: 'Cambridge IGCSE Mathematics (0580 Extended)', unitTitle: 'Cambridge IGCSE 0580 — Paper 4 (Extended Calculator · 2 hr · 100 Marks)', shortTitle: 'Cambridge IGCSE 0580 Paper 4 (Calculator) — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1F', slug: 'edexcel-4ma1-paper-1f', sub: 'Pearson Edexcel International GCSE (4MA1 Foundation)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1F (Foundation · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 1F — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2F', slug: 'edexcel-4ma1-paper-2f', sub: 'Pearson Edexcel International GCSE (4MA1 Foundation)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2F (Foundation · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 2F — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1H', slug: 'edexcel-4ma1-paper-1h', sub: 'Pearson Edexcel International GCSE (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 1H — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2H', slug: 'edexcel-4ma1-paper-2h', sub: 'Pearson Edexcel International GCSE (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 2H — Full Exam' },
+      { specKey: 'Edexcel IGCSE Math B (4MB1) — Paper 1', slug: 'edexcel-4mb1-paper-1', sub: 'Pearson Edexcel International GCSE Math B (4MB1)', unitTitle: 'Pearson Edexcel Math B (4MB1) — Paper 1 (Non-Calculator · 1 hr 30 min · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MB1 Paper 1 — Full Exam' },
+      { specKey: 'Edexcel IGCSE Math B (4MB1) — Paper 2', slug: 'edexcel-4mb1-paper-2', sub: 'Pearson Edexcel International GCSE Math B (4MB1)', unitTitle: 'Pearson Edexcel Math B (4MB1) — Paper 2 (Calculator · 2 hr 30 min · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MB1 Paper 2 — Full Exam' },
+      { specKey: 'Edexcel Further Pure 4PM1 — Paper 1', slug: 'edexcel-4pm1-paper-1', sub: 'Pearson Edexcel International GCSE Further Pure (4PM1)', unitTitle: 'Pearson Edexcel Further Pure (4PM1) — Paper 1 (2 hr · 100 Marks)', shortTitle: 'Edexcel Further Pure 4PM1 Paper 1 — Full Exam' },
+      { specKey: 'Edexcel Further Pure 4PM1 — Paper 2', slug: 'edexcel-4pm1-paper-2', sub: 'Pearson Edexcel International GCSE Further Pure (4PM1)', unitTitle: 'Pearson Edexcel Further Pure (4PM1) — Paper 2 (2 hr · 100 Marks)', shortTitle: 'Edexcel Further Pure 4PM1 Paper 2 — Full Exam' }
     ]
   },
 
@@ -2532,12 +2562,22 @@ const EXAM_CATALOG = [
     ]
   },
 
-  // ── Pearson Edexcel International GCSE Mathematics A (4MA1 Higher Tier) ──
+  // ── All 12 Pearson Edexcel International GCSE Mathematics Papers (4MA1 · 4XMA1 · 4MB1 · 4PM1) ──
   {
     trackId: 'edexcel',
     papers: [
-      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1H', slug: 'edexcel-4ma1-paper-1h', sub: 'Pearson Edexcel International GCSE (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 1H — Full Exam' },
-      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2H', slug: 'edexcel-4ma1-paper-2h', sub: 'Pearson Edexcel International GCSE (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2H (Higher Tier · 2 hr · 100 Marks)', shortTitle: 'Edexcel IGCSE 4MA1 Paper 2H — Full Exam' }
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1F', slug: 'edexcel-4ma1-paper-1f', sub: 'Pearson Edexcel IGCSE Math A Linear (4MA1 Foundation)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1F (Foundation Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel 4MA1 Paper 1F (Foundation) — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2F', slug: 'edexcel-4ma1-paper-2f', sub: 'Pearson Edexcel IGCSE Math A Linear (4MA1 Foundation)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2F (Foundation Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel 4MA1 Paper 2F (Foundation) — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 1H', slug: 'edexcel-4ma1-paper-1h', sub: 'Pearson Edexcel IGCSE Math A Linear (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 1H (Higher Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel 4MA1 Paper 1H (Higher) — Full Exam' },
+      { specKey: 'Edexcel IGCSE (4MA1) — Paper 2H', slug: 'edexcel-4ma1-paper-2h', sub: 'Pearson Edexcel IGCSE Math A Linear (4MA1 Higher)', unitTitle: 'Pearson Edexcel IGCSE (4MA1) — Paper 2H (Higher Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel 4MA1 Paper 2H (Higher) — Full Exam' },
+      { specKey: 'Edexcel IGCSE Modular (4WM1) — Unit 1F', slug: 'edexcel-4wm1-unit-1f', sub: 'Pearson Edexcel IGCSE Math A Modular (4XMA1 Foundation)', unitTitle: 'Pearson Edexcel Modular (4WM1) — Unit 1F (Foundation Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel Modular 4WM1 Unit 1F — Full Exam' },
+      { specKey: 'Edexcel IGCSE Modular (4WM2) — Unit 2F', slug: 'edexcel-4wm2-unit-2f', sub: 'Pearson Edexcel IGCSE Math A Modular (4XMA1 Foundation)', unitTitle: 'Pearson Edexcel Modular (4WM2) — Unit 2F (Foundation Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel Modular 4WM2 Unit 2F — Full Exam' },
+      { specKey: 'Edexcel IGCSE Modular (4WM1) — Unit 1H', slug: 'edexcel-4wm1-unit-1h', sub: 'Pearson Edexcel IGCSE Math A Modular (4XMA1 Higher)', unitTitle: 'Pearson Edexcel Modular (4WM1) — Unit 1H (Higher Non-Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel Modular 4WM1 Unit 1H — Full Exam' },
+      { specKey: 'Edexcel IGCSE Modular (4WM2) — Unit 2H', slug: 'edexcel-4wm2-unit-2h', sub: 'Pearson Edexcel IGCSE Math A Modular (4XMA1 Higher)', unitTitle: 'Pearson Edexcel Modular (4WM2) — Unit 2H (Higher Calculator · 2 hr · 100 Marks)', shortTitle: 'Edexcel Modular 4WM2 Unit 2H — Full Exam' },
+      { specKey: 'Edexcel IGCSE Math B (4MB1) — Paper 1', slug: 'edexcel-4mb1-paper-1', sub: 'Pearson Edexcel IGCSE Mathematics B (4MB1)', unitTitle: 'Pearson Edexcel Math B (4MB1) — Paper 1 (Non-Calculator · 1 hr 30 min · 100 Marks)', shortTitle: 'Edexcel 4MB1 Paper 1 — Full Exam' },
+      { specKey: 'Edexcel IGCSE Math B (4MB1) — Paper 2', slug: 'edexcel-4mb1-paper-2', sub: 'Pearson Edexcel IGCSE Mathematics B (4MB1)', unitTitle: 'Pearson Edexcel Math B (4MB1) — Paper 2 (Calculator Extended · 2 hr 30 min · 100 Marks)', shortTitle: 'Edexcel 4MB1 Paper 2 — Full Exam' },
+      { specKey: 'Edexcel Further Pure 4PM1 — Paper 1', slug: 'edexcel-4pm1-paper-1', sub: 'Pearson Edexcel IGCSE Further Pure (4PM1)', unitTitle: 'Pearson Edexcel Further Pure (4PM1) — Paper 1 (2 hr · 100 Marks)', shortTitle: 'Edexcel 4PM1 Paper 1 (Further Pure) — Full Exam' },
+      { specKey: 'Edexcel Further Pure 4PM1 — Paper 2', slug: 'edexcel-4pm1-paper-2', sub: 'Pearson Edexcel IGCSE Further Pure (4PM1)', unitTitle: 'Pearson Edexcel Further Pure (4PM1) — Paper 2 (2 hr · 100 Marks)', shortTitle: 'Edexcel 4PM1 Paper 2 (Further Pure) — Full Exam' }
     ]
   },
 

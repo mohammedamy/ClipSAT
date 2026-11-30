@@ -46,8 +46,10 @@
     if (str == null) return '';
     var res = String(str);
     if (!res || res.indexOf('|') !== -1) return res;
+    res = res.replace(/\\\$/g, '\uE001');
     res = res
-      .replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '')
+      .replace(/\\\(|\\\)|\\\[|\\\]/g, '')
+      .replace(/\$([^$\n]+)\$/g, '$1')
       .replace(/\\frac\s*\{\s*([^{}]+)\s*\}\s*\{\s*([^{}]+)\s*\}/g, function (_, num, den) {
         var n = num.trim(), d = den.trim();
         var nWrap = /^[0-9a-zA-Zπθ√]+$/.test(n) ? n : '(' + n + ')';
@@ -117,7 +119,7 @@
     res = res.replace(/(^|[^0-9.])1([xty]\b)/g, '$1$2');
     res = res.replace(/\s+-\s+/g, ' − ');
     res = res.replace(/(=\s*|[\(\[,]\s*)-\s*([0-9a-zA-Z√πθ])/g, '$1−$2');
-    return res;
+    return res.replace(/\uE001/g, '$');
   }
   window._prettifyMathText = _prettifyMathText;
 
@@ -3537,8 +3539,15 @@
     var W = 310, H = 210, ml = 42, mr = 18, mt = 22, mb = 34;
     var pw = W - ml - mr, ph = H - mt - mb;
     var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var lnObj = (s.line && typeof s.line === 'object') ? s.line : ((s.best_fit_line && typeof s.best_fit_line === 'object') ? s.best_fit_line : null);
     var xmin2 = Math.min.apply(null, xs), xmax2 = Math.max.apply(null, xs);
     var ymin2 = Math.min.apply(null, ys), ymax2 = Math.max.apply(null, ys);
+    if (lnObj && lnObj.m != null) {
+      var lm0 = +lnObj.m, lb0 = +(lnObj.b != null ? lnObj.b : (lnObj.c != null ? lnObj.c : 0));
+      var lyA = lm0 * xmin2 + lb0, lyB = lm0 * xmax2 + lb0;
+      if (isFinite(lyA)) { ymin2 = Math.min(ymin2, lyA); ymax2 = Math.max(ymax2, lyA); }
+      if (isFinite(lyB)) { ymin2 = Math.min(ymin2, lyB); ymax2 = Math.max(ymax2, lyB); }
+    }
     var xpad = (xmax2 - xmin2) * 0.12 || 1, ypad = (ymax2 - ymin2) * 0.15 || 1;
     xmin2 -= xpad; xmax2 += xpad; ymin2 -= ypad; ymax2 += ypad;
     function sx2(x) { return ml + (x - xmin2) / (xmax2 - xmin2) * pw; }
@@ -3565,8 +3574,17 @@
     svg += '<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (ml + pw) + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
     if (s.xlabel) svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 3) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
     if (s.ylabel) svg += '<text x="11" y="' + (mt + ph / 2) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90,11,' + (mt + ph / 2) + ')">' + esc(s.ylabel) + '</text>';
-    // Trend line
-    if (s.trendline && pts.length > 1) {
+    // Trend line (explicit s.line / best_fit_line or computed OLS via s.trendline)
+    if (lnObj && lnObj.m != null) {
+      var lm = +lnObj.m, lb = +(lnObj.b != null ? lnObj.b : (lnObj.c != null ? lnObj.c : 0));
+      var ltx1 = xmin2 + xpad * 0.35, ltx2 = xmax2 - xpad * 0.35;
+      var lCol = lnObj.color || FIG_AMBER;
+      svg += '<line x1="' + sx2(ltx1).toFixed(1) + '" y1="' + sy2(lm * ltx1 + lb).toFixed(1) + '" x2="' + sx2(ltx2).toFixed(1) + '" y2="' + sy2(lm * ltx2 + lb).toFixed(1) + '" stroke="' + lCol + '" stroke-width="1.8" stroke-dasharray="6 3"/>';
+      if (lnObj.label) {
+        var lblY = Math.max(mt + 12, Math.min(mt + ph - 6, sy2(lm * ltx2 + lb) - 6));
+        svg += '<text x="' + (sx2(ltx2) - 4).toFixed(1) + '" y="' + lblY.toFixed(1) + '" font-size="8.5" font-weight="600" fill="' + FIG_AMBER_TEXT + '" text-anchor="end">' + esc(lnObj.label) + '</text>';
+      }
+    } else if (s.trendline && pts.length > 1) {
       var n = pts.length;
       var sumx = 0, sumy = 0, sumxy = 0, sumx2 = 0;
       pts.forEach(function (p) { sumx += p[0]; sumy += p[1]; sumxy += p[0] * p[1]; sumx2 += p[0] * p[0]; });
@@ -3677,6 +3695,14 @@
 
   /* ── Box Plot (Box & Whisker) ─────────────────────────── */
   function renderBoxPlot(s) {
+    var boxList = Array.isArray(s.boxes) ? s.boxes : null;
+    if (!Array.isArray(s.groups) && boxList && boxList.length > 1) {
+      s = Object.assign({}, s, {
+        groups: boxList.map(function (b) {
+          return { label: b.label || '', stats: [b.min, b.q1, b.med != null ? b.med : b.median, b.q3, b.max] };
+        })
+      });
+    }
     var hasGroups = Array.isArray(s.groups) && s.groups.length > 0 && Array.isArray(s.groups[0].stats);
     var W = (+s.w > 60 ? +s.w : (+s.width > 60 ? +s.width : (hasGroups && s.groups.length > 1 ? 350 : 320)));
     var H = (+s.h > 40 ? +s.h : (+s.height > 40 ? +s.height : (hasGroups && s.groups.length > 1 ? Math.max(175, 64 + s.groups.length * 52) : 165)));
@@ -3740,12 +3766,13 @@
       return svgG;
     }
 
+    var b0 = (boxList && boxList.length === 1 && boxList[0] && typeof boxList[0] === 'object') ? boxList[0] : {};
     var five = Array.isArray(s.fiveNum) && s.fiveNum.length >= 5 ? s.fiveNum : (Array.isArray(s.data) && s.data.length >= 5 ? s.data : (hasGroups ? s.groups[0].stats : null));
-    var rawMin = s.min != null ? s.min : (s.whisker_low != null ? s.whisker_low : (five ? five[0] : 0));
-    var rawMax = s.max != null ? s.max : (s.whisker_high != null ? s.whisker_high : (five ? five[4] : 100));
-    var rawQ1 = s.q1 != null ? s.q1 : (five ? five[1] : 25);
-    var rawMed = s.med != null ? s.med : (s.median != null ? s.median : (five ? five[2] : 50));
-    var rawQ3 = s.q3 != null ? s.q3 : (five ? five[3] : 75);
+    var rawMin = s.min != null ? s.min : (b0.min != null ? b0.min : (s.whisker_low != null ? s.whisker_low : (five ? five[0] : 0)));
+    var rawMax = s.max != null ? s.max : (b0.max != null ? b0.max : (s.whisker_high != null ? s.whisker_high : (five ? five[4] : 100)));
+    var rawQ1 = s.q1 != null ? s.q1 : (b0.q1 != null ? b0.q1 : (five ? five[1] : 25));
+    var rawMed = s.med != null ? s.med : (s.median != null ? s.median : (b0.med != null ? b0.med : (b0.median != null ? b0.median : (five ? five[2] : 50))));
+    var rawQ3 = s.q3 != null ? s.q3 : (b0.q3 != null ? b0.q3 : (five ? five[3] : 75));
 
     var min = isFinite(+rawMin) ? +rawMin : 0;
     var max = isFinite(+rawMax) ? +rawMax : 100;
@@ -3845,8 +3872,9 @@
   /* ── Histogram ────────────────────────────────────────── */
   function renderHistogram(s) {
     var W = (+s.w > 60 ? +s.w : (+s.width > 60 ? +s.width : 320)), H = (+s.h > 40 ? +s.h : (+s.height > 40 ? +s.height : 210));
+    var binObjs = (Array.isArray(s.bins) && s.bins.length && typeof s.bins[0] === 'object') ? s.bins : null;
     var classObjs = (Array.isArray(s.classes) && s.classes.length && typeof s.classes[0] === 'object') ? s.classes : null;
-    var rawFreqs = s.freqs || s.counts || s.data || (classObjs ? classObjs.map(function (c) { return c.fd != null ? c.fd : (c.freq != null ? c.freq : (c.frequency != null ? c.frequency : 1)); }) : [5, 10, 15, 8, 3]);
+    var rawFreqs = s.freqs || s.counts || s.data || (binObjs ? binObjs.map(function (b) { return b.count != null ? b.count : (b.freq != null ? b.freq : (b.fd != null ? b.fd : (b.frequency != null ? b.frequency : (b.value != null ? b.value : 1)))); }) : (classObjs ? classObjs.map(function (c) { return c.fd != null ? c.fd : (c.freq != null ? c.freq : (c.frequency != null ? c.frequency : 1)); }) : [5, 10, 15, 8, 3]));
     var numFreqs = rawFreqs.map(function (v) { return isFinite(+v) ? +v : null; });
     var validNums = numFreqs.filter(function (v) { return v !== null; });
     var maxF = validNums.length ? Math.max.apply(null, validNums) : 10;
@@ -4307,7 +4335,7 @@ function renderTwoWayTable(s){
   };
   var _isArUi = Boolean((window.CSItemLocale && window.CSItemLocale.isAr()) || (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar'));
   var rawData = s.data || s.observed || s.cell_values || null;
-  var rows = null, cols = null, data = null, corner = '';
+  var rows = null, cols = null, data = null, corner = s.corner != null ? String(s.corner) : '';
 
   var _arr = function(v){ return Array.isArray(v) ? v : null; };
   var candCols = _arr(s.cols) || _arr(s.colLabels) || _arr(s.col_labels) || _arr(s.column_labels) || _arr(s.columnLabels) || _arr(s.columns) || null;
@@ -4392,7 +4420,7 @@ function renderTwoWayTable(s){
     }
 
   var title = s.title || s.caption || '';
-  var h = '<div class="exam-table-wrap"'+(s.dir?' dir="'+s.dir+'"':'')+'><table class="mfig-table" role="table" aria-label="'+esc(a11y)+'" style="margin:8px auto;border-collapse:collapse;font-size:12px;font-family:sans-serif;color:'+FIG_INK+';background:'+FIG_BG+';border:1px solid '+FIG_BORDER+';border-radius:6px;overflow:hidden">';
+  var h = '<div class="exam-table-wrap"'+(s.dir?' dir="'+s.dir+'"':'')+'><table class="mfig-table" role="table" aria-label="'+esc(a11y)+'" style="margin:8px auto;border-collapse:collapse;font-size:13.5px;font-family:sans-serif;color:'+FIG_INK+';background:'+FIG_BG+';border:1px solid '+FIG_BORDER+';border-radius:6px;overflow:hidden">';
   if(title) h += '<caption>' + esc(title) + '</caption>';
   h += '<thead><tr style="background:'+FIG_INDIGO_FILL+'">';
   h += '<th style="padding:6px 12px;border:1px solid '+FIG_BORDER+'">' + esc(_cellStr(corner || '')) + '</th>';

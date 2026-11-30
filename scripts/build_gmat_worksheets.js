@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const Red = require('./../src/scripts/modules/05e-redundancy-check.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const BANK = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data', 'gmat.json'), 'utf8')).pool;
@@ -30,10 +31,58 @@ for (const q of BANK) {
   byTopic[q.topic_id].push(q);
 }
 
+/**
+ * Draws up to `n` non-redundant tail items from `bucket` preserving order without overlapping front Prep items.
+ */
+function takeTailUnique(bucket, n, tracker) {
+  const picked = [];
+  for (let i = bucket.length - 1; i >= 0 && picked.length < n; i--) {
+    const q = bucket[i];
+    if (tracker.accepts(q)) {
+      tracker.add(q);
+      picked.push(q);
+    }
+  }
+  return picked.reverse();
+}
+
+const globalTracker = Red.tracker();
+
 for (const u of UNITS) {
   const pool = byTopic[u.topic] || [];
-  // Draw 30 unique items per worksheet (balanced across difficulty tiers)
-  const slice = pool.slice(-30);
+  const easy = pool.filter((q) => q.difficulty === 'easy');
+  const med = pool.filter((q) => q.difficulty === 'medium');
+  const hard = pool.filter((q) => q.difficulty === 'hard');
+
+  // Draw 10E + 10M + 10H = 30 stratified items from the tail of each difficulty bucket (disjoint from Prep Book)
+  const p1 = takeTailUnique(easy, 10, globalTracker);
+  const p2 = takeTailUnique(med, 10, globalTracker);
+  const p3 = takeTailUnique(hard, 10, globalTracker);
+
+  const usedIds = new Set([...p1, ...p2, ...p3].map((q) => q.id));
+  const topUp = (arr, targetLen) => {
+    for (let i = pool.length - 1; i >= 0 && arr.length < targetLen; i--) {
+      const q = pool[i];
+      if (!usedIds.has(q.id) && globalTracker.accepts(q)) {
+        globalTracker.add(q);
+        usedIds.add(q.id);
+        arr.push(q);
+      }
+    }
+  };
+  topUp(p1, 10);
+  topUp(p2, 10);
+  topUp(p3, 10);
+
+  const slice = [...p1, ...p2, ...p3];
+  if (slice.length !== 30) {
+    throw new Error(`Expected 30 items for ${u.num}, got ${slice.length}`);
+  }
+  const repCheck = Red.findRepeats(slice);
+  if (repCheck.length > 0) {
+    throw new Error(`Redundancy repeat inside ${u.num}: ${JSON.stringify(repCheck)}`);
+  }
+
   const toWsItem = (q) => {
     const out = {
       qtype: 'MCQ',
@@ -48,9 +97,9 @@ for (const u of UNITS) {
     return out;
   };
   const parts = [
-    { heading: 'Part I — Foundational Fluency (1–10)', questions: slice.slice(0, 10).map(toWsItem) },
-    { heading: 'Part II — Intermediate Application (11–20)', questions: slice.slice(10, 20).map(toWsItem) },
-    { heading: 'Part III — Advanced GMAT Focus Synthesis (21–30)', questions: slice.slice(20, 30).map(toWsItem) },
+    { heading: 'Part I — Foundational Fluency (1–10)', questions: p1.map(toWsItem) },
+    { heading: 'Part II — Intermediate Application (11–20)', questions: p2.map(toWsItem) },
+    { heading: 'Part III — Advanced GMAT Focus Synthesis (21–30)', questions: p3.map(toWsItem) },
   ];
 
   const topicObj = {
@@ -73,4 +122,4 @@ for (const u of UNITS) {
   }), 'utf8');
 }
 
-console.log(`✅ Wrote ${UNITS.length} GMAT worksheet JSONs (30 unique Qs each) to topics/gmat/ and public/worksheet-data/gmat/`);
+console.log(`✅ Wrote ${UNITS.length} stratified GMAT worksheet JSONs (30 unique Qs each, 0 global repeats) to topics/gmat/ and public/worksheet-data/gmat/`);

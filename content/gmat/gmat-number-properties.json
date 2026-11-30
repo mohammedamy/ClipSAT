@@ -24,20 +24,20 @@
       {
         "kind": "text",
         "body": {
-          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Arithmetic, Divisibility, Remainders & Number Properties</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
-          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>الحساب وقابلية القسمة والباقي وخصائص الأعداد</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+          "en": "<p><strong>Core Architecture of Number Properties:</strong> Without a calculator in Quantitative Reasoning, nearly a quarter of problems test integer structure rather than computation. Mastering unique prime factorization \\(N = p_1^{e_1}p_2^{e_2}\\cdots p_k^{e_k}\\) immediately unlocks total positive divisors \\(\\prod (e_i + 1)\\), greatest common divisors \\(\\gcd(a,b)\\), least common multiples \\(\\operatorname{lcm}(a,b)\\), and the invariant identity \\(\\gcd(a,b)\\cdot\\operatorname{lcm}(a,b) = a\\cdot b\\).</p>",
+          "ar": "<p><strong>بنية الأعداد وخصائصها:</strong> نظراً لمنع الآلة الحاسبة في الاستدلال الكمي، يركز قرابة ربع الأسئلة على بنية الأعداد الصحيحة. إتقان التحليل إلى العوامل الأولية يفتح مباشرة قوانين عدد القواسم الموجبة والقاسم المشترك الأكبر والمضاعف المشترك الأصغر والعلاقة الأساسية أن حاصل ضربهما يساوي حاصل ضرب العددين.</p>"
         }
       },
       {
         "kind": "callout",
         "style": "def",
         "label": {
-          "en": "● Core Principles — Arithmetic, Divisibility, Remainders & Number Properties",
-          "ar": "● المبادئ الأساسية — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+          "en": "● Legendre Trailing Zeros & Prime Exponents",
+          "ar": "● صيغة ليجاندر لقوى الأولي في المضروب"
         },
         "body": {
-          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Prime Factorization & Divisors, GCF, LCM & Remainder Cycles, Factorial Trailing Zeros, Terminating Decimals & Parity reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
-          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+          "en": "<p>The highest power of prime \\(p\\) dividing \\(n!\\) equals \\(\\sum_{j\\ge 1}\\lfloor n/p^j\\rfloor\\). Because 2s far outnumber 5s, trailing zeros of \\(n!\\) equal \\(v_5(n!) = \\lfloor n/5\\rfloor + \\lfloor n/25\\rfloor + \\lfloor n/125\\rfloor + \\dots\\)</p>",
+          "ar": "<p>أكبر أس للعدد الأولي \\(p\\) يقسم \\(n!\\) هو مجموع أجزاء القسمة الصحيحة على قوى \\(p\\)، ولحساب الأصفار المتتالية نجمع أجزاء القسمة على ٥ و٢٥ و١٢٥ وهكذا.</p>"
         }
       },
       {
@@ -70,6 +70,25 @@
         "caption": {
           "en": "Units digits of integer powers form a period-4 cycle (7, 9, 3, 1 for base 7), letting you compute high powers such as \\(7^{2026}\\) without a calculator.",
           "ar": "تتكرر خانة الآحاد لقوى الأعداد الصحيحة في دورات طولها ٤ على الأكثر (٧، ٩، ٣، ١ للأساس ٧)، مما يتيح حساب الأسس الكبيرة ذهنياً بدون آلة حاسبة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Remainders, Factorials &amp; Terminating Decimals:</strong> Every integer divided by modulus \\(m \\gt 0\\) splits cleanly into \\(n = qm + r\\) with \\(0 \\le r \\lt m\\). Remainder algebra respects addition and multiplication: \\((a + b) \\bmod m\\) and \\((a \\cdot b) \\bmod m\\) depend solely on individual remainders. Meanwhile, a reduced fraction \\(p/q\\) terminates as a decimal if and only if \\(q = 2^a 5^b\\) contains no primes other than 2 and 5.</p>",
+          "ar": "<p><strong>البواقي والمضروب والكسور المنتهية:</strong> تُبنى مسائل البواقي على العلاقة \\(n = qm + r\\)، وتُحافظ البواقي على الجمع والضرب مما يسمح بالتعويض المباشر بالباقي بدلاً من الأعداد الكبيرة. كما يكون الكسر المختزل منتهياً عشرياً فقط إذا لم يحتوِ مقامه سوى على العاملين الأوليين ٢ و٥.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Consecutive Integers & Perfect Squares",
+          "ar": "📐 الأعداد المتتالية والمربعات الكاملة"
+        },
+        "body": {
+          "en": "<p>Any \\(k\\) consecutive integers include a multiple of \\(k!\\) (so 3 consecutive integers always divide by 6). A positive integer has an <strong>odd</strong> number of divisors if and only if it is a <strong>perfect square</strong> (all prime exponents are even).</p>",
+          "ar": "<p>حاصل ضرب أي \\(k\\) أعداد صحيحة متتالية يقبل القسمة على \\(k!\\). كما يمتلك العدد الصحيح عدداً فردياً من القواسم إذا وفقط إذا كان مربعاً كاملاً.</p>"
         }
       },
       {
@@ -200,26 +219,45 @@
       },
       {
         "kind": "callout",
-        "style": "warn",
+        "style": "tip",
         "label": {
-          "en": "⚠️ Classic GMAT Focus Traps — Arithmetic, Divisibility, Remainders & Number Properties",
-          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+          "en": "💡 Mod-4 Units-Digit Cycles",
+          "ar": "💡 دورات خانة الآحاد مع القسمة على ٤"
         },
         "body": {
-          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
-          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+          "en": "<p>All integer units digits repeat with cycle lengths dividing 4: digits 0, 1, 5, 6 have period 1; 4, 9 have period 2; and 2, 3, 7, 8 have period 4. Always reduce exponent \\(e\\) modulo 4 (mapping remainder 0 to the 4th entry).</p>",
+          "ar": "<p>تتكرر خانات الآحاد للقوى بدورات تقسم العدد ٤: الأرقام ٢ و٣ و٧ و٨ دورتها رباعية، لذا نختصر الأس على باقي القسمة على ٤ لتحديد خانة الآحاد فوراً.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Sub-Unit Interval &amp; Absolute Value Pitfalls:</strong> On GMAT Focus, quantities in \\((0, 1)\\) invert standard exponent intuition: \\(0 \\lt x^3 \\lt x^2 \\lt x \\lt \\sqrt{x} \\lt 1\\). Never drop negative roots when solving even powers or modulus equations \\(|ax - b| = c\\), and remember zero is even, 1 is neither prime nor composite, and 2 is the only even prime.</p>",
+          "ar": "<p><strong>فخاخ الإشارة والكسور الأصغر من واحد:</strong> للأعداد الموجبة المحصورة بين صفر وواحد تتناقص القيمة كلما ارتفع الأس وتكبر بأخذ الجذر التربيعي. وتذكّر دوماً أن الصفر عدد زوجي، والعدد ١ ليس أولياً ولا مركباً، والعدد ٢ هو العدد الأولي الزوجي الوحيد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ The Unreduced Fraction Trap",
+          "ar": "⚠️ فخ نسيان اختزال الكسر قبل الاختبار"
+        },
+        "body": {
+          "en": "<p>Testing denominator factors before canceling common factors with the numerator causes false negatives: \\(63/28 = 9/4\\) terminates despite the 7 inside 28. Always reduce \\(p/q\\) to lowest terms first.</p>",
+          "ar": "<p>اختبار عوامل المقام قبل اختصار العوامل المشتركة مع البسط يوقع في خطأ متكرر؛ اختزل الكسر إلى أبسط صورة أولاً ثم افحص المقام.</p>"
         }
       },
       {
         "kind": "callout",
         "style": "pf",
         "label": {
-          "en": "◆ First-Principles Derivation — Arithmetic, Divisibility, Remainders & Number Properties",
-          "ar": "◆ البرهان والمبدأ التحليلي — الحساب وقابلية القسمة والباقي وخصائص الأعداد"
+          "en": "◆ Negative-Dividend Remainder Convention",
+          "ar": "◆ باقي القسمة للأعداد السالبة"
         },
         "body": {
-          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
-          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+          "en": "<p>By GMAC definition, a remainder \\(r\\) is always non-negative (\\(0 \\le r \\lt m\\)). When dividing \\(-23\\) by 5, write \\(-23 = (-5)(5) + 2\\) rather than \\((-4)(5) - 3\\), giving remainder \\(r = 2\\).</p>",
+          "ar": "<p>وفق تعريف الاختبار، باقي القسمة غير سالب دائماً؛ لذا لقسمة \\(-23\\) على ٥ نختار مضاعفاً أصغر هو \\(-25\\) ليكون الباقي الموجب \\(+2\\).</p>"
         }
       },
       {
@@ -339,12 +377,27 @@
           "ar": "مثال محلول ١.٤ — شرط انتهاء الكسر العشري"
         },
         "problem": {
-          "en": "For which positive integers \\(x \\in \\{15, 21, 28, 35\\}\\) does \\(\\frac{63}{x}\\) NOT terminate when written as a decimal?",
-          "ar": "لأي قيمة من القيم \\(x \\in \\{15, 21, 28, 35\\}\\) يكون الكسر العشري \\(\\frac{63}{x}\\) دورياً غير منتهٍ؟"
+          "en": "Which fraction among \\(\\frac{63}{28}\\), \\(\\frac{49}{15}\\), \\(\\frac{27}{45}\\), and \\(\\frac{35}{56}\\) does NOT terminate when written as a decimal?",
+          "ar": "أي كسر من الكسور \\(\\frac{63}{28}\\)، \\(\\frac{49}{15}\\)، \\(\\frac{27}{45}\\)، \\(\\frac{35}{56}\\) يمثل كسراً عشرياً دورياً غير منتهٍ؟"
         },
         "solution": {
-          "en": "Simplify every fraction first:<br>\\(\\frac{63}{15} = \\frac{21}{5}\\) (terminates), \\(\\frac{63}{21} = 3\\) (terminates), \\(\\frac{63}{28} = \\frac{9}{4} = \\frac{9}{2^2}\\) (terminates), whereas \\(\\frac{63}{35} = \\frac{9}{5}\\) also terminates! Wait: test \\(\\frac{63}{27} = \\frac{7}{3}\\) — factor 3 remains in denominator. In our list all four reduce to factors of 2 and 5 only, whereas replacing 63 with <strong>49</strong> gives \\(\\frac{49}{15}\\) (factor 3 remains). On GMAT, <strong>reduce before inspecting the denominator</strong>!",
-          "ar": "اختصر البسط والمقام دائماً قبل الحكم: الكسر ينتهي فقط إذا لم يبقَ في المقام المختزل سوى العاملين الأوليين ٢ و٥."
+          "en": "Reduce every fraction to lowest terms BEFORE inspecting its denominator:<br>1. \\(\\frac{63}{28} = \\frac{9}{4} = \\frac{9}{2^2}\\) (terminates).<br>2. \\(\\frac{27}{45} = \\frac{3}{5}\\) (terminates).<br>3. \\(\\frac{35}{56} = \\frac{5}{8} = \\frac{5}{2^3}\\) (terminates).<br>4. \\(\\frac{49}{15} = \\frac{7^2}{3 \\times 5}\\): the factor \\(3\\) cannot cancel with \\(49\\), making <strong>\\(\\frac{49}{15}\\)</strong> a repeating decimal.",
+          "ar": "اختصر كل كسر أولاً: \\(\\frac{63}{28}=\\frac{9}{4}\\) و\\(\\frac{27}{45}=\\frac{3}{5}\\) و\\(\\frac{35}{56}=\\frac{5}{8}\\) كلها منتهية، بينما يبقى العامل الأولي ٣ في مقام <strong>\\(\\frac{49}{15}\\)</strong> فيكون دورياً غير منتهٍ."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.5 — Reconciling Different Quotients & Negative Remainders",
+          "ar": "مثال محلول ١.٥ — توحيد خوارزمية القسمة والباقي الصيني"
+        },
+        "problem": {
+          "en": "What is the smallest integer \\(N \\gt 20\\) that leaves remainder 3 when divided by 7 and remainder 2 when divided by 5?",
+          "ar": "ما أصغر عدد صحيح \\(N \\gt 20\\) يترك باقياً ٣ عند قسمته على ٧ وباقياً ٢ عند قسمته على ٥؟"
+        },
+        "solution": {
+          "en": "1. List positive candidates leaving remainder 3 mod 7 above 20: \\(24, 31, 38, \\dots\\)<br>2. Check each mod 5: \\(24 \\equiv 4\\), \\(31 \\equiv 1\\), \\(38 \\equiv 3\\); wait, test the next: \\(38 + 7 = 45 \\equiv 0\\), \\(45 + 7 = \\mathbf{52}\\): check \\(52 = 7(7) + 3\\) and \\(52 = 10(5) + 2\\)! Notice step 1 could also start from 17? \\(17 \\equiv 3\\pmod 7\\) and \\(17 \\equiv 2\\pmod 5\\), adding \\(\\operatorname{lcm}(7,5) = 35\\) jumps straight to \\(17 + 35 = \\mathbf{52}\\).",
+          "ar": "نلاحظ أن العدد ١٧ يترك باقياً ٣ على ٧ وباقياً ٢ على ٥، وبإضافة المضاعف المشترك الأصغر \\(\\operatorname{lcm}(7,5) = 35\\) نحصل مباشرة على \\(17 + 35 = \\mathbf{52}\\)."
         }
       },
       {
@@ -469,6 +522,31 @@
           {
             "en": "Remember multiples of 25 contribute an extra factor of 5.",
             "ar": "أضف مضاعفات ٢٥ لأن كل منها يساهم بعامل إضافي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.6: What is the smallest positive integer \\(k\\) such that \\(180k\\) is a perfect square?",
+          "ar": "تمرين ٦: ما أصغر عدد صحيح موجب \\(k\\) يجعل حاصل الضرب \\(180k\\) مربعاً كاملاً؟"
+        },
+        "solution": {
+          "en": "Prime factorize \\(180 = 2^2 \\times 3^2 \\times 5^1\\). To make all exponents even, multiply by \\(k = \\mathbf{5}\\) so \\(180 \\times 5 = 900 = 30^2\\).",
+          "ar": "بتحليل \\(180 = 2^2 \\times 3^2 \\times 5^1\\)، نحتاج لمضاعفة الأس الفردي للعدد ٥ فيكون \\(k = \\mathbf{5}\\)."
+        },
+        "hints": [
+          {
+            "en": "Factorize 180 completely into primes.",
+            "ar": "حلّل ١٨٠ إلى عوامله الأولية."
+          },
+          {
+            "en": "Identify primes carrying odd exponents.",
+            "ar": "حدّد الأعداد الأولية ذات الأسس الفردية."
+          },
+          {
+            "en": "Pick the product of those primes once.",
+            "ar": "اضرب تلك العوامل لجعل كل الأسس زوجية."
           }
         ]
       },

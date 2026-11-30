@@ -127,24 +127,101 @@ def render_table_html(fig_obj: dict) -> str:
     cap = fig_obj.get("caption") or ""
     headers = fig_obj.get("headers") or []
     rows = fig_obj.get("rows") or []
-    parts = ['<div class="cs-cbt-tbl-wrap" style="margin:10px 0;overflow-x:auto">']
+    parts = ['<div class="cs-cbt-tbl-wrap">']
     if cap:
-        parts.append(f'<div style="font-weight:700;font-size:.86rem;color:#1e3a6e;margin-bottom:4px">{html.escape(cap)}</div>')
-    parts.append('<table style="width:100%;border-collapse:collapse;font-size:.88rem;background:#fff;border:1px solid #cbd5e1">')
+        parts.append(f'<div class="cs-cbt-tbl-cap">{html.escape(cap)}</div>')
+    parts.append('<table class="cs-cbt-tbl">')
     if headers:
         parts.append("<thead><tr>")
         for h in headers:
-            parts.append(f'<th style="background:#1b2a4a;color:#fff;padding:6px 10px;border:1px solid #cbd5e1;text-align:center">{md_to_html(h)}</th>')
+            parts.append(f'<th>{md_to_html(h)}</th>')
         parts.append("</tr></thead>")
     parts.append("<tbody>")
-    for r_i, row in enumerate(rows):
-        bg = "#f8fafc" if r_i % 2 == 1 else "#ffffff"
+    for row in rows:
         parts.append("<tr>")
         for cell in row:
-            parts.append(f'<td style="background:{bg};padding:6px 10px;border:1px solid #cbd5e1;text-align:center">{md_to_html(cell)}</td>')
+            parts.append(f'<td>{md_to_html(cell)}</td>')
         parts.append("</tr>")
     parts.append("</tbody></table></div>")
     return "".join(parts)
+
+
+_BARE_VAR_MAP = {
+    "var(--fig-amber)": "#d97706",
+    "var(--fig-indigo)": "#1e3a6e",
+    "var(--fig-indigo-2)": "#2b5ba8",
+    "var(--fig-teal)": "#0d9488",
+    "var(--fig-rose)": "#be123c",
+    "var(--fig-ink)": "#0f172a",
+    "var(--fig-muted)": "#64748b",
+    "var(--fig-bg)": "#fbfcfe",
+    "var(--fig-grid)": "#e2e8f0",
+    "var(--fig-grid-mid)": "#cbd5e1",
+}
+
+
+def _rgba_to_hex_attr(match: re.Match) -> str:
+    attr = match.group(1)
+    r = max(0, min(255, int(float(match.group(2)))))
+    g = max(0, min(255, int(float(match.group(3)))))
+    b = max(0, min(255, int(float(match.group(4)))))
+    a = max(0.0, min(1.0, float(match.group(5))))
+    op_attr = "fill-opacity" if attr == "fill" else "stroke-opacity"
+    return f'{attr}="#{r:02x}{g:02x}{b:02x}" {op_attr}="{a:.3g}"'
+
+
+def _strip_text_paint_halo(match: re.Match) -> str:
+    tag = match.group(0)
+    tag = re.sub(r'\s+paint-order="[^"]*"', "", tag)
+    tag = re.sub(r'\s+stroke-width="[^"]*"', "", tag)
+    tag = re.sub(r'\s+stroke="[^"]*"', "", tag)
+    return tag
+
+
+def _resolve_svg_css_vars(svg_str: str) -> str:
+    """Resolve CSS var(), rgba(), and paint-order halos so MuPDF SVG rasterizer renders accurately."""
+    s = svg_str
+    for k, v in _BARE_VAR_MAP.items():
+        s = s.replace(k, v)
+    # Iteratively unwrap innermost var(name, fallback) allowing balanced parens like rgba(...)
+    for _ in range(6):
+        out = []
+        i = 0
+        changed = False
+        while i < len(s):
+            if s.startswith("var(", i):
+                depth = 0
+                j = i + 4
+                comma_pos = -1
+                while j < len(s):
+                    ch = s[j]
+                    if ch == "(":
+                        depth += 1
+                    elif ch == ")":
+                        if depth == 0:
+                            break
+                        depth -= 1
+                    elif ch == "," and depth == 0 and comma_pos == -1:
+                        comma_pos = j
+                    j += 1
+                if j < len(s) and comma_pos != -1 and "var(" not in s[comma_pos + 1:j]:
+                    out.append(s[comma_pos + 1:j].strip())
+                    i = j + 1
+                    changed = True
+                    continue
+            out.append(s[i])
+            i += 1
+        s = "".join(out)
+        if not changed:
+            break
+    # MuPDF SVG 1.1 rasterizer treats fill="rgba(...)" as black and paints stroke halos on top of <text>.
+    s = re.sub(
+        r'\b(fill|stroke)="rgba\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\)"',
+        _rgba_to_hex_attr,
+        s,
+    )
+    s = re.sub(r'<text\b[^>]*paint-order\s*=\s*"stroke[^"]*"[^>]*>', _strip_text_paint_halo, s)
+    return s
 
 
 def rasterize_svg(fig_id: str, fig_map: dict, png_cache: dict):
@@ -158,6 +235,7 @@ def rasterize_svg(fig_id: str, fig_map: dict, png_cache: dict):
     svg_str = fg.get("svg") or ""
     if "<svg" not in svg_str:
         return None
+    svg_str = _resolve_svg_css_vars(svg_str)
     doc = fitz.open(stream=svg_str.encode("utf-8"), filetype="svg")
     pix = doc[0].get_pixmap(dpi=160)
     b64 = base64.b64encode(pix.tobytes("png")).decode("ascii")

@@ -24,20 +24,20 @@
       {
         "kind": "text",
         "body": {
-          "en": "This GMAT™ Focus Edition unit builds analytical fluency in <strong>Data Insights: Table Analysis & Graphics Interpretation</strong>, emphasizing fast estimation, algebraic structure, and trap immunity under GMAC computer-adaptive pacing.",
-          "ar": "تؤسس هذه الوحدة من منهج GMAT™ Focus المهارة التحليلية في <strong>تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية</strong> مع التركيز على سرعة التقدير والبنية الجبرية وتجنب الفخاخ الشائعة."
+          "en": "<p><strong>Table Analysis Sorting &amp; Weighted Aggregation:</strong> Interactive Table Analysis lets you sort rows ascending or descending by any column. Before computing a single number, identify whether the question asks for a count/median (use column sort immediately), an unweighted average across entities, or a <strong>weighted average</strong> where percentages must be multiplied by their base counts or revenues.</p>",
+          "ar": "<p><strong>فرز الجداول والمتوسطات الموزونة:</strong> تتيح جداول تحليل البيانات ترتيب الصفوف تصاعدياً أو تنازلياً بحسب أي عمود. حدّد أولاً هل المطلوب القيمة الوسطى (عبر الفرز المباشر) أم متوسطاً بسيطاً أم <strong>متوسطاً موزوناً</strong> يتطلب ضرب كل نسبة في حجمها الأساسي.</p>"
         }
       },
       {
         "kind": "callout",
-        "style": "def",
+        "style": "note",
         "label": {
-          "en": "● Core Principles — Data Insights: Table Analysis & Graphics Interpretation",
-          "ar": "● المبادئ الأساسية — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+          "en": "🔑 Weighted Average Rule Across Subgroups",
+          "ar": "🔑 قاعدة المتوسط الموزون بين المجموعات"
         },
         "body": {
-          "en": "<p><strong>GMAT Focus Mastery Framework:</strong> Every item in Sorting Multi-Column Tables, Medians & Weighted Ratios, Scatterplots, Residuals & Trendlines, Box Plots & Histograms reduces to checking variable domain constraints (integers vs reals, positive vs zero/negative), spotting ratio/rate invariants, and verifying answers against realistic benchmark estimates.</p>",
-          "ar": "<p><strong>إطار الإتقان في GMAT Focus:</strong> يرتكز النجاح في هذه الوحدة على فحص قيود الأعداد (صحيحة أم حقيقية، موجبة أم سالبة)، واكتشاف الثوابت النسبية، ومراجعة التقدير العددي قبل اعتماد الإجابة.</p>"
+          "en": "<p>Never average percentage columns directly unless subgroup sizes are identical! Always compute \\(\\frac{\\sum w_i p_i}{\\sum w_i}\\) using the matching volume/headcount weights.</p>",
+          "ar": "<p>لا تحسب متوسط النسب المئوية حسابياً مباشرة إلا عند تساوي الأوزان؛ اضرب كل نسبة في وزنها واقسم على مجموع الأوزان.</p>"
         }
       },
       {
@@ -79,6 +79,25 @@
         "caption": {
           "en": "Compare vertical distance from the dashed line of best fit to rank positive and negative residuals quickly without computing full least-squares formulas.",
           "ar": "قارن المسافة الرأسية بين النقاط وخط الاتجاه لتحديد أكبر بواقي موجبة أو سالبة بدقة عالية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Graphics Interpretation: Scatterplots, Box Plots &amp; Histograms:</strong> Every chart type has a canonical fast extraction. On scatterplots, evaluate residuals vertically as \\(\\text{Observed } y - \\text{Predicted } \\hat{y}\\). On box plots, read \\(\\text{IQR} = Q_3 - Q_1\\) without confusing the median with the mean. On histograms, track cumulative bin counts to locate the exact median or percentile bin without assuming raw values are uniformly distributed.</p>",
+          "ar": "<p><strong>قراءة الرسوم البيانية المتنوعة:</strong> في أشكال الانتشار يُحسب الباقي عمودياً بطرح القيمة المتوقعة من الفعلية. وفي المخططات الصندوقية يساوي المدى الربيعي \\(Q_3 - Q_1\\) دون خلط بين الوسيط والوسط، وفي المدرجات التكرارية نستخدم التكرار التراكمي لتحديد الفئة الحاوية للوسيط أو المئين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Conditional Row vs. Column Denominators",
+          "ar": "💡 تمييز المقام في الجداول ثنائية البعد"
+        },
+        "body": {
+          "en": "<p>Read \"Among online orders, what percent were returned?\" (denominator = Online row total) differently from \"Of all returned items, what percent were online?\" (denominator = Returned column total).</p>",
+          "ar": "<p>فرّق بدقة بين الشرط على الصف (\"من بين طلبات الإنترنت\") والشرط على العمود (\"من بين المرتجعات\") لتحديد المقام الصحيح.</p>"
         }
       },
       {
@@ -220,26 +239,45 @@
       },
       {
         "kind": "callout",
-        "style": "warn",
+        "style": "thm",
         "label": {
-          "en": "⚠️ Classic GMAT Focus Traps — Data Insights: Table Analysis & Graphics Interpretation",
-          "ar": "⚠️ الفخاخ الشائعة في GMAT Focus — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+          "en": "📐 Residual Sign & Scatterplot Deviations",
+          "ar": "📐 إشارة الباقي على شكل الانتشار"
         },
         "body": {
-          "en": "<ul><li><strong>Sign &amp; Domain Assumptions:</strong> Unless a GMAT prompt explicitly states \"integer\" or \"positive\", test negatives, zero, and fractions between \\(0\\) and \\(1\\).</li><li><strong>Base-Switching Errors:</strong> Track whether percentage changes apply to the original baseline, revenue, or cost.</li><li><strong>Unjustified Combining:</strong> Always confirm whether a constraint solves a question alone before combining conditions.</li></ul>",
-          "ar": "<ul><li><strong>افتراض نوع الأعداد:</strong> ما لم يذكر السؤال أن المتغير صحيح أو موجب، اختبر دائماً السالب والصفر والكسور بين \\(0\\) و\\(1\\).</li><li><strong>خلط أساس النسبة:</strong> حدد بدقة القيمة الأصلية التي تُحسب منها النسبة المئوية.</li><li><strong>الدمج المتسرع:</strong> لا تجمع المعطيات قبل إثبات عدم كفاية كل عبارة على حدة.</li></ul>"
+          "en": "<p>Residual \\(= y_{\\text{actual}} - \\hat{y}_{\\text{model}}\\). Points above the trendline have positive residuals; points below have negative residuals. Dividing residual by \\(\\hat{y}\\) measures relative percentage error.</p>",
+          "ar": "<p>الباقي هو الفعلي مطروحاً منه المتوقع؛ النقاط أعلى خط الاتجاه لها باقٍ موجب وأسفله باقٍ سالب.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Calculator Speed With Ballpark Validation:</strong> Because Data Insights grants an on-screen 4-function + square-root calculator, never burn 40 seconds doing 4-digit long division mentally—yet always pair each calculator result with a 2-second ballpark mental estimate so transposed digits or wrong denominator baselines stand out instantly.</p>",
+          "ar": "<p><strong>تكامل الآلة الحاسبة مع التقدير الذهني:</strong> استعمل الآلة الحاسبة على الشاشة للقسمة الدقيقة والأعداد العشرية متعددة الخانات في تحليل البيانات، لكن تحقق دائماً خلال ثانيتين بتقدير ذهني سريع لمنع أخطاء الإدخال أو عكس المقام.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Simpson’s Paradox in Aggregated Tables",
+          "ar": "⚠️ مفارقة سيمبسون عند دمج المجموعات"
+        },
+        "body": {
+          "en": "<p>One group can underperform another in <em>every</em> individual division yet show a higher overall percentage if weighted heavily toward high-conversion divisions. Never extrapolate subgroup ratios blindly to totals.</p>",
+          "ar": "<p>قد تتفوق مجموعة في المعدل الإجمالي رغم تراجعها في كل فئة فرعية إذا تركز حجمها في الفئات الأعلى أداءً؛ احسب الإجمالي دائماً بأوزانه الفعلية.</p>"
         }
       },
       {
         "kind": "callout",
         "style": "pf",
         "label": {
-          "en": "◆ First-Principles Derivation — Data Insights: Table Analysis & Graphics Interpretation",
-          "ar": "◆ البرهان والمبدأ التحليلي — تحليل البيانات: تحليل الجداول وتفسير الرسوم البيانية"
+          "en": "◆ Median Rank Identification in Histograms",
+          "ar": "◆ تحديد فئة الوسيط في المدرجات التكرارية"
         },
         "body": {
-          "en": "<p>Why structure beats brute force on GMAT Focus: whenever two quantities satisfy a linear or multiplicative invariant (such as \\(R \\cdot T = W\\), \\(\\sum x_i = n\\bar{x}\\), or modular congruence \\(a \\equiv r \\pmod m\\)), transforming the invariant once eliminates redundant variable solving and avoids arithmetic error without a calculator.</p>",
-          "ar": "<p>تفوق البنية التحليلية على الحساب المطول: عند وجود كمية ثابتة مثل (المعدل × الزمن = العمل) أو مجموع القيم أو باقي القسمة، يختصر استخراج هذه العلاقة خطوات الحل ويمنع الأخطاء الحسابية.</p>"
+          "en": "<p>Given total frequency \\(N\\), accumulate bar heights from left to right until the running sum passes \\(N/2\\) (for odd \\(N\\), the \\((N+1)/2\\)-th item); that bar strictly contains the sample median.</p>",
+          "ar": "<p>اجمع تكرارات الفئات تصاعدياً من اليسار حتى تتجاوز نصف الإجمالي \\(N/2\\)، فتكون الفئة الحالية هي المحتوية على الوسيط يقيناً.</p>"
         }
       },
       {
@@ -368,6 +406,21 @@
         }
       },
       {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.5 — Histogram Median Bin & Lower-Half Bounds",
+          "ar": "مثال محلول ٧.٥ — تحديد الفئة الوسيطة في المدرج التكراري"
+        },
+        "problem": {
+          "en": "Across 80 stores sorted by quarterly profit, bins of counts 12 (0–10K), 22 (10–20K), 28 (20–30K), and 18 (30–40K) appear. Which bin contains BOTH the 25th percentile (Q1) and the median?",
+          "ar": "من بين ٨٠ متجراً بتكرارات ١٢ و٢٢ و٢٨ و١٨ في أربع فئات تصاعدية، في أي فئة يقع الربيع الأول \\(Q_1\\) وفي أي فئة يقع الوسيط؟"
+        },
+        "solution": {
+          "en": "Cumulative counts: 12, 34, 62, 80. The 25th percentile lies at rank 20–21 (inside Bin 2: 10–20K since \\(12 \\lt 20 \\le 34\\)), whereas the median lies at rank 40–41 (inside Bin 3: 20–30K since \\(34 \\lt 40 \\le 62\\)). Always check whether cumulative frequency crosses the target rank!",
+          "ar": "التكرار التراكمي هو ١٢ ثم ٣٤ ثم ٦٢ ثم ٨٠؛ لذا يقع \\(Q_1\\) (ترتيب ٢٠) في الفئة الثانية بينما يقع الوسيط (ترتيب ٤٠) في الفئة الثالثة."
+        }
+      },
+      {
         "kind": "practiceProblem",
         "question": {
           "en": "Practice 7.1: Table Analysis — Five divisions show annual profits (in $M) of 12, 19, 15, 24, and 18. Which division sits at the median?",
@@ -489,6 +542,31 @@
           {
             "en": "Accumulate counts from left to right.",
             "ar": "احسب التكرار المتجمع الصاعد من اليسار."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.6: A firm earns \\$48M on 120 employees in Year 1 and \\$60M on 125 employees in Year 2. By what percent did revenue per employee grow?",
+          "ar": "تمرين ٦: حققت شركة ٤٨ مليوناً بعدد ١٢٠ موظفاً في السنة الأولى و٦٠ مليوناً بعدد ١٢٥ موظفاً في السنة الثانية. ما نسبة نمو الإيراد لكل موظف؟"
+        },
+        "solution": {
+          "en": "Year 1 productivity \\(= 48/120 = \\$0.40\\text{M/employee}\\). Year 2 productivity \\(= 60/125 = \\$0.48\\text{M/employee}\\). Growth \\(= \\frac{0.48 - 0.40}{0.40} = \\frac{0.08}{0.40} = \\mathbf{20\\%}\\).",
+          "ar": "الإيراد للموظف في السنة الأولى ٠٫٤٠ وفي الثانية ٠٫٤٨، إذن نسبة النمو \\(\\frac{0.08}{0.40} = \\mathbf{20\\%}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute revenue per employee for Year 1 (48 / 120).",
+            "ar": "احسب نصيب الموظف في السنة الأولى."
+          },
+          {
+            "en": "Compute revenue per employee for Year 2 (60 / 125).",
+            "ar": "احسب نصيب الموظف في السنة الثانية."
+          },
+          {
+            "en": "Divide gain by Year 1 productivity.",
+            "ar": "اقسم الزيادة على إنتاجية السنة الأولى."
           }
         ]
       },

@@ -645,6 +645,28 @@
   B['Cambridge IGCSE 0606 — Paper 2'] = B['addmath'];
   B['Edexcel Further Pure 4PM1 — Paper 1'] = B['addmath'];
   B['Edexcel Further Pure 4PM1 — Paper 2'] = B['addmath'];
+  B['Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)'] = B['igcse'];
+  B['Cambridge IGCSE 0580 — Paper 3 (Core Calculator)'] = B['igcse'];
+  B['Edexcel IGCSE (4MA1) — Paper 1F'] = {source:'Pearson Edexcel International GCSE (9–1) Mathematics A (4MA1) Foundation Tier, Paper 1F (Non-Calculator).',
+    difficulty:MIX, order:'mixed', ao:{AO1:{weight:55,desc:'Foundation technique'},AO2:{weight:45,desc:'Problem solving'}},
+    topics:[
+      T('Foundation Number & Ratio',32,'percentages, multipliers, HCF/LCM, standard form, fractions',['Foundation Number, Ratio, Algebra, Geometry & Data']),
+      T('Foundation Algebra',24,'linear equations, inequalities, sequences, graphs',['Algebraic Fractions, Quadratics & Simultaneous Systems']),
+      T('Foundation Geometry',26,'polygons, bearings, Pythagoras, right trig, mensuration',['Circle Theorems, Similar Solids & Mensuration']),
+      T('Foundation Statistics & Probability',18,'charts, averages, two-way tables, probability',['Histograms, Cumulative Frequency & Conditional Probability'])]};
+  B['Edexcel IGCSE (4MA1) — Paper 2F'] = B['Edexcel IGCSE (4MA1) — Paper 1F'];
+  B['Edexcel IGCSE Modular (4WM1) — Unit 1F'] = B['Edexcel IGCSE (4MA1) — Paper 1F'];
+  B['Edexcel IGCSE Modular (4WM2) — Unit 2F'] = B['Edexcel IGCSE (4MA1) — Paper 1F'];
+  B['Edexcel IGCSE Modular (4WM1) — Unit 1H'] = B['Edexcel IGCSE (4MA1) — Paper 1H'];
+  B['Edexcel IGCSE Modular (4WM2) — Unit 2H'] = B['Edexcel IGCSE (4MA1) — Paper 2H'];
+  B['Edexcel IGCSE Math B (4MB1) — Paper 1'] = {source:'Pearson Edexcel International GCSE Mathematics B (4MB1) — Paper 1 & Paper 2 Specification.',
+    difficulty:MIX, order:'mixed', ao:{AO1:{weight:50,desc:'Technique & matrices'},AO2:{weight:50,desc:'Extended proof & modeling'}},
+    topics:[
+      T('2×2 Matrices & Transformations',20,'matrix multiplication, determinants, inverses, area factor, invariant points',['Matrices, Matrix Transformations & Factor Theorem (4MB1)']),
+      T('Factor Theorem & Pure Algebra',25,'polynomial division, cubic roots, surds, inequalities, 3-set Venn',['Algebraic Fractions, Quadratics & Simultaneous Systems']),
+      T('Geometry, 3D Trig & Vectors',30,'circle theorems, 3D trigonometry, bearings, vector geometry proofs',['Sine/Cosine Rules, 3D Trigonometry & Vectors']),
+      T('Calculus, Functions & Probability',25,'differentiation, kinematics, functions, conditional probability',['Differentiation, Stationary Points & Kinematics'])]};
+  B['Edexcel IGCSE Math B (4MB1) — Paper 2'] = B['Edexcel IGCSE Math B (4MB1) — Paper 1'];
   B['GAT Qudrat — Quantitative Reasoning'] = B['qudrat'];
   B['Qudrat Digital (CBT / المحوسب) — 4-Module Adaptive Simulation'] = B['qudrat'];
   B['Qudrat Paper-Based (الورقي) — Full Quantitative Booklet'] = B['qudrat'];
@@ -750,6 +772,14 @@
     'cambridge a level 9709 — paper 6 probability & statistics 2':'Cambridge A Level — Paper 6 (Statistics 2)',
     'pearson edexcel international gcse mathematics a (4ma1) — paper 1h':'Edexcel IGCSE (4MA1) — Paper 1H',
     'pearson edexcel international gcse mathematics a (4ma1) — paper 2h':'Edexcel IGCSE (4MA1) — Paper 2H',
+    'pearson edexcel international gcse mathematics a (4ma1) — paper 1f':'Edexcel IGCSE (4MA1) — Paper 1F',
+    'pearson edexcel international gcse mathematics a (4ma1) — paper 2f':'Edexcel IGCSE (4MA1) — Paper 2F',
+    'pearson edexcel igcse modular 4wm1 — unit 1f':'Edexcel IGCSE Modular (4WM1) — Unit 1F',
+    'pearson edexcel igcse modular 4wm2 — unit 2f':'Edexcel IGCSE Modular (4WM2) — Unit 2F',
+    'pearson edexcel igcse modular 4wm1 — unit 1h':'Edexcel IGCSE Modular (4WM1) — Unit 1H',
+    'pearson edexcel igcse modular 4wm2 — unit 2h':'Edexcel IGCSE Modular (4WM2) — Unit 2H',
+    'pearson edexcel international gcse mathematics b (4mb1) — paper 1':'Edexcel IGCSE Math B (4MB1) — Paper 1',
+    'pearson edexcel international gcse mathematics b (4mb1) — paper 2':'Edexcel IGCSE Math B (4MB1) — Paper 2',
     'pearson edexcel international a level — pure mathematics 1 (wma11)':'Edexcel IAL — Pure Mathematics 1 (WMA11)',
     'pearson edexcel international a level — pure mathematics 2 (wma12)':'Edexcel IAL — Pure Mathematics 2 (WMA12)',
     'pearson edexcel international a level — pure mathematics 3 (wma13)':'Edexcel IAL — Pure Mathematics 3 (WMA13)',

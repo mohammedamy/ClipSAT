@@ -46,7 +46,10 @@
     var w = (cropObj && +cropObj.w > 0) ? +cropObj.w : 120;
     var h = (cropObj && +cropObj.h > 0) ? +cropObj.h : 24;
     var s = 1;
-    if (kind === 'stem') {
+    if (kind === 'diagram') {
+      s = Math.min(1, 460 / w, 310 / h);
+      if (w < 460 && h < 310) s = Math.min(1.15, 420 / w, 290 / h);
+    } else if (kind === 'stem') {
       s = Math.min(1.68, 940 / w, h > 160 ? Math.max(1.28, 410 / h) : 1.68);
     } else if (kind === 'choice') {
       s = Math.min(1.65, 460 / w, h > 65 ? Math.max(1.25, 155 / h) : 1.65);
@@ -499,7 +502,7 @@
 
   var MENA_BILINGUAL_TRACKS = {
     qudrat: 1, tahsili: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
-    sat: 1, est: 1, est2: 1, est2l2: 1, igcse: 1
+    sat: 1, est: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
   };
 
   function _resolveBankTrack(viewId) {
@@ -509,7 +512,13 @@
       'ib-aa-hl': 'ibhl',
       'ib-ai-hl': 'ibhl',
       'gat-en': 'gaten',
-      'saat-en': 'gaten'
+      'saat-en': 'gaten',
+      'edexcel-4ma1-f': 'edexcel',
+      'edexcel-4ma1-h': 'edexcel',
+      'edexcel-4xma1-f': 'edexcel',
+      'edexcel-4xma1-h': 'edexcel',
+      'edexcel-4mb1': 'edexcel',
+      'edexcel-4pm1': 'addmath'
     };
     return m[viewId] || viewId;
   }
@@ -559,8 +568,20 @@
       { name: 'Digital SAT® Math Bank — ALL HARD (645 Questions)', minutes: 35, qCount: 645, calc: true, satBankTier: 'hard' }
     ],
     igcse: [
-      { name: 'Cambridge IGCSE® 0580 — Paper 2 (Non-Calculator)', minutes: 90, qCount: 20, calc: false, domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
-      { name: 'Cambridge IGCSE® 0580 — Paper 4 (Calculator Allowed)', minutes: 120, qCount: 24, calc: true, domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] }
+      { name: 'Cambridge IGCSE® 0580 — Paper 1 (Core · Non-Calculator)', minutes: 90, qCount: 18, calc: false, difficulties: ['easy', 'medium'], domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 3 (Core · Calculator Allowed)', minutes: 90, qCount: 18, calc: true, difficulties: ['easy', 'medium'], domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 2 (Extended · Non-Calculator)', minutes: 120, qCount: 20, calc: false, domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 4 (Extended · Calculator Allowed)', minutes: 120, qCount: 24, calc: true, domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'geometry'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'circle', 'geometry'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher · Non-Calculator)', minutes: 120, qCount: 22, calc: false, bankId: 'edexcel', domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher · Calculator)', minutes: 120, qCount: 22, calc: true, bankId: 'edexcel', domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', domains: ['number', 'surds', 'algebra', 'quadratic', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', domains: ['functions', 'series', 'trigonometry', 'vector', 'differentiation', 'histogram', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Non-Calculator)', minutes: 90, qCount: 26, calc: false, bankId: 'edexcel', domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended · Calculator)', minutes: 150, qCount: 11, calc: true, bankId: 'edexcel', structuredOnly: true, domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (No Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     act: [
       { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
@@ -639,17 +660,39 @@
       { name: 'ACT 2 Math L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2l2', bookPackId: 'exams' }
     ],
     gmat: [
-      { name: 'GMAT™ Focus Edition — Quantitative & Data Insights CBT (41 Qs)', minutes: 90, qCount: 41, calc: false, domains: ['Number Properties', 'Percents & Rates', 'Algebra & Inequalities', 'Functions & Sequences', 'Combinatorics & Probability', 'Data Sufficiency', 'Data Insights'] },
+      {
+        name: 'GMAT™ Focus Edition — Quantitative & Data Insights CBT (41 Qs)',
+        minutes: 90,
+        qCount: 41,
+        calc: 'mixed',
+        domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting', 'Data Sufficiency', 'Table & Graphics', 'Two-Part'],
+        subSections: [
+          { sectionTitle: 'Section 1 — Quantitative Reasoning (No Calculator)', qCount: 21, calc: false, domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting'] },
+          { sectionTitle: 'Section 2 — Data Insights (Calculator Permitted)', qCount: 20, calc: true, domains: ['Data Sufficiency', 'Table & Graphics', 'Two-Part'] }
+        ]
+      },
       { name: 'GMAT™ Focus Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'gmat', bookPackId: 'prep' },
       { name: 'GMAT™ Focus Book 2 — 20 Timed Practice Exams (820 Qs)', minutes: 0, qCount: 820, calc: false, bookTrack: 'gmat', bookPackId: 'exams' }
     ],
     addmath: [
-      { name: 'Cambridge IGCSE® 0606 / Edexcel 4PM1 — Paper 1 (Non-Calculator)', minutes: 120, qCount: 14, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'permutation', 'differentiation', 'integration'] },
-      { name: 'Cambridge IGCSE® 0606 / Edexcel 4PM1 — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 14, calc: true, domains: ['functions', 'binomial', 'Circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
+      { name: 'Cambridge IGCSE® 0606 — Paper 1 (Non-Calculator · 80 Marks)', minutes: 120, qCount: 11, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation', 'integration'] },
+      { name: 'Cambridge IGCSE® 0606 — Paper 2 (Calculator Allowed · 80 Marks)', minutes: 120, qCount: 11, calc: true, domains: ['functions', 'binomial', 'circular', 'permutation', 'differentiation', 'integration', 'kinematics', 'vector'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     edexcel: [
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation Tier · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation Tier · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
       { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher Tier · Non-Calculator)', minutes: 120, qCount: 22, calc: false, domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher Tier · Calculator Allowed)', minutes: 120, qCount: 22, calc: true, domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] }
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher Tier · Calculator)', minutes: 120, qCount: 22, calc: true, domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], domains: ['foundation', 'functions', 'circle', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Higher · Non-Calculator)', minutes: 120, qCount: 20, calc: false, domains: ['number', 'algebra', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Higher · Calculator)', minutes: 120, qCount: 20, calc: true, domains: ['functions', 'trigonometry', 'differentiation', 'histogram'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Short Compulsory · Non-Calculator)', minutes: 90, qCount: 26, calc: false, domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended Structured · Calculator)', minutes: 150, qCount: 11, calc: true, structuredOnly: true, domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     gaten: [
       { name: 'ETEC / Qiyas English GAT — Quantitative Aptitude CBT', minutes: 25, qCount: 24, calc: false, subtrackFilter: 'gat-en', domains: ['GAT Arithmetic', 'GAT Ratios', 'GAT Quantitative', 'GAT Data'] },
@@ -713,6 +756,12 @@
   PAPERS['ib-ai-hl'] = PAPERS.ibhl.slice(3, 6);
   PAPERS['gat-en'] = [PAPERS.gaten[0]];
   PAPERS['saat-en'] = [PAPERS.gaten[1]];
+  PAPERS['edexcel-4ma1-f'] = PAPERS.edexcel.slice(0, 2);
+  PAPERS['edexcel-4ma1-h'] = PAPERS.edexcel.slice(2, 4);
+  PAPERS['edexcel-4xma1-f'] = PAPERS.edexcel.slice(4, 6);
+  PAPERS['edexcel-4xma1-h'] = PAPERS.edexcel.slice(6, 8);
+  PAPERS['edexcel-4mb1'] = PAPERS.edexcel.slice(8, 10);
+  PAPERS['edexcel-4pm1'] = PAPERS.addmath.slice(2, 4);
 
   function _ensureBank(viewId) {
     var canonicalId = _resolveBankTrack(viewId);
@@ -864,6 +913,12 @@
       });
       if (pFiltered.length >= Math.min(2, paper.qCount || 2)) base = pFiltered;
     }
+    if (paper.difficulties && paper.difficulties.length) {
+      var df = base.filter(function (q) {
+        return paper.difficulties.indexOf((q.difficulty || 'medium').toLowerCase()) !== -1;
+      });
+      if (df.length >= Math.min(4, paper.qCount || 4)) base = df;
+    }
     if (paper.structuredOnly) {
       var sFiltered = base.filter(function (q) { return q.type === 'structured' || q.type === 'proof'; });
       if (sFiltered.length) base = sFiltered;
@@ -879,6 +934,19 @@
   }
 
   function _drawPaperPool(rawPool, paper, tracker) {
+    if (paper && Array.isArray(paper.subSections) && paper.subSections.length) {
+      var combined = [];
+      paper.subSections.forEach(function (sub) {
+        var subItems = _drawPaperPool(rawPool, sub, tracker).map(function (q) {
+          return Object.assign({}, q, {
+            sectionTitle: sub.sectionTitle || '',
+            calc: typeof sub.calc === 'boolean' ? sub.calc : q.calc
+          });
+        });
+        combined = combined.concat(subItems);
+      });
+      return combined;
+    }
     if (paper && (paper.satStratified || paper.adaptiveTwoStage)) {
       return _drawSatAdaptiveModule(rawPool, {
         stage: paper.stage || 1,
@@ -1019,6 +1087,9 @@
     var curQ = _pool[_curIdx];
     var effCalc = (_paper && typeof _paper.calc === 'boolean') ? _paper.calc : (curQ && typeof curQ.calc === 'boolean' ? curQ.calc : null);
     if (typeof effCalc === 'boolean' && !_isSubmitted) {
+      if (effCalc === false && typeof window.closeFloatingCalc === 'function') {
+        window.closeFloatingCalc();
+      }
       if (typeof window.setFloatingCalcLocked === 'function') {
         window.setFloatingCalcLocked(effCalc === false, (_paper && _paper.name) || '');
       }
@@ -1250,6 +1321,20 @@
     } else if (window.MathJax && MathJax.typesetPromise) {
       MathJax.typesetPromise([el]).catch(function () { });
     }
+    if (typeof document !== 'undefined' && document.createTreeWalker && el) {
+      try {
+        var tw = document.createTreeWalker(el, 4, null, false);
+        var tn;
+        while ((tn = tw.nextNode())) {
+          if (tn.nodeValue && tn.nodeValue.indexOf('\\$') !== -1) {
+            var p = tn.parentElement;
+            if (!p || !p.closest || !p.closest('.katex,script,style')) {
+              tn.nodeValue = tn.nodeValue.replace(/\\\$/g, '$');
+            }
+          }
+        }
+      } catch (_e2) { }
+    }
   }
 
   function _bindStructuredFRQHook() {
@@ -1354,7 +1439,7 @@
           : 'background:#fef3c7;color:#92400e;border:1px solid #fde68a');
       var secBanner = '';
       if (q.sectionTitle) {
-        var _itemCalc = (_paper && typeof _paper.calc === 'boolean') ? _paper.calc : q.calc;
+        var _itemCalc = (typeof q.calc === 'boolean') ? q.calc : ((_paper && typeof _paper.calc === 'boolean') ? _paper.calc : undefined);
         secBanner = '<div style="font-size:.75rem;font-weight:700;color:var(--indigo,#1e3e70);background:var(--paper-2,#f1f5f9);padding:5px 10px;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">'
           + '<span>' + q.sectionTitle + (q.partLabel ? ' · ' + q.partLabel : '') + '</span>'
           + (typeof _itemCalc === 'boolean'
@@ -1711,7 +1796,13 @@
       ? window._ensureFigures().catch(function () { })
       : Promise.resolve();
 
-    return Promise.all([_ensureBank(trackId), loadFigures]).then(function (res) {
+    var papersPre = PAPERS[trackId] || [
+      { name: trackId.toUpperCase() + ' Comprehensive CBT Practice', minutes: 45, qCount: 15, calc: true }
+    ];
+    var paperPre = papersPre[pidx] || papersPre[0];
+    var effectiveBankId = (paperPre && paperPre.bankId) || trackId;
+
+    return Promise.all([_ensureBank(effectiveBankId), loadFigures]).then(function (res) {
       var bank = res[0];
       if (!bank) {
         if (body) {
@@ -1780,15 +1871,16 @@
 
       // Render Header Tools
       var titleEl = document.getElementById('mock-exam-title');
+      var initCalc = (typeof paper.calc === 'boolean') ? paper.calc : (picked[0] ? (picked[0].calc !== false) : true);
       if (titleEl) {
-        var calcBadge = paper.calc
+        var calcBadge = initCalc
           ? '<span style="background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600;white-space:nowrap;flex-shrink:0">🖩 Calc</span>'
           : '<span style="background:#b91c1c;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0">🚫 No Calc</span>';
         titleEl.innerHTML = '<span>' + paper.name + '</span> ' + calcBadge;
       }
 
       if (typeof window.setFloatingCalcLocked === 'function') {
-        window.setFloatingCalcLocked(paper.calc === false, paper.name);
+        window.setFloatingCalcLocked(initCalc === false, paper.name);
       }
 
       var hdr = document.getElementById('mock-exam-header');
@@ -1900,11 +1992,15 @@
   window.cbtToggleMobileCropZoom = function (el) {
     if (!el || !el.closest) return;
     var qCard = el.closest('.mock-q');
-    var img = (el.tagName === 'IMG') ? el : (qCard ? qCard.querySelector('.mq-text .cs-cbt-crop-img') : null);
+    var img = (el.tagName === 'IMG') ? el : (qCard ? qCard.querySelector('.mq-fig .cs-cbt-crop-img, .mq-text .cs-cbt-crop-img') : null);
     if (!img) return;
     var zoomed = img.classList.toggle('cs-crop-zoomed');
     var btn = qCard ? qCard.querySelector('.cbt-mobile-zoom-btn') : null;
-    if (btn) btn.textContent = zoomed ? '🔎 Fit to screen' : '🔍 Tap stem to zoom';
+    if (btn) {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      var isArUi = qCard && qCard.getAttribute('dir') === 'rtl';
+      btn.textContent = zoomed ? (isArUi ? '🔎 ملاءمة للشاشة' : '🔎 Fit to screen') : btn.dataset.origLabel;
+    }
   };
 
   function _buildSatBankQCardHtml(q, i, asset, isVisible) {
@@ -2576,7 +2672,7 @@
     },
     gmat: {
       label: 'GMAT™ Focus Math & Data Insights',
-      bilingual: true,
+      bilingual: false,
       calc: false,
       timedQs: 41,
       timedMin: 90,
@@ -2806,19 +2902,19 @@
         + '</details>';
     }
 
-    // Diagram Block (PNG inside clean white card + tap-to-zoom + Arabic legend)
+    // Diagram Block (PNG inside clean themed card + tap-to-zoom + Arabic legend)
     var figHtml = '';
     if (itemData.fig && itemData.fig.src) {
-      var figSz = _cbtScaleCrop(itemData.fig, 'stem');
+      var figSz = _cbtScaleCrop(itemData.fig, 'diagram');
       var figZoomBtn = (itemData.fig.w >= 300)
         ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">' + (isArOnly ? '🔍 تكبير الشكل' : '🔍 Tap diagram to zoom') + '</button>'
         : '';
       var legendHtml = (itemData.fig.legend_ar && (lang === 'ar' || lang === 'both'))
         ? '<div dir="rtl" style="margin-top:6px;font-size:.8rem;color:var(--muted,#475569);font-weight:600">📌 ' + _bookEsc(itemData.fig.legend_ar) + '</div>'
         : '';
-      figHtml = '<div class="mq-fig" style="margin:12px 0;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:10px;text-align:center">'
+      figHtml = '<div class="mq-fig">'
         + figZoomBtn
-        + '<img class="cs-cbt-crop-img" src="' + _bookEsc(itemData.fig.src) + '" width="' + figSz.w + '" height="' + figSz.h + '" style="width:' + figSz.w + 'px;max-width:100%;height:auto;display:inline-block;border-radius:6px" onclick="if(window.cbtToggleMobileCropZoom)window.cbtToggleMobileCropZoom(this)" alt="Diagram ' + (i + 1) + '">'
+        + '<img class="cs-cbt-crop-img" src="' + _bookEsc(itemData.fig.src) + '" width="' + figSz.w + '" height="' + figSz.h + '" style="width:' + figSz.w + 'px;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px" onclick="if(window.cbtToggleMobileCropZoom)window.cbtToggleMobileCropZoom(this)" alt="Diagram ' + (i + 1) + '">'
         + legendHtml
         + '</div>';
     }
@@ -3318,13 +3414,14 @@
 
         _pool = loadedPool;
         var hasAnyCalc = _pool.some(function (q) { return q.calc !== false; });
+        var hasNoCalc = _pool.some(function (q) { return q.calc === false; });
         var firstCalc = _pool[0] ? (_pool[0].calc !== false) : hasAnyCalc;
 
         _paper = {
           name: examTitle || (payload.paperTitle + ' — Exam #' + payload.examNumber),
           minutes: Number(payload.durationMinutes) || 60,
           qCount: _pool.length,
-          calc: firstCalc,
+          calc: (hasAnyCalc && hasNoCalc) ? 'mixed' : hasAnyCalc,
           lang: payload.lang || lang || 'en',
           letters: payload.letters || ['A', 'B', 'C', 'D'],
           isDownloadExam: true,

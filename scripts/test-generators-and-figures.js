@@ -96,8 +96,11 @@ it('17-mock-exam-mode.js ensures figure loading, diagrams quota, error recovery,
   const cbtSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17-mock-exam-mode.js'), 'utf8');
   assert.ok(cbtSrc.includes('var loadFigures = (typeof window._ensureFigures === \'function\')'),
     'openMockExam must check and load _ensureFigures()');
-  assert.ok(cbtSrc.includes('Promise.all([_ensureBank(trackId), loadFigures])'),
-    'openMockExam must await both bank and figures simultaneously');
+  assert.ok(
+    cbtSrc.includes('Promise.all([_ensureBank(effectiveBankId), loadFigures])') ||
+      cbtSrc.includes('Promise.all([_ensureBank(trackId), loadFigures])'),
+    'openMockExam must await both bank and figures simultaneously'
+  );
   assert.ok(cbtSrc.includes('targetFigs = Math.min(withFig.length, Math.max(1, Math.ceil(targetCount * 0.30)))'),
     'openMockExam must allocate diagram quota for questions');
   assert.ok(cbtSrc.includes('cbt-nav-btn cbt-nav-primary" onclick="window.openMockExam'),

@@ -392,11 +392,13 @@
       {id:'ai-probability', label:'Probability, Bayes & PCA', tags:['bayes','mle','regression','pca'], examWeight:25, chapterId:'ai-probability-bayes'}
     ]});
 
-    R({viewId:'edexcel', name:'Pearson Edexcel IGCSE (4MA1)', topics:[
-      {id:'edx-number', label:'Number, Surds, Bounds & Set Theory', tags:['surds','bounds','sets','venn'], examWeight:15, chapterId:'edx-number-surds-sets'},
-      {id:'edx-algebra', label:'Algebraic Fractions, Quadratics & Series', tags:['algebra','quadratic','functions','sequences'], examWeight:35, chapterId:'edx-algebra-quadratics'},
-      {id:'edx-geometry', label:'Circle Theorems, 3D Trig & Vectors', tags:['circle','trigonometry','vectors','mensuration'], examWeight:30, chapterId:'edx-geometry-circles'},
-      {id:'edx-calc-stats', label:'Differentiation, Kinematics & Histograms', tags:['differentiation','kinematics','histogram','probability'], examWeight:20, chapterId:'edx-calculus-kinematics'}
+    R({viewId:'edexcel', name:'Pearson Edexcel IGCSE (4MA1 · 4XMA1 · 4MB1)', topics:[
+      {id:'edx-foundation', label:'Foundation Core: Number, Ratio, Algebra, Geometry & Data', tags:['percentage','ratio','polygon','bearing','SOHCAHTOA'], examWeight:18, chapterId:'edx-foundation-core'},
+      {id:'edx-number', label:'Number, Surds, Bounds & Set Theory', tags:['surds','bounds','sets','venn'], examWeight:14, chapterId:'edx-number-surds-sets'},
+      {id:'edx-algebra', label:'Algebraic Fractions, Quadratics & Series', tags:['algebra','quadratic','functions','sequences'], examWeight:28, chapterId:'edx-algebra-quadratics'},
+      {id:'edx-geometry', label:'Circle Theorems, 3D Trig & Vectors', tags:['circle','trigonometry','vectors','mensuration'], examWeight:22, chapterId:'edx-geometry-circles'},
+      {id:'edx-calc-stats', label:'Differentiation, Kinematics & Histograms', tags:['differentiation','kinematics','histogram','probability'], examWeight:10, chapterId:'edx-calculus-kinematics'},
+      {id:'edx-4mb1-matrices', label:'Matrices, Matrix Transformations & Factor Theorem (4MB1)', tags:['matrix','determinant','inverse','factor-theorem','4mb1'], examWeight:8, chapterId:'edx-matrices-factor-4mb1'}
     ]});
 
     R({viewId:'gaten', name:'English GAT & SAAT (Qiyas)', topics:[

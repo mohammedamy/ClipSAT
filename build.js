@@ -555,8 +555,8 @@ const combinedShellSrc = [
           ar: 'مناهج كامبريدج وإدكسل',
           tracks: [
             { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580' },
-            { id: 'edexcel', code: '4MA1', en: 'Pearson Edexcel 4MA1', ar: 'إدكسل IGCSE 4MA1' },
-            { id: 'addmath', code: '0606', en: 'Additional Maths', ar: 'الرياضيات الإضافية 0606' },
+            { id: 'edexcel', code: '4MA1·4MB1', en: 'Pearson Edexcel IGCSE (A · Mod · B)', ar: 'إدكسل الدولية (4MA1 · 4XMA1 · 4MB1)' },
+            { id: 'addmath', code: '0606·4PM1', en: 'Additional & Further Pure (0606 / 4PM1)', ar: 'الإضافية والبحتة (0606 / 4PM1)' },
             { id: 'aslevel', code: 'AS', en: 'Cambridge AS Level', ar: 'مستوى كامبريدج AS' },
             { id: 'a2level', code: 'A2', en: 'Cambridge A2 Level', ar: 'مستوى كامبريدج A2' }
           ]

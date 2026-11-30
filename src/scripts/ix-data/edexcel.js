@@ -2627,4 +2627,368 @@ D["edx-stats-probability"] = [
 (D["edx-trig-3d-vectors"] = D["edx-trig-3d-vectors"] || []).push({"t": "fn", "ti": "Explorer: Amplitude & Phase Shift \\(A\\sin(Bx - H)\\) (3D Trigonometry, Sine/Cosine Rules & Vector Proofs)", "ti_ar": "مستكشف: السعة والإزاحة الطورية \\(A\\sin(Bx - H)\\) (3D Trigonometry, Sine/Cosine Rules & Vector Proofs)", "fns": [{"expr": "A*sin(B*x-H)", "color": "#1E3A6E", "label": "A sin(Bx - H)"}, {"expr": "A*cos(B*x-H)", "color": "#B8801F", "label": "A cos(Bx - H)"}], "xrange": [-6.3, 6.3], "yrange": [-3.5, 3.5], "params": [{"name": "A", "label": "Amplitude A", "label_ar": "السعة A", "min": 0.5, "max": 3, "step": 0.5, "default": 2}, {"name": "B", "label": "Frequency B", "label_ar": "التردد B", "min": 0.5, "max": 2.5, "step": 0.5, "default": 1}, {"name": "H", "label": "Phase H", "label_ar": "الطور H", "min": -2, "max": 2, "step": 0.5, "default": 0}]});
 (D["edx-stats-probability"] = D["edx-stats-probability"] || []).push({"t": "fn", "ti": "Explorer: Gaussian Bell Curve Center & Spread (Histograms, Cumulative Frequency & Tree Diagrams)", "ti_ar": "مستكشف: التوزيع الطبيعي والمتوسط والانحراف (Histograms, Cumulative Frequency & Tree Diagrams)", "fns": [{"expr": "exp(-0.5*((x-M)/S)^2)", "color": "#1E3A6E", "label": "Normalized Bell Curve"}], "xrange": [-5, 5], "yrange": [-0.2, 1.4], "params": [{"name": "M", "label": "Mean M", "label_ar": "المتوسط M", "min": -2, "max": 2, "step": 0.5, "default": 0}, {"name": "S", "label": "Std Dev S", "label_ar": "الانحراف S", "min": 0.5, "max": 2.5, "step": 0.25, "default": 1}]});
 (D["edx-algebra-quadratics"] = D["edx-algebra-quadratics"] || []).push({"t": "fn", "ti": "Explorer: Vertex Form \\(A(x-H)^2 + K\\) (Algebraic Fractions, Quadratics & Simultaneous Systems) #5", "ti_ar": "مستكشف: صيغة الرأس \\(A(x-H)^2 + K\\) (Algebraic Fractions, Quadratics & Simultaneous Systems) #5", "fns": [{"expr": "A*(x-H)^2+K", "color": "#1E3A6E", "label": "f(x)"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "A", "label": "Scale A", "label_ar": "المعامل A", "min": -2, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Shift H", "label_ar": "الإزاحة H", "min": -3, "max": 3, "step": 0.5, "default": 1}, {"name": "K", "label": "Shift K", "label_ar": "الإزاحة K", "min": -4, "max": 4, "step": 0.5, "default": -2}]});
+D["edx-foundation-core"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: Reverse Percentages & Multipliers (1F / 2F)",
+    "ti_ar": "فحص سريع: النسب المئوية العكسية ومعاملات التغير (1F / 2F)",
+    "q": "After a \\(15\\%\\) price reduction, a bicycle sells for \\(£255\\). What was its original price before the discount?",
+    "q_ar": "بعد خصم \\(15\\%\\)، أصبحت قيمة دراجة \\(£255\\). ما السعر الأصلي قبل الخصم؟",
+    "o": ["\\(£293.25\\)", "\\(£300\\)", "\\(£216.75\\)", "\\(£315\\)"],
+    "o_ar": ["\\(£293.25\\)", "\\(£300\\)", "\\(£216.75\\)", "\\(£315\\)"],
+    "a": 1,
+    "ex": "Divide the sale price by the multiplier \\(0.85\\): \\(255 \\div 0.85 = £300\\).",
+    "ex_ar": "نقسم سعر البيع على المعامل \\(0.85\\): \\(255 \\div 0.85 = £300\\)."
+  },
+  {
+    "t": "tf",
+    "ti": "True / False: Foundation Number, Polygons & Pythagoras (1F / 2F)",
+    "ti_ar": "صح أم خطأ: أساسيات الأعداد والمضلعات وفيثاغورس (1F / 2F)",
+    "items": [
+      { "s": "For any convex polygon, the sum of exterior angles (one per vertex) equals \\(360^\\circ\\).", "a": true, "ex": "Exterior angles of every convex polygon sum to \\(360^\\circ\\)." },
+      { "s": "Increasing an amount by \\(10\\%\\) then decreasing by \\(10\\%\\) always restores the exact original value.", "a": false, "ex": "\\(1.10 \\times 0.90 = 0.99\\), a net \\(1\\%\\) decrease." },
+      { "s": "A regular octagon has interior angles of \\(135^\\circ\\) each.", "a": true, "ex": "Exterior angle is \\(360 \\div 8 = 45^\\circ\\), so interior \\(= 180 - 45 = 135^\\circ\\)." }
+    ],
+    "items_ar": [
+      { "s": "مجموع الزوايا الخارجية لأي مضلع محدب يساوي دائماً \\(360^\\circ\\).", "a": true, "ex": "الزوايا الخارجية لجميع المضلعات المحدبة مجموعها \\(360^\\circ\\)." },
+      { "s": "زيادة مقدار بنسبة \\(10\\%\\) ثم خفضه بنسبة \\(10\\%\\) تعيد القيمة الأصلية تماماً.", "a": false, "ex": "\\(1.10 \\times 0.90 = 0.99\\) أي انخفاض صافي \\(1\\%\\)." },
+      { "s": "قياس الزاوية الداخلية في الثماني المنتظم يساوي \\(135^\\circ\\).", "a": true, "ex": "الزاوية الخارجية \\(360 \\div 8 = 45^\\circ\\)، إذن الداخلية \\(135^\\circ\\)." }
+    ]
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: Foundation Formulae & Geometric Identities",
+    "ti_ar": "مطابقة: قوانين المستوى التأسيسي والعلاقات الهندسية",
+    "p": [
+      { "l": "Area of a trapezium", "r": "\\(\\frac{1}{2}(a+b)h\\)" },
+      { "l": "Sum of interior angles (\\(n\\)-gon)", "r": "\\(180(n-2)^\\circ\\)" },
+      { "l": "Volume of a cylinder", "r": "\\(\\pi r^2 h\\)" },
+      { "l": "Reverse bearing of \\(070^\\circ\\)", "r": "\\(250^\\circ\\)" }
+    ],
+    "p_ar": [
+      { "l": "مساحة شبه المنحرف", "r": "\\(\\frac{1}{2}(a+b)h\\)" },
+      { "l": "مجموع زوايا مضلع", "r": "\\(180(n-2)^\\circ\\)" },
+      { "l": "حجم الأسطوانة", "r": "\\(\\pi r^2 h\\)" },
+      { "l": "الاتجاه العكسي لـ \\(070^\\circ\\)", "r": "\\(250^\\circ\\)" }
+    ]
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Arithmetic nth Term (4MA1F)",
+    "ti_ar": "إدخال رقمي: المتتابعات الحسابية (4MA1F)",
+    "q": "Find the \\(20\\text{th}\\) term of the arithmetic sequence \\(5, 9, 13, 17, \\dots\\)",
+    "q_ar": "أوجد الحد العشرين للمتتابعة الحسابية \\(5, 9, 13, 17, \\dots\\)",
+    "a": 81,
+    "h": "Use \\(u_n = 4n + 1\\) and substitute \\(n = 20\\).",
+    "h_ar": "استعمل القاعدة \\(u_n = 4n + 1\\) وعوّض \\(n = 20\\).",
+    "sol": "\\(u_{20} = 4(20) + 1 = 81\\).",
+    "sol_ar": "\\(u_{20} = 4(20) + 1 = 81\\)."
+  },
+  {
+    "t": "cat",
+    "ti": "Categorize: Direct Multiplier vs. Reverse Percentage",
+    "ti_ar": "تصنيف: المعامل المباشر مقابل النسبة العكسية",
+    "categories": ["Direct Forward Multiplier", "Reverse Percentage Division"],
+    "categories_ar": ["ضرب في المعامل المباشر", "قسمة عكسية على المعامل"],
+    "items": [
+      { "s": "Increase \\(£240\\) by \\(12\\%\\)", "cat": 0 },
+      { "s": "Price after \\(20\\%\\) tax is \\(£360\\); find pre-tax price", "cat": 1 },
+      { "s": "Compound value after \\(3\\) years at \\(5\\%\\)", "cat": 0 },
+      { "s": "Sale price after \\(15\\%\\) off is \\(£170\\); find original", "cat": 1 }
+    ],
+    "items_ar": [
+      { "s": "زيادة \\(£240\\) بنسبة \\(12\\%\\)", "cat": 0 },
+      { "s": "السعر بعد ضريبة \\(20\\%\\) هو \\(£360\\)؛ أوجد السعر الأصلي", "cat": 1 },
+      { "s": "القيمة المركبة بعد \\(3\\) سنوات بنسبة \\(5\\%\\)", "cat": 0 },
+      { "s": "السعر بعد خصم \\(15\\%\\) هو \\(£170\\)؛ أوجد الأصلي", "cat": 1 }
+    ],
+    "ex": "Finding a future/final price multiplies by \\(m\\); recovering an original value divides by \\(m\\).",
+    "ex_ar": "لإيجاد القيمة النهائية نضرب في المعامل، ولاسترجاع الأصل نقسم عليه."
+  },
+  {
+    "t": "fn",
+    "ti": "Explorer: Linear Proportion & Simple Interest Graph",
+    "ti_ar": "مستكشف: التناسب الطردي والنمو الخطي البسيط",
+    "fns": [{"expr": "M*x + C", "color": "#1E3A6E", "label": "y = Mx + C"}],
+    "xrange": [-5, 5],
+    "yrange": [-6, 8],
+    "params": [
+      {"name": "M", "label": "Gradient M", "label_ar": "الميل M", "min": -2, "max": 3, "step": 0.5, "default": 1.5},
+      {"name": "C", "label": "Intercept C", "label_ar": "المقطع C", "min": -3, "max": 4, "step": 0.5, "default": 1}
+    ]
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: Reversing a Sale Discount (4MA1F)",
+    "ti_ar": "اكتشف الخطأ: استرجاع السعر الأصلي بعد الخصم",
+    "q": "In a \\(15\\%\\) sale, a jacket costs \\(£85\\). A student tries to find the original price. Which step is wrong?",
+    "q_ar": "في تخفيض بنسبة \\(15\\%\\)، أصبح سعر سترة \\(£85\\). أي خطوة في حساب السعر الأصلي خاطئة؟",
+    "steps": [
+      "Identify the percentage reduction as \\(15\\%\\), so the sale price represents \\(85\\%\\) of the original.",
+      "Compute \\(15\\%\\) of \\(£85\\): \\(0.15 \\times 85 = £12.75\\).",
+      "Add \\(£12.75\\) back onto \\(£85\\) to claim the original price was \\(£97.75\\).",
+      "Check the result carefully."
+    ],
+    "steps_ar": [
+      "تحديد نسبة التخفيض \\(15\\%\\)، أي أن سعر البيع يمثل \\(85\\%\\) من السعر الأصلي.",
+      "حساب \\(15\\%\\) من سعر البيع \\(85\\): \\(0.15 \\times 85 = £12.75\\).",
+      "جمع \\(£12.75\\) مع \\(£85\\) للادعاء بأن السعر الأصلي كان \\(£97.75\\).",
+      "التحقق من النتيجة."
+    ],
+    "errorStep": 3,
+    "reasons": [
+      "Adding \\(15\\%\\) of the reduced price undercounts the discount; instead divide by \\(0.85\\): \\(85 \\div 0.85 = £100\\).",
+      "You should multiply \\(£85\\) by \\(0.85\\) instead.",
+      "You should subtract \\(15\\) from \\(85\\)."
+    ],
+    "reasons_ar": [
+      "جمع \\(15\\%\\) من السعر المخفض غير صحيح؛ بل يجب القسمة على \\(0.85\\) لنحصل على \\(85 \\div 0.85 = £100\\).",
+      "يجب ضرب \\(85\\) في \\(0.85\\) بدلاً من ذلك.",
+      "يجب طرح \\(15\\) من \\(85\\)."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "ms",
+    "ti": "Examiner Mode: Regular Polygon Angles & Circle Sector Area (1F / 2F)",
+    "ti_ar": "وضع المصحح: زوايا المضلع المنتظم ومساحة القطاع الدائري",
+    "q": "A regular polygon has exterior angle \\(36^\\circ\\). (a) Find the number of sides and each interior angle. (b) A circle sector of radius \\(5\\text{ cm}\\) has central angle \\(72^\\circ\\); leave its area in terms of \\(\\pi\\).",
+    "q_ar": "مضلع منتظم قياس زاويته الخارجية \\(36^\\circ\\). (أ) أوجد عدد أضلاعه وقياس كل زاوية داخلية. (ب) قطاع دائري نصف قطره \\(5\\text{ cm}\\) وزاويته المركزية \\(72^\\circ\\)، أوجد مساحته بدلالة \\(\\pi\\).",
+    "parts": [
+      {
+        "label": "Part (a) — Sides & Interior Angle",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "\\(n = \\frac{360}{36} = 10\\) sides (decagon)."},
+          {"code": "A1", "marks": 1, "text": "Interior angle \\(= 180^\\circ - 36^\\circ = 144^\\circ\\)."}
+        ]
+      },
+      {
+        "label": "Part (b) — Exact Sector Area",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "Sector fraction \\(= \\frac{72}{360} = \\frac{1}{5}\\)."},
+          {"code": "A1", "marks": 1, "text": "Area \\(= \\frac{1}{5}\\pi(5)^2 = 5\\pi\\text{ cm}^2\\)."}
+        ]
+      }
+    ],
+    "parts_ar": [
+      {
+        "label": "الجزء (أ) — عدد الأضلاع والزاوية الداخلية",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "عدد الأضلاع \\(n = \\frac{360}{36} = 10\\)."},
+          {"code": "A1", "marks": 1, "text": "الزاوية الداخلية \\(= 180^\\circ - 36^\\circ = 144^\\circ\\)."}
+        ]
+      },
+      {
+        "label": "الجزء (ب) — مساحة القطاع الدائري",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "نسبة القطاع \\(= \\frac{72}{360} = \\frac{1}{5}\\)."},
+          {"code": "A1", "marks": 1, "text": "المساحة \\(= \\frac{1}{5}\\pi(5)^2 = 5\\pi\\text{ cm}^2\\)."}
+        ]
+      }
+    ]
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: Ratio Sharing & Three-Figure Bearing (1F / 2F)",
+    "ti_ar": "بناء الخطوات: تقسيم النسب والاتجاه العكسي",
+    "steps": [
+      {"l": "Share \\(£360\\) in ratio \\(4:5\\). Total parts \\(=\\)", "a": "9", "h": "Add 4 + 5."},
+      {"l": "Value of the larger share (\\(5\\) parts) in pounds \\(=\\)", "a": "200", "h": "Compute (360 / 9) * 5."},
+      {"l": "Find the bearing of A from B if the bearing of B from A is \\(040^\\circ\\):", "a": "220", "h": "Add 180 to 40."}
+    ],
+    "steps_ar": [
+      {"l": "قسّم \\(£360\\) بنسبة \\(4:5\\). مجموع الأجزاء \\(=\\)", "a": "9", "h": "اجمع 4 + 5."},
+      {"l": "قيمة الحصة الأكبر (\\(5\\) أجزاء) بالجنيه \\(=\\)", "a": "200", "h": "احسب (360 ÷ 9) × 5."},
+      {"l": "أوجد اتجاه النقطة الأولى من الثانية إذا كان الاتجاه العكسي \\(040^\\circ\\):", "a": "220", "h": "أضف 180 إلى 40."}
+    ]
+  }
+];
+D["edx-matrices-factor-4mb1"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: Singular 2×2 Matrix Condition (4MB1)",
+    "ti_ar": "فحص سريع: شرط المصفوفة المنفردة 2×2 (4MB1)",
+    "q": "For which value of \\(k\\) does the matrix \\(\\mathbf{M} = \\begin{pmatrix} k & 6 \\\\ 2 & 3 \\end{pmatrix}\\) have NO inverse?",
+    "q_ar": "لأي قيمة للثابت \\(k\\) لا يوجد نظير ضربي للمصفوفة \\(\\mathbf{M} = \\begin{pmatrix} k & 6 \\\\ 2 & 3 \\end{pmatrix}\\)؟",
+    "o": ["\\(k = 2\\)", "\\(k = 4\\)", "\\(k = 9\\)", "\\(k = 12\\)"],
+    "o_ar": ["\\(k = 2\\)", "\\(k = 4\\)", "\\(k = 9\\)", "\\(k = 12\\)"],
+    "a": 1,
+    "ex": "A matrix is singular when \\(\\det(\\mathbf{M}) = 3k - 12 = 0\\), giving \\(k = 4\\).",
+    "ex_ar": "تكون المصفوفة منفردة إذا كان المحدد \\(3k - 12 = 0\\) ومنها \\(k = 4\\)."
+  },
+  {
+    "t": "tf",
+    "ti": "True / False: Matrices, Transformations & Polynomial Theorems (4MB1)",
+    "ti_ar": "صح أم خطأ: المصفوفات والتحويلات ونظرية العامل (4MB1)",
+    "items": [
+      { "s": "For any two \\(2\\times 2\\) matrices, \\(\\mathbf{AB} = \\mathbf{BA}\\) always holds.", "a": false, "ex": "Matrix multiplication is not commutative in general." },
+      { "s": "If transformation matrix \\(\\mathbf{T}\\) has determinant \\(-5\\), polygon areas are multiplied by \\(5\\).", "a": true, "ex": "The area scale factor is \\(|\\det(\\mathbf{T})| = |-5| = 5\\)." },
+      { "s": "If \\((x + 2)\\) is a factor of polynomial \\(p(x)\\), then \\(p(-2) = 0\\).", "a": true, "ex": "By the Factor Theorem, \\(x - (-2)\\) divides \\(p(x) \\iff p(-2) = 0\\)." }
+    ],
+    "items_ar": [
+      { "s": "لأي مصفوفتين \\(2\\times 2\\)، يكون دائماً \\(\\mathbf{AB} = \\mathbf{BA}\\).", "a": false, "ex": "ضرب المصفوفات غير إبدالي عموماً." },
+      { "s": "إذا كان محدد مصفوفة التحويل \\(-5\\)، فإن المساحات تُضرب في المعامل \\(5\\).", "a": true, "ex": "معامل تكبير المساحة يساوي \\(|\\det(\\mathbf{T})| = 5\\)." },
+      { "s": "إذا كان \\((x + 2)\\) عاملاً لكثيرة الحدود \\(p(x)\\) فإن \\(p(-2) = 0\\).", "a": true, "ex": "بحسب نظرية العامل، التعويض بجذر المقسوم يساوي صفراً." }
+    ]
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: Standard 2×2 Transformation Matrices (4MB1)",
+    "ti_ar": "مطابقة: مصفوفات التحويلات الهندسية القياسية (4MB1)",
+    "p": [
+      { "l": "\\(\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}\\)", "r": "Reflection in the y-axis" },
+      { "l": "\\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\)", "r": "Rotation 90° anticlockwise about O" },
+      { "l": "\\(\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\)", "r": "Reflection in y = x" },
+      { "l": "\\(\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}\\)", "r": "Enlargement scale factor 3, centre O" }
+    ],
+    "p_ar": [
+      { "l": "\\(\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}\\)", "r": "انعكاس حول محور الصادات" },
+      { "l": "\\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\)", "r": "دوران 90° عكس عقارب الساعة حول الأصل" },
+      { "l": "\\(\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\)", "r": "انعكاس حول المستقيم y = x" },
+      { "l": "\\(\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}\\)", "r": "تمدد معامله 3 ومركزه نقطة الأصل" }
+    ]
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Remainder Theorem Evaluation (4MB1)",
+    "ti_ar": "إدخال رقمي: نظرية الباقي (4MB1)",
+    "q": "Find the remainder when \\(f(x) = x^3 - 3x^2 + 5x + 7\\) is divided by \\((x - 2)\\).",
+    "q_ar": "أوجد باقي قسمة \\(f(x) = x^3 - 3x^2 + 5x + 7\\) على \\((x - 2)\\).",
+    "a": 13,
+    "h": "Evaluate \\(f(2)\\) directly by the Remainder Theorem.",
+    "h_ar": "احسب \\(f(2)\\) مباشرة بتطبيق نظرية الباقي.",
+    "sol": "\\(f(2) = 8 - 12 + 10 + 7 = 13\\).",
+    "sol_ar": "\\(f(2) = 8 - 12 + 10 + 7 = 13\\)."
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: 2×2 Inverse Matrix Construction (4MB1)",
+    "ti_ar": "بناء الخطوات: إيجاد المعكوس الضربي لمصفوفة 2×2 (4MB1)",
+    "steps": [
+      { "l": "Compute determinant \\(\\det(\\mathbf{A})\\) of \\(\\mathbf{A} = \\begin{pmatrix} 4 & 2 \\\\ 5 & 3 \\end{pmatrix}\\):", "a": "2", "h": "Compute (4)(3) - (2)(5)." },
+      { "l": "Top-right entry of the adjugate matrix \\(\\begin{pmatrix} 3 & b \\\\ -5 & 4 \\end{pmatrix}\\):", "a": "-2", "h": "Negate the off-diagonal entry b = 2." },
+      { "l": "Evaluate top-left entry of \\(\\mathbf{A}^{-1}\\):", "a": "1.5", "h": "Divide 3 by det(A) = 2." }
+    ],
+    "steps_ar": [
+      { "l": "احسب محدد المصفوفة \\(\\mathbf{A} = \\begin{pmatrix} 4 & 2 \\\\ 5 & 3 \\end{pmatrix}\\):", "a": "2", "h": "احسب 4×3 - 2×5." },
+      { "l": "العنصر العلوي الأيمن في المصفوفة المرافقة:", "a": "-2", "h": "اعكس إشارة العنصر 2." },
+      { "l": "العنصر العلوي الأيسر في النظير الضربي \\(\\mathbf{A}^{-1}\\):", "a": "1.5", "h": "اقسم 3 على المحدد 2." }
+    ]
+  },
+  {
+    "t": "gp",
+    "ti": "Graph Plotter: Factor Theorem Cubic Zeros (4MB1)",
+    "ti_ar": "مخطط التمثيل البياني: أصفار كثيرة الحدود بنظرية العامل (4MB1)",
+    "q": "Plot the three real zeros of \\(f(x) = (x + 1)(x - 1)(x - 3)\\) on the x-axis.",
+    "q_ar": "عيّن الأصفار الثلاثة للدالة \\(f(x) = (x + 1)(x - 1)(x - 3)\\) على المحور السيني.",
+    "xrange": [-3, 5],
+    "yrange": [-3, 3],
+    "targets": [
+      {"label": "Zero (-1, 0)", "label_ar": "الصفر (-1, 0)", "target": [-1, 0], "tol": 0.4},
+      {"label": "Zero (1, 0)", "label_ar": "الصفر (1, 0)", "target": [1, 0], "tol": 0.4},
+      {"label": "Zero (3, 0)", "label_ar": "الصفر (3, 0)", "target": [3, 0], "tol": 0.4}
+    ],
+    "ex": "By the Factor Theorem, \\(f(x) = 0\\) at \\(x = -1, 1, 3\\).",
+    "ex_ar": "حسب نظرية العامل، تنعدم الدالة عند \\(x = -1, 1, 3\\)."
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: Composite Transformation Order & Determinant Area (4MB1)",
+    "ti_ar": "اكتشف الخطأ: ترتيب تركيب المصفوفات ومعامل المساحة",
+    "q": "Transformation \\(\\mathbf{R}\\) is applied FIRST, followed by \\(\\mathbf{E}\\), to a triangle of area \\(6\\text{ cm}^2\\). Which step is wrong?",
+    "q_ar": "طُبِّق التحويل \\(\\mathbf{R}\\) أولاً متبوعاً بالتحويل \\(\\mathbf{E}\\) على مثلث مساحته \\(6\\text{ cm}^2\\). أي خطوة تحتوي على خطأ؟",
+    "steps": [
+      "Recognize that transformation \\(\\mathbf{R}\\) acts directly on column vector \\(\\mathbf{v}\\) to yield \\(\\mathbf{Rv}\\).",
+      "Apply \\(\\mathbf{E}\\) to the image vector \\(\\mathbf{Rv}\\) to obtain \\(\\mathbf{E}(\\mathbf{Rv})\\).",
+      "Write the composite transformation matrix in left-to-right reading order as \\(\\mathbf{RE}\\).",
+      "Compute image area using \\(|\\det(\\mathbf{E})\\det(\\mathbf{R})| \\times 6\\)."
+    ],
+    "steps_ar": [
+      "ملاحظة أن التحويل \\(\\mathbf{R}\\) يؤثر أولاً على المتجه لينتج \\(\\mathbf{Rv}\\).",
+      "تطبيق التحويل \\(\\mathbf{E}\\) على الناتج ليعطي \\(\\mathbf{E}(\\mathbf{Rv})\\).",
+      "كتابة مصفوفة التحويل المركب بالترتيب \\(\\mathbf{RE}\\) من اليسار إلى اليمين.",
+      "حساب مساحة الصورة باستخدام القيمة المطلقة للمحدد \\(|\\det(\\mathbf{E})\\det(\\mathbf{R})| \\times 6\\)."
+    ],
+    "errorStep": 3,
+    "reasons": [
+      "Because matrix multiplication acts on column vectors on the right, \\(\\mathbf{R}\\) followed by \\(\\mathbf{E}\\) is \\(\\mathbf{ER}\\), not \\(\\mathbf{RE}\\).",
+      "Area must scale by the trace rather than determinant.",
+      "Composite transformations add matrices \\(\\mathbf{R} + \\mathbf{E}\\)."
+    ],
+    "reasons_ar": [
+      "لأن المتجه يوضع يمين المصفوفة فإن تطبيق \\(\\mathbf{R}\\) ثم \\(\\mathbf{E}\\) يعطي \\(\\mathbf{ER}\\) وليس \\(\\mathbf{RE}\\).",
+      "المساحة تتناسب مع الأثر بدلاً من المحدد.",
+      "التحويل المركب يُحسب بجمع المصفوفتين \\(\\mathbf{R} + \\mathbf{E}\\)."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "ms",
+    "ti": "Examiner Mode: Factor Theorem Cubic Equations & Unknown Coefficients (4MB1)",
+    "ti_ar": "وضع المصحح: نظرية العامل وحل المعادلات التكعيبية (\\(4\\text{MB}1\\))",
+    "q": "The cubic polynomial \\(p(x) = x^3 + ax^2 - 4x - 4\\) has \\((x + 2)\\) as a factor. (a) Find \\(a\\). (b) Factorize \\(p(x)\\) completely into three linear factors.",
+    "q_ar": "لكثيرة الحدود \\(p(x) = x^3 + ax^2 - 4x - 4\\) العامل \\((x + 2)\\). (أ) أوجد قيمة \\(a\\). (ب) حلل \\(p(x)\\) تحليلاً تاماً إلى ثلاثة عوامل خطية.",
+    "parts": [
+      {
+        "label": "Part (a) — Value of a",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "Set \\(p(-2) = (-2)^3 + a(-2)^2 - 4(-2) - 4 = 0\\)."},
+          {"code": "A1", "marks": 1, "text": "Simplify \\(-8 + 4a + 8 - 4 = 0 \\implies 4a = 4 \\implies a = 1\\)."}
+        ]
+      },
+      {
+        "label": "Part (b) — Complete Factorization",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "Divide \\(x^3 + x^2 - 4x - 4\\) by \\((x + 2)\\) to obtain the quadratic quotient \\(x^2 - x - 2\\)."},
+          {"code": "A1", "marks": 1, "text": "Factorize quadratic quotient cleanly to obtain \\((x + 2)(x - 2)(x + 1)\\)."}
+        ]
+      }
+    ],
+    "parts_ar": [
+      {
+        "label": "الجزء (أ) — إيجاد الثابت",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "التعويض بـ \\(p(-2) = (-2)^3 + a(-2)^2 - 4(-2) - 4 = 0\\)."},
+          {"code": "A1", "marks": 1, "text": "\\(-8 + 4a + 8 - 4 = 0 \\implies 4a = 4 \\implies a = 1\\)."}
+        ]
+      },
+      {
+        "label": "الجزء (ب) — التحليل التام",
+        "marks": 2,
+        "rubric": [
+          {"code": "M1", "marks": 1, "text": "قسمة \\(x^3 + x^2 - 4x - 4\\) على \\((x + 2)\\) للحصول على الناتج \\(x^2 - x - 2\\)."},
+          {"code": "A1", "marks": 1, "text": "تحليل العبارة التربيعية للحصول على \\((x + 2)(x - 2)(x + 1)\\)."}
+        ]
+      }
+    ]
+  },
+  {
+    "t": "cat",
+    "ti": "Categorize: Invertible vs. Singular 2×2 Matrices (4MB1)",
+    "ti_ar": "تصنيف: مصفوفات قابلة للانعكاس مقابل مصفوفات منفردة",
+    "categories": ["Invertible (det ≠ 0)", "Singular (det = 0)"],
+    "categories_ar": ["قابلة للانعكاس (المحدد ≠ 0)", "منفردة (المحدد = 0)"],
+    "items": [
+      {"s": "\\(\\begin{pmatrix} 4 & 2 \\\\ 6 & 3 \\end{pmatrix}\\)", "cat": 1},
+      {"s": "\\(\\begin{pmatrix} 3 & 1 \\\\ 2 & 5 \\end{pmatrix}\\)", "cat": 0},
+      {"s": "\\(\\begin{pmatrix} 2 & -4 \\\\ -3 & 6 \\end{pmatrix}\\)", "cat": 1},
+      {"s": "\\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\)", "cat": 0}
+    ],
+    "items_ar": [
+      {"s": "\\(\\begin{pmatrix} 4 & 2 \\\\ 6 & 3 \\end{pmatrix}\\)", "cat": 1},
+      {"s": "\\(\\begin{pmatrix} 3 & 1 \\\\ 2 & 5 \\end{pmatrix}\\)", "cat": 0},
+      {"s": "\\(\\begin{pmatrix} 2 & -4 \\\\ -3 & 6 \\end{pmatrix}\\)", "cat": 1},
+      {"s": "\\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\)", "cat": 0}
+    ],
+    "ex": "Compute \\(ad - bc\\): rows/columns proportional means \\(ad - bc = 0\\) (singular); otherwise invertible.",
+    "ex_ar": "احسب المحدد \\(ad - bc\\): إذا كان صفراً فالمصفوفة منفردة، وإلا فلها نظير ضربي."
+  }
+];
 });

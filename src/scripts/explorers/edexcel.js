@@ -50,6 +50,8 @@
     else if(mode==='data_transform') view = {xmin:-6, xmax:9, ymin:0, ymax:4};
     else if(mode==='error_bounds') view = {xmin:-0.5, xmax:9.5, ymin:-0.5, ymax:6.0, square:true, step:1};
     else if(mode==='hist_density') view = {xmin:0, xmax:6.8, ymin:0, ymax:32};
+    else if(mode==='compound_growth') view = {xmin:0, xmax:12.5, ymin:900, ymax:4200};
+    else if(mode==='matrix_trans_4mb1') view = {xmin:-3.2, xmax:4.8, ymin:-2.8, ymax:4.2, square:true, step:1};
     else if(mode==='mle_gauss') view = {xmin:-3.5, xmax:5.0, ymin:-0.45, ymax:0.65};
     else if(mode==='grad_descent') view = {xmin:-3.5, xmax:5.0, ymin:-0.5, ymax:14.0};
     else if(mode==='sigmoid_log') view = {xmin:-4.2, xmax:4.2, ymin:-0.15, ymax:1.2};
@@ -1237,6 +1239,49 @@
         out1 = '1/ω = ' + fmt(1/b, 3);
         out2 = 'G(4, s) = ' + fmt(gKer(4.0), 3);
         rows.push(['Impulse Time s', fmt(a,2)], ['Frequency ω', fmt(b,2)], ['Wronskian W(s)', out0], ['Green\'s Response G(4,s)', out2]);
+      } else if(mode === 'compound_growth'){
+        var rate = a / 100.0, yrs = Math.max(1, Math.round(b));
+        var fComp = function(t){ return t < 0 ? NaN : 1000 * Math.pow(1 + rate, t); };
+        var fSimp = function(t){ return t < 0 ? NaN : 1000 * (1 + rate * t); };
+        var valComp = fComp(yrs), valSimp = fSimp(yrs), diff = valComp - valSimp;
+        P.shadedArea(fComp, 0, yrs, 'rgba(30,58,110,0.14)');
+        P.curve(fSimp, TEAL, 2.2, [5,4]);
+        P.curve(fComp, INDIGO, 2.8);
+        P.vline(yrs, AMBER2, [4,4]);
+        P.dot(yrs, valComp, INDIGO, 5.5);
+        P.dot(yrs, valSimp, TEAL, 5);
+        P.label(Math.min(10.5, yrs + 0.25), Math.min(3950, valComp + 140), 'Compound £' + fmt(valComp, 0), INDIGO);
+        P.label(Math.min(10.5, yrs + 0.25), Math.max(1050, valSimp - 150), 'Simple £' + fmt(valSimp, 0), TEAL);
+        out0 = '£' + fmt(valComp, 2);
+        out1 = '£' + fmt(valSimp, 2);
+        out2 = '+£' + fmt(diff, 2);
+        for(var yr=2; yr<=12; yr+=2){
+          rows.push(['Year ' + yr + ' (Compound vs Simple)', '£' + fmt(fComp(yr), 2) + ' vs £' + fmt(fSimp(yr), 2)]);
+        }
+      } else if(mode === 'matrix_trans_4mb1'){
+        var m00 = a, m01 = b, m10 = 0.5 * b, m11 = 1.5;
+        var detM = m00 * m11 - m01 * m10;
+        var areaScale = Math.abs(detM);
+        P.polygon([[0,0],[1,0],[1,1],[0,1]], 'rgba(14,159,143,0.16)', TEAL, 1.8);
+        var p1 = [m00, m10], p3 = [m01, m11], p2 = [m00 + m01, m10 + m11];
+        var polyFill = detM >= 0 ? 'rgba(30,58,110,0.22)' : 'rgba(225,29,72,0.20)';
+        var polyStroke = detM >= 0 ? INDIGO : ROSE;
+        P.polygon([[0,0], p1, p2, p3], polyFill, polyStroke, 2.4);
+        P.arrow(0, 0, p1[0], p1[1], INDIGO, 2.5);
+        P.arrow(0, 0, p3[0], p3[1], AMBER2, 2.5);
+        P.dot(p2[0], p2[1], polyStroke, 5);
+        P.label(p1[0] + 0.14, p1[1] - 0.14, "i'(" + fmt(m00,1) + "," + fmt(m10,1) + ")", INDIGO);
+        P.label(p3[0] + 0.14, p3[1] + 0.18, "j'(" + fmt(m01,1) + "," + fmt(m11,1) + ")", AMBER2);
+        out0 = fmt(detM, 2);
+        out1 = fmt(areaScale, 2) + '×';
+        out2 = Math.abs(detM) < 1e-4 ? 'Singular (det = 0)' : (detM < 0 ? 'Invertible (Reversed)' : 'Invertible');
+        rows.push(
+          ["Transformed i' = M(1,0)", '(' + fmt(m00, 2) + ', ' + fmt(m10, 2) + ')'],
+          ["Transformed j' = M(0,1)", '(' + fmt(m01, 2) + ', ' + fmt(m11, 2) + ')'],
+          ['Determinant det(M)', out0],
+          ['Image Area Scale |det(M)|', out1],
+          ['Inverse Status', out2]
+        );
       }
 
       if(_elR0) _elR0.textContent = out0;
@@ -1341,6 +1386,7 @@
   }
 
   
+  _mountBespokeExplorer({"canvasId":"edxFoundationCanvas","mode":"compound_growth","square":false,"title":"Compound Percentage Growth vs. Simple Interest Lab","s0Id":"edxFoundationCanvas_s0","s1Id":"edxFoundationCanvas_s1","v0Id":"edxFoundationCanvas_v0","v1Id":"edxFoundationCanvas_v1","s0Val":8,"s1Val":6,"s0Step":1,"s1Step":1,"r0Id":"edxFoundationCanvas_r0","r1Id":"edxFoundationCanvas_r1","r2Id":"edxFoundationCanvas_r2","dataBtnId":"edxFoundationCanvas_dataBtn","dataPanelId":"edxFoundationCanvas_dataPanel","dataDescId":"edxFoundationCanvas_dataDesc","dataRowsId":"edxFoundationCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"","mode3d":"solid","challengePrompt":{"en":"Adjust the rate and year sliders to observe compound interest exceeding £2,000 from a £1,000 principal.","ar":"اضبط معدل الفائدة وعدد السنوات لملاحظة تجاوز القيمة المركبة £2,000."}, "checkFn": function(a, b){ return 1000 * Math.pow(1 + a/100, Math.round(b)) >= 2000; }});
   _mountBespokeExplorer({"canvasId":"edxnumbersurdssetsExCanvas","mode":"error_bounds","square":false,"title":"Upper & Lower Bounds Error Propagation Lab","s0Id":"edxnumbersurdssetsExCanvas_s0","s1Id":"edxnumbersurdssetsExCanvas_s1","v0Id":"edxnumbersurdssetsExCanvas_v0","v1Id":"edxnumbersurdssetsExCanvas_v1","s0Val":10,"s1Val":0.5,"s0Step":1,"s1Step":0.1,"r0Id":"edxnumbersurdssetsExCanvas_r0","r1Id":"edxnumbersurdssetsExCanvas_r1","r2Id":"edxnumbersurdssetsExCanvas_r2","dataBtnId":"edxnumbersurdssetsExCanvas_dataBtn","dataPanelId":"edxnumbersurdssetsExCanvas_dataPanel","dataDescId":"edxnumbersurdssetsExCanvas_dataDesc","dataRowsId":"edxnumbersurdssetsExCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"🧊 View Number, Surds, Bounds & Set Notation in 3D","mode3d":"solid","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for Number, Surds, Bounds & Set Notation.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في الأعداد والجذور الصماء وحدود الخطأ ونظرية المجموعات."}, "checkFn": function(a, b){ return Math.abs(a - 11) < 0.25; }});
   _mountBespokeExplorer({"canvasId":"edxalgebraquadraticsExCanvas","mode":"quad_sys","square":false,"title":"Linear-Quadratic Simultaneous Intersection & Discriminant Lab","s0Id":"edxalgebraquadraticsExCanvas_s0","s1Id":"edxalgebraquadraticsExCanvas_s1","v0Id":"edxalgebraquadraticsExCanvas_v0","v1Id":"edxalgebraquadraticsExCanvas_v1","s0Val":1.5,"s1Val":1,"s0Step":0.5,"s1Step":0.5,"r0Id":"edxalgebraquadraticsExCanvas_r0","r1Id":"edxalgebraquadraticsExCanvas_r1","r2Id":"edxalgebraquadraticsExCanvas_r2","dataBtnId":"edxalgebraquadraticsExCanvas_dataBtn","dataPanelId":"edxalgebraquadraticsExCanvas_dataPanel","dataDescId":"edxalgebraquadraticsExCanvas_dataDesc","dataRowsId":"edxalgebraquadraticsExCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"🧊 View Algebraic Fractions, Quadratics & Simultaneous Systems in 3D","mode3d":"solid","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for Algebraic Fractions, Quadratics & Simultaneous Systems.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في الكسور الجبرية والمعادلات التربيعيةوأنظمة المعادلات الآنية."}, "checkFn": function(a, b){ return Math.abs(a - 2) < 0.25; }});
   _mountBespokeExplorer({"canvasId":"edxfunctionssequencesExCanvas","mode":"func_comp","square":false,"title":"Composite Functions, Inverse Reflection & Arithmetic Sum Lab","s0Id":"edxfunctionssequencesExCanvas_s0","s1Id":"edxfunctionssequencesExCanvas_s1","v0Id":"edxfunctionssequencesExCanvas_v0","v1Id":"edxfunctionssequencesExCanvas_v1","s0Val":2,"s1Val":1,"s0Step":0.5,"s1Step":0.5,"r0Id":"edxfunctionssequencesExCanvas_r0","r1Id":"edxfunctionssequencesExCanvas_r1","r2Id":"edxfunctionssequencesExCanvas_r2","dataBtnId":"edxfunctionssequencesExCanvas_dataBtn","dataPanelId":"edxfunctionssequencesExCanvas_dataPanel","dataDescId":"edxfunctionssequencesExCanvas_dataDesc","dataRowsId":"edxfunctionssequencesExCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"🧊 View Functions, Graphs, Transformations & Arithmetic Series in 3D","mode3d":"solid","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for Functions, Graphs, Transformations & Arithmetic Series.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في الدوال والتحويلات الهندسية للمنحنيات والمتسلسلات الحسابية."}, "checkFn": function(a, b){ return Math.abs(a - 2.5) < 0.25; }});
@@ -1349,6 +1395,7 @@
   _mountBespokeExplorer({"canvasId":"edxtrig3dvectorsExCanvas","mode":"rel_vel","square":true,"title":"Vector Addition, Ratio Division & 3D Space Diagonal Lab","s0Id":"edxtrig3dvectorsExCanvas_s0","s1Id":"edxtrig3dvectorsExCanvas_s1","v0Id":"edxtrig3dvectorsExCanvas_v0","v1Id":"edxtrig3dvectorsExCanvas_v1","s0Val":4,"s1Val":3,"s0Step":0.5,"s1Step":0.5,"r0Id":"edxtrig3dvectorsExCanvas_r0","r1Id":"edxtrig3dvectorsExCanvas_r1","r2Id":"edxtrig3dvectorsExCanvas_r2","dataBtnId":"edxtrig3dvectorsExCanvas_dataBtn","dataPanelId":"edxtrig3dvectorsExCanvas_dataPanel","dataDescId":"edxtrig3dvectorsExCanvas_dataDesc","dataRowsId":"edxtrig3dvectorsExCanvas_dataRows","btn3dId":"edxtrig3dvectorsExCanvas_3dBtn","wrap3dId":"edxtrig3dvectorsExCanvas_3dWrap","hint3dId":"edxtrig3dvectorsExCanvas_3dHint","btn3dLabel":"🧊 View 3D Trigonometry, Sine/Cosine Rules & Vector Proofs in 3D","mode3d":"vec3","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for 3D Trigonometry, Sine/Cosine Rules & Vector Proofs.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في حساب المثلثات ثلاثي الأبعاد وقوانين الجيب وجيب التمام وبراهين المتجهات."}, "checkFn": function(a, b){ return Math.abs(a - 4.5) < 0.25; }});
   _mountBespokeExplorer({"canvasId":"edxcalculuskinematicsExCanvas","mode":"tangent_normal","square":false,"title":"Derivative Gradient, Turning Points & Kinematics Velocity Lab","s0Id":"edxcalculuskinematicsExCanvas_s0","s1Id":"edxcalculuskinematicsExCanvas_s1","v0Id":"edxcalculuskinematicsExCanvas_v0","v1Id":"edxcalculuskinematicsExCanvas_v1","s0Val":1,"s1Val":1.5,"s0Step":0.2,"s1Step":0.5,"r0Id":"edxcalculuskinematicsExCanvas_r0","r1Id":"edxcalculuskinematicsExCanvas_r1","r2Id":"edxcalculuskinematicsExCanvas_r2","dataBtnId":"edxcalculuskinematicsExCanvas_dataBtn","dataPanelId":"edxcalculuskinematicsExCanvas_dataPanel","dataDescId":"edxcalculuskinematicsExCanvas_dataDesc","dataRowsId":"edxcalculuskinematicsExCanvas_dataRows","btn3dId":"edxcalculuskinematicsExCanvas_3dBtn","wrap3dId":"edxcalculuskinematicsExCanvas_3dWrap","hint3dId":"edxcalculuskinematicsExCanvas_3dHint","btn3dLabel":"🧊 View Differentiation, Turning Points & Kinematics in 3D","mode3d":"surf","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for Differentiation, Turning Points & Kinematics.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في التفاضل والنقاط الحرجة وتطبيقات الحركة المستقيمة."}, "checkFn": function(a, b){ return Math.abs(a - 1.2) < 0.25; }});
   _mountBespokeExplorer({"canvasId":"edxstatsprobabilityExCanvas","mode":"hist_density","square":false,"title":"Unequal-Class Histogram Frequency Density & IQR Lab","s0Id":"edxstatsprobabilityExCanvas_s0","s1Id":"edxstatsprobabilityExCanvas_s1","v0Id":"edxstatsprobabilityExCanvas_v0","v1Id":"edxstatsprobabilityExCanvas_v1","s0Val":30,"s1Val":10,"s0Step":5,"s1Step":5,"r0Id":"edxstatsprobabilityExCanvas_r0","r1Id":"edxstatsprobabilityExCanvas_r1","r2Id":"edxstatsprobabilityExCanvas_r2","dataBtnId":"edxstatsprobabilityExCanvas_dataBtn","dataPanelId":"edxstatsprobabilityExCanvas_dataPanel","dataDescId":"edxstatsprobabilityExCanvas_dataDesc","dataRowsId":"edxstatsprobabilityExCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"🧊 View Histograms, Cumulative Frequency & Tree Diagrams in 3D","mode3d":"solid","challengePrompt":{"en":"Adjust the sliders to explore the critical configuration for Histograms, Cumulative Frequency & Tree Diagrams.","ar":"اضبط المنزلقات لاستكشاف الحالة الحرجة في المدرجات التكرارية والتكرار المتجمع الصاعد وشجرة الاحتمالات."}, "checkFn": function(a, b){ return Math.abs(a - 35) < 0.25; }});
+  _mountBespokeExplorer({"canvasId":"edxMatrixTransCanvas","mode":"matrix_trans_4mb1","square":true,"title":"2×2 Matrix Transformation & Determinant Area Scaling Lab (4MB1)","s0Id":"edxMatrixTransCanvas_s0","s1Id":"edxMatrixTransCanvas_s1","v0Id":"edxMatrixTransCanvas_v0","v1Id":"edxMatrixTransCanvas_v1","s0Val":2,"s1Val":1,"s0Step":0.5,"s1Step":0.5,"r0Id":"edxMatrixTransCanvas_r0","r1Id":"edxMatrixTransCanvas_r1","r2Id":"edxMatrixTransCanvas_r2","dataBtnId":"edxMatrixTransCanvas_dataBtn","dataPanelId":"edxMatrixTransCanvas_dataPanel","dataDescId":"edxMatrixTransCanvas_dataDesc","dataRowsId":"edxMatrixTransCanvas_dataRows","btn3dId":"","wrap3dId":"","hint3dId":"","btn3dLabel":"","mode3d":"solid","challengePrompt":{"en":"Adjust diagonal scaling a and shear k to double the area (|det M| = 2) or make the matrix singular.","ar":"اضبط معاملات المصفوفة لجعل المحدد مساوياً للصفر (منفردة) أو لمضاعفة المساحة."}, "checkFn": function(a, b){ return Math.abs(Math.abs(1.5*a - 0.5*b*b) - 2) < 0.2 || Math.abs(1.5*a - 0.5*b*b) < 0.1; }});
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_edxtrig3dvectors_trig6Canvas', dataBtnId: 'uge_edxtrig3dvectors_trig6DataBtn', prefix: 'uge_edxtrig3dvectors_trig6' });
   window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_edxtrig3dvectors_invtrig6Canvas', dataBtnId: 'uge_edxtrig3dvectors_invtrig6DataBtn', prefix: 'uge_edxtrig3dvectors_invtrig6' });

@@ -145,19 +145,24 @@
     wireDataToggle(document.getElementById('gmatProbDataBtn'), document.getElementById('gmatProbDataPanel'));
     function draw(ctx,w,ht){
       var P=new Plot(ctx,w,ht,view,{l:16,r:16,t:12,b:12}); P.clear();
+      P.polygon([[-3.75,-2.25],[3.75,-2.25],[3.75,2.25],[-3.75,2.25]], 'rgba(148,163,184,0.07)', LINE, 1.4);
+      P.label(-3.55, 1.98, 'U = 100', MUTED, 'left');
       var effBoth=Math.min(nBoth, nA, nB), union=nA+nB-effBoth, neither=Math.max(0, 100-union);
-      P.circle(-1.05, 0, 1.75, INDIGO, 2.2);
-      P.circle(1.05, 0, 1.75, TEAL, 2.2);
-      P.label(-1.85, 0.1, 'A only: '+(nA-effBoth), INDIGO, 'center');
-      P.label(0, 0.1, String(effBoth), AMBER2, 'center');
-      P.label(1.85, 0.1, 'B only: '+(nB-effBoth), TEAL, 'center');
-      P.label(0, -1.9, 'Neither (of 100): '+neither, MUTED, 'center');
+      var frac=effBoth/Math.max(1, Math.min(nA, nB)), sep=1.62-0.92*frac, rad=1.48;
+      P.circle(-sep, 0.12, rad, INDIGO, 2.4, 'rgba(30,58,110,0.14)');
+      P.circle(sep, 0.12, rad, TEAL, 2.4, 'rgba(13,148,136,0.14)');
+      P.label(-sep-0.25, 1.85, 'Set A ('+nA+')', INDIGO, 'center');
+      P.label(sep+0.25, 1.85, 'Set B ('+nB+')', TEAL, 'center');
+      P.label(-sep-0.62, 0.12, 'A only: '+(nA-effBoth), INDIGO, 'center');
+      P.label(0, effBoth>0 ? 0.12 : -1.32, 'A \u2229 B: '+effBoth, AMBER2, 'center');
+      P.label(sep+0.62, 0.12, 'B only: '+(nB-effBoth), TEAL, 'center');
+      P.label(0, -1.92, 'Neither (of 100): '+neither, MUTED, 'center');
       _set('gmatProbUnion', String(union));
       _set('gmatProbNeither', String(neither));
       _set('gmatProbCond', (nB>0?(effBoth/nB).toFixed(3):'0'));
       var d=document.getElementById('gmatProbDataDesc'), r=document.getElementById('gmatProbDataRows');
-      if(d) d.textContent='|A ∪ B| = '+nA+' + '+nB+' − '+effBoth+' = '+union+'; P(A|B) = '+(effBoth/nB).toFixed(3)+'.';
-      if(r) renderDataRows(r, [['A only', String(nA-effBoth)], ['Both', String(effBoth)], ['B only', String(nB-effBoth)], ['Union', String(union)]]);
+      if(d) d.textContent='|A \u222a B| = '+nA+' + '+nB+' \u2212 '+effBoth+' = '+union+'; P(A|B) = '+(nB>0?(effBoth/nB).toFixed(3):'0')+'.';
+      if(r) renderDataRows(r, [['A only', String(nA-effBoth)], ['Both', String(effBoth)], ['B only', String(nB-effBoth)], ['Neither', String(neither)], ['Union', String(union)]]);
     }
     function upd(){ nA=parseInt(aEl.value,10); nB=parseInt(bEl.value,10); nBoth=parseInt(iEl.value,10); _set('gmatProbAV', String(nA)); _set('gmatProbBV', String(nB)); _set('gmatProbBothV', String(nBoth)); redrawAll(); }
     register(canvas, draw);
