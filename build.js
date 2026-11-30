@@ -364,6 +364,15 @@ Object.keys(migratedContent).sort().forEach((view) => {
     });
   }
 });
+[
+  ['edexcel-4ma1-f', 'Edexcel 4MA1 Foundation (1F & 2F)', 'إدكسل 4MA1 التأسيسي (1F و 2F)', ['edexcel', '4ma1', '1f', '2f', 'foundation']],
+  ['edexcel-4ma1-h', 'Edexcel 4MA1 Higher (1H & 2H)', 'إدكسل 4MA1 المتقدم (1H و 2H)', ['edexcel', '4ma1', '1h', '2h', 'higher']],
+  ['edexcel-4xma1', 'Edexcel Modular 4XMA1 (4WM1 & 4WM2)', 'إدكسل المعياري 4XMA1', ['edexcel', '4xma1', '4wm1', '4wm2', 'modular']],
+  ['edexcel-4mb1', 'Edexcel Mathematics B (4MB1)', 'إدكسل الدولية رياضيات B (4MB1)', ['edexcel', '4mb1', 'matrices', 'factor theorem']],
+  ['edexcel-4pm1', 'Edexcel Further Pure Mathematics (4PM1)', 'إدكسل الرياضيات البحتة 4PM1', ['edexcel', '4pm1', 'further pure']],
+].forEach(([slug, title, titleAr, keywords]) => {
+  searchIndex.push({ view: slug, chapter: slug, title, titleAr, url: `/${slug}/`, keywords });
+});
 console.log(`  ${searchIndex.length} entries (${keywordCount} keywords) across ${Object.keys(migratedContent).length} tracks`);
 const searchIndexJs = `window.SEARCH_CHAPTER_INDEX = ${JSON.stringify(searchIndex)};\n`;
 
@@ -550,13 +559,25 @@ const combinedShellSrc = [
           ]
         },
         {
+          id: 'uk-edexcel',
+          en: 'Pearson Edexcel IGCSE Math',
+          ar: 'مناهج إدكسل الدولية IGCSE',
+          tracks: [
+            { id: 'edexcel-4ma1-f', code: '4MA1-F', en: 'Edexcel 4MA1 — Foundation (1F/2F)', ar: 'إدكسل 4MA1 — التأسيسي (1F/2F)' },
+            { id: 'edexcel-4ma1-h', code: '4MA1-H', en: 'Edexcel 4MA1 — Higher (1H/2H)', ar: 'إدكسل 4MA1 — المتقدم (1H/2H)' },
+            { id: 'edexcel-4xma1', code: '4XMA1', en: 'Edexcel 4XMA1 — Modular (4WM1/2)', ar: 'إدكسل المعياري 4XMA1' },
+            { id: 'edexcel-4mb1', code: '4MB1', en: 'Edexcel IGCSE Math B (4MB1)', ar: 'إدكسل الدولية رياضيات B' },
+            { id: 'edexcel-4pm1', code: '4PM1', en: 'Edexcel Further Pure (4PM1)', ar: 'إدكسل البحتة الإضافية 4PM1' },
+            { id: 'edexcel', code: 'EDEXCEL', en: 'Edexcel IGCSE — All-in-One Hub', ar: 'المركز الشامل لإدكسل IGCSE' }
+          ]
+        },
+        {
           id: 'uk-cambridge',
-          en: 'Cambridge & Pearson Edexcel',
-          ar: 'مناهج كامبريدج وإدكسل',
+          en: 'Cambridge IGCSE & A-Level',
+          ar: 'مناهج كامبريدج الدولية',
           tracks: [
             { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580' },
-            { id: 'edexcel', code: '4MA1·4MB1', en: 'Pearson Edexcel IGCSE (A · Mod · B)', ar: 'إدكسل الدولية (4MA1 · 4XMA1 · 4MB1)' },
-            { id: 'addmath', code: '0606·4PM1', en: 'Additional & Further Pure (0606 / 4PM1)', ar: 'الإضافية والبحتة (0606 / 4PM1)' },
+            { id: 'addmath', code: '0606', en: 'Cambridge Additional Math 0606', ar: 'كامبريدج الإضافية 0606' },
             { id: 'aslevel', code: 'AS', en: 'Cambridge AS Level', ar: 'مستوى كامبريدج AS' },
             { id: 'a2level', code: 'A2', en: 'Cambridge A2 Level', ar: 'مستوى كامبريدج A2' }
           ]
@@ -758,7 +779,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 31 مسارًا…' : 'Filter all 31 courses…';
+      var filterPh = ar ? 'تصفية الـ 37 مسارًا…' : 'Filter all 37 courses…';
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -786,7 +807,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (31 مسارًا)' : 'Overview · All 31 Tracks';
+      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (37 مسارًا)' : 'Overview · All 37 Tracks';
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -899,7 +920,7 @@ const combinedShellSrc = [
           var expBtn = mobPanel.querySelector('.nav-tree-expall');
           if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
           var flt = mobPanel.querySelector('.nav-tree-filter');
-          if (flt) flt.setAttribute('placeholder', ar ? 'تصفية الـ 31 مسارًا…' : 'Filter all 31 courses…');
+          if (flt) flt.setAttribute('placeholder', ar ? 'تصفية الـ 37 مسارًا…' : 'Filter all 37 courses…');
         }
         renderTreeBody(mobPanel.querySelector('.nav-tree-scroll'));
       }
@@ -1169,7 +1190,7 @@ const combinedShellSrc = [
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
       est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
-      addmath:'addmath',mathai:'mathai',edexcel:'edexcel',gaten:'gaten',olympiad:'olympiad',home:''
+      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1',gaten:'gaten',olympiad:'olympiad',home:''
     };
     var CURRENT = window.CLIPSAT_TRACK || 'home';
     var ACTIVE_CH = window.CLIPSAT_CHAPTER_ID || '';

@@ -6,14 +6,19 @@
       <h3>{% if pageLocale == 'ar' %}اختر المسار أو الورقة الامتحانية لبدء المحاكاة الفورية (CBT){% else %}Launch Any Official Pearson Edexcel or Cambridge IGCSE Paper{% endif %}</h3>
     </div>
     <div class="cs-ip-nav-pills">
-      <a class="cs-ip-tab{% if trackId == 'edexcel' %} active{% endif %}" href="{{ _lp }}/edexcel/" data-prefetch="1">🇬🇧 {% if pageLocale == 'ar' %}مسار إدكسل (4MA1 · 4XMA1 · 4MB1){% else %}Edexcel Hub{% endif %}</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel-4ma1-f' %} active{% endif %}" href="{{ _lp }}/edexcel-4ma1-f/" data-prefetch="1">4MA1-F</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel-4ma1-h' %} active{% endif %}" href="{{ _lp }}/edexcel-4ma1-h/" data-prefetch="1">4MA1-H</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel-4xma1' %} active{% endif %}" href="{{ _lp }}/edexcel-4xma1/" data-prefetch="1">4XMA1</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel-4mb1' %} active{% endif %}" href="{{ _lp }}/edexcel-4mb1/" data-prefetch="1">4MB1</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel-4pm1' %} active{% endif %}" href="{{ _lp }}/edexcel-4pm1/" data-prefetch="1">4PM1</a>
+      <a class="cs-ip-tab{% if trackId == 'edexcel' %} active{% endif %}" href="{{ _lp }}/edexcel/" data-prefetch="1">🇬🇧 {% if pageLocale == 'ar' %}مركز إدكسل{% else %}All Edexcel{% endif %}</a>
       <a class="cs-ip-tab{% if trackId == 'igcse' %} active{% endif %}" href="{{ _lp }}/igcse/" data-prefetch="1">📐 {% if pageLocale == 'ar' %}كامبريدج 0580{% else %}Cambridge 0580{% endif %}</a>
-      <a class="cs-ip-tab{% if trackId == 'addmath' %} active{% endif %}" href="{{ _lp }}/addmath/" data-prefetch="1">⚡ {% if pageLocale == 'ar' %}الإضافية 0606 / 4PM1{% else %}0606 / 4PM1{% endif %}</a>
+      <a class="cs-ip-tab{% if trackId == 'addmath' %} active{% endif %}" href="{{ _lp }}/addmath/" data-prefetch="1">⚡ 0606 / 4PM1</a>
     </div>
   </div>
 
   <div class="cs-ip-grid">
-    <div class="cs-ip-card{% if trackId == 'edexcel' %} is-host{% endif %}">
+    <div class="cs-ip-card{% if trackId == 'edexcel' or trackId == 'edexcel-4ma1-f' or trackId == 'edexcel-4ma1-h' %} is-host{% endif %}">
       <div class="cs-ip-top">
         <span class="cs-ip-code">EDEXCEL · 4MA1</span>
         <span class="cs-ip-badge">{% if pageLocale == 'ar' %}المسار الخطي · أساسي ومتقدم{% else %}Linear · Foundation &amp; Higher{% endif %}</span>
@@ -25,11 +30,12 @@
         <button type="button" class="cs-ip-btn" onclick="openMockExam('edexcel-4ma1-f',1)">💻 2F</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4ma1-h',0)">💻 1H</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4ma1-h',1)">💻 2H</button>
-        <a class="cs-ip-link" href="{{ _lp }}/edexcel/edx-foundation-core/">{% if pageLocale == 'ar' %}فصل التأسيس ←{% else %}1F/2F Chapter →{% endif %}</a>
+        <a class="cs-ip-link" href="{{ _lp }}/edexcel-4ma1-f/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار 1F/2F ←{% else %}4MA1 Foundation →{% endif %}</a>
+        <a class="cs-ip-link" href="{{ _lp }}/edexcel-4ma1-h/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار 1H/2H ←{% else %}4MA1 Higher →{% endif %}</a>
       </div>
     </div>
 
-    <div class="cs-ip-card{% if trackId == 'edexcel' %} is-host{% endif %}">
+    <div class="cs-ip-card{% if trackId == 'edexcel' or trackId == 'edexcel-4xma1' %} is-host{% endif %}">
       <div class="cs-ip-top">
         <span class="cs-ip-code">EDEXCEL · 4XMA1</span>
         <span class="cs-ip-badge">{% if pageLocale == 'ar' %}المسار المعياري (4WM1 · 4WM2){% else %}Modular · 4WM1 &amp; 4WM2{% endif %}</span>
@@ -41,10 +47,11 @@
         <button type="button" class="cs-ip-btn" onclick="openMockExam('edexcel-4xma1-f',1)">💻 Unit 2F</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4xma1-h',0)">💻 Unit 1H</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4xma1-h',1)">💻 Unit 2H</button>
+        <a class="cs-ip-link" href="{{ _lp }}/edexcel-4xma1/" data-prefetch="1">{% if pageLocale == 'ar' %}صفحة المسار المعياري ←{% else %}Modular 4XMA1 Hub →{% endif %}</a>
       </div>
     </div>
 
-    <div class="cs-ip-card{% if trackId == 'edexcel' %} is-host{% endif %}">
+    <div class="cs-ip-card{% if trackId == 'edexcel' or trackId == 'edexcel-4mb1' %} is-host{% endif %}">
       <div class="cs-ip-top">
         <span class="cs-ip-code">EDEXCEL · 4MB1</span>
         <span class="cs-ip-badge amber">{% if pageLocale == 'ar' %}المصفوفات 2×2 ونظرية العامل{% else %}Matrices &amp; Factor Theorem{% endif %}</span>
@@ -54,11 +61,11 @@
       <div class="cs-ip-actions">
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4mb1',0)">💻 Paper 1 (90m)</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4mb1',1)">💻 Paper 2 (2h30)</button>
-        <a class="cs-ip-link" href="{{ _lp }}/edexcel/edx-matrices-factor-4mb1/">{% if pageLocale == 'ar' %}فصل المصفوفات 4MB1 ←{% else %}4MB1 Chapter →{% endif %}</a>
+        <a class="cs-ip-link" href="{{ _lp }}/edexcel-4mb1/" data-prefetch="1">{% if pageLocale == 'ar' %}صفحة مسار 4MB1 ←{% else %}Math B 4MB1 Hub →{% endif %}</a>
       </div>
     </div>
 
-    <div class="cs-ip-card{% if trackId == 'addmath' or trackId == 'edexcel' %} is-host{% endif %}">
+    <div class="cs-ip-card{% if trackId == 'addmath' or trackId == 'edexcel' or trackId == 'edexcel-4pm1' %} is-host{% endif %}">
       <div class="cs-ip-top">
         <span class="cs-ip-code">EDEXCEL · 4PM1</span>
         <span class="cs-ip-badge teal">{% if pageLocale == 'ar' %}جسر نحو المستوى A-Level{% else %}Further Pure · Grades 9–4{% endif %}</span>
@@ -68,7 +75,7 @@
       <div class="cs-ip-actions">
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4pm1',0)">💻 4PM1 Paper 1</button>
         <button type="button" class="cs-ip-btn primary" onclick="openMockExam('edexcel-4pm1',1)">💻 4PM1 Paper 2</button>
-        <a class="cs-ip-link" href="{{ _lp }}/addmath/">{% if pageLocale == 'ar' %}مسار 4PM1 الكامل ←{% else %}Full 4PM1 Hub →{% endif %}</a>
+        <a class="cs-ip-link" href="{{ _lp }}/edexcel-4pm1/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار 4PM1 ←{% else %}4PM1 Hub →{% endif %}</a>
       </div>
     </div>
 

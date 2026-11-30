@@ -515,6 +515,7 @@
       'saat-en': 'gaten',
       'edexcel-4ma1-f': 'edexcel',
       'edexcel-4ma1-h': 'edexcel',
+      'edexcel-4xma1': 'edexcel',
       'edexcel-4xma1-f': 'edexcel',
       'edexcel-4xma1-h': 'edexcel',
       'edexcel-4mb1': 'edexcel',
@@ -758,6 +759,7 @@
   PAPERS['saat-en'] = [PAPERS.gaten[1]];
   PAPERS['edexcel-4ma1-f'] = PAPERS.edexcel.slice(0, 2);
   PAPERS['edexcel-4ma1-h'] = PAPERS.edexcel.slice(2, 4);
+  PAPERS['edexcel-4xma1'] = PAPERS.edexcel.slice(4, 8);
   PAPERS['edexcel-4xma1-f'] = PAPERS.edexcel.slice(4, 6);
   PAPERS['edexcel-4xma1-h'] = PAPERS.edexcel.slice(6, 8);
   PAPERS['edexcel-4mb1'] = PAPERS.edexcel.slice(8, 10);

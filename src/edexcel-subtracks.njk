@@ -1,0 +1,124 @@
+---
+layout: base.njk
+pagination:
+  data: edexcelSubtracks
+  size: 1
+  alias: st
+permalink: "{{ st.permalink }}"
+---
+{% import "partials/_bilingual.njk" as bl with context %}
+{% set _lp = '/ar' if st.pageLocale == 'ar' else '' %}
+{% set _isAr = (st.pageLocale == 'ar') %}
+{% set pageHeader = { eyebrow: st.eyebrow, h1: st.h1, stats: st.stats } %}
+{% set chapters = st.allHostChapters %}
+{% set chapterTrackId = st.hostTrackId %}
+{% set practiceSetId = st.practiceSetId %}
+{% set practiceSetIcon = st.practiceSetIcon %}
+{% set testGeneratorId = st.testGeneratorId %}
+{% set downloadsId = st.downloadsId %}
+{% set railNoTrackId = st.railNoTrackId %}
+{% set testGenerator = st.meta.testGenerator %}
+<main id="view-{{ st.slug }}" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      <section class="chapter ch-active cs-syllabus-hub" id="{{ st.slug }}-hub">
+        <div class="callout note cs-scope-notice" role="note" style="margin-bottom:14px">
+          <span class="lab">{% if _isAr %}نطاق المواصفة والأوراق الرسمية{% else %}Specification &amp; Exam Focus{% endif %}</span>
+          <p style="margin:4px 0 0">{{ bl.text(st.subtitle, 'span', st.pageLocale) }}</p>
+        </div>
+
+        <div class="chead">
+          <span class="cn">💻</span>
+          <h2>{% if _isAr %}ابدأ اختبار المحاكاة الفوري (CBT) أو ولّد ورقة رسمية{% else %}Launch Timed CBT Papers &amp; Official Mock Exam Generator{% endif %}</h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+          {% for cb in st.cbtButtons %}
+          <button type="button" class="btn primary" onclick="openMockExam('{{ cb.track }}',{{ cb.idx }})">{% if _isAr %}{{ cb.ar }}{% else %}{{ cb.en }}{% endif %}</button>
+          {% endfor %}
+          <a class="btn ghost" href="{{ _lp }}/{{ st.hostTrackId }}/" data-prefetch="1">{% if _isAr %}جميع مسارات إدكسل ({{ st.hostTrackId }}) ←{% else %}All {{ st.hostTrackId | upper }} Resources →{% endif %}</a>
+        </div>
+
+        <div class="chead">
+          <span class="cn">\( \Sigma \)</span>
+          <h2>{% if _isAr %}الفصول الأساسية لهذا المسار ({{ st.chapters | length }} فصول){% else %}Aligned Chapters &amp; Interactive Labs ({{ st.chapters | length }} Chapters){% endif %}</h2>
+        </div>
+        <div class="cs-hub-grid">
+          {% for ch in st.chapters %}
+          <a class="cs-hub-card" href="{{ _lp }}/{{ st.hostTrackId }}/{{ ch.id }}/" data-prefetch="1">
+            <div class="cs-hub-card-top">
+              <span class="cs-hub-num">{{ ch.chapterNumber or loop.index }}</span>
+            </div>
+            <h3 class="cs-hub-title">{{ bl.text(ch.title, 'span', st.pageLocale) }}</h3>
+            <span class="cs-hub-cta">{% if _isAr %}افتح الفصل ←{% else %}Open Chapter →{% endif %}</span>
+          </a>
+          {% endfor %}
+        </div>
+
+        {% include "partials/igcse-pathways.njk" %}
+      </section>
+
+      <section class="chapter ch-active testgen" id="{{ st.testGeneratorId }}">
+        <div class="chead">
+          <span class="cn">✎</span>
+          <h2>{% if _isAr %}مولّد اختبارات {{ st.code }}{% else %}{{ st.code }} Custom Practice &amp; Official Paper Generator{% endif %}</h2>
+        </div>
+        <div class="tg-controls">
+          <div class="tg-field"><label for="tg-{{ st.slug }}-count">{% if _isAr %}الأسئلة{% else %}Questions{% endif %}</label><select id="tg-{{ st.slug }}-count" class="tg-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+          <div class="tg-field"><label for="tg-{{ st.slug }}-level">{% if _isAr %}الصعوبة{% else %}Difficulty{% endif %}</label><select id="tg-{{ st.slug }}-level" class="tg-level"><option value="all" selected>{% if _isAr %}جميع المستويات{% else %}All levels{% endif %}</option><option value="Easy">{% if _isAr %}أساسي{% else %}Easy{% endif %}</option><option value="Medium">{% if _isAr %}متوسط{% else %}Medium{% endif %}</option><option value="Hard">{% if _isAr %}متقدم{% else %}Hard{% endif %}</option></select></div>
+          <div class="tg-field"><label for="tg-{{ st.slug }}-source">{% if _isAr %}المصدر{% else %}Source{% endif %}</label><select id="tg-{{ st.slug }}-source" class="tg-source"><option value="bank" selected>{% if _isAr %}بنك الأسئلة{% else %}Question bank{% endif %}</option><option value="ai">{% if _isAr %}ذكاء اصطناعي (مُراجع){% else %}AI-generated (reviewed){% endif %}</option></select></div>
+          <button type="button" class="btn primary tg-go" onclick="genTest(this,'{{ st.hostTrackId }}')">{% if _isAr %}إنشاء اختبار ↻{% else %}Generate test ↻{% endif %}</button>
+          {% for es in st.examSpecs %}
+          <button type="button" class="btn amber" onclick="genFullExam(this,'{{ es.spec }}','{{ st.hostTrackId }}',[{% for s in testGenerator.sections %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ testGenerator.examMinutesArg or 120 }})">{% if _isAr %}{{ es.ar }}{% else %}{{ es.en }}{% endif %}</button>
+          {% endfor %}
+          <button type="button" class="btn tg-print" onclick="tgPrint(this)">{% if _isAr %}طباعة ↓{% else %}Print ↓{% endif %}</button>
+        </div>
+        <div class="tg-out" id="{{ st.hostTrackId }}-exam-out"></div>
+      </section>
+
+      <section class="chapter ch-active" id="{{ st.downloadsId }}">
+        <div class="chead">
+          <span class="cn">↓</span>
+          <h2>{% if _isAr %}ملفات PDF واختبارات {{ st.code }} القابلة للطباعة{% else %}{{ st.code }} Printable Full Exams &amp; Worksheets{% endif %}</h2>
+        </div>
+        {% if st.featuredPdf %}
+        <div class="dl-grid" style="margin-bottom:18px">
+          <div class="dl">
+            <div class="di">PDF · {{ st.code }}</div>
+            <h4>{% if _isAr %}{{ st.featuredPdf.ar }}{% else %}{{ st.featuredPdf.en }}{% endif %}</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <a class="btn primary" href="{{ st.featuredPdf.ws }}" target="_blank" rel="noopener">{% if _isAr %}📄 ورقة العمل PDF{% else %}📄 Worksheet PDF{% endif %}</a>
+              <a class="btn amber" href="{{ st.featuredPdf.ak }}" target="_blank" rel="noopener">{% if _isAr %}✓ مفتاح الحل PDF{% else %}✓ Answer Key PDF{% endif %}</a>
+            </div>
+          </div>
+          <div class="dl">
+            <div class="di">EXAM HUB</div>
+            <h4>{% if _isAr %}تصفح جميع ملفات إدكسل أو التدريب التفاعلي{% else %}Browse All 10 Topical PDFs &amp; 120 Full Papers{% endif %}</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <a class="btn primary" href="{{ _lp }}/{{ st.hostTrackId }}/#{{ st.downloadsId }}">{% if _isAr %}كل الملفات ←{% else %}Full Download Library →{% endif %}</a>
+              <a class="btn ghost" href="{{ _lp }}/{{ st.hostTrackId }}/practice/">{% if _isAr %}مجموعة الـ 50 سؤالًا{% else %}50-Question Practice Set{% endif %}</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        {% if st.printableExams and st.printableExams.length %}
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px">
+          {% for ex in st.printableExams %}
+          <div class="dl" style="padding:12px 14px">
+            <div class="di">{{ ex.num }}</div>
+            <h4 style="font-size:.9rem;margin:4px 0 8px">{{ ex.title }}</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn primary" style="padding:6px 10px;font-size:.78rem" href="{{ ex.examHref }}" target="_blank" rel="noopener">{% if _isAr %}📄 الورقة{% else %}📄 Exam Paper{% endif %}</a>
+              <a class="btn amber" style="padding:6px 10px;font-size:.78rem" href="{{ ex.keyHref }}" target="_blank" rel="noopener">{% if _isAr %}✓ الحل{% else %}✓ Answer Key{% endif %}</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</main>

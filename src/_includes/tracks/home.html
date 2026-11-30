@@ -139,15 +139,17 @@
       </div>
       <div class="catalog-filters" role="tablist" aria-label="Curricular tracks">
         <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">All Tracks
-          <span class="cat-count">31</span></button>
+          <span class="cat-count">37</span></button>
+        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">🇬🇧 IGCSE &amp; Edexcel
+          <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">Core Math <span
             class="cat-count">5</span></button>
         <button class="cat-pill" onclick="filterCatalog('univ', this)" role="tab" aria-selected="false">University <span
             class="cat-count">4</span></button>
         <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">AP® Courses <span
             class="cat-count">4</span></button>
-        <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">Cambridge &amp;
-          IB <span class="cat-count">7</span></button>
+        <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">Cambridge, Edexcel &amp;
+          IB <span class="cat-count">12</span></button>
         <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">Standardized
           <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">National
@@ -377,7 +379,7 @@
           </div>
         </a>
 
-        <a class="card active" href="/igcse/" data-category="intl"
+        <a class="card active" href="/igcse/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('igcse');}">
           <span class="card-watermark" aria-hidden="true">0580</span>
           <div class="topbar-accent" style="background:var(--indigo)"></div>
@@ -394,9 +396,9 @@
           </div>
         </a>
 
-        <a class="card active" href="/edexcel/" data-category="intl"
+        <a class="card active" href="/edexcel/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel');}">
-          <span class="card-watermark" aria-hidden="true">4MA1</span>
+          <span class="card-watermark" aria-hidden="true">EDX</span>
           <div class="topbar-accent" style="background:var(--indigo)"></div>
           <div class="card-head">
             <span class="track-code">EDEXCEL</span>
@@ -410,7 +412,87 @@
           </div>
         </a>
 
-        <a class="card active" href="/addmath/" data-category="intl"
+        <a class="card active" href="/edexcel-4ma1-f/" data-category="intl" data-igcse="1"
+          onclick="if(window.showView){event.preventDefault();showView('edexcel-4ma1-f');}">
+          <span class="card-watermark" aria-hidden="true">1F·2F</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">4MA1-F</span>
+            <div class="ct" data-i18n="home.cat.edexcel-4ma1-f.ct">EDEXCEL · FOUNDATION</div>
+          </div>
+          <h3 data-i18n="home.cat.edexcel-4ma1-f.h3">Edexcel 4MA1 Foundation (1F &amp; 2F)</h3>
+          <p data-i18n="home.cat.edexcel-4ma1-f.p">Grades 1–5 Foundation Tier: Paper 1F (Non-Calc), Paper 2F (Calc), Foundation chapters, printable PDFs, and CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1F · 2F</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/edexcel-4ma1-h/" data-category="intl" data-igcse="1"
+          onclick="if(window.showView){event.preventDefault();showView('edexcel-4ma1-h');}">
+          <span class="card-watermark" aria-hidden="true">1H·2H</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">4MA1-H</span>
+            <div class="ct" data-i18n="home.cat.edexcel-4ma1-h.ct">EDEXCEL · HIGHER</div>
+          </div>
+          <h3 data-i18n="home.cat.edexcel-4ma1-h.h3">Edexcel 4MA1 Higher (1H &amp; 2H)</h3>
+          <p data-i18n="home.cat.edexcel-4ma1-h.p">Grades 4–9 Higher Tier: surds, bounds, 3D trig, vectors, differentiation, histograms, and Paper 1H/2H CBT exams.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1H · 2H</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/edexcel-4xma1/" data-category="intl" data-igcse="1"
+          onclick="if(window.showView){event.preventDefault();showView('edexcel-4xma1');}">
+          <span class="card-watermark" aria-hidden="true">4XMA1</span>
+          <div class="topbar-accent" style="background:var(--amber)"></div>
+          <div class="card-head">
+            <span class="track-code">4XMA1</span>
+            <div class="ct" data-i18n="home.cat.edexcel-4xma1.ct">EDEXCEL · MODULAR</div>
+          </div>
+          <h3 data-i18n="home.cat.edexcel-4xma1.h3">Edexcel Modular (4WM1 &amp; 4WM2)</h3>
+          <p data-i18n="home.cat.edexcel-4xma1.p">Unit-by-unit Modular route with Foundation Units 1F/2F and Higher Units 1H/2H, 40 printable papers, and CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 4WM1 · 4WM2</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/edexcel-4mb1/" data-category="intl" data-igcse="1"
+          onclick="if(window.showView){event.preventDefault();showView('edexcel-4mb1');}">
+          <span class="card-watermark" aria-hidden="true">4MB1</span>
+          <div class="topbar-accent" style="background:var(--amber)"></div>
+          <div class="card-head">
+            <span class="track-code">4MB1</span>
+            <div class="ct" data-i18n="home.cat.edexcel-4mb1.ct">EDEXCEL · MATH B</div>
+          </div>
+          <h3 data-i18n="home.cat.edexcel-4mb1.h3">Edexcel Mathematics B (4MB1)</h3>
+          <p data-i18n="home.cat.edexcel-4mb1.p">2×2 matrices, geometric matrix transformations, Remainder/Factor Theorems, and timed Paper 1 (90m) &amp; Paper 2 (2h30).</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1 · Paper 2</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/edexcel-4pm1/" data-category="intl" data-igcse="1"
+          onclick="if(window.showView){event.preventDefault();showView('edexcel-4pm1');}">
+          <span class="card-watermark" aria-hidden="true">4PM1</span>
+          <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
+          <div class="card-head">
+            <span class="track-code">4PM1</span>
+            <div class="ct" data-i18n="home.cat.edexcel-4pm1.ct">EDEXCEL · FURTHER PURE</div>
+          </div>
+          <h3 data-i18n="home.cat.edexcel-4pm1.h3">Edexcel Further Pure (4PM1)</h3>
+          <p data-i18n="home.cat.edexcel-4pm1.p">Logarithms, binomial series, trig identities, advanced calculus, 2D vectors, and Paper 1 &amp; Paper 2 CBT simulators.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 4PM1 P1 · P2</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/addmath/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('addmath');}">
           <span class="card-watermark" aria-hidden="true">0606</span>
           <div class="topbar-accent" style="background:var(--amber)"></div>
@@ -1156,7 +1238,7 @@
     </div>
   </section>
 
-  <script defer src="/js/home-pathway.js?v=20261127a"></script>
+  <script defer src="/js/home-pathway.js?v=20261130b"></script>
 
   <!-- 3-Step Pathway Matcher Modal (Pillar 4.1) -->
   <div id="cs-pathway-modal" class="cs-pw-modal-overlay" role="dialog" aria-modal="true"

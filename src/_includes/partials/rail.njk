@@ -8,21 +8,33 @@
 #}
 {% import "partials/_bilingual.njk" as bl with context %}
 {% set _locPrefix = '/ar' if pageLocale == 'ar' else '' %}
+{% set _rTrack = chapterTrackId or trackId %}
 <aside class="rail"{% if not railNoTrackId %} id="rail-{{ trackId }}"{% else %} id="rail"{% endif %}>
   <div class="cs-diagnostic-rail-cta">
-    <button type="button" class="cs-diagnostic-btn cs-diagnostic-btn-full" onclick="window.openDiagnosticTest('{{ trackId }}')">
+    <button type="button" class="cs-diagnostic-btn cs-diagnostic-btn-full" onclick="window.openDiagnosticTest('{{ _rTrack }}')">
       <span>🎯</span> <span data-i18n="diagnostic.btn">{% if pageLocale == 'ar' %}ابدأ الاختبار التشخيصي المجاني{% else %}Free Diagnostic{% endif %}</span>
     </button>
   </div>
+  {% if trackId in ['igcse','edexcel','addmath','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1'] %}
+  <p class="rt rt-sub">{{ bl.text({"en": "🇬🇧 IGCSE &amp; Edexcel Tracks", "ar": "🇬🇧 مسارات IGCSE وإدكسل"}, 'span', pageLocale) }}</p>
+  <a href="{{ _locPrefix }}/edexcel-4ma1-f/" data-track="edexcel-4ma1-f" data-prefetch="1"{% if trackId == 'edexcel-4ma1-f' %} class="active" aria-current="page"{% endif %}><span class="num">1F</span>{{ bl.text({"en": "Edexcel 4MA1 Foundation", "ar": "إدكسل التأسيسي 1F/2F"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/edexcel-4ma1-h/" data-track="edexcel-4ma1-h" data-prefetch="1"{% if trackId == 'edexcel-4ma1-h' %} class="active" aria-current="page"{% endif %}><span class="num">1H</span>{{ bl.text({"en": "Edexcel 4MA1 Higher", "ar": "إدكسل المتقدم 1H/2H"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/edexcel-4xma1/" data-track="edexcel-4xma1" data-prefetch="1"{% if trackId == 'edexcel-4xma1' %} class="active" aria-current="page"{% endif %}><span class="num">4X</span>{{ bl.text({"en": "Edexcel Modular 4XMA1", "ar": "إدكسل المعياري 4XMA1"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/edexcel-4mb1/" data-track="edexcel-4mb1" data-prefetch="1"{% if trackId == 'edexcel-4mb1' %} class="active" aria-current="page"{% endif %}><span class="num">4B</span>{{ bl.text({"en": "Edexcel Math B (4MB1)", "ar": "إدكسل رياضيات B (4MB1)"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/edexcel-4pm1/" data-track="edexcel-4pm1" data-prefetch="1"{% if trackId == 'edexcel-4pm1' %} class="active" aria-current="page"{% endif %}><span class="num">4P</span>{{ bl.text({"en": "Edexcel Further Pure 4PM1", "ar": "إدكسل البحتة 4PM1"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/edexcel/" data-track="edexcel" data-prefetch="1"{% if trackId == 'edexcel' and not activeChapterId %} class="active" aria-current="page"{% endif %}><span class="num">★</span>{{ bl.text({"en": "All Edexcel Suite Hub", "ar": "كل مسارات إدكسل"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/igcse/" data-track="igcse" data-prefetch="1"{% if trackId == 'igcse' and not activeChapterId %} class="active" aria-current="page"{% endif %}><span class="num">05</span>{{ bl.text({"en": "Cambridge IGCSE 0580", "ar": "كامبريدج 0580"}, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/addmath/" data-track="addmath" data-prefetch="1"{% if trackId == 'addmath' and not activeChapterId %} class="active" aria-current="page"{% endif %}><span class="num">06</span>{{ bl.text({"en": "Cambridge Add Math 0606", "ar": "كامبريدج الإضافية 0606"}, 'span', pageLocale) }}</a>
+  {% endif %}
   {% if not (chapters and chapters[0] and chapters[0].railGroupLabel) %}
-  <p class="rt">{{ bl.text({"en": "Chapters", "ar": "الفصول"}, 'span', pageLocale) }}</p>
+  <p class="rt"{% if trackId in ['igcse','edexcel','addmath','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1'] %} style="margin-top:16px"{% endif %}>{{ bl.text({"en": "Chapters", "ar": "الفصول"}, 'span', pageLocale) }}</p>
   {% endif %}
   {% for chapter in chapters %}
-  {% if chapter.railGroupLabel %}<p class="rt rt-sub"{% if not loop.first %} style="margin-top:16px"{% endif %}>{% if chapter.railGroupLabel.en %}{{ bl.text(chapter.railGroupLabel, 'span', pageLocale) }}{% else %}{{ chapter.railGroupLabel }}{% endif %}</p>{% endif %}
+  {% if chapter.railGroupLabel %}<p class="rt rt-sub"{% if (not loop.first) or (trackId in ['igcse','edexcel','addmath','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1']) %} style="margin-top:16px"{% endif %}>{% if chapter.railGroupLabel.en %}{{ bl.text(chapter.railGroupLabel, 'span', pageLocale) }}{% else %}{{ chapter.railGroupLabel }}{% endif %}</p>{% endif %}
   {% if isChapterPage or isSyllabusHub or isPracticePage %}
-  <a href="{{ _locPrefix }}/{{ trackId }}/{{ chapter.id }}/" data-target="{{ chapter.id }}" data-prefetch="1"{% if activeChapterId == chapter.id %} class="active" aria-current="page"{% endif %}><span class="num">{{ chapter.chapterNumber }}</span>{{ bl.text(chapter.railLabel or chapter.title, 'span', pageLocale) }}</a>
+  <a href="{{ _locPrefix }}/{{ _rTrack }}/{{ chapter.id }}/" data-target="{{ chapter.id }}" data-prefetch="1"{% if activeChapterId == chapter.id %} class="active" aria-current="page"{% endif %}><span class="num">{{ chapter.chapterNumber }}</span>{{ bl.text(chapter.railLabel or chapter.title, 'span', pageLocale) }}</a>
   {% else %}
-  <a href="#{{ chapter.id }}" data-target="{{ chapter.id }}" data-chapter-url="/{{ trackId }}/{{ chapter.id }}/" data-prefetch="1" onclick="goChapter('{{ chapter.id }}'{% if not railNoTrackId %},'{{ trackId }}'{% endif %})"><span class="num">{{ chapter.chapterNumber }}</span>{{ bl.text(chapter.railLabel or chapter.title, 'span', pageLocale) }}</a>
+  <a href="#{{ chapter.id }}" data-target="{{ chapter.id }}" data-chapter-url="/{{ _rTrack }}/{{ chapter.id }}/" data-prefetch="1" onclick="goChapter('{{ chapter.id }}'{% if not railNoTrackId %},'{{ _rTrack }}'{% endif %})"><span class="num">{{ chapter.chapterNumber }}</span>{{ bl.text(chapter.railLabel or chapter.title, 'span', pageLocale) }}</a>
   {% endif %}
   {% endfor %}
   {% if chapters and chapters[0] and chapters[0].railGroupLabel %}
@@ -30,23 +42,23 @@
   {% endif %}
   {% if practiceSetId %}
   {% if isChapterPage or isSyllabusHub or isPracticePage %}
-  <a href="{{ _locPrefix }}/{{ trackId }}/practice/" data-target="{{ practiceSetId }}" data-prefetch="1"{% if activeChapterId == practiceSetId %} class="active" aria-current="page"{% endif %}><span class="num">{{ practiceSetIcon or '§' }}</span>{% if practiceSetLabel %}{{ practiceSetLabel }}{% else %}{{ bl.text({"en": "Practice set", "ar": "مجموعة تدريبية"}, 'span', pageLocale) }}{% endif %}</a>
+  <a href="{{ _locPrefix }}/{{ _rTrack }}/practice/" data-target="{{ practiceSetId }}" data-prefetch="1"{% if activeChapterId == practiceSetId %} class="active" aria-current="page"{% endif %}><span class="num">{{ practiceSetIcon or '§' }}</span>{% if practiceSetLabel %}{{ practiceSetLabel }}{% else %}{{ bl.text({"en": "Practice set", "ar": "مجموعة تدريبية"}, 'span', pageLocale) }}{% endif %}</a>
   {% else %}
-  <a href="#{{ practiceSetId }}" data-target="{{ practiceSetId }}" onclick="goChapter('{{ practiceSetId }}'{% if not railNoTrackId %},'{{ trackId }}'{% endif %})"><span class="num">{{ practiceSetIcon or '§' }}</span>{% if practiceSetLabel %}{{ practiceSetLabel }}{% else %}{{ bl.text({"en": "Practice set", "ar": "مجموعة تدريبية"}, 'span', pageLocale) }}{% endif %}</a>
+  <a href="#{{ practiceSetId }}" data-target="{{ practiceSetId }}" onclick="goChapter('{{ practiceSetId }}'{% if not railNoTrackId %},'{{ _rTrack }}'{% endif %})"><span class="num">{{ practiceSetIcon or '§' }}</span>{% if practiceSetLabel %}{{ practiceSetLabel }}{% else %}{{ bl.text({"en": "Practice set", "ar": "مجموعة تدريبية"}, 'span', pageLocale) }}{% endif %}</a>
   {% endif %}
   {% endif %}
   {% if testGeneratorId %}
   {% if isChapterPage or isSyllabusHub or isPracticePage %}
   <a href="{{ _locPrefix }}/{{ trackId }}/#{{ testGeneratorId }}" data-target="{{ testGeneratorId }}"><span class="num">✎</span>{{ bl.text({"en": "Test generator", "ar": "مولّد الاختبارات"}, 'span', pageLocale) }}</a>
   {% else %}
-  <a href="#{{ testGeneratorId }}" data-target="{{ testGeneratorId }}" onclick="goChapter('{{ testGeneratorId }}'{% if not railNoTrackId %},'{{ trackId }}'{% endif %})"><span class="num">✎</span>{{ bl.text({"en": "Test generator", "ar": "مولّد الاختبارات"}, 'span', pageLocale) }}</a>
+  <a href="#{{ testGeneratorId }}" data-target="{{ testGeneratorId }}" onclick="goChapter('{{ testGeneratorId }}'{% if not railNoTrackId %},'{{ _rTrack }}'{% endif %})"><span class="num">✎</span>{{ bl.text({"en": "Test generator", "ar": "مولّد الاختبارات"}, 'span', pageLocale) }}</a>
   {% endif %}
   {% endif %}
   {% if downloadsId %}
   {% if isChapterPage or isSyllabusHub or isPracticePage %}
   <a href="{{ _locPrefix }}/{{ trackId }}/#{{ downloadsId }}" data-target="{{ downloadsId }}"><span class="num">↓</span>{{ bl.text({"en": "Downloads", "ar": "تنزيلات"}, 'span', pageLocale) }}</a>
   {% else %}
-  <a href="#{{ downloadsId }}" data-target="{{ downloadsId }}" onclick="goChapter('{{ downloadsId }}'{% if not railNoTrackId %},'{{ trackId }}'{% endif %})"><span class="num">↓</span>{{ bl.text({"en": "Downloads", "ar": "تنزيلات"}, 'span', pageLocale) }}</a>
+  <a href="#{{ downloadsId }}" data-target="{{ downloadsId }}" onclick="goChapter('{{ downloadsId }}'{% if not railNoTrackId %},'{{ _rTrack }}'{% endif %})"><span class="num">↓</span>{{ bl.text({"en": "Downloads", "ar": "تنزيلات"}, 'span', pageLocale) }}</a>
   {% endif %}
   {% endif %}
   {% if railExtra %}{{ railExtra | safe }}{% else %}

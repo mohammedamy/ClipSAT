@@ -31,9 +31,9 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-track="sat"]')).toHaveAttribute('aria-current', 'page');
 
-    // Expand all shows all 31 leaves; clicking Collapse restores only the active branch
+    // Expand all shows all 37 leaves; clicking Collapse restores only the active branch
     await panel.locator('.nav-tree-expall').click();
-    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(31);
+    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(37);
     await panel.locator('.nav-tree-expall').click();
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-cat="university"]')).toHaveAttribute('aria-expanded', 'false');

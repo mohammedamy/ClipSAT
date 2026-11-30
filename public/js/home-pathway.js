@@ -10,7 +10,7 @@ function filterCatalog(cat, btn) {
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    if (cat === 'all' || c.getAttribute('data-category') === cat) {
+    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1')) {
       c.style.display = '';
     } else {
       c.style.display = 'none';
@@ -49,17 +49,22 @@ var PATHWAYS = {
     cat: 'tests'
   },
   british: {
-    name: 'British International (Cambridge & Pearson Edexcel IGCSE / A-Level)',
+    name: 'British International (Pearson Edexcel & Cambridge IGCSE / A-Level)',
     grade: 'Years 10–13 / Key Stages 4 & 5',
-    desc: 'Rigorous British syllabus alignment for Cambridge 0580 & 9709, and Pearson Edexcel 4MA1 International GCSE, widely taken in Egypt, Jordan, UAE, and Saudi Arabia.',
+    desc: 'Complete British syllabus coverage across all Pearson Edexcel IGCSE exams (4MA1 Foundation & Higher, Modular 4XMA1, Mathematics B 4MB1, Further Pure 4PM1) and Cambridge 0580, 0606 & 9709 AS/A2.',
     tracks: [
+      { id: 'edexcel-4ma1-f', code: '4MA1-F', name: 'Edexcel 4MA1 Foundation', tag: 'Papers 1F & 2F' },
+      { id: 'edexcel-4ma1-h', code: '4MA1-H', name: 'Edexcel 4MA1 Higher', tag: 'Papers 1H & 2H' },
+      { id: 'edexcel-4xma1', code: '4XMA1', name: 'Edexcel Modular 4XMA1', tag: 'Units 4WM1 & 4WM2' },
+      { id: 'edexcel-4mb1', code: '4MB1', name: 'Edexcel Math B (4MB1)', tag: 'Matrices & Cubics' },
+      { id: 'edexcel-4pm1', code: '4PM1', name: 'Edexcel Further Pure 4PM1', tag: 'Papers 1 & 2' },
       { id: 'igcse', code: '0580', name: 'Cambridge IGCSE Math', tag: 'Core & Extended' },
-      { id: 'addmath', code: '0606', name: 'Additional Maths', tag: '0606 / 4PM1' },
+      { id: 'addmath', code: '0606', name: 'Cambridge Additional Maths', tag: '0606 / 4PM1' },
       { id: 'aslevel', code: '9709-AS', name: 'Cambridge AS-Level', tag: 'Pure 1 & Stats' },
       { id: 'a2level', code: '9709-A2', name: 'Cambridge A2-Level', tag: 'Pure 3 & Mech' }
     ],
-    features: 'Multi-part structured questions (a, b, c), official [M1/A1/B1] mark schemes, Paper 1 non-calculator vs. Paper 2 calculator guidance, and cumulative frequency ogives.',
-    cat: 'intl'
+    features: 'Multi-part structured questions (a, b, c), official [M1/A1/B1] mark schemes, Paper 1 non-calculator vs. Paper 2 calculator guidance, 120 printable papers & CBT simulators.',
+    cat: 'igcse-edexcel'
   },
   ib: {
     name: 'International Baccalaureate (IB MYP & DP Mathematics)',
@@ -191,7 +196,12 @@ var TRACK_DESCRIPTORS = {
   odes: { code: 'dy/dx', icon: 'eˣ', name: 'Differential Equations', desc: 'First & second order ODEs, Laplace transforms & modeling' },
   addmath: { code: '0606', icon: '📐', name: 'Additional Maths (0606/4PM1)', desc: 'Advanced pure math bridging IGCSE to A-Level & IB HL' },
   mathai: { code: 'AI', icon: '🤖', name: 'Math for AI & Data Science', desc: 'Vectors, embeddings, gradient descent, Bayes & PCA' },
-  edexcel: { code: '4MA1', icon: '🇬🇧', name: 'Pearson Edexcel IGCSE (4MA1)', desc: 'Higher Tier 4MA1 Paper 1H & 2H: surds, calculus, 3D trig & vectors' },
+  edexcel: { code: 'EDEXCEL', icon: '🇬🇧', name: 'Pearson Edexcel IGCSE Suite', desc: 'All Edexcel IGCSE exams: 4MA1 (1F/2F & 1H/2H), Modular 4XMA1, 4MB1 & 4PM1' },
+  'edexcel-4ma1-f': { code: '4MA1-F', icon: '🇬🇧', name: 'Edexcel 4MA1 Foundation (1F/2F)', desc: 'Grades 1–5 Foundation Tier: Paper 1F (No-Calc) & Paper 2F (Calc)' },
+  'edexcel-4ma1-h': { code: '4MA1-H', icon: '🇬🇧', name: 'Edexcel 4MA1 Higher (1H/2H)', desc: 'Grades 4–9 Higher Tier: Paper 1H (No-Calc) & Paper 2H (Calc)' },
+  'edexcel-4xma1': { code: '4XMA1', icon: '🇬🇧', name: 'Edexcel Modular (4WM1 & 4WM2)', desc: 'Unit-by-unit Foundation 1F/2F & Higher 1H/2H modular papers' },
+  'edexcel-4mb1': { code: '4MB1', icon: '🇬🇧', name: 'Edexcel Mathematics B (4MB1)', desc: '2×2 matrices, matrix transformations, factor theorem & Papers 1–2' },
+  'edexcel-4pm1': { code: '4PM1', icon: '⚡', name: 'Edexcel Further Pure (4PM1)', desc: 'Advanced pure algebra, calculus, logs & vectors (Papers 1 & 2)' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
   gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
@@ -226,7 +236,7 @@ function getRecommendedPathway(country, curriculum, grade) {
   } else if (curriculum === 'british') {
     if (grade === '9-10') {
       rec.title = 'British Curriculum · IGCSE (Years 10–11)';
-      rec.tracks = (country === 'saudi') ? ['igcse', 'addmath', 'qudrat', 'algebra'] : ['igcse', 'addmath', 'algebra', 'geo'];
+      rec.tracks = (country === 'saudi') ? ['igcse', 'edexcel-4ma1-h', 'addmath', 'qudrat'] : ['igcse', 'edexcel-4ma1-h', 'edexcel-4mb1', 'addmath'];
       rec.note = 'Complete preparation for Cambridge 0580/0606 & Pearson Edexcel 4MA1/4PM1.';
     } else if (grade === 'advanced') {
       rec.title = 'A-Level Further Math & University STEM';
