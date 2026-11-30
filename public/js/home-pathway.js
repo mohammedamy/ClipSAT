@@ -10,7 +10,7 @@ function filterCatalog(cat, btn) {
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1')) {
+    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1')) {
       c.style.display = '';
     } else {
       c.style.display = 'none';
@@ -60,8 +60,14 @@ var PATHWAYS = {
       { id: 'edexcel-4pm1', code: '4PM1', name: 'Edexcel Further Pure 4PM1', tag: 'Papers 1 & 2' },
       { id: 'igcse', code: '0580', name: 'Cambridge IGCSE Math', tag: 'Core & Extended' },
       { id: 'addmath', code: '0606', name: 'Cambridge Additional Maths', tag: '0606 / 4PM1' },
-      { id: 'aslevel', code: '9709-AS', name: 'Cambridge AS-Level', tag: 'Pure 1 & Stats' },
-      { id: 'a2level', code: '9709-A2', name: 'Cambridge A2-Level', tag: 'Pure 3 & Mech' }
+      { id: 'aslevel', code: 'A.S.', name: 'AS Level Math (9709 / IAL)', tag: 'P1, P2, M, S1' },
+      { id: 'a2level', code: 'AL2', name: 'A2 Level Math (9709 / IAL)', tag: 'P3, P4, M, S2' },
+      { id: 'alevel-p1', code: 'P1', name: 'Pure 1 (9709/1 · WMA11)', tag: 'AS Pure Core' },
+      { id: 'alevel-p2', code: 'P2', name: 'Pure 2 (9709/2 · WMA12)', tag: 'Logs & Iteration' },
+      { id: 'alevel-p3', code: 'P3', name: 'Pure 3 & 4 (WMA13/14)', tag: 'AL2 Core' },
+      { id: 'alevel-m', code: 'M', name: 'Mechanics (Paper 4 · M1/M2)', tag: 'WME01 & WME02' },
+      { id: 'alevel-s1', code: 'S1', name: 'Statistics 1 (Paper 5 · WST01)', tag: 'Binomial & Normal' },
+      { id: 'alevel-s2', code: 'S2', name: 'Statistics 2 (Paper 6 · WST02)', tag: 'Poisson & Tests' }
     ],
     features: 'Multi-part structured questions (a, b, c), official [M1/A1/B1] mark schemes, Paper 1 non-calculator vs. Paper 2 calculator guidance, 120 printable papers & CBT simulators.',
     cat: 'igcse-edexcel'
@@ -202,6 +208,12 @@ var TRACK_DESCRIPTORS = {
   'edexcel-4xma1': { code: '4XMA1', icon: '🇬🇧', name: 'Edexcel Modular (4WM1 & 4WM2)', desc: 'Unit-by-unit Foundation 1F/2F & Higher 1H/2H modular papers' },
   'edexcel-4mb1': { code: '4MB1', icon: '🇬🇧', name: 'Edexcel Mathematics B (4MB1)', desc: '2×2 matrices, matrix transformations, factor theorem & Papers 1–2' },
   'edexcel-4pm1': { code: '4PM1', icon: '⚡', name: 'Edexcel Further Pure (4PM1)', desc: 'Advanced pure algebra, calculus, logs & vectors (Papers 1 & 2)' },
+  'alevel-p1': { code: 'P1', icon: '📐', name: 'Pure Mathematics 1 (9709/1 · WMA11)', desc: 'Compulsory AS Pure: quadratics, functions, trig, binomial & calculus' },
+  'alevel-p2': { code: 'P2', icon: '📐', name: 'Pure Mathematics 2 (9709/2 · WMA12)', desc: 'Polynomials, modulus, exponentials/logs, trapezium rule & iteration' },
+  'alevel-p3': { code: 'P3', icon: '📐', name: 'Pure Mathematics 3 & 4 (WMA13/14)', desc: 'Partial fractions, integration by parts, 3D vectors, complex & ODEs' },
+  'alevel-m': { code: 'M', icon: '⚙️', name: 'Mechanics (Paper 4 · WME01/02)', desc: 'Kinematics, Newton’s laws, energy, momentum, projectiles & moments' },
+  'alevel-s1': { code: 'S1', icon: '📊', name: 'Statistics 1 (Paper 5 · WST01)', desc: 'Data coding, permutations, probability, Binomial & Normal Z-scores' },
+  'alevel-s2': { code: 'S2', icon: '📊', name: 'Statistics 2 (Paper 6 · WST02)', desc: 'Poisson distribution, continuous RVs, CLT estimation & hypothesis tests' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
   gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
@@ -239,13 +251,13 @@ function getRecommendedPathway(country, curriculum, grade) {
       rec.tracks = (country === 'saudi') ? ['igcse', 'edexcel-4ma1-h', 'addmath', 'qudrat'] : ['igcse', 'edexcel-4ma1-h', 'edexcel-4mb1', 'addmath'];
       rec.note = 'Complete preparation for Cambridge 0580/0606 & Pearson Edexcel 4MA1/4PM1.';
     } else if (grade === 'advanced') {
-      rec.title = 'A-Level Further Math & University STEM';
-      rec.tracks = ['a2level', 'addmath', 'linalg', 'mathai'];
-      rec.note = 'Advanced pure mathematics, mechanics, and university AI foundations.';
+      rec.title = 'AL2 / A2 Further Pure, Mechanics & University STEM';
+      rec.tracks = ['a2level', 'alevel-p3', 'alevel-m', 'alevel-s2'];
+      rec.note = 'Complete AL2 pure mathematics, M2 mechanics, and S2 statistical inference.';
     } else {
-      rec.title = 'British Curriculum · A-Level (Years 12–13)';
-      rec.tracks = (country === 'saudi') ? ['aslevel', 'a2level', 'qudrat', 'tahsili'] : ['aslevel', 'a2level', 'calculus', 'addmath'];
-      rec.note = 'Target A* grades across Cambridge 9709 & Pearson Edexcel IAL units.';
+      rec.title = 'British Curriculum · A.S. & AL2 (Years 12–13)';
+      rec.tracks = (country === 'saudi') ? ['aslevel', 'a2level', 'alevel-p2', 'qudrat'] : ['aslevel', 'a2level', 'alevel-p1', 'alevel-m'];
+      rec.note = 'Target A* grades across Cambridge 9709 (P1–P3, M, S1–S2) & Pearson Edexcel IAL.';
     }
   } else if (curriculum === 'ib') {
     if (grade === '9-10') {

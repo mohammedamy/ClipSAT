@@ -6736,4 +6736,186 @@ D["as-normdist"] = [
 (D["as-equations"] = D["as-equations"] || []).push({"t": "fn", "ti": "Explorer: Vertex Form \\(A(x-H)^2 + K\\) (Simultaneous Equations & Inequalities)", "ti_ar": "مستكشف: صيغة الرأس \\(A(x-H)^2 + K\\) (Simultaneous Equations & Inequalities)", "fns": [{"expr": "A*(x-H)^2+K", "color": "#1E3A6E", "label": "f(x)"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "A", "label": "Scale A", "label_ar": "المعامل A", "min": -2, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Shift H", "label_ar": "الإزاحة H", "min": -3, "max": 3, "step": 0.5, "default": 1}, {"name": "K", "label": "Shift K", "label_ar": "الإزاحة K", "min": -4, "max": 4, "step": 0.5, "default": -2}]});
 (D["as-coordgeo"] = D["as-coordgeo"] || []).push({"t": "fn", "ti": "Explorer: Vertex Form \\(A(x-H)^2 + K\\) (Coordinate Geometry)", "ti_ar": "مستكشف: صيغة الرأس \\(A(x-H)^2 + K\\) (Coordinate Geometry)", "fns": [{"expr": "A*(x-H)^2+K", "color": "#1E3A6E", "label": "f(x)"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "A", "label": "Scale A", "label_ar": "المعامل A", "min": -2, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Shift H", "label_ar": "الإزاحة H", "min": -3, "max": 3, "step": 0.5, "default": 1}, {"name": "K", "label": "Shift K", "label_ar": "الإزاحة K", "min": -4, "max": 4, "step": 0.5, "default": -2}]});
 (D["as-calculus"] = D["as-calculus"] || []).push({"t": "fn", "ti": "Explorer: Function vs Its Tangent Secant (Differentiation & Integration)", "ti_ar": "مستكشف: الدالة وخط المماس (Differentiation & Integration)", "fns": [{"expr": "0.5*A*x^2", "color": "#1E3A6E", "label": "f(x) = 0.5 A x^2"}, {"expr": "A*H*(x-H)+0.5*A*H^2", "color": "#B8801F", "label": "Tangent at H"}], "xrange": [-4, 4], "yrange": [-4, 6], "params": [{"name": "A", "label": "Curvature A", "label_ar": "الانحناء A", "min": 0.5, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Point H", "label_ar": "نقطة التماس H", "min": -2.5, "max": 2.5, "step": 0.5, "default": 1}]});
+D["as-pure2"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: Remainder Theorem & Factor Condition (P2)",
+    "q": "When the polynomial \\(P(x) = 2x^3 - x^2 + 3x - 4\\) is divided by \\((x - 2)\\), what is the remainder?",
+    "o": ["14", "10", "6", "18"],
+    "a": 0,
+    "ex": "By the Remainder Theorem, the remainder is \\(P(2) = 2(8) - 4 + 6 - 4 = 14\\).",
+    "ti_ar": "فحص سريع: نظرية الباقي في الرياضيات البحتة 2 (P2)",
+    "q_ar": "عند قسمة كثيرة الحدود \\(P(x) = 2x^3 - x^2 + 3x - 4\\) على \\((x - 2)\\)، ما هو الباقي؟",
+    "o_ar": ["14", "10", "6", "18"],
+    "ex_ar": "بحسب نظرية الباقي يكون الباقي مساوياً لقيمة \\(P(2) = 16 - 4 + 6 - 4 = 14\\)."
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Modulus Equation Larger Root",
+    "q": "Find the larger solution of \\(|2x - 3| = |x + 4|\\).",
+    "a": 7,
+    "ex": "Solving \\(2x - 3 = x + 4\\) gives \\(x = 7\\), while \\(2x - 3 = -x - 4\\) gives \\(x = -\\tfrac{1}{3}\\).",
+    "ti_ar": "إدخال رقمي: الجذر الأكبر لمعادلة القيمة المطلقة",
+    "q_ar": "أوجد الحل الأكبر للمعادلة \\(|2x - 3| = |x + 4|\\).",
+    "ex_ar": "من \\(2x - 3 = x + 4\\) نجد \\(x = 7\\)، وهو الجذر الأكبر."
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: Pure Mathematics 2 Core Rules",
+    "p": [
+      {"l": "Factor Theorem for \\((ax - b)\\)", "r": "\\(P(b/a) = 0\\)"},
+      {"l": "Trapezium Rule strip width", "r": "\\(h = (b - a) / n\\)"},
+      {"l": "Power law \\(y = Ax^n\\) linearised", "r": "\\(\\ln y = n\\ln x + \\ln A\\)"},
+      {"l": "Sign change criterion on \\([a, b]\\)", "r": "\\(f(a) \\cdot f(b) < 0\\)"}
+    ],
+    "ti_ar": "مطابقة: قواعد الرياضيات البحتة 2 (P2)",
+    "p_ar": [
+      {"l": "شرط العامل \\((ax - b)\\)", "r": "\\(P(b/a) = 0\\)"},
+      {"l": "عرض شريحة شبه المنحرف", "r": "\\(h = (b - a) / n\\)"},
+      {"l": "التمثيل الخطي للقوة \\(y = Ax^n\\)", "r": "\\(\\ln y = n\\ln x + \\ln A\\)"},
+      {"l": "شرط تغيّر الإشارة لحصر الجذر", "r": "\\(f(a) \\cdot f(b) < 0\\)"}
+    ]
+  },
+  {
+    "t": "fn",
+    "ti": "Explorer: Modulus V-Graph \\(|Ax + B|\\) Intersections",
+    "ti_ar": "مستكشف: منحنى القيمة المطلقة \\(|Ax + B|\\)",
+    "fns": [{"expr": "abs(A*x + B)", "color": "#1E3A6E", "label": "|Ax + B|"}, {"expr": "4", "color": "#B8801F", "label": "y = 4"}],
+    "xrange": [-6, 6],
+    "yrange": [-1, 10],
+    "params": [
+      {"name": "A", "label": "Slope A", "label_ar": "الميل A", "min": 1, "max": 4, "step": 0.5, "default": 2},
+      {"name": "B", "label": "Shift B", "label_ar": "الإزاحة B", "min": -4, "max": 4, "step": 1, "default": -2}
+    ]
+  },
+  {
+    "t": "qc",
+    "ti": "Quick Check: Logarithmic Linearisation \\(y = ab^x\\)",
+    "q": "When \\(\\log_{10} y\\) is plotted against \\(x\\) for \\(y = 5 \\cdot 2^x\\), what is the vertical-axis intercept?",
+    "o": ["\\(\\log_{10} 5\\)", "\\(\\log_{10} 2\\)", "5", "2"],
+    "a": 0,
+    "ex": "Taking \\(\\log_{10}\\) gives \\(\\log_{10} y = x\\log_{10} 2 + \\log_{10} 5\\), a straight line of gradient \\(\\log_{10} 2\\) and intercept \\(\\log_{10} 5\\).",
+    "ti_ar": "فحص سريع: التحويل الخطي للدوال الأسية \\(y = ab^x\\)",
+    "q_ar": "عند رسم \\(\\log_{10} y\\) بدلالة \\(x\\) للعلاقة \\(y = 5 \\cdot 2^x\\)، ما المقطع الرأسي للمستقيم؟",
+    "o_ar": ["\\(\\log_{10} 5\\)", "\\(\\log_{10} 2\\)", "5", "2"],
+    "ex_ar": "بأخذ اللوغاريتم العشري: \\(\\log_{10} y = x\\log_{10} 2 + \\log_{10} 5\\)، فالمقطع الرأسي هو \\(\\log_{10} 5\\)."
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Trapezium Rule Estimate (P2)",
+    "q": "Estimate \\(\\int_0^2 x^2\\,dx\\) using the trapezium rule with \\(n = 2\\) strips (width \\(h = 1\\)).",
+    "a": 3,
+    "tol": 0.01,
+    "ex": "\\(y_0 = 0,\\; y_1 = 1,\\; y_2 = 4\\). Area \\(\\approx \\frac{1}{2}(1)[0 + 2(1) + 4] = 3\\).",
+    "ti_ar": "إدخال رقمي: التقدير بقاعدة شبه المنحرف (P2)",
+    "q_ar": "قدّر قيمة التكامل \\(\\int_0^2 x^2\\,dx\\) باستخدام قاعدة شبه المنحرف بشريحتين \\(n = 2\\) (عرض الشريحة \\(h = 1\\)).",
+    "ex_ar": "قيم الدالة \\(0, 1, 4\\)، فتكون المساحة \\(\\frac{1}{2}(1)(0 + 2(1) + 4) = 3\\)."
+  },
+  {
+    "t": "ord",
+    "ti": "Order the Steps: Fixed-Point Iteration Root Finding (P2)",
+    "prompt": "Order the standard 9709 Paper 2 workflow for locating and refining a root to 3 decimal places:",
+    "items": [
+      "Evaluate \\(f(a)\\) and \\(f(b)\\) to show a sign change on \\([a, b]\\).",
+      "Rearrange \\(f(x) = 0\\) into the iterative form \\(x_{n+1} = F(x_n)\\).",
+      "Compute \\(x_1, x_2, x_3, \\dots\\) starting from an initial value \\(x_0 \\in [a, b]\\).",
+      "Confirm final convergence to 3 d.p. via sign change at \\(\\alpha \\pm 0.0005\\)."
+    ],
+    "ex": "Verify root bracket first, form x_{n+1} = F(x_n), iterate to convergence, and justify rounding by a sign-change test.",
+    "ti_ar": "ترتيب الخطوات: إيجاد الجذر بالتكرار العددي (P2)",
+    "prompt_ar": "رتّب خطوات حل معادلة غير خطية باستخدام التكرار العددي حتى ثلاث منازل عشرية:",
+    "items_ar": [
+      "حساب \\(f(a)\\) و \\(f(b)\\) لإثبات تغيّر الإشارة في الفترة \\([a, b]\\).",
+      "إعادة كتابة المعادلة على الصورة التكرارية \\(x_{n+1} = F(x_n)\\).",
+      "حساب الحدود المتتابعة \\(x_1, x_2, x_3, \\dots\\) بدءاً من قيمة ابتدائية \\(x_0 \\in [a, b]\\).",
+      "التحقق من الدقة عند \\(\\alpha \\pm 0.0005\\) باختبار تغيّر الإشارة."
+    ],
+    "ex_ar": "نثبت حصر الجذر أولاً ثم نكوّن الصيغة التكرارية ونحسب المتتالية ثم نؤكد التقريب."
+  },
+  {
+    "t": "cat",
+    "ti": "Categorize: P2 Exact Derivatives vs Reciprocal Identities",
+    "categories": ["Derivatives", "Reciprocal Trig Identities"],
+    "items": [
+      {"s": "\\(\\frac{d}{dx}(e^{3x}) = 3e^{3x}\\)", "cat": "Derivatives"},
+      {"s": "\\(\\frac{d}{dx}(\\ln(2x+1)) = \\frac{2}{2x+1}\\)", "cat": "Derivatives"},
+      {"s": "\\(\\frac{d}{dx}(\\tan x) = \\sec^2 x\\)", "cat": "Derivatives"},
+      {"s": "\\(1 + \\tan^2\\theta \\equiv \\sec^2\\theta\\)", "cat": "Reciprocal Trig Identities"},
+      {"s": "\\(1 + \\cot^2\\theta \\equiv \\operatorname{cosec}^2\\theta\\)", "cat": "Reciprocal Trig Identities"},
+      {"s": "\\(\\sec\\theta \\equiv \\frac{1}{\\cos\\theta}\\)", "cat": "Reciprocal Trig Identities"}
+    ],
+    "ex": "Exponential/log derivatives pair with sec^2 x; Pythagorean trig variants relate tan/sec and cot/cosec.",
+    "ti_ar": "تصنيف: مشتقات البحتة 2 والمتطابقات المثلثية المقلوبة",
+    "categories_ar": ["المشتقات القياسية", "متطابقات النسب المقلوبة"],
+    "items_ar": [
+      {"s": "\\(\\frac{d}{dx}(e^{3x}) = 3e^{3x}\\)", "cat": "المشتقات القياسية"},
+      {"s": "\\(\\frac{d}{dx}(\\ln(2x+1)) = \\frac{2}{2x+1}\\)", "cat": "المشتقات القياسية"},
+      {"s": "\\(\\frac{d}{dx}(\\tan x) = \\sec^2 x\\)", "cat": "المشتقات القياسية"},
+      {"s": "\\(1 + \\tan^2\\theta \\equiv \\sec^2\\theta\\)", "cat": "متطابقات النسب المقلوبة"},
+      {"s": "\\(1 + \\cot^2\\theta \\equiv \\operatorname{cosec}^2\\theta\\)", "cat": "متطابقات النسب المقلوبة"},
+      {"s": "\\(\\sec\\theta \\equiv \\frac{1}{\\cos\\theta}\\)", "cat": "متطابقات النسب المقلوبة"}
+    ],
+    "ex_ar": "نميّز بين قواعد الاشتقاق القياسية والمتطابقات المثلثية المقلوبة."
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: Logarithmic Equation Solving",
+    "ti_ar": "اكتشف الخطأ: حل المعادلات اللوغاريتمية",
+    "q": "A student solves \\(\\log_2(x - 1) + \\log_2(x + 1) = 3\\). Where does the error occur?",
+    "q_ar": "يحل طالب المعادلة \\(\\log_2(x - 1) + \\log_2(x + 1) = 3\\). أي خطوة غير صحيحة؟",
+    "steps": [
+      "Combine logs: \\(\\log_2((x - 1)(x + 1)) = 3\\).",
+      "Convert to exponential form: \\(x^2 - 1 = 2^3 = 8\\), giving \\(x = \\pm 3\\).",
+      "Keep both \\(x = 3\\) and \\(x = -3\\) as valid solutions."
+    ],
+    "steps_ar": [
+      "دمج اللوغاريتمات: \\(\\log_2((x - 1)(x + 1)) = 3\\).",
+      "التحويل للصورة الأسية: \\(x^2 - 1 = 8\\) ومنها \\(x = \\pm 3\\).",
+      "اعتماد الحلين \\(x = 3\\) و \\(x = -3\\) معاً في مجموعة الحل."
+    ],
+    "errorStep": 3,
+    "reasons": [
+      "Logarithms require positive arguments (\\(x - 1 > 0 \\implies x > 1\\)), so \\(x = -3\\) is extraneous and must be rejected.",
+      "The log addition rule turns sums into division rather than multiplication.",
+      "Evaluating \\(2^3\\) gives 6 instead of 8."
+    ],
+    "reasons_ar": [
+      "اللوغاريتم يتطلب قيماً موجبة (\\(x - 1 > 0 \\implies x > 1\\))، لذا القيمة السالبة \\(x = -3\\) مرفوضة.",
+      "جمع اللوغاريتمات يتحول إلى قسمة وليس ضرباً.",
+      "قيمة \\(2^3\\) تساوي 6 وليس 8."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: Polynomial Long Division & Factor Theorem",
+    "ti_ar": "بناء الخطوات: نظرية الباقي والعامل",
+    "steps": [
+      {"l": "For \\(P(x) = x^3 - 4x^2 + kx + 6\\) divisible by \\((x - 2)\\), state \\(P(2) =\\)", "a": "0", "h": "Factor theorem sets remainder to zero."},
+      {"l": "Evaluate \\(2^3 - 4(2^2) + 6 =\\)", "a": "-2", "h": "Compute 8 - 16 + 6."},
+      {"l": "Solve \\(-2 + 2k = 0\\) for constant \\(k =\\)", "a": "1", "h": "Divide 2 by 2."}
+    ],
+    "steps_ar": [
+      {"l": "إذا كان \\((x - 2)\\) عاملاً لكثيرة الحدود \\(P(x) = x^3 - 4x^2 + kx + 6\\)، فما قيمة \\(P(2)\\)؟", "a": "0", "h": "بحسب نظرية العامل الباقي يساوي صفراً."},
+      {"l": "احسب \\(2^3 - 4(2^2) + 6 =\\)", "a": "-2", "h": "احسب 8 - 16 + 6."},
+      {"l": "حل المعادلة \\(-2 + 2k = 0\\) لإيجاد الثابت \\(k =\\)", "a": "1", "h": "اقسم 2 على 2."}
+    ]
+  },
+  {
+    "t": "gp",
+    "ti": "Graph Plotter: Modulus Transformation \\(y = |2x - 4|\\)",
+    "ti_ar": "مخطط التمثيل البياني: رسم القيمة المطلقة \\(y = |2x - 4|\\)",
+    "q": "Plot the V-vertex on the x-axis, the y-intercept, and the right-branch point at \\(x = 4\\) for \\(y = |2x - 4|\\).",
+    "q_ar": "عيّن رأس الدالة على محور السينات والمقطع الصادي ونقطة الفرع الأيمن عند \\(x = 4\\) للدالة \\(y = |2x - 4|\\).",
+    "xrange": [-1, 5],
+    "yrange": [-1, 6],
+    "targets": [
+      {"label": "Vertex (2, 0)", "label_ar": "الرأس (2, 0)", "target": [2, 0], "tol": 0.4},
+      {"label": "y-int (0, 4)", "label_ar": "المقطع الصادي (0, 4)", "target": [0, 4], "tol": 0.4},
+      {"label": "Point (4, 4)", "label_ar": "النقطة (4, 4)", "target": [4, 4], "tol": 0.4}
+    ],
+    "ex": "The zero of 2x - 4 is x = 2 giving vertex (2, 0), and reflection above the x-axis yields (0, 4) and (4, 4).",
+    "ex_ar": "جذر 2x - 4 هو x = 2 عند الرأس (2, 0)، والانعكاس يعطي النقطتين (0, 4) و (4, 4)."
+  }
+];
 });

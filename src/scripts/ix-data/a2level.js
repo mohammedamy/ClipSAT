@@ -5272,4 +5272,185 @@ D["a2l-hypothesis"] = [
 (D["a2l-diff"] = D["a2l-diff"] || []).push({"t": "fn", "ti": "Explorer: Function vs Its Tangent Secant (Differentiation)", "ti_ar": "مستكشف: الدالة وخط المماس (Differentiation)", "fns": [{"expr": "0.5*A*x^2", "color": "#1E3A6E", "label": "f(x) = 0.5 A x^2"}, {"expr": "A*H*(x-H)+0.5*A*H^2", "color": "#B8801F", "label": "Tangent at H"}], "xrange": [-4, 4], "yrange": [-4, 6], "params": [{"name": "A", "label": "Curvature A", "label_ar": "الانحناء A", "min": 0.5, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Point H", "label_ar": "نقطة التماس H", "min": -2.5, "max": 2.5, "step": 0.5, "default": 1}]});
 (D["a2l-series"] = D["a2l-series"] || []).push({"t": "fn", "ti": "Explorer: Taylor Polynomial vs \\(\\cos(Ax)\\) (Sequences & Series)", "ti_ar": "مستكشف: تقريب تايلور للدالة \\(\\cos(Ax)\\) (Sequences & Series)", "fns": [{"expr": "cos(A*x)", "color": "#1E3A6E", "label": "cos(Ax)"}, {"expr": "1 - 0.5*(A*x)^2 + ((A*x)^4)/24", "color": "#B8801F", "label": "P4(x)"}], "xrange": [-3.2, 3.2], "yrange": [-1.5, 2], "params": [{"name": "A", "label": "Frequency A", "label_ar": "التردد A", "min": 0.5, "max": 2, "step": 0.25, "default": 1}]});
 (D["a2l-algebra"] = D["a2l-algebra"] || []).push({"t": "fn", "ti": "Explorer: Slope & Shift in Linear Families (Algebra)", "ti_ar": "مستكشف: الميل والإزاحة في الدوال الخطية (Algebra)", "fns": [{"expr": "M*x+B", "color": "#1E3A6E", "label": "y = Mx + B"}, {"expr": "-(1/M)*x+B", "color": "#B8801F", "label": "Perp line"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "M", "label": "Slope M", "label_ar": "الميل M", "min": -4, "max": 4, "step": 0.5, "default": 1.5}, {"name": "B", "label": "Intercept B", "label_ar": "المقطع B", "min": -4, "max": 4, "step": 0.5, "default": 1}]});
+D["a2l-mechanics"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: Coalescing Spheres & Momentum Conservation",
+    "q": "A \\(4\\text{ kg}\\) mass moving at \\(5\\text{ m/s}\\) coalesces with a stationary \\(1\\text{ kg}\\) mass. What is their common speed immediately afterwards?",
+    "o": ["4 m/s", "5 m/s", "2.5 m/s", "20 m/s"],
+    "a": 0,
+    "ex": "Conservation of linear momentum gives \\(4(5) + 1(0) = (4 + 1)V \\implies V = 20 / 5 = 4\\text{ m/s}\\).",
+    "ti_ar": "فحص سريع: التصادم المرن وغير المرن وحفظ الزخم",
+    "q_ar": "تتحرك كتلة مقدارها \\(4\\text{ kg}\\) بسرعة \\(5\\text{ m/s}\\) وتلتحم بكتلة ساكنة مقدارها \\(1\\text{ kg}\\). ما سرعتهما المشتركة بعد الالتحام مباشرة؟",
+    "o_ar": ["4 m/s", "5 m/s", "2.5 m/s", "20 m/s"],
+    "ex_ar": "بحفظ الزخم الخطي: \\(4(5) + 0 = 5V \\implies V = 4\\text{ m/s}\\)."
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Projectile Range at Optimal 45° Angle",
+    "q": "Using \\(g = 10\\text{ m/s}^2\\), calculate the horizontal range (in metres) of a projectile launched from level ground at \\(20\\text{ m/s}\\) at angle \\(45^\\circ\\).",
+    "a": 40,
+    "ex": "\\(R = \\dfrac{u^2 \\sin(90^\\circ)}{g} = \\dfrac{400 \\times 1}{10} = 40\\text{ m}\\).",
+    "ti_ar": "إدخال رقمي: المدى الأفقي للمقذوف بزاوية 45°",
+    "q_ar": "باعتبار \\(g = 10\\text{ m/s}^2\\)، احسب المدى الأفقي (بالمتر) لمقذوف أُطلق من أرض أفقية بسرعة \\(20\\text{ m/s}\\) وبزاوية \\(45^\\circ\\).",
+    "ex_ar": "بالتعويض في \\(R = \\dfrac{u^2\\sin 2\\alpha}{g}\\): \\(R = \\frac{400}{10} = 40\\text{ m}\\)."
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: Mechanics Paper 4 / M2 Principles",
+    "p": [
+      {"l": "Newton's experimental impact law", "r": "\\(v_2 - v_1 = e(u_1 - u_2)\\)"},
+      {"l": "Variable acceleration via position", "r": "\\(a = v\\dfrac{dv}{dx}\\)"},
+      {"l": "Horizontal range of projectile", "r": "\\(R = \\dfrac{u^2\\sin 2\\alpha}{g}\\)"},
+      {"l": "Tractive driving force at speed \\(v\\)", "r": "\\(D = \\dfrac{P}{v}\\)"}
+    ],
+    "ti_ar": "مطابقة: مبادئ الميكانيكا (الورقة 4 و M2)",
+    "p_ar": [
+      {"l": "قانون نيوتن للارتداد", "r": "\\(v_2 - v_1 = e(u_1 - u_2)\\)"},
+      {"l": "التسارع بدلالة الموضع", "r": "\\(a = v\\dfrac{dv}{dx}\\)"},
+      {"l": "المدى الأفقي للمقذوف", "r": "\\(R = \\dfrac{u^2\\sin 2\\alpha}{g}\\)"},
+      {"l": "قوة الجر عند القدرة \\(P\\)", "r": "\\(D = \\dfrac{P}{v}\\)"}
+    ]
+  },
+  {
+    "t": "fn",
+    "ti": "Explorer: Parabolic Projectile Trajectory \\(y = A x - 0.025 x^2\\)",
+    "ti_ar": "مستكشف: المسار المكافئ للمقذوفات",
+    "fns": [{"expr": "A*x - 0.025*x^2", "color": "#1E3A6E", "label": "y(x) Trajectory"}],
+    "xrange": [0, 50],
+    "yrange": [0, 20],
+    "params": [
+      {"name": "A", "label": "tan(α)", "label_ar": "الميل الابتدائي tan(α)", "min": 0.6, "max": 1.4, "step": 0.2, "default": 1.0}
+    ]
+  },
+  {
+    "t": "qc",
+    "ti": "Quick Check: Equilibrium & Moments on a Uniform Rod",
+    "q": "A uniform plank of mass \\(12\\text{ kg}\\) and length \\(4\\text{ m}\\) rests horizontally on supports at its ends \\(A\\) and \\(B\\). A \\(6\\text{ kg}\\) block sits \\(1\\text{ m}\\) from \\(A\\). Taking \\(g = 10\\text{ m/s}^2\\), find the reaction at support \\(B\\).",
+    "o": ["75 N", "105 N", "90 N", "60 N"],
+    "a": 0,
+    "ex": "Moments about \\(A\\): \\(4 R_B = 120(2) + 60(1) = 300 \\implies R_B = 75\\text{ N}\\).",
+    "ti_ar": "فحص سريع: اتزان قضيب منتظم وحساب العزوم",
+    "q_ar": "لوح منتظم كتلته \\(12\\text{ kg}\\) وطوله \\(4\\text{ m}\\) يرتكز أفقياً على دعامتين عند طرفيه \\(A\\) و \\(B\\)، وتوضع كتلة \\(6\\text{ kg}\\) على بُعد \\(1\\text{ m}\\) من \\(A\\). باعتبار \\(g = 10\\text{ m/s}^2\\)، أوجد رد الفعل عند \\(B\\).",
+    "o_ar": ["75 N", "105 N", "90 N", "60 N"],
+    "ex_ar": "بأخذ العزوم حول \\(A\\): \\(4 R_B = 120(2) + 60(1) = 300 \\implies R_B = 75\\text{ N}\\)."
+  },
+  {
+    "t": "num",
+    "ti": "Numeric Entry: Coefficient of Restitution in Direct Collision",
+    "q": "A sphere approaches a smooth fixed vertical wall at \\(8\\text{ m/s}\\) and rebounds normally at \\(6\\text{ m/s}\\). Find the coefficient of restitution \\(e\\).",
+    "a": 0.75,
+    "tol": 0.01,
+    "ex": "For impact with a stationary wall, \\(e = \\dfrac{\\text{speed of separation}}{\\text{speed of approach}} = \\dfrac{6}{8} = 0.75\\).",
+    "ti_ar": "إدخال رقمي: معامل الارتداد عند التصادم بجدار ثابت",
+    "q_ar": "تصطدم كرة بجدار رأسي أملس بسرعة عمودية \\(8\\text{ m/s}\\) وترتد بسرعة \\(6\\text{ m/s}\\). أوجد قيمة معامل الارتداد \\(e\\).",
+    "ex_ar": "معامل الارتداد يساوي نسبة سرعة الارتداد إلى سرعة الاقتراب: \\(e = \\frac{6}{8} = 0.75\\)."
+  },
+  {
+    "t": "ord",
+    "ti": "Order the Steps: Projectile Time of Flight & Maximum Height",
+    "prompt": "Arrange the sequence to find the range of a projectile launched at speed \\(u\\) and elevation \\(\\theta\\):",
+    "items": [
+      "Resolve initial velocity into \\(u_x = u\\cos\\theta\\) and \\(u_y = u\\sin\\theta\\).",
+      "Set vertical displacement \\(y = u_y t - \\tfrac{1}{2}g t^2 = 0\\) to find non-zero flight time \\(T\\).",
+      "Substitute \\(t = T/2\\) into \\(y(t)\\) to obtain maximum height \\(H\\) (or solve \\(v_y = 0\\)).",
+      "Multiply constant horizontal speed by total time: \\(R = u_x T\\)."
+    ],
+    "ex": "Resolve components first, solve y = 0 for flight time T, find peak height at T/2, and compute horizontal range u_x T.",
+    "ti_ar": "ترتيب الخطوات: حساب زمن التحليق وأقصى ارتفاع والمدى لمقذوف",
+    "prompt_ar": "رتّب خطوات حساب المدى الأفقي لمقذوف أُطلق بسرعة \\(u\\) وزاوية ارتفاع \\(\\theta\\):",
+    "items_ar": [
+      "تحليل السرعة الابتدائية إلى \\(u_x = u\\cos\\theta\\) و \\(u_y = u\\sin\\theta\\).",
+      "مساواة الإزاحة الرأسية بالصفر \\(u_y t - \\tfrac{1}{2}gt^2 = 0\\) لإيجاد زمن التحليق الكلي \\(T\\).",
+      "إيجاد أقصى ارتفاع عند \\(t = T/2\\) أو عند انعدام المركبة الرأسية للسرعة \\(v_y = 0\\).",
+      "ضرب السرعة الأفقية الثابتة في زمن التحليق: \\(R = u_x T\\)."
+    ],
+    "ex_ar": "نحلل السرعة أولاً ثم نحسب زمن التحليق ثم أقصى ارتفاع وأخيراً المدى الأفقي."
+  },
+  {
+    "t": "cat",
+    "ti": "Categorize: Mechanics Quantities (Scalar Energy vs Vector Impulse/Moments)",
+    "categories": ["Scalar Quantities (Work/Energy/Power)", "Vector Quantities (Momentum/Force/Velocity)"],
+    "items": [
+      {"s": "Kinetic Energy \\(\\tfrac{1}{2}mv^2\\)", "cat": "Scalar Quantities (Work/Energy/Power)"},
+      {"s": "Gravitational Potential Energy \\(mgh\\)", "cat": "Scalar Quantities (Work/Energy/Power)"},
+      {"s": "Instantaneous Power \\(P = F v\\)", "cat": "Scalar Quantities (Work/Energy/Power)"},
+      {"s": "Linear Momentum \\(m\\mathbf{v}\\)", "cat": "Vector Quantities (Momentum/Force/Velocity)"},
+      {"s": "Linear Impulse \\(\\mathbf{I} = m(\\mathbf{v} - \\mathbf{u})\\)", "cat": "Vector Quantities (Momentum/Force/Velocity)"},
+      {"s": "Velocity Vector \\(\\mathbf{v} = \\frac{d\\mathbf{r}}{dt}\\)", "cat": "Vector Quantities (Momentum/Force/Velocity)"}
+    ],
+    "ex": "Energy, work and power are signed scalars; momentum, impulse and velocity require positive/negative direction.",
+    "ti_ar": "تصنيف: الكميات القياسية والمتجهة في الميكانيكا",
+    "categories_ar": ["كميات قياسية (الشغل والطاقة والقدرة)", "كميات متجهة (الزخم والدفع والسرعة)"],
+    "items_ar": [
+      {"s": "طاقة الحركة \\(\\tfrac{1}{2}mv^2\\)", "cat": "كميات قياسية (الشغل والطاقة والقدرة)"},
+      {"s": "طاقة الوضع الجاذبية \\(mgh\\)", "cat": "كميات قياسية (الشغل والطاقة والقدرة)"},
+      {"s": "القدرة اللحظية \\(P = F v\\)", "cat": "كميات قياسية (الشغل والطاقة والقدرة)"},
+      {"s": "الزخم الخطي \\(m\\mathbf{v}\\)", "cat": "كميات متجهة (الزخم والدفع والسرعة)"},
+      {"s": "الدفع الخطي \\(\\mathbf{I} = m(\\mathbf{v} - \\mathbf{u})\\)", "cat": "كميات متجهة (الزخم والدفع والسرعة)"},
+      {"s": "متجه السرعة \\(\\mathbf{v} = \\frac{d\\mathbf{r}}{dt}\\)", "cat": "كميات متجهة (الزخم والدفع والسرعة)"}
+    ],
+    "ex_ar": "الطاقة والشغل والقدرة كميات قياسية، بينما الزخم والدفع والسرعة كميات متجهة تراعى فيها الإشارة."
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: Elastic Collision Sign Convention",
+    "ti_ar": "اكتشف الخطأ: إشارات الاتجاه في حفظ الزخم",
+    "q": "Sphere A (mass \\(3\\text{ kg}\\), velocity \\(+4\\text{ m/s}\\)) hits Sphere B (mass \\(2\\text{ kg}\\), velocity \\(-3\\text{ m/s}\\)) head-on. After impact B moves at \\(+3\\text{ m/s}\\). Find where the student goes wrong.",
+    "q_ar": "تصطدم كرة كتلتها \\(3\\text{ kg}\\) وسرعتها \\(+4\\text{ m/s}\\) تصادماً مباشراً بكرة كتلتها \\(2\\text{ kg}\\) وسرعتها \\(-3\\text{ m/s}\\). أي خطوة في الحل بها خطأ؟",
+    "steps": [
+      "Define positive direction to the right (same direction as Sphere A before collision).",
+      "Write total initial momentum as \\(3(4) + 2(3) = 18\\text{ N s}\\).",
+      "Equate to final momentum \\(3v_A + 2(3)\\) to solve for \\(v_A\\)."
+    ],
+    "steps_ar": [
+      "اعتماد الاتجاه الموجب يميناً في اتجاه حركة الكرة الأولى.",
+      "حساب الزخم الابتدائي الكلي بالصيغة \\(3(4) + 2(3) = 18\\text{ N s}\\).",
+      "مساواة الناتج بالزخم النهائي \\(3v_A + 2(3)\\) لإيجاد \\(v_A\\)."
+    ],
+    "errorStep": 2,
+    "reasons": [
+      "Sphere B moves initially in the opposite direction, so its velocity is \\(-3\\text{ m/s}\\) and initial momentum is \\(3(4) + 2(-3) = 6\\text{ N s}\\).",
+      "Momentum conservation does not hold when masses differ.",
+      "After collision, kinetic energy is always unchanged."
+    ],
+    "reasons_ar": [
+      "تتحرك الكرة الثانية في الاتجاه المعاكس، لذا يجب تعويض سرعتها بإشارة سالبة \\(-3\\) ليصبح الزخم الابتدائي \\(3(4) + 2(-3) = 6\\text{ N s}\\).",
+      "لا ينطبق حفظ الزخم عندما تختلف الكتلتان.",
+      "طاقة الحركة محفوظة دائماً في جميع التصادمات."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: Vehicle Ascending Slope at Constant Power",
+    "ti_ar": "بناء الخطوات: سيارة تصعد منحدراً بقدرة ثابتة",
+    "steps": [
+      {"l": "A car of weight \\(10{,}000\\text{ N}\\) travels at \\(20\\text{ m/s}\\) with engine power \\(40{,}000\\text{ W}\\). Find driving force \\(D = P / v =\\)", "a": "2000", "h": "Divide 40000 by 20."},
+      {"l": "On level ground at max speed, resistance equals driving force. On an incline of \\(\\sin\\alpha = 0.05\\), weight component down slope is \\(W\\sin\\alpha =\\)", "a": "500", "h": "Multiply 10000 by 0.05."},
+      {"l": "If resistance is \\(700\\text{ N}\\), compute net accelerating force \\(D - R - W\\sin\\alpha =\\)", "a": "800", "h": "Compute 2000 - 700 - 500."}
+    ],
+    "steps_ar": [
+      {"l": "تتحرك سيارة وزنها \\(10{,}000\\text{ N}\\) بسرعة \\(20\\text{ m/s}\\) وبقدرة محرك \\(40{,}000\\text{ W}\\). أوجد قوة الدفع \\(D = P/v =\\)", "a": "2000", "h": "اقسم 40000 على 20."},
+      {"l": "على منحدر يحقق \\(\\sin\\alpha = 0.05\\)، أوجد مركّبة الوزن الموازية للسطح \\(W\\sin\\alpha =\\)", "a": "500", "h": "اضرب 10000 في 0.05."},
+      {"l": "إذا كانت المقاومة \\(700\\text{ N}\\)، أوجد محصلة القوة المسببة للتسارع \\(D - R - W\\sin\\alpha =\\)", "a": "800", "h": "احسب 2000 - 700 - 500."}
+    ]
+  },
+  {
+    "t": "gp",
+    "ti": "Graph Plotter: Key Points of Projectile Flight Trajectory",
+    "ti_ar": "مخطط التمثيل البياني: نقاط مسار المقذوف",
+    "q": "A ball launched from origin has trajectory \\(y = x - 0.025 x^2\\). Plot launch point, vertex (max height), and landing point.",
+    "q_ar": "قُذفت كرة من نقطة الأصل وفق المعادلة \\(y = x - 0.025 x^2\\). عيّن نقطة الإطلاق وقمة الارتفاع ونقطة السقوط.",
+    "xrange": [-2, 44],
+    "yrange": [-2, 14],
+    "targets": [
+      {"label": "Launch (0, 0)", "label_ar": "الإطلاق (0, 0)", "target": [0, 0], "tol": 2.0},
+      {"label": "Peak (20, 10)", "label_ar": "أقصى ارتفاع (20, 10)", "target": [20, 10], "tol": 2.0},
+      {"label": "Landing (40, 0)", "label_ar": "السقوط (40, 0)", "target": [40, 0], "tol": 2.0}
+    ],
+    "ex": "Setting y = 0 gives x = 0 and x = 40; by symmetry the vertex occurs at x = 20 with height y = 20 - 0.025(400) = 10.",
+    "ex_ar": "جذرا المسار هما x = 0 و x = 40، والقمة بالتناظر عند النقطة (20, 10)."
+  }
+];
 });

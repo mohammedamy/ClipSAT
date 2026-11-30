@@ -54,6 +54,16 @@ eleventyExcludeFromCollections: true
     <priority>0.88</priority>
   </url>
   {%- endfor %}
+  {%- for st in alevelSubtracks %}
+  <url>
+    <loc>https://clipsat.org{{ st.canonicalPath }}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ st.enAltPath }}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ st.arAltPath }}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ st.enAltPath }}" />
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  {%- endfor %}
   {%- for cp in chapterPages %}
   <url>
     <loc>https://clipsat.org{{ cp.canonicalPath }}</loc>

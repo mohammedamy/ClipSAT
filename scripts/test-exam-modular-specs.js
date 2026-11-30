@@ -134,7 +134,9 @@ it('Blueprints exist for Pearson Edexcel IGCSE (4MA1) and IAL modular units', ()
     'Edexcel IAL — Pure Mathematics 3 (WMA13)',
     'Edexcel IAL — Pure Mathematics 4 (WMA14)',
     'Edexcel IAL — Mechanics 1 (WME01)',
-    'Edexcel IAL — Statistics 1 (WST01)'
+    'Edexcel IAL — Statistics 1 (WST01)',
+    'Edexcel IAL — Mechanics 2 (WME02)',
+    'Edexcel IAL — Statistics 2 (WST02)'
   ];
   edexcelExams.forEach(e => {
     const bp = window.ClipSATBlueprints.get(e);
@@ -209,6 +211,8 @@ it('window.examSpecs defines complete metadata, timing, and sections for all new
     'Edexcel IAL — Pure Mathematics 4 (WMA14)',
     'Edexcel IAL — Mechanics 1 (WME01)',
     'Edexcel IAL — Statistics 1 (WST01)',
+    'Edexcel IAL — Mechanics 2 (WME02)',
+    'Edexcel IAL — Statistics 2 (WST02)',
     'GAT Quantitative (English Medium)',
     'SAAT Mathematics (English Medium)',
     'Mawhiba & Kangaroo Math Arabia (Senior)',

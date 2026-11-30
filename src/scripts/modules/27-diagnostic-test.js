@@ -22,13 +22,27 @@
   window._diagnosticLoaded = true;
   var _diagState = null;
 
+  var DIAG_BANK_MAP = {
+    'edexcel-4ma1-f': 'edexcel', 'edexcel-4ma1-h': 'edexcel', 'edexcel-4xma1': 'edexcel', 'edexcel-4mb1': 'edexcel',
+    'edexcel-4pm1': 'addmath',
+    'alevel-p1': 'aslevel', 'alevel-p2': 'aslevel', 'alevel-m': 'aslevel', 'alevel-s1': 'aslevel',
+    'alevel-p3': 'a2level', 'alevel-s2': 'a2level'
+  };
+
   var TRACK_NAMES = {
-    a2level: 'A2 Level Mathematics', act: 'ACT Math', act2: 'ACT Math Level 1',
-    act2l2: 'ACT Math Level 2', addmath: 'IGCSE Add Math (0606 / 4PM1)', gmat: 'GMAT™ Focus Math & Data Insights',
+    a2level: 'A2 Level Mathematics (AL2)', act: 'ACT Math', act2: 'ACT Math Level 1',
+    act2l2: 'ACT Math Level 2', addmath: 'IGCSE Add Math (0606 / 4PM1)',
+    'alevel-p1': 'A-Level Pure 1 (P1 · WMA11)', 'alevel-p2': 'A-Level Pure 2 (P2 · WMA12)',
+    'alevel-p3': 'A-Level Pure 3 & 4 (P3 · WMA13/14)', 'alevel-m': 'A-Level Mechanics (M · M1/M2)',
+    'alevel-s1': 'A-Level Statistics 1 (S1 · WST01)', 'alevel-s2': 'A-Level Statistics 2 (S2 · WST02)',
+    gmat: 'GMAT™ Focus Math & Data Insights',
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
-    aslevel: 'AS Level Mathematics', calculus: 'Calculus',
-    edexcel: 'Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1)', est: 'EST I Math',
+    aslevel: 'AS Level Mathematics (A.S.)', calculus: 'Calculus',
+    edexcel: 'Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1)',
+    'edexcel-4ma1-f': 'Edexcel 4MA1 Foundation', 'edexcel-4ma1-h': 'Edexcel 4MA1 Higher',
+    'edexcel-4xma1': 'Edexcel 4XMA1 Modular', 'edexcel-4mb1': 'Edexcel Math B (4MB1)', 'edexcel-4pm1': 'Edexcel Further Pure (4PM1)',
+    est: 'EST I Math',
     est2: 'EST II Math Level 1', est2l2: 'EST II Math Level 2',
     gaten: 'English GAT & SAAT (Qiyas)', geo: 'Geometry',
     ibhl: 'IB Math HL (AA/AI)', ibsl: 'IB Math SL (AA/AI)',
@@ -40,12 +54,19 @@
   };
 
   var TRACK_NAMES_AR = {
-    a2level: 'الرياضيات المستوى المتقدم A2', act: 'رياضيات ACT', act2: 'رياضيات ACT المستوى الأول',
-    act2l2: 'رياضيات ACT المستوى الثاني', addmath: 'الرياضيات الإضافية (0606 / 4PM1)', gmat: 'جيمات (GMAT™ Focus) — الكمي ورؤى البيانات',
+    a2level: 'الرياضيات المستوى المتقدم AL2', act: 'رياضيات ACT', act2: 'رياضيات ACT المستوى الأول',
+    act2l2: 'رياضيات ACT المستوى الثاني', addmath: 'الرياضيات الإضافية (0606 / 4PM1)',
+    'alevel-p1': 'البحتة 1 (P1 · WMA11)', 'alevel-p2': 'البحتة 2 (P2 · WMA12)',
+    'alevel-p3': 'البحتة 3 و 4 (P3 · WMA13/14)', 'alevel-m': 'الميكانيكا (M · WME01/02)',
+    'alevel-s1': 'الإحصاء 1 (S1 · WST01)', 'alevel-s2': 'الإحصاء 2 (S2 · WST02)',
+    gmat: 'جيمات (GMAT™ Focus) — الكمي ورؤى البيانات',
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
-    aslevel: 'الرياضيات المستوى المتقدم التكميلي AS', calculus: 'حساب التفاضل والتكامل',
-    edexcel: 'رياضيات إدكسل الدولية IGCSE (4MA1 · 4XMA1 · 4MB1)', est: 'رياضيات EST I (مصر)',
+    aslevel: 'الرياضيات المستوى التكميلي A.S.', calculus: 'حساب التفاضل والتكامل',
+    edexcel: 'رياضيات إدكسل الدولية IGCSE (4MA1 · 4XMA1 · 4MB1)',
+    'edexcel-4ma1-f': 'إدكسل 4MA1 التأسيسي', 'edexcel-4ma1-h': 'إدكسل 4MA1 المتقدم',
+    'edexcel-4xma1': 'إدكسل 4XMA1 المعياري', 'edexcel-4mb1': 'إدكسل رياضيات B (4MB1)', 'edexcel-4pm1': 'إدكسل البحتة 4PM1',
+    est: 'رياضيات EST I (مصر)',
     est2: 'رياضيات EST II المستوى الأول', est2l2: 'رياضيات EST II المستوى الثاني',
     gaten: 'القدرات والتحصيلي باللغة الإنجليزية (GAT & SAAT)', geo: 'الهندسة الإقليدية',
     ibhl: 'رياضيات البكالوريا الدولية المستوى العالي IB HL',
@@ -84,14 +105,16 @@
       { domain: /prob|stat/i, title: 'Probability & Statistics', titleAr: 'الاحتمالات والإحصاء', url: '/igcse/?ch=igcse-stats', ix: 'Ogives & Boxplots' }
     ],
     aslevel: [
-      { domain: /pure|algebra|quad|diff|integ|trig/i, title: 'Pure Mathematics (P1/P2)', titleAr: 'الرياضيات البحتة', url: '/aslevel/?ch=as-quad', ix: 'Calculus & Functions' },
-      { domain: /mech|force|kinemat/i, title: 'Mechanics (Paper 4 / M1)', titleAr: 'الميكانيكا وحركة الأجسام', url: '/aslevel/?ch=as-kinematics', ix: 'Forces & Newton Laws' },
-      { domain: /prob|stat/i, title: 'Probability & Statistics (Paper 5 / S1)', titleAr: 'الإحصاء والاحتمالات', url: '/aslevel/?ch=as-stats', ix: 'Normal Distribution' }
+      { domain: /pure\s*2|iteration|trapez|log/i, title: 'Pure Mathematics 2 (P2 / WMA12)', titleAr: 'الرياضيات البحتة 2', url: '/aslevel/as-pure2/', ix: 'Trapezium & Iteration Explorer' },
+      { domain: /pure|algebra|quad|diff|integ|trig/i, title: 'Pure Mathematics 1 (P1 / WMA11)', titleAr: 'الرياضيات البحتة 1', url: '/aslevel/as-algebra/', ix: 'Calculus & Functions' },
+      { domain: /mech|force|kinemat|newton|energy/i, title: 'Mechanics (Paper 4 / WME01)', titleAr: 'الميكانيكا وحركة الأجسام', url: '/aslevel/as-mechanics/', ix: 'Forces & Newton Laws' },
+      { domain: /prob|stat|normal|binom|perm/i, title: 'Probability & Statistics 1 (Paper 5 / WST01)', titleAr: 'الإحصاء والاحتمالات S1', url: '/aslevel/as-normdist/', ix: 'Normal Distribution' }
     ],
     a2level: [
-      { domain: /alg|func|log|exp|trig/i, title: 'Algebra, Logs & Advanced Trig', titleAr: 'الجبر واللوغاريتمات والمثلثات', url: '/a2level/?ch=a2-alg', ix: 'Modulus & Trig Explorer' },
-      { domain: /diff|integ|calc|de/i, title: 'Differentiation, Integration & DEs', titleAr: 'التفاضل والتكامل والمعادلات التفاضلية', url: '/a2level/?ch=a2-integ', ix: 'Calculus Explorer' },
-      { domain: /vec|complex|stat|poisson/i, title: 'Vectors, Complex Numbers & S2', titleAr: 'المتجهات والأعداد المركبة والإحصاء', url: '/a2level/?ch=a2-complex', ix: 'Argand Diagram Explorer' }
+      { domain: /alg|func|log|exp|trig/i, title: 'Algebra, Logs & Advanced Trig (P3)', titleAr: 'الجبر واللوغاريتمات والمثلثات', url: '/a2level/a2l-functions/', ix: 'Modulus & Trig Explorer' },
+      { domain: /diff|integ|calc|de|numer/i, title: 'Differentiation, Integration & DEs (P3/P4)', titleAr: 'التفاضل والتكامل والمعادلات التفاضلية', url: '/a2level/a2l-integ/', ix: 'Calculus Explorer' },
+      { domain: /mech|moment|project|impulse/i, title: 'A-Level Mechanics (Paper 4 / WME02)', titleAr: 'ميكانيكا المستوى المتقدم M2', url: '/a2level/a2l-mechanics/', ix: 'Projectile Trajectory Explorer' },
+      { domain: /vec|complex|stat|poisson|sampl|hypoth/i, title: 'Vectors, Complex Numbers & S2', titleAr: 'المتجهات والأعداد المركبة والإحصاء S2', url: '/a2level/a2l-complex/', ix: 'Argand Diagram Explorer' }
     ],
     calculus: [
       { domain: /limit|cont/i, title: 'Limits & Continuity', titleAr: 'النهايات والاتصال', url: '/calculus/?ch=ch-limits', ix: 'Limits & Tangent Visualizer' },
@@ -685,7 +708,7 @@
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }
-    if (trackId === 'igcse' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath') {
+    if (trackId === 'igcse' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath' || (DIAG_BANK_MAP && DIAG_BANK_MAP[trackId])) {
       if (pct >= 85) return '9 / A* (Distinction)';
       if (pct >= 72) return '8 / A (Merit)';
       if (pct >= 58) return '6–7 / B (Proficient)';
@@ -1088,6 +1111,7 @@
   // ── Public Global Diagnostic Methods ─────────────────────────────────
   window.openDiagnosticTest = function (trackId) {
     trackId = trackId || window.CLIPSAT_TRACK || 'sat';
+    var bankId = DIAG_BANK_MAP[trackId] || trackId;
     var overlay = getOrCreateModal();
     overlay.classList.add('show');
     overlay.innerHTML = '<div class="cs-diag-card cs-diag-loading">'
@@ -1096,14 +1120,14 @@
       + '</div>';
 
     var loadBank = (window.CS_loadTrackBank && typeof window.CS_loadTrackBank === 'function')
-      ? window.CS_loadTrackBank(trackId)
+      ? window.CS_loadTrackBank(bankId)
       : Promise.resolve();
     var loadFigs = (typeof window._ensureFigures === 'function')
       ? window._ensureFigures().catch(function () { })
       : Promise.resolve();
 
     Promise.all([loadBank, loadFigs]).then(function () {
-      var bank = window.fullExamBank && window.fullExamBank[trackId];
+      var bank = window.fullExamBank && (window.fullExamBank[trackId] || window.fullExamBank[bankId]);
       var rawPool = (bank && bank.pool) ? bank.pool : [];
       if (!rawPool.length) {
         overlay.innerHTML = '<div class="cs-diag-card">'

@@ -370,6 +370,12 @@ Object.keys(migratedContent).sort().forEach((view) => {
   ['edexcel-4xma1', 'Edexcel Modular 4XMA1 (4WM1 & 4WM2)', 'إدكسل المعياري 4XMA1', ['edexcel', '4xma1', '4wm1', '4wm2', 'modular']],
   ['edexcel-4mb1', 'Edexcel Mathematics B (4MB1)', 'إدكسل الدولية رياضيات B (4MB1)', ['edexcel', '4mb1', 'matrices', 'factor theorem']],
   ['edexcel-4pm1', 'Edexcel Further Pure Mathematics (4PM1)', 'إدكسل الرياضيات البحتة 4PM1', ['edexcel', '4pm1', 'further pure']],
+  ['alevel-p1', 'A-Level Pure Mathematics 1 (P1 · 9709/1 & WMA11)', 'الرياضيات البحتة 1 (P1 · WMA11)', ['alevel', 'p1', 'pure 1', 'wma11', '9709', 'aslevel']],
+  ['alevel-p2', 'A-Level Pure Mathematics 2 (P2 · 9709/2 & WMA12)', 'الرياضيات البحتة 2 (P2 · WMA12)', ['alevel', 'p2', 'pure 2', 'wma12', '9709', 'aslevel']],
+  ['alevel-p3', 'A-Level Pure Mathematics 3 & 4 (P3 · WMA13/14)', 'الرياضيات البحتة 3 و 4 (P3 · WMA13/14)', ['alevel', 'p3', 'p4', 'pure 3', 'wma13', 'wma14', '9709', 'a2level']],
+  ['alevel-m', 'A-Level Mechanics (M · 9709/4 & WME01/02)', 'الميكانيكا (M · Paper 4 · WME01/02)', ['alevel', 'mechanics', 'm1', 'm2', 'wme01', 'wme02', '9709', 'projectiles', 'moments']],
+  ['alevel-s1', 'A-Level Statistics 1 (S1 · 9709/5 & WST01)', 'الاحتمالات والإحصاء 1 (S1 · WST01)', ['alevel', 's1', 'statistics 1', 'wst01', '9709', 'normal', 'binomial']],
+  ['alevel-s2', 'A-Level Statistics 2 (S2 · 9709/6 & WST02)', 'الاحتمالات والإحصاء 2 (S2 · WST02)', ['alevel', 's2', 'statistics 2', 'wst02', '9709', 'poisson', 'hypothesis']],
 ].forEach(([slug, title, titleAr, keywords]) => {
   searchIndex.push({ view: slug, chapter: slug, title, titleAr, url: `/${slug}/`, keywords });
 });
@@ -573,13 +579,26 @@ const combinedShellSrc = [
         },
         {
           id: 'uk-cambridge',
-          en: 'Cambridge IGCSE & A-Level',
-          ar: 'مناهج كامبريدج الدولية',
+          en: 'Cambridge IGCSE',
+          ar: 'مناهج كامبريدج IGCSE',
           tracks: [
             { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580' },
-            { id: 'addmath', code: '0606', en: 'Cambridge Additional Math 0606', ar: 'كامبريدج الإضافية 0606' },
-            { id: 'aslevel', code: 'AS', en: 'Cambridge AS Level', ar: 'مستوى كامبريدج AS' },
-            { id: 'a2level', code: 'A2', en: 'Cambridge A2 Level', ar: 'مستوى كامبريدج A2' }
+            { id: 'addmath', code: '0606', en: 'Cambridge Additional Math 0606', ar: 'كامبريدج الإضافية 0606' }
+          ]
+        },
+        {
+          id: 'uk-alevel',
+          en: 'A-Level · AS & AL2 (P1–P3, M, S1–S2)',
+          ar: 'المستوى المتقدم A-Level (A.S. و AL2)',
+          tracks: [
+            { id: 'aslevel', code: 'A.S.', en: 'AS Level Math (9709 & IAL)', ar: 'المستوى التكميلي A.S. (P1·P2·M·S1)' },
+            { id: 'a2level', code: 'AL2', en: 'A2 Level Math (9709 & IAL)', ar: 'المستوى المتقدم AL2 (P3·M·S2)' },
+            { id: 'alevel-p1', code: 'P1', en: 'Pure 1 (9709/1 · WMA11)', ar: 'البحتة 1 (P1 · WMA11)' },
+            { id: 'alevel-p2', code: 'P2', en: 'Pure 2 (9709/2 · WMA12)', ar: 'البحتة 2 (P2 · WMA12)' },
+            { id: 'alevel-p3', code: 'P3', en: 'Pure 3 & 4 (9709/3 · WMA13/14)', ar: 'البحتة 3 و 4 (P3 · WMA13/14)' },
+            { id: 'alevel-m', code: 'M', en: 'Mechanics (9709/4 · WME01/02)', ar: 'الميكانيكا (M · WME01/02)' },
+            { id: 'alevel-s1', code: 'S1', en: 'Statistics 1 (9709/5 · WST01)', ar: 'الإحصاء 1 (S1 · WST01)' },
+            { id: 'alevel-s2', code: 'S2', en: 'Statistics 2 (9709/6 · WST02)', ar: 'الإحصاء 2 (S2 · WST02)' }
           ]
         },
         {
@@ -779,7 +798,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 37 مسارًا…' : 'Filter all 37 courses…';
+      var filterPh = ar ? 'تصفية الـ 43 مسارًا…' : 'Filter all 43 courses…';
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -807,7 +826,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (37 مسارًا)' : 'Overview · All 37 Tracks';
+      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (43 مسارًا)' : 'Overview · All 43 Tracks';
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -920,7 +939,7 @@ const combinedShellSrc = [
           var expBtn = mobPanel.querySelector('.nav-tree-expall');
           if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
           var flt = mobPanel.querySelector('.nav-tree-filter');
-          if (flt) flt.setAttribute('placeholder', ar ? 'تصفية الـ 37 مسارًا…' : 'Filter all 37 courses…');
+          if (flt) flt.setAttribute('placeholder', ar ? 'تصفية الـ 43 مسارًا…' : 'Filter all 43 courses…');
         }
         renderTreeBody(mobPanel.querySelector('.nav-tree-scroll'));
       }
@@ -1190,7 +1209,7 @@ const combinedShellSrc = [
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
       est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
-      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1',gaten:'gaten',olympiad:'olympiad',home:''
+      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2',gaten:'gaten',olympiad:'olympiad',home:''
     };
     var CURRENT = window.CLIPSAT_TRACK || 'home';
     var ACTIVE_CH = window.CLIPSAT_CHAPTER_ID || '';

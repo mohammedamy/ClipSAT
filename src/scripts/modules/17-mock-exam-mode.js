@@ -519,7 +519,13 @@
       'edexcel-4xma1-f': 'edexcel',
       'edexcel-4xma1-h': 'edexcel',
       'edexcel-4mb1': 'edexcel',
-      'edexcel-4pm1': 'addmath'
+      'edexcel-4pm1': 'addmath',
+      'alevel-p1': 'aslevel',
+      'alevel-p2': 'aslevel',
+      'alevel-p3': 'a2level',
+      'alevel-m': 'aslevel',
+      'alevel-s1': 'aslevel',
+      'alevel-s2': 'a2level'
     };
     return m[viewId] || viewId;
   }
@@ -628,13 +634,24 @@
       { name: 'AP® Statistics — Section II Multi-Part Free Response', minutes: 90, qCount: 4, calc: true, structuredOnly: true }
     ],
     aslevel: [
-      { name: 'Paper 1 — Pure Maths 1 (Cambridge 9709)', minutes: 105, qCount: 12, calc: true, domains: ['pure', 'algebra', 'quadratic', 'trigonometry', 'sequence', 'series', 'differentiation', 'integration'] },
-      { name: 'Paper 4 — Mechanics 1 (Cambridge 9709)', minutes: 75, qCount: 10, calc: true, domains: ['mechanic', 'forces', 'newton', 'energy', 'kinematics', 'work', 'power'] },
-      { name: 'Paper 5 — Statistics 1 (Cambridge 9709)', minutes: 75, qCount: 10, calc: true, domains: ['statistic', 'normal', 'binomial', 'permutation', 'combination', 'probability'] }
+      { name: 'Cambridge 9709 — Paper 1 (Pure Mathematics 1)', minutes: 115, qCount: 11, calc: true, domains: ['Indices, Surds', 'Simultaneous', 'Graphs', 'Coordinate', 'Trigonometry', 'Differentiation', 'Circular', 'Sequences'] },
+      { name: 'Cambridge 9709 — Paper 2 (Pure Mathematics 2)', minutes: 75, qCount: 8, calc: true, domains: ['Pure Mathematics 2'] },
+      { name: 'Cambridge 9709 — Paper 4 (Mechanics)', minutes: 75, qCount: 7, calc: true, bankId: 'aslevel', domains: ['Forces', 'Newton', 'Energy', 'Kinematics'] },
+      { name: 'Cambridge 9709 — Paper 5 (Probability & Statistics 1)', minutes: 75, qCount: 7, calc: true, domains: ['Data', 'Permutations', 'Probability', 'Discrete', 'Binomial', 'Normal'] },
+      { name: 'Edexcel IAL — Pure Mathematics 1 (WMA11)', minutes: 90, qCount: 10, calc: true, domains: ['Indices, Surds', 'Simultaneous', 'Graphs', 'Coordinate', 'Circular', 'Trigonometry', 'Differentiation'] },
+      { name: 'Edexcel IAL — Pure Mathematics 2 (WMA12)', minutes: 90, qCount: 9, calc: true, domains: ['Pure Mathematics 2', 'Sequences', 'Series', 'Trigonometry', 'Differentiation'] },
+      { name: 'Edexcel IAL — Mechanics 1 (WME01)', minutes: 90, qCount: 8, calc: true, bankId: 'aslevel', domains: ['Forces', 'Newton', 'Kinematics'] },
+      { name: 'Edexcel IAL — Statistics 1 (WST01)', minutes: 90, qCount: 7, calc: true, domains: ['Data', 'Probability', 'Discrete', 'Normal'] }
     ],
     a2level: [
-      { name: 'Paper 3 — Pure Maths 3 (Cambridge 9709)', minutes: 110, qCount: 12, calc: true, domains: ['pure', 'complex', 'vector', 'differential equation', 'integration', 'series', 'numerical'] },
-      { name: 'Paper 6 — Statistics 2 (Cambridge 9709)', minutes: 75, qCount: 10, calc: true, domains: ['poisson', 'continuous random', 'sampling', 'hypothesis', 'estimation'] }
+      { name: 'Cambridge 9709 — Paper 3 (Pure Mathematics 3)', minutes: 110, qCount: 11, calc: true, domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Algebra', 'Complex', 'Vectors', 'Numerical', 'Differential'] },
+      { name: 'Cambridge 9709 — Paper 4 (A-Level Mechanics)', minutes: 75, qCount: 7, calc: true, bankId: 'a2level', domains: ['Mechanics: Momentum'] },
+      { name: 'Cambridge 9709 — Paper 5 (Probability & Statistics 1)', minutes: 75, qCount: 7, calc: true, bankId: 'aslevel', domains: ['Data', 'Permutations', 'Probability', 'Discrete', 'Binomial', 'Normal'] },
+      { name: 'Cambridge 9709 — Paper 6 (Probability & Statistics 2)', minutes: 75, qCount: 7, calc: true, domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] },
+      { name: 'Edexcel IAL — Pure Mathematics 3 (WMA13)', minutes: 90, qCount: 9, calc: true, domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Numerical'] },
+      { name: 'Edexcel IAL — Pure Mathematics 4 (WMA14)', minutes: 90, qCount: 8, calc: true, domains: ['Algebra', 'Integration', 'Vectors', 'Differential'] },
+      { name: 'Edexcel IAL — Mechanics 2 (WME02)', minutes: 90, qCount: 8, calc: true, bankId: 'a2level', domains: ['Mechanics: Momentum'] },
+      { name: 'Edexcel IAL — Statistics 2 (WST02)', minutes: 90, qCount: 7, calc: true, domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] }
     ],
     ibsl: [
       { name: 'IB Math AA SL — Paper 1 (No Calculator)', minutes: 90, qCount: 9, calc: false, courseFilter: 'ib-aa-sl', paperFilter: 'P1' },
@@ -764,6 +781,12 @@
   PAPERS['edexcel-4xma1-h'] = PAPERS.edexcel.slice(6, 8);
   PAPERS['edexcel-4mb1'] = PAPERS.edexcel.slice(8, 10);
   PAPERS['edexcel-4pm1'] = PAPERS.addmath.slice(2, 4);
+  PAPERS['alevel-p1'] = [PAPERS.aslevel[0], PAPERS.aslevel[4]];
+  PAPERS['alevel-p2'] = [PAPERS.aslevel[1], PAPERS.aslevel[5]];
+  PAPERS['alevel-p3'] = [PAPERS.a2level[0], PAPERS.a2level[4], PAPERS.a2level[5]];
+  PAPERS['alevel-m']  = [PAPERS.aslevel[2], PAPERS.a2level[1], PAPERS.aslevel[6], PAPERS.a2level[6]];
+  PAPERS['alevel-s1'] = [PAPERS.aslevel[3], PAPERS.aslevel[7]];
+  PAPERS['alevel-s2'] = [PAPERS.a2level[3], PAPERS.a2level[7]];
 
   function _ensureBank(viewId) {
     var canonicalId = _resolveBankTrack(viewId);
@@ -3554,7 +3577,11 @@
       var gmatSec = Math.max(60, Math.min(90, Math.round(60 + p * 30)));
       return { label: 'Projected GMAT™ Focus Scale', value: gmatTotal + ' / 805 (Q/DI ' + gmatSec + ')', badge: gmatTotal >= 685 ? 'Elite' : (gmatTotal >= 605 ? 'Competitive' : 'Developing') };
     }
-    if (baseTrack === 'igcse' || baseTrack === 'edexcel' || baseTrack === 'aslevel' || baseTrack === 'a2level' || baseTrack === 'addmath') {
+    if (baseTrack === 'aslevel' || baseTrack === 'a2level') {
+      var alG = p >= 0.88 ? 'Grade A* (90–100 PUM)' : p >= 0.78 ? 'Grade A (80–89 PUM)' : p >= 0.68 ? 'Grade B (70–79 PUM)' : p >= 0.58 ? 'Grade C (60–69 PUM)' : p >= 0.48 ? 'Grade D (50–59 PUM)' : p >= 0.38 ? 'Grade E (40–49 PUM)' : 'Ungraded (U)';
+      return { label: 'Projected A-Level / IAL Grade', value: alG, badge: p >= 0.78 ? 'Distinction' : p >= 0.48 ? 'Passing' : 'Needs Review' };
+    }
+    if (baseTrack === 'igcse' || baseTrack === 'edexcel' || baseTrack === 'addmath') {
       var g = p >= 0.85 ? 'Grade 9 (A*)' : p >= 0.72 ? 'Grade 8 (A)' : p >= 0.60 ? 'Grade 7 (A)' : p >= 0.50 ? 'Grade 6 (B)' : 'Grade 5 (C)';
       return { label: (baseTrack === 'addmath' ? 'Projected Cambridge Grade (0606 / 4PM1)' : baseTrack === 'edexcel' ? 'Projected Edexcel 4MA1 Grade' : 'Projected Cambridge Grade'), value: g, badge: p >= 0.72 ? 'Distinction' : 'Passing' };
     }

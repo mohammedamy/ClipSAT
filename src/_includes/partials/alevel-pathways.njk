@@ -1,0 +1,117 @@
+{% set _lp = '/ar' if pageLocale == 'ar' else '' %}
+<div class="cs-igcse-pathways" role="region" aria-label="{% if pageLocale == 'ar' %}مسارات وأوراق المستوى المتقدم AS و AL2 (P1–P3، الميكانيكا، الإحصاء S1–S2){% else %}Official Cambridge 9709 &amp; Pearson Edexcel IAL A-Level Pathways (A.S., AL2, P1, P2, P3, M, S1, S2){% endif %}">
+  <div class="cs-ip-head">
+    <div>
+      <span class="cs-ip-kicker">{% if pageLocale == 'ar' %}المستوى المتقدم الكامل · كامبريدج 9709 وإدكسل IAL · وحدات A.S. و AL2{% else %}COMPLETE A-LEVEL SUITE · CAMBRIDGE 9709 &amp; PEARSON EDEXCEL IAL · UNITS P1–P3 · M · S1–S2{% endif %}</span>
+      <h3>{% if pageLocale == 'ar' %}اختر ورقة المستوى المتقدم (A.S. / AL2) أو الوحدة للتدريب والمحاكاة الفورية (CBT){% else %}Launch Any Official A-Level Paper or Component Hub (A.S. · AL2 · P1 · P2 · P3 · M · S1 · S2){% endif %}</h3>
+    </div>
+    <div class="cs-ip-nav-pills">
+      <a class="cs-ip-tab{% if trackId == 'aslevel' %} active{% endif %}" href="{{ _lp }}/aslevel/" data-prefetch="1">A.S. (AS)</a>
+      <a class="cs-ip-tab{% if trackId == 'a2level' %} active{% endif %}" href="{{ _lp }}/a2level/" data-prefetch="1">AL2 (A2)</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-p1' %} active{% endif %}" href="{{ _lp }}/alevel-p1/" data-prefetch="1">P1</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-p2' %} active{% endif %}" href="{{ _lp }}/alevel-p2/" data-prefetch="1">P2</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-p3' %} active{% endif %}" href="{{ _lp }}/alevel-p3/" data-prefetch="1">P3</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-m' %} active{% endif %}" href="{{ _lp }}/alevel-m/" data-prefetch="1">M</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-s1' %} active{% endif %}" href="{{ _lp }}/alevel-s1/" data-prefetch="1">S1</a>
+      <a class="cs-ip-tab{% if trackId == 'alevel-s2' %} active{% endif %}" href="{{ _lp }}/alevel-s2/" data-prefetch="1">S2</a>
+      <a class="cs-ip-tab" href="{{ _lp }}/igcse/" data-prefetch="1">← IGCSE / Edexcel</a>
+    </div>
+  </div>
+
+  <div class="cs-ip-grid">
+    <div class="cs-ip-card{% if trackId == 'alevel-p1' or trackId == 'aslevel' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">PURE 1 · P1</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}إلزامية AS · 9709/1 و WMA11{% else %}Core AS · 9709/1 &amp; WMA11{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الرياضيات البحتة 1 (P1 · WMA11){% else %}Pure Mathematics 1 (P1 · 9709/1 &amp; WMA11){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}التربيعيات، الدوال، الهندسة الإحداثية، القياس الدائري، المثلثات والتفاضل والتكامل الأساسي.{% else %}Quadratics, functions, coordinate geometry, circular measure, trigonometry, binomial series &amp; calculus.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-p1',0)">💻 9709 P1</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-p1',1)">💻 WMA11</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-p1/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار P1 ←{% else %}P1 Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'alevel-p2' or trackId == 'aslevel' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">PURE 2 · P2</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}أساسي AS · 9709/2 و WMA12{% else %}AS Pure · 9709/2 &amp; WMA12{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الرياضيات البحتة 2 (P2 · WMA12){% else %}Pure Mathematics 2 (P2 · 9709/2 &amp; WMA12){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}قسمة كثيرات الحدود، القيمة المطلقة، اللوغاريتمات، الدوال الأسية، قاعدة شبه المنحرف والتكرار العددي.{% else %}Factor &amp; remainder theorems, modulus, exponentials/logs, sec/cosec/cot, trapezium rule &amp; iteration.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-p2',0)">💻 9709 P2</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-p2',1)">💻 WMA12</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-p2/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار P2 ←{% else %}P2 Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'alevel-p3' or trackId == 'a2level' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">PURE 3 &amp; 4 · P3</span>
+        <span class="cs-ip-badge teal">{% if pageLocale == 'ar' %}المستوى AL2 · 9709/3 و WMA13/14{% else %}AL2 Core · 9709/3 &amp; WMA13/14{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الرياضيات البحتة 3 و 4 (P3 · AL2){% else %}Pure Mathematics 3 &amp; 4 (P3 · WMA13 &amp; WMA14){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}الكسور الجزئية، الأعداد المركبة، المتجهات ثلاثية الأبعاد، التكامل المتقدم والمعادلات التفاضلية.{% else %}Partial fractions, parametric differentiation, integration by parts/substitution, 3D vectors, complex numbers &amp; DEs.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-p3',0)">💻 9709 P3</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('alevel-p3',1)">💻 WMA13</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('alevel-p3',2)">💻 WMA14</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-p3/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار P3 ←{% else %}P3 Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'alevel-m' or trackId == 'aslevel' or trackId == 'a2level' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">MECHANICS · M</span>
+        <span class="cs-ip-badge amber">{% if pageLocale == 'ar' %}تطبيقي AS/AL2 · 9709/4 و WME01/02{% else %}Applied · 9709/4 &amp; WME01/02{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الميكانيكا (M · WME01 و WME02){% else %}Mechanics (M · Paper 4, M1 &amp; M2){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}الحركة، قوانين نيوتن، الشغل والطاقة، كمية الحركة، المقذوفات والعزوم والاتزان الجاسئ.{% else %}Kinematics, Newton's laws, connected particles, energy/power, linear momentum, projectiles &amp; moments.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-m',0)">💻 AS M1</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-m',1)">💻 A2 M2</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('alevel-m',2)">💻 WME01</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('alevel-m',3)">💻 WME02</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-m/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار M ←{% else %}Mechanics Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'alevel-s1' or trackId == 'aslevel' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">STATS 1 · S1</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}تطبيقي AS · 9709/5 و WST01{% else %}Applied AS · 9709/5 &amp; WST01{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الإحصاء والاحتمالات 1 (S1 · WST01){% else %}Probability &amp; Statistics 1 (S1 · 9709/5 &amp; WST01){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}تمثيل البيانات، التباديل والتوافيق، الاحتمالات، المتغيرات المتقطعة، توزيع ذي الحدين والطبيعي.{% else %}Data coding, permutations &amp; combinations, conditional probability, Binomial/Geometric &amp; Normal Z-scores.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-s1',0)">💻 9709 S1</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-s1',1)">💻 WST01</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-s1/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار S1 ←{% else %}S1 Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'alevel-s2' or trackId == 'a2level' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">STATS 2 · S2</span>
+        <span class="cs-ip-badge teal">{% if pageLocale == 'ar' %}تطبيقي AL2 · 9709/6 و WST02{% else %}Applied AL2 · 9709/6 &amp; WST02{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}الإحصاء والاحتمالات 2 (S2 · WST02){% else %}Probability &amp; Statistics 2 (S2 · 9709/6 &amp; WST02){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}توزيع بواسون، المتغيرات العشوائية المتصلة، المعاينة والتقدير، واختبارات الفرضيات.{% else %}Poisson distribution &amp; approximations, continuous random variables, Central Limit Theorem &amp; hypothesis testing.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-s2',0)">💻 9709 S2</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('alevel-s2',1)">💻 WST02</button>
+        <a class="cs-ip-link" href="{{ _lp }}/alevel-s2/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار S2 ←{% else %}S2 Hub →{% endif %}</a>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin:12px 0 0;font-size:.82rem;color:var(--muted,#64748b);line-height:1.5">
+    {% if pageLocale == 'ar' %}
+      <strong>مسارات الشهادة الرسمية:</strong> كامبريدج AS (<code>P1+P2</code> أو <code>P1+M</code> أو <code>P1+S1</code>) · كامبريدج A-Level الكامل AL2 (<code>P1+P3+M+S1</code> أو <code>P1+P3+S1+S2</code>) · إدكسل IAL (<code>XMA01</code>: وحدتا P1+P2 + وحدة تطبيقية · <code>YMA01</code>: P1+P2+P3+P4 + زوجان تطبيقيان M1+S1 / M1+M2 / S1+S2).
+    {% else %}
+      <strong>Official Route Combinations:</strong> Cambridge 9709 AS (<code>P1+P2</code>, <code>P1+M</code>, or <code>P1+S1</code>) · Full A-Level AL2 (<code>P1+P3+M+S1</code> or <code>P1+P3+S1+S2</code>) · Edexcel IAL Cash-in (<code>XMA01</code> = P1+P2 + 1 applied; <code>YMA01</code> = P1+P2+P3+P4 + M1+S1 / M1+M2 / S1+S2).
+    {% endif %}
+  </p>
+</div>

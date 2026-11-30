@@ -1,0 +1,574 @@
+{
+  "id": "a2l-mechanics",
+  "chapterNumber": "M·1",
+  "railGroupLabel": {
+    "en": "Paper 4 / M2 · Mechanics (M)",
+    "ar": "الورقة 4 / M2 · الميكانيكا (M)"
+  },
+  "title": {
+    "en": "Mechanics (Paper 4 & M2): Momentum, Projectiles, Moments & Variable Acceleration",
+    "ar": "الميكانيكا (الورقة 4 و M2): الزخم والمقذوفات والعزوم والتسارع المتغير"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "a2-tag",
+    "badgeClassName": "a2-paper",
+    "emoji": "⚙️",
+    "category": "Mechanics — Cambridge 9709 Paper 4 & Edexcel IAL M2 (WME02)",
+    "weightBadge": "M",
+    "topics": [
+      "Linear momentum, impulse & direct collisions",
+      "2D projectile trajectory, max height & range",
+      "Moments, centres of mass & rigid-body ladders",
+      "Calculus kinematics & inclined-plane power"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "Advanced Level Mechanics (completed at either AS or AL2 in Cambridge 9709 Paper 4, and extended by Pearson Edexcel IAL Mechanics 2 WME02) unifies conservation of linear momentum and impulse, two-dimensional projectile motion under gravity, equilibrium of rigid bodies via moments and friction, centres of mass, and variable acceleration with \\(v\\frac{dv}{dx}\\) and tractive power \\(P = Fv\\).",
+          "ar": "يربط مساق الميكانيكا المتقدم (الورقة 4 في كامبريدج 9709 ووحدة الميكانيكا الثانية لإدكسل WME02) بين حفظ الزخم الخطي والدفع والتصادمات المباشرة، وحركة المقذوفات ثنائية الأبعاد تحت تأثير الجاذبية، واتزان الأجسام الصلبة بالعزوم والاحتكاك، ومراكز الكتلة، والتسارع المتغير والقدرة الميكانيكية \\(P = Fv\\)."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "▲ Core Mechanics Equations — Projectiles, Momentum, Moments & Power",
+          "ar": "▲ القوانين الأساسية — المقذوفات والزخم والعزوم والقدرة"
+        },
+        "body": {
+          "en": "<p><strong>1. Linear Momentum &amp; Restitution:</strong> \\(m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2\\); impulse \\(I = mv - mu = \\int F\\,dt\\); Newton's experimental law \\(v_2 - v_1 = e(u_1 - u_2)\\).<br><strong>2. 2D Projectiles (launch speed \\(u\\), angle \\(\\alpha\\)):</strong> \\(x = (u\\cos\\alpha)t\\), \\(y = (u\\sin\\alpha)t - \\tfrac{1}{2}gt^2\\), range on horizontal ground \\(R = \\frac{u^2\\sin 2\\alpha}{g}\\), trajectory equation \\(y = x\\tan\\alpha - \\frac{gx^2}{2u^2\\cos^2\\alpha}\\).<br><strong>3. Rigid-Body Equilibrium:</strong> \\(\\sum F_x = 0\\), \\(\\sum F_y = 0\\), and \\(\\sum \\tau_P = 0\\) (sum of clockwise moments = sum of anticlockwise moments about any pivot \\(P\\)).<br><strong>4. Variable Acceleration &amp; Power:</strong> \\(a = \\frac{dv}{dt} = v\\frac{dv}{dx}\\), tractive driving force \\(D = \\frac{P}{v}\\).</p>",
+          "ar": "<p><strong>1. الزخم الخطي والارتداد:</strong> \\(m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2\\)، والدفع \\(I = mv - mu\\)، ومعامل الارتداد \\(v_2 - v_1 = e(u_1 - u_2)\\).<br><strong>2. حركة المقذوفات ثنائية الأبعاد:</strong> \\(x = (u\\cos\\alpha)t\\) و\\(y = (u\\sin\\alpha)t - \\tfrac{1}{2}gt^2\\) والمدى الأفقي \\(R = \\frac{u^2\\sin 2\\alpha}{g}\\).<br><strong>3. اتزان الجسم الصلب:</strong> محصلة القوى الأفقية والرأسية تساوي صفراً ومجموع العزوم مع عقارب الساعة يساوي عكسها.<br><strong>4. التسارع المتغير والقدرة:</strong> \\(a = \\frac{dv}{dt} = v\\frac{dv}{dx}\\) وقوة الدفع \\(D = \\frac{P}{v}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Deep Conceptual Intuition — Independence of Orthogonal Motion & Vector Momentum",
+          "ar": "● الفهم المفاهيمي العميق — استقلال المركّبتين الأفقية والرأسية وحفظ الزخم"
+        },
+        "body": {
+          "en": "<p>In standard projectile modeling without air resistance, gravity acts strictly vertically (\\(a_x = 0, a_y = -g\\)), which decouples the horizontal uniform motion from vertical constant-acceleration motion linked only by time \\(t\\). Notice that \\(y = x\\tan\\alpha - \\frac{gx^2}{2u^2}(1 + \\tan^2\\alpha)\\) is quadratic in both \\(x\\) and \\(\\tan\\alpha\\). For rigid rods and ladders in limiting equilibrium, taking moments directly about the rough ground contact cancels both the unknown normal reaction \\(R\\) and friction \\(F_{\\max} = \\mu R\\), isolating the upper wall reaction in one step.</p>",
+          "ar": "<p>في نموذج المقذوفات المثالي تعمل الجاذبية رأسياً فقط (\\(a_x = 0, a_y = -g\\))، مما يفصل الحركة الأفقية المنتظمة عن الحركة الرأسية ويربطهما بالزمن \\(t\\). وعند دراسة اتزان السلم الخشن، فإن أخذ العزوم حول نقطة التماس السفلى يُلغي مباشرة مجهولي رد الفعل والاحتكاك معاً.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Projectile Trajectory y = x - 0.025x^2 (Launch Speed 14*sqrt(2) m/s at 45°)",
+          "xrange": [0, 44],
+          "yrange": [0, 14],
+          "fns": [
+            {
+              "fn": "x - 0.025*x*x",
+              "color": "var(--fig-indigo)",
+              "label": "y = x - 0.025x^2"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "Launch (0, 0)"
+            },
+            {
+              "x": 20,
+              "y": 10,
+              "label": "Apex (20, 10)"
+            },
+            {
+              "x": 40,
+              "y": 0,
+              "label": "Range (40, 0)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Symmetric parabolic trajectory \\(y = x - 0.025x^2\\) peaking at \\((20\\text{ m}, 10\\text{ m})\\) and landing at range \\(R = 40\\text{ m}\\).",
+          "ar": "مسار المقذوف المكافئ \\(y = x - 0.025x^2\\) حيث يبلغ أقصى ارتفاع \\(10\\text{ m}\\) عند المنتصف \\(x = 20\\text{ m}\\) والمدى الكلي \\(40\\text{ m}\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Variable Velocity Model v(t) = 6t - t^2 Over 0 <= t <= 6",
+          "xrange": [0, 6.5],
+          "yrange": [-1, 11],
+          "fns": [
+            {
+              "fn": "6*x - x*x",
+              "color": "var(--fig-amber)",
+              "label": "v(t) = 6t - t^2"
+            }
+          ],
+          "points": [
+            {
+              "x": 3,
+              "y": 9,
+              "label": "Max v = 9 at t = 3"
+            },
+            {
+              "x": 6,
+              "y": 0,
+              "label": "Rest t = 6"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Variable acceleration profile \\(v(t) = 6t - t^2\\): acceleration \\(\\frac{dv}{dt} = 6 - 2t\\) vanishes at peak speed \\(v = 9\\text{ m/s}\\).",
+          "ar": "منحنى السرعة المتغيرة \\(v(t) = 6t - t^2\\): ينعدم التسارع عند القمة \\(t = 3\\text{ s}\\) وتبلغ السرعة العظمى \\(9\\text{ m/s}\\)."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · 2D Projectile Trajectory, Range & Apex Lab",
+          "ar": "⊙ المختبر التفاعلي · مسار المقذوف والمدى وأقصى ارتفاع"
+        },
+        "canvasId": "a2lmechExCanvas",
+        "ariaLabel": {
+          "en": "2D Projectile trajectory range and apex interactive canvas",
+          "ar": "لوحة تفاعلية لمسار المقذوفات والمدى وأقصى ارتفاع"
+        },
+        "dataPanel": {
+          "btnId": "a2lmechExCanvas_dataBtn",
+          "panelId": "a2lmechExCanvas_dataPanel",
+          "descId": "a2lmechExCanvas_dataDesc",
+          "rowsId": "a2lmechExCanvas_dataRows",
+          "caption": {
+            "en": "Live ballistic telemetry for launch speed \\(u\\) and elevation angle \\(\\alpha\\)",
+            "ar": "بيانات حية لمسار المقذوف عند السرعة \\(u\\) والزاوية \\(\\alpha\\)"
+          },
+          "columns": [
+            {
+              "en": "Kinematic Quantity",
+              "ar": "الكمية الحركية"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "a2lmechExCanvas_s0",
+            "label": {
+              "en": "Launch Speed <b>\\(u\\) (m/s) =</b>",
+              "ar": "سرعة الإطلاق <b>\\(u\\) (م/ث) =</b>"
+            },
+            "min": 12,
+            "max": 28,
+            "value": 22,
+            "step": 1,
+            "valueDisplayId": "a2lmechExCanvas_v0",
+            "ariaLabel": {
+              "en": "Launch speed u in metres per second",
+              "ar": "سرعة الإطلاق u"
+            }
+          },
+          {
+            "id": "a2lmechExCanvas_s1",
+            "label": {
+              "en": "Launch Angle <b>\\(\\alpha\\) (°) =</b>",
+              "ar": "زاوية الإطلاق <b>\\(\\alpha\\) (°) =</b>"
+            },
+            "min": 15,
+            "max": 75,
+            "value": 45,
+            "step": 5,
+            "valueDisplayId": "a2lmechExCanvas_v1",
+            "ariaLabel": {
+              "en": "Launch angle alpha in degrees",
+              "ar": "زاوية الإطلاق"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "a2lmechExCanvas_r0",
+            "label": {
+              "en": "Horizontal Range \\(R = \\frac{u^2\\sin 2\\alpha}{g}\\)",
+              "ar": "المدى الأفقي \\(R\\)"
+            },
+            "colorClass": "indigo",
+            "value": "49.4 m"
+          },
+          {
+            "id": "a2lmechExCanvas_r1",
+            "label": {
+              "en": "Maximum Height \\(H = \\frac{u^2\\sin^2\\alpha}{2g}\\)",
+              "ar": "أقصى ارتفاع \\(H\\)"
+            },
+            "colorClass": "amber",
+            "value": "12.35 m"
+          },
+          {
+            "id": "a2lmechExCanvas_r2",
+            "label": {
+              "en": "Time of Flight \\(T = \\frac{2u\\sin\\alpha}{g}\\)",
+              "ar": "زمن التحليق \\(T\\)"
+            },
+            "colorClass": "teal",
+            "value": "3.17 s"
+          }
+        ],
+        "note": {
+          "en": "Adjust speed \\(u\\) and angle \\(\\alpha\\) (with \\(g = 9.8\\text{ m/s}^2\\)) and observe how \\(\\alpha = 45^\\circ\\) maximises horizontal range on level ground.",
+          "ar": "عدّل السرعة \\(u\\) والزاوية \\(\\alpha\\) ولاحظ أن الزاوية \\(45^\\circ\\) تعطي أكبر مدى أفقي على أرض مستوية."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "Newton's Restitution Law",
+              "ar": "قانون نيوتن للارتداد"
+            },
+            "value": {
+              "en": "\\(v_2 - v_1 = e(u_1 - u_2)\\)",
+              "ar": "\\(v_2 - v_1 = e(u_1 - u_2)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Maximum Horizontal Range",
+              "ar": "أقصى مدى أفقي"
+            },
+            "value": {
+              "en": "\\(R_{\\max} = \\dfrac{u^2}{g}\\;(\\alpha = 45^\\circ)\\)",
+              "ar": "\\(R_{\\max} = \\dfrac{u^2}{g}\\;(\\alpha = 45^\\circ)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Chain-Rule Acceleration",
+              "ar": "التسارع بدلالة الموضع"
+            },
+            "value": {
+              "en": "\\(a = \\dfrac{dv}{dt} = v\\dfrac{dv}{dx}\\)",
+              "ar": "\\(a = v\\dfrac{dv}{dx}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Moments Equilibrium",
+              "ar": "اتزان العزوم"
+            },
+            "value": {
+              "en": "\\(\\sum \\tau_{\\text{CW}} = \\sum \\tau_{\\text{ACW}}\\)",
+              "ar": "مجموع العزوم مع = ضد عقارب الساعة"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠ Common Mechanics Traps & Examiner Deductions",
+          "ar": "⚠ أخطاء شائعة في الميكانيكا وكيفية تجنبها"
+        },
+        "body": {
+          "en": "<p><strong>1. Sign convention in collisions:</strong> Always choose one positive direction before writing \\(m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2\\); opposite velocities MUST carry a negative sign.<br><strong>2. Impulse direction in vector rebounds:</strong> Impulse magnitude is \\(|m(v - u)|\\); if a ball rebounds opposite to its approach, \\(v\\) and \\(u\\) have opposite signs so \\(|v - (-u)| = |v + u|\\).<br><strong>3. Gravity constant:</strong> Cambridge 9709 Paper 4 takes \\(g = 10\\text{ m s}^{-2}\\) unless stated, whereas Edexcel IAL WME01/WME02 specifies \\(g = 9.8\\text{ m s}^{-2}\\)! Always check the front cover before rounding.</p>",
+          "ar": "<p><strong>1. إشارة الاتجاه في التصادم:</strong> ثبّت اتجاهاً موجباً واحداً قبل تطبيق حفظ الزخم، وأعطِ السرعات المعاكسة إشارة سالبة.<br><strong>2. الدفع عند الارتداد:</strong> إذا ارتد الجسم عكس حركته فإن تغيّر السرعة هو حاصل جمع السرعتين مقداريّاً.<br><strong>3. ثابت الجاذبية:</strong> تستخدم كامبريدج 9709 عادة \\(g = 10\\text{ m s}^{-2}\\) بينما تستخدم إدكسل \\(g = 9.8\\text{ m s}^{-2}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Why It Works — Impulse-Momentum & Trajectory Elimination",
+          "ar": "◆ الإثبات — نظرية الدفع والزخم ومعادلة المسار"
+        },
+        "body": {
+          "en": "<p>During a short impact between spheres \\(A\\) and \\(B\\), Newton's Third Law ensures internal contact forces are equal and opposite at every instant (\\(F_{AB} = -F_{BA}\\)). Integrating over contact time \\(\\Delta t\\) gives \\(\\int F_{AB}\\,dt = -\\int F_{BA}\\,dt\\), so total momentum change vanishes: \\(\\Delta p_A + \\Delta p_B = 0\\). For projectiles, eliminating \\(t = \\frac{x}{u\\cos\\alpha}\\) from \\(y = (u\\sin\\alpha)t - \\frac{1}{2}gt^2\\) yields \\(y = x\\tan\\alpha - \\frac{gx^2}{2u^2}\\sec^2\\alpha\\), confirming a concave-down parabola.</p>",
+          "ar": "<p>أثناء التصادم تؤثر الكرتان بقوتين متساويتين مقداراً ومتعاكستين اتجاهاً (قانون نيوتن الثالث)، وبالتكامل الزمني يتساوى التغير في الزخم بعكس الإشارة فيبقى الزخم الكلي محفوظاً. وبحذف الزمن \\(t = \\frac{x}{u\\cos\\alpha}\\) من معادلتي المقذوف نحصل على معادلة القطع المكافئ للمسار.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1 — Direct Collision & Coefficient of Restitution",
+          "ar": "مثال محلول 1 — التصادم المباشر ومعامل الارتداد"
+        },
+        "problem": {
+          "en": "Particle \\(A\\) (mass \\(3\\text{ kg}\\)) moving right at \\(6\\text{ m/s}\\) collides directly with particle \\(B\\) (mass \\(2\\text{ kg}\\)) moving left at \\(4\\text{ m/s}\\). Given coefficient of restitution \\(e = 0.6\\), find the post-collision velocities \\(v_A\\) and \\(v_B\\).",
+          "ar": "يتحرك جسيم \\(A\\) كتلته \\(3\\text{ kg}\\) يميناً بسرعة \\(6\\text{ m/s}\\) ويتصادم تصادماً مباشراً مع جسيم \\(B\\) كتلته \\(2\\text{ kg}\\) يتحرك يساراً بسرعة \\(4\\text{ m/s}\\). إذا كان معامل الارتداد \\(e = 0.6\\)، فأوجد سرعتيهما بعد التصادم."
+        },
+        "solution": {
+          "en": "<p>Taking right as positive: conservation of momentum gives \\(3(6) + 2(-4) = 3v_A + 2v_B \\implies 3v_A + 2v_B = 10\\). Restitution law: \\(v_B - v_A = 0.6(6 - (-4)) = 6 \\implies v_B = v_A + 6\\). Substituting: \\(3v_A + 2(v_A + 6) = 10 \\implies 5v_A = -2 \\implies v_A = -0.4\\text{ m/s}\\) (\\(0.4\\text{ m/s}\\) left) and \\(v_B = 5.6\\text{ m/s}\\) (right).</p>",
+          "ar": "<p>بأخذ اليمين اتجاهاً موجباً: \\(3v_A + 2v_B = 10\\)، ومن قانون الارتداد \\(v_B - v_A = 0.6(10) = 6\\). بالتعويض نجد \\(5v_A = -2\\) أي \\(v_A = -0.4\\text{ m/s}\\) (يساراً) و\\(v_B = 5.6\\text{ m/s}\\) (يميناً).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2 — Projectile Clearance & Impact Speed",
+          "ar": "مثال محلول 2 — حركة المقذوف فوق حاجز وسرعة الاصطدام"
+        },
+        "problem": {
+          "en": "A ball is projected from horizontal ground at \\(20\\text{ m/s}\\) at angle \\(30^\\circ\\) above horizontal (\\(g = 9.8\\text{ m/s}^2\\)). Find (a) the time of flight, (b) horizontal range, and (c) greatest height reached.",
+          "ar": "قُذفت كرة من سطح أفقي بسرعة \\(20\\text{ m/s}\\) وبزاوية \\(30^\\circ\\) فوق الأفق (\\(g = 9.8\\text{ m/s}^2\\)). أوجد زمن التحليق والمدى الأفقي وأقصى ارتفاع."
+        },
+        "solution": {
+          "en": "<p>Initial components: \\(u_x = 20\\cos 30^\\circ = 10\\sqrt{3}\\text{ m/s}\\), \\(u_y = 20\\sin 30^\\circ = 10\\text{ m/s}\\). (a) Ground at \\(y = 0\\): \\(10t - 4.9t^2 = 0 \\implies T = \\frac{10}{4.9} \\approx 2.04\\text{ s}\\). (b) Range \\(R = u_x T = 10\\sqrt{3} \\times 2.0408 \\approx 35.3\\text{ m}\\). (c) Max height \\(H = \\frac{u_y^2}{2g} = \\frac{100}{19.6} \\approx 5.10\\text{ m}\\).</p>",
+          "ar": "<p>المركبتان: \\(u_x = 10\\sqrt{3}\\) و\\(u_y = 10\\). زمن التحليق \\(T = \\frac{10}{4.9} \\approx 2.04\\text{ s}\\)، والمدى \\(R \\approx 35.3\\text{ m}\\)، وأقصى ارتفاع \\(H = \\frac{100}{19.6} \\approx 5.10\\text{ m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3 — Non-Uniform Beam Moments & Limiting Equilibrium",
+          "ar": "مثال محلول 3 — عزوم قضيب غير منتظم والاتزان الحرج"
+        },
+        "problem": {
+          "en": "A non-uniform rod \\(AB\\) of length \\(4\\text{ m}\\) and mass \\(12\\text{ kg}\\) rests horizontally in equilibrium on two supports at \\(A\\) and at \\(C\\) where \\(AC = 3\\text{ m}\\). If the reaction at \\(C\\) is twice the reaction at \\(A\\), find the distance of the centre of mass from \\(A\\) (take \\(g = 9.8\\text{ m/s}^2\\)).",
+          "ar": "يستقر قضيب غير منتظم \\(AB\\) طوله \\(4\\text{ m}\\) وكتلته \\(12\\text{ kg}\\) أفقياً على دعامتين عند \\(A\\) و\\(C\\) حيث \\(AC = 3\\text{ m}\\). إذا كان رد الفعل عند \\(C\\) مثلي رد الفعل عند \\(A\\)، فأوجد بُعد مركز الكتلة عن \\(A\\)."
+        },
+        "solution": {
+          "en": "<p>Let reactions be \\(R_A\\) and \\(R_C = 2R_A\\). Vertical equilibrium: \\(R_A + 2R_A = 12g \\implies 3R_A = 12g \\implies R_A = 4g,\\; R_C = 8g\\). Taking moments about \\(A\\): \\(12g \\cdot d = R_C \\cdot 3 = (8g)(3) \\implies d = 2.0\\text{ m}\\) from \\(A\\).</p>",
+          "ar": "<p>من اتزان القوى الرأسية \\(R_A + 2R_A = 12g \\implies R_C = 8g\\). وبأخذ العزوم حول \\(A\\): \\(12g \\cdot d = 8g(3) \\implies d = 2.0\\text{ m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4 — Variable Acceleration Using \\(a = v\\frac{dv}{dx}\\) & Tractive Power",
+          "ar": "مثال محلول 4 — التسارع المتغير بدلالة الموضع والقدرة"
+        },
+        "problem": {
+          "en": "A particle moves along the \\(x\\)-axis with velocity \\(v = 4\\) at \\(x = 0\\) and acceleration \\(a = -\\frac{2}{v}\\) (where \\(v > 0\\)). Find \\(v\\) when \\(x = 9\\text{ m}\\).",
+          "ar": "يتحرك جسيم على محور السينات بحيث \\(v = 4\\) عندما \\(x = 0\\) والتسارع \\(a = -\\frac{2}{v}\\) (حيث \\(v > 0\\)). أوجد السرعة عند \\(x = 9\\text{ m}\\)."
+        },
+        "solution": {
+          "en": "<p>Write \\(v\\frac{dv}{dx} = -\\frac{2}{v} \\implies v^2\\,dv = -2\\,dx\\). Integrating: \\(\\frac{v^3}{3} = -2x + C\\). At \\(x = 0, v = 4\\): \\(C = \\frac{64}{3}\\). When \\(x = 9\\): \\(\\frac{v^3}{3} = -18 + \\frac{64}{3} = \\frac{10}{3} \\implies v^3 = 10 \\implies v = \\sqrt[3]{10} \\approx 2.15\\text{ m/s}\\).</p>",
+          "ar": "<p>نكتب \\(v\\frac{dv}{dx} = -\\frac{2}{v}\\) ثم بفصل المتغيرات والتكامل نجد \\(\\frac{v^3}{3} = -2x + \\frac{64}{3}\\). وعند \\(x = 9\\) يصبح \\(v = \\sqrt[3]{10} \\approx 2.15\\text{ m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Mechanics Paper 4 / M2 Specification Comparison (Cambridge 9709 vs. Edexcel IAL)",
+          "ar": "مقارنة مواصفات الميكانيكا: كامبريدج 9709 مقابل إدكسل IAL"
+        },
+        "columns": [
+          {
+            "en": "Mechanics Domain",
+            "ar": "المحور الميكانيكي"
+          },
+          {
+            "en": "Cambridge 9709 Paper 4 (\\(g=10\\))",
+            "ar": "كامبريدج 9709 الورقة 4 (\\(g=10\\))"
+          },
+          {
+            "en": "Edexcel IAL M1/M2 (\\(g=9.8\\))",
+            "ar": "إدكسل IAL M1/M2 (\\(g=9.8\\))"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Momentum & Impulse",
+              "ar": "الزخم والدفع"
+            },
+            {
+              "en": "Conservation in 1D & coalescence (9709/4)",
+              "ar": "حفظ الزخم والالتحام في بعد واحد"
+            },
+            {
+              "en": "M1 Impulse + M2 Restitution \\(e\\) & KE loss",
+              "ar": "الدفع في M1 ومعامل الارتداد \\(e\\) في M2"
+            }
+          ],
+          [
+            {
+              "en": "Projectiles & Rigid Moments",
+              "ar": "المقذوفات والعزوم"
+            },
+            {
+              "en": "2D vector & SUVAT synthesis",
+              "ar": "دمج معادلات SUVAT والمتجهات"
+            },
+            {
+              "en": "Core WME02 projectiles, ladders & centres of mass",
+              "ar": "المقذوفات والسلالم ومراكز الكتلة في WME02"
+            }
+          ],
+          [
+            {
+              "en": "Energy, Work & Power",
+              "ar": "الطاقة والشغل والقدرة"
+            },
+            {
+              "en": "Work-energy principle + \\(P = Fv\\) on slopes",
+              "ar": "مبدأ الشغل والطاقة والقدرة على السطوح المائلة"
+            },
+            {
+              "en": "Same plus calculus \\(a = v\\,dv/dx\\) integration",
+              "ar": "نفس المبدأ مع التكامل المتغير للتسارع"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 1 · Momentum & Coalescence]</strong> A \\(4\\text{ kg}\\) sphere moving at \\(5\\text{ m/s}\\) catches up with and coalesces with a \\(1\\text{ kg}\\) sphere moving in the same direction at \\(2\\text{ m/s}\\). Find the common speed after impact.",
+          "ar": "<strong>[تدريب 1 · حفظ الزخم والالتحام]</strong> تلحق كرة كتلتها \\(4\\text{ kg}\\) وتتحرك بسرعة \\(5\\text{ m/s}\\) بكرة أخرى كتلتها \\(1\\text{ kg}\\) تتحرك في نفس الاتجاه بسرعة \\(2\\text{ m/s}\\) وتلتحم بها. أوجد السرعة المشتركة بعد التصادم."
+        },
+        "hints": [
+          {
+            "en": "Sum the initial momenta: \\(4(5) + 1(2)\\).",
+            "ar": "اجمع كميتي الحركة الابتدائيتين: \\(4(5) + 1(2)\\)."
+          },
+          {
+            "en": "Set equal to combined mass times common speed: \\((4 + 1)V\\).",
+            "ar": "ساوِ المجموع بـ \\((4 + 1)V\\)."
+          },
+          {
+            "en": "Divide total momentum \\(22\\) by combined mass \\(5\\).",
+            "ar": "اقسم \\(22\\) على الكتلة الكلية \\(5\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(4(5) + 1(2) = 5V \\implies 22 = 5V \\implies V = 4.4\\text{ m/s}\\).</p>",
+          "ar": "<p>\\(4(5) + 1(2) = 5V \\implies V = 4.4\\text{ m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 2 · Projectile Max Height]</strong> A particle is projected horizontally at \\(12\\text{ m/s}\\) from a cliff edge \\(45\\text{ m}\\) high. Taking \\(g = 10\\text{ m/s}^2\\), find the horizontal distance from the cliff base when it hits the sea.",
+          "ar": "<strong>[تدريب 2 · المقذوف الأفقي]</strong> قُذف جسم أفقياً بسرعة \\(12\\text{ m/s}\\) من حافة جرف ارتفاعه \\(45\\text{ m}\\). باعتبار \\(g = 10\\text{ m/s}^2\\)، أوجد البعد الأفقي عن قاعدة الجرف لحظة وصوله إلى سطح البحر."
+        },
+        "hints": [
+          {
+            "en": "Initial vertical velocity is \\(0\\); use \\(45 = \\frac{1}{2}(10)t^2\\) to find fall time.",
+            "ar": "السرعة الرأسية الابتدائية صفر؛ استخدم \\(45 = 5t^2\\) لإيجاد زمن السقوط."
+          },
+          {
+            "en": "Solve \\(5t^2 = 45 \\implies t = 3\\text{ s}\\).",
+            "ar": "حل \\(5t^2 = 45\\) لإيجاد \\(t = 3\\text{ s}\\)."
+          },
+          {
+            "en": "Multiply horizontal speed \\(12\\text{ m/s}\\) by \\(t = 3\\text{ s}\\).",
+            "ar": "اضرب السرعة الأفقية \\(12\\) في الزمن \\(3\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>Vertically: \\(45 = \\frac{1}{2}(10)t^2 \\implies t^2 = 9 \\implies t = 3\\text{ s}\\). Horizontally: \\(x = 12 \\times 3 = 36\\text{ m}\\).</p>",
+          "ar": "<p>رأسياً \\(45 = 5t^2 \\implies t = 3\\text{ s}\\)، وأفقياً \\(x = 12 \\times 3 = 36\\text{ m}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 3 · Uniform Beam Pivot]</strong> A uniform plank \\(AB\\) of length \\(6\\text{ m}\\) and weight \\(80\\text{ N}\\) rests on a single pivot \\(C\\) located \\(2\\text{ m}\\) from \\(A\\). What downward vertical load \\(W\\) must hang at \\(A\\) to maintain horizontal equilibrium?",
+          "ar": "<strong>[تدريب 3 · اتزان العارضة حول مرتكز]</strong> يرتكز لوح منتظم \\(AB\\) طوله \\(6\\text{ m}\\) ووزنه \\(80\\text{ N}\\) أفقياً على مرتكز \\(C\\) يبعد \\(2\\text{ m}\\) عن \\(A\\). ما الثقل \\(W\\) اللازم تعليقه عند \\(A\\) لحفظ التوازن؟"
+        },
+        "hints": [
+          {
+            "en": "The weight \\(80\\text{ N}\\) acts at the midpoint \\(3\\text{ m}\\) from \\(A\\), i.e., \\(1\\text{ m}\\) from \\(C\\).",
+            "ar": "يؤثر الوزن \\(80\\text{ N}\\) في المنتصف على بُعد \\(1\\text{ m}\\) من المرتكز \\(C\\)."
+          },
+          {
+            "en": "Take moments about pivot \\(C\\): \\(W \\times 2 = 80 \\times 1\\).",
+            "ar": "خذ العزوم حول \\(C\\): \\(2W = 80 \\times 1\\)."
+          },
+          {
+            "en": "Solve for \\(W\\).",
+            "ar": "اقسم على \\(2\\) لإيجاد \\(W\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>Midpoint is \\(3 - 2 = 1\\text{ m}\\) to the right of \\(C\\). Balancing moments about \\(C\\): \\(2W = 80(1) \\implies W = 40\\text{ N}\\).</p>",
+          "ar": "<p>يبعد مركز الثقل \\(1\\text{ m}\\) عن المرتكز \\(C\\)، وبموازنة العزوم: \\(2W = 80 \\implies W = 40\\text{ N}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 4 · Inclined Power]</strong> A \\(1000\\text{ kg}\\) van climbs a slope of angle \\(\\arcsin(1/20)\\) at constant speed \\(16\\text{ m/s}\\) against \\(450\\text{ N}\\) resistance. Taking \\(g = 10\\text{ m/s}^2\\), find the engine's power output in kW.",
+          "ar": "<strong>[تدريب 4 · القدرة على سطح مائل]</strong> تصعد شاحنة كتلتها \\(1000\\text{ kg}\\) منحدراً يميل بزاوية جيبها \\(1/20\\) بسرعة ثابتة \\(16\\text{ m/s}\\) ضد مقاومة \\(450\\text{ N}\\). باعتبار \\(g = 10\\text{ m/s}^2\\)، أوجد قدرة المحرك بالكيلوواط."
+        },
+        "hints": [
+          {
+            "en": "At constant speed, net force along slope is zero: \\(D = R + mg\\sin\\theta\\).",
+            "ar": "بما أن السرعة ثابتة فإن قوة الجر تساوي \\(R + mg\\sin\\theta\\)."
+          },
+          {
+            "en": "Compute \\(D = 450 + 1000(10)(0.05) = 950\\text{ N}\\).",
+            "ar": "احسب \\(D = 450 + 500 = 950\\text{ N}\\)."
+          },
+          {
+            "en": "Apply \\(P = D \\cdot v\\) and divide by \\(1000\\) for kW.",
+            "ar": "اضرب \\(D \\times 16\\) واقسم على \\(1000\\) للتحويل إلى كيلوواط."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(D = 450 + 10000 \\times \\frac{1}{20} = 950\\text{ N}\\). Power \\(P = 950 \\times 16 = 15\\,200\\text{ W} = 15.2\\text{ kW}\\).</p>",
+          "ar": "<p>قوة الدفع \\(D = 950\\text{ N}\\) والقدرة \\(P = 950 \\times 16 = 15.2\\text{ kW}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 5 · Elastic Impact With Fixed Wall]</strong> A \\(0.5\\text{ kg}\\) ball strikes a smooth wall perpendicularly at \\(8\\text{ m/s}\\) and rebounds perpendicularly at \\(6\\text{ m/s}\\). Find the coefficient of restitution \\(e\\) and the magnitude of the impulse exerted by the wall.",
+          "ar": "<strong>[تدريب 5 · التصادم مع جدار ثابت]</strong> تصطدم كرة كتلتها \\(0.5\\text{ kg}\\) عمودياً بجدار أملس بسرعة \\(8\\text{ m/s}\\) وترتد عمودياً بسرعة \\(6\\text{ m/s}\\). أوجد معامل الارتداد \\(e\\) ومقدار الدفع الذي أثر به الجدار."
+        },
+        "hints": [
+          {
+            "en": "Restitution with a stationary wall is \\(e = \\frac{\\text{rebound speed}}{\\text{approach speed}}\\).",
+            "ar": "معامل الارتداد مع جدار ساكن يساوي نسبة سرعة الارتداد إلى سرعة الاقتراب."
+          },
+          {
+            "en": "Assign positive sign to rebound direction so \\(u = -8\\) and \\(v = +6\\).",
+            "ar": "اختر اتجاه الارتداد موجباً بحيث \\(u = -8\\) و\\(v = +6\\)."
+          },
+          {
+            "en": "Compute impulse \\(I = m(v - u) = 0.5(6 - (-8))\\).",
+            "ar": "احسب الدفع \\(I = 0.5(6 - (-8))\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\(e = \\frac{6}{8} = 0.75\\). Impulse magnitude \\(|I| = 0.5(6 + 8) = 7\\text{ N s}\\).</p>",
+          "ar": "<p>معامل الارتداد \\(e = \\frac{6}{8} = 0.75\\) والدفع \\(|I| = 0.5(6 + 8) = 7\\text{ N s}\\).</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "AS M1 Kinematics & SUVAT",
+            "chapterId": "as-mechanics",
+            "trackId": "aslevel"
+          },
+          {
+            "label": "AS M1 Newton's Laws, Pulleys & Momentum",
+            "chapterId": "as-newton",
+            "trackId": "aslevel"
+          },
+          {
+            "label": "AS M1 Energy, Work & Power",
+            "chapterId": "as-energy",
+            "trackId": "aslevel"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "enabled": true,
+    "domains": [
+      "Mechanics: Momentum, Projectiles, Moments & Kinematics"
+    ]
+  }
+}

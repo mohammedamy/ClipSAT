@@ -101,7 +101,7 @@ check('WP-34: 100% of items have 3 Socratic hints with zero generic boilerplate 
 });
 
 // ── WP-35: AST Bilingual Parity & Zero Regex Corruption ──
-check('WP-35: Legacy regex Arabic translator is deleted and all 317 chapters have zero midword or Arabglish corruption', () => {
+check('WP-35: Legacy regex Arabic translator is deleted and all 319 chapters have zero midword or Arabglish corruption', () => {
   assert.ok(
     !fs.existsSync(path.join(ROOT, 'scripts', 'populate_all_chapter_blocks_arabic.js')),
     'populate_all_chapter_blocks_arabic.js must be deleted'
@@ -149,7 +149,7 @@ check('WP-35: Legacy regex Arabic translator is deleted and all 317 chapters hav
       walkAr(data, `${td}/${f}`);
     }
   }
-  assert.strictEqual(chapterCount, 317, `Expected 317 chapters, found ${chapterCount}`);
+  assert.strictEqual(chapterCount, 319, `Expected 319 chapters, found ${chapterCount}`);
 });
 
 // ── WP-36: MENA Bilingual Tracks, Tahsili Scope Notice & GAT-EN / SAAT-EN Subtracks ──

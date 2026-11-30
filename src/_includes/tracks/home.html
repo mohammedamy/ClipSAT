@@ -139,8 +139,10 @@
       </div>
       <div class="catalog-filters" role="tablist" aria-label="Curricular tracks">
         <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">All Tracks
-          <span class="cat-count">37</span></button>
-        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">🇬🇧 IGCSE &amp; Edexcel
+          <span class="cat-count">43</span></button>
+        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">🇬🇧 IGCSE &amp; A-Level
+          <span class="cat-count">16</span></button>
+        <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false" data-i18n="home.cat.filter.alevel">📐 AS &amp; AL2 (P1–P3 · M · S1–S2)
           <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">Core Math <span
             class="cat-count">5</span></button>
@@ -149,7 +151,7 @@
         <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">AP® Courses <span
             class="cat-count">4</span></button>
         <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">Cambridge, Edexcel &amp;
-          IB <span class="cat-count">12</span></button>
+          IB <span class="cat-count">18</span></button>
         <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">Standardized
           <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">National
@@ -509,36 +511,130 @@
           </div>
         </a>
 
-        <a class="card active" href="/aslevel/" data-category="intl"
+        <a class="card active" href="/aslevel/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('aslevel');}">
           <span class="card-watermark" aria-hidden="true">AS</span>
           <div class="topbar-accent" style="background:var(--amber)"></div>
           <div class="card-head">
-            <span class="track-code">AS Level</span>
-            <div class="ct" data-i18n="home.cat.aslevel.ct">CAMBRIDGE · AS LEVEL</div>
+            <span class="track-code">A.S. (9709 / IAL)</span>
+            <div class="ct" data-i18n="home.cat.aslevel.ct">A.S. · CAMBRIDGE 9709 &amp; EDEXCEL IAL</div>
           </div>
-          <h3 data-i18n="home.cat.aslevel.h3">AS Level</h3>
-          <p data-i18n="home.cat.aslevel.p">Pure Mathematics 1 with Mechanics &amp; Probability &amp; Statistics 1 — 20
-            chapters, 26 explorers, and 2,875 verified questions.</p>
+          <h3 data-i18n="home.cat.aslevel.h3">AS Level Math (A.S. · P1, P2, M, S1)</h3>
+          <p data-i18n="home.cat.aslevel.p">Pure 1 &amp; Pure 2, Mechanics (WME01) &amp; Statistics 1 (WST01) — 21 chapters, 27 explorers, 80 printable full exams &amp; 2,995 verified items.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/a2level/" data-category="intl"
+        <a class="card active" href="/a2level/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('a2level');}">
-          <span class="card-watermark" aria-hidden="true">A2</span>
+          <span class="card-watermark" aria-hidden="true">AL2</span>
           <div class="topbar-accent" style="background:var(--indigo)"></div>
           <div class="card-head">
-            <span class="track-code">A2 Level</span>
-            <div class="ct" data-i18n="home.cat.a2level.ct">CAMBRIDGE · A2 LEVEL</div>
+            <span class="track-code">AL2 (9709 / IAL)</span>
+            <div class="ct" data-i18n="home.cat.a2level.ct">AL2 · CAMBRIDGE 9709 &amp; EDEXCEL IAL</div>
           </div>
-          <h3 data-i18n="home.cat.a2level.h3">A2 Level</h3>
-          <p data-i18n="home.cat.a2level.p">Pure 2 &amp; 3 with Mechanics &amp; Probability &amp; Statistics 2 — 16
-            chapters, 23 explorers, and 2,767 verified questions completing the full A Level.</p>
+          <h3 data-i18n="home.cat.a2level.h3">A2 Level Math (AL2 · P3, P4, M, S2)</h3>
+          <p data-i18n="home.cat.a2level.p">Pure 3 &amp; IAL P3/P4, Mechanics (M2) &amp; Statistics 2 (WST02) — 17 chapters, 24 explorers, 70 printable full exams &amp; 2,887 verified items.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-p1/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-p1');}">
+          <span class="card-watermark" aria-hidden="true">P1</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">P1 · WMA11</span>
+            <div class="ct" data-i18n="home.cat.alevel-p1.ct">A.S. / IAL · PURE 1</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-p1.h3">Pure Mathematics 1 (P1 · 9709/1 &amp; WMA11)</h3>
+          <p data-i18n="home.cat.alevel-p1.p">Quadratics, functions, coordinate geometry, circular measure, trigonometry, binomial series, differentiation &amp; Paper 1 / WMA11 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-p2/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-p2');}">
+          <span class="card-watermark" aria-hidden="true">P2</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">P2 · WMA12</span>
+            <div class="ct" data-i18n="home.cat.alevel-p2.ct">A.S. / IAL · PURE 2</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-p2.h3">Pure Mathematics 2 (P2 · 9709/2 &amp; WMA12)</h3>
+          <p data-i18n="home.cat.alevel-p2.p">Polynomial division, factor theorem, modulus equations, exponentials &amp; logs, trapezium rule, iteration &amp; Paper 2 / WMA12 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-p3/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-p3');}">
+          <span class="card-watermark" aria-hidden="true">P3</span>
+          <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
+          <div class="card-head">
+            <span class="track-code">P3 · WMA13/14</span>
+            <div class="ct" data-i18n="home.cat.alevel-p3.ct">AL2 / IAL · PURE 3 &amp; 4</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-p3.h3">Pure Mathematics 3 &amp; 4 (P3 · WMA13/14)</h3>
+          <p data-i18n="home.cat.alevel-p3.p">Partial fractions, parametric/implicit calculus, integration by parts, 3D vectors, Argand complex numbers, ODEs &amp; P3/WMA13–14 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-m/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-m');}">
+          <span class="card-watermark" aria-hidden="true">M</span>
+          <div class="topbar-accent" style="background:var(--amber)"></div>
+          <div class="card-head">
+            <span class="track-code">M · WME01/02</span>
+            <div class="ct" data-i18n="home.cat.alevel-m.ct">A.S. &amp; AL2 · MECHANICS</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-m.h3">Mechanics (M · Paper 4 · WME01 &amp; WME02)</h3>
+          <p data-i18n="home.cat.alevel-m.p">Kinematics, Newton's laws, connected particles, energy/power, momentum, projectiles, rigid-body moments &amp; 9709 / M1 / M2 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-s1/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-s1');}">
+          <span class="card-watermark" aria-hidden="true">S1</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">S1 · WST01</span>
+            <div class="ct" data-i18n="home.cat.alevel-s1.ct">A.S. / IAL · STATISTICS 1</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-s1.h3">Probability &amp; Statistics 1 (S1 · 9709/5 &amp; WST01)</h3>
+          <p data-i18n="home.cat.alevel-s1.p">Data coding, permutations &amp; combinations, conditional probability, discrete RVs, Binomial &amp; Normal Z-scores + Paper 5 / WST01 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/alevel-s2/" data-category="intl" data-igcse="1" data-alevel="1"
+          onclick="if(window.showView){event.preventDefault();showView('alevel-s2');}">
+          <span class="card-watermark" aria-hidden="true">S2</span>
+          <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
+          <div class="card-head">
+            <span class="track-code">S2 · WST02</span>
+            <div class="ct" data-i18n="home.cat.alevel-s2.ct">AL2 / IAL · STATISTICS 2</div>
+          </div>
+          <h3 data-i18n="home.cat.alevel-s2.h3">Probability &amp; Statistics 2 (S2 · 9709/6 &amp; WST02)</h3>
+          <p data-i18n="home.cat.alevel-s2.p">Poisson distribution &amp; approximations, continuous RVs, Central Limit Theorem, hypothesis testing + Paper 6 / WST02 CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -1238,7 +1334,7 @@
     </div>
   </section>
 
-  <script defer src="/js/home-pathway.js?v=20261130b"></script>
+  <script defer src="/js/home-pathway.js?v=20261130c"></script>
 
   <!-- 3-Step Pathway Matcher Modal (Pillar 4.1) -->
   <div id="cs-pathway-modal" class="cs-pw-modal-overlay" role="dialog" aria-modal="true"

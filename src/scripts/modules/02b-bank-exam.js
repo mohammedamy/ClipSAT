@@ -810,12 +810,12 @@
       sections:[
         {title:'Paper 2 — Pure Mathematics 2 (9709/2)',time:'1 hr 15 min',
          note:'50 marks. 6–8 structured questions. Electronic calculator required.',
-         domains:['Indices, Surds & Quadratics','Algebra: Partial Fractions & Division','Exponentials & Logarithms','Trigonometry','Differentiation & Integration','Numerical Methods'],
+         domains:['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Indices, Surds & Quadratics','Trigonometry','Differentiation & Integration'],
          parts:[{label:'',q:7,time:'75 min',calc:true,type:'frq',note:'Show all working. Partial marks are awarded.'}]}]},
 
     'Cambridge A Level — Paper 4 (Mechanics)':{
       title:'Cambridge A Level 9709 — Paper 4 Mechanics',totalTime:'1 hr 15 min',
-      bankId:'aslevel',
+      bankId:'a2level',
       logo:'Cambridge International AS & A Level',org:'Cambridge Assessment International Education',
       instructions:['Answer ALL questions.','Show all necessary working clearly.',
         'Electronic calculators should be used where appropriate. Graphical calculators are not permitted.',
@@ -824,7 +824,7 @@
       sections:[
         {title:'Paper 4 — Mechanics (9709/4)',time:'1 hr 15 min',
          note:'50 marks. 6–8 structured questions. Electronic calculator required.',
-         domains:['Forces & Equilibrium',"Newton's Laws of Motion",'Energy, Work & Power','Kinematics'],
+         domains:['Mechanics: Momentum, Projectiles, Moments & Kinematics'],
          parts:[{label:'',q:8,time:'75 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Edexcel IGCSE (4MA1) — Paper 1H':{
@@ -1118,7 +1118,7 @@
       sections:[
         {title:'Unit P2 — Pure Mathematics 2 (WMA12/01)',time:'1 hr 30 min',
          note:'75 marks. Answer all questions. Electronic calculator required.',
-         domains:['Series & the Binomial Theorem','Circular Measure','Trigonometry','Differentiation & Integration','Coordinate Geometry'],
+         domains:['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Series & the Binomial Theorem','Circular Measure','Trigonometry','Differentiation & Integration','Coordinate Geometry'],
          parts:[{label:'',q:10,time:'90 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Edexcel IAL — Pure Mathematics 3 (WMA13)':{
@@ -1172,6 +1172,32 @@
          note:'75 marks. Answer all questions. Electronic calculator required.',
          domains:['Representation of Data','Permutations & Combinations','Discrete Random Variables','Normal Distribution','Statistics & Probability'],
          parts:[{label:'',q:7,time:'90 min',calc:true,type:'frq',note:'Show all working.'}]}]},
+
+    'Edexcel IAL — Mechanics 2 (WME02)':{
+      title:'Pearson Edexcel International A Level — Unit M2: Mechanics 2 (WME02)',totalTime:'1 hr 30 min',
+      bankId:'a2level',
+      logo:'Edexcel IAL',org:'Pearson Edexcel International Advanced Level',
+      instructions:['Answer ALL questions.','Take g = 9.8 m/s² unless otherwise specified.',
+        'Show all necessary working clearly.',
+        'Electronic calculators may be used.'],
+      sections:[
+        {title:'Unit M2 — Mechanics 2 (WME02/01)',time:'1 hr 30 min',
+         note:'75 marks. 7–8 structured questions on projectiles, variable acceleration, work-energy-power, impulse-momentum & moments.',
+         domains:['Mechanics: Momentum, Projectiles, Moments & Kinematics'],
+         parts:[{label:'',q:8,time:'90 min',calc:true,type:'frq',note:'Show full vector, energy, impulse-momentum, and moments working.'}]}]},
+
+    'Edexcel IAL — Statistics 2 (WST02)':{
+      title:'Pearson Edexcel International A Level — Unit S2: Statistics 2 (WST02)',totalTime:'1 hr 30 min',
+      bankId:'a2level',
+      logo:'Edexcel IAL',org:'Pearson Edexcel International Advanced Level',
+      instructions:['Answer ALL questions.','Statistical formula sheet and tables are provided.',
+        'Show all necessary working clearly.',
+        'Electronic calculators may be used.'],
+      sections:[
+        {title:'Unit S2 — Statistics 2 (WST02/01)',time:'1 hr 30 min',
+         note:'75 marks. 6–8 structured questions on Binomial/Poisson models, continuous RVs, sampling & hypothesis testing.',
+         domains:['Poisson Distribution','Continuous Random Variables','Sampling & Estimation','Hypothesis Testing'],
+         parts:[{label:'',q:7,time:'90 min',calc:true,type:'frq',note:'State hypotheses, test statistics, and critical regions clearly.'}]}]},
 
     'GAT Quantitative (English Medium)':{
       title:'GAT General Aptitude Test — Quantitative Section (English)',totalTime:'52 min',

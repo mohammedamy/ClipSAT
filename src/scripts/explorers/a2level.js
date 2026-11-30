@@ -336,6 +336,7 @@
     else if(mode==='euclid_gcd') view = {xmin:-2, xmax:52, ymin:-4, ymax:52, square:true, step:10};
     else if(mode==='geom_series') view = {xmin:0, xmax:9, ymin:-2.5, ymax:12};
     else if(mode==='kinematics' || mode==='suvat') view = {xmin:0, xmax:5.2, ymin:-5.5, ymax:9.5};
+    else if(mode==='projectile') view = {xmin:-2, xmax:85, ymin:-2, ymax:36};
     else if(mode==='linear_law' || mode==='exp_doubling') view = {xmin:-1.5, xmax:4.2, ymin:-2.0, ymax:9.5};
     else if(mode==='boxplot') view = {xmin:2, xmax:32, ymin:0, ymax:6};
     else if(mode==='rate_accum') view = {xmin:0, xmax:6.2, ymin:0, ymax:6.5};
@@ -807,6 +808,24 @@
         out1 = isSuvat ? ('s = '+fmt(disp,2)+' m') : (fmt(dist,2)+' m');
         out2 = isSuvat ? ('Area = '+fmt(disp,2)+' m') : ('t_turn = '+fmt(tZero,2)+' s');
         rows.push(['Initial Velocity u', fmt(a,2)], ['Net Displacement s', fmt(disp,2)+' m'], ['Total Distance', fmt(dist,2)+' m']);
+      } else if(mode === 'projectile'){
+        var uP = a, degP = b, radP = degP * Math.PI / 180, gP = 9.8;
+        var uxP = uP * Math.cos(radP), uyP = uP * Math.sin(radP);
+        var T_p = (2 * uyP) / gP;
+        var R_p = uxP * T_p;
+        var H_p = (uyP * uyP) / (2 * gP);
+        var traj = function(x){ return (x < 0 || x > R_p + 0.2) ? NaN : (x * Math.tan(radP) - (gP * x * x) / (2 * uxP * uxP)); };
+        P.shadedArea(traj, 0, R_p, 'rgba(30,58,110,0.16)');
+        P.curve(traj, INDIGO, 2.7);
+        P.arrow(0, 0, Math.min(20, uxP*0.55), Math.min(20, uyP*0.55), AMBER2, 2.4);
+        P.dot(R_p*0.5, H_p, AMBER2, 5.5);
+        P.dot(R_p, 0, TEAL, 5.5);
+        P.label(R_p*0.5 + 1.5, H_p + 1.5, 'H = '+fmt(H_p,1)+' m', AMBER2);
+        P.label(Math.max(4, R_p - 12), 2.2, 'R = '+fmt(R_p,1)+' m', TEAL);
+        out0 = fmt(R_p, 1) + ' m';
+        out1 = fmt(H_p, 2) + ' m';
+        out2 = fmt(T_p, 2) + ' s';
+        rows.push(['Launch Speed u', fmt(uP,0)+' m/s'], ['Elevation α', fmt(degP,0)+'°'], ['Range R', out0], ['Max Height H', out1], ['Flight Time T', out2]);
       } else if(mode === 'linear_law' || mode === 'exp_doubling'){
         var base = mode === 'exp_doubling' ? (1 + b) : b;
         var fExp = function(x){ return a * Math.pow(base, x); };
@@ -1653,6 +1672,7 @@
   _mountBespokeExplorer({"canvasId": "a2lpoissonExCanvas", "mode": "poisson", "square": false, "title": "Poisson Distribution X ~ Po(λ) PMF & Tail Probability", "s0Id": "a2lpoissonExCanvas_s0", "s1Id": "a2lpoissonExCanvas_s1", "v0Id": "a2lpoissonExCanvas_v0", "v1Id": "a2lpoissonExCanvas_v1", "s0Val": 3.5, "s1Val": 4, "s0Step": 0.5, "s1Step": 1, "r0Id": "a2lpoissonExCanvas_r0", "r1Id": "a2lpoissonExCanvas_r1", "r2Id": "a2lpoissonExCanvas_r2", "dataBtnId": "a2lpoissonExCanvas_dataBtn", "dataPanelId": "a2lpoissonExCanvas_dataPanel", "dataDescId": "a2lpoissonExCanvas_dataDesc", "dataRowsId": "a2lpoissonExCanvas_dataRows", "btn3dId": "", "wrap3dId": "", "hint3dId": "", "btn3dLabel": "🧊 View Poisson Distribution X ~ Po(λ) PMF & Tail Probability in 3D", "mode3d": "solid", "challengePrompt": {"en": "Increase rate λ to 6.0 or higher to observe the Poisson PMF become nearly symmetric and bell-shaped.", "ar": "ارفع المعدل λ إلى 6.0 أو أكثر لملاحظة تحول توزيع بواسون إلى شكل متماثل يشبه الجرس."}, "checkFn": function(a, b){ return a >= 6.0; }});
   _mountBespokeExplorer({"canvasId": "a2lsamplingExCanvas", "mode": "clt_ci", "square": false, "title": "Sampling Distribution of X̄ & 95% Confidence Interval", "s0Id": "a2lsamplingExCanvas_s0", "s1Id": "a2lsamplingExCanvas_s1", "v0Id": "a2lsamplingExCanvas_v0", "v1Id": "a2lsamplingExCanvas_v1", "s0Val": 16, "s1Val": 0.4, "s0Step": 4, "s1Step": 0.2, "r0Id": "a2lsamplingExCanvas_r0", "r1Id": "a2lsamplingExCanvas_r1", "r2Id": "a2lsamplingExCanvas_r2", "dataBtnId": "a2lsamplingExCanvas_dataBtn", "dataPanelId": "a2lsamplingExCanvas_dataPanel", "dataDescId": "a2lsamplingExCanvas_dataDesc", "dataRowsId": "a2lsamplingExCanvas_dataRows", "btn3dId": "", "wrap3dId": "", "hint3dId": "", "btn3dLabel": "🧊 View Sampling Distribution of X̄ & 95% Confidence Interval in 3D", "mode3d": "solid", "challengePrompt": {"en": "Increase sample size n to at least 48 so the standard error σ/√n drops below 0.30.", "ar": "زد حجم العينة n إلى 48 على الأقل حتى ينخفض الخطأ المعياري σ/√n إلى أقل من 0.30."}, "checkFn": function(a, b){ return a >= 48; }});
   _mountBespokeExplorer({"canvasId": "a2lseriesExCanvas", "mode": "taylor", "square": false, "title": "Generalized Binomial Expansion (1 + x)^p Convergence", "s0Id": "a2lseriesExCanvas_s0", "s1Id": "a2lseriesExCanvas_s1", "v0Id": "a2lseriesExCanvas_v0", "v1Id": "a2lseriesExCanvas_v1", "s0Val": -1.0, "s1Val": 3, "s0Step": 0.5, "s1Step": 1, "r0Id": "a2lseriesExCanvas_r0", "r1Id": "a2lseriesExCanvas_r1", "r2Id": "a2lseriesExCanvas_r2", "dataBtnId": "a2lseriesExCanvas_dataBtn", "dataPanelId": "a2lseriesExCanvas_dataPanel", "dataDescId": "a2lseriesExCanvas_dataDesc", "dataRowsId": "a2lseriesExCanvas_dataRows", "btn3dId": "", "wrap3dId": "", "hint3dId": "", "btn3dLabel": "🧊 View Generalized Binomial Expansion (1 + x)^p Convergence in 3D", "mode3d": "solid", "challengePrompt": {"en": "Set exponent p = −1.0 and degree N ≥ 5 to approximate 1/(1+x) closely across (−0.7, 0.7).", "ar": "اضبط الأس p = −1.0 والدرجة N ≥ 5 لتقريب الدالة 1/(1+x) بدقة عبر الفترة (−0.7, 0.7)."}, "checkFn": function(a, b){ return b >= 5; }});
+  _mountBespokeExplorer({"canvasId": "a2lmechExCanvas", "mode": "projectile", "square": false, "title": "2D Projectile Trajectory, Range & Apex Lab", "s0Id": "a2lmechExCanvas_s0", "s1Id": "a2lmechExCanvas_s1", "v0Id": "a2lmechExCanvas_v0", "v1Id": "a2lmechExCanvas_v1", "s0Val": 22, "s1Val": 45, "s0Step": 1, "s1Step": 5, "r0Id": "a2lmechExCanvas_r0", "r1Id": "a2lmechExCanvas_r1", "r2Id": "a2lmechExCanvas_r2", "dataBtnId": "a2lmechExCanvas_dataBtn", "dataPanelId": "a2lmechExCanvas_dataPanel", "dataDescId": "a2lmechExCanvas_dataDesc", "dataRowsId": "a2lmechExCanvas_dataRows", "btn3dId": "", "wrap3dId": "", "hint3dId": "", "btn3dLabel": "", "mode3d": "solid", "challengePrompt": {"en": "Set launch angle α = 45° and speed u ≥ 24 m/s to achieve horizontal range R ≥ 58 m.", "ar": "اضبط زاوية الإطلاق α = 45° والسرعة u ≥ 24 m/s لتحقيق مدى أفقي R ≥ 58 m."}, "checkFn": function(a, b){ return Math.abs(b - 45) < 1 && a >= 24; }});
   _mountBespokeExplorer({"canvasId": "a2ltrigExCanvas", "mode": "harmonic", "square": false, "title": "Harmonic Form a·cos θ + b·sin θ = R·cos(θ − α)", "s0Id": "a2ltrigExCanvas_s0", "s1Id": "a2ltrigExCanvas_s1", "v0Id": "a2ltrigExCanvas_v0", "v1Id": "a2ltrigExCanvas_v1", "s0Val": 3.0, "s1Val": 4.0, "s0Step": 0.5, "s1Step": 0.5, "r0Id": "a2ltrigExCanvas_r0", "r1Id": "a2ltrigExCanvas_r1", "r2Id": "a2ltrigExCanvas_r2", "dataBtnId": "a2ltrigExCanvas_dataBtn", "dataPanelId": "a2ltrigExCanvas_dataPanel", "dataDescId": "a2ltrigExCanvas_dataDesc", "dataRowsId": "a2ltrigExCanvas_dataRows", "btn3dId": "", "wrap3dId": "", "hint3dId": "", "btn3dLabel": "🧊 View Harmonic Form a·cos θ + b·sin θ = R·cos(θ − α) in 3D", "mode3d": "solid", "challengePrompt": {"en": "Set a = 3.0 and b = 4.0 to achieve an exact Pythagorean harmonic amplitude R = 5.00.", "ar": "اضبط المعاملين a = 3.0 وb = 4.0 للحصول على السعة التوافقية الفيثاغورسية الدقيقة R = 5.00."}, "checkFn": function(a, b){ return Math.abs(Math.sqrt(a*a+b*b) - 5.0) < 0.15; }});
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_a2ltrig_trig6Canvas', dataBtnId: 'uge_a2ltrig_trig6DataBtn', prefix: 'uge_a2ltrig_trig6' });

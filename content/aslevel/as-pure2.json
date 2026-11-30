@@ -1,0 +1,579 @@
+{
+  "id": "as-pure2",
+  "chapterNumber": "P2·1",
+  "railGroupLabel": {
+    "en": "Paper 2 · Pure Mathematics 2 (P2)",
+    "ar": "الورقة 2 · الرياضيات البحتة 2 (P2)"
+  },
+  "title": {
+    "en": "Pure Mathematics 2: Polynomials, Logarithms, Trapezium Rule & Iteration",
+    "ar": "الرياضيات البحتة 2 (P2): كثيرات الحدود واللوغاريتمات وقاعدة شبه المنحرف والتكرار العددي"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "as-tag",
+    "badgeClassName": "as-paper",
+    "emoji": "📘",
+    "category": "Pure Mathematics 2 (Cambridge 9709/2 & Edexcel IAL WMA12)",
+    "weightBadge": "P2",
+    "topics": [
+      "Modulus equations & graphs",
+      "Polynomial division, Factor & Remainder Theorems",
+      "Logarithmic & exponential laws",
+      "Trapezium Rule & fixed-point iteration"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "Pure Mathematics 2 (Cambridge 9709 Paper 2 &amp; Pearson Edexcel IAL Unit P2 WMA12) extends P1 algebra, trigonometry, and calculus to modulus equations, polynomial factorisation, logarithmic linearisation of power laws, compound-angle and double-angle identities, differentiation of exponentials/logarithms/trig, and numerical methods (sign change, fixed-point iteration, and the Trapezium Rule).",
+          "ar": "يمتد مساق الرياضيات البحتة 2 (كامبريدج 9709 الورقة 2 ووحدة إدكسل WMA12) ليشمل معادلات القيمة المطلقة، وقسمة كثيرات الحدود ونظريتي الباقي والعامل، واللوغاريتمات وتحويل العلاقات غير الخطية إلى خطية، وقواعد التفاضل والتكامل المتقدمة، وقاعدة شبه المنحرف والتكرار العددي."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "▲ Core P2 Theorems — Remainder/Factor, Logarithms, Calculus & Trapezium Rule",
+          "ar": "▲ النظريات الأساسية في P2 — الباقي والعامل واللوغاريتمات وقاعدة شبه المنحرف"
+        },
+        "body": {
+          "en": "<p><strong>1. Remainder &amp; Factor Theorems:</strong> When a polynomial \\(P(x)\\) is divided by \\((ax - b)\\), the remainder is \\(P\\!\\left(\\frac{b}{a}\\right)\\); thus \\((ax - b)\\) is a factor iff \\(P\\!\\left(\\frac{b}{a}\\right) = 0\\).<br><strong>2. Logarithmic Laws &amp; Linear Law:</strong> \\(\\ln(ab) = \\ln a + \\ln b\\), \\(\\ln(a^k) = k\\ln a\\). Power law \\(y = Ax^n \\implies \\ln y = n\\ln x + \\ln A\\); exponential law \\(y = Ab^x \\implies \\ln y = (\\ln b)x + \\ln A\\).<br><strong>3. P2 Calculus Core:</strong> \\(\\frac{d}{dx}(e^{kx}) = ke^{kx}\\), \\(\\frac{d}{dx}(\\ln x) = \\frac{1}{x}\\), \\(\\frac{d}{dx}(\\tan kx) = k\\sec^2(kx)\\), and \\(\\int \\sec^2(kx)\\,dx = \\frac{1}{k}\\tan(kx) + C\\).<br><strong>4. Trapezium Rule:</strong> With \\(n\\) equal strips of width \\(h = \\frac{b - a}{n}\\), \\[\\int_a^b y\\,dx \\approx \\frac{h}{2}\\Bigl[y_0 + y_n + 2(y_1 + y_2 + \\cdots + y_{n-1})\\Bigr].\\]</p>",
+          "ar": "<p><strong>1. نظريتا الباقي والعامل:</strong> باقي قسمة كثيرة الحدود \\(P(x)\\) على \\((ax - b)\\) هو \\(P\\!\\left(\\frac{b}{a}\\right)\\)، ويكون عاملاً لها إذا وافق الباقي الصفر.<br><strong>2. قوانين اللوغاريتمات والقانون الخطي:</strong> \\(y = Ax^n \\implies \\ln y = n\\ln x + \\ln A\\) و\\(y = Ab^x \\implies \\ln y = (\\ln b)x + \\ln A\\).<br><strong>3. أساسيات التفاضل والتكامل في P2:</strong> \\(\\frac{d}{dx}(e^{kx}) = ke^{kx}\\) و\\(\\frac{d}{dx}(\\ln x) = \\frac{1}{x}\\) و\\(\\int \\sec^2(kx)\\,dx = \\frac{1}{k}\\tan(kx) + C\\).<br><strong>4. قاعدة شبه المنحرف:</strong> لعدد \\(n\\) من الشرائح بعرض \\(h = \\frac{b - a}{n}\\): \\[\\int_a^b y\\,dx \\approx \\frac{h}{2}\\Bigl[y_0 + y_n + 2(y_1 + y_2 + \\cdots + y_{n-1})\\Bigr].\\]</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Deep Conceptual Intuition — Sign-Change Root Isolation & Fixed-Point Contraction",
+          "ar": "● الفهم المفاهيمي العميق — حصر الجذور وتقارب التكرار النقطي"
+        },
+        "body": {
+          "en": "<p>If a continuous function \\(f(x)\\) changes sign on a closed interval \\([a, b]\\) (so \\(f(a)\\cdot f(b) < 0\\)), the Intermediate Value Theorem guarantees at least one root \\(\\alpha \\in (a, b)\\). Rearranging \\(f(x) = 0\\) into \\(x = F(x)\\) gives an iterative sequence \\(x_{n+1} = F(x_n)\\) that converges smoothly whenever the local contraction condition \\(|F'(\\alpha)| < 1\\) holds (staircase if \\(0 < F'(\\alpha) < 1\\), cobweb spiral if \\(-1 < F'(\\alpha) < 0\\)). Similarly, the Trapezium Rule underestimates a concave-down integral (\\(f''(x) < 0\\)) and overestimates a concave-up integral (\\(f''(x) > 0\\)) because each chord sits strictly below or above the curve.</p>",
+          "ar": "<p>إذا غيّرت الدالة المتصلة \\(f(x)\\) إشارتها على الفترة المغلقة \\([a, b]\\) بحيث \\(f(a)\\cdot f(b) < 0\\)، فإنها تمتلك جذراً واحداً على الأقل في \\((a, b)\\). وإعادة صياغة المعادلة في صورة \\(x = F(x)\\) ينتج متتالية تكرارية \\(x_{n+1} = F(x_n)\\) تتقارب نحو الجذر \\(\\alpha\\) عندما يتحقق شرط الانكماش \\(|F'(\\alpha)| < 1\\). كما تعطي قاعدة شبه المنحرف تقديراً أصغر من القيمة الفعلية عندما يكون المنحنى مقعراً للأسفل (\\(f''(x) < 0\\)) وأكبر منها عندما يكون مقعراً للأعلى (\\(f''(x) > 0\\)).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Modulus Graphs |2x - 3| and |x + 4| Intersections",
+          "xrange": [-4, 10],
+          "yrange": [-1, 14],
+          "fns": [
+            {
+              "fn": "Math.abs(2*x - 3)",
+              "color": "var(--fig-indigo)",
+              "label": "y = |2x - 3|"
+            },
+            {
+              "fn": "Math.abs(x + 4)",
+              "color": "var(--fig-amber)",
+              "label": "y = |x + 4|"
+            }
+          ],
+          "points": [
+            {
+              "x": -0.333,
+              "y": 3.667,
+              "label": "(-1/3, 11/3)"
+            },
+            {
+              "x": 7,
+              "y": 11,
+              "label": "(7, 11)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Graphical verification of \\(|2x - 3| = |x + 4|\\): two valid intersections at \\(x = -\\frac{1}{3}\\) and \\(x = 7\\).",
+          "ar": "تحقق بياني لحل المعادلة \\(|2x - 3| = |x + 4|\\): يتقاطع المنحنيان عند نقطتين هما \\(x = -\\frac{1}{3}\\) و\\(x = 7\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Concave-Up Integrand vs Straight Chords (Trapezium Overestimate)",
+          "xrange": [-0.5, 4.5],
+          "yrange": [-0.5, 10],
+          "fns": [
+            {
+              "fn": "0.5*x*x + 1",
+              "color": "var(--fig-indigo)",
+              "label": "y = 0.5x^2 + 1"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "label": "(0, 1)"
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "label": "(2, 3)"
+            },
+            {
+              "x": 4,
+              "y": 9,
+              "label": "(4, 9)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "For concave-up \\(y = \\tfrac{1}{2}x^2 + 1\\), linear secant chords lie above the curve, so the Trapezium Rule produces an overestimate.",
+          "ar": "في الدالة المقعرة للأعلى \\(y = \\tfrac{1}{2}x^2 + 1\\) تقع الأوتار المستقيمة فوق المنحنى، لذا تعطي قاعدة شبه المنحرف قيمة تقديرية أكبر من التكامل الدقيق."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · P2 Trapezium Rule & Numerical Error Lab",
+          "ar": "⊙ المختبر التفاعلي · قاعدة شبه المنحرف والخطأ العددي (P2)"
+        },
+        "canvasId": "aspure2ExCanvas",
+        "ariaLabel": {
+          "en": "Trapezium Rule numerical integration approximation lab",
+          "ar": "مختبر قاعدة شبه المنحرف للتكامل العددي"
+        },
+        "dataPanel": {
+          "btnId": "aspure2ExCanvas_dataBtn",
+          "panelId": "aspure2ExCanvas_dataPanel",
+          "descId": "aspure2ExCanvas_dataDesc",
+          "rowsId": "aspure2ExCanvas_dataRows",
+          "caption": {
+            "en": "Live strip table for Trapezium Rule approximation \\(T_n\\)",
+            "ar": "جدول الشرائح الحي لتقريب قاعدة شبه المنحرف \\(T_n\\)"
+          },
+          "columns": [
+            {
+              "en": "Parameter / Metric",
+              "ar": "المعامل / المقياس"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "aspure2ExCanvas_s0",
+            "label": {
+              "en": "Upper Limit <b>\\(b =\\)</b>",
+              "ar": "الحد الأعلى للتكامل <b>\\(b =\\)</b>"
+            },
+            "min": 1.5,
+            "max": 5.0,
+            "value": 4.0,
+            "step": 0.5,
+            "valueDisplayId": "aspure2ExCanvas_v0",
+            "ariaLabel": {
+              "en": "Upper limit b",
+              "ar": "الحد الأعلى b"
+            }
+          },
+          {
+            "id": "aspure2ExCanvas_s1",
+            "label": {
+              "en": "Trapezium Strips <b>\\(n =\\)</b>",
+              "ar": "عدد الشرائح <b>\\(n =\\)</b>"
+            },
+            "min": 2,
+            "max": 12,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "aspure2ExCanvas_v1",
+            "ariaLabel": {
+              "en": "Number of trapezium strips n",
+              "ar": "عدد شرائح شبه المنحرف n"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "aspure2ExCanvas_r0",
+            "label": {
+              "en": "Exact Integral \\(\\int_0^b x e^{-0.4x}dx\\)",
+              "ar": "التكامل الدقيق \\(\\int_0^b x e^{-0.4x}dx\\)"
+            },
+            "colorClass": "indigo",
+            "value": "2.9692"
+          },
+          {
+            "id": "aspure2ExCanvas_r1",
+            "label": {
+              "en": "Trapezium Estimate \\(T_n\\)",
+              "ar": "تقدير شبه المنحرف \\(T_n\\)"
+            },
+            "colorClass": "amber",
+            "value": "2.8764"
+          },
+          {
+            "id": "aspure2ExCanvas_r2",
+            "label": {
+              "en": "Relative Error",
+              "ar": "نسبة الخطأ"
+            },
+            "colorClass": "teal",
+            "value": "3.13%"
+          }
+        ],
+        "note": {
+          "en": "Drag the upper limit \\(b\\) or increase strips \\(n\\) to watch the trapezium approximation converge toward the exact integral.",
+          "ar": "غيّر الحد الأعلى \\(b\\) أو ارفع عدد الشرائح \\(n\\) لتشاهد تقارب تقريب شبه المنحرف نحو قيمة التكامل الدقيقة."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "Factor Theorem",
+              "ar": "نظرية العامل"
+            },
+            "value": {
+              "en": "\\((ax-b) \\mid P(x) \\iff P(b/a)=0\\)",
+              "ar": "\\((ax-b) \\mid P(x) \\iff P(b/a)=0\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Linearised Power Law",
+              "ar": "القانون الأسي الخطي"
+            },
+            "value": {
+              "en": "\\(\\ln y = n\\ln x + \\ln A\\)",
+              "ar": "\\(\\ln y = n\\ln x + \\ln A\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Trapezium Width",
+              "ar": "عرض الشريحة"
+            },
+            "value": {
+              "en": "\\(h = \\dfrac{b-a}{n}\\)",
+              "ar": "\\(h = \\dfrac{b-a}{n}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Double-Angle Identity",
+              "ar": "متطابقة ضعف الزاوية"
+            },
+            "value": {
+              "en": "\\(\\cos 2\\theta = 1 - 2\\sin^2\\theta\\)",
+              "ar": "\\(\\cos 2\\theta = 1 - 2\\sin^2\\theta\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠ Common P2 Traps & Examiner Warnings",
+          "ar": "⚠ أخطاء شائعة وتنبيهات المصحح في ورقة P2"
+        },
+        "body": {
+          "en": "<p><strong>1. Extraneous roots when squaring modulus inequalities:</strong> Solving \\(|2x - 3| > |x + 4|\\) gives \\((2x - 3)^2 - (x + 4)^2 > 0\\); test the sign of the inequality carefully or sketch both V-graphs rather than guessing interval directions.<br><strong>2. Logarithmic domain restrictions:</strong> Always discard solutions of \\(\\ln(x - 2) + \\ln(x + 1) = \\ln 4\\) that make any original logarithm argument non-positive (here \\(x > 2\\) only!).<br><strong>3. Ordinate count vs strip count:</strong> Remember that \\(n\\) strips in the Trapezium Rule require \\(n + 1\\) ordinates \\(y_0, y_1, \\dots, y_n\\).</p>",
+          "ar": "<p><strong>1. الحلول الدخيلة في القيمة المطلقة:</strong> تأكد من التحقق بيانياً أو بالتعويض عند تربيع طرفي متباينات القيمة المطلقة.<br><strong>2. شروط مجال اللوغاريتمات:</strong> يجب أن يكون ما داخل اللوغاريتم موجباً تماماً في المعادلة الأصلية قبل قبول الجذور.<br><strong>3. عدد الشرائح مقابل القيم الرأسية:</strong> قاعدة شبه المنحرف ذات \\(n\\) شريحة تستخدم \\(n + 1\\) قيمة من \\(y_0\\) إلى \\(y_n\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Why It Works — Deriving the Remainder Theorem & Trapezium Rule",
+          "ar": "◆ الإثبات الأساسي — نظرية الباقي وقاعدة شبه المنحرف"
+        },
+        "body": {
+          "en": "<p><strong>Remainder Theorem Proof:</strong> By the polynomial division algorithm, \\(P(x) = (ax - b)Q(x) + R\\) where the remainder \\(R\\) has degree \\(< 1\\) (so \\(R\\) is constant). Substituting \\(x = \\frac{b}{a}\\) annihilates \\((ax - b)Q(x)\\), yielding \\(P(b/a) = 0 \\cdot Q(b/a) + R = R\\).<br><strong>Trapezium Rule Proof:</strong> Partition \\([a, b]\\) at \\(x_k = a + kh\\). Replacing \\(y = f(x)\\) on each strip \\([x_k, x_{k+1}]\\) with a trapezium of area \\(\\tfrac{h}{2}(y_k + y_{k+1})\\) and summing \\(k = 0 \\dots n - 1\\) counts endpoints \\(y_0, y_n\\) once and interior ordinates \\(y_1, \\dots, y_{n-1}\\) twice.</p>",
+          "ar": "<p><strong>إثبات نظرية الباقي:</strong> بكتابة \\(P(x) = (ax - b)Q(x) + R\\) حيث \\(R\\) ثابت، ينتج عن التعويض \\(x = b/a\\) أن \\(R = P(b/a)\\).<br><strong>إثبات قاعدة شبه المنحرف:</strong> بجمع مساحات أشباه المنحرف \\(\\tfrac{h}{2}(y_k + y_{k+1})\\) عبر الفترات الجزئية تتكرر القيم الداخلية مرتين وتبقى الأطراف مرة واحدة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1 — Polynomial Division, Factor & Remainder Theorem",
+          "ar": "مثال محلول 1 — قسمة كثيرات الحدود ونظريتا العامل والباقي"
+        },
+        "problem": {
+          "en": "Given \\(f(x) = 2x^3 + ax^2 - 11x + b\\), \\((x - 2)\\) is a factor of \\(f(x)\\) and dividing \\(f(x)\\) by \\((x + 1)\\) leaves remainder \\(18\\). Find \\(a\\) and \\(b\\), and factorise \\(f(x)\\) completely.",
+          "ar": "لتكن \\(f(x) = 2x^3 + ax^2 - 11x + b\\)، إذا كان \\((x - 2)\\) عاملاً لـ \\(f(x)\\) وباقي قسمتها على \\((x + 1)\\) يساوي \\(18\\)، فأوجد \\(a\\) و\\(b\\) وحلّل \\(f(x)\\) تحليلاً كاملاً."
+        },
+        "solution": {
+          "en": "<p>Using \\(f(2) = 0\\): \\(2(8) + 4a - 22 + b = 0 \\implies 4a + b = 6\\). Using \\(f(-1) = 18\\): \\(-2 + a + 11 + b = 18 \\implies a + b = 9\\). Subtracting gives \\(3a = -3 \\implies a = -1\\), so \\(b = 10\\). Dividing \\(2x^3 - x^2 - 11x + 10\\) by \\((x - 2)\\) yields \\((x - 2)(2x^2 + 3x - 5) = (x - 2)(2x + 5)(x - 1)\\).</p>",
+          "ar": "<p>من \\(f(2) = 0\\) نحصل على \\(4a + b = 6\\)، ومن \\(f(-1) = 18\\) نحصل على \\(a + b = 9\\). بالطرح نجد \\(a = -1\\) و\\(b = 10\\)، وبقسمة \\(2x^3 - x^2 - 11x + 10\\) على \\((x-2)\\) نحصل على \\((x - 2)(2x + 5)(x - 1)\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2 — Logarithmic Linear Law \\(y = Ab^x\\)",
+          "ar": "مثال محلول 2 — تحويل العلاقة الأسية \\(y = Ab^x\\) باللوغاريتمات"
+        },
+        "problem": {
+          "en": "Variables \\(x\\) and \\(y\\) obey \\(y = Ab^x\\). Plotting \\(\\log_{10} y\\) against \\(x\\) yields a straight line through \\((2, 1.30)\\) and \\((6, 2.90)\\). Find \\(A\\) and \\(b\\) to 3 s.f.",
+          "ar": "يرتبط المتغيران بالعلاقة \\(y = Ab^x\\)، والتمثيل الخطي لـ \\(\\log_{10} y\\) مقابل \\(x\\) يمر بالنقطتين \\((2, 1.30)\\) و\\((6, 2.90)\\). أوجد \\(A\\) و\\(b\\)."
+        },
+        "solution": {
+          "en": "<p>Taking \\(\\log_{10}\\): \\(\\log_{10} y = (\\log_{10} b) x + \\log_{10} A\\). Gradient \\(m = \\frac{2.90 - 1.30}{6 - 2} = 0.40 = \\log_{10} b \\implies b = 10^{0.40} \\approx 2.51\\). Intercept: \\(\\log_{10} A = 1.30 - 2(0.40) = 0.50 \\implies A = 10^{0.50} \\approx 3.16\\).</p>",
+          "ar": "<p>بأخذ اللوغاريتم العشري: \\(\\log_{10} y = (\\log_{10} b)x + \\log_{10} A\\). الميل \\(0.40 = \\log_{10} b\\) ومنه \\(b = 10^{0.4} \\approx 2.51\\)، والمقطع الرأسي \\(0.50 = \\log_{10} A\\) ومنه \\(A = 10^{0.5} \\approx 3.16\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3 — Trapezium Rule Integration Estimate",
+          "ar": "مثال محلول 3 — تقريب التكامل بقاعدة شبه المنحرف"
+        },
+        "problem": {
+          "en": "Use the Trapezium Rule with \\(4\\) equal strips to estimate \\(\\int_1^3 \\sqrt{x^3 + 1}\\,dx\\), giving your answer to 3 decimal places.",
+          "ar": "استعمل قاعدة شبه المنحرف مع \\(4\\) شرائح متساوية لتقدير قيمة التكامل \\(\\int_1^3 \\sqrt{x^3 + 1}\\,dx\\) مقربة إلى 3 منازل عشرية."
+        },
+        "solution": {
+          "en": "<p>Strip width \\(h = \\frac{3 - 1}{4} = 0.5\\). Ordinates: \\(y(1) = \\sqrt{2} \\approx 1.4142\\), \\(y(1.5) = \\sqrt{4.375} \\approx 2.0917\\), \\(y(2) = \\sqrt{9} = 3\\), \\(y(2.5) = \\sqrt{16.625} \\approx 4.0774\\), \\(y(3) = \\sqrt{28} \\approx 5.2915\\). Therefore \\[I \\approx \\frac{0.5}{2}\\Bigl[1.4142 + 5.2915 + 2(2.0917 + 3 + 4.0774)\\Bigr] = 0.25 \\times 25.0439 = 6.261\\text{ (3 d.p.)}.\\]</p>",
+          "ar": "<p>عرض الشريحة \\(h = 0.5\\)، وبحساب قيم الدالة عند \\(x = 1, 1.5, 2, 2.5, 3\\) وتطبيق قاعدة شبه المنحرف: \\(I \\approx 0.25[1.4142 + 5.2915 + 2(2.0917 + 3 + 4.0774)] = 6.261\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4 — Fixed-Point Iteration & Sign-Change Verification",
+          "ar": "مثال محلول 4 — حصر الجذر والتكرار العددي"
+        },
+        "problem": {
+          "en": "Show that \\(f(x) = x^3 - 3x - 5 = 0\\) has a root in \\([2, 3]\\). Starting from \\(x_0 = 2.2\\), compute \\(x_1, x_2, x_3\\) using \\(x_{n+1} = \\sqrt[3]{3x_n + 5}\\).",
+          "ar": "أثبت وجود جذر للمعادلة \\(x^3 - 3x - 5 = 0\\) في الفترة \\([2, 3]\\)، ثم احسب \\(x_1, x_2, x_3\\) بدءاً من \\(x_0 = 2.2\\) وفق الصيغة \\(x_{n+1} = \\sqrt[3]{3x_n + 5}\\)."
+        },
+        "solution": {
+          "en": "<p>Check endpoints: \\(f(2) = 8 - 6 - 5 = -3 < 0\\) and \\(f(3) = 27 - 9 - 5 = +13 > 0\\). Sign change on continuous \\(f\\) confirms a root in \\((2, 3)\\). Iterating: \\(x_1 = (11.6)^{1/3} \\approx 2.2637\\), \\(x_2 \\approx 2.2761\\), \\(x_3 \\approx 2.2785\\) (root \\(\\alpha \\approx 2.279\\)).</p>",
+          "ar": "<p>بما أن \\(f(2) = -3 < 0\\) و\\(f(3) = +13 > 0\\) والدالة متصلة، فهناك جذر في \\((2, 3)\\). وبالتكرار: \\(x_1 \\approx 2.2637\\)، \\(x_2 \\approx 2.2761\\)، \\(x_3 \\approx 2.2785\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "P2 Reference Table — Modulus, Logarithms & Numerical Rules",
+          "ar": "جدول مرجعي سريع لموضوعات P2"
+        },
+        "columns": [
+          {
+            "en": "P2 Topic",
+            "ar": "الموضوع في P2"
+          },
+          {
+            "en": "Key Algebraic / Numerical Rule",
+            "ar": "القاعدة الأساسية"
+          },
+          {
+            "en": "Verification Step",
+            "ar": "خطوة التحقق"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Modulus Equations \\(|f(x)| = |g(x)|\\)",
+              "ar": "معادلات القيمة المطلقة"
+            },
+            {
+              "en": "\\(f(x) = g(x)\\) or \\(f(x) = -g(x)\\)",
+              "ar": "\\(f(x) = \\pm g(x)\\)"
+            },
+            {
+              "en": "Substitute back or inspect V-graph intersections",
+              "ar": "تحقق بالتعويض المباشر أو الرسم البياني"
+            }
+          ],
+          [
+            {
+              "en": "Polynomial Remainder",
+              "ar": "باقي القسمة"
+            },
+            {
+              "en": "Dividing \\(P(x)\\) by \\((ax-b)\\) gives \\(P(b/a)\\)",
+              "ar": "القسمة على \\((ax-b)\\) تعطي الباقي \\(P(b/a)\\)"
+            },
+            {
+              "en": "Set \\(P(b/a) = 0\\) to prove a linear factor",
+              "ar": "ساوِ \\(P(b/a)\\) بالصفر لإثبات العامل"
+            }
+          ],
+          [
+            {
+              "en": "Trapezium Over / Underestimate",
+              "ar": "اتجاه تقريب شبه المنحرف"
+            },
+            {
+              "en": "\\(y'' > 0\\) gives overestimate; \\(y'' < 0\\) gives underestimate",
+              "ar": "التقعر للأعلى يعطي تقديراً أكبر وللأسفل أصغر"
+            },
+            {
+              "en": "Compare secant chord height to curve concavity",
+              "ar": "قارن موضع الأوتار بالنسبة لانحناء الدالة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 1 · P2 Modulus]</strong> Solve the equation \\(|3x - 5| = |x + 7|\\) exactly.",
+          "ar": "<strong>[تدريب 1 · القيمة المطلقة P2]</strong> حل المعادلة \\(|3x - 5| = |x + 7|\\) بدقة."
+        },
+        "hints": [
+          {
+            "en": "Consider the two sign cases \\(3x - 5 = x + 7\\) and \\(3x - 5 = -(x + 7)\\).",
+            "ar": "ادرس الحالتين: \\(3x - 5 = x + 7\\) و\\(3x - 5 = -(x + 7)\\)."
+          },
+          {
+            "en": "Solve each linear equation separately for \\(x\\).",
+            "ar": "حل كل معادلة خطية على حدة لإيجاد قيمتي \\(x\\)."
+          },
+          {
+            "en": "Verify both roots in the original modulus equation.",
+            "ar": "تحقق من الجذرين في المعادلة الأصلية."
+          }
+        ],
+        "solution": {
+          "en": "<p>Case 1: \\(3x - 5 = x + 7 \\implies 2x = 12 \\implies x = 6\\). Case 2: \\(3x - 5 = -x - 7 \\implies 4x = -2 \\implies x = -\\frac{1}{2}\\). Check: \\(|13|=|13|\\) and \\(|-6.5|=|6.5|\\). Thus \\(x = -\\frac{1}{2}\\) or \\(x = 6\\).</p>",
+          "ar": "<p>من الحالة الأولى \\(3x - 5 = x + 7\\) نجد \\(x = 6\\)، ومن الحالة الثانية \\(3x - 5 = -x - 7\\) نجد \\(x = -\\frac{1}{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 2 · P2 Remainder Theorem]</strong> Find the exact remainder when \\(P(x) = 3x^3 - 5x^2 + 4x - 2\\) is divided by \\((x - 2)\\).",
+          "ar": "<strong>[تدريب 2 · نظرية الباقي P2]</strong> أوجد باقي قسمة \\(P(x) = 3x^3 - 5x^2 + 4x - 2\\) على \\((x - 2)\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply the Remainder Theorem with \\(x = 2\\).",
+            "ar": "طبّق نظرية الباقي بالتعويض عن \\(x = 2\\)."
+          },
+          {
+            "en": "Compute \\(3(8) - 5(4) + 4(2) - 2\\).",
+            "ar": "احسب \\(3(8) - 5(4) + 4(2) - 2\\) بدقة."
+          },
+          {
+            "en": "Combine terms to find the integer remainder.",
+            "ar": "اجمع الحدود لإيجاد الباقي الصحيح."
+          }
+        ],
+        "solution": {
+          "en": "<p>By the Remainder Theorem, the remainder is \\(P(2) = 3(2)^3 - 5(2)^2 + 4(2) - 2 = 24 - 20 + 8 - 2 = 10\\).</p>",
+          "ar": "<p>بحسب نظرية الباقي يكون الباقي \\(P(2) = 24 - 20 + 8 - 2 = 10\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 3 · P2 Logarithms]</strong> Solve \\(2\\log_2(x + 1) - \\log_2(x + 9) = 2\\) for real \\(x > -1\\).",
+          "ar": "<strong>[تدريب 3 · اللوغاريتمات P2]</strong> حل المعادلة \\(2\\log_2(x + 1) - \\log_2(x + 9) = 2\\) لقيمة حقيقية \\(x > -1\\)."
+        },
+        "hints": [
+          {
+            "en": "Combine the left-hand side using \\(\\log_2\\left(\\frac{(x+1)^2}{x+9}\\right) = 2\\).",
+            "ar": "اجمع الطرف الأيسر في لوغاريتم واحد: \\(\\log_2\\left(\\frac{(x+1)^2}{x+9}\\right) = 2\\)."
+          },
+          {
+            "en": "Convert to exponential form: \\(\\frac{(x+1)^2}{x+9} = 2^2 = 4\\).",
+            "ar": "حوّل إلى الصورة الأسية \\((x+1)^2 = 4(x+9)\\)."
+          },
+          {
+            "en": "Factorise \\(x^2 - 2x - 35 = 0\\) and reject any root violating \\(x > -1\\).",
+            "ar": "حلل \\(x^2 - 2x - 35 = 0\\) واستبعد الجذر الذي يخالف \\(x > -1\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\((x+1)^2 = 4(x+9) \\implies x^2 + 2x + 1 = 4x + 36 \\implies x^2 - 2x - 35 = 0 \\implies (x - 7)(x + 5) = 0\\). Since \\(x > -1\\) is required for the original logarithms, \\(x = 7\\) is the unique solution.</p>",
+          "ar": "<p>بالتحويل الأسي نحصل على \\((x+1)^2 = 4(x+9)\\) ومنها \\(x^2 - 2x - 35 = (x-7)(x+5) = 0\\). وبما أن المجال يفرض \\(x > -1\\) فإن الحل الوحيد هو \\(x = 7\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 4 · P2 Trapezium Rule]</strong> Approximate \\(\\int_0^4 (x^2 + 1)\\,dx\\) using the Trapezium Rule with \\(4\\) strips, and state whether it is an overestimate or underestimate.",
+          "ar": "<strong>[تدريب 4 · قاعدة شبه المنحرف P2]</strong> قدّر \\(\\int_0^4 (x^2 + 1)\\,dx\\) باستعمال \\(4\\) شرائح، وحدد إن كان التقدير أكبر أم أصغر من القيمة الفعلية."
+        },
+        "hints": [
+          {
+            "en": "Find \\(h = \\frac{4-0}{4} = 1\\) and evaluate \\(y = x^2 + 1\\) at \\(x = 0, 1, 2, 3, 4\\).",
+            "ar": "احسب عرض الشريحة \\(h = 1\\) وأوجد قيم \\(y\\) عند \\(x = 0, 1, 2, 3, 4\\)."
+          },
+          {
+            "en": "Apply \\(\\frac{h}{2}[y_0 + y_4 + 2(y_1 + y_2 + y_3)]\\).",
+            "ar": "طبّق الصيغة \\(\\frac{h}{2}[y_0 + y_4 + 2(y_1 + y_2 + y_3)]\\)."
+          },
+          {
+            "en": "Check \\(y'' = 2 > 0\\) (concave up) to classify overestimate vs underestimate.",
+            "ar": "تحقق من إشارة المشتقة الثانية \\(y'' = 2 > 0\\) لتحديد اتجاه التقريب."
+          }
+        ],
+        "solution": {
+          "en": "<p>Ordinates are \\(1, 2, 5, 10, 17\\). Estimate: \\(T_4 = \\frac{1}{2}[1 + 17 + 2(2 + 5 + 10)] = \\frac{1}{2}(52) = 26\\). Since exact integral is \\(\\frac{64}{3} + 4 = 25.\\overline{3}\\) and \\(y'' > 0\\), this is an overestimate.</p>",
+          "ar": "<p>القيم هي \\(1, 2, 5, 10, 17\\)، إذن \\(T_4 = \\frac{1}{2}[1 + 17 + 2(17)] = 26\\). وبما أن \\(y'' = 2 > 0\\) فإن التقدير أكبر من التكامل الفعلي \\(25.\\overline{3}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>[Practice 5 · P2 Calculus & Exponential Integration]</strong> Evaluate the exact integral \\(\\int_0^{\\ln 2} (6e^{2x} + 1)\\,dx\\).",
+          "ar": "<strong>[تدريب 5 · تكامل الدالة الأسية P2]</strong> احسب القيمة المضبوطة للتكامل \\(\\int_0^{\\ln 2} (6e^{2x} + 1)\\,dx\\)."
+        },
+        "hints": [
+          {
+            "en": "Integrate \\(6e^{2x}\\) using \\(\\int e^{kx}\\,dx = \\frac{1}{k}e^{kx}\\) to obtain \\(3e^{2x} + x\\).",
+            "ar": "كامل \\(6e^{2x} + 1\\) للحصول على \\(3e^{2x} + x\\)."
+          },
+          {
+            "en": "Use \\(e^{2\\ln 2} = e^{\\ln 4} = 4\\) when substituting the upper limit.",
+            "ar": "استعمل الخاصية \\(e^{2\\ln 2} = e^{\\ln 4} = 4\\) عند التعويض بالحد الأعلى."
+          },
+          {
+            "en": "Subtract the value at \\(x = 0\\) (remembering \\(e^0 = 1\\)).",
+            "ar": "اطرح قيمة الدالة عند \\(x = 0\\) مع تذكر أن \\(e^0 = 1\\)."
+          }
+        ],
+        "solution": {
+          "en": "<p>\\([3e^{2x} + x]_0^{\\ln 2} = (3e^{\\ln 4} + \\ln 2) - (3e^0 + 0) = (12 + \\ln 2) - 3 = 9 + \\ln 2\\).</p>",
+          "ar": "<p>\\([3e^{2x} + x]_0^{\\ln 2} = (12 + \\ln 2) - 3 = 9 + \\ln 2\\).</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "P3 Algebra: Partial Fractions & Division",
+            "chapterId": "a2l-algebra",
+            "trackId": "a2level"
+          },
+          {
+            "label": "P3 Numerical Methods & Newton-Raphson",
+            "chapterId": "a2l-numerical",
+            "trackId": "a2level"
+          },
+          {
+            "label": "P1 Differentiation & Integration",
+            "chapterId": "as-calculus",
+            "trackId": "aslevel"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "enabled": true,
+    "domains": [
+      "Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration"
+    ]
+  }
+}

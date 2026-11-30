@@ -316,21 +316,21 @@
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
       topics:[
-        T('Algebra',5,'modulus, polynomial division, factor theorem',['Algebra: Partial Fractions & Division','Functions: Modulus & Inverse']),
-        T('Logarithmic and exponential functions',4,'laws of logs, exponentials, linear law',['Exponentials & Logarithms']),
-        T('Trigonometry',4,'sec, cosec, cot, harmonic form R cos(theta +- alpha)',['Trigonometry','Advanced Trigonometry']),
-        T('Differentiation',4,'differentiation of e^x, ln x, trig functions, product/quotient rules',['Differentiation & Integration']),
-        T('Integration',4,'integration of e^x, 1/x, sin/cos, trapezium rule',['Differentiation & Integration']),
-        T('Numerical solution of equations',3,'locating roots, iterative formula x_{n+1} = F(x_n)',['Numerical Methods'])]},
+        T('Algebra',5,'modulus, polynomial division, factor theorem',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Indices, Surds & Quadratics']),
+        T('Logarithmic and exponential functions',4,'laws of logs, exponentials, linear law',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration']),
+        T('Trigonometry',4,'sec, cosec, cot, harmonic form R cos(theta +- alpha)',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Trigonometry']),
+        T('Differentiation',4,'differentiation of e^x, ln x, trig functions, product/quotient rules',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Differentiation & Integration']),
+        T('Integration',4,'integration of e^x, 1/x, sin/cos, trapezium rule',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Differentiation & Integration']),
+        T('Numerical solution of equations',3,'locating roots, iterative formula x_{n+1} = F(x_n)',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration'])]},
 
     'Cambridge A Level — Paper 4 (Mechanics)':{source:'Cambridge International AS & A Level Mathematics 9709, Paper 4 Mechanics.',
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
       topics:[
-        T('Forces and equilibrium',25,'forces, resolution, equilibrium of a particle, friction',['Forces & Equilibrium']),
-        T('Kinematics',25,'straight line motion, constant acceleration, calculus in kinematics',['Kinematics']),
-        T("Newton's laws of motion",25,"Newton's laws, gravity, connected particles",["Newton's Laws of Motion"]),
-        T('Energy, work and power',25,'work done, kinetic/potential energy, conservation of energy, power',['Energy, Work & Power'])]},
+        T('Forces and equilibrium',25,'forces, resolution, equilibrium of a particle, friction',['Mechanics: Momentum, Projectiles, Moments & Kinematics','Forces & Equilibrium']),
+        T('Kinematics & Projectiles',25,'straight line motion, constant acceleration, projectiles, calculus in kinematics',['Mechanics: Momentum, Projectiles, Moments & Kinematics','Kinematics']),
+        T("Newton's laws & Momentum",25,"Newton's laws, gravity, connected particles, linear momentum & impulse",['Mechanics: Momentum, Projectiles, Moments & Kinematics',"Newton's Laws of Motion"]),
+        T('Energy, work, power & moments',25,'work done, kinetic/potential energy, conservation of energy, power, moments',['Mechanics: Momentum, Projectiles, Moments & Kinematics','Energy, Work & Power'])]},
 
     'Edexcel IGCSE (4MA1) — Paper 1H':{source:'Pearson Edexcel International GCSE (9–1) Mathematics A (4MA1) Higher Tier, Paper 1H.',
       difficulty:MIX, order:'mixed',
@@ -363,11 +363,11 @@
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
       topics:[
-        T('Proof & Algebra',20,'factor theorem, remainder theorem, algebraic division',['Algebra: Partial Fractions & Division']),
-        T('Coordinate geometry: Circles',20,'equation of circle, center, radius, tangents to circles',['Coordinate Geometry']),
+        T('Proof & Algebra',20,'factor theorem, remainder theorem, algebraic division',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration']),
+        T('Coordinate geometry: Circles & Logs',20,'equation of circle, center, radius, tangents to circles, exponentials and logs',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Coordinate Geometry']),
         T('Sequences and series',20,'binomial expansion, arithmetic and geometric progressions, sum to infinity',['Series & the Binomial Theorem']),
         T('Trigonometry',20,'sine/cosine rules, radians, sector area, trig identities, trig equations',['Trigonometry','Circular Measure']),
-        T('Calculus',20,'definite integration, area under a curve, trapezoidal rule, stationary points',['Differentiation & Integration'])]},
+        T('Calculus',20,'definite integration, area under a curve, trapezoidal rule, stationary points',['Pure Mathematics 2: Polynomials, Logs, Calculus & Iteration','Differentiation & Integration'])]},
 
     'Edexcel IAL — Pure Mathematics 3 (WMA13)':{source:'Pearson Edexcel International Advanced Level Pure Mathematics 3 (WMA13).',
       difficulty:MIX, order:'mixed',
@@ -405,6 +405,24 @@
         T('Probability',25,'Venn diagrams, tree diagrams, conditional probability, independent events',['Statistics & Probability']),
         T('Discrete random variables',25,'probability distributions, expectation E(X), variance Var(X), linear transformations',['Discrete Random Variables']),
         T('The Normal distribution',25,'standardization Z = (X - mu)/sigma, finding probabilities and parameters',['Normal Distribution'])]},
+
+    'Edexcel IAL — Mechanics 2 (WME02)':{source:'Pearson Edexcel International Advanced Level Mechanics 2 (WME02), 90 min, 75 marks.',
+      difficulty:MIX, order:'mixed',
+      ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
+      topics:[
+        T('Projectiles',25,'horizontal/vertical components, range, maximum height, Cartesian trajectory',['Mechanics: Momentum, Projectiles, Moments & Kinematics']),
+        T('Variable acceleration & Kinematics',20,'vector/calculus kinematics v = dr/dt, a = dv/dt, integration',['Mechanics: Momentum, Projectiles, Moments & Kinematics']),
+        T('Work, Energy & Power',20,'work-energy principle, conservation of mechanical energy, P = Fv',['Mechanics: Momentum, Projectiles, Moments & Kinematics']),
+        T('Impulse, Momentum & Moments',35,'linear impulse, Newton law of restitution, moments, rigid body equilibrium',['Mechanics: Momentum, Projectiles, Moments & Kinematics'])]},
+
+    'Edexcel IAL — Statistics 2 (WST02)':{source:'Pearson Edexcel International Advanced Level Statistics 2 (WST02), 90 min, 75 marks.',
+      difficulty:MIX, order:'mixed',
+      ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
+      topics:[
+        T('Binomial, Poisson & Approximations',25,'Poisson mean/variance, sum of Poisson RVs, Binomial/Poisson Normal approximations',['Poisson Distribution']),
+        T('Continuous Random Variables',30,'pdf f(x), cdf F(x), E(X), Var(X), median, quartiles, uniform distribution',['Continuous Random Variables']),
+        T('Sampling & Estimation',20,'sampling distributions, unbiased estimators, confidence intervals',['Sampling & Estimation']),
+        T('Hypothesis Testing',25,'critical regions, one- and two-tailed Binomial/Poisson/Normal tests, p-values',['Hypothesis Testing'])]},
 
     'GAT Quantitative (English Medium)':{source:'National Center for Assessment (Qiyas), GAT General Aptitude Test — Quantitative Section (English version).',
       difficulty:MIX, order:'mixed',
@@ -786,6 +804,8 @@
     'pearson edexcel international a level — pure mathematics 4 (wma14)':'Edexcel IAL — Pure Mathematics 4 (WMA14)',
     'pearson edexcel international a level — mechanics 1 (wme01)':'Edexcel IAL — Mechanics 1 (WME01)',
     'pearson edexcel international a level — statistics 1 (wst01)':'Edexcel IAL — Statistics 1 (WST01)',
+    'pearson edexcel international a level — mechanics 2 (wme02)':'Edexcel IAL — Mechanics 2 (WME02)',
+    'pearson edexcel international a level — statistics 2 (wst02)':'Edexcel IAL — Statistics 2 (WST02)',
     'gat general aptitude test — quantitative section (english)':'GAT Quantitative (English Medium)',
     'saat achievement test — mathematics (english)':'SAAT Mathematics (English Medium)',
     'mawhiba & kangaroo math arabia — senior level':'Mawhiba & Kangaroo Math Arabia (Senior)',
@@ -861,6 +881,8 @@
     if(/wma12|ial.*pure\s*2/.test(norm)) return 'Edexcel IAL — Pure Mathematics 2 (WMA12)';
     if(/wma13|ial.*pure\s*3/.test(norm)) return 'Edexcel IAL — Pure Mathematics 3 (WMA13)';
     if(/wma14|ial.*pure\s*4/.test(norm)) return 'Edexcel IAL — Pure Mathematics 4 (WMA14)';
+    if(/wme02|ial.*mechanics\s*2/.test(norm)) return 'Edexcel IAL — Mechanics 2 (WME02)';
+    if(/wst02|ial.*statistics\s*2/.test(norm)) return 'Edexcel IAL — Statistics 2 (WST02)';
     if(/wme01|ial.*mechanics/.test(norm)) return 'Edexcel IAL — Mechanics 1 (WME01)';
     if(/wst01|ial.*statistics/.test(norm)) return 'Edexcel IAL — Statistics 1 (WST01)';
     if(/0606.*(?:paper\s*1|p1)/.test(norm)) return 'Cambridge IGCSE 0606 — Paper 1';
