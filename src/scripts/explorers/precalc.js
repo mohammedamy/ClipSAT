@@ -843,7 +843,7 @@
 
       /* --- RIGHT PANE: CARTESIAN WAVE GRAPH y = f(θ) --- */
       var padR = {l: splitX + 32, r: 14, t: 22, b: 24};
-      var viewW = {xmin: -2 * Math.PI, xmax: 2 * Math.PI, ymin: -3.5, ymax: 3.5};
+      var viewW = {xmin: -2 * Math.PI, xmax: 2 * Math.PI, ymin: -3.5, ymax: 3.5, square: true};
       var Pw = new Plot(ctx, w, h, viewW, padR);
 
       c.save();
@@ -851,15 +851,24 @@
       c.rect(padR.l, padR.t, w - padR.l - padR.r, h - padR.t - padR.b);
       c.clip();
 
-      /* Horizontal grid lines */
-      for(var gy = -3; gy <= 3; gy++){
-        Pw.segment(viewW.xmin, gy, viewW.xmax, gy, gy === 0 ? AXIS : GRID, gy === 0 ? 1.2 : 1);
+      var wLatStep = (Pw.v && Pw.v.stepX) ? Pw.v.stepX : 1;
+      for(var kgy = Math.ceil(Pw.v.ymin / wLatStep - 1e-9); kgy <= Math.floor(Pw.v.ymax / wLatStep + 1e-9); kgy++){
+        var gy = Math.round(kgy * wLatStep * 1e9) / 1e9;
+        if(Math.abs(gy) < 1e-9) continue;
+        Pw.segment(Pw.v.xmin, gy, Pw.v.xmax, gy, GRID, 1);
       }
-      /* Vertical grid lines at multiples of pi/2 */
-      for(var k = -4; k <= 4; k++){
-        var gx = k * Math.PI / 2;
-        Pw.segment(gx, viewW.ymin, gx, viewW.ymax, k === 0 ? AXIS : GRID, k === 0 ? 1.2 : 1);
+      for(var kgx = Math.ceil(Pw.v.xmin / wLatStep - 1e-9); kgx <= Math.floor(Pw.v.xmax / wLatStep + 1e-9); kgx++){
+        var gx = Math.round(kgx * wLatStep * 1e9) / 1e9;
+        if(Math.abs(gx) < 1e-9) continue;
+        Pw.segment(gx, Pw.v.ymin, gx, Pw.v.ymax, GRID, 1);
       }
+      for(var pk = -2; pk <= 2; pk++){
+        if(pk === 0) continue;
+        var pxPi = pk * Math.PI;
+        if(pxPi >= Pw.v.xmin && pxPi <= Pw.v.xmax) Pw.segment(pxPi, Pw.v.ymin, pxPi, Pw.v.ymax, LINE, 1, [3, 3]);
+      }
+      Pw.segment(Pw.v.xmin, 0, Pw.v.xmax, 0, AXIS, 1.3);
+      Pw.segment(0, Pw.v.ymin, 0, Pw.v.ymax, AXIS, 1.3);
 
       /* Reciprocal guide curve for csc (sin) or sec (cos) */
       if(fnKey === 'csc'){

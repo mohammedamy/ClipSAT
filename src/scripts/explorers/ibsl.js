@@ -1905,6 +1905,56 @@ function _mountBespokeExplorer(cfg){
 
   
   _mountBespokeExplorer({"canvasId": "ibslaaCanvas", "mode": "ftc_triple", "square": false, "title": "IB AA SL Non-Calculator Analytical Calculus & Area Accumulation Lab", "s0Id": "ibslaaS0", "s1Id": "ibslaaS1", "v0Id": "ibslaaS0Val", "v1Id": "ibslaaS1Val", "s0Val": 2, "s1Val": 1, "s0Step": 0.5, "s1Step": 0.5, "r0Id": "ibslaaR0", "r1Id": "ibslaaR1", "r2Id": "ibslaaR2", "dataBtnId": "ibslaaCanvas_dataBtn", "dataPanelId": "ibslaaCanvas_dataPanel", "dataDescId": "ibslaaCanvas_dataDesc", "dataRowsId": "ibslaaCanvas_dataRows", "btn3dId": "ibslaaCanvas_3dBtn", "wrap3dId": "ibslaaCanvas_3dWrap", "hint3dId": "ibslaaCanvas_3dHint", "btn3dLabel": "🧊 View AA SL — Binomial Theorem, Proof, Radian Trigonometry & Analytical Calculus in 3D", "mode3d": "surf", "challengePrompt": {"en": "Adjust the sliders to explore AA SL — Binomial Theorem, Proof, Radian Trigonometry & Analytical Calculus.", "ar": "حرّك منزلقات التحكم لاستكشاف نظرية ذات الحدين والبرهان وحساب المثلثات بالراديان والتفاضل والتكامل التحليلي."}, "checkFn": function(a, b){ return Math.abs(0.5*a*a - 1.0 + b) < 0.25; }});
+
+  /* IB MYP CRITERION B — Finite Difference & Quadratic Pattern Generalizer */
+  (function(){
+    var canvas = document.getElementById('ibmypExCanvas'); if (!canvas) return;
+    var s0 = document.getElementById('ibmypExCanvas_s0'), s1 = document.getElementById('ibmypExCanvas_s1');
+    var v0 = document.getElementById('ibmypExCanvas_v0'), v1 = document.getElementById('ibmypExCanvas_v1');
+    var r0 = document.getElementById('ibmypExCanvas_r0'), r1 = document.getElementById('ibmypExCanvas_r1'), r2 = document.getElementById('ibmypExCanvas_r2');
+    var dBtn = document.getElementById('ibmypExCanvas_dataBtn'), dPanel = document.getElementById('ibmypExCanvas_dataPanel');
+    var dDesc = document.getElementById('ibmypExCanvas_dataDesc'), dRows = document.getElementById('ibmypExCanvas_dataRows');
+    wireDataToggle(dBtn, dPanel);
+    var a = 2, c = 3, b = -1;
+    function u(n){ return a * n * n + b * n + c; }
+    function draw(ctx, w, h){
+      var uMax = Math.max(20, u(5) + 4);
+      var view = { xmin: 0.4, xmax: 5.6, ymin: Math.min(-4, u(1) - 3), ymax: uMax };
+      var P = new Plot(ctx, w, h, view, { l: 38, r: 16, t: 16, b: 26 });
+      P.clear(); P.grid();
+      P.curve(function(n){ return a * n * n + b * n + c; }, INDIGO, 2.5);
+      var rows = [], pts = [];
+      for (var n = 1; n <= 5; n++) {
+        var val = u(n);
+        pts.push([n, val]);
+        var d1 = n < 5 ? (u(n + 1) - val) : null;
+        var d2 = n < 4 ? (u(n + 2) - 2 * u(n + 1) + val) : null;
+        rows.push(['n = ' + n + ' -> u=' + fmt(val, 1), 'd1=' + (d1 === null ? '-' : fmt(d1, 1)) + ', d2=' + (d2 === null ? '-' : fmt(d2, 1))]);
+      }
+      pts.forEach(function(pt){
+        P.segment(pt[0], 0, pt[0], pt[1], AMBER, 1.5, [3, 3]);
+        P.dot(pt[0], pt[1], pt[0] === 5 ? TEAL : AMBER2, pt[0] === 5 ? 6 : 5);
+        P.label(pt[0] + 0.08, pt[1] + 1.2, '(' + pt[0] + ',' + fmt(pt[1], 1) + ')', INK);
+      });
+      var d2c = 2 * a, u5 = u(5);
+      if (v0) v0.textContent = fmt(a, 1);
+      if (v1) v1.textContent = fmt(c, 0);
+      if (r0) r0.textContent = fmt(d2c, 1);
+      if (r1) r1.textContent = fmt(a, 1) + 'n^2 - n ' + (c >= 0 ? '+ ' + fmt(c, 0) : '- ' + fmt(Math.abs(c), 0));
+      if (r2) r2.textContent = fmt(u5, 1);
+      if (dDesc) dDesc.textContent = 'MYP Criterion B Quadratic Generalizer: u_n = ' + fmt(a, 1) + 'n^2 - n + (' + fmt(c, 0) + '), constant 2nd difference = ' + fmt(d2c, 1) + ', u_5 = ' + fmt(u5, 1) + '.';
+      renderDataRows(dRows, rows);
+    }
+    register(canvas, draw);
+    function upd(){
+      if (s0) a = parseFloat(s0.value);
+      if (s1) c = parseFloat(s1.value);
+      redrawAll();
+    }
+    if (s0) s0.addEventListener('input', upd);
+    if (s1) s1.addEventListener('input', upd);
+    upd();
+  })();
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_ibslt3_trig6Canvas', dataBtnId: 'uge_ibslt3_trig6DataBtn', prefix: 'uge_ibslt3_trig6' });
   window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_ibslt3_invtrig6Canvas', dataBtnId: 'uge_ibslt3_invtrig6DataBtn', prefix: 'uge_ibslt3_invtrig6' });

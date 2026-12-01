@@ -413,7 +413,15 @@
     return score;
   }
 
-  function _pickBalancedWithProgression(pool, allPool, targetCount, tracker) {
+  var _DIFF_PROFILES = {
+    foundation_core:      { easy: 0.55, medium: 0.45, hard: 0.00 },
+    standard_extended_sl: { easy: 0.28, medium: 0.47, hard: 0.25 },
+    extended_frq_sec_b:   { easy: 0.00, medium: 0.50, hard: 0.50 },
+    advanced_hl_a2:       { easy: 0.18, medium: 0.47, hard: 0.35 },
+    investigation_finals: { easy: 0.00, medium: 0.35, hard: 0.65 }
+  };
+
+  function _pickBalancedWithProgression(pool, allPool, targetCount, tracker, diffProfileName) {
     var seenKeys = new Set();
     var filterUnique = function (arr) {
       var out = [];
@@ -462,13 +470,19 @@
       return chosen;
     };
 
-    var easyQ = Math.max(1, Math.round(targetCount * 0.30));
-    var hardQ = Math.max(1, Math.round(targetCount * 0.25));
+    var prof = _DIFF_PROFILES[diffProfileName || 'standard_extended_sl'] || _DIFF_PROFILES.standard_extended_sl;
+    var easyQ = prof.easy > 0 && targetCount >= 2 ? Math.max(1, Math.round(targetCount * prof.easy)) : 0;
+    var hardQ = prof.hard > 0 && targetCount >= 2 ? Math.max(1, Math.round(targetCount * prof.hard)) : (prof.hard > 0 && targetCount === 1 ? 1 : 0);
+    if (easyQ + hardQ > targetCount) {
+      if (prof.hard === 0) easyQ = targetCount;
+      else if (prof.easy === 0) hardQ = targetCount;
+      else hardQ = Math.max(0, targetCount - easyQ);
+    }
     var medQ = Math.max(0, targetCount - easyQ - hardQ);
 
     var easyBucket = pool.filter(function (q) { return (q.difficulty || 'medium').toLowerCase() === 'easy'; });
     var medBucket = pool.filter(function (q) { return (q.difficulty || 'medium').toLowerCase() === 'medium'; });
-    var hardBucket = pool.filter(function (q) { return (q.difficulty || 'medium').toLowerCase() === 'hard'; });
+    var hardBucket = prof.hard === 0 ? [] : pool.filter(function (q) { return (q.difficulty || 'medium').toLowerCase() === 'hard'; });
 
     var pEasy = pickFromTier(easyBucket, easyQ, 0.35).map(function (q) { return Object.assign({}, q, { difficulty: 'easy' }); });
     var pMed = pickFromTier(medBucket, medQ, 0.35).map(function (q) { return Object.assign({}, q, { difficulty: 'medium' }); });
@@ -476,12 +490,13 @@
 
     var picked = pEasy.concat(pMed).concat(pHard);
 
-    // Backfill if needed from pool or allPool while preserving difficulty progression
+    // Backfill if needed from pool or allPool while preserving difficulty constraints & progression
     var backfillSources = [pool, allPool || []];
     for (var sIdx = 0; sIdx < backfillSources.length && picked.length < targetCount; sIdx++) {
       var src = shuffleArr(filterUnique(backfillSources[sIdx]));
       for (var b = 0; b < src.length && picked.length < targetCount; b++) {
         var qb = src[b];
+        if (prof.hard === 0 && (qb.difficulty || 'medium').toLowerCase() === 'hard') continue;
         var kb = (qb.id || qb.text || qb.q || '').trim();
         if (!seenKeys.has(kb)) {
           seenKeys.add(kb);
@@ -495,6 +510,8 @@
       var da = diffRank[(a.difficulty || 'medium').toLowerCase()] || 2;
       var db = diffRank[(b.difficulty || 'medium').toLowerCase()] || 2;
       if (da !== db) return da - db;
+      var ba = _getItemIRT(a).b, bb = _getItemIRT(b).b;
+      if (Math.abs(ba - bb) > 1e-6) return ba - bb;
       return _complexityScore(a) - _complexityScore(b);
     });
     return picked;
@@ -507,10 +524,12 @@
 
   function _resolveBankTrack(viewId) {
     var m = {
+      'ib-myp': 'ibsl',
       'ib-aa-sl': 'ibsl',
       'ib-ai-sl': 'ibsl',
       'ib-aa-hl': 'ibhl',
       'ib-ai-hl': 'ibhl',
+      'ib-hl-p3': 'ibhl',
       'gat-en': 'gaten',
       'saat-en': 'gaten',
       'edexcel-4ma1-f': 'edexcel',
@@ -575,20 +594,20 @@
       { name: 'Digital SAT® Math Bank — ALL HARD (645 Questions)', minutes: 35, qCount: 645, calc: true, satBankTier: 'hard' }
     ],
     igcse: [
-      { name: 'Cambridge IGCSE® 0580 — Paper 1 (Core · Non-Calculator)', minutes: 90, qCount: 18, calc: false, difficulties: ['easy', 'medium'], domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
-      { name: 'Cambridge IGCSE® 0580 — Paper 3 (Core · Calculator Allowed)', minutes: 90, qCount: 18, calc: true, difficulties: ['easy', 'medium'], domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
-      { name: 'Cambridge IGCSE® 0580 — Paper 2 (Extended · Non-Calculator)', minutes: 120, qCount: 20, calc: false, domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
-      { name: 'Cambridge IGCSE® 0580 — Paper 4 (Extended · Calculator Allowed)', minutes: 120, qCount: 24, calc: true, domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'geometry'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'circle', 'geometry'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher · Non-Calculator)', minutes: 120, qCount: 22, calc: false, bankId: 'edexcel', domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher · Calculator)', minutes: 120, qCount: 22, calc: true, bankId: 'edexcel', domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', domains: ['number', 'surds', 'algebra', 'quadratic', 'coordinate', 'circle'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', domains: ['functions', 'series', 'trigonometry', 'vector', 'differentiation', 'histogram', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Non-Calculator)', minutes: 90, qCount: 26, calc: false, bankId: 'edexcel', domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
-      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended · Calculator)', minutes: 150, qCount: 11, calc: true, bankId: 'edexcel', structuredOnly: true, domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (No Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
+      { name: 'Cambridge IGCSE® 0580 — Paper 1 (Core · Non-Calculator)', minutes: 90, qCount: 18, calc: false, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 3 (Core · Calculator Allowed)', minutes: 90, qCount: 18, calc: true, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 2 (Extended · Non-Calculator)', minutes: 120, qCount: 20, calc: false, diffProfile: 'standard_extended_sl', domains: ['number', 'algebra', 'geometry', 'trigonometry', 'probability', 'statistics'] },
+      { name: 'Cambridge IGCSE® 0580 — Paper 4 (Extended · Calculator Allowed)', minutes: 120, qCount: 24, calc: true, diffProfile: 'standard_extended_sl', domains: ['number', 'algebra', 'mensuration', 'geometry', 'trigonometry', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'number', 'algebra', 'coordinate', 'geometry'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'number', 'algebra', 'circle', 'geometry'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher · Non-Calculator)', minutes: 120, qCount: 22, calc: false, bankId: 'edexcel', diffProfile: 'standard_extended_sl', domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher · Calculator)', minutes: 120, qCount: 22, calc: true, bankId: 'edexcel', diffProfile: 'standard_extended_sl', domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Non-Calculator)', minutes: 120, qCount: 20, calc: false, bankId: 'edexcel', diffProfile: 'standard_extended_sl', domains: ['number', 'surds', 'algebra', 'quadratic', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Calculator)', minutes: 120, qCount: 20, calc: true, bankId: 'edexcel', diffProfile: 'standard_extended_sl', domains: ['functions', 'series', 'trigonometry', 'vector', 'differentiation', 'histogram', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Non-Calculator)', minutes: 90, qCount: 26, calc: false, bankId: 'edexcel', diffProfile: 'standard_extended_sl', domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended · Calculator)', minutes: 150, qCount: 11, calc: true, bankId: 'edexcel', structuredOnly: true, diffProfile: 'extended_frq_sec_b', domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (No Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', diffProfile: 'advanced_hl_a2', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', diffProfile: 'advanced_hl_a2', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     act: [
       { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
@@ -607,31 +626,31 @@
       { name: 'EST II L1 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2', bookPackId: 'exams' }
     ],
     est2l2: [
-      { name: 'EST II — Mathematics Level 2 (Advanced)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'complex', 'vectors', 'matrices', 'calculus', 'trigonometry'] },
+      { name: 'EST II — Mathematics Level 2 (Advanced)', minutes: 60, qCount: 50, calc: true, diffProfile: 'advanced_hl_a2', domains: ['algebra', 'complex', 'vectors', 'matrices', 'calculus', 'trigonometry'] },
       { name: 'EST II L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'est2l2', bookPackId: 'prep' },
       { name: 'EST II L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2l2', bookPackId: 'exams' }
     ],
     apab: [
       { name: 'AP® Calculus AB — Section I Part A (Non-Calculator)', minutes: 60, qCount: 28, calc: false, typeFilter: 'mcq', domains: ['limits', 'derivatives', 'integrals', 'applications'] },
       { name: 'AP® Calculus AB — Section I Part B (Graphing Calculator)', minutes: 40, qCount: 14, calc: true, typeFilter: 'mcq', domains: ['derivatives', 'integrals', 'applications'] },
-      { name: 'AP® Calculus AB — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true },
-      { name: 'AP® Calculus AB — Section II Part B Free Response (No Calculator)', minutes: 60, qCount: 4, calc: false, structuredOnly: true }
+      { name: 'AP® Calculus AB — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Calculus AB — Section II Part B Free Response (No Calculator)', minutes: 60, qCount: 4, calc: false, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
     apbc: [
-      { name: 'AP® Calculus BC — Section I Part A (Non-Calculator)', minutes: 60, qCount: 28, calc: false, typeFilter: 'mcq', domains: ['derivatives', 'integrals', 'series', 'parametrics', 'polars'] },
-      { name: 'AP® Calculus BC — Section I Part B (Graphing Calculator)', minutes: 40, qCount: 14, calc: true, typeFilter: 'mcq', domains: ['derivatives', 'integrals', 'series', 'vector-calculus'] },
-      { name: 'AP® Calculus BC — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true },
-      { name: 'AP® Calculus BC — Section II Part B Free Response (No Calculator)', minutes: 60, qCount: 4, calc: false, structuredOnly: true }
+      { name: 'AP® Calculus BC — Section I Part A (Non-Calculator)', minutes: 60, qCount: 28, calc: false, typeFilter: 'mcq', diffProfile: 'advanced_hl_a2', domains: ['derivatives', 'integrals', 'series', 'parametrics', 'polars'] },
+      { name: 'AP® Calculus BC — Section I Part B (Graphing Calculator)', minutes: 40, qCount: 14, calc: true, typeFilter: 'mcq', diffProfile: 'advanced_hl_a2', domains: ['derivatives', 'integrals', 'series', 'vector-calculus'] },
+      { name: 'AP® Calculus BC — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Calculus BC — Section II Part B Free Response (No Calculator)', minutes: 60, qCount: 4, calc: false, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
     appc: [
       { name: 'AP® Precalculus — Section I Part A (Non-Calculator)', minutes: 65, qCount: 28, calc: false, typeFilter: 'mcq', domains: ['polynomials', 'rationals', 'exponential', 'logarithmic', 'trigonometry'] },
       { name: 'AP® Precalculus — Section I Part B (Graphing Calculator)', minutes: 40, qCount: 12, calc: true, typeFilter: 'mcq', domains: ['trigonometry', 'parameters', 'matrices'] },
-      { name: 'AP® Precalculus — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true },
-      { name: 'AP® Precalculus — Section II Part B Free Response (No Calculator)', minutes: 30, qCount: 2, calc: false, structuredOnly: true }
+      { name: 'AP® Precalculus — Section II Part A Free Response (Graphing Calculator)', minutes: 30, qCount: 2, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Precalculus — Section II Part B Free Response (No Calculator)', minutes: 30, qCount: 2, calc: false, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
     apstats: [
       { name: 'AP® Statistics — Section I Multiple Choice', minutes: 90, qCount: 40, calc: true, typeFilter: 'mcq', domains: ['exploring-data', 'sampling-experimentation', 'probability', 'inference'] },
-      { name: 'AP® Statistics — Section II Multi-Part Free Response', minutes: 90, qCount: 4, calc: true, structuredOnly: true }
+      { name: 'AP® Statistics — Section II Multi-Part Free Response', minutes: 90, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
     aslevel: [
       { name: 'Cambridge 9709 — Paper 1 (Pure Mathematics 1)', minutes: 115, qCount: 11, calc: true, domains: ['Indices, Surds', 'Simultaneous', 'Graphs', 'Coordinate', 'Trigonometry', 'Differentiation', 'Circular', 'Sequences'] },
@@ -644,28 +663,58 @@
       { name: 'Edexcel IAL — Statistics 1 (WST01)', minutes: 90, qCount: 7, calc: true, domains: ['Data', 'Probability', 'Discrete', 'Normal'] }
     ],
     a2level: [
-      { name: 'Cambridge 9709 — Paper 3 (Pure Mathematics 3)', minutes: 110, qCount: 11, calc: true, domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Algebra', 'Complex', 'Vectors', 'Numerical', 'Differential'] },
-      { name: 'Cambridge 9709 — Paper 4 (A-Level Mechanics)', minutes: 75, qCount: 7, calc: true, bankId: 'a2level', domains: ['Mechanics: Momentum'] },
-      { name: 'Cambridge 9709 — Paper 5 (Probability & Statistics 1)', minutes: 75, qCount: 7, calc: true, bankId: 'aslevel', domains: ['Data', 'Permutations', 'Probability', 'Discrete', 'Binomial', 'Normal'] },
-      { name: 'Cambridge 9709 — Paper 6 (Probability & Statistics 2)', minutes: 75, qCount: 7, calc: true, domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] },
-      { name: 'Edexcel IAL — Pure Mathematics 3 (WMA13)', minutes: 90, qCount: 9, calc: true, domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Numerical'] },
-      { name: 'Edexcel IAL — Pure Mathematics 4 (WMA14)', minutes: 90, qCount: 8, calc: true, domains: ['Algebra', 'Integration', 'Vectors', 'Differential'] },
-      { name: 'Edexcel IAL — Mechanics 2 (WME02)', minutes: 90, qCount: 8, calc: true, bankId: 'a2level', domains: ['Mechanics: Momentum'] },
-      { name: 'Edexcel IAL — Statistics 2 (WST02)', minutes: 90, qCount: 7, calc: true, domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] }
+      { name: 'Cambridge 9709 — Paper 3 (Pure Mathematics 3)', minutes: 110, qCount: 11, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Algebra', 'Complex', 'Vectors', 'Numerical', 'Differential'] },
+      { name: 'Cambridge 9709 — Paper 4 (A-Level Mechanics)', minutes: 75, qCount: 7, calc: true, bankId: 'a2level', diffProfile: 'advanced_hl_a2', domains: ['Mechanics: Momentum'] },
+      { name: 'Cambridge 9709 — Paper 5 (Probability & Statistics 1)', minutes: 75, qCount: 7, calc: true, bankId: 'aslevel', diffProfile: 'standard_extended_sl', domains: ['Data', 'Permutations', 'Probability', 'Discrete', 'Binomial', 'Normal'] },
+      { name: 'Cambridge 9709 — Paper 6 (Probability & Statistics 2)', minutes: 75, qCount: 7, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] },
+      { name: 'Edexcel IAL — Pure Mathematics 3 (WMA13)', minutes: 90, qCount: 9, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Functions', 'Logarithmic', 'Trigonometry', 'Differentiation', 'Integration', 'Numerical'] },
+      { name: 'Edexcel IAL — Pure Mathematics 4 (WMA14)', minutes: 90, qCount: 8, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Algebra', 'Integration', 'Vectors', 'Differential'] },
+      { name: 'Edexcel IAL — Mechanics 2 (WME02)', minutes: 90, qCount: 8, calc: true, bankId: 'a2level', diffProfile: 'advanced_hl_a2', domains: ['Mechanics: Momentum'] },
+      { name: 'Edexcel IAL — Statistics 2 (WST02)', minutes: 90, qCount: 7, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Poisson', 'Continuous', 'Sampling', 'Hypothesis'] }
     ],
     ibsl: [
-      { name: 'IB Math AA SL — Paper 1 (No Calculator)', minutes: 90, qCount: 9, calc: false, courseFilter: 'ib-aa-sl', paperFilter: 'P1' },
-      { name: 'IB Math AA SL — Paper 2 (GDC Required)', minutes: 90, qCount: 9, calc: true, courseFilter: 'ib-aa-sl', paperFilter: 'P2' },
-      { name: 'IB Math AI SL — Paper 1 (GDC Required)', minutes: 90, qCount: 9, calc: true, courseFilter: 'ib-ai-sl', paperFilter: 'P1' },
-      { name: 'IB Math AI SL — Paper 2 (GDC Required)', minutes: 90, qCount: 9, calc: true, courseFilter: 'ib-ai-sl', paperFilter: 'P2' }
+      {
+        name: 'IB Math AA SL — Paper 1 (No Calculator)',
+        minutes: 90, qCount: 9, calc: false, courseFilter: 'ib-aa-sl', paperFilter: 'P1',
+        subSections: [
+          { sectionTitle: 'Paper 1 Section A — Short-Response (No Technology)', qCount: 6, calc: false, courseFilter: 'ib-aa-sl', paperFilter: 'P1', ibSectionFilter: 'Section A', diffProfile: 'standard_extended_sl' },
+          { sectionTitle: 'Paper 1 Section B — Extended-Response (No Technology)', qCount: 3, calc: false, courseFilter: 'ib-aa-sl', paperFilter: 'P1', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
+        ]
+      },
+      {
+        name: 'IB Math AA SL — Paper 2 (GDC Required)',
+        minutes: 90, qCount: 9, calc: true, courseFilter: 'ib-aa-sl', paperFilter: 'P2',
+        subSections: [
+          { sectionTitle: 'Paper 2 Section A — Short-Response (GDC Required)', qCount: 6, calc: true, courseFilter: 'ib-aa-sl', paperFilter: 'P2', ibSectionFilter: 'Section A', diffProfile: 'standard_extended_sl' },
+          { sectionTitle: 'Paper 2 Section B — Extended-Response (GDC Required)', qCount: 3, calc: true, courseFilter: 'ib-aa-sl', paperFilter: 'P2', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
+        ]
+      },
+      { name: 'IB Math AI SL — Paper 1 (GDC Short-Response)', minutes: 90, qCount: 13, calc: true, courseFilter: 'ib-ai-sl', paperFilter: 'P1', ibSectionFilter: 'Section A', diffProfile: 'standard_extended_sl' },
+      { name: 'IB Math AI SL — Paper 2 (GDC Extended-Response)', minutes: 90, qCount: 5, calc: true, courseFilter: 'ib-ai-sl', paperFilter: 'P2', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'IB MYP Mathematics — Standard eAssessment (On-Screen · GDC)', minutes: 120, qCount: 14, calc: true, courseFilter: 'ib-myp', paperFilter: 'MYP-Std', difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core' },
+      { name: 'IB MYP Mathematics — Extended eAssessment (On-Screen · GDC)', minutes: 120, qCount: 16, calc: true, courseFilter: 'ib-myp', paperFilter: 'MYP-Ext', diffProfile: 'standard_extended_sl' }
     ],
     ibhl: [
-      { name: 'IB Math AA HL — Paper 1 (No Calculator)', minutes: 120, qCount: 11, calc: false, courseFilter: 'ib-aa-hl', paperFilter: 'P1' },
-      { name: 'IB Math AA HL — Paper 2 (GDC Required)', minutes: 120, qCount: 11, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P2' },
-      { name: 'IB Math AA HL — Paper 3 (Investigation · GDC Required)', minutes: 60, qCount: 2, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P3' },
-      { name: 'IB Math AI HL — Paper 1 (GDC Required)', minutes: 120, qCount: 11, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P1' },
-      { name: 'IB Math AI HL — Paper 2 (GDC Required)', minutes: 120, qCount: 11, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P2' },
-      { name: 'IB Math AI HL — Paper 3 (Investigation · GDC Required)', minutes: 60, qCount: 2, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P3' }
+      {
+        name: 'IB Math AA HL — Paper 1 (No Calculator)',
+        minutes: 120, qCount: 12, calc: false, courseFilter: 'ib-aa-hl', paperFilter: 'P1',
+        subSections: [
+          { sectionTitle: 'Paper 1 Section A — Short-Response (No Technology)', qCount: 9, calc: false, courseFilter: 'ib-aa-hl', paperFilter: 'P1', ibSectionFilter: 'Section A', diffProfile: 'advanced_hl_a2' },
+          { sectionTitle: 'Paper 1 Section B — Extended-Response (No Technology)', qCount: 3, calc: false, courseFilter: 'ib-aa-hl', paperFilter: 'P1', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
+        ]
+      },
+      {
+        name: 'IB Math AA HL — Paper 2 (GDC Required)',
+        minutes: 120, qCount: 12, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P2',
+        subSections: [
+          { sectionTitle: 'Paper 2 Section A — Short-Response (GDC Required)', qCount: 9, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P2', ibSectionFilter: 'Section A', diffProfile: 'advanced_hl_a2' },
+          { sectionTitle: 'Paper 2 Section B — Extended-Response (GDC Required)', qCount: 3, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P2', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
+        ]
+      },
+      { name: 'IB Math AA HL — Paper 3 (Investigation · GDC Required)', minutes: 75, qCount: 2, calc: true, courseFilter: 'ib-aa-hl', paperFilter: 'P3', ibSectionFilter: 'Paper 3', structuredOnly: true, minIrtB: 0.25, diffProfile: 'investigation_finals' },
+      { name: 'IB Math AI HL — Paper 1 (GDC Short-Response)', minutes: 120, qCount: 15, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P1', ibSectionFilter: 'Section A', diffProfile: 'advanced_hl_a2' },
+      { name: 'IB Math AI HL — Paper 2 (GDC Extended-Response)', minutes: 120, qCount: 6, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P2', ibSectionFilter: 'Section B', structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'IB Math AI HL — Paper 3 (Investigation · GDC Required)', minutes: 75, qCount: 2, calc: true, courseFilter: 'ib-ai-hl', paperFilter: 'P3', ibSectionFilter: 'Paper 3', structuredOnly: true, minIrtB: 0.25, diffProfile: 'investigation_finals' }
     ],
     act2: [
       { name: 'ACT® International Subject Test — Mathematics 1 (CBT)', minutes: 60, qCount: 50, calc: true, domains: ['algebra', 'functions', 'geometry', 'trigonometry', 'statistics'] },
@@ -673,7 +722,7 @@
       { name: 'ACT 2 Math L1 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2', bookPackId: 'exams' }
     ],
     act2l2: [
-      { name: 'ACT® International Subject Test — Mathematics 2 (Advanced CBT)', minutes: 60, qCount: 50, calc: true, domains: ['complex', 'matrices', 'vectors', 'functions', 'trigonometry', 'limits'] },
+      { name: 'ACT® International Subject Test — Mathematics 2 (Advanced CBT)', minutes: 60, qCount: 50, calc: true, diffProfile: 'advanced_hl_a2', domains: ['complex', 'matrices', 'vectors', 'functions', 'trigonometry', 'limits'] },
       { name: 'ACT 2 Math L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2l2', bookPackId: 'prep' },
       { name: 'ACT 2 Math L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2l2', bookPackId: 'exams' }
     ],
@@ -685,32 +734,32 @@
         calc: 'mixed',
         domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting', 'Data Sufficiency', 'Table & Graphics', 'Two-Part'],
         subSections: [
-          { sectionTitle: 'Section 1 — Quantitative Reasoning (No Calculator)', qCount: 21, calc: false, domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting'] },
-          { sectionTitle: 'Section 2 — Data Insights (Calculator Permitted)', qCount: 20, calc: true, domains: ['Data Sufficiency', 'Table & Graphics', 'Two-Part'] }
+          { sectionTitle: 'Section 1 — Quantitative Reasoning (No Calculator)', qCount: 21, calc: false, diffProfile: 'advanced_hl_a2', domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting'] },
+          { sectionTitle: 'Section 2 — Data Insights (Calculator Permitted)', qCount: 20, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Data Sufficiency', 'Table & Graphics', 'Two-Part'] }
         ]
       },
       { name: 'GMAT™ Focus Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'gmat', bookPackId: 'prep' },
       { name: 'GMAT™ Focus Book 2 — 20 Timed Practice Exams (820 Qs)', minutes: 0, qCount: 820, calc: false, bookTrack: 'gmat', bookPackId: 'exams' }
     ],
     addmath: [
-      { name: 'Cambridge IGCSE® 0606 — Paper 1 (Non-Calculator · 80 Marks)', minutes: 120, qCount: 11, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation', 'integration'] },
-      { name: 'Cambridge IGCSE® 0606 — Paper 2 (Calculator Allowed · 80 Marks)', minutes: 120, qCount: 11, calc: true, domains: ['functions', 'binomial', 'circular', 'permutation', 'differentiation', 'integration', 'kinematics', 'vector'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
+      { name: 'Cambridge IGCSE® 0606 — Paper 1 (Non-Calculator · 80 Marks)', minutes: 120, qCount: 11, calc: false, diffProfile: 'advanced_hl_a2', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation', 'integration'] },
+      { name: 'Cambridge IGCSE® 0606 — Paper 2 (Calculator Allowed · 80 Marks)', minutes: 120, qCount: 11, calc: true, diffProfile: 'advanced_hl_a2', domains: ['functions', 'binomial', 'circular', 'permutation', 'differentiation', 'integration', 'kinematics', 'vector'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, diffProfile: 'advanced_hl_a2', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, diffProfile: 'advanced_hl_a2', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     edexcel: [
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation Tier · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation Tier · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher Tier · Non-Calculator)', minutes: 120, qCount: 22, calc: false, domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher Tier · Calculator)', minutes: 120, qCount: 22, calc: true, domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], domains: ['foundation', 'number', 'algebra', 'coordinate'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], domains: ['foundation', 'functions', 'circle', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Higher · Non-Calculator)', minutes: 120, qCount: 20, calc: false, domains: ['number', 'algebra', 'coordinate', 'circle'] },
-      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Higher · Calculator)', minutes: 120, qCount: 20, calc: true, domains: ['functions', 'trigonometry', 'differentiation', 'histogram'] },
-      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Short Compulsory · Non-Calculator)', minutes: 90, qCount: 26, calc: false, domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
-      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended Structured · Calculator)', minutes: 150, qCount: 11, calc: true, structuredOnly: true, domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
-      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1F (Foundation Tier · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2F (Foundation Tier · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'number', 'algebra', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 1H (Higher Tier · Non-Calculator)', minutes: 120, qCount: 22, calc: false, diffProfile: 'standard_extended_sl', domains: ['number', 'algebra', 'functions', 'geometry', 'trigonometry', 'differentiation', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® 4MA1 — Paper 2H (Higher Tier · Calculator)', minutes: 120, qCount: 22, calc: true, diffProfile: 'standard_extended_sl', domains: ['surds', 'quadratic', 'series', 'circle', 'vector', 'kinematics', 'statistics'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1F (Foundation · Non-Calculator)', minutes: 120, qCount: 20, calc: false, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'number', 'algebra', 'coordinate'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2F (Foundation · Calculator)', minutes: 120, qCount: 20, calc: true, difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', domains: ['foundation', 'functions', 'circle', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM1 — Unit 1H (Higher · Non-Calculator)', minutes: 120, qCount: 20, calc: false, diffProfile: 'standard_extended_sl', domains: ['number', 'algebra', 'coordinate', 'circle'] },
+      { name: 'Pearson Edexcel IGCSE® Modular 4WM2 — Unit 2H (Higher · Calculator)', minutes: 120, qCount: 20, calc: true, diffProfile: 'standard_extended_sl', domains: ['functions', 'trigonometry', 'differentiation', 'histogram'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 1 (Short Compulsory · Non-Calculator)', minutes: 90, qCount: 26, calc: false, diffProfile: 'standard_extended_sl', domains: ['matrices', 'factor theorem', 'number', 'algebra', 'trigonometry', 'calculus'] },
+      { name: 'Pearson Edexcel IGCSE® Math B (4MB1) — Paper 2 (Extended Structured · Calculator)', minutes: 150, qCount: 11, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b', domains: ['matrices', 'factor theorem', 'circle', 'vector', 'kinematics', 'probability'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 1 (Non-Calculator)', minutes: 120, qCount: 11, calc: false, bankId: 'addmath', diffProfile: 'advanced_hl_a2', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation'] },
+      { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', diffProfile: 'advanced_hl_a2', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     gaten: [
       { name: 'ETEC / Qiyas English GAT — Quantitative Aptitude CBT', minutes: 25, qCount: 24, calc: false, subtrackFilter: 'gat-en', domains: ['GAT Arithmetic', 'GAT Ratios', 'GAT Quantitative', 'GAT Data'] },
@@ -728,11 +777,11 @@
       { name: 'English SAAT Part 4: Intensive Timed Reviews (250 Qs)', minutes: 0, qCount: 250, calc: false, bookTrack: 'tahsili', bookPackId: 'p4' }
     ],
     olympiad: [
-      { name: 'NSMO of KSA (Mawhiba) — National Olympiad CBT Simulation', minutes: 90, qCount: 25, calc: false, typeFilter: 'mcq', domains: ['NSMO of KSA', 'Olympiad Algebra', 'Modular Arithmetic', 'Diophantine', 'Circle Geometry', 'Invariants'] },
-      { name: 'KAUST Mathematics Competition (KMC) — Qualifier & Thuwal Finals CBT', minutes: 90, qCount: 25, calc: false, typeFilter: 'mcq', domains: ['KAUST', 'Olympiad Algebra', 'Recurrence', 'Bijective Counting', 'Triangle Centers'] },
-      { name: 'MAA AMC 10/12 & Kangaroo Math Arabia — Competition Simulation', minutes: 75, qCount: 25, calc: false, typeFilter: 'mcq', domains: ['Olympiad Algebra', 'Modular Arithmetic', 'Diophantine', 'Bijective Counting', 'Recurrence', 'Circle Geometry', 'Triangle Centers', 'Invariants'] },
-      { name: 'Olympiad Stage 1 — Integer Entry Qualifier (000–999 · No Calculator)', minutes: 90, qCount: 15, calc: false, typeFilter: 'spr' },
-      { name: 'Olympiad Stage 2 — National Finals Deductive Proof Paper (No Calculator)', minutes: 120, qCount: 6, calc: false, structuredOnly: true }
+      { name: 'NSMO of KSA (Mawhiba) — National Olympiad CBT Simulation', minutes: 90, qCount: 25, calc: false, typeFilter: 'mcq', diffProfile: 'advanced_hl_a2', domains: ['NSMO of KSA', 'Olympiad Algebra', 'Modular Arithmetic', 'Diophantine', 'Circle Geometry', 'Invariants'] },
+      { name: 'KAUST Mathematics Competition (KMC) — Qualifier & Thuwal Finals CBT', minutes: 90, qCount: 25, calc: false, typeFilter: 'mcq', diffProfile: 'advanced_hl_a2', domains: ['KAUST', 'Olympiad Algebra', 'Recurrence', 'Bijective Counting', 'Triangle Centers'] },
+      { name: 'MAA AMC 10/12 & Kangaroo Math Arabia — Competition Simulation', minutes: 75, qCount: 25, calc: false, typeFilter: 'mcq', diffProfile: 'advanced_hl_a2', domains: ['Olympiad Algebra', 'Modular Arithmetic', 'Diophantine', 'Bijective Counting', 'Recurrence', 'Circle Geometry', 'Triangle Centers', 'Invariants'] },
+      { name: 'Olympiad Stage 1 — Integer Entry Qualifier (000–999 · No Calculator)', minutes: 90, qCount: 15, calc: false, typeFilter: 'spr', diffProfile: 'advanced_hl_a2' },
+      { name: 'Olympiad Stage 2 — National Finals Deductive Proof Paper (No Calculator)', minutes: 120, qCount: 6, calc: false, structuredOnly: true, diffProfile: 'investigation_finals' }
     ],
     mathai: [
       { name: 'Math for AI & Data Science — Foundations Assessment (Part A: Linear Algebra & Optimization)', minutes: 60, qCount: 20, calc: true, domains: ['Vectors', 'Matrices', 'Gradient Descent'] },
@@ -750,28 +799,30 @@
     ],
     precalc: [
       { name: 'Pre-Calculus — Comprehensive Examination (Section I MCQ)', minutes: 60, qCount: 30, calc: true, domains: ['functions', 'trigonometry', 'identities', 'vectors', 'polar', 'conics', 'matrices', 'limits'] },
-      { name: 'Pre-Calculus Honors — Section II Multi-Part Free Response (6-pt FRQ)', minutes: 45, qCount: 4, calc: true, structuredOnly: true }
+      { name: 'Pre-Calculus Honors — Section II Multi-Part Free Response (6-pt FRQ)', minutes: 45, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
     calculus: [
       { name: 'Differential & Integral Calculus — Part A (Non-Calculator)', minutes: 50, qCount: 22, calc: false, domains: ['limits', 'derivatives', 'applications', 'integrals'] },
       { name: 'Differential & Integral Calculus — Part B (Graphing Calculator)', minutes: 40, qCount: 16, calc: true, domains: ['derivatives', 'integrals', 'differential-equations', 'series'] }
     ],
     linalg: [
-      { name: 'University Linear Algebra — Midterm Examination (Systems, Matrices & Spaces)', minutes: 75, qCount: 20, calc: false, domains: ['vectors', 'systems', 'matrices', 'determinants', 'subspaces'] },
-      { name: 'University Linear Algebra — Final Examination (Eigenvalues, Orthogonality & SVD)', minutes: 90, qCount: 25, calc: false, domains: ['transformations', 'eigenvalues', 'orthogonality', 'symmetric'] }
+      { name: 'University Linear Algebra — Midterm Examination (Systems, Matrices & Spaces)', minutes: 75, qCount: 20, calc: false, diffProfile: 'advanced_hl_a2', domains: ['vectors', 'systems', 'matrices', 'determinants', 'subspaces'] },
+      { name: 'University Linear Algebra — Final Examination (Eigenvalues, Orthogonality & SVD)', minutes: 90, qCount: 25, calc: false, diffProfile: 'advanced_hl_a2', domains: ['transformations', 'eigenvalues', 'orthogonality', 'symmetric'] }
     ],
     mvc: [
-      { name: 'Multivariable Calculus — Midterm Exam (3D Vectors, Partial Derivatives & Gradients)', minutes: 75, qCount: 20, calc: false, domains: ['vectors', 'curves', 'partial', 'gradient', 'optimization'] },
-      { name: 'Multivariable Calculus — Final Exam (Multiple Integrals & Vector Calculus)', minutes: 90, qCount: 25, calc: false, domains: ['double', 'triple', 'line-integrals', 'green', 'stokes', 'divergence'] }
+      { name: 'Multivariable Calculus — Midterm Exam (3D Vectors, Partial Derivatives & Gradients)', minutes: 75, qCount: 20, calc: false, diffProfile: 'advanced_hl_a2', domains: ['vectors', 'curves', 'partial', 'gradient', 'optimization'] },
+      { name: 'Multivariable Calculus — Final Exam (Multiple Integrals & Vector Calculus)', minutes: 90, qCount: 25, calc: false, diffProfile: 'advanced_hl_a2', domains: ['double', 'triple', 'line-integrals', 'green', 'stokes', 'divergence'] }
     ],
     odes: [
-      { name: 'Ordinary Differential Equations — Comprehensive University Exam', minutes: 90, qCount: 25, calc: false, domains: ['first-order', 'separable', 'second-order', 'laplace', 'systems', 'series', 'boundary'] }
+      { name: 'Ordinary Differential Equations — Comprehensive University Exam', minutes: 90, qCount: 25, calc: false, diffProfile: 'advanced_hl_a2', domains: ['first-order', 'separable', 'second-order', 'laplace', 'systems', 'series', 'boundary'] }
     ]
   };
+  PAPERS['ib-myp'] = PAPERS.ibsl.slice(4, 6);
   PAPERS['ib-aa-sl'] = PAPERS.ibsl.slice(0, 2);
   PAPERS['ib-ai-sl'] = PAPERS.ibsl.slice(2, 4);
   PAPERS['ib-aa-hl'] = PAPERS.ibhl.slice(0, 3);
   PAPERS['ib-ai-hl'] = PAPERS.ibhl.slice(3, 6);
+  PAPERS['ib-hl-p3'] = [PAPERS.ibhl[2], PAPERS.ibhl[5]];
   PAPERS['gat-en'] = [PAPERS.gaten[0]];
   PAPERS['saat-en'] = [PAPERS.gaten[1]];
   PAPERS['edexcel-4ma1-f'] = PAPERS.edexcel.slice(0, 2);
@@ -929,7 +980,11 @@
       if (subFiltered.length) base = subFiltered;
     }
     if (paper.courseFilter) {
-      var crsFiltered = base.filter(function (q) { return q.course === paper.courseFilter; });
+      var wantCrs = String(paper.courseFilter).toLowerCase();
+      var crsFiltered = base.filter(function (q) {
+        var qc = String(q.course || '').toLowerCase();
+        return qc === wantCrs || (wantCrs === 'ib-myp' && qc.indexOf('ib-myp') === 0);
+      });
       if (crsFiltered.length) base = crsFiltered;
     }
     if (paper.paperFilter) {
@@ -938,11 +993,24 @@
       });
       if (pFiltered.length >= Math.min(2, paper.qCount || 2)) base = pFiltered;
     }
+    if (paper.ibSectionFilter) {
+      var ibSF = base.filter(function (q) { return q.ibSection === paper.ibSectionFilter; });
+      if (ibSF.length >= Math.min(2, paper.qCount || 2)) base = ibSF;
+    }
     if (paper.difficulties && paper.difficulties.length) {
       var df = base.filter(function (q) {
         return paper.difficulties.indexOf((q.difficulty || 'medium').toLowerCase()) !== -1;
       });
-      if (df.length >= Math.min(4, paper.qCount || 4)) base = df;
+      var strictNoHard = paper.difficulties.indexOf('hard') === -1;
+      if (df.length >= Math.min(4, paper.qCount || 4) || (strictNoHard && df.length > 0)) base = df;
+    }
+    if (typeof paper.maxIrtB === 'number') {
+      var maxBF = base.filter(function (q) { return _getItemIRT(q).b <= paper.maxIrtB; });
+      if (maxBF.length >= Math.min(4, paper.qCount || 4)) base = maxBF;
+    }
+    if (typeof paper.minIrtB === 'number') {
+      var minBF = base.filter(function (q) { return _getItemIRT(q).b >= paper.minIrtB; });
+      if (minBF.length >= Math.min(2, paper.qCount || 2)) base = minBF;
     }
     if (paper.structuredOnly) {
       var sFiltered = base.filter(function (q) { return q.type === 'structured' || q.type === 'proof'; });
@@ -990,17 +1058,18 @@
       if (filtered.length >= Math.min(8, strictBase.length)) pool = filtered;
     }
     var targetCount = Math.min((paper && paper.qCount) || 20, strictBase.length);
+    var effProfile = (paper && paper.diffProfile) || (paper && paper.difficulties && paper.difficulties.indexOf('hard') === -1 ? 'foundation_core' : 'standard_extended_sl');
     if (paper && typeof paper.qcRatio === 'number' && paper.qcRatio > 0 && targetCount >= 8) {
       var qcPool = strictBase.filter(function (q) { return _isQuantComp(q); });
       var nonQcPool = pool.filter(function (q) { return !_isQuantComp(q); });
       var qcTarget = Math.min(qcPool.length, Math.round(targetCount * paper.qcRatio));
       var nonQcTarget = Math.max(0, targetCount - qcTarget);
-      var pickedNonQc = _pickBalancedWithProgression(nonQcPool, nonQcPool, nonQcTarget, tracker);
-      var pickedQc = _pickBalancedWithProgression(qcPool, qcPool, qcTarget, tracker);
+      var pickedNonQc = _pickBalancedWithProgression(nonQcPool, nonQcPool, nonQcTarget, tracker, effProfile);
+      var pickedQc = _pickBalancedWithProgression(qcPool, qcPool, qcTarget, tracker, effProfile);
       return pickedNonQc.concat(pickedQc);
     }
-    // IMPORTANT: pass strictBase (already No-Calc / subtrack / course filtered) as backfill source!
-    return _pickBalancedWithProgression(pool, strictBase, targetCount, tracker);
+    // IMPORTANT: pass strictBase (already No-Calc / subtrack / course / tier filtered) as backfill source!
+    return _pickBalancedWithProgression(pool, strictBase, targetCount, tracker, effProfile);
   }
 
   function _isQuestionAnswered(idx) {

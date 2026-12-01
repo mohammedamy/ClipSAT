@@ -329,18 +329,47 @@ def rich(text, color=INK, size=10, rtl=False):
 
 
 # ── Figures ──────────────────────────────────────────────────────────────────
+def _nice_mpl_step(span, target=7):
+    raw = max(float(span), 1e-6) / max(float(target), 1.0)
+    exp = np.floor(np.log10(raw))
+    base = 10.0 ** exp
+    frac = raw / base
+    for m in (1.0, 2.0, 2.5, 5.0, 10.0):
+        if frac <= m * 1.05:
+            return m * base
+    return 10.0 * base
+
+
 def _fig_axes(spec):
     xmin, xmax = spec.get("xmin", -5), spec.get("xmax", 5)
     ymin, ymax = spec.get("ymin", -5), spec.get("ymax", 5)
-    aspect = (ymax - ymin) / max(xmax - xmin, 1e-9)
-    aspect = min(max(aspect, 0.4), 1.4)  # clamp so figures never blow past a page
-    fig, ax = plt.subplots(figsize=(3.2, 3.2 * aspect))
+    xspan = max(float(xmax - xmin), 1e-6)
+    yspan = max(float(ymax - ymin), 1e-6)
+    ratio = yspan / xspan
+    if 0.45 <= ratio <= 2.2:
+        step = _nice_mpl_step(max(xspan, yspan), 7)
+        xstep = ystep = step
+        aspect = min(max(ratio, 0.45), 1.4)
+        fig, ax = plt.subplots(figsize=(3.2, 3.2 * aspect))
+        ax.set_aspect("equal", adjustable="box")
+    else:
+        xstep = _nice_mpl_step(xspan, 6)
+        ystep = _nice_mpl_step(yspan, 5)
+        nx = xspan / xstep
+        ny = yspan / ystep
+        while ny / max(nx, 1e-6) > 1.35 and nx < 14:
+            xstep *= 0.5
+            nx = xspan / xstep
+        while ny / max(nx, 1e-6) < 0.4 and ny < 14:
+            ystep *= 0.5
+            ny = yspan / ystep
+        aspect = min(max(ny / max(nx, 1e-6), 0.4), 1.4)
+        fig, ax = plt.subplots(figsize=(3.2, 3.2 * aspect))
+        ax.set_aspect(xstep / ystep, adjustable="box")
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
-    xstep = max(1, round((xmax - xmin) / 8))
-    ystep = max(1, round((ymax - ymin) / 8))
-    ax.set_xticks(np.arange(np.ceil(xmin / xstep) * xstep, xmax + 1, xstep))
-    ax.set_yticks(np.arange(np.ceil(ymin / ystep) * ystep, ymax + 1, ystep))
+    ax.set_xticks(np.arange(np.ceil(xmin / xstep - 1e-9) * xstep, xmax + xstep * 1e-5, xstep))
+    ax.set_yticks(np.arange(np.ceil(ymin / ystep - 1e-9) * ystep, ymax + ystep * 1e-5, ystep))
     ax.grid(True, color=GRID, linewidth=0.6)
     ax.tick_params(labelsize=7, colors=INK, length=0)
     for spine in ax.spines.values():

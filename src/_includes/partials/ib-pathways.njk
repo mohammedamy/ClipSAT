@@ -1,0 +1,107 @@
+{% set _lp = '/ar' if pageLocale == 'ar' else '' %}
+<div class="cs-igcse-pathways" role="region" aria-label="{% if pageLocale == 'ar' %}مسارات البكالوريا الدولية الكاملة (MYP · AA SL · AI SL · AA HL · AI HL · HL Paper 3){% else %}Official IB Mathematics Pathways (MYP · AA SL · AI SL · AA HL · AI HL · HL Paper 3){% endif %}">
+  <div class="cs-ip-head">
+    <div>
+      <span class="cs-ip-kicker">{% if pageLocale == 'ar' %}البكالوريا الدولية الكاملة · MYP Standard/Extended · DP AA و AI (SL &amp; HL) · ورقة HL Paper 3{% else %}COMPLETE IB MATHEMATICS SUITE · MYP EASSESSMENT · DP AA &amp; AI (SL / HL) · HL PAPER 3{% endif %}</span>
+      <h3>{% if pageLocale == 'ar' %}اختر مسار البكالوريا الدولية أو الورقة الرسمية للتدريب والمحاكاة الفورية (CBT){% else %}Launch Any Official IB Mathematics Tier, Syllabus Hub or Timed Paper (CBT){% endif %}</h3>
+    </div>
+    <div class="cs-ip-nav-pills">
+      <a class="cs-ip-tab{% if trackId == 'ib-myp' %} active{% endif %}" href="{{ _lp }}/ib-myp/" data-prefetch="1">IB MYP</a>
+      <a class="cs-ip-tab{% if trackId == 'ib-aa-sl' %} active{% endif %}" href="{{ _lp }}/ib-aa-sl/" data-prefetch="1">AA SL</a>
+      <a class="cs-ip-tab{% if trackId == 'ib-ai-sl' %} active{% endif %}" href="{{ _lp }}/ib-ai-sl/" data-prefetch="1">AI SL</a>
+      <a class="cs-ip-tab{% if trackId == 'ib-aa-hl' %} active{% endif %}" href="{{ _lp }}/ib-aa-hl/" data-prefetch="1">AA HL</a>
+      <a class="cs-ip-tab{% if trackId == 'ib-ai-hl' %} active{% endif %}" href="{{ _lp }}/ib-ai-hl/" data-prefetch="1">AI HL</a>
+      <a class="cs-ip-tab{% if trackId == 'ib-hl-p3' %} active{% endif %}" href="{{ _lp }}/ib-hl-p3/" data-prefetch="1">HL Paper 3</a>
+      <a class="cs-ip-tab{% if trackId == 'ibsl' %} active{% endif %}" href="{{ _lp }}/ibsl/" data-prefetch="1">IB SL Hub</a>
+      <a class="cs-ip-tab{% if trackId == 'ibhl' %} active{% endif %}" href="{{ _lp }}/ibhl/" data-prefetch="1">IB HL Hub</a>
+    </div>
+  </div>
+
+  <div class="cs-ip-grid">
+    <div class="cs-ip-card{% if trackId == 'ib-myp' or trackId == 'ibsl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">IB MYP · STD &amp; EXT</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}السنوات المتوسطة · 120 دقيقة · 100 درجة{% else %}eAssessment · 120m · 100m{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}IB MYP Standard و Extended (المعايير A–D){% else %}IB MYP Standard &amp; Extended eAssessment{% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}استقصاء الأنماط Criterion B ونمذجة الحياة الواقعية Criterion D والأسس الجبرية والهندسية (عادي ومتقدم).{% else %}Criteria A–D digital on-screen assessment: linear/quadratic pattern generalizations, networks &amp; applied modeling.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-myp',0)">💻 MYP Std</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-myp',1)">💻 MYP Ext</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-myp/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار MYP ←{% else %}MYP Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'ib-aa-sl' or trackId == 'ibsl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">IB DP · AA SL</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}P1 بدون حاسبة + P2 GDC · 80 درجة{% else %}P1 No-GDC + P2 GDC · 80m{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}التحليل والطرق SL (AA SL · P1 و P2){% else %}Analysis &amp; Approaches SL (P1 + P2){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}القسمان A و B: البرهان واللوغاريتمات، الدوال والمثلثات، ذات الحدين، التفاضل والتكامل التحليلي والحركة.{% else %}Analytical pure maths &amp; calculus across Section A (short boxes) and Section B (multi-part booklet FRQs).{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-aa-sl',0)">💻 AA SL P1</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-aa-sl',1)">💻 AA SL P2</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-aa-sl/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار AA SL ←{% else %}AA SL Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'ib-ai-sl' or trackId == 'ibsl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">IB DP · AI SL</span>
+        <span class="cs-ip-badge">{% if pageLocale == 'ar' %}P1 و P2 بحاسبة GDC · 80 درجة{% else %}GDC P1 + P2 · 80 Marks{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}التطبيقات والتفسير SL (AI SL · P1 و P2){% else %}Applications &amp; Interpretation SL (P1 + P2){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}النمذجة المالية، مخططات فورونوي، ارتباط سبيرمان، اختبارات كاي تربيع، قاعدة شبه المنحرف والتحسين بالحاسبة.{% else %}Finance compounding, Voronoi diagrams, Spearman rank, Chi-square &amp; t-tests, sinusoidal models &amp; GDC optimization.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-ai-sl',0)">💻 AI SL P1</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-ai-sl',1)">💻 AI SL P2</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-ai-sl/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار AI SL ←{% else %}AI SL Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'ib-aa-hl' or trackId == 'ibhl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">IB DP · AA HL</span>
+        <span class="cs-ip-badge teal">{% if pageLocale == 'ar' %}P1 بدون حاسبة + P2 + P3 · 275 درجة{% else %}P1 + P2 + P3 · 275 Marks{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}التحليل والطرق HL (AA HL · P1 و P2 و P3){% else %}Analysis &amp; Approaches HL (P1 + P2 + P3){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}الاستقراء الرياضي، دي موافر، المتجهات والمستويات ثلاثية الأبعاد، التكامل بالتجزيء، ماكلورين والمعادلات التفاضلية.{% else %}Induction, De Moivre &amp; roots of unity, 3D planes/cross-products, Bayes, DEs, Maclaurin series &amp; P3 investigations.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-aa-hl',0)">💻 AA HL P1</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-aa-hl',1)">💻 AA HL P2</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-aa-hl',2)">💻 AA P3</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-aa-hl/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار AA HL ←{% else %}AA HL Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'ib-ai-hl' or trackId == 'ibhl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">IB DP · AI HL</span>
+        <span class="cs-ip-badge teal">{% if pageLocale == 'ar' %}P1 + P2 + P3 بحاسبة GDC · 275 درجة{% else %}GDC P1 + P2 + P3 · 275m{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}التطبيقات والتفسير HL (AI HL · P1 و P2 و P3){% else %}Applications &amp; Interpretation HL (P1 + P2 + P3){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}المصفوفات والقيم الذاتية، سلاسل ماركوف، نظرية البيان وخوارزميات الشبكات، مستويات الطور، بواسون واختبارات الفروض.{% else %}Leslie matrices &amp; diagonalization, Markov chains, Dijkstra/Chinese Postman, coupled ODE phase portraits &amp; inference.{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-ai-hl',0)">💻 AI HL P1</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-ai-hl',1)">💻 AI HL P2</button>
+        <button type="button" class="cs-ip-btn" onclick="openMockExam('ib-ai-hl',2)">💻 AI P3</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-ai-hl/" data-prefetch="1">{% if pageLocale == 'ar' %}مسار AI HL ←{% else %}AI HL Hub →{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="cs-ip-card{% if trackId == 'ib-hl-p3' or trackId == 'ibhl' %} is-host{% endif %}">
+      <div class="cs-ip-top">
+        <span class="cs-ip-code">HL PAPER 3 · 75M</span>
+        <span class="cs-ip-badge amber">{% if pageLocale == 'ar' %}55 درجة · سؤالان استقصائيان · GDC{% else %}55 Marks · 2 Extended Qs{% endif %}</span>
+      </div>
+      <h4>{% if pageLocale == 'ar' %}مختبر الورقة الثالثة HL (استقصاء AA و AI){% else %}HL Paper 3 Extended Investigation Lab (AA &amp; AI){% endif %}</h4>
+      <p>{% if pageLocale == 'ar' %}ورقة 75 دقيقة المتخصصة للاستقراء والتعميم غير المألوف في AA HL ونمذجة المصفوفات وبورتريه الطور والإحصاء في AI HL.{% else %}Dedicated 75-minute · 55-mark Paper 3 training lab: unfamiliar conjectures &amp; proofs (AA) + phase/Markov/Poisson models (AI).{% endif %}</p>
+      <div class="cs-ip-actions">
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-hl-p3',0)">💻 AA P3 (75m)</button>
+        <button type="button" class="cs-ip-btn primary" onclick="openMockExam('ib-hl-p3',1)">💻 AI P3 (75m)</button>
+        <a class="cs-ip-link" href="{{ _lp }}/ib-hl-p3/" data-prefetch="1">{% if pageLocale == 'ar' %}مختبر Paper 3 ←{% else %}HL P3 Hub →{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</div>

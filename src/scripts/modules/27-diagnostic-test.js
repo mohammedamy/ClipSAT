@@ -26,7 +26,9 @@
     'edexcel-4ma1-f': 'edexcel', 'edexcel-4ma1-h': 'edexcel', 'edexcel-4xma1': 'edexcel', 'edexcel-4mb1': 'edexcel',
     'edexcel-4pm1': 'addmath',
     'alevel-p1': 'aslevel', 'alevel-p2': 'aslevel', 'alevel-m': 'aslevel', 'alevel-s1': 'aslevel',
-    'alevel-p3': 'a2level', 'alevel-s2': 'a2level'
+    'alevel-p3': 'a2level', 'alevel-s2': 'a2level',
+    'ib-myp': 'ibsl', 'ib-aa-sl': 'ibsl', 'ib-ai-sl': 'ibsl',
+    'ib-aa-hl': 'ibhl', 'ib-ai-hl': 'ibhl', 'ib-hl-p3': 'ibhl'
   };
 
   var TRACK_NAMES = {
@@ -46,6 +48,8 @@
     est2: 'EST II Math Level 1', est2l2: 'EST II Math Level 2',
     gaten: 'English GAT & SAAT (Qiyas)', geo: 'Geometry',
     ibhl: 'IB Math HL (AA/AI)', ibsl: 'IB Math SL (AA/AI)',
+    'ib-myp': 'IB MYP Mathematics (Std & Ext)', 'ib-aa-sl': 'IB DP AA SL', 'ib-ai-sl': 'IB DP AI SL',
+    'ib-aa-hl': 'IB DP AA HL', 'ib-ai-hl': 'IB DP AI HL', 'ib-hl-p3': 'IB DP HL Paper 3 Investigations',
     igcse: 'IGCSE 0580 & 4MA1', linalg: 'Linear Algebra',
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
@@ -70,7 +74,9 @@
     est2: 'رياضيات EST II المستوى الأول', est2l2: 'رياضيات EST II المستوى الثاني',
     gaten: 'القدرات والتحصيلي باللغة الإنجليزية (GAT & SAAT)', geo: 'الهندسة الإقليدية',
     ibhl: 'رياضيات البكالوريا الدولية المستوى العالي IB HL',
-    ibsl: 'رياضيات البكالوريا الدولية المستوى القياسي IB SL', igcse: 'كامبريدج IGCSE 0580',
+    ibsl: 'رياضيات البكالوريا الدولية المستوى القياسي IB SL',
+    'ib-myp': 'IB MYP (عادي ومتقدم)', 'ib-aa-sl': 'التحليل والطرق AA SL', 'ib-ai-sl': 'التطبيقات والتفسير AI SL',
+    'ib-aa-hl': 'التحليل والطرق AA HL', 'ib-ai-hl': 'التطبيقات والتفسير AI HL', 'ib-hl-p3': 'الورقة الثالثة HL Paper 3', igcse: 'كامبريدج IGCSE 0580',
     linalg: 'الجبر الخطي والمصفوفات', mathai: 'رياضيات الذكاء الاصطناعي وعلوم البيانات',
     mvc: 'حساب التفاضل والتكامل متعدد المتغيرات', odes: 'المعادلات التفاضلية',
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',

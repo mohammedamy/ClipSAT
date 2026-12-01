@@ -277,6 +277,8 @@
     'alevel-p1': 'alevel', 'alevel-p2': 'alevel', 'alevel-p3': 'alevel',
     'alevel-m': 'alevel', 'alevel-s1': 'alevel', 'alevel-s2': 'alevel',
     ibsl: 'alevel', ibhl: 'alevel',
+    'ib-myp': 'alevel', 'ib-aa-sl': 'alevel', 'ib-ai-sl': 'alevel',
+    'ib-aa-hl': 'alevel', 'ib-ai-hl': 'alevel', 'ib-hl-p3': 'alevel',
     qudrat: 'qudrat', tahsili: 'qudrat', gaten: 'qudrat',
     apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', calculus: 'ap',
     mathai: 'mathai',

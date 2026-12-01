@@ -223,7 +223,7 @@
         ? {l: 28, r: 12, t: splitY + 22, b: 22}
         : {l: splitX + 30, r: 14, t: 22, b: 24};
       var ymaxW = Math.max(3.5, Math.abs(amp) * 2.2);
-      var viewW = {xmin: -2 * Math.PI, xmax: 2 * Math.PI, ymin: -ymaxW, ymax: ymaxW};
+      var viewW = {xmin: -2 * Math.PI, xmax: 2 * Math.PI, ymin: -ymaxW, ymax: ymaxW, square: true};
       var Pw = new K.Plot(ctx, w, h, viewW, padR);
       lastPw = Pw;
 
@@ -232,13 +232,24 @@
       ctx.rect(padR.l, padR.t, w - padR.l - padR.r, h - padR.t - padR.b);
       ctx.clip();
 
-      for(var gy = -Math.floor(ymaxW); gy <= Math.floor(ymaxW); gy++){
-        Pw.segment(viewW.xmin, gy, viewW.xmax, gy, gy === 0 ? C.AXIS : C.GRID, gy === 0 ? 1.2 : 1);
+      var wLatStep = (Pw.v && Pw.v.stepX) ? Pw.v.stepX : 1;
+      for(var kgy = Math.ceil(Pw.v.ymin / wLatStep - 1e-9); kgy <= Math.floor(Pw.v.ymax / wLatStep + 1e-9); kgy++){
+        var gy = Math.round(kgy * wLatStep * 1e9) / 1e9;
+        if(Math.abs(gy) < 1e-9) continue;
+        Pw.segment(Pw.v.xmin, gy, Pw.v.xmax, gy, C.GRID, 1);
       }
-      for(var k = -4; k <= 4; k++){
-        var gx = k * Math.PI / 2;
-        Pw.segment(gx, viewW.ymin, gx, viewW.ymax, k === 0 ? C.AXIS : C.GRID, k === 0 ? 1.2 : 1);
+      for(var kgx = Math.ceil(Pw.v.xmin / wLatStep - 1e-9); kgx <= Math.floor(Pw.v.xmax / wLatStep + 1e-9); kgx++){
+        var gx = Math.round(kgx * wLatStep * 1e9) / 1e9;
+        if(Math.abs(gx) < 1e-9) continue;
+        Pw.segment(gx, Pw.v.ymin, gx, Pw.v.ymax, C.GRID, 1);
       }
+      for(var pk = -2; pk <= 2; pk++){
+        if(pk === 0) continue;
+        var pxPi = pk * Math.PI;
+        if(pxPi >= Pw.v.xmin && pxPi <= Pw.v.xmax) Pw.segment(pxPi, Pw.v.ymin, pxPi, Pw.v.ymax, C.LINE, 1, [3, 3]);
+      }
+      Pw.segment(Pw.v.xmin, 0, Pw.v.xmax, 0, C.AXIS, 1.3);
+      Pw.segment(0, Pw.v.ymin, 0, Pw.v.ymax, C.AXIS, 1.3);
 
       if(fnKey === 'csc'){
         Pw.curve(function(x){ return amp * Math.sin(freq * x); }, K.colors().AXIS, 1.4, [4, 4]);
@@ -799,10 +810,12 @@
       lastP = P;
       P.clear(); P.grid();
 
-      /* Slope field segments */
+      /* Slope field segments across full square-lattice viewport */
       var L = 0.16;
-      for(var gx = -4; gx <= 4.001; gx += 0.5){
-        for(var gy = -4; gy <= 4.001; gy += 0.5){
+      var sfXStart = Math.ceil(P.v.xmin / 0.5 - 1e-9) * 0.5;
+      var sfYStart = Math.ceil(P.v.ymin / 0.5 - 1e-9) * 0.5;
+      for(var gx = sfXStart; gx <= P.v.xmax + 1e-6; gx += 0.5){
+        for(var gy = sfYStart; gy <= P.v.ymax + 1e-6; gy += 0.5){
           var slp = ode.f(gx, gy);
           if(!isFinite(slp)) continue;
           var ang = Math.atan(slp), dx = L * Math.cos(ang), dy = L * Math.sin(ang);
@@ -820,22 +833,22 @@
 
       /* Pinned comparison trajectories (double-click to pin) */
       for(var pi = 0; pi < pinned.length; pi++){
-        var pPts = traceRK4(ode.f, pinned[pi][0], pinned[pi][1], view.xmin, view.xmax, 0.03);
+        var pPts = traceRK4(ode.f, pinned[pi][0], pinned[pi][1], P.v.xmin, P.v.xmax, 0.03);
         drawPolyline(P, ctx, pPts, 'rgba(43, 91, 168, 0.42)', 1.9);
         P.dot(pinned[pi][0], pinned[pi][1], C.INDIGO2, 3.8);
       }
 
       /* Active RK4 exact trajectory */
-      var rkPts = traceRK4(ode.f, x0, y0, view.xmin, view.xmax, 0.025);
+      var rkPts = traceRK4(ode.f, x0, y0, P.v.xmin, P.v.xmax, 0.025);
       drawPolyline(P, ctx, rkPts, C.AMBER2, 2.9);
 
       /* Optional Euler polygonal approximation */
       var euPts = null;
       if(showEuler){
-        euPts = traceEuler(ode.f, x0, y0, view.xmax, hStep);
+        euPts = traceEuler(ode.f, x0, y0, P.v.xmax, hStep);
         drawPolyline(P, ctx, euPts, K.colors().TEAL, 2.0, [5, 3]);
         for(var ei = 1; ei < euPts.length; ei++){
-          if(euPts[ei][1] >= view.ymin && euPts[ei][1] <= view.ymax){
+          if(euPts[ei][1] >= P.v.ymin && euPts[ei][1] <= P.v.ymax){
             P.dot(euPts[ei][0], euPts[ei][1], K.colors().TEAL, 3.4);
           }
         }
@@ -1055,10 +1068,12 @@
           lastP = P;
           P.clear(); P.grid();
 
-          var stepG = (xmax - xmin) / 14;
+          var stepG = Math.max((P.v.xmax - P.v.xmin) / 16, (P.v.ymax - P.v.ymin) / 12);
           var segL = stepG * 0.34;
-          for(var gx = xmin; gx <= xmax + 1e-6; gx += stepG){
-            for(var gy = ymin; gy <= ymax + 1e-6; gy += stepG){
+          var gX0 = Math.ceil(P.v.xmin / stepG - 1e-9) * stepG;
+          var gY0 = Math.ceil(P.v.ymin / stepG - 1e-9) * stepG;
+          for(var gx = gX0; gx <= P.v.xmax + 1e-6; gx += stepG){
+            for(var gy = gY0; gy <= P.v.ymax + 1e-6; gy += stepG){
               var s = curF(gx, gy);
               if(!isFinite(s)) continue;
               var a = Math.atan(s), dx = segL * Math.cos(a), dy = segL * Math.sin(a);
@@ -1080,15 +1095,15 @@
           }
 
           for(var p = 0; p < pinned.length; p++){
-            poly(traceRK4(curF, pinned[p][0], pinned[p][1], xmin, xmax, 0.025), 'rgba(43,91,168,0.45)', 1.8);
+            poly(traceRK4(curF, pinned[p][0], pinned[p][1], P.v.xmin, P.v.xmax, 0.025), 'rgba(43,91,168,0.45)', 1.8);
             P.dot(pinned[p][0], pinned[p][1], C.INDIGO2, 3.6);
           }
 
-          var rk = traceRK4(curF, x0, y0, xmin, xmax, 0.02);
+          var rk = traceRK4(curF, x0, y0, P.v.xmin, P.v.xmax, 0.02);
           poly(rk, C.AMBER2, 2.8);
 
           if(showEuler){
-            var eu = traceEuler(curF, x0, y0, xmax, 0.5);
+            var eu = traceEuler(curF, x0, y0, P.v.xmax, 0.5);
             poly(eu, K.colors().TEAL, 2.0, [5, 3]);
             for(var e = 1; e < eu.length; e++) P.dot(eu[e][0], eu[e][1], K.colors().TEAL, 3.2);
           }

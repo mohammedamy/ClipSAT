@@ -139,10 +139,12 @@
       </div>
       <div class="catalog-filters" role="tablist" aria-label="Curricular tracks">
         <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">All Tracks
-          <span class="cat-count">43</span></button>
+          <span class="cat-count">49</span></button>
         <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">🇬🇧 IGCSE &amp; A-Level
           <span class="cat-count">16</span></button>
         <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false" data-i18n="home.cat.filter.alevel">📐 AS &amp; AL2 (P1–P3 · M · S1–S2)
+          <span class="cat-count">8</span></button>
+        <button class="cat-pill" onclick="filterCatalog('ib', this)" role="tab" aria-selected="false" data-i18n="home.cat.filter.ib">🌐 IB Math (MYP · AA · AI)
           <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">Core Math <span
             class="cat-count">5</span></button>
@@ -151,7 +153,7 @@
         <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">AP® Courses <span
             class="cat-count">4</span></button>
         <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">Cambridge, Edexcel &amp;
-          IB <span class="cat-count">18</span></button>
+          IB <span class="cat-count">24</span></button>
         <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">Standardized
           <span class="cat-count">8</span></button>
         <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">National
@@ -639,7 +641,7 @@
           </div>
         </a>
 
-        <a class="card active" href="/ibsl/" data-category="intl"
+        <a class="card active" href="/ibsl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ibsl');}">
           <span class="card-watermark" aria-hidden="true">IB</span>
           <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
@@ -656,7 +658,7 @@
           </div>
         </a>
 
-        <a class="card active" href="/ibhl/" data-category="intl"
+        <a class="card active" href="/ibhl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ibhl');}">
           <span class="card-watermark" aria-hidden="true">HL</span>
           <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
@@ -669,6 +671,102 @@
             vectors, advanced calculus, differential equations and (AI HL) matrices and graph theory.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-myp/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-myp');}">
+          <span class="card-watermark" aria-hidden="true">MYP</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">MYP · STD/EXT</span>
+            <div class="ct" data-i18n="home.cat.ib-myp.ct">IB · MIDDLE YEARS (MYP 4–5)</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-myp.h3">IB MYP Math (Standard &amp; Extended)</h3>
+          <p data-i18n="home.cat.ib-myp.p">Digital eAssessment prep (Criteria A–D): Criterion B patterns, Criterion D modeling, 20 printable exams &amp; CBT.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> eAssessment Hub</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-aa-sl/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-aa-sl');}">
+          <span class="card-watermark" aria-hidden="true">AA</span>
+          <div class="topbar-accent" style="background:var(--indigo)"></div>
+          <div class="card-head">
+            <span class="track-code">AA SL · P1/P2</span>
+            <div class="ct" data-i18n="home.cat.ib-aa-sl.ct">IB DP · AA STANDARD LEVEL</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-aa-sl.h3">Analysis &amp; Approaches SL</h3>
+          <p data-i18n="home.cat.ib-aa-sl.p">Paper 1 (No Technology · Sec A/B) &amp; Paper 2 (GDC): logs, binomial proofs, trig &amp; calculus.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1 · Paper 2</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-ai-sl/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-ai-sl');}">
+          <span class="card-watermark" aria-hidden="true">AI</span>
+          <div class="topbar-accent" style="background:var(--amber)"></div>
+          <div class="card-head">
+            <span class="track-code">AI SL · P1/P2</span>
+            <div class="ct" data-i18n="home.cat.ib-ai-sl.ct">IB DP · AI STANDARD LEVEL</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-ai-sl.h3">Applications &amp; Interpretation SL</h3>
+          <p data-i18n="home.cat.ib-ai-sl.p">Full GDC suite: Voronoi diagrams, TVM finance, Spearman/Chi-square, t-tests &amp; trapezoidal integration.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> GDC P1 · P2</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-aa-hl/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-aa-hl');}">
+          <span class="card-watermark" aria-hidden="true">AA+</span>
+          <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
+          <div class="card-head">
+            <span class="track-code">AA HL · P1/P2/P3</span>
+            <div class="ct" data-i18n="home.cat.ib-aa-hl.ct">IB DP · AA HIGHER LEVEL</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-aa-hl.h3">Analysis &amp; Approaches HL</h3>
+          <p data-i18n="home.cat.ib-aa-hl.p">Induction, De Moivre, 3D planes, Maclaurin series, ODEs &amp; Papers 1, 2 &amp; 3 (75m Investigation).</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Papers 1 · 2 · 3</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-ai-hl/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-ai-hl');}">
+          <span class="card-watermark" aria-hidden="true">AI+</span>
+          <div class="topbar-accent" style="background:var(--teal,#0d9488)"></div>
+          <div class="card-head">
+            <span class="track-code">AI HL · P1/P2/P3</span>
+            <div class="ct" data-i18n="home.cat.ib-ai-hl.ct">IB DP · AI HIGHER LEVEL</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-ai-hl.h3">Applications &amp; Interpretation HL</h3>
+          <p data-i18n="home.cat.ib-ai-hl.p">Markov chains, eigenvalues, graph theory, coupled DE phase planes, Poisson tests &amp; Papers 1–3.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> GDC P1 · P2 · P3</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="/ib-hl-p3/" data-category="intl" data-ib="1"
+          onclick="if(window.showView){event.preventDefault();showView('ib-hl-p3');}">
+          <span class="card-watermark" aria-hidden="true">P3</span>
+          <div class="topbar-accent" style="background:var(--amber)"></div>
+          <div class="card-head">
+            <span class="track-code">HL PAPER 3 · 75M</span>
+            <div class="ct" data-i18n="home.cat.ib-hl-p3.ct">IB DP · PAPER 3 INVESTIGATION LAB</div>
+          </div>
+          <h3 data-i18n="home.cat.ib-hl-p3.h3">HL Paper 3 Investigations (AA &amp; AI)</h3>
+          <p data-i18n="home.cat.ib-hl-p3.p">Dedicated 75-minute · 55-mark Paper 3 training lab: unfamiliar proofs (AA) &amp; matrix/phase modeling (AI).</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 75m · 55 Marks</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>

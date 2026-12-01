@@ -1370,6 +1370,53 @@
     if(sDet) sDet.addEventListener('input',upd);
     upd();
   })();
+
+  /* IB HL PAPER 3 — Chebyshev Equioscillation & Reduction Integral Explorer */
+  (function(){
+    var canvas = document.getElementById('ibhlp3ExCanvas'); if (!canvas) return;
+    var s0 = document.getElementById('ibhlp3ExCanvas_s0'), s1 = document.getElementById('ibhlp3ExCanvas_s1');
+    var v0 = document.getElementById('ibhlp3ExCanvas_v0'), v1 = document.getElementById('ibhlp3ExCanvas_v1');
+    var r0 = document.getElementById('ibhlp3ExCanvas_r0'), r1 = document.getElementById('ibhlp3ExCanvas_r1'), r2 = document.getElementById('ibhlp3ExCanvas_r2');
+    var dBtn = document.getElementById('ibhlp3ExCanvas_dataBtn'), dPanel = document.getElementById('ibhlp3ExCanvas_dataPanel');
+    var dDesc = document.getElementById('ibhlp3ExCanvas_dataDesc'), dRows = document.getElementById('ibhlp3ExCanvas_dataRows');
+    wireDataToggle(dBtn, dPanel);
+    var nDeg = 3, x0 = 0.5;
+    function chebT(n, x){ return Math.cos(n * Math.acos(Math.max(-1, Math.min(1, x)))); }
+    function fact(n){ var res = 1; for (var k = 2; k <= n; k++) res *= k; return res; }
+    function draw(ctx, w, h){
+      var view = { xmin: -1.15, xmax: 1.15, ymin: -1.35, ymax: 1.35 };
+      var P = new Plot(ctx, w, h, view, { l: 34, r: 14, t: 16, b: 24 });
+      P.clear(); P.grid();
+      P.hline(1, AMBER, [4, 4]); P.hline(-1, AMBER, [4, 4]);
+      P.curve(function(x){ return (x >= -1 && x <= 1) ? chebT(nDeg, x) : NaN; }, INDIGO, 2.6);
+      var rows = [];
+      for (var k = 1; k <= nDeg; k++) {
+        var zk = Math.cos((2 * k - 1) * Math.PI / (2 * nDeg));
+        P.dot(zk, 0, TEAL, 4.8);
+        rows.push(['Zero z_' + k, fmt(zk, 4)]);
+      }
+      var y0 = chebT(nDeg, x0), iN = fact(nDeg);
+      P.vline(x0, AMBER2, [3, 3]);
+      P.dot(x0, y0, AMBER2, 6);
+      P.label(x0 + 0.04, y0 + 0.1, 'T_' + nDeg + '(' + fmt(x0, 1) + ')=' + fmt(y0, 2), AMBER2);
+      if (v0) v0.textContent = String(nDeg);
+      if (v1) v1.textContent = fmt(x0, 1);
+      if (r0) r0.textContent = fmt(y0, 3);
+      if (r1) r1.textContent = nDeg + ' real roots';
+      if (r2) r2.textContent = String(iN);
+      if (dDesc) dDesc.textContent = 'Paper 3 Investigation: Chebyshev T_' + nDeg + '(x) has ' + nDeg + ' roots in (-1, 1); at x0=' + fmt(x0, 1) + ', T_' + nDeg + '=' + fmt(y0, 3) + ', Gamma reduction I_' + nDeg + ' = ' + iN + '.';
+      renderDataRows(dRows, rows);
+    }
+    register(canvas, draw);
+    function upd(){
+      if (s0) nDeg = Math.round(parseFloat(s0.value));
+      if (s1) x0 = parseFloat(s1.value);
+      redrawAll();
+    }
+    if (s0) s0.addEventListener('input', upd);
+    if (s1) s1.addEventListener('input', upd);
+    upd();
+  })();
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_ibhlaa_trig6Canvas', dataBtnId: 'uge_ibhlaa_trig6DataBtn', prefix: 'uge_ibhlaa_trig6' });
   window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_ibhlaa_invtrig6Canvas', dataBtnId: 'uge_ibhlaa_invtrig6DataBtn', prefix: 'uge_ibhlaa_invtrig6' });

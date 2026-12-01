@@ -2669,4 +2669,222 @@ D["ibsl-aa"] = [
 (D["ibsl-ai"] = D["ibsl-ai"] || []).push({"t": "fn", "ti": "Explorer: Slope & Shift in Linear Families (AI SL)", "ti_ar": "مستكشف: الميل والإزاحة في الدوال الخطية (AI SL)", "fns": [{"expr": "M*x+B", "color": "#1E3A6E", "label": "y = Mx + B"}, {"expr": "-(1/M)*x+B", "color": "#B8801F", "label": "Perp line"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "M", "label": "Slope M", "label_ar": "الميل M", "min": -4, "max": 4, "step": 0.5, "default": 1.5}, {"name": "B", "label": "Intercept B", "label_ar": "المقطع B", "min": -4, "max": 4, "step": 0.5, "default": 1}]});
 (D["ibsl-t1"] = D["ibsl-t1"] || []).push({"t": "fn", "ti": "Explorer: Vertex Form \\(A(x-H)^2 + K\\) (Number & Algebra)", "ti_ar": "مستكشف: صيغة الرأس \\(A(x-H)^2 + K\\) (Number & Algebra)", "fns": [{"expr": "A*(x-H)^2+K", "color": "#1E3A6E", "label": "f(x)"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "A", "label": "Scale A", "label_ar": "المعامل A", "min": -2, "max": 2, "step": 0.5, "default": 1}, {"name": "H", "label": "Shift H", "label_ar": "الإزاحة H", "min": -3, "max": 3, "step": 0.5, "default": 1}, {"name": "K", "label": "Shift K", "label_ar": "الإزاحة K", "min": -4, "max": 4, "step": 0.5, "default": -2}]});
 (D["ibsl-t3"] = D["ibsl-t3"] || []).push({"t": "fn", "ti": "Explorer: Amplitude & Phase Shift \\(A\\sin(Bx - H)\\) (Geometry & Trigonometry)", "ti_ar": "مستكشف: السعة والإزاحة الطورية \\(A\\sin(Bx - H)\\) (Geometry & Trigonometry)", "fns": [{"expr": "A*sin(B*x-H)", "color": "#1E3A6E", "label": "A sin(Bx - H)"}, {"expr": "A*cos(B*x-H)", "color": "#B8801F", "label": "A cos(Bx - H)"}], "xrange": [-6.3, 6.3], "yrange": [-3.5, 3.5], "params": [{"name": "A", "label": "Amplitude A", "label_ar": "السعة A", "min": 0.5, "max": 3, "step": 0.5, "default": 2}, {"name": "B", "label": "Frequency B", "label_ar": "التردد B", "min": 0.5, "max": 2.5, "step": 0.5, "default": 1}, {"name": "H", "label": "Phase H", "label_ar": "الطور H", "min": -2, "max": 2, "step": 0.5, "default": 0}]});
+
+D["ibsl-myp"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: MYP Criterion B Second Difference Law",
+    "ti_ar": "فحص سريع: قاعدة الفرق الثاني لمعيار MYP B",
+    "q": "A quadratic sequence has constant second difference \\(\\Delta^2 u_n = 6\\). What is the leading coefficient \\(a\\) in its general rule \\(u_n = an^2 + bn + c\\)?",
+    "q_ar": "متتالية تربيعية فرقها الثاني الثابت \\(\\Delta^2 u_n = 6\\). ما قيمة المعامل الرئيس \\(a\\) في صيغتها العامة \\(u_n = an^2 + bn + c\\)؟",
+    "o": ["\\(3\\)", "\\(6\\)", "\\(12\\)", "\\(2\\)"],
+    "o_ar": ["\\(3\\)", "\\(6\\)", "\\(12\\)", "\\(2\\)"],
+    "a": 0,
+    "ex": "For a quadratic sequence \\(u_n = an^2 + bn + c\\), the constant second difference equals \\(2a\\), so \\(2a = 6 \\implies a = 3\\).",
+    "ex_ar": "في المتتالية التربيعية يساوي الفرق الثاني الثابت \\(2a\\)، ومن ثم \\(2a = 6 \\implies a = 3\\)."
+  },
+  {
+    "t": "tf",
+    "ti": "Reasoning Lab: MYP Standard & Extended Specifications",
+    "ti_ar": "مختبر التفكير: مسارات MYP القياسي والموسع",
+    "items": [
+      {
+        "s": "In MYP Criterion B, verifying a conjectured formula for a new unseen value of \\(n\\) is required for top achievement bands.",
+        "s_ar": "في معيار MYP B، يُشترط التحقق من صحة الصيغة المخمنة عند قيمة جديدة لـ \\(n\\) لنيل الدرجات العليا.",
+        "a": true,
+        "ex": "Testing and verifying on an additional case demonstrates valid generalization.",
+        "ex_ar": "اختبار الصيغة والتحقق منها على حالة إضافية يثبت صحة التعميم."
+      },
+      {
+        "s": "Constant third differences correspond to a quadratic polynomial sequence.",
+        "s_ar": "الفروق الثالثة الثابتة تمثل متتالية حدودها تربيعية.",
+        "a": false,
+        "ex": "Constant third differences correspond to a cubic polynomial with leading coefficient \\(\\Delta^3 u / 6\\).",
+        "ex_ar": "الفروق الثالثة الثابتة تمثل متتالية تكعيبية معاملها الرئيس \\(\\Delta^3 u / 6\\)."
+      },
+      {
+        "s": "Logarithms and non-right-angled Sine/Cosine Rules are part of MYP Extended Mathematics.",
+        "s_ar": "تشمل رياضيات MYP الموسعة قوانين اللوغاريتمات والجيب وجيب التمام للمثلث غير القائم.",
+        "a": true,
+        "ex": "MYP Extended bridges secondary math directly toward IB DP AA and AI HL.",
+        "ex_ar": "يربط المسار الموسع MYP مباشرة بمقررات دبلوما IB."
+      }
+    ]
+  },
+  {
+    "t": "num",
+    "ti": "Calculation Lab: Finding Unknown Term via Second Differences",
+    "ti_ar": "مختبر الحساب: إيجاد حد جديد باستعمال الفروق الثانية",
+    "q": "The first four terms of a quadratic sequence are \\(3, 8, 17, 30\\). Determine the 5th term \\(u_5\\).",
+    "q_ar": "الحدود الأربعة الأولى في متتالية تربيعية هي \\(3, 8, 17, 30\\). أوجد الحد الخامس \\(u_5\\).",
+    "a": 47,
+    "tol": 0.01,
+    "h": "Compute first differences \\(5, 9, 13\\) and extend by constant second difference \\(4\\).",
+    "h_ar": "احسب الفروق الأولى \\(5, 9, 13\\) ثم أضف الفرق الثاني الثابت \\(4\\).",
+    "sol": "Next first difference is \\(13 + 4 = 17\\), so \\(u_5 = 30 + 17 = 47\\).",
+    "sol_ar": "الفرق الأول التالي هو \\(13 + 4 = 17\\)، فيكون \\(u_5 = 30 + 17 = 47\\)."
+  },
+  {
+    "t": "ord",
+    "ti": "Criterion B Inquiry Protocol: Investigating & Generalizing Patterns",
+    "ti_ar": "بروتوكول معيار B: خطوات استقصاء الأنماط والتعميم",
+    "q": "Order the official MYP Criterion B stages from initial exploration to top-band proof:",
+    "q_ar": "رتب مراحل معيار MYP B الرسمية من الاستكشاف الأولي حتى البرهان النهائي:",
+    "items": [
+      "Generate and tabulate the opening numerical cases carefully from diagrams or tables.",
+      "Compute first and second finite differences to spot whether growth is linear or quadratic.",
+      "Formulate the general symbolic rule \\(u_n\\) connecting term value to position \\(n\\).",
+      "Test the rule on a given case from the data table and verify it on a new value of \\(n\\).",
+      "Justify or prove algebraically why the general rule always holds."
+    ],
+    "items_ar": [
+      "توليد الحالات العددية الأولى وتنظيمها بدقة في جدول.",
+      "حساب الفروق الأولى والثانية لتحديد نوع العلاقة خطية أم تربيعية.",
+      "صياغة القاعدة الجبرية العامة \\(u_n\\) بدلالة الرتبة \\(n\\).",
+      "اختبار القاعدة على حد معروف والتحقق منها على قيمة جديدة لـ \\(n\\).",
+      "تبرير أو برهنة صحة القاعدة العامة جبريًا لجميع القيم."
+    ]
+  },
+  {
+    "t": "cat",
+    "ti": "Classify MYP Standard vs MYP Extended Syllabus Topics",
+    "ti_ar": "تصنيف موضوعات MYP القياسي مقابل MYP الموسع",
+    "categories": ["MYP Standard Core", "MYP Extended Extension"],
+    "categories_ar": ["أساسيات MYP القياسي", "إضافات MYP الموسع"],
+    "items": [
+      { "s": "Linear systems and quadratic graphing", "s_ar": "الأنظمة الخطية ورسم الدوال التربيعية", "cat": 0 },
+      { "s": "Conditional probability and tree diagrams without replacement", "s_ar": "الاحتمال الشرطي وشجرة الاحتمالات دون إرجاع", "cat": 1 },
+      { "s": "Right-triangle trigonometry and Pythagoras", "s_ar": "مثلثات الزاوية القائمة ونظرية فيثاغورس", "cat": 0 },
+      { "s": "Logarithmic laws and change of base", "s_ar": "قوانين اللوغاريتمات وتغيير الأساس", "cat": 1 },
+      { "s": "Scatterplots and linear trend modeling", "s_ar": "مخططات الانتشار والانحدار الخطي البسيط", "cat": 0 },
+      { "s": "Sine Rule ambiguous case and infinite geometric series", "s_ar": "الحالة المبهمة لقانون الجيب والمتسلسلة الهندسية اللانهائية", "cat": 1 }
+    ]
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: MYP Logarithmic Domain Check",
+    "ti_ar": "اكتشف الخطأ: التحقق من مجال المعادلة اللوغاريتمية",
+    "q": "A student solves \\(\\log_2(x + 3) + \\log_2(x - 1) = 5\\). Identify the flawed reasoning step:",
+    "q_ar": "يحل طالب المعادلة \\(\\log_2(x + 3) + \\log_2(x - 1) = 5\\). حدد الخطوة الخاطئة:",
+    "steps": [
+      "Combine logarithms into \\(\\log_2[(x+3)(x-1)] = 5\\).",
+      "Solve \\(x^2 + 2x - 35 = 0\\) to obtain \\(x = 5\\) and \\(x = -7\\).",
+      "Report both \\(x = 5\\) and \\(x = -7\\) as final MYP solutions."
+    ],
+    "steps_ar": [
+      "دمج اللوغاريتمات في صورة \\(\\log_2[(x+3)(x-1)] = 5\\).",
+      "حل المعادلة التربيعية للحصول على \\(x = 5\\) و \\(x = -7\\).",
+      "اعتماد الحلين \\(x = 5\\) و \\(x = -7\\) معًا إجابة نهائية."
+    ],
+    "errorStep": 3,
+    "reasons": [
+      "\\(x = -7\\) makes both \\(x + 3\\) and \\(x - 1\\) negative, violating \\(\\log_2\\) domain \\(x > 1\\).",
+      "Product of logarithms adds their bases instead of multiplying arguments.",
+      "\\(2^5\\) equals 25 rather than 32."
+    ],
+    "reasons_ar": [
+      "القيمة \\(x = -7\\) تجعل ما داخل اللوغاريتم سالبًا، والحل المقبول فقط هو \\(x = 5\\).",
+      "جمع اللوغاريتمات يعني جمع ما داخلهما.",
+      "قيمة \\(2^5\\) تساوي 25 وليس 32."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "ms",
+    "ti": "Examiner Mode: MYP Criterion D Modeling & Criterion B Check",
+    "ti_ar": "وضع المصحح: نمذجة معيار D وفحص معيار B في MYP",
+    "q": "Revenue is modeled by \\(R(p) = p(400 - 10p)\\). (a) Find the revenue-maximizing price \\(p\\). [2] (b) State the realistic price interval so \\(R(p) \\ge 0\\). [2]",
+    "q_ar": "تُنمذج العوائد بالدالة \\(R(p) = p(400 - 10p)\\). (أ) أوجد السعر المحقق لأقصى عائد. (ب) حدّد المجال الواقعي للسعر.",
+    "parts": [
+      {
+        "label": "Part (a) — Vertex Optimization",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "Finds midpoint of roots \\(0\\) and \\(40\\) (or \\(-b/(2a)\\))." },
+          { "code": "A1", "marks": 1, "text": "States optimal price \\(p = 20\\) and maximum revenue \\(4000\\)." }
+        ]
+      },
+      {
+        "label": "Part (b) — Realistic Domain Bound",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "Sets demand \\(400 - 10p \\ge 0\\) and \\(p \\ge 0\\)." },
+          { "code": "A1", "marks": 1, "text": "Writes realistic domain \\(0 \\le p \\le 40\\)." }
+        ]
+      }
+    ],
+    "parts_ar": [
+      {
+        "label": "الجزء (أ) — نقطة الرأس والعائد الأقصى",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "استعمال محور التماثل أو منتصف الجذرين." },
+          { "code": "A1", "marks": 1, "text": "السعر المثالي \\(p = 20\\) والعائد الأقصى \\(4000\\)." }
+        ]
+      },
+      {
+        "label": "الجزء (ب) — المجال الواقعي",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "اشتراط عدم سالبية السعر والطلب." },
+          { "code": "A1", "marks": 1, "text": "تحديد الفترة \\(0 \\le p \\le 40\\)." }
+        ]
+      }
+    ]
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: Cosine Rule & Extended Logarithm Solving",
+    "ti_ar": "بناء الخطوات: قانون جيب التمام وحل اللوغاريتمات",
+    "steps": [
+      { "l": "For triangle sides \\(a=3, b=5\\) and included angle \\(60^\\circ\\), evaluate \\(a^2 + b^2 =\\)", "a": "34", "h": "Compute 9 + 25." },
+      { "l": "Subtract \\(2ab\\cos 60^\\circ = 2(3)(5)(0.5)\\) from 34 to get \\(c^2 =\\)", "a": "19", "h": "Subtract 15 from 34." },
+      { "l": "Solve \\(2^x = 16\\) via log base 2:", "a": "4", "h": "Determine which power of 2 equals 16." }
+    ],
+    "steps_ar": [
+      { "l": "لمثلث فيه \\(a=3, b=5\\) والزاوية المحصورة \\(60^\\circ\\)، احسب \\(a^2 + b^2 =\\)", "a": "34", "h": "احسب 9 + 25." },
+      { "l": "اطرح \\(2ab\\cos 60^\\circ = 15\\) من 34 لإيجاد \\(c^2 =\\)", "a": "19", "h": "احسب 34 − 15." },
+      { "l": "حل \\(2^x = 16\\) باستعمال اللوغاريتم:", "a": "4", "h": "أس العدد 2 للحصول على 16." }
+    ]
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: MYP Finite Differences & Core Modeling Rules",
+    "ti_ar": "مطابقة: الفروق المحدودة وقواعد نمذجة MYP",
+    "p": [
+      { "l": "Constant 1st difference \\(d\\)", "r": "Linear rule \\(dn + c\\)" },
+      { "l": "Constant 2nd difference \\(\\Delta^2 u\\)", "r": "Quadratic term \\(\\tfrac{\\Delta^2 u}{2} n^2\\)" },
+      { "l": "Constant 3rd difference \\(\\Delta^3 u\\)", "r": "Cubic term \\(\\tfrac{\\Delta^3 u}{6} n^3\\)" },
+      { "l": "Percent multiplier for \\(r\\%\\) decay", "r": "\\((1 - r/100)^t\\)" }
+    ],
+    "p_ar": [
+      { "l": "فرق أول ثابت \\(d\\)", "r": "قاعدة خطية \\(dn + c\\)" },
+      { "l": "فرق ثانٍ ثابت \\(\\Delta^2 u\\)", "r": "حد تربيعي \\(\\tfrac{\\Delta^2 u}{2} n^2\\)" },
+      { "l": "فرق ثالث ثابت \\(\\Delta^3 u\\)", "r": "حد تكعيبي \\(\\tfrac{\\Delta^3 u}{6} n^3\\)" },
+      { "l": "معامل الاضمحلال الأسي بنسبة \\(r\\%\\)", "r": "\\((1 - r/100)^t\\)" }
+    ]
+  },
+  {
+    "t": "gp",
+    "ti": "Graph Plotter: Plotting MYP Criterion B Sequence \\(u_n = n^2 + 1\\)",
+    "ti_ar": "مخطط التمثيل البياني: تعيين حدود متتالية \\(u_n = n^2 + 1\\)",
+    "q": "Plot the first three terms \\((1, u_1)\\), \\((2, u_2)\\), and \\((3, u_3)\\) of \\(u_n = n^2 + 1\\).",
+    "q_ar": "عيّن الحدود الثلاثة الأولى \\((1, u_1)\\) و \\((2, u_2)\\) و \\((3, u_3)\\) للمتتالية \\(u_n = n^2 + 1\\).",
+    "xrange": [0, 4],
+    "yrange": [0, 12],
+    "targets": [
+      { "label": "(1, 2)", "label_ar": "الحد الأول (1, 2)", "target": [1, 2], "tol": 0.45 },
+      { "label": "(2, 5)", "label_ar": "الحد الثاني (2, 5)", "target": [2, 5], "tol": 0.45 },
+      { "label": "(3, 10)", "label_ar": "الحد الثالث (3, 10)", "target": [3, 10], "tol": 0.5 }
+    ],
+    "targets_ar": [
+      { "label": "الحد الأول (1, 2)", "target": [1, 2], "tol": 0.45 },
+      { "label": "الحد الثاني (2, 5)", "target": [2, 5], "tol": 0.45 },
+      { "label": "الحد الثالث (3, 10)", "target": [3, 10], "tol": 0.5 }
+    ],
+    "curve": "x**2 + 1",
+    "sol": "Evaluating \\(n^2 + 1\\) at \\(n = 1, 2, 3\\) yields points \\((1, 2)\\), \\((2, 5)\\), and \\((3, 10)\\).",
+    "sol_ar": "بالتعويض عند \\(n = 1, 2, 3\\) نحصل على النقاط \\((1, 2)\\) و \\((2, 5)\\) و \\((3, 10)\\)."
+  }
+];
 });

@@ -311,7 +311,7 @@ console.log('\n── Pillar 5: Curriculum Coverage & Multi-Page SSG Structure �
 const contentDir = path.join(__dirname, '..', 'content');
 const contentTracks = fs.readdirSync(contentDir).filter(f => fs.statSync(path.join(contentDir, f)).isDirectory());
 
-audit(`Curriculum directory covers 32 complete tracks with _meta.json, >= 8 chapters per track (319 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
+audit(`Curriculum directory covers 32 complete tracks with _meta.json, >= 8 chapters per track (321 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
   assert.strictEqual(contentTracks.length, 32, `Expected 32 content tracks, found ${contentTracks.length}`);
   let totalChapters = 0;
   contentTracks.forEach(t => {
@@ -345,7 +345,7 @@ audit(`Curriculum directory covers 32 complete tracks with _meta.json, >= 8 chap
   assert.ok(totalChapters >= 311, `Expected >= 311 chapters across 32 tracks, found ${totalChapters}`);
 });
 
-audit(`Every chapter across all 319 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
+audit(`Every chapter across all 321 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
   contentTracks.forEach(t => {
     const meta = JSON.parse(fs.readFileSync(path.join(contentDir, t, '_meta.json'), 'utf8'));
     const bank = JSON.parse(fs.readFileSync(path.join(bankDir, `${t}.json`), 'utf8'));

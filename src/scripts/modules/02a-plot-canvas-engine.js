@@ -50,8 +50,11 @@
   function integrate(f,a,b,N){ N=N||2000; var dx=(b-a)/N, s=0; for(var i=0;i<N;i++){ s+=f(a+(i+0.5)*dx); } return s*dx; }
   function fmt(v,d){ d=(d==null)?2:d; if(!isFinite(v)) return '—'; return v.toFixed(d); }
   function niceStep(range,target){
-    var raw=range/target, mag=Math.pow(10,Math.floor(Math.log10(raw))), n=raw/mag;
-    var s = n<1.5?1 : n<3?2 : n<7?5 : 10; return s*mag;
+    var r = Math.abs(range);
+    if(!isFinite(r) || r <= 0) return 1;
+    var raw=r/Math.max(1, target||6), mag=Math.pow(10,Math.floor(Math.log10(raw))), n=raw/mag;
+    var s = n<1.35?1 : n<2.25?2 : n<3.6?2.5 : n<7.2?5 : 10;
+    return Math.round(s*mag*1e9)/1e9;
   }
 
   function arrow(ctx,x1,y1,x2,y2,color,lw){
@@ -93,44 +96,71 @@
     'qudIdentitiesCanvas': true, 'tahConicCanvas': true, 'tahMatDetCanvas': true, 'tahExpLogCanvas': true
   };
 
+  function _fitAxisSpan(lo, hi, targetSpan, forceCenter){
+    if(!forceCenter && Math.abs(lo) < 1e-9 && hi > 0){
+      return [0, targetSpan];
+    }
+    var mid = (lo + hi) / 2;
+    return [mid - targetSpan / 2, mid + targetSpan / 2];
+  }
+
   /* ---------- Plot helper (works in CSS pixels) ---------- */
   function Plot(ctx,w,h,view,pad){
     this.ctx=ctx; this.w=w; this.h=h;
     this.pad=pad||{l:38,r:14,t:14,b:30};
     this.origView=view;
     var canvasId = (ctx && ctx.canvas && ctx.canvas.id) || '';
-    var isSquareReq = (view && (view.square || view.isometric)) ||
-                      (this.pad && (this.pad.square || this.pad.isometric)) ||
-                      (canvasId && SQUARE_CANVAS_IDS[canvasId]);
-    if(view && isSquareReq){
-      this.square = true;
-      var pw = this.w - this.pad.l - this.pad.r;
-      var ph = this.h - this.pad.t - this.pad.b;
-      if(pw > 0 && ph > 0){
-        var xmin = (view.baseXmin != null) ? view.baseXmin : view.xmin;
-        var xmax = (view.baseXmax != null) ? view.baseXmax : view.xmax;
-        var ymin = (view.baseYmin != null) ? view.baseYmin : view.ymin;
-        var ymax = (view.baseYmax != null) ? view.baseYmax : view.ymax;
-        var sx = (xmax - xmin) / pw;
-        var sy = (ymax - ymin) / ph;
-        var s = Math.max(sx, sy);
-        var cx = (xmin + xmax) / 2;
-        var cy = (ymin + ymax) / 2;
-        this.v = {
-          xmin: cx - s * pw / 2,
-          xmax: cx + s * pw / 2,
-          ymin: cy - s * ph / 2,
-          ymax: cy + s * ph / 2,
-          square: true,
-          step: view.step,
-          baseXmin: xmin,
-          baseXmax: xmax,
-          baseYmin: ymin,
-          baseYmax: ymax
-        };
+    var pw = this.w - this.pad.l - this.pad.r;
+    var ph = this.h - this.pad.t - this.pad.b;
+    if(view && view.square !== false && pw > 0 && ph > 0){
+      var xmin = (view.baseXmin != null) ? view.baseXmin : view.xmin;
+      var xmax = (view.baseXmax != null) ? view.baseXmax : view.xmax;
+      var ymin = (view.baseYmin != null) ? view.baseYmin : view.ymin;
+      var ymax = (view.baseYmax != null) ? view.baseYmax : view.ymax;
+      var spanX = xmax - xmin, spanY = ymax - ymin;
+      if(spanX > 0 && spanY > 0){
+        var forceIso = Boolean((view && (view.square || view.isometric)) ||
+                               (this.pad && (this.pad.square || this.pad.isometric)) ||
+                               (canvasId && SQUARE_CANVAS_IDS[canvasId]));
+        var ratio = spanY / spanX;
+        if(forceIso || (ratio >= 0.35 && ratio <= 2.85)){
+          this.square = true;
+          this.squareLattice = true;
+          var s = Math.max(spanX / pw, spanY / ph);
+          var xr = _fitAxisSpan(xmin, xmax, s * pw, forceIso);
+          var yr = _fitAxisSpan(ymin, ymax, s * ph, forceIso);
+          var stepMaj = view.step || niceStep(Math.min(xr[1] - xr[0], yr[1] - yr[0]), 6);
+          this.v = {
+            xmin: xr[0], xmax: xr[1], ymin: yr[0], ymax: yr[1],
+            square: true, squareLattice: true,
+            step: view.step, stepX: stepMaj, stepY: stepMaj,
+            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax
+          };
+        } else {
+          this.square = false;
+          this.squareLattice = true;
+          var tCols = Math.max(4, Math.round(pw / 52));
+          var tRows = Math.max(3, Math.round(ph / 52));
+          var stX = view.stepX || niceStep(spanX, tCols);
+          var stY = view.stepY || niceStep(spanY, tRows);
+          var cellPx = Math.min(pw / (spanX / stX), ph / (spanY / stY));
+          var effX = (pw / cellPx) * stX, effY = (ph / cellPx) * stY;
+          var xr2 = _fitAxisSpan(xmin, xmax, effX, false);
+          var yr2 = _fitAxisSpan(ymin, ymax, effY, false);
+          this.v = {
+            xmin: xr2[0], xmax: xr2[1], ymin: yr2[0], ymax: yr2[1],
+            square: false, squareLattice: true,
+            stepX: stX, stepY: stY,
+            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax
+          };
+        }
       } else {
-        this.v = Object.assign({}, view, {square: true});
+        this.v = Object.assign({}, view);
       }
+    } else if(view && (view.square || view.isometric || (canvasId && SQUARE_CANVAS_IDS[canvasId]))){
+      this.square = true;
+      this.squareLattice = true;
+      this.v = Object.assign({}, view, {square: true, squareLattice: true});
     } else {
       this.v = view;
     }
@@ -159,7 +189,9 @@
   Plot.prototype.grid=function(){
     var c=this.ctx,v=this.v,p=this.pad;
     var sx, sy;
-    if(this.square || (v && v.square)){
+    if(v && v.stepX && v.stepY){
+      sx = v.stepX; sy = v.stepY;
+    } else if(this.square || (v && v.square)){
       var spanMin = Math.min(v.xmax - v.xmin, v.ymax - v.ymin);
       var s = (v && v.step) ? v.step : niceStep(spanMin, 6);
       sx = s; sy = s;
@@ -168,32 +200,61 @@
       sy = niceStep(v.ymax-v.ymin,5);
     }
     c.save();
-    c.lineWidth=1; c.font=FONT; c.strokeStyle=GRID; c.fillStyle=MUTED; c.textBaseline='middle';
-    var x0=Math.ceil(v.xmin/sx)*sx, lastTx=-1e9, minPxX=this.w<380?40:28;
-    for(var x=x0;x<=v.xmax+1e-9;x+=sx){ var px=this.X(x);
+    c.font=FONT; c.fillStyle=MUTED; c.textBaseline='middle';
+    var cellPx = Math.abs(this.X(v.xmin + sx) - this.X(v.xmin));
+    if(cellPx >= 40){
+      var mxStep = sx / 2, myStep = sy / 2;
+      c.save();
+      c.lineWidth=0.75; c.strokeStyle=GRID; c.globalAlpha=0.45;
+      for(var kmx=Math.ceil(v.xmin/mxStep - 1e-9); kmx<=Math.floor(v.xmax/mxStep + 1e-9); kmx++){
+        var mpx = this.X(Math.round(kmx*mxStep*1e9)/1e9);
+        if(mpx>=p.l-0.5 && mpx<=this.w-p.r+0.5){
+          c.beginPath(); c.moveTo(mpx,p.t); c.lineTo(mpx,this.h-p.b); c.stroke();
+        }
+      }
+      for(var kmy=Math.ceil(v.ymin/myStep - 1e-9); kmy<=Math.floor(v.ymax/myStep + 1e-9); kmy++){
+        var mpy = this.Y(Math.round(kmy*myStep*1e9)/1e9);
+        if(mpy>=p.t-0.5 && mpy<=this.h-p.b+0.5){
+          c.beginPath(); c.moveTo(p.l,mpy); c.lineTo(this.w-p.r,mpy); c.stroke();
+        }
+      }
+      c.restore();
+    }
+    c.lineWidth=1; c.strokeStyle=GRID;
+    var lastTx=-1e9, minPxX=this.w<380?40:28;
+    for(var kx=Math.ceil(v.xmin/sx - 1e-9); kx<=Math.floor(v.xmax/sx + 1e-9); kx++){
+      var x = Math.round(kx*sx*1e9)/1e9, px=this.X(x);
+      if(px<p.l-0.5 || px>this.w-p.r+0.5) continue;
       c.beginPath(); c.moveTo(px,p.t); c.lineTo(px,this.h-p.b); c.stroke();
       if(Math.abs(x)>1e-9 && px>=p.l+6 && px<=this.w-p.r-6 && (px-lastTx)>=minPxX){
         c.textAlign='center'; c.textBaseline='top'; c.fillText(this._lbl(x), px, this.h-p.b+5);
         lastTx=px;
       }
     }
-    var y0=Math.ceil(v.ymin/sy)*sy, lastTy=1e9, minPyY=20;
-    for(var y=y0;y<=v.ymax+1e-9;y+=sy){ var py=this.Y(y);
+    var lastTy=1e9, minPyY=20;
+    for(var ky=Math.ceil(v.ymin/sy - 1e-9); ky<=Math.floor(v.ymax/sy + 1e-9); ky++){
+      var y = Math.round(ky*sy*1e9)/1e9, py=this.Y(y);
+      if(py<p.t-0.5 || py>this.h-p.b+0.5) continue;
       c.beginPath(); c.moveTo(p.l,py); c.lineTo(this.w-p.r,py); c.stroke();
       if(Math.abs(y)>1e-9 && py>=p.t+6 && py<=this.h-p.b-6 && Math.abs(lastTy-py)>=minPyY){
         c.textAlign='right'; c.textBaseline='middle'; c.fillText(this._lbl(y), p.l-6, py);
         lastTy=py;
       }
     }
+    if(c.strokeRect){
+      c.save(); c.strokeStyle=GRID; c.lineWidth=1;
+      c.strokeRect(p.l, p.t, this.w-p.l-p.r, this.h-p.t-p.b);
+      c.restore();
+    }
     c.strokeStyle=AXIS; c.fillStyle=AXIS; c.lineWidth=1.5;
-    var hasOriginX = v.xmin<0 && v.xmax>0, hasOriginY = v.ymin<0 && v.ymax>0;
+    var hasOriginX = v.xmin<=1e-9 && v.xmax>=-1e-9, hasOriginY = v.ymin<=1e-9 && v.ymax>=-1e-9;
     var ax = hasOriginX ? this.X(0) : -1, ay = hasOriginY ? this.Y(0) : -1;
-    if(hasOriginY){
+    if(hasOriginY && ay>=p.t-1 && ay<=this.h-p.b+1){
       c.beginPath(); c.moveTo(p.l,ay); c.lineTo(this.w-p.r,ay); c.stroke();
       var xTip=this.w-p.r;
       c.beginPath(); c.moveTo(xTip,ay); c.lineTo(xTip-6,ay-3.2); c.lineTo(xTip-6,ay+3.2); c.closePath(); c.fill();
     }
-    if(hasOriginX){
+    if(hasOriginX && ax>=p.l-1 && ax<=this.w-p.r+1){
       c.beginPath(); c.moveTo(ax,p.t); c.lineTo(ax,this.h-p.b); c.stroke();
       var yTip=p.t;
       c.beginPath(); c.moveTo(ax,yTip); c.lineTo(ax-3.2,yTip+6); c.lineTo(ax+3.2,yTip+6); c.closePath(); c.fill();

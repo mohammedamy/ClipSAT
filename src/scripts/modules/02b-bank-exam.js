@@ -1707,6 +1707,35 @@
   window.examSpecs['ib-aa-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AA)'], { ibCourseSlug: 'ib-aa-hl' });
   window.examSpecs['ib-ai-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AI)'], { ibCourseSlug: 'ib-ai-hl' });
 
+  (function _registerIBExtraSpecs() {
+    var DOM_MYP = ['IB MYP — Standard & Extended eAssessment'];
+    function _mypSpec(tier, paperCode, diffs, maxB, pAProf, pBProf) {
+      return {
+        title: 'IB MYP Mathematics — ' + tier + ' eAssessment (On-Screen Examination)',
+        totalTime: '2 hr', totalMarks: 100, bankId: 'ibsl', isIB: true, ibCourse: 'MYP',
+        logo: 'IB MYP ' + tier, org: 'International Baccalaureate Organization (IBO)',
+        instructions: [
+          'Answer ALL questions across Parts A and B (2 hours · 100 marks).',
+          'Scientific / GDC technology permitted per MYP eAssessment task specification.',
+          'Show full Criterion B pattern generalization and Criterion D real-life reasoning.'
+        ],
+        sections: [{
+          title: 'IB MYP ' + tier + ' eAssessment — Criteria A, B, C & D', time: '120 min',
+          note: '100 marks · 2 hours · Pattern investigation & applied modelling.', domains: DOM_MYP,
+          parts: [
+            { label: 'Part A — Knowing & Applying Concepts', q: 10, time: '65 min', calc: true, type: 'frq', ibCourse: 'MYP', ibPaper: paperCode, difficulties: diffs, maxIrtB: maxB, diffProfile: pAProf, defaultMarks: 4, note: 'Core fluency and multi-step applications.' },
+            { label: 'Part B — Investigating Patterns & Modeling (Criterion B & D)', q: 4, time: '55 min', calc: true, type: 'frq', structuredOnly: true, ibCourse: 'MYP', ibPaper: paperCode, ibSection: 'Section B', difficulties: diffs, maxIrtB: maxB, diffProfile: pBProf, defaultMarks: 15, note: 'Extended structured inquiry.' }
+          ]
+        }]
+      };
+    }
+    window.examSpecs['IB MYP Mathematics — Standard eAssessment'] = _mypSpec('Standard', 'MYP-Std', ['easy', 'medium'], 0.85, 'foundation_core', 'foundation_core');
+    window.examSpecs['IB MYP Mathematics — Extended eAssessment'] = _mypSpec('Extended', 'MYP-Ext', null, null, 'standard_extended_sl', 'extended_frq_sec_b');
+    window.examSpecs['ib-myp'] = window.examSpecs['IB MYP Mathematics — Standard eAssessment'];
+    var _aaP3 = window.examSpecs['IB Math HL (AA) — Paper 3 (GDC Extended Investigation)'];
+    if (_aaP3) window.examSpecs['ib-hl-p3'] = _aaP3;
+  })();
+
   (function _registerAdditionalIGCSESpecs() {
     var DOM_H = [
       'Number, Surds, Bounds & Set Theory',
@@ -1752,6 +1781,8 @@
             calc: calc,
             type: 'frq',
             difficulties: diffs || null,
+            maxIrtB: (diffs && diffs.indexOf('hard') === -1) ? 0.85 : null,
+            diffProfile: (diffs && diffs.indexOf('hard') === -1) ? 'foundation_core' : 'standard_extended_sl',
             note: calcRule + ' Show all necessary working.'
           }]
         }]
@@ -1851,7 +1882,7 @@
         time: '1 hr 30 min',
         note: '80 marks. Calculators must NOT be used.',
         domains: ['Number', 'Algebra & Graphs', 'Coordinate Geometry', 'Geometry', 'Mensuration', 'Probability & Statistics', 'Sets & Venn Diagrams', 'Trigonometry'],
-        parts: [{ label: '', q: 18, time: '90 min', calc: false, type: 'frq', difficulties: ['easy', 'medium'], note: 'Non-calculator Core paper.' }]
+        parts: [{ label: '', q: 18, time: '90 min', calc: false, type: 'frq', difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', note: 'Non-calculator Core paper.' }]
       }]
     };
     window.examSpecs['Cambridge IGCSE 0580 — Paper 3 (Core Calculator)'] = {
@@ -1871,7 +1902,7 @@
         time: '1 hr 30 min',
         note: '80 marks. Scientific calculator required.',
         domains: ['Number', 'Algebra & Graphs', 'Coordinate Geometry', 'Geometry', 'Mensuration', 'Probability & Statistics', 'Sets & Venn Diagrams', 'Trigonometry'],
-        parts: [{ label: '', q: 18, time: '90 min', calc: true, type: 'frq', difficulties: ['easy', 'medium'], note: 'Core calculator paper.' }]
+        parts: [{ label: '', q: 18, time: '90 min', calc: true, type: 'frq', difficulties: ['easy', 'medium'], maxIrtB: 0.85, diffProfile: 'foundation_core', note: 'Core calculator paper.' }]
       }]
     };
   })();
@@ -2036,18 +2067,30 @@
       if(q && (q.figure || q.fig || q.table)) sc += 10;
       return sc;
     }
+    var _BANK_DIFF_PROFILES = {
+      foundation_core:      { easy: 0.55, medium: 0.45, hard: 0.00 },
+      standard_extended_sl: { easy: 0.28, medium: 0.47, hard: 0.25 },
+      extended_frq_sec_b:   { easy: 0.00, medium: 0.50, hard: 0.50 },
+      advanced_hl_a2:       { easy: 0.18, medium: 0.47, hard: 0.35 },
+      investigation_finals: { easy: 0.00, medium: 0.35, hard: 0.65 }
+    };
     function _sortByDiffProgression(arr){
       var rank = { easy: 1, medium: 2, hard: 3 };
       return arr.slice().sort(function(a, b){
         var da = rank[(a && a.difficulty || 'medium').toLowerCase()] || 2;
         var db = rank[(b && b.difficulty || 'medium').toLowerCase()] || 2;
         if(da !== db) return da - db;
+        var ba = (a && a.irt && typeof a.irt.b === 'number') ? a.irt.b : (da === 1 ? -1.1 : (da === 3 ? 1.3 : 0.1));
+        var bb = (b && b.irt && typeof b.irt.b === 'number') ? b.irt.b : (db === 1 ? -1.1 : (db === 3 ? 1.3 : 0.1));
+        if(Math.abs(ba - bb) > 1e-6) return ba - bb;
         return _qComplexity(a) - _qComplexity(b);
       });
     }
-    function drawQ(pool,n){
+    function drawQ(pool,n,diffProfile){
+      var prof = _BANK_DIFF_PROFILES[diffProfile || 'standard_extended_sl'] || _BANK_DIFF_PROFILES.standard_extended_sl;
       var avail=shuffle(pool.filter(function(q){
         if(_usedQFullExam.has(q)) return false;
+        if(prof.hard === 0 && (q.difficulty || 'medium').toLowerCase() === 'hard') return false;
         var fs = _figSig(q);
         if(fs && _usedFigSigs.has(fs)) return false;
         return true;
@@ -2086,13 +2129,18 @@
         return out;
       }
 
-      var easyQ = n >= 3 ? Math.max(1, Math.round(n * 0.30)) : (n === 2 ? 1 : 0);
-      var hardQ = n >= 3 ? Math.max(1, Math.round(n * 0.28)) : (n >= 1 ? 1 : 0);
+      var easyQ = prof.easy > 0 && n >= 2 ? Math.max(1, Math.round(n * prof.easy)) : 0;
+      var hardQ = prof.hard > 0 && n >= 2 ? Math.max(1, Math.round(n * prof.hard)) : (prof.hard > 0 && n === 1 ? 1 : 0);
+      if(easyQ + hardQ > n){
+        if(prof.hard === 0) easyQ = n;
+        else if(prof.easy === 0) hardQ = n;
+        else hardQ = Math.max(0, n - easyQ);
+      }
       var medQ = Math.max(0, n - easyQ - hardQ);
 
       var easyPool = avail.filter(function(q){ return (q.difficulty || 'medium').toLowerCase() === 'easy'; });
       var medPool = avail.filter(function(q){ return (q.difficulty || 'medium').toLowerCase() === 'medium'; });
-      var hardPool = avail.filter(function(q){ return (q.difficulty || 'medium').toLowerCase() === 'hard'; });
+      var hardPool = prof.hard === 0 ? [] : avail.filter(function(q){ return (q.difficulty || 'medium').toLowerCase() === 'hard'; });
 
       picked = drawFromTier(easyPool, easyQ)
         .concat(drawFromTier(medPool, medQ))
@@ -2106,6 +2154,7 @@
       if(picked.length<n && skipped.length){
         for(var j=0;j<skipped.length&&picked.length<n;j++){
           var qs = skipped[j], fs_s = _figSig(qs);
+          if(prof.hard === 0 && (qs.difficulty || 'medium').toLowerCase() === 'hard') continue;
           if(picked.indexOf(qs)===-1 && !_usedQFullExam.has(qs) && (!fs_s || !_usedFigSigs.has(fs_s))){
             picked.push(qs);
             _usedQFullExam.add(qs);
@@ -2118,6 +2167,7 @@
         var poolShuf=shuffle(pool.slice());
         for(var k=0;k<poolShuf.length&&picked.length<n;k++){
           var qk = poolShuf[k], fs_k = _figSig(qk);
+          if(prof.hard === 0 && (qk.difficulty || 'medium').toLowerCase() === 'hard') continue;
           if(picked.indexOf(qk)===-1 && !_usedQFullExam.has(qk) && (!fs_k || !_usedFigSigs.has(fs_k))){
             picked.push(qk);
             _usedQFullExam.add(qk);
@@ -2174,6 +2224,15 @@
       var basePool = (part && part.calc === false)
         ? pool.filter(function(q){ return q.calc === false; })
         : pool.slice();
+      if(part && part.difficulties && part.difficulties.length){
+        var dp = basePool.filter(function(q){ return part.difficulties.indexOf((q.difficulty||'medium').toLowerCase()) !== -1; });
+        if(dp.length >= Math.min(2, part.q) || (part.difficulties.indexOf('hard') === -1 && dp.length > 0)) basePool = dp;
+      }
+      if(part && typeof part.maxIrtB === 'number'){
+        var mp = basePool.filter(function(q){ return !q.irt || typeof q.irt.b !== 'number' || q.irt.b <= part.maxIrtB; });
+        if(mp.length >= Math.min(2, part.q)) basePool = mp;
+      }
+      var profName = (part && part.diffProfile) || (part && part.ibSection === 'Paper 3' ? 'investigation_finals' : (part && (part.ibSection === 'Section B' || part.structuredOnly) ? 'extended_frq_sec_b' : (part && part.difficulties && part.difficulties.indexOf('hard') === -1 ? 'foundation_core' : (/HL|A Level|Pure 3|Pure 4|Further|0606|4PM1/i.test((spec && spec.title) || examName || '') ? 'advanced_hl_a2' : 'standard_extended_sl'))));
       if(part && part.subtrackFilter){
         var stPool = basePool.filter(function(q){ return q.subtrack === part.subtrackFilter; });
         if(stPool.length >= part.q) basePool = stPool;
@@ -2190,53 +2249,62 @@
       if(isPartFree){
         if(part.type === 'spr'){
           var sprOnly = basePool.filter(function(q){ return q.type === 'spr'; });
-          var gotSpr = drawQ(sprOnly, part.q);
+          var gotSpr = drawQ(sprOnly, part.q, profName);
           if(gotSpr.length < part.q){
-            gotSpr = gotSpr.concat(drawQ(basePool.filter(function(q){ return q.type==='frq' || !_needsOptions.test(q.text||q.q||''); }), part.q - gotSpr.length));
+            gotSpr = gotSpr.concat(drawQ(basePool.filter(function(q){ return q.type==='frq' || !_needsOptions.test(q.text||q.q||''); }), part.q - gotSpr.length, profName));
           }
-          if(gotSpr.length < part.q) gotSpr = gotSpr.concat(drawQ(basePool, part.q - gotSpr.length));
+          if(gotSpr.length < part.q) gotSpr = gotSpr.concat(drawQ(basePool, part.q - gotSpr.length, profName));
           return gotSpr;
         }
         var frqPool = basePool.filter(function(q){return q.type==='frq' || q.type==='spr' || q.type==='structured' || q.type==='proof';});
         var structPool = frqPool.filter(function(q){return (q.type==='structured' || q.type==='proof') && Array.isArray(q.parts) && q.parts.length >= 2;});
         var got = [];
-        if(part.structuredOnly && structPool.length){
-          got = drawQ(structPool, part.q);
+        if(part.structuredOnly && !part.ibCourse && !part.ibPaper && structPool.length){
+          got = drawQ(structPool, part.q, profName);
         } else if(part.ibSection || part.ibCourse || part.ibPaper){
           var exactIB = frqPool.filter(function(q){
             var secOk = !part.ibSection || q.ibSection === part.ibSection || (part.ibSection === 'Paper 3' && /P3|Paper 3/i.test(q.paper||'')) || (part.ibSection === 'Section B' && (q.marks >= 12));
             var crsMatch = !part.ibCourse || !q.course || q.course === 'Both' || q.course.toUpperCase().indexOf(part.ibCourse.toUpperCase()) !== -1;
+            var ppMatch = !part.ibPaper || !q.paper || q.paper.toUpperCase().indexOf(part.ibPaper.toUpperCase()) !== -1;
             var calcOk = (typeof part.calc !== 'boolean') || (typeof q.calc !== 'boolean') || q.calc === part.calc;
-            return secOk && crsMatch && calcOk;
+            return secOk && crsMatch && ppMatch && calcOk;
           });
           var exactStructIB = exactIB.filter(function(q){ return Array.isArray(q.parts) && q.parts.length >= 2; });
-          got = drawQ(exactStructIB, part.q);
+          got = drawQ(exactStructIB, part.q, profName);
           if(got.length < part.q){
-            got = got.concat(drawQ(exactIB, part.q - got.length));
+            got = got.concat(drawQ(exactIB, part.q - got.length, profName));
           }
           if(got.length < part.q){
             var secIB = frqPool.filter(function(q){
               return !part.ibSection || q.ibSection === part.ibSection || (part.ibSection === 'Section B' ? (q.marks >= 11) : (part.ibSection === 'Paper 3' ? (q.marks >= 20) : (q.marks <= 10)));
             });
-            got = got.concat(drawQ(secIB, part.q - got.length));
+            got = got.concat(drawQ(secIB, part.q - got.length, profName));
           }
         } else if(structPool.length){
-          got = drawQ(structPool, part.q);
+          got = drawQ(structPool, part.q, profName);
         }
-        if(got.length<part.q) got=got.concat(drawQ(frqPool,part.q-got.length));
-        if(got.length<part.q) got=got.concat(drawQ(basePool.filter(function(q){return q.type!=='frq' && q.type!=='spr' && q.type!=='structured' && q.type!=='proof' && !_needsOptions.test(q.text||q.q||'');}),part.q-got.length));
-        if(got.length<part.q) got=got.concat(drawQ(basePool,part.q-got.length));
+        if(got.length<part.q) got=got.concat(drawQ(frqPool,part.q-got.length,profName));
+        if(got.length<part.q) got=got.concat(drawQ(basePool.filter(function(q){return q.type!=='frq' && q.type!=='spr' && q.type!=='structured' && q.type!=='proof' && !_needsOptions.test(q.text||q.q||'');}),part.q-got.length,profName));
+        if(got.length<part.q) got=got.concat(drawQ(basePool,part.q-got.length,profName));
         return got;
       }
       if(part.type==='mcq'){
         /* prefer items with exactly the exam's option count; never draw structured/proof items without choices into MCQ parts */
         var nOpt=(part.letters||globalLetters).length;
         var mcq=basePool.filter(function(q){return q.type!=='frq' && q.type!=='spr' && q.type!=='structured' && q.type!=='proof' && Array.isArray(q.choices) && q.choices.length >= 2;});
-        var got2=drawQ(mcq.filter(function(q){return q.choices.length===nOpt;}),part.q);
-        if(got2.length<part.q) got2=got2.concat(drawQ(mcq,part.q-got2.length));
+        if(part.ibPaper || part.ibCourse){
+          var mcqIB = mcq.filter(function(q){
+            var cm = !part.ibCourse || !q.course || q.course.toUpperCase().indexOf(part.ibCourse.toUpperCase()) !== -1;
+            var pm = !part.ibPaper || !q.paper || q.paper.toUpperCase().indexOf(part.ibPaper.toUpperCase()) !== -1;
+            return cm && pm;
+          });
+          if(mcqIB.length >= Math.min(2, part.q)) mcq = mcqIB;
+        }
+        var got2=drawQ(mcq.filter(function(q){return q.choices.length===nOpt;}),part.q,profName);
+        if(got2.length<part.q) got2=got2.concat(drawQ(mcq,part.q-got2.length,profName));
         return got2;
       }
-      return drawQ(basePool,part.q);
+      return drawQ(basePool,part.q,profName);
     }
     function _isPlainTableFig(f){
       if(!f||typeof f!=='object') return false;
@@ -2436,7 +2504,11 @@
         }
         if(part.difficulties && part.difficulties.length){
           var diffMatched = strictPool.filter(function(q){ return part.difficulties.indexOf((q.difficulty || 'medium').toLowerCase()) !== -1; });
-          if(diffMatched.length >= part.q) strictPool = diffMatched;
+          if(diffMatched.length >= part.q || (part.difficulties.indexOf('hard') === -1 && diffMatched.length > 0)) strictPool = diffMatched;
+        }
+        if(typeof part.maxIrtB === 'number'){
+          var maxBM = strictPool.filter(function(q){ return !q.irt || typeof q.irt.b !== 'number' || q.irt.b <= part.maxIrtB; });
+          if(maxBM.length >= part.q) strictPool = maxBM;
         }
         var partDomains = part.domains || sec.domains;
         var poolToUse = (partDomains && partDomains.length) ? strictPool.filter(function(q){
@@ -2808,7 +2880,7 @@
 
   window.CSExamRevisionPass = function(items, opts){
     opts = opts || {};
-    var isIB = Boolean(opts.isIB || opts.viewId === 'ibsl' || opts.viewId === 'ibhl');
+    var isIB = Boolean(opts.isIB || opts.viewId === 'ibsl' || opts.viewId === 'ibhl' || /^ib-/.test(opts.viewId || ''));
     var isHL = opts.viewId === 'ibhl' || /HL/i.test(opts.examName || '');
     var pool = Array.isArray(opts.fallbackPool) ? opts.fallbackPool : [];
     var partMetaList = Array.isArray(opts.partMeta) ? opts.partMeta : [];
@@ -2859,6 +2931,8 @@
           for(var k = 0; k < pool.length; k++){
             var alt = pool[k];
             if(pMeta && pMeta.calc === false && alt.calc !== false) continue;
+            if(pMeta && pMeta.difficulties && pMeta.difficulties.length && pMeta.difficulties.indexOf((alt.difficulty || 'medium').toLowerCase()) === -1) continue;
+            if(pMeta && typeof pMeta.maxIrtB === 'number' && alt.irt && typeof alt.irt.b === 'number' && alt.irt.b > pMeta.maxIrtB) continue;
             if(isIB && alt.type !== 'frq' && alt.type !== 'structured' && alt.type !== 'proof' && k < pool.length - 20) continue;
             if(needMcq && (alt.type === 'structured' || alt.type === 'proof' || !Array.isArray(alt.choices) || alt.choices.length < 2)) continue;
             var altS = _normStemSig(alt.text || alt.q || '');

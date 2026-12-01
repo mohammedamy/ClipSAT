@@ -153,12 +153,17 @@
         return bks;
       });
   }
-  function bankPick(viewId,topic,slot,used,banks,options,accept){
+  function bankPick(viewId,topic,slot,used,banks,options,accept,bp){
     var cands=[];
+    var noHard=bp&&bp.difficulty&&bp.difficulty.hard===0;
+    var maxB=bp&&typeof bp.maxIrtB==='number'?bp.maxIrtB:null;
     topic.bank.forEach(function(ref){
       var m=/^([a-z0-9]+):(.*)$/.exec(ref), tr=m?m[1]:viewId, dom=m?m[2]:ref;
       ((banks[tr]&&banks[tr].pool)||[]).forEach(function(q){
         if(q.domain!==dom||used.has(q)) return;
+        if(slot.calc===false && q.calc!==false) return;
+        if(noHard && String(q.difficulty||'').toLowerCase()==='hard') return;
+        if(maxB!==null && q.irt && typeof q.irt.b==='number' && q.irt.b>maxB) return;
         if(slot.type==='frq'){
           if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return;
         } else {
@@ -170,6 +175,16 @@
     });
     var exact=cands.filter(function(q){ return String(q.difficulty||'').toLowerCase()===slot.difficulty; });
     var pool=shuffle(exact.length?exact:cands);
+    if(bp&&bp.order==='ascending'){
+      pool.sort(function(a,b){
+        var ra=RANK[String(a.difficulty||'medium').toLowerCase()]; if(ra===undefined) ra=1;
+        var rb=RANK[String(b.difficulty||'medium').toLowerCase()]; if(rb===undefined) rb=1;
+        if(ra!==rb) return ra-rb;
+        var ba=(a.irt&&typeof a.irt.b==='number')?a.irt.b:0;
+        var bb=(b.irt&&typeof b.irt.b==='number')?b.irt.b:0;
+        return ba-bb;
+      });
+    }
     var isVisual=/geom|trig|graph|function|coord|stat|data|circle|triangle|polygon|chart|shape|angle/i.test((topic.name||'')+' '+(topic.desc||''));
     if(isVisual){
       var withFig=pool.filter(function(q){ return !!(q.figure || q.fig || q.table); });
@@ -239,65 +254,53 @@
       return loadBanks(ctx.viewId,bp).then(function(banks){
         var used=new Set();
         missing.forEach(function(s){
-          var q=bankPick(ctx.viewId,bp.topics[s.topic],s,used,banks,ctx.options,keep?keep.accepts:null);
+          var q=bankPick(ctx.viewId,bp.topics[s.topic],s,used,banks,ctx.options,keep?keep.accepts:null,bp);
           if(q){ if(keep) keep.add(q); s.q=q; }
         });
         /* If any slots are still empty (e.g. topic bank ran out of matching items), backfill from general track bank */
         var stillMissing=slots.filter(function(s){ return !s.q; });
+        var noHardFill=bp&&bp.difficulty&&bp.difficulty.hard===0;
+        var maxBFill=bp&&typeof bp.maxIrtB==='number'?bp.maxIrtB:null;
+        function _fillOk(s,q){
+          if(used.has(q)) return false;
+          if(s.calc===false && q.calc!==false) return false;
+          if(noHardFill && String(q.difficulty||'').toLowerCase()==='hard') return false;
+          if(maxBFill!==null && q.irt && typeof q.irt.b==='number' && q.irt.b>maxBFill) return false;
+          if(s.type!=='frq'&&ctx.options&&q.choices&&q.choices.length!==ctx.options) return false;
+          if(s.type==='frq'){
+            if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return false;
+          } else {
+            if((q.type||'mcq')!=='mcq') return false;
+          }
+          return true;
+        }
         if(stillMissing.length){
           var genPool=((banks[ctx.viewId]&&banks[ctx.viewId].pool)||[]).filter(function(q){ return !used.has(q); });
           shuffle(genPool);
           stillMissing.forEach(function(s){
             var isVisual=/geom|trig|graph|function|coord|stat|data|circle|triangle|polygon|chart|shape|angle/i.test((bp.topics[s.topic]?bp.topics[s.topic].name:'')+' '+(s.topic||''));
             var cand=isVisual ? genPool.find(function(q){
-              if(used.has(q)) return false;
+              if(!_fillOk(s,q)) return false;
               if(keep && !keep.accepts(q)) return false;
-              if(s.type!=='frq'&&ctx.options&&q.choices&&q.choices.length!==ctx.options) return false;
-              if(s.type==='frq'){
-                if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return false;
-              } else {
-                if((q.type||'mcq')!=='mcq') return false;
-              }
               return !!(q.figure || q.fig || q.table);
             }) : null;
             if(!cand){
               cand=genPool.find(function(q){
-                if(used.has(q)) return false;
+                if(!_fillOk(s,q)) return false;
                 if(keep && !keep.accepts(q)) return false;
-                if(s.type!=='frq'&&ctx.options&&q.choices&&q.choices.length!==ctx.options) return false;
-                if(s.type==='frq'){
-                  if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return false;
-                } else {
-                  if((q.type||'mcq')!=='mcq') return false;
-                }
                 return true;
               });
             }
             if(!cand){
-              cand=genPool.find(function(q){
-                if(used.has(q)) return false;
-                if(s.type!=='frq'&&ctx.options&&q.choices&&q.choices.length!==ctx.options) return false;
-                if(s.type==='frq'){
-                  if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return false;
-                } else {
-                  if((q.type||'mcq')!=='mcq') return false;
-                }
-                return true;
-              });
+              cand=genPool.find(function(q){ return _fillOk(s,q); });
             }
             if(!cand){
               var otherTracks=Object.keys(banks).filter(function(k){ return k!==ctx.viewId; });
               for(var oi=0;oi<otherTracks.length&&!cand;oi++){
                 var otherPool=(banks[otherTracks[oi]]&&banks[otherTracks[oi]].pool)||[];
                 cand=otherPool.find(function(q){
-                  if(used.has(q)) return false;
+                  if(!_fillOk(s,q)) return false;
                   if(keep && !keep.accepts(q)) return false;
-                  if(s.type!=='frq'&&ctx.options&&q.choices&&q.choices.length!==ctx.options) return false;
-                  if(s.type==='frq'){
-                    if(q.type!=='frq' && q.type!=='spr' && _needsOptions.test(q.text||q.q||'')) return false;
-                  } else {
-                    if((q.type||'mcq')!=='mcq') return false;
-                  }
                   return true;
                 });
               }

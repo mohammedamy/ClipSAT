@@ -235,6 +235,194 @@ test('19-interactive-activities-engine-v1.js _buildFN & _buildGP render upgraded
   assert.ok(gpBox.querySelector('.ix-fb').classList.contains('ok'), '_buildGP keyboard plotting must pass target check');
 });
 
+test('02a Plot & 19 IX plotters draw geometrically square canvas lattice cells', () => {
+  function createRecordingCanvas(w, h) {
+    const segments = [];
+    let curX = 0;
+    let curY = 0;
+    const canvas = makeMinimalEl('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: w, height: h });
+    const ctx = {
+      canvas,
+      strokeStyle: '#000',
+      fillStyle: '#000',
+      lineWidth: 1,
+      font: '11px sans-serif',
+      textAlign: 'center',
+      textBaseline: 'middle',
+      save() {},
+      restore() {},
+      clearRect() { segments.length = 0; },
+      strokeRect() {},
+      fillRect() {},
+      setTransform() {},
+      setLineDash() {},
+      beginPath() {},
+      closePath() {},
+      moveTo(x, y) { curX = x; curY = y; },
+      lineTo(x, y) {
+        segments.push({
+          x1: curX,
+          y1: curY,
+          x2: x,
+          y2: y,
+          lineWidth: ctx.lineWidth,
+          strokeStyle: ctx.strokeStyle
+        });
+        curX = x;
+        curY = y;
+      },
+      stroke() {},
+      fill() {},
+      arc() {},
+      fillText() {}
+    };
+    canvas.getContext = () => ctx;
+    return { canvas, ctx, segments };
+  }
+
+  function assertSquareCanvasSegments(segments, label) {
+    const xs = [];
+    const ys = [];
+    for (const seg of segments) {
+      if (Math.abs(seg.x1 - seg.x2) < 1e-6 && Math.abs(seg.y2 - seg.y1) > 40) xs.push(seg.x1);
+      else if (Math.abs(seg.y1 - seg.y2) < 1e-6 && Math.abs(seg.x2 - seg.x1) > 40) ys.push(seg.y1);
+    }
+    const uniq = (arr) => arr.sort((a, b) => a - b).filter((v, i, a) => i === 0 || Math.abs(v - a[i - 1]) > 1);
+    const ux = uniq(xs);
+    const uy = uniq(ys);
+    assert.ok(ux.length >= 2 && uy.length >= 2, `${label}: expected >= 2 vertical and horizontal grid lines (got ${ux.length}x${uy.length})`);
+    const minDiff = (arr) => {
+      let best = Infinity;
+      for (let i = 1; i < arr.length; i++) {
+        const d = arr[i] - arr[i - 1];
+        if (d > 1 && d < best) best = d;
+      }
+      return best;
+    };
+    const dx = minDiff(ux);
+    const dy = minDiff(uy);
+    assert.ok(Math.abs(dx - dy) < 0.1, `${label}: expected square canvas lattice cells (dx=${dx.toFixed(4)}, dy=${dy.toFixed(4)})`);
+  }
+
+  // 1. Test 02a-plot-canvas-engine.js Plot() directly on 540x360
+  const plotSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '02a-plot-canvas-engine.js'), 'utf8');
+  const rootEl = makeMinimalEl('html');
+  rootEl.lang = 'en';
+  const bodyEl = makeMinimalEl('body');
+  const plotSandbox = {
+    console,
+    Math,
+    Number,
+    Infinity,
+    isFinite,
+    setTimeout: (fn) => fn(),
+    clearTimeout: () => {},
+    getComputedStyle: () => ({ getPropertyValue: () => '' }),
+    document: {
+      documentElement: rootEl,
+      body: bodyEl,
+      createElement: (tag) => makeMinimalEl(tag),
+      createComment: () => makeMinimalEl('comment'),
+      getElementById: () => null,
+      querySelectorAll: () => [],
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    },
+    window: {}
+  };
+  plotSandbox.window = plotSandbox;
+  plotSandbox.globalThis = plotSandbox;
+  plotSandbox.window.addEventListener = () => {};
+  vm.createContext(plotSandbox);
+  vm.runInContext(plotSrc, plotSandbox);
+
+  const views = [
+    { name: 'Plot isometric 1:1', view: { xmin: -5, xmax: 5, ymin: -5, ymax: 5 } },
+    { name: 'Plot isometric tall', view: { xmin: -4, xmax: 4, ymin: -8, ymax: 8 } },
+    { name: 'Plot multi-scale growth', view: { xmin: 0, xmax: 5, ymin: 0, ymax: 135 } },
+    { name: 'Plot multi-scale normal', view: { xmin: -4, xmax: 4, ymin: 0, ymax: 0.45 } }
+  ];
+  for (const tc of views) {
+    const rec = createRecordingCanvas(540, 360);
+    const P = new plotSandbox.window.CSExplorerKit.Plot(rec.ctx, 540, 360, Object.assign({}, tc.view));
+    P.grid();
+    assertSquareCanvasSegments(rec.segments, tc.name);
+  }
+
+  // 2. Test 19-interactive-activities-engine-v1.js _buildFN & _buildGP on 540x360
+  const answerSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '19a-ix-answer-check.js'), 'utf8');
+  const ixSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '19-interactive-activities-engine-v1.js'), 'utf8');
+  const recorders = [];
+  const ixSandbox = {
+    console,
+    setTimeout: (fn) => fn(),
+    clearTimeout: () => {},
+    document: {
+      createElement: (tag) => {
+        if (String(tag).toLowerCase() === 'canvas') {
+          const rec = createRecordingCanvas(540, 360);
+          recorders.push(rec);
+          return rec.canvas;
+        }
+        return makeMinimalEl(tag);
+      },
+      getElementById: () => null,
+      body: makeMinimalEl('body'),
+      head: makeMinimalEl('head'),
+      readyState: 'complete',
+      addEventListener: () => {}
+    },
+    window: {}
+  };
+  ixSandbox.window = ixSandbox;
+  ixSandbox.globalThis = ixSandbox;
+  vm.createContext(ixSandbox);
+  vm.runInContext(answerSrc, ixSandbox);
+  vm.runInContext(ixSrc, ixSandbox);
+
+  for (const rng of [
+    { name: '_buildFN [-5,5]x[-5,5]', xrange: [-5, 5], yrange: [-5, 5], expr: 'x^2 - 2' },
+    { name: '_buildFN [0,5]x[0,135]', xrange: [0, 5], yrange: [0, 135], expr: '25*x + 5' },
+    { name: '_buildFN [-4,4]x[0,0.45]', xrange: [-4, 4], yrange: [0, 0.45], expr: '0.4*exp(-x^2/2)' }
+  ]) {
+    const idxBefore = recorders.length;
+    const box = makeMinimalEl('div');
+    ixSandbox.window.ClipSATIX._buildFN({
+      t: 'fn',
+      ti: rng.name,
+      xrange: rng.xrange,
+      yrange: rng.yrange,
+      fns: [{ expr: rng.expr, label: 'f(x)' }]
+    }, box);
+    const rec = recorders[idxBefore];
+    assert.ok(rec, `Missing recorded canvas for ${rng.name}`);
+    assertSquareCanvasSegments(rec.segments, rng.name);
+  }
+
+  for (const rng of [
+    { name: '_buildGP [-5,5]x[-5,5]', xrange: [-5, 5], yrange: [-5, 5] },
+    { name: '_buildGP [-4,4]x[-8,8]', xrange: [-4, 4], yrange: [-8, 8] },
+    { name: '_buildGP [0,5]x[0,135]', xrange: [0, 5], yrange: [0, 135] }
+  ]) {
+    const idxBefore = recorders.length;
+    const box = makeMinimalEl('div');
+    ixSandbox.window.ClipSATIX._buildGP({
+      t: 'gp',
+      ti: rng.name,
+      q: 'Plot point',
+      xrange: rng.xrange,
+      yrange: rng.yrange,
+      targets: [{ label: 'P', target: [2, 2], tol: 0.5 }]
+    }, box);
+    const rec = recorders[idxBefore];
+    assert.ok(rec, `Missing recorded canvas for ${rng.name}`);
+    assertSquareCanvasSegments(rec.segments, rng.name);
+  }
+});
+
 test('02c-figures.js provides interactive figure zoom controls', () => {
   const figSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '02c-figures.js'), 'utf8');
   for (const m of ['cs-fig-zoom-tools', 'cs-fig-zoom-pct', 'cs-fig-zoom-btn', 'Zoom in figure', 'Zoom out figure']) {
@@ -260,4 +448,4 @@ test('src/styles/main.css styles upgraded explorers, sliders, IX plotters, focus
   }
 });
 
-console.log(`\n✅ All ${passed}/6 interactive visuals upgrade tests passed!`);
+console.log(`\n✅ All ${passed}/7 interactive visuals upgrade tests passed!`);

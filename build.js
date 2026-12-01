@@ -376,6 +376,12 @@ Object.keys(migratedContent).sort().forEach((view) => {
   ['alevel-m', 'A-Level Mechanics (M · 9709/4 & WME01/02)', 'الميكانيكا (M · Paper 4 · WME01/02)', ['alevel', 'mechanics', 'm1', 'm2', 'wme01', 'wme02', '9709', 'projectiles', 'moments']],
   ['alevel-s1', 'A-Level Statistics 1 (S1 · 9709/5 & WST01)', 'الاحتمالات والإحصاء 1 (S1 · WST01)', ['alevel', 's1', 'statistics 1', 'wst01', '9709', 'normal', 'binomial']],
   ['alevel-s2', 'A-Level Statistics 2 (S2 · 9709/6 & WST02)', 'الاحتمالات والإحصاء 2 (S2 · WST02)', ['alevel', 's2', 'statistics 2', 'wst02', '9709', 'poisson', 'hypothesis']],
+  ['ib-myp', 'IB MYP Mathematics (Standard & Extended eAssessment)', 'رياضيات البكالوريا الدولية MYP (عادي ومتقدم)', ['ib', 'myp', 'eassessment', 'criteria b', 'criterion d', 'patterns', 'standard', 'extended']],
+  ['ib-aa-sl', 'IB DP Mathematics: Analysis and Approaches SL (P1 · P2)', 'التحليل والطرق SL (AA SL · الورقة 1 و 2)', ['ib', 'aa', 'sl', 'analysis', 'paper 1', 'paper 2', 'no calculator', 'calculus']],
+  ['ib-ai-sl', 'IB DP Mathematics: Applications and Interpretation SL (P1 · P2)', 'التطبيقات والتفسير SL (AI SL · الورقة 1 و 2)', ['ib', 'ai', 'sl', 'applications', 'voronoi', 'spearman', 'chi square', 'gdc']],
+  ['ib-aa-hl', 'IB DP Mathematics: Analysis and Approaches HL (P1 · P2 · P3)', 'التحليل والطرق HL (AA HL · الأوراق 1 و 2 و 3)', ['ib', 'aa', 'hl', 'induction', 'de moivre', 'maclaurin', 'differential equations', 'paper 3']],
+  ['ib-ai-hl', 'IB DP Mathematics: Applications and Interpretation HL (P1 · P2 · P3)', 'التطبيقات والتفسير HL (AI HL · الأوراق 1 و 2 و 3)', ['ib', 'ai', 'hl', 'markov', 'leslie', 'graph theory', 'phase portrait', 'poisson', 'paper 3']],
+  ['ib-hl-p3', 'IB DP HL Paper 3 Extended Investigations (AA HL & AI HL)', 'الورقة الثالثة المتقدمة HL Paper 3 (استقصاء AA و AI)', ['ib', 'hl', 'paper 3', 'investigation', '75 minutes', '55 marks', 'conjecture']],
 ].forEach(([slug, title, titleAr, keywords]) => {
   searchIndex.push({ view: slug, chapter: slug, title, titleAr, url: `/${slug}/`, keywords });
 });
@@ -603,11 +609,17 @@ const combinedShellSrc = [
         },
         {
           id: 'ib-diploma',
-          en: 'IB Diploma Programme',
+          en: 'IB Math (MYP · AA · AI)',
           ar: 'البكالوريا الدولية (IB)',
           tracks: [
             { id: 'ibsl', code: 'IB-SL', en: 'IB Math SL (AA/AI)', ar: 'رياضيات IB المستوى القياسي SL' },
-            { id: 'ibhl', code: 'IB-HL', en: 'IB Math HL (AA/AI)', ar: 'رياضيات IB المستوى العالي HL' }
+            { id: 'ibhl', code: 'IB-HL', en: 'IB Math HL (AA/AI)', ar: 'رياضيات IB المستوى العالي HL' },
+            { id: 'ib-myp', code: 'MYP', en: 'IB MYP (Standard & Extended)', ar: 'IB MYP (عادي ومتقدم)' },
+            { id: 'ib-aa-sl', code: 'AA-SL', en: 'IB AA SL (Paper 1 & Paper 2)', ar: 'التحليل والطرق AA SL' },
+            { id: 'ib-ai-sl', code: 'AI-SL', en: 'IB AI SL (Paper 1 & Paper 2)', ar: 'التطبيقات والتفسير AI SL' },
+            { id: 'ib-aa-hl', code: 'AA-HL', en: 'IB AA HL (Papers 1, 2 & 3)', ar: 'التحليل والطرق AA HL' },
+            { id: 'ib-ai-hl', code: 'AI-HL', en: 'IB AI HL (Papers 1, 2 & 3)', ar: 'التطبيقات والتفسير AI HL' },
+            { id: 'ib-hl-p3', code: 'HL-P3', en: 'HL Paper 3 Investigations', ar: 'الورقة الثالثة HL Paper 3' }
           ]
         }
       ]
@@ -798,7 +810,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 43 مسارًا…' : 'Filter all 43 courses…';
+      var filterPh = ar ? 'تصفية الـ 49 مسارًا…' : 'Filter all 49 courses…';
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -826,7 +838,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (43 مسارًا)' : 'Overview · All 43 Tracks';
+      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (49 مسارًا)' : 'Overview · All 49 Tracks';
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -1209,7 +1221,7 @@ const combinedShellSrc = [
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
       est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
-      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2',gaten:'gaten',olympiad:'olympiad',home:''
+      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
     };
     var CURRENT = window.CLIPSAT_TRACK || 'home';
     var ACTIVE_CH = window.CLIPSAT_CHAPTER_ID || '';

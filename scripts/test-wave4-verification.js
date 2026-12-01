@@ -460,7 +460,7 @@ check('WP-48: sync-docs.js --check passes with 0 drift, Studio CLI validates/blo
   assert.strictEqual(docRes.drifted.length, 0, `Docs drifted: ${docRes.drifted.join(', ')}`);
   assert.strictEqual(docRes.staleHits.length, 0, `Stale doc strings: ${docRes.staleHits.join(', ')}`);
   assert.strictEqual(docRes.metrics.trackCount, 32, 'Expected 32 tracks in collectRepoMetrics');
-  assert.strictEqual(docRes.metrics.chapterCount, 319, 'Expected 319 chapters in collectRepoMetrics');
+  assert.strictEqual(docRes.metrics.chapterCount, 321, 'Expected 321 chapters in collectRepoMetrics');
 
   const { scaffoldItem, addItemToTrack, validateAndPrepareItem } = require('./studio-cli');
   const validSpr = scaffoldItem({ track: 'sat', type: 'spr' });

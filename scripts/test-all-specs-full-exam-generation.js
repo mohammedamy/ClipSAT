@@ -228,6 +228,17 @@ allSpecNames.forEach(specName => {
   });
 });
 
+it('Covers all new IB MYP, IB AA/AI SL/HL and Paper 3 specs with strict tier bounds', () => {
+  ['IB MYP Mathematics — Standard eAssessment', 'IB MYP Mathematics — Extended eAssessment', 'ib-myp', 'ib-hl-p3'].forEach(k => {
+    assert.ok(window.examSpecs[k], `Missing spec ${k}`);
+  });
+  // Spot check Core 0580 Paper 1 Non-Calc has zero calculator leaks
+  let html0580 = '';
+  const btn = { closest: () => ({ querySelector: () => ({ set innerHTML(v) { html0580 = v; } }) }), parentElement: null };
+  window.CSBankExam.genFullExam(btn, 'Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)', 'igcse', [], 18);
+  assert.ok(html0580.includes('Cambridge IGCSE 0580'), '0580 Paper 1 Core renders properly');
+});
+
 console.log(`\n── Full Exam Generation Suite Summary: ${passed} passed, ${failed} failed ──`);
 if (failed > 0) {
   process.exit(1);

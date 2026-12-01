@@ -739,6 +739,12 @@ function computeComplexityScore(q) {
   return marks * 15 + Math.min(120, Math.floor(solLen / 18)) + Math.min(60, Math.floor(stemLen / 25)) + mathCount * 6;
 }
 
+function getItemDifficultyB(q) {
+  if (q && q.irt && typeof q.irt.b === 'number') return q.irt.b;
+  const d = String((q && q.difficulty) || 'medium').toLowerCase();
+  return d === 'easy' ? -1.1 : (d === 'hard' ? 1.3 : 0.1);
+}
+
 function getGraduatedWrittenMarks(trackId, secType, isHL, diff, posRatio) {
   if (trackId === 'sat') return 1;
   if (secType === 'Paper 3') return posRatio >= 0.5 ? 28 : 27;
@@ -815,14 +821,25 @@ function normalizeWrittenItem(q, partMeta, trackId, spec, posIdx, totalInPart, r
   if (ansVal) item.finalAnswerText = ansVal;
 
   if (isIB) {
-    const hasSubparts = /\([a-c]\)|\([i]+\)/i.test(stem);
-    if (!hasSubparts) {
-      const m1 = Math.max(2, Math.floor(defaultMarks * 0.4));
-      const m2 = defaultMarks - m1;
-      stem += `\n\n(a) Write down the key mathematical relationship or initial equation required to model this problem. [${m1} marks]\n` +
-        `(b) Hence, or otherwise, find the exact required analytical solution, showing all working clearly. [${m2} marks]`;
-    } else if (!/\[\d+\s*(marks?|m)?\]/i.test(stem)) {
-      stem += ` [${defaultMarks} marks]`;
+    if (Array.isArray(q.parts) && q.parts.length >= 2) {
+      if (!/\([a-c]\)/i.test(stem)) {
+        const subLines = q.parts.map(pt =>
+          `${pt.label || ''} ${String(pt.prompt || '').trim()} [${Number(pt.marks) || 2} marks]`
+        ).join('\n');
+        stem += `\n\n${subLines}`;
+      } else if (!/\[\d+\s*(?:marks?|m)?\]/i.test(stem)) {
+        stem += ` [${defaultMarks} marks]`;
+      }
+    } else {
+      const hasSubparts = /\([a-c]\)|\([i]+\)/i.test(stem);
+      if (!hasSubparts) {
+        const m1 = Math.max(2, Math.floor(defaultMarks * 0.4));
+        const m2 = defaultMarks - m1;
+        stem += `\n\n(a) Write down the key mathematical relationship or initial equation required to model this problem. [${m1} marks]\n` +
+          `(b) Hence, or otherwise, find the exact required analytical solution, showing all working clearly. [${m2} marks]`;
+      } else if (!/\[\d+\s*(?:marks?|m)?\]/i.test(stem)) {
+        stem += ` [${defaultMarks} marks]`;
+      }
     }
   } else if (trackId === 'igcse' || trackId === 'addmath' || trackId === 'aslevel' || trackId === 'a2level') {
     if (!/\[\d+\]|\[\d+\s*marks?\]/i.test(stem)) {
@@ -840,6 +857,14 @@ function normalizeWrittenItem(q, partMeta, trackId, spec, posIdx, totalInPart, r
     }
     item.sol = sol;
     return item;
+  }
+  if (Array.isArray(q.parts) && q.parts.length >= 2) {
+    const msHtml = q.parts.map(pt => {
+      const scheme = (pt.markScheme || pt.rubric || []).map(r => `[${r.code || 'M1'}] ${r.criterion || ''}`).join(' · ');
+      const ptAns = pt.answer_latex || pt.answer || '';
+      return `<div><strong>${pt.label || ''} [${Number(pt.marks) || 2}]:</strong> ${autoWrapChoiceMath(String(ptAns))}${scheme ? ` <small>(${escHtml(scheme)})</small>` : ''}</div>`;
+    }).join('');
+    sol = sol ? `${sol}<div style="margin-top:4pt">${msHtml}</div>` : msHtml;
   }
   if (!/\[M1\]|\[A1\]|\[B1\]/i.test(sol)) {
     sol = `<strong>Method & Working:</strong> ${sol || 'Apply the syllabus theorem/formula and substitute the given parameters.'} <strong>[M1][A1]</strong>`;
@@ -900,18 +925,29 @@ function loadTrackPool(bankId, langFilter) {
   return pool;
 }
 
-function getPastPaperDifficultyQuotas(n, isLaterOrAdaptiveSection) {
-  if (n <= 1) return { easy: 0, medium: 0, hard: Math.max(1, n) };
-  if (n === 2) return { easy: 0, medium: 1, hard: 1 };
-  if (n === 3) return { easy: 1, medium: 1, hard: 1 };
-  if (n === 4) return { easy: 1, medium: 2, hard: 1 };
-  if (n === 5) return { easy: 1, medium: 2, hard: 2 };
-  const easyRatio = isLaterOrAdaptiveSection ? 0.25 : 0.30;
-  const hardRatio = isLaterOrAdaptiveSection ? 0.32 : 0.25;
-  const easy = Math.max(1, Math.round(n * easyRatio));
-  const hard = Math.max(2, Math.round(n * hardRatio));
-  const medium = Math.max(1, n - easy - hard);
-  return { easy, medium, hard: n - easy - medium };
+function getPastPaperDifficultyQuotas(n, modeOrIsLater) {
+  const mode = typeof modeOrIsLater === 'string'
+    ? modeOrIsLater
+    : (modeOrIsLater ? 'advanced_hl_a2' : 'standard_extended_sl');
+  const PROFILES = {
+    foundation_core:      { easy: 0.55, hard: 0.00 },
+    standard_extended_sl: { easy: 0.28, hard: 0.25 },
+    extended_frq_sec_b:   { easy: 0.00, hard: 0.50 },
+    advanced_hl_a2:       { easy: 0.18, hard: 0.35 },
+    investigation_finals: { easy: 0.00, hard: 0.65 }
+  };
+  const prof = PROFILES[mode] || PROFILES.standard_extended_sl;
+  if (n <= 0) return { easy: 0, medium: 0, hard: 0 };
+  if (n === 1) return { easy: prof.easy > 0 && prof.hard === 0 ? 1 : 0, medium: prof.hard === 0 ? 1 : 0, hard: prof.hard > 0 ? 1 : 0 };
+  let easy = prof.easy > 0 ? Math.max(1, Math.round(n * prof.easy)) : 0;
+  let hard = prof.hard > 0 ? (n === 2 && mode === 'investigation_finals' ? 1 : Math.max(1, Math.round(n * prof.hard))) : 0;
+  if (easy + hard > n) {
+    if (prof.hard === 0) easy = n;
+    else if (prof.easy === 0) hard = n;
+    else hard = Math.max(0, n - easy);
+  }
+  const medium = Math.max(0, n - easy - hard);
+  return { easy, medium, hard };
 }
 
 function interleaveByDomain(items) {
@@ -1236,28 +1272,71 @@ function drawQuestionsForPaper(pool, spec, trackId, paperSlug, examIndex, langMo
         candidates = pool.slice();
       }
 
+      const isFoundationTier = Boolean(
+        (part.difficulties && !part.difficulties.includes('hard')) ||
+        /Foundation|Core|MYP Standard/i.test(spec.title || '')
+      );
+      const isAdvancedTier = Boolean(
+        /HL|A Level|9709.*Paper [36]|WMA1[34]|WME02|WST02|0606|4PM1|Further Pure|Calculus BC|GMAT|Olympiad|KMC|NSMO|AMC|EST II.*Level 2|ACT.*Math.*2|Linear Algebra|Multivariable|Differential Equations/i.test(spec.title || '')
+      );
+      const tierMode = part.diffProfile
+        || (isFoundationTier ? 'foundation_core'
+        : (part.ibSection === 'Paper 3' ? 'investigation_finals'
+        : ((part.ibSection === 'Section B' || part.structuredOnly) ? 'extended_frq_sec_b'
+        : ((si > 0 && spec.sections.length > 1) || isAdvancedTier ? 'advanced_hl_a2' : 'standard_extended_sl'))));
+
       if (part.calc === false) {
         const noCalc = candidates.filter(q => q.calc === false);
-        if (noCalc.length >= part.q) candidates = noCalc;
+        if (noCalc.length > 0) candidates = noCalc;
       }
-      if (part.difficulties && part.difficulties.length) {
-        const dMatch = candidates.filter(q => part.difficulties.includes((q.difficulty || 'medium').toLowerCase()));
-        if (dMatch.length >= part.q) candidates = dMatch;
+      if ((part.difficulties && part.difficulties.length) || isFoundationTier) {
+        const allowDiffs = (part.difficulties && part.difficulties.length) ? part.difficulties : ['easy', 'medium'];
+        const dMatch = candidates.filter(q => allowDiffs.includes((q.difficulty || 'medium').toLowerCase()));
+        if (dMatch.length >= part.q || (isFoundationTier && dMatch.length > 0)) candidates = dMatch;
+      }
+      if (typeof part.maxIrtB === 'number' || isFoundationTier) {
+        const bCap = typeof part.maxIrtB === 'number' ? part.maxIrtB : 0.85;
+        const bMatch = candidates.filter(q => getItemDifficultyB(q) <= bCap);
+        if (bMatch.length >= part.q) candidates = bMatch;
       }
 
       const isFreePart = part.type === 'frq' || part.type === 'spr';
       if (!isFreePart) {
-        const mcqOnly = candidates.filter(q => q.type !== 'frq' && q.type !== 'spr' && Array.isArray(q.choices) && q.choices.length >= 4);
+        let mcqOnly = candidates.filter(q => q.type !== 'frq' && q.type !== 'spr' && q.type !== 'structured' && q.type !== 'proof' && Array.isArray(q.choices) && q.choices.length >= 4);
+        if (isIB && (part.ibCourse || part.ibPaper)) {
+          const wantCrs = String(part.ibCourse || '').toLowerCase();
+          const wantPap = String(part.ibPaper || '').toLowerCase();
+          const ibMcq = mcqOnly.filter(q => {
+            const crsOk = !wantCrs || !q.course || String(q.course).toLowerCase() === 'both' || String(q.course).toLowerCase().includes(wantCrs);
+            const papOk = !wantPap || !q.paper || String(q.paper).toLowerCase().includes(wantPap);
+            return crsOk && papOk;
+          });
+          if (ibMcq.length >= part.q) mcqOnly = ibMcq;
+        }
         if (mcqOnly.length >= part.q) candidates = mcqOnly;
       } else if (trackId === 'sat') {
         const sprOnly = candidates.filter(q => q.type === 'spr' || q.type === 'frq');
         if (sprOnly.length >= part.q) candidates = sprOnly;
       } else if (isIB) {
+        const wantCrs = String(part.ibCourse || '').toLowerCase();
+        const wantPap = String(part.ibPaper || '').toLowerCase();
         const ibMatch = candidates.filter(q => {
-          const crsOk = !part.ibCourse || !q.course || q.course === 'both' || q.course === 'Both' || String(q.course).includes(part.ibCourse);
+          const crsOk = !wantCrs || !q.course || String(q.course).toLowerCase() === 'both' || String(q.course).toLowerCase().includes(wantCrs);
           return crsOk;
         });
         if (ibMatch.length >= part.q) candidates = ibMatch;
+        if (wantPap) {
+          const ppMatch = candidates.filter(q => q.paper && String(q.paper).toLowerCase().includes(wantPap));
+          if (ppMatch.length >= part.q) candidates = ppMatch;
+        }
+        if (part.ibSection) {
+          const secMatch = candidates.filter(q => q.ibSection === part.ibSection);
+          if (secMatch.length >= part.q) candidates = secMatch;
+        }
+        if (part.ibSection === 'Section B' || part.ibSection === 'Paper 3' || part.structuredOnly) {
+          const structCands = candidates.filter(q => Array.isArray(q.parts) && q.parts.length >= 2);
+          if (structCands.length >= part.q) candidates = structCands;
+        }
       }
 
       // Shuffle candidates deterministically for this exam index, preferring items not yet used in earlier exams (1..examIndex-1)
@@ -1269,10 +1348,13 @@ function drawQuestionsForPaper(pool, spec, trackId, paperSlug, examIndex, langMo
       // Partition into difficulty tiers: easy -> medium -> hard (past-paper balanced configuration)
       const easyBucket = ordered.filter(q => (q.difficulty || 'medium') === 'easy');
       const mediumBucket = ordered.filter(q => (q.difficulty || 'medium') === 'medium');
-      const hardBucket = ordered.filter(q => (q.difficulty || 'medium') === 'hard');
+      const hardBucket = isFoundationTier ? [] : ordered.filter(q => (q.difficulty || 'medium') === 'hard');
 
-      const isLaterSection = (si > 0 && spec.sections.length > 1) || part.ibSection === 'Section B' || part.ibSection === 'Paper 3';
-      const quotas = getPastPaperDifficultyQuotas(part.q, isLaterSection);
+      const quotas = getPastPaperDifficultyQuotas(part.q, tierMode);
+      if (isFoundationTier) {
+        quotas.medium += quotas.hard;
+        quotas.hard = 0;
+      }
       if (part.difficulties && part.difficulties.length) {
         if (!part.difficulties.includes('hard')) {
           quotas.medium += quotas.hard;
@@ -1297,15 +1379,20 @@ function drawQuestionsForPaper(pool, spec, trackId, paperSlug, examIndex, langMo
       // Backfill if any bucket was smaller than quota (e.g. small pool) while preserving ascending difficulty order
       if (picked.length < part.q) {
         const remainingNeeded = part.q - picked.length;
-        const extra = pickFromBucketWithDiagrams(ordered, remainingNeeded, figRatio, usedInThisExam, usedFigInThisExam, usedSkeletons, figTypeCounts);
+        const backfillOrd = isFoundationTier ? ordered.filter(q => (q.difficulty || 'medium') !== 'hard') : ordered;
+        const extra = pickFromBucketWithDiagrams(backfillOrd, remainingNeeded, figRatio, usedInThisExam, usedFigInThisExam, usedSkeletons, figTypeCounts);
         picked = picked.concat(extra);
-        const diffRank = { easy: 1, medium: 2, hard: 3 };
-        picked.sort((a, b) => {
-          const dr = (diffRank[a.difficulty] || 2) - (diffRank[b.difficulty] || 2);
-          if (dr !== 0) return dr;
-          return computeComplexityScore(a) - computeComplexityScore(b);
-        });
       }
+
+      // Always sort monotonically by (difficulty rank, calibrated irt.b, complexity) for authentic past-paper ramp
+      const diffRank = { easy: 1, medium: 2, hard: 3 };
+      picked.sort((a, b) => {
+        const dr = (diffRank[a.difficulty] || 2) - (diffRank[b.difficulty] || 2);
+        if (dr !== 0) return dr;
+        const db = getItemDifficultyB(a) - getItemDifficultyB(b);
+        if (Math.abs(db) > 1e-6) return db;
+        return computeComplexityScore(a) - computeComplexityScore(b);
+      });
 
       picked.forEach((rawQ, idxInPart) => {
         globalCrossExamTracker.add(rawQ.id || rawQ.text);
@@ -2540,14 +2627,16 @@ const EXAM_CATALOG = [
     ]
   },
 
-  // ── IB Mathematics SL (Every Paper — 10 Full Exams per paper) ──
+  // ── IB Mathematics SL & MYP (Every Paper — 10 Full Exams per paper) ──
   {
     trackId: 'ibsl',
     papers: [
       { specKey: 'IB Math SL (AA) — Paper 1 (Non-Calculator)', slug: 'ib-aa-sl-paper-1', sub: 'IB DP Mathematics: Analysis and Approaches (AA SL)', unitTitle: 'IB Math AA SL — Paper 1 (No Technology · 90 Min · 80 Marks · Section A & Section B)', shortTitle: 'IB Math AA SL Paper 1 (No Technology) — Full Exam' },
       { specKey: 'IB Math SL (AA) — Paper 2 (GDC Required)', slug: 'ib-aa-sl-paper-2', sub: 'IB DP Mathematics: Analysis and Approaches (AA SL)', unitTitle: 'IB Math AA SL — Paper 2 (GDC Required · 90 Min · 80 Marks · Section A & Section B)', shortTitle: 'IB Math AA SL Paper 2 (GDC Required) — Full Exam' },
       { specKey: 'IB Math SL (AI) — Paper 1 (GDC Short-Response)', slug: 'ib-ai-sl-paper-1', sub: 'IB DP Mathematics: Applications and Interpretation (AI SL)', unitTitle: 'IB Math AI SL — Paper 1 (GDC Short-Response · 90 Min · 80 Marks)', shortTitle: 'IB Math AI SL Paper 1 (Short-Response) — Full Exam' },
-      { specKey: 'IB Math SL (AI) — Paper 2 (GDC Extended-Response)', slug: 'ib-ai-sl-paper-2', sub: 'IB DP Mathematics: Applications and Interpretation (AI SL)', unitTitle: 'IB Math AI SL — Paper 2 (GDC Extended-Response · 90 Min · 80 Marks)', shortTitle: 'IB Math AI SL Paper 2 (Extended-Response) — Full Exam' }
+      { specKey: 'IB Math SL (AI) — Paper 2 (GDC Extended-Response)', slug: 'ib-ai-sl-paper-2', sub: 'IB DP Mathematics: Applications and Interpretation (AI SL)', unitTitle: 'IB Math AI SL — Paper 2 (GDC Extended-Response · 90 Min · 80 Marks)', shortTitle: 'IB Math AI SL Paper 2 (Extended-Response) — Full Exam' },
+      { specKey: 'IB MYP Mathematics — Standard eAssessment', slug: 'ib-myp-standard-eassessment', sub: 'IB Middle Years Programme (MYP Standard)', unitTitle: 'IB MYP Mathematics — Standard eAssessment (On-Screen Format · 2 Hr · 100 Marks)', shortTitle: 'IB MYP Standard Mathematics — Full eAssessment' },
+      { specKey: 'IB MYP Mathematics — Extended eAssessment', slug: 'ib-myp-extended-eassessment', sub: 'IB Middle Years Programme (MYP Extended)', unitTitle: 'IB MYP Mathematics — Extended eAssessment (On-Screen Format · 2 Hr · 100 Marks)', shortTitle: 'IB MYP Extended Mathematics — Full eAssessment' }
     ]
   },
 
@@ -2694,8 +2783,9 @@ for (const trackEntry of EXAM_CATALOG) {
   if (fs.existsSync(manifestPath)) {
     existingManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   }
-  // Remove any previously generated full-exam entries so re-runs are idempotent
-  const baseWorksheets = existingManifest.filter(item => !item.isFullExam);
+  // Remove any previously generated full-exam entries so re-runs are idempotent, while preserving Practice Banks
+  const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
+  const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only qudrat and tahsili have lang: 'ar'
   const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'tahsili')
     ? baseWorksheets
@@ -2780,8 +2870,8 @@ for (const trackEntry of EXAM_CATALOG) {
     }
   });
 
-  // Put Full Official Practice Exams first in manifest.json followed by topic worksheets
-  const updatedManifest = newExamManifestItems.concat(cleanedWorksheets);
+  // Put Practice Banks & Full Official Practice Exams first in manifest.json followed by topic worksheets
+  const updatedManifest = practiceBanks.concat(newExamManifestItems, cleanedWorksheets);
   fs.writeFileSync(manifestPath, JSON.stringify(updatedManifest, null, 2) + '\n', 'utf8');
   console.log(`✓ [${trackId.padEnd(8)}] Generated ${newExamManifestItems.length} Full Exams + ${newExamManifestItems.length} Answer Keys (${papers.length} paper configuration(s))`);
 }

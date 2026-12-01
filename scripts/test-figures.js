@@ -990,6 +990,68 @@ it('Normalizes SVG intrinsic sizing (no inline max-width:100% override) and enfo
   assert.ok(legalSrc.includes('wsOpenClick') && legalSrc.includes('akOpenClick'), 'Worksheet and Answer Key links must both invoke _openDownloadInBrowser');
 });
 
+it('SVG coordinate & function figures enforce geometrically square lattice cells', () => {
+  function extractLatticeSpacing(svgHtml) {
+    const majorMatch = svgHtml.match(/<g class="mfig-lattice-major"[^>]*>([\s\S]*?)<\/g>/);
+    const minorMatch = svgHtml.match(/<g class="mfig-lattice-minor"[^>]*>([\s\S]*?)<\/g>/);
+    const block = (minorMatch && minorMatch[1]) || (majorMatch && majorMatch[1]) || '';
+    assert.ok(block.length > 0, 'Expected .mfig-lattice-major or .mfig-lattice-minor group in SVG');
+    const xs = [];
+    const ys = [];
+    const lineRe = /<line\b([^>]*?)\/?>(?:<\/line>)?/g;
+    let m;
+    while ((m = lineRe.exec(block)) !== null) {
+      const attrs = m[1];
+      const getNum = (name) => {
+        const am = new RegExp(`\\b${name}="([^"]+)"`).exec(attrs);
+        return am ? Number(am[1]) : NaN;
+      };
+      const x1 = getNum('x1');
+      const y1 = getNum('y1');
+      const x2 = getNum('x2');
+      const y2 = getNum('y2');
+      if (Math.abs(x1 - x2) < 1e-6 && Math.abs(y2 - y1) > 20) xs.push(x1);
+      else if (Math.abs(y1 - y2) < 1e-6 && Math.abs(x2 - x1) > 20) ys.push(y1);
+    }
+    const uniq = (arr) => arr.sort((a, b) => a - b).filter((v, i, a) => i === 0 || Math.abs(v - a[i - 1]) > 0.25);
+    const ux = uniq(xs);
+    const uy = uniq(ys);
+    assert.ok(ux.length >= 2 && uy.length >= 2, `Need >= 2 vertical and horizontal lattice lines (got ${ux.length}x${uy.length})`);
+    const minStep = (arr) => {
+      let best = Infinity;
+      for (let i = 1; i < arr.length; i++) {
+        const d = arr[i] - arr[i - 1];
+        if (d > 0.5 && d < best) best = d;
+      }
+      return best;
+    };
+    const dx = minStep(ux);
+    const dy = minStep(uy);
+    assert.ok(Math.abs(dx - dy) < 0.25, `Expected square SVG lattice cells (dx=${dx.toFixed(3)}, dy=${dy.toFixed(3)})`);
+  }
+
+  assert.strictEqual(typeof window._computeSvgSquareLattice, 'function', 'window._computeSvgSquareLattice must be exported');
+
+  const specs = [
+    { type: 'fn', fns: [{ expr: 'x^2 - 2' }], xrange: [-4, 4], yrange: [-5, 5] },
+    { type: 'fn', fns: [{ expr: '15*x + 10' }], xrange: [0, 8], yrange: [0, 130] },
+    { type: 'sinusoid', amp: 3, period: 4, midline: 1 },
+    { type: 'normal_curve', mean: 0, sd: 1, z1: -1, z2: 1 },
+    { type: 'slope_field', fn: 'x - y', xrange: [-3, 3], yrange: [-3, 3] },
+    { type: 'conic_section', conic: 'ellipse', a: 5, b: 3 },
+    { type: 'transformation_grid', xrange: [-4, 4], yrange: [-4, 4], original: [[1, 1], [3, 1], [2, 3]], transformed: [[-1, 1], [-1, 3], [-3, 2]] },
+    { type: 'argand', points: [{ re: 3, im: 4, label: 'z' }] },
+    { type: 'cumulative_frequency', points: [[10, 5], [20, 18], [30, 35], [40, 52], [50, 60]], xrange: [0, 50], yrange: [0, 60] },
+    { type: 'scatter', points: [[1, 12], [2, 24], [3, 35], [4, 48], [5, 62]], trendline: true }
+  ];
+
+  for (const spec of specs) {
+    const html = window._renderFig(spec);
+    assert.ok(html.includes('<svg'), `Expected <svg> for ${spec.type}`);
+    extractLatticeSpacing(html);
+  }
+});
+
 console.log(`\n── Figure Tests Summary: ${passed} passed, ${failed} failed ──`);
 if (failed > 0) {
   process.exit(1);

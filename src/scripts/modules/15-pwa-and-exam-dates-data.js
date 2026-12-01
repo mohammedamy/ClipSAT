@@ -221,7 +221,9 @@ window.CSOfflinePack = (function(){
   var SUBTRACK_HOST_MAP = {
     'edexcel-4ma1-f': 'edexcel', 'edexcel-4ma1-h': 'edexcel', 'edexcel-4xma1': 'edexcel', 'edexcel-4mb1': 'edexcel', 'edexcel-4pm1': 'addmath',
     'alevel-p1': 'aslevel', 'alevel-p2': 'aslevel', 'alevel-m': 'aslevel', 'alevel-s1': 'aslevel',
-    'alevel-p3': 'a2level', 'alevel-s2': 'a2level'
+    'alevel-p3': 'a2level', 'alevel-s2': 'a2level',
+    'ib-myp': 'ibsl', 'ib-aa-sl': 'ibsl', 'ib-ai-sl': 'ibsl',
+    'ib-aa-hl': 'ibhl', 'ib-ai-hl': 'ibhl', 'ib-hl-p3': 'ibhl'
   };
 
   function getUrlsForTrack(trackId){

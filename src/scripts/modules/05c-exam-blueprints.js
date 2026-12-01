@@ -28,6 +28,10 @@
 (function(){
   function T(name,weight,desc,bank){ return {name:name,weight:weight,desc:desc,bank:bank||[]}; }
   var MIX={easy:30,medium:40,hard:30};
+  var MIX_FOUNDATION={easy:55,medium:45,hard:0};
+  var MIX_STANDARD={easy:28,medium:47,hard:25};
+  var MIX_ADVANCED={easy:18,medium:47,hard:35};
+  var MIX_INVESTIGATION={easy:0,medium:35,hard:65};
   var B={
     sat:{source:'College Board, Digital SAT Suite assessment framework: Math domains ≈35% / 35% / 15% / 15%',
       difficulty:{easy:33,medium:34,hard:33}, order:'mixed',
@@ -64,7 +68,7 @@
         T('Unit 7: Differential Equations',9,'slope fields, separable equations, exponential models',['Unit 7 · Differential Equations']),
         T('Unit 8: Applications of Integration',12.5,'average value, motion, area between curves, volumes by cross sections and discs/washers',['Unit 8 · Applications of Integration'])]},
     apbc:{source:'College Board, AP Calculus BC Course and Exam Description, exam weighting by unit (midpoints)',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Unit 1: Limits and Continuity',5.5,'limits, continuity, IVT',['apab:Unit 1 · Limits & Continuity']),
         T('Unit 2: Differentiation — Definition and Fundamental Properties',5.5,'definition of the derivative and basic rules',['apab:Unit 2 · Differentiation — Definition and Fundamental Properties']),
@@ -123,12 +127,12 @@
         T('Trigonometry & Additional Topics',7,'right-triangle trigonometry and special triangles, complex numbers',['Trigonometry & Additional Topics'])]},
     /* ACT International Subject Test — Mathematics 2 */
     act2l2:{source:'ACT, Inc., ACT International Subject Test — Mathematics 2: 50 questions in 60 minutes, split roughly evenly between Algebra II and precalculus',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Algebra II',50,'complex numbers, matrices and vectors, sequences and series, polynomial, rational, exponential and logarithmic equations and functions',['Complex Numbers','Matrices & Vectors','Sequences & Series','Advanced Functions & Equations']),
         T('Precalculus',50,'trigonometric functions, identities and equations, polar coordinates, limits, function analysis',['Trigonometry & Polar Coordinates','Limits','Advanced Functions & Equations'])]},
     gmat:{source:'GMAC GMAT™ Focus Edition: Quantitative Reasoning (21 Problem Solving Qs · 45 min · No Calculator) + Data Insights (20 Qs · 45 min · Calc)',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'mixed',
       topics:[
         T('Quantitative Reasoning',51,'arithmetic, number properties, percents, ratios, rates, algebra, inequalities, functions, sequences, counting, probability, statistics',['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics']),
         T('Data Insights',49,'data sufficiency, table analysis, graphics interpretation, two-part analysis, multi-source reasoning',['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'])]},
@@ -146,7 +150,7 @@
         T('Trigonometry',12.75,'right-triangle trigonometry, identities, equations, laws of sines and cosines',['Trigonometry']),
         T('Data Analysis, Statistics and Probability',12.75,'measures of centre and spread, data displays, regression, probability',['Statistics & Probability'])]},
     est2l2:{source:'Academic Assessment Ltd., EST Description Document — EST II Mathematics Level 2: Numerations and Operations 10–14%, Algebra and Functions 46–50% (midpoints used). The other areas (coordinates, plane and solid shapes, trigonometry, data analysis, statistics and probability) share the rest evenly until their published ranges are supplied.',
-      provisional:true, difficulty:MIX, order:'mixed',
+      provisional:true, difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Numerations and Operations',12,'complex numbers, matrices and determinants, vectors, sequences and series',['Complex Numbers','Matrices & Vectors','Sequences & Series']),
         T('Algebra and Functions',48,'polynomial, rational, exponential, logarithmic, trigonometric, parametric, piecewise and inverse functions; introductory calculus (limits, derivatives); differential equations',['Functions & Graphs','Introductory Calculus']),
@@ -194,7 +198,7 @@
         T('Differentiation',4,'1.7: gradient as a limit, derivative of x^n and the chain rule, tangents, normals, increasing/decreasing functions, rates of change, stationary points',['Differentiation & Integration']),
         T('Integration',4,'1.8: integration as the reverse of differentiation, (ax + b)^n, definite and improper integrals, area, volume of revolution',['Differentiation & Integration'])]},
     a2level:{source:'Cambridge International AS & A Level Mathematics 9709 syllabus 2026–2027 (unchanged for 2028–2030), Paper 3 Pure Mathematics 3. Cambridge publishes no topic weighting, so each topic is weighted by its share of the Paper 3 learning outcomes (5/4/2/3/6/3/6/4/8 of 41). Assessment objectives follow the published Paper 3 weighting: AO1 45%, AO2 55%.',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       ao:{AO1:{weight:45,desc:'Knowledge and understanding: show understanding of concepts, terminology and notation; recall accurately and use appropriate manipulative techniques'},
           AO2:{weight:55,desc:'Application and communication: recognise the appropriate procedure, apply combinations of skills and techniques to solve problems, present work and conclusions clearly and logically'}},
       exclude:'This is Paper 3 (Pure Mathematics 3) only: no mechanics and no probability or statistics.',
@@ -265,7 +269,7 @@
         T('Hypothesis testing',25,'null and alternative hypotheses, Type I and Type II errors, tests for mean and Poisson parameter',['Hypothesis Testing'])]},
 
     ibsl:{source:'IB Mathematics: Analysis and Approaches SL guide (first assessment 2021, assessed until the new guide\'s first exams in May 2029) — topics weighted by recommended teaching hours (19/21/25/27/28 of 120)',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_STANDARD, order:'ascending',
       topics:[
         T('Number and algebra',19,'sequences and series, exponents and logarithms, binomial theorem, proof'),
         T('Functions',21,'function concepts, graphs, transformations, quadratic, rational, exponential and log functions'),
@@ -273,7 +277,7 @@
         T('Statistics and probability',27,'data, regression, probability, discrete distributions, binomial and normal distributions'),
         T('Calculus',28,'limits, differentiation, integration, kinematics, optimisation')]},
     'IB Math SL (AA)':{source:'IB Mathematics: Analysis and Approaches SL guide (first assessment 2021) — topics weighted by teaching hours',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_STANDARD, order:'ascending',
       topics:[
         T('Number and algebra',19,'sequences and series, exponents and logarithms, binomial theorem, proof',['Number & Algebra']),
         T('Functions',21,'function concepts, graphs, transformations, quadratic, rational, exponential and log functions',['Functions']),
@@ -281,7 +285,7 @@
         T('Statistics and probability',27,'data, regression, probability, discrete distributions, binomial and normal distributions',['Statistics & Probability']),
         T('Calculus',28,'limits, differentiation, integration, kinematics, optimisation',['Calculus'])]},
     'IB Math SL (AI)':{source:'IB Mathematics: Applications and Interpretation SL guide',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_STANDARD, order:'ascending',
       topics:[
         T('Number and algebra',20,'sequences, finances, systems',['Number & Algebra']),
         T('Functions',20,'linear, quadratic, exponential, cubic, sin/cos models',['Functions']),
@@ -289,7 +293,7 @@
         T('Statistics and probability',20,'data displays, bivariate analysis, Spearman rank, chi-square tests, normal distribution',['Statistics & Probability']),
         T('Calculus & Applications',20,'rates of change, tangents, optimization, trapezoidal rule',['AI SL — Specific Topics','Calculus'])]},
     ibhl:{source:'IB Mathematics: Analysis and Approaches HL guide (first assessment 2021, assessed until the new guide\'s first exams in May 2029) — topics weighted by recommended teaching hours (39/32/51/33/55 of 210)',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Number and algebra',39,'series, logarithms, counting, binomial theorem, proof by induction and contradiction, complex numbers, systems'),
         T('Functions',32,'polynomial, rational and modulus functions, transformations, inequalities'),
@@ -297,7 +301,7 @@
         T('Statistics and probability',33,'Bayes, discrete and continuous random variables, binomial and normal distributions'),
         T('Calculus',55,'limits, differentiation, integration techniques, differential equations, Maclaurin series')]},
     'IB Math HL (AA)':{source:'IB Mathematics: Analysis and Approaches HL guide (first assessment 2021)',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Number and algebra',39,'series, logarithms, counting, binomial theorem, proof by induction and contradiction, complex numbers, systems',['Algebra, Proof & Complex Numbers','AA HL — Additional Topics']),
         T('Functions',32,'polynomial, rational and modulus functions, transformations, inequalities',['Functions (HL Extensions)']),
@@ -305,13 +309,35 @@
         T('Statistics and probability',33,'Bayes, discrete and continuous random variables, binomial and normal distributions',['Statistics & Probability (HL)']),
         T('Calculus',55,'limits, differentiation, integration techniques, differential equations, Maclaurin series',['Calculus (HL)'])]},
     'IB Math HL (AI)':{source:'IB Mathematics: Applications and Interpretation HL guide',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Number and algebra',35,'matrices, eigenvalues, complex numbers, proof',['Algebra, Proof & Complex Numbers','AI HL — Additional Topics']),
         T('Functions',25,'non-linear models, transforming data, sinusoidal functions',['Functions (HL Extensions)']),
         T('Geometry and trigonometry',45,'graph theory, algorithms, 3D vectors, matrices for transformations',['Vectors & 3D Geometry']),
         T('Statistics and probability',40,'hypothesis tests, transition matrices, Markov chains, confidence intervals',['Statistics & Probability (HL)']),
         T('Calculus & Applications',45,'differential equations, phase portraits, Euler method, kinematic models',['Calculus (HL)'])]},
+    'IB MYP Mathematics — Standard eAssessment':{source:'IB Middle Years Programme (MYP) Standard Mathematics Guide — Criteria A, B, C & D.',
+      difficulty:MIX_FOUNDATION, maxIrtB:0.85, order:'ascending',
+      topics:[
+        T('Number & Algebra',30,'ratios, percentages, indices, linear & simultaneous equations, sequences',['ibsl:IB MYP — Standard & Extended eAssessment']),
+        T('Functions & Geometry',35,'quadratic patterns, coordinate lines, trigonometry, similar solids, circle theorems',['ibsl:IB MYP — Standard & Extended eAssessment']),
+        T('Criteria B/D Investigations & Probability',35,'pattern generalization, bivariate models, tree diagrams & real-life reasoning',['ibsl:IB MYP — Standard & Extended eAssessment'])]},
+    'IB MYP Mathematics — Extended eAssessment':{source:'IB Middle Years Programme (MYP) Extended Mathematics Guide — Criteria A, B, C & D.',
+      difficulty:MIX_STANDARD, order:'ascending',
+      topics:[
+        T('Algebra & Logarithms',35,'surds, fractional indices, logarithms, inequalities, composite functions',['ibsl:IB MYP — Standard & Extended eAssessment']),
+        T('3D Geometry & Trigonometry',35,'sine & cosine rules, 3D pyramids, alternate segment theorem, vectors',['ibsl:IB MYP — Standard & Extended eAssessment']),
+        T('Criterion B/D Proof & Modelling',30,'cubic differences, geometric finance, exponential decay modeling',['ibsl:IB MYP — Standard & Extended eAssessment'])]},
+    'IB Math HL (AA) — Paper 3 (GDC Extended Investigation)':{source:'IB DP Mathematics HL Paper 3 Assessment Guide (75 min · 55 marks · Two extended problem-solving questions).',
+      difficulty:MIX_INVESTIGATION, order:'ascending',
+      topics:[
+        T('Extended Algebraic, Series & Structural Proof Investigations',50,'reduction integrals, De Moivre, induction conjectures, Maclaurin bounds, polynomial symmetry',['HL Paper 3 — Extended Investigations (AA & AI)','AA HL — Additional Topics']),
+        T('Differential Equations, Calculus & Analysis Investigations',50,'separable DE families, Euler asymptotics, root-locus proofs, curve family synthesis',['HL Paper 3 — Extended Investigations (AA & AI)','Calculus (HL)'])]},
+    'IB Math HL (AI) — Paper 3 (GDC Extended Investigation)':{source:'IB DP Mathematics AI HL Paper 3 Assessment Guide (75 min · 55 marks · Two extended modelling investigations).',
+      difficulty:MIX_INVESTIGATION, order:'ascending',
+      topics:[
+        T('Matrices, Phase Portraits, Graph Theory & Markov Investigations',50,'Leslie matrices, eigenvalue stability, phase planes, Chinese Postman, Kruskal/Dijkstra bounds',['HL Paper 3 — Extended Investigations (AA & AI)','AI HL — Additional Topics']),
+        T('Statistical Inference, Hypothesis Tests & Linearized Models',50,'Poisson & t-test inference, unbiased variance estimators, coupled logistic DEs, log-log linearization',['HL Paper 3 — Extended Investigations (AA & AI)','Statistics & Probability (HL)'])]},
     'Cambridge AS Level — Paper 2 (Pure 2)':{source:'Cambridge International AS Level Mathematics 9709, Paper 2 Pure Mathematics 2.',
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:50,desc:'Knowledge and understanding'},AO2:{weight:50,desc:'Application and communication'}},
@@ -496,7 +522,7 @@
         T('KAUST 3-Seat Team Relay & Academy Research Synthesis',25,'chained parameter relays T_1 -> T_2 -> T_3, extremal graph bounds, invariants & KAUST-Cambridge problems',['KAUST Campus Finals & Academy Advanced Synthesis','KAUST Mathematics Competition: Regional Qualifier','Invariants, Monovariants, Coloring & Games'])]},
 
     'addmath':{source:'Cambridge Assessment International Education IGCSE Additional Mathematics (0606) & Pearson Edexcel Further Pure Mathematics (4PM1).',
-      difficulty:MIX, order:'mixed',
+      difficulty:MIX_ADVANCED, order:'ascending',
       topics:[
         T('Functions & Quadratic Theory',12.5,'domain, range, composite and inverse functions, discriminant, quadratic inequalities',['Functions & Quadratic Theory']),
         T('Polynomials & Binomial Expansions',12.5,'remainder and factor theorems, cubic equations, binomial expansion for positive integers',['Polynomials & Binomial Expansions']),
@@ -655,18 +681,24 @@
   B['IB Math SL (AI) — Paper 2 (GDC Extended-Response)'] = B['IB Math SL (AI)'];
   B['IB Math HL (AA) — Paper 1 (Non-Calculator)'] = B['IB Math HL (AA)'];
   B['IB Math HL (AA) — Paper 2 (GDC Required)'] = B['IB Math HL (AA)'];
-  B['IB Math HL (AA) — Paper 3 (GDC Extended Investigation)'] = B['IB Math HL (AA)'];
   B['IB Math HL (AI) — Paper 1 (GDC Short-Response)'] = B['IB Math HL (AI)'];
   B['IB Math HL (AI) — Paper 2 (GDC Extended-Response)'] = B['IB Math HL (AI)'];
-  B['IB Math HL (AI) — Paper 3 (GDC Extended Investigation)'] = B['IB Math HL (AI)'];
+  B['ib-myp'] = B['IB MYP Mathematics — Standard eAssessment'];
+  B['ib-aa-sl'] = B['IB Math SL (AA)'];
+  B['ib-ai-sl'] = B['IB Math SL (AI)'];
+  B['ib-aa-hl'] = B['IB Math HL (AA)'];
+  B['ib-ai-hl'] = B['IB Math HL (AI)'];
+  B['ib-hl-p3'] = B['IB Math HL (AA) — Paper 3 (GDC Extended Investigation)'];
   B['Cambridge IGCSE 0606 — Paper 1'] = B['addmath'];
   B['Cambridge IGCSE 0606 — Paper 2'] = B['addmath'];
   B['Edexcel Further Pure 4PM1 — Paper 1'] = B['addmath'];
   B['Edexcel Further Pure 4PM1 — Paper 2'] = B['addmath'];
-  B['Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)'] = B['igcse'];
-  B['Cambridge IGCSE 0580 — Paper 3 (Core Calculator)'] = B['igcse'];
+  B['Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)'] = {source:'Cambridge IGCSE Mathematics 0580 Core Tier (Paper 1 Non-Calculator · 1 hr 30 min · 80 marks).',
+    difficulty:MIX_FOUNDATION, maxIrtB:0.85, order:'ascending', ao:B['igcse'].ao, topics:B['igcse'].topics};
+  B['Cambridge IGCSE 0580 — Paper 3 (Core Calculator)'] = {source:'Cambridge IGCSE Mathematics 0580 Core Tier (Paper 3 Calculator · 1 hr 30 min · 80 marks).',
+    difficulty:MIX_FOUNDATION, maxIrtB:0.85, order:'ascending', ao:B['igcse'].ao, topics:B['igcse'].topics};
   B['Edexcel IGCSE (4MA1) — Paper 1F'] = {source:'Pearson Edexcel International GCSE (9–1) Mathematics A (4MA1) Foundation Tier, Paper 1F (Non-Calculator).',
-    difficulty:MIX, order:'mixed', ao:{AO1:{weight:55,desc:'Foundation technique'},AO2:{weight:45,desc:'Problem solving'}},
+    difficulty:MIX_FOUNDATION, maxIrtB:0.85, order:'ascending', ao:{AO1:{weight:55,desc:'Foundation technique'},AO2:{weight:45,desc:'Problem solving'}},
     topics:[
       T('Foundation Number & Ratio',32,'percentages, multipliers, HCF/LCM, standard form, fractions',['Foundation Number, Ratio, Algebra, Geometry & Data']),
       T('Foundation Algebra',24,'linear equations, inequalities, sequences, graphs',['Algebraic Fractions, Quadratics & Simultaneous Systems']),
@@ -777,6 +809,15 @@
     'cambridge a level':'a2level',
     'ibsl':'IB Math SL (AA)',
     'ibhl':'IB Math HL (AA)',
+    'ib-myp':'IB MYP Mathematics — Standard eAssessment',
+    'ib-aa-sl':'IB Math SL (AA)',
+    'ib-ai-sl':'IB Math SL (AI)',
+    'ib-aa-hl':'IB Math HL (AA)',
+    'ib-ai-hl':'IB Math HL (AI)',
+    'ib-hl-p3':'IB Math HL (AA) — Paper 3 (GDC Extended Investigation)',
+    'ib myp mathematics — standard eassessment':'IB MYP Mathematics — Standard eAssessment',
+    'ib myp mathematics — extended eassessment':'IB MYP Mathematics — Extended eAssessment',
+    'ib hl paper 3':'IB Math HL (AA) — Paper 3 (GDC Extended Investigation)',
     'ib mathematics: analysis and approaches sl':'IB Math SL (AA)',
     'ib mathematics: applications and interpretation sl':'IB Math SL (AI)',
     'ib mathematics: analysis and approaches hl':'IB Math HL (AA)',

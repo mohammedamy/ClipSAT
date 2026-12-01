@@ -1,0 +1,431 @@
+{
+  "id": "ibhl-paper3",
+  "chapterNumber": "P3",
+  "railGroupLabel": {
+    "en": "IB HL Paper 3 Extended Investigations",
+    "ar": "الورقة 3 للمستوى العالي — الاستقصاء الممتد"
+  },
+  "title": {
+    "en": "IB HL Paper 3 Extended Investigations: Guided Conjecture, Proof & Coupled Modeling",
+    "ar": "الورقة 3 للمستوى العالي IB HL: الاستقصاء الممتد والتخمين الرياضي والنمذجة المقترنة"
+  },
+  "railLabel": {
+    "en": "HL Paper 3 Investigations",
+    "ar": "الورقة 3 — الاستقصاء"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ibhl-tag",
+    "trackLabel": "IB DP Math HL — Paper 3 (AA & AI)",
+    "badges": [
+      {
+        "text": "Paper 3 · 75 min · 55m",
+        "className": "ib-paper"
+      },
+      {
+        "text": "GDC Investigation",
+        "className": "ib-ai"
+      }
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<strong>IB DP Mathematics HL Paper 3</strong> (<strong>75 minutes · 55 marks · GDC Required · 20% of total HL grade</strong>) consists of <strong>two compulsory extended investigation questions</strong> (25–30 marks each). Unlike Paper 1 and Paper 2, Paper 3 tests how a candidate navigates unfamiliar territory: computing opening concrete cases, formulating general conjectures, proving the pattern rigorously (via induction, integration by parts reduction, or linear algebra), and interpreting asymptotic or real-world modeling limits.",
+          "ar": "تمثل <strong>الورقة 3 في رياضيات البكالوريا الدولية للمستوى العالي HL</strong> (75 دقيقة · 55 علامة · الحاسبة البيانية مطلوبة · 20% من الدرجة النهائية) سؤالين إلزاميين في الاستقصاء الممتد (25 إلى 30 علامة لكل سؤال). وتختبر الورقة قدرة الطالب على حساب حالات أولية، ثم صياغة تعميم رياضي، وبرهنته بدقة، وتحليل السلوك المقارب أو النموذج التطبيقي المقترن."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "▲ Signature HL Paper 3 Frameworks — AA Reduction / Chebyshev & AI Coupled Eigen-Models",
+          "ar": "▲ الأطر المحورية في الورقة 3 — متتاليات التكامل وتشبيشيف لـ AA ونمذجة الأنظمة المقترنة لـ AI"
+        },
+        "body": {
+          "en": "<p><strong>1. AA HL Paper 3 Recurring Proof Architectures:</strong></p><ul><li><strong>Integral Reduction Recurrences:</strong> Setting \\(I_n = \\int_a^b x^n e^{-x}\\,dx\\) or \\(\\int_0^{\\pi/2} \\sin^n x\\,dx\\) and integrating by parts once produces a linear two-step recurrence linking \\(I_n\\) to \\(I_{n-1}\\) or \\(I_{n-2}\\).</li><li><strong>De Moivre &amp; Chebyshev Investigation:</strong> Expanding \\((\\cos\\theta + i\\sin\\theta)^n = \\cos(n\\theta) + i\\sin(n\\theta)\\) defines polynomials \\(T_n(\\cos\\theta) = \\cos(n\\theta)\\) satisfying \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\).</li></ul><p><strong>2. AI HL Paper 3 Recurring Modeling Architectures:</strong></p><ul><li><strong>Coupled Linear ODE Phase Planes:</strong> Systems \\(\\dot{\\mathbf{x}} = A\\mathbf{x}\\) solved via eigenvalues \\(\\lambda_1, \\lambda_2\\) (trace \\(\\tau = \\lambda_1+\\lambda_2\\), determinant \\(\\Delta = \\lambda_1\\lambda_2\\)) to classify nodes, saddles, spirals, and long-term population or economic equilibria.</li><li><strong>Graph Bounds &amp; Stochastic Chains:</strong> Bounding Traveling Salesman routes via deleted-vertex MST lower bounds and nearest-neighbor upper bounds, and solving Markov absorbing/steady-state systems \\(T\\mathbf{s} = \\mathbf{s}\\).</li></ul>",
+          "ar": "<p><strong>1. مسار AA HL الورقة 3:</strong> يتركز حول اختزال التكاملات بالتجزيء لإثبات علاقات تكرارية مثل \\(I_n\\)، واستنتاج كثيرات حدود تشبيشيف من نظرية دي موافر، والبرهان بالاستقراء.<br><strong>2. مسار AI HL الورقة 3:</strong> يتركز حول الأنظمة التفاضلية الخطية المقترنة \\(\\dot{\\mathbf{x}} = A\\mathbf{x}\\) بالقيم الذاتية، وسلاسل ماركوف، وحدود خوارزميات المخططات (TSP/MST) واختبارات الفرضيات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Deep Conceptual Intuition — Why Paper 3 Subparts Always Scaffold from n=1 to Formal Proof",
+          "ar": "● البناء التدرجي لسؤال الورقة 3 — من الحالات الخاصة إلى البرهان العام"
+        },
+        "body": {
+          "en": "<p>Every 27–28 mark Paper 3 question deliberately follows a 4-stage research arc: <strong>Stage (a)</strong> asks for specific numerical cases (\\(n = 1, 2\\)) to anchor your intuition and catch arithmetic errors early; <strong>Stage (b)</strong> introduces the GDC-assisted conjecture or algebraic transformation (\"Hence conjecture a formula in terms of \\(n\\)\"); <strong>Stage (c)</strong> demands a rigorous algebraic or inductive proof using \"<em>Show that</em>\" / \"<em>Hence prove</em>\" command words; and <strong>Stage (d)</strong> links back to an asymptotic limit (\\(n \\to \\infty\\)), stationary point, or real-world sensitivity interpretation. Never discard your answer to part (a) — part (c) almost always reuses it via \"<em>Hence</em>\".</p>",
+          "ar": "<p>يسير كل سؤال في الورقة 3 عبر أربع مراحل بحثية مترابطة: حساب حالات عددية ابتدائية، ثم صياغة تخمين جبري باستخدام الآلة البيانية، ثم إثبات العلاقة بالبرهان الرياضي الدقيق، وأخيراً استنتاج النهاية المقاربة أو التفسير التطبيقي.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "AA HL Paper 3 — Gamma Reduction Integrands y = x^n exp(-x)",
+          "xrange": [0, 8],
+          "yrange": [0, 1.1],
+          "fns": [
+            { "fn": "x*Math.exp(-x)*2.5", "color": "var(--fig-indigo)", "label": "n = 1 curve" },
+            { "fn": "x*x*Math.exp(-x)*1.8", "color": "var(--fig-amber)", "dash": "4,4", "label": "n = 2 curve" }
+          ],
+          "points": [
+            { "x": 1, "y": 0.92, "label": "Peak at x=1" },
+            { "x": 2, "y": 0.97, "label": "Peak at x=2" }
+          ]
+        },
+        "caption": {
+          "en": "Family of Paper 3 integrands \\(x^n e^{-x}\\) on \\([0, \\infty)\\): peaks shift rightward to \\(x = n\\) while total area satisfies the factorial recurrence \\(I_n = n I_{n-1} = n!\\).",
+          "ar": "عائلة منحنيات التكامل \\(x^n e^{-x}\\) في الورقة 3 حيث تنزاح القمة نحو \\(x = n\\) وتحقق المساحة الكلية العلاقة التكرارية \\(I_n = n I_{n-1} = n!\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "network_graph",
+          "title": "AI HL Paper 3 — MST Deleted-Vertex Lower Bound Graph (5 Vertices)",
+          "nodes": [
+            { "id": "A", "x": 55, "y": 115, "highlight": true },
+            { "id": "B", "x": 145, "y": 45, "highlight": true },
+            { "id": "C", "x": 145, "y": 185, "highlight": true },
+            { "id": "D", "x": 245, "y": 55, "highlight": true },
+            { "id": "E", "x": 245, "y": 175 }
+          ],
+          "edges": [
+            { "from": "A", "to": "B", "weight": 4, "highlight": true },
+            { "from": "A", "to": "C", "weight": 6 },
+            { "from": "B", "to": "C", "weight": 3, "highlight": true },
+            { "from": "B", "to": "D", "weight": 5, "highlight": true },
+            { "from": "C", "to": "E", "weight": 7 },
+            { "from": "D", "to": "E", "weight": 2, "highlight": true }
+          ]
+        },
+        "caption": {
+          "en": "AI HL Paper 3 network investigation: deleting vertex \\(E\\) leaves MST weight \\(4 + 3 + 5 = 12\\); adding the two shortest edges incident to \\(E\\) (weight \\(2\\) and \\(7\\)) gives TSP lower bound \\(21\\).",
+          "ar": "استقصاء شبكي في AI HL الورقة 3: حذف الرأس \\(E\\) يعطي شجرة امتداد أصغري بوزن 12، وبإضافة أقصر ضلعين متصلين به ينتج الحد الأدنى لدورة البائع المتجول."
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · HL Paper 3 Chebyshev Polynomial T_n(x) & Reduction Integral Lab",
+          "ar": "⊙ المختبر التفاعلي · كثيرات حدود تشبيشيف وعائلة تكاملات الورقة 3"
+        },
+        "canvasId": "ibhlp3ExCanvas",
+        "ariaLabel": {
+          "en": "Interactive HL Paper 3 Chebyshev oscillation and reduction integral explorer",
+          "ar": "مختبر استقصاء دوال الورقة 3 للمستوى العالي"
+        },
+        "dataPanel": {
+          "btnId": "ibhlp3ExCanvas_dataBtn",
+          "panelId": "ibhlp3ExCanvas_dataPanel",
+          "descId": "ibhlp3ExCanvas_dataDesc",
+          "rowsId": "ibhlp3ExCanvas_dataRows",
+          "caption": {
+            "en": "Sampled nodes & extrema for \\(T_n(x) = \\cos(n\\arccos x)\\) on \\([-1, 1]\\)",
+            "ar": "نقاط الاستقصاء والجذور لدالة تشبيشيف \\(T_n(x)\\) على الفترة \\([-1, 1]\\)"
+          },
+          "columns": [
+            { "en": "Index / Inquiry Metric", "ar": "المؤشر / المقياس" },
+            { "en": "Value", "ar": "القيمة" }
+          ]
+        },
+        "controls": [
+          {
+            "id": "ibhlp3ExCanvas_s0",
+            "label": {
+              "en": "Degree / Order <b>\\(n =\\)</b>",
+              "ar": "الدرجة <b>\\(n =\\)</b>"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "ibhlp3ExCanvas_v0",
+            "ariaLabel": { "en": "Chebyshev polynomial degree n", "ar": "درجة كثيرة الحدود n" }
+          },
+          {
+            "id": "ibhlp3ExCanvas_s1",
+            "label": {
+              "en": "Probe Coordinate <b>\\(x_0 =\\)</b>",
+              "ar": "نقطة الفحص <b>\\(x_0 =\\)</b>"
+            },
+            "min": -0.9,
+            "max": 0.9,
+            "value": 0.5,
+            "step": 0.1,
+            "valueDisplayId": "ibhlp3ExCanvas_v1",
+            "ariaLabel": { "en": "Probe point x0", "ar": "نقطة الفحص x0" }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "ibhlp3ExCanvas_r0",
+            "label": { "en": "\\(T_n(x_0)\\) Value", "ar": "قيمة \\(T_n(x_0)\\)" },
+            "colorClass": "indigo",
+            "value": "-1.000"
+          },
+          {
+            "id": "ibhlp3ExCanvas_r1",
+            "label": { "en": "Root Count in \\((-1, 1)\\)", "ar": "عدد الجذور في \\((-1,1)\\)" },
+            "colorClass": "amber",
+            "value": "3 real roots"
+          },
+          {
+            "id": "ibhlp3ExCanvas_r2",
+            "label": { "en": "Reduction Integral \\(I_n = \\int_0^\\infty t^n e^{-t}dt\\)", "ar": "قيمة التكامل \\(I_n = n!\\)" },
+            "colorClass": "teal",
+            "value": "6"
+          }
+        ],
+        "note": {
+          "en": "Increase degree \\(n\\) to count the \\(n\\) distinct Chebyshev zeros \\(x_k = \\cos\\frac{(2k-1)\\pi}{2n}\\) and watch equioscillation bounds stay locked inside \\([-1, 1]\\).",
+          "ar": "ارفع الدرجة \\(n\\) لملاحظة زيادة عدد الجذور الحقيقية المتميزة في \\((-1, 1)\\) وبقاء التذبذب محصوراً في \\([-1, 1]\\)."
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "IB DP HL Paper 3 Official Specification & Recurring Investigation Themes (AA HL vs. AI HL)",
+          "ar": "مواصفة الورقة 3 الرسمية ومحاور الاستقصاء المتكررة في مساري AA HL و AI HL"
+        },
+        "columns": [
+          { "en": "Feature / Theme", "ar": "البند / المحور" },
+          { "en": "AA HL Paper 3", "ar": "مسار AA HL الورقة 3" },
+          { "en": "AI HL Paper 3", "ar": "مسار AI HL الورقة 3" }
+        ],
+        "rows": [
+          [
+            { "en": "Timing, Marks & Calculator", "ar": "الزمن والدرجة والحاسبة" },
+            { "en": "75 min · 55 marks (2 Qs) · GDC Required", "ar": "75 دقيقة · 55 علامة · الحاسبة البيانية مطلوبة" },
+            { "en": "75 min · 55 marks (2 Qs) · GDC Required", "ar": "75 دقيقة · 55 علامة · الحاسبة البيانية مطلوبة" }
+          ],
+          [
+            { "en": "Dominant Investigation Engines", "ar": "أدوات الاستقصاء الرئيسة" },
+            { "en": "Reduction formulas, induction, Maclaurin, De Moivre", "ar": "اختزال التكامل، الاستقراء، ماكلورين، دي موافر" },
+            { "en": "Coupled ODE eigenvalues, Markov chains, graph TSP bounds", "ar": "الأنظمة التفاضلية بالقيم الذاتية، ماركوف، حدود المخططات" }
+          ],
+          [
+            { "en": "Command Words & Proofs", "ar": "أفعال الأمر والبرهان" },
+            { "en": "Verify, Show that, Hence conjecture, Prove by induction", "ar": "تحقق، أثبت أن، خمّن، برهن بالاستقراء الرياضي" },
+            { "en": "Interpret in context, Test hypothesis, Compare bounds", "ar": "فسّر في السياق، اختبر الفرضية، قارن الحدود" }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": { "en": "Paper 3 Weight", "ar": "وزن الورقة 3" },
+            "value": { "en": "20% of HL · 55 marks", "ar": "20% من الدرجة · 55 علامة" }
+          },
+          {
+            "label": { "en": "IB Exam Timing", "ar": "مدة الاختبار" },
+            "value": { "en": "1 hr 15 min (75 min)", "ar": "ساعة وربع (75 دقيقة)" }
+          },
+          {
+            "label": { "en": "Chebyshev Recursion", "ar": "علاقة تشبيشيف" },
+            "value": { "en": "\\(T_{n+1}=2xT_n-T_{n-1}\\)", "ar": "\\(T_{n+1}=2xT_n-T_{n-1}\\)" }
+          },
+          {
+            "label": { "en": "Coupled Phase Stability", "ar": "استقرار الأنظمة المقترنة" },
+            "value": { "en": "\\(\\operatorname{tr} A < 0,\\; \\det A > 0\\)", "ar": "\\(\\operatorname{tr} A < 0,\\; \\det A > 0\\)" }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠ Paper 3 Examiner Traps — 'Hence' Violations & Skipping Justification (R1 / AG)",
+          "ar": "⚠ تنبيهات مصححي الورقة 3 — إغفال كلمة Hence وعلامات AG"
+        },
+        "body": {
+          "en": "<p><strong>1. Ignoring \"Hence\" vs. \"Hence, or otherwise\":</strong> When an IB Paper 3 prompt says strictly <em>\"Hence find...\"</em>, you MUST use the previous part's result; alternative unlinked methods score 0 on Method marks.<br><strong>2. Reverse-engineering \"Show that\" (AG) answers:</strong> The Answer Given (AG) final line earns 0 marks unless every preceding algebraic substitution step is written transparently.<br><strong>3. Conjecturing without base cases:</strong> On Paper 3 induction proofs, explicitly write out the base step verification (not just \"true for n=1\") before stating the inductive hypothesis.</p>",
+          "ar": "<p><strong>1. عبارة Hence الملزمة:</strong> تعني وجوب البناء على نتيجة الفرع السابق دون اللجوء لطريقة منفصلة.<br><strong>2. أسئلة «أثبت أن» (AG):</strong> تذهب الدرجات إلى وضوح خطوات الإثبات قبل السطر المعطى وليس لنسخ النتيجة النهائية.<br><strong>3. خطوة الأساس في الاستقراء:</strong> يجب إظهار التعويض الكامل لحالة الأساس \\(n = 1\\) بوضوح قبل فرضية الاستقراء.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Paper 3 Prototype Proof — Cosine Chebyshev Recurrence \\(\\cos((n+1)\\theta) + \\cos((n-1)\\theta) = 2\\cos\\theta\\cos(n\\theta)\\)",
+          "ar": "◆ نموذج برهان الورقة 3 — استنتاج العلاقة التكرارية لـ \\(\\cos(n\\theta)\\)"
+        },
+        "body": {
+          "en": "<p>Using the compound-angle identities \\(\\cos((n+1)\\theta) = \\cos(n\\theta)\\cos\\theta - \\sin(n\\theta)\\sin\\theta\\) and \\(\\cos((n-1)\\theta) = \\cos(n\\theta)\\cos\\theta + \\sin(n\\theta)\\sin\\theta\\), adding both equations cancels the \\(\\sin\\) products immediately: \\[\\cos((n+1)\\theta) + \\cos((n-1)\\theta) = 2\\cos\\theta\\cos(n\\theta).\\] Setting \\(x = \\cos\\theta\\) and \\(T_n(x) = \\cos(n\\theta)\\) establishes the Paper 3 recurrence \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\), proving by strong induction that every \\(T_n(x)\\) is a degree-\\(n\\) polynomial with leading term \\(2^{n-1}x^n\\).</p>",
+          "ar": "<p>بجمع متطابقتي جيب التمام لمجموع وفرق زاويتين ينتج \\(\\cos((n+1)\\theta) + \\cos((n-1)\\theta) = 2\\cos\\theta\\cos(n\\theta)\\)، وبالتعويض \\(x = \\cos\\theta\\) نحصل على العلاقة التكرارية \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\) التي تثبت بالاستقراء القوي أن كل \\(T_n(x)\\) كثيرة حدود من الدرجة \\(n\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1 — AA HL Paper 3 Investigation: Factorial Reduction Integrals (28-Mark Arc)",
+          "ar": "مثال محلول 1 — استقصاء AA HL الورقة 3: اختزال التكاملات المعتلة وعلاقة المضروب"
+        },
+        "problem": {
+          "en": "Define \\(I_n = \\displaystyle\\int_0^\\infty x^n e^{-2x}\\,dx\\) for integers \\(n \\ge 0\\). (a) Evaluate \\(I_0\\) and \\(I_1\\). (b) Show by integration by parts that \\(I_n = \\frac{n}{2} I_{n-1}\\) for \\(n \\ge 1\\). (c) Hence prove by induction that \\(I_n = \\frac{n!}{2^{n+1}}\\).",
+          "ar": "ليكن \\(I_n = \\int_0^\\infty x^n e^{-2x}\\,dx\\). (أ) احسب \\(I_0\\) و\\(I_1\\). (ب) أثبت بالتجزيء أن \\(I_n = \\frac{n}{2}I_{n-1}\\). (ج) برهن بالاستقراء أن \\(I_n = \\frac{n!}{2^{n+1}}\\)."
+        },
+        "solution": {
+          "en": "<p>(a) \\(I_0 = \\left[-\\tfrac{1}{2}e^{-2x}\\right]_0^\\infty = \\tfrac{1}{2}\\). By parts on \\(I_1\\): \\(u = x, dv = e^{-2x}dx \\implies I_1 = 0 + \\tfrac{1}{2}I_0 = \\tfrac{1}{4}\\).<br>(b) Setting \\(u = x^n, dv = e^{-2x}dx\\) gives \\(I_n = \\left[-\\tfrac{x^n}{2}e^{-2x}\\right]_0^\\infty + \\tfrac{n}{2}\\int_0^\\infty x^{n-1}e^{-2x}dx = 0 + \\tfrac{n}{2}I_{n-1}\\).<br>(c) Base \\(n=0\\): \\(\\frac{0!}{2^1} = \\frac{1}{2} = I_0\\). Assuming \\(I_k = \\frac{k!}{2^{k+1}}\\), part (b) gives \\(I_{k+1} = \\frac{k+1}{2}\\cdot\\frac{k!}{2^{k+1}} = \\frac{(k+1)!}{2^{(k+1)+1}}\\), completing the induction.</p>",
+          "ar": "<p>(أ) \\(I_0 = \\frac{1}{2}\\) و\\(I_1 = \\frac{1}{4}\\). (ب) بالتجزيء يختفي الحد الحدّي عند اللانهاية والصفر فتنتج العلاقة \\(I_n = \\frac{n}{2}I_{n-1}\\). (ج) يتحقق الاستقراء الرياضي مباشرة بتطبيق العلاقة التكرارية على فرضية الاستقراء.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2 — AA HL Paper 3 Investigation: Complex Roots of Unity & Polynomial Factors",
+          "ar": "مثال محلول 2 — استقصاء AA HL الورقة 3: جذور الوحدة المركبة وتحليل كثيرات الحدود"
+        },
+        "problem": {
+          "en": "Let \\(\\omega = e^{2\\pi i/5}\\). (a) Verify \\(1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4 = 0\\). (b) Define \\(u = \\omega + \\omega^4\\); show \\(u^2 + u - 1 = 0\\) and deduce the exact value of \\(\\cos\\frac{2\\pi}{5}\\).",
+          "ar": "ليكن \\(\\omega = e^{2\\pi i/5}\\). (أ) تحقق من أن مجموع القوى الخمس للوحدة يساوي صفراً. (ب) بوضع \\(u = \\omega + \\omega^4\\) أثبت أن \\(u^2 + u - 1 = 0\\) واستنتج القيمة الدقيقة لـ \\(\\cos\\frac{2\\pi}{5}\\)."
+        },
+        "solution": {
+          "en": "<p>(a) Using \\(\\omega^5 - 1 = (\\omega - 1)(1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4) = 0\\) with \\(\\omega \\neq 1\\) proves the sum is 0.<br>(b) \\(u^2 = (\\omega + \\omega^4)^2 = \\omega^2 + 2\\omega^5 + \\omega^8 = \\omega^2 + 2 + \\omega^3\\). Hence \\(u^2 + u - 1 = 1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4 = 0\\). Since \\(u = 2\\cos\\frac{2\\pi}{5} > 0\\), taking the positive root yields \\(u = \\frac{\\sqrt{5} - 1}{2}\\), so \\(\\cos\\frac{2\\pi}{5} = \\frac{\\sqrt{5} - 1}{4}\\).</p>",
+          "ar": "<p>(أ) من تحليل \\(\\omega^5 - 1 = 0\\) مع \\(\\omega \\neq 1\\) ينتج المجموع صفراً. (ب) بفك \\(u^2 = \\omega^2 + 2 + \\omega^3\\) تتحقق المعادلة \\(u^2 + u - 1 = 0\\)، وبما أن \\(u = 2\\cos\\frac{2\\pi}{5} > 0\\) فإن \\(\\cos\\frac{2\\pi}{5} = \\frac{\\sqrt{5}-1}{4}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3 — AI HL Paper 3 Investigation: Coupled Predator-Prey / Linearized Phase System",
+          "ar": "مثال محلول 3 — استقصاء AI HL الورقة 3: الأنظمة التفاضلية المقترنة والاستقرار"
+        },
+        "problem": {
+          "en": "Two competing species satisfy \\(\\dot{x} = -x + 2y\\), \\(\\dot{y} = -2x - y\\). Find the eigenvalues of the coefficient matrix \\(A = \\begin{pmatrix}-1 & 2 \\\\ -2 & -1\\end{pmatrix}\\), sketch/classify the origin phase portrait, and determine \\(\\lim_{t\\to\\infty}(x(t), y(t))\\).",
+          "ar": "يتغير مجتمعان حسب النظام \\(\\dot{x} = -x + 2y\\) و\\(\\dot{y} = -2x - y\\). أوجد القيم الذاتية لمصفوفة النظام، وصنّف نقطة الاتزان عند الأصل، وحدّد السلوك عندما \\(t \\to \\infty\\)."
+        },
+        "solution": {
+          "en": "<p>Trace \\(\\operatorname{tr}(A) = -2\\), determinant \\(\\det(A) = (-1)(-1) - (2)(-2) = 5\\). Characteristic equation: \\(\\lambda^2 + 2\\lambda + 5 = 0 \\implies \\lambda = -1 \\pm 2i\\). Because the eigenvalues are complex conjugates with strictly negative real part \\(\\operatorname{Re}(\\lambda) = -1 < 0\\), the origin is a <strong>stable spiral sink</strong> and every trajectory spirals inward so \\(\\lim_{t\\to\\infty}(x(t), y(t)) = (0, 0)\\).</p>",
+          "ar": "<p>المعادلة المميزة هي \\(\\lambda^2 + 2\\lambda + 5 = 0\\) وجذراها \\(-1 \\pm 2i\\)؛ وبما أن الجزء الحقيقي سالب فإن نقطة الأصل تمثل دوامة مستقرة تؤول نحو الصفر.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4 — AI HL Paper 3 Investigation: Markov Steady-State & Absorbing Probabilities",
+          "ar": "مثال محلول 4 — استقصاء AI HL الورقة 3: الحالة المستقرة في سلاسل ماركوف"
+        },
+        "problem": {
+          "en": "A customer subscription model uses transition matrix \\(T = \\begin{pmatrix}0.85 & 0.30 \\\\ 0.15 & 0.70\\end{pmatrix}\\) between Active (row 1) and Paused (row 2). Find the exact long-run steady-state probability vector \\(\\mathbf{s} = \\begin{pmatrix}p \\\\ 1-p\\end{pmatrix}\\).",
+          "ar": "مصفوفة انتقال لاشتراك شهري هي \\(T = \\begin{pmatrix}0.85 & 0.30 \\\\ 0.15 & 0.70\\end{pmatrix}\\). أوجد متجه الحالة المستقرة على المدى الطويل."
+        },
+        "solution": {
+          "en": "<p>Setting \\(T\\mathbf{s} = \\mathbf{s}\\) gives \\(0.85p + 0.30(1 - p) = p \\implies 0.30 = 0.45p \\implies p = \\frac{30}{45} = \\frac{2}{3}\\). Therefore the long-run steady state consists of \\(\\frac{2}{3}\\) Active subscribers and \\(\\frac{1}{3}\\) Paused subscribers, i.e., \\(\\mathbf{s} = \\begin{pmatrix}2/3 \\\\ 1/3\\end{pmatrix}\\).</p>",
+          "ar": "<p>بحل \\(0.85p + 0.30(1-p) = p\\) نحصل على \\(0.45p = 0.30 \\implies p = \\frac{2}{3}\\)، فيكون المتجه المستقر \\((2/3, 1/3)^T\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>AA HL Paper 3 — Reduction Recurrence for Trigonometric Integrals:</strong> Let \\(W_n = \\displaystyle\\int_0^{\\pi/2} \\sin^n x\\,dx\\). Given the Paper 3 reduction relation \\(nW_n = (n - 1)W_{n-2}\\) and \\(W_1 = 1\\), find the exact fractional value of \\(W_5\\).",
+          "ar": "<strong>AA HL الورقة 3 — العلاقة التكرارية لتكاملات قوى الجيب:</strong> ليكن \\(W_n = \\int_0^{\\pi/2} \\sin^n x\\,dx\\). باستخدام العلاقة \\(nW_n = (n-1)W_{n-2}\\) وقيمة \\(W_1 = 1\\)، أوجد القيمة الكسرية الدقيقة لـ \\(W_5\\)."
+        },
+        "hints": [
+          { "en": "First apply the reduction formula with n = 3 to obtain W_3 in terms of W_1.", "ar": "طبّق العلاقة التكرارية عند \\(n = 3\\) أولاً لإيجاد \\(W_3\\)." },
+          { "en": "Next set n = 5 to express W_5 as (4/5) * W_3.", "ar": "عوّض \\(n = 5\\) لربط \\(W_5\\) بقيمة \\(W_3\\)." },
+          { "en": "Multiply 4/5 by 2/3 cleanly.", "ar": "اضرب الكسرين لتبسيط الناتج النهائي." }
+        ],
+        "solution": {
+          "en": "\\(W_3 = \\frac{2}{3}W_1 = \\frac{2}{3}\\), and \\(W_5 = \\frac{4}{5}W_3 = \\frac{4}{5}\\cdot\\frac{2}{3} = \\frac{8}{15}\\).",
+          "ar": "\\(W_3 = \\frac{2}{3}\\) ومن ثم \\(W_5 = \\frac{4}{5} \\cdot \\frac{2}{3} = \\frac{8}{15}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>AA HL Paper 3 — Maclaurin Coefficient Pattern:</strong> For \\(f(x) = \\ln(1 + 2x)\\), compute \\(f'''(0)\\) and find the coefficient of \\(x^3\\) in its Maclaurin series.",
+          "ar": "<strong>AA HL الورقة 3 — نمط معاملات متسلسلة ماكلورين:</strong> للدالة \\(f(x) = \\ln(1 + 2x)\\)، احسب \\(f'''(0)\\) ثم أوجد معامل \\(x^3\\) في مفكوك ماكلورين."
+        },
+        "hints": [
+          { "en": "Differentiate step by step: f'(x) = 2/(1 + 2x), then use power/chain rule twice more.", "ar": "اشتق الدالة ثلاث مرات متتالية بقاعدة السلسلة." },
+          { "en": "Alternatively substitute u = 2x into ln(1 + u) = u - u^2/2 + u^3/3 - ...", "ar": "أو عوّض \\(u = 2x\\) في مفكوك \\(\\ln(1 + u)\\) القياسي." },
+          { "en": "Divide f'''(0) by 3! = 6 to obtain the coefficient of x^3.", "ar": "اقسم قيمة المشتقة الثالثة على \\(3! = 6\\)." }
+        ],
+        "solution": {
+          "en": "\\(f'(x) = 2(1+2x)^{-1}\\), \\(f''(x) = -4(1+2x)^{-2}\\), \\(f'''(x) = 16(1+2x)^{-3} \\implies f'''(0) = 16\\). Coefficient of \\(x^3\\) is \\(\\frac{16}{3!} = \\frac{8}{3}\\).",
+          "ar": "\\(f'''(0) = 16\\)، ويكون معامل \\(x^3\\) هو \\(\\frac{16}{6} = \\frac{8}{3}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>AI HL Paper 3 — Eigenvalue Sum & Trace Verification:</strong> Matrix \\(M = \\begin{pmatrix}5 & 2 \\\\ 3 & k\\end{pmatrix}\\) has one eigenvalue \\(\\lambda_1 = 6\\). Using Paper 3 trace/determinant properties, find \\(k\\) and the second eigenvalue \\(\\lambda_2\\).",
+          "ar": "<strong>AI HL الورقة 3 — القيم الذاتية وأثر المصفوفة:</strong> المصفوفة \\(M = \\begin{pmatrix}5 & 2 \\\\ 3 & k\\end{pmatrix}\\) لها قيمة ذاتية \\(\\lambda_1 = 6\\). أوجد \\(k\\) والقيمة الذاتية الثانية \\(\\lambda_2\\)."
+        },
+        "hints": [
+          { "en": "Solve det(M - 6I) = 0 directly for k.", "ar": "حل معادلة المحدّد \\(\\det(M - 6I) = 0\\) لإيجاد \\(k\\)." },
+          { "en": "Once k is found, use trace(M) = lambda_1 + lambda_2 = 5 + k.", "ar": "بعد إيجاد \\(k\\) استخدم خاصية الأثر \\(\\operatorname{tr}(M) = \\lambda_1 + \\lambda_2\\)." },
+          { "en": "Check that det(M) equals lambda_1 * lambda_2.", "ar": "تحقق من أن محدد المصفوفة يساوي حاصل ضرب القيمتين الذاتيتين." }
+        ],
+        "solution": {
+          "en": "\\(\\det\\begin{pmatrix}-1 & 2 \\\\ 3 & k-6\\end{pmatrix} = -(k - 6) - 6 = 0 \\implies k = 0\\). Then \\(\\operatorname{tr}(M) = 5 + 0 = 5 = 6 + \\lambda_2 \\implies \\lambda_2 = -1\\).",
+          "ar": "من \\(\\det(M - 6I) = 0\\) ينتج \\(k = 0\\)، ثم من الأثر نحصل على \\(\\lambda_2 = -1\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>AI HL Paper 3 — Adjacency Matrix Walk Enumeration:</strong> A directed graph has adjacency matrix \\(A = \\begin{pmatrix}0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0\\end{pmatrix}\\). Compute entry \\((A^2)_{1,2}\\) and interpret what it counts.",
+          "ar": "<strong>AI HL الورقة 3 — تعداد المسارات عبر مصفوفة التجاور:</strong> مخطط موجّه مصفوفة تجاوره \\(A = \\begin{pmatrix}0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0\\end{pmatrix}\\). احسب العنصر \\((A^2)_{1,2}\\) وفسّر دلالته."
+        },
+        "hints": [
+          { "en": "Take the dot product of Row 1 of A with Column 2 of A.", "ar": "احسب الضرب القياسي للصف الأول في العمود الثاني للمصفوفة." },
+          { "en": "Entry (1,2) of A^k counts directed walks from vertex 1 to vertex 2 of length k.", "ar": "يمثل العنصر عدد المسارات الموجهة من الرأس 1 إلى الرأس 2 بطول 2." },
+          { "en": "Compute 0*1 + 1*0 + 1*1.", "ar": "اجمع نواتج ضرب العناصر المتناظرة." }
+        ],
+        "solution": {
+          "en": "\\((A^2)_{1,2} = (0)(1) + (1)(0) + (1)(1) = 1\\), meaning there is exactly 1 directed walk of length 2 from vertex 1 to vertex 2 (specifically \\(1 \\to 3 \\to 2\\)).",
+          "ar": "\\((A^2)_{1,2} = 1\\)، أي يوجد مسار وحيد بطول 2 من الرأس 1 إلى الرأس 2."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "<strong>AA HL Paper 3 — Induction on Matrix Powers:</strong> Let \\(B = \\begin{pmatrix}1 & 3 \\\\ 0 & 1\\end{pmatrix}\\). Compute \\(B^2\\) and \\(B^3\\), conjecture a formula for \\(B^n\\), and verify \\((B^n)_{1,2}\\) for \\(n = 12\\).",
+          "ar": "<strong>AA HL الورقة 3 — الاستقراء الرياضي على قوى المصفوفات:</strong> لتكن \\(B = \\begin{pmatrix}1 & 3 \\\\ 0 & 1\\end{pmatrix}\\). احسب \\(B^2\\) و\\(B^3\\)، ثم استنتج صيغة \\(B^n\\) وأوجد العنصر العلوي الأيمن عند \\(n = 12\\)."
+        },
+        "hints": [
+          { "en": "Multiply B * B to find B^2 and inspect the upper-right entry.", "ar": "اضرب \\(B \\times B\\) وراقب تغيّر العنصر في الصف الأول والعمود الثاني." },
+          { "en": "Verify that the off-diagonal term grows arithmetically by 3 each step.", "ar": "لاحظ أن العنصر غير القطري يزيد بمقدار ثابت 3 في كل مرة." },
+          { "en": "Evaluate 3n at n = 12.", "ar": "عوّض \\(n = 12\\) في الصيغة \\(3n\\)." }
+        ],
+        "solution": {
+          "en": "\\(B^2 = \\begin{pmatrix}1 & 6 \\\\ 0 & 1\\end{pmatrix}\\), \\(B^3 = \\begin{pmatrix}1 & 9 \\\\ 0 & 1\\end{pmatrix}\\), so by induction \\(B^n = \\begin{pmatrix}1 & 3n \\\\ 0 & 1\\end{pmatrix}\\). At \\(n = 12\\), \\((B^{12})_{1,2} = 3(12) = 36\\).",
+          "ar": "بالاستقراء ينتج أن العنصر العلوي الأيمن هو \\(3n\\)، وعند \\(n = 12\\) يساوي \\(36\\)."
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "AA HL — Additional Topics",
+            "chapterId": "ibhl-aa",
+            "trackId": "ibhl"
+          },
+          {
+            "label": "AI HL — Additional Topics",
+            "chapterId": "ibhl-aihl",
+            "trackId": "ibhl"
+          },
+          {
+            "label": "Topic 5: Calculus (HL)",
+            "chapterId": "ibhl-t5",
+            "trackId": "ibhl"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "HL Paper 3 — Extended Investigations (AA & AI)"
+    ],
+    "enabled": true
+  }
+}

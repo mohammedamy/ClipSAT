@@ -10,7 +10,7 @@ function filterCatalog(cat, btn) {
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1')) {
+    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1')) {
       c.style.display = '';
     } else {
       c.style.display = 'none';
@@ -73,17 +73,19 @@ var PATHWAYS = {
     cat: 'igcse-edexcel'
   },
   ib: {
-    name: 'International Baccalaureate (IB MYP & DP Mathematics)',
-    grade: 'IB Middle Years (MYP) & Diploma (DP Years 1–2)',
-    desc: 'Inquiry-led international mathematics covering both Analysis & Approaches (AA) and Applications & Interpretation (AI) at Standard and Higher Levels.',
+    name: 'International Baccalaureate (IB MYP & DP · AA / AI · SL / HL / Paper 3)',
+    grade: 'IB Middle Years (MYP 4–5) & Diploma (DP Years 1–2)',
+    desc: 'Complete inquiry-led IB suite: MYP Standard & Extended digital eAssessment (Criteria A–D), DP Analysis & Approaches (AA SL/HL), Applications & Interpretation (AI SL/HL), and 75-minute HL Paper 3 investigations.',
     tracks: [
-      { id: 'ibsl', code: 'IB-SL', name: 'IB Mathematics SL', tag: 'AA & AI SL' },
-      { id: 'ibhl', code: 'IB-HL', name: 'IB Mathematics HL', tag: 'AA & AI HL' },
-      { id: 'precalc', code: 'PRECALC', name: 'Precalculus & Functions', tag: 'Trigonometry' },
-      { id: 'calculus', code: 'CALC', name: 'Differential Calculus', tag: 'Calculus' }
+      { id: 'ib-myp', code: 'MYP', name: 'IB MYP Standard & Extended', tag: 'Criteria A–D (120m)' },
+      { id: 'ib-aa-sl', code: 'AA-SL', name: 'IB AA SL (Paper 1 & 2)', tag: 'No-GDC P1 + GDC P2' },
+      { id: 'ib-ai-sl', code: 'AI-SL', name: 'IB AI SL (Paper 1 & 2)', tag: 'Voronoi · GDC Modeling' },
+      { id: 'ib-aa-hl', code: 'AA-HL', name: 'IB AA HL (Papers 1–3)', tag: 'Proofs · Maclaurin · DEs' },
+      { id: 'ib-ai-hl', code: 'AI-HL', name: 'IB AI HL (Papers 1–3)', tag: 'Markov · Graphs · Phase' },
+      { id: 'ib-hl-p3', code: 'HL-P3', name: 'HL Paper 3 Investigation Lab', tag: '75 Min · 55 Marks' }
     ],
-    features: 'Paper 1 (non-calculator) and Paper 2/3 (GDC) practice, deep conceptual proofs, Voronoi/geometric explorers, and official IB grade boundary rubrics.',
-    cat: 'intl'
+    features: 'Paper 1 (non-calculator AA) and Paper 2/3 (GDC) simulations, 120+ printable IB exams, Criterion B/D rubrics, and authentic Paper 3 multi-part investigations.',
+    cat: 'ib'
   },
   stem: {
     name: 'Advanced STEM, Olympiad (NSMO & KAUST) & AI / Data Science Foundations',
@@ -214,6 +216,12 @@ var TRACK_DESCRIPTORS = {
   'alevel-m': { code: 'M', icon: '⚙️', name: 'Mechanics (Paper 4 · WME01/02)', desc: 'Kinematics, Newton’s laws, energy, momentum, projectiles & moments' },
   'alevel-s1': { code: 'S1', icon: '📊', name: 'Statistics 1 (Paper 5 · WST01)', desc: 'Data coding, permutations, probability, Binomial & Normal Z-scores' },
   'alevel-s2': { code: 'S2', icon: '📊', name: 'Statistics 2 (Paper 6 · WST02)', desc: 'Poisson distribution, continuous RVs, CLT estimation & hypothesis tests' },
+  'ib-myp': { code: 'MYP', icon: '🌐', name: 'IB MYP Math (Standard & Extended)', desc: 'Criteria A–D eAssessment: pattern rules, networks & real-life modeling' },
+  'ib-aa-sl': { code: 'AA-SL', icon: '🌐', name: 'IB AA SL (Paper 1 & Paper 2)', desc: 'Pure analysis, trig & calculus — P1 (No-GDC) & P2 (GDC) with Sec A/B' },
+  'ib-ai-sl': { code: 'AI-SL', icon: '🌐', name: 'IB AI SL (Paper 1 & Paper 2)', desc: 'GDC modeling: TVM finance, Voronoi diagrams, Spearman & Chi-square tests' },
+  'ib-aa-hl': { code: 'AA-HL', icon: '🔬', name: 'IB AA HL (Papers 1, 2 & 3)', desc: 'Induction, De Moivre, 3D planes, Maclaurin series, ODEs & Paper 3' },
+  'ib-ai-hl': { code: 'AI-HL', icon: '🔬', name: 'IB AI HL (Papers 1, 2 & 3)', desc: 'Matrices, Markov chains, graph theory, phase portraits & Paper 3' },
+  'ib-hl-p3': { code: 'HL-P3', icon: '🧩', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
   gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
@@ -261,17 +269,17 @@ function getRecommendedPathway(country, curriculum, grade) {
     }
   } else if (curriculum === 'ib') {
     if (grade === '9-10') {
-      rec.title = 'IB Middle Years Programme (MYP 4–5)';
-      rec.tracks = ['precalc', 'algebra', 'geo', 'calculus'];
-      rec.note = 'Deep conceptual understanding leading to IB DP Mathematics.';
+      rec.title = 'IB Middle Years Programme (MYP 4–5 Standard & Extended)';
+      rec.tracks = ['ib-myp', 'ibsl', 'algebra', 'geo'];
+      rec.note = 'Criteria A–D eAssessment mastery leading smoothly to IB DP Mathematics.';
     } else if (grade === 'advanced') {
-      rec.title = 'IB DP Higher Level & STEM Olympiad';
-      rec.tracks = ['ibhl', 'linalg', 'mvc', 'odes'];
-      rec.note = 'Comprehensive preparation for IB HL AA/AI Paper 1, 2, 3 and contest math.';
+      rec.title = 'IB DP Higher Level (AA HL · AI HL · Paper 3)';
+      rec.tracks = ['ib-aa-hl', 'ib-ai-hl', 'ib-hl-p3', 'ibhl'];
+      rec.note = 'Comprehensive preparation for IB HL AA/AI Paper 1, Paper 2 & 75-minute Paper 3 investigations.';
     } else {
-      rec.title = 'IB Diploma Programme (DP Years 1–2)';
-      rec.tracks = (country === 'saudi') ? ['ibsl', 'ibhl', 'qudrat', 'calculus'] : ['ibsl', 'ibhl', 'calculus', 'precalc'];
-      rec.note = 'Target level 7 in IB DP Mathematics (Analysis & Approaches / Applications).';
+      rec.title = 'IB Diploma Programme (DP SL & HL)';
+      rec.tracks = (country === 'saudi') ? ['ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'qudrat'] : ['ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'ib-ai-hl'];
+      rec.note = 'Target Grade 7 across IB DP AA SL/HL & AI SL/HL with real Paper 1, 2 & 3 simulations.';
     }
   } else { // national
     if (country === 'saudi') {

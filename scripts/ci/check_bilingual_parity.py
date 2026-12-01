@@ -88,8 +88,8 @@ def main() -> int:
                 data = json.load(f)
             walk(data, f'{td}/{fn}')
 
-    if chapter_count != 319:
-        errors.append(f'Expected 319 curriculum chapters, found {chapter_count}')
+    if chapter_count != 321:
+        errors.append(f'Expected 321 curriculum chapters, found {chapter_count}')
 
     mena_items = 0
     for mb in MENA_BANKS:

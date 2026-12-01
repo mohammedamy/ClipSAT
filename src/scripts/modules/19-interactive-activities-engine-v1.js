@@ -1409,14 +1409,56 @@ function _fnEval(expr,x,params){
 }
 
 function _niceStep(span,maxTicks){
-  var rough=span/(maxTicks||6);
+  var s=Math.abs(span);
+  if(!isFinite(s)||s<=0)return 1;
+  var rough=s/(maxTicks||6);
   var pow=Math.pow(10,Math.floor(Math.log10(rough)));
   var frac=rough/pow;
-  var mult=1;
-  if(frac>=5)mult=5;
-  else if(frac>=2)mult=2;
-  else mult=1;
-  return mult*pow;
+  var mult=frac<1.35?1:(frac<2.25?2:(frac<3.6?2.5:(frac<7.2?5:10)));
+  return Math.round(mult*pow*1e9)/1e9;
+}
+
+function _ixSquareLatticeBounds(xrange,yrange,w,h,pad,fixedStep,squareOpt){
+  var rx=Array.isArray(xrange)&&xrange.length>=2?xrange:[-5,5];
+  var ry=Array.isArray(yrange)&&yrange.length>=2?yrange:[-5,5];
+  var x0=+rx[0],x1=+rx[1],y0=+ry[0],y1=+ry[1];
+  var baseSpanX=Math.max(1e-6,x1-x0),baseSpanY=Math.max(1e-6,y1-y0);
+  var pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+  if(pw<=0||ph<=0||squareOpt===false){
+    var sxF=fixedStep||_niceStep(baseSpanX,7);
+    var syF=fixedStep||_niceStep(baseSpanY,5);
+    return {xmin:x0,xmax:x1,ymin:y0,ymax:y1,xStep:sxF,yStep:syF,cellPx:0,isSquare:false};
+  }
+  function fitAxis(lo,hi,targetSpan,forceCenter){
+    if(!forceCenter&&Math.abs(lo)<1e-9&&hi>0)return [0,targetSpan];
+    var mid=(lo+hi)/2;
+    return [mid-targetSpan/2,mid+targetSpan/2];
+  }
+  var ratio=baseSpanY/baseSpanX;
+  if(squareOpt===true||(ratio>=0.35&&ratio<=2.85)){
+    var s=Math.max(baseSpanX/pw,baseSpanY/ph);
+    var xr=fitAxis(x0,x1,s*pw,squareOpt===true);
+    var yr=fitAxis(y0,y1,s*ph,squareOpt===true);
+    var stepIso=fixedStep||_niceStep(Math.min(xr[1]-xr[0],yr[1]-yr[0]),6);
+    return {
+      xmin:xr[0],xmax:xr[1],ymin:yr[0],ymax:yr[1],
+      xStep:stepIso,yStep:stepIso,
+      cellPx:stepIso/s,isSquare:true
+    };
+  }
+  var tCols=Math.max(4,Math.round(pw/48));
+  var tRows=Math.max(3,Math.round(ph/48));
+  var xStep=fixedStep||_niceStep(baseSpanX,tCols);
+  var yStep=_niceStep(baseSpanY,tRows);
+  var cellPx=Math.min(pw/(baseSpanX/xStep),ph/(baseSpanY/yStep));
+  var effX=(pw/cellPx)*xStep,effY=(ph/cellPx)*yStep;
+  var xr2=fitAxis(x0,x1,effX,false);
+  var yr2=fitAxis(y0,y1,effY,false);
+  return {
+    xmin:xr2[0],xmax:xr2[1],ymin:yr2[0],ymax:yr2[1],
+    xStep:xStep,yStep:yStep,
+    cellPx:cellPx,isSquare:true
+  };
 }
 
 function _ixFmtAxisNum(n,d){
@@ -1449,64 +1491,66 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
   canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
   var ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
   var w=rect.width,h=rect.height,pad={l:38,r:18,t:14,b:24};
-  var xmin=cfg.xrange[0],xmax=cfg.xrange[1],ymin=cfg.yrange[0],ymax=cfg.yrange[1];
+  var vb=_ixSquareLatticeBounds(cfg.xrange,cfg.yrange,w,h,pad,cfg.step,cfg.square);
+  var xmin=vb.xmin,xmax=vb.xmax,ymin=vb.ymin,ymax=vb.ymax;
+  var xStep=vb.xStep,yStep=vb.yStep;
+  canvas._ixFnBounds={xmin:xmin,xmax:xmax,ymin:ymin,ymax:ymax,pad:pad,xStep:xStep,yStep:yStep,cellPx:vb.cellPx};
   function X(x){return pad.l+(x-xmin)/(xmax-xmin)*(w-pad.l-pad.r);}
   function Y(y){return h-pad.b-(y-ymin)/(ymax-ymin)*(h-pad.t-pad.b);}
 
   var isDark=document.body&&document.body.classList&&document.body.classList.contains('dark');
   ctx.clearRect(0,0,w,h);
 
-  var xSpan=xmax-xmin;
-  var ySpan=ymax-ymin;
-  var isSquare=Boolean(cfg.square||cfg.isometric);
-  if(isSquare){
-    var pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
-    if(pw>0&&ph>0){
-      var baseSpanX=cfg.xrange[1]-cfg.xrange[0], baseSpanY=cfg.yrange[1]-cfg.yrange[0];
-      var s=Math.max(baseSpanX/pw, baseSpanY/ph);
-      var cx=(cfg.xrange[0]+cfg.xrange[1])/2, cy=(cfg.yrange[0]+cfg.yrange[1])/2;
-      xmin=cx-s*pw/2; xmax=cx+s*pw/2;
-      ymin=cy-s*ph/2; ymax=cy+s*ph/2;
-      xSpan=xmax-xmin; ySpan=ymax-ymin;
+  /* Minor 2x2 sub-lattice when square cells >= 38px */
+  if(vb.cellPx>=38){
+    var mxStep=xStep/2,myStep=yStep/2;
+    if(ctx.save)ctx.save();
+    ctx.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(19,39,70,0.035)';
+    ctx.lineWidth=0.75;
+    for(var kmx=Math.ceil(xmin/mxStep-1e-9);kmx<=Math.floor(xmax/mxStep+1e-9);kmx++){
+      var mpx=X(Math.round(kmx*mxStep*1e9)/1e9);
+      if(mpx<pad.l-0.5||mpx>w-pad.r+0.5)continue;
+      ctx.beginPath();ctx.moveTo(mpx,pad.t);ctx.lineTo(mpx,h-pad.b);ctx.stroke();
     }
+    for(var kmy=Math.ceil(ymin/myStep-1e-9);kmy<=Math.floor(ymax/myStep+1e-9);kmy++){
+      var mpy=Y(Math.round(kmy*myStep*1e9)/1e9);
+      if(mpy<pad.t-0.5||mpy>h-pad.b+0.5)continue;
+      ctx.beginPath();ctx.moveTo(pad.l,mpy);ctx.lineTo(w-pad.r,mpy);ctx.stroke();
+    }
+    if(ctx.restore)ctx.restore();
   }
 
-  var xStep, yStep;
-  if(isSquare||Math.abs(xSpan-ySpan)<1e-6){
-    var commonStep=cfg.step||_niceStep(Math.min(xSpan,ySpan),6);
-    xStep=commonStep;
-    yStep=commonStep;
-  } else {
-    xStep=_niceStep(xSpan,7);
-    yStep=_niceStep(ySpan,5);
-  }
-
-  /* Subtle background grid */
-  ctx.strokeStyle=isDark?'rgba(255,255,255,0.07)':'rgba(19,39,70,0.065)';
+  /* Major square-lattice grid */
+  ctx.strokeStyle=isDark?'rgba(255,255,255,0.08)':'rgba(19,39,70,0.075)';
   ctx.lineWidth=1;
-  var firstX=Math.ceil(xmin/xStep)*xStep;
-  for(var gx=firstX;gx<=xmax+1e-9;gx+=xStep){
-    var cx=X(gx);
-    if(cx<pad.l||cx>w-pad.r)continue;
+  for(var kgx=Math.ceil(xmin/xStep-1e-9);kgx<=Math.floor(xmax/xStep+1e-9);kgx++){
+    var gx=Math.round(kgx*xStep*1e9)/1e9,cx=X(gx);
+    if(cx<pad.l-0.5||cx>w-pad.r+0.5)continue;
     ctx.beginPath();ctx.moveTo(cx,pad.t);ctx.lineTo(cx,h-pad.b);ctx.stroke();
   }
-  var firstY=Math.ceil(ymin/yStep)*yStep;
-  for(var gy=firstY;gy<=ymax+1e-9;gy+=yStep){
-    var cy=Y(gy);
-    if(cy<pad.t||cy>h-pad.b)continue;
+  for(var kgy=Math.ceil(ymin/yStep-1e-9);kgy<=Math.floor(ymax/yStep+1e-9);kgy++){
+    var gy=Math.round(kgy*yStep*1e9)/1e9,cy=Y(gy);
+    if(cy<pad.t-0.5||cy>h-pad.b+0.5)continue;
     ctx.beginPath();ctx.moveTo(pad.l,cy);ctx.lineTo(w-pad.r,cy);ctx.stroke();
+  }
+  if(ctx.strokeRect){
+    if(ctx.save)ctx.save();
+    ctx.strokeStyle=isDark?'rgba(255,255,255,0.08)':'rgba(19,39,70,0.075)';
+    ctx.lineWidth=1;
+    ctx.strokeRect(pad.l,pad.t,w-pad.l-pad.r,h-pad.t-pad.b);
+    if(ctx.restore)ctx.restore();
   }
 
   /* Axes (x=0 and y=0, or clamped to edge if 0 is out of range) + crisp arrowheads */
   ctx.strokeStyle=isDark?'#64748b':'#94a3b8';
   ctx.fillStyle=isDark?'#64748b':'#94a3b8';
   ctx.lineWidth=1.5;
-  var axisY=(0>=ymin&&0<=ymax)?Y(0):(h-pad.b);
+  var axisY=(0>=ymin-1e-9&&0<=ymax+1e-9)?Y(0):(h-pad.b);
   ctx.beginPath();ctx.moveTo(pad.l,axisY);ctx.lineTo(w-pad.r,axisY);ctx.stroke();
   if(ctx.closePath){
     ctx.beginPath();ctx.moveTo(w-pad.r,axisY);ctx.lineTo(w-pad.r-6,axisY-3);ctx.lineTo(w-pad.r-6,axisY+3);ctx.closePath();ctx.fill();
   }
-  var axisX=(0>=xmin&&0<=xmax)?X(0):pad.l;
+  var axisX=(0>=xmin-1e-9&&0<=xmax+1e-9)?X(0):pad.l;
   ctx.beginPath();ctx.moveTo(axisX,pad.t);ctx.lineTo(axisX,h-pad.b);ctx.stroke();
   if(ctx.closePath){
     ctx.beginPath();ctx.moveTo(axisX,pad.t);ctx.lineTo(axisX-3,pad.t+6);ctx.lineTo(axisX+3,pad.t+6);ctx.closePath();ctx.fill();
@@ -1518,8 +1562,9 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
 
   ctx.textAlign='center';ctx.textBaseline='top';
   var lastTx=-1e9, minPxX=w<380?36:26;
-  for(var tx=firstX;tx<=xmax+1e-9;tx+=xStep){
-    if(Math.abs(tx)<1e-9&&(0>=xmin&&0<=xmax)&&(0>=ymin&&0<=ymax))continue;
+  for(var ktx=Math.ceil(xmin/xStep-1e-9);ktx<=Math.floor(xmax/xStep+1e-9);ktx++){
+    var tx=Math.round(ktx*xStep*1e9)/1e9;
+    if(Math.abs(tx)<1e-9&&(0>=xmin-1e-9&&0<=xmax+1e-9)&&(0>=ymin-1e-9&&0<=ymax+1e-9))continue;
     var tcx=X(tx);
     if(tcx<pad.l+10||tcx>w-pad.r-10||(tcx-lastTx)<minPxX)continue;
     var xlbl=_ixFmtAxisNum(tx,4);
@@ -1531,7 +1576,8 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
 
   ctx.textAlign='right';ctx.textBaseline='middle';
   var lastTy=1e9;
-  for(var tyVal=firstY;tyVal<=ymax+1e-9;tyVal+=yStep){
+  for(var kty=Math.ceil(ymin/yStep-1e-9);kty<=Math.floor(ymax/yStep+1e-9);kty++){
+    var tyVal=Math.round(kty*yStep*1e9)/1e9;
     if(Math.abs(tyVal)<1e-9)continue;
     var tcy=Y(tyVal);
     if(tcy<pad.t+8||tcy>h-pad.b-8||Math.abs(lastTy-tcy)<18)continue;
@@ -1756,7 +1802,8 @@ function _buildFN(cfg,box){
       if(hud.classList)hud.classList.remove('is-visible');
       redraw();return;
     }
-    var x0=cfg.xrange[0],x1=cfg.xrange[1];
+    var fb=canvas._ixFnBounds;
+    var x0=fb?fb.xmin:cfg.xrange[0],x1=fb?fb.xmax:cfg.xrange[1];
     var wx=x0+((px-padL)/pw)*(x1-x0);
     hoverState.active=true;hoverState.x=wx;
     var y0=(cfg.fns&&cfg.fns.length)?_fnEval(cfg.fns[0].expr,wx,params):NaN;
@@ -1866,19 +1913,7 @@ function _buildGP(cfg,box){
   var reduceMotion=(typeof window!=='undefined'&&window.matchMedia)?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
   function _viewBounds(w,h,pad){
-    var xmin=xrange[0],xmax=xrange[1],ymin=yrange[0],ymax=yrange[1];
-    var isSquare=Boolean(cfg.square||cfg.isometric||(Math.abs((xrange[1]-xrange[0])-(yrange[1]-yrange[0]))<1e-6));
-    if(isSquare){
-      var pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
-      if(pw>0&&ph>0){
-        var baseSpanX=xrange[1]-xrange[0], baseSpanY=yrange[1]-yrange[0];
-        var s=Math.max(baseSpanX/pw, baseSpanY/ph);
-        var cx=(xrange[0]+xrange[1])/2, cy=(yrange[0]+yrange[1])/2;
-        xmin=cx-s*pw/2; xmax=cx+s*pw/2;
-        ymin=cy-s*ph/2; ymax=cy+s*ph/2;
-      }
-    }
-    return {xmin:xmin,xmax:xmax,ymin:ymin,ymax:ymax,isSquare:isSquare};
+    return _ixSquareLatticeBounds(xrange,yrange,w,h,pad,cfg.step,cfg.square);
   }
 
   function redraw(){
@@ -1893,47 +1928,61 @@ function _buildGP(cfg,box){
     var w=rect.width,h=rect.height,pad={l:38,r:20,t:20,b:26};
     var vb=_viewBounds(w,h,pad);
     var xmin=vb.xmin,xmax=vb.xmax,ymin=vb.ymin,ymax=vb.ymax;
+    var xStep=vb.xStep,yStep=vb.yStep;
+    canvas._ixGpBounds={xmin:xmin,xmax:xmax,ymin:ymin,ymax:ymax,pad:pad,xStep:xStep,yStep:yStep,cellPx:vb.cellPx};
     function X(x){return pad.l+(x-xmin)/(xmax-xmin)*(w-pad.l-pad.r);}
     function Y(y){return h-pad.b-(y-ymin)/(ymax-ymin)*(h-pad.t-pad.b);}
 
     var isDark=document.body&&document.body.classList&&document.body.classList.contains('dark');
     ctx.clearRect(0,0,w,h);
 
-    var xSpan=xmax-xmin;var ySpan=ymax-ymin;
-    var xStep, yStep;
-    if(vb.isSquare||Math.abs(xSpan-ySpan)<1e-6){
-      var commonStep=cfg.step||_niceStep(Math.min(xSpan,ySpan),6);
-      xStep=commonStep;
-      yStep=commonStep;
-    } else {
-      xStep=_niceStep(xSpan,8);
-      yStep=_niceStep(ySpan,6);
+    if(vb.cellPx>=36){
+      var mxStep=xStep/2,myStep=yStep/2;
+      if(ctx.save)ctx.save();
+      ctx.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(19,39,70,0.035)';
+      ctx.lineWidth=0.75;
+      for(var kmx=Math.ceil(xmin/mxStep-1e-9);kmx<=Math.floor(xmax/mxStep+1e-9);kmx++){
+        var mpx=X(Math.round(kmx*mxStep*1e9)/1e9);
+        if(mpx<pad.l-0.5||mpx>w-pad.r+0.5)continue;
+        ctx.beginPath();ctx.moveTo(mpx,pad.t);ctx.lineTo(mpx,h-pad.b);ctx.stroke();
+      }
+      for(var kmy=Math.ceil(ymin/myStep-1e-9);kmy<=Math.floor(ymax/myStep+1e-9);kmy++){
+        var mpy=Y(Math.round(kmy*myStep*1e9)/1e9);
+        if(mpy<pad.t-0.5||mpy>h-pad.b+0.5)continue;
+        ctx.beginPath();ctx.moveTo(pad.l,mpy);ctx.lineTo(w-pad.r,mpy);ctx.stroke();
+      }
+      if(ctx.restore)ctx.restore();
     }
 
-    // Grid lines
-    ctx.strokeStyle=isDark?'rgba(255,255,255,0.08)':'rgba(19,39,70,0.065)';
+    // Major Square-Lattice Grid lines
+    ctx.strokeStyle=isDark?'rgba(255,255,255,0.09)':'rgba(19,39,70,0.075)';
     ctx.lineWidth=1;
-    var firstX=Math.ceil(xmin/xStep)*xStep;
-    for(var gx=firstX;gx<=xmax+1e-9;gx+=xStep){
-      var cx=X(gx);if(cx<pad.l||cx>w-pad.r)continue;
+    for(var kgx=Math.ceil(xmin/xStep-1e-9);kgx<=Math.floor(xmax/xStep+1e-9);kgx++){
+      var cx=X(Math.round(kgx*xStep*1e9)/1e9);if(cx<pad.l-0.5||cx>w-pad.r+0.5)continue;
       ctx.beginPath();ctx.moveTo(cx,pad.t);ctx.lineTo(cx,h-pad.b);ctx.stroke();
     }
-    var firstY=Math.ceil(ymin/yStep)*yStep;
-    for(var gy=firstY;gy<=ymax+1e-9;gy+=yStep){
-      var cy=Y(gy);if(cy<pad.t||cy>h-pad.b)continue;
+    for(var kgy=Math.ceil(ymin/yStep-1e-9);kgy<=Math.floor(ymax/yStep+1e-9);kgy++){
+      var cy=Y(Math.round(kgy*yStep*1e9)/1e9);if(cy<pad.t-0.5||cy>h-pad.b+0.5)continue;
       ctx.beginPath();ctx.moveTo(pad.l,cy);ctx.lineTo(w-pad.r,cy);ctx.stroke();
+    }
+    if(ctx.strokeRect){
+      if(ctx.save)ctx.save();
+      ctx.strokeStyle=isDark?'rgba(255,255,255,0.09)':'rgba(19,39,70,0.075)';
+      ctx.lineWidth=1;
+      ctx.strokeRect(pad.l,pad.t,w-pad.l-pad.r,h-pad.t-pad.b);
+      if(ctx.restore)ctx.restore();
     }
 
     // Axes + arrowheads
     ctx.strokeStyle=isDark?'#64748b':'#94a3b8';
     ctx.fillStyle=isDark?'#64748b':'#94a3b8';
     ctx.lineWidth=1.5;
-    var axisY=(0>=ymin&&0<=ymax)?Y(0):(h-pad.b);
+    var axisY=(0>=ymin-1e-9&&0<=ymax+1e-9)?Y(0):(h-pad.b);
     ctx.beginPath();ctx.moveTo(pad.l,axisY);ctx.lineTo(w-pad.r,axisY);ctx.stroke();
     if(ctx.closePath){
       ctx.beginPath();ctx.moveTo(w-pad.r,axisY);ctx.lineTo(w-pad.r-6,axisY-3);ctx.lineTo(w-pad.r-6,axisY+3);ctx.closePath();ctx.fill();
     }
-    var axisX=(0>=xmin&&0<=xmax)?X(0):pad.l;
+    var axisX=(0>=xmin-1e-9&&0<=xmax+1e-9)?X(0):pad.l;
     ctx.beginPath();ctx.moveTo(axisX,pad.t);ctx.lineTo(axisX,h-pad.b);ctx.stroke();
     if(ctx.closePath){
       ctx.beginPath();ctx.moveTo(axisX,pad.t);ctx.lineTo(axisX-3,pad.t+6);ctx.lineTo(axisX+3,pad.t+6);ctx.closePath();ctx.fill();
@@ -1944,15 +1993,17 @@ function _buildGP(cfg,box){
     ctx.fillStyle=isDark?'#94a3b8':'#64748b';
     ctx.textAlign='center';ctx.textBaseline='top';
     var lastTx=-1e9, minPxX=w<380?34:24;
-    for(var tx=firstX;tx<=xmax+1e-9;tx+=xStep){
-      if(Math.abs(tx)<1e-9&&(0>=xmin&&0<=xmax)&&(0>=ymin&&0<=ymax))continue;
+    for(var ktx=Math.ceil(xmin/xStep-1e-9);ktx<=Math.floor(xmax/xStep+1e-9);ktx++){
+      var tx=Math.round(ktx*xStep*1e9)/1e9;
+      if(Math.abs(tx)<1e-9&&(0>=xmin-1e-9&&0<=xmax+1e-9)&&(0>=ymin-1e-9&&0<=ymax+1e-9))continue;
       var tcx=X(tx);if(tcx<pad.l+8||tcx>w-pad.r-8||(tcx-lastTx)<minPxX)continue;
       ctx.fillText(_ixFmtAxisNum(tx,2),tcx,Math.min(axisY+4,h-13));
       lastTx=tcx;
     }
     ctx.textAlign='right';ctx.textBaseline='middle';
     var lastTy=1e9;
-    for(var tyVal=firstY;tyVal<=ymax+1e-9;tyVal+=yStep){
+    for(var kty=Math.ceil(ymin/yStep-1e-9);kty<=Math.floor(ymax/yStep+1e-9);kty++){
+      var tyVal=Math.round(kty*yStep*1e9)/1e9;
       if(Math.abs(tyVal)<1e-9)continue;
       var tcy=Y(tyVal);if(tcy<pad.t+8||tcy>h-pad.b-8||Math.abs(lastTy-tcy)<18)continue;
       ctx.fillText(_ixFmtAxisNum(tyVal,2),Math.max(axisX-5,22),tcy);

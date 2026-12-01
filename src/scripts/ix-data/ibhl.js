@@ -2543,4 +2543,222 @@ D["ibhl-aihl"] = [
 (D["ibhl-aa"] = D["ibhl-aa"] || []).push({"t": "fn", "ti": "Explorer: Slope & Shift in Linear Families (AA HL)", "ti_ar": "مستكشف: الميل والإزاحة في الدوال الخطية (AA HL)", "fns": [{"expr": "M*x+B", "color": "#1E3A6E", "label": "y = Mx + B"}, {"expr": "-(1/M)*x+B", "color": "#B8801F", "label": "Perp line"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "M", "label": "Slope M", "label_ar": "الميل M", "min": -4, "max": 4, "step": 0.5, "default": 1.5}, {"name": "B", "label": "Intercept B", "label_ar": "المقطع B", "min": -4, "max": 4, "step": 0.5, "default": 1}]});
 (D["ibhl-t1"] = D["ibhl-t1"] || []).push({"t": "fn", "ti": "Explorer: Amplitude & Phase Shift \\(A\\sin(Bx - H)\\) (Algebra, Proof & Complex Numbers)", "ti_ar": "مستكشف: السعة والإزاحة الطورية \\(A\\sin(Bx - H)\\) (Algebra, Proof & Complex Numbers)", "fns": [{"expr": "A*sin(B*x-H)", "color": "#1E3A6E", "label": "A sin(Bx - H)"}, {"expr": "A*cos(B*x-H)", "color": "#B8801F", "label": "A cos(Bx - H)"}], "xrange": [-6.3, 6.3], "yrange": [-3.5, 3.5], "params": [{"name": "A", "label": "Amplitude A", "label_ar": "السعة A", "min": 0.5, "max": 3, "step": 0.5, "default": 2}, {"name": "B", "label": "Frequency B", "label_ar": "التردد B", "min": 0.5, "max": 2.5, "step": 0.5, "default": 1}, {"name": "H", "label": "Phase H", "label_ar": "الطور H", "min": -2, "max": 2, "step": 0.5, "default": 0}]});
 (D["ibhl-t3"] = D["ibhl-t3"] || []).push({"t": "fn", "ti": "Explorer: Slope & Shift in Linear Families (Vectors & 3D Geometry)", "ti_ar": "مستكشف: الميل والإزاحة في الدوال الخطية (Vectors & 3D Geometry)", "fns": [{"expr": "M*x+B", "color": "#1E3A6E", "label": "y = Mx + B"}, {"expr": "-(1/M)*x+B", "color": "#B8801F", "label": "Perp line"}], "xrange": [-6, 6], "yrange": [-6, 6], "params": [{"name": "M", "label": "Slope M", "label_ar": "الميل M", "min": -4, "max": 4, "step": 0.5, "default": 1.5}, {"name": "B", "label": "Intercept B", "label_ar": "المقطع B", "min": -4, "max": 4, "step": 0.5, "default": 1}]});
+
+D["ibhl-paper3"] = [
+  {
+    "t": "qc",
+    "ti": "Quick Check: Paper 3 Integral Reduction Formula",
+    "ti_ar": "فحص سريع: صيغة اختزال التكامل في الورقة 3",
+    "q": "Given \\(I_n = \\displaystyle\\int_0^\\infty x^n e^{-2x}\\,dx\\) satisfying \\(I_n = \\frac{n}{2}I_{n-1}\\) with \\(I_0 = \\frac{1}{2}\\), find \\(I_3\\).",
+    "q_ar": "إذا كان \\(I_n = \\int_0^\\infty x^n e^{-2x}\\,dx\\) يحقق \\(I_n = \\frac{n}{2}I_{n-1}\\) حيث \\(I_0 = \\frac{1}{2}\\), فما قيمة \\(I_3\\)؟",
+    "o": ["\\(\\dfrac{3}{8}\\)", "\\(\\dfrac{1}{4}\\)", "\\(\\dfrac{3}{4}\\)", "\\(\\dfrac{3}{16}\\)"],
+    "o_ar": ["\\(\\dfrac{3}{8}\\)", "\\(\\dfrac{1}{4}\\)", "\\(\\dfrac{3}{4}\\)", "\\(\\dfrac{3}{16}\\)"],
+    "a": 0,
+    "ex": "\\(I_3 = \\frac{3!}{2^{3+1}} = \\frac{6}{16} = \\frac{3}{8}\\).",
+    "ex_ar": "بتطبيق العلاقة التكرارية ينتج \\(I_3 = \\frac{6}{16} = \\frac{3}{8}\\)."
+  },
+  {
+    "t": "tf",
+    "ti": "Reasoning Lab: IB HL Paper 3 Inquiry & Phase Plane Stability",
+    "ti_ar": "مختبر التفكير: استقصاء الورقة 3 واستقرار الأنظمة المقترنة",
+    "items": [
+      {
+        "s": "Officially, IB HL Paper 3 runs for 75 minutes (55 marks total) with two compulsory extended investigation questions.",
+        "s_ar": "تبلغ مدة الورقة 3 الرسمية 75 دقيقة بـ 55 علامة وتتألف من مسألتي استقصاء إلزاميتين.",
+        "a": true,
+        "ex": "Both AA HL and AI HL Paper 3 allocate 1 hr 15 min (75 min) for 55 marks.",
+        "ex_ar": "مدتها الرسمية ساعة وربع مقابل 55 علامة مع السماح بالحاسبة البيانية."
+      },
+      {
+        "s": "If a 2x2 ODE system has eigenvalues \\(-1 \\pm 2i\\), the origin is an unstable outward spiral.",
+        "s_ar": "إذا كانت القيم الذاتية لنظام تفاضلي ثنائي هي \\(-1 \\pm 2i\\)، فإن نقطة الأصل تمثل دوامة غير مستقرة تتباعد للخارج.",
+        "a": false,
+        "ex": "Negative real part \\(\\operatorname{Re}(\\lambda) = -1 < 0\\) makes every trajectory spiral inward to a stable sink.",
+        "ex_ar": "لأن الجزء الحقيقي سالب تتقارب المسارات نحو الأصل في دوامة مستقرة."
+      },
+      {
+        "s": "Chebyshev polynomials \\(T_n(x)\\) satisfy the three-term recurrence \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\).",
+        "s_ar": "تحقق كثيرات حدود تشبيشيف العلاقة التكرارية \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\).",
+        "a": true,
+        "ex": "Follows directly from \\(\\cos((n+1)\\theta) + \\cos((n-1)\\theta) = 2\\cos\\theta\\cos(n\\theta)\\).",
+        "ex_ar": "تنتج مباشرة من جمع متطابقتي جيب التمام لمجموع وفرق زاويتين."
+      }
+    ]
+  },
+  {
+    "t": "num",
+    "ti": "Calculation Lab: Coupled ODE Matrix Trace & Eigenvalue Sum",
+    "ti_ar": "مختبر الحساب: أثر المصفوفة ومجموع القيم الذاتية",
+    "q": "A linear ODE system has matrix \\(A = \\begin{pmatrix}4 & -1 \\\\ 2 & 5\\end{pmatrix}\\). Find the sum of its eigenvalues \\(\\lambda_1 + \\lambda_2\\).",
+    "q_ar": "نظام خطي مصفوفته \\(A = \\begin{pmatrix}4 & -1 \\\\ 2 & 5\\end{pmatrix}\\). احسب مجموع قيمتيه الذاتيتين \\(\\lambda_1 + \\lambda_2\\).",
+    "a": 9,
+    "tol": 0.01,
+    "h": "The sum of the eigenvalues of any matrix equals its trace (sum of main diagonal entries).",
+    "h_ar": "مجموع القيم الذاتية يساوي أثر المصفوفة (مجموع عناصر القطر الرئيس).",
+    "sol": "\\(\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A) = 4 + 5 = 9\\).",
+    "sol_ar": "\\(\\lambda_1 + \\lambda_2 = 4 + 5 = 9\\)."
+  },
+  {
+    "t": "ord",
+    "ti": "Paper 3 Research Protocol: Four-Stage Investigation Arc",
+    "ti_ar": "بروتوكول الورقة 3: المراحل الأربع لسؤال الاستقصاء",
+    "q": "Order the four official IB HL Paper 3 investigation stages in logical problem-solving sequence:",
+    "q_ar": "رتب المراحل الأربع المعتمدة في مسائل الورقة 3 للاستقصاء الممتد:",
+    "items": [
+      "Evaluate specific initial cases such as \\(n = 1\\) and \\(n = 2\\) exactly.",
+      "Inspect numerical patterns (using GDC tables if permitted) to formulate a conjecture.",
+      "Prove the conjecture rigorously using induction, integration by parts, or eigenvalue algebra.",
+      "Deduce asymptotic limits as \\(n \\to \\infty\\) or interpret real-world model sensitivity."
+    ],
+    "items_ar": [
+      "حساب الحالات الابتدائية المحددة بدقة مثل \\(n = 1\\) و \\(n = 2\\).",
+      "استكشاف النمط العددي عبر الجداول أو الآلة البيانية لصياغة تخمين رياضي.",
+      "برهنة التعميم رياضيًا بالاستقراء أو التجزيء أو القيم الذاتية.",
+      "استنتاج السلوك المقارب عند اللانهاية أو تفسير حساسية النموذج الواقعي."
+    ]
+  },
+  {
+    "t": "cat",
+    "ti": "Classify Paper 3 Investigation Methods (AA HL vs AI HL)",
+    "ti_ar": "تصنيف أدوات الاستقصاء في الورقة 3 بين AA HL و AI HL",
+    "categories": ["AA HL Paper 3 Pure Proof", "AI HL Paper 3 Applied Modeling"],
+    "categories_ar": ["برهان بحت (AA HL P3)", "نمذجة تطبيقية (AI HL P3)"],
+    "items": [
+      { "s": "Wallis / Gamma reduction integrals via integration by parts", "s_ar": "اختزال التكاملات بالتجزيء والبرهان بالاستقراء", "cat": 0 },
+      { "s": "Coupled ODE eigenvalues and stable spiral phase portraits", "s_ar": "القيم الذاتية للأنظمة التفاضلية وصور الطور", "cat": 1 },
+      { "s": "Roots of unity and Chebyshev trig polynomial identities", "s_ar": "جذور الوحدة وكثيرات حدود تشبيشيف المثلثية", "cat": 0 },
+      { "s": "Deleted-vertex MST lower bounds for Traveling Salesman networks", "s_ar": "حدود البائع المتجول الدنيا عبر شجرة الامتداد الأصغري", "cat": 1 },
+      { "s": "Maclaurin remainder and differential-equation power series", "s_ar": "بواقي متسلسلات ماكلورين والحل بالمتسلسلات", "cat": 0 },
+      { "s": "Markov steady-state eigenvectors and Poisson hypothesis testing", "s_ar": "متجهات ماركوف المستقرة واختبارات بواسون", "cat": 1 }
+    ]
+  },
+  {
+    "t": "se",
+    "ti": "Spot the Error: Paper 3 Proof by Induction Base & Inductive Step",
+    "ti_ar": "اكتشف الخطأ: الاستقراء الرياضي وتجاهل عبارة Hence",
+    "q": "Given recurrence \\(I_n = nI_{n-1}\\) with \\(I_0 = 1\\), a student proves \\(I_n = n!\\) by induction. Identify the error:",
+    "q_ar": "بمعلومية \\(I_n = nI_{n-1}\\) و \\(I_0 = 1\\)، يحاول طالب إثبات \\(I_n = n!\\) بالاستقراء. أين الخطأ؟",
+    "steps": [
+      "Verify base case \\(n = 0\\): \\(I_0 = 1 = 0!\\).",
+      "Assume true for \\(n = k\\), i.e., \\(I_k = k!\\).",
+      "Write \\(I_{k+1} = (k+1)!\\) directly without substituting into \\(I_{k+1} = (k+1)I_k\\)."
+    ],
+    "steps_ar": [
+      "التحقق من حالة الأساس \\(n = 0\\): \\(I_0 = 1 = 0!\\).",
+      "افتراض صحة العلاقة عند \\(n = k\\) أي \\(I_k = k!\\).",
+      "كتابة \\(I_{k+1} = (k+1)!\\) مباشرة دون التعويض في العلاقة التكرارية \\(I_{k+1} = (k+1)I_k\\)."
+    ],
+    "errorStep": 3,
+    "reasons": [
+      "You must show explicitly \\(I_{k+1} = (k+1)I_k = (k+1)\\cdot k! = (k+1)!\\) using the recurrence and inductive hypothesis.",
+      "Base case should start at \\(n = 2\\) only.",
+      "\\(0!\\) equals 0 rather than 1."
+    ],
+    "reasons_ar": [
+      "يجب ربط خطوة \\(k+1\\) بفرضية الاستقراء صراحة: \\(I_{k+1} = (k+1)I_k = (k+1)\\cdot k! = (k+1)!\\).",
+      "يجب بدء الأساس من \\(n = 2\\) فقط.",
+      "قيمة مضروب الصفر هي 0."
+    ],
+    "correctReason": 0
+  },
+  {
+    "t": "ms",
+    "ti": "Examiner Mode: HL Paper 3 Coupled Equilibrium & Steady State",
+    "ti_ar": "وضع المصحح: استقرار الأنظمة المقترنة وحالة ماركوف في الورقة 3",
+    "q": "(a) Classify \\(\\dot{x} = -x + 2y, \\dot{y} = -2x - y\\) using eigenvalues. [3] (b) Solve \\(0.85p + 0.30(1-p) = p\\) for Markov steady state. [2]",
+    "q_ar": "(أ) صنّف نقطة اتزان النظام باستخدام القيم الذاتية. (ب) أوجد احتمال الحالة المستقرة \\(p\\).",
+    "parts": [
+      {
+        "label": "Part (a) — Eigenvalues & Spiral Sink",
+        "marks": 3,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "Forms \\(\\lambda^2 + 2\\lambda + 5 = 0\\)." },
+          { "code": "A1", "marks": 1, "text": "Finds complex eigenvalues \\(-1 \\pm 2i\\)." },
+          { "code": "R1", "marks": 1, "text": "Negative real part implies stable spiral sink toward origin." }
+        ]
+      },
+      {
+        "label": "Part (b) — Steady-State Vector",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "Simplifies to \\(0.45p = 0.30\\)." },
+          { "code": "A1", "marks": 1, "text": "Obtains exact fraction \\(p = 2/3\\)." }
+        ]
+      }
+    ],
+    "parts_ar": [
+      {
+        "label": "الجزء (أ) — القيم الذاتية وتصنيف الدوامة",
+        "marks": 3,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "تكوين المعادلة المميزة \\(\\lambda^2 + 2\\lambda + 5 = 0\\)." },
+          { "code": "A1", "marks": 1, "text": "إيجاد الجذرين المركبين \\(-1 \\pm 2i\\)." },
+          { "code": "R1", "marks": 1, "text": "إشارة الجزء الحقيقي السالبة تثبت استقرار الدوامة." }
+        ]
+      },
+      {
+        "label": "الجزء (ب) — متجه الحالة المستقرة",
+        "marks": 2,
+        "rubric": [
+          { "code": "M1", "marks": 1, "text": "تبسيط المعادلة إلى \\(0.45p = 0.30\\)." },
+          { "code": "A1", "marks": 1, "text": "الناتج الدقيق \\(p = 2/3\\)." }
+        ]
+      }
+    ]
+  },
+  {
+    "t": "sb",
+    "ti": "Step Builder: Wallis Reduction & Matrix Power Recurrence",
+    "ti_ar": "بناء الخطوات: اختزال واليس وقوى المصفوفات",
+    "steps": [
+      { "l": "For \\(I_0 = 1\\) and \\(I_n = n I_{n-1}\\), compute \\(I_4 =\\)", "a": "24", "h": "Evaluate 4!." },
+      { "l": "For \\(B = [[1,3],[0,1]]\\), evaluate the top-right entry of \\(B^7\\):", "a": "21", "h": "Multiply 3 by 7." },
+      { "l": "Evaluate \\(\\cos(3\\arccos(0.5))\\) for Chebyshev \\(T_3(0.5)\\):", "a": "-1", "h": "Notice arccos(0.5) = pi/3, so cos(3 * pi/3) = cos(pi)." }
+    ],
+    "steps_ar": [
+      { "l": "إذا كان \\(I_0 = 1\\) و \\(I_n = n I_{n-1}\\), احسب \\(I_4 =\\)", "a": "24", "h": "احسب مضروب 4." },
+      { "l": "للمصفوفة \\(B = [[1,3],[0,1]]\\), أوجد العنصر العلوي الأيمن في \\(B^7\\):", "a": "21", "h": "اضرب 3 في 7." },
+      { "l": "احسب \\(T_3(0.5) = \\cos(3\\arccos(0.5))\\):", "a": "-1", "h": "الزاوية هي \\(\\pi\\)." }
+    ]
+  },
+  {
+    "t": "mt",
+    "ti": "Matching: Paper 3 Eigenvalue Determinant/Trace Classification",
+    "ti_ar": "مطابقة: تصنيف الأنظمة الخطية حسب الأثر والمحدد",
+    "p": [
+      { "l": "\\(\\det A < 0\\) (real opposite signs)", "r": "Saddle point (Unstable)" },
+      { "l": "\\(\\operatorname{tr} A < 0, \\det A > 0, \\Delta < 0\\)", "r": "Stable spiral sink" },
+      { "l": "\\(\\operatorname{tr} A = 0, \\det A > 0\\)", "r": "Closed elliptic centre" },
+      { "l": "\\(\\operatorname{tr} A > 0, \\det A > 0, \\Delta > 0\\)", "r": "Unstable source node" }
+    ],
+    "p_ar": [
+      { "l": "\\(\\det A < 0\\) (جذران بإشارتين مختلفتين)", "r": "نقطة سرج غير مستقرة" },
+      { "l": "\\(\\operatorname{tr} A < 0, \\det A > 0, \\Delta < 0\\)", "r": "دوامة مستقرة متقاربة" },
+      { "l": "\\(\\operatorname{tr} A = 0, \\det A > 0\\)", "r": "مركز ذو مدارات مغلقة" },
+      { "l": "\\(\\operatorname{tr} A > 0, \\det A > 0, \\Delta > 0\\)", "r": "عقدة مصدر غير مستقرة" }
+    ]
+  },
+  {
+    "t": "gp",
+    "ti": "Graph Plotter: Chebyshev \\(T_2(x) = 2x^2 - 1\\) Roots & Extremum",
+    "ti_ar": "مخطط التمثيل البياني: جذور تشبيشيف ورأس \\(T_2(x) = 2x^2 - 1\\)",
+    "q": "Plot the local minimum vertex \\((0, -1)\\) and the right-endpoint value \\((1, 1)\\) and left-endpoint \\((-1, 1)\\) of \\(T_2(x) = 2x^2 - 1\\).",
+    "q_ar": "عيّن نقطة القيمة الصغرى \\((0, -1)\\) وطرفي الفترة \\((-1, 1)\\) و \\((1, 1)\\) لدالة \\(T_2(x) = 2x^2 - 1\\).",
+    "xrange": [-1.5, 1.5],
+    "yrange": [-1.5, 1.5],
+    "targets": [
+      { "label": "Minimum (0, -1)", "label_ar": "القيمة الصغرى (0, -1)", "target": [0, -1], "tol": 0.35 },
+      { "label": "Left bound (-1, 1)", "label_ar": "الطرف الأيسر (-1, 1)", "target": [-1, 1], "tol": 0.35 },
+      { "label": "Right bound (1, 1)", "label_ar": "الطرف الأيمن (1, 1)", "target": [1, 1], "tol": 0.35 }
+    ],
+    "targets_ar": [
+      { "label": "القيمة الصغرى (0, -1)", "target": [0, -1], "tol": 0.35 },
+      { "label": "الطرف الأيسر (-1, 1)", "target": [-1, 1], "tol": 0.35 },
+      { "label": "الطرف الأيمن (1, 1)", "target": [1, 1], "tol": 0.35 }
+    ],
+    "curve": "2*x**2 - 1",
+    "sol": "\\(T_2(0) = -1\\) is the minimum, while equioscillation hits \\(+1\\) at both endpoints \\(x = \\pm 1\\).",
+    "sol_ar": "النقطة الصغرى عند \\((0, -1)\\) ويبلغ المنحنى \\(+1\\) عند الطرفين \\(\\pm 1\\)."
+  }
+];
 });

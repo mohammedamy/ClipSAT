@@ -51669,7 +51669,7 @@
       "marks": 28,
       "paper": "P1",
       "course": "ib-ai-hl",
-      "ibSection": "Paper 3",
+      "ibSection": "Section B",
       "calc": true,
       "educator_review_hash": "74d05e00c18ac3bff2b416321587009b71980708ef628d4f614e317e78b5f764",
       "irt": {
@@ -51813,7 +51813,7 @@
       "marks": 27,
       "paper": "P2",
       "course": "ib-aa-hl",
-      "ibSection": "Paper 3",
+      "ibSection": "Section B",
       "calc": true,
       "educator_review_hash": "8eacf7294a28a0baf1b28e466d80583e7b7a48c9282b61a85c9b58b13113b884",
       "irt": {
@@ -52233,7 +52233,7 @@
       "marks": 15,
       "paper": "P3",
       "course": "ib-ai-hl",
-      "ibSection": "Section B",
+      "ibSection": "Paper 3",
       "calc": true,
       "educator_review_hash": "11d952823bc6533bd82134f8cefdc395101996bf1a2d447ab87a02066e3ab844",
       "irt": {
@@ -52827,7 +52827,7 @@
       "marks": 15,
       "paper": "P3",
       "course": "ib-aa-hl",
-      "ibSection": "Section B",
+      "ibSection": "Paper 3",
       "calc": true,
       "educator_review_hash": "ff6cf5a333a67ff110ecd96f4f72206cca236087c414ce79919106dcfc7ce0c5",
       "irt": {
@@ -53121,7 +53121,7 @@
       "marks": 15,
       "paper": "P3",
       "course": "ib-ai-hl",
-      "ibSection": "Section B",
+      "ibSection": "Paper 3",
       "calc": true,
       "educator_review_hash": "834246dbe104b2cd996d0cd55e062505a347dccc0eda93095ca7e82ea75578e4",
       "irt": {
@@ -53450,7 +53450,7 @@
       "marks": 15,
       "paper": "P3",
       "course": "ib-aa-hl",
-      "ibSection": "Section B",
+      "ibSection": "Paper 3",
       "calc": true,
       "educator_review_hash": "f545dac80c5fc5cb363fc161785b2a06d4d9b4413b3afb16dfcd6181bfe3747b",
       "irt": {
@@ -53798,7 +53798,7 @@
       "marks": 15,
       "paper": "P3",
       "course": "ib-ai-hl",
-      "ibSection": "Section B",
+      "ibSection": "Paper 3",
       "calc": true,
       "educator_review_hash": "8ec259f605a90d8dfc8e16343684aec53c69c4913ceb63a6f27b78d0195137e3",
       "irt": {
@@ -72052,6 +72052,4926 @@
       "paper": "P2",
       "id": "ibhl-1253",
       "educational_aim": "Algebra, Proof & Complex Numbers: apply evaluating matrix, vector-space, and linear transformation properties across multi-step problems (ibhl t1 3)."
+    },
+    {
+      "id": "ibhl-1254",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [27 marks]: Define reduction family \\(I_n = \\displaystyle\\int_0^\\infty x^n e^{-2x}\\,dx\\) for integers \\(n \\ge 0\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "I_0=0.5; I_2=0.25; I_4=0.75; (n+1)/2=3.5 => n=6.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate exact improper integral \\(I_0\\) in decimal form.",
+          "marks": 6,
+          "answer": "0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes [-0.5*e^(-2x)]_0^inf",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains I_0 = 0.5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Apply integration by parts to show \\(I_n = \\frac{n}{2}I_{n-1}\\) and evaluate \\(I_2\\).",
+          "marks": 7,
+          "answer": "0.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Establishes I_1 = 0.25 and recurrence I_n = (n/2)I_{n-1}",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates I_2 = 1 * 0.25 = 0.25",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence deduce exact \\(I_n = \\frac{n!}{2^{n+1}}\\) by mathematical induction and calculate \\(I_4\\).",
+          "marks": 7,
+          "answer": "0.75",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Completes base step and inductive step (k+1)/2 * k!/2^(k+1)",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates I_4 = 24/32 = 0.75",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Solve \\(I_{n+1} / I_n = 3.5\\) for integer \\(n\\).",
+          "marks": 7,
+          "answer": "6",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Sets (n+1)/2 = 3.5",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets n = 6",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.55,
+        "c": 0.0
+      },
+      "educator_review_hash": "b6161df8f11a3708195956754d4c9ed313b4caf36a5b62e01c7ce47d6357b23a"
+    },
+    {
+      "id": "ibhl-1255",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: Let Chebyshev polynomials satisfy \\(T_n(\\cos\\theta) = \\cos(n\\theta)\\) with \\(T_0(x)=1, T_1(x)=x\\) and recurrence \\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "T_2(0.5)=-0.5; leading coeff T_4 = 8; T_3(sqrt(3)/2)=0; sum r_i^2 = 2.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Determine \\(T_2(0.5)\\) using the recurrence.",
+          "marks": 6,
+          "answer": "-0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Uses T_2(x) = 2x^2 - 1",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 2(0.25) - 1 = -0.5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the coefficient of \\(x^4\\) in \\(T_4(x)\\).",
+          "marks": 7,
+          "answer": "8",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Inductively propagates leading coefficient 2^(n-1)",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains 2^3 = 8",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate \\(T_3(\\frac{\\sqrt{3}}{2})\\) directly via \\(\\cos(3\\cdot\\frac{\\pi}{6})\\).",
+          "marks": 7,
+          "answer": "0",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Recognizes arccos(sqrt(3)/2) = pi/6 => cos(pi/2)",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Find the sum of squares of all four roots of \\(T_4(x) = 0\\) (recall \\(T_4(x) = 8x^4 - 8x^2 + 1\\) has Vieta \\(\\sum r_i^2\\)).",
+          "marks": 8,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Uses sum of roots = 0 and sum pairs = -1 => sum squares = 0 - 2(-1)",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 2",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.1,
+        "c": 0.0
+      },
+      "educator_review_hash": "07a22cee73643b4946f31d5c696c4be087070eb346d5e6cd5a506d8069d1209b"
+    },
+    {
+      "id": "ibhl-1256",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [27 marks]: Define Wallis integrals \\(W_n = \\displaystyle\\int_0^{\\pi/2} \\cos^n x\\,dx\\) satisfying \\(nW_n = (n - 1)W_{n-2}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "W_0 = 0.5 pi; W_4/pi = 0.1875; W_5 = 8/15; n*W_n*W_{n-1} = 0.5 pi.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate \\(W_0\\) in terms of \\(\\pi\\); enter coefficient of \\(\\pi\\).",
+          "marks": 5,
+          "answer": "0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Integrates 1 from 0 to pi/2",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.5 pi",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use the reduction formula to compute \\(W_4 / \\pi\\) in decimal form (to 4 d.p.).",
+          "marks": 7,
+          "answer": "0.1875",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Computes W2 = 0.5*W0 = pi/4, W4 = 3/4 * pi/4 = 3pi/16",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 3/16 = 0.1875",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate odd-power ratio \\(W_5 / W_1\\) as an exact fraction in decimal (recall \\(W_1 = 1\\)).",
+          "marks": 7,
+          "answer": "0.533",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Computes W5 = 4/5 * 2/3 = 8/15",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Rounds 8/15 to 0.533",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Using \\(nW_n W_{n-1} = \\frac{\\pi}{2}\\), calculate the exact value of \\(6 W_6 W_5\\) as a multiple of \\(\\pi\\) (enter coefficient of \\(\\pi\\)).",
+          "marks": 8,
+          "answer": "0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Telescopes recurrence product to pi/2",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 0.5 pi",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.25,
+        "c": 0.0
+      },
+      "educator_review_hash": "ee50e15dba5cef15b243cbb771dcff585a499cc48e18b0c680196f45acc182d4"
+    },
+    {
+      "id": "ibhl-1257",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: Fifth roots of unity \\(z^5 = 1\\) with primitive root \\(\\omega = e^{2\\pi i/5}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "Sum=0; u+v=-1; uv=-1; cos(2pi/5)=(sqrt(5)-1)/4=0.309.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the real sum \\(1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4\\).",
+          "marks": 5,
+          "answer": "0",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Factors (z-1)(1+w+w^2+w^3+w^4) = 0",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Concludes 0",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Let \\(u = \\omega + \\omega^4 = 2\\cos\\frac{2\\pi}{5}\\) and \\(v = \\omega^2 + \\omega^3\\). Evaluate \\(u + v\\).",
+          "marks": 6,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Regroups 1 + u + v = 0",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets u + v = -1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Compute product \\(uv\\) using \\(\\omega^5 = 1\\).",
+          "marks": 8,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Expands (w+w^4)(w^2+w^3) = w^3+w^4+w+w^2",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains -1",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Hence compute \\(\\cos\\frac{2\\pi}{5}\\) rounded to 3 significant figures.",
+          "marks": 9,
+          "answer": "0.309",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M5",
+              "criterion": "Solves t^2 + t - 1 = 0 => (sqrt(5)-1)/2",
+              "marks": 5
+            },
+            {
+              "code": "A4",
+              "criterion": "Divides by 2 => 0.309",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.38,
+        "c": 0.0
+      },
+      "educator_review_hash": "b4ea3f3b18fe165c300ed71b735acf9da36adda4f1de5691e3054680d1d3917c"
+    },
+    {
+      "id": "ibhl-1258",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [27 marks]: Maclaurin ODE investigation \\(\\frac{dy}{dx} = x + y\\) with \\(y(0) = 1\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "y''(0)=2; coeff x^3 = 1/3; exact y(1)=3.44; T2(0.5)=1.75.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find \\(y'(0)\\) and \\(y''(0)\\); enter \\(y''(0)\\).",
+          "marks": 6,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Differentiates y'' = 1 + y'",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 1 + 1 = 2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute the coefficient of \\(x^3\\) in the Maclaurin series for \\(y(x)\\) (to 3 s.f.).",
+          "marks": 7,
+          "answer": "0.333",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Finds y'''(0) = y''(0) = 2 => coeff 2/3!",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 1/3 approx 0.333",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Compare with exact solution \\(y = 2e^x - x - 1\\) using integrating factor \\(e^{-x}\\); evaluate \\(y(1)\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "3.44",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Derives exact y(x) = 2e^x - x - 1",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 2e - 2 approx 3.44",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Evaluate the exact percentage error when approximating \\(y(0.5)\\) via degree-2 polynomial \\(1 + x + x^2\\) vs exact (enter \\(y_2(0.5)\\)).",
+          "marks": 7,
+          "answer": "1.75",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Substitutes 0.5 into 1 + x + x^2",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 1.75",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.75,
+        "c": 0.0
+      },
+      "educator_review_hash": "32cf545738ae24993f9f5a24b158243813eb057e1e47d46dcd4b0c38c3a573b2"
+    },
+    {
+      "id": "ibhl-1259",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: Curve family \\(y_k(x) = x e^{-kx}\\) for \\(k > 0, x \\ge 0\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "x_max=0.5; x_inf=1; Area=4; slope factor e^-1=0.368.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the \\(x\\)-coordinate of the stationary maximum when \\(k = 2\\).",
+          "marks": 6,
+          "answer": "0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Sets (1 - kx)e^(-kx) = 0",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains x = 1/k = 0.5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the \\(x\\)-coordinate of the inflection point in terms of \\(k\\); evaluate for \\(k = 2\\).",
+          "marks": 7,
+          "answer": "1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Sets second derivative (k^2 x - 2k)e^(-kx) = 0",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets x = 2/k = 1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Show total area \\(\\int_0^\\infty x e^{-kx}dx = \\frac{1}{k^2}\\) and evaluate for \\(k = 0.5\\).",
+          "marks": 7,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Integrates by parts to 1/k^2",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 1/0.25 = 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Find the curve envelope relation: at each peak \\(x = 1/k\\), maximum height equals \\(\\frac{c}{x}\\); enter constant \\(c = e^{-1}\\) rounded to 3 s.f.",
+          "marks": 8,
+          "answer": "0.368",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Eliminates k=1/x into y = x*e^(-1)",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Approximates 1/e approx 0.368 Wait: peak height is (1/k)e^-1 = x*e^-1, so y/x = e^-1 = 0.368!",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.48,
+        "c": 0.0
+      },
+      "educator_review_hash": "9344f34a8e26ee3e5309da74f58b81b65e366855460217bb03e0abe56a766040"
+    },
+    {
+      "id": "ibhl-1260",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: Alternating harmonic partial sums & Taylor remainder for \\(\\ln(1 + x)\\) on \\((-1, 1]\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "S_4=0.583; bound=0.2; ln2 approx 0.6914; coeff=0.2.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate the 4th partial sum \\(S_4 = 1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4}\\) rounded to 3 s.f.",
+          "marks": 6,
+          "answer": "0.583",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Adds 12/12 - 6/12 + 4/12 - 3/12 = 7/12",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Approximates 0.583",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Given exact \\(\\ln(2) \\approx 0.6931\\), state the Alternating Series Error Bound \\(|S_4 - \\ln 2| \\le a_5 = 1/5\\); enter \\(a_5\\).",
+          "marks": 6,
+          "answer": "0.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Identifies first omitted term |a5| = 1/5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States 0.2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Solve \\(\\ln\\frac{1+x}{1-x} = 2(x + \\frac{x^3}{3} + \\dots)\\) evaluated at \\(x = 1/3\\) up to \\(x^3\\) term (equals approximation of \\(\\ln 2\\)) to 4 d.p.",
+          "marks": 8,
+          "answer": "0.6914",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates 2*(1/3 + 1/81) = 2*(28/81) = 56/81",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 56/81 approx 0.6914",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "By integrating \\(1/(1+t^2)\\) term-by-term, find coefficient of \\(x^5\\) in \\(\\arctan(x)\\).",
+          "marks": 8,
+          "answer": "0.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Integrates t^4 to t^5/5",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "States 1/5 = 0.2",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.6,
+        "c": 0.0
+      },
+      "educator_review_hash": "137bb3bdf141e8d5df6d9c58e6238a9cdbf53b866728628c009d5e3e618db743"
+    },
+    {
+      "id": "ibhl-1261",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [27 marks]: Matrix power induction \\(M = \\begin{pmatrix}2 & 1 \\\\ 0 & 2\\end{pmatrix}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "(M^2)_{1,2}=4; (M^3)_{1,2}=12; n=5 gives 80; M^-1_{1,2}=-0.25.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the upper-right entry of \\(M^2\\).",
+          "marks": 5,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Multiplies row 1 by col 2: 2*1 + 1*2",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute the upper-right entry of \\(M^3\\).",
+          "marks": 6,
+          "answer": "12",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Multiplies M^2 * M: 4*2 + 4*1 = 12",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 12",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Conjecture and prove by induction \\(M^n = \\begin{pmatrix}2^n & n \\cdot 2^{n-1} \\\\ 0 & 2^n\\end{pmatrix}\\); evaluate the upper-right entry for \\(n = 5\\).",
+          "marks": 8,
+          "answer": "80",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Proves inductive step 2^k + 2k*2^(k-1) = (k+1)*2^k",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 5 * 16 = 80",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Hence compute the upper-right entry of \\(M^{-1}\\) directly using \\(n = -1\\).",
+          "marks": 8,
+          "answer": "-0.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Substitutes n = -1 into n * 2^(n-1) = -1 * 2^(-2)",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Checks -0.25 against adjugate/(4)",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.88,
+        "c": 0.0
+      },
+      "educator_review_hash": "4f48fdca211131b9abc4c3951317e460ca548f0ff087321469909e60cb38fa77"
+    },
+    {
+      "id": "ibhl-1262",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: L'Hopital limits & parametric envelopes \\(f_n(x) = \\frac{x^n}{e^x}\\) on \\((0, \\infty)\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "lim=0; max=1.34; root=2.72; integral=-1.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate \\(\\lim_{x\\to\\infty} \\frac{x^3}{e^x}\\).",
+          "marks": 5,
+          "answer": "0",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Applies L'Hopital 3 times yielding 6/e^x",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains 0",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find exact maximum value of \\(f_3(x) = x^3 e^{-x}\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "1.34",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Critical point at x = 3 => 27*e^(-3)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 27 * 0.04979 approx 1.34",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Differentiate \\(g(x) = x \\ln x - x\\) and solve \\(g(x) = 0\\) on \\(x > 0\\).",
+          "marks": 8,
+          "answer": "2.72",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Finds g'(x) = ln x and sets x(ln x - 1) = 0 => x = e",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates e approx 2.72",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Compute improper integral \\(\\int_0^1 \\ln(x)\\,dx\\) as limit \\(\\lim_{a\\to 0^+} (x\\ln x - x)_a^1\\).",
+          "marks": 8,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Applies L'Hopital lim_{a->0} a ln a = 0",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates -1 - 0 = -1",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.72,
+        "c": 0.0
+      },
+      "educator_review_hash": "126cb1735b414d3437517a47167e22055cbc9cc7f785c02be7f19a0191ca4b1c"
+    },
+    {
+      "id": "ibhl-1263",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [28 marks]: Complex locus \\(|z - 3i| = 2|z|\\) and \\(\\arg\\left(\\frac{z - 4}{z}\\right) = \\frac{\\pi}{2}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-1",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "r=2; y_0=-1; max Im(z)=2; single upper-semicircle root at y approx 0.983 => 1 intersection.",
+      "hints": [
+        "On AA HL Paper 3, start with opening concrete evaluations since later generalizations invoke them explicitly.",
+        "Write every 'Show that' and induction step transparently without skipping intermediate algebraic identities.",
+        "Check domain, positivity, and asymptotic limits in the final inquiry subpart."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-aa-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "For \\(|z - 3i| = 2|z|\\), let \\(z = x + iy\\); show the locus is a circle and find its radius \\(r\\).",
+          "marks": 7,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Expands x^2+(y-3)^2 = 4(x^2+y^2) => x^2+(y+1)^2 = 4",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Identifies radius r = 2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "State the imaginary centre ordinate \\(y_0\\) of this Apollonius circle.",
+          "marks": 6,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Completes square in y to (y + 1)^2",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States y_0 = -1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "For locus \\(\\arg((z - 4)/z) = \\pi/2\\), identify the circle diameter from \\(z=0\\) to \\(z=4\\); find maximum \\(\\operatorname{Im}(z)\\).",
+          "marks": 7,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Uses Thales semicircle centred at (2, 0) with radius 2",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "States max Im(z) = 2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Find the exact number of intersections lying on the upper semicircle \\(\\operatorname{Im}(z) > 0\\) satisfying BOTH loci.",
+          "marks": 8,
+          "answer": "1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Solves radical axis 4x + 2y = 3 with x^2+(y+1)^2 = 4",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Finds only x approx 0.258 yields y approx 0.983 > 0 (1 intersection)",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.85,
+        "c": 0.0
+      },
+      "educator_review_hash": "6bc2de12cdb5a7cc08493afd9311decb65b1bf2c7b13f9f13c60270467e8bbb2"
+    },
+    {
+      "id": "ibhl-1264",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Coupled wildlife model \\(\\dot{x} = -x + 2y,\\; \\dot{y} = -2x - y\\) with initial populations \\(x(0)=100, y(0)=50\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "det(A)=5; Re(lambda)=-1; decay 0.25; equilibrium=0.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the trace and determinant of coefficient matrix \\(A = \\begin{pmatrix}-1 & 2 \\\\ -2 & -1\\end{pmatrix}\\); enter \\(\\det(A)\\).",
+          "marks": 6,
+          "answer": "5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Uses ad - bc = (-1)(-1) - (2)(-2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains det(A) = 5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the real part \\(\\operatorname{Re}(\\lambda)\\) of the eigenvalues of \\(A\\).",
+          "marks": 7,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Solves lambda^2 + 2*lambda + 5 = 0 => -1 +- 2i",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "States real part -1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate damping amplitude envelope \\(e^{-t}\\) factor at \\(t = \\ln 4\\).",
+          "marks": 7,
+          "answer": "0.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates e^(-ln 4) = 1/4",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.25",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "State the long-term equilibrium population limit \\(\\lim_{t\\to\\infty} x(t)\\).",
+          "marks": 7,
+          "answer": "0",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Cites stable spiral sink from Re(lambda) < 0",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Concludes limit = 0",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.52,
+        "c": 0.0
+      },
+      "educator_review_hash": "1616c8a043e875e9b98828cff3cc256be559e5320591731b26b517bebde26d0e"
+    },
+    {
+      "id": "ibhl-1265",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Markov chain between High-Demand (H) and Low-Demand (L) states has \\(T = \\begin{pmatrix}0.85 & 0.30 \\\\ 0.15 & 0.70\\end{pmatrix}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "(T^2)_{1,1}=0.7675; p_H=2/3=0.667; lambda_2=0.55; days=100.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Starting in state H \\(\\mathbf{v}_0 = \\binom{1}{0}\\), compute probability of being in state H after \\(2\\) transitions \\((T^2)_{1,1}\\).",
+          "marks": 7,
+          "answer": "0.7675",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 0.85^2 + 0.30*0.15",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 0.7225 + 0.045 = 0.7675",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find exact steady-state proportion in state H rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "0.667",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Solves 0.85p + 0.30(1-p) = p => p = 2/3",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Approximates 0.667",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate the smaller non-unit eigenvalue \\(\\lambda_2\\) of \\(T\\) using trace.",
+          "marks": 7,
+          "answer": "0.55",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Uses 1 + lambda_2 = tr(T) = 1.55",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets lambda_2 = 0.55",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Over \\(300\\) days in steady state, how many days are expected in Low-Demand state L?",
+          "marks": 7,
+          "answer": "100",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Multiplies 300 * (1/3)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 100 days",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.68,
+        "c": 0.0
+      },
+      "educator_review_hash": "0ee6a5bc93c2a60dff7c8e015358ad803e76a87f2f51c06a26a2d6774d48a891"
+    },
+    {
+      "id": "ibhl-1266",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Weighted delivery graph on 5 vertices with deleted-vertex \\(E\\) leaving Kruskal MST edges of weights \\(3, 4, 5\\), and edges incident to \\(E\\) of weights \\(2, 6, 7\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "MST=12; TSP lower=20; gap=6; CPP added=13.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the MST weight of the 4-vertex subgraph excluding \\(E\\).",
+          "marks": 6,
+          "answer": "12",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Adds 3 smallest cycle-free edges 3+4+5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 12",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Calculate the valid TSP lower bound by reattaching \\(E\\) with its two shortest incident edges.",
+          "marks": 7,
+          "answer": "20",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Adds MST 12 + two shortest edges (2 + 6)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets lower bound 20",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Suppose nearest-neighbor tour starting at \\(A\\) yields total distance \\(26\\). Compute the gap between upper and lower bounds.",
+          "marks": 7,
+          "answer": "6",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Subtracts lower bound 20 from upper bound 26",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains gap = 6",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "By Euler's handshaking lemma, a graph has odd-degree vertices of degree 3, 3, 5, 5 joined by pairwise shortest paths of weights 4 and 9 (alt: 7 and 8). Find minimum Chinese Postman repeat-edge weight.",
+          "marks": 7,
+          "answer": "13",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Pairs odd vertices comparing 4+9=13 vs 7+8=15",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Selects minimal pairing 13",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.82,
+        "c": 0.0
+      },
+      "educator_review_hash": "476a8e0d0f420131d4a1e7dad8177e543b1846a526245908d9790c647b4c271a"
+    },
+    {
+      "id": "ibhl-1267",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Matrix population Leslie model \\(L = \\begin{pmatrix}0 & 2.4 \\\\ 0.5 & 0.2\\end{pmatrix}\\) projects adults and juveniles.",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "det=-1.2; lambda_1=1.2; growth=20%; ratio=2.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the determinant \\(\\det(L)\\).",
+          "marks": 6,
+          "answer": "-1.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 0 - 2.4*0.5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets -1.2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Solve the characteristic equation \\(\\lambda^2 - 0.2\\lambda - 1.2 = 0\\) for dominant growth eigenvalue \\(\\lambda_1\\).",
+          "marks": 8,
+          "answer": "1.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Applies quadratic formula (0.2 + sqrt(0.04 + 4.8))/2 = (0.2 + 2.2)/2",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains lambda_1 = 1.2",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Interpret the annual percentage growth rate implied by dominant \\(\\lambda_1 = 1.2\\).",
+          "marks": 7,
+          "answer": "20",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Converts growth factor 1.2 to 20% gain",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "States 20%",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Compute the stable adult-to-total proportion ratio from eigenvector \\((2.4, 1.2)^T\\) (ratio \\(x_1/x_2\\)).",
+          "marks": 7,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves 2.4*y = 1.2*x => x/y = 2",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains ratio 2",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.15,
+        "c": 0.0
+      },
+      "educator_review_hash": "885478cc60248e45a8634b0fbf0c9726aff7e967bc4bb1edbc9e3da886bf461a"
+    },
+    {
+      "id": "ibhl-1268",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Customer arrivals follow Poisson distribution \\(X \\sim \\text{Po}(4.5)\\) per hour with hypothesis test \\(H_0: \\lambda = 4.5\\) vs \\(H_1: \\lambda > 4.5\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "Var=4.5; p=0.0866; e^-9*10^4=1.23; z=1.17.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the variance \\(\\operatorname{Var}(X)\\) under \\(H_0\\).",
+          "marks": 5,
+          "answer": "4.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Uses Poisson property variance equals mean",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "States 4.5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Given \\(P(X \\le 7 \\mid \\lambda=4.5) = 0.9134\\), compute the \\(p\\)-value for observing \\(X \\ge 8\\).",
+          "marks": 7,
+          "answer": "0.0866",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 1 - 0.9134",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 0.0866",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "In a 2-hour window, Poisson parameter becomes \\(9\\). Compute probability \\(P(Y = 0) = e^{-9}\\) to 2 significant figures multiplied by \\(10^4\\) (approx \\(1.23\\)).",
+          "marks": 8,
+          "answer": "1.23",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates e^(-9) * 10000 = 1.234",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Rounds to 1.23",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Using Normal approximation \\(N(9, 9)\\) with continuity correction for \\(Y \\ge 13\\), compute standardized \\(z\\) for \\(12.5\\) to 3 s.f.",
+          "marks": 7,
+          "answer": "1.17",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates (12.5 - 9)/3 = 3.5/3",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Rounds to 1.17",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.28,
+        "c": 0.0
+      },
+      "educator_review_hash": "6c30beb1e9c4890f9c388e99080b1a4872c6bc48f7cf5ab20842b7d6cf045301"
+    },
+    {
+      "id": "ibhl-1269",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Transformed power-law model \\(y = A x^b\\) linearized via \\(\\ln y = b \\ln x + \\ln A\\), passing through \\((\\ln x, \\ln y) = (2, 3.1)\\) and \\((5, 9.7)\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "b=2.2; ln A=-1.3; A=0.273; y=1810.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the exact power exponent \\(b\\) from the linearized slope.",
+          "marks": 6,
+          "answer": "2.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes (9.7 - 3.1)/(5 - 2) = 6.6/3",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains b = 2.2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find \\(\\ln A\\) in decimal form.",
+          "marks": 7,
+          "answer": "-1.3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves 3.1 = 2.2(2) + ln A",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets ln A = -1.3",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence compute \\(A = e^{-1.3}\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "0.273",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates exp(-1.3)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 0.2725 -> 0.273",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Predict \\(y\\) when \\(\\ln x = 4\\) rounded to 3 s.f.",
+          "marks": 8,
+          "answer": "1810",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Finds ln y = 2.2(4) - 1.3 = 7.5 => e^7.5",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 1808 -> 1810 (3 s.f.)",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.36,
+        "c": 0.0
+      },
+      "educator_review_hash": "b6a3c3897690d8aab47e1d9677c28306d7d2fddd98c641ee753f41f66496d9d6"
+    },
+    {
+      "id": "ibhl-1270",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Second-order harmonic oscillator \\(\\ddot{x} + 2\\dot{x} + 5x = 0\\) converted to coupled first-order form with \\(v = \\dot{x}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "a=-5; omega_d=2; T=3.14; Euler v1=-1.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "State the lower-left entry of \\(A = \\begin{pmatrix}0 & 1 \\\\ a & b\\end{pmatrix}\\) matching \\(\\dot{v} = -5x - 2v\\).",
+          "marks": 5,
+          "answer": "-5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Reads coefficient of x in v_dot",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains a = -5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute the imaginary angular frequency \\(\\omega_d = \\sqrt{5 - 1}\\) from \\(\\lambda = -1 \\pm \\omega_d i\\).",
+          "marks": 7,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves lambda^2 + 2lambda + 5 = 0",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains omega_d = 2",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Determine the exact quasi-period \\(T = \\frac{2\\pi}{\\omega_d}\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "3.14",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Substitutes 2pi / 2 = pi",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 3.14 s",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "By Euler's step \\(h = 0.2\\) from \\(x(0) = 1, v(0) = 0\\), find \\(v_1\\) after one step.",
+          "marks": 8,
+          "answer": "-1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates v_1 = 0 + 0.2*(-5(1) - 2(0))",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets v_1 = -1",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "educator_review_hash": "0450cf25359122763f1f58a25ebe65c1d9eccb269ae8672caf9a375fcd650fa9"
+    },
+    {
+      "id": "ibhl-1271",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Matrix geometric transformation \\(T = \\begin{pmatrix}0 & -2 \\\\ 2 & 0\\end{pmatrix}\\) followed by \\(P = \\begin{pmatrix}1 & 0 \\\\ 0 & 3\\end{pmatrix}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "|det T|=4; det PT=12; area=144; rot=90.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the scale factor of area distortion \\(|\\det(T)|\\).",
+          "marks": 6,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Finds det(T) = 0 - (-4) = 4",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Evaluate total combined transformation determinant \\(\\det(PT)\\).",
+          "marks": 7,
+          "answer": "12",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Applies det(P)*det(T) = 3 * 4",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 12",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "A unit square has area \\(1\\); compute its area after applying composite transformation \\((PT)^2\\).",
+          "marks": 7,
+          "answer": "144",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Squares det(PT) to 12^2",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 144",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Compute the rotation angle in degrees represented by scaled matrix \\(\\frac{1}{2}T\\).",
+          "marks": 8,
+          "answer": "90",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Matches [[0,-1],[1,0]] to cos t = 0, sin t = 1",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "States 90 degrees",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.65,
+        "c": 0.0
+      },
+      "educator_review_hash": "4c40c041f09269305cac1ad20a4e0f46be83f6f48b01391e3b57868d39374206"
+    },
+    {
+      "id": "ibhl-1272",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Coupled logistic-harvesting equilibrium \\(N_{t+1} = 1.4 N_t - 0.002 N_t^2\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "K=200; peak=245; f'(200)=0.6; N1=120.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 27,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the positive non-zero fixed-point carrying capacity \\(K\\).",
+          "marks": 6,
+          "answer": "200",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Sets 0.4K = 0.002K^2",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets K = 200",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute the maximum next-year population (vertex of parabolic map) when \\(N_t = 350\\).",
+          "marks": 7,
+          "answer": "245",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Finds vertex at N = 1.4/(0.004) = 350",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 1.4(350) - 0.002(350)^2 = 245",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate fixed-point stability derivative \\(f'(K) = 1.4 - 0.004K\\) at \\(K = 200\\).",
+          "marks": 7,
+          "answer": "0.6",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Substitutes K = 200 into 1.4 - 0.8",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 0.6 (|f'(K)| < 1 stable)",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "Starting at \\(N_0 = 100\\), evaluate \\(N_1\\).",
+          "marks": 7,
+          "answer": "120",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 1.4(100) - 0.002(10000)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 140 - 20 = 120",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.78,
+        "c": 0.0
+      },
+      "educator_review_hash": "46f86b14b0622cde9de1f282eb5bafb6dbcbe61b49ef7e479f3ab953f39033d4"
+    },
+    {
+      "id": "ibhl-1273",
+      "type": "structured",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Hypothesis test on sample mean \\(\\bar{X}\\) with \\(n = 25\\), unknown \\(\\sigma\\), sample SD \\(s_{n-1} = 10\\), \\(\\mu_0 = 50\\), observed \\(\\bar{x} = 54.5\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-2",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
+      "sol": "df=24; SE=2; t=2.25; n=100.",
+      "hints": [
+        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
+        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
+        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+      ],
+      "marks": 28,
+      "paper": "P3",
+      "course": "ib-ai-hl",
+      "ibSection": "Paper 3",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "State degrees of freedom \\(\\nu = n - 1\\) for the \\(t\\)-test.",
+          "marks": 5,
+          "answer": "24",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Subtracts 1 from n = 25",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "States df = 24",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Calculate the exact estimated standard error \\(s_{n-1}/\\sqrt{n}\\).",
+          "marks": 7,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Divides 10 by sqrt(25) = 5",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 2",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Compute the \\(t\\)-test statistic \\(t = \\frac{\\bar{x} - \\mu_0}{SE}\\).",
+          "marks": 8,
+          "answer": "2.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates (54.5 - 50)/2",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains t = 2.25",
+              "marks": 4
+            }
+          ]
+        },
+        {
+          "label": "(d)",
+          "prompt": "With unbiased variance estimate \\(s^2 = 100\\), evaluate minimum sample size \\(n\\) required to halve the standard error from \\(2\\) to \\(1\\).",
+          "marks": 8,
+          "answer": "100",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Sets 10/sqrt(n) = 1 => n = 100",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "States n = 100",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.92,
+        "c": 0.0
+      },
+      "educator_review_hash": "157050335c5910aea8fafe631762ebce6c89f45b7fa1dbe4fdc6659c7d8ed12b"
+    },
+    {
+      "id": "ibhl-1274",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "If \\(I_n = \\int_0^\\infty x^n e^{-x}dx = n I_{n-1}\\) with \\(I_0 = 1\\), find \\(I_5\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Reduction",
+      "choices": [
+        "\\(120\\)",
+        "\\(24\\)",
+        "\\(720\\)",
+        "\\(60\\)"
+      ],
+      "answer": 0,
+      "sol": "\\(I_5 = 5! = 120\\).",
+      "hints": [
+        "Apply \\(I_n = n I_{n-1}\\) recursively.",
+        "Note \\(I_0 = 1 = 0!\\).",
+        "Compute \\(5!\\)."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.factorial(5)",
+      "irt": {
+        "a": 1.15,
+        "b": 0.45,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1275",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "Compute \\(T_4(1)\\) for the Chebyshev polynomial \\(T_n(\\cos\\theta) = \\cos(n\\theta)\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Chebyshev",
+      "choices": [
+        "\\(-1\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(4\\)"
+      ],
+      "answer": 1,
+      "sol": "At \\(x = 1\\), \\(\\theta = 0\\), so \\(T_4(1) = \\cos(0) = 1\\).",
+      "hints": [
+        "Recognize \\(\\cos\\theta = 1\\) corresponds to \\(\\theta = 0\\).",
+        "Evaluate \\(\\cos(4\\theta)\\) at \\(\\theta = 0\\).",
+        "Verify using recurrence \\(T_n(1) = 1\\)."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(1)",
+      "irt": {
+        "a": 1.29,
+        "b": 0.6,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1276",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "Find the closed value of \\(\\sum_{k=1}^{10} (2k - 1)\\) arising in an inductive investigation.",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Induction Sum",
+      "choices": [
+        "\\(110\\)",
+        "\\(90\\)",
+        "\\(100\\)",
+        "\\(121\\)"
+      ],
+      "answer": 2,
+      "sol": "Sum of first \\(n\\) odd integers is \\(n^2 = 10^2 = 100\\).",
+      "hints": [
+        "List partial sums \\(1, 4, 9, 16, \\dots\\).",
+        "Recognize square numbers \\(n^2\\).",
+        "Substitute \\(n = 10\\)."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "k = sp.Symbol('k'); EXPECTED = sp.summation(2*k - 1, (k, 1, 10))",
+      "irt": {
+        "a": 1.43,
+        "b": 0.72,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1277",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "Using De Moivre's theorem, express \\(\\cos(3\\theta)\\) as \\(a\\cos^3\\theta + b\\cos\\theta\\). State \\(a + b\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 De Moivre Cos(3x)",
+      "choices": [
+        "\\(7\\)",
+        "\\(-1\\)",
+        "\\(3\\)",
+        "\\(1\\)"
+      ],
+      "answer": 3,
+      "sol": "\\(\\cos(3\\theta) = 4\\cos^3\\theta - 3\\cos\\theta\\), so \\(a + b = 4 - 3 = 1\\) (matches \\(\\theta = 0\\)!).",
+      "hints": [
+        "Expand \\(\\operatorname{Re}(\\cos\\theta + i\\sin\\theta)^3\\).",
+        "Replace \\(\\sin^2\\theta = 1 - \\cos^2\\theta\\).",
+        "Check coefficients by setting \\(\\theta = 0\\)."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(4 - 3)",
+      "irt": {
+        "a": 1.57,
+        "b": 1.15,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1278",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "Evaluate \\(\\lim_{x\\to 0} \\frac{1 - \\cos(2x)}{x^2}\\) via Maclaurin series.",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Differential Limit",
+      "choices": [
+        "\\(2\\)",
+        "\\(4\\)",
+        "\\(1\\)",
+        "\\(0.5\\)"
+      ],
+      "answer": 0,
+      "sol": "\\(\\cos(2x) = 1 - \\frac{(2x)^2}{2} + \\dots = 1 - 2x^2 + \\dots\\), so ratio tends to \\(2\\).",
+      "hints": [
+        "Use \\(\\cos u \\approx 1 - u^2/2\\) with \\(u = 2x\\).",
+        "Simplify \\(1 - (1 - 2x^2)\\).",
+        "Divide by \\(x^2\\) and take limit."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "x = sp.Symbol('x'); EXPECTED = sp.limit((1 - sp.cos(2*x))/x**2, x, 0)",
+      "irt": {
+        "a": 1.71,
+        "b": 1.28,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1279",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "For \\(M = \\begin{pmatrix}1 & 2 \\\\ 0 & 1\\end{pmatrix}\\), find the top-right entry of \\(M^{10}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Matrix Induction",
+      "choices": [
+        "\\(1024\\)",
+        "\\(20\\)",
+        "\\(10\\)",
+        "\\(512\\)"
+      ],
+      "answer": 1,
+      "sol": "By induction \\(M^n = \\begin{pmatrix}1 & 2n \\\\ 0 & 1\\end{pmatrix}\\), giving \\(2(10) = 20\\).",
+      "hints": [
+        "Compute \\(M^2\\) and \\(M^3\\) first.",
+        "Notice top-right entry grows linearly by \\(2\\) each step.",
+        "Multiply \\(2\\) by \\(10\\)."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = (sp.Matrix([[1, 2], [0, 1]])**10)[0, 1]",
+      "irt": {
+        "a": 1.15,
+        "b": 1.4,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1280",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "Find the coefficient of \\(x^4\\) in the Maclaurin expansion of \\(e^{2x}\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Series Radius",
+      "choices": [
+        "\\(\\dfrac{4}{3}\\)",
+        "\\(\\dfrac{8}{3}\\)",
+        "\\(\\dfrac{2}{3}\\)",
+        "\\(\\dfrac{1}{3}\\)"
+      ],
+      "answer": 2,
+      "sol": "Coefficient is \\(\\frac{2^4}{4!} = \\frac{16}{24} = \\frac{2}{3}\\).",
+      "hints": [
+        "Substitute \\(u = 2x\\) into \\(\\sum u^n / n!\\).",
+        "Select \\(n = 4\\) giving \\(16x^4 / 24\\).",
+        "Reduce fraction cleanly."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "x = sp.Symbol('x'); EXPECTED = sp.series(sp.exp(2*x), x, 0, 5).removeO().coeff(x, 4)",
+      "irt": {
+        "a": 1.29,
+        "b": 1.52,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1281",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "For \\(z^4 - 1 = 0\\), evaluate the product of the three non-real or non-1 roots: \\((1 - i)(1 + i)(1 - (-1))\\), or equivalently evaluate \\(\\Phi_4'(1) = 4\\) divided by 1; compute exact \\(\\prod_{k=1}^3 (1 - e^{2\\pi ik/4})\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AA P3 Roots Product",
+      "choices": [
+        "\\(2\\)",
+        "\\(8\\)",
+        "\\(1\\)",
+        "\\(4\\)"
+      ],
+      "answer": 3,
+      "sol": "Since \\(\\frac{z^4 - 1}{z - 1} = 1 + z + z^2 + z^3 = \\prod_{k=1}^3 (z - \\omega^k)\\), evaluating at \\(z = 1\\) yields \\(1 + 1 + 1 + 1 = 4\\).",
+      "hints": [
+        "Factor \\(z^4 - 1 = (z - 1)(1 + z + z^2 + z^3)\\).",
+        "Recognize the roots \\(\\omega^1, \\omega^2, \\omega^3\\) are zeros of \\(1 + z + z^2 + z^3\\).",
+        "Substitute \\(z = 1\\) into the quotient polynomial."
+      ],
+      "course": "ib-aa-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(4)",
+      "irt": {
+        "a": 1.43,
+        "b": 1.65,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1282",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "An equilibrium matrix \\(A\\) for \\(\\dot{\\mathbf{x}} = A\\mathbf{x}\\) has real eigenvalues \\(\\lambda_1 = 3\\) and \\(\\lambda_2 = -1\\) (unstable saddle). Compute \\(\\det A\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Phase Equilibrium",
+      "choices": [
+        "\\(-3\\)",
+        "\\(2\\)",
+        "\\(3\\)",
+        "\\(-2\\)"
+      ],
+      "answer": 0,
+      "sol": "Since \\(\\det A = \\lambda_1\\lambda_2 = 3(-1) = -3 < 0\\), the two real eigenvalues have strictly opposite signs, producing a saddle point.",
+      "hints": [
+        "Recall \\(\\det A = \\lambda_1\\lambda_2\\).",
+        "Multiply the two eigenvalues together.",
+        "Note that negative determinant confirms opposite-sign saddle eigenvalues."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(3 * (-1))",
+      "irt": {
+        "a": 1.57,
+        "b": 0.42,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1283",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "If column-stochastic Markov matrix \\(T = \\begin{pmatrix}0.7 & 0.4 \\\\ 0.3 & 0.6\\end{pmatrix}\\), find its non-unit eigenvalue \\(\\lambda_2\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Markov Determinant",
+      "choices": [
+        "\\(0.4\\)",
+        "\\(0.3\\)",
+        "\\(1.3\\)",
+        "\\(-0.3\\)"
+      ],
+      "answer": 1,
+      "sol": "One eigenvalue of every stochastic matrix is \\(1\\). Trace \\(0.7 + 0.6 = 1.3 = 1 + \\lambda_2 \\implies \\lambda_2 = 0.3\\).",
+      "hints": [
+        "Use the guaranteed stochastic eigenvalue \\(\\lambda_1 = 1\\).",
+        "Apply \\(\\lambda_1 + \\lambda_2 = \\operatorname{tr}(T)\\).",
+        "Subtract \\(1\\) from \\(1.3\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "T = sp.Matrix([[sp.Rational(7,10), sp.Rational(4,10)], [sp.Rational(3,10), sp.Rational(6,10)]]); EXPECTED = T.trace() - 1",
+      "irt": {
+        "a": 1.71,
+        "b": 0.58,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1284",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "medium",
+      "text": "A connected network has 6 vertices with degrees 2, 3, 3, 4, 4, 4. How many edges does the network have?",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Handshaking Lemma",
+      "choices": [
+        "\\(20\\)",
+        "\\(9\\)",
+        "\\(10\\)",
+        "\\(12\\)"
+      ],
+      "answer": 2,
+      "sol": "By Euler's Handshaking Lemma, \\(2|E| = \\sum\\deg(v) = 20 \\implies |E| = 10\\).",
+      "hints": [
+        "Sum all six vertex degrees carefully.",
+        "Recall every edge contributes 2 to total degree sum.",
+        "Halve total degree sum."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(2+3+3+4+4+4) / 2",
+      "irt": {
+        "a": 1.15,
+        "b": 0.7,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1285",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "Exponential growth \\(P = 50\\cdot 3^{t/2}\\) is plotted as \\(\\ln P\\) against \\(t\\). Find the gradient of this straight line.",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Linearized Log Plot",
+      "choices": [
+        "\\(2\\ln 3\\)",
+        "\\(\\ln 3\\)",
+        "\\(\\ln 50\\)",
+        "\\(\\dfrac{1}{2}\\ln 3\\)"
+      ],
+      "answer": 3,
+      "sol": "\\(\\ln P = \\ln 50 + \\left(\\frac{1}{2}\\ln 3\\right)t\\), giving gradient \\(\\frac{1}{2}\\ln 3\\).",
+      "hints": [
+        "Take natural log of both sides of \\(P = 50 \\cdot 3^{t/2}\\).",
+        "Rewrite in slope-intercept form \\(Y = m t + c\\).",
+        "Identify coefficient of \\(t\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.log(3)/2",
+      "irt": {
+        "a": 1.29,
+        "b": 1.12,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1286",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "Sum of two independent Poisson variables \\(X \\sim \\text{Po}(3)\\) and \\(Y \\sim \\text{Po}(5)\\) satisfies \\(X + Y \\sim \\text{Po}(\\mu)\\). Find \\(\\operatorname{Var}(X + Y)\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Poisson Mean=Var",
+      "choices": [
+        "\\(8\\)",
+        "\\(15\\)",
+        "\\(\\sqrt{8}\\)",
+        "\\(34\\)"
+      ],
+      "answer": 0,
+      "sol": "Sum of independent Poisson RVs is Poisson with mean \\(3 + 5 = 8\\); variance equals mean \\(= 8\\).",
+      "hints": [
+        "Add Poisson parameters for independent sum \\(X + Y\\).",
+        "Recall Poisson variance equals its parameter.",
+        "Report \\(8\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(3 + 5)",
+      "irt": {
+        "a": 1.43,
+        "b": 1.24,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1287",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "For sample data \\(2, 4, 6, 8\\), calculate the unbiased sample variance estimator \\(s_{n-1}^2\\).",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Unbiased Variance",
+      "choices": [
+        "\\(5\\)",
+        "\\(\\dfrac{20}{3}\\)",
+        "\\(\\sqrt{5}\\)",
+        "\\(\\dfrac{16}{3}\\)"
+      ],
+      "answer": 1,
+      "sol": "Mean is \\(5\\); \\(\\sum(x_i - 5)^2 = 9 + 1 + 1 + 9 = 20\\), dividing by \\(n - 1 = 3\\) gives \\(\\frac{20}{3}\\).",
+      "hints": [
+        "Compute sample mean \\(\\bar{x} = 5\\).",
+        "Sum squared deviations from the mean.",
+        "Divide by \\(n - 1 = 3\\) (not \\(n = 4\\)) for unbiased \\(s_{n-1}^2\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "m = 5; EXPECTED = sp.Rational((2-m)**2 + (4-m)**2 + (6-m)**2 + (8-m)**2, 3)",
+      "irt": {
+        "a": 1.57,
+        "b": 1.36,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1288",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "For \\(\\dot{y} = -4y\\) approximated via Euler's method \\(y_{n+1} = y_n + h(-4y_n) = (1 - 4h)y_n\\), what is the largest step size \\(h > 0\\) keeping \\(|1 - 4h| < 1\\)?",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Euler Stability Bound",
+      "choices": [
+        "\\(0.25\\)",
+        "\\(1.0\\)",
+        "\\(0.5\\)",
+        "\\(0.125\\)"
+      ],
+      "answer": 2,
+      "sol": "Condition \\(-1 < 1 - 4h < 1\\) gives \\(4h < 2 \\implies h < 0.5\\).",
+      "hints": [
+        "Write Euler multiplier \\(M = 1 - 4h\\).",
+        "Enforce stability criterion \\(|M| < 1\\).",
+        "Solve upper boundary \\(1 - 4h = -1\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "h = sp.Symbol('h'); EXPECTED = sp.solve(sp.Eq(1 - 4*h, -1), h)[0]",
+      "irt": {
+        "a": 1.71,
+        "b": 1.5,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1289",
+      "type": "mcq",
+      "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
+      "difficulty": "hard",
+      "text": "System \\(\\dot{x} = 3y, \\dot{y} = -3x\\) traces closed circular orbits in the phase plane. What is its conserved Lyapunov quantity \\(x^2 + y^2\\) along a trajectory through \\((3, 4)\\)?",
+      "topic_id": "ibhl-paper3",
+      "subskill_id": "ibhl-paper3-3",
+      "educational_aim": "Demonstrate mastery of HL Paper 3 — Extended Investigations (AA & AI) under authentic IB assessment conditions.",
+      "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — AI P3 Phase Center Oscillation",
+      "choices": [
+        "\\(5\\)",
+        "\\(7\\)",
+        "\\(12\\)",
+        "\\(25\\)"
+      ],
+      "answer": 3,
+      "sol": "Notice \\(\\frac{d}{dt}(x^2 + y^2) = 2x\\dot{x} + 2y\\dot{y} = 6xy - 6xy = 0\\), so \\(x^2 + y^2 = 3^2 + 4^2 = 25\\) stays constant.",
+      "hints": [
+        "Differentiate \\(x^2 + y^2\\) along solutions.",
+        "Notice cross terms cancel identically to zero.",
+        "Evaluate \\(x(0)^2 + y(0)^2\\) at \\((3, 4)\\)."
+      ],
+      "course": "ib-ai-hl",
+      "paper": "P3",
+      "ibSection": "Section A",
+      "calc": true,
+      "sympy_verified": true,
+      "sympy_cert": "EXPECTED = sp.Integer(3**2 + 4**2)",
+      "irt": {
+        "a": 1.15,
+        "b": 1.62,
+        "c": 0.25
+      }
+    },
+    {
+      "id": "ibhl-1290",
+      "type": "structured",
+      "domain": "Algebra, Proof & Complex Numbers",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Complex numbers \\(z_1 = 2 + 2i\\) and \\(z_2 = 1 + i\\sqrt{3}\\) (No Technology).",
+      "topic_id": "ibhl-t1",
+      "subskill_id": "ibhl-t1-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Algebra, Proof & Complex Numbers under official IB Paper criteria.",
+      "exam_archetype": "Algebra, Proof & Complex Numbers — Multi-Part Structured Investigation",
+      "sol": "|z1 z2| = 4sqrt(2); n=4; z1^4 = -64.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute modulus \\(|z_1 z_2|\\) in form \\(k\\sqrt{2}\\); enter \\(k\\).",
+          "marks": 6,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Finds |z1|=2sqrt(2), |z2|=2",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Multiplies to 4sqrt(2)",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find smallest positive integer \\(n\\) such that \\(z_1^n\\) is real.",
+          "marks": 6,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Uses arg(z1) = pi/4 => n*pi/4 = k*pi",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets n = 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate exact real part \\(\\operatorname{Re}(z_1^4)\\).",
+          "marks": 6,
+          "answer": "-64",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates (2sqrt(2))^4 * cos(pi)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains -64",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.35,
+        "c": 0.0
+      },
+      "educator_review_hash": "890879662d31c7632bc5ad4b8c4b2e44fdd0d7269ea82d41407d4ef7a8130c04"
+    },
+    {
+      "id": "ibhl-1291",
+      "type": "structured",
+      "domain": "Algebra, Proof & Complex Numbers",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Cubic polynomial \\(P(x) = x^3 - 6x^2 + 13x - 10\\) has root \\(x = 2\\) (No Technology).",
+      "topic_id": "ibhl-t1",
+      "subskill_id": "ibhl-t1-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Algebra, Proof & Complex Numbers under official IB Paper criteria.",
+      "exam_archetype": "Algebra, Proof & Complex Numbers — Multi-Part Structured Investigation",
+      "sol": "a=-4; Im=1; sum squares=10.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "By polynomial division, find quadratic factor \\(x^2 + ax + b\\); state coefficient \\(a\\).",
+          "marks": 6,
+          "answer": "-4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Divides by (x - 2) => x^2 - 4x + 5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States a = -4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the positive imaginary part of the non-real roots of \\(P(x) = 0\\).",
+          "marks": 6,
+          "answer": "1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves x^2 - 4x + 5 = 0 => 2 +- i",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States Im = 1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Compute the sum of squares of all three roots of \\(P(x) = 0\\).",
+          "marks": 6,
+          "answer": "10",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Uses s1^2 - 2*s2 = 36 - 26",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 10",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.48,
+        "c": 0.0
+      },
+      "educator_review_hash": "ee277e7cb9c452444a679654976db7263eddd6bd657b78aae23536ed68ca148a"
+    },
+    {
+      "id": "ibhl-1292",
+      "type": "structured",
+      "domain": "Vectors & 3D Geometry",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: 3D lines and plane \\(\\Pi: 2x - y + 2z = 9\\) with point \\(A(3, 1, 2)\\) (No Technology).",
+      "topic_id": "ibhl-t3",
+      "subskill_id": "ibhl-t3-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Vectors & 3D Geometry under official IB Paper criteria.",
+      "exam_archetype": "Vectors & 3D Geometry — Multi-Part Structured Investigation",
+      "sol": "|n|=3; dot=9; dist=3.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Calculate the normal vector squared length \\(|\\mathbf{n}|^2\\) and modulus \\(|\\mathbf{n}|\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes sqrt(2^2 + (-1)^2 + 2^2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Verify point \\(A(3, 1, 2)\\) satisfies \\(\\Pi\\); compute dot product \\(\\mathbf{n}\\cdot\\vec{OA}\\).",
+          "marks": 6,
+          "answer": "9",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 2(3) - 1 + 2(2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Confirms 9",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate exact perpendicular distance from origin \\(O\\) to plane \\(\\Pi\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Divides 9 by |n| = 3",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 3",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.6,
+        "c": 0.0
+      },
+      "educator_review_hash": "f6d5d7185b3e55358a1071ec9bcd12ab4ffda281d136c00efdac55a07908208a"
+    },
+    {
+      "id": "ibhl-1293",
+      "type": "structured",
+      "domain": "Calculus (HL)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Implicit curve \\(x^2 + xy + y^2 = 7\\) passing through \\((1, 2)\\) (No Technology).",
+      "topic_id": "ibhl-t5",
+      "subskill_id": "ibhl-t5-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Calculus (HL) under official IB Paper criteria.",
+      "exam_archetype": "Calculus (HL) — Multi-Part Structured Investigation",
+      "sol": "-0.8; 1.25; 3x^2 = 7 => k = 3.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Differentiate implicitly to find gradient \\(\\frac{dy}{dx}\\) at \\((1, 2)\\) (decimal form).",
+          "marks": 6,
+          "answer": "-0.8",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Forms (2x + y) + (x + 2y)y' = 0 => y' = -(2+2)/(1+4)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets -0.8",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Determine the gradient of the normal line at \\((1, 2)\\).",
+          "marks": 6,
+          "answer": "1.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Takes negative reciprocal of -4/5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 5/4 = 1.25",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Substitute \\(y = -2x\\) (where the tangent is horizontal) into \\(x^2 + xy + y^2 = 7\\) to obtain \\(kx^2 = 7\\), and state the exact integer \\(k\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Substitutes y = -2x => x^2 - 2x^2 + 4x^2 = 3x^2 = 7",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States k = 3",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.72,
+        "c": 0.0
+      },
+      "educator_review_hash": "03fc9f83be8d348ad9d83d136f255ddbb04cdfeee2c053ebdb27cf7d73333e26"
+    },
+    {
+      "id": "ibhl-1294",
+      "type": "structured",
+      "domain": "Functions (HL Extensions)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Rational function \\(f(x) = \\frac{x^2 + 3}{x - 1}\\) for \\(x > 1\\) (No Technology).",
+      "topic_id": "ibhl-t2",
+      "subskill_id": "ibhl-t2-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Functions (HL Extensions) under official IB Paper criteria.",
+      "exam_archetype": "Functions (HL Extensions) — Multi-Part Structured Investigation",
+      "sol": "k=4; x_min=3; f(3)=6.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write \\(f(x)\\) as \\(x + 1 + \\frac{k}{x - 1}\\); state constant \\(k\\).",
+          "marks": 6,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Divides x^2 + 3 by (x - 1) leaving remainder P(1) = 4",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States k = 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the local minimum \\(x\\)-coordinate on \\(x > 1\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Sets 1 - 4/(x-1)^2 = 0 => (x-1)=2",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets x = 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate minimum value \\(f(3)\\).",
+          "marks": 6,
+          "answer": "6",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes (9 + 3)/2",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 6",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.15,
+        "c": 0.0
+      },
+      "educator_review_hash": "29dbd900acf10ad7ad5248670d94dbd318265f22f7e17c594be679626d633c59"
+    },
+    {
+      "id": "ibhl-1295",
+      "type": "structured",
+      "domain": "AA HL — Additional Topics",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Trigonometric integral \\(\\int_0^{\\pi/4} \\sec^2 x \\tan^3 x\\,dx\\) and differential equation (No Technology).",
+      "topic_id": "ibhl-aa",
+      "subskill_id": "ibhl-aa-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in AA HL — Additional Topics under official IB Paper criteria.",
+      "exam_archetype": "AA HL — Additional Topics — Multi-Part Structured Investigation",
+      "sol": "0.25; 3; 4/3 = 1.33.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate exact definite integral via substitution \\(u = \\tan x\\) in decimal.",
+          "marks": 6,
+          "answer": "0.25",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Integrates u^3 du from 0 to 1 = 1/4",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.25",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Evaluate \\(\\frac{d}{dx}(\\arctan(3x))\\) at \\(x = 0\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Applies 3/(1 + 9x^2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Solve separable DE \\(\\frac{dy}{dx} = 2xy^2\\) with \\(y(0) = 1\\) for \\(y(0.5)\\).",
+          "marks": 6,
+          "answer": "1.33",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Integrates -1/y = x^2 - 1 => y = 1/(1 - x^2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 4/3 approx 1.33",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.32,
+        "c": 0.0
+      },
+      "educator_review_hash": "ce86783b5919c6c3e3ca4618f55489e52bd0108b33296d3e28a03d2c4087ce52"
+    },
+    {
+      "id": "ibhl-1296",
+      "type": "structured",
+      "domain": "Statistics & Probability (HL)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Continuous PDF \\(f(x) = kx(2 - x)\\) on \\([0, 2]\\) (No Technology).",
+      "topic_id": "ibhl-t4",
+      "subskill_id": "ibhl-t4-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Statistics & Probability (HL) under official IB Paper criteria.",
+      "exam_archetype": "Statistics & Probability (HL) — Multi-Part Structured Investigation",
+      "sol": "k=0.75; E(X)=1; E(X^2)=1.2.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Determine exact normalizing constant \\(k\\) in decimal.",
+          "marks": 6,
+          "answer": "0.75",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Integrates k*(x^2 - x^3/3)_0^2 = k*(4/3) = 1",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains k = 3/4 = 0.75",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "State the exact mean \\(E(X)\\) by symmetry.",
+          "marks": 6,
+          "answer": "1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Identifies symmetry axis x = 1",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States E(X) = 1",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Compute \\(E(X^2) = \\frac{3}{4}\\int_0^2 x^3(2 - x)dx\\) directly.",
+          "marks": 6,
+          "answer": "1.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 0.75 * (2*16/4 - 32/5) = 0.75*(8 - 6.4) = 0.75*1.6",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 1.2 (so Var(X) = 0.2)",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.48,
+        "c": 0.0
+      },
+      "educator_review_hash": "f9ade0ebf2b2574e16d57c58116b3c8a257b732c093684589b39077326a5880f"
+    },
+    {
+      "id": "ibhl-1297",
+      "type": "structured",
+      "domain": "Calculus (HL)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 1 Section B [18 marks]: Substitution integral \\(J = \\displaystyle\\int_0^{\\ln 2} \\frac{e^{2x}}{e^x + 1}\\,dx\\) (No Technology).",
+      "topic_id": "ibhl-t5",
+      "subskill_id": "ibhl-t5-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Calculus (HL) under official IB Paper criteria.",
+      "exam_archetype": "Calculus (HL) — Multi-Part Structured Investigation",
+      "sol": "u_top=3; J = 1 - ln(1.5) = 0.595; f'(0)=1.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P1",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": false,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Using \\(u = e^x + 1\\), rewrite integrand in terms of \\(u\\) and evaluate \\(u(\\ln 2)\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Finds u(0)=2, u(ln 2)=3",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States upper bound u = 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Evaluate \\(J = \\int_2^3 (1 - \\frac{1}{u})du\\) rounded to 3 s.f. (use \\(\\ln 1.5 \\approx 0.4055\\)).",
+          "marks": 6,
+          "answer": "0.595",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Integrates 1 - ln(3/2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 1 - 0.4055 = 0.5945 approx 0.595",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Differentiate \\(\\ln(x + \\sqrt{x^2 + 1})\\) and evaluate at \\(x = 0\\).",
+          "marks": 6,
+          "answer": "1",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Simplifies derivative to 1/sqrt(x^2 + 1)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 1",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.62,
+        "c": 0.0
+      },
+      "educator_review_hash": "1030c58cc752c1bb26ec11f959e3673aa6d0736e78af33f9574e04df3347cedf"
+    },
+    {
+      "id": "ibhl-1298",
+      "type": "structured",
+      "domain": "Vectors & 3D Geometry",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Two skew/intersecting 3D lines \\(\\mathbf{r}_1 = (1, 2, 0) + s(2, -1, 1)\\) and \\(\\mathbf{r}_2 = (3, 1, 2) + t(1, 2, 0)\\).",
+      "topic_id": "ibhl-t3",
+      "subskill_id": "ibhl-t3-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Vectors & 3D Geometry under official IB Paper criteria.",
+      "exam_archetype": "Vectors & 3D Geometry — Multi-Part Structured Investigation",
+      "sol": "dot=0; |dx|^2=30; d = 5/sqrt(30) = 0.913.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Verify whether the direction vectors \\((2,-1,1)\\) and \\((1,2,0)\\) are perpendicular; enter their dot product.",
+          "marks": 6,
+          "answer": "0",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 2(1) + (-1)(2) + 1(0)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0 (orthogonal!)",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the squared norm \\(|\\mathbf{d}_1 \\times \\mathbf{d}_2|^2\\) of the cross product.",
+          "marks": 6,
+          "answer": "30",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes (-2, 1, 5) => 4+1+25",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 30",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate shortest distance between lines rounded to 3 s.f.",
+          "marks": 6,
+          "answer": "0.913",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates |(2,-1,2).(-2,1,5)| / sqrt(30) = 5/sqrt(30)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Rounds 5/sqrt(30) to 0.913",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.42,
+        "c": 0.0
+      },
+      "educator_review_hash": "28ad320c033628dc68985c57c2f7d5c1cb3c82fd7ef368fb85fb5ea8591a7e58"
+    },
+    {
+      "id": "ibhl-1299",
+      "type": "structured",
+      "domain": "Algebra, Proof & Complex Numbers",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Permutations and Binomial Theorem on AA HL Paper 2.",
+      "topic_id": "ibhl-t1",
+      "subskill_id": "ibhl-t1-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Algebra, Proof & Complex Numbers under official IB Paper criteria.",
+      "exam_archetype": "Algebra, Proof & Complex Numbers — Multi-Part Structured Investigation",
+      "sol": "720; 84; 9.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "In how many ways can \\(4\\) distinct math books and \\(3\\) distinct physics books be shelved if all \\(3\\) physics books must stay together?",
+          "marks": 6,
+          "answer": "720",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Treats physics block as 1 item => 5! * 3!",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Computes 120 * 6 = 720",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Evaluate \\(\\binom{9}{3}\\) exact.",
+          "marks": 6,
+          "answer": "84",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 9*8*7 / 6",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 84",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the coefficient of \\(x^2\\) in the generalized binomial expansion of \\((1 + 3x)^{-1}\\).",
+          "marks": 6,
+          "answer": "9",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Alternating geometric series 1 - 3x + 9x^2 - ...",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "States 9",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.55,
+        "c": 0.0
+      },
+      "educator_review_hash": "cfa3466548948b3da5a2b93f1a8fc576befe67f94e1f4d81c989cfa5deecd4e1"
+    },
+    {
+      "id": "ibhl-1300",
+      "type": "structured",
+      "domain": "Calculus (HL)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Integrating factor DE \\(\\frac{dy}{dx} + 2y = 6e^x\\) with \\(y(0) = 5\\).",
+      "topic_id": "ibhl-t5",
+      "subskill_id": "ibhl-t5-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Calculus (HL) under official IB Paper criteria.",
+      "exam_archetype": "Calculus (HL) — Multi-Part Structured Investigation",
+      "sol": "k=2; C=3; y(1)=5.84.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Determine the integrating factor exponent \\(k\\) in \\(I(x) = e^{kx}\\).",
+          "marks": 5,
+          "answer": "2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Identifies P(x)=2",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "States k = 2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Solve explicitly to obtain \\(y(x) = 2e^x + C e^{-2x}\\); state exact constant \\(C\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Substitutes y(0) = 5 => 2 + C = 5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets C = 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate \\(y(1)\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "5.84",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 2e + 3e^(-2)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 5.4366 + 0.4060 = 5.84",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.68,
+        "c": 0.0
+      },
+      "educator_review_hash": "dfcc45f5db3d4ee88b4657471fa49812b6a9995da38adf1c597677272151c4a8"
+    },
+    {
+      "id": "ibhl-1301",
+      "type": "structured",
+      "domain": "Statistics & Probability (HL)",
+      "difficulty": "medium",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Bayes Theorem medical screening where disease prevalence \\(P(D) = 0.02\\), sensitivity \\(P(+\\mid D) = 0.95\\), false positive \\(P(+\\mid D') = 0.05\\).",
+      "topic_id": "ibhl-t4",
+      "subskill_id": "ibhl-t4-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Statistics & Probability (HL) under official IB Paper criteria.",
+      "exam_archetype": "Statistics & Probability (HL) — Multi-Part Structured Investigation",
+      "sol": "0.068; 0.279; 0.069.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute total probability \\(P(+)\\) to 4 decimal places.",
+          "marks": 6,
+          "answer": "0.068",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 0.02*0.95 + 0.98*0.05",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.019 + 0.049 = 0.068",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute posterior probability \\(P(D \\mid +)\\) rounded to 3 s.f.",
+          "marks": 6,
+          "answer": "0.279",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Divides 0.019 / 0.068",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 0.279",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "If sensitivity improves to \\(1.00\\), recompute \\(P(+)\\) to 4 decimal places.",
+          "marks": 6,
+          "answer": "0.069",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 0.02 + 0.049",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.069",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.78,
+        "c": 0.0
+      },
+      "educator_review_hash": "46d681bf951c56a133704b1ea98c193c1fc00cc7d1da18fd2efbab0b7a43ad39"
+    },
+    {
+      "id": "ibhl-1302",
+      "type": "structured",
+      "domain": "AA HL — Additional Topics",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Integration by parts on \\(\\int_0^{\\pi/2} e^x \\sin x\\,dx\\) and differential kinematics.",
+      "topic_id": "ibhl-aa",
+      "subskill_id": "ibhl-aa-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in AA HL — Additional Topics under official IB Paper criteria.",
+      "exam_archetype": "AA HL — Additional Topics — Multi-Part Structured Investigation",
+      "sol": "2.91; 0.2; 1.36.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Evaluate exact \\(\\int_0^{\\pi/2} e^x \\sin x\\,dx = \\frac{e^{\\pi/2} + 1}{2}\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "2.91",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Applies parts twice => 2I = [e^x(sin x - cos x)]_0^(pi/2) = e^(pi/2) + 1",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates (4.8105 + 1)/2 approx 2.91",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Given \\(\\tan(y) = x\\), find \\(\\frac{dy}{dx}\\) at \\(x = 2\\).",
+          "marks": 5,
+          "answer": "0.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Uses 1/(1 + x^2)",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Evaluates 1/5 = 0.2",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Determine volume of revolution of \\(y = e^{-x}\\) over \\([0, 1]\\) about \\(x\\)-axis rounded to 3 s.f.",
+          "marks": 6,
+          "answer": "1.36",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates pi/2 * (1 - e^-2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Computes 1.358 approx 1.36",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.25,
+        "c": 0.0
+      },
+      "educator_review_hash": "b347d9ebd745405251acc2de3b01302405c617ed2844e52ea5f7fb172d2c4ada"
+    },
+    {
+      "id": "ibhl-1303",
+      "type": "structured",
+      "domain": "Functions (HL Extensions)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Sum and product of polynomial roots of \\(2x^4 - 8x^3 + 5x^2 + 3x - 6 = 0\\).",
+      "topic_id": "ibhl-t2",
+      "subskill_id": "ibhl-t2-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Functions (HL Extensions) under official IB Paper criteria.",
+      "exam_archetype": "Functions (HL Extensions) — Multi-Part Structured Investigation",
+      "sol": "sum=4; prod=-3; recip sum=0.5.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "State the exact sum of all four roots.",
+          "marks": 5,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Applies -(-8)/2",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "State the exact product of all four roots.",
+          "marks": 5,
+          "answer": "-3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Applies (-1)^4 * (-6)/2",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets -3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate \\(\\sum \\frac{1}{r_i}\\) across all four roots.",
+          "marks": 8,
+          "answer": "0.5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Groups sum of triples / product = (-3/2) / (-3)",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 0.5",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.38,
+        "c": 0.0
+      },
+      "educator_review_hash": "b0096d431c8ee09e627f56da5e3f8acd4070263c61a42a0aefb056deae1a3f21"
+    },
+    {
+      "id": "ibhl-1304",
+      "type": "structured",
+      "domain": "Vectors & 3D Geometry",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Angle between line \\(\\mathbf{r} = \\lambda(1, 2, 2)\\) and plane \\(3x + 4z = 10\\).",
+      "topic_id": "ibhl-t3",
+      "subskill_id": "ibhl-t3-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Vectors & 3D Geometry under official IB Paper criteria.",
+      "exam_archetype": "Vectors & 3D Geometry — Multi-Part Structured Investigation",
+      "sol": "dot=11; sin=0.733; theta=47.2 deg.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Calculate dot product of line direction \\((1,2,2)\\) and plane normal \\((3,0,4)\\).",
+          "marks": 5,
+          "answer": "11",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Evaluates 1(3) + 2(0) + 2(4)",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 11",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute \\(\\sin\\theta = \\frac{|\\mathbf{d}\\cdot\\mathbf{n}|}{|\\mathbf{d}||\\mathbf{n}|}\\) exact decimal to 3 s.f.",
+          "marks": 6,
+          "answer": "0.733",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 11 / (3 * 5) = 11/15",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Rounds to 0.733",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the acute angle between the line and plane in degrees rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "47.2",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Takes arcsin(11/15)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Obtains 47.17 -> 47.2 deg",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "educator_review_hash": "33977cb4fdc56b395a44953e5408eab5db6566cc3c2c4ea9a524bdd1c932d13d"
+    },
+    {
+      "id": "ibhl-1305",
+      "type": "structured",
+      "domain": "Calculus (HL)",
+      "difficulty": "hard",
+      "text": "IB DP AA HL Paper 2 Section B [18 marks]: Euler's method & tangent error on \\(\\frac{dy}{dx} = y - x\\), \\(y(0) = 2\\), step \\(h = 0.2\\).",
+      "topic_id": "ibhl-t5",
+      "subskill_id": "ibhl-t5-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Calculus (HL) under official IB Paper criteria.",
+      "exam_archetype": "Calculus (HL) — Multi-Part Structured Investigation",
+      "sol": "y1=2.4; y2=2.84; exact(0.4)=2.89.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-aa-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute Euler approximation \\(y_1\\) at \\(x = 0.2\\).",
+          "marks": 5,
+          "answer": "2.4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Uses 2 + 0.2*(2 - 0)",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 2.4",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute Euler approximation \\(y_2\\) at \\(x = 0.4\\).",
+          "marks": 6,
+          "answer": "2.84",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Uses 2.4 + 0.2*(2.4 - 0.2)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 2.84",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Evaluate exact solution \\(y(x) = x + 1 + e^x\\) at \\(x = 0.4\\) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "2.89",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 1.4 + exp(0.4) = 1.4 + 1.4918",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Rounds 2.8918 to 2.89",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.65,
+        "c": 0.0
+      },
+      "educator_review_hash": "aa8912d7cdcf7004ffcc3eac1aeee26850aecc302c36dd99c7ba4d78c00e4a9f"
+    },
+    {
+      "id": "ibhl-1306",
+      "type": "structured",
+      "domain": "AI HL — Additional Topics",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Graph Theory & Dijkstra shortest path on network \\(S \\to A(4), S \\to B(2), B \\to A(1), A \\to D(5), B \\to D(8)\\).",
+      "topic_id": "ibhl-aihl",
+      "subskill_id": "ibhl-aihl-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in AI HL — Additional Topics under official IB Paper criteria.",
+      "exam_archetype": "AI HL — Additional Topics — Multi-Part Structured Investigation",
+      "sol": "d(S,A)=3; d(S,D)=8; tree edges=5.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find shortest path distance from \\(S\\) to \\(A\\).",
+          "marks": 5,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Compares direct 4 vs S->B->A = 2+1",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find shortest path distance from \\(S\\) to \\(D\\).",
+          "marks": 6,
+          "answer": "8",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Traces S->B->A->D = 2+1+5",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 8",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Count total edges needed to form a spanning tree across 6 network hubs.",
+          "marks": 7,
+          "answer": "5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Applies |V| - 1 for trees",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 5",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.4,
+        "c": 0.0
+      },
+      "educator_review_hash": "2732cae50d0330437132c897ea24eaa3ba1e1d98e5e1cfbdf7e823fa3e9a288f"
+    },
+    {
+      "id": "ibhl-1307",
+      "type": "structured",
+      "domain": "AI HL — Additional Topics",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Transition matrix \\(M = \\begin{pmatrix}0.8 & 0.1 \\\\ 0.2 & 0.9\\end{pmatrix}\\) modelling transit ridership.",
+      "topic_id": "ibhl-aihl",
+      "subskill_id": "ibhl-aihl-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in AI HL — Additional Topics under official IB Paper criteria.",
+      "exam_archetype": "AI HL — Additional Topics — Multi-Part Structured Investigation",
+      "sol": "det=0.7; steady=0.333; count=960.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute determinant \\(\\det(M)\\).",
+          "marks": 5,
+          "answer": "0.7",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Computes 0.72 - 0.02",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.7",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Determine steady-state share in Mode 1 (top row) rounded to 3 s.f.",
+          "marks": 7,
+          "answer": "0.333",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Solves 0.8p + 0.1(1-p) = p => 0.3p = 0.1 => 1/3",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 0.333",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "For \\(1200\\) commuters initially all in Mode 1, compute count staying in Mode 1 after \\(1\\) month.",
+          "marks": 6,
+          "answer": "960",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Multiplies 1200 * 0.8",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Obtains 960",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.55,
+        "c": 0.0
+      },
+      "educator_review_hash": "fb19599b592e916dd0fb570ab378eb7659490efbab04b3c1574b8abcb9963630"
+    },
+    {
+      "id": "ibhl-1308",
+      "type": "structured",
+      "domain": "Statistics & Probability (HL)",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Linear combinations of independent variables \\(X \\sim N(50, 4^2)\\) and \\(Y \\sim N(30, 3^2)\\).",
+      "topic_id": "ibhl-t4",
+      "subskill_id": "ibhl-t4-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Statistics & Probability (HL) under official IB Paper criteria.",
+      "exam_archetype": "Statistics & Probability (HL) — Multi-Part Structured Investigation",
+      "sol": "70; 5; 180.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find expected value \\(E(2X - Y)\\).",
+          "marks": 5,
+          "answer": "70",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Evaluates 2(50) - 30",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 70",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute exact standard deviation \\(\\operatorname{SD}(X + Y)\\) using \\(\\sqrt{\\sigma_X^2 + \\sigma_Y^2}\\).",
+          "marks": 6,
+          "answer": "5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Adds variances 16 + 9 = 25",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets SD = 5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate variance \\(\\operatorname{Var}(3X - 2Y)\\).",
+          "marks": 7,
+          "answer": "180",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Applies 9*16 + 4*9 = 144 + 36",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 180",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.68,
+        "c": 0.0
+      },
+      "educator_review_hash": "8e72383209fd0f877ba6b8c5b43f8f326353547bdf9dee87507d615940ab4332"
+    },
+    {
+      "id": "ibhl-1309",
+      "type": "structured",
+      "domain": "Calculus (HL)",
+      "difficulty": "medium",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Logistic population curve \\(P(t) = \\frac{1200}{1 + 5e^{-0.4t}}\\).",
+      "topic_id": "ibhl-t5",
+      "subskill_id": "ibhl-t5-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Calculus (HL) under official IB Paper criteria.",
+      "exam_archetype": "Calculus (HL) — Multi-Part Structured Investigation",
+      "sol": "200; 1200; 4.02.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Determine initial population \\(P(0)\\).",
+          "marks": 5,
+          "answer": "200",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Divides 1200 by (1 + 5)",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 200",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "State carrying capacity as \\(t \\to \\infty\\).",
+          "marks": 5,
+          "answer": "1200",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Notes e^(-0.4t) -> 0",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "States 1200",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find time \\(t\\) of maximum growth rate (where \\(P(t) = 600\\)) rounded to 3 s.f.",
+          "marks": 8,
+          "answer": "4.02",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Sets 5*e^(-0.4t) = 1 => t = ln(5)/0.4",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 1.6094/0.4 approx 4.02",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.44,
+        "b": 0.8,
+        "c": 0.0
+      },
+      "educator_review_hash": "4928963cf6a1e424362e594041fa4014c39a47ddc35283cd8ce3133dc0f2e263"
+    },
+    {
+      "id": "ibhl-1310",
+      "type": "structured",
+      "domain": "AI HL — Additional Topics",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Diagonalizable system \\(B = \\begin{pmatrix}5 & 2 \\\\ 1 & 4\\end{pmatrix}\\) modelling thermal diffusion.",
+      "topic_id": "ibhl-aihl",
+      "subskill_id": "ibhl-aihl-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in AI HL — Additional Topics under official IB Paper criteria.",
+      "exam_archetype": "AI HL — Additional Topics — Multi-Part Structured Investigation",
+      "sol": "6; 3; 45.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute largest eigenvalue \\(\\lambda_1\\) of \\(B\\).",
+          "marks": 6,
+          "answer": "6",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves lambda^2 - 9lambda + 18 = 0",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets lambda_1 = 6",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute smallest eigenvalue \\(\\lambda_2\\) of \\(B\\).",
+          "marks": 5,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Factors (lambda - 6)(lambda - 3) = 0",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets lambda_2 = 3",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate \\(\\operatorname{tr}(B^2)\\) using \\(\\lambda_1^2 + \\lambda_2^2\\).",
+          "marks": 7,
+          "answer": "45",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Evaluates 36 + 9",
+              "marks": 4
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 45",
+              "marks": 3
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.25,
+        "c": 0.0
+      },
+      "educator_review_hash": "81252b051add2e9f2d60739d17aa9f8efe45ab7cd7648fc307e9c341c5beb983"
+    },
+    {
+      "id": "ibhl-1311",
+      "type": "structured",
+      "domain": "Statistics & Probability (HL)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Unbiased population estimators from \\(\\sum x_i = 120\\), \\(\\sum x_i^2 = 1600\\) across \\(n = 10\\) samples.",
+      "topic_id": "ibhl-t4",
+      "subskill_id": "ibhl-t4-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Statistics & Probability (HL) under official IB Paper criteria.",
+      "exam_archetype": "Statistics & Probability (HL) — Multi-Part Structured Investigation",
+      "sol": "12; 16; 17.8.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the unbiased point estimate \\(\\hat{\\mu}\\) of population mean.",
+          "marks": 4,
+          "answer": "12",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Computes 120 / 10",
+              "marks": 2
+            },
+            {
+              "code": "A2",
+              "criterion": "Gets 12",
+              "marks": 2
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute biased sample variance \\(s_n^2 = \\frac{\\sum x^2}{n} - \\bar{x}^2\\).",
+          "marks": 6,
+          "answer": "16",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates 160 - 144",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 16",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Convert to unbiased population variance estimate \\(s_{n-1}^2 = \\frac{n}{n-1}s_n^2\\) rounded to 3 s.f.",
+          "marks": 8,
+          "answer": "17.8",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M4",
+              "criterion": "Multiplies 16 * (10/9)",
+              "marks": 4
+            },
+            {
+              "code": "A4",
+              "criterion": "Evaluates 160/9 approx 17.8",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.38,
+        "c": 0.0
+      },
+      "educator_review_hash": "fedd92f5b11f613a3e272ec8dc23e5a42c0605ac599e4dc90f49a57311a492dd"
+    },
+    {
+      "id": "ibhl-1312",
+      "type": "structured",
+      "domain": "Vectors & 3D Geometry",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: 3D drone navigation along \\(\\mathbf{r}(t) = (2, 1, 5) + t(4, -3, 12)\\) for \\(t \\ge 0\\) minutes.",
+      "topic_id": "ibhl-t3",
+      "subskill_id": "ibhl-t3-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Vectors & 3D Geometry under official IB Paper criteria.",
+      "exam_archetype": "Vectors & 3D Geometry — Multi-Part Structured Investigation",
+      "sol": "13; 3; 39.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Determine drone speed (magnitude of velocity vector) in units/minute.",
+          "marks": 5,
+          "answer": "13",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Computes sqrt(16 + 9 + 144)",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets 13",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find time \\(t\\) when the drone reaches altitude \\(z = 41\\).",
+          "marks": 6,
+          "answer": "3",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Solves 5 + 12t = 41",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets t = 3 min",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Calculate total Euclidean distance travelled between \\(t = 0\\) and \\(t = 3\\).",
+          "marks": 7,
+          "answer": "39",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Multiplies speed 13 * time 3",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 39",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.52,
+        "c": 0.0
+      },
+      "educator_review_hash": "99d7bf8951de95403da96b64e06c81ca9f89fa4aac439cc3a955bf345233c247"
+    },
+    {
+      "id": "ibhl-1313",
+      "type": "structured",
+      "domain": "Functions (HL Extensions)",
+      "difficulty": "hard",
+      "text": "IB DP AI HL Paper 2 Extended Modeling [18 marks]: Alternating current phasor \\(V(t) = 3\\cos(\\omega t) + 4\\sin(\\omega t)\\) combined into \\(R\\cos(\\omega t - \\alpha)\\).",
+      "topic_id": "ibhl-t2",
+      "subskill_id": "ibhl-t2-4",
+      "educational_aim": "Execute multi-stage extended analytical reasoning in Functions (HL Extensions) under official IB Paper criteria.",
+      "exam_archetype": "Functions (HL Extensions) — Multi-Part Structured Investigation",
+      "sol": "5; 0.927; 4.",
+      "hints": [
+        "Identify exact definitions, formula booklet identities, and sign conventions before algebra.",
+        "Write every derivative, determinant, or substitution explicitly to secure M1 method marks.",
+        "Check significant figure accuracy (exact for P1, 3 s.f. for P2 GDC) on closing results."
+      ],
+      "marks": 18,
+      "paper": "P2",
+      "course": "ib-ai-hl",
+      "ibSection": "Section B",
+      "calc": true,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Compute the resultant peak voltage amplitude \\(R = \\sqrt{3^2 + 4^2}\\).",
+          "marks": 5,
+          "answer": "5",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M2",
+              "criterion": "Applies Pythagorean phasor addition",
+              "marks": 2
+            },
+            {
+              "code": "A3",
+              "criterion": "Gets R = 5",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Compute the phase angle \\(\\alpha = \\arctan(4/3)\\) in radians rounded to 3 s.f.",
+          "marks": 6,
+          "answer": "0.927",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Evaluates atan(4/3)",
+              "marks": 3
+            },
+            {
+              "code": "A3",
+              "criterion": "Rounds to 0.927 rad",
+              "marks": 3
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Given frequency \\(\\omega = 2\\pi\\), evaluate \\(V(0.25)\\).",
+          "marks": 7,
+          "answer": "4",
+          "tolerances": 0.02,
+          "inputType": "numeric",
+          "markScheme": [
+            {
+              "code": "M3",
+              "criterion": "Computes 3*cos(pi/2) + 4*sin(pi/2)",
+              "marks": 3
+            },
+            {
+              "code": "A4",
+              "criterion": "Gets 4",
+              "marks": 4
+            }
+          ]
+        }
+      ],
+      "irt": {
+        "a": 1.62,
+        "b": 1.65,
+        "c": 0.0
+      },
+      "educator_review_hash": "6cf573b2bf16de73f1ec4b459ec0b263c515b286a0a71f81b4553ac2a97cc52f"
     }
   ]
 }

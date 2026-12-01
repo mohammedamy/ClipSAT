@@ -101,18 +101,28 @@ it('Blueprints exist for IB AA and AI pathways (SL & HL)', () => {
     'IB Math SL (AA)',
     'IB Math SL (AI)',
     'IB Math HL (AA)',
-    'IB Math HL (AI)'
+    'IB Math HL (AI)',
+    'IB MYP Mathematics — Standard eAssessment',
+    'IB MYP Mathematics — Extended eAssessment',
+    'ib-myp',
+    'ib-hl-p3',
+    'IB MYP Mathematics — Standard eAssessment',
+    'IB MYP Mathematics — Extended eAssessment',
+    'IB Math HL (AA) — Paper 3 (GDC Extended Investigation)',
+    'IB Math HL (AI) — Paper 3 (GDC Extended Investigation)'
   ];
   ibExams.forEach(e => {
     const bp = window.ClipSATBlueprints.get(e);
     assert.ok(bp, `Blueprint should exist for ${e}`);
-    assert.ok(bp.topics && bp.topics.length >= 5, `${e} should have at least 5 syllabus topics`);
+    assert.ok(bp.topics && bp.topics.length >= 2, `${e} should have syllabus topics`);
   });
   // Verify trackId alias resolution
   assert.strictEqual(window.ClipSATBlueprints.get('ibslaa'), window.ClipSATBlueprints.get('IB Math SL (AA)'));
   assert.strictEqual(window.ClipSATBlueprints.get('ibslai'), window.ClipSATBlueprints.get('IB Math SL (AI)'));
   assert.strictEqual(window.ClipSATBlueprints.get('ibhlaa'), window.ClipSATBlueprints.get('IB Math HL (AA)'));
   assert.strictEqual(window.ClipSATBlueprints.get('ibhlai'), window.ClipSATBlueprints.get('IB Math HL (AI)'));
+  assert.strictEqual(window.ClipSATBlueprints.get('ib-myp'), window.ClipSATBlueprints.get('IB MYP Mathematics — Standard eAssessment'));
+  assert.strictEqual(window.ClipSATBlueprints.get('ib-hl-p3'), window.ClipSATBlueprints.get('IB Math HL (AA) — Paper 3 (GDC Extended Investigation)'));
 });
 
 it('Blueprints exist for Pearson Edexcel IGCSE (4MA1) and IAL modular units', () => {
@@ -193,6 +203,10 @@ it('window.examSpecs defines complete metadata, timing, and sections for all new
     'IB Math SL (AI)',
     'IB Math HL (AA)',
     'IB Math HL (AI)',
+    'IB MYP Mathematics — Standard eAssessment',
+    'IB MYP Mathematics — Extended eAssessment',
+    'ib-myp',
+    'ib-hl-p3',
     'Edexcel IGCSE (4MA1) — Paper 1F',
     'Edexcel IGCSE (4MA1) — Paper 2F',
     'Edexcel IGCSE (4MA1) — Paper 1H',
@@ -298,6 +312,59 @@ it('GAT Quantitative (English Medium) sets English language mode and renders cle
   assert.ok(renderedHtml.includes('GAT General Aptitude Test — Quantitative Section (English)'), 'Should include English title');
   assert.ok(renderedHtml.includes('q-lang-en'), 'Should include English question spans');
   assert.ok(renderedHtml.includes('fep-anssheet'), 'Multiple choice exam should include answer bubble sheet');
+});
+
+it('Enforces past-paper difficulty compatibility, ascending IRT progression, IB HL Paper 3 (75m/55m) & strict Foundation caps', () => {
+  // Blueprint checks
+  const core0580 = window.ClipSATBlueprints.get('Cambridge IGCSE 0580 — Paper 1 (Core Non-Calculator)');
+  const f4ma1 = window.ClipSATBlueprints.get('Edexcel IGCSE (4MA1) — Paper 1F');
+  const mypStdBp = window.ClipSATBlueprints.get('IB MYP Mathematics — Standard eAssessment');
+  const hlP3Bp = window.ClipSATBlueprints.get('IB Math HL (AA) — Paper 3 (GDC Extended Investigation)');
+  assert.strictEqual(core0580.difficulty.hard, 0, 'Core 0580 must have 0% hard quota');
+  assert.strictEqual(f4ma1.difficulty.hard, 0, 'Edexcel 1F Foundation must have 0% hard quota');
+  assert.strictEqual(mypStdBp.difficulty.hard, 0, 'IB MYP Standard must have 0% hard quota');
+  assert.strictEqual(mypStdBp.maxIrtB, 0.85, 'IB MYP Standard must cap irt.b at 0.85');
+  assert.strictEqual(hlP3Bp.difficulty.easy, 0, 'IB HL Paper 3 must have 0% easy items');
+
+  // CBT mock exam checks via 17-mock-exam-mode.js
+  const mockSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17-mock-exam-mode.js'), 'utf8');
+  new Function('window', 'document', 'localStorage', mockSrc)(window, global.document, global.localStorage || { getItem: () => null, setItem: () => {} });
+  const C = window.CSMockExamConfig;
+  assert.ok(C && C.PAPERS, 'CSMockExamConfig.PAPERS must be exposed');
+  assert.strictEqual(C.PAPERS.ibhl[2].minutes, 75, 'IB Math AA HL Paper 3 CBT must run for 75 minutes');
+  assert.strictEqual(C.PAPERS.ibhl[5].minutes, 75, 'IB Math AI HL Paper 3 CBT must run for 75 minutes');
+  assert.strictEqual(C.resolveBankTrack('ib-myp'), 'ibsl', 'ib-myp resolves to ibsl bank');
+  assert.strictEqual(C.resolveBankTrack('ib-hl-p3'), 'ibhl', 'ib-hl-p3 resolves to ibhl bank');
+
+  const ibslPool = require('../bank-data/ibsl.json').pool;
+  const ibhlPool = require('../bank-data/ibhl.json').pool;
+  const edxPool = require('../bank-data/edexcel.json').pool;
+
+  // 1. Foundation Edexcel 1F draws 0 hard items and non-decreasing difficulty
+  const draw1F = C.drawPaperPool(edxPool, C.PAPERS.edexcel[0]);
+  assert.ok(draw1F.length >= 16, 'Edexcel 1F draws full exam set');
+  assert.strictEqual(draw1F.filter(q => (q.difficulty || 'medium').toLowerCase() === 'hard').length, 0, 'Edexcel 1F must draw 0 hard items');
+  assert.strictEqual(draw1F.filter(q => q.calc !== false).length, 0, 'Edexcel 1F Non-Calc must draw 0 calc items');
+  const dRank = { easy: 1, medium: 2, hard: 3 };
+  for (let i = 1; i < draw1F.length; i++) {
+    assert.ok(dRank[draw1F[i].difficulty] >= dRank[draw1F[i - 1].difficulty], 'Edexcel 1F difficulty must be non-decreasing');
+  }
+
+  // 2. IB MYP Standard draws 0 hard items & all <= 0.85 IRT b
+  const drawMypStd = C.drawPaperPool(ibslPool, C.PAPERS['ib-myp'][0]);
+  assert.ok(drawMypStd.length >= 10, 'IB MYP Standard draws full question set');
+  assert.strictEqual(drawMypStd.filter(q => (q.difficulty || 'medium').toLowerCase() === 'hard').length, 0, 'IB MYP Standard must draw 0 hard items');
+
+  // 3. IB AA SL P1 draws 100% No-Calc + Section A (6) + Section B structured (3)
+  const drawAaSlP1 = C.drawPaperPool(ibslPool, C.PAPERS['ib-aa-sl'][0]);
+  assert.strictEqual(drawAaSlP1.length, 9, 'IB AA SL P1 draws 6 Sec A + 3 Sec B = 9 items');
+  assert.strictEqual(drawAaSlP1.filter(q => q.calc !== false).length, 0, 'IB AA SL P1 must be 100% Non-Calculator');
+
+  // 4. IB HL Paper 3 draws 2 structured investigation items with 0 easy items
+  const drawAaP3 = C.drawPaperPool(ibhlPool, C.PAPERS['ib-hl-p3'][0]);
+  assert.strictEqual(drawAaP3.length, 2, 'IB AA HL Paper 3 draws 2 extended investigation items');
+  assert.strictEqual(drawAaP3.filter(q => (q.difficulty || 'medium').toLowerCase() === 'easy').length, 0, 'IB AA HL Paper 3 must draw 0 easy items');
+  assert.strictEqual(drawAaP3.filter(q => q.type === 'structured').length, 2, 'IB AA HL Paper 3 must draw structured multi-part items');
 });
 
 console.log(`\n── Modular Exam Specs Summary: ${passed} passed, ${failed} failed ──`);

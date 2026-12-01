@@ -721,7 +721,7 @@ function aiGenTest(btn){
   var _loadFigs=(typeof window._ensureFigures==='function')?window._ensureFigures().catch(function(){}):Promise.resolve();
   Promise.all([window._ensureAIExam(), _loadFigs]).then(function(){
   _bp=examBlueprint(viewId);
-  var _isIBTest=(viewId==='ibsl'||viewId==='ibhl');
+  var _isIBTest=/^ib/.test(viewId);
   var _slots=window.ClipSATAssembler.plan(_bp,[{q:n,type:_isIBTest?'frq':'mcq'}],lvl);
   return window.ClipSATAssembler.fill({viewId:viewId,blueprint:_bp,slots:_slots,system:examSystemPrompt(viewId),syllabus:examSyllabus(viewId),
     options:examLetters(viewId).length,generate:callAI,review:callAISolver,progress:assemblerProgress(out,'Building a '+n+'-question '+viewId.toUpperCase()+' test')
@@ -746,7 +746,7 @@ function aiGenTest(btn){
       return;
     }
     var _revTest = window.CSExamRevisionPass
-      ? window.CSExamRevisionPass(data, {viewId:viewId, isIB:(viewId==='ibsl'||viewId==='ibhl')})
+      ? window.CSExamRevisionPass(data, {viewId:viewId, isIB:_isIBTest})
       : {items:data, report:null};
     data = _revTest.items;
     // Get letter set from fullExamBank if available
@@ -757,7 +757,7 @@ function aiGenTest(btn){
     var spec=window.examSpecs&&window.examSpecs[viewId];
     var examTitle=(spec&&spec.title)||viewId.toUpperCase();
 
-    var headHtml=(_revTest.report && window.CSRenderRevisionBanner ? window.CSRenderRevisionBanner(_revTest.report, viewId==='ibsl'||viewId==='ibhl') : '') +
+    var headHtml=(_revTest.report && window.CSRenderRevisionBanner ? window.CSRenderRevisionBanner(_revTest.report, _isIBTest) : '') +
       '<div class="tg-head">' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
         '<span class="tg-title">' + esc(examTitle) + ' Practice Test</span>' +

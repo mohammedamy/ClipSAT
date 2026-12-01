@@ -6,9 +6,9 @@ System design, data flow, runtime module boundaries, and security invariants. Me
 
 <!-- @AUTOGEN:STATS_START -->
 - **Curriculum Tracks:** **32** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **319** chapters → **638** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **52,009** items (**41,932** executable SymPy certificates + **10,077** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **3,194** bilingual interactive activities, **1,600** chapter practice-set items, **397** topic worksheets, and **794** printable PDFs
+- **Chapters & Locale-Split SSG Routes:** **321** chapters → **642** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **52,129** items (**41,980** executable SymPy certificates + **10,149** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **3,214** bilingual interactive activities, **1,600** chapter practice-set items, **399** topic worksheets, and **798** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 ## 1. Per-Chapter Locale-Split Static Site Generation (SSG)
@@ -56,7 +56,7 @@ bank-data/{track}.json (Schema v2 + sympy_cert + 3PL irt + calc)
 - **Automated Checkout & Entitlements (`supabase/functions/billing-webhook/`):** Verifies Stripe (`Stripe-Signature` with 300s replay window) and Moyasar SAR (`X-Moyasar-Signature` for Mada / Apple Pay / STC Pay) webhooks in constant time, records idempotency in `public.billing_webhook_events`, and provisions Plus (`tier = 'paid'`, `daily_credits = 200`, 30-day trial support) in `public.ai_plans`.
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (32 Tracks · 319 Chapters · 52,009 Bank Questions)
+### Supported Curriculum Tracks (32 Tracks · 321 Chapters · 52,129 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
@@ -64,7 +64,7 @@ bank-data/{track}.json (Schema v2 + sympy_cert + 3PL irt + calc)
 | **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
 | **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,393 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,200 Qs) · AP Precalculus (`appc`, 8 ch, 1,201 Qs) · AP Statistics (`apstats`, 8 ch, 1,222 Qs) |
 | **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1 · 4PM1) (`edexcel`, 10 ch, 1,440 Qs) · Additional Mathematics (0606 / 4PM1) (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (A.S. · P1, P2, M & S1) (`aslevel`, 21 ch, 2,995 Qs) · A2 Level Mathematics (AL2 · P3, M & S2) (`a2level`, 17 ch, 2,887 Qs) |
-| **International Baccalaureate (IBO)** | IB Math SL (AA/AI) (`ibsl`, 8 ch, 1,212 Qs) · IB Math HL (AA/AI) (`ibhl`, 8 ch, 1,201 Qs) |
+| **International Baccalaureate (IBO)** | IB Math SL (AA/AI) (`ibsl`, 9 ch, 1,272 Qs) · IB Math HL (AA/AI) (`ibhl`, 9 ch, 1,261 Qs) |
 | **Mathematical Olympiad & Competitions** | Mathematical Olympiad · NSMO of KSA & KAUST (`olympiad`, 12 ch, 1,910 Qs) |
 | **Secondary Mathematics Foundations** | Algebra (`algebra`, 11 ch, 1,686 Qs) · Algebra 2 (`alg2`, 11 ch, 1,732 Qs) · Geometry (`geo`, 11 ch, 1,831 Qs) · Pre-Calculus (`precalc`, 8 ch, 3,021 Qs) |
 | **University & Applied STEM Mathematics** | Calculus (`calculus`, 16 ch, 3,294 Qs) · Multivariable Calculus (`mvc`, 8 ch, 1,310 Qs) · Linear Algebra (`linalg`, 8 ch, 1,276 Qs) · Differential Equations (`odes`, 9 ch, 1,403 Qs) · Math for AI & Data Science (`mathai`, 8 ch, 1,200 Qs) |
