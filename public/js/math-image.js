@@ -1,36 +1,5 @@
 /**
- * ClipSAT Math Image Renderer  v1.0
- * ════════════════════════════════════════════════════════════════════════
- * Renders a question's real math (the same \( \)/\[ \] KaTeX source used
- * everywhere else on the site) into an actual PNG, then uploads it to the
- * signed-in teacher's own Google Drive so Google Forms can display it —
- * Forms itself has zero math-rendering support, and its API only accepts
- * an *image* on a question stem (never on individual answer choices, which
- * is a hard Forms limitation — see forms-api.js's plain-text converter for
- * those instead).
- *
- * Pipeline per question: render (hidden DOM + KaTeX auto-render, exactly
- * like the rest of the site) → native SVG <foreignObject>/Canvas rasterizer →
- * upload (Drive multipart upload) → make link-viewable (Drive permission)
- * → hand back the uploaded file's thumbnailLink (Google's documented,
- * reliably-fetchable URL for this — see imageFetchUrl()'s comment for why
- * NOT the more obvious drive.google.com/uc?export=view pattern) for
- * forms-api.js to attach as the question's image.
- *
- * Every step degrades gracefully: if rendering, upload, or the permission
- * call fails for one question, that question just falls back to plain text
- * — one bad image never fails the whole form.
- *
- * Scope required: drive.file (only ever touches files this app created —
- * requested together with the Forms scopes, see forms-api.js's SCOPES).
- *
- * Public API — window.ClipSATMathImage
- * ─────────────────────────────────────
- *   .hasMath(text)                 → bool — does this string contain \( \) or \[ \]? (loose)
- *   .needsImage(text)              → bool — is the math complex enough that plain text
- *                                    genuinely isn't good enough? (the actual gate used
- *                                    to decide whether to render+upload an image at all)
- *   .renderQuestionImage(text)     → Promise<{sourceUri}> | Promise<null> on failure
+ * ClipSAT Math Image Renderer v1.0 — rasterizes complex KaTeX & SVGs to PNG and uploads via drive.file
  */
 (function () {
   'use strict';

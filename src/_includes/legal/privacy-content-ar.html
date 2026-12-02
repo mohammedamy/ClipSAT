@@ -1,0 +1,62 @@
+<h2 data-i18n="privacy.h2">سياسة الخصوصية</h2>
+<p class="lu" data-i18n="privacy.updated">آخر تحديث: 2 ديسمبر 2026</p>
+<p data-i18n="privacy.intro">ClipSAT منصة رياضيات تعليمية مستقلة أسسها الأستاذ محمد عبدالله لخدمة الطلاب في الاختبارات الوطنية السعودية (القدرات، التحصيلي، قدرات الجامعيين) والمناهج الدولية (SAT، ACT، GMAT، AP، كامبريدج IGCSE/A-Level، إدكسل، IB، ورياضيات الجامعة). نلتزم بالخصوصية بالتصميم وتقليل جمع البيانات والامتثال لنظام حماية البيانات الشخصية السعودي (PDPL) وسياسة بيانات مستخدمي خدمات Google API وGoogle AdSense.</p>
+
+<h3 data-i18n="privacy.h3-device">1. ما الذي يُحفظ محلياً على جهازك</h3>
+<ul>
+  <li data-i18n-html="privacy.li-device1"><strong>تقدم الدراسة والتفضيلات:</strong> يُحفظ تقدمك في الفصول وإحصائيات الدقة وسلاسل الدراسة وسجل الأخطاء وجدولة البطاقات والوضع الداكن في التخزين المحلي لمتصفحك (<code>localStorage</code>) ولا يُنقل لخوادمنا إلا بطلب صريح منك.</li>
+  <li data-i18n-html="privacy.li-device2"><strong>مسح البيانات المحلية:</strong> يمكنك تصفير بيانات الدراسة المحلية في أي وقت من لوحة التقدم أو سجل الأخطاء أو عبر مسح بيانات الموقع من المتصفح.</li>
+</ul>
+
+<h3 data-i18n="privacy.h3-cloud">2. حسابات المستخدمين والمزامنة السحابية ومعالجات البيانات</h3>
+<p data-i18n="privacy.cloud-intro">لتفعيل المزامنة الاختيارية بين الهاتف والجهاز اللوحي والحاسوب، يتيح ClipSAT حسابات اختيارية عبر Supabase Inc.:</p>
+<ul>
+  <li data-i18n-html="privacy.cloud-li1"><strong>المصادقة:</strong> يتم تسجيل الدخول عبر رموز تحقق لمرة واحدة بالبريد الإلكتروني أو تسجيل الدخول بحساب Google، ولا نخزن كلمات مرور نصية.</li>
+  <li data-i18n-html="privacy.cloud-li2"><strong>قاعدة البيانات وأمن مستوى الصفوف (RLS):</strong> تُحفظ السجلات المتزامنة (مثل الدروس المكتملة وسجل الأخطاء وجدولة المراجعة) في قاعدة بيانات PostgreSQL مدارة عبر Supabase ومحمية بسياسات RLS صارمة تضمن ألا يصل لبياناتك سوى جلستك الموثقة.</li>
+  <li data-i18n-html="privacy.cloud-li3"><strong>البنية التحتية وسجلات IP:</strong> عند اتصال جهازك بخوادمنا (مثل Supabase أو Cloudflare)، تعالج الخوادم عنوان IP وترويسات HTTP القياسية كمتطلب تقني لتوجيه الإنترنت وحماية المنصة من الهجمات وتحديد المعدل، وتُحذف دورياً خلال فترة الاحتفاظ التشغيلي (عادةً حتى 30 يوماً). لا يبيع ClipSAT سجلات IP ولا يتتبعها عبر المواقع.</li>
+  <li data-i18n-html="privacy.cloud-li4"><strong>حذف الحساب والبيانات:</strong> يمكن للمستخدمين المسجلين حذف حسابهم السحابي وجميع بياناتهم المتزامنة فوراً وبشكل نهائي من قائمة المزامنة السحابية، أو بمراسلة <a href="mailto:support@clipsat.org">support@clipsat.org</a>.</li>
+</ul>
+
+<h3 data-i18n="privacy.h3-ai">3. معلم ClipSAT الذكي وتوليد التدريبات</h3>
+<p data-i18n="privacy.ai-intro">عند استخدام معلم ClipSAT الذكي أو توليد أسئلة تدريبية بالذكاء الاصطناعي:</p>
+<ul>
+  <li data-i18n-html="privacy.ai-li1"><strong>وكيل خادم آمن:</strong> تمر جميع الطلبات عبر دوال خادم آمنة (Supabase Edge Functions)، وتُحفظ مفاتيح مزودي النماذج في الخادم فقط ولا تُكشف للمتصفح مطلقاً.</li>
+  <li data-i18n-html="privacy.ai-li2"><strong>حماية البيانات وحدود الاستخدام:</strong> تتطلب الطلبات جلسة مستخدم موثقة مع حصص يومية وتحديد معدل لكل IP وحدود لطول النص وفلاتر أمان لحماية الطلاب.</li>
+  <li data-i18n-html="privacy.ai-li3"><strong>تقييد الغرض التعليمي:</strong> تُعالج الأسئلة الرياضية حصرياً لتوليد شروح تعليمية وتمارين مخصصة، ولا تُستخدم لتدريب النماذج العامة دون موافقة.</li>
+  <li data-i18n-html="privacy.ai-li4"><strong>تنويه الذكاء الاصطناعي:</strong> الشروح مولّدة بالذكاء الاصطناعي وقد تتضمن أحياناً أخطاء غير مقصودة؛ المعلم الذكي أداة مساعدة للدراسة وليس بديلاً عن توجيه المعلم.</li>
+</ul>
+
+<h3 id="google-api-disclosure" data-i18n="privacy.h3-forms">4. التكامل مع نماذج Google وأذونات Google Drive وإفصاح الاستخدام المحدود</h3>
+<p data-i18n="privacy.forms-intro">يمكن للمعلمين اختيارياً ربط حساب Google لتصدير الاختبارات وأوراق العمل إلى حسابهم في نماذج Google من المتصفح مباشرة وبأدنى نطاق أذونات ممكن:</p>
+<ul>
+  <li data-i18n-html="privacy.forms-li1"><strong>نطاق الأذونات الأدنى والغرض منها:</strong> يستخدم تسجيل الدخول الاختياري بحساب Google للمزامنة السحابية أذونات الهوية الأساسية فقط (<code>openid</code> و<code>email</code> و<code>profile</code>). وعند نقر المعلم على «إنشاء نموذج Google»، يطلب ClipSAT الإذن <code>https://www.googleapis.com/auth/forms.body</code> فقط لإنشاء النموذج وإدراج الأسئلة ومفتاح التصحيح. ولا يطلب <code>https://www.googleapis.com/auth/drive.file</code> إلا عند وجود أشكال هندسية أو معادلات معقدة وموافقة المعلم على رفع صور PNG التي ينشئها ClipSAT نفسه، ولا يقرأ أي ملفات أخرى في Drive ولا يصل إلى استجابات الطلاب.</li>
+  <li data-i18n-html="privacy.forms-li2"><strong>مشاركة مقيدة افتراضياً:</strong> عدم تفعيل خيار الصور يتخطى Google Drive تماماً ويُصدّر الاختبار بنص رياضي عبر <code>forms.body</code> فقط. وعند التفعيل تُتاح مشاركة الرابط فقط لصور PNG الجديدة لتتمكن نماذج Google من عرضها للطلاب.</li>
+  <li data-i18n-html="privacy.forms-li3"><strong>رموز وصول مؤقتة في الذاكرة فقط:</strong> رموز الوصول (OAuth 2.0) الخاصة بنماذج Google وDrive قصيرة الأجل (~ساعة واحدة) وتُحفظ حصرياً في ذاكرة المتصفح المؤقتة للتبويب دون حفظها في التخزين المحلي أو الكوكيز أو خوادم ClipSAT.</li>
+  <li data-i18n-html="privacy.forms-limited-use"><strong>سياسة بيانات مستخدمي خدمات Google API (الاستخدام المحدود):</strong> يخضع استخدام ClipSAT للمعلومات المستلمة من واجهات Google API ونقلها لأي تطبيق آخر لـ <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">سياسة بيانات مستخدمي خدمات Google API</a> بما في ذلك متطلبات الاستخدام المحدود (Limited Use).</li>
+  <li data-i18n-html="privacy.forms-no-ai-training"><strong>عدم تدريب نماذج الذكاء الاصطناعي على بيانات Google Workspace:</strong> لا يستخدم ClipSAT ولا ينقل ولا يحتفظ بأي بيانات من واجهات Google Workspace (بما في ذلك Google Forms وGoogle Drive) لتطوير أو تحسين أو تدريب نماذج ذكاء اصطناعي أو تعلم آلي عامة أو غير مخصصة.</li>
+  <li data-i18n-html="privacy.forms-li4"><strong>فصل الحساب وإلغاء الإذن فوراً:</strong> يمكنك قطع الاتصال وحذف الرمز المؤقت فوراً من نافذة التصدير أو من <a href="/ar/account/">إعدادات الحساب</a> أو إلغاء الإذن نهائياً عبر <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">أذونات حساب Google</a>. ولا يُنشأ الحساب السحابي لمن هم دون سن الرشد الرقمي إلا بموافقة ولي الأمر أو المدرسة.</li>
+</ul>
+
+<h3 data-i18n="privacy.h3-cookies">5. الإعلانات وGoogle AdSense والتحليلات والموافقة على الكوكيز</h3>
+<p data-i18n-html="privacy.cookies-body">يستخدم ClipSAT التخزين الأساسي للمتصفح لحفظ تقدمك الدراسي، وبموافقتك عبر شريط الكوكيز فقط قد تستخدم جهات خارجية بما فيها Google (Google AdSense) الكوكيز لعرض إعلانات سياقية آمنة للطلاب:</p>
+<ul>
+  <li data-i18n-html="privacy.cookies-li1"><strong>وضع الموافقة v2 وإعلانات آمنة للطلاب:</strong> تبقى نصوص الإعلانات والتحليلات غير الأساسية معطّلة افتراضياً (<code>ad_storage='denied'</code> و<code>analytics_storage='denied'</code>) حتى تنقر «قبول الكل»، وعند التفعيل يُضبط Google AdSense بحماية القاصرين (<code>TFCD=1</code>) والإعلانات غير المخصصة (<code>NPA=1</code>) في صفحات المحتوى المؤهلة فقط.</li>
+  <li data-i18n-html="privacy.cookies-li4"><strong>كوكيز الأطراف الثالثة وإفصاح الشركاء:</strong> يستخدم موردو الطرف الثالث بمن فيهم Google ملفات تعريف الارتباط لعرض الإعلانات ومنع الزيارات غير الصالحة وقياس الأداء. اطّلع على <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">كيفية استخدام Google لبيانات المواقع الشريكة</a> أو تحكم بالتفضيلات عبر <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a>.</li>
+  <li data-i18n-html="privacy.cookies-li2"><strong>تعديل الموافقة:</strong> يمكنك تغيير خيارات الكوكيز في أي وقت عبر زر <button type="button" class="cookie-link-inline" onclick="window.openCookieConsent&&window.openCookieConsent()" style="background:none;border:none;color:var(--indigo);text-decoration:underline;cursor:pointer;font-size:inherit;padding:0">إعدادات الكوكيز</button> في تذييل الموقع.</li>
+  <li data-i18n-html="privacy.cookies-li3">كما يمكنك إدارة تفضيلات الإعلانات مباشرة عبر <a href="https://adssettings.google.com/" target="_blank" rel="noopener">إعدادات إعلانات Google</a>.</li>
+</ul>
+
+<h3 data-i18n="privacy.h3-pdpl">6. الامتثال لنظام حماية البيانات الشخصية السعودي (PDPL)</h3>
+<p data-i18n="privacy.pdpl-intro">يلتزم ClipSAT للمستخدمين في المملكة العربية السعودية بمبادئ نظام حماية البيانات الشخصية الصادر بالمرسوم الملكي رقم (م/19) وتعديلاته بالمرسوم الملكي رقم (م/148):</p>
+<ul>
+  <li data-i18n-html="privacy.pdpl-li1"><strong>المعالجة العادلة والنظامية:</strong> تُعالج البيانات الشخصية بعدالة وشفافية وبناءً على موافقة المستخدم.</li>
+  <li data-i18n-html="privacy.pdpl-li2"><strong>تحديد الغرض:</strong> نجمع البيانات ونعالجها حصرياً لتقديم المحتوى التعليمي ومتابعة التقدم الدراسي وتشغيل الأدوات التفاعلية.</li>
+  <li data-i18n-html="privacy.pdpl-li3"><strong>تقليل البيانات:</strong> نقتصر على الحد الأدنى من البيانات اللازمة لتقديم خدماتنا التعليمية.</li>
+  <li data-i18n-html="privacy.pdpl-li4"><strong>حقوق صاحب البيانات:</strong> يكفل لك النظام الحق في العلم بالبيانات المجموعة والوصول إليها وطلب تصحيحها أو إتلافها وحذفها وسحب الموافقة في أي وقت.</li>
+</ul>
+
+<h3 data-i18n="privacy.h3-counter">7. عدّاد الزيارات والتحليلات بدون ملفات تتبع</h3>
+<p data-i18n-html="privacy.counter">تعرض الصفحة الرئيسية عدّاد زيارات إجمالي في Supabase يحتسب زيارة واحدة لكل تبويب عبر تخزين الجلسة، مع تحليلات تعليمية مجمّعة لا تتتبع تصفحك عبر المواقع الأخرى.</p>
+
+<h3 data-i18n="privacy.h3-contact">8. التواصل وطلبات الخصوصية</h3>
+<p data-i18n-html="privacy.contact-p">لأي استفسار حول سياسة الخصوصية أو لممارسة حقوقك بموجب نظام PDPL أو GDPR، راسلنا على <a href="mailto:support@clipsat.org">support@clipsat.org</a> أو عبر <a href="https://wa.me/966597688647" target="_blank" rel="noopener">واتساب (+966 59 768 8647)</a> أو <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">تيليجرام (@ClipSAT22)</a>.</p>

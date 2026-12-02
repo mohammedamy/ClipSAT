@@ -443,6 +443,32 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
     }
   }
 
+  if (trackId === 'qudratv' || trackId === 'pgatv') {
+    const isP = trackId === 'pgatv';
+    if (langMode === 'ar') {
+      return formatMarkdownAndMath(`
+        <div class="fep-ref-sheet qiyas-formula-sheet" dir="rtl">
+          <div class="fep-ref-title">📘 ${isP ? 'مرجع قدرات الجامعيين اللفظي والتفكير النقدي (PGAT Verbal)' : 'مرجع القدرات العامة — القسم اللفظي والقرون (قياس)'}</div>
+          <div class="fep-ref-grid">
+            <div class="fep-ref-card"><strong>١. التناظر اللفظي (الأداة والاتجاه)</strong><br>• صغ جملة تربط الأولى بالثانية باتجاه سهم ثابت (أ ← ب) واستبعد المعكوس فوراً.</div>
+            <div class="fep-ref-card"><strong>٢. إكمال الجمل والخطأ السياقي</strong><br>• راقب أدوات الاستدراك (رغم، غير أن، بل) وجرّب استبدال كل كلمة مظللة بضدها.</div>
+            <div class="fep-ref-card"><strong>٣. استيعاب المقروء والقرون الهجرية</strong><br>• عائد الضمير يتبع أقرب مذكور متفق. سنة منتهية بصفرين = المئات فقط؛ غير ذلك = المئات + ١.</div>
+            <div class="fep-ref-card"><strong>٤. ${isP ? 'التفكير النقدي والاستنباط المنطقي' : 'المفردة الشاذة وجذور الفصحى'}</strong><br>• ${isP ? 'الافتراض اللازم ينهار الاستنتاج بنفيه؛ الجزئية + الكلية تقتضي نتيجة جزئية فقط.' : 'فرّق بين الجوارح والأليف والهجري والشمسي، وتيقظ لتضاد (قَسَط / أقسط) و(رغب في / عن).'}</div>
+          </div>
+        </div>`, 'ar');
+    }
+    return formatMarkdownAndMath(`
+      <div class="fep-ref-sheet qiyas-formula-sheet" dir="ltr">
+        <div class="fep-ref-title">📘 ${isP ? 'Official ETEC / Qiyas PGAT Verbal & Critical Reasoning Reference' : 'Official ETEC / Qiyas GAT Verbal Quick Reference'}</div>
+        <div class="fep-ref-grid">
+          <div class="fep-ref-card"><strong>1. Analogy Bridges & Order</strong><br>• State active sentence (A → B) before checking choices; rule out reversed B → A traps at once.</div>
+          <div class="fep-ref-card"><strong>2. Completion & Contextual Error</strong><br>• Track contrast pivots ("despite", "whereas") and test antonym swaps on flagged terms.</div>
+          <div class="fep-ref-card"><strong>3. Reading Scope & Centuries</strong><br>• Exact -00 years stay in the hundreds digit century; nonzero remainder years add 1.</div>
+          <div class="fep-ref-card"><strong>4. ${isP ? 'Critical Logic & Syllogisms' : 'Taxonomy & Confusable Roots'}</strong><br>• ${isP ? 'Apply Negation Test for Necessary Assumptions; Contrapositive (~Q → ~P) is always valid.' : 'Isolate narrow biological/calendar traits separating 3 items from the lone outlier.'}</div>
+        </div>
+      </div>`, 'en');
+  }
+
   if (trackId === 'tahsili') {
     if (langMode === 'ar') {
       const arTah = `
@@ -913,7 +939,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (bankId === 'pgat' && langFilter === 'ar');
+    const isArSchema = ((bankId === 'pgat' || bankId === 'qudratv' || bankId === 'pgatv') && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -1966,12 +1992,18 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
+        : (trackId === 'qudratv' || trackId === 'pgatv'
+        ? [
+          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر 3 أقسام زمنية موقوتة (${spec.totalTime})، بدون آلة حاسبة وبنظام الخيارات الأربعة.`,
+          'التزم بحدود المقدمات والنصوص المذكورة دون استدعاء فرضيات خارجية أو تعميم غير مسند.',
+          'لا توجد درجات سالبة للإجابات الخاطئة في قياس؛ أجب عن جميع الأسئلة قبل انتهاء الوقت.'
+        ]
         : [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً تغطي مقررات الرياضيات للمرحلة الثانوية (نظام المسارات ١، ٢، ٣)، والزمن المخصص (${spec.totalTime}).`,
           'يُمنع استخدام الآلة الحاسبة منعاً باتاً.',
           'اختر الإجابة الصحيحة الوحيدة من بين الخيارات الأربعة (أ، ب، ج، د) لكل سؤال.',
           'لا يُخصم شيء مقابل الإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة.'
-        ]))
+        ])))
       : (spec.instructions || []);
     instrList.forEach(ins => {
       h += `<li>${escHtml(ins)}</li>`;
@@ -2652,6 +2684,54 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── GAT Qudrat Verbal (10 English + 10 Arabic Full Exams) ──
+  {
+    trackId: 'qudratv',
+    bilingualArEn: true,
+    papers: [
+      {
+        specKey: 'Qudrat Verbal (English Medium)',
+        slug: 'qudratv-full-exam',
+        lang: 'en',
+        langMode: 'en',
+        unitTitle: 'Official Full Practice Exams — GAT Qudrat Verbal (65 Questions · 62 Minutes · 3 Sections)',
+        shortTitle: 'GAT Qudrat Verbal — Full Practice Exam'
+      },
+      {
+        specKey: 'qudratv',
+        slug: 'qudratv-ar-full-exam',
+        lang: 'ar',
+        langMode: 'ar',
+        unitTitle: 'الاختبارات الكاملة الرسمية — القدرات العامة القسم اللفظي (٦٥ سؤالاً · ٦٢ دقيقة · ٣ أقسام)',
+        shortTitle: 'اختبار القدرات العامة اللفظي — الاختبار الكامل'
+      }
+    ]
+  },
+
+  // ── PGAT Verbal & Critical Reasoning (10 English + 10 Arabic Full Exams) ──
+  {
+    trackId: 'pgatv',
+    bilingualArEn: true,
+    papers: [
+      {
+        specKey: 'PGAT Verbal (English Medium)',
+        slug: 'pgatv-full-exam',
+        lang: 'en',
+        langMode: 'en',
+        unitTitle: 'Official Full Practice Exams — PGAT Verbal & Critical Reasoning (60 Questions · 62 Minutes · 3 Sections)',
+        shortTitle: 'PGAT Verbal & Critical Reasoning — Full Practice Exam'
+      },
+      {
+        specKey: 'pgatv',
+        slug: 'pgatv-ar-full-exam',
+        lang: 'ar',
+        langMode: 'ar',
+        unitTitle: 'الاختبارات الكاملة الرسمية — قدرات الجامعيين اللفظي والتفكير النقدي (٦٠ سؤالاً · ٦٢ دقيقة · ٣ أقسام)',
+        shortTitle: 'اختبار قدرات الجامعيين اللفظي والنقدي — الاختبار الكامل'
+      }
+    ]
+  },
+
   // ── ACT 1, ACT 2 Level 1, ACT 2 Level 2 (10 Full Exams each) ──
   {
     trackId: 'act',
@@ -2851,8 +2931,8 @@ for (const trackEntry of EXAM_CATALOG) {
   // Remove any previously generated full-exam entries so re-runs are idempotent, while preserving Practice Banks
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
-  // Enforce that only qudrat, tahsili, and pgat have lang: 'ar'
-  const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat')
+  // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
+  const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv')
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

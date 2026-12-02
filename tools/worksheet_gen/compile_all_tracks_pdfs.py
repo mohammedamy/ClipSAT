@@ -19,7 +19,7 @@ GENERATE_PY = os.path.join(HERE, "generate.py")
 
 ALL_TRACKS = [
     "sat", "act", "act2", "act2l2", "est", "est2", "est2l2",
-    "qudrat", "tahsili", "pgat", "gmat",
+    "qudrat", "qudratv", "tahsili", "pgat", "pgatv", "gmat",
     "apab", "apbc", "appc", "apstats",
     "calculus", "precalc", "linalg", "mvc", "odes",
     "aslevel", "a2level", "addmath", "ibhl", "ibsl", "igcse", "mathai",
@@ -42,21 +42,37 @@ def _compile_topic_worker(json_path):
 
 def _write_manifest(track, topic_files):
     manifest = []
+    track_dl = os.path.join(DOWNLOADS_DIR, track)
     for tf in sorted(topic_files):
         d = json.load(open(tf, encoding="utf-8"))
         num = d["num"]
         slug = d.get("slug") or os.path.basename(tf).split("-", 1)[1].replace("-ar.json", "").replace(".json", "")
-        lang = d.get("lang", "ar" if tf.endswith("-ar.json") else "en")
-        sfx = "-ar" if lang == "ar" else ""
+        lang_raw = d.get("lang")
+        lang = lang_raw or ("ar" if tf.endswith("-ar.json") else "en")
+        sfx = f"-{lang_raw}" if lang_raw else ("-ar" if tf.endswith("-ar.json") else "")
         base = f"{num}-{slug}{sfx}"
+        ws_name = f"{base}-worksheet.pdf"
+        ak_name = f"{base}-answerkey.pdf"
+        if not os.path.exists(os.path.join(track_dl, ws_name)):
+            alt_sfx = "-ar" if lang == "ar" else ""
+            alt_ws = f"{num}-{slug}{alt_sfx}-worksheet.pdf"
+            alt_ak = f"{num}-{slug}{alt_sfx}-answerkey.pdf"
+            en_ws = f"{num}-{slug}-en-worksheet.pdf"
+            en_ak = f"{num}-{slug}-en-answerkey.pdf"
+            if os.path.exists(os.path.join(track_dl, en_ws)):
+                ws_name, ak_name = en_ws, en_ak
+            elif os.path.exists(os.path.join(track_dl, alt_ws)):
+                ws_name, ak_name = alt_ws, alt_ak
+            else:
+                raise FileNotFoundError(f"Compiled PDF missing for {track}/{tf}: tried {ws_name}")
         manifest.append({
             "unit": int(num.split(".")[0]),
             "num": num,
             "lang": lang,
             "title": d["title"],
             "sub": d.get("sub"),
-            "worksheet": f"{base}-worksheet.pdf",
-            "answerkey": f"{base}-answerkey.pdf",
+            "worksheet": ws_name,
+            "answerkey": ak_name,
         })
     manifest.sort(key=lambda r: (
         [int(x) for x in r["num"].split(".")],

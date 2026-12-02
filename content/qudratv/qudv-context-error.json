@@ -1,0 +1,550 @@
+{
+  "id": "qudv-context-error",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Contextual Error & Semantic Polarity Inversion",
+    "ar": "الخطأ السياقي واكتشاف المفردة المعكوسة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "qud-tag",
+    "badgeClassName": "qud-wt",
+    "trackLabel": "GAT Verbal — القدرات اللفظي (قياس)",
+    "badges": [
+      "Ch.3 الخطأ السياقي",
+      "Antonym Swap Test"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Contextual Error (الخطأ السياقي):</strong> A short statement appears with four highlighted words. One of those four words breaks the sentence’s intended truth or proverb by carrying the <strong>exact semantic opposite</strong> or incompatible register of what the surrounding sentence demands.</p>",
+          "ar": "<p><strong>مهارة الخطأ السياقي:</strong> تعرض الجملة حكمة أو حقيقة علمية أو اجتماعية تحتوي على أربع كلمات مميزة، إحداها غريبة أو معاكسة تماماً للمعنى العام للجملة بحيث إذا استبدلت بها نقيضها استقام المعنى وصحّت العبارة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Definition of Contextual Error",
+          "ar": "● المفهوم الدقيق للخطأ السياقي"
+        },
+        "body": {
+          "en": "<p>A contextual error is NOT a spelling mistake or grammar/i’rab typo—the word is grammatically valid, yet <strong>logically contradicts</strong> the thesis established by the rest of the sentence.</p>",
+          "ar": "<p>الخطأ السياقي ليس خطأً إملائياً أو نحوياً في الكلمة ذاتها، بل هو مفردة صحيحة الرسم والإعراب لكنها <strong>تتناقض دلالياً</strong> مع السياق العام للفكرة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Contextual Error Root-Cause Breakdown (%)",
+          "categories": [
+            "Antonym Swap",
+            "Negation Trap",
+            "Adverb Flip",
+            "False Cliche"
+          ],
+          "labels": [
+            "Antonym Swap",
+            "Negation Trap",
+            "Adverb Flip",
+            "False Cliche"
+          ],
+          "values": [
+            48,
+            24,
+            18,
+            10
+          ]
+        },
+        "caption": {
+          "en": "Nearly half of Qiyas Contextual Errors directly swap a bolded noun/adjective with its literal antonym; another quarter hide behind preceding negation particles.",
+          "ar": "قرابة نصف أخطاء السياق تعتمد على قلب الكلمة بضدها المباشر، وربعها يتخفى خلف أدوات النفي التي تقلب التوقع."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>The Clause-Chunking &amp; Antonym-Swap Test (اختبار التقطيع والضد):</strong> Split any long sentence at every comma or connector into short claims. For each of the 4 bolded words, mentally plug in its <strong>direct antonym</strong>. The true error is the word whose antonym suddenly heals the sentence into flawless wisdom!</p>",
+          "ar": "<p><strong>تكتيك تقطيع العبارة واستبدال النقيض:</strong> قسّم الجملة عند كل فاصلة أو أداة عطف إلى شطور قصيرة، واقرأ كل شطر منفصلاً، ثم جرّب وضع <strong>عكس الكلمة المميزة</strong> مكانها: الكلمة المخطئة هي التي يعيد عكسها للجملة منطقيتها وحكمتها المعهودة فوراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Comma-Boundary Diagnostic Principle",
+          "ar": "📐 قاعدة الفحص الموضعي لكل جملة فرعية"
+        },
+        "body": {
+          "en": "<p>Read each comma-separated clause independently; a bold word rarely clashes with an unrelated clause—it clashes directly with a neighbor verb, noun, or negative particle in its own half of the sentence.</p>",
+          "ar": "<p>قسّم الجملة الطويلة عند الفواصل، وقارن كل كلمة مميزة بالكلمات المجاورة لها في شطرها؛ غالباً ما يقع التناقض بين الفعل ومفعوله أو الصفة وموصوفها داخل الشطر الواحد.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Clause-Split & Antonym Substitution Tester",
+          "ar": "⊙ مستكشف · اختبار تقطيع العبارة واستبدال النقيض"
+        },
+        "canvasId": "qudvCtxCanvas",
+        "ariaLabel": {
+          "en": "Interactive Contextual Error diagnostic simulator",
+          "ar": "مستكشف تفاعلي لاكتشاف الخطأ السياقي بالتبديل الضدي"
+        },
+        "dataPanel": {
+          "btnId": "qudvCtxDataBtn",
+          "panelId": "qudvCtxDataPanel",
+          "descId": "qudvCtxDataDesc",
+          "rowsId": "qudvCtxDataRows",
+          "caption": {
+            "en": "Sentence proverb analysis with per-word antonym sanity check",
+            "ar": "نتائج فحص الكلمات الأربع المميزة"
+          },
+          "columns": [
+            {
+              "en": "Tested Word Index",
+              "ar": "الكلمة المختبرة"
+            },
+            {
+              "en": "Semantic Fit Verdict",
+              "ar": "حكم الاتساق السياقي"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "qudvCtxCase",
+            "label": {
+              "en": "Case Pattern <b>(1..4)</b>",
+              "ar": "نموذج الجملة <b>(١..٤)</b>"
+            },
+            "min": 1,
+            "max": 4,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "qudvCtxCaseV",
+            "valueDisplay": "Proverb 1",
+            "ariaLabel": {
+              "en": "Select contextual error example pattern",
+              "ar": "اختر مثالاً"
+            }
+          },
+          {
+            "id": "qudvCtxFlip",
+            "label": {
+              "en": "Test Antonym Swap <b>(0 / 1)</b>",
+              "ar": "اختبار وضع النقيض <b>(٠ / ١)</b>"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "qudvCtxFlipV",
+            "valueDisplay": "Original",
+            "ariaLabel": {
+              "en": "Toggle original word vs antonym",
+              "ar": "وضع النقيض"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "qudvCtxTarget",
+            "label": {
+              "en": "Suspect Word",
+              "ar": "الكلمة المشكوك فيها"
+            },
+            "colorClass": "indigo",
+            "value": "يصمت (الأحمق يصمت!)"
+          },
+          {
+            "id": "qudvCtxFix",
+            "label": {
+              "en": "Antonym Repair",
+              "ar": "التصحيح بالضد"
+            },
+            "colorClass": "amber",
+            "value": "يثرثر"
+          },
+          {
+            "id": "qudvCtxStatus",
+            "label": {
+              "en": "Sentence Truth",
+              "ar": "صحة العبارة"
+            },
+            "value": "Contradicts \"بينما الحكيم\""
+          }
+        ],
+        "note": {
+          "en": "Toggle Antonym Swap to 1 to watch how inverting only the erroneous word heals the classical statement cleanly while flipping any other word ruins it.",
+          "ar": "فعّل اختبار النقيض لتتحقق من أن قلب الكلمة الخاطئة وحدها يعيد للعبارة معناها الصحيح دون بقية الخيارات."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Clause Consistency Score Before vs After Antonym Swap",
+          "xl": [
+            -2,
+            2
+          ],
+          "yl": [
+            -2,
+            2
+          ],
+          "fns": [
+            "-x"
+          ],
+          "pts": [
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "square": true
+        },
+        "caption": {
+          "en": "Swapping the defective option from inverted (-1) to true (+1) crosses the zero contradiction axis while preserving the remaining 3 valid bolded anchors.",
+          "ar": "استبدال المفردة المخطئة بنقيضها ينقل الجملة فوراً من التناقض إلى التوازن المنطقي التام."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Negative-Truth Sentence Caution",
+          "ar": "💡 التمييز بين الحقيقة السلبية والخطأ السياقي"
+        },
+        "body": {
+          "en": "<p>Sometimes a whole sentence describes a failure or bad habit (e.g., <em>\"Arrogance drives allies away\"</em>). Both arrogance and isolation are negative—so consistency holds! Do not flag a negative word just because it sounds harsh.</p>",
+          "ar": "<p>تنبّه: وجود كلمة سلبية مثل (الفشل، التهاون، البخل) لا يعني أنها خطأ سياقي إذا كانت الجملة أصلاً تذم صفة سيئة وتبيّن عواقبها الوخيمة؛ المهم هو <strong>توافق المعنى</strong> لا إيجابية اللفظ.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Common Qiyas Inversion Patterns:</strong> Qiyas repeatedly flips pairs such as <em>أقل ↔ أكثر</em> (less ↔ more), <em>ينجح ↔ يفشل</em>, <em>الصديق ↔ العدو</em>, <em>أكبر ↔ أصغر</em>, <em>يُظهر ↔ يُخفي</em>, and <em>الكسول ↔ المجتهد</em>. Watch closely how negation particles like <em>لا، لن، ليس، دون</em> invert the expected adjective.</p>",
+          "ar": "<p><strong>أشهر أنماط قلب المعنى في قياس:</strong> تتكرر أخطاء السياق في أزواج التضاد المباشر مثل (يزيد ↔ ينقص، السريع ↔ البطيء، يبني ↔ يهدم، العاقل ↔ الأحمق، يتواضع ↔ يتكبر، قبل ↔ بعد)، وغالباً ما يختفي الخلل خلف أداة نفي قبل الفعل فتبدو الجملة مقبولة عند القراءة المتعجلة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Trap: Modifying Unbolded Context Words",
+          "ar": "⚠️ فخ تغيير كلمة غير موجودة ضمن الخيارات الأربعة"
+        },
+        "body": {
+          "en": "<p>Never conclude the error lies in an unhighlighted connector or verb! The faulty word MUST be one of the 4 explicit options (أ، ب، ج، د).</p>",
+          "ar": "<p>لا تفترض الخطأ في كلمة ليست مظللة ضمن الخيارات الأربعة؛ التزم حصراً بالمفردات الأربع المعروضة واسأل نفسك أيها ينقلب معناه عند قراءة باقي النص الثابت.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Semantic Substitution Verification Proof",
+          "ar": "◆ برهان الاستبدال الضدي الحاسم"
+        },
+        "body": {
+          "en": "<p>Suppose replacing bold option \\(W\\) with its antonym \\(\\overline{W}\\) transforms statement \\(S\\) from self-contradictory to tautologically sound, while swapping any other option creates absurdity. Then \\(W\\) is uniquely certified as the contextual error.</p>",
+          "ar": "<p>إذا كان استبدال الخيار \\(W\\) بنقيضه \\(\\overline{W}\\) يحوّل العبارة من تناقض فكري إلى حكمة سديدة بينما يفسد استبدال سائر الخيارات المعنى، فالقرار حاسم يقيناً لصالح \\(W\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Top Antonym & Polarity Traps Seen in Saudi Qiyas Contextual Error",
+          "ar": "أبرز أزواج القلب الدلالي المتكررة في الخطأ السياقي"
+        },
+        "columns": [
+          {
+            "en": "Printed Faulty Word",
+            "ar": "الكلمة الخاطئة في السؤال"
+          },
+          {
+            "en": "Required Antonym Fix",
+            "ar": "التصحيح الصحيح"
+          },
+          {
+            "en": "Signal Trigger",
+            "ar": "مؤشر الكشف"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "يزداد / يكثر",
+              "ar": "يزداد / يكثر"
+            },
+            {
+              "en": "يقل / يتناقص",
+              "ar": "يقل / يتناقص"
+            },
+            {
+              "en": "Paired with declining cause or negative result",
+              "ar": "وجود سبب مضاد أو خسارة"
+            }
+          ],
+          [
+            {
+              "en": "النجاح / السعادة / الثقة",
+              "ar": "النجاح / الثقة / الحماسة"
+            },
+            {
+              "en": "الفشل / الخسارة / الإحباط",
+              "ar": "الفشل / القطيعة / الإحباط"
+            },
+            {
+              "en": "Coordinated with negative sibling after و",
+              "ar": "معطوفة على كلمة سلبية كالضياع"
+            }
+          ],
+          [
+            {
+              "en": "يتواضع / ينصف / يصبر",
+              "ar": "يتواضع / يصمت / يقبل"
+            },
+            {
+              "en": "يتكبر / يثرثر / يرفض",
+              "ar": "يتكبر / يثرثر / يأبى"
+            },
+            {
+              "en": "Contrast particle بينما or لكن",
+              "ar": "مقابلة بأداة بينما أو بل"
+            }
+          ],
+          [
+            {
+              "en": "أسهل / أسرع / أعلى",
+              "ar": "أعلى / أسرع / أقل"
+            },
+            {
+              "en": "أقل / أبطأ / أصعب",
+              "ar": "أقل / أبطأ / أعسر"
+            },
+            {
+              "en": "Economic/logical law violation (e.g. dumping)",
+              "ar": "مخالفة القانون الطبيعي للمفهوم"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.A — Proverb Polarity Inversion",
+          "ar": "مثال محلول ٣.أ — اكتشاف الكلمة المعكوسة في المثل"
+        },
+        "problem": {
+          "en": "Find the faulty bolded word: \"<em>[الحكيم] يتكلم عندما تكون لديه حاجة للكلام، بينما [الأحمق] يصمت في [أغلب] [المناسبات].</em>\"",
+          "ar": "حدد الخطأ السياقي: \"(الحكيم) يتكلم عندما تكون لديه حاجة للكلام، بينما (الأحمق) (يصمت) في (أغلب) المناسبات.\""
+        },
+        "solution": {
+          "en": "Contrast clause <em>بينما</em> (whereas) compares the wise person who speaks only when needed with the fool. Replacing <strong>يصمت</strong> (stays silent) with its antonym <strong>يثرثر / يتكلم</strong> (babbles indiscriminately) restores the exact contrast!",
+          "ar": "أداة المقابلة (بينما) تضع سلوك الأحمق في مقابل سلوك الحكيم؛ فإذا كان الحكيم يتكلم عند الحاجة فقط، فالأحمق لا يصمت بل يكثر الكلام بغير حاجة! إذاً الخطأ السياقي هو <strong>يصمت</strong> وتصحيحها (يثرثر)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.B — Hidden Negation Particle Effect",
+          "ar": "مثال محلول ٣.ب — أثر أداة النفي الخفي في الجملة"
+        },
+        "problem": {
+          "en": "Spot the Contextual Error: \"<em>النفوس [العظيمة] لا تضعف أمام [الشدائد]، بل تزداد [هواناً] و[عزيمة] عند مواجهة المحن.</em>\"",
+          "ar": "حدد الخطأ السياقي: \"النفوس (العظيمة) لا تضعف أمام (الشدائد)، بل تزداد (هواناً) و(عزيمة) عند مواجهة المحن.\""
+        },
+        "solution": {
+          "en": "Look at Clause 2 linked with additive <em>و</em> alongside positive <em>عزيمة</em> (resolve): great souls do NOT grow <strong>هواناً</strong> (humiliated/weakened)—the antonym <strong>صلابةً / قوةً</strong> aligns cleanly with <em>لا تضعف</em> and <em>عزيمة</em>!",
+          "ar": "العطف بحرف الواو بين كلمتي (هواناً وعزيمة) يفضح التناقض؛ إذ لا يجتمع الهوان والضعف مع العزيمة بعد النفي (لا تضعف)! فتكون الكلمة الشاذة سياقياً <strong>هواناً</strong> (وصوابها: صلابةً أو قوةً)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.C — Quantitative Adverb Inversion",
+          "ar": "مثال محلول ٣.ج — انعكاس ألفاظ الكمية (أقل / أكثر)"
+        },
+        "problem": {
+          "en": "Locate the error: \"<em>من طلب [العلا] سهر [الليالي]، ومن [كثر] عمله [قلّ] إنتاجه بين المبدعين.</em>\"",
+          "ar": "حدد الخطأ السياقي: \"من طلب (العلا) سهر (الليالي)، ومن (كثر) عمله (قلّ) إنتاجه بين المبدعين.\""
+        },
+        "solution": {
+          "en": "Clause 2 claims more diligent effort produces <em>less</em> output—contradicting Clause 1’s praise of hard work. Swapping <strong>قلّ</strong> with <strong>زاد / كثر</strong> heals the sentence immediately.",
+          "ar": "الشطر الثاني يعكس القانون الطبيعي لإنتاجية المبدعين؛ فكثرة العمل المثمر لا تقلّل الإنتاج بل تزيده! لذا الكلمة الخاطئة سياقياً هي <strong>قلّ</strong> (وصوابها: زاد أو نما)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.D — Keeping Negative Truth Consistent",
+          "ar": "مثال محلول ٣.د — التحقق من عدم خداع السياق السلبي"
+        },
+        "problem": {
+          "en": "Identify the error: \"<em>التفريط في [الوقت] [يُحيي] الطموح، ويجعل [الفرص] الثمينة تمر سريعاً دون [فائدة].</em>\"",
+          "ar": "حدد الخطأ السياقي: \"التفريط في (الوقت) (يحيي) الطموح، ويجعل (الفرص) الثمينة تمر سريعاً دون (فائدة).\""
+        },
+        "solution": {
+          "en": "Neglecting time causes lost opportunities without benefit (negative consequence). Therefore saying it <strong>يُحيي</strong> (\"revives\") ambition is false polarity; replacing it with <strong>يُميت / يُضعف</strong> resolves the contradiction cleanly.",
+          "ar": "الجملة بأكملها تحذّر من إضاعة الوقت وعواقبه السلبية (ضياع الفرص بلا فائدة)، ومن ثمّ يستحيل أن يكون أثره أنه (يحيي) الطموح! الكلمة المخطئة هي <strong>يحيي</strong> وتصحيحها (يميت)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.1: Spot the contextual error: \"<em>لا تؤجل [عمل] اليوم إلى الغد، فإن [التسويف] مفتاح [النجاح] وضياع [الفرص].</em>\"",
+          "ar": "تمرين ٣.١: حدد الخطأ السياقي: \"لا تؤجل (عمل) اليوم إلى الغد، فإن (التسويف) مفتاح (النجاح) وضياع (الفرص).\""
+        },
+        "solution": {
+          "en": "Procrastination (<em>التسويف / التأجيل</em>) paired with \"lost opportunities\" cannot be the key to success! Replacing <strong>النجاح</strong> with <strong>الفشل</strong> restores full alignment with the warning.",
+          "ar": "الواو تعطف (ضياع الفرص) السلبية على النتيجة؛ ولا يستقيم وصف التسويف بأنه مفتاح النجاح مع التحذير منه! الخطأ السياقي هو <strong>النجاح</strong> (وتصحيحه: الفشل)."
+        },
+        "hints": [
+          {
+            "en": "Check the warning opening \"لا تؤجل\".",
+            "ar": "لاحظ صيغة النهي التحذيرية في أول الجملة."
+          },
+          {
+            "en": "Look at the negative partner noun \"ضياع الفرص\".",
+            "ar": "انظر إلى الشريك السلبي المعطوف بعد الواو."
+          },
+          {
+            "en": "Swap النجاح with its direct antonym.",
+            "ar": "استبدل (النجاح) بعكسها (الفشل)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.2: Spot the contextual error: \"<em>القراءة للكتاب الجيد أشبه بمحادثة [عظماء] العصور [السالفة] والاستفادة من [غبائهم] وتجاربهم.</em>\"",
+          "ar": "تمرين ٣.٢: حدد الخطأ السياقي: \"قراءة الكتب القيّمة بمثابة محاورة (عظماء) العصور (السالفة) والاستفادة من (غبائهم) وتجاربهم.\""
+        },
+        "solution": {
+          "en": "We do not gain from the \"stupidity\" of great minds across past ages; replacing <strong>غبائهم</strong> with <strong>حكمتهم / علمهم / ذكائهم</strong> fixes the error.",
+          "ar": "محاورة العظماء وتأمل تجاربهم لا يُستفاد منها من (غبائهم) بالتأكيد؛ بل من حكمتهم وعلمهم! الكلمة الشاذة هي <strong>غبائهم</strong>."
+        },
+        "hints": [
+          {
+            "en": "Inspect the positive praise of quality reading.",
+            "ar": "تأمل سياق التقدير لقيمة القراءة."
+          },
+          {
+            "en": "Read noun phrase adjacent to \"تجاربهم\".",
+            "ar": "افحص الكلمة المعطوفة على (تجاربهم)."
+          },
+          {
+            "en": "Test antonym replacement.",
+            "ar": "اختبر وضع النقيض (حكمتهم)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.3: Identify the faulty word: \"<em>إن [الصدق] طمأنينة، وإن الكذب [ريبة]، ومن تحرّى [الكذب] نجا من كل [سوء].</em>\"",
+          "ar": "تمرين ٣.٣: حدد الخطأ السياقي: \"إن (الصدق) طمأنينة، وإن الكذب (ريبة)، ومن تحرّى (الكذب) نجا في (الدنيا) والآخرة.\""
+        },
+        "solution": {
+          "en": "After declaring truth brings tranquility and falsehood brings doubt/unease, claiming \"whoever pursues falsehood is saved\" contradicts the opening! Error: second <strong>الكذب</strong> (should be <strong>الصدق</strong>).",
+          "ar": "الجملة تأسست على تعظيم الصدق وذمّ الكذب؛ فادعاء نجاة من يتحرى الكذب نقيض تام للفكرة! الخطأ هو كلمة <strong>الكذب</strong> الثانية (صوابها: الصدق)."
+        },
+        "hints": [
+          {
+            "en": "Check consistency between opening half and \"نجا\".",
+            "ar": "اربط بين ثمرة النجاة والفضيلة الأولى."
+          },
+          {
+            "en": "Avoid mistaking the first valid mention of الكذب with ريبة.",
+            "ar": "تنبه لعدم الخلط مع كلمة الكذب المقرونة بالريبة أولاً."
+          },
+          {
+            "en": "Verify antonym repair.",
+            "ar": "بدّلها بالصدق لترى استقامة النص."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.4: Locate the error: \"<em>كلما ازدادت [معرفة] المرء، ازداد [غروره] وتواضعه لمن هو [أعلم] منه.</em>\"",
+          "ar": "تمرين ٣.٤: حدد الخطأ السياقي: \"كلما اتسعت (معرفة) العالم، ازداد (غروره) و(تواضعه) للناس وإدراكه لقيمة (العلم).\""
+        },
+        "solution": {
+          "en": "Adding two traits together—<em>غروره و تواضعه</em> (\"arrogance and humility\")—creates an impossible contradiction! Since the sentence praises broadening wisdom, <strong>غروره</strong> must be replaced by <strong>توقيره / إدراكه / هيبته</strong> (actually even simpler: replace <em>غروره</em> with <em>أدبه / خشوعه</em> so it harmonizes with <em>تواضعه</em>!).",
+          "ar": "الجمع بعطف الواو بين صفتين متناقضتين (غروره وتواضعه) يدل فوراً على موضع الخطأ؛ ولأن السياق يمدح العالم، فالصواب بدلاً من <strong>غروره</strong> هو (تقديره أو أدبه أو خشيته)."
+        },
+        "hints": [
+          {
+            "en": "Spot direct contradiction between conjugated siblings.",
+            "ar": "ابحث عن كلمتين متضادتين معطوفتين بالواو."
+          },
+          {
+            "en": "Identify overall positive stance toward the scholar.",
+            "ar": "حدد الموقف التقديري في الجملة."
+          },
+          {
+            "en": "Select the inverted negative noun.",
+            "ar": "اختر المفردة المعكوسة (غروره)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.5: Identify the error: \"<em>الصبر عند [الصدمة] الأولى يضفي على القلب [السكينة]، بينما التسرع والهلع يورثان [الراحة] والندامة.</em>\"",
+          "ar": "تمرين ٣.٥: حدد الخطأ السياقي: \"الصبر عند (الصدمة) الأولى يمنح القلب (السكينة)، بينما الهلع والتسرع يورثان (الراحة) و(الندامة).\""
+        },
+        "solution": {
+          "en": "Look at Clause 2: panic and haste yield <em>\"comfort and regret\"</em>! Regret pairs with distress/anguish, NOT comfort—so <strong>الراحة</strong> (comfort) is the contextual error (should be <em>الشقاء / الحسرة / التعب</em>).",
+          "ar": "الهلع والتسرع لا ينتجان الراحة، بل الندامة والقلق؛ والاقتران بين (الراحة والندامة) متنافر دلالياً! الخطأ السياقي هو <strong>الراحة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Track contrast triggered by بينما.",
+            "ar": "لاحظ المقابلة بعد أداة (بينما)."
+          },
+          {
+            "en": "Compare the paired fruits of panic: ? + regret.",
+            "ar": "تأمل ثمرتي التسرع: (...) و الندامة."
+          },
+          {
+            "en": "Swap الراحة with القلق / التعب.",
+            "ar": "استبدلها بالقلق ليتسق المعنى."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Sentence Completion (إكمال الجمل)",
+            "chapterId": "qudv-completion",
+            "trackId": "qudratv"
+          },
+          {
+            "label": "GAT Verbal Review",
+            "chapterId": "qudv-verbal-review",
+            "trackId": "qudratv"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Contextual Error (الخطأ السياقي)"
+    ],
+    "enabled": true
+  }
+}

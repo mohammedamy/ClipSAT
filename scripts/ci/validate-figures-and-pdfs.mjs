@@ -41,9 +41,10 @@ for (const tr of fs.readdirSync(tpRoot).sort()) {
   }
 }
 
-// Verify all 768 PDFs >= 35 KB and 0 stray notebooks / unrendered linalg headers
+// Verify all 768+ PDFs >= 35 KB, all manifest.json links exist on disk, and 0 stray notebooks
 const dlRoot = path.join(ROOT, 'public', 'downloads');
 let pdfCount = 0;
+let manifestLinkCount = 0;
 for (const tr of fs.readdirSync(dlRoot).sort()) {
   const dp = path.join(dlRoot, tr);
   if (!fs.statSync(dp).isDirectory()) continue;
@@ -52,6 +53,21 @@ for (const tr of fs.readdirSync(dlRoot).sort()) {
     const sz = fs.statSync(path.join(dp, f)).size;
     if (sz < 35000) {
       errors.push(`Stub PDF (< 35 KB): public/downloads/${tr}/${f} (${sz} bytes)`);
+    }
+  }
+  const mfPath = path.join(dp, 'manifest.json');
+  if (fs.existsSync(mfPath)) {
+    const mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+    for (const item of mf) {
+      for (const fld of ['worksheet', 'answerkey']) {
+        if (!item || !item[fld]) continue;
+        manifestLinkCount++;
+        const rel = String(item[fld]).replace(/^\/downloads\/[^/]+\//, '');
+        const abs = path.join(dp, rel);
+        if (!fs.existsSync(abs) || fs.statSync(abs).size < 1024) {
+          errors.push(`Broken manifest link in public/downloads/${tr}/manifest.json (${item.num || item.title} ${fld}): missing ${item[fld]}`);
+        }
+      }
     }
   }
 }
@@ -68,4 +84,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`✅ CI Gate #6 PASSED: All figures, ${wsCount} worksheets & ${pdfCount} PDFs (>= 35 KB) verified.`);
+console.log(`✅ CI Gate #6 PASSED: All figures, ${wsCount} worksheets, ${pdfCount} PDFs (>= 35 KB) & ${manifestLinkCount} manifest links verified.`);

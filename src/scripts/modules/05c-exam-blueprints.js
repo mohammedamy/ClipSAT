@@ -189,6 +189,22 @@
         T('Deductive Logic & Syllogisms (الاستدلال المنطقي)',10,'Aristotelian syllogisms, conditional contrapositives, Euler Venn partitions, quantifier negation, ordering puzzles',['Logical & Analytical Deduction']),
         T('Sequences & Matrix Patterns',8,'arithmetic/geometric steps, second differences, interleaved odd/even patterns, 3x3 matrix rules, Gauss series',['Sequences & Matrix Patterns']),
         T('Data Interpretation, Counting & Probability',8,'table cohorts, weighted means, sector graphs, combinatorics, committee probability',['Data Interpretation, Statistics & Probability'])]},
+    qudratv:{source:'ETEC / Qiyas GAT Qudrat Verbal (القدرات العامة — القسم اللفظي): Digital CBT & Paper verbal assessment across Verbal Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Reading Comprehension & Hijri Centuries.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Verbal Analogies (التناظر اللفظي)',26,'right-to-left bridge directions across part-whole, cause-effect, tool-function, gradation, antonymy and worker-product pairs',['Verbal Analogies (التناظر اللفظي)']),
+        T('Sentence Completion (إكمال الجمل)',18,'discourse connectors, contrast pivots and Arabic grammatical agreement across paired blanks',['Sentence Completion (إكمال الجمل)']),
+        T('Contextual Error (الخطأ السياقي)',16,'clause splitting and antonym replacement diagnostics in proverbs and prose',['Contextual Error (الخطأ السياقي)']),
+        T('Association & Odd-One-Out (المفردة الشاذة)',12,'narrow taxonomy classification and classical Arabic philological pairing',['Association & Odd-One-Out (الارتباط والمفردة الشاذة)']),
+        T('Reading Comprehension, Centuries & Root Synthesis',28,'title scope, grammatical pronoun reference, causal/detail links, 00-boundary Hijri centuries and confusable roots',['Reading Comprehension (استيعاب المقروء)','Hijri Centuries, Decades & Passage Logic','Integrated Verbal Synthesis & Traps'])]},
+    pgatv:{source:'ETEC / Qiyas Post-Graduate PGAT Verbal & Critical Reasoning (قدرات الجامعيين — القسم اللفظي والتفكير النقدي): Scholarly Analogies, Academic Completion, Context Error, Outliers, Research Reading, Critical Reasoning & Verbal Deduction.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Graduate Analogies & Academic Completion',22,'epistemic method bridges, prerequisite integrity pairs and academic discourse collocations',['Graduate Academic Analogies','Academic Sentence Completion']),
+        T('Scientific Context Error & Classification',18,'methodological contradictions, statistical/logic vs fallacy taxonomies',['Scientific & Intellectual Contextual Error','Conceptual Classification & Odd-One-Out']),
+        T('Deep Research Reading Comprehension',22,'confounder bounds, meta-analysis synthesis, citation discipline and pronoun clarity',['Deep Research Reading Comprehension']),
+        T('Critical Reasoning, Assumptions & Fallacies',22,'Negation Test necessary assumptions, alternative causes, paradox resolution and formal fallacies',['Critical Reasoning, Assumptions & Fallacies']),
+        T('Verbal Deduction & Quantified Inferences',16,'Aristotelian syllogisms, quantifier limits, modus tollens contrapositives and Venn set unions',['Verbal Deduction & Quantified Inferences'])]},
     /* Cambridge International AS & A Level Mathematics 9709, syllabus 2026–2027 (content unchanged in
        2028–2030). Cambridge publishes no topic weighting, so each topic is weighted by its number of
        learning outcomes in the syllabus (Paper 1: 34, Paper 3: 41). AO balance is the published
@@ -734,6 +750,14 @@
   B['PGAT Single Section Sprint (24 Qs · 25 min)'] = B['pgat'];
   B['PGAT Logic, Sequences & Spatial Drill (30 Qs)'] = B['pgat'];
   B['PGAT Quantitative (English Medium)'] = B['pgat'];
+  B['ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation'] = B['qudratv'];
+  B['GAT Verbal Single CBT Section (24 Q · 25 min)'] = B['qudratv'];
+  B['Qiyas Verbal Analogies & Context Errors Sprint (30 Q)'] = B['qudratv'];
+  B['Qudrat Verbal (English Medium)'] = B['qudratv'];
+  B['ETEC / Qiyas PGAT Verbal & Critical Reasoning — Full CBT Simulation'] = B['pgatv'];
+  B['PGAT Critical Reasoning & Verbal Deduction Sprint (24 Q · 25 min)'] = B['pgatv'];
+  B['PGAT Academic Reading & Scholarly Context Drill (30 Q)'] = B['pgatv'];
+  B['PGAT Verbal (English Medium)'] = B['pgatv'];
   B['SAAT Tahsili Mathematics'] = B['tahsili'];
   B['SAAT Tahsili — Mathematics'] = B['tahsili'];
   B['Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation'] = B['tahsili'];
@@ -802,7 +826,16 @@
     'est ii — mathematics level 2':'est2l2',
     'est ii mathematics level 2':'est2l2',
     'qudrat':'qudrat',
+    'qudratv':'qudratv',
+    'etec qiyas gat qudrat verbal full verbal simulation':'qudratv',
+    'gat verbal single cbt section 24 q 25 min':'GAT Verbal Single CBT Section (24 Q · 25 min)',
+    'qiyas verbal analogies context errors sprint 30 q':'Qiyas Verbal Analogies & Context Errors Sprint (30 Q)',
     'pgat':'pgat',
+    'pgatv':'pgatv',
+    'post graduate qudrat verbal pgatv':'pgatv',
+    'etec qiyas pgat verbal critical reasoning full cbt simulation':'pgatv',
+    'pgat critical reasoning verbal deduction sprint 24 q 25 min':'PGAT Critical Reasoning & Verbal Deduction Sprint (24 Q · 25 min)',
+    'pgat academic reading scholarly context drill 30 q':'PGAT Academic Reading & Scholarly Context Drill (30 Q)',
     'post graduate qudrat pgat':'pgat',
     'etec qiyas pgat post graduate general aptitude test':'pgat',
     'pgat single section sprint 24 qs 25 min':'PGAT Single Section Sprint (24 Qs · 25 min)',
@@ -923,6 +956,8 @@
     if(/est\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'est2l2';
     if(/est\s*2|est\s*ii/.test(norm)) return 'est2';
     if(/est/.test(norm)) return 'est';
+    if(/pgatv|post[\s-]*graduate.*verbal/.test(norm)) return 'pgatv';
+    if(/qudratv|qudrat.*verbal|gat.*verbal/.test(norm)) return 'qudratv';
     if(/pgat|post[\s-]*graduate.*qudrat/.test(norm)) return 'pgat';
     if(/qudrat|gat/.test(norm)) return 'qudrat';
     if(/tahsili|saat/.test(norm)) return 'tahsili';

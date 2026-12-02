@@ -61,10 +61,7 @@
           var safeAk = _safeSlug(d.answerkey);
           var safeLang = (d.lang === 'ar') ? 'ar' : 'en';
           var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-          var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
-          var base = isProdNoCdn
-            ? ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + safeTrack + '/')
-            : (cdnPrefix + '/downloads/' + safeTrack + '/');
+          var base = cdnPrefix + '/downloads/' + safeTrack + '/';
           var isExam = Boolean(d.isFullExam);
           var isSatBank = Boolean(d.cbtBankTier);
           var wsLabel = d.wsLabel || (isExam ? t.exam : t.ws);
@@ -176,9 +173,15 @@
       }
       return r.text().then(function(html){
         var origin = (typeof location !== 'undefined' && location.origin) ? location.origin : 'https://clipsat.org';
+        var relDir = (rel && rel.indexOf('/') >= 0) ? rel.slice(0, rel.lastIndexOf('/') + 1) : '';
+        var dlDirUrl = origin + '/downloads/' + relDir;
         var patched = html
           .replace(/((?:href|src)=["'])\/(?!\/)/gi, '$1' + origin + '/')
-          .replace(/<head([^>]*)>/i, '<head$1><base href="' + origin + '/">');
+          .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|mailto:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
+            var addTop = /\btarget\s*=/i.test(pre + post) ? '' : ' target="_top"';
+            return '<a' + pre + dlDirUrl + fileHref + post + addTop + '>';
+          })
+          .replace(/<head([^>]*)>/i, '<head$1><base href="' + dlDirUrl + '">');
         var blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
         var blobUrl = URL.createObjectURL(blob);
         if(win && !win.closed) win.location.replace(blobUrl);
@@ -232,7 +235,8 @@ function openLegal(which){
   var lazyBody = targetBox && targetBox.querySelector('.legal-lazy-body');
   if(lazyBody && !lazyBody.dataset.loaded){
     lazyBody.innerHTML = '<p style="opacity:.7">Loading…</p>';
-    var url = (which === 'terms') ? '/terms/' : '/privacy/';
+    var isAr = document.documentElement && document.documentElement.lang === 'ar';
+    var url = (which === 'terms') ? (isAr ? '/ar/terms/' : '/terms/') : (isAr ? '/ar/privacy/' : '/privacy/');
     fetch(url).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
       if(!html) return;
       var doc = new DOMParser().parseFromString(html, 'text/html');
@@ -257,8 +261,58 @@ function closeLegal(){
   }
 }
 
-/* ── Cookie & Advertising Consent Management ───────────────────────── */
+/* ── Cookie, Consent Mode v2 & Advertising Consent Management ──────────────── */
 var CONSENT_KEY = 'clipsat_cookie_consent';
+
+function _csGtag() {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(arguments);
+}
+
+(function initGoogleConsentModeDefault() {
+  try {
+    _csGtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    _csGtag('set', 'ads_data_redaction', true);
+  } catch (e) {}
+})();
+
+function updateGoogleConsentMode(choice) {
+  try {
+    var granted = (choice === 'accepted') ? 'granted' : 'denied';
+    _csGtag('consent', 'update', {
+      ad_storage: granted,
+      analytics_storage: granted,
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  } catch (e) {}
+}
+
+window.isAdSenseEligiblePage = function () {
+  try {
+    var tid = String(window.CLIPSAT_TRACK || '').toLowerCase();
+    var p = (typeof location !== 'undefined' && location.pathname) ? String(location.pathname) : '/';
+    var blockedTracks = { account: 1, privacy: 1, terms: 1, cookies: 1, contact: 1, pricing: 1, calculator: 1, '404': 1, 'dev-content-preview': 1 };
+    if (blockedTracks[tid]) return false;
+    if (/^\/(?:ar\/)?(?:account|privacy|terms|cookies|contact|pricing|calculator|dev-content-preview)(?:\/|$)/i.test(p) || /404(?:\.html)?$/i.test(p)) {
+      return false;
+    }
+    var mock = document.getElementById('mock-exam-overlay');
+    if (mock && (mock.classList.contains('active') || mock.style.display === 'flex')) return false;
+    var mainEl = document.querySelector('main');
+    if (!mainEl) return false;
+    var txtLen = (mainEl.textContent || '').replace(/\s+/g, ' ').trim().length;
+    return txtLen >= 400;
+  } catch (e) {
+    return false;
+  }
+};
 
 window.getCookieConsent = function(){
   try { return localStorage.getItem(CONSENT_KEY); } catch(e){ return null; }
@@ -266,6 +320,7 @@ window.getCookieConsent = function(){
 
 window.setCookieConsent = function(choice){
   try { localStorage.setItem(CONSENT_KEY, choice); } catch(e){}
+  updateGoogleConsentMode(choice);
   var banner = document.getElementById('cookieConsentBanner');
   if(banner) banner.style.display = 'none';
   if(document.body) document.body.classList.remove('cookie-banner-open');
@@ -287,7 +342,8 @@ window.openCookieConsent = function(){
 
 window.loadConsentedScripts = function(){
   if(window.getCookieConsent() !== 'accepted') return;
-  if(window._adSenseClientId && !document.getElementById('google-adsense-script')){
+  updateGoogleConsentMode('accepted');
+  if(window._adSenseClientId && !document.getElementById('google-adsense-script') && window.isAdSenseEligiblePage()){
     window.adsbygoogle = window.adsbygoogle || [];
     window.adsbygoogle.requestNonPersonalizedAds = 1;
     var s = document.createElement('script');
@@ -314,6 +370,8 @@ function initCookieConsent(){
     }
   } else if(consent === 'accepted'){
     window.loadConsentedScripts();
+  } else {
+    updateGoogleConsentMode('essential');
   }
 }
 

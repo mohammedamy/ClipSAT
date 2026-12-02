@@ -158,9 +158,18 @@
   <div id="google-auth-modal" role="dialog" aria-modal="true" aria-label="Connect Google Account" inert onclick="if(event.target===this)closeGoogleAuthModal()">
     <div id="google-auth-box">
       <button class="cloud-auth-close" onclick="closeGoogleAuthModal()" aria-label="✕ — Close">✕</button>
-      <h3>🔗 Connect Google Account</h3>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <img src="/clipsat-mark-header.png" alt="ClipSAT" width="28" height="32" style="border-radius:6px;flex-shrink:0">
+        <div>
+          <div style="font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">ClipSAT · clipsat.org</div>
+          <h3 style="margin:0;font-size:1.1rem">Connect Google Account</h3>
+        </div>
+      </div>
       <div id="google-auth-explain"></div>
       <button class="cloud-auth-send" onclick="window.googleAuthContinue()">Continue with Google</button>
+      <p style="font-size:.74rem;line-height:1.45;color:var(--muted);margin:10px 0 0;text-align:center">
+        Use adheres to the Google API Services User Data Policy. Review our <a href="/privacy/#google-api-disclosure" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">Privacy Policy &amp; Limited Use Disclosure</a> and <a href="/terms/" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">Terms of Service</a>.
+      </p>
       <p id="google-auth-status" class="cloud-auth-status"></p>
     </div>
   </div>
@@ -459,9 +468,11 @@
     <option value="olympiad">Contest Math &amp; Olympiad</option>
   </optgroup>
   <optgroup label="National &amp; Bilingual">
-    <option value="qudrat">GAT Qudrat</option>
+    <option value="qudrat">GAT Qudrat (Quantitative)</option>
+    <option value="qudratv">GAT Qudrat (Verbal · اللفظي)</option>
     <option value="tahsili">SAAT Tahsili</option>
-    <option value="pgat">Post-Graduate Qudrat (PGAT)</option>
+    <option value="pgat">Post-Graduate Qudrat (PGAT Quant)</option>
+    <option value="pgatv">PGAT Verbal &amp; Critical Reasoning</option>
     <option value="gaten">English GAT &amp; SAAT (Qiyas)</option>
   </optgroup>
 <!-- @ENDSECTION:navSelect -->

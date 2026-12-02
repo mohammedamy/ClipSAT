@@ -32,7 +32,7 @@ eleventyExcludeFromCollections: true
   <main class="card" id="nfCard">
     <div class="code" id="nfCode">404</div>
     <h1 id="nfTitle">Page not found · الصفحة غير موجودة</h1>
-    <p id="nfDesc">The page you requested could not be found, or its link may have moved to one of ClipSAT's 50 curriculum routes.</p>
+    <p id="nfDesc">The page you requested could not be found, or its link may have moved to one of ClipSAT's 52 curriculum routes.</p>
     <div class="actions" id="nfActions">
       <a class="btn primary" href="/">ClipSAT Home · الرئيسية</a>
       <a class="btn secondary" href="/calculator/">Calculator · الحاسبة</a>
@@ -46,7 +46,7 @@ eleventyExcludeFromCollections: true
         appc:1,apstats:1,ibsl:1,ibhl:1,'ib-myp':1,'ib-aa-sl':1,'ib-ai-sl':1,'ib-aa-hl':1,'ib-ai-hl':1,'ib-hl-p3':1,linalg:1,mvc:1,odes:1,addmath:1,mathai:1,
         edexcel:1,'edexcel-4ma1-f':1,'edexcel-4ma1-h':1,'edexcel-4xma1':1,'edexcel-4mb1':1,'edexcel-4pm1':1,
         'alevel-p1':1,'alevel-p2':1,'alevel-p3':1,'alevel-m':1,'alevel-s1':1,'alevel-s2':1,
-        pgat:1,gaten:1,olympiad:1,pricing:1,calculator:1,about:1,trust:1,privacy:1,terms:1,cookies:1
+        pgat:1,pgatv:1,qudratv:1,gaten:1,olympiad:1,pricing:1,calculator:1,about:1,trust:1,privacy:1,terms:1,cookies:1
       };
       var raw = (window.location.hash || '').replace(/^#/, '').replace(/^view-/, '').toLowerCase();
       if (raw && Object.prototype.hasOwnProperty.call(ALLOW, raw)) {
@@ -117,9 +117,15 @@ eleventyExcludeFromCollections: true
         }
         return r.text().then(function(html){
           var origin = (window.location && window.location.origin) ? window.location.origin : 'https://clipsat.org';
+          var relDir = relPath.indexOf('/') >= 0 ? relPath.slice(0, relPath.lastIndexOf('/') + 1) : '';
+          var dlDirUrl = origin + '/downloads/' + relDir;
           var patched = html
             .replace(/((?:href|src)=["'])\/(?!\/)/gi, '$1' + origin + '/')
-            .replace(/<head([^>]*)>/i, '<head$1><base href="' + origin + '/">');
+            .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|mailto:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
+              var addTop = /\btarget\s*=/i.test(pre + post) ? '' : ' target="_top"';
+              return '<a' + pre + dlDirUrl + fileHref + post + addTop + '>';
+            })
+            .replace(/<head([^>]*)>/i, '<head$1><base href="' + dlDirUrl + '">');
           var blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
           var blobUrl = URL.createObjectURL(blob);
           if (card) card.style.display = 'none';
@@ -138,7 +144,7 @@ eleventyExcludeFromCollections: true
       }).catch(function(){
         if (codeEl) codeEl.textContent = '404';
         if (titleEl) titleEl.textContent = 'Page not found · الصفحة غير موجودة';
-        if (descEl) descEl.textContent = 'The requested document could not be loaded. Use ClipSAT Home below to browse all 49 curriculum tracks.';
+        if (descEl) descEl.textContent = 'The requested document could not be loaded. Use ClipSAT Home below to browse all 52 curriculum routes.';
       });
     })();
   </script>

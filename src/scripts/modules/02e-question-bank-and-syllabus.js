@@ -13,7 +13,7 @@
     qudrat:1, tahsili:1, sat:1, act:1, aslevel:1, a2level:1,
     est:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1, precalc:1,
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
-    addmath:1, mathai:1, edexcel:1, pgat:1, gaten:1, olympiad:1
+    addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1
   };
   var SUB_BANK={'edexcel-4ma1-f':'edexcel','edexcel-4ma1-h':'edexcel','edexcel-4xma1':'edexcel','edexcel-4mb1':'edexcel','edexcel-4pm1':'addmath','alevel-p1':'aslevel','alevel-p2':'aslevel','alevel-m':'aslevel','alevel-s1':'aslevel','alevel-p3':'a2level','alevel-s2':'a2level','ib-myp':'ibsl','ib-aa-sl':'ibsl','ib-ai-sl':'ibsl','ib-aa-hl':'ibhl','ib-ai-hl':'ibhl','ib-hl-p3':'ibhl'};
   window.VALID_BANK_TRACKS = VALID_BANK_TRACKS;
@@ -437,6 +437,20 @@
       {id:'pgat-qc', label:'Graduate Quantitative Comparisons (المقارنات الكمية)', tags:['comparison','qc','inequalities','powers'], examWeight:28, chapterId:'pgat-quant-comparisons'},
       {id:'pgat-logic-seq', label:'Deductive Logic, Syllogisms, Sequences & Matrices', tags:['logic','syllogism','venn','sequences','matrices'], examWeight:27, chapterId:'pgat-logic-deduction'},
       {id:'pgat-spatial-data', label:'Spatial Geometry, Cube Nets & Data Analysis', tags:['spatial','cube-net','geometry','statistics','probability'], examWeight:20, chapterId:'pgat-geometry-spatial'}
+    ]});
+
+    R({viewId:'qudratv', name:'GAT Qudrat Verbal (القدرات اللفظي)', topics:[
+      {id:'qudv-an-cp', label:'Verbal Analogies & Completion', tags:['analogies','completion'], examWeight:35, chapterId:'qudv-analogies'},
+      {id:'qudv-cx-od', label:'Contextual Error & Odd-One-Out', tags:['contextual-error','odd-word'], examWeight:25, chapterId:'qudv-context-error'},
+      {id:'qudv-rd', label:'Reading Comprehension Passages', tags:['reading'], examWeight:25, chapterId:'qudv-reading-comp'},
+      {id:'qudv-ct-rv', label:'Hijri Centuries & Root Synthesis', tags:['centuries','review'], examWeight:15, chapterId:'qudv-centuries-dates'}
+    ]});
+
+    R({viewId:'pgatv', name:'PGAT Verbal & Critical (قدرات الجامعيين اللفظي)', topics:[
+      {id:'pgatv-an-cp', label:'Graduate Analogies & Completion', tags:['analogies','completion'], examWeight:25, chapterId:'pgatv-analogies'},
+      {id:'pgatv-cx-od', label:'Scholarly Context Error & Outliers', tags:['contextual-error','odd-word'], examWeight:20, chapterId:'pgatv-context-error'},
+      {id:'pgatv-rd', label:'Deep Research Reading Comprehension', tags:['reading'], examWeight:25, chapterId:'pgatv-reading-comp'},
+      {id:'pgatv-cr-dd', label:'Critical Reasoning & Deduction', tags:['critical-reasoning','deduction'], examWeight:30, chapterId:'pgatv-critical-arg'}
     ]});
 
     R({viewId:'act2l2', name:'ACT Subject Test Math 2', topics:[

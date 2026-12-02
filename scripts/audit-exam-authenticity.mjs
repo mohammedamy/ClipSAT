@@ -23,7 +23,7 @@ const { validateFigureSpec } = require('./lib/exam-diagrams');
 
 const ROOT = path.join(__dirname, '..');
 const TARGET_TRACKS = [
-  'sat', 'qudrat', 'tahsili', 'pgat', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
+  'sat', 'qudrat', 'qudratv', 'tahsili', 'pgat', 'pgatv', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
   'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2',
   'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
@@ -333,6 +333,15 @@ function auditTrack(track) {
     if (chGeo && (chGeo.svg / Math.max(1, chGeo.total)) * 100 < 65) errors.push('PGAT Spatial/Geometry chapter SVG ratio < 65%');
     const chData = byChapter.get('pgat-data-probability');
     if (chData && (chData.table / Math.max(1, chData.total)) * 100 < 55) errors.push('PGAT Data/Prob chapter Table ratio < 55%');
+  }
+
+  if (track === 'qudratv' || track === 'pgatv') {
+    if (pool.length < 1200) errors.push(`${track} pool < 1200 (got ${pool.length})`);
+    const calcViol = pool.filter((q) => q.calc !== false).length;
+    if (calcViol > 0) errors.push(`${track} has ${calcViol} items with calc != false`);
+    if (svgPct < 15) errors.push(`${track} SVG figure ratio ${svgPct.toFixed(1)}% < 15.0%`);
+    if (tablePct < 20) errors.push(`${track} Table ratio ${tablePct.toFixed(1)}% < 20.0%`);
+    if (svgPct + tablePct < 40) errors.push(`${track} combined visual+table ratio ${(svgPct + tablePct).toFixed(1)}% < 40.0%`);
   }
 
   if (track === 'tahsili') {

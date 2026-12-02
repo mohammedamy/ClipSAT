@@ -181,6 +181,10 @@ for (const pf of pdfs) {
 }
 const mf = JSON.parse(fs.readFileSync(path.join(dlDir, 'manifest.json'), 'utf8'));
 assert.strictEqual(mf.length, 36, `Expected 36 entries in manifest.json (16 worksheets + 20 full exams), got ${mf.length}`);
+for (const entry of mf) {
+  assert(fs.existsSync(path.join(dlDir, entry.worksheet)), `PGAT manifest missing worksheet: ${entry.worksheet}`);
+  assert(fs.existsSync(path.join(dlDir, entry.answerkey)), `PGAT manifest missing answerkey: ${entry.answerkey}`);
+}
 ok(`Worksheets & Downloads verified: 16 JSONs, 32 PDFs (>= 35 KB), 20 full exams, 36 manifest entries`);
 
 // 6. Square-Lattice Explorers & Mock Exam Mode Execution Check

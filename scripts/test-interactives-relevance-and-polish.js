@@ -39,7 +39,7 @@ console.log('\n── Test Suite: 100% Interactives & Figures Relevance, Respons
 const tracks = fs.readdirSync(CONTENT_DIR)
   .filter((d) => fs.statSync(path.join(CONTENT_DIR, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 33, 'Expected 33 curriculum tracks');
+assert.strictEqual(tracks.length, 35, 'Expected 35 curriculum tracks');
 
 let totalChapters = 0;
 let totalExplorers = 0;

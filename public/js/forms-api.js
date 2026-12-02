@@ -1,42 +1,15 @@
 /**
- * ClipSAT Forms API  v1.1
- * ════════════════════════════════════════════════════════════════════════
- * Thin wrapper around the Google Forms REST API — plain fetch() calls, no
- * gapi client library. ClipSAT only ever needs 3 Forms endpoints
- * (forms.create, forms.batchUpdate, forms.responses.list), so hand-written
- * wrappers are less code and easier to debug than pulling in the full
- * discovery-doc-driven gapi.client for that.
- *
- * Questions with real math (\( \)/\[ \]) get an actual rendered image on
- * the question stem — via math-image.js's render→Drive-upload pipeline —
- * since Google Forms cannot render LaTeX/KaTeX at all. Answer choices
- * NEVER get an image (the Forms API has no such field on a choice option),
- * so they always go through mathToPlainText() below instead; a question
- * with no math in its text skips the image pipeline entirely (no point
- * rendering a picture of plain English).
- *
- * Scopes required: forms.body (create/edit), forms.responses.readonly
- * (results dashboard), plus math-image.js's drive.file (image uploads) —
- * all requested together by quiz-capture-ui.js whenever any "Create Google
- * Form" action starts. See google-integration.js's incremental-scope design.
- *
- * Public API — window.ClipSATForms
- * ─────────────────────────────────
- *   .SCOPES                        → every scope this module (+ math-image.js) needs
- *   .createFromQuiz(quizData, onProgress?) → Promise<{formId, responderUri, editUri}>
- *       onProgress(done, total) is called as each question's image finishes
- *       rendering/uploading — image rendering is the slow part of this call.
- *   .getResponses(formId)          → Promise<Array of Forms API response objects>
- *   .mathToPlainText(s)            → string — converts \( \)/\[ \] LaTeX source to plain text
+ * ClipSAT Forms API v1.2 — minimal-scope Google Forms creation (forms.body + optional drive.file)
  */
 (function () {
   'use strict';
 
   var API = 'https://forms.googleapis.com/v1/forms';
-  var SCOPES = [
-    'https://www.googleapis.com/auth/forms.body',
-    'https://www.googleapis.com/auth/forms.responses.readonly'
-  ].concat((window.ClipSATMathImage && window.ClipSATMathImage.SCOPES) || ['https://www.googleapis.com/auth/drive.file']);
+  var FORM_ONLY_SCOPES = [
+    'https://www.googleapis.com/auth/forms.body'
+  ];
+  var DRIVE_SCOPES = (window.ClipSATMathImage && window.ClipSATMathImage.SCOPES) || ['https://www.googleapis.com/auth/drive.file'];
+  var SCOPES = FORM_ONLY_SCOPES.concat(DRIVE_SCOPES);
 
   function log(msg) { if (window.CLIPSAT_GOOGLE_DEBUG) { try { console.log('[ClipSATForms]', msg); } catch (e) {} } }
 
@@ -614,7 +587,8 @@
       else if (uiProg) { uiProg.update(done, total, stage); }
     }
 
-    var jobs = buildImageJobs(quizData);
+    var allowDriveImages = (window.ClipSATGoogleFormsConsent !== false);
+    var jobs = allowDriveImages ? buildImageJobs(quizData) : [];
     var totalImages = jobs.length, doneImages = 0;
     if (totalImages > 0) {
       reportProg(0, totalImages, 'Preparing ' + totalImages + ' diagram' + (totalImages === 1 ? '' : 's') + ' & equations…');
@@ -750,17 +724,11 @@
     });
   }
 
-  function getResponses(formId) {
-    return apiFetch(API + '/' + formId + '/responses').then(function (r) {
-      return r.responses || [];
-    });
-  }
-
   window.ClipSATForms = {
+    FORM_ONLY_SCOPES: FORM_ONLY_SCOPES,
     SCOPES: SCOPES,
     createFromQuiz: createFromQuiz,
     countImageJobs: countImageJobs,
-    getResponses: getResponses,
     mathToPlainText: mathToPlainText
   };
 })();

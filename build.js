@@ -547,9 +547,11 @@ const combinedShellSrc = [
           en: 'Saudi ETEC / Qiyas',
           ar: 'اختبارات قياس الوطنية',
           tracks: [
-            { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat', ar: 'اختبار القدرات العامة' },
+            { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat', ar: 'اختبار القدرات العامة (كمي)' },
+            { id: 'qudratv', code: 'QUDRAT-V', en: 'GAT Qudrat Verbal', ar: 'القدرات العامة — القسم اللفظي' },
             { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili', ar: 'الاختبار التحصيلي' },
-            { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين' },
+            { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين (كمي)' },
+            { id: 'pgatv', code: 'PGAT-V', en: 'PGAT Verbal & Critical', ar: 'قدرات الجامعيين — القسم اللفظي' },
             { id: 'gaten', code: 'QIYAS-EN', en: 'English GAT & SAAT', ar: 'قدرات وتحصيلي بالإنجليزية' }
           ]
         }
@@ -811,7 +813,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 49 مسارًا…' : 'Filter all 49 courses…';
+      var filterPh = ar ? 'تصفية الـ 52 مسارًا…' : 'Filter all 52 courses…';
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -839,7 +841,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (49 مسارًا)' : 'Overview · All 49 Tracks';
+      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (52 مسارًا)' : 'Overview · All 52 Tracks';
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -1220,7 +1222,7 @@ const combinedShellSrc = [
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
       igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
-      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',precalc:'precalc',
+      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
       addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
     };
@@ -1304,7 +1306,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/pgat/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
+  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   if (!combinedShellSrc.includes(marker)) {

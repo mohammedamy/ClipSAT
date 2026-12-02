@@ -35,9 +35,25 @@ if('serviceWorker' in navigator){
     // simply takes over on whatever the visitor's own next natural
     // reload/navigation turns out to be.
     if (!reg) return;
-    reg.update()['catch'](function(){});
+    function promoteWaiting(w) {
+      if (w) { try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
+    }
+    if (reg.waiting) promoteWaiting(reg.waiting);
+    reg.addEventListener('updatefound', function() {
+      var w = reg.installing;
+      if (!w) return;
+      w.addEventListener('statechange', function() {
+        if (w.state === 'installed') promoteWaiting(reg.waiting || w);
+      });
+    });
+    function checkUpdate() {
+      reg.update().then(function() {
+        if (reg.waiting) promoteWaiting(reg.waiting);
+      })['catch'](function(){});
+    }
+    checkUpdate();
     document.addEventListener('visibilitychange', function() {
-      if (document.visibilityState === 'visible') reg.update()['catch'](function(){});
+      if (document.visibilityState === 'visible') checkUpdate();
     });
   })['catch'](function(){});
 }
@@ -85,8 +101,10 @@ if('serviceWorker' in navigator){
     est2l2:  ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     // ── Saudi / Qiyas: GAT Qudrat & English GAT/SAAT (approx.)
     qudrat:  ['2026-07-25','2026-10-17','2027-01-16','2027-04-17','2027-07-24'],
+    qudratv: ['2026-07-25','2026-10-17','2027-01-16','2027-04-17','2027-07-24'],
     tahsili: ['2026-07-18','2026-10-10','2027-01-09','2027-04-10','2027-07-17'],
     pgat:    ['2026-09-12','2026-12-05','2027-03-06','2027-06-05'],
+    pgatv:   ['2026-09-12','2026-12-05','2027-03-06','2027-06-05'],
     gaten:   ['2026-11-14','2027-01-16','2027-04-17','2027-07-24'],
     // ── Contest Math & Olympiad (AMC 10/12 November & Kangaroo March)
     olympiad:['2026-11-05','2026-11-11','2027-03-18','2027-11-10'],
@@ -110,7 +128,7 @@ if('serviceWorker' in navigator){
     aslevel:'AS Level', a2level:'A2 Level',
     ibsl:'IB May/Nov', ibhl:'IB May/Nov',
     est:'EST (approx.)', est2:'EST II (approx.)', est2l2:'EST II L2 (approx.)',
-    qudrat:'Qudrat (approx.)', tahsili:'Tahsili (approx.)', pgat:'PGAT CBT (Continuous)', gaten:'GAT/SAAT (approx.)',
+    qudrat:'Qudrat (approx.)', qudratv:'Qudrat Verbal', tahsili:'Tahsili (approx.)', pgat:'PGAT CBT (Continuous)', pgatv:'PGAT Verbal CBT', gaten:'GAT/SAAT (approx.)',
     olympiad:'NSMO / KAUST / AMC',
     algebra:'Semester Final', geo:'Semester Final', alg2:'Semester Final',
     precalc:'Semester Final', calculus:'Semester Final',

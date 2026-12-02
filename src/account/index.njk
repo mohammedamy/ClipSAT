@@ -253,13 +253,37 @@ isRtl: false
       if (clsEl) clsEl.textContent = isAr() ? 'تعذّر تحميل الفصول.' : 'Could not load classes.';
     });
 
-    // 3. Google Forms connection indicator
-    var gEl = document.getElementById('acct-google-status');
-    if (gEl) {
-      var connected = !!(window.ClipSATGoogle && typeof window.ClipSATGoogle.isConnected === 'function' && window.ClipSATGoogle.isConnected());
-      gEl.textContent = connected
-        ? (isAr() ? '✓ حساب Google Forms متصل لتصدير الاختبارات.' : '✓ Google Forms connected for quiz export.')
-        : (isAr() ? 'Google Forms غير متصل (اختياري للمعلمين).' : 'Google Forms not connected (optional, for teachers).');
+    // 3. Google Forms connection indicator & instant disconnect/revoke controls
+    function renderGoogleFormsStatus() {
+      var gEl = document.getElementById('acct-google-status');
+      if (!gEl) return;
+      var g = window.ClipSATGoogle;
+      var connected = !!(g && ((typeof g.isSignedIn === 'function' && g.isSignedIn()) || (typeof g.isConnected === 'function' && g.isConnected())));
+      var msg = connected
+        ? (isAr() ? '✓ حساب Google Forms متصل في هذه الجلسة (رمز مؤقت في الذاكرة فقط).' : '✓ Google Forms connected in this tab (in-memory session token only).')
+        : (isAr() ? 'Google Forms غير متصل حالياً (اختياري عند التصدير).' : 'Google Forms not connected in this tab (optional, prompted on export).');
+      var discBtn = connected
+        ? (' <button type="button" id="acct-google-disconnect-btn" class="btn ghost" style="min-height:32px;padding:4px 10px;font-size:.78rem;margin-inline-start:8px">'
+            + (isAr() ? 'إلغاء ربط Google' : 'Disconnect Google Access') + '</button>')
+        : '';
+      var permLink = ' · <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">'
+        + (isAr() ? 'إدارة أذونات حساب Google' : 'Manage Google Account Permissions') + '</a>';
+      gEl.innerHTML = '<span>' + msg + '</span>' + discBtn + permLink;
+      var btn = document.getElementById('acct-google-disconnect-btn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (window.ClipSATGoogle && typeof window.ClipSATGoogle.signOut === 'function') {
+            window.ClipSATGoogle.signOut();
+          }
+          window.ClipSATGoogleFormsConsent = undefined;
+          renderGoogleFormsStatus();
+        });
+      }
+    }
+    renderGoogleFormsStatus();
+    if (!window._acctGoogleListenerBound && typeof window.addEventListener === 'function') {
+      window._acctGoogleListenerBound = true;
+      window.addEventListener('clipsat:google-auth-changed', renderGoogleFormsStatus);
     }
   }
 

@@ -1,0 +1,12 @@
+---
+permalink: /ads.txt
+eleventyExcludeFromCollections: true
+---
+{% set _adId = (siteConfig and siteConfig.adsenseClientId) or "" -%}
+{% set _pubId = _adId | replace("ca-", "") -%}
+{% if _pubId and _pubId.indexOf("pub-") == 0 and _pubId.length == 20 -%}
+google.com, {{ _pubId }}, DIRECT, f08c47fec0942fa0
+{% else -%}
+# ClipSAT (clipsat.org) Authorized Digital Sellers
+# Set CLIPSAT_ADSENSE_CLIENT_ID (or src/_data/siteConfig.js adsenseClientId) to your ca-pub-XXXXXXXXXXXXXXXX once issued by Google AdSense.
+{% endif -%}

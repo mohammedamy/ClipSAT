@@ -149,7 +149,7 @@
 
     function quizArea(domain) {
       /* Navigate to the chapter that covers this domain using SM */
-      var allViews = ['sat', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'precalc', 'qudrat', 'tahsili', 'pgat', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
+      var allViews = ['sat', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'pgat', 'pgatv', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
       for (var i = 0; i < allViews.length; i++) {
         var map = window.SM && window.SM.get(allViews[i]); if (!map) continue;
         for (var j = 0; j < map.topics.length; j++) {

@@ -7,10 +7,12 @@
   <script defer src="/js/visit-counter.js"></script>
   <script defer src="/js/analytics.js"></script>
   <script src="/js/google-config.js"></script>
-  <script defer src="/js/google-integration.js?v=20261125a"></script>
-  <script defer src="/js/math-image.js?v=20261201a"></script>
-  <script defer src="/js/forms-api.js?v=20261125a"></script>
-  <script defer src="/js/quiz-capture-ui.js?v=20261125a"></script>
+  <script defer src="/js/google-integration.js?v=20261202a"></script>
+  {% if trackId not in ['privacy','terms','cookies','about','contact','trust','pricing','rigor-standard','free-tier-promise','changelog'] %}
+  <script defer src="/js/math-image.js?v=20261202a"></script>
+  <script defer src="/js/forms-api.js?v=20261202a"></script>
+  <script defer src="/js/quiz-capture-ui.js?v=20261202a"></script>
+  {% endif %}
   <script src="/js/engine.js?v=20261201a"></script>
   <script defer src="/sh.js"></script>
   <script src="/js/study-hub-extras.js?v=20261201a"></script>
@@ -19,27 +21,4 @@
   {% elif trackId in explorerTracks %}
     {% if trackId != 'home' %}<script src="/js/ix-engine.js?v=20261201a"></script><script src="/js/universal-graph-explorers.js?v=20261201a"></script>{% endif %}{% if (not isChapterPage) or chapterHasExplorer %}<script src="/js/ex/{{ trackId }}.js?v=20261201a"></script>{% endif %}
   {% endif %}
-  <script>
-  (function(){
-    var _origShowView = window.showView;
-    if (window.__csInitRouteNav) window.__csInitRouteNav(_origShowView);
-    var _routeShowView = window.showView;
-    if (_routeShowView && _origShowView) {
-      window.showView = function(name) {
-        if (name && name === window.CLIPSAT_TRACK) return _origShowView(name);
-        return _routeShowView(name);
-      };
-    }
-    var prefetched = {};
-    function maybePrefetch(ev){
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[data-prefetch="1"]') : null;
-      if(!a) return;
-      var url = a.getAttribute('data-chapter-url') || a.getAttribute('href');
-      if(!url || url.charAt(0) === '#' || prefetched[url]) return;
-      prefetched[url] = 1;
-      try { var link = document.createElement('link'); link.rel = 'prefetch'; link.href = url; link.as = 'document'; document.head.appendChild(link); } catch(e){}
-    }
-    document.addEventListener('pointerenter', maybePrefetch, true);
-    document.addEventListener('focusin', maybePrefetch, true);
-  })();
-  </script>
+  <script>(function(){var _origShowView = window.showView;if(window.__csInitRouteNav)window.__csInitRouteNav(_origShowView);var r=window.showView;if(r&&_origShowView)window.showView=function(n){return n&&n===window.CLIPSAT_TRACK?_origShowView(n):r(n)};var p={};function m(e){var a=e.target&&e.target.closest?e.target.closest('a[data-prefetch="1"]'):null;if(!a)return;var u=a.getAttribute('data-chapter-url')||a.getAttribute('href');if(!u||u.charAt(0)==='#'||p[u])return;p[u]=1;try{var link=document.createElement('link');link.rel = 'prefetch';link.href=u;link.as='document';document.head.appendChild(link)}catch(_){}}document.addEventListener('pointerenter',m,!0);document.addEventListener('focusin',m,!0)})();</script>

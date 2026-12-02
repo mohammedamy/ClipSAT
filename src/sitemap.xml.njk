@@ -9,12 +9,6 @@ eleventyExcludeFromCollections: true
     { path: "/", priority: "1.0", freq: "weekly" },
     { path: "/pricing/", priority: "0.8", freq: "monthly" },
     { path: "/calculator/", priority: "0.8", freq: "monthly" },
-    { path: "/about/", priority: "0.6", freq: "monthly" },
-    { path: "/trust/", priority: "0.6", freq: "monthly" },
-    { path: "/contact/", priority: "0.5", freq: "monthly" },
-    { path: "/privacy/", priority: "0.4", freq: "yearly" },
-    { path: "/terms/", priority: "0.4", freq: "yearly" },
-    { path: "/cookies/", priority: "0.4", freq: "yearly" },
     { path: "/changelog.html", priority: "0.5", freq: "weekly" },
     { path: "/rigor-standard.html", priority: "0.6", freq: "monthly" },
     { path: "/free-tier-promise.html", priority: "0.6", freq: "monthly" }
@@ -24,6 +18,32 @@ eleventyExcludeFromCollections: true
     <loc>https://clipsat.org{{ sp.path }}</loc>
     <changefreq>{{ sp.freq }}</changefreq>
     <priority>{{ sp.priority }}</priority>
+  </url>
+  {%- endfor %}
+  {%- set bilingualStaticPages = [
+    { slug: "about", priority: "0.6", freq: "monthly" },
+    { slug: "trust", priority: "0.6", freq: "monthly" },
+    { slug: "contact", priority: "0.5", freq: "monthly" },
+    { slug: "privacy", priority: "0.4", freq: "yearly" },
+    { slug: "terms", priority: "0.4", freq: "yearly" },
+    { slug: "cookies", priority: "0.4", freq: "yearly" }
+  ] -%}
+  {%- for bp in bilingualStaticPages %}
+  <url>
+    <loc>https://clipsat.org/{{ bp.slug }}/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org/{{ bp.slug }}/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org/ar/{{ bp.slug }}/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org/{{ bp.slug }}/" />
+    <changefreq>{{ bp.freq }}</changefreq>
+    <priority>{{ bp.priority }}</priority>
+  </url>
+  <url>
+    <loc>https://clipsat.org/ar/{{ bp.slug }}/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org/{{ bp.slug }}/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org/ar/{{ bp.slug }}/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org/{{ bp.slug }}/" />
+    <changefreq>{{ bp.freq }}</changefreq>
+    <priority>{{ bp.priority }}</priority>
   </url>
   {%- endfor %}
   {%- for hub in arabicTrackHubs %}

@@ -33,10 +33,18 @@ function checkLocalBuild() {
     '_site/ar/qudrat/index.html',
     '_site/pgat/index.html',
     '_site/ar/pgat/index.html',
+    '_site/qudratv/index.html',
+    '_site/ar/qudratv/index.html',
+    '_site/pgatv/index.html',
+    '_site/ar/pgatv/index.html',
     '_site/bank-shards/sat/_index.json',
     '_site/bank-shards/pgat/_index.json',
+    '_site/bank-shards/qudratv/_index.json',
+    '_site/bank-shards/pgatv/_index.json',
     '_site/downloads/sat/manifest.json',
     '_site/downloads/pgat/manifest.json',
+    '_site/downloads/qudratv/manifest.json',
+    '_site/downloads/pgatv/manifest.json',
     '_headers',
   ];
 

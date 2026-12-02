@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: pgatv
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/pgatv/"
+enAltPath: "/pgatv/"
+arAltPath: "/ar/pgatv/"
+title: "Post-Graduate Qudrat Verbal (قدرات الجامعيين اللفظي · قياس) · ClipSAT"
+description: "Saudi ETEC / Qiyas Post-Graduate Qudrat Verbal & Critical Reasoning (قدرات الجامعيين — القسم اللفظي والتفكير النقدي): Academic Analogies, Assumptions, Weakening/Strengthening Arguments, Verbal Deduction & Research Comprehension."
+keywords: "قدرات الجامعيين لفظي, التفكير النقدي, الافتراضات الخفية, تقوية وتوهين الحجج, الاستنباط اللغوي, قياس, PGAT"
+---
+{% set trackData = migratedContent.pgatv %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'pgatv-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '📜' %}
+{% set testGeneratorId = 'pgatv-testgen' %}
+{% set downloadsId = 'pgatv-downloads' %}
+<main id="view-pgatv" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'pgatv-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'pgatv-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

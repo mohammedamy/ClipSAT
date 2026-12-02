@@ -1,32 +1,7 @@
 /**
- * ClipSAT Quiz → Google Forms UI  v1.1
- * ════════════════════════════════════════════════════════════════════════
- * Listens for the `clipsat:quiz-ready` event (fired by engine.js's quiz-
- * generation functions — genTest, genFullExam ×2 paths, genChapterQuiz —
- * right after each one builds its picked/shuffled question array) and
- * injects a small "Create Google Form" toolbar after the quiz output,
- * with zero changes to test-generator.njk's three template branches.
- *
- * detail shape: { source, title, trackId, questions: [{text, choices,
- *   correctIndex, type, points}], outEl }
- *
- * Also exposes window.ClipSATWorksheetForm(trackId, num, lang) for the
- * worksheet-library "Create Google Form" trigger (downloads-block.njk),
- * which has no live-generated .tg-out to hang a toolbar off of — it fetches
- * the worksheet's topic JSON directly and, if it contains any MCQ
- * questions, feeds them through the same creation flow.
- *
- * Deliberately Forms-only — no Google Classroom auto-posting. That would
- * need the classroom.coursework.students *restricted* scope, which
- * requires an annual paid third-party security assessment (CASA, ~$540+/yr
- * even via the cheapest assessor) once this ships beyond a handful of named
- * test users. Everything here only ever requests *sensitive* scopes
- * (forms.body, forms.responses.readonly, drive.file), which need standard
- * (free) verification only. A teacher on any LMS, Classroom included, uses
- * the "Copy shareable link" this produces and posts it themselves.
- *
- * No-ops entirely (renders no UI) until google-config.js is filled in —
- * this is the feature flag for the whole integration.
+ * ClipSAT Quiz → Google Forms UI v1.2
+ * Incremental minimal OAuth scopes: forms.body always; optional drive.file only when
+ * rendering complex math/diagram PNGs with explicit educator consent.
  */
 (function () {
   'use strict';
@@ -37,14 +12,9 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  // ── Quiz store: keeps the structured question data for each toolbar,
-  // keyed by a small incrementing id (too big/volatile to stash in the DOM). ──
   var _quizzes = {};
   var _quizSeq = 0;
 
-  // ── Created-forms list: metadata + the originating quizData (so the
-  // results dashboard can compute correctness without re-deriving answers
-  // from the Form itself), persisted per-tab via sessionStorage. ──
   var CREATED_KEY = 'clipsat_created_forms';
   function getCreatedForms() {
     try { return JSON.parse(sessionStorage.getItem(CREATED_KEY) || '[]'); } catch (e) { return []; }
@@ -89,35 +59,55 @@
 
   // ══════════════════════════ google-auth-modal ══════════════════════════
 
-  var _pendingConnect = null; // {scopes, onDone}
+  var _pendingConnect = null; // {needsImages, onDone}
 
-  window.openGoogleAuthModal = function (explainHtml, scopes, onDone) {
+  function setModalVisible(m, visible) {
+    if (!m) return;
+    if (visible) {
+      m.inert = false;
+      m.removeAttribute('inert');
+      m.classList.add('show');
+    } else {
+      m.classList.remove('show');
+      m.inert = true;
+      m.setAttribute('inert', '');
+    }
+  }
+
+  window.openGoogleAuthModal = function (explainHtml, opts, onDone) {
     var m = document.getElementById('google-auth-modal');
     if (!m) return;
     var body = document.getElementById('google-auth-explain');
     if (body) body.innerHTML = explainHtml;
+    var needsImages = !!(opts && opts.needsImages);
     var consentCheck = document.getElementById('cs-gform-consent-check');
-    if (consentCheck && window.ClipSATGoogleFormsConsent === true) {
-      consentCheck.checked = true;
+    if (consentCheck) {
+      consentCheck.checked = needsImages && (window.ClipSATGoogleFormsConsent === true);
     }
     var status = document.getElementById('google-auth-status');
     if (status) status.textContent = '';
-    _pendingConnect = { scopes: scopes, onDone: onDone };
-    m.classList.add('show');
+    _pendingConnect = { needsImages: needsImages, onDone: onDone };
+    setModalVisible(m, true);
   };
   window.closeGoogleAuthModal = function () {
-    var m = document.getElementById('google-auth-modal');
-    if (m) m.classList.remove('show');
+    setModalVisible(document.getElementById('google-auth-modal'), false);
     _pendingConnect = null;
   };
   window.googleAuthContinue = function () {
     if (!_pendingConnect) return;
     var consentCheck = document.getElementById('cs-gform-consent-check');
-    window.ClipSATGoogleFormsConsent = consentCheck ? consentCheck.checked : false;
+    var includeDriveImages = false;
+    if (_pendingConnect.needsImages) {
+      includeDriveImages = !!(consentCheck && consentCheck.checked);
+      window.ClipSATGoogleFormsConsent = includeDriveImages;
+    }
     var status = document.getElementById('google-auth-status');
     if (status) status.textContent = 'Opening Google sign-in…';
     var pending = _pendingConnect;
-    window.ClipSATGoogle.ensureScopes(pending.scopes).then(function () {
+    var formOnly = (window.ClipSATForms && window.ClipSATForms.FORM_ONLY_SCOPES) || ['https://www.googleapis.com/auth/forms.body'];
+    var fullScopes = (window.ClipSATForms && window.ClipSATForms.SCOPES) || formOnly;
+    var scopesToRequest = includeDriveImages ? fullScopes : formOnly;
+    window.ClipSATGoogle.ensureScopes(scopesToRequest).then(function () {
       window.closeGoogleAuthModal();
       pending.onDone();
     }).catch(function (err) {
@@ -125,12 +115,20 @@
     });
   };
 
-  var FORMS_EXPLAIN = '<p>ClipSAT will ask Google for permission to create a Google Form in your account with these questions, and to save the rendered question images it generates to your Google Drive (only files ClipSAT itself creates — nothing else in your Drive is touched). ClipSAT never sees or stores your Google password, and everything happens directly from your browser — nothing passes through a ClipSAT server.</p>'
-    + '<div style="margin-top:14px; padding:12px; background:var(--panel, #f8fafc); border:1px solid var(--line, #e2e8f0); border-radius:8px;">'
-    + '<label style="display:flex; align-items:flex-start; gap:8px; font-size:0.86rem; cursor:pointer; user-select:none; line-height:1.4;">'
-    + '<input type="checkbox" id="cs-gform-consent-check" style="margin-top:2px">'
-    + '<span><strong>Image Visibility Consent:</strong> Google Forms requires math diagrams stored in your Drive to be link-viewable so Google Forms can display them to students. Check this to allow setting generated math images to link-viewable. If unchecked, files remain strictly private/restricted to your account (forms may not display diagrams to students).</span>'
-    + '</label></div>';
+  function buildExplainHtml(rawImageCount) {
+    var base = '<p>ClipSAT requests permission from Google directly from your browser to create a new Google Form in your account with these questions and grading keys. Access tokens live only in temporary browser memory for this tab — ClipSAT never sees your Google password, never accesses existing Forms or student responses, and nothing passes through a ClipSAT server.</p>';
+    if (rawImageCount > 0) {
+      return base
+        + '<div style="margin-top:12px; padding:12px; background:var(--panel, #f8fafc); border:1px solid var(--line, #e2e8f0); border-radius:8px;">'
+        + '<label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; cursor:pointer; user-select:none; line-height:1.45;">'
+        + '<input type="checkbox" id="cs-gform-consent-check" style="margin-top:3px;min-width:16px;min-height:16px">'
+        + '<span><strong>Optional — Math Diagrams &amp; Equation Images (' + rawImageCount + '):</strong> Check to also request limited <code>drive.file</code> access so ClipSAT can save rendered PNG diagrams/equations to your Drive (touching only files ClipSAT creates) and make them link-viewable for Google Forms. Leave unchecked to export cleanly as plain text using <code>forms.body</code> only.</span>'
+        + '</label></div>';
+    }
+    return base
+      + '<p style="font-size:0.82rem; color:var(--muted); margin-top:8px;"><strong>Minimal Permission (<code>forms.body</code> only):</strong> This quiz renders cleanly as text, so zero Google Drive permissions will be requested.</p>'
+      + '<input type="checkbox" id="cs-gform-consent-check" style="display:none" aria-hidden="true">';
+  }
 
   // ══════════════════════════ gform-panel-modal ══════════════════════════
 
@@ -139,15 +137,17 @@
     var body = document.getElementById('gform-panel-body');
     if (!m || !body) return;
     body.innerHTML = innerHtml;
-    m.classList.add('show');
+    setModalVisible(m, true);
   }
   window.closeGformPanel = function () {
-    var m = document.getElementById('gform-panel-modal');
-    if (m) m.classList.remove('show');
+    setModalVisible(document.getElementById('gform-panel-modal'), false);
   };
 
-  function mathNoteHtml() {
-    return '<p class="cs-gform-mathnote">Note: Google Forms can’t render math at all, so any question or answer choice with fractions, roots, integrals, and similar got an actual rendered image attached (saved to your Google Drive); simpler math (like <code>x²</code> or <code>2x+3</code>) reads fine as plain text, so those were left as text to keep things fast.</p>';
+  function mathNoteHtml(textOnlyOptOut) {
+    if (textOnlyOptOut) {
+      return '<p class="cs-gform-mathnote">Exported as clean Unicode text using only Google Forms permission (<code>forms.body</code>) — Google Drive access was not requested or used.</p>';
+    }
+    return '<p class="cs-gform-mathnote">Note: Google Forms can’t render LaTeX natively, so complex equations or geometric figures got a rendered PNG attached (saved via <code>drive.file</code> in your Google Drive); simple expressions were formatted as clean text.</p>';
   }
 
   function imageFailureNoteHtml(failedImages, totalImages) {
@@ -160,55 +160,60 @@
 
   function renderCreatedView(entry) {
     var hasQuestions = (entry.quizData.questions || []).length > 0;
+    var textOnlyOptOut = entry.rawImageCount > 0 && entry.totalImages === 0;
     var html = '<h3>✅ Form created</h3>'
       + '<p><strong>' + esc(entry.title) + '</strong></p>'
       + imageFailureNoteHtml(entry.failedImages, entry.totalImages)
-      + (hasQuestions ? mathNoteHtml() : '')
-      + '<label class="cs-gform-linklabel">Shareable link — works with any LMS (Canvas, Moodle, Schoology, etc.)</label>'
+      + (hasQuestions ? mathNoteHtml(textOnlyOptOut) : '')
+      + '<label class="cs-gform-linklabel">Shareable link — works with Google Classroom, Canvas, Moodle, etc.</label>'
       + '<div class="cs-gform-linkrow"><input type="text" readonly value="' + esc(entry.responderUri) + '" id="cs-gform-link-input" onclick="this.select()">'
       + '<button type="button" class="btn ghost" onclick="window.ClipSATQuizUI.copyLink()">Copy</button></div>'
       + '<div class="cs-gform-actions">'
-      + '<button type="button" class="btn ghost" onclick="window.ClipSATQuizUI.openResults(\'' + entry.formId + '\')">View results</button>'
-      + '<a class="btn ghost" href="' + esc(entry.editUri) + '" target="_blank" rel="noopener">Open in Google Forms</a>'
+      + '<a class="btn ghost" href="' + esc(entry.editUri) + '" target="_blank" rel="noopener">✏️ Edit in Google Forms</a>'
+      + '<a class="btn ghost" href="' + esc(entry.editUri) + '#responses" target="_blank" rel="noopener">📊 View Responses in Google Forms</a>'
+      + '<button type="button" class="btn ghost" onclick="window.ClipSATQuizUI.disconnectGoogle()">🔌 Disconnect Google</button>'
       + '</div>';
     openPanel(html);
   }
 
-  function findEntry(formId) {
-    var list = getCreatedForms();
-    for (var i = 0; i < list.length; i++) if (list[i].formId === formId) return list[i];
-    return null;
-  }
-
   // ── Create-form flow (shared by the toolbar path and the worksheet path) ──
 
-  function beginCreateFlow(quizData) {
-    function proceed() {
-      // Mirrors forms-api.js's own job list so this estimate matches the real
-      // progress count that createFromQuiz's onProgress callback reports below.
-      var mi = window.ClipSATMathImage;
-      var mathCount = 0;
-      if (window.ClipSATForms && typeof window.ClipSATForms.countImageJobs === 'function') {
-        mathCount = window.ClipSATForms.countImageJobs(quizData);
-      } else {
-        (quizData.questions || []).forEach(function (q) {
-          var fig = q.figure || q.fig || q.table || null;
-          var fHtml = q.figureHtml || null;
-          if (mi && mi.needsImage(q.text, fig, fHtml)) mathCount++;
-          if (q.choices && q.choices.length) {
-            q.choices.forEach(function (c, ci) {
-              var cFig = (typeof c === 'object' && c !== null) ? (c.figure || c.fig || (c.type ? c : null)) : ((q.choiceFigures && q.choiceFigures[ci]) || null);
-              var cHtml = (typeof c === 'string' && c.indexOf('<svg') !== -1) ? c : ((typeof c === 'object' && c && (c.figureHtml || c.svg)) ? (c.figureHtml || c.svg) : null);
-              var cRaw = (typeof c === 'object' && c !== null) ? (c.text || c.label || '') : String(c != null ? c : '');
-              if (cFig || cHtml) mathCount++;
-              else if (mi && (mi.needsChoiceImage ? mi.needsChoiceImage(cRaw) : mi.needsImage(cRaw))) mathCount++;
-            });
-          }
+  function estimateImageCount(quizData) {
+    var mi = window.ClipSATMathImage;
+    if (window.ClipSATForms && typeof window.ClipSATForms.countImageJobs === 'function') {
+      return window.ClipSATForms.countImageJobs(quizData);
+    }
+    var mathCount = 0;
+    (quizData.questions || []).forEach(function (q) {
+      var fig = q.figure || q.fig || q.table || null;
+      var fHtml = q.figureHtml || null;
+      if (mi && mi.needsImage(q.text, fig, fHtml)) mathCount++;
+      if (q.choices && q.choices.length) {
+        q.choices.forEach(function (c, ci) {
+          var cFig = (typeof c === 'object' && c !== null) ? (c.figure || c.fig || (c.type ? c : null)) : ((q.choiceFigures && q.choiceFigures[ci]) || null);
+          var cHtml = (typeof c === 'string' && c.indexOf('<svg') !== -1) ? c : ((typeof c === 'object' && c && (c.figureHtml || c.svg)) ? (c.figureHtml || c.svg) : null);
+          var cRaw = (typeof c === 'object' && c !== null) ? (c.text || c.label || '') : String(c != null ? c : '');
+          if (cFig || cHtml) mathCount++;
+          else if (mi && (mi.needsChoiceImage ? mi.needsChoiceImage(cRaw) : mi.needsImage(cRaw))) mathCount++;
         });
       }
+    });
+    return mathCount;
+  }
+
+  function hasRequiredScopes(needed) {
+    if (!window.ClipSATGoogle || !window.ClipSATGoogle.isSignedIn()) return false;
+    var granted = typeof window.ClipSATGoogle.grantedScopes === 'function' ? window.ClipSATGoogle.grantedScopes() : [];
+    return needed.every(function (s) { return granted.indexOf(s) !== -1; });
+  }
+
+  function beginCreateFlow(quizData) {
+    var rawImageCount = estimateImageCount(quizData);
+    function proceed() {
+      var activeImages = (window.ClipSATGoogleFormsConsent === true) ? rawImageCount : 0;
       openPanel('<h3>Creating your form…</h3><p class="cs-gform-note" id="cs-gform-progress">'
-        + (mathCount ? ('Preparing ' + mathCount + ' diagram' + (mathCount === 1 ? '' : 's') + ' &amp; equations…')
-                     : 'Creating Google Form…') + '</p>');
+        + (activeImages ? ('Preparing ' + activeImages + ' diagram' + (activeImages === 1 ? '' : 's') + ' &amp; equations…')
+                        : 'Creating Google Form…') + '</p>');
       window.ClipSATForms.createFromQuiz(quizData, function (done, total, stage) {
         var p = document.getElementById('cs-gform-progress');
         if (p) p.textContent = stage || (total ? ('Uploading diagrams & equations… ' + done + ' / ' + total) : 'Creating Google Form…');
@@ -216,6 +221,7 @@
         var entry = {
           formId: res.formId, responderUri: res.responderUri, editUri: res.editUri,
           title: quizData.title, createdAt: Date.now(), quizData: quizData,
+          rawImageCount: rawImageCount,
           failedImages: res.failedImages || 0, totalImages: res.totalImages || 0
         };
         saveCreatedForm(entry);
@@ -225,8 +231,14 @@
           + '<button type="button" class="btn ghost" onclick="window.closeGformPanel()">Close</button>');
       });
     }
-    if (window.ClipSATGoogle.isSignedIn()) { proceed(); return; }
-    window.openGoogleAuthModal(FORMS_EXPLAIN, window.ClipSATForms.SCOPES, proceed);
+    var formOnly = (window.ClipSATForms && window.ClipSATForms.FORM_ONLY_SCOPES) || ['https://www.googleapis.com/auth/forms.body'];
+    var fullScopes = (window.ClipSATForms && window.ClipSATForms.SCOPES) || formOnly;
+    var needed = (rawImageCount > 0 && window.ClipSATGoogleFormsConsent === true) ? fullScopes : formOnly;
+    if (window.ClipSATGoogle.isSignedIn() && hasRequiredScopes(needed) && (rawImageCount === 0 || window.ClipSATGoogleFormsConsent !== undefined)) {
+      proceed();
+      return;
+    }
+    window.openGoogleAuthModal(buildExplainHtml(rawImageCount), { needsImages: rawImageCount > 0 }, proceed);
   }
 
   window.ClipSATQuizUI = {
@@ -249,53 +261,17 @@
       }
     },
 
-    openResults: function (formId) {
-      var entry = findEntry(formId);
-      if (!entry) return;
-      openPanel('<h3>Loading results…</h3>');
-      window.ClipSATForms.getResponses(entry.formId).then(function (responses) {
-        renderResultsView(entry, responses);
-      }).catch(function (err) {
-        openPanel('<h3>Couldn’t load results</h3><p class="cs-gform-note" style="color:#dc2626">' + esc(err.message) + '</p>');
-      });
+    disconnectGoogle: function () {
+      if (window.ClipSATGoogle && typeof window.ClipSATGoogle.signOut === 'function') {
+        window.ClipSATGoogle.signOut();
+      }
+      window.ClipSATGoogleFormsConsent = undefined;
+      openPanel('<h3>🔌 Google Account Disconnected</h3>'
+        + '<p class="cs-gform-note">Your temporary browser access token has been revoked and cleared from memory.</p>'
+        + '<p class="cs-gform-note">You can also review or remove app permissions anytime in <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</p>'
+        + '<div class="cs-gform-actions"><button type="button" class="btn ghost" onclick="window.closeGformPanel()">Close</button></div>');
     }
   };
-
-  function renderResultsView(entry, responses) {
-    var questions = entry.quizData.questions || [];
-    var gradable = questions.filter(function (q) { return q.type !== 'frq' && q.correctIndex != null; });
-    var maxPoints = gradable.reduce(function (s, q) { return s + (q.points || 1); }, 0);
-
-    // Per-question tally: index questions by their (plain-text) title, since
-    // that's how the Forms API keys answers back to us.
-    var titleToQ = {};
-    questions.forEach(function (q) { titleToQ[window.ClipSATForms.mathToPlainText(q.text)] = q; });
-
-    var rows = responses.map(function (r) {
-      var score = 0;
-      if (r.totalScore != null) score = r.totalScore;
-      var when = r.lastSubmittedTime ? new Date(r.lastSubmittedTime).toLocaleString() : '';
-      var who = r.respondentEmail || 'Anonymous';
-      return { who: who, score: score, when: when };
-    });
-    var avg = rows.length ? (rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length) : 0;
-
-    var tableRows = rows.sort(function (a, b) { return b.score - a.score; }).map(function (r) {
-      return '<tr><td>' + esc(r.who) + '</td><td>' + r.score + (maxPoints ? ' / ' + maxPoints : '') + '</td><td>' + esc(r.when) + '</td></tr>';
-    }).join('');
-
-    var html = '<h3>Results — ' + esc(entry.title) + '</h3>'
-      + '<div class="cs-gform-stats"><span>' + responses.length + ' response' + (responses.length === 1 ? '' : 's') + '</span>'
-      + (maxPoints ? '<span>Average: ' + avg.toFixed(1) + ' / ' + maxPoints + '</span>' : '')
-      + '</div>'
-      + (responses.length
-        ? '<table class="cs-gform-table"><thead><tr><th>Respondent</th><th>Score</th><th>Submitted</th></tr></thead><tbody>' + tableRows + '</tbody></table>'
-        : '<p class="cs-gform-note">No responses yet.</p>')
-      + '<p class="cs-gform-note">This view is separate from your Classroom gradebook. Use Classroom’s <strong>Import grades</strong> button to record these scores there.</p>'
-      + '<button type="button" class="btn ghost" onclick="window.ClipSATQuizUI.openResults(\'' + entry.formId + '\')">Refresh</button> '
-      + '<button type="button" class="btn ghost" onclick="window.closeGformPanel()">Close</button>';
-    openPanel(html);
-  }
 
   // ══════════════════════════ Worksheet fast-follow ══════════════════════════
 
@@ -312,8 +288,16 @@
       var examIdx = parseInt(String(num || '1').replace(/^EX\./i, ''), 10) || 1;
       var padIdx = String(examIdx).padStart(2, '0');
       var examFile = worksheetFile || (trackId + '-full-exam-' + padIdx + (lang === 'ar' ? '-ar' : '') + '-exam.html');
-      var examUrl = '/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
-      fetch(examUrl).then(function (r) {
+      var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+      var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+      var localExamUrl = cdnPrefix + '/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
+      var rawExamUrl = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
+      var primaryUrl = isProdNoCdn ? rawExamUrl : localExamUrl;
+      var fallbackUrl = isProdNoCdn ? localExamUrl : rawExamUrl;
+      fetch(primaryUrl).then(function (r) {
+        if (!r.ok) return fetch(fallbackUrl);
+        return r;
+      }).then(function (r) {
         if (!r.ok) throw new Error('Full exam file not found (HTTP ' + r.status + ').');
         return r.text();
       }).then(function (htmlText) {

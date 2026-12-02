@@ -95,7 +95,11 @@
     'asLineCanvas': true, 'tahTransCanvas': true, 'qudShadedCanvas': true, 'qudClockCanvas': true,
     'qudIdentitiesCanvas': true, 'tahConicCanvas': true, 'tahMatDetCanvas': true, 'tahExpLogCanvas': true,
     'pgatAlgCanvas': true, 'pgatQcCanvas': true, 'pgatSpatialCanvas': true, 'pgatLogicCanvas': true,
-    'uge_pgatalg_mainfnCanvas': true
+    'uge_pgatalg_mainfnCanvas': true,
+    'qudvAboutCanvas': true, 'qudvAnalogyCanvas': true, 'qudvCompCanvas': true, 'qudvCtxCanvas': true,
+    'qudvOddCanvas': true, 'qudvReadCanvas': true, 'qudvCentCanvas': true, 'qudvRevCanvas': true,
+    'pgatvAboutCanvas': true, 'pgatvAnalogyCanvas': true, 'pgatvCompCanvas': true, 'pgatvCtxCanvas': true,
+    'pgatvOddCanvas': true, 'pgatvReadCanvas': true, 'pgatvCritCanvas': true, 'pgatvDedCanvas': true
   };
 
   function _fitAxisSpan(lo, hi, targetSpan, forceCenter){

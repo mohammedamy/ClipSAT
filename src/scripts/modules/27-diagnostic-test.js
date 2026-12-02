@@ -54,7 +54,8 @@
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
-    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات)', sat: 'Digital SAT Math',
+    pgatv: 'PGAT Verbal & Critical Reasoning (قدرات الجامعيين اللفظي)',
+    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal (القدرات اللفظي)', sat: 'Digital SAT Math',
     tahsili: 'SAAT Tahsili (تحصيلي)'
   };
 
@@ -82,7 +83,8 @@
     mvc: 'حساب التفاضل والتكامل متعدد المتغيرات', odes: 'المعادلات التفاضلية',
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
     pgat: 'اختبار القدرات العامة للجامعيين (قياس · PGAT)',
-    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس)', sat: 'السات الرقمي Digital SAT Math',
+    pgatv: 'قدرات الجامعيين — القسم اللفظي والتفكير النقدي (قياس)',
+    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', sat: 'السات الرقمي Digital SAT Math',
     tahsili: 'اختبار التحصيلي (قياس)'
   };
 
@@ -107,6 +109,18 @@
       { domain: /logic|syllogism|deduct|venn|order/i, title: 'Deductive Logic, Syllogisms & Venn Diagrams', titleAr: 'الاستدلال المنطقي والقياس وأشكال فن', url: '/pgat/?ch=pgat-logic-deduction', ix: 'Syllogism & Venn Explorer' },
       { domain: /sequence|matrix|pattern/i, title: 'Sequences, Second Differences & Matrices', titleAr: 'المتتابعات ومصفوفات الأنماط', url: '/pgat/?ch=pgat-sequences-patterns', ix: 'Sequence & Matrix Explorer' },
       { domain: /data|stat|prob|count/i, title: 'Data Interpretation, Counting & Probability', titleAr: 'تحليل البيانات والعد والاحتمالات', url: '/pgat/?ch=pgat-data-probability', ix: 'Statistical Data Explorer' }
+    ],
+    qudratv: [
+      { domain: /analog|تناظر/i, title: 'Verbal Analogies (التناظر اللفظي)', titleAr: 'التناظر اللفظي واتجاه العلاقات', url: '/qudratv/?ch=qudv-analogies', ix: 'Analogy Bridge Explorer' },
+      { domain: /completion|إكمال/i, title: 'Sentence Completion (إكمال الجمل)', titleAr: 'إكمال الجمل والروابط المنطقية', url: '/qudratv/?ch=qudv-completion', ix: 'Clause Polarity Explorer' },
+      { domain: /context|سياقي|odd|شاذة/i, title: 'Contextual Error & Odd-One-Out', titleAr: 'الخطأ السياقي والمفردة الشاذة', url: '/qudratv/?ch=qudv-context-error', ix: 'Antonym Healing Explorer' },
+      { domain: /reading|مقروء|centur|قرون|review/i, title: 'Reading Comprehension & Centuries', titleAr: 'استيعاب المقروء والقرون الهجرية', url: '/qudratv/?ch=qudv-reading-comp', ix: 'Century & Reading Scope' }
+    ],
+    pgatv: [
+      { domain: /analog|completion|إكمال|تناظر/i, title: 'Graduate Analogies & Completion', titleAr: 'التناظر الأكاديمي وإكمال الجمل الفكرية', url: '/pgatv/?ch=pgatv-analogies', ix: 'Epistemic Bridge Explorer' },
+      { domain: /context|odd|سياقي|شاذة/i, title: 'Scholarly Context Error & Outliers', titleAr: 'الخطأ السياقي البحثي والتصنيف', url: '/pgatv/?ch=pgatv-context-error', ix: 'Logic Fault Explorer' },
+      { domain: /reading|مقروء|research/i, title: 'Deep Research Reading Comprehension', titleAr: 'استيعاب المقروء البحثي ونقد الدراسات', url: '/pgatv/?ch=pgatv-reading-comp', ix: 'Claim Fence Explorer' },
+      { domain: /critical|نقدي|deduct|استنباط/i, title: 'Critical Reasoning & Verbal Deduction', titleAr: 'التفكير النقدي والاستنباط المنطقي', url: '/pgatv/?ch=pgatv-critical-arg', ix: 'Negation & Syllogism Lab' }
     ],
     tahsili: [
       { domain: /جبر|دوال|مصفوف|alg|func/i, title: 'الجبر والدوال والمصفوفات', titleAr: 'الجبر والدوال والمصفوفات', url: '/tahsili/?ch=tah-alg', ix: 'محددات ونظير المصفوفات' },
@@ -721,7 +735,7 @@
       var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));
       return gmatScore + ' / 805 (GMAT Focus Scale)';
     }
-    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'gaten') {
+    if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }

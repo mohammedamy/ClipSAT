@@ -23,10 +23,12 @@ var PATHWAYS = {
   saudi: {
     name: 'Saudi Arabia & GCC National/Bilingual Pathway (المسار السعودي والخليجي)',
     grade: 'Grades 10–12 / الأول إلى الثالث الثانوي',
-    desc: 'Designed for students and graduates in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat, Post-Graduate Qudrat / PGAT & SAAT Tahsili) in Arabic or English, alongside secondary school mathematics.',
+    desc: 'Designed for students and graduates in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat Quant & Verbal, Post-Graduate Qudrat PGAT Quant & Verbal, & SAAT Tahsili) in Arabic or English, alongside secondary school mathematics.',
     tracks: [
-      { id: 'qudrat', code: 'GAT', name: 'GAT Qudrat Math', tag: 'قدرات عامة' },
-      { id: 'pgat', code: 'PGAT', name: 'Post-Graduate Qudrat (PGAT)', tag: 'قدرات الجامعيين' },
+      { id: 'qudrat', code: 'GAT', name: 'GAT Qudrat Quant', tag: 'القدرات الكمي' },
+      { id: 'qudratv', code: 'GAT-V', name: 'GAT Qudrat Verbal', tag: 'القدرات اللفظي' },
+      { id: 'pgat', code: 'PGAT', name: 'PGAT Quant & Logic', tag: 'قدرات الجامعيين كمي' },
+      { id: 'pgatv', code: 'PGAT-V', name: 'PGAT Verbal & Critical', tag: 'قدرات الجامعيين لفظي' },
       { id: 'tahsili', code: 'SAAT', name: 'SAAT Tahsili Math', tag: 'تحصيلي ثانوي' },
       { id: 'geo', code: 'GEOM', name: 'Geometry & Mensuration', tag: 'الهندسة والقياس' },
       { id: 'algebra', code: 'ALG-1', name: 'Algebra Foundations', tag: 'الجبر التأسيسي' }

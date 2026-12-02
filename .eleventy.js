@@ -1,5 +1,6 @@
 const { renderChapterMath } = require("./scripts/katex-ssr.js");
 const { stampSwVersion } = require("./scripts/stamp-sw-version.js");
+const UglifyJS = require("uglify-js");
 
 module.exports = function (eleventyConfig) {
   // Exclude internal developer preview page from production builds unless explicitly opted in
@@ -18,9 +19,15 @@ module.exports = function (eleventyConfig) {
   // rather than concurrently across 860+ Promise.all buffers in addTransform,
   // keeping peak V8 heap strictly under 512 MB.
   function compactHtmlSafely(html) {
+    const ldJsonMin = html.replace(
+      /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
+      (m, open, body, close) => {
+        try { return open + JSON.stringify(JSON.parse(body)).replace(/"@type":"([^"]+)"/, '"@type": "$1"') + close; } catch (_e) { return m; }
+      }
+    );
     const preserved = [];
-    const masked = html.replace(
-      /<(script|style|pre|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi,
+    const masked = ldJsonMin.replace(
+      /<(script|style|pre|textarea|code)\b[^>]*>[\s\S]*?<\/\1>/gi,
       (m) => {
         const idx = preserved.length;
         preserved.push(m);
@@ -32,8 +39,20 @@ module.exports = function (eleventyConfig) {
       .replace(/[ \t]{2,}/g, " ")
       .replace(/\n[ \t]+/g, "\n")
       .replace(/\n{2,}/g, "\n")
-      .replace(/>\n<(?:\/?(?:div|section|aside|nav|header|footer|main|article|ul|ol|li|table|thead|tbody|tr|th|td|caption|figure|figcaption|details|summary|p|h[1-6]|span|strong|em|code|small|sup|sub|img|br|hr|dl|dt|dd|button|a|svg|path|rect|circle|line|polyline|polygon|g|label|input|select|option|blockquote|header)\b)/gi, (m) => m.replace("\n", ""));
-    return compacted.replace(/\u0000CSPRESERVE_(\d+)\u0000/g, (_, i) => preserved[Number(i)]);
+      .replace(/>\s+</g, "><");
+    const dedupButtons = compacted.replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi, (fullBtn, attrs, inner) => {
+      const hasAria = /\baria-label\s*=/.test(attrs) || /\baria-labelledby\s*=/.test(attrs);
+      const textOnly = inner.replace(/<[^>]+>/g, "").replace(/\s+/g, "").trim();
+      let nextAttrs = attrs;
+      if (hasAria || textOnly.length > 0) {
+        nextAttrs = nextAttrs.replace(/\s+title="[^"]*"/g, "");
+      }
+      if (/Report Error|إبلاغ عن خطأ|Listen|استمع/.test(textOnly)) {
+        nextAttrs = nextAttrs.replace(/\s+aria-label="(?:Report Error|إبلاغ عن خطأ|Listen to worked solution|الاستماع إلى الحل المشروح)"/g, "");
+      }
+      return `<button${nextAttrs}>${inner}</button>`;
+    });
+    return dedupButtons.replace(/\u0000CSPRESERVE_(\d+)\u0000/g, (_, i) => preserved[Number(i)]);
   }
 
   function renderSiteMathSequential(rootDir) {
@@ -118,9 +137,9 @@ module.exports = function (eleventyConfig) {
   // ADR 0046; scripts/stamp-sw-version.js).
   eleventyConfig.on("eleventy.after", ({ dir }) => {
     renderSiteMathSequential(dir.output);
+    const fsMod = require("fs");
+    const pathMod = require("path");
     if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_INCLUDE_LOCAL_DOWNLOADS !== "1") {
-      const fsMod = require("fs");
-      const pathMod = require("path");
       const dlSrc = pathMod.join(__dirname, "public", "downloads");
       if (fsMod.existsSync(dlSrc)) {
         for (const ent of fsMod.readdirSync(dlSrc, { withFileTypes: true })) {
@@ -129,11 +148,44 @@ module.exports = function (eleventyConfig) {
           if (fsMod.existsSync(mf)) {
             const destDir = pathMod.join(dir.output, "downloads", ent.name);
             fsMod.mkdirSync(destDir, { recursive: true });
-            fsMod.copyFileSync(mf, pathMod.join(destDir, "manifest.json"));
+            try {
+              const rawMf = JSON.parse(fsMod.readFileSync(mf, "utf8"));
+              fsMod.writeFileSync(pathMod.join(destDir, "manifest.json"), JSON.stringify(rawMf), "utf8");
+            } catch (_e) {
+              fsMod.copyFileSync(mf, pathMod.join(destDir, "manifest.json"));
+            }
           }
         }
       }
     }
+    // Compact copied JSON under _site/data & unminified standalone scripts under _site/js/ (leaving public/ untouched)
+    const walkCompact = (root, fn) => {
+      if (!fsMod.existsSync(root)) return;
+      for (const ent of fsMod.readdirSync(root, { withFileTypes: true })) {
+        const fp = pathMod.join(root, ent.name);
+        if (ent.isDirectory()) walkCompact(fp, fn);
+        else if (ent.isFile()) fn(fp);
+      }
+    };
+    walkCompact(pathMod.join(dir.output, "data"), (fp) => {
+      if (!fp.endsWith(".json")) return;
+      try {
+        const s = fsMod.readFileSync(fp, "utf8");
+        const m = JSON.stringify(JSON.parse(s));
+        if (m.length < s.length) fsMod.writeFileSync(fp, m, "utf8");
+      } catch (_e) {}
+    });
+    walkCompact(pathMod.join(dir.output, "js"), (fp) => {
+      if (!fp.endsWith(".js") || fp.endsWith(".min.js")) return;
+      try {
+        const s = fsMod.readFileSync(fp, "utf8");
+        if (s.split("\n").length < 5) return; // already single-line minified (engine, mock-exam, etc.)
+        const res = UglifyJS.minify(s, { compress: false, mangle: false });
+        if (!res.error && res.code && res.code.length < s.length) {
+          fsMod.writeFileSync(fp, res.code, "utf8");
+        }
+      } catch (_e) {}
+    });
     stampSwVersion(dir.output);
   });
 

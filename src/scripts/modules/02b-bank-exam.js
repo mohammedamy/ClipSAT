@@ -671,6 +671,92 @@
          domains:['Geometry & Spatial Shapes Reasoning'],
          parts:[{label:'Spatial Geometry',q:10,time:'10 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
+    qudratv:{
+      title:'ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation',totalTime:'62 min',
+      bankId:'qudratv',
+      logo:'QUDRAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · القسم اللفظي)',
+      instructions:[
+        '65 bilingual Qiyas Verbal items across 3 timed sections (62 minutes total).',
+        'Strictly No Calculator — focus on bridge arrow directionality, clause polarity & bounded passage reading.',
+        'Zero penalty for guessing — answer every flagged item before section timer expires.'],
+      sections:[
+        {title:'Section 1 · Verbal Analogies & Sentence Completion',time:'22 min',
+         note:'24 questions · Right-to-Left Relation Matching & Clause Connectors',
+         domains:['Verbal Analogies (التناظر اللفظي)','Sentence Completion (إكمال الجمل)'],
+         parts:[{label:'',q:24,time:'22 min',calc:false,type:'mcq',note:'No calculator permitted.'}]},
+        {title:'Section 2 · Contextual Error & Odd-One-Out Classification',time:'16 min',
+         note:'18 questions · Antonym Healing & Classical Philological Association',
+         domains:['Contextual Error (الخطأ السياقي)','Association & Odd-One-Out (الارتباط والمفردة الشاذة)'],
+         parts:[{label:'',q:18,time:'16 min',calc:false,type:'mcq',note:'No calculator permitted.'}]},
+        {title:'Section 3 · Reading Comprehension, Hijri Centuries & Synthesis',time:'24 min',
+         note:'23 questions · Passage Scope, Pronoun Antecedents & Root Contrasts',
+         domains:['Reading Comprehension (استيعاب المقروء)','Hijri Centuries, Decades & Passage Logic','Integrated Verbal Synthesis & Traps'],
+         parts:[{label:'',q:23,time:'24 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
+    'ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation':{
+      title:'ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation',totalTime:'62 min',
+      bankId:'qudratv',
+      logo:'QUDRAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · القسم اللفظي)',
+      instructions:['65 bilingual Qiyas Verbal items across 3 timed sections (62 minutes total). No negative marking.'],
+      sections:[
+        {title:'Section 1 · Verbal Analogies & Sentence Completion',time:'22 min',domains:['Verbal Analogies (التناظر اللفظي)','Sentence Completion (إكمال الجمل)'],parts:[{label:'',q:24,time:'22 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Contextual Error & Odd-One-Out',time:'16 min',domains:['Contextual Error (الخطأ السياقي)','Association & Odd-One-Out (الارتباط والمفردة الشاذة)'],parts:[{label:'',q:18,time:'16 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Reading Comprehension, Centuries & Traps',time:'24 min',domains:['Reading Comprehension (استيعاب المقروء)','Hijri Centuries, Decades & Passage Logic','Integrated Verbal Synthesis & Traps'],parts:[{label:'',q:23,time:'24 min',calc:false,type:'mcq'}]}]},
+    'GAT Verbal Single CBT Section (24 Q · 25 min)':{
+      title:'GAT Verbal Single CBT Section (24 Questions · 25 Minutes)',totalTime:'25 min',
+      bankId:'qudratv',
+      logo:'QUDRAT-V CBT',org:'ETEC / Qiyas GAT Verbal Module',
+      instructions:['24 mixed verbal items — 25 minutes. Strictly no guessing penalty.'],
+      sections:[{title:'Timed Verbal Module (24 Q)',time:'25 min',domains:['Verbal Analogies (التناظر اللفظي)','Sentence Completion (إكمال الجمل)','Contextual Error (الخطأ السياقي)','Reading Comprehension (استيعاب المقروء)'],parts:[{label:'',q:24,time:'25 min',calc:false,type:'mcq'}]}]},
+    'Qiyas Verbal Analogies & Context Errors Sprint (30 Q)':{
+      title:'Qiyas Verbal Analogies & Context Errors Sprint (30 Questions)',totalTime:'28 min',
+      bankId:'qudratv',
+      logo:'QUDRAT-V Sprint',org:'ETEC / Qiyas Verbal Precision Drill',
+      instructions:['30 targeted items — 28 minutes.'],
+      sections:[{title:'Analogies & Context Errors (30 Q)',time:'28 min',domains:['Verbal Analogies (التناظر اللفظي)','Contextual Error (الخطأ السياقي)'],parts:[{label:'',q:30,time:'28 min',calc:false,type:'mcq'}]}]},
+
+    pgatv:{
+      title:'ETEC / Qiyas PGAT Verbal & Critical Reasoning — Full CBT Simulation',totalTime:'62 min',
+      bankId:'pgatv',
+      logo:'PGAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قدرات الجامعيين اللفظي)',
+      instructions:[
+        '60 graduate verbal & critical reasoning items across 3 locked CBT sections (62 minutes).',
+        'Accept deductive premises literally; use the Negation Test for Necessary Assumptions.',
+        'Zero penalty for guessing.'],
+      sections:[
+        {title:'Section 1 · Graduate Analogies & Academic Completion',time:'20 min',
+         note:'20 questions · Epistemic Bridges & Discourse Collocations',
+         domains:['Graduate Academic Analogies','Academic Sentence Completion'],
+         parts:[{label:'',q:20,time:'20 min',calc:false,type:'mcq',note:'No calculator.'}]},
+        {title:'Section 2 · Scientific Context Error & Classification',time:'16 min',
+         note:'16 questions · Research Logic Faults & Conceptual Taxonomy',
+         domains:['Scientific & Intellectual Contextual Error','Conceptual Classification & Odd-One-Out'],
+         parts:[{label:'',q:16,time:'16 min',calc:false,type:'mcq',note:'No calculator.'}]},
+        {title:'Section 3 · Research Reading, Critical Argument & Deduction',time:'26 min',
+         note:'24 questions · Confounders, Necessary Assumptions, Fallacies & Syllogisms',
+         domains:['Deep Research Reading Comprehension','Critical Reasoning, Assumptions & Fallacies','Verbal Deduction & Quantified Inferences'],
+         parts:[{label:'',q:24,time:'26 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
+    'ETEC / Qiyas PGAT Verbal & Critical Reasoning — Full CBT Simulation':{
+      title:'ETEC / Qiyas PGAT Verbal & Critical Reasoning — Full CBT Simulation',totalTime:'62 min',
+      bankId:'pgatv',
+      logo:'PGAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قدرات الجامعيين اللفظي)',
+      instructions:['60 graduate verbal & critical reasoning items (62 min). Zero guessing penalty.'],
+      sections:[
+        {title:'Section 1 · Graduate Analogies & Academic Completion',time:'20 min',domains:['Graduate Academic Analogies','Academic Sentence Completion'],parts:[{label:'',q:20,time:'20 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Scientific Context Error & Classification',time:'16 min',domains:['Scientific & Intellectual Contextual Error','Conceptual Classification & Odd-One-Out'],parts:[{label:'',q:16,time:'16 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Research Reading, Critical Argument & Deduction',time:'26 min',domains:['Deep Research Reading Comprehension','Critical Reasoning, Assumptions & Fallacies','Verbal Deduction & Quantified Inferences'],parts:[{label:'',q:24,time:'26 min',calc:false,type:'mcq'}]}]},
+    'PGAT Critical Reasoning & Verbal Deduction Sprint (24 Q · 25 min)':{
+      title:'PGAT Critical Reasoning & Verbal Deduction Sprint (24 Q · 25 min)',totalTime:'25 min',
+      bankId:'pgatv',
+      logo:'PGAT-V Logic',org:'ETEC / Qiyas Graduate Reasoning',
+      instructions:['24 critical reasoning & syllogism items — 25 minutes.'],
+      sections:[{title:'Critical & Deduction Sprint (24 Q)',time:'25 min',domains:['Critical Reasoning, Assumptions & Fallacies','Verbal Deduction & Quantified Inferences'],parts:[{label:'',q:24,time:'25 min',calc:false,type:'mcq'}]}]},
+    'PGAT Academic Reading & Scholarly Context Drill (30 Q)':{
+      title:'PGAT Academic Reading & Scholarly Context Drill (30 Q)',totalTime:'30 min',
+      bankId:'pgatv',
+      logo:'PGAT-V Reading',org:'ETEC / Qiyas Research Reading Focus',
+      instructions:['30 reading & scholarly context items — 30 minutes.'],
+      sections:[{title:'Research Reading & Context (30 Q)',time:'30 min',domains:['Deep Research Reading Comprehension','Scientific & Intellectual Contextual Error'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+
     'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation':{
       title:'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',totalTime:'40 min',
       bankId:'tahsili',
@@ -1368,6 +1454,28 @@
          note:'40 questions · Recursive Series, Matrices & 3D Spatial Geometry',
          domains:['Sequences & Matrix Patterns','Geometry & Spatial Shapes Reasoning'],
          parts:[{label:'',q:40,time:'41 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
+
+    'Qudrat Verbal (English Medium)':{
+      title:'GAT Qudrat Verbal — Full Practice Exam (English/Bilingual)',totalTime:'62 min',
+      bankId:'qudratv',
+      defaultLang:'en',
+      logo:'QUDRAT-V English',org:'Education & Training Evaluation Commission (ETEC / Qiyas · Saudi Arabia)',
+      instructions:['65 Verbal items across 3 timed sections (62 minutes). Zero negative marking.'],
+      sections:[
+        {title:'Section 1 · Verbal Analogies & Sentence Completion',time:'22 min',domains:['Verbal Analogies (التناظر اللفظي)','Sentence Completion (إكمال الجمل)'],parts:[{label:'',q:24,time:'22 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Contextual Error & Odd-One-Out',time:'16 min',domains:['Contextual Error (الخطأ السياقي)','Association & Odd-One-Out (الارتباط والمفردة الشاذة)'],parts:[{label:'',q:18,time:'16 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Reading Comprehension, Centuries & Traps',time:'24 min',domains:['Reading Comprehension (استيعاب المقروء)','Hijri Centuries, Decades & Passage Logic','Integrated Verbal Synthesis & Traps'],parts:[{label:'',q:23,time:'24 min',calc:false,type:'mcq'}]}]},
+
+    'PGAT Verbal (English Medium)':{
+      title:'PGAT Verbal & Critical Reasoning — Full Practice Exam (English)',totalTime:'62 min',
+      bankId:'pgatv',
+      defaultLang:'en',
+      logo:'PGAT-V English',org:'Education & Training Evaluation Commission (ETEC / Qiyas · Saudi Arabia)',
+      instructions:['60 Graduate Verbal & Critical Reasoning items across 3 CBT sections (62 minutes). Zero negative marking.'],
+      sections:[
+        {title:'Section 1 · Graduate Analogies & Academic Completion',time:'20 min',domains:['Graduate Academic Analogies','Academic Sentence Completion'],parts:[{label:'',q:20,time:'20 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Scientific Context Error & Classification',time:'16 min',domains:['Scientific & Intellectual Contextual Error','Conceptual Classification & Odd-One-Out'],parts:[{label:'',q:16,time:'16 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Research Reading, Critical Argument & Deduction',time:'26 min',domains:['Deep Research Reading Comprehension','Critical Reasoning, Assumptions & Fallacies','Verbal Deduction & Quantified Inferences'],parts:[{label:'',q:24,time:'26 min',calc:false,type:'mcq'}]}]},
 
     'Mawhiba & Kangaroo Math Arabia (Senior)':{
       title:'Mawhiba & Kangaroo Math Arabia — Senior Level',totalTime:'75 min',
@@ -2550,7 +2658,7 @@
       var formBadgeHtml = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
       h+='<div class="fep-header"><div class="fep-top-bar"><span class="fep-logo-tag">ClipSAT</span><span class="fep-badge">Practice Examination</span>'+formBadgeHtml+'</div>';
       h+='<h1 class="fep-title">'+esc(examName)+'</h1>';
-      if(viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat'){
+      if(viewId === 'qudrat' || viewId === 'qudratv' || viewId === 'tahsili' || viewId === 'pgat' || viewId === 'pgatv'){
         var curLang = 'both';
         try{ curLang = localStorage.getItem('clipsat_exam_lang') || 'both'; }catch(e){}
         h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
@@ -2702,9 +2810,9 @@
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, tahsili:1, pgat:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
     if(_menaBiPrint[viewId]){
-      var curLang = (viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat') ? 'both' : 'en';
+      var curLang = /^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}
       h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
         + '<span style="font-size:.82rem;font-weight:600">Language / لغة الطباعة:</span>'
@@ -2754,8 +2862,8 @@
     if(isIBExam && window.CSRenderIBFormulaBooklet){
       h += window.CSRenderIBFormulaBooklet(viewId, spec.ibCourse || 'AA');
     }
-    /* OFFICIAL ETEC / QIYAS HIGH-SPEED FORMULA & STRATEGY SHEET (for Qudrat, Tahsili & PGAT) */
-    if((viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat') && window.CSRenderQiyasReferenceSheet){
+    /* OFFICIAL ETEC / QIYAS HIGH-SPEED FORMULA & STRATEGY SHEET (for Qudrat, Tahsili, PGAT & Verbal) */
+    if(/^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) && window.CSRenderQiyasReferenceSheet){
       h += window.CSRenderQiyasReferenceSheet(viewId);
     }
 
@@ -3251,7 +3359,7 @@
     if(!isTah){
       return '<details class="fep-ref-sheet qiyas-formula-sheet" style="margin:16px 0;padding:14px 18px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:var(--sans)">'
         + '<summary style="cursor:pointer;font-weight:700;font-size:.92rem;color:#1e293b;display:flex;align-items:center;justify-content:space-between">'
-        + '<span>📘 ' + (viewId === 'pgat' ? 'ملخص قوانين قدرات الجامعيين الذهبية — ETEC / Qiyas PGAT Quantitative & Logic Shortcuts' : 'ملخص قوانين قياس الذهبية — Official ETEC/Qiyas Qudrat Quantitative Reference &amp; 55-Second Shortcuts') + '</span>'
+        + '<span>📘 ' + (viewId === 'pgatv' ? 'مرجع قدرات الجامعيين اللفظي والتفكير النقدي — ETEC / Qiyas PGAT Verbal & Critical Rules' : (viewId === 'qudratv' ? 'مرجع القدرات اللفظي الذهبي — Qiyas GAT Verbal Analogies, Completion, Passages & Centuries' : (viewId === 'pgat' ? 'ملخص قوانين قدرات الجامعيين الذهبية — ETEC / Qiyas PGAT Quantitative & Logic Shortcuts' : 'ملخص قوانين قياس الذهبية — Official ETEC/Qiyas Qudrat Quantitative Reference &amp; 55-Second Shortcuts'))) + '</span>'
         + '<span style="font-size:.76rem;font-weight:500;color:#475569">Click to expand / collapse</span>'
         + '</summary>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px;font-size:.81rem;line-height:1.58;color:#1e293b">'

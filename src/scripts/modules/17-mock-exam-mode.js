@@ -518,7 +518,7 @@
   }
 
   var MENA_BILINGUAL_TRACKS = {
-    qudrat: 1, tahsili: 1, pgat: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
+    qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
     sat: 1, est: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
   };
 
@@ -556,7 +556,7 @@
         if (MENA_BILINGUAL_TRACKS[trackId]) return saved;
       }
     } catch (_e) { }
-    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat') return 'both';
+    if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
         return MENA_BILINGUAL_TRACKS[trackId] ? 'ar' : 'en';
@@ -589,6 +589,18 @@
       { name: 'قدرات الجامعيين — الاختبار المحوسب الكامل (Full 6-Section PGAT)', minutes: 125, qCount: 120, calc: false, qcRatio: 0.30, domains: ['arithmetic', 'algebra', 'comparison', 'geometry', 'logical', 'sequences', 'data'] },
       { name: 'تدريب المنطق والمتتابعات والأشكال المكانية (Logic, Sequences & Spatial)', minutes: 32, qCount: 30, calc: false, domains: ['logical', 'sequences', 'spatial', 'geometry'] },
       { name: 'تدريب المقارنات الكمية للجامعيين (Graduate Quantitative Comparisons)', minutes: 25, qCount: 25, calc: false, qcOnly: true, domains: ['comparison'] }
+    ],
+    qudratv: [
+      { name: 'القدرات اللفظي — الاختبار المحوسب الشامل (Full GAT Verbal CBT)', minutes: 62, qCount: 65, calc: false, domains: ['analogies', 'completion', 'context', 'odd', 'reading', 'centuries', 'synthesis'] },
+      { name: 'القسم اللفظي المحوسب الفردي (Single CBT Block)', minutes: 25, qCount: 24, calc: false, domains: ['analogies', 'completion', 'context', 'reading'] },
+      { name: 'تدريب التناظر اللفظي والخطأ السياقي (Analogies & Context Errors)', minutes: 28, qCount: 30, calc: false, domains: ['analogies', 'context'] },
+      { name: 'ورشة استيعاب المقروء والقرون الهجرية (Reading & Hijri Centuries)', minutes: 25, qCount: 24, calc: false, domains: ['reading', 'centuries'] }
+    ],
+    pgatv: [
+      { name: 'قدرات الجامعيين اللفظي والنقدي — الاختبار الشامل (PGAT Verbal CBT)', minutes: 62, qCount: 60, calc: false, domains: ['analogies', 'completion', 'context', 'odd', 'reading', 'critical', 'deduction'] },
+      { name: 'قسم التفكير النقدي والاستنباط المنطقي (Critical & Deduction CBT)', minutes: 25, qCount: 24, calc: false, domains: ['critical', 'deduction'] },
+      { name: 'تدريب المقروء البحثي والخطأ السياقي العلمي (Research Reading & Context)', minutes: 30, qCount: 30, calc: false, domains: ['reading', 'context', 'odd'] },
+      { name: 'سبر التناظر الأكاديمي وإكمال الجمل الفكرية (Graduate Verbal Drill)', minutes: 22, qCount: 24, calc: false, domains: ['analogies', 'completion'] }
     ],
     sat: [
       { name: 'Digital SAT® Math — Full 2-Stage Adaptive Test (Module 1 + Module 2)', minutes: 35, qCount: 22, calc: true, adaptiveTwoStage: true, satStratified: true, stage: 1, domains: ['algebra', 'advanced', 'problem-solving', 'geometry'] },
@@ -3638,7 +3650,7 @@
       else if (p >= 0.50) satScore = 500 + Math.round((p - 0.50) * 600);
       return { label: 'Projected SAT Math Score', value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
     }
-    if (baseTrack === 'qudrat' || baseTrack === 'tahsili' || baseTrack === 'pgat') {
+    if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
       var qScore = Math.round(50 + p * 50);
       return { label: 'Estimated Qiyas Scale Score', value: qScore + ' / 100', badge: qScore >= 90 ? 'ممتاز (Top 5%)' : 'جيد جداً' };
     }
