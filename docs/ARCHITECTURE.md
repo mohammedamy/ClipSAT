@@ -5,10 +5,10 @@ System design, data flow, runtime module boundaries, and security invariants. Me
 ## Platform Scale Snapshot
 
 <!-- @AUTOGEN:STATS_START -->
-- **Curriculum Tracks:** **32** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **321** chapters → **642** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **52,129** items (**41,980** executable SymPy certificates + **10,149** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **3,214** bilingual interactive activities, **1,600** chapter practice-set items, **399** topic worksheets, and **798** printable PDFs
+- **Curriculum Tracks:** **33** tracks (`content/{track}/_meta.json`)
+- **Chapters & Locale-Split SSG Routes:** **329** chapters → **658** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **53,409** items (**43,446** executable SymPy certificates + **9,963** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **3,294** bilingual interactive activities, **1,650** chapter practice-set items, **415** topic worksheets, and **830** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 ## 1. Per-Chapter Locale-Split Static Site Generation (SSG)
@@ -56,12 +56,12 @@ bank-data/{track}.json (Schema v2 + sympy_cert + 3PL irt + calc)
 - **Automated Checkout & Entitlements (`supabase/functions/billing-webhook/`):** Verifies Stripe (`Stripe-Signature` with 300s replay window) and Moyasar SAR (`X-Moyasar-Signature` for Mada / Apple Pay / STC Pay) webhooks in constant time, records idempotency in `public.billing_webhook_events`, and provisions Plus (`tier = 'paid'`, `daily_credits = 200`, 30-day trial support) in `public.ai_plans`.
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (32 Tracks · 321 Chapters · 52,129 Bank Questions)
+### Supported Curriculum Tracks (33 Tracks · 329 Chapters · 53,409 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
 | **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · ACT Math (`act`, 9 ch, 1,247 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,422 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,218 Qs) · EST Math (`est`, 9 ch, 1,248 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,296 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,218 Qs) · GMAT™ Focus Math & Data Insights (`gmat`, 9 ch, 1,360 Qs) |
-| **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
+| **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 1,900 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,000 Qs) · Post-Graduate Qudrat (PGAT · Qiyas) (`pgat`, 8 ch, 1,280 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
 | **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,393 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,200 Qs) · AP Precalculus (`appc`, 8 ch, 1,201 Qs) · AP Statistics (`apstats`, 8 ch, 1,222 Qs) |
 | **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1 · 4PM1) (`edexcel`, 10 ch, 1,440 Qs) · Additional Mathematics (0606 / 4PM1) (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (A.S. · P1, P2, M & S1) (`aslevel`, 21 ch, 2,995 Qs) · A2 Level Mathematics (AL2 · P3, M & S2) (`a2level`, 17 ch, 2,887 Qs) |
 | **International Baccalaureate (IBO)** | IB Math SL (AA/AI) (`ibsl`, 9 ch, 1,272 Qs) · IB Math HL (AA/AI) (`ibhl`, 9 ch, 1,261 Qs) |

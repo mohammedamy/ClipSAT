@@ -93,7 +93,9 @@
     'odeSysCanvas': true, 'vecCanvas': true, 'fieldCanvas': true, 'bcPolarCanvas': true,
     'lineCanvas': true, 'sysCanvas': true, 'satLineCanvas': true, 'actLineCanvas': true,
     'asLineCanvas': true, 'tahTransCanvas': true, 'qudShadedCanvas': true, 'qudClockCanvas': true,
-    'qudIdentitiesCanvas': true, 'tahConicCanvas': true, 'tahMatDetCanvas': true, 'tahExpLogCanvas': true
+    'qudIdentitiesCanvas': true, 'tahConicCanvas': true, 'tahMatDetCanvas': true, 'tahExpLogCanvas': true,
+    'pgatAlgCanvas': true, 'pgatQcCanvas': true, 'pgatSpatialCanvas': true, 'pgatLogicCanvas': true,
+    'uge_pgatalg_mainfnCanvas': true
   };
 
   function _fitAxisSpan(lo, hi, targetSpan, forceCenter){
@@ -105,9 +107,48 @@
   }
 
   /* ---------- Plot helper (works in CSS pixels) ---------- */
+  function _placeCanvasLabel(plot, str, px, py, fs, align, baseline){
+    var c=plot.ctx, s=String(str), obs=plot._obs||(plot._obs=[]);
+    var tw=(c.measureText&&c.measureText(s).width)||(s.length*fs*0.56);
+    var w=Math.max(fs*0.7, tw), h=fs*1.15;
+    function mkB(x,y){
+      var x0=align==='center'?x-w/2:(align==='right'||align==='end'?x-w:x);
+      var y0=baseline==='top'?y:(baseline==='bottom'?y-h:y-h/2);
+      return {x0:x0,y0:y0,x1:x0+w,y1:y0+h};
+    }
+    function cl(x,y){
+      var b=mkB(x,y), nx=x, ny=y;
+      if(w<plot.w-8){
+        if(b.x0<4) nx+=4-b.x0;
+        else if(b.x1>plot.w-4) nx-=b.x1-(plot.w-4);
+      }
+      if(b.y0<3) ny+=3-b.y0;
+      else if(b.y1>plot.h-3) ny-=b.y1-(plot.h-3);
+      return [nx,ny];
+    }
+    var offs=[[0,0],[0,-11],[0,11],[10,-9],[-10,-9],[10,9],[-10,9],[0,-19],[0,19]];
+    var bx=px, by=py, bestS=1e9, bestB=null;
+    for(var i=0;i<offs.length;i++){
+      var p=cl(px+offs[i][0], py+offs[i][1]), b=mkB(p[0],p[1]), sc=0;
+      for(var j=0;j<obs.length;j++){
+        var o=obs[j], ox=Math.min(b.x1+2,o.x1)-Math.max(b.x0-2,o.x0);
+        if(ox>0){ var oy=Math.min(b.y1+2,o.y1)-Math.max(b.y0-2,o.y0); if(oy>0) sc+=ox*oy; }
+      }
+      if(sc<bestS){ bestS=sc; bx=p[0]; by=p[1]; bestB=b; if(sc===0) break; }
+    }
+    if(bestB) obs.push(bestB);
+    return [bx,by];
+  }
   function Plot(ctx,w,h,view,pad){
-    this.ctx=ctx; this.w=w; this.h=h;
+    this.ctx=ctx; this.w=w; this.h=h; this._obs=[];
     this.pad=pad||{l:38,r:14,t:14,b:30};
+    var z=(ctx&&ctx.canvas&&ctx.canvas._csZoom)||1;
+    if(view && z!==1 && isFinite(z) && z>0 && view.xmin!=null && view.xmax!=null && view.ymin!=null && view.ymax!=null){
+      var zx0=view.baseXmin!=null?view.baseXmin:view.xmin, zx1=view.baseXmax!=null?view.baseXmax:view.xmax;
+      var zy0=view.baseYmin!=null?view.baseYmin:view.ymin, zy1=view.baseYmax!=null?view.baseYmax:view.ymax;
+      var zcx=(zx0+zx1)/2, zcy=(zy0+zy1)/2, zhx=(zx1-zx0)/(2*z), zhy=(zy1-zy0)/(2*z);
+      view=Object.assign({},view,{xmin:zcx-zhx,xmax:zcx+zhx,ymin:zcy-zhy,ymax:zcy+zhy,baseXmin:zcx-zhx,baseXmax:zcx+zhx,baseYmin:zcy-zhy,baseYmax:zcy+zhy});
+    }
     this.origView=view;
     var canvasId = (ctx && ctx.canvas && ctx.canvas.id) || '';
     var pw = this.w - this.pad.l - this.pad.r;
@@ -177,15 +218,18 @@
   Plot.prototype.arrow=function(x1,y1,x2,y2,color,w){ arrow(this.ctx, this.X(x1), this.Y(y1), this.X(x2), this.Y(y2), color, w); };
   Plot.prototype.text=function(str,x,y,opts){
     opts = opts || {};
-    var c = this.ctx; c.save();
-    c.font = (opts.bold?'bold ':'') + (opts.size||12) + 'px ui-sans-serif, system-ui, sans-serif';
+    var c = this.ctx, fs = Math.max(12, opts.size || 12); c.save();
+    c.font = (opts.bold?'bold ':'') + fs + 'px ui-sans-serif, system-ui, sans-serif';
     c.fillStyle = opts.color || INK;
     c.textAlign = opts.align || 'left';
     c.textBaseline = opts.baseline || 'middle';
-    c.fillText(str, this.X(x), this.Y(y));
+    var pos = _placeCanvasLabel(this, str, this.X(x), this.Y(y), fs, c.textAlign, c.textBaseline);
+    c.lineJoin='round'; c.lineWidth=4; c.strokeStyle=PAPER||WHITE;
+    if(c.strokeText) c.strokeText(String(str), pos[0], pos[1]);
+    c.fillText(String(str), pos[0], pos[1]);
     c.restore();
   };
-  Plot.prototype.clear=function(){ this.ctx.clearRect(0,0,this.w,this.h); };
+  Plot.prototype.clear=function(){ this._obs=[]; this.ctx.clearRect(0,0,this.w,this.h); };
   Plot.prototype.grid=function(){
     var c=this.ctx,v=this.v,p=this.pad;
     var sx, sy;
@@ -299,12 +343,15 @@
   };
   Plot.prototype.dot=function(x,y,color,r){
     var c=this.ctx, px=this.X(x), py=this.Y(y), rad=r||5;
+    if(this._obs) this._obs.push({x0:px-rad-3,y0:py-rad-3,x1:px+rad+3,y1:py+rad+3});
     c.save(); c.globalAlpha=0.2; c.beginPath(); c.arc(px,py,rad+4,0,2*Math.PI); c.fillStyle=color; c.fill(); c.restore();
     c.beginPath(); c.arc(px,py,rad,0,2*Math.PI);
     c.fillStyle=color; c.fill(); c.lineWidth=2; c.strokeStyle=WHITE; c.stroke();
   };
   Plot.prototype.ring=function(x,y,color,r){
-    var c=this.ctx; c.beginPath(); c.arc(this.X(x),this.Y(y),r||5,0,2*Math.PI);
+    var c=this.ctx, px=this.X(x), py=this.Y(y), rad=r||5;
+    if(this._obs) this._obs.push({x0:px-rad-3,y0:py-rad-3,x1:px+rad+3,y1:py+rad+3});
+    c.beginPath(); c.arc(px,py,rad,0,2*Math.PI);
     c.fillStyle=WHITE; c.fill(); c.lineWidth=2; c.strokeStyle=color; c.stroke();
   };
   Plot.prototype.circle=function(cx,cy,r,stroke,width,fill,dash){
@@ -340,12 +387,13 @@
     if(dash) c.setLineDash(dash); c.stroke(); c.restore();
   };
   Plot.prototype.label=function(x,y,str,color,align){
-    var c=this.ctx; c.save();
-    c.font='600 11.5px ui-sans-serif, system-ui, sans-serif';
+    var c=this.ctx, fs=12; c.save();
+    c.font='600 '+fs+'px ui-sans-serif, system-ui, sans-serif';
     c.textAlign=align||'left'; c.textBaseline='middle';
-    var px=this.X(x), py=this.Y(y);
-    c.lineJoin='round'; c.lineWidth=4; c.strokeStyle=PAPER||WHITE; c.strokeText(String(str),px,py);
-    c.fillStyle=color||INK; c.fillText(String(str),px,py);
+    var pos=_placeCanvasLabel(this, str, this.X(x), this.Y(y), fs, c.textAlign, c.textBaseline);
+    c.lineJoin='round'; c.lineWidth=4; c.strokeStyle=PAPER||WHITE;
+    if(c.strokeText) c.strokeText(String(str),pos[0],pos[1]);
+    c.fillStyle=color||INK; c.fillText(String(str),pos[0],pos[1]);
     c.restore();
   };
   Plot.prototype.polygon=function(pts,fill,stroke,width){
@@ -927,8 +975,20 @@
     var grp = document.createElement('div');
     grp.className = 'ex-tool-group no-print';
 
-    // Animation state (Play / Pause primary or last-adjusted slider)
-    var animId = 0, animStart = 0, activeRange = ranges[0] || null, isStepping = false, playBtn = null;
+    // Animation state (Play / Pause primary or last-adjusted slider) + speed + steppers
+    var animId = 0, animStart = 0, activeRange = ranges[0] || null, isStepping = false, playBtn = null, speedMul = 1;
+    function stepRange(r, dir){
+      var mn = parseFloat(r.min); if(!isFinite(mn)) mn = 0;
+      var mx = parseFloat(r.max); if(!isFinite(mx)) mx = 100;
+      var st = parseFloat(r.step) || (mx - mn) / 50 || 1;
+      var cur = parseFloat(r.value); if(!isFinite(cur)) cur = mn;
+      var nxt = Math.max(mn, Math.min(mx, Math.round((cur + dir * st) * 1e6) / 1e6));
+      if(Math.abs(nxt - cur) > 1e-9){
+        activeRange = r; if(animId) stopAnim();
+        r.value = String(nxt); _syncRangeFill(r);
+        try { r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); } catch(_){}
+      }
+    }
     function setAnimCtrlHighlight(on){
       ranges.forEach(function(r){
         var c = r.closest && r.closest('.ctrl');
@@ -952,9 +1012,28 @@
         _syncRangeFill(r);
         if(!isStepping && e && e.isTrusted !== false) activeRange = r;
       });
+      if(!r._csStepWired && r.parentNode){
+        r._csStepWired = true;
+        var row = document.createElement('div'); row.className = 'ex-range-row';
+        var bDec = document.createElement('button'); bDec.type = 'button'; bDec.className = 'ex-step-btn no-print';
+        bDec.textContent = '\u2212'; bDec.setAttribute('aria-label', _isArDoc() ? 'إنقاص القيمة' : 'Decrease value');
+        var bInc = document.createElement('button'); bInc.type = 'button'; bInc.className = 'ex-step-btn no-print';
+        bInc.textContent = '+'; bInc.setAttribute('aria-label', _isArDoc() ? 'زيادة القيمة' : 'Increase value');
+        bDec.addEventListener('click', function(ev){ stepRange(r, ev.shiftKey ? -5 : -1); });
+        bInc.addEventListener('click', function(ev){ stepRange(r, ev.shiftKey ? 5 : 1); });
+        r.parentNode.insertBefore(row, r);
+        row.appendChild(bDec); row.appendChild(r); row.appendChild(bInc);
+      }
     });
     if(plot2dCanvas){
       plot2dCanvas.addEventListener('pointerdown', function(){ if(animId) stopAnim(); });
+      plot2dCanvas.addEventListener('wheel', function(ev){
+        if(!ev.ctrlKey && !ev.metaKey) return;
+        ev.preventDefault();
+        var z = plot2dCanvas._csZoom || 1;
+        plot2dCanvas._csZoom = Math.max(0.5, Math.min(2.5, Math.round((z * (ev.deltaY < 0 ? 1.15 : 0.87)) * 100) / 100));
+        redrawAll();
+      }, { passive: false });
     }
 
     if(ranges.length){
@@ -980,7 +1059,7 @@
         var step = parseFloat(r.step) || (mx - mn) / 100 || 0.01;
         var cur = parseFloat(r.value); if(!isFinite(cur)) cur = mn;
         var u0 = Math.max(0, Math.min(1, (cur - mn) / (mx - mn)));
-        var dur = 6800;
+        var dur = 6800 / speedMul;
         animStart = performance.now() - u0 * dur;
         playBtn.classList.add('is-playing');
         playBtn.setAttribute('aria-pressed', 'true');
@@ -989,7 +1068,8 @@
         function frame(now){
           if(!animId) return;
           if(document.hidden || !document.contains(ex) || ex.offsetParent === null){ stopAnim(); return; }
-          var cycle = ((now - animStart) % (2 * dur)) / dur;
+          var dNow = 6800 / speedMul;
+          var cycle = ((now - animStart) % (2 * dNow)) / dNow;
           var u = cycle <= 1 ? cycle : 2 - cycle;
           var raw = mn + u * (mx - mn);
           var q = mn + Math.round((raw - mn) / step) * step;
@@ -1012,6 +1092,36 @@
         visObs.observe(ex);
       }
       grp.appendChild(playBtn);
+      var spdBtn = document.createElement('button');
+      spdBtn.type = 'button'; spdBtn.className = 'ex-tool-btn ex-speed-btn no-print';
+      spdBtn._csSyncLbl = function(){
+        spdBtn.textContent = speedMul + '×';
+        spdBtn.title = _isArDoc() ? 'سرعة التحريك' : 'Animation speed';
+        spdBtn.setAttribute('aria-label', spdBtn.title + ': ' + speedMul + 'x');
+      };
+      spdBtn._csSyncLbl();
+      spdBtn.addEventListener('click', function(){
+        speedMul = speedMul === 1 ? 2 : (speedMul === 2 ? 0.5 : 1);
+        spdBtn._csSyncLbl();
+      });
+      grp.appendChild(spdBtn);
+    }
+
+    if(plot2dCanvas){
+      function mkZoomBtn(delta, txt, enLbl, arLbl){
+        var zb = document.createElement('button');
+        zb.type = 'button'; zb.className = 'ex-tool-btn ex-zoom-btn no-print'; zb.textContent = txt;
+        zb._csSyncLbl = function(){ var ar = _isArDoc(); zb.setAttribute('aria-label', ar ? arLbl : enLbl); zb.title = zb.getAttribute('aria-label'); };
+        zb._csSyncLbl();
+        zb.addEventListener('click', function(){
+          var z = plot2dCanvas._csZoom || 1;
+          plot2dCanvas._csZoom = Math.max(0.5, Math.min(2.5, Math.round(z * delta * 100) / 100));
+          redrawAll();
+        });
+        grp.appendChild(zb);
+      }
+      mkZoomBtn(1 / 1.25, '\u2212', 'Zoom out graph', 'تصغير الرسم');
+      mkZoomBtn(1.25, '+', 'Zoom in graph', 'تكبير الرسم');
     }
 
     if(inputs.length || radioGroups.length){
@@ -1027,6 +1137,7 @@
       resetBtn._csSyncLbl();
       resetBtn.addEventListener('click', function(){
         stopAnim();
+        if(plot2dCanvas) plot2dCanvas._csZoom = 1;
         snapInputs.forEach(function(s){
           if(s.el.type === 'checkbox') s.el.checked = s.chk;
           else s.el.value = s.val;

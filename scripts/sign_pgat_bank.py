@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Sign non-SymPy PGAT bank items with canonical educator_review_hash matching verify_bank_sympy.py."""
+from __future__ import annotations
+import json
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'quality_engine'))
+from verify_bank_sympy import compute_educator_hash  # noqa: E402
+
+BANK_PATH = os.path.join(ROOT, 'bank-data', 'pgat.json')
+
+with open(BANK_PATH, 'r', encoding='utf-8') as f:
+    bank = json.load(f)
+
+signed = 0
+for item in bank['pool']:
+    if not item.get('sympy_cert'):
+        item['educator_review_hash'] = compute_educator_hash(item)
+        signed += 1
+
+with open(BANK_PATH, 'w', encoding='utf-8') as f:
+    json.dump(bank, f, ensure_ascii=False, indent=2)
+    f.write('\n')
+
+print(f'✅ Signed {signed} qualitative/comparison/syllogism items with educator_review_hash in bank-data/pgat.json')

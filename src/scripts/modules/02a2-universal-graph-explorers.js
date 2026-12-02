@@ -14,6 +14,18 @@
 
   function getKit(){ return window.CSExplorerKit || null; }
 
+  function drawHaloText(ctx, C, txt, x, y){
+    if(ctx.strokeText){
+      ctx.save();
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = C.PAPER || '#FFFFFF';
+      ctx.strokeText(txt, x, y);
+      ctx.restore();
+    }
+    ctx.fillText(txt, x, y);
+  }
+
   function bindCssDrag(canvas, onPoint, opts){
     if(!canvas) return;
     opts = opts || {};
@@ -312,7 +324,7 @@
       var waveHdrTxt = w < 400
         ? ('y = ' + aStr + fnKey + '(' + bStr + ') · T=' + perStr)
         : ('y = ' + aStr + fnKey + '(' + bStr + ')  [Period ' + perStr + ']');
-      ctx.fillText(waveHdrTxt, padR.l, stacked ? (splitY + 5) : 4);
+      drawHaloText(ctx, C, waveHdrTxt, padR.l, stacked ? (splitY + 5) : 4);
 
       K._set(pfx + 'ThetaV', thetaDeg + '°');
       if(sAmp) K._set(pfx + 'AmpV', K.fmt(amp, 2));
@@ -617,9 +629,9 @@
       ctx.fillStyle = C.MUTED;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText('Principal Range Arc', ucMidX, stacked ? (splitY + 4) : 4);
+      drawHaloText(ctx, C, 'Principal Range Arc', ucMidX, stacked ? (splitY + 4) : 4);
       ctx.fillStyle = ok ? C.INDIGO : K.colors().ROSE;
-      ctx.fillText(ok ? ('θ = ' + K.fmt(yVal * 180 / Math.PI, 1) + '°') : 'Outside Domain ' + S.domTxt, ucMidX, h - 18);
+      drawHaloText(ctx, C, ok ? ('θ = ' + K.fmt(yVal * 180 / Math.PI, 1) + '°') : 'Outside Domain ' + S.domTxt, ucMidX, h - 18);
 
       var dVal = S.derivFn(xVal);
       K._set(pfx + 'XV', K.fmt(xVal, 2));
@@ -1429,7 +1441,7 @@
       ctx.fillStyle = C.INDIGO;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(spec.name + ':  ' + eqStr + '   (drag anchor on graph)', P.pad.l, 4);
+      drawHaloText(ctx, C, spec.name + ':  ' + eqStr + '   (drag anchor on graph)', P.pad.l, 4);
 
       K._set(pfx + 'AV', K.fmt(a, 2));
       K._set(pfx + 'HV', K.fmt(h, 1));
@@ -1653,7 +1665,7 @@
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       var pref = Math.abs(aScale - 1) < 1e-6 ? '' : K.fmt(aScale, 2) + '·';
-      ctx.fillText('y = ' + pref + S.name, P.pad.l, 4);
+      drawHaloText(ctx, C, 'y = ' + pref + S.name, P.pad.l, 4);
 
       var chVal = 0.5 * (Math.exp(x0) + Math.exp(-x0));
       var shVal = 0.5 * (Math.exp(x0) - Math.exp(-x0));

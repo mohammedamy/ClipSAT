@@ -559,6 +559,118 @@
          domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
+    pgat:{
+      title:'ETEC / Qiyas PGAT — Post-Graduate General Aptitude Test (اختبار القدرات العامة للجامعيين)',totalTime:'125 min',
+      bankId:'pgat',
+      logo:'PGAT · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قدرات الجامعيين)',
+      instructions:[
+        '120 quantitative & analytical items across 6 time-locked Digital CBT sections (125 minutes total).',
+        'Strictly No Calculator (الآلة الحاسبة ممنوعة كلياً في جميع الأقسام).',
+        'Covers Graduate Problem Solving, ~30% Quantitative Comparisons (المقارنات الكمية), Syllogisms & Deductive Logic, Sequences & Matrix Patterns, Spatial/Cube-Net Shapes, and Data/Probability.',
+        'Quantitative Comparison Fixed Choices: (أ / A) القيمة الأولى أكبر | (ب / B) القيمة الثانية أكبر | (ج / C) القيمتان متساويتان | (د / D) المعطيات غير كافية.',
+        'No penalty for guessing — pace ~60 seconds per item on first pass.'],
+      sections:[
+        {title:'Section 1 · Quantitative Arithmetic, Ratios & Comparisons',time:'21 min',
+         note:'20 questions · Arithmetic Fluency, Work/Motion & Quantitative Comparisons · No Calculator',
+         domains:['Arithmetic, Ratios & Financial Math','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Problem Solving',q:14,time:'15 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
+           {label:'Quantitative Comparisons',q:6,time:'6 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option Qiyas comparison.'}
+         ]},
+        {title:'Section 2 · Algebra, Exponents & Inequalities',time:'21 min',
+         note:'20 questions · Graduate Algebra, Identities & Quantitative Comparisons · No Calculator',
+         domains:['Algebra, Exponents & Inequalities','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Algebra & Surds',q:14,time:'15 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
+           {label:'Quantitative Comparisons',q:6,time:'6 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option Qiyas comparison.'}
+         ]},
+        {title:'Section 3 · Logical Deduction & Syllogisms',time:'21 min',
+         note:'20 questions · Syllogisms, Venn Diagrams, Negation & Ordering · No Calculator',
+         domains:['Logical & Analytical Deduction'],
+         parts:[{label:'',q:20,time:'21 min',calc:false,type:'mcq',note:'No calculator permitted.'}]},
+        {title:'Section 4 · Geometry & Spatial / Cube-Net Shapes',time:'21 min',
+         note:'20 questions · Shaded Geometry, Polygons & 3D Cube/Rotation Reasoning · No Calculator',
+         domains:['Geometry & Spatial Shapes Reasoning','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Geometry & Spatial Rotation',q:14,time:'15 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
+           {label:'Quantitative Comparisons',q:6,time:'6 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option Qiyas comparison.'}
+         ]},
+        {title:'Section 5 · Sequences, Second Differences & Matrix Patterns',time:'21 min',
+         note:'20 questions · Recursive Series, Interleaved Patterns & 3x3 Matrices · No Calculator',
+         domains:['Sequences & Matrix Patterns'],
+         parts:[{label:'',q:20,time:'21 min',calc:false,type:'mcq',note:'No calculator permitted.'}]},
+        {title:'Section 6 · Data Interpretation, Counting & Probability',time:'20 min',
+         note:'20 questions · Statistical Tables, Weighted Means, Permutations & Pacing · No Calculator',
+         domains:['Data Interpretation, Statistics & Probability','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Data & Combinatorics',q:14,time:'14 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
+           {label:'Quantitative Comparisons',q:6,time:'6 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option Qiyas comparison.'}
+         ]}]},
+
+    'ETEC / Qiyas PGAT — Post-Graduate General Aptitude Test':{
+      title:'ETEC / Qiyas PGAT — Post-Graduate General Aptitude Test (اختبار القدرات العامة للجامعيين)',totalTime:'125 min',
+      bankId:'pgat',
+      logo:'PGAT · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قدرات الجامعيين)',
+      instructions:[
+        '120 quantitative & analytical items across 6 time-locked Digital CBT sections (125 minutes total).',
+        'Strictly No Calculator (الآلة الحاسبة ممنوعة كلياً).',
+        'Includes ~30% Quantitative Comparisons, Deductive Logic, Sequences & Matrix Patterns, Spatial Shapes, and Data Analysis.'],
+      sections:[
+        {title:'Sections 1–2 · Quantitative Problem Solving & Comparisons',time:'42 min',
+         note:'40 questions · Arithmetic, Ratios, Algebra & Quantitative Comparisons',
+         domains:['Arithmetic, Ratios & Financial Math','Algebra, Exponents & Inequalities','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Problem Solving',q:28,time:'30 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
+           {label:'Quantitative Comparisons',q:12,time:'12 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed A/B/C/D options.'}
+         ]},
+        {title:'Sections 3–4 · Logical Deduction, Syllogisms & Data Analysis',time:'42 min',
+         note:'40 questions · Deductive Logic, Counting, Statistics & Probability',
+         domains:['Logical & Analytical Deduction','Data Interpretation, Statistics & Probability'],
+         parts:[{label:'',q:40,time:'42 min',calc:false,type:'mcq',note:'No calculator permitted.'}]},
+        {title:'Sections 5–6 · Sequences, Matrix Patterns & Spatial Shapes',time:'41 min',
+         note:'40 questions · Recursive Series, Matrices & 3D Spatial Geometry',
+         domains:['Sequences & Matrix Patterns','Geometry & Spatial Shapes Reasoning'],
+         parts:[{label:'',q:40,time:'41 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
+
+    'PGAT Single Section Sprint (24 Qs · 25 min)':{
+      title:'PGAT Single Section Sprint — 24 Questions in 25 Minutes (قسم تجريبي محوسب)',totalTime:'25 min',
+      bankId:'pgat',
+      logo:'PGAT Sprint',org:'ETEC / Qiyas Digital Timed Section (تدريب قسم محوسب للجامعيين)',
+      instructions:[
+        '24 questions — 25 minutes.',
+        'Simulates one time-locked Qiyas PGAT section blending Quantitative Comparisons (~30%), Logic, Sequences, Spatial Geometry & Data Interpretation.',
+        'Calculators are strictly prohibited.'],
+      sections:[
+        {title:'Locked CBT Section Sprint (24 Items)',time:'25 min',
+         note:'24 questions · Exact PGAT mix · No calculator permitted',
+         domains:['Arithmetic, Ratios & Financial Math','Algebra, Exponents & Inequalities','Graduate Quantitative Comparisons','Geometry & Spatial Shapes Reasoning','Logical & Analytical Deduction','Sequences & Matrix Patterns','Data Interpretation, Statistics & Probability'],
+         parts:[
+           {label:'Analytical & Quant Solving',q:17,time:'18 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator.'},
+           {label:'Quantitative Comparisons',q:7,time:'7 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4 options.'}
+         ]}]},
+
+    'PGAT Logic, Sequences & Spatial Drill (30 Qs)':{
+      title:'PGAT Logic, Sequences & Spatial Intelligence Drill (المنطق والمتتابعات والتفكير المكاني)',totalTime:'32 min',
+      bankId:'pgat',
+      logo:'PGAT Analytical',org:'ETEC / Qiyas Analytical Reasoning Focus',
+      instructions:[
+        '30 specialized items — 32 minutes.',
+        'Focuses exclusively on the three graduate discriminators beyond school Qudrat: Deductive Syllogisms, Matrix/Sequence Patterns & 3D Cube-Net Spatial Shapes.',
+        'No calculator permitted.'],
+      sections:[
+        {title:'Part 1 · Deductive Logic & Syllogisms',time:'11 min',
+         note:'10 questions · Conditional Contrapositives, Euler Venn & Ordering',
+         domains:['Logical & Analytical Deduction'],
+         parts:[{label:'Logic & Syllogisms',q:10,time:'11 min',calc:false,type:'mcq',note:'No calculator.'}]},
+        {title:'Part 2 · Sequences & Matrix Patterns',time:'11 min',
+         note:'10 questions · Second Differences, Alternation & 3x3 Matrices',
+         domains:['Sequences & Matrix Patterns'],
+         parts:[{label:'Patterns & Matrices',q:10,time:'11 min',calc:false,type:'mcq',note:'No calculator.'}]},
+        {title:'Part 3 · Spatial Reasoning & Cube Nets',time:'10 min',
+         note:'10 questions · Folding Nets, Rotation & Shaded Areas',
+         domains:['Geometry & Spatial Shapes Reasoning'],
+         parts:[{label:'Spatial Geometry',q:10,time:'10 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
+
     'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation':{
       title:'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',totalTime:'40 min',
       bankId:'tahsili',
@@ -1230,6 +1342,32 @@
          note:'50 questions · Saudi Secondary School Mathematics Curriculum · No calculator',
          domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator allowed.'}]}]},
+
+    'PGAT Quantitative (English Medium)':{
+      title:'PGAT — Post-Graduate General Aptitude Test (English)',totalTime:'125 min',
+      bankId:'pgat',
+      defaultLang:'en',
+      logo:'PGAT English',org:'Education & Training Evaluation Commission (ETEC / Qiyas · Saudi Arabia)',
+      instructions:['120 questions across 6 time-locked Digital CBT sections (125 minutes).',
+        'Strictly NO calculator permitted.',
+        'Quantitative Comparison: (A) Quantity A is greater, (B) Quantity B is greater, (C) Equal, (D) Cannot be determined.',
+        'No penalty for guessing — answer every question.'],
+      sections:[
+        {title:'Sections 1–2 · Quantitative Reasoning & Comparisons (English)',time:'42 min',
+         note:'40 questions · Arithmetic, Ratios, Algebra & Quantitative Comparisons · No calculator',
+         domains:['Arithmetic, Ratios & Financial Math','Algebra, Exponents & Inequalities','Graduate Quantitative Comparisons'],
+         parts:[
+           {label:'Problem Solving',q:28,time:'30 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator.'},
+           {label:'Quantitative Comparisons',q:12,time:'12 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed A/B/C/D options.'}
+         ]},
+        {title:'Sections 3–4 · Deductive Logic & Data Interpretation (English)',time:'42 min',
+         note:'40 questions · Syllogisms, Venn Diagrams, Counting, Statistics & Probability',
+         domains:['Logical & Analytical Deduction','Data Interpretation, Statistics & Probability'],
+         parts:[{label:'',q:40,time:'42 min',calc:false,type:'mcq',note:'No calculator.'}]},
+        {title:'Sections 5–6 · Sequences, Matrix Patterns & Spatial Shapes (English)',time:'41 min',
+         note:'40 questions · Recursive Series, Matrices & 3D Spatial Geometry',
+         domains:['Sequences & Matrix Patterns','Geometry & Spatial Shapes Reasoning'],
+         parts:[{label:'',q:40,time:'41 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Mawhiba & Kangaroo Math Arabia (Senior)':{
       title:'Mawhiba & Kangaroo Math Arabia — Senior Level',totalTime:'75 min',
@@ -2412,7 +2550,7 @@
       var formBadgeHtml = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
       h+='<div class="fep-header"><div class="fep-top-bar"><span class="fep-logo-tag">ClipSAT</span><span class="fep-badge">Practice Examination</span>'+formBadgeHtml+'</div>';
       h+='<h1 class="fep-title">'+esc(examName)+'</h1>';
-      if(viewId === 'qudrat' || viewId === 'tahsili'){
+      if(viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat'){
         var curLang = 'both';
         try{ curLang = localStorage.getItem('clipsat_exam_lang') || 'both'; }catch(e){}
         h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
@@ -2448,7 +2586,7 @@
           h+='<div class="fep-item '+(q.type==='frq'?'fep-frq':'fep-mcq')+'" data-q-id="'+esc(q.id||'')+'" data-topic-id="'+esc(q.topic_id||'')+'" data-track="'+esc(viewId)+'">';
           h+='<div class="fep-item-head"><span class="fep-inum">'+qNum+'</span><span class="fep-domain-tag">'+esc(q.domain)+'</span></div>';
           if(_fHtml)h+='<div class="fep-figure">'+_fHtml+'</div>';
-          var _qCardHtml = (window.CSRenderQiyasComparisonCard && (viewId === 'qudrat' || q.topic_id === 'qud-compare' || /Quantitative Comparison|المقارنات الكمية/i.test(q.domain||'')))
+          var _qCardHtml = (window.CSRenderQiyasComparisonCard && (viewId === 'qudrat' || viewId === 'pgat' || q.topic_id === 'qud-compare' || q.topic_id === 'pgat-quant-comparisons' || /Quantitative Comparison|المقارنات الكمية/i.test(q.domain||'')))
             ? window.CSRenderQiyasComparisonCard(q, _maths) : '';
           var _qBodyHtml = _fmtBi(_maths(q.text||q.q||''));
           if(spec && spec.defaultLang === 'en' && _qBodyHtml.indexOf('q-lang-en') === -1){
@@ -2564,9 +2702,9 @@
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, tahsili:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, tahsili:1, pgat:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
     if(_menaBiPrint[viewId]){
-      var curLang = (viewId === 'qudrat' || viewId === 'tahsili') ? 'both' : 'en';
+      var curLang = (viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat') ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}
       h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
         + '<span style="font-size:.82rem;font-weight:600">Language / لغة الطباعة:</span>'
@@ -2616,8 +2754,8 @@
     if(isIBExam && window.CSRenderIBFormulaBooklet){
       h += window.CSRenderIBFormulaBooklet(viewId, spec.ibCourse || 'AA');
     }
-    /* OFFICIAL ETEC / QIYAS HIGH-SPEED FORMULA & STRATEGY SHEET (for Qudrat & Tahsili) */
-    if((viewId === 'qudrat' || viewId === 'tahsili') && window.CSRenderQiyasReferenceSheet){
+    /* OFFICIAL ETEC / QIYAS HIGH-SPEED FORMULA & STRATEGY SHEET (for Qudrat, Tahsili & PGAT) */
+    if((viewId === 'qudrat' || viewId === 'tahsili' || viewId === 'pgat') && window.CSRenderQiyasReferenceSheet){
       h += window.CSRenderQiyasReferenceSheet(viewId);
     }
 
@@ -2698,7 +2836,7 @@
           }
           h+='</div>';
           if(_fHtml)h+='<div class="fep-figure">'+_fHtml+'</div>';
-          var _qCardHtml = (window.CSRenderQiyasComparisonCard && (viewId === 'qudrat' || _isQCItem(q)))
+          var _qCardHtml = (window.CSRenderQiyasComparisonCard && (viewId === 'qudrat' || viewId === 'pgat' || _isQCItem(q)))
             ? window.CSRenderQiyasComparisonCard(q, _maths) : '';
           var _loc = window.CSItemLocale;
           var _uiAr = _loc && _loc.isAr() && !(spec && spec.defaultLang === 'en');
@@ -3113,7 +3251,7 @@
     if(!isTah){
       return '<details class="fep-ref-sheet qiyas-formula-sheet" style="margin:16px 0;padding:14px 18px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:var(--sans)">'
         + '<summary style="cursor:pointer;font-weight:700;font-size:.92rem;color:#1e293b;display:flex;align-items:center;justify-content:space-between">'
-        + '<span>📘 ملخص قوانين قياس الذهبية — Official ETEC/Qiyas Qudrat Quantitative Reference &amp; 55-Second Shortcuts</span>'
+        + '<span>📘 ' + (viewId === 'pgat' ? 'ملخص قوانين قدرات الجامعيين الذهبية — ETEC / Qiyas PGAT Quantitative & Logic Shortcuts' : 'ملخص قوانين قياس الذهبية — Official ETEC/Qiyas Qudrat Quantitative Reference &amp; 55-Second Shortcuts') + '</span>'
         + '<span style="font-size:.76rem;font-weight:500;color:#475569">Click to expand / collapse</span>'
         + '</summary>'
         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px;font-size:.81rem;line-height:1.58;color:#1e293b">'

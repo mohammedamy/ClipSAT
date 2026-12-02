@@ -31,8 +31,12 @@ function checkLocalBuild() {
     '_site/ar/sat/index.html',
     '_site/qudrat/index.html',
     '_site/ar/qudrat/index.html',
+    '_site/pgat/index.html',
+    '_site/ar/pgat/index.html',
     '_site/bank-shards/sat/_index.json',
+    '_site/bank-shards/pgat/_index.json',
     '_site/downloads/sat/manifest.json',
+    '_site/downloads/pgat/manifest.json',
     '_headers',
   ];
 

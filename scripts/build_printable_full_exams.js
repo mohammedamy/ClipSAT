@@ -383,11 +383,11 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
     return formatMarkdownAndMath(rawBooklet, 'en');
   }
 
-  if (trackId === 'qudrat') {
+  if (trackId === 'qudrat' || trackId === 'pgat') {
     if (langMode === 'ar') {
       const arSheet = `
         <div class="fep-ref-sheet qiyas-formula-sheet" dir="rtl">
-          <div class="fep-ref-title">📘 ملخص قوانين قياس الذهبية — المرجع الرسمي لاختبار القدرات العامة (القسم الكمي)</div>
+          <div class="fep-ref-title">${trackId === 'pgat' ? '📘 ملخص قوانين قدرات الجامعيين الذهبية — المرجع السريع للمقارنات والمنطق والأنماط' : '📘 ملخص قوانين قياس الذهبية — المرجع الرسمي لاختبار القدرات العامة (القسم الكمي)'}</div>
           <div class="fep-ref-grid">
             <div class="fep-ref-card"><strong>١. الحساب والأنماط السريعة</strong><br>
               • مجموع المتسلسلة الحسابية: \\(1+2+\\cdots+n = \\frac{n(n+1)}{2}\\)<br>
@@ -415,7 +415,7 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
     } else {
       const enSheet = `
         <div class="fep-ref-sheet qiyas-formula-sheet" dir="ltr">
-          <div class="fep-ref-title">📘 Official ETEC / Qiyas GAT Quantitative Reference & High-Speed Shortcuts</div>
+          <div class="fep-ref-title">${trackId === 'pgat' ? '📘 Official ETEC / Qiyas PGAT Quantitative, Logic & Spatial Quick Reference' : '📘 Official ETEC / Qiyas GAT Quantitative Reference & High-Speed Shortcuts'}</div>
           <div class="fep-ref-grid">
             <div class="fep-ref-card"><strong>1. Arithmetic & Number Patterns</strong><br>
               • Gauss Sum: \\(1+2+\\cdots+n = \\frac{n(n+1)}{2}\\)<br>
@@ -686,6 +686,36 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
 // 6. QIYAS QUANTITATIVE COMPARISON CARD RENDERER
 // ─────────────────────────────────────────────────────────────────────────────
 function renderQiyasComparisonCard(q, langMode) {
+  if (q && (q.qc_col_a || q.qc_col_a_ar) && (q.qc_col_b || q.qc_col_b_ar)) {
+    if (langMode === 'ar') {
+      const valA = formatMarkdownAndMath(String(q.qc_col_a_ar || q.qc_col_a || ''), 'ar');
+      const valB = formatMarkdownAndMath(String(q.qc_col_b_ar || q.qc_col_b || ''), 'ar');
+      return `
+        <div class="qiyas-qc-box" dir="rtl">
+          <div class="qiyas-qc-col">
+            <div class="qiyas-qc-hdr">القيمة الأولى</div>
+            <div class="qiyas-qc-val">${valA}</div>
+          </div>
+          <div class="qiyas-qc-col">
+            <div class="qiyas-qc-hdr">القيمة الثانية</div>
+            <div class="qiyas-qc-val">${valB}</div>
+          </div>
+        </div>`;
+    }
+    const valA = formatMarkdownAndMath(String(q.qc_col_a || q.qc_col_a_ar || ''), 'en');
+    const valB = formatMarkdownAndMath(String(q.qc_col_b || q.qc_col_b_ar || ''), 'en');
+    return `
+      <div class="qiyas-qc-box" dir="ltr">
+        <div class="qiyas-qc-col">
+          <div class="qiyas-qc-hdr">Quantity A</div>
+          <div class="qiyas-qc-val">${valA}</div>
+        </div>
+        <div class="qiyas-qc-col">
+          <div class="qiyas-qc-hdr">Quantity B</div>
+          <div class="qiyas-qc-val">${valB}</div>
+        </div>
+      </div>`;
+  }
   const raw = String((q && (q.text || q.q)) || '');
   if (!/القيمة الأولى|Quantity A/i.test(raw)) return '';
   const mAr = raw.match(/القيمة الأولى\s*:\s*([\s\S]*?)(?:\s*\|\s*|\s+و\s*|\s*،\s*)القيمة الثانية\s*:\s*([^\n<]*)/);
@@ -883,11 +913,15 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
+    const isArSchema = (bankId === 'pgat' && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
-      text: q.text || q.q || '',
-      sol: q.sol || q.solution || q.exp || q.expl || '',
+      text: isArSchema ? (q.text_ar || q.text || q.q || '') : (q.text || q.q || ''),
+      choices: isArSchema ? (q.choices_ar || q.choices || []) : (q.choices || []),
+      sol: isArSchema ? (q.sol_ar || q.sol || q.solution || q.exp || '') : (q.sol || q.solution || q.exp || q.expl || ''),
+      qc_col_a: isArSchema ? (q.qc_col_a_ar || q.qc_col_a) : q.qc_col_a,
+      qc_col_b: isArSchema ? (q.qc_col_b_ar || q.qc_col_b) : q.qc_col_b,
       figure: q.figure || q.fig || null
     }));
   } else if (raw.easy || raw.medium || raw.hard) {
@@ -1918,7 +1952,14 @@ function renderPrintableDocument({
           <strong>${isAr ? 'تعليمات الاختبار الهامة' : 'Instructions to Candidates'}</strong>
           <ul class="fep-instr-list">`;
     const instrList = isAr
-      ? (trackId === 'qudrat'
+      ? (trackId === 'pgat'
+        ? [
+          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر ٦ أقسام زمنية (${spec.totalTime})، وتشمل المقارنات الكمية والاستدلال المنطقي والمتتابعات والتفكير المكاني وتحليل البيانات.`,
+          'يُمنع منعاً باتاً استخدام الآلة الحاسبة في اختبار القدرات العامة للجامعيين المحوسب.',
+          'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
+          'لا توجد درجات سالبة للإجابات الخاطئة؛ يُنصح بمعدل ٦٠ ثانية لكل سؤال في المرور الأول.'
+        ]
+        : (trackId === 'qudrat'
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً من نوع الاختيار من متعدد والمقارنات الكمية، والزمن المخصص (${spec.totalTime}).`,
           'يُمنع منعاً باتاً استخدام الآلة الحاسبة في جميع أقسام اختبار القدرات العامة (الورقي والمحوسب).',
@@ -1930,7 +1971,7 @@ function renderPrintableDocument({
           'يُمنع استخدام الآلة الحاسبة منعاً باتاً.',
           'اختر الإجابة الصحيحة الوحيدة من بين الخيارات الأربعة (أ، ب، ج، د) لكل سؤال.',
           'لا يُخصم شيء مقابل الإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة.'
-        ])
+        ]))
       : (spec.instructions || []);
     instrList.forEach(ins => {
       h += `<li>${escHtml(ins)}</li>`;
@@ -2055,7 +2096,7 @@ function renderPrintableDocument({
           : (diffKey === 'easy' ? 'Foundational' : (diffKey === 'hard' ? 'Challenging' : 'Standard'));
 
         const figHtml = renderQuestionFigure(q, langMode);
-        const qcCardHtml = (trackId === 'qudrat' || q.topic_id === 'qud-compare' || /Quantitative Comparison|المقارنات الكمية/i.test(q.domain || ''))
+        const qcCardHtml = (trackId === 'qudrat' || trackId === 'pgat' || q.topic_id === 'qud-compare' || q.topic_id === 'pgat-quant-comparisons' || /Quantitative Comparison|المقارنات الكمية/i.test(q.domain || ''))
           ? renderQiyasComparisonCard(q, langMode)
           : '';
         const stemHtml = formatMarkdownAndMath(q.text || q.q || '', langMode);
@@ -2587,6 +2628,30 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── Post-Graduate Qudrat / PGAT (10 English + 10 Arabic Full Exams) ──
+  {
+    trackId: 'pgat',
+    bilingualArEn: true,
+    papers: [
+      {
+        specKey: 'PGAT Quantitative (English Medium)',
+        slug: 'pgat-full-exam',
+        lang: 'en',
+        langMode: 'en',
+        unitTitle: 'Official Full Practice Exams — Post-Graduate Qudrat PGAT (120 Questions · 125 Minutes · 6 Sections)',
+        shortTitle: 'Post-Graduate Qudrat (PGAT) — Full Practice Exam'
+      },
+      {
+        specKey: 'pgat',
+        slug: 'pgat-ar-full-exam',
+        lang: 'ar',
+        langMode: 'ar',
+        unitTitle: 'الاختبارات الكاملة الرسمية — قدرات الجامعيين PGAT (١٢٠ سؤالاً · ١٢٥ دقيقة · ٦ أقسام)',
+        shortTitle: 'اختبار قدرات الجامعيين (PGAT) — الاختبار الكامل'
+      }
+    ]
+  },
+
   // ── ACT 1, ACT 2 Level 1, ACT 2 Level 2 (10 Full Exams each) ──
   {
     trackId: 'act',
@@ -2786,8 +2851,8 @@ for (const trackEntry of EXAM_CATALOG) {
   // Remove any previously generated full-exam entries so re-runs are idempotent, while preserving Practice Banks
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
-  // Enforce that only qudrat and tahsili have lang: 'ar'
-  const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'tahsili')
+  // Enforce that only qudrat, tahsili, and pgat have lang: 'ar'
+  const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat')
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

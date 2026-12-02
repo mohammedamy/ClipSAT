@@ -70,28 +70,50 @@
   /* ===================== ACT · SINE & RIGHT-TRIANGLE RATIOS ===================== */
   (function(){
     var canvas=document.getElementById('actTrigCanvas'); if(!canvas) return;
-    var deg=30, s=document.getElementById('actAngle');
-    var view={xmin:0,xmax:360,ymin:-1.3,ymax:1.3};
+    var deg=30, amp=1, freq=1, showCos=true;
+    var s=document.getElementById('actAngle'), sA=document.getElementById('actTrigAmp'), sB=document.getElementById('actTrigFreq'), cCos=document.getElementById('actTrigCos');
     var dataBtn=document.getElementById('actTrigDataBtn'), dataPanel=document.getElementById('actTrigDataPanel'),
         dataDesc=document.getElementById('actTrigDataDesc'), dataRows=document.getElementById('actTrigDataRows');
     wireDataToggle(dataBtn,dataPanel);
-    function updateDataView(y){
+    function updateDataView(yv, cv){
       if(!dataDesc) return;
-      dataDesc.textContent='Marker at θ = '+deg+'°: sin(θ) = '+y.toFixed(3)+', cos(θ) = '+Math.cos(deg*Math.PI/180).toFixed(3)+'.';
+      dataDesc.textContent='y = '+fmt(amp,2)+'·sin('+fmt(freq,1)+'θ) at θ = '+deg+'°: '+yv.toFixed(3)+', cos component = '+cv.toFixed(3)+'.';
       var rows=[];
-      for(var t=0;t<=360;t+=45){ rows.push([t+'°',fmt(Math.sin(t*Math.PI/180),3)]); }
+      for(var t=0;t<=360;t+=45){ rows.push([t+'°',fmt(amp*Math.sin(freq*t*Math.PI/180),3)]); }
       renderDataRows(dataRows,rows);
     }
-    function draw(ctx,w,ht){ var P=new Plot(ctx,w,ht,view,{l:30,r:12,t:12,b:22}); P.clear(); P.grid();
-      P.curve(function(x){return Math.sin(x*Math.PI/180);}, INDIGO, 2.4);
-      var y=Math.sin(deg*Math.PI/180);
+    function draw(ctx,w,ht){
+      var ym=Math.max(1.5, amp*1.25), view={xmin:0,xmax:360,ymin:-ym,ymax:ym};
+      var P=new Plot(ctx,w,ht,view,{l:30,r:12,t:12,b:22}); P.clear(); P.grid();
+      if(showCos) P.curve(function(x){return amp*Math.cos(freq*x*Math.PI/180);}, TEAL, 1.8, [5,4]);
+      P.curve(function(x){return amp*Math.sin(freq*x*Math.PI/180);}, INDIGO, 2.5);
+      var rad=freq*deg*Math.PI/180, y=amp*Math.sin(rad), cv=amp*Math.cos(rad);
       P.vline(deg,LINE,[4,4]); P.dot(deg,y,AMBER2,5.5);
-      document.getElementById('actSin').textContent=y.toFixed(3);
-      document.getElementById('actCos').textContent=Math.cos(deg*Math.PI/180).toFixed(3);
-      updateDataView(y);
+      if(showCos) P.dot(deg,cv,TEAL,4.5);
+      _set('actSin', y.toFixed(3));
+      _set('actCos', cv.toFixed(3));
+      updateDataView(y, cv);
     }
     register(canvas,draw);
-    s.addEventListener('input',function(){ deg=parseFloat(s.value); document.getElementById('actAngleV').textContent=deg+'\u00B0'; redrawAll(); });
+    function upd(){
+      if(s){ deg=parseFloat(s.value); _set('actAngleV', deg+'\u00B0'); }
+      if(sA){ amp=parseFloat(sA.value); _set('actTrigAmpV', amp.toFixed(2)); }
+      if(sB){ freq=parseFloat(sB.value); _set('actTrigFreqV', freq.toFixed(1)); }
+      if(cCos) showCos=!!cCos.checked;
+      redrawAll();
+    }
+    if(s) s.addEventListener('input',upd);
+    if(sA) sA.addEventListener('input',upd);
+    if(sB) sB.addEventListener('input',upd);
+    if(cCos) cCos.addEventListener('change',upd);
+    if(makeDraggable&&s){
+      makeDraggable(canvas,function(px){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wx=pl.v.xmin+((px-pl.pad.l)/Math.max(1,pl.w-pl.pad.l-pl.pad.r))*(pl.v.xmax-pl.v.xmin);
+        var d=Math.max(0,Math.min(360,Math.round(wx/5)*5));
+        s.value=String(d); upd();
+      });
+    }
   })();
 
   /* ===================== ACT · 20-20-20 PACING EXPLORER (act-about) ===================== */
@@ -278,30 +300,57 @@
   /* ===================== ACT · OUTLIER & MEAN VS MEDIAN EXPLORER (act-stats) ===================== */
   (function(){
     var canvas=document.getElementById('actStatsCanvas'); if(!canvas) return;
-    var out=18, so=document.getElementById('actStatsOut');
-    var view={xmin:0,xmax:8,ymin:0,ymax:35};
+    var out=18, shift=0, showIqr=true;
+    var so=document.getElementById('actStatsOut'), ss=document.getElementById('actStatsShift'), ci=document.getElementById('actStatsIqr');
+    var view={xmin:0,xmax:8,ymin:0,ymax:36};
     var dataBtn=document.getElementById('actStatsDataBtn'), dataPanel=document.getElementById('actStatsDataPanel'),
         dataDesc=document.getElementById('actStatsDataDesc'), dataRows=document.getElementById('actStatsDataRows');
     wireDataToggle(dataBtn,dataPanel);
     function draw(ctx,w,ht){
       var P=new Plot(ctx,w,ht,view,{l:32,r:14,t:12,b:22}); P.clear(); P.grid();
-      var vals=[8, 10, 12, 12, 14, 16, out].sort(function(a,b){return a-b;});
+      var base=[8, 10, 12, 12, 14, 16].map(function(v){return v+shift;});
+      var vals=base.concat([out]).sort(function(a,b){return a-b;});
+      var q1=vals[1], med=vals[3], q3=vals[5];
+      if(showIqr){
+        ctx.save(); ctx.fillStyle='rgba(14,159,143,0.12)';
+        ctx.fillRect(P.pad.l, P.Y(q3), w-P.pad.l-P.pad.r, P.Y(q1)-P.Y(q3));
+        ctx.restore();
+      }
       var sum=0;
       for(var i=0;i<vals.length;i++){
         sum+=vals[i];
-        P.segment(i+1, 0, i+1, vals[i], i===6?AMBER2:INDIGO, 14);
+        var isOut=(vals[i]===out && (i===vals.lastIndexOf(out)));
+        P.segment(i+1, 0, i+1, vals[i], isOut?AMBER2:INDIGO, 14);
       }
-      var mean=sum/vals.length, med=vals[3];
+      var mean=sum/vals.length;
       P.hline(mean, AMBER2, [4,4]);
       P.hline(med, TEAL, [2,2]);
+      P.label(0.4, mean+1.2, 'Mean '+mean.toFixed(1), AMBER2, 'left');
+      P.label(7.6, med-1.2, 'Med '+med.toFixed(1), TEAL, 'right');
       _set('actStatsMean', mean.toFixed(2));
       _set('actStatsMed', med.toFixed(1));
       _set('actStatsRange', (vals[6]-vals[0]).toFixed(0));
-      if(dataDesc) dataDesc.textContent='7-value dataset with outlier x₇ = '+out+': Mean = '+mean.toFixed(2)+', Median = '+med.toFixed(1)+', Range = '+(vals[6]-vals[0]).toFixed(0)+'.';
-      if(dataRows) renderDataRows(dataRows,[['Mean',mean.toFixed(2)],['Median',med.toFixed(1)],['Range',(vals[6]-vals[0]).toFixed(0)]]);
+      if(dataDesc) dataDesc.textContent='7-value dataset (shift Δ = '+shift+', outlier x₇ = '+out+'): Mean = '+mean.toFixed(2)+', Median = '+med.toFixed(1)+', IQR = '+(q3-q1)+', Range = '+(vals[6]-vals[0]).toFixed(0)+'.';
+      if(dataRows) renderDataRows(dataRows,[['Mean',mean.toFixed(2)],['Median',med.toFixed(1)],['IQR (Q3−Q1)',String(q3-q1)],['Range',(vals[6]-vals[0]).toFixed(0)]]);
     }
     register(canvas,draw);
-    if(so) so.addEventListener('input',function(){ out=parseFloat(so.value); _set('actStatsOutV',out); redrawAll(); });
+    function upd(){
+      if(so){ out=parseFloat(so.value); _set('actStatsOutV', out); }
+      if(ss){ shift=parseFloat(ss.value); _set('actStatsShiftV', shift); }
+      if(ci) showIqr=!!ci.checked;
+      redrawAll();
+    }
+    if(so) so.addEventListener('input',upd);
+    if(ss) ss.addEventListener('input',upd);
+    if(ci) ci.addEventListener('change',upd);
+    if(makeDraggable&&so){
+      makeDraggable(canvas,function(_, py){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wy=pl.v.ymin+((pl.h-pl.pad.b-py)/Math.max(1,pl.h-pl.pad.t-pl.pad.b))*(pl.v.ymax-pl.v.ymin);
+        so.value=String(Math.max(8,Math.min(34,Math.round(wy))));
+        upd();
+      });
+    }
   })();
 
   /* ===================== ACT · COMPLEX PLANE & ROTATION EXPLORER (act-advanced) ===================== */

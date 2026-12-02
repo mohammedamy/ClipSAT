@@ -70,7 +70,8 @@
   (function(){
     var canvas=document.getElementById('apsNormCanvas'); if(!canvas) return;
     var view={xmin:-4,xmax:4,ymin:0,ymax:0.45};
-    var z=1.5;
+    var z=1.5, mode='left', showEmp=false;
+    var s=document.getElementById('apsZ'), sMode=document.getElementById('apsTailMode'), cEmp=document.getElementById('apsEmpRule');
     var dataBtn=document.getElementById('apsNormDataBtn'), dataPanel=document.getElementById('apsNormDataPanel'),
         dataDesc=document.getElementById('apsNormDataDesc'), dataRows=document.getElementById('apsNormDataRows');
     wireDataToggle(dataBtn,dataPanel);
@@ -83,25 +84,53 @@
     }
     function Phi(zz){ return 0.5*(1+erf(zz/Math.SQRT2)); }
     function phi(zz){ return Math.exp(-zz*zz/2)/Math.sqrt(2*Math.PI); }
+    function prob(){
+      if(mode==='right') return 1-Phi(z);
+      if(mode==='central') return 2*Phi(Math.abs(z))-1;
+      return Phi(z);
+    }
     function updateDataView(){
+      var p=prob();
       if(!dataDesc) return;
-      dataDesc.textContent='Standard normal curve φ(x). At z = '+fmt(z,2)+', the shaded area to the left is P(Z < z) = Φ(z) = '+fmt(Phi(z),4)+'.';
+      var desc = mode==='right' ? ('P(Z ≥ '+fmt(z,2)+') = '+fmt(p,4)) : (mode==='central' ? ('P(|Z| ≤ '+fmt(Math.abs(z),2)+') = '+fmt(p,4)) : ('P(Z ≤ '+fmt(z,2)+') = '+fmt(p,4)));
+      dataDesc.textContent='Standard normal curve φ(x). '+desc+'.';
       var N=9, rows=[];
       for(var i=0;i<N;i++){ var x=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(x),fmt(phi(x),4)]); }
       renderDataRows(dataRows,rows);
     }
     function draw(ctx,w,h){
       var P=new Plot(ctx,w,h,view,{l:28,r:12,t:12,b:24}); P.clear(); P.grid();
-      P.areaUnder(phi, view.xmin, z, 'rgba(200,144,42,0.25)');
+      if(mode==='right') P.areaUnder(phi, z, view.xmax, 'rgba(200,144,42,0.25)');
+      else if(mode==='central') P.areaUnder(phi, -Math.abs(z), Math.abs(z), 'rgba(14,159,143,0.24)');
+      else P.areaUnder(phi, view.xmin, z, 'rgba(200,144,42,0.25)');
+      if(showEmp){
+        [-3,-2,-1,1,2,3].forEach(function(k){ P.vline(k, LINE, [3,3]); });
+      }
       P.curve(phi, INDIGO, 2.4);
-      P.dot(z, phi(z), AMBER2, 4);
-      _set('apsPz', fmt(Phi(z),4));
+      P.dot(z, phi(z), AMBER2, 4.5);
+      if(mode==='central') P.dot(-z, phi(z), TEAL, 4);
+      _set('apsPz', fmt(prob(),4));
       updateDataView();
     }
     register(canvas,draw);
-    var s=document.getElementById('apsZ');
-    function upd(){ z=parseInt(s.value,10)/100; _set('apsZlab', fmt(z,2)); updateDataView(); redrawAll(); }
-    s.addEventListener('input',upd); upd();
+    function upd(){
+      if(s){ z=parseInt(s.value,10)/100; _set('apsZlab', fmt(z,2)); }
+      if(sMode) mode=sMode.value||'left';
+      if(cEmp) showEmp=!!cEmp.checked;
+      updateDataView(); redrawAll();
+    }
+    if(s) s.addEventListener('input',upd);
+    if(sMode) sMode.addEventListener('change',upd);
+    if(cEmp) cEmp.addEventListener('change',upd);
+    if(makeDraggable&&s){
+      makeDraggable(canvas,function(px){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wx=pl.v.xmin+((px-pl.pad.l)/Math.max(1,pl.w-pl.pad.l-pl.pad.r))*(pl.v.xmax-pl.v.xmin);
+        s.value=String(Math.max(-350,Math.min(350,Math.round(wx*20)*5)));
+        upd();
+      });
+    }
+    upd();
   })();
 
   /* AP STATS UNIT 4 — margin of error shrinks as n grows */

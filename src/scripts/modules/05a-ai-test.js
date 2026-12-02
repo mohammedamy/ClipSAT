@@ -113,6 +113,7 @@ function examSystemPrompt(examId){
     igcse:{name:'Cambridge IGCSE Mathematics 0580 Extended',letters:'A B C D',desc:'Cambridge IGCSE 0580 Extended, 2025–2030 syllabus: number, algebra and graphs, coordinate geometry, geometry, mensuration, trigonometry, transformations and vectors, probability, statistics. Paper 2 non-calculator and Paper 4 calculator, 100 marks each, structured and unstructured questions with marks shown. Matrices and linear programming are NOT in this syllabus.'},
     geo:{name:'Geometry',letters:'A B C D',desc:'Euclidean geometry: triangles, circles, quadrilaterals, 3D solids, coordinate geometry, proofs.'},
     qudrat:{name:'GAT Qudrat Quantitative',letters:'A B C D',desc:'Saudi GAT Qudrat quantitative section (Qiyas): arithmetic, geometry, algebra, statistics and analysis; no calculator. Standard MCQ and quantitative comparison (A>B/B>A/Equal/Cannot determine). Bilingual Arabic/English.'},
+    pgat:{name:'Post-Graduate Qudrat (PGAT · قدرات الجامعيين)',letters:'A B C D',desc:'Saudi ETEC / Qiyas Post-Graduate General Aptitude Test (PGAT): no calculator permitted. Covers Graduate Arithmetic/Ratios/Work Rates, Graduate Algebra & Identities, ~30% Quantitative Comparisons (A>B/B>A/Equal/Cannot determine), Syllogisms & Deductive Logic, Sequences & Matrix Patterns, Geometry & 3D Cube-Net Spatial Reasoning, and Data Interpretation/Counting. Bilingual Arabic/English.'},
     tahsili:{name:'SAAT Tahsili Mathematics',letters:'A B C D',desc:'Saudi SAAT Tahsili (Qiyas) mathematics, secondary curriculum, four-option MCQ, no calculator. Algebra: logic and sets, relations and functions, domain, even/odd functions, limits and continuity, increasing/decreasing and extreme values, average rate of change, parent functions and transformations, exponential and logarithmic functions, polynomials, rational and radical expressions, direct and inverse variation, matrices and determinants, complex numbers, arithmetic and geometric sequences and series, combinations and the binomial theorem, vectors (dot and cross product), polar coordinates and De Moivre. Geometry: angles and parallel lines, triangles, quadrilaterals, polygon angles, reflections, translations, rotations, dilations, circles, slope and linear equations, similarity, parabolas, ellipses, hyperbolas. Trigonometry: right-triangle trigonometry, laws of sines and cosines, identities and equations. Calculus: limits, derivatives, integrals. Statistics and probability: counting, permutations and combinations, geometric probability, expected value, probability, statistics, the normal distribution. Include Arabic question then English translation.'},
     sat:{name:'Digital SAT Mathematics',letters:'A B C D',desc:'College Board Digital SAT Math: Algebra (35%: linear equations, linear functions, systems of two linear equations, linear inequalities), Advanced Math (35%: equivalent expressions, quadratic equations, vertex form, discriminant, exponential growth/decay, polynomials, radicals, rational expressions, nonlinear functions), Problem-Solving and Data Analysis (15%: ratios, rates, proportions, unit conversions, percentages, scatterplots, bar charts, mean, median, range, standard deviation, margin of error, two-way frequency tables, conditional probability), and Geometry and Trigonometry (15%: area, volume, lines, angles, similar/congruent triangles, right-triangle trigonometry and sin(x°)=cos(90°−x°), circles, arc length, sector area). MCQ (4 choices) plus SPR (student-produced response). STRICT EXCLUSIONS — NEVER INCLUDE: logarithms (log, ln), normal distribution (z-scores, empirical rule, bell curves), interquartile range (IQR, quartiles, box plots, cumulative frequency), advanced trigonometry (Law of Sines, Law of Cosines, sinusoidal graphs, amplitude/period/phase shift, sec/csc/cot, inverse trig, polar coordinates, double-angle identities), advanced probability (permutations, combinations, factorials, binomial/Poisson distributions, Bayes\' theorem, tree diagrams, Venn diagrams), complex/imaginary numbers (a+bi, i^2=-1), rational function asymptotes, or decorative non-essential figures when the question stem already provides the complete equation or values.'},
     act:{name:'ACT Mathematics',letters:'A B C D',desc:'Enhanced ACT Math (from September 2025): number and quantity, algebra, functions, geometry, statistics and probability, and integrating essential skills. 45 questions in 50 minutes, calculator allowed, 4 choices per MCQ.'},
@@ -251,7 +252,7 @@ function examRefSheet(viewId){
   var id=String(viewId||'').toLowerCase();
   var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|geo|algebra|alg2|olympiad)/.test(id);
   var isCambridge=/^(igcse|edexcel|addmath|aslevel|a2level)/.test(id);
-  var isArabic=/^(qudrat|tahsili|gaten)/.test(id);
+  var isArabic=/^(qudrat|tahsili|pgat|gaten)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);
   var isAP=/^(apab|apbc|calculus|apstats|appc|precalc|mvc|linalg|odes|mathai)/.test(id);
 
@@ -273,9 +274,9 @@ function examRefSheet(viewId){
       {title:'Topic 5: Calculus',content:'Product & Quotient: \\((uv)\' = u\'v+uv\'\\), \\(\\left(\\frac{u}{v}\\right)\' = \\frac{vu\'-uv\'}{v^2}\\)<br>Kinematics: \\(v = \\frac{ds}{dt}\\), \\(a = \\frac{dv}{dt}\\), Distance \\(= \\int_{t_1}^{t_2}|v(t)|dt\\)<br>Trapezoidal rule: \\(\\int_a^b y\\,dx \\approx \\frac{1}{2}h[(y_0+y_n)+2(y_1+\\cdots+y_{n-1})]\\)'+(isIBHL?'<br><strong>HL Calculus:</strong> By parts \\(\\int u\\,dv = uv - \\int v\\,du\\), IF \\(I(x)=e^{\\int P(x)dx}\\), Euler \\(y_{n+1}=y_n+hf(x_n,y_n)\\), Maclaurin \\(f(x)=\\sum \\frac{f^{(k)}(0)}{k!}x^k\\)':'')}
     ];
   } else if(isArabic){
-    title=(id==='qudrat')?'ورقة القوانين والمفاهيم الرياضية الأساسية (القدرات العامة)':'ورقة القوانين والمفاهيم الرياضية (التحصيلي)';
+    title=(id==='pgat')?'ورقة القوانين والتكتيكات الأساسية (قدرات الجامعيين PGAT)':((id==='qudrat')?'ورقة القوانين والمفاهيم الرياضية الأساسية (القدرات العامة)':'ورقة القوانين والمفاهيم الرياضية (التحصيلي)');
     subtitle='قوانين معتمدة ومفاهيم أساسية للاختبار — لا يُسمح باستخدام الآلة الحاسبة';
-    if(id==='qudrat'){
+    if(id==='qudrat'||id==='pgat'){
       cards=[
         {title:'الهندسة والقياس',content:'محيط الدائرة = \\(2\\pi r\\) · مساحة الدائرة = \\(\\pi r^2\\)<br>مساحة المثلث = \\(\\frac{1}{2} b h\\) (نصف القاعدة × الارتفاع)<br>مجموع زوايا المثلث = \\(180^\\circ\\) · زوايا الشكل الرباعي = \\(360^\\circ\\)<br>مثلث فيثاغورس المشهور: (3, 4, 5)، (5, 12, 13)'},
         {title:'المتطابقات والتحليل',content:'\\((a+b)^2 = a^2 + 2ab + b^2\\)<br>\\((a-b)^2 = a^2 - 2ab + b^2\\)<br>\\(a^2 - b^2 = (a-b)(a+b)\\)'},
@@ -428,7 +429,7 @@ function renderAIQuestion(q,idx,totalLetters,viewId){
   var letters=totalLetters||['A','B','C','D'];
   var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
   var _loc=window.CSItemLocale;
-  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili';
+  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat';
   var _rawTxt=(_locIsAr&&_loc&&q.text_ar&&!_loc.isBoilerplateAr(q.text_ar))?q.text_ar:(q.text||q.q||'');
   var isAr=_locIsAr||/[\u0600-\u06FF]/.test(String(_rawTxt)+String(q.colA||''));
 
@@ -752,8 +753,8 @@ function aiGenTest(btn){
     // Get letter set from fullExamBank if available
     var letters=examLetters(viewId);
     var lvlLabel=(lvl==='all'?'all levels':lvl);
-    var estTimeMin=Math.round(data.length * (viewId==='qudrat'||viewId==='tahsili' ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
-    var calcAllowed=!(viewId==='qudrat'||viewId==='tahsili'||viewId==='aslevel');
+    var estTimeMin=Math.round(data.length * (viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat' ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
+    var calcAllowed=!(viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat'||viewId==='aslevel');
     var spec=window.examSpecs&&window.examSpecs[viewId];
     var examTitle=(spec&&spec.title)||viewId.toUpperCase();
 
@@ -962,7 +963,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
 
     var examTitle=(spec&&spec.title)||examName;
     var examOrg=(spec&&spec.org)||(
-      /qudrat|tahsili/.test(viewId)?'المركز الوطني للقياس (Qiyas) · Saudi Arabia':
+      /qudrat|tahsili|pgat/.test(viewId)?'المركز الوطني للقياس (Qiyas) · Saudi Arabia':
       /sat|ap/.test(viewId)?'College Board Advanced Testing Standards':
       /igcse|aslevel|a2level/.test(viewId)?'Cambridge Assessment International Education':
       /est/.test(viewId)?'Egyptian Scholastic Test (Academic Assessment Ltd.)':
@@ -1086,7 +1087,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
         }
         var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
         var _loc2=window.CSItemLocale;
-        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili';
+        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat';
         var _pStem=(_locIsAr2&&_loc2&&q.text_ar&&!_loc2.isBoilerplateAr(q.text_ar))?q.text_ar:String(q.text||q.q||q.question||'');
         var isAr=_locIsAr2||/[\u0600-\u06FF]/.test(_pStem+String(q.colA||''));
 

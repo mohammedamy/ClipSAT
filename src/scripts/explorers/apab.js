@@ -15,27 +15,35 @@
   /* ===================== AP AB · FUNCTION & ITS DERIVATIVE ===================== */
   (function(){
     var canvas=document.getElementById('apDerivCanvas'); if(!canvas) return;
-    var xv=1, s=document.getElementById('apDerivX');
+    var xv=1, fk='cubic', showTan=true;
+    var s=document.getElementById('apDerivX'), sel=document.getElementById('apDerivFn'), cTan=document.getElementById('apDerivTan');
     var view={xmin:-2.8,xmax:2.8,ymin:-4,ymax:6};
     var dataBtn=document.getElementById('apDerivDataBtn'), dataPanel=document.getElementById('apDerivDataPanel'),
         dataDesc=document.getElementById('apDerivDataDesc'), dataRows=document.getElementById('apDerivDataRows');
     wireDataToggle(dataBtn,dataPanel);
-    function f(x){ return x*x*x/3 - x; }
-    function fp(x){ return x*x - 1; }
+    var FNS={
+      cubic:{ name:'⅓x³ − x', dname:'x² − 1', f:function(x){return x*x*x/3-x;}, fp:function(x){return x*x-1;} },
+      sin:{ name:'2 sin(x)', dname:'2 cos(x)', f:function(x){return 2*Math.sin(x);}, fp:function(x){return 2*Math.cos(x);} },
+      quad:{ name:'½x² − 1', dname:'x', f:function(x){return 0.5*x*x-1;}, fp:function(x){return x;} },
+      exp:{ name:'e^(0.6x) − 2', dname:'0.6e^(0.6x)', f:function(x){return Math.exp(0.6*x)-2;}, fp:function(x){return 0.6*Math.exp(0.6*x);} }
+    };
+    function cur(){ return FNS[fk] || FNS.cubic; }
     function updateDataView(){
       if(!dataDesc) return;
-      dataDesc.textContent='Function f(x) = x³/3 − x, with its derivative f′(x) = x² − 1 plotted alongside it. At x = '+fmt(xv,2)+', f(x) = '+fmt(f(xv),2)+' and f′(x) = '+fmt(fp(xv),2)+'.';
+      var C=cur();
+      dataDesc.textContent='Function f(x) = '+C.name+', derivative f′(x) = '+C.dname+'. At x = '+fmt(xv,2)+', f(x) = '+fmt(C.f(xv),2)+' and f′(x) = '+fmt(C.fp(xv),2)+'.';
       var N=9, rows=[];
-      for(var i=0;i<N;i++){ var x=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(x),fmt(f(x)),fmt(fp(x))]); }
+      for(var i=0;i<N;i++){ var x=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(x),fmt(C.f(x)),fmt(C.fp(x))]); }
       renderDataRows(dataRows,rows);
     }
     function draw(ctx,w,h){
+      var C=cur(), f=C.f, fp=C.fp;
       var P=new Plot(ctx,w,h,view,{l:26,r:12,t:12,b:20}); P.clear(); P.grid();
       P.curve(f, INDIGO, 2.6);
       P.curve(fp, AMBER2, 2.2);
       P.vline(xv, AXIS, [4,4]);
       var m=fp(xv);
-      P.segment(xv-0.85, f(xv)-m*0.85, xv+0.85, f(xv)+m*0.85, INDIGO2, 2);
+      if(showTan) P.segment(xv-0.85, f(xv)-m*0.85, xv+0.85, f(xv)+m*0.85, INDIGO2, 2);
       P.dot(xv, f(xv), INDIGO, 5);
       P.dot(xv, fp(xv), AMBER2, 5);
       _set('apDerivFx', f(xv).toFixed(2));
@@ -43,12 +51,21 @@
       updateDataView();
     }
     register(canvas,draw);
-    if(s){
-      s.addEventListener('input',function(){
-        xv=parseFloat(s.value);
-        _set('apDerivXV', xv.toFixed(1));
-        updateDataView();
-        redrawAll();
+    function upd(){
+      if(s){ xv=parseFloat(s.value); _set('apDerivXV', xv.toFixed(1)); }
+      if(sel) fk=sel.value||'cubic';
+      if(cTan) showTan=!!cTan.checked;
+      updateDataView(); redrawAll();
+    }
+    if(s) s.addEventListener('input',upd);
+    if(sel) sel.addEventListener('change',upd);
+    if(cTan) cTan.addEventListener('change',upd);
+    if(makeDraggable&&s){
+      makeDraggable(canvas,function(px){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wx=pl.v.xmin+((px-pl.pad.l)/Math.max(1,pl.w-pl.pad.l-pl.pad.r))*(pl.v.xmax-pl.v.xmin);
+        s.value=String(Math.max(-2.5,Math.min(2.5,Math.round(wx*10)/10)));
+        upd();
       });
     }
     updateDataView();

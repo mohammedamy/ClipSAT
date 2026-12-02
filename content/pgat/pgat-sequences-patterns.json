@@ -1,0 +1,585 @@
+{
+  "id": "pgat-sequences-patterns",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Numerical Sequences, Series & Matrix Patterns",
+    "ar": "المتتابعات، المتسلسلات، والأنماط العددية ومصفوفات الأشكال"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "qud-tag",
+    "badgeClassName": "qud-wt",
+    "trackLabel": "PGAT — قدرات الجامعيين (قياس)",
+    "badges": [
+      "Ch.6 Patterns & Series",
+      "Matrices & Finite Diffs"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Number Sequences, Finite Differences &amp; Matrix Grid Patterns:</strong> Qiyas PGAT routinely tests multi-rule progressions: increasing first-difference sequences (quadratic growth), alternating odd/even indexed sub-sequences, multiplicative + additive recurrences (\\(a_{n+1} = 2a_n + 1\\)), prime-indexed shifts, and \\(3\\times 3\\) number matrices where row/column totals or middle-cell operations govern the missing corner.</p>",
+          "ar": "<p><strong>المتتابعات العددية والفروق المتتالية ومصفوفات الأنماط:</strong> يشتهر اختبار قدرات الجامعيين بمسائل استكشاف الأنماط المتعددة: متتابعات الفروق المتزايدة (درجة ثانية)، والمتتابعات المتناوبة التي تجمع نمطين في سلسلة واحدة، والعلاقات التكرارية مثل \\(a_{n+1} = 2a_n + 1\\)، ومصفوفات الأعداد \\(3\\times 3\\) لاكتشاف الرقم المجهول.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Second-Difference Finite Progression",
+          "ar": "● المتتابعة ذات الفرق الثاني الثابت"
+        },
+        "body": {
+          "en": "<p>When first differences follow an arithmetic progression \\(d_1, d_2, d_3, \\dots\\) with constant step \\(c\\), the next term satisfies \\(a_{n+1} = a_n + (d_{n-1} + c)\\).</p>",
+          "ar": "<p>إذا شكلت الفروق الأولى متتابعة حسابية بثابت \\(c\\)، فإن الحد التالي يُحسب بإضافة الفرق السابق مضافاً إليه \\(c\\) مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Second-Order Sequence Growth: a_n = 3, 7, 15, 27, 43, 63",
+          "xLabel": "Term Position n",
+          "yLabel": "Term Value a_n",
+          "labels": [
+            "a1=3",
+            "a2=7",
+            "a3=15",
+            "a4=27",
+            "a5=43",
+            "a6=63"
+          ],
+          "values": [
+            3,
+            7,
+            15,
+            27,
+            43,
+            63
+          ]
+        },
+        "caption": {
+          "en": "Rising bar gaps (+4, +8, +12, +16, +20) confirm a constant second difference of +4 governing quadratic progressions.",
+          "ar": "تزايد الفروق بين الأعمدة المتجاورة (+٤، +٨، +١٢، +١٦، +٢٠) يكشف ثبات الفرق الثاني عند +٤."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>The Second-Difference &amp; Alternating-Thread Diagnostic:</strong> Compute first differences \\(\\Delta_n = a_{n+1} - a_n\\) immediately. If \\(\\Delta_n\\) grows linearly (e.g. \\(+2, +4, +6, +8\\)), the second difference \\(\\Delta^2_n\\) is constant. If signs flip or steps oscillate wildly, split odd terms \\((a_1, a_3, a_5, \\dots)\\) from even terms \\((a_2, a_4, a_6, \\dots)\\).</p>",
+          "ar": "<p><strong>خوارزمية الفروق المتتالية وفصل المتتابعتين:</strong> احسب الفروق الأولى بين كل حدين متتاليين فوراً؛ إن كانت متزايدة بانتظام (مثل +٢، +٤، +٦) فالنمو من الدرجة الثانية. وإن تذبذبت الفروق زيادةً ونقصاناً فافصل الحدود الفردية عن الحدود الزوجية لاكتشاف قاعدتين مستقلتين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Consecutive Integers & Fencepost Counting",
+          "ar": "📐 قانون عدّ الحدود (الأعمدة والفواصل)"
+        },
+        "body": {
+          "en": "<p>Inclusive integer count from \\(A\\) to \\(B\\) is \\((B - A) + 1\\); arithmetic sequence index \\(n\\) satisfies \\(a_n = a_1 + (n-1)d\\).</p>",
+          "ar": "<p>عدد الأعداد الصحيحة الشاملة من \\(A\\) إلى \\(B\\) هو \\((B - A) + 1\\)؛ لا تنس إضافة ١ لتلافي خطأ نقصان حد واحد في العدّ.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Finite-Difference & Recurrence Sequence Generator",
+          "ar": "⊙ مستكشف · توليد المتتابعات وحساب الفروق ومجموع غاوس"
+        },
+        "canvasId": "pgatSeqCanvas",
+        "ariaLabel": {
+          "en": "Interactive sequence finite difference and term sum explorer",
+          "ar": "مستكشف تفاعلي للمتتابعات العددية والفروق المتتالية"
+        },
+        "dataPanel": {
+          "btnId": "pgatSeqDataBtn",
+          "panelId": "pgatSeqDataPanel",
+          "descId": "pgatSeqDataDesc",
+          "rowsId": "pgatSeqDataRows",
+          "caption": {
+            "en": "Terms a₁ through a₆ with first differences",
+            "ar": "جدول الحدود الستة الأولى والفروق الأولى"
+          },
+          "columns": [
+            {
+              "en": "Term Index",
+              "ar": "رتبة الحد"
+            },
+            {
+              "en": "Value & Step",
+              "ar": "القيمة والفرق"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "pgatSeqA1",
+            "label": {
+              "en": "Start <b>\\(a_1 =\\)</b>",
+              "ar": "الحد الأول <b>\\(a_1 =\\)</b>"
+            },
+            "min": 1,
+            "max": 12,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "pgatSeqA1V",
+            "valueDisplay": "3",
+            "ariaLabel": {
+              "en": "Initial term a1",
+              "ar": "الحد الأول"
+            }
+          },
+          {
+            "id": "pgatSeqD1",
+            "label": {
+              "en": "First Jump <b>\\(d_1 =\\)</b>",
+              "ar": "الفرق الأول <b>\\(d_1 =\\)</b>"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "pgatSeqD1V",
+            "valueDisplay": "4",
+            "ariaLabel": {
+              "en": "Initial jump d1",
+              "ar": "الفرق الأول"
+            }
+          },
+          {
+            "id": "pgatSeqStep",
+            "label": {
+              "en": "2nd Diff <b>\\(\\Delta^2 =\\)</b>",
+              "ar": "الفرق الثاني <b>\\(\\Delta^2 =\\)</b>"
+            },
+            "min": 0,
+            "max": 6,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "pgatSeqStepV",
+            "valueDisplay": "4",
+            "ariaLabel": {
+              "en": "Second difference",
+              "ar": "الفرق الثاني"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "pgatSeqTerm6",
+            "label": {
+              "en": "6th Term a₆",
+              "ar": "الحد السادس"
+            },
+            "colorClass": "indigo",
+            "value": "63"
+          },
+          {
+            "id": "pgatSeqDiff6",
+            "label": {
+              "en": "Next Jump d₅",
+              "ar": "القفزة الخامسة"
+            },
+            "colorClass": "amber",
+            "value": "+20"
+          },
+          {
+            "id": "pgatSeqSum6",
+            "label": {
+              "en": "Sum a₁..a₆",
+              "ar": "المجموع الكلي"
+            },
+            "value": "158"
+          }
+        ],
+        "note": {
+          "en": "Set Δ² = 0 for classic linear arithmetic progressions where Gauss Sum Sₙ = n(a₁ + aₙ)/2 applies directly.",
+          "ar": "عند جعل الفرق الثاني صفراً تتحول السلسلة إلى متتابعة حسابية قياسية ينطبق عليها قانون مجموع غاوس."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Arithmetic vs. Quadratic Sequence Divergence Over Indices n = 1..6",
+          "xl": [
+            1,
+            6
+          ],
+          "yl": [
+            0,
+            45
+          ],
+          "fns": [
+            "3*x + 2",
+            "x*x + 1"
+          ],
+          "pts": [
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              6,
+              37
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Checking whether consecutive ratios or second differences stay linear quickly separates linear arithmetic series from quadratic \\(an^2 + bn + c\\) rules.",
+          "ar": "مقارنة النمو الخطي والنمو التربيعي على الشبكة المربعة تساعد في تصنيف المتتابعة من النظرة الأولى."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Interleaved Sub-Sequence Check in 5 Seconds",
+          "ar": "💡 فحص التناوب خلال ٥ ثوانٍ"
+        },
+        "body": {
+          "en": "<p>Look at positions \\(1, 3, 5, \\dots\\) and \\(2, 4, 6, \\dots\\) separately whenever differences alternate signs or fail to increase monotonically.</p>",
+          "ar": "<p>كلما رأيت سلسلة يتقلب اتجاهها صعوداً وهبوطاً، افصل الحدود في المواقع الفردية عن الحدود في المواقع الزوجية؛ ستظهر قاعدتان واضحتان فوراً.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Arithmetic Sum, Median-Product Identity &amp; Matrix Rules:</strong> For any arithmetic sequence of \\(n\\) terms, sum equals \\(n \\times \\text{median}\\) (count times the average of first and last terms: \\(S_n = n\\cdot\\frac{a_1 + a_n}{2}\\)). In \\(3\\times 3\\) PGAT number grids, test row sums, column sums, outer-to-center arithmetic, and diagonal parity.</p>",
+          "ar": "<p><strong>قانون مجموع المتتابعة الحسابية ومصفوفات الأشكال والأعداد:</strong> يساوي مجموع أي متتابعة حسابية عدد الحدود مضروباً في متوسط الحدين الأول والأخير. وفي مصفوفات الأرقام \\(3\\times 3\\) اختبر بالترتيب: مجموع الصفوف، ومجموع الأعمدة، ثم العلاقة بين الطرفين والعدد الأوسط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Mistaking Square-Index vs. Prime-Offset Patterns",
+          "ar": "⚠️ فخ الخلط بين المربعات الكاملة والأعداد الأولية"
+        },
+        "body": {
+          "en": "<p>Sequences like \\(2, 5, 10, 17, 26, \\dots\\) represent \\(n^2 + 1\\), while \\(4, 9, 25, 49, 121\\) represent squared primes \\(p_n^2\\) (note 9 is square of prime 3, next is \\(13^2 = 169\\), not \\(13\\cdot 11\\)).</p>",
+          "ar": "<p>انتبه للفروق الدقيقة: المتتابعة \\(4, 9, 25, 49, 121\\) هي مربعات الأعداد الأولية وليس الفردية، والحد التالي فيها \\(13^2 = 169\\) وليس \\(15^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Gauss Sum Symmetry Proof",
+          "ar": "◆ برهان غاوس لمجموع المتتابعة الحسابية"
+        },
+        "body": {
+          "en": "<p>Pairing first-with-last turns \\(a_1 + a_n\\) equal across all \\(n/2\\) pairs, proving \\(S_n = \\frac{n(a_1 + a_n)}{2}\\) directly by reflection symmetry.</p>",
+          "ar": "<p>بجمع كل حد من البداية مع نظيره من النهاية نحصل على قيمة ثابتة هي \\((a_1 + a_n)\\) تتكرر \\(n/2\\) مرة، وهو ما يثبت قانون المجموع ذهنياً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Top 5 Sequence Signatures Seen in Saudi PGAT Exams",
+          "ar": "أكثر ٥ أنماط للمتتابعات والمصفوفات تكراراً في قدرات الجامعيين"
+        },
+        "columns": [
+          {
+            "en": "Pattern Signature",
+            "ar": "نوع النمط"
+          },
+          {
+            "en": "Sample Series",
+            "ar": "مثال توضيحي"
+          },
+          {
+            "en": "Winning Diagnostic",
+            "ar": "مفتاح الحل الفوري"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Linear Arithmetic",
+              "ar": "حسابية خطية"
+            },
+            {
+              "en": "5, 9, 13, 17, 21",
+              "ar": "5, 9, 13, 17, 21"
+            },
+            {
+              "en": "Constant +d between every pair",
+              "ar": "ثبات الفرق الأول تماماً"
+            }
+          ],
+          [
+            {
+              "en": "Increasing Difference",
+              "ar": "فروق متزايدة"
+            },
+            {
+              "en": "3, 7, 15, 27, 43",
+              "ar": "3, 7, 15, 27, 43"
+            },
+            {
+              "en": "Compute Δ twice to find constant step",
+              "ar": "احسب الفروق مرتين لتثبيت الخطوة"
+            }
+          ],
+          [
+            {
+              "en": "Alternating Split",
+              "ar": "متتابعة متناوبة"
+            },
+            {
+              "en": "4, 20, 7, 17, 10, 14",
+              "ar": "4, 20, 7, 17, 10, 14"
+            },
+            {
+              "en": "Inspect odd indices vs. even indices",
+              "ar": "افصل الفردي عن الزوجي فوراً"
+            }
+          ],
+          [
+            {
+              "en": "Multiplier + Shift",
+              "ar": "تضاعف مع إزاحة"
+            },
+            {
+              "en": "2, 5, 14, 41, 122",
+              "ar": "2, 5, 14, 41, 122"
+            },
+            {
+              "en": "Ratio near ×2 or ×3 plus small offset",
+              "ar": "لاحظ النسبة التقريبية ٢× أو ٣×"
+            }
+          ],
+          [
+            {
+              "en": "Squared Primes",
+              "ar": "مربعات الأعداد الأولية"
+            },
+            {
+              "en": "4, 9, 25, 49, 121",
+              "ar": "4, 9, 25, 49, 121"
+            },
+            {
+              "en": "Primes 2, 3, 5, 7, 11 -> next 13² = 169",
+              "ar": "تجنب خطأ ١٥²؛ التالي ١٣²"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 — Second-Difference Number Sequence",
+          "ar": "مثال محلول ٦.١ — متتابعة الفروق المتزايدة من الدرجة الثانية"
+        },
+        "problem": {
+          "en": "Find the next term in the sequence: \\(3,\\; 7,\\; 15,\\; 27,\\; 43,\\; ?\\)",
+          "ar": "ما الحد التالي في المتتابعة: \\(3,\\; 7,\\; 15,\\; 27,\\; 43,\\; ?\\)"
+        },
+        "solution": {
+          "en": "1. Compute first differences: \\(7-3 = 4\\), \\(15-7 = 8\\), \\(27-15 = 12\\), \\(43-27 = 16\\).<br>2. Differences increase by a constant \\(+4\\), so the next jump is \\(16 + 4 = 20\\).<br>3. Next term = \\(43 + 20 = \\mathbf{63}\\).",
+          "ar": "الفروق الأولى بين الحدود هي: \\(+4, +8, +12, +16\\) بزيادة ثابتة مقدارها ٤ في كل خطوة؛ لذا الفرق التالي هو ٢٠ والحد المطلوب \\(43 + 20 =\\) <strong>٦٣</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 — Dual-Thread Alternating Sequence",
+          "ar": "مثال محلول ٦.٢ — فصل المتتابعة المتناوبة إلى سلسلتين"
+        },
+        "problem": {
+          "en": "Determine the missing number at position 8: \\(4,\\; 20,\\; 7,\\; 17,\\; 10,\\; 14,\\; 13,\\; ?\\)",
+          "ar": "أوجد الحد الثامن المجهول في السلسلة المتناوبة: \\(4,\\; 20,\\; 7,\\; 17,\\; 10,\\; 14,\\; 13,\\; ?\\)"
+        },
+        "solution": {
+          "en": "Split into odd and even positions:<br>• Odd positions (1, 3, 5, 7): \\(4, 7, 10, 13\\) (+3 each).<br>• Even positions (2, 4, 6, 8): \\(20, 17, 14, ?\\) (−3 each).<br>Next even term = \\(14 - 3 = \\mathbf{11}\\).",
+          "ar": "بفصل الحدود الزوجية (في المواقع ٢، ٤، ٦، ٨): \\(20, 17, 14, ?\\) نلاحظ تناقصاً بمقدار ٣ كل مرة، فيكون الحد الثامن = \\(14 - 3 =\\) <strong>١١</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 — Recursive Linear Multiplier Sequence",
+          "ar": "مثال محلول ٦.٣ — العلاقة التكرارية ذات الضرب والجمع"
+        },
+        "problem": {
+          "en": "Given \\(a_1 = 2\\) and \\(a_{n+1} = 3a_n - 1\\), find the 5th term \\(a_5\\).",
+          "ar": "إذا كان الحد الأول \\(2\\) والقاعدة التكرارية هي: اضرب الحد في ٣ ثم اطرح ١، فأوجد الحد الخامس."
+        },
+        "solution": {
+          "en": "• \\(a_1 = 2\\)<br>• \\(a_2 = 3(2) - 1 = 5\\)<br>• \\(a_3 = 3(5) - 1 = 14\\)<br>• \\(a_4 = 3(14) - 1 = 41\\)<br>• \\(a_5 = 3(41) - 1 = \\mathbf{122}\\).",
+          "ar": "نطبّق القاعدة تتابعياً: \\(2 \\to 5 \\to 14 \\to 41 \\to 122\\)، فالإجابة الصحيحة هي <strong>١٢٢</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 — 3×3 Grid Pattern Completion",
+          "ar": "مثال محلول ٦.٤ — استنتاج العدد المفقود في مصفوفة ٣×٣"
+        },
+        "problem": {
+          "en": "In a \\(3\\times 3\\) number matrix, Row 1 is \\([4, 9, 17]\\), Row 2 is \\([7, 5, 19]\\), and Row 3 is \\([6, 8, ?]\\). Identify the row invariant and find the missing entry.",
+          "ar": "في مصفوفة أعداد \\(3\\times 3\\): الصف الأول \\([4, 9, 17]\\)، والصف الثاني \\([7, 5, 19]\\)، والصف الثالث \\([6, 8, ?]\\). اكتشف القاعدة المشتركة وأوجد العدد المجهول."
+        },
+        "solution": {
+          "en": "1. Test Row 1: \\(2(4) + 9 = 17\\).<br>2. Verify Row 2: \\(2(7) + 5 = 19\\).<br>3. Apply the rule \\(2c_1 + c_2 = c_3\\) to Row 3: \\(2(6) + 8 = 12 + 8 = \\mathbf{20}\\).",
+          "ar": "بفحص الصفين الأولين نجد القاعدة الثابتة: (العمود الأول × ٢) + العمود الثاني = العمود الثالث. بتطبيقها على الصف الثالث: \\(2(6) + 8 =\\) <strong>٢٠</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.1: Find the 6th term in the sequence \\(2,\\; 6,\\; 13,\\; 23,\\; 36,\\; ?\\)",
+          "ar": "تمرين ٦.١: أوجد الحد السادس في المتتابعة \\(2,\\; 6,\\; 13,\\; 23,\\; 36,\\; ?\\)"
+        },
+        "solution": {
+          "en": "First differences are \\(+4, +7, +10, +13\\) (+3 each step). Next difference = \\(16\\), giving \\(36 + 16 = \\mathbf{52}\\).",
+          "ar": "الفروق المتتالية هي \\(+4, +7, +10, +13\\) بزيادة ٣ كل مرة؛ فالفرق التالي ١٦ والحد هو \\(36 + 16 =\\) <strong>٥٢</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute successive differences between neighbors.",
+            "ar": "احسب الفروق بين كل حدين متتاليين."
+          },
+          {
+            "en": "Notice differences jump by +3 each time.",
+            "ar": "لاحظ زيادة الفرق بمقدار ثابت +٣."
+          },
+          {
+            "en": "Add 16 to 36.",
+            "ar": "أضف ١٦ إلى ٣٦."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.2: Sum all integers from 11 to 40 inclusive using Gauss pairing.",
+          "ar": "تمرين ٦.٢: أوجد مجموع الأعداد الصحيحة من ١١ إلى ٤٠ شاملة ذهنياً."
+        },
+        "solution": {
+          "en": "Count \\(n = 40 - 11 + 1 = 30\\). Average of ends = \\(\\frac{11 + 40}{2} = 25.5\\). Sum = \\(30 \\times 25.5 = 15 \\times 51 = \\mathbf{765}\\).",
+          "ar": "عدد الحدود = \\(40 - 11 + 1 = 30\\)، والمجموع = \\(15 \\times (11 + 40) = 15 \\times 51 =\\) <strong>٧٦٥</strong>."
+        },
+        "hints": [
+          {
+            "en": "Count exact terms with (last - first + 1).",
+            "ar": "احسب عدد الحدود بقاعدة (الأخير - الأول + ١)."
+          },
+          {
+            "en": "Add first and last terms: 11 + 40 = 51.",
+            "ar": "اجمع الحدين الأول والأخير."
+          },
+          {
+            "en": "Multiply sum pair 51 by n/2 = 15.",
+            "ar": "اضرب ٥١ في نصف عدد الحدود (١٥)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.3: Discover the alternating pattern in \\(5,\\; 32,\\; 10,\\; 28,\\; 15,\\; 24,\\; ?,\\; ?\\) and give the 7th term.",
+          "ar": "تمرين ٦.٣: اكتشف نمط السلسلة المتناوبة \\(5,\\; 32,\\; 10,\\; 28,\\; 15,\\; 24,\\; ?\\) وأوجد الحد السابع."
+        },
+        "solution": {
+          "en": "Odd positions form \\(5, 10, 15, \\dots\\) (+5 each step), so the 7th term (4th odd entry) is <strong>20</strong>.",
+          "ar": "المواقع الفردية هي \\(5, 10, 15\\) بزيادة ٥، فيكون الحد السابع مساوياً <strong>٢٠</strong>."
+        },
+        "hints": [
+          {
+            "en": "Isolate terms at positions 1, 3, 5, 7.",
+            "ar": "افصل الحدود في المراتب الفردية ١، ٣، ٥، ٧."
+          },
+          {
+            "en": "Check the constant step between them.",
+            "ar": "أوجد مقدار الزيادة الثابتة بينها."
+          },
+          {
+            "en": "Advance 15 by +5.",
+            "ar": "أضف ٥ إلى ١٥."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.4: In a pattern rule \\(a_{n+1} = 2a_n + 3\\) with \\(a_1 = 1\\), find \\(a_5\\).",
+          "ar": "تمرين ٦.٤: متتابعة حدها الأول ١ وقاعدتها \"الحد التالي يساوي ضعف السابق مضافاً إليه ٣\". أوجد الحد الخامس."
+        },
+        "solution": {
+          "en": "\\(a_1 = 1 \\to a_2 = 5 \\to a_3 = 13 \\to a_4 = 29 \\to a_5 = \\mathbf{61}\\).",
+          "ar": "بتطبيق القاعدة أربع خطوات: \\(1 \\to 5 \\to 13 \\to 29 \\to 61\\)، إذن الحد الخامس = <strong>٦١</strong>."
+        },
+        "hints": [
+          {
+            "en": "Apply 2a + 3 sequentially starting from 1.",
+            "ar": "طبق القاعدة ٢×الحد + ٣ بدءاً من ١."
+          },
+          {
+            "en": "Verify a₃ = 2(5) + 3 = 13.",
+            "ar": "تأكد أن الحد الثالث ١٣."
+          },
+          {
+            "en": "Compute 2(29) + 3.",
+            "ar": "احسب ٢×٢٩ + ٣."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.5: In a \\(3\\times 3\\) matrix, columns satisfy Row 3 = (Row 1 × Row 2) − 2. If Column 3 has Row 1 = 5 and Row 2 = 6, find Row 3.",
+          "ar": "تمرين ٦.٥: في مصفوفة \\(3\\times 3\\)، يحقق كل عمود قاعدة: الصف الثالث = (الصف الأول × الصف الثاني) − ٢. إذا كان العمود الثالث يضم ٥ في الصف الأول و٦ في الصف الثاني، فما قيمة الصف الثالث؟"
+        },
+        "solution": {
+          "en": "Compute \\(5 \\times 6 - 2 = 30 - 2 = \\mathbf{28}\\).",
+          "ar": "بتطبيق قاعدة العمود: \\((5 \\times 6) - 2 = 30 - 2 =\\) <strong>٢٨</strong>."
+        },
+        "hints": [
+          {
+            "en": "Multiply top entry 5 by middle entry 6.",
+            "ar": "اضرب العنصر العلوي ٥ في الأوسط ٦."
+          },
+          {
+            "en": "Subtract the constant 2 from the product.",
+            "ar": "اطرح ٢ من حاصل الضرب."
+          },
+          {
+            "en": "Double-check arithmetic: 30 - 2.",
+            "ar": "تحقق: ٣٠ − ٢ = ٢٨."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Data Interpretation, Statistics & Probability",
+            "chapterId": "pgat-data-probability",
+            "trackId": "pgat"
+          },
+          {
+            "label": "Algebra, Exponents & Inequalities",
+            "chapterId": "pgat-algebra-equations",
+            "trackId": "pgat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Sequences & Matrix Patterns"
+    ],
+    "enabled": true
+  }
+}

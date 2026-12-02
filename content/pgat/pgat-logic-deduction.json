@@ -1,0 +1,541 @@
+{
+  "id": "pgat-logic-deduction",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Mathematical Logic, Syllogisms, Sets & Analytical Deduction",
+    "ar": "المنطق الرياضي، القياس المنطقي، المجموعات، والاستنتاج التحليلي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "qud-tag",
+    "badgeClassName": "qud-wt",
+    "trackLabel": "PGAT — قدرات الجامعيين (قياس)",
+    "badges": [
+      "Ch.5 PGAT Logic",
+      "Syllogisms & Sets"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Mathematical Logic, Categorical Syllogisms &amp; Analytical Deduction:</strong> A hallmark of Saudi PGAT distinguishing it from undergraduate tests is rigorous verbal-mathematical deduction: Euler/Venn diagrams for <em>All A are B / Some B are C / No C is D</em>, contrapositive equivalence (\\(P \\implies Q \\equiv \\neg Q \\implies \\neg P\\)), scheduling/ordering constraints, and multi-set inclusion-exclusion.</p>",
+          "ar": "<p><strong>المنطق الرياضي والقياس المنطقي والاستنتاج التحليلي:</strong> يمثّل التفكير المنطقي والاستدلالي أحد الأعمدة الأساسية في قدرات الجامعيين؛ ويشمل تحليل القضايا الكلية والجزئية (كل، بعض، لا شيء) عبر دوائر فن/أويلر، والمعكوس الإيجابي للشرط، ومسائل الترتيب والجدولة، ومبدأ التضمين والاستبعاد للمجموعات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Necessary & Valid Syllogistic Consequence",
+          "ar": "● القواعد الصارمة للاستنتاج المنطقي الصحيح"
+        },
+        "body": {
+          "en": "<p>Two particular premises (<em>Some A are B</em> + <em>Some B are C</em>) NEVER yield a guaranteed connection between A and C—always look for minimal non-overlapping counterexample circles.</p>",
+          "ar": "<p>مقدمتان جزئيتان (\"بعض أ هم ب\" و\"بعض ب هم ج\") لا تنتجان أبداً علاقة مؤكدة بين أ و ج ما لم تكن إحدى المقدمات كلية تفرض الاحتواء.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "venn",
+          "sets": [
+            {
+              "label": "Quant > 80",
+              "only": 34
+            },
+            {
+              "label": "Logic > 80",
+              "only": 26
+            }
+          ],
+          "intersection": 18,
+          "outside": 22,
+          "caption": "Euler / Venn Cohort Inclusion-Exclusion (N = 100)"
+        },
+        "caption": {
+          "en": "Two-set Euler circles partition cleanly into four mutually exclusive counts summing to Total: Only A + Both + Only B + Neither.",
+          "ar": "تقسم دوائر فن العينة إلى أربع مناطق متنافية مجموعها الكلي يساوي حجم المجتمع."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Contrapositive vs. Fallacies of the Converse &amp; Inverse:</strong> Given \"If a candidate scores above 85, they qualify for Fellowship X\" (\\(P \\implies Q\\)), ONLY the contrapositive (\"If they did not qualify, they did not score above 85\", \\(\\neg Q \\implies \\neg P\\)) is logically guaranteed. Assuming \\(Q \\implies P\\) is a classic trap.</p>",
+          "ar": "<p><strong>الفرق بين المعكوس الإيجابي والمغالطة المنطقية:</strong> من العبارة الشرطية \"إذا حقق الطالب شرطاً أ فإنه يُقبل في ب\"، فإن الاستنتاج الصحيح الوحيد هو \"إذا لم يُقبل في ب فإنه لم يحقق الشرط أ\". أما عكس العبارة فلا يصح بالضرورة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 De Morgan’s Laws & Negation of Quantifiers",
+          "ar": "📐 قوانين دي مورغان ونفي العبارات"
+        },
+        "body": {
+          "en": "<p>The negation of \"All graduates passed\" is <strong>\"At least one graduate did not pass\"</strong> (not \"None passed\"). Formally: \\(\\neg(\\forall x, P(x)) \\equiv \\exists x, \\neg P(x)\\).</p>",
+          "ar": "<p>نفي العبارة الكلية \"جميع المتقدمين اجتازوا الاختبار\" هو \"يوجد متقدم واحد على الأقل لم يجتز الاختبار\"، وليس \"لا أحد اجتاز\".</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Venn Syllogism & Inclusion-Exclusion Lab",
+          "ar": "⊙ مستكشف · دوائر المنطق ومبدأ التضمين والاستبعاد"
+        },
+        "canvasId": "pgatLogicCanvas",
+        "ariaLabel": {
+          "en": "Interactive Venn diagram inclusion-exclusion and syllogism checker",
+          "ar": "مستكشف تفاعلي لدوائر فن والاستنتاج المنطقي"
+        },
+        "dataPanel": {
+          "btnId": "pgatLogicDataBtn",
+          "panelId": "pgatLogicDataPanel",
+          "descId": "pgatLogicDataDesc",
+          "rowsId": "pgatLogicDataRows",
+          "caption": {
+            "en": "Exact set counts and deductive relationship status out of U = 100",
+            "ar": "جدول توزيع المجموعات من أصل ١٠٠ عنصر"
+          },
+          "columns": [
+            {
+              "en": "Region",
+              "ar": "المنطقة"
+            },
+            {
+              "en": "Count / Status",
+              "ar": "العدد / الحالة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "pgatLogA",
+            "label": {
+              "en": "Set A Size <b>\\(|A| =\\)</b>",
+              "ar": "حجم أ <b>\\(|A| =\\)</b>"
+            },
+            "min": 15,
+            "max": 70,
+            "value": 48,
+            "step": 1,
+            "valueDisplayId": "pgatLogAV",
+            "valueDisplay": "48",
+            "ariaLabel": {
+              "en": "Set A size",
+              "ar": "حجم المجموعة أ"
+            }
+          },
+          {
+            "id": "pgatLogB",
+            "label": {
+              "en": "Set B Size <b>\\(|B| =\\)</b>",
+              "ar": "حجم ب <b>\\(|B| =\\)</b>"
+            },
+            "min": 15,
+            "max": 70,
+            "value": 42,
+            "step": 1,
+            "valueDisplayId": "pgatLogBV",
+            "valueDisplay": "42",
+            "ariaLabel": {
+              "en": "Set B size",
+              "ar": "حجم المجموعة ب"
+            }
+          },
+          {
+            "id": "pgatLogBoth",
+            "label": {
+              "en": "Overlap <b>\\(|A \\cap B| =\\)</b>",
+              "ar": "التقاطع <b>\\(|A \\cap B| =\\)</b>"
+            },
+            "min": 0,
+            "max": 35,
+            "value": 18,
+            "step": 1,
+            "valueDisplayId": "pgatLogBothV",
+            "valueDisplay": "18",
+            "ariaLabel": {
+              "en": "Intersection size",
+              "ar": "حجم التقاطع"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "pgatLogUnion",
+            "label": {
+              "en": "Union |A ∪ B|",
+              "ar": "الاتحاد |أ ∪ ب|"
+            },
+            "colorClass": "indigo",
+            "value": "72"
+          },
+          {
+            "id": "pgatLogNeither",
+            "label": {
+              "en": "Neither (of 100)",
+              "ar": "لا شيء منهما"
+            },
+            "colorClass": "amber",
+            "value": "28"
+          },
+          {
+            "id": "pgatLogOnlyOne",
+            "label": {
+              "en": "Exactly One",
+              "ar": "إحداهما فقط"
+            },
+            "value": "54"
+          }
+        ],
+        "note": {
+          "en": "Adjust overlap to 0 to test \"No A is B\" (disjoint syllogism), or maximize overlap to test \"All B are A\" subset containment.",
+          "ar": "اجعل التقاطع صفراً لاختبار علاقة \"لا أ هو ب\"، أو اجعله يساوي الأصغر لاختبار احتواء \"كل ب هو أ\"."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Candidate Ranking Chain Positions (A > B > E > D > C)",
+          "xLabel": "Candidate",
+          "yLabel": "Rank Score Index",
+          "labels": [
+            "A (1st)",
+            "B (2nd)",
+            "E (3rd)",
+            "D (4th)",
+            "C (5th)"
+          ],
+          "values": [
+            95,
+            88,
+            81,
+            74,
+            67
+          ]
+        },
+        "caption": {
+          "en": "Representing text inequalities as a strict monotone ranking bar prevents circular comparisons on scheduling and ordering puzzles.",
+          "ar": "تحويل شروط الترتيب النصية إلى سلم قِيَم تصاعدي أو تنازلي يكشف الترتيب المؤكد مباشرة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Counterexample Circle Drawing for Syllogisms",
+          "ar": "💡 رسم دوائر أويلر بالحد الأدنى لتجنب الفخاخ"
+        },
+        "body": {
+          "en": "<p>When checking whether a conclusion follows from premises, try drawing disjoint or minimally touching Venn circles that obey all premises—if a conclusion fails in any valid drawing, eliminate it.</p>",
+          "ar": "<p>لاختبار صحة استنتاج من مقدمات، ارسم أبسط أشكال دوائر فن بحيث تكون المجموعات منفصلة قدر الإمكان مع تحقق المقدمات؛ أي استنتاج يُكسر في رسم صحيح يُرفض فوراً.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Inclusion-Exclusion &amp; Analytical Seating Grids:</strong> For three finite sets, \\(|A \\cup B \\cup C| = \\sum |A| - \\sum |A \\cap B| + |A \\cap B \\cap C|\\). For ordering puzzles (who sits next to whom or finishes ahead of whom), construct strict directed chains \\(A \\gt B \\gt C\\) and test minimum forced ranks.</p>",
+          "ar": "<p><strong>قوانين التضمين والاستبعاد ومسائل الترتيب:</strong> لحساب عدد العناصر في اتحاد مجموعتين نطرح التقاطع المشترك، ولثلاث مجموعات نضيف التقاطع الثلاثي في النهاية. وفي مسائل ترتيب المتسابقين أو المواعيد نبني سلسلة متباينات واضحة لاستخلاص الترتيب المؤكد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Affirming the Consequent Fallacy",
+          "ar": "⚠️ فخ الاستنتاج الخاطئ من تحقق النتيجة"
+        },
+        "body": {
+          "en": "<p>\"All PhD fellows take Seminar Y\" + \"Sara takes Seminar Y\" does <strong>not</strong> force \"Sara is a PhD fellow\"—she might be a Master’s student.</p>",
+          "ar": "<p>من \"كل طلاب الدكتوراه يدرسون الإحصاء\" و\"سارة تدرس الإحصاء\" لا يمكن الجزم بأن سارة طالبة دكتوراه؛ فقد تكون في تخصص آخر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof of Two-Set Double-Counting Identity",
+          "ar": "◆ برهان صيغة عدّ المجموعتين دون تكرار"
+        },
+        "body": {
+          "en": "<p>Every element in \\(A \\cap B\\) is counted twice inside \\(|A| + |B|\\)—once in \\(|A|\\) and once in \\(|B|\\). Subtracting \\(|A \\cap B|\\) restores exact multiplicity 1 across \\(A \\cup B\\).</p>",
+          "ar": "<p>كل عنصر في التقاطع \\(A \\cap B\\) يُحسب مرتين عند جمع \\(|A| + |B|\\)، ولذا فإن طرح \\(|A \\cap B|\\) يعيد حساب كل عنصر مرة واحدة فقط.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Valid Syllogisms, Negations & Logical Equivalence Rules",
+          "ar": "جدول القواعد الذهبية للاستدلال المنطقي والنفي والقياس"
+        },
+        "columns": [
+          {
+            "en": "Given Statement",
+            "ar": "العبارة المعطاة"
+          },
+          {
+            "en": "Guaranteed Equivalent",
+            "ar": "النتيجة المكافئة المؤكدة"
+          },
+          {
+            "en": "Common Fallacy to Reject",
+            "ar": "مغالطة شائعة مرفوضة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "If P then Q (\\(P \\implies Q\\))",
+              "ar": "إذا P فإن Q"
+            },
+            {
+              "en": "If not Q then not P (Contrapositive)",
+              "ar": "إذا لم يكن Q فلم يكن P"
+            },
+            {
+              "en": "If Q then P (Converse)",
+              "ar": "عكس العبارة دون نفي"
+            }
+          ],
+          [
+            {
+              "en": "All A are B; No B is C",
+              "ar": "كل أ هو ب؛ ولا ب هو ج"
+            },
+            {
+              "en": "No A is C",
+              "ar": "لا أ هو ج"
+            },
+            {
+              "en": "All B are A",
+              "ar": "تعميم انعكاس الكل"
+            }
+          ],
+          [
+            {
+              "en": "Negation of \"All X pass\"",
+              "ar": "نفي عبارة \"الكل ناجح\""
+            },
+            {
+              "en": "At least one X did not pass",
+              "ar": "يوجد واحد على الأقل لم ينجح"
+            },
+            {
+              "en": "None passed",
+              "ar": "\"لا أحد نجح\" خطأ متطرف"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Categorical Syllogism Evaluation",
+          "ar": "مثال محلول ٥.١ — القياس المنطقي للقضايا الكلية والجزئية"
+        },
+        "problem": {
+          "en": "Premises: (1) All scholarship applicants completed Statistics. (2) Some Computer Science majors are scholarship applicants. Which conclusion MUST be true?",
+          "ar": "المقدمات: (١) جميع المتقدمين للمنحة أتمّوا مقرر الإحصاء. (٢) بعض طلاب الحاسب متقدمون للمنحة. ما النتيجة التي يجب أن تكون صحيحة يقيناً؟"
+        },
+        "solution": {
+          "en": "Draw nested circles: Applicants lie strictly inside Statistics-Completers. Because CS intersects Applicants in at least one element, that element also lies inside Statistics-Completers. Thus <strong>\"Some Computer Science majors completed Statistics\"</strong> MUST follow. (\"All CS majors\" fails because only \"some\" overlap.)",
+          "ar": "المتقدمون للمنحة محتَوَون بالكامل داخل دائرة من أتمّوا الإحصاء، وبما أن بعض طلاب الحاسب ضمن دائرة المتقدمين للمنحة فإنهم بالضرورة ضمن من أتمّوا الإحصاء؛ إذن <strong>بعض طلاب الحاسب أتمّوا مقرر الإحصاء</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Contrapositive Equivalence Check",
+          "ar": "مثال محلول ٥.٢ — التكافؤ المنطقي بالمعكوس الإيجابي"
+        },
+        "problem": {
+          "en": "Suppose it is true that: \"If a laboratory test passes calibration, the report is archived.\" Given that Report R is NOT archived, what is guaranteed?",
+          "ar": "بفرض صحة العبارة: \"إذا اجتاز الجهاز المعايرة الدقيقة فإن التقرير يُعتمد في الأرشيف\". إذا عُلم أن التقرير (ر) لم يُعتمد في الأرشيف، فما الاستنتاج المؤكد؟"
+        },
+        "solution": {
+          "en": "Let \\(P = \\text{passes calibration}\\), \\(Q = \\text{archived}\\). We have \\(P \\implies Q\\), whose contrapositive is \\(\\neg Q \\implies \\neg P\\). Since \\(\\neg Q\\) holds (not archived), <strong>the test did NOT pass calibration</strong>.",
+          "ar": "المعكوس الإيجابي للعبارة الشرطية هو: \"إذا لم يُعتمد التقرير فإن الجهاز لم يجتز المعايرة الدقيقة\"؛ لذا فالجهاز <strong>لم يجتز المعايرة الدقيقة</strong> يقيناً."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Three-Set Inclusion-Exclusion Graduate Cohort",
+          "ar": "مثال محلول ٥.٣ — مبدأ التضمين والاستبعاد لمجموعتين من المتقدمين"
+        },
+        "problem": {
+          "en": "In a group of 90 graduate candidates, 54 passed the Quantitative benchmark, 48 passed Logic, and 12 passed neither. How many candidates passed BOTH benchmarks?",
+          "ar": "في مجموعة من ٩٠ مرشحاً للدراسات العليا، اجتاز ٥٤ معيار الكمي و٤٨ معيار المنطق بينما لم يجتز ١٢ أياً منهما. كم مرشحاً اجتاز المعيارين معاً؟"
+        },
+        "solution": {
+          "en": "1. At least one passed = \\(90 - 12 = 78\\).<br>2. \\(|Q \\cup L| = |Q| + |L| - |Q \\cap L| \\implies 78 = 54 + 48 - x\\).<br>3. \\(x = 102 - 78 = \\mathbf{24\\text{ candidates}}\\).",
+          "ar": "عدد من اجتازوا واحداً على الأقل = \\(90 - 12 = 78\\)، وبجمع المجموعتين \\(54 + 48 = 102\\) وطرح ٧٨ ينتج عدد المشتركين <strong>٢٤ مرشحاً</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Analytical Constraint Ranking",
+          "ar": "مثال محلول ٥.٤ — الاستدلال الترتيبي من المتباينات النصية"
+        },
+        "problem": {
+          "en": "Five candidates (A, B, C, D, E) sit in a row facing score rank 1st to 5th (highest 1st). A scored higher than B; D scored lower than E but higher than C; B scored higher than E. Who ranked 2nd highest?",
+          "ar": "خمسة مرشحين (أ، ب، ج، د، هـ) تدرّجت درجاتهم من الأول للأخير: (أ) أعلى من (ب)، و(د) أقل من (هـ) لكنه أعلى من (ج)، و(ب) أعلى من (هـ). من حصل على المركز الثاني؟"
+        },
+        "solution": {
+          "en": "Chain the inequalities: \\(A \\gt B\\), \\(B \\gt E\\), and \\(E \\gt D \\gt C\\). Joining all links yields the unique strict total order: \\(A \\gt B \\gt E \\gt D \\gt C\\). Therefore <strong>Candidate B</strong> ranked 2nd.",
+          "ar": "بربط المتباينات معاً نصل للترتيب الفريد: \\(أ \\gt ب \\gt هـ \\gt د \\gt ج\\)، وعليه فإن صاحب المركز الثاني هو <strong>المرشح (ب)</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: Given \"No researcher who ignores ethics passes review\" and \"Dr. Sami passed review\", what must be true?",
+          "ar": "تمرين ٥.١: إذا كانت المقدمتان: \"لا يجوز قبول أي بحث يتجاهل أخلاقيات البحث\" و\"تم قبول بحث د. سامي\"، فما النتيجة المؤكدة؟"
+        },
+        "solution": {
+          "en": "Since passing review excludes ignoring ethics, <strong>Dr. Sami’s study did not ignore ethics</strong>.",
+          "ar": "بما أن تجاوز التحكيم ينفي تجاهل الأخلاقيات بالضرورة، فإن <strong>بحث د. سامي التزم بأخلاقيات البحث</strong>."
+        },
+        "hints": [
+          {
+            "en": "Translate \"No X is Y\" as disjoint sets.",
+            "ar": "مثّل النفي الكلي بدائرتين منفصلتين."
+          },
+          {
+            "en": "Locate Dr. Sami inside the \"Passed\" set.",
+            "ar": "ضع د. سامي داخل دائرة المقبولين."
+          },
+          {
+            "en": "Conclude he cannot overlap the excluded set.",
+            "ar": "استنتج استحالة وجوده في دائرة المتجاهلين للأخلاقيات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Among 80 graduate candidates, 50 speak Python, 35 speak R, and 15 speak both. How many speak neither language?",
+          "ar": "تمرين ٥.٢: من بين ٨٠ متقدماً، يجيد ٥٠ برمجة بايثون و٣٥ برمجة R و١٥ يجيدون الاثنتين معاً. كم متقدماً لا يجيد أياً منهما؟"
+        },
+        "solution": {
+          "en": "Union = \\(50 + 35 - 15 = 70\\). Neither = \\(80 - 70 = \\mathbf{10\\text{ candidates}}\\).",
+          "ar": "الاتحاد = \\(50 + 35 - 15 = 70\\)، والذين لا يجيدون أياً منهما = \\(80 - 70 =\\) <strong>١٠ متقدمين</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute |A ∪ B| = |A| + |B| - |A ∩ B|.",
+            "ar": "احسب مجموع الاتحاد بطرح التقاطع."
+          },
+          {
+            "en": "Subtract the union from 80.",
+            "ar": "اطرح ناتج الاتحاد من العدد الكلي ٨٠."
+          },
+          {
+            "en": "Check that all four Venn regions sum to 80.",
+            "ar": "تأكد أن مجموع المناطق الأربع يساوي ٨٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: Which statement is logically equivalent to \"If the network fails, backups trigger\"?",
+          "ar": "تمرين ٥.٣: أي عبارة تكافئ منطقياً العبارة: \"إذا تعطل الخادم، يعمل النسخ الاحتياطي\"؟"
+        },
+        "solution": {
+          "en": "The contrapositive preserves truth: <strong>\"If backups do not trigger, the network did not fail.\"</strong>",
+          "ar": "المكافئ المنطقي الوحيد هو المعكوس الإيجابي: <strong>\"إذا لم يعمل النسخ الاحتياطي، فإن الخادم لم يتعطل\"</strong>."
+        },
+        "hints": [
+          {
+            "en": "Identify Hypothesis P and Conclusion Q.",
+            "ar": "حدد الفرض (تعطل الخادم) والنتيجة (عمل النسخ الاحتياطي)."
+          },
+          {
+            "en": "Remember P => Q is equivalent only to not-Q => not-P.",
+            "ar": "تذكر قاعدة المعكوس الإيجابي بنفي الطرفين وعكس الترتيب."
+          },
+          {
+            "en": "Reject simple converse Q => P.",
+            "ar": "استبعد عكس العبارة دون نفي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: Five workshops M, N, P, Q, R run Monday–Friday (one per day). M is earlier than N; R is immediately after P; Q is on Friday; P cannot be on Monday. On which day must M run?",
+          "ar": "تمرين ٥.٤: تُعقد خمس ورش عمل M, N, P, Q, R من الإثنين إلى الجمعة (واحدة يومياً): M قبل N، وتأتي R مباشرة بعد P، وتُعقد Q يوم الجمعة، ولا يمكن عقد P يوم الإثنين. أي ورشة تُعقد يوم الإثنين حتماً؟"
+        },
+        "solution": {
+          "en": "Friday is Q. The adjacent block (P followed by R) cannot start Monday, nor can N start Monday (M precedes N). Only <strong>M</strong> can take Monday (giving M, P, R, N, Q or M, N, P, R, Q).",
+          "ar": "الجمعة محجوزة للورشة Q، والكتلة المتلاصقة (P ثم R) لا تبدأ الإثنين، والورشة N مسبوقة بالورشة M؛ وبالتالي يجب عقد <strong>M يوم الإثنين حتماً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Place fixed day Q on Friday first.",
+            "ar": "ثبّت يوم الجمعة للورشة Q أولاً."
+          },
+          {
+            "en": "Check which workshop has no predecessor and isn’t forbidden on Monday.",
+            "ar": "افحص أي ورشة يُسمح لها بالإثنين ولا يسبقها شرط."
+          },
+          {
+            "en": "Eliminate N, R, P, Q for Monday.",
+            "ar": "استبعد كل الخيارات الممنوعة أو التابعة ليوم الإثنين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: From \"Every algorithm tested uses memory\" and \"No memory user is instantaneous\", deduce which conclusion follows.",
+          "ar": "تمرين ٥.٥: من المقدمتين: \"كل خوارزمية مختبرة تستهلك ذاكرة\" و\"لا شيء مما يستهلك ذاكرة يعمل لحظياً\"، ما النتيجة اللازمة؟"
+        },
+        "solution": {
+          "en": "Because tested algorithms lie inside memory users, and memory users are disjoint from instantaneous systems, <strong>no tested algorithm is instantaneous</strong>.",
+          "ar": "بما أن كل خوارزمية مختبرة تقع داخل مستهلكي الذاكرة والمنفصلين عن اللحظي، إذن <strong>لا توجد خوارزمية مختبرة تعمل لحظياً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Chain All A are B and No B is C.",
+            "ar": "اربط كل أ هو ب ولا ب هو ج."
+          },
+          {
+            "en": "Translate to Venn containment + separation.",
+            "ar": "مثّل العلاقة باحتواء الدائرة الأولى في الثانية المنفصلة عن الثالثة."
+          },
+          {
+            "en": "Read the separation between A and C.",
+            "ar": "اقرأ العلاقة المؤكدة بين الأولى والثالثة."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Sequences & Matrix Patterns",
+            "chapterId": "pgat-sequences-patterns",
+            "trackId": "pgat"
+          },
+          {
+            "label": "Data Interpretation & Probability",
+            "chapterId": "pgat-data-probability",
+            "trackId": "pgat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Logical & Analytical Deduction"
+    ],
+    "enabled": true
+  }
+}

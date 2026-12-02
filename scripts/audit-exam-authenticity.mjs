@@ -23,7 +23,7 @@ const { validateFigureSpec } = require('./lib/exam-diagrams');
 
 const ROOT = path.join(__dirname, '..');
 const TARGET_TRACKS = [
-  'sat', 'qudrat', 'tahsili', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
+  'sat', 'qudrat', 'tahsili', 'pgat', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
   'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2',
   'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
@@ -318,6 +318,21 @@ function auditTrack(track) {
     if (chGeo && (chGeo.svg / Math.max(1, chGeo.total)) * 100 < 65) errors.push('Qudrat Geometry chapter SVG ratio < 65%');
     const chStats = byChapter.get('qud-data');
     if (chStats && (chStats.table / Math.max(1, chStats.total)) * 100 < 55) errors.push('Qudrat Statistics chapter Table ratio < 55%');
+  }
+
+  if (track === 'pgat') {
+    if (pool.length < 1200) errors.push(`PGAT pool < 1200 (got ${pool.length})`);
+    if (qcPct < 28.0 || qcPct > 33.0) errors.push(`PGAT QC ratio ${qcPct.toFixed(2)}% outside [28.0%, 33.0%]`);
+    const calcViol = pool.filter((q) => q.calc !== false).length;
+    if (calcViol > 0) errors.push(`PGAT has ${calcViol} items with calc != false`);
+    const noTactic = pool.filter((q) => !/الطريقة السريعة|تكتيك|فكرة الحل السريع/.test(q.sol_ar || '')).length;
+    if (noTactic > 0) errors.push(`${noTactic} PGAT items missing Quick Tactic section in sol_ar`);
+    if (svgPct < 35) errors.push(`PGAT SVG figure ratio ${svgPct.toFixed(1)}% < 35.0%`);
+    if (tablePct < 15) errors.push(`PGAT Table ratio ${tablePct.toFixed(1)}% < 15.0%`);
+    const chGeo = byChapter.get('pgat-geometry-spatial');
+    if (chGeo && (chGeo.svg / Math.max(1, chGeo.total)) * 100 < 65) errors.push('PGAT Spatial/Geometry chapter SVG ratio < 65%');
+    const chData = byChapter.get('pgat-data-probability');
+    if (chData && (chData.table / Math.max(1, chData.total)) * 100 < 55) errors.push('PGAT Data/Prob chapter Table ratio < 55%');
   }
 
   if (track === 'tahsili') {

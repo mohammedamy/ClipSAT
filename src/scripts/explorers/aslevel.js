@@ -70,28 +70,47 @@
   /* ===================== AS · SECANT → TANGENT ===================== */
   (function(){
     var canvas=document.getElementById('asDerivCanvas'); if(!canvas) return;
-    var hh=2, s=document.getElementById('asDerivH'), f=function(x){return x*x;};
-    var view={xmin:-1,xmax:5,ymin:-1,ymax:12};
+    var hh=2, x0=1, showTan=true, f=function(x){return x*x;};
+    var s=document.getElementById('asDerivH'), sx0=document.getElementById('asDerivX0'), cTan=document.getElementById('asDerivTanChk');
+    var view={xmin:-2,xmax:5.5,ymin:-1,ymax:16};
     var dataBtn=document.getElementById('asDerivDataBtn'), dataPanel=document.getElementById('asDerivDataPanel'),
         dataDesc=document.getElementById('asDerivDataDesc'), dataRows=document.getElementById('asDerivDataRows');
     wireDataToggle(dataBtn,dataPanel);
-    function updateDataView(x0,x1,slope){
+    function updateDataView(x1,slope){
       if(!dataDesc) return;
-      dataDesc.textContent='f(x) = x². Secant through x = '+x0+' and x = '+fmt(x1,2)+' (h = '+fmt(hh,2)+') has slope '+fmt(slope,3)+'. As h → 0, this approaches the tangent slope f′(1) = 2.';
+      dataDesc.textContent='f(x) = x². Secant through x₀ = '+fmt(x0,2)+' and x₁ = '+fmt(x1,2)+' (h = '+fmt(hh,2)+') has gradient '+fmt(slope,3)+', approaching exact tangent f′('+fmt(x0,2)+') = '+fmt(2*x0,3)+'.';
       var N=9, rows=[];
       for(var i=0;i<N;i++){ var x=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(x),fmt(f(x))]); }
       renderDataRows(dataRows,rows);
     }
     function draw(ctx,w,ht){ var P=new Plot(ctx,w,ht,view,{l:26,r:12,t:12,b:20}); P.clear(); P.grid();
       P.curve(f, INDIGO, 2.4);
-      var x0=1, x1=1+hh, y0=f(x0), y1=f(x1), slope=(y1-y0)/hh;
+      var x1=x0+hh, y0=f(x0), y1=f(x1), slope=(y1-y0)/hh, exact=2*x0;
+      if(showTan) P.curve(function(x){return y0+exact*(x-x0);}, TEAL, 1.8, [5,4]);
       P.curve(function(x){return y0+slope*(x-x0);}, AMBER2, 2);
       P.dot(x0,y0,INDIGO,5); P.dot(x1,y1,AMBER2,5);
-      document.getElementById('asDerivSlope').textContent=slope.toFixed(3);
-      updateDataView(x0,x1,slope);
+      _set('asDerivSlope', slope.toFixed(3));
+      _set('asDerivExact', exact.toFixed(3));
+      updateDataView(x1,slope);
     }
     register(canvas,draw);
-    s.addEventListener('input',function(){ hh=parseFloat(s.value); document.getElementById('asDerivHV').textContent=hh.toFixed(1); redrawAll(); });
+    function upd(){
+      if(s){ hh=parseFloat(s.value); _set('asDerivHV', hh.toFixed(1)); }
+      if(sx0){ x0=parseFloat(sx0.value); _set('asDerivX0V', x0.toFixed(2)); }
+      if(cTan) showTan=!!cTan.checked;
+      redrawAll();
+    }
+    if(s) s.addEventListener('input',upd);
+    if(sx0) sx0.addEventListener('input',upd);
+    if(cTan) cTan.addEventListener('change',upd);
+    if(makeDraggable&&s){
+      makeDraggable(canvas,function(px){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wx=pl.v.xmin+((px-pl.pad.l)/Math.max(1,pl.w-pl.pad.l-pl.pad.r))*(pl.v.xmax-pl.v.xmin);
+        s.value=String(Math.max(0.1,Math.min(3,Math.round((wx-x0)*10)/10)));
+        upd();
+      });
+    }
   })();
 
 

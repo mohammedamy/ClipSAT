@@ -24,7 +24,7 @@ import ast_arabic_translator as aat  # noqa: E402
 
 CONTENT_DIR = os.path.join(ROOT, 'content')
 BANK_DIR = os.path.join(ROOT, 'bank-data')
-MENA_BANKS = ('qudrat', 'tahsili', 'gaten', 'sat', 'est', 'est2', 'est2l2', 'igcse')
+MENA_BANKS = ('qudrat', 'tahsili', 'pgat', 'gaten', 'sat', 'est', 'est2', 'est2l2', 'igcse')
 
 BOILERPLATE_AR_RE = re.compile(
     r'في مسألة رياضية ضمن|بتطبيق القوانين الرياضية المعتمدة|إرشاد منهجي'
@@ -88,8 +88,8 @@ def main() -> int:
                 data = json.load(f)
             walk(data, f'{td}/{fn}')
 
-    if chapter_count != 321:
-        errors.append(f'Expected 321 curriculum chapters, found {chapter_count}')
+    if chapter_count != 329:
+        errors.append(f'Expected 329 curriculum chapters, found {chapter_count}')
 
     mena_items = 0
     for mb in MENA_BANKS:

@@ -179,6 +179,16 @@
         T('Algebra, Exponents, Surds & Sequences',20,'algebraic identities, difference of squares, exponents, surds, equations, arithmetic/geometric sequences, shape/number patterns',['Algebra Essentials','Sequences & Patterns','Number Patterns & Sequences']),
         T('Quantitative Comparisons (المقارنات الكمية)',12,'two-column quantitative comparisons across arithmetic, geometry, and algebra with fixed 4-option ETEC/Qiyas choices',['Quantitative Comparison','Quantitative Comparisons']),
         T('Statistics, Probability & Data Interpretation',12,'circular pie charts (360°), bar/line graphs, two-way tables, arithmetic mean, median, counting principles, probability',['Data Analysis & Probability','Statistics, Probability & Data'])]},
+    pgat:{source:'Education & Training Evaluation Commission (ETEC / Qiyas), Post-Graduate General Aptitude Test (PGAT · قدرات الجامعيين): 6 time-locked CBT sections (~120 items, 125 min, strictly No Calculator) spanning Graduate Problem Solving, Quantitative Comparisons, Logical Deduction & Syllogisms, Sequences & Matrix Patterns, Spatial/Cube-Net Shapes, and Data Analysis/Counting.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Arithmetic, Ratios, Work Rates & Estimation',18,'fractions, percentages, ratios, alligation mixtures, work rates, motion speeds, divisibility, mental pacing estimation',['Arithmetic, Ratios & Financial Math','PGAT Quantitative Pacing & Estimation']),
+        T('Graduate Algebra, Exponents & Identities',14,'simultaneous elimination, algebraic identities, difference of squares, exponent base unification, surds, inequalities',['Algebra, Exponents & Inequalities']),
+        T('Quantitative Comparisons (المقارنات الكمية)',28,'two-column graduate quantitative comparisons across negative powers, sub-unit fractions (0,1), algebraic cancellations, sectors, and insufficient data',['Graduate Quantitative Comparisons']),
+        T('Geometry & Spatial / Cube-Net Shapes',14,'inscribed/shaded regions, polygons, angle bisectors, folding 3D cube nets, rotations, spatial area comparisons',['Geometry & Spatial Shapes Reasoning']),
+        T('Deductive Logic & Syllogisms (الاستدلال المنطقي)',10,'Aristotelian syllogisms, conditional contrapositives, Euler Venn partitions, quantifier negation, ordering puzzles',['Logical & Analytical Deduction']),
+        T('Sequences & Matrix Patterns',8,'arithmetic/geometric steps, second differences, interleaved odd/even patterns, 3x3 matrix rules, Gauss series',['Sequences & Matrix Patterns']),
+        T('Data Interpretation, Counting & Probability',8,'table cohorts, weighted means, sector graphs, combinatorics, committee probability',['Data Interpretation, Statistics & Probability'])]},
     /* Cambridge International AS & A Level Mathematics 9709, syllabus 2026–2027 (content unchanged in
        2028–2030). Cambridge publishes no topic weighting, so each topic is weighted by its number of
        learning outcomes in the syllabus (Paper 1: 34, Paper 3: 41). AO balance is the published
@@ -720,6 +730,10 @@
   B['GAT Qudrat — Quantitative Reasoning'] = B['qudrat'];
   B['Qudrat Digital (CBT / المحوسب) — 4-Module Adaptive Simulation'] = B['qudrat'];
   B['Qudrat Paper-Based (الورقي) — Full Quantitative Booklet'] = B['qudrat'];
+  B['ETEC / Qiyas PGAT — Post-Graduate General Aptitude Test'] = B['pgat'];
+  B['PGAT Single Section Sprint (24 Qs · 25 min)'] = B['pgat'];
+  B['PGAT Logic, Sequences & Spatial Drill (30 Qs)'] = B['pgat'];
+  B['PGAT Quantitative (English Medium)'] = B['pgat'];
   B['SAAT Tahsili Mathematics'] = B['tahsili'];
   B['SAAT Tahsili — Mathematics'] = B['tahsili'];
   B['Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation'] = B['tahsili'];
@@ -788,6 +802,11 @@
     'est ii — mathematics level 2':'est2l2',
     'est ii mathematics level 2':'est2l2',
     'qudrat':'qudrat',
+    'pgat':'pgat',
+    'post graduate qudrat pgat':'pgat',
+    'etec qiyas pgat post graduate general aptitude test':'pgat',
+    'pgat single section sprint 24 qs 25 min':'PGAT Single Section Sprint (24 Qs · 25 min)',
+    'pgat logic sequences spatial drill 30 qs':'PGAT Logic, Sequences & Spatial Drill (30 Qs)',
     'gat qudrat — quantitative reasoning':'qudrat',
     'gat qudrat quantitative':'qudrat',
     'gat qudrat':'qudrat',
@@ -904,6 +923,7 @@
     if(/est\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'est2l2';
     if(/est\s*2|est\s*ii/.test(norm)) return 'est2';
     if(/est/.test(norm)) return 'est';
+    if(/pgat|post[\s-]*graduate.*qudrat/.test(norm)) return 'pgat';
     if(/qudrat|gat/.test(norm)) return 'qudrat';
     if(/tahsili|saat/.test(norm)) return 'tahsili';
     if(/ib.*(?:analysis|aa).*sl/i.test(norm)) return 'IB Math SL (AA)';

@@ -15,39 +15,65 @@
   /* ===================== LIMIT EXPLORER ===================== */
   (function(){
     var canvas=document.getElementById('limCanvas'); if(!canvas) return;
-    var f=function(x){ return x+1; }; // (x^2-1)/(x-1) simplified, hole at 1
+    var mode='hole', x=0.5;
     var view={xmin:-0.2,xmax:2.4,ymin:0,ymax:3.6};
-    var x=0.5;
+    var slider=document.getElementById('limSlider'), sel=document.getElementById('limMode');
     var dataBtn=document.getElementById('limDataBtn'), dataPanel=document.getElementById('limDataPanel'),
         dataDesc=document.getElementById('limDataDesc'), dataRows=document.getElementById('limDataRows');
     wireDataToggle(dataBtn,dataPanel);
+    function f(xv){
+      if(mode==='jump') return xv<1 ? (xv+0.5) : (0.5*xv+2);
+      if(mode==='corner') return Math.abs(xv-1)+1.5;
+      return xv+1;
+    }
     function updateDataView(){
+      var tgt = mode==='jump' ? 'DNE (1.5 ≠ 2.5)' : (mode==='corner' ? '1.500' : '2.000');
+      _set('limTarget', tgt);
       if(!dataDesc) return;
-      dataDesc.textContent='f(x) = (x² − 1)/(x − 1), which simplifies to x + 1 everywhere except x = 1, where f is undefined (an open circle/hole). At the current x = '+fmt(x,3)+', f(x) = '+fmt(f(x),3)+'. As x → 1, f(x) → 2.';
+      dataDesc.textContent=(mode==='jump'?'Piecewise jump discontinuity at x = 1 (left limit 1.5, right limit 2.5).':(mode==='corner'?'Continuous corner |x − 1| + 1.5 with limit 1.5 at x = 1.':'f(x) = (x² − 1)/(x − 1), removable hole at x = 1 with limit 2.'))+' At x = '+fmt(x,3)+', f(x) = '+fmt(f(x),3)+'.';
       var N=9, rows=[];
-      for(var i=0;i<N;i++){ var xv=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(xv), Math.abs(xv-1)<1e-9?'undefined (hole)':fmt(f(xv))]); }
+      for(var i=0;i<N;i++){ var xv=view.xmin+(view.xmax-view.xmin)*i/(N-1); rows.push([fmt(xv), (mode==='hole'&&Math.abs(xv-1)<1e-9)?'undefined (hole)':fmt(f(xv))]); }
       renderDataRows(dataRows,rows);
     }
     function draw(ctx,w,h){
       var P=new Plot(ctx,w,h,view,{l:30,r:12,t:14,b:26}); P.clear(); P.grid();
-      P.curve(f,INDIGO,2.6);
-      P.ring(1,2,INDIGO,5.5);            // the hole
+      if(mode==='jump'){
+        P.segment(-0.2,0.3,1,1.5,INDIGO,2.6);
+        P.segment(1,2.5,2.4,3.2,INDIGO,2.6);
+        P.ring(1,1.5,INDIGO,5.5);
+        P.dot(1,2.5,INDIGO,5);
+      } else {
+        P.curve(f,INDIGO,2.6);
+        if(mode==='hole') P.ring(1,2,INDIGO,5.5);
+        else P.dot(1,1.5,INDIGO,4.5);
+      }
       P.vline(x,'rgba(184,128,31,.5)',[4,4]);
       P.dot(x,f(x),AMBER2,5);
       P.segment(x,0,x,f(x),'rgba(184,128,31,.35)',1.2,[3,3]);
       updateDataView();
     }
     register(canvas,draw);
-    var slider=document.getElementById('limSlider');
-    function upd(){
-      var t=parseInt(slider.value,10)/100; // -0.5..0.5
-      x=1+t*0.9; if(Math.abs(x-1)<0.012) x=(t<0?0.988:1.012);
-      document.getElementById('limX').textContent=fmt(x,3);
-      document.getElementById('limXv').textContent=fmt(x,3);
-      document.getElementById('limFv').textContent=fmt(f(x),3);
+    function syncUi(){
+      _set('limX',fmt(x,3)); _set('limXv',fmt(x,3)); _set('limFv',fmt(f(x),3));
       redrawAll();
     }
-    slider.addEventListener('input',upd); upd();
+    function upd(){
+      var t=parseInt(slider.value,10)/100;
+      x=1+t*0.9; if(mode!=='corner'&&Math.abs(x-1)<0.012) x=(t<0?0.988:1.012);
+      syncUi();
+    }
+    if(slider) slider.addEventListener('input',upd);
+    if(sel) sel.addEventListener('change',function(){ mode=sel.value||'hole'; upd(); });
+    if(makeDraggable&&slider){
+      makeDraggable(canvas,function(px){
+        var pl=canvas._csLastPlot; if(!pl) return;
+        var wx=pl.v.xmin+((px-pl.pad.l)/Math.max(1,pl.w-pl.pad.l-pl.pad.r))*(pl.v.xmax-pl.v.xmin);
+        var t=Math.max(-0.5,Math.min(0.5,(wx-1)/0.9));
+        slider.value=String(Math.round(t*100));
+        upd();
+      });
+    }
+    upd();
   })();
 
   /* ===================== TANGENT EXPLORER ===================== */
@@ -2781,12 +2807,8 @@
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_chfoundations_trig6Canvas', dataBtnId: 'uge_chfoundations_trig6DataBtn', prefix: 'uge_chfoundations_trig6' });
   window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_chfoundations_invtrig6Canvas', dataBtnId: 'uge_chfoundations_invtrig6DataBtn', prefix: 'uge_chfoundations_invtrig6' });
-  window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_chderivatives_trig6Canvas', dataBtnId: 'uge_chderivatives_trig6DataBtn', prefix: 'uge_chderivatives_trig6' });
-  window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_chderivatives_invtrig6Canvas', dataBtnId: 'uge_chderivatives_invtrig6DataBtn', prefix: 'uge_chderivatives_invtrig6' });
   window.CSMountSlopeFieldExplorer && window.CSMountSlopeFieldExplorer({ canvasId: 'slopeCanvas', dataBtnId: 'slopeDataBtn', prefix: 'slope', defaultFn: 'xmy' });
   window.CSMountMainFunctionsExplorer && window.CSMountMainFunctionsExplorer({ canvasId: 'uge_chfoundations_mainfnCanvas', dataBtnId: 'uge_chfoundations_mainfnDataBtn', prefix: 'uge_chfoundations_mainfn', defaultFn: 'quadratic' });
-  window.CSMountMainFunctionsExplorer && window.CSMountMainFunctionsExplorer({ canvasId: 'uge_chlimits_mainfnCanvas', dataBtnId: 'uge_chlimits_mainfnDataBtn', prefix: 'uge_chlimits_mainfn', defaultFn: 'rational' });
   window.CSMountHyperbolicExplorer && window.CSMountHyperbolicExplorer({ canvasId: 'uge_chderivatives_hyperCanvas', dataBtnId: 'uge_chderivatives_hyperDataBtn', prefix: 'uge_chderivatives_hyper', defaultFn: 'tanh' });
-  window.CSMountHyperbolicExplorer && window.CSMountHyperbolicExplorer({ canvasId: 'uge_chtechniques_hyperCanvas', dataBtnId: 'uge_chtechniques_hyperDataBtn', prefix: 'uge_chtechniques_hyper', defaultFn: 'sinh' });
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-END === */
 })(window.CSExplorerKit);

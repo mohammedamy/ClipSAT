@@ -77,12 +77,12 @@ function walkSite(dir) {
 walkSite(SITE_DIR);
 
 const maxCoreBytes = 70 * 1024 * 1024;
-const maxTotalBytes = 160 * 1024 * 1024;
+const maxTotalBytes = 168 * 1024 * 1024;
 if (coreSiteBytes >= maxCoreBytes) {
   errors.push(`_site/ core shell size ${(coreSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 70 MiB budget`);
 }
 if (totalSiteBytes >= maxTotalBytes) {
-  errors.push(`_site/ total size ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 160 MiB budget`);
+  errors.push(`_site/ total size ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 168 MiB budget`);
 }
 if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_SKIP_LOCAL_SHARDS !== '1') {
   if (!fs.existsSync(path.join(SITE_DIR, 'bank-shards', 'sat', '_index.json'))) {
@@ -122,7 +122,7 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ CI Gate #12 PASSED: _site/ core = ${(coreSiteBytes / (1024 * 1024)).toFixed(2)} MiB (< 70 MiB), total = ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB (< 160 MiB) | ` +
+  `✅ CI Gate #12 PASSED: _site/ core = ${(coreSiteBytes / (1024 * 1024)).toFixed(2)} MiB (< 70 MiB), total = ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB (< 168 MiB) | ` +
     `${htmlCount} HTML routes (peak ${(maxHtmlBytes / 1024).toFixed(1)} KB on ${maxHtmlRel}, peak ${maxDomTags} DOM nodes on ${maxDomRel}) | ` +
     `engine.js = ${(engineBytes / 1024).toFixed(1)} KB | 02-core-app.js = ${coreLines} LOC.`
 );

@@ -53,6 +53,7 @@
     igcse: 'IGCSE 0580 & 4MA1', linalg: 'Linear Algebra',
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
+    pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
     precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات)', sat: 'Digital SAT Math',
     tahsili: 'SAAT Tahsili (تحصيلي)'
   };
@@ -80,6 +81,7 @@
     linalg: 'الجبر الخطي والمصفوفات', mathai: 'رياضيات الذكاء الاصطناعي وعلوم البيانات',
     mvc: 'حساب التفاضل والتكامل متعدد المتغيرات', odes: 'المعادلات التفاضلية',
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
+    pgat: 'اختبار القدرات العامة للجامعيين (قياس · PGAT)',
     precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس)', sat: 'السات الرقمي Digital SAT Math',
     tahsili: 'اختبار التحصيلي (قياس)'
   };
@@ -96,6 +98,15 @@
       { domain: /هندسة|geo/i, title: 'الهندسة والزوايا والأشكال الرباعية', titleAr: 'الهندسة والزوايا والأشكال الرباعية', url: '/qudrat/?ch=qud-geo', ix: 'مستكشف الدائرة والمثلث' },
       { domain: /نسب|كسور|percent|ratio/i, title: 'النسب المئوية والتناسب والكسور', titleAr: 'النسب المئوية والتناسب والكسور', url: '/qudrat/?ch=qud-ratios', ix: 'حساب النسب السريع' },
       { domain: /إحصاء|احتمال|مقارن|stat|comp/i, title: 'الإحصاء والاحتمالات والمقارنات', titleAr: 'الإحصاء والاحتمالات والمقارنات', url: '/qudrat/?ch=qud-comp', ix: 'استراتيجيات المقارنة السريعة' }
+    ],
+    pgat: [
+      { domain: /arithmetic|ratio|financial|pacing|estimation|work|motion/i, title: 'Arithmetic, Ratios, Rates & Mental Pacing', titleAr: 'الحساب السريع والنسب ومعدلات العمل', url: '/pgat/?ch=pgat-arithmetic-ratios', ix: 'Ratio & Mixture Explorer' },
+      { domain: /algebra|exponent|inequal|surd/i, title: 'Graduate Algebra, Exponents & Identities', titleAr: 'الجبر والأسس والجذور والمتطابقات', url: '/pgat/?ch=pgat-algebra-equations', ix: 'Identity & Power Explorer' },
+      { domain: /comparison|qc|مقارن/i, title: 'Graduate Quantitative Comparisons (المقارنات الكمية)', titleAr: 'المقارنات الكمية للجامعيين', url: '/pgat/?ch=pgat-quant-comparisons', ix: 'QC Boundary Explorer' },
+      { domain: /geometry|spatial|cube|net/i, title: 'Geometry & 3D Spatial / Cube-Net Shapes', titleAr: 'الهندسة والتفكير المكاني وفرد المكعب', url: '/pgat/?ch=pgat-geometry-spatial', ix: '3D Spatial & Cube-Net Explorer' },
+      { domain: /logic|syllogism|deduct|venn|order/i, title: 'Deductive Logic, Syllogisms & Venn Diagrams', titleAr: 'الاستدلال المنطقي والقياس وأشكال فن', url: '/pgat/?ch=pgat-logic-deduction', ix: 'Syllogism & Venn Explorer' },
+      { domain: /sequence|matrix|pattern/i, title: 'Sequences, Second Differences & Matrices', titleAr: 'المتتابعات ومصفوفات الأنماط', url: '/pgat/?ch=pgat-sequences-patterns', ix: 'Sequence & Matrix Explorer' },
+      { domain: /data|stat|prob|count/i, title: 'Data Interpretation, Counting & Probability', titleAr: 'تحليل البيانات والعد والاحتمالات', url: '/pgat/?ch=pgat-data-probability', ix: 'Statistical Data Explorer' }
     ],
     tahsili: [
       { domain: /جبر|دوال|مصفوف|alg|func/i, title: 'الجبر والدوال والمصفوفات', titleAr: 'الجبر والدوال والمصفوفات', url: '/tahsili/?ch=tah-alg', ix: 'محددات ونظير المصفوفات' },
@@ -710,7 +721,7 @@
       var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));
       return gmatScore + ' / 805 (GMAT Focus Scale)';
     }
-    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'gaten') {
+    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }

@@ -135,18 +135,38 @@
   }
   window._figEsc = esc;
 
+  var _GENERIC_FIG_TITLE_RE = /^(?:Mathematical (?:Figure|Diagram)|Function Graph|Bar Chart|Conic Section Graph|Polygon(?: Diagram)?|Triangle(?: Diagram)?|Circle(?: Diagram)?|Scatter Plot|Venn Diagram|Box Plot|Histogram|Number Line|Coordinate Plane|Normal Distribution|Cumulative Frequency|Dot Plot|Slope Field|شكل هندسي|شكل رياضي|مضلع هندسي)$/i;
+  window._GENERIC_FIG_TITLE_RE = _GENERIC_FIG_TITLE_RE;
+
+  function _stripFigDebugSuffix(s) {
+    if (typeof s !== 'string') return s;
+    return s
+      .replace(/\s*\((?:Model|Card|Item|Branch|Exhibit|Table|Diagram|Plot|Audit|Run|Case|Bay|Committee|Segment)?\s*#?\d+\)/gi, '')
+      .replace(/\s*\((?:نموذج|مقارنة|فرع|تدريب)\s*#?\d+\)/g, '')
+      .replace(/\b(?:Table|Diagram|Plot|Audit|Run|Case|Bay|Committee|Segment|Branch|Exhibit|Card)\s*#\d+\b/gi, '')
+      .replace(/\s+#\d+\b/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+  window._stripFigDebugSuffix = _stripFigDebugSuffix;
+
   function _svgTitle(title, W, y, maxFs, fill) {
     if (!title) return '';
-    var clean = String(title).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
-    if (!clean) return '';
-    while (clean.length > 52 && clean.indexOf(' — ') !== -1) {
+    var clean = _stripFigDebugSuffix(String(title).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim());
+    if (!clean || _GENERIC_FIG_TITLE_RE.test(clean)) return '';
+    while (clean.length > 46 && clean.indexOf(' — ') !== -1) {
       clean = clean.slice(clean.indexOf(' — ') + 3).trim();
     }
-    var mFs = maxFs || 10.5;
+    var mFs = Math.max(11.4, maxFs || 12.2);
     var availW = W - 18;
-    var fs = Math.max(5.8, Math.min(mFs, availW / (clean.length * 0.58)));
-    var fitAttr = (clean.length * fs * 0.56 > availW) ? (' textLength="' + Math.round(availW) + '" lengthAdjust="spacingAndGlyphs"') : '';
-    return '<text x="' + (W / 2) + '" y="' + (y || 15) + '" font-size="' + fs.toFixed(1) + '" font-weight="bold" fill="' + (fill || FIG_INK) + '" text-anchor="middle"' + fitAttr + '>' + esc(clean) + '</text>';
+    var estW = clean.length * mFs * 0.54;
+    if (estW > availW * 1.18) {
+      var maxChars = Math.max(18, Math.floor(availW / (11.2 * 0.54)) - 1);
+      clean = clean.slice(0, maxChars).trim() + '…';
+    }
+    var fs = Math.max(11.2, Math.min(mFs, availW / (clean.length * 0.54)));
+    var fitAttr = (clean.length * fs * 0.54 > availW) ? (' textLength="' + Math.round(availW) + '" lengthAdjust="spacingAndGlyphs"') : '';
+    return '<text x="' + (W / 2) + '" y="' + (y || 16) + '" font-size="' + fs.toFixed(1) + '" font-weight="bold" fill="' + (fill || FIG_INK) + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3.2" stroke-linejoin="round"' + fitAttr + '>' + esc(clean) + '</text>';
   }
   window._svgTitle = _svgTitle;
 
@@ -6226,6 +6246,209 @@ function renderTwoWayTable(s){
     return parts.join(' — ').replace(/\s*\+\s*-\s*/g, ' − ').slice(0, 180);
   }
 
+  function _upgradeAndDeoverlapSvgText(svgStr, vbX, vbY, vbW, vbH, renderScale) {
+    if (!svgStr || svgStr.indexOf('<text') === -1) return svgStr;
+    var sc = Math.max(0.58, Math.min(1, renderScale || 1));
+    var minTickFs = Math.min(13.5, Math.max(10.6, Math.round((10.6 / sc) * 10) / 10));
+    var minLblFs = Math.min(14.4, Math.max(11.6, Math.round((11.6 / sc) * 10) / 10));
+
+    // Upgrade undersized <g font-size="..."> groups (e.g. coordinate tick groups)
+    var out = svgStr.replace(/<g\b([^>]*?)>/gi, function (full, gAttrs) {
+      return '<g' + gAttrs.replace(/\bfont-size="([\d.]+)"/i, function (_m, fv) {
+        var cur = parseFloat(fv);
+        return (isFinite(cur) && cur < minTickFs) ? ('font-size="' + minTickFs.toFixed(1) + '"') : _m;
+      }) + '>';
+    });
+
+    // Collect small vertex/point circles as obstacles
+    var circleObs = [];
+    var cRe = /<circle\b([^>]*)>/gi, cm;
+    while ((cm = cRe.exec(out)) !== null) {
+      var ca = cm[1];
+      var cxM = /\bcx="([-\d.]+)"/i.exec(ca);
+      var cyM = /\bcy="([-\d.]+)"/i.exec(ca);
+      var crM = /\br="([\d.]+)"/i.exec(ca);
+      if (cxM && cyM && crM) {
+        var rVal = parseFloat(crM[1]);
+        if (rVal > 0 && rVal <= 8.5) {
+          var cxV = parseFloat(cxM[1]), cyV = parseFloat(cyM[1]);
+          circleObs.push({ x0: cxV - rVal - 2.5, y0: cyV - rVal - 2.5, x1: cxV + rVal + 2.5, y1: cyV + rVal + 2.5 });
+        }
+      }
+    }
+
+    // Extract all <text ...>...</text> elements with positions
+    var tokens = [];
+    var tRe = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi, tm;
+    while ((tm = tRe.exec(out)) !== null) {
+      var attrs = tm[1] || '';
+      var inner = tm[2] || '';
+      var plain = inner.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      var xM = /\bx="([-\d.]+)"/i.exec(attrs);
+      var yM = /\by="([-\d.]+)"/i.exec(attrs);
+      var xVal = xM ? parseFloat(xM[1]) : NaN;
+      var yVal = yM ? parseFloat(yM[1]) : NaN;
+      var fsM = /\bfont-size="([\d.]+)"/i.exec(attrs);
+      var fsVal = fsM ? parseFloat(fsM[1]) : 0;
+      var ancM = /\btext-anchor="([^"]+)"/i.exec(attrs);
+      var anchor = ancM ? ancM[1].toLowerCase() : 'start';
+      var dbM = /\bdominant-baseline="([^"]+)"/i.exec(attrs);
+      var domBase = dbM ? dbM[1].toLowerCase() : '';
+      var isWhite = /\bfill="\s*(?:#fff\b|#ffffff\b|white|#f8fafc)/i.test(attrs);
+      var isMuted = /\bfig-muted|--muted/i.test(attrs);
+      var hasColorFill = /\bfill="/i.test(attrs) && !isMuted;
+      var isNumTick = /^[-−+]?\d+(?:\.\d+)?(?:°|%|π)?$/.test(plain) || /^[-−]?\d*π(?:\/\d+)?$/.test(plain);
+      var hasTspan = /<tspan\b/i.test(inner);
+      var canMove = !/\btransform\s*=/i.test(attrs) && isFinite(xVal) && isFinite(yVal) && !/<tspan[^>]*\bx\s*=/i.test(inner);
+      tokens.push({
+        start: tm.index, end: tm.index + tm[0].length,
+        attrs: attrs, inner: inner, plain: plain,
+        x: xVal, y: yVal, fs: fsVal, anchor: anchor, domBase: domBase,
+        isWhite: isWhite, isMuted: isMuted, hasColorFill: hasColorFill, isNumTick: isNumTick,
+        hasTspan: hasTspan, canMove: canMove, remove: false, isAxisTick: false
+      });
+    }
+    if (!tokens.length) return out;
+
+    // Identify colinear axis tick groups (same y near bottom/axis or same x with end-anchor/muted)
+    var _stripDbg = window._stripFigDebugSuffix || _stripFigDebugSuffix;
+    var _genTitleRe = window._GENERIC_FIG_TITLE_RE || /^(?:Mathematical (?:Figure|Diagram)|Function Graph|Bar Chart|Conic Section Graph)$/i;
+    tokens.forEach(function (tk) {
+      if (!tk.hasTspan && isFinite(tk.y) && tk.y <= vbY + 26 && _genTitleRe.test(_stripDbg(tk.plain))) {
+        tk.remove = true;
+        return;
+      }
+      if (!tk.hasTspan && !/^[-\d.,()\[\]\s+−]+$/.test(tk.plain)) {
+        var cleaned = _stripDbg(tk.inner);
+        if (cleaned && cleaned !== tk.inner) {
+          tk.inner = cleaned;
+          tk.plain = cleaned.replace(/<[^>]*>/g, '').trim();
+        }
+      }
+      if (!tk.fs && tk.isNumTick) {
+        tk.isAxisTick = true; // inherited from tick <g>
+      } else if (tk.isNumTick && !tk.hasColorFill && (tk.isMuted || (isFinite(tk.y) && tk.y >= vbY + vbH - 24))) {
+        tk.isAxisTick = true;
+      } else if (tk.isNumTick && !tk.hasColorFill && tk.anchor === 'end' && isFinite(tk.x) && tk.x <= vbX + 56) {
+        tk.isAxisTick = true;
+      } else if ((tk.plain === 'x' || tk.plain === 'y') && tk.fs <= 12) {
+        tk.isAxisTick = true;
+      }
+      var targetMin = tk.isAxisTick ? minTickFs : minLblFs;
+      var nextFs = Math.max(tk.fs || 0, targetMin);
+      tk.fs = nextFs;
+      if (/\bfont-size="/i.test(tk.attrs)) {
+        tk.attrs = tk.attrs.replace(/\bfont-size="[\d.]+"/i, 'font-size="' + nextFs.toFixed(1) + '"');
+      } else {
+        tk.attrs += ' font-size="' + nextFs.toFixed(1) + '"';
+      }
+      if (!tk.isWhite) {
+        if (!/\bpaint-order\s*=/i.test(tk.attrs)) tk.attrs += ' paint-order="stroke fill"';
+        if (!/\bstroke\s*=/i.test(tk.attrs)) tk.attrs += ' stroke="' + FIG_BG + '"';
+        if (!/\bstroke-linejoin\s*=/i.test(tk.attrs)) tk.attrs += ' stroke-linejoin="round"';
+        var swM = /\bstroke-width="([\d.]+)"/i.exec(tk.attrs);
+        if (!swM) tk.attrs += ' stroke-width="3.2"';
+        else if (parseFloat(swM[1]) < 3.0) tk.attrs = tk.attrs.replace(/\bstroke-width="[\d.]+"/i, 'stroke-width="3.2"');
+      }
+    });
+
+    function mkBox(tx, ty, tk) {
+      var factor = /[\u0600-\u06FF]/.test(tk.plain) ? 0.56 : 0.55;
+      var w = Math.max(tk.fs * 0.72, tk.plain.length * tk.fs * factor);
+      var h = tk.fs * 1.1;
+      var x0 = tk.anchor === 'middle' ? (tx - w / 2) : (tk.anchor === 'end' ? (tx - w) : tx);
+      var y0 = (tk.domBase === 'middle' || tk.domBase === 'central') ? (ty - h * 0.5)
+        : (tk.domBase === 'hanging' ? ty : (ty - h * 0.8));
+      return { x0: x0, y0: y0, x1: x0 + w, y1: y0 + h, w: w, h: h };
+    }
+    function clampXY(tx, ty, tk) {
+      var b = mkBox(tx, ty, tk);
+      var padX = 2.5, padY = 2.0;
+      var nx = tx, ny = ty;
+      if (b.w < vbW - 2 * padX) {
+        if (b.x0 < vbX + padX) nx += (vbX + padX - b.x0);
+        else if (b.x1 > vbX + vbW - padX) nx -= (b.x1 - (vbX + vbW - padX));
+      }
+      if (b.y0 < vbY + padY) ny += (vbY + padY - b.y0);
+      else if (b.y1 > vbY + vbH - padY) ny -= (b.y1 - (vbY + vbH - padY));
+      return [nx, ny];
+    }
+    function overlapArea(a, b, pad) {
+      var ox = Math.min(a.x1 + pad, b.x1) - Math.max(a.x0 - pad, b.x0);
+      if (ox <= 0) return 0;
+      var oy = Math.min(a.y1 + pad, b.y1) - Math.max(a.y0 - pad, b.y0);
+      return oy > 0 ? ox * oy : 0;
+    }
+
+    var placedBoxes = [];
+    // Phase 1: Aligned axis ticks (clamp only; keep axis colinearity)
+    tokens.forEach(function (tk) {
+      if (tk.remove || !tk.canMove || !tk.isAxisTick) return;
+      var cl = clampXY(tk.x, tk.y, tk);
+      tk.x = cl[0]; tk.y = cl[1];
+      var b = mkBox(tk.x, tk.y, tk);
+      var hitTick = placedBoxes.some(function (pb) { return overlapArea(b, pb, 0.5) > 0; });
+      if (hitTick && tk.fs > 10.2) {
+        tk.fs = Math.max(9.8, Math.round((9.8 / sc) * 10) / 10);
+        tk.attrs = tk.attrs.replace(/\bfont-size="[\d.]+"/i, 'font-size="' + tk.fs.toFixed(1) + '"');
+        b = mkBox(tk.x, tk.y, tk);
+      }
+      placedBoxes.push(b);
+    });
+
+    // Phase 2: White-on-color labels inside bars/pie slices stay centered inside their region
+    tokens.forEach(function (tk) {
+      if (tk.remove || !tk.canMove || tk.isAxisTick || !tk.isWhite) return;
+      var cl = clampXY(tk.x, tk.y, tk);
+      tk.x = cl[0]; tk.y = cl[1];
+      placedBoxes.push(mkBox(tk.x, tk.y, tk));
+    });
+
+    // Phase 3: General annotations, vertex labels, side lengths, legend items, bar categories
+    var offsets = [
+      [0, 0], [0, -9], [0, 9], [9, -7], [-9, -7], [9, 7], [-9, 7],
+      [12, 0], [-12, 0], [0, -16], [0, 16], [15, -12], [-15, -12],
+      [15, 12], [-15, 12], [0, -23], [0, 23], [22, -16], [-22, -16]
+    ];
+    tokens.forEach(function (tk) {
+      if (tk.remove || !tk.canMove || tk.isAxisTick || tk.isWhite) return;
+      var bestX = tk.x, bestY = tk.y, bestScore = Infinity, bestBox = null;
+      for (var oi = 0; oi < offsets.length; oi++) {
+        var cl = clampXY(tk.x + offsets[oi][0], tk.y + offsets[oi][1], tk);
+        var b = mkBox(cl[0], cl[1], tk);
+        var score = 0;
+        for (var ci = 0; ci < circleObs.length; ci++) score += overlapArea(b, circleObs[ci], 1.5);
+        for (var pi = 0; pi < placedBoxes.length; pi++) score += overlapArea(b, placedBoxes[pi], 1.5);
+        if (score < bestScore) {
+          bestScore = score;
+          bestX = cl[0];
+          bestY = cl[1];
+          bestBox = b;
+          if (score === 0) break;
+        }
+      }
+      tk.x = bestX; tk.y = bestY;
+      if (bestBox) placedBoxes.push(bestBox);
+    });
+
+    // Rebuild SVG string with updated <text> nodes
+    var rebuilt = '', cursor = 0;
+    for (var ti = 0; ti < tokens.length; ti++) {
+      var t = tokens[ti];
+      rebuilt += out.slice(cursor, t.start);
+      cursor = t.end;
+      if (t.remove) continue;
+      var newAttrs = t.attrs;
+      if (t.canMove) {
+        newAttrs = newAttrs.replace(/\bx="[-\d.]+"/i, 'x="' + t.x.toFixed(1) + '"');
+        newAttrs = newAttrs.replace(/\by="[-\d.]+"/i, 'y="' + t.y.toFixed(1) + '"');
+      }
+      rebuilt += '<text' + newAttrs + '>' + t.inner + '</text>';
+    }
+    rebuilt += out.slice(cursor);
+    return rebuilt;
+  }
+
   function _polishRenderedSvg(html, spec) {
     if (!html || typeof html !== 'string' || html.indexOf('<svg') === -1) return html;
     // Clean ugly "+ -k" sign strings inside SVG text & aria-label attributes
@@ -6233,8 +6456,10 @@ function renderTwoWayTable(s){
     // Deduplicate adjacent identical coordinates in aria-label e.g. "(0, -3) (0, -3)"
     out = out.replace(/(\(-?\d+(?:\.\d+)?,\s*[-−]?\d+(?:\.\d+)?\))\s+\1/g, '$1');
     var desc = _autoFigDesc(spec).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    var vbX = 0, vbY = 0, vbW = 320, vbH = 220, renderScale = 1;
     out = out.replace(/<svg\b([^>]*)>/i, function (full, attrs) {
       var a = attrs || '';
+      if (!/\bxmlns\s*=/i.test(a)) a += ' xmlns="http://www.w3.org/2000/svg"';
       // Strip inline max-width:100% / width:100% so CSS container & print caps always take precedence
       a = a.replace(/\bstyle="([^"]*)"/i, function (_m, st) {
         var cleaned = st.split(';').filter(function (decl) {
@@ -6245,27 +6470,33 @@ function renderTwoWayTable(s){
       if (!/\bclass\s*=/i.test(a)) a += ' class="mfig-svg"';
       else if (!/\bmfig-svg\b/.test(a)) a = a.replace(/\bclass="([^"]*)"/i, 'class="$1 mfig-svg"');
       // Normalize intrinsic width/height from viewBox so SVGs never expand to 100% viewport width
-      var vbM = a.match(/\bviewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/i);
+      var vbM = a.match(/\bviewBox="\s*([-\d.]+)\s+([-\d.]+)\s+([\d.]+)\s+([\d.]+)\s*"/i);
       if (vbM) {
-        var vbW = parseFloat(vbM[1]), vbH = parseFloat(vbM[2]);
+        vbX = parseFloat(vbM[1]); vbY = parseFloat(vbM[2]);
+        vbW = parseFloat(vbM[3]); vbH = parseFloat(vbM[4]);
         if (vbW > 0 && vbH > 0) {
           var maxW = (spec && spec.wide) ? 430 : (spec && +spec.w >= 120 ? Math.min(360, +spec.w) : 350);
           var maxH = 245;
           var wM = a.match(/\bwidth="([\d.]+)"/i);
           var hM = a.match(/\bheight="([\d.]+)"/i);
+          var finalW = vbW, finalH = vbH;
           if (!wM || !hM) {
             var sc0 = Math.min(1, maxW / vbW, maxH / vbH);
-            var nw0 = Math.round(vbW * sc0), nh0 = Math.round(vbH * sc0);
-            if (!/\bwidth\s*=/i.test(a)) a += ' width="' + nw0 + '"';
-            if (!/\bheight\s*=/i.test(a)) a += ' height="' + nh0 + '"';
+            finalW = Math.round(vbW * sc0); finalH = Math.round(vbH * sc0);
+            if (!/\bwidth\s*=/i.test(a)) a += ' width="' + finalW + '"';
+            else finalW = parseFloat(wM[1]);
+            if (!/\bheight\s*=/i.test(a)) a += ' height="' + finalH + '"';
+            else finalH = parseFloat(hM[1]);
           } else {
-            var curW = parseFloat(wM[1]), curH = parseFloat(hM[1]);
-            if (curW > maxW || curH > maxH) {
-              var sc1 = Math.min(maxW / curW, maxH / curH);
-              a = a.replace(/\bwidth="[\d.]+"/i, 'width="' + Math.round(curW * sc1) + '"');
-              a = a.replace(/\bheight="[\d.]+"/i, 'height="' + Math.round(curH * sc1) + '"');
+            finalW = parseFloat(wM[1]); finalH = parseFloat(hM[1]);
+            if (finalW > maxW || finalH > maxH) {
+              var sc1 = Math.min(maxW / finalW, maxH / finalH);
+              finalW = Math.round(finalW * sc1); finalH = Math.round(finalH * sc1);
+              a = a.replace(/\bwidth="[\d.]+"/i, 'width="' + finalW + '"');
+              a = a.replace(/\bheight="[\d.]+"/i, 'height="' + finalH + '"');
             }
           }
+          renderScale = Math.max(0.58, Math.min(1, Math.min(finalW / vbW, finalH / vbH)));
         }
       }
       if (!/\bdirection\s*=/i.test(a)) a += ' direction="ltr"';
@@ -6277,14 +6508,16 @@ function renderTwoWayTable(s){
     if (!/<title\b/i.test(out)) {
       out = out.replace(/(<svg\b[^>]*>)/i, '$1<title>' + desc + '</title>');
     }
+    out = _upgradeAndDeoverlapSvgText(out, vbX, vbY, vbW, vbH, renderScale);
     return out;
   }
 
   function _stripFigDebugSuffix(s) {
     if (typeof s !== 'string') return s;
     return s
-      .replace(/\s*\((?:Model|Card|Item|Branch|Exhibit)?\s*#?\d+\)/gi, '')
+      .replace(/\s*\((?:Model|Card|Item|Branch|Exhibit|Table|Diagram|Plot|Audit|Run|Case|Bay|Committee|Segment)?\s*#?\d+\)/gi, '')
       .replace(/\s*\((?:نموذج|مقارنة|فرع|تدريب)\s*#?\d+\)/g, '')
+      .replace(/\b(?:Table|Diagram|Plot|Audit|Run|Case|Bay|Committee|Segment|Branch|Exhibit|Card)\s*#\d+\b/gi, '')
       .replace(/\s+#\d+\b/g, '')
       .replace(/\s{2,}/g, ' ')
       .trim();

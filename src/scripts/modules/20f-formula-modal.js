@@ -279,7 +279,7 @@
     ibsl: 'alevel', ibhl: 'alevel',
     'ib-myp': 'alevel', 'ib-aa-sl': 'alevel', 'ib-ai-sl': 'alevel',
     'ib-aa-hl': 'alevel', 'ib-ai-hl': 'alevel', 'ib-hl-p3': 'alevel',
-    qudrat: 'qudrat', tahsili: 'qudrat', gaten: 'qudrat',
+    qudrat: 'qudrat', tahsili: 'qudrat', pgat: 'qudrat', gaten: 'qudrat',
     apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', calculus: 'ap',
     mathai: 'mathai',
     olympiad: 'olympiad',

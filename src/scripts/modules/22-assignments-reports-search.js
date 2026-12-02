@@ -23,6 +23,7 @@ var VIEW_META = {
   est2l2:{label:'EST 2 Math Level 2',board:'EST'},
   qudrat:{label:'Qudrat (قدرات)',board:'Qiyas'},
   tahsili:{label:'Tahsili (تحصيلي)',board:'Qiyas'},
+  pgat:{label:'Post-Graduate Qudrat (قدرات الجامعيين)',board:'Qiyas'},
   gaten:{label:'English GAT & SAAT (Qiyas)',board:'Qiyas'},
   igcse:{label:'IGCSE 0580',board:'Cambridge'},
   edexcel:{label:'Edexcel IGCSE 4MA1',board:'Edexcel'},

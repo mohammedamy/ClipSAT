@@ -549,6 +549,7 @@ const combinedShellSrc = [
           tracks: [
             { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat', ar: 'اختبار القدرات العامة' },
             { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili', ar: 'الاختبار التحصيلي' },
+            { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين' },
             { id: 'gaten', code: 'QIYAS-EN', en: 'English GAT & SAAT', ar: 'قدرات وتحصيلي بالإنجليزية' }
           ]
         }
@@ -1219,7 +1220,7 @@ const combinedShellSrc = [
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
       igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
-      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',precalc:'precalc',
+      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
       addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
     };
@@ -1303,7 +1304,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
+  'href="/edexcel/"', 'href="/pgat/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   if (!combinedShellSrc.includes(marker)) {

@@ -19,7 +19,7 @@ GENERATE_PY = os.path.join(HERE, "generate.py")
 
 ALL_TRACKS = [
     "sat", "act", "act2", "act2l2", "est", "est2", "est2l2",
-    "qudrat", "tahsili", "gmat",
+    "qudrat", "tahsili", "pgat", "gmat",
     "apab", "apbc", "appc", "apstats",
     "calculus", "precalc", "linalg", "mvc", "odes",
     "aslevel", "a2level", "addmath", "ibhl", "ibsl", "igcse", "mathai",

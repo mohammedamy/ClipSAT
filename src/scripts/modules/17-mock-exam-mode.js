@@ -518,7 +518,7 @@
   }
 
   var MENA_BILINGUAL_TRACKS = {
-    qudrat: 1, tahsili: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
+    qudrat: 1, tahsili: 1, pgat: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
     sat: 1, est: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
   };
 
@@ -556,7 +556,7 @@
         if (MENA_BILINGUAL_TRACKS[trackId]) return saved;
       }
     } catch (_e) { }
-    if (trackId === 'qudrat' || trackId === 'tahsili') return 'both';
+    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
         return MENA_BILINGUAL_TRACKS[trackId] ? 'ar' : 'en';
@@ -583,6 +583,12 @@
       { name: 'التحصيلي الجزء 2: الدوال والتفاضل والتكامل (1,322 Qs)', minutes: 0, qCount: 1322, calc: false, bookTrack: 'tahsili', bookPackId: 'p2' },
       { name: 'التحصيلي الجزء 3: بنوك الاختبارات المحوسبة (400 Qs)', minutes: 0, qCount: 400, calc: false, bookTrack: 'tahsili', bookPackId: 'p3' },
       { name: 'التحصيلي الجزء 4: المراجعة النهائية الشاملة (250 Qs)', minutes: 0, qCount: 250, calc: false, bookTrack: 'tahsili', bookPackId: 'p4' }
+    ],
+    pgat: [
+      { name: 'قدرات الجامعيين — قسم محوسب متكامل (PGAT Section CBT)', minutes: 25, qCount: 24, calc: false, qcRatio: 0.30, domains: ['arithmetic', 'algebra', 'comparison', 'geometry', 'logical', 'sequences', 'data'] },
+      { name: 'قدرات الجامعيين — الاختبار المحوسب الكامل (Full 6-Section PGAT)', minutes: 125, qCount: 120, calc: false, qcRatio: 0.30, domains: ['arithmetic', 'algebra', 'comparison', 'geometry', 'logical', 'sequences', 'data'] },
+      { name: 'تدريب المنطق والمتتابعات والأشكال المكانية (Logic, Sequences & Spatial)', minutes: 32, qCount: 30, calc: false, domains: ['logical', 'sequences', 'spatial', 'geometry'] },
+      { name: 'تدريب المقارنات الكمية للجامعيين (Graduate Quantitative Comparisons)', minutes: 25, qCount: 25, calc: false, qcOnly: true, domains: ['comparison'] }
     ],
     sat: [
       { name: 'Digital SAT® Math — Full 2-Stage Adaptive Test (Module 1 + Module 2)', minutes: 35, qCount: 22, calc: true, adaptiveTwoStage: true, satStratified: true, stage: 1, domains: ['algebra', 'advanced', 'problem-solving', 'geometry'] },
@@ -3632,7 +3638,7 @@
       else if (p >= 0.50) satScore = 500 + Math.round((p - 0.50) * 600);
       return { label: 'Projected SAT Math Score', value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
     }
-    if (baseTrack === 'qudrat' || baseTrack === 'tahsili') {
+    if (baseTrack === 'qudrat' || baseTrack === 'tahsili' || baseTrack === 'pgat') {
       var qScore = Math.round(50 + p * 50);
       return { label: 'Estimated Qiyas Scale Score', value: qScore + ' / 100', badge: qScore >= 90 ? 'ممتاز (Top 5%)' : 'جيد جداً' };
     }

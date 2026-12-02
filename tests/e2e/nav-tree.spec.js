@@ -31,9 +31,9 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-track="sat"]')).toHaveAttribute('aria-current', 'page');
 
-    // Expand all shows all 49 leaves; clicking Collapse restores only the active branch
+    // Expand all shows all 50 leaves; clicking Collapse restores only the active branch
     await panel.locator('.nav-tree-expall').click();
-    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(49);
+    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(50);
     await panel.locator('.nav-tree-expall').click();
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-cat="university"]')).toHaveAttribute('aria-expanded', 'false');
@@ -46,6 +46,9 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
 
     await filter.fill('القدرات');
     await expect(panel.locator('[data-track="qudrat"]')).toBeVisible();
+
+    await filter.fill('الجامعيين');
+    await expect(panel.locator('[data-track="pgat"]')).toBeVisible();
 
     // First Escape clears active filter; second Escape closes panel
     await filter.press('Escape');

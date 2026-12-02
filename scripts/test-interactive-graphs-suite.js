@@ -191,7 +191,7 @@ test('All 32 curriculum tracks include the Main Functions interactive explorer (
     fs.statSync(path.join(CONTENT_DIR, d)).isDirectory() &&
     fs.existsSync(path.join(CONTENT_DIR, d, '_meta.json'))
   ).sort();
-  assert.strictEqual(allTracks.length, 32, `Expected 32 tracks, found ${allTracks.length}`);
+  assert.strictEqual(allTracks.length, 33, `Expected 33 tracks, found ${allTracks.length}`);
 
   const nineFamilies = [
     'constant', 'linear', 'quadratic', 'cubic', 'absolute',

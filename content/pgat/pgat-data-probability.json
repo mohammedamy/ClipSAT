@@ -1,0 +1,550 @@
+{
+  "id": "pgat-data-probability",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Data Interpretation, Charts, Statistics & Probability",
+    "ar": "تحليل البيانات، الجداول والرسوم البيانية، الإحصاء والاحتمالات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "qud-tag",
+    "badgeClassName": "qud-wt",
+    "trackLabel": "PGAT — قدرات الجامعيين (قياس)",
+    "badges": [
+      "Ch.7 Data & Probability",
+      "Charts & Combinatorics"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Data Interpretation, Research Tables, Statistics &amp; Combinatorics:</strong> Postgraduate research demands interpreting multi-column contingency tables, grouped bar charts, dual-series trends, pie sectors (mapping \\(360^\\circ\\) vs. 100%), weighted GPA/cohort averages, standard deviation sensitivity, permutations/combinations, and conditional probability.</p>",
+          "ar": "<p><strong>تحليل البيانات، الجداول البحثية، الإحصاء والاحتمالات:</strong> يركز المحور الأخير في قدرات الجامعيين على قراءة الجداول المزدوجة، والأعمدة المجمعة، والقطاعات الدائرية (التحويل بين الدرجات من ٣٦٠ والنسب من ١٠٠)، والمتوسط المرجح للمجموعات، والتشتت والانحراف، والتباديل والتوافيق والاحتمال الشرطي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Weighted Cohort Mean vs. Unweighted Average",
+          "ar": "● المتوسط المرجح للفئات مختلفة الأحجام"
+        },
+        "body": {
+          "en": "<p>When 30 graduate candidates average 78 and 20 average 88, total average is \\(\\frac{30(78)+20(88)}{50} = 82\\), closer to the larger group—NEVER \\(\\frac{78+88}{2} = 83\\).</p>",
+          "ar": "<p>إذا كان متوسط ٣٠ طالباً هو ٧٨ ومتوسط ٢٠ طالباً هو ٨٨، فإن المتوسط الكلي ينجذب نحو الفئة الأكبر ليصبح ٨٢ وليس ٨٣.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "pie",
+          "title": "Postgraduate Scholarship Track Shares (N = 360 Candidates)",
+          "slices": [
+            {
+              "label": "STEM 45%",
+              "value": 45
+            },
+            {
+              "label": "Business 25%",
+              "value": 25
+            },
+            {
+              "label": "Medical 20%",
+              "value": 20
+            },
+            {
+              "label": "Law 10%",
+              "value": 10
+            }
+          ]
+        },
+        "caption": {
+          "en": "Converting pie percentages to central degrees via \\(1\\% = 3.6^\\circ\\) or back to counts when Total N = 360 gives \\(1^\\circ = 1\\) candidate.",
+          "ar": "عندما يساوي المجموع ٣٦٠ يقابل كل ١٪ بالضبط ٣٫٦°، وتسهل قراءة الأعداد من الزوايا المركزية فوراً."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Weighted Average Deviation Shortcut (Zero-Sum Balance):</strong> Rather than summing huge products \\(\\sum w_i x_i / \\sum w_i\\), measure deviations from a clean round target \\(M_0\\). Balance positive surpluses against negative deficits weighted by group size.</p>",
+          "ar": "<p><strong>طريقة الانحراف الصفري للمتوسط الحسابي:</strong> بدلاً من ضرب أعداد كبيرة لإيجاد المعدل، اختر قيمة وسطية مألوفة (مثلاً ٨٠) واحسب الفائض والعجز لكل فئة بحيث يكون مجموع الانحرافات الموزونة صفراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Complementary Probability (\"At Least One\")",
+          "ar": "📐 قاعدة الاحتمال المكمل (\"واحد على الأقل\")"
+        },
+        "body": {
+          "en": "<p>Always avoid summing multiple overlapping cases for \"at least one success\": compute \\(P(\\ge 1) = 1 - P(\\text{none})\\).</p>",
+          "ar": "<p>لحساب احتمال \"اختيار عنصر واحد على الأقل\" من فئة معينة، احسب مكمل \"عدم اختيار أي عنصر منها\" ثم اطرحه من ١.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Weighted Cohort Mean & Balance Deviation Lab",
+          "ar": "⊙ مستكشف · المتوسط الحسابي المرجح وانحراف الفئات"
+        },
+        "canvasId": "pgatDataCanvas",
+        "ariaLabel": {
+          "en": "Interactive weighted average cohort size and score explorer",
+          "ar": "مستكشف تفاعلي للمتوسط المرجح حسب حجم الشعبة"
+        },
+        "dataPanel": {
+          "btnId": "pgatDataDataBtn",
+          "panelId": "pgatDataDataPanel",
+          "descId": "pgatDataDataDesc",
+          "rowsId": "pgatDataDataRows",
+          "caption": {
+            "en": "Combined cohort mean given Cohort A (mean 74) size and Cohort B (20 fellows) mean",
+            "ar": "حساب المتوسط المرجح لشعبتين مختلفتين في العدد"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Computed Value",
+              "ar": "القيمة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "pgatDataSizeA",
+            "label": {
+              "en": "Cohort A Count <b>\\(n_A =\\)</b>",
+              "ar": "عدد الشعبة أ <b>\\(n_A =\\)</b>"
+            },
+            "min": 10,
+            "max": 60,
+            "value": 30,
+            "step": 5,
+            "valueDisplayId": "pgatDataSizeAV",
+            "valueDisplay": "30",
+            "ariaLabel": {
+              "en": "Cohort A count",
+              "ar": "عدد الشعبة أ"
+            }
+          },
+          {
+            "id": "pgatDataMeanB",
+            "label": {
+              "en": "Cohort B Mean <b>\\(\\mu_B =\\)</b>",
+              "ar": "متوسط الشعبة ب <b>\\(\\mu_B =\\)</b>"
+            },
+            "min": 76,
+            "max": 98,
+            "value": 89,
+            "step": 1,
+            "valueDisplayId": "pgatDataMeanBV",
+            "valueDisplay": "89",
+            "ariaLabel": {
+              "en": "Cohort B mean score",
+              "ar": "متوسط الشعبة ب"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "pgatDataWMean",
+            "label": {
+              "en": "Weighted Mean (B has 20)",
+              "ar": "المتوسط المرجح"
+            },
+            "colorClass": "indigo",
+            "value": "80.00"
+          },
+          {
+            "id": "pgatDataGap",
+            "label": {
+              "en": "Unweighted Avg Bias",
+              "ar": "فرق المتوسط السطحي"
+            },
+            "colorClass": "amber",
+            "value": "-1.50"
+          },
+          {
+            "id": "pgatDataShareA",
+            "label": {
+              "en": "Cohort A Weight",
+              "ar": "وزن الشعبة أ"
+            },
+            "value": "60.0%"
+          }
+        ],
+        "note": {
+          "en": "Baseline Cohort A averages 74; Cohort B holds 20 fellows. Notice how larger n_A pulls the true combined average away from the midpoint.",
+          "ar": "الشعبة أ متوسطها ٧٤، والشعبة ب تضم ٢٠ متقدماً؛ لاحظ انجذاب المتوسط المرجح نحو الشعبة ذات العدد الأكبر."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "boxplot",
+          "boxes": [
+            {
+              "label": "Master Track",
+              "min": 58,
+              "q1": 70,
+              "med": 78,
+              "q3": 85,
+              "max": 96
+            },
+            {
+              "label": "PhD Track",
+              "min": 64,
+              "q1": 74,
+              "med": 82,
+              "q3": 89,
+              "max": 98
+            }
+          ],
+          "range": [
+            50,
+            100
+          ],
+          "caption": "Five-Number Summary Spread: Master vs. PhD Cohorts"
+        },
+        "caption": {
+          "en": "Boxplots display minimum, Q₁ (25th percentile), median (50th), Q₃ (75th), and maximum without needing raw data tables.",
+          "ar": "يلخّص مخطط الصندوق والعوارض القيم الخمس التوزيعية (الصغرى، الربيع الأول، الوسيط، الربيع الثالث، العظمى)."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Pie Chart Degree-to-Percent Factor (3.6° = 1%)",
+          "ar": "💡 معامل التحويل في القطاعات الدائرية"
+        },
+        "body": {
+          "en": "<p>In circular sectors, \\(360^\\circ = 100\\% \\implies 1\\% = 3.6^\\circ\\) and \\(45^\\circ = 12.5\\% = \\tfrac{1}{8}\\), \\(72^\\circ = 20\\% = \\tfrac{1}{5}\\), \\(108^\\circ = 30\\%\\).</p>",
+          "ar": "<p>كل \\(1\\%\\) في القطاع الدائري يعادل \\(3.6^\\circ\\)؛ واحفظ ذهنياً أن \\(72^\\circ = 20\\%\\) و\\(45^\\circ = 12.5\\%\\) و\\(90^\\circ = 25\\%\\) للحل الفوري.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Order vs. Selection (Permutations \\(P\\) vs. Combinations \\(C\\)):</strong> When roles are distinct (Chair, Vice-Chair, Secretary), multiply choices using \\(P(n,r) = \\frac{n!}{(n-r)!}\\). When selecting an unordered committee or sub-team, divide out duplicates via \\(\\binom{n}{r} = \\frac{n!}{r!(n-r)!}\\).</p>",
+          "ar": "<p><strong>التباديل والتوافيق والاختيار المشروط:</strong> إذا كان الترتيب أو المسمى الوظيفي مهماً (رئيس ونائب) نستخدم التباديل، وإذا كان الاختيار عشوائياً للجنة متكافئة بدون ترتيب نستخدم التوافيق \\(\\binom{n}{r}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Percentage-Point vs. Relative Percent Change Trap",
+          "ar": "⚠️ فخ الخلط بين النقاط المئوية والنسبة النسبية للزيادة"
+        },
+        "body": {
+          "en": "<p>Rising from 20% in 2024 to 25% in 2025 is a <strong>+5 percentage-point</strong> gain, which equals a <strong>+25% relative increase</strong> (\\(5/20\\))!</p>",
+          "ar": "<p>ارتفاع حصة قطاع من ٢٠٪ إلى ٢٥٪ يمثل زيادة بمقدار ٥ نقاط مئوية، لكنه يمثل <strong>زيادة نسبية قدرها ٢٥٪</strong> بالنسبة للقيمة الأصلية (٥ ÷ ٢٠).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Invariance of Standard Deviation Under Constant Shift",
+          "ar": "◆ ثبات الانحراف المعياري عند إضافة مقدار ثابت"
+        },
+        "body": {
+          "en": "<p>Adding constant \\(k\\) to every score shifts mean \\(\\mu \\to \\mu + k\\) and median, while leaving distances \\((x_i - \\mu)\\) unchanged—so variance and standard deviation remain strictly identical.</p>",
+          "ar": "<p>إضافة درجة ثابتة لكل طالب في شعبة ترفع المتوسط والوسيط بنفس المقدار، لكنها لا تغيّر الفروق عن المتوسط وبالتالي يبقى الانحراف المعياري والمدى ثابتين تماماً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Descriptive Statistics, Counting & Probability Reference Formulas",
+          "ar": "ملخص قوانين الإحصاء والاحتمالات والتباديل والتوافيق"
+        },
+        "columns": [
+          {
+            "en": "Formula / Law",
+            "ar": "القانون"
+          },
+          {
+            "en": "Mathematical Expression",
+            "ar": "الصيغة الرياضية"
+          },
+          {
+            "en": "Key Distinction",
+            "ar": "متى نستخدمه؟"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Weighted Mean",
+              "ar": "المتوسط المرجح"
+            },
+            {
+              "en": "\\(\\bar{x}_w = \\frac{n_A \\mu_A + n_B \\mu_B}{n_A + n_B}\\)",
+              "ar": "\\(\\bar{x}_w = \\frac{n_A \\mu_A + n_B \\mu_B}{n_A + n_B}\\)"
+            },
+            {
+              "en": "Merging unequal group sizes",
+              "ar": "عند اختلاف عدد أفراد كل مجموعة"
+            }
+          ],
+          [
+            {
+              "en": "Permutations P(n,r)",
+              "ar": "التباديل"
+            },
+            {
+              "en": "\\(\\frac{n!}{(n-r)!}\\)",
+              "ar": "\\(\\frac{n!}{(n-r)!}\\)"
+            },
+            {
+              "en": "Ordered titles or ranked seats",
+              "ar": "عند أهمية الترتيب أو المناصب"
+            }
+          ],
+          [
+            {
+              "en": "Combinations C(n,r)",
+              "ar": "التوافيق"
+            },
+            {
+              "en": "\\(\\frac{n!}{r!(n-r)!}\\)",
+              "ar": "\\(\\frac{n!}{r!(n-r)!}\\)"
+            },
+            {
+              "en": "Unordered committees / subsets",
+              "ar": "لاختيار لجان بدون أهمية الترتيب"
+            }
+          ],
+          [
+            {
+              "en": "At-Least-One Complement",
+              "ar": "الاحتمال المكمل"
+            },
+            {
+              "en": "\\(P(\\ge 1) = 1 - P(\\text{none})\\)",
+              "ar": "\\(P(\\ge 1) = 1 - P(\\text{none})\\)"
+            },
+            {
+              "en": "Avoids messy multi-case counting",
+              "ar": "أسرع طريقة لمسائل على الأقل واحد"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 — Weighted Average of Graduate Cohorts",
+          "ar": "مثال محلول ٧.١ — المتوسط الحسابي المرجح لشعبتين"
+        },
+        "problem": {
+          "en": "Section A has 30 students averaging 74 points, and Section B has 20 students averaging 89 points. What is the combined mean across all 50 students?",
+          "ar": "شعبة أ تضم ٣٠ طالباً بمتوسط ٧٤ درجة، وشعبة ب تضم ٢٠ طالباً بمتوسط ٨٩ درجة. ما المتوسط الحسابي لجميع الطلاب الخمسين؟"
+        },
+        "solution": {
+          "en": "1. Ratio of weights is \\(30 : 20 = 3 : 2\\) (total weight 5).<br>2. Difference between means is \\(89 - 74 = 15\\).<br>3. Move \\(\\frac{2}{5}\\) of 15 upward from 74: \\(74 + \\frac{2}{5}(15) = 74 + 6 = \\mathbf{80}\\).",
+          "ar": "نسبة العددين \\(3 : 2\\) والفرق بين المتوسطين ١٥؛ يتحرك المتوسط بمقدار \\(\\frac{2}{5} \\times 15 = 6\\) درجات من ٧٤ ليصبح <strong>٨٠</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 — Pie Sector Angle to Exact Count",
+          "ar": "مثال محلول ٧.٢ — تحويل زاوية القطاع الدائري إلى عدد فعلي"
+        },
+        "problem": {
+          "en": "In a circular survey chart of 720 graduates, the Engineering sector spans a central angle of \\(105^\\circ\\). How many Engineering graduates are represented?",
+          "ar": "في قطاع دائري يمثل ٧٢٠ خريجاً، زاوية قطاع الهندسة تساوي \\(105^\\circ\\). كم عدد خريجي الهندسة؟"
+        },
+        "solution": {
+          "en": "Since full circle is \\(360^\\circ\\) and total count is 720, each \\(1^\\circ\\) represents exactly \\(720 / 360 = 2\\) graduates. Thus \\(105^\\circ\\) corresponds to \\(105 \\times 2 = \\mathbf{210\\text{ graduates}}\\).",
+          "ar": "بما أن الدائرة الكاملة \\(360^\\circ\\) تقابل ٧٢٠ خريجاً، فإن كل درجة تقابل خريجين اثنين، وبالتالي \\(105 \\times 2 =\\) <strong>٢١٠ خريج</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 — Committee Selection With Complementary Probability",
+          "ar": "مثال محلول ٧.٣ — الاحتمال المكمل في اختيار اللجان"
+        },
+        "problem": {
+          "en": "A research panel picks 2 researchers at random from 4 Statisticians and 3 Engineers. What is the probability that AT LEAST 1 Engineer is selected?",
+          "ar": "تختار لجنة بحثية عضوين عشوائياً من بين ٤ إحصائيين و٣ مهندسين. ما احتمال اختيار مهندس واحد على الأقل؟"
+        },
+        "solution": {
+          "en": "1. Total pairs = \\(\\binom{7}{2} = \\frac{7 \\times 6}{2} = 21\\).<br>2. Pairs with ZERO Engineers (both Statisticians) = \\(\\binom{4}{2} = 6\\).<br>3. \\(P(\\ge 1\\text{ Engineer}) = 1 - \\frac{6}{21} = \\frac{15}{21} = \\mathbf{\\frac{5}{7}}\\).",
+          "ar": "الفضاء الكلي \\(\\binom{7}{2} = 21\\)، وحالات عدم وجود مهندس \\(\\binom{4}{2} = 6\\)، فيكون الاحتمال المطلوب \\(1 - \\frac{6}{21} = \\frac{15}{21} =\\) <strong>\\(\\frac{5}{7}\\)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 — Conditional Two-Way Table Proportion",
+          "ar": "مثال محلول ٧.٤ — الاحتمال الشرطي من جدول ثنائي الاتجاه"
+        },
+        "problem": {
+          "en": "In a table of 100 applicants: 42 Master’s (30 passed, 12 waitlisted) and 58 PhD (42 passed, 16 waitlisted). Given an applicant passed, what fraction of passed applicants are PhD candidates?",
+          "ar": "في جدول من ١٠٠ متقدم: ٤٢ ماجستير (٣٠ مقبول و١٢ انتظار) و٥٨ دكتوراه (٤٢ مقبول و١٦ انتظار). إذا اختير متقدم مقبول عشوائياً، فما احتمال أن يكون من مسار الدكتوراه؟"
+        },
+        "solution": {
+          "en": "1. Total passed = \\(30 + 42 = 72\\).<br>2. PhD candidates among passed = 42.<br>3. Conditional fraction = \\(\\frac{42}{72} = \\mathbf{\\frac{7}{12}}\\).",
+          "ar": "مجموع المقبولين في المسارين = \\(30 + 42 = 72\\)، ونصيب الدكتوراه منهم ٤٢، فيكون الاحتمال \\(\\frac{42}{72} =\\) <strong>\\(\\frac{7}{12}\\)</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.1: Four researchers log reading times of 18, 22, 24, and 36 minutes. What fifth score creates an exact mean of 25 minutes?",
+          "ar": "تمرين ٧.١: استغرق ٤ باحثين ١٨، ٢٢، ٢٤، ٣٦ دقيقة في قراءة دراسة. كم دقيقة يجب أن يسجل خامس ليصبح المتوسط الكلي ٢٥ دقيقة بالضبط؟"
+        },
+        "solution": {
+          "en": "Target total for 5 items = \\(5 \\times 25 = 125\\). Current sum = \\(18 + 22 + 24 + 36 = 100\\). Required fifth value = \\(125 - 100 = \\mathbf{25\\text{ minutes}}\\).",
+          "ar": "المجموع المستهدف لـ ٥ قيم = \\(5 \\times 25 = 125\\)، والمجموع الحالي للأربعة ١٠٠، إذن القيمة الخامسة = <strong>٢٥ دقيقة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Multiply target mean 25 by count 5.",
+            "ar": "اضرب المتوسط المطلوب ٢٥ في ٥."
+          },
+          {
+            "en": "Sum the four given times.",
+            "ar": "اجمع الأزمنة الأربعة المعطاة."
+          },
+          {
+            "en": "Subtract sum from 125.",
+            "ar": "اطرح المجموع من ١٢٥."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.2: If every salary in a lab rises by 400 SAR, what happens to the standard deviation of salaries?",
+          "ar": "تمرين ٧.٢: إذا ارتفعت رواتب جميع أعضاء مختبر بمقدار ٤٠٠ ريال بالتساوي، فماذا يحدث للانحراف المعياري للرواتب؟"
+        },
+        "solution": {
+          "en": "Adding a constant translates all points equally without changing gaps around the mean, so standard deviation <strong>remains unchanged (0 change)</strong>.",
+          "ar": "إضافة مقدار ثابت لجميع القيم يرفع المتوسط بالمقدار نفسه ولا يغيّر التشتت بين القيم، لذا <strong>يبقى الانحراف المعياري ثابتاً دون تغيير</strong>."
+        },
+        "hints": [
+          {
+            "en": "Recall standard deviation measures spread around the mean.",
+            "ar": "تذكر أن الانحراف المعياري يقيس تشتت القيم عن متوسطها."
+          },
+          {
+            "en": "Notice both xᵢ and the mean increase by +400.",
+            "ar": "تزداد كل قيمة ويزداد المتوسط بالمقدار نفسه (+٤٠٠)."
+          },
+          {
+            "en": "Check whether differences (xᵢ - μ) change.",
+            "ar": "لاحظ أن الفروق عن المتوسط لا تتغير إطلاقاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.3: In a pie chart, Research Grants account for 15% of total expenditure. What central angle corresponds to that sector?",
+          "ar": "تمرين ٧.٣: يمثل قطاع المنح البحثية ١٥٪ من رسم قطاع دائري. ما قياس الزاوية المركزية المقابلة لهذا القطاع؟"
+        },
+        "solution": {
+          "en": "Angle = \\(0.15 \\times 360^\\circ = \\mathbf{54^\\circ}\\) (since \\(10\\% = 36^\\circ\\) and \\(5\\% = 18^\\circ\\)).",
+          "ar": "بما أن ١٠٪ تقابل ٣٦° و٥٪ تقابل ١٨°، فإن ١٥٪ تقابل \\(36 + 18 =\\) <strong>٥٤°</strong>."
+        },
+        "hints": [
+          {
+            "en": "Use 10% of 360° = 36° as a benchmark.",
+            "ar": "استخدم المعيار ١٠٪ = ٣٦ درجة."
+          },
+          {
+            "en": "Add half of 36° for the extra 5%.",
+            "ar": "أضف نصفها (١٨ درجة) لتمثيل ٥٪."
+          },
+          {
+            "en": "Sum 36° + 18°.",
+            "ar": "اجمع ٣٦ + ١٨."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.4: In how many ways can a committee choose a Chair, Vice-Chair, and Treasurer from 6 distinct faculty members?",
+          "ar": "تمرين ٧.٤: بكم طريقة يمكن اختيار رئيس ونائب رئيس وأمين صندوق من بين ٦ أعضاء هيئة تدريس؟"
+        },
+        "solution": {
+          "en": "Distinct ordered roles use permutation \\(P(6,3) = 6 \\times 5 \\times 4 = \\mathbf{120\\text{ ways}}\\).",
+          "ar": "لأن المناصب متمايزة والترتيب مهم، نستخدم التباديل: \\(6 \\times 5 \\times 4 =\\) <strong>١٢٠ طريقة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Determine whether roles are identical or distinct.",
+            "ar": "حدد ما إذا كانت المناصب متمايزة أم متساوية."
+          },
+          {
+            "en": "Distinct titles mean order matters (permutations).",
+            "ar": "تعدد المسميات يعني استخدام التباديل."
+          },
+          {
+            "en": "Multiply 6 × 5 × 4.",
+            "ar": "اضرب ٦ × ٥ × ٤."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.5: A bag contains 5 blue tokens and 3 amber tokens. Two tokens are drawn without replacement. What is the probability both are amber?",
+          "ar": "تمرين ٧.٥: حقيبة فيها ٥ بطاقات زرقاء و٣ بطاقات عنبرية. سُحبت بطاقتان دون إرجاع. ما احتمال أن تكونا عنبريتين معاً؟"
+        },
+        "solution": {
+          "en": "Probability = \\(\\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} = \\mathbf{\\frac{3}{28}}\\).",
+          "ar": "احتمال الأولى \\(\\frac{3}{8}\\) ثم الثانية بدون إرجاع \\(\\frac{2}{7}\\)، فالحاصل \\(\\frac{6}{56} =\\) <strong>\\(\\frac{3}{28}\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find total tokens initially: 5 + 3 = 8.",
+            "ar": "احسب مجموع البطاقات الكلي = ٨."
+          },
+          {
+            "en": "Reduce remaining amber and total counts by 1 for the second draw.",
+            "ar": "انقص العدد في السحبة الثانية لأن السحب دون إرجاع."
+          },
+          {
+            "en": "Multiply 3/8 × 2/7 and simplify.",
+            "ar": "اضرب الكسرين وبسّط الناتج."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Mental Arithmetic & Ratios",
+            "chapterId": "pgat-arithmetic-ratios",
+            "trackId": "pgat"
+          },
+          {
+            "label": "PGAT Format & 6-Section Strategy",
+            "chapterId": "pgat-about",
+            "trackId": "pgat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Data Interpretation, Statistics & Probability"
+    ],
+    "enabled": true
+  }
+}

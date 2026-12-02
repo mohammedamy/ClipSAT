@@ -1956,8 +1956,6 @@ function _mountBespokeExplorer(cfg){
     upd();
   })();
   /* === AUTO-UNIVERSAL-GRAPH-EXPLORERS-START === */
-  window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_ibslt3_trig6Canvas', dataBtnId: 'uge_ibslt3_trig6DataBtn', prefix: 'uge_ibslt3_trig6' });
-  window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_ibslt3_invtrig6Canvas', dataBtnId: 'uge_ibslt3_invtrig6DataBtn', prefix: 'uge_ibslt3_invtrig6' });
   window.CSMountSixTrigExplorer && window.CSMountSixTrigExplorer({ canvasId: 'uge_ibslaa_trig6Canvas', dataBtnId: 'uge_ibslaa_trig6DataBtn', prefix: 'uge_ibslaa_trig6' });
   window.CSMountSixInvTrigExplorer && window.CSMountSixInvTrigExplorer({ canvasId: 'uge_ibslaa_invtrig6Canvas', dataBtnId: 'uge_ibslaa_invtrig6DataBtn', prefix: 'uge_ibslaa_invtrig6' });
   window.CSMountMainFunctionsExplorer && window.CSMountMainFunctionsExplorer({ canvasId: 'uge_ibslt2_mainfnCanvas', dataBtnId: 'uge_ibslt2_mainfnDataBtn', prefix: 'uge_ibslt2_mainfn', defaultFn: 'quadratic' });

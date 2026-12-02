@@ -23,9 +23,10 @@ var PATHWAYS = {
   saudi: {
     name: 'Saudi Arabia & GCC National/Bilingual Pathway (المسار السعودي والخليجي)',
     grade: 'Grades 10–12 / الأول إلى الثالث الثانوي',
-    desc: 'Designed for high school students in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat & SAAT Tahsili) in either Arabic or English, alongside secondary school mathematics.',
+    desc: 'Designed for students and graduates in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat, Post-Graduate Qudrat / PGAT & SAAT Tahsili) in Arabic or English, alongside secondary school mathematics.',
     tracks: [
       { id: 'qudrat', code: 'GAT', name: 'GAT Qudrat Math', tag: 'قدرات عامة' },
+      { id: 'pgat', code: 'PGAT', name: 'Post-Graduate Qudrat (PGAT)', tag: 'قدرات الجامعيين' },
       { id: 'tahsili', code: 'SAAT', name: 'SAAT Tahsili Math', tag: 'تحصيلي ثانوي' },
       { id: 'geo', code: 'GEOM', name: 'Geometry & Mensuration', tag: 'الهندسة والقياس' },
       { id: 'algebra', code: 'ALG-1', name: 'Algebra Foundations', tag: 'الجبر التأسيسي' }
@@ -222,6 +223,7 @@ var TRACK_DESCRIPTORS = {
   'ib-aa-hl': { code: 'AA-HL', icon: '🔬', name: 'IB AA HL (Papers 1, 2 & 3)', desc: 'Induction, De Moivre, 3D planes, Maclaurin series, ODEs & Paper 3' },
   'ib-ai-hl': { code: 'AI-HL', icon: '🔬', name: 'IB AI HL (Papers 1, 2 & 3)', desc: 'Matrices, Markov chains, graph theory, phase portraits & Paper 3' },
   'ib-hl-p3': { code: 'HL-P3', icon: '🧩', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
+  pgat: { code: 'PGAT', icon: '🎓', name: 'Post-Graduate Qudrat (قدرات الجامعيين)', desc: 'Qiyas graduate exam: Quantitative Comparisons, Logic & Syllogisms, Sequences & 3D Nets' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
   gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
@@ -288,9 +290,9 @@ function getRecommendedPathway(country, curriculum, grade) {
         rec.tracks = ['qudrat', 'olympiad', 'algebra', 'geo'];
         rec.note = 'التأسيس المبكر لاختبار القدرات العامة وأولمبياد نسما الوطني (موهبة).';
       } else if (grade === 'advanced') {
-        rec.title = 'المسار الوطني المتقدم وأولمبياد نسما وكاوست';
-        rec.tracks = ['olympiad', 'tahsili', 'linalg', 'calculus'];
-        rec.note = 'التأهيل لأولمبياد نسما الوطني (NSMO)، ومسابقة كاوست للرياضيات (KMC)، والجامعات البحثية.';
+        rec.title = 'المسار الوطني المتقدم وقدرات الجامعيين والأولمبياد';
+        rec.tracks = ['pgat', 'olympiad', 'tahsili', 'linalg'];
+        rec.note = 'التأهيل لقدرات الجامعيين والدراسات العليا وأولمبياد نسما وكاوست.';
       } else {
         rec.title = 'المسار الوطني السعودي (الثاني والثالث الثانوي)';
         rec.tracks = ['qudrat', 'tahsili', 'sat', 'calculus'];

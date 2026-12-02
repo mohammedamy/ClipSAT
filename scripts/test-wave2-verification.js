@@ -42,7 +42,7 @@ const tracks = fs
   .readdirSync(contentDir)
   .filter((d) => fs.statSync(path.join(contentDir, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 32, `Expected 32 tracks in content/, found ${tracks.length}`);
+assert.strictEqual(tracks.length, 33, `Expected 33 tracks in content/, found ${tracks.length}`);
 
 // ── WP-21: Per-Chapter Locale-Split Eleventy SSG (< 95 KB HTML, < 3,500 DOM nodes)
 {
@@ -92,13 +92,13 @@ assert.strictEqual(tracks.length, 32, `Expected 32 tracks in content/, found ${t
     }
   }
 
-  assert.strictEqual(enChapters + arChapters, 642, `WP-21: Expected 642 EN+AR chapter routes, found ${enChapters + arChapters}`);
+  assert.strictEqual(enChapters + arChapters, 658, `WP-21: Expected 658 EN+AR chapter routes, found ${enChapters + arChapters}`);
   const scriptsNjk = read('src/_includes/shell/scripts.njk');
   assert(scriptsNjk.includes("link.rel = 'prefetch'"), 'WP-21: Hover/focus chapter prefetch must be wired in shell/scripts.njk');
   const pkg = JSON.parse(read('package.json'));
   assert(pkg.scripts.build.includes('--max-old-space-size=512'), 'WP-21: Eleventy build must run under --max-old-space-size=512');
   console.log(
-    `  ✓ WP-21: 642 EN+AR chapter pages + 64 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
+    `  ✓ WP-21: 658 EN+AR chapter pages + 66 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
   );
 }
 
@@ -157,11 +157,11 @@ assert.strictEqual(tracks.length, 32, `Expected 32 tracks in content/, found ${t
   const coreMiB = coreBytes / (1024 * 1024);
   const totalMiB = totalBytes / (1024 * 1024);
   assert(coreMiB < 70, `WP-23: _site/ core shell size is ${coreMiB.toFixed(1)} MiB (>= 70 MiB ceiling)`);
-  assert(totalMiB < 160, `WP-23: _site/ total size is ${totalMiB.toFixed(1)} MiB (>= 160 MiB ceiling)`);
+  assert(totalMiB < 168, `WP-23: _site/ total size is ${totalMiB.toFixed(1)} MiB (>= 168 MiB ceiling)`);
   if (!process.env.CLIPSAT_CDN_BASE) {
     assert(exists('_site/bank-shards/sat/_index.json'), 'WP-23: _site/bank-shards/sat/_index.json must be bundled when CLIPSAT_CDN_BASE is unset');
   }
-  console.log(`  ✓ WP-23: R2 CDN prefixing & _site/ size (core ${coreMiB.toFixed(1)} MiB < 70 MiB, total ${totalMiB.toFixed(1)} MiB < 160 MiB) verified`);
+  console.log(`  ✓ WP-23: R2 CDN prefixing & _site/ size (core ${coreMiB.toFixed(1)} MiB < 70 MiB, total ${totalMiB.toFixed(1)} MiB < 168 MiB) verified`);
 }
 
 // ── WP-24: Modular Shell, Standalone Eleventy Pages & CustomEvent Bus

@@ -1557,7 +1557,7 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
   }
 
   /* Ticks and numeric labels with overlap culling */
-  ctx.font='10px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font='12px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillStyle=isDark?'#94a3b8':'#64748b';
 
   ctx.textAlign='center';ctx.textBaseline='top';
@@ -1657,8 +1657,9 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
         else if(col.toLowerCase()==='#b8801f'||col==='#B8801F')col='#fbbf24';
       }
       ctx.fillStyle=col;
-      ctx.font='600 11px system-ui, -apple-system, sans-serif';
-      ctx.fillText(fn.label,legX,legY+idx*14);
+      ctx.font='600 12px system-ui, -apple-system, sans-serif';
+      if(ctx.strokeText&&ctx.save){ctx.save();ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.strokeStyle=isDark?'#0f172a':'#ffffff';ctx.strokeText(fn.label,legX,legY+idx*16);ctx.restore();}
+      ctx.fillText(fn.label,legX,legY+idx*16);
     });
   }
 }
@@ -1989,7 +1990,7 @@ function _buildGP(cfg,box){
     }
 
     // Axis numbers with overlap culling + typographic minus
-    ctx.font='10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font='12px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillStyle=isDark?'#94a3b8':'#64748b';
     ctx.textAlign='center';ctx.textBaseline='top';
     var lastTx=-1e9, minPxX=w<380?34:24;
@@ -2096,11 +2097,12 @@ function _buildGP(cfg,box){
       ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.stroke();
 
       // Coordinate text (clamped inside canvas so edge points never clip)
-      ctx.font='600 11px system-ui, -apple-system, sans-serif';
+      ctx.font='600 12px system-ui, -apple-system, sans-serif';
       ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='bottom';
       var lbl=(pt.label?(pt.label+' '):'')+'('+_ixFmtAxisNum(pt.x,2)+', '+_ixFmtAxisNum(pt.y,2)+')';
-      var lblX=Math.max(pad.l+22,Math.min(w-pad.r-22,px));
+      var lblX=Math.max(pad.l+24,Math.min(w-pad.r-24,px));
       var lblY=(py-22<pad.t)?(py+18):(py-9);
+      if(ctx.strokeText&&ctx.save){ctx.save();ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.strokeStyle=isDark?'#0f172a':'#ffffff';ctx.strokeText(lbl,lblX,lblY);ctx.restore();}
       ctx.fillText(lbl,lblX,lblY);
     });
   }
