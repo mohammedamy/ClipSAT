@@ -25353,3 +25353,635 @@ body.dark .cs-ip-btn.primary {
     grid-template-columns: 1fr;
   }
 }
+
+/* ══ Homepage Refresh: Hero What's New Pill, Spotlight Band, Colorful Stats & Track Cards (v4.2) ══ */
+.hero-whatsnew-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 118, 110, .28);
+  background: linear-gradient(90deg, rgba(15, 118, 110, .10), rgba(29, 78, 216, .08));
+  color: #0F5E57;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(17, 22, 34, .05);
+  transition: transform .18s cubic-bezier(.16, 1, .3, 1), border-color .18s ease, box-shadow .18s ease;
+}
+
+.hero-whatsnew-pill:hover {
+  transform: translateY(-1px);
+  border-color: #0F766E;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, .14);
+}
+
+.wn-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0F766E;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .2);
+  flex-shrink: 0;
+}
+
+body.dark .hero-whatsnew-pill {
+  background: linear-gradient(90deg, rgba(45, 212, 191, .16), rgba(96, 165, 250, .14));
+  border-color: rgba(45, 212, 191, .36);
+  color: #99F6E4;
+}
+
+body.dark .wn-live-dot {
+  background: #2DD4BF;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, .24);
+}
+
+/* ── Palette Tokens for Curricular Track Cards, Stat Pills & What's New Cards ── */
+#catalog .card,
+.stat-pill[data-stat-tone],
+#whats-new .wn-card {
+  --card-accent: #1D4ED8;
+  --card-accent-2: #38BDF8;
+  --card-tint: rgba(29, 78, 216, .07);
+  --card-border: rgba(29, 78, 216, .24);
+  --card-border-hover: #1D4ED8;
+  --card-badge-bg: #E0E7FF;
+  --card-badge-fg: #1E3A8A;
+  --card-eyebrow: #1E40AF;
+  --card-body: #1E293B;
+  --card-shadow-hover: 0 14px 30px -8px rgba(29, 78, 216, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+/* Light-theme 9 curated palettes */
+#catalog .card[href="/algebra/"],
+#catalog .card[href="/alg2/"],
+#catalog .card[href="/sat/"],
+#catalog .card[href="/act2/"],
+#catalog .card[href="/act2l2/"],
+.stat-pill[data-stat-tone="amber"],
+#whats-new .wn-card[data-wn-theme="amber"] {
+  --card-accent: #B45309;
+  --card-accent-2: #F59E0B;
+  --card-tint: rgba(217, 119, 6, .08);
+  --card-border: rgba(180, 83, 9, .26);
+  --card-border-hover: #B45309;
+  --card-badge-bg: #FEF3C7;
+  --card-badge-fg: #78350F;
+  --card-eyebrow: #92400E;
+  --card-shadow-hover: 0 14px 30px -8px rgba(180, 83, 9, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[href="/geo/"],
+#catalog .card[data-category="national"],
+.stat-pill[data-stat-tone="emerald"] {
+  --card-accent: #047857;
+  --card-accent-2: #10B981;
+  --card-tint: rgba(4, 120, 87, .08);
+  --card-border: rgba(4, 120, 87, .24);
+  --card-border-hover: #047857;
+  --card-badge-bg: #D1FAE5;
+  --card-badge-fg: #064E3B;
+  --card-eyebrow: #065F46;
+  --card-shadow-hover: 0 14px 30px -8px rgba(4, 120, 87, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[data-category="univ"],
+#catalog .card[data-alevel="1"],
+.stat-pill[data-stat-tone="violet"],
+#whats-new .wn-card[data-wn-theme="violet"] {
+  --card-accent: #6D28D9;
+  --card-accent-2: #A78BFA;
+  --card-tint: rgba(109, 40, 217, .08);
+  --card-border: rgba(109, 40, 217, .24);
+  --card-border-hover: #6D28D9;
+  --card-badge-bg: #EDE9FE;
+  --card-badge-fg: #4C1D95;
+  --card-eyebrow: #5B21B6;
+  --card-shadow-hover: 0 14px 30px -8px rgba(109, 40, 217, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[href="/mathai/"],
+#catalog .card[data-ib="1"],
+#catalog .card[href="/alevel-s1/"],
+#catalog .card[href="/alevel-s2/"],
+.stat-pill[data-stat-tone="teal"],
+#whats-new .wn-card[data-wn-theme="teal"] {
+  --card-accent: #0F766E;
+  --card-accent-2: #14B8A6;
+  --card-tint: rgba(15, 118, 110, .08);
+  --card-border: rgba(15, 118, 110, .24);
+  --card-border-hover: #0F766E;
+  --card-badge-bg: #CCFBF1;
+  --card-badge-fg: #115E59;
+  --card-eyebrow: #0F766E;
+  --card-shadow-hover: 0 14px 30px -8px rgba(15, 118, 110, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[data-category="ap"],
+#catalog .card[href="/act/"] {
+  --card-accent: #BE123C;
+  --card-accent-2: #F43F5E;
+  --card-tint: rgba(190, 18, 60, .07);
+  --card-border: rgba(190, 18, 60, .24);
+  --card-border-hover: #BE123C;
+  --card-badge-bg: #FFE4E6;
+  --card-badge-fg: #881337;
+  --card-eyebrow: #9F1239;
+  --card-shadow-hover: 0 14px 30px -8px rgba(190, 18, 60, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[href="/igcse/"],
+#catalog .card[href="/addmath/"],
+#catalog .card[href="/est/"],
+#catalog .card[href="/est2/"],
+#catalog .card[href="/est2l2/"],
+.stat-pill[data-stat-tone="ocean"] {
+  --card-accent: #0369A1;
+  --card-accent-2: #0EA5E9;
+  --card-tint: rgba(3, 105, 161, .08);
+  --card-border: rgba(3, 105, 161, .24);
+  --card-border-hover: #0369A1;
+  --card-badge-bg: #E0F2FE;
+  --card-badge-fg: #0C4A6E;
+  --card-eyebrow: #075985;
+  --card-shadow-hover: 0 14px 30px -8px rgba(3, 105, 161, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[href^="/edexcel"],
+.stat-pill[data-stat-tone="rose"],
+#whats-new .wn-card[data-wn-theme="rose"] {
+  --card-accent: #A21CAF;
+  --card-accent-2: #E879F9;
+  --card-tint: rgba(162, 28, 175, .07);
+  --card-border: rgba(162, 28, 175, .24);
+  --card-border-hover: #A21CAF;
+  --card-badge-bg: #FAE8FF;
+  --card-badge-fg: #701A75;
+  --card-eyebrow: #86198F;
+  --card-shadow-hover: 0 14px 30px -8px rgba(162, 28, 175, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+#catalog .card[href="/alevel-m/"],
+#catalog .card[href="/ib-hl-p3/"],
+#catalog .card[href="/olympiad/"],
+.stat-pill[data-stat-tone="coral"] {
+  --card-accent: #C2410C;
+  --card-accent-2: #FB923C;
+  --card-tint: rgba(194, 65, 12, .08);
+  --card-border: rgba(194, 65, 12, .25);
+  --card-border-hover: #C2410C;
+  --card-badge-bg: #FFEDD5;
+  --card-badge-fg: #7C2D12;
+  --card-eyebrow: #9A3412;
+  --card-shadow-hover: 0 14px 30px -8px rgba(194, 65, 12, .18), 0 4px 10px -2px rgba(17, 22, 34, .06);
+}
+
+/* Dark theme curated palettes (composed surface contrast >= 4.5:1) */
+body.dark #catalog .card,
+body.dark .stat-pill[data-stat-tone],
+body.dark #whats-new .wn-card {
+  --card-accent: #60A5FA;
+  --card-accent-2: #38BDF8;
+  --card-tint: rgba(96, 165, 250, .14);
+  --card-border: rgba(96, 165, 250, .28);
+  --card-border-hover: #60A5FA;
+  --card-badge-bg: #172554;
+  --card-badge-fg: #DBEAFE;
+  --card-eyebrow: #93C5FD;
+  --card-body: #CBD5E1;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(96, 165, 250, .35);
+}
+
+body.dark #catalog .card[href="/algebra/"],
+body.dark #catalog .card[href="/alg2/"],
+body.dark #catalog .card[href="/sat/"],
+body.dark #catalog .card[href="/act2/"],
+body.dark #catalog .card[href="/act2l2/"],
+body.dark .stat-pill[data-stat-tone="amber"],
+body.dark #whats-new .wn-card[data-wn-theme="amber"] {
+  --card-accent: #FBBF24;
+  --card-accent-2: #F59E0B;
+  --card-tint: rgba(251, 191, 36, .13);
+  --card-border: rgba(251, 191, 36, .28);
+  --card-border-hover: #FBBF24;
+  --card-badge-bg: #451A03;
+  --card-badge-fg: #FEF3C7;
+  --card-eyebrow: #FCD34D;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(251, 191, 36, .35);
+}
+
+body.dark #catalog .card[href="/geo/"],
+body.dark #catalog .card[data-category="national"],
+body.dark .stat-pill[data-stat-tone="emerald"] {
+  --card-accent: #34D399;
+  --card-accent-2: #10B981;
+  --card-tint: rgba(52, 211, 153, .13);
+  --card-border: rgba(52, 211, 153, .28);
+  --card-border-hover: #34D399;
+  --card-badge-bg: #064E3B;
+  --card-badge-fg: #D1FAE5;
+  --card-eyebrow: #6EE7B7;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(52, 211, 153, .35);
+}
+
+body.dark #catalog .card[data-category="univ"],
+body.dark #catalog .card[data-alevel="1"],
+body.dark .stat-pill[data-stat-tone="violet"],
+body.dark #whats-new .wn-card[data-wn-theme="violet"] {
+  --card-accent: #C084FC;
+  --card-accent-2: #A78BFA;
+  --card-tint: rgba(192, 132, 252, .14);
+  --card-border: rgba(192, 132, 252, .28);
+  --card-border-hover: #C084FC;
+  --card-badge-bg: #2E1065;
+  --card-badge-fg: #EDE9FE;
+  --card-eyebrow: #D8B4FE;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(192, 132, 252, .35);
+}
+
+body.dark #catalog .card[href="/mathai/"],
+body.dark #catalog .card[data-ib="1"],
+body.dark #catalog .card[href="/alevel-s1/"],
+body.dark #catalog .card[href="/alevel-s2/"],
+body.dark .stat-pill[data-stat-tone="teal"],
+body.dark #whats-new .wn-card[data-wn-theme="teal"] {
+  --card-accent: #2DD4BF;
+  --card-accent-2: #14B8A6;
+  --card-tint: rgba(45, 212, 191, .13);
+  --card-border: rgba(45, 212, 191, .28);
+  --card-border-hover: #2DD4BF;
+  --card-badge-bg: #134E4A;
+  --card-badge-fg: #CCFBF1;
+  --card-eyebrow: #5EEAD4;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(45, 212, 191, .35);
+}
+
+body.dark #catalog .card[data-category="ap"],
+body.dark #catalog .card[href="/act/"] {
+  --card-accent: #FB7185;
+  --card-accent-2: #F43F5E;
+  --card-tint: rgba(251, 113, 133, .13);
+  --card-border: rgba(251, 113, 133, .28);
+  --card-border-hover: #FB7185;
+  --card-badge-bg: #4C0519;
+  --card-badge-fg: #FFE4E6;
+  --card-eyebrow: #FDA4AF;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(251, 113, 133, .35);
+}
+
+body.dark #catalog .card[href="/igcse/"],
+body.dark #catalog .card[href="/addmath/"],
+body.dark #catalog .card[href="/est/"],
+body.dark #catalog .card[href="/est2/"],
+body.dark #catalog .card[href="/est2l2/"],
+body.dark .stat-pill[data-stat-tone="ocean"] {
+  --card-accent: #38BDF8;
+  --card-accent-2: #0EA5E9;
+  --card-tint: rgba(56, 189, 248, .13);
+  --card-border: rgba(56, 189, 248, .28);
+  --card-border-hover: #38BDF8;
+  --card-badge-bg: #0C4A6E;
+  --card-badge-fg: #E0F2FE;
+  --card-eyebrow: #7DD3FC;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(56, 189, 248, .35);
+}
+
+body.dark #catalog .card[href^="/edexcel"],
+body.dark .stat-pill[data-stat-tone="rose"],
+body.dark #whats-new .wn-card[data-wn-theme="rose"] {
+  --card-accent: #E879F9;
+  --card-accent-2: #D946EF;
+  --card-tint: rgba(232, 121, 249, .13);
+  --card-border: rgba(232, 121, 249, .28);
+  --card-border-hover: #E879F9;
+  --card-badge-bg: #4A044E;
+  --card-badge-fg: #FAE8FF;
+  --card-eyebrow: #F0ABFC;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 121, 249, .35);
+}
+
+body.dark #catalog .card[href="/alevel-m/"],
+body.dark #catalog .card[href="/ib-hl-p3/"],
+body.dark #catalog .card[href="/olympiad/"],
+body.dark .stat-pill[data-stat-tone="coral"] {
+  --card-accent: #FB923C;
+  --card-accent-2: #F97316;
+  --card-tint: rgba(251, 146, 60, .13);
+  --card-border: rgba(251, 146, 60, .28);
+  --card-border-hover: #FB923C;
+  --card-badge-bg: #431407;
+  --card-badge-fg: #FFEDD5;
+  --card-eyebrow: #FDBA74;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(251, 146, 60, .35);
+}
+
+/* ── Colorful Catalog Cards Presentation ── */
+body:not(.hc) #catalog .card {
+  background: radial-gradient(125% 95% at 100% 0%, var(--card-tint) 0%, transparent 62%), linear-gradient(180deg, var(--card-tint) 0%, var(--panel) 48%);
+  border-color: var(--card-border);
+  box-shadow: 0 2px 8px rgba(17, 22, 34, .05);
+}
+
+body.dark:not(.hc) #catalog .card {
+  background: radial-gradient(125% 95% at 100% 0%, var(--card-tint) 0%, transparent 64%), #141B29;
+  border-color: var(--card-border);
+}
+
+body.rtl:not(.hc) #catalog .card {
+  background: radial-gradient(125% 95% at 0% 0%, var(--card-tint) 0%, transparent 62%), linear-gradient(180deg, var(--card-tint) 0%, var(--panel) 48%);
+}
+
+body.dark.rtl:not(.hc) #catalog .card {
+  background: radial-gradient(125% 95% at 0% 0%, var(--card-tint) 0%, transparent 64%), #141B29;
+}
+
+body:not(.hc) #catalog .card .topbar-accent {
+  height: 5px;
+  opacity: 1;
+  background: linear-gradient(90deg, var(--card-accent), var(--card-accent-2));
+}
+
+body:not(.hc) #catalog .card .track-code {
+  background: var(--card-badge-bg);
+  color: var(--card-badge-fg);
+  border-color: var(--card-border);
+  font-weight: 800;
+}
+
+body:not(.hc) #catalog .card .ct {
+  color: var(--card-eyebrow);
+  font-weight: 700;
+}
+
+body:not(.hc) #catalog .card p {
+  color: var(--card-body);
+}
+
+body:not(.hc) #catalog .card .card-watermark {
+  color: var(--card-accent);
+  opacity: .10;
+}
+
+body:not(.hc) #catalog .card:hover .card-watermark {
+  opacity: .18;
+}
+
+body:not(.hc) #catalog .card .card-foot {
+  border-top-color: var(--card-border);
+}
+
+body:not(.hc) #catalog .card .card-meta {
+  color: var(--card-eyebrow);
+  font-weight: 600;
+}
+
+body:not(.hc) #catalog .card .status-dot {
+  background: var(--card-accent);
+  box-shadow: 0 0 0 2px var(--card-tint);
+}
+
+body:not(.hc) #catalog .card .card-arrow {
+  background: var(--card-badge-bg);
+  color: var(--card-badge-fg);
+}
+
+body:not(.hc) #catalog .card.active:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+body:not(.hc) #catalog .card.active:hover .card-arrow {
+  background: var(--card-accent);
+  color: #fff;
+}
+
+body.dark:not(.hc) #catalog .card.active:hover .card-arrow {
+  background: var(--card-accent);
+  color: #0B0E14;
+}
+
+/* ── Colorful About Educator Stats ── */
+.about-stats .stat-pill[data-stat-tone] {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--card-border);
+  background: linear-gradient(160deg, var(--card-tint) 0%, var(--panel) 72%);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.about-stats .stat-pill[data-stat-tone]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--card-accent), var(--card-accent-2));
+}
+
+.about-stats .stat-pill[data-stat-tone]:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.about-stats .stat-pill[data-stat-tone] .v {
+  color: var(--card-eyebrow);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-stats .stat-pill[data-stat-tone] .l {
+  color: var(--card-body);
+  font-weight: 600;
+}
+
+body.dark .about-stats .stat-pill[data-stat-tone] {
+  background: linear-gradient(160deg, var(--card-tint) 0%, #141B29 76%);
+}
+
+/* ── What's New Homepage Spotlight Band ── */
+.wn-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wn-head h2 {
+  font-family: var(--serif-display);
+  font-size: clamp(1.55rem, 2.7vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.wn-sub {
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.wn-history-btn {
+  flex-shrink: 0;
+  font-size: .84rem;
+}
+
+.wn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.wn-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: radial-gradient(120% 90% at 100% 0%, var(--card-tint) 0%, transparent 62%), var(--panel);
+  box-shadow: 0 2px 8px rgba(17, 22, 34, .05);
+  transition: transform .2s cubic-bezier(.16, 1, .3, 1), border-color .18s ease, box-shadow .2s ease;
+}
+
+body.dark .wn-card {
+  background: radial-gradient(120% 90% at 100% 0%, var(--card-tint) 0%, transparent 64%), #141B29;
+}
+
+body.rtl .wn-card {
+  background: radial-gradient(120% 90% at 0% 0%, var(--card-tint) 0%, transparent 62%), var(--panel);
+}
+
+body.dark.rtl .wn-card {
+  background: radial-gradient(120% 90% at 0% 0%, var(--card-tint) 0%, transparent 64%), #141B29;
+}
+
+.wn-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.wn-card .topbar-accent {
+  height: 5px;
+  opacity: 1;
+  background: linear-gradient(90deg, var(--card-accent), var(--card-accent-2));
+}
+
+.wn-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wn-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card-badge-bg);
+  color: var(--card-badge-fg);
+  border: 1px solid var(--card-border);
+  font-family: var(--mono);
+  font-size: .71rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.wn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--card-badge-bg);
+  color: var(--card-badge-fg);
+}
+
+.wn-card h3 {
+  font-family: var(--serif-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+}
+
+.wn-card p {
+  font-family: var(--serif-body);
+  font-size: .92rem;
+  line-height: 1.56;
+  color: var(--card-body);
+  margin: 0;
+  flex: 1;
+}
+
+.wn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+.wn-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--card-badge-bg);
+  color: var(--card-badge-fg);
+  border: 1px solid var(--card-border);
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .16s cubic-bezier(.16, 1, .3, 1), border-color .16s ease;
+}
+
+.wn-links a:hover {
+  background: var(--card-accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+body.dark .wn-links a:hover {
+  color: #0B0E14;
+}
+
+body.hc #catalog .card,
+body.hc .about-stats .stat-pill[data-stat-tone],
+body.hc #whats-new .wn-card {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+
+@media (max-width: 720px) {
+  .wn-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-whatsnew-pill,
+  #catalog .card,
+  .about-stats .stat-pill[data-stat-tone],
+  .wn-card,
+  .wn-links a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

@@ -62,14 +62,15 @@ isRtl: false
 </style>
 <main class="cl-page view active" id="view-changelog">
   <h1 class="cl-title" data-bilingual><span class="i18n-en">What's New?</span><span class="i18n-ar" dir="rtl" lang="ar" hidden>ما الجديد في ClipSAT؟</span></h1>
-  <p class="cl-subtitle" data-bilingual><span class="i18n-en">Full release history — version IDs, timestamps, and detailed change reports across all 31 mathematics tracks.</span><span class="i18n-ar" dir="rtl" lang="ar" hidden>سجل التحديثات الكامل — أرقام الإصدارات والتوقيتات وتقارير التغييرات التفصيلية عبر جميع مسارات الرياضيات الـ 31.</span></p>
+  <p class="cl-subtitle" data-bilingual><span class="i18n-en">Full release history — version IDs, timestamps, and detailed change reports across all 32 mathematics tracks (49 exam &amp; unit hubs).</span><span class="i18n-ar" dir="rtl" lang="ar" hidden>سجل التحديثات الكامل — أرقام الإصدارات والتوقيتات وتقارير التغييرات التفصيلية عبر جميع مسارات الرياضيات الـ 32 (49 بوابة امتحانية ومنهجية).</span></p>
 
   <div style="display:flex;justify-content:center;margin-bottom:36px">
     <div class="cl-count">
       <span><strong id="statVers">—</strong>Versions</span>
       <span><strong id="statFeats">—</strong>Features</span>
       <span><strong id="statFixes">—</strong>Bug Fixes</span>
-      <span><strong id="statChaps">306</strong>Chapters</span>
+      <span><strong id="statChaps">321</strong>Chapters</span>
+      <span><strong id="statQuestions">74,400</strong>Questions</span>
     </div>
   </div>
 
@@ -82,7 +83,7 @@ isRtl: false
   var tagLabel = {add:'Added', fix:'Fixed', improve:'Improved', perf:'Performance', feature:'Added'};
   var typeLabel = {major:'Major Release', feature:'New Features', fix:'Bug Fix', patch:'Patch', improve:'Improved'};
   function escH(s){
-    return String(s == null ? '').replace(/[&<>"']/g, function(c){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
