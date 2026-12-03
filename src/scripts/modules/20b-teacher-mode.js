@@ -1,3 +1,12 @@
+/* text of an element WITHOUT hidden/inactive-language nodes (bilingual spans, .q-lang-*) */
+function _csTxt(el){
+  if(!el) return '';
+  var c=el.cloneNode(true);
+  var b=document.body.classList;
+  var sel='[hidden],.i18n-ar[hidden],.i18n-en[hidden]'+(b.contains('cs-lang-ar')?',.q-lang-en':'')+(b.contains('cs-lang-en')?',.q-lang-ar':'');
+  c.querySelectorAll(sel).forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
+  return c.textContent;
+}
 (function () {
   window.TeacherMode = (function () {
     var _active = false;
@@ -345,14 +354,14 @@
       var _dir = _ttDir();
 
       var subjEl = view.querySelector('.subject-head h1');
-      var subject = subjEl ? subjEl.textContent.trim() : 'Mathematics';
+      var subject = subjEl ? _csTxt(subjEl).trim() : 'Mathematics';
       var eyebrow = view.querySelector('.subject-head .eyebrow');
-      var track = eyebrow ? eyebrow.textContent.trim() : '';
+      var track = eyebrow ? _csTxt(eyebrow).trim() : '';
       /* Exclude testgen chapters — when teacher is viewing quiz output, ch-active
          is the testgen chapter which has no definitions or practice problems */
       var chapter = view.querySelector('.chapter.ch-active:not(.testgen)') || view.querySelector('.chapter:not(.testgen)');
       var chTitle = '';
-      if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = chH.textContent.replace(/^[^a-zA-Z؀-ۿ]+/, '').trim(); }
+      if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = _csTxt(chH).replace(/^[^a-zA-Z؀-ۿ]+/, '').trim(); }
       var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
       function esc(t) { return t ? t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : ''; }
@@ -363,7 +372,7 @@
       var examples = [];
       var probs = [];
       if (chapter) {
-        chapter.querySelectorAll('.callout').forEach(function (c) { var l = c.querySelector('.lab'); if (l) objectives.push(l.textContent.trim()); });
+        chapter.querySelectorAll('.callout').forEach(function (c) { var l = c.querySelector('.lab'); if (l) objectives.push(_csTxt(l).trim()); });
         chapter.querySelectorAll('.callout.def').forEach(function (d) {
           var l = d.querySelector('.lab');
           if (!l) return;
@@ -373,13 +382,13 @@
           var _bp = _tmp.querySelector('p,.body');
           /* defHtml: raw HTML with \(...\) intact for MathJax; strip .lab span first */
           var defHtml = _bp ? _bp.innerHTML : (rawDef.replace(/<span[^>]*class="lab"[^>]*>[\s\S]*?<\/span>/i, '').trim());
-          defs.push({ term: l.textContent.trim(), def: defHtml });
+          defs.push({ term: _csTxt(l).trim(), def: defHtml });
         });
         chapter.querySelectorAll('.example').forEach(function (ex, i) {
           var t = ex.querySelector('.et,.ex-title,.lab');
           /* Use data-raw (pre-typeset LaTeX source) so MathJax in popup can re-render */
           var rawHtml = ex.getAttribute('data-raw') || ex.innerHTML;
-          examples.push({ n: i + 1, title: t ? t.textContent.trim() : _tt('exampleWord') + ' ' + (i + 1), html: rawHtml });
+          examples.push({ n: i + 1, title: t ? _csTxt(t).trim() : _tt('exampleWord') + ' ' + (i + 1), html: rawHtml });
         });
         var ps = chapter.querySelectorAll('.problem'); for (var pi = 0; pi < Math.min(3, ps.length); pi++) {
           /* Use .pq data-raw (pre-typeset LaTeX) so MathJax re-renders in popup */

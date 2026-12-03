@@ -48,7 +48,7 @@ function _ttAr(track){
      necessarily window.CLIPSAT_TRACK (the current page). Every other call
      site omits this and gets the current-page default. */
   var trk = track || window.CLIPSAT_TRACK || '';
-  return loc === 'ar' && (trk === 'qudrat' || trk === 'tahsili');
+  return loc === 'ar' && (trk === 'qudrat' || trk === 'qudratv' || trk === 'tahsili' || trk === 'pgat' || trk === 'pgatv');
 }
 function _ttDir(track){ return _ttAr(track) ? 'rtl' : 'ltr'; }
 var _TT_STR = {

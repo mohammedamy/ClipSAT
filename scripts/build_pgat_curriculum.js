@@ -69,12 +69,12 @@ const META = {
     officialLinks: [
       {
         label: b('ETEC Official Portal — Post-Graduate GAT', 'البوابة الرسمية — اختبار القدرات العامة للجامعيين (قياس)'),
-        url: 'https://etec.gov.sa/',
+        url: 'https://etec.gov.sa/ar/service/GeneralAptitudeTestforUniversityGraduates/servicegoal',
         note: b('Education and Training Evaluation Commission (ETEC) — PGAT policies, CBT format & score scaling', 'هيئة تقويم التعليم والتدريب — سياسات الاختبار المحوسب للجامعيين ومعايير التصحيح'),
       },
       {
         label: b('Qiyas Candidate Services Portal', 'ملف المستفيد — المركز الوطني للقياس'),
-        url: 'https://e-services.etec.gov.sa/',
+        url: 'https://etec.gov.sa/en/service/GeneralAptitudeTestforUniversityGraduates/serviceSublist',
         note: b('Booking Digital CBT sittings at Qiyas centers for Master’s, PhD & Military Officer tracks', 'حجز مواعيد الاختبار المحوسب في مقرات قياس للدراسات العليا والكليات العسكرية والابتعاث'),
       },
     ],

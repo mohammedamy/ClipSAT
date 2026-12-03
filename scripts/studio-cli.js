@@ -57,6 +57,7 @@ const ITEM_SCHEMA_V2 = {
     hints: { type: 'array', items: { type: 'string', minLength: 12 }, minItems: 3, maxItems: 3 },
     hints_ar: { type: 'array', items: { type: 'string', minLength: 4 }, minItems: 3, maxItems: 3 },
     figure: { type: 'object' },
+    figure_ar: { type: 'object' },
     marks: { type: 'number' },
     paper: { type: 'string' },
     course: { type: 'string' },

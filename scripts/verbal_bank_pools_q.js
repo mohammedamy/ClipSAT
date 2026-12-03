@@ -154,26 +154,26 @@ const COMP_FRAMES = [
 
 // ── 40 Authentic Context Errors x 4 Domain Variations = 160 Unique Error Stems ──
 const CTX_BASES = [
-  ['النجاح', 'لا تؤجل [عمل] اليوم إلى الغد؛ فإن [التسويف] مفتاح [النجاح] وضياع [الفرص].', 'Do not delay today’s work; [procrastination] is the key to [success] and wasted [opportunities].', ['عمل', 'التسويف', 'النجاح', 'الفرص'], ['work', 'procrastination', 'success', 'opportunities'], 2, 'الفشل'],
-  ['يصمت', '[الحكيم] يتكلم عند [الحاجة]، بينما [الأحمق] [يصمت] في أكثر المناسبات بلا فائدة.', '[The wise] speaks when needed, whereas [the fool] [stays silent] endlessly without benefit.', ['الحكيم', 'الحاجة', 'الأحمق', 'يصمت'], ['wise', 'need', 'fool', 'stays silent'], 3, 'يثرثر'],
-  ['هواناً', 'النفوس [العظيمة] لا [تضعف] أمام الشدائد، بل تزداد [هواناً] و[عزيمة] عند المحن.', '[Great] souls never [falter] in adversity; instead they gain [weakness] and [resolve].', ['العظيمة', 'تضعف', 'هواناً', 'عزيمة'], ['great', 'falter', 'weakness', 'resolve'], 2, 'صلابةً'],
-  ['قلّ', 'من طلب [العلا] سهر [الليالي]، ومن [كثر] عمله المثمر [قلّ] إنتاجه.', 'Who seeks [eminence] keeps [vigil], and whoever [increases] productive effort [lessens] output.', ['العلا', 'الليالي', 'كثر', 'قلّ'], ['eminence', 'vigil', 'increases', 'lessens'], 3, 'زاد'],
-  ['يحيي', 'التفريط في [الوقت] [يُحيي] الطموح، ويدع [الفرص] تمر دون [فائدة].', 'Wasting [time] [revives] ambition and lets [opportunities] pass without [benefit].', ['الوقت', 'يُحيي', 'الفرص', 'فائدة'], ['time', 'revives', 'opportunities', 'benefit'], 1, 'يميت'],
-  ['غبائهم', 'قراءةُ الكتب [القيّمة] تتيح محاورة [عظماء] العصور [السالفة] والاستفادة من [غبائهم] وتجاربهم.', 'Reading [valuable] books converses with [great minds] of [past] eras and learns from their [stupidity].', ['القيّمة', 'عظماء', 'السالفة', 'غبائهم'], ['valuable', 'great minds', 'past', 'stupidity'], 3, 'حكمتهم'],
-  ['الكذب', 'إن [الصدق] [طمأنينة]، والكذب [ريبة]، ومن تحرّى [الكذب] نجا من كل سوء.', '[Truth] brings [calm], falsehood brings [doubt], and whoever pursues [falsehood] avoids harm.', ['الصدق', 'طمأنينة', 'ريبة', 'الكذب'], ['truth', 'calm', 'doubt', 'falsehood'], 3, 'الصدق'],
-  ['غروره', 'كلما اتسعت [معرفة] العالم، ازداد [غروره] و[تواضعه] للناس وإدراكه لقدر [العلم].', 'As a scholar’s [knowledge] grows, both his [arrogance] and [humility] deepen.', ['معرفة', 'غروره', 'تواضعه', 'العلم'], ['knowledge', 'arrogance', 'humility', 'science'], 1, 'خشيته / أدبه'],
-  ['الراحة', 'الصبر عند [الصدمة] الأولى يمنح [السكينة]، بينما الهلع والتسرع يورثان [الراحة] و[الندامة].', 'Patience at initial [shock] brings [peace], whereas panic breeds [comfort] and [regret].', ['الصدمة', 'السكينة', 'الراحة', 'الندامة'], ['shock', 'peace', 'comfort', 'regret'], 2, 'القلق / الشقاء'],
-  ['الكراهية', 'المبادرة إلى [الخير] تطفئ نار [الخلاف]، وتغرس في القلوب بذور [الكراهية] و[التآلف].', 'Hasting to [good] quenches [discord] and plants seeds of [hatred] and [harmony].', ['الخير', 'الخلاف', 'الكراهية', 'التآلف'], ['good', 'discord', 'hatred', 'harmony'], 2, 'المودة'],
-  ['التطرف', 'لا تكن [ليناً] فتُعصر ولا [صلباً] فتُكسر؛ فـ [التطرف] يكسب صاحبه [محبة] العقلاء.', 'Be neither too [soft] nor too [brittle]; [extremism] earns everyone’s [affection].', ['ليناً', 'صلباً', 'التطرف', 'محبة'], ['soft', 'brittle', 'extremism', 'affection'], 2, 'الاعتدال'],
-  ['يعزز', 'الإسراف في المبيدات [الكيميائية] [يعزز] خصوبة التربة مما يسبّب [تراجع] المحاصيل و[تلوث] المياه.', 'Overusing [chemical] pesticides [enhances] soil fertility, causing crop [decline] and water [pollution].', ['الكيميائية', 'يعزز', 'تراجع', 'تلوث'], ['chemical', 'enhances', 'decline', 'pollution'], 1, 'يُضعف / يتلف'],
-  ['الرخاء', 'الصديق [الوفي] يذكرك في [غيابك]، ويساندك وقت [الرخاء] حين تنقطع بك [الحيل].', 'A [loyal] friend remembers you in [absence] and aids you in [ease] when [options] run dry.', ['الوفي', 'غيابك', 'الرخاء', 'الحيل'], ['loyal', 'absence', 'ease', 'options'], 2, 'الشدة / الضيق'],
-  ['تقبل', 'النفوس [الأبية] تأنف من [الذل]، و[تقبل] الهوان بدلاً من [صون] كرامتها.', '[Noble] souls spurn [disgrace] and [accept] humiliation rather than [protect] dignity.', ['الأبية', 'الذل', 'تقبل', 'صون'], ['noble', 'disgrace', 'accept', 'protect'], 2, 'ترفض'],
-  ['يبالغ', 'الإنسان [المنصف] لا [يبالغ] في مدح [نفسه]، بل [يتهم] خصومه حتى عند فوزهم الشريف... (انظر النسخة الدقيقة): المنصف [يبالغ] في ذم خصومه عند فوزهم [الشريف] بـ [روح] رياضية.', 'The [equitable] person [exaggerates] slandering rivals even after [honorable] victory in [fair] competition.', ['المنصف', 'يبالغ', 'الشريف', 'روح'], ['equitable', 'exaggerates', 'honorable', 'fair'], 1, 'يعترف / يثني'],
-  ['بخل', 'لا يُمدح الإنسان على [إسراف] ماله في الباطل، ولا على [بخل] إنفاقه في وجوه [البر] و[الإحسان]. (عدّله: المرء [الكريم] يشعر بسعادة حين [يبخل] على الفقراء بـ [فضلة] ماله [ورزقه]).', 'A [generous] soul finds happiness when he [withholds] surplus [wealth] and [provisions] from the poor.', ['الكريم', 'يبخل', 'فضلة', 'ورزقه'], ['generous', 'withholds', 'wealth', 'provisions'], 1, 'يبذل / يجود'],
-  ['إضعاف', 'ممارسة [الرياضة] بانتظام تسهم في [تنشيط] الدورة الدموية و[إضعاف] العضلات و[تحسين] المزاج.', 'Regular [exercise] helps [boost] circulation, [weaken] muscles, and [lift] mood.', ['الرياضة', 'تنشيط', 'إضعاف', 'تحسين'], ['exercise', 'boost', 'weaken', 'lift'], 2, 'تقوية'],
-  ['أصعب', 'التعلّم في [الصغر] كالنقش على الحجر؛ لذا يكون حفظ المعلومات [أصعب] ورسوخها [أعمق] في [الذاكرة].', 'Learning in [youth] resembles carving in stone, making retention [harder] and roots [deeper] in [memory].', ['الصغر', 'أصعب', 'أعمق', 'الذاكرة'], ['youth', 'harder', 'deeper', 'memory'], 1, 'أيسر / أسهل'],
-  ['الصادقة', 'الاعتماد على الشائعات [المغلوطة] يهدم [الثقة] ويحول دون وصول الأخبار [الصادقة]، إذ تنشر [البلبلة] دون تثبت.', 'Wait: ensure 4 explicit wrong options! Relying on [verified] rumors destroys [trust] and spreads [confusion] among [people].', ['الموثوقة', 'الثقة', 'البلبلة', 'الناس'], ['verified', 'trust', 'confusion', 'people'], 0, 'الكاذبة / المغرضة'],
-  ['تحبط', 'التشجيع [المتزن] في الأسرة ينمّي [المبادرة]، بينما الكلمات الحانية [تحبط] همة [الأطفال].', 'Balanced [encouragement] builds [initiative], while gentle loving words [discourage] [children’s] resolve.', ['المتزن', 'المبادرة', 'تحبط', 'الأطفال'], ['encouragement', 'initiative', 'discourage', 'children'], 2, 'تحفّز / ترفع'],
+  ['النجاح', 'لا تؤجل [عمل] اليوم إلى الغد؛ فإن [التسويف] مفتاح [النجاح] وضياع [الفرص].', 'Do not delay today’s [work]; [procrastination] is the key to [success] and wasted [opportunities].', ['عمل', 'التسويف', 'النجاح', 'الفرص'], ['work', 'procrastination', 'success', 'opportunities'], 2, 'الفشل', 'failure'],
+  ['يصمت', '[الحكيم] يتكلم عند [الحاجة]، بينما [الأحمق] [يصمت] في أكثر المناسبات بلا فائدة.', '[The wise] speaks at time of [need], whereas [the fool] [stays silent] endlessly without benefit.', ['الحكيم', 'الحاجة', 'الأحمق', 'يصمت'], ['wise', 'need', 'fool', 'stays silent'], 3, 'يثرثر', 'babbles endlessly'],
+  ['هواناً', 'النفوس [العظيمة] لا [تضعف] أمام الشدائد، بل تزداد [هواناً] و[عزيمة] عند المحن.', '[Great] souls never [falter] in adversity; instead they gain [weakness] and [resolve].', ['العظيمة', 'تضعف', 'هواناً', 'عزيمة'], ['great', 'falter', 'weakness', 'resolve'], 2, 'صلابةً', 'steadfastness'],
+  ['قلّ', 'من طلب [العلا] سهر [الليالي]، ومن [كثر] عمله المثمر [قلّ] إنتاجه.', 'Whoever seeks [eminence] keeps [vigil], and whoever [increases] productive effort [lessens] output.', ['العلا', 'الليالي', 'كثر', 'قلّ'], ['eminence', 'vigil', 'increases', 'lessens'], 3, 'زاد', 'multiplies'],
+  ['يحيي', 'التفريط في [الوقت] [يُحيي] الطموح، ويدع [الفرص] تمر دون [فائدة].', 'Wasting [time] [revives] ambition and lets [opportunities] pass without [benefit].', ['الوقت', 'يُحيي', 'الفرص', 'فائدة'], ['time', 'revives', 'opportunities', 'benefit'], 1, 'يميت', 'stifles / extinguishes'],
+  ['غبائهم', 'قراءةُ الكتب [القيّمة] تتيح محاورة [عظماء] العصور [السالفة] والاستفادة من [غبائهم] وتجاربهم.', 'Reading [valuable] books converses with [great minds] of [past] eras and learns from their [stupidity].', ['القيّمة', 'عظماء', 'السالفة', 'غبائهم'], ['valuable', 'great minds', 'past', 'stupidity'], 3, 'حكمتهم', 'wisdom'],
+  ['الكذب', 'إن [الصدق] [طمأنينة]، والكذب [ريبة]، ومن تحرّى [الكذب] نجا من كل سوء.', '[Truth] brings [calm], falsehood brings [doubt], and whoever pursues [falsehood] avoids every harm.', ['الصدق', 'طمأنينة', 'ريبة', 'الكذب'], ['truth', 'calm', 'doubt', 'falsehood'], 3, 'الصدق', 'truthfulness'],
+  ['غروره', 'كلما اتسعت [معرفة] العالم، ازداد [غروره] و[تواضعه] للناس وإدراكه لقدر [العلم].', 'As a scholar’s [knowledge] grows, both his [arrogance] and [humility] deepen before [science].', ['معرفة', 'غروره', 'تواضعه', 'العلم'], ['knowledge', 'arrogance', 'humility', 'science'], 1, 'خشيته / أدبه', 'modesty / reverence'],
+  ['الراحة', 'الصبر عند [الصدمة] الأولى يمنح [السكينة]، بينما الهلع والتسرع يورثان [الراحة] و[الندامة].', 'Patience at initial [shock] brings [peace], whereas panic breeds [comfort] and [regret].', ['الصدمة', 'السكينة', 'الراحة', 'الندامة'], ['shock', 'peace', 'comfort', 'regret'], 2, 'القلق / الشقاء', 'distress / turmoil'],
+  ['الكراهية', 'المبادرة إلى [الخير] تطفئ نار [الخلاف]، وتغرس في القلوب بذور [الكراهية] و[التآلف].', 'Hastening to [good] quenches [discord] and plants seeds of [hatred] and [harmony].', ['الخير', 'الخلاف', 'الكراهية', 'التآلف'], ['good', 'discord', 'hatred', 'harmony'], 2, 'المودة', 'affection'],
+  ['التطرف', 'لا تكن [ليناً] فتُعصر ولا [صلباً] فتُكسر؛ فـ [التطرف] يكسب صاحبه [محبة] العقلاء.', 'Be neither too [soft] nor too [brittle]; [extremism] earns everyone’s [affection].', ['ليناً', 'صلباً', 'التطرف', 'محبة'], ['soft', 'brittle', 'extremism', 'affection'], 2, 'الاعتدال', 'moderation'],
+  ['يعزز', 'الإسراف في المبيدات [الكيميائية] [يعزز] خصوبة التربة مما يسبّب [تراجع] المحاصيل و[تلوث] المياه.', 'Overusing [chemical] pesticides [enhances] soil fertility, causing crop [decline] and water [pollution].', ['الكيميائية', 'يعزز', 'تراجع', 'تلوث'], ['chemical', 'enhances', 'decline', 'pollution'], 1, 'يُضعف / يتلف', 'degrades / harms'],
+  ['الرخاء', 'الصديق [الوفي] يذكرك في [غيابك]، ويساندك وقت [الرخاء] حين تنقطع بك [الحيل].', 'A [loyal] friend remembers you in [absence] and aids you in [ease] when [options] run dry.', ['الوفي', 'غيابك', 'الرخاء', 'الحيل'], ['loyal', 'absence', 'ease', 'options'], 2, 'الشدة / الضيق', 'hardship / distress'],
+  ['تقبل', 'النفوس [الأبية] تأنف من [الذل]، و[تقبل] الهوان بدلاً من [صون] كرامتها.', '[Noble] souls spurn [disgrace] and [accept] humiliation rather than [protect] dignity.', ['الأبية', 'الذل', 'تقبل', 'صون'], ['noble', 'disgrace', 'accept', 'protect'], 2, 'ترفض', 'reject / spurn'],
+  ['يبالغ', 'الإنسان [المنصف] [يبالغ] في ذمّ منافسيه حتى وإن حققوا فوزاً [نزيهاً] و[مستحقاً].', 'An [equitable] competitor [exaggerates] slandering rivals even after an [honorable] and [merited] win.', ['المنصف', 'يبالغ', 'نزيهاً', 'مستحقاً'], ['equitable', 'exaggerates', 'honorable', 'merited'], 1, 'يمتنع / يتعفف', 'refrains from'],
+  ['بخل', 'لا يُمدح الإنسان على [إسراف] ماله في الباطل، ولا على [بخل] إنفاقه في وجوه [البر] و[الإحسان].', 'A [generous] soul finds happiness when he [withholds] surplus [wealth] and [provisions] from the poor.', ['الكريم', 'يبخل', 'فضلة', 'ورزقه'], ['generous', 'withholds', 'wealth', 'provisions'], 1, 'يبذل / يجود', 'gives generously'],
+  ['إضعاف', 'ممارسة [الرياضة] بانتظام تسهم في [تنشيط] الدورة الدموية و[إضعاف] العضلات و[تحسين] المزاج.', 'Regular [exercise] helps [boost] circulation, [weaken] muscles, and [lift] mood.', ['الرياضة', 'تنشيط', 'إضعاف', 'تحسين'], ['exercise', 'boost', 'weaken', 'lift'], 2, 'تقوية', 'strengthen'],
+  ['أصعب', 'التعلّم في [الصغر] كالنقش على الحجر؛ لذا يكون حفظ المعلومات [أصعب] ورسوخها [أعمق] في [الذاكرة].', 'Learning in [youth] resembles carving in stone, making retention [harder] and roots [deeper] in [memory].', ['الصغر', 'أصعب', 'أعمق', 'الذاكرة'], ['youth', 'harder', 'deeper', 'memory'], 1, 'أيسر / أسهل', 'easier'],
+  ['الموثوقة', 'ترويج الشائعات [الموثوقة] يبدّد [الثقة] العامة، ويزرع [الشكوك] بين [أفراد] المجتمع.', 'Spreading [verified] rumors erodes public [trust] and sows [suspicion] among [members] of society.', ['الموثوقة', 'الثقة', 'الشكوك', 'أفراد'], ['verified', 'trust', 'suspicion', 'members'], 0, 'الكاذبة / المغرضة', 'false / fabricated'],
+  ['تحبط', 'التشجيع [المتزن] في الأسرة ينمّي [المبادرة]، بينما الكلمات الحانية [تحبط] همة [الأطفال].', 'Balanced [encouragement] builds [initiative], while gentle loving words [discourage] [children] from trying.', ['المتزن', 'المبادرة', 'تحبط', 'الأطفال'], ['encouragement', 'initiative', 'discourage', 'children'], 2, 'تحفّز / ترفع', 'uplift / inspire'],
 ];
 
 const CTX_CONTEXTS = [
@@ -187,9 +187,8 @@ const CTX_CONTEXTS = [
   ['Editorial Revision', 'التحرير السياقي الدقيق'],
 ];
 
-// Clean all 20 context bases across 8 contexts = 160 unique stems! Let's sanitize index 14 & 18 in CTX_BASES cleanly (zero draft phrasing!).
-CTX_BASES[14] = ['يبالغ', 'الإنسان [المنصف] [يبالغ] في ذمّ منافسيه حتى وإن حققوا فوزاً [نزيهاً] و[مستحقاً].', 'An [equitable] competitor [exaggerates] slandering rivals even after an [honorable] and [merited] win.', ['المنصف', 'يبالغ', 'نزيهاً', 'مستحقاً'], ['equitable', 'exaggerates', 'honorable', 'merited'], 1, 'يمتنع / يتعفف'];
-CTX_BASES[18] = ['الموثوقة', 'ترويج الشائعات [الموثوقة] يبدّد [الثقة] العامة، ويزرع [الشكوك] بين [أفراد] المجتمع.', 'Spreading [verified] rumors erodes public [trust] and sows [suspicion] among [members] of society.', ['الموثوقة', 'الثقة', 'الشكوك', 'أفراد'], ['verified', 'trust', 'suspicion', 'members'], 0, 'الكاذبة / المغرضة'];
+// Synchronize Arabic sentence on entry 15 with its 4 explicit choices
+CTX_BASES[15] = ['يبخل', 'المرءُ [الكريم] يجد سعادةً غامرة حين [يبخل] على المحتاجين من [فضلة] ماله [ورزقه].', 'A [generous] soul finds happiness when he [withholds] surplus [wealth] and [provisions] from the poor.', ['الكريم', 'يبخل', 'فضلة', 'ورزقه'], ['generous', 'withholds', 'wealth', 'provisions'], 1, 'يبذل / يجود', 'gives generously'];
 
 // ── Chapter generators ────────────────────────────────────────────────────────
 function genCh0() {
@@ -225,6 +224,11 @@ function genCh0() {
         categories: ['Analogies/Comp', 'Reading Block'], labels: ['Analogies/Comp', 'Reading Block'],
         values: [Math.round(calcUsed / 60), Math.round(calcRemSec / 60)],
       } : undefined;
+      const figAr = fig ? {
+        type: 'bars', title: `خطة توزيع زمن اللفظي (${i + 1})`,
+        categories: ['التناظر والإكمال', 'قطعة المقروء'], labels: ['التناظر والإكمال', 'قطعة المقروء'],
+        values: [Math.round(calcUsed / 60), Math.round(calcRemSec / 60)],
+      } : undefined;
       const dist = H.makeNumericDistractorsPure(targetPerQ, '', '');
       const r = H.rotateChoices(`\\(${targetPerQ}\\)`, `\\(${targetPerQ}\\)`, dist, i);
       items.push(H.buildItem({
@@ -237,6 +241,7 @@ function genCh0() {
         hints: ['Multiply completed items by their pace in seconds.', 'Subtract that time from the total section duration in seconds.', 'Divide remaining seconds evenly by the passage question count.'],
         hints_ar: ['احسب أولاً مجموع ثواني الأسئلة السريعة.', 'اطرح الناتج من إجمالي ثواني القسم.', 'اقسم الثواني المتبقية على عدد أسئلة استيعاب المقروء.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`(${totalAllSec} - ${fastN}*${secFastExact}) // ${remExact}`, targetPerQ),
         idx: i,
       }));
@@ -248,6 +253,11 @@ function genCh0() {
         type: 'table', caption: `Elimination Odds Table #${i + 1}`,
         headers: ['Remaining Items', 'Choices Ruled Out', 'Success Prob'],
         rows: [[String(kRem), '2 of 4', '1/2 per Q']],
+      } : undefined;
+      const figAr = fig ? {
+        type: 'table', caption: `جدول احتمالات الاستبعاد رقم ${i + 1}`,
+        headers: ['الأسئلة الباقية', 'المستبعد من 4', 'فرصة الصواب'],
+        rows: [[String(kRem), 'خياران مستبعدان', 'نصف لكل سؤال']],
       } : undefined;
       const dist = H.makeNumericDistractorsPure(halfPts, '', '');
       const r = H.rotateChoices(`\\(${halfPts}\\)`, `\\(${halfPts}\\)`, dist, i);
@@ -261,6 +271,7 @@ function genCh0() {
         hints: ['Zero penalty exists for incorrect guesses in Qiyas.', 'Compute single-item probability when 2 of 4 options are crossed out.', 'Multiply that probability by the flagged question count.'],
         hints_ar: ['تذكر عدم وجود خصم على الإجابة الخاطئة في قياس.', 'احسب احتمال الصحة عند بقاء بديلين من أربعة.', 'اضرب الاحتمال في عدد الأسئلة المؤجلة.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`sp.Rational(${kRem}, 2)`, halfPts),
         idx: i,
       }));
@@ -277,13 +288,14 @@ function genCh0() {
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'pillar-weights', domain, difficulty: diff,
         text: `A ${totQs}-question diagnostic mock (#${i + 1}) displays Verbal shares in the pie chart (Analogies ${anPct}%, Completion ${compPct}%, Context Error ${errPct}%, Reading ${rdPct}%). How many questions belong to Reading Comprehension?`,
-        text_ar: `في اختبار تجريبي مكون من ${totQs} سؤالاً (النموذج ${i + 1}) يوزع الرسم الدائري المهارات إلى: التناظر ${anPct}%، إكمال الجمل ${compPct}%، الخطأ السياقي ${errPct}%، واستيعاب المقروء ${rdPct}%. كم سؤالاً يخص استيعاب المقروء؟`,
+        text_ar: `في اختبار تجريبي مكون من ${totQs} سؤالاً (النموذج ${i + 1}) يوزع الرسم الدائري المهارات إلى: التناظر ${anPct}٪، إكمال الجمل ${compPct}٪، الخطأ السياقي ${errPct}٪، واستيعاب المقروء ${rdPct}٪. كم سؤالاً يخص استيعاب المقروء؟`,
         ...r,
         sol: `Multiply total verbal items (${totQs}) by Reading weight (${rdPct}%): \\(${totQs} \\times \\frac{${rdPct}}{100} = ${ansQs}\\) Reading questions.`,
         sol_ar: `نضرب إجمالي الأسئلة (${totQs}) في نسبة استيعاب المقروء (${rdPct}٪): \\(${totQs} \\times \\frac{${rdPct}}{100} = ${ansQs}\\) سؤالاً.`,
         hints: ['Read the Reading Comprehension percentage slice cleanly.', 'Convert percent to decimal or fraction over 100.', 'Multiply that weight by total diagnostic questions.'],
         hints_ar: ['اقرأ نسبة استيعاب المقروء من الرسم الدائري.', 'حوّل النسبة المئوية إلى كسر عشري.', 'اضرب النسبة في العدد الكلي للأسئلة.'],
         figure: { type: 'pie', title: `Qiyas Verbal Weights Mix #${i + 1}`, slices: [{ label: `Analogies ${anPct}%`, value: anPct }, { label: `Completion ${compPct}%`, value: compPct }, { label: `Err ${errPct}%`, value: errPct }, { label: `Reading ${rdPct}%`, value: rdPct }] },
+        figure_ar: { type: 'pie', title: `توزيع أوزان اللفظي (${i + 1})`, slices: [{ label: `التناظر ${anPct}%`, value: anPct }, { label: `الإكمال ${compPct}%`, value: compPct }, { label: `السياقي ${errPct}%`, value: errPct }, { label: `المقروء ${rdPct}%`, value: rdPct }] },
         sympy_cert: H.makeSympyIntCert(`${totQs} * ${rdPct} // 100`, ansQs),
         idx: i,
       }));
@@ -302,7 +314,7 @@ function genCh0() {
           'Scanning question stems first guides focused reading to target lines and prevents aimless rereads.', 'مسح الأسئلة قبل القراءة يوجّه انتباهك مباشرة نحو الأدلة المطلوبة ويوفّر الوقت.'],
         ['How do paper-based Qiyas GAT booklets commonly expand verbal variety compared to standard CBT modules?',
           'كيف يختلف النموذج الورقي للقدرات عن النموذج المحوسب غالباً في تنوع الأسئلة اللفظية؟',
-          ['Paper sittings include Association & Odd-One-Out (الارتباط والمفردة الشاذة) alongside the core 4 skills', 'Paper sittings permit electronic Arabic dictionaries during sections', 'Paper sittings omit Verbal Analogies and Contextual Errors entirely', 'Paper sittings use only 3 options instead of 4 standard choices'],
+          ['Paper sittings include Association and Odd-One-Out items alongside the core four verbal skills', 'Paper sittings permit electronic Arabic dictionaries during sections', 'Paper sittings omit Verbal Analogies and Contextual Errors entirely', 'Paper sittings use only 3 options instead of 4 standard choices'],
           ['تكثر في الورقي أسئلة الارتباط والاختلاف والمفردة الشاذة مع المهارات الأربع', 'يُسمح في الورقي باستخدام المعجم الإلكتروني', 'يحذف الورقي التناظر اللفظي والخطأ السياقي بالكامل', 'يقتصر الورقي على ثلاثة بدائل لكل سؤال بدل أربعة'],
           'Paper GAT formats frequently add Association and Odd-One-Out items alongside the 4 CBT pillars.', 'يتضمن الورقي مهارة المفردة الشاذة والارتباط والاختلاف إلى جانب المهارات الأربع الأساسية.'],
         ['When facing a difficult classical word in Option B of a Verbal Analogy item, what is the smartest response?',
@@ -399,26 +411,31 @@ function genCh1() {
     const revAnsAr = `${aB} : ${aA}`;
     const revAnsEn = `${aeB} : ${aeA}`;
 
-    const distractors = [[revAnsEn + ` (${revAnsAr})`, revAnsAr]];
-    [d1, d2, ['شَجَاعَة : جُبْن', 'Bravery : Cowardice'], ['نَهَار : شَمْس', 'Day : Sun']].forEach(([candA, candB]) => {
-      if (distractors.length < 3 && candA !== ansPair.ar && candA !== revAnsAr && !distractors.some((x) => x[1] === candA)) {
-        const labelEn = candB.includes(':') ? `${candB} (${candA})` : candA;
-        distractors.push([labelEn, candA]);
+    const distractors = [[revAnsEn, revAnsAr]];
+    [d1, d2, ['شَجَاعَة : جُبْن', 'Bravery : Cowardice'], ['نَهَار : شَمْس', 'Day : Sun'], ['عِلْم : نُور', 'Knowledge : Light']].forEach(([candA, candB]) => {
+      if (distractors.length < 3 && candA !== ansPair.ar && candA !== revAnsAr && candB !== ansPair.en && candB !== revAnsEn
+        && !distractors.some((x) => x[1] === candA || x[0] === candB)) {
+        distractors.push([candB, candA]);
       }
     });
-    const ansEn = `${ansPair.en} (${ansPair.ar})`;
+    const ansEn = ansPair.en;
     const r = H.rotateChoices(ansEn, ansPair.ar, distractors.slice(0, 3), i);
     const ld = leadIns[i % leadIns.length];
     const fig = i % 3 === 1 ? {
       type: 'table', caption: `Bridge Relation Analysis Table #${i + 1}`,
       headers: ['Stem Pair', 'Relation Class', 'Order'],
-      rows: [[p.en, p.rel.nameEn, 'Right → Left']],
+      rows: [[p.en, p.rel.nameEn, 'Right -> Left']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول تحليل العلاقة رقم ${i + 1}`,
+      headers: ['الزوج الأصلي', 'نوع العلاقة', 'شرط الاتجاه'],
+      rows: [[p.ar, p.rel.nameAr, 'من اليمين لليسار']],
     } : undefined;
 
     items.push(H.buildItem({
       id: `qudv-an-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'analogy-match', domain, difficulty: diffAt(i),
-      text: `${fig ? 'Using the relationship analysis table, ' : ''}${ld[0]} <strong>${p.ar}</strong> (${p.en}).`,
+      text: `${fig ? 'Using the relationship analysis table, ' : ''}${ld[0]} <strong>${p.en}</strong>.`,
       text_ar: `${fig ? 'وفق الجدول المرجعي للعلاقة، ' : ''}${ld[1]} <strong>${p.ar}</strong>.`,
       ...r,
       sol: `Relation class is ${p.rel.nameEn} (${p.rel.bridgeEn}). "${ansPair.en}" preserves exact directionality, while "${revAnsEn}" reverses order.`,
@@ -426,6 +443,7 @@ function genCh1() {
       hints: ['Construct one active sentence linking the first stem word to the second.', 'Test directionality strictly right-to-left to filter reversed distractors.', `Verify both stem and target choice match exact relation precision (${p.rel.nameEn}).`],
       hints_ar: ['صغ جملة ربط واضحة من الكلمة الأولى إلى الثانية.', 'تحقق من تطابق اتجاه السهم واستبعد الأزواج المقلوبة فوراً.', `تأكد من اشتراك الزوج المختار في علاقة (${p.rel.nameAr}).`],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -438,23 +456,29 @@ function genCh2() {
   for (let i = 0; i < 160; i++) {
     const base = COMP_ITEMS[i % COMP_ITEMS.length];
     const frm = COMP_FRAMES[Math.floor(i / COMP_ITEMS.length) % COMP_FRAMES.length];
-    const r = H.rotateChoices(`${base[3]} (${base[2]})`, base[2], base[4].map(([ar, en]) => [`${en} (${ar})`, ar]), i);
+    const r = H.rotateChoices(base[3], base[2], base[4].map(([ar, en]) => [en, ar]), i);
     const fig = i % 3 === 0 ? {
       type: 'bars', title: `Clause Polarity Check Map #${i + 1}`,
       categories: ['Clause 1 Fit', 'Connector', 'Blank 2 Fit'], labels: ['Clause 1 Fit', 'Connector', 'Blank 2 Fit'],
       values: [90, 95, 90],
     } : undefined;
+    const figAr = fig ? {
+      type: 'bars', title: `مؤشر توافق شطري الجملة (${i + 1})`,
+      categories: ['الشطر الأول', 'الرابط', 'الشطر الثاني'], labels: ['الشطر الأول', 'الرابط', 'الشطر الثاني'],
+      values: [90, 95, 90],
+    } : undefined;
     items.push(H.buildItem({
       id: `qudv-cp-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'sentence-completion', domain, difficulty: diffAt(i),
-      text: `${frm[0]} Complete both blanks cleanly: "${base[1]}" — "${base[0]}"`,
+      text: `${frm[0]} Complete both blanks cleanly: "${base[1]}"`,
       text_ar: `${frm[1]} أكمل الفراغين بما يستقيم به المعنى: "${base[0]}"`,
       ...r,
-      sol: `Discourse connectors and grammatical agreement confirm "${base[3]}" (${base[2]}) satisfies both clauses cleanly without polarity contradiction.`,
+      sol: `Discourse connectors and grammatical agreement confirm "${base[3]}" satisfies both clauses cleanly without polarity contradiction.`,
       sol_ar: `الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (${base[2]}).`,
       hints: ['Check whether the clause connector preserves direction or flips contrast.', 'Test Blank 2 independently to eliminate mismatched choices rapidly.', 'Verify grammatical gender, number, and Arabic collocation idioms.'],
       hints_ar: ['افحص أداة الربط هل تفيد التعليل أم الاستدراك والتناقض.', 'جرّب الفراغ الثاني وحده أولاً لتصفية الخيارات المتعارضة.', 'تأكد من التطابق النحوي وحروف الجر للكلمتين معاً.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -468,7 +492,7 @@ function genCh3() {
     const b = CTX_BASES[i % CTX_BASES.length];
     const cx = CTX_CONTEXTS[Math.floor(i / CTX_BASES.length) % CTX_CONTEXTS.length];
     const arChoices = b[3].slice();
-    const enChoices = b[4].map((w, k) => `${w} (${b[3][k]})`);
+    const enChoices = b[4].slice();
     const ansW = arChoices[b[5]];
     const ansEn = enChoices[b[5]];
     const dist = [];
@@ -481,17 +505,23 @@ function genCh3() {
       headers: ['Option Role', 'Check Question'],
       rows: [['4 Highlighted Terms', 'Which antonym heals meaning?']],
     } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول فحص الاتساق السياقي (${i + 1})`,
+      headers: ['دور الخيارات', 'سؤال الفحص'],
+      rows: [['أربع كلمات محصورة', 'أي نقيض يصلح المعنى؟']],
+    } : undefined;
     items.push(H.buildItem({
       id: `qudv-cx-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'contextual-error', domain, difficulty: diffAt(i),
-      text: `${fig ? 'According to the audit table, during ' : 'During '}${cx[0]} (#${i + 1}), identify the SINGLE bracketed word breaking contextual truth: "${b[2]}" — "${b[1]}"`,
+      text: `${fig ? 'According to the audit table, during ' : 'During '}${cx[0]} (#${i + 1}), identify the SINGLE bracketed word breaking contextual truth: "${b[2]}"`,
       text_ar: `${fig ? 'وفق خطوات التحقق في الجدول ضمن ' : 'ضمن '}${cx[1]} (سؤال ${i + 1})، حدد الكلمة الشاذة سياقياً في العبارة الآتية: "${b[1]}"`,
       ...r,
-      sol: `Replacing bracketed word "${ansEn}" with its antonym (${b[6]}) transforms the contradictory statement into coherent wisdom.`,
+      sol: `Replacing bracketed word "${ansEn}" with its antonym (${b[7]}) transforms the contradictory statement into coherent wisdom.`,
       sol_ar: `استبدال الكلمة المخطئة (${ansW}) بنقيضها (${b[6]}) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات.`,
       hints: ['Split the sentence at every comma or contrasting connector.', 'Test replacing each bracketed choice with its direct antonym.', 'Ensure negative-truth sentences do not trick you into flagging a true negative word.'],
       hints_ar: ['قسّم العبارة عند الفواصل وأدوات الربط إلى وحدات قصيرة.', 'استبدل كل كلمة مظللة بضدها لتكتشف الكلمة التي يلتئم بها المعنى.', 'انتبه لأدوات النفي والإنكار التي قد تغيّر توقعك في الجملة.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -502,29 +532,29 @@ function genCh4() {
   const topic_id = 'qudv-odd-word', domain = DOMAINS.oddWord;
   const items = [];
   const quartets = [
-    ['Raptors vs Pigeon', ['صقر', 'نسر', 'بومة', 'حمامة'], ['Falcon', 'Eagle', 'Owl', 'Pigeon'], 3, 'First three are birds of prey (طيور جارحة); pigeon is peaceful non-raptor.', 'الصقر والنسر والبومة طيور جارحة، أما الحمامة فأليف غير جارح.'],
-    ['Hijri vs Syriac Month', ['محرم', 'صفر', 'رجب', 'نيسان'], ['Muharram', 'Safar', 'Rajab', 'Nisan/April'], 3, 'First three are lunar Hijri months; Nisan is a solar calendar month.', 'الأشهر الثلاثة الأولى هجرية قمرية، ونيسان شهر شمسي.'],
-    ['Metals vs Diamond', ['ذهب', 'فضة', 'نحاس', 'ماس'], ['Gold', 'Silver', 'Copper', 'Diamond'], 3, 'Gold, silver, and copper are metallic elements; diamond is a carbon gemstone.', 'الثلاثة الأولى معادن فلزية، بينما الماس حجر كريم غير فلزي.'],
-    ['Seasons vs Cloud', ['ربيع', 'شتاء', 'خريف', 'غيم'], ['Spring', 'Winter', 'Autumn', 'Cloud'], 3, 'First three are calendar seasons; Cloud is a weather phenomenon.', 'الثلاثة الأولى فصول سنة، والغيم ظاهرة جوية.'],
-    ['Generosity vs Stinginess', ['كرم', 'جود', 'عطاء', 'شُحّ'], ['Generosity', 'Bounty', 'Giving', 'Stinginess'], 3, 'First three express giving virtues; Shuhh is extreme miserliness.', 'الثلاثة الأولى مترادفات للسخاء، والشحّ بخل شديد.'],
-    ['Capitals vs Jeddah', ['الرياض', 'القاهرة', 'مسقط', 'جدة'], ['Riyadh', 'Cairo', 'Muscat', 'Jeddah'], 3, 'Riyadh, Cairo, Muscat are national capitals; Jeddah is a coastal commercial city.', 'الثلاث الأولى عواصم عربية، وجدة مدينة ساحلية وليست عاصمة.'],
-    ['Senses vs Heart', ['عين', 'أذن', 'أنف', 'قلب'], ['Eye', 'Ear', 'Nose', 'Heart'], 3, 'Eye, ear, nose are external head sensory organs; Heart is an internal thoracic organ.', 'الأعضاء الثلاثة الأولى حواس ظاهرة بالرأس، والقلب عضو داخلي بالصدر.'],
-    ['Prose Genres vs Poem', ['قصة', 'رواية', 'مسرحية', 'قصيدة'], ['Short Story', 'Novel', 'Play', 'Poem'], 3, 'Story, Novel, Play are prose forms; Poem belongs to metrical poetry.', 'الأولى فنون نثرية، والقصيدة شعر موزون مقفى.'],
-    ['Planets vs Sun', ['المريخ', 'زحل', 'المشتري', 'الشمس'], ['Mars', 'Saturn', 'Jupiter', 'Sun'], 3, 'First three are planets orbiting the star; the Sun is a self-luminous star.', 'الثلاثة كواكب سيارة، والشمس نجم مضيء بذاته.'],
-    ['Carnivores vs Gazelle', ['أسد', 'نمر', 'فهد', 'غزال'], ['Lion', 'Tiger', 'Cheetah', 'Gazelle'], 3, 'First three are felines/carnivores; Gazelle is a herbivore.', 'الأولى من فصيلة السنوريات المفترسة، والغزال عاشب مسالم.'],
-    ['Citrus vs Date', ['برتقال', 'ليمون', 'يوسفي', 'تمر'], ['Orange', 'Lemon', 'Tangerine', 'Date'], 3, 'First three are citrus fruits; Dates grow on palm trees.', 'الثلاث الأولى من الحمضيات، والتمر من ثمار النخيل.'],
-    ['Cutting Tools vs Hammer', ['سكين', 'سيف', 'منشار', 'مطرقة'], ['Knife', 'Sword', 'Saw', 'Hammer'], 3, 'First three operate via sharp cutting edges; Hammer acts via blunt impact.', 'الأدوات الثلاث الأولى تقطع بالحدّ، والمطرقة تدق بالطرق.'],
-    ['Virtues vs Envy', ['صدق', 'أمانة', 'وفاء', 'حسد'], ['Honesty', 'Trust', 'Loyalty', 'Envy'], 3, 'First three are honorable traits; Envy is a destructive vice.', 'الثلاث الأولى أخلاق فاضلة، والحسد صفة ذميمة.'],
-    ['Water Bodies vs Desert', ['بحر', 'نهر', 'محيط', 'صحراء'], ['Sea', 'River', 'Ocean', 'Desert'], 3, 'First three are aquatic bodies; Desert is arid land.', 'الثلاث الأولى مسطحات مائية، والصحراء يابسة قاحلة.'],
-    ['Writing Tools vs Eraser', ['قلم', 'فرشاة', 'ريشة', 'ممحاة'], ['Pen', 'Brush', 'Quill', 'Eraser'], 3, 'First three apply ink/paint onto surfaces; Eraser removes marks.', 'الثلاث الأولى أدوات كتابة ورسم، والممحاة للإزالة.'],
-    ['Time Units vs Meter', ['ثانية', 'دقيقة', 'ساعة', 'متر'], ['Second', 'Minute', 'Hour', 'Meter'], 3, 'First three measure time duration; Meter measures length.', 'الثلاث الأولى وحدات زمن، والمتر وحدة طول.'],
-    ['Geometry Shapes vs Mass', ['مثلث', 'مربع', 'دائرة', 'كتلة'], ['Triangle', 'Square', 'Circle', 'Mass'], 3, 'First three are 2D plane geometric figures; Mass is a physical property.', 'الأولى أشكال هندسية مستوية، والكتلة خاصية فيزيائية.'],
-    ['Wind Instruments vs Oud', ['ناي', 'مزمار', 'بوق', 'عود'], ['Ney Flute', 'Mizmar', 'Trumpet', 'Oud'], 3, 'First three are wind instruments; Oud is a stringed instrument.', 'الثلاث الأولى آلات نفخ هوائية، والعود آلة وترية.'],
-    ['Prayer Pillars vs Fast', ['فجر', 'ظهر', 'عصر', 'صوم'], ['Fajr', 'Dhuhr', 'Asr', 'Fasting'], 3, 'First three are daily obligatory prayers; Fasting is a distinct pillar.', 'الأولى صلوات مفروضة، والصوم ركن مستقل آخر.'],
-    ['Cardinals vs Above', ['شمال', 'جنوب', 'شرق', 'أمام'], ['North', 'South', 'East', 'In Front'], 3, 'First three are fixed geographic compass cardinal points; In Front is relative to viewer.', 'الأولى اتجاهات جغرافية ثابتة، وأمام اتجاه نسبي.'],
+    ['Raptors vs Pigeon', 'الطيور الجارحة مقابل الحمامة', ['صقر', 'نسر', 'بومة', 'حمامة'], ['Falcon', 'Eagle', 'Owl', 'Pigeon'], 3, 'First three are birds of prey; pigeon is peaceful non-raptor.', 'الصقر والنسر والبومة طيور جارحة، أما الحمامة فأليف غير جارح.'],
+    ['Hijri vs Syriac Month', 'الأشهر الهجرية مقابل نيسان', ['محرم', 'صفر', 'رجب', 'نيسان'], ['Muharram', 'Safar', 'Rajab', 'Nisan/April'], 3, 'First three are lunar Hijri months; Nisan is a solar calendar month.', 'الأشهر الثلاثة الأولى هجرية قمرية، ونيسان شهر شمسي.'],
+    ['Metals vs Diamond', 'المعادن الفلزية مقابل الماس', ['ذهب', 'فضة', 'نحاس', 'ماس'], ['Gold', 'Silver', 'Copper', 'Diamond'], 3, 'Gold, silver, and copper are metallic elements; diamond is a carbon gemstone.', 'الثلاثة الأولى معادن فلزية، بينما الماس حجر كريم غير فلزي.'],
+    ['Seasons vs Cloud', 'فصول السنة مقابل الغيم', ['ربيع', 'شتاء', 'خريف', 'غيم'], ['Spring', 'Winter', 'Autumn', 'Cloud'], 3, 'First three are calendar seasons; Cloud is a weather phenomenon.', 'الثلاثة الأولى فصول سنة، والغيم ظاهرة جوية.'],
+    ['Generosity vs Stinginess', 'السخاء مقابل الشح', ['كرم', 'جود', 'عطاء', 'شُحّ'], ['Generosity', 'Bounty', 'Giving', 'Stinginess'], 3, 'First three express giving virtues; Stinginess is extreme miserliness.', 'الثلاثة الأولى مترادفات للسخاء، والشحّ بخل شديد.'],
+    ['Capitals vs Jeddah', 'العواصم العربية مقابل جدة', ['الرياض', 'القاهرة', 'مسقط', 'جدة'], ['Riyadh', 'Cairo', 'Muscat', 'Jeddah'], 3, 'Riyadh, Cairo, Muscat are national capitals; Jeddah is a coastal commercial city.', 'الثلاث الأولى عواصم عربية، وجدة مدينة ساحلية وليست عاصمة.'],
+    ['Senses vs Heart', 'الحواس الظاهرة مقابل القلب', ['عين', 'أذن', 'أنف', 'قلب'], ['Eye', 'Ear', 'Nose', 'Heart'], 3, 'Eye, ear, nose are external head sensory organs; Heart is an internal thoracic organ.', 'الأعضاء الثلاثة الأولى حواس ظاهرة بالرأس، والقلب عضو داخلي بالصدر.'],
+    ['Prose Genres vs Poem', 'الفنون النثرية مقابل القصيدة', ['قصة', 'رواية', 'مسرحية', 'قصيدة'], ['Short Story', 'Novel', 'Play', 'Poem'], 3, 'Story, Novel, Play are prose forms; Poem belongs to metrical poetry.', 'الأولى فنون نثرية، والقصيدة شعر موزون مقفى.'],
+    ['Planets vs Sun', 'الكواكب السيارة مقابل الشمس', ['المريخ', 'زحل', 'المشتري', 'الشمس'], ['Mars', 'Saturn', 'Jupiter', 'Sun'], 3, 'First three are planets orbiting the star; the Sun is a self-luminous star.', 'الثلاثة كواكب سيارة، والشمس نجم مضيء بذاته.'],
+    ['Carnivores vs Gazelle', 'المفترسات مقابل الغزال', ['أسد', 'نمر', 'فهد', 'غزال'], ['Lion', 'Tiger', 'Cheetah', 'Gazelle'], 3, 'First three are felines/carnivores; Gazelle is a herbivore.', 'الأولى من فصيلة السنوريات المفترسة، والغزال عاشب مسالم.'],
+    ['Citrus vs Date', 'الحمضيات مقابل التمر', ['برتقال', 'ليمون', 'يوسفي', 'تمر'], ['Orange', 'Lemon', 'Tangerine', 'Date'], 3, 'First three are citrus fruits; Dates grow on palm trees.', 'الثلاث الأولى من الحمضيات، والتمر من ثمار النخيل.'],
+    ['Cutting Tools vs Hammer', 'أدوات القطع مقابل المطرقة', ['سكين', 'سيف', 'منشار', 'مطرقة'], ['Knife', 'Sword', 'Saw', 'Hammer'], 3, 'First three operate via sharp cutting edges; Hammer acts via blunt impact.', 'الأدوات الثلاث الأولى تقطع بالحدّ، والمطرقة تدق بالطرق.'],
+    ['Virtues vs Envy', 'الأخلاق الفاضلة مقابل الحسد', ['صدق', 'أمانة', 'وفاء', 'حسد'], ['Honesty', 'Trust', 'Loyalty', 'Envy'], 3, 'First three are honorable traits; Envy is a destructive vice.', 'الثلاث الأولى أخلاق فاضلة، والحسد صفة ذميمة.'],
+    ['Water Bodies vs Desert', 'المسطحات المائية مقابل الصحراء', ['بحر', 'نهر', 'محيط', 'صحراء'], ['Sea', 'River', 'Ocean', 'Desert'], 3, 'First three are aquatic bodies; Desert is arid land.', 'الثلاث الأولى مسطحات مائية، والصحراء يابسة قاحلة.'],
+    ['Writing Tools vs Eraser', 'أدوات الكتابة مقابل الممحاة', ['قلم', 'فرشاة', 'ريشة', 'ممحاة'], ['Pen', 'Brush', 'Quill', 'Eraser'], 3, 'First three apply ink/paint onto surfaces; Eraser removes marks.', 'الثلاث الأولى أدوات كتابة ورسم، والممحاة للإزالة.'],
+    ['Time Units vs Meter', 'وحدات الزمن مقابل المتر', ['ثانية', 'دقيقة', 'ساعة', 'متر'], ['Second', 'Minute', 'Hour', 'Meter'], 3, 'First three measure time duration; Meter measures length.', 'الثلاث الأولى وحدات زمن، والمتر وحدة طول.'],
+    ['Geometry Shapes vs Mass', 'الأشكال الهندسية مقابل الكتلة', ['مثلث', 'مربع', 'دائرة', 'كتلة'], ['Triangle', 'Square', 'Circle', 'Mass'], 3, 'First three are 2D plane geometric figures; Mass is a physical property.', 'الأولى أشكال هندسية مستوية، والكتلة خاصية فيزيائية.'],
+    ['Wind Instruments vs Oud', 'آلات النفخ مقابل العود', ['ناي', 'مزمار', 'بوق', 'عود'], ['Ney Flute', 'Mizmar', 'Trumpet', 'Oud'], 3, 'First three are wind instruments; Oud is a stringed instrument.', 'الثلاث الأولى آلات نفخ هوائية، والعود آلة وترية.'],
+    ['Prayer Pillars vs Fast', 'الصلوات المفروضة مقابل الصوم', ['فجر', 'ظهر', 'عصر', 'صوم'], ['Fajr', 'Dhuhr', 'Asr', 'Fasting'], 3, 'First three are daily obligatory prayers; Fasting is a distinct pillar.', 'الأولى صلوات مفروضة، والصوم ركن مستقل آخر.'],
+    ['Cardinals vs Above', 'الاتجاهات الثابتة مقابل أمام', ['شمال', 'جنوب', 'شرق', 'أمام'], ['North', 'South', 'East', 'In Front'], 3, 'First three are fixed geographic compass cardinal points; In Front is relative to viewer.', 'الأولى اتجاهات جغرافية ثابتة، وأمام اتجاه نسبي.'],
   ];
   const assocPairs = [
-    ['غِمْد', 'Scabbard', ['سَيْف', 'رُمْح', 'دِرْع', 'خُوذَة'], ['Sword', 'Spear', 'Shield', 'Helmet'], 'The scabbard fits strictly to sheathe a Sword (سيف).', 'الغمد جفير مخصص لحفظ السيف تحديداً.'],
+    ['غِمْد', 'Scabbard', ['سَيْف', 'رُمْح', 'دِرْع', 'خُوذَة'], ['Sword', 'Spear', 'Shield', 'Helmet'], 'The scabbard fits strictly to sheathe a Sword.', 'الغمد جفير مخصص لحفظ السيف تحديداً.'],
     ['يَعْسُوب', 'Ya’sub (Leader Bee)', ['نَحْل', 'نَمْل', 'أُسُود', 'صُقُور'], ['Bees', 'Ants', 'Lions', 'Falcons'], 'In Classical Arabic, Ya’sub designates the leader/queen of Bees.', 'اليعسوب هو ملك النحل ورئيس خليته في الفصحى.'],
     ['عِرْنِين', 'Irnin (Nose Bridge)', ['أَنْف', 'أُذُن', 'عَيْن', 'كَفّ'], ['Nose', 'Ear', 'Eye', 'Palm'], 'Irnin denotes the upper prominent ridge of the Nose.', 'العرنين مقدّم الأنف وموضع العزة والشمم.'],
     ['جَعْبَة', 'Quiver', ['سِهَام', 'دُرُوع', 'سُيُوف', 'فُؤُوس'], ['Arrows', 'Armors', 'Swords', 'Axes'], 'A quiver holds Arrows exclusively.', 'الجعبة الكنانة المخصصة لجمع السهام.'],
@@ -551,27 +581,32 @@ function genCh4() {
     if (i < 80) {
       const q = quartets[i % quartets.length];
       const round = Math.floor(i / quartets.length) + 1;
-      const outAr = q[1][q[3]];
-      const outEn = `${q[2][q[3]]} (${outAr})`;
+      const outAr = q[2][q[4]];
+      const outEn = q[3][q[4]];
       const dist = [];
       for (let j = 0; j < 4; j++) {
-        if (j !== q[3]) dist.push([`${q[2][j]} (${q[1][j]})`, q[1][j]]);
+        if (j !== q[4]) dist.push([q[3][j], q[2][j]]);
       }
       const r = H.rotateChoices(outEn, outAr, dist, i);
       const fig = i % 2 === 0 ? {
         type: 'venn', labelA: `${q[0]} Trio`, labelB: 'Outlier', label_a: `${q[0]} Trio`, label_b: 'Outlier',
         onlyA: 3, onlyB: 1, only_a: 3, only_b: 1, both: 0, neither: 0,
       } : undefined;
+      const figAr = fig ? {
+        type: 'venn', labelA: q[1], labelB: 'المفردة الشاذة', label_a: q[1], label_b: 'المفردة الشاذة',
+        onlyA: 3, onlyB: 1, only_a: 3, only_b: 1, both: 0, neither: 0,
+      } : undefined;
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'odd-word-taxonomy', domain, difficulty: diffAt(i),
-        text: `[Qiyas Drill S${round}-${i + 1}] Select the Odd-One-Out lacking the shared class property among: ${q[2].map((w, k) => `${w} (${q[1][k]})`).join(' · ')}.`,
-        text_ar: `[تمرين المفردة الشاذة ${round}-${i + 1}] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: ${q[1].join(' · ')}.`,
+        text: `[Qiyas Drill S${round}-${i + 1}] Select the Odd-One-Out lacking the shared class property among: ${q[3].join(' · ')}.`,
+        text_ar: `[تمرين المفردة الشاذة ${round}-${i + 1}] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: ${q[2].join(' · ')}.`,
         ...r,
-        sol: `${q[4]} Hence "${outEn}" is the unique outlier.`,
-        sol_ar: `${q[5]} ولذا تكون (${outAr}) هي المفردة الشاذة.`,
+        sol: `${q[5]} Hence "${outEn}" is the unique outlier.`,
+        sol_ar: `${q[6]} ولذا تكون (${outAr}) هي المفردة الشاذة.`,
         hints: ['Identify an exact scientific or semantic feature linking 3 terms.', 'Check subcategories (diet, habitat, literary genre, polarity) rather than broad guesses.', 'Confirm the 4th word definitively breaks that rule.'],
         hints_ar: ['ابحث عن صفة موضوعية تجمع ثلاث كلمات معاً بدقة.', 'انتقل للدائرة التصنيفية الأضيق إذا بدت الأربعة في مجال عام واحد.', 'تأكد أن الكلمة المختارة تخرج تماماً عن القاعدة الجامعة للثلاث.'],
         figure: fig,
+        figure_ar: figAr,
         idx: i,
       }));
     } else {
@@ -579,17 +614,22 @@ function genCh4() {
       const a = assocPairs[idx % assocPairs.length];
       const round = Math.floor(idx / assocPairs.length) + 1;
       const ansAr = a[2][0];
-      const ansEn = `${a[3][0]} (${ansAr})`;
-      const dist = [1, 2, 3].map((k) => [`${a[3][k]} (${a[2][k]})`, a[2][k]]);
+      const ansEn = a[3][0];
+      const dist = [1, 2, 3].map((k) => [a[3][k], a[2][k]]);
       const r = H.rotateChoices(ansEn, ansAr, dist, i);
       const fig = i % 2 === 1 ? {
         type: 'table', caption: `Association Screening Table #${i + 1}`,
         headers: ['Prompt Term', 'Task Mode'],
-        rows: [[`${a[1]} (${a[0]})`, 'Select Direct Partner']],
+        rows: [[a[1], 'Select Direct Partner']],
+      } : undefined;
+      const figAr = fig ? {
+        type: 'table', caption: `جدول فحص الارتباط (${i + 1})`,
+        headers: ['المفردة الرئيسة', 'نوع المطلوب'],
+        rows: [[a[0], 'تحديد القرين الأوثق']],
       } : undefined;
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'word-association', domain, difficulty: diffAt(i),
-        text: `${fig ? 'From the table prompt ' : ''}[Association Set A${round}-${i + 1}] Which choice holds the closest natural or classical link with <strong>${a[0]}</strong> (${a[1]})?`,
+        text: `${fig ? 'From the table prompt ' : ''}[Association Set A${round}-${i + 1}] Which choice holds the closest natural or classical link with <strong>${a[1]}</strong>?`,
         text_ar: `${fig ? 'وفق الجدول في مجموعة الارتباط ' : '[الارتباط والاختلاف '}${round}-${i + 1}] أي الكلمات الآتية ترتبط بأوثق علاقة مع كلمة <strong>${a[0]}</strong>؟`,
         ...r,
         sol: `${a[4]} Therefore "${ansEn}" associates closest.`,
@@ -597,6 +637,7 @@ function genCh4() {
         hints: ['Define the classical or functional essence of the prompt word.', 'Filter out tangentially thematic words that lack direct structural ties.', 'Confirm exact Arabic philological usage.'],
         hints_ar: ['تذكّر المعنى الفصيح أو الوظيفي الدقيق لرأس السؤال.', 'استبعد الكلمات البعيدة التي لا تمس ماهية اللفظ ووظيفته.', 'اختر الكلمة المتصلة مباشرة بتعريف الأصل.'],
         figure: fig,
+        figure_ar: figAr,
         idx: i,
       }));
     }
@@ -610,18 +651,18 @@ function genCh5() {
   const passages = [
     {
       ar: 'تأوي الشعاب المرجانية ربع الكائنات البحرية رغم تغطيتها أقل من ١٪ من قاع المحيطات، غير أن ارتفاع حرارة المياه وحموضتها يهددها اليوم بالابيضاض وفقدان التنوع الحيوي.',
-      en: 'Coral reefs shelter 25% of marine life while covering under 1% of the seafloor, yet warming and ocean acidification now threaten widespread bleaching and biodiversity loss.',
+      en: 'Coral reefs shelter 25% of marine life while covering under 1% of the seafloor, yet warming and ocean acidification now threaten them with bleaching and biodiversity loss.',
       title: ['Importance of Coral Reefs & Environmental Threats', 'أهمية الشعاب المرجانية وتهديداتها البيئية'],
       titleTrap: [['Deep Sea Submarine Cables', 'كابلات الأعماق البحرية'], ['Desert Palm Cultivation', 'زراعة النخيل الصحراوية'], ['All Coral Reefs Died Centuries Ago', 'اندثار الشعاب قبل قرون']],
-      pronQ: ['To what noun does "يهددها" (threatens them) refer?', 'إلى أي اسم يعود الضمير (ها) في كلمة "يهددها"؟'],
-      pronA: ['Coral reefs (الشعاب المرجانية)', 'الشعاب المرجانية'],
-      pronTrap: [['Oceans (المحيطات)', 'المحيطات'], ['Water heat (حرارة المياه)', 'حرارة المياه'], ['Submarine rocks (صخور القاع)', 'صخور القاع']],
+      pronQ: ['To what noun phrase does "them" in "threaten them" refer?', 'إلى أي اسم يعود الضمير (ها) في كلمة "يهددها"؟'],
+      pronA: ['Coral reefs', 'الشعاب المرجانية'],
+      pronTrap: [['Oceans', 'المحيطات'], ['Water heat', 'حرارة المياه'], ['Submarine rocks', 'صخور القاع']],
       infQ: ['Which inference faithfully reflects the bounded claim of the passage?', 'أي استنتاج يطابق ما ورد في النص دون مبالغة؟'],
       infA: ['Coral reefs pack high ecological importance into a tiny seafloor footprint yet face active thermal risk', 'تؤدي الشعاب دوراً بيئياً ضخماً في مساحة ضئيلة وتواجه خطراً حرارياً قائماً'],
       infTrap: [['Every marine creature lives exclusively on coral reefs', 'كل الكائنات البحرية تعيش حصراً في الشعاب'], ['All coral reefs have already gone extinct completely', 'انقرضت جميع الشعاب المرجانية بالكامل'], ['Ocean warmth restores coral biodiversity permanently', 'تزيد حرارة المحيط تنوع المرجان دائماً']],
-      linkQ: ['What rhetorical relation connects "غير أن ارتفاع حرارة المياه يهددها" to the opening clause?', 'ما علاقة جملة "غير أن ارتفاع حرارة المياه يهددها" بما قبلها؟'],
-      linkA: ['Qualification / Threat Contrast (استدراك ومقابلة)', 'استدراك ومقابلة'],
-      linkTrap: [['Chronological Year Sum (جمع سنوات)', 'تفصيل أرقام زمنية'], ['Elaboration of Reef Fish Lists (تفصيل أنواع الأسماك)', 'تعداد أنواع الأسماك'], ['Direct Synonym Repetition (ترادف)', 'تكرار ترادفي']],
+      linkQ: ['What rhetorical relation connects "yet warming and ocean acidification now threaten them" to the opening clause?', 'ما علاقة جملة "غير أن ارتفاع حرارة المياه يهددها" بما قبلها؟'],
+      linkA: ['Qualification / Threat Contrast', 'استدراك ومقابلة'],
+      linkTrap: [['Chronological Year Sum', 'تفصيل أرقام زمنية'], ['Elaboration of Reef Fish Lists', 'تعداد أنواع الأسماك'], ['Direct Synonym Repetition', 'تكرار ترادفي']],
     },
     {
       ar: 'تُسهم الأشجار المزروعة حول المزارع في صدّ الرياح السريعة وتثبيت التربة السطحية؛ إذ تخفّف التبخر وتحافظ على رطوبة الجذور في المواسم الجافة.',
@@ -632,25 +673,25 @@ function genCh5() {
       pronA: ['To cut wind velocity, anchor soil, and conserve root moisture', 'لصدّ الرياح وتثبيت التربة وحفظ رطوبة الجذور'],
       pronTrap: [['To block sunlight completely from crops', 'لحجب ضوء الشمس نهائياً عن المحاصيل'], ['To drain groundwater aquifers rapidly', 'لاستنزاف المياه الجوفية سريعاً'], ['To eliminate soil minerals entirely', 'لإزالة معادن التربة تماماً']],
       infQ: ['As windbreak tree density around arid farms increases smoothly, how does soil moisture retention change?', 'وفق النص، ما العلاقة بين تشجير المصدات حول المزارع والاحتفاظ برطوبة التربة؟'],
-      infA: ['Direct relationship (علاقة طردية): denser windbreaks conserve greater moisture', 'علاقة طردية (زيادة التشجير تحفظ الرطوبة)'],
+      infA: ['Direct relationship: denser windbreaks conserve greater moisture', 'علاقة طردية (زيادة التشجير تحفظ الرطوبة)'],
       infTrap: [['Inverse relationship: windbreaks dry out roots', 'علاقة عكسية: الأشجار تجفف الجذور'], ['Unrelated random fluctuation', 'لا توجد أي علاقة علمية'], ['Windbreaks accelerate soil erosion steadily', 'تُسرّع المصدات تعرية التربة']],
-      linkQ: ['Classify the relationship of "إذ تخفّف التبخر وتحافظ على الرطوبة" to the previous statement.', 'ما علاقة عبارة "إذ تخفّف التبخر وتحافظ على الرطوبة" بما قبلها؟'],
-      linkA: ['Causal Explanation / Justification (تعليل)', 'تعليل (بيان السبب)'],
-      linkTrap: [['Contradiction / Negation (تضاد)', 'نفي وتضاد'], ['Unrelated Digression (استطراد بعيد)', 'استطراد بعيد عن السياق'], ['Quantitative Time Contrast (فرق قرون)', 'مقارنة عقود زمنية']],
+      linkQ: ['Classify the relationship of "because they curtail evaporation and retain root moisture" to the previous statement.', 'ما علاقة عبارة "إذ تخفّف التبخر وتحافظ على الرطوبة" بما قبلها؟'],
+      linkA: ['Causal Explanation / Justification', 'تعليل (بيان السبب)'],
+      linkTrap: [['Contradiction / Negation', 'نفي وتضاد'], ['Unrelated Digression', 'استطراد بعيد عن السياق'], ['Quantitative Time Contrast', 'مقارنة عقود زمنية']],
     },
     {
       ar: 'يتميز النوم العميق بفوائد حيوية متعددة؛ منها ترميم الأنسجة التالفة، وتعزيز تثبيت الذاكرة، وتنظيم الإفرازات الهرمونية اليومية.',
       en: 'Deep sleep provides vital physiological benefits; among them are tissue restoration, memory consolidation, and daily hormonal regulation.',
       title: ['Physiological Benefits of Deep Sleep', 'الفوائد الحيوية للنوم العميق'],
       titleTrap: [['History of Bed Frames', 'تاريخ صناعة الأسِرّة'], ['Sports Stadium Lighting Design', 'إضاءة الملاعب الرياضية'], ['Replacing Water With Caffeine', 'استبدال الماء بالمنبهات']],
-      pronQ: ['Which grammatical antecedent matches "منها" (among them)?', 'علامَ يعود الضمير (ها) في عبارة "منها ترميم الأنسجة"؟'],
-      pronA: ['Vital benefits (فوائد حيوية متعددة)', 'الفوائد الحيوية المتعددة'],
-      pronTrap: [['Hormones alone (الهرمونات فقط)', 'الهرمونات وحدها'], ['Daily schedules (الساعات اليومية)', 'المواعيد اليومية'], ['Damaged muscles (الأنسجة التالفة)', 'الأنسجة التالفة']],
+      pronQ: ['Which grammatical antecedent matches "them" in "among them"?', 'علامَ يعود الضمير (ها) في عبارة "منها ترميم الأنسجة"؟'],
+      pronA: ['Vital physiological benefits', 'الفوائد الحيوية المتعددة'],
+      pronTrap: [['Hormones alone', 'الهرمونات وحدها'], ['Daily schedules', 'المواعيد اليومية'], ['Damaged tissues', 'الأنسجة التالفة']],
       infQ: ['Which stance characterizes the author’s tone in presenting these physiological findings?', 'بماذا يتصف أسلوب الكاتب في عرض فوائد النوم العميق؟'],
-      infA: ['Objective informative exposition (علمي تقريري موضوعي)', 'علمي موضوعي تقريري'],
+      infA: ['Objective informative exposition', 'علمي موضوعي تقريري'],
       infTrap: [['Skeptical sarcasm against medicine', 'ساخر ومشكك في الطب'], ['Fearful panic and alarmism', 'انفعالي متشائم'], ['Poetic exaggeration dismissing research', 'مبالغة عاطفية بعيدة عن العلم']],
-      linkQ: ['Determine the structural connection of "منها ترميم الأنسجة، وتعزيز الذاكرة، وتنظيم الهرمونات" to the opening clause.', 'ما علاقة جملة "منها ترميم الأنسجة وتعزيز الذاكرة وتنظيم الهرمونات" بما قبلها؟'],
-      linkA: ['Detailed Enumeration after Summary (تفصيل بعد إجمال)', 'تفصيل بعد إجمال'],
+      linkQ: ['Determine the structural connection of "tissue restoration, memory consolidation, and daily hormonal regulation" to the opening clause.', 'ما علاقة جملة "منها ترميم الأنسجة وتعزيز الذاكرة وتنظيم الهرمونات" بما قبلها؟'],
+      linkA: ['Detailed Enumeration after Summary', 'تفصيل بعد إجمال'],
       linkTrap: [['Chronological Year Conversion', 'تحويل سنوي عددي'], ['Hostile Refutation', 'رفض ونقض مطلق'], ['Conditional Restriction', 'شرط حصري مانع']],
     },
     {
@@ -658,15 +699,15 @@ function genCh5() {
       en: 'Rock salt is noted for moisture absorption, so ancient peoples used it to preserve food, since dehydration suppresses harmful microbial growth.',
       title: ['Rock Salt Moisture Absorption in Food Preservation', 'دور الملح الصخري في حفظ الأغذية'],
       titleTrap: [['Gold Mining in Ancient Rivers', 'التنقيب عن الذهب قديماً'], ['Modern Aviation Fuel Engineering', 'وقود الطائرات النفاثة'], ['Why Salt Poisoned Every Ocean', 'لماذا يضر الملح بكل البحار']],
-      pronQ: ['In "استعمله القدماء" (the ancients used it), identify the antecedent of "-hu".', 'في عبارة "استعمله القدماء"، إلى أي كلمة يعود الضمير المتصل (الهاء)؟'],
-      pronA: ['Rock salt (الملح الصخري)', 'الملح الصخري'],
-      pronTrap: [['Food spoilage (فساد الأغذية)', 'تلف الأطعمة'], ['Microbes (الميكروبات)', 'الميكروبات'], ['Moisture (الرطوبة)', 'الرطوبة']],
+      pronQ: ['In "ancient peoples used it to preserve food", identify the antecedent of "it".', 'في عبارة "استعمله القدماء"، إلى أي كلمة يعود الضمير المتصل (الهاء)؟'],
+      pronA: ['Rock salt', 'الملح الصخري'],
+      pronTrap: [['Food spoilage', 'تلف الأطعمة'], ['Microbes', 'الميكروبات'], ['Moisture', 'الرطوبة']],
       infQ: ['Why did salt preservation slow microbial spoilage according to the passage?', 'لماذا أسهم التمليح في إبطاء تلف الطعام وفق النص؟'],
       infA: ['Because drawing out moisture creates dryness preventing microbial multiplication', 'لأن امتصاص الرطوبة وجفاف الوسط يكبح تكاثر الميكروبات'],
       infTrap: [['Because salt adds vitamin C to preserved meat', 'لأن الملح يضيف فيتامينات للحوم'], ['Because ancients froze all grains inside salt mines', 'لأن القدماء جمّدوا الحبوب في المناجم'], ['Because bacteria consume rock salt exclusively', 'لأن البكتيريا تتغذى على الملح وحده']],
-      linkQ: ['Identify the connective relation of "لذلك استعمله القدماء في حفظ الأطعمة" to rock salt absorbing moisture.', 'ما علاقة عبارة "لذلك استعمله القدماء" بجملة قدرة الملح على امتصاص الرطوبة؟'],
-      linkA: ['Result / Consequence (نتيجة)', 'نتيجة لما قبلها'],
-      linkTrap: [['Contradictory Paradox (تناقض)', 'تناقض دلالي'], ['Empty Digression', 'استطراد غير متصل'], ['Synonym Substitution', 'ترادف لفظي']],
+      linkQ: ['Identify the connective relation of "so ancient peoples used it to preserve food" to rock salt absorbing moisture.', 'ما علاقة عبارة "لذلك استعمله القدماء" بجملة قدرة الملح على امتصاص الرطوبة؟'],
+      linkA: ['Result / Consequence', 'نتيجة لما قبلها'],
+      linkTrap: [['Contradictory Paradox', 'تناقض دلالي'], ['Empty Digression', 'استطراد غير متصل'], ['Synonym Substitution', 'ترادف لفظي']],
     },
   ];
 
@@ -701,18 +742,24 @@ function genCh5() {
         categories: ['Category Target', 'Other Sample'], labels: ['Category Target', 'Other Sample'],
         values: [ans, n - ans],
       };
+      const figAr = {
+        type: 'bars', title: `إحصاء ${ctxAr} (${i + 1})`,
+        categories: ['الفئة المستهدفة', 'بقية العينة'], labels: ['الفئة المستهدفة', 'بقية العينة'],
+        values: [ans, n - ans],
+      };
       const dist = H.makeNumericDistractorsPure(ans, '', '');
       const r = H.rotateChoices(`\\(${ans}\\)`, `\\(${ans}\\)`, dist, i);
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'reading-data-chart', domain, difficulty: diffAt(i),
         text: `[${ctxEn} R${round}-${i + 1}] Based on the text excerpt: "${p.en}" A companion sample of ${n} cases observes ${pct}% displaying the primary passage trait (see bar chart). How many cases show this trait?`,
-        text_ar: `[${ctxAr} نموذج ${round}-${i + 1}] ورد في القطعة: "${p.ar}" وفي عينة مصاحبة قوامها ${n} حالة، حققت ${pct}% السمة الرئيسة في النص (انظر الرسم البياني). كم عدد هذه الحالات؟`,
+        text_ar: `[${ctxAr} نموذج ${round}-${i + 1}] ورد في القطعة: "${p.ar}" وفي عينة مصاحبة قوامها ${n} حالة، حققت ${pct}٪ السمة الرئيسة في النص (انظر الرسم البياني). كم عدد هذه الحالات؟`,
         ...r,
         sol: `Compute ${pct}% of ${n}: \\(${n} \\times \\frac{${pct}}{100} = ${ans}\\) cases directly confirming the chart bar.`,
         sol_ar: `بحساب ${pct}٪ من ${n} حالة ينتج \\(${n} \\times \\frac{${pct}}{100} = ${ans}\\) حالة متطابقة مع العمود البياني.`,
         hints: ['Read total sample size and target percent from the passage note.', 'Verify height of the target bar on the chart.', 'Multiply total count by percent over 100.'],
         hints_ar: ['حدّد حجم العينة الكلي والنسبة المئوية المطلوبة من السياق.', 'راجع قيمة العمود الممثل للفئة المستهدفة.', 'اضرب العدد الكلي في النسبة مقسومة على ١٠٠.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`${n} * ${pct} // 100`, ans),
         idx: i,
       }));
@@ -747,11 +794,16 @@ function genCh5() {
       whyAr = 'اختبار أداة الربط المعنوية يحسم طبيعة العلاقة الدقيقة بين الجملتين.';
     }
 
-    const r = H.rotateChoices(`${ansEn} (${ansAr})`, ansAr, traps.map(([te, ta]) => [`${te} (${ta})`, ta]), i);
+    const r = H.rotateChoices(ansEn, ansAr, traps.map(([te, ta]) => [te, ta]), i);
     const fig = i % 4 === 1 ? {
       type: 'table', caption: `Reading Audit Summary #${i + 1}`,
       headers: ['Passage Domain', 'Question Lens'],
       rows: [[ctxEn, subIdx === 0 ? 'Title Scope' : (subIdx === 1 ? 'Pronoun' : (subIdx === 2 ? 'Inference' : 'Clause Link'))]],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `ملخص تحليل المقروء (${i + 1})`,
+      headers: ['مجال النص', 'عدسة السؤال'],
+      rows: [[ctxAr, subIdx === 0 ? 'العنوان الأشمل' : (subIdx === 1 ? 'عائد الضمير' : (subIdx === 2 ? 'الاستنتاج الدقيق' : 'علاقة الجملة'))]],
     } : undefined;
 
     items.push(H.buildItem({
@@ -763,6 +815,7 @@ function genCh5() {
       hints: ['Re-read the targeted clause carefully and rule out external assumptions.', 'Watch absolute qualifiers ("all", "never", "exclusively") that signal distractors.', 'Verify strict alignment with stated causes and nouns.'],
       hints_ar: ['أعد قراءة الجملة المستهدفة بدقة واستبعد الافتراضات الخارجية.', 'راقب ألفاظ التعميم المطلق كـ (جميع / دائماً / حصراً) لكشف المشتتات.', 'تأكد من التطابق النحوي والمعنوي مع سياق النص.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -787,6 +840,10 @@ function genCh6() {
         type: 'numberline', min: lo, max: lo + 120, range: [lo, lo + 120],
         marks: [{ x: safeY, label: `${safeY} AH` }, { x: cent * 100, label: `End ${cent}th` }],
       } : undefined;
+      const figAr = fig ? {
+        type: 'numberline', min: lo, max: lo + 120, range: [lo, lo + 120],
+        marks: [{ x: safeY, label: `${safeY} هـ` }, { x: cent * 100, label: `نهاية ق${cent}` }],
+      } : undefined;
       const r = H.rotateChoices(`\\(${cent}\\)`, `\\(${cent}\\)`, H.makeNumericDistractorsPure(cent, '', ''), i);
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'year-to-century', domain, difficulty: diff,
@@ -798,6 +855,7 @@ function genCh6() {
         hints: ['Separate the hundreds-and-above digits from the last two digits.', 'Check whether the last two digits are 00 or nonzero.', 'Add 1 whenever at least one nonzero remainder digit follows the hundreds.'],
         hints_ar: ['افصل الآحاد والعشرات عن خانة المئات والألوف.', 'تحقق هل ينتهي العام بصفرين أم لا.', 'أضف ١ إلى خانة المئات عندما لا ينتهي العام بصفرين.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`((${safeY} - 1) // 100) + 1`, cent),
         idx: i,
       }));
@@ -808,6 +866,10 @@ function genCh6() {
       const fig = i % 2 === 1 ? {
         type: 'numberline', min: exactY - 30, max: exactY + 30, range: [exactY - 30, exactY + 30],
         marks: [{ x: exactY, label: `${exactY}` }, { x: exactY + 1, label: 'Next C.' }],
+      } : undefined;
+      const figAr = fig ? {
+        type: 'numberline', min: exactY - 30, max: exactY + 30, range: [exactY - 30, exactY + 30],
+        marks: [{ x: exactY, label: `${exactY}` }, { x: exactY + 1, label: 'القرن التالي' }],
       } : undefined;
       const r = H.rotateChoices(`\\(${baseC}\\)`, `\\(${baseC}\\)`, H.makeNumericDistractorsPure(baseC, '', ''), i);
       items.push(H.buildItem({
@@ -820,6 +882,7 @@ function genCh6() {
         hints: ['Notice the last two digits are both 00.', 'Check which century starts at year 1..100.', 'Never increment by 1 when a year ends exactly in 00.'],
         hints_ar: ['تأمل الرقمين الأخيرين: العام ينتهي بصفرين.', 'تذكر أن القرن الأول ينتهي عند العام ١٠٠.', 'لا تضف ١ عند انتهاء السنة بالأصفار التامة.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`((${exactY} - 1) // 100) + 1`, baseC),
         idx: i,
       }));
@@ -855,6 +918,11 @@ function genCh6() {
         headers: ['Milestone', 'Hijri Year', 'Century'],
         rows: [['Birth Year', String(bYr), `C${c1}`], ['Death Year', String(dYr), '?']],
       };
+      const figAr = {
+        type: 'table', caption: `سجل التواريخ والقرون (${i + 1})`,
+        headers: ['الحدث', 'السنة الهجرية', 'القرن'],
+        rows: [['الميلاد', String(bYr), `ق${c1}`], ['الوفاة', String(dYr), '؟']],
+      };
       const dist = H.makeNumericDistractorsPure(spanC, '', '');
       const r = H.rotateChoices(`\\(${spanC}\\)`, `\\(${spanC}\\)`, dist, i);
       items.push(H.buildItem({
@@ -867,6 +935,7 @@ function genCh6() {
         hints: ['Convert birth year into its exact starting century.', 'Convert death year into its ending century.', 'Count inclusively from start century through end century (+1).'],
         hints_ar: ['حدّد قرن سنة الميلاد أولاً.', 'حدّد قرن سنة الوفاة ثانياً.', 'احسب عدد القرون من البداية إلى النهاية شاملاً الطرفين.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`((((${dYr} - 1)//100)+1) - (((${bYr} - 1)//100)+1)) + 1`, spanC),
         idx: i,
       }));
@@ -878,21 +947,21 @@ function genCh6() {
 function genCh7() {
   const topic_id = 'qudv-verbal-review', domain = DOMAINS.review;
   const confusableRoots = [
-    ['الإيثار vs الأثرة', 'الإيثار : الأثرة', 'Altruism : Egoism', 'تضاد مباشر (تفضيل الغير ضد الأنانية)', 'كَرم : بُخل', 'Generosity : Stinginess', ['جود : سخاء', 'ود : محبة', 'أمل : تفاؤل'], ['Bounty : Liberality', 'Love : Affection', 'Hope : Optimism']],
-    ['الوَجَل vs الطمأنينة', 'الوَجَل : الطُّمَأْنِينَة', 'Fear : Serenity', 'تضاد مباشر (الخوف ضد الأمن)', 'يأس : رَجَاء', 'Despair : Hope', ['جذل : سرور', 'خوف : رهبة', 'كمد : حزن'], ['Gladness : Joy', 'Fear : Dread', 'Grief : Sorrow']],
-    ['رَغِبَ في vs رَغِبَ عن', 'رَغِبَ في : رَغِبَ عن', 'Desired : Shunned', 'تضاد بتبديل حرف الجر', 'أَقْبَلَ : أَدْبَرَ', 'Approached : Turned Away', ['سعى : حرص', 'نأى : ابتعد', 'أحب : ودّ'], ['Strode : Cared', 'Distant : Far', 'Loved : Cherished']],
-    ['قَسَطَ vs أَقْسَطَ', 'قَسَطَ : أَقْسَطَ', 'Acted Unjustly : Acted Justly', 'تضاد بالهمزة الفارقة (ظلم مقابل عدل)', 'ظَلَمَ : عَدَلَ', 'Wronged : Judged Fairly', ['جار : اعتدى', 'أنصف : أعدل', 'حكم : قضى'], ['Oppressed : Violated', 'Fair : Just', 'Ruled : Adjudicated']],
-    ['السَّأَم vs الشَّغَف', 'السَّأَم : الشَّغَف', 'Boredom : Passion', 'تضاد في الدافعية النفسية', 'مَلَل : حَمَاس', 'Fatigue : Enthusiasm', ['ضجر : سأم', 'ملل : كلل', 'فتور : خمول'], ['Ennui : Boredom', 'Weariness : Fatigue', 'Apathy : Lethargy']],
-    ['النُّكُوص vs الإِقْدَام', 'النُّكُوص : الإِقْدَام', 'Retreat : Bold Advance', 'تضاد مباشر في المبادرة', 'تَرَاجُع : تَقَدُّم', 'Regression : Progress', ['تأخر : تقاعس', 'فرار : هروب', 'إحجام : تردد'], ['Delay : Slack', 'Fleeing : Escape', 'Holdback : Doubt']],
-    ['الحَصَافَة vs الرَّعُونَة', 'الحَصَافَة : الرَّعُونَة', 'Sound Judgment : Recklessness', 'تضاد بين رجاحة العقل والطيش', 'حِكْمَة : طَيْش', 'Wisdom : Folly', ['عقل : رزانة', 'دهاء : فطنة', 'حلم : أناة'], ['Sense : Poise', 'Shrewdness : Wit', 'Patience : Deliberation']],
-    ['الإِسْهَاب vs الإِيجَاز', 'الإِسْهَاب : الإِيجَاز', 'Verbosity : Conciseness', 'تضاد بلاغي في طول التعبير', 'إِطْنَاب : اخْتِصَار', 'Wordiness : Brevity', ['تطويل : بسط', 'وضوح : جلاء', 'اختزال : ضغط'], ['Lengthen : Spread', 'Clarity : Brightness', 'Compact : Squeeze']],
+    ['الإيثار vs الأثرة', 'الإيثار : الأثرة', 'Altruism : Egoism', 'تضاد مباشر (تفضيل الغير ضد الأنانية)', 'direct antonymy contrasting selfless care with self-interest', 'كَرم : بُخل', 'Generosity : Stinginess', ['جود : سخاء', 'ود : محبة', 'أمل : تفاؤل'], ['Bounty : Liberality', 'Love : Affection', 'Hope : Optimism']],
+    ['الوَجَل vs الطمأنينة', 'الوَجَل : الطُّمَأْنِينَة', 'Fear : Serenity', 'تضاد مباشر (الخوف ضد الأمن)', 'direct antonymy opposing dread with tranquil calm', 'يأس : رَجَاء', 'Despair : Hope', ['جذل : سرور', 'خوف : رهبة', 'كمد : حزن'], ['Gladness : Joy', 'Fear : Dread', 'Grief : Sorrow']],
+    ['رَغِبَ في vs رَغِبَ عن', 'رَغِبَ في : رَغِبَ عن', 'Desired : Shunned', 'تضاد بتبديل حرف الجر', 'direct antonymy opposing eager pursuit with avoidance', 'أَقْبَلَ : أَدْبَرَ', 'Approached : Turned Away', ['سعى : حرص', 'نأى : ابتعد', 'أحب : ودّ'], ['Strode : Cared', 'Distant : Far', 'Loved : Cherished']],
+    ['قَسَطَ vs أَقْسَطَ', 'قَسَطَ : أَقْسَطَ', 'Wrongdoing : Equity', 'تضاد بالهمزة الفارقة (ظلم مقابل عدل)', 'direct antonymy opposing unfairness with equity', 'ظَلَمَ : عَدَلَ', 'Oppressed : Judged Fairly', ['جار : اعتدى', 'أنصف : أعدل', 'حكم : قضى'], ['Harsh : Cruel', 'Fair : Just', 'Ruled : Adjudicated']],
+    ['السَّأَم vs الشَّغَف', 'السَّأَم : الشَّغَف', 'Boredom : Passion', 'تضاد في الدافعية النفسية', 'direct motivational contrast from apathy to fervor', 'مَلَل : حَمَاس', 'Fatigue : Enthusiasm', ['ضجر : سأم', 'ملل : كلل', 'فتور : خمول'], ['Ennui : Boredom', 'Weariness : Fatigue', 'Apathy : Lethargy']],
+    ['النُّكُوص vs الإِقْدَام', 'النُّكُوص : الإِقْدَام', 'Retreat : Bold Advance', 'تضاد مباشر في المبادرة', 'direct directional contrast in initiative', 'تَرَاجُع : تَقَدُّم', 'Regression : Progress', ['تأخر : تقاعس', 'فرار : هروب', 'إحجام : تردد'], ['Delay : Slack', 'Fleeing : Escape', 'Holdback : Doubt']],
+    ['الحَصَافَة vs الرَّعُونَة', 'الحَصَافَة : الرَّعُونَة', 'Sound Judgment : Recklessness', 'تضاد بين رجاحة العقل والطيش', 'direct cognitive contrast between prudence and rashness', 'حِكْمَة : طَيْش', 'Wisdom : Folly', ['عقل : رزانة', 'دهاء : فطنة', 'حلم : أناة'], ['Sense : Poise', 'Shrewdness : Wit', 'Patience : Deliberation']],
+    ['الإِسْهَاب vs الإِيجَاز', 'الإِسْهَاب : الإِيجَاز', 'Verbosity : Conciseness', 'تضاد بلاغي في طول التعبير', 'direct rhetorical contrast in concision', 'إِطْنَاب : اخْتِصَار', 'Wordiness : Brevity', ['تطويل : بسط', 'وضوح : جلاء', 'اختزال : ضغط'], ['Lengthen : Spread', 'Clarity : Brightness', 'Compact : Squeeze']],
   ];
 
   const reviewContexts = [
-    ['Pre-Exam Classical Vocabulary Lab', 'مختبر المفردات التراثية'],
+    ['Pre-Exam Lexical Lab', 'مختبر المفردات التراثية'],
     ['Final Qiyas Trap Check', 'فحص مصائد قياس النهائي'],
     ['Mixed Analogies Review', 'مراجعة التناظر المختلطة'],
-    ['Root Polarity Discrimination', 'تمييز تقابلات الجذور'],
+    ['Polarity Discrimination', 'تمييز تقابلات الجذور'],
     ['High-Yield Word Synthesis', 'تجميع المفردات عالية التكرار'],
     ['Qiyas Paper & CBT Revision', 'المراجعة الورقية والمحوسبة'],
     ['Semantics & Rhetoric Audit', 'تدقيق الدلالة والبلاغة'],
@@ -921,6 +990,7 @@ function genCh7() {
         hints: ['Start from the full review batch size.', 'Subtract the exact number of avoided trap errors.', 'Verify arithmetic check without calculator.'],
         hints_ar: ['ابدأ بالعدد الكلي لأسئلة المراجعة.', 'اطرح عدد المصائد المتجنّبة بدقة.', 'تحقق من ناتج الطرح الذهني.'],
         figure: { type: 'bars', title: `Trap Prevention Impact #${i + 1}`, categories: ['Total Mock Qs', 'Secure Answers'], labels: ['Total Mock Qs', 'Secure Answers'], values: [tot, ans] },
+        figure_ar: { type: 'bars', title: `أثر تفادي المصائد (${i + 1})`, categories: ['إجمالي الأسئلة', 'الإجابات السليمة'], labels: ['إجمالي الأسئلة', 'الإجابات السليمة'], values: [tot, ans] },
         sympy_cert: H.makeSympyIntCert(`${tot} - ${revRate}`, ans),
         idx: i,
       }));
@@ -928,27 +998,33 @@ function genCh7() {
     }
 
     const cr = confusableRoots[i % confusableRoots.length];
-    const [rcEn] = reviewContexts[(Math.floor(i / confusableRoots.length) + i) % reviewContexts.length];
+    const [rcEn, rcAr] = reviewContexts[(Math.floor(i / confusableRoots.length) + i) % reviewContexts.length];
     const round = Math.floor(i / confusableRoots.length) + 1;
-    const ansEn = `${cr[5]} (${cr[4]})`;
-    const dist = [0, 1, 2].map((k) => [`${cr[7][k]} (${cr[6][k]})`, cr[6][k]]);
-    const r = H.rotateChoices(ansEn, cr[4], dist, i);
+    const ansEn = cr[6];
+    const dist = [0, 1, 2].map((k) => [cr[8][k], cr[7][k]]);
+    const r = H.rotateChoices(ansEn, cr[5], dist, i);
     const fig = i % 3 === 1 ? {
-      type: 'table', caption: `Root Discrimination Matrix #${i + 1}`,
-      headers: ['Root Pair', 'Relation Signal'],
-      rows: [[cr[1], 'Direct Contrast / Polarity']],
+      type: 'table', caption: `Semantic Polarity Matrix #${i + 1}`,
+      headers: ['Stem Pair', 'Relation Signal'],
+      rows: [[cr[2], 'Direct Contrast / Polarity']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول تمييز المتشابهات (${i + 1})`,
+      headers: ['الثنائية المتشابهة', 'نوع العلاقة'],
+      rows: [[cr[1], 'تضاد مباشر وتقابل دلالي']],
     } : undefined;
 
     items.push(H.buildItem({
       id, topic_id, subskill_id: 'root-polarity-traps', domain, difficulty: diff,
-      text: `${fig ? 'Inspect the root matrix in ' : ''}[${rcEn} #${round}-${i + 1}] Beware confusing similar Arabic roots in <strong>${cr[1]}</strong> (${cr[2]}). Select the matching pair:`,
-      text_ar: `${fig ? 'بالاستعانة بالجدول في ' : '[مراجعة المتشابهات '}${round}-${i + 1}] احذر خلط المعنى عند تقارب الجذور في <strong>${cr[1]}</strong> واختر النظير المطابق:`,
+      text: `${fig ? 'Inspect the polarity matrix in ' : ''}[${rcEn} #${round}-${i + 1}] Beware confusing near-synonyms with true opposites in <strong>${cr[2]}</strong>. Select the matching antonym pair:`,
+      text_ar: `${fig ? 'بالاستعانة بالجدول في ' : `[${rcAr} `}${round}-${i + 1}] احذر خلط المعنى عند تقارب الجذور في <strong>${cr[1]}</strong> واختر النظير المطابق:`,
       ...r,
-      sol: `${cr[2]} represents genuine Antonymy (${cr[3]}), whereas distractors pair synonyms; match is "${ansEn}".`,
-      sol_ar: `العلاقة في (${cr[1]}) هي ${cr[3]} بينما البدائل الثلاثة مترادفات؛ فالإجابة الدقيقة (${cr[4]}).`,
-      hints: ['Check whether shared Arabic letters mask opposite meanings.', 'Test all four options to see if three are synonyms leaving one lone antonym.', 'Match exact polarity direction cleanly.'],
+      sol: `${cr[2]} represents genuine Antonymy (${cr[4]}), whereas distractors pair synonyms; match is "${ansEn}".`,
+      sol_ar: `العلاقة في (${cr[1]}) هي ${cr[3]} بينما البدائل الثلاثة مترادفات؛ فالإجابة الدقيقة (${cr[5]}).`,
+      hints: ['Check whether subtle polarity differences distinguish opposing meanings.', 'Test all four options to see if three are synonyms leaving one lone antonym.', 'Match exact polarity direction cleanly.'],
       hints_ar: ['لا تنخدع بتشابه الجذر اللغوي فتظنه ترادفاً تلقائياً.', 'افحص البدائل فقد تجد ثلاثة مترادفات وضداً واحداً.', 'اختر النظير المتطابق في المعنى الضدي والاتجاه.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }

@@ -96,10 +96,10 @@
       { domain: /geo|trig/i, title: 'Geometry & Trigonometry', titleAr: 'الهندسة وحساب المثلثات', url: '/sat/?ch=sat-geo', ix: 'Unit Circle Explorer' }
     ],
     qudrat: [
-      { domain: /جبر|algebra|arith|حساب/i, title: 'الجبر والعمليات الحسابية والأسس', titleAr: 'الجبر والعمليات الحسابية والأسس', url: '/qudrat/?ch=qud-arith', ix: 'مستكشف الأسس والجذور' },
-      { domain: /هندسة|geo/i, title: 'الهندسة والزوايا والأشكال الرباعية', titleAr: 'الهندسة والزوايا والأشكال الرباعية', url: '/qudrat/?ch=qud-geo', ix: 'مستكشف الدائرة والمثلث' },
-      { domain: /نسب|كسور|percent|ratio/i, title: 'النسب المئوية والتناسب والكسور', titleAr: 'النسب المئوية والتناسب والكسور', url: '/qudrat/?ch=qud-ratios', ix: 'حساب النسب السريع' },
-      { domain: /إحصاء|احتمال|مقارن|stat|comp/i, title: 'الإحصاء والاحتمالات والمقارنات', titleAr: 'الإحصاء والاحتمالات والمقارنات', url: '/qudrat/?ch=qud-comp', ix: 'استراتيجيات المقارنة السريعة' }
+      { domain: /جبر|algebra|arith|حساب/i, title: 'الجبر والعمليات الحسابية والأسس', titleAr: 'الجبر والعمليات الحسابية والأسس', url: '/qudrat/?ch=qud-arithmetic', ix: 'مستكشف الأسس والجذور' },
+      { domain: /هندسة|geo/i, title: 'الهندسة والزوايا والأشكال الرباعية', titleAr: 'الهندسة والزوايا والأشكال الرباعية', url: '/qudrat/?ch=qud-geometry', ix: 'مستكشف الدائرة والمثلث' },
+      { domain: /نسب|كسور|percent|ratio/i, title: 'النسب المئوية والتناسب والكسور', titleAr: 'النسب المئوية والتناسب والكسور', url: '/qudrat/?ch=qud-ratio', ix: 'حساب النسب السريع' },
+      { domain: /إحصاء|احتمال|مقارن|stat|comp/i, title: 'الإحصاء والاحتمالات والمقارنات', titleAr: 'الإحصاء والاحتمالات والمقارنات', url: '/qudrat/?ch=qud-compare', ix: 'استراتيجيات المقارنة السريعة' }
     ],
     pgat: [
       { domain: /arithmetic|ratio|financial|pacing|estimation|work|motion/i, title: 'Arithmetic, Ratios, Rates & Mental Pacing', titleAr: 'الحساب السريع والنسب ومعدلات العمل', url: '/pgat/?ch=pgat-arithmetic-ratios', ix: 'Ratio & Mixture Explorer' },
@@ -123,17 +123,17 @@
       { domain: /critical|نقدي|deduct|استنباط/i, title: 'Critical Reasoning & Verbal Deduction', titleAr: 'التفكير النقدي والاستنباط المنطقي', url: '/pgatv/?ch=pgatv-critical-arg', ix: 'Negation & Syllogism Lab' }
     ],
     tahsili: [
-      { domain: /جبر|دوال|مصفوف|alg|func/i, title: 'الجبر والدوال والمصفوفات', titleAr: 'الجبر والدوال والمصفوفات', url: '/tahsili/?ch=tah-alg', ix: 'محددات ونظير المصفوفات' },
+      { domain: /جبر|دوال|مصفوف|alg|func/i, title: 'الجبر والدوال والمصفوفات', titleAr: 'الجبر والدوال والمصفوفات', url: '/tahsili/?ch=tah-algebra', ix: 'محددات ونظير المصفوفات' },
       { domain: /هندسة|مثلث|geo|trig/i, title: 'الهندسة وحساب المثلثات', titleAr: 'الهندسة وحساب المثلثات', url: '/tahsili/?ch=tah-trig', ix: 'دائرة الوحدة والمتطابقات' },
-      { domain: /متجه|قطوع|vector|conic/i, title: 'المتجهات والقطوع المخروطية', titleAr: 'المتجهات والقطوع المخروطية', url: '/tahsili/?ch=tah-vectors', ix: 'القطع المكافئ والناقص' },
-      { domain: /تفاضل|تكامل|احتمال|calc|stat/i, title: 'التفاضل والتكامل والاحتمالات', titleAr: 'التفاضل والتكامل والاحتمالات', url: '/tahsili/?ch=tah-calc', ix: 'قواعد الاشتقاق والتكامل' }
+      { domain: /متجه|قطوع|vector|conic/i, title: 'المتجهات والقطوع المخروطية', titleAr: 'المتجهات والقطوع المخروطية', url: '/tahsili/?ch=tah-geometry', ix: 'القطع المكافئ والناقص' },
+      { domain: /تفاضل|تكامل|احتمال|calc|stat/i, title: 'التفاضل والتكامل والاحتمالات', titleAr: 'التفاضل والتكامل والاحتمالات', url: '/tahsili/?ch=tah-calc1', ix: 'قواعد الاشتقاق والتكامل' }
     ],
     igcse: [
-      { domain: /number/i, title: 'Number & Estimation', titleAr: 'الأعداد والحسابات', url: '/igcse/?ch=igcse-number', ix: 'Fractions & Bounds' },
-      { domain: /algebra|graph/i, title: 'Algebra & Graphs', titleAr: 'الجبر والتمثيل البياني', url: '/igcse/?ch=igcse-algebra', ix: 'Linear & Quadratic Graphs' },
-      { domain: /coordinate|trig/i, title: 'Coordinate Geometry & Trigonometry', titleAr: 'الهندسة الإحداثية والمثلثات', url: '/igcse/?ch=igcse-trig', ix: 'Sine/Cosine Rules' },
-      { domain: /geometry|mensuration/i, title: 'Geometry & Mensuration', titleAr: 'الهندسة والقياس والحجوم', url: '/igcse/?ch=igcse-geometry', ix: 'Circle Theorems' },
-      { domain: /prob|stat/i, title: 'Probability & Statistics', titleAr: 'الاحتمالات والإحصاء', url: '/igcse/?ch=igcse-stats', ix: 'Ogives & Boxplots' }
+      { domain: /number/i, title: 'Number & Estimation', titleAr: 'الأعداد والحسابات', url: '/igcse/?ch=ig-number', ix: 'Fractions & Bounds' },
+      { domain: /algebra|graph/i, title: 'Algebra & Graphs', titleAr: 'الجبر والتمثيل البياني', url: '/igcse/?ch=ig-algebra', ix: 'Linear & Quadratic Graphs' },
+      { domain: /coordinate|trig/i, title: 'Coordinate Geometry & Trigonometry', titleAr: 'الهندسة الإحداثية والمثلثات', url: '/igcse/?ch=ig-trig', ix: 'Sine/Cosine Rules' },
+      { domain: /geometry|mensuration/i, title: 'Geometry & Mensuration', titleAr: 'الهندسة والقياس والحجوم', url: '/igcse/?ch=ig-geometry', ix: 'Circle Theorems' },
+      { domain: /prob|stat/i, title: 'Probability & Statistics', titleAr: 'الاحتمالات والإحصاء', url: '/igcse/?ch=ig-stats', ix: 'Ogives & Boxplots' }
     ],
     aslevel: [
       { domain: /pure\s*2|iteration|trapez|log/i, title: 'Pure Mathematics 2 (P2 / WMA12)', titleAr: 'الرياضيات البحتة 2', url: '/aslevel/as-pure2/', ix: 'Trapezium & Iteration Explorer' },
@@ -161,10 +161,10 @@
       { domain: /matri|factor|remainder|4mb1/i, title: 'Matrices & Factor Theorem (4MB1)', titleAr: 'المصفوفات ونظرية العامل (4MB1)', url: '/edexcel/edx-matrices-factor-4mb1/', ix: 'Matrix Transformation Explorer' }
     ],
     gaten: [
-      { domain: /arithmetic|ratio|percent|work|motion/i, title: 'GAT Arithmetic, Ratios & Speed Shortcuts', titleAr: 'الحساب والنسب والسرعة (GAT)', url: '/gaten/?ch=gaten-arith', ix: 'Speed & Ratio Explorer' },
-      { domain: /comparison|geometry|data|average/i, title: 'GAT Comparisons, Geometry & Data', titleAr: 'المقارنات الكمية والهندسة والبيانات', url: '/gaten/?ch=gaten-qc-geo', ix: 'QC & Shaded Area Explorer' },
-      { domain: /logic|matrix|complex|function|seq|log/i, title: 'SAAT Algebra, Matrices & Functions', titleAr: 'الجبر والمصفوفات والدوال (SAAT)', url: '/gaten/?ch=gaten-saat-alg', ix: 'Matrix & Function Explorer' },
-      { domain: /trig|conic|vector|calc|limit|deriv|integ/i, title: 'SAAT Trig, Conics & Calculus', titleAr: 'المثلثات والقطوع والتفاضل والتكامل (SAAT)', url: '/gaten/?ch=gaten-saat-calc', ix: 'Conics & Calculus Explorer' }
+      { domain: /arithmetic|ratio|percent|work|motion/i, title: 'GAT Arithmetic, Ratios & Speed Shortcuts', titleAr: 'الحساب والنسب والسرعة (GAT)', url: '/gaten/?ch=ge-arithmetic-shortcuts', ix: 'Speed & Ratio Explorer' },
+      { domain: /comparison|geometry|data|average/i, title: 'GAT Comparisons, Geometry & Data', titleAr: 'المقارنات الكمية والهندسة والبيانات', url: '/gaten/?ch=ge-quant-comparisons', ix: 'QC & Shaded Area Explorer' },
+      { domain: /logic|matrix|complex|function|seq|log/i, title: 'SAAT Algebra, Matrices & Functions', titleAr: 'الجبر والمصفوفات والدوال (SAAT)', url: '/gaten/?ch=ge-saat-algebra-matrices', ix: 'Matrix & Function Explorer' },
+      { domain: /trig|conic|vector|calc|limit|deriv|integ/i, title: 'SAAT Trig, Conics & Calculus', titleAr: 'المثلثات والقطوع والتفاضل والتكامل (SAAT)', url: '/gaten/?ch=ge-saat-calculus', ix: 'Conics & Calculus Explorer' }
     ],
     olympiad: [
       { domain: /nsmo|mawhiba|lte|screening/i, title: 'NSMO of KSA (Mawhiba Stages 1–3)', titleAr: 'الأولمبياد الوطني نسما (موهبة 1–3)', url: '/olympiad/?ch=ol-nsmo-stage1-2', ix: 'NSMO Pacing & LTE Lab' },
@@ -174,18 +174,18 @@
       { domain: /circle|power|triangle|ceva|menelaus|stewart/i, title: 'Olympiad Circle & Triangle Geometry', titleAr: 'هندسة الدوائر والمثلثات الأولمبية', url: '/olympiad/?ch=ol-euclidean-circles', ix: 'Power of a Point & Ceva Lab' }
     ],
     addmath: [
-      { domain: /func|quad|poly|binomial|log|exp/i, title: 'Functions, Quadratics, Polynomials & Logs', titleAr: 'الدوال والتربيعيات واللوغاريتمات', url: '/addmath/?ch=addmath-functions', ix: 'Composite & Log Explorer' },
-      { domain: /trig|circular|perm|comb|vector/i, title: 'Circular Measure, Trig, Combinatorics & Vectors', titleAr: 'القياس الدائري والمثلثات والمتجهات', url: '/addmath/?ch=addmath-trig', ix: 'Radian & Vector Explorer' },
-      { domain: /diff|integ|kinemat|rate/i, title: 'Calculus & Kinematics (0606 / 4PM1)', titleAr: 'التفاضل والتكامل والديناميكا', url: '/addmath/?ch=addmath-diff', ix: 'Kinematics Explorer' }
+      { domain: /func|quad|poly|binomial|log|exp/i, title: 'Functions, Quadratics, Polynomials & Logs', titleAr: 'الدوال والتربيعيات واللوغاريتمات', url: '/addmath/?ch=am-functions-quadratics', ix: 'Composite & Log Explorer' },
+      { domain: /trig|circular|perm|comb|vector/i, title: 'Circular Measure, Trig, Combinatorics & Vectors', titleAr: 'القياس الدائري والمثلثات والمتجهات', url: '/addmath/?ch=am-trigonometry-circular', ix: 'Radian & Vector Explorer' },
+      { domain: /diff|integ|kinemat|rate/i, title: 'Calculus & Kinematics (0606 / 4PM1)', titleAr: 'التفاضل والتكامل والديناميكا', url: '/addmath/?ch=am-differentiation-rates', ix: 'Kinematics Explorer' }
     ],
     mathai: [
-      { domain: /vector|norm|embed|matrix|transform/i, title: 'Vectors, Embeddings & Matrix Transformations', titleAr: 'المتجهات والتضمينات والمصفوفات', url: '/mathai/?ch=mathai-vectors', ix: 'Cosine Similarity Explorer' },
-      { domain: /gradient|optim|loss|regress/i, title: 'Gradient Descent & Regression Models', titleAr: 'الانحدار التدريجي ونماذج الانحدار', url: '/mathai/?ch=mathai-grad', ix: 'Loss Landscape Explorer' },
-      { domain: /prob|bayes|dist|mle|pca|eigen/i, title: 'Bayesian Probability, Distributions & PCA', titleAr: 'احتمالات بايز والتوزيعات وتحليل المكونات', url: '/mathai/?ch=mathai-pca', ix: 'PCA Projection Explorer' }
+      { domain: /vector|norm|embed|matrix|transform/i, title: 'Vectors, Embeddings & Matrix Transformations', titleAr: 'المتجهات والتضمينات والمصفوفات', url: '/mathai/?ch=ai-vectors-embeddings', ix: 'Cosine Similarity Explorer' },
+      { domain: /gradient|optim|loss|regress/i, title: 'Gradient Descent & Regression Models', titleAr: 'الانحدار التدريجي ونماذج الانحدار', url: '/mathai/?ch=ai-gradient-descent', ix: 'Loss Landscape Explorer' },
+      { domain: /prob|bayes|dist|mle|pca|eigen/i, title: 'Bayesian Probability, Distributions & PCA', titleAr: 'احتمالات بايز والتوزيعات وتحليل المكونات', url: '/mathai/?ch=ai-pca-dimensionality', ix: 'PCA Projection Explorer' }
     ],
     act: [
-      { domain: /pre|elem|inter|algebra|function/i, title: 'ACT Algebra & Functions', titleAr: 'الجبر والدوال في اختبار ACT', url: '/act/?ch=act-alg', ix: 'Algebra Explorer' },
-      { domain: /coord|plane|geo|trig/i, title: 'ACT Geometry & Trigonometry', titleAr: 'الهندسة والمثلثات في اختبار ACT', url: '/act/?ch=act-geo', ix: 'Geometry Explorer' },
+      { domain: /pre|elem|inter|algebra|function/i, title: 'ACT Algebra & Functions', titleAr: 'الجبر والدوال في اختبار ACT', url: '/act/?ch=act-algebra', ix: 'Algebra Explorer' },
+      { domain: /coord|plane|geo|trig/i, title: 'ACT Geometry & Trigonometry', titleAr: 'الهندسة والمثلثات في اختبار ACT', url: '/act/?ch=act-planegeo', ix: 'Geometry Explorer' },
       { domain: /stat|prob|num|matrix|complex/i, title: 'ACT Statistics, Matrices & Number', titleAr: 'الإحصاء والمصفوفات والأعداد', url: '/act/?ch=act-stats', ix: 'Probability Explorer' }
     ],
     act2: [
@@ -981,12 +981,12 @@
         {
           day: isArabic ? 'الأسبوع 1' : 'Week 1',
           task: isArabic ? 'إتقان المجال الأضعف بالكامل من خلال الشروحات المرئية والمستكشفات' : 'Deep dive into weakest domain with interactive figures & notes',
-          link: '<a href="/' + state.trackId + '/" class="cs-diag-schedule-link" target="_blank">' + (isArabic ? 'ابدأ' : 'Begin') + ' →</a>'
+          link: '<a href="' + (isArabic ? '/ar/' : '/') + state.trackId + '/" class="cs-diag-schedule-link" target="_blank">' + (isArabic ? 'ابدأ' : 'Begin') + ' →</a>'
         },
         {
           day: isArabic ? 'الأسبوع 2' : 'Week 2',
           task: isArabic ? 'التركيز على حل بنوك الأسئلة للمستوى المتوسط والمتقدم وسجل الأخطاء' : 'Solve intermediate/hard question banks & review mistake journal',
-          link: '<a href="/' + state.trackId + '/" class="cs-diag-schedule-link" target="_blank">' + (isArabic ? 'تمارين' : 'Drills') + ' →</a>'
+          link: '<a href="' + (isArabic ? '/ar/' : '/') + state.trackId + '/practice/" class="cs-diag-schedule-link" target="_blank">' + (isArabic ? 'تمارين' : 'Drills') + ' →</a>'
         },
         {
           day: isArabic ? 'الأسبوع 3' : 'Week 3',

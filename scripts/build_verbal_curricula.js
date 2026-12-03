@@ -133,7 +133,7 @@ const QUDV_META = {
   meta: {
     title: b('GAT Qudrat — Verbal (القسم اللفظي)', 'اختبار القدرات العامة — القسم اللفظي (قياس)'),
     subtitle: b(
-      'Bilingual Verbal Analogies, Sentence Completion, Contextual Error, Odd-One-Out & Reading Comprehension for Saudi ETEC / Qiyas GAT (Digital CBT & Paper)',
+      'Verbal Analogies, Sentence Completion, Contextual Error, Odd-One-Out & Reading Comprehension for Saudi ETEC / Qiyas GAT (Digital CBT & Paper)',
       'الاستعداد الكامل للقسم اللفظي في اختبار القدرات العامة (هيئة تقويم التعليم والتدريب — قياس): التناظر اللفظي، إكمال الجمل، الخطأ السياقي، المفردة الشاذة، واستيعاب المقروء والقرون'
     ),
     level: 'Standard',
@@ -141,20 +141,20 @@ const QUDV_META = {
     icon: '📖',
     examBoard: 'ETEC / Qiyas',
     scopeNotice: b(
-      '<strong>GAT Qudrat Bilingual Companion:</strong> Mastering 100% of Saudi Qudrat requires pairing this Verbal track with <a href="/qudrat/">GAT Qudrat Quantitative (القسم الكمي)</a> or preparing for Master’s/PhD via <a href="/pgatv/">Post-Graduate Qudrat Verbal (قدرات الجامعيين اللفظي)</a>.',
+      '<strong>GAT Qudrat Companion:</strong> Mastering 100% of Saudi Qudrat requires pairing this Verbal track with <a href="/qudrat/">GAT Qudrat Quantitative (القسم الكمي)</a> or preparing for Master’s/PhD via <a href="/pgatv/">Post-Graduate Qudrat Verbal (قدرات الجامعيين اللفظي)</a>.',
       '<strong>التكامل مع القسم الكمي والجامعيين:</strong> لتغطية اختبار القدرات العامة كاملاً، اجمع بين هذا القسم اللفظي ومسار <a href="/ar/qudrat/">القدرات العامة — القسم الكمي</a>، ولخريجي الجامعات تتوفر نسخة <a href="/ar/pgatv/">قدرات الجامعيين اللفظي والتفكير النقدي</a>.'
     ),
     tags: ['Qudrat', 'Qiyas', 'ETEC', 'Saudi', 'Verbal', 'GAT'],
     officialLinks: [
       { label: b('ETEC Official Portal — General Aptitude Test', 'البوابة الرسمية — اختبار القدرات العامة (قياس)'), url: 'https://etec.gov.sa/ar/service/GeneralAptitudeTest/servicegoal', note: b('Official Qiyas GAT Verbal section rules, sample items & Digital CBT policies', 'هيئة تقويم التعليم والتدريب — مواصفات القسم اللفظي في القدرات المحوسب والورقي') },
-      { label: b('Qiyas Candidate Services', 'ملف المستفيد — المركز الوطني للقياس'), url: 'https://e-services.etec.gov.sa/', note: b('Registration & Digital CBT center scheduling across Saudi Arabia', 'تسجيل وحجز مواعيد اختبارات القدرات العامة بمقرات قياس') },
+      { label: b('Qiyas Candidate Services', 'ملف المستفيد — المركز الوطني للقياس'), url: 'https://etec.gov.sa/en/service/GeneralAptitudeTest/serviceSublist', note: b('Registration & Digital CBT center scheduling across Saudi Arabia', 'تسجيل وحجز مواعيد اختبارات القدرات العامة بمقرات قياس') },
     ],
     downloadsInfo: {
       introText: b('Download all 8 GAT Verbal chapter worksheets (Arabic + English answer keys) and 10 full-length Qiyas Verbal printable simulation exams.', 'نزّل ٨ أوراق عمل متخصصة لمهارات القدرات اللفظي مع مفاتيح الإجابة و١٠ اختبارات محاكاة لفظية كاملة للطباعة والمذاكرة.'),
       pdfCardTitle: b('Qudrat Verbal notes & solved examples', 'مذكرة القدرات اللفظي والشروح المحلولة'),
       pdfCardDescription: b('Complete notes covering 25+ analogy relations, discourse connectors, contextual errors, and Hijri century formulas cleanly formatted for print.', 'دليل شامل لعلاقات التناظر الـ ٢٥، والروابط السياقية، وقواعد القرون والعقود، واستيعاب المقروء جاهز للطباعة.'),
       docxCardDescription: b('Editable Word packet (.docx) ideal for classroom training cohorts and Qiyas prep workshops.', 'ملف Word قابل للتحرير مهيأ لدورات القدرات اللفظية وحصص التدريب.'),
-      worksheetLibraryText: b('8 bilingual unit worksheets + 10 printable full-length Verbal exams with complete solutions — free to download and print.', '٨ أوراق عمل لوحدات القسم اللفظي و١٠ نماذج اختبارات محاكاة كاملة مع الحلول والتبريرات مجاناً.'),
+      worksheetLibraryText: b('8 unit worksheets + 10 printable full-length Verbal exams with complete solutions — free to download and print.', '٨ أوراق عمل لوحدات القسم اللفظي و١٠ نماذج اختبارات محاكاة كاملة مع الحلول والتبريرات مجاناً.'),
     },
     pageHeader: {
       eyebrow: b('SAUDI NATIONAL ADMISSIONS · ETEC / QIYAS VERBAL', 'الاختبارات الوطنية السعودية · قياس — القسم اللفظي'),
@@ -163,7 +163,7 @@ const QUDV_META = {
         { label: b('Exam Board', 'الجهة المنظمة'), value: b('ETEC / Qiyas (Saudi Arabia)', 'هيئة تقويم التعليم والتدريب — قياس') },
         { label: b('Delivery', 'نظام الاختبار'), value: b('Digital CBT (المحوسب) & Paper (الورقي) · No Calc', 'محوسب وورقي · أربعة خيارات بدون خصم') },
         { label: b('Core Pillars', 'المهارات الخمس'), value: b('Analogies · Completion · Context Error · Odd-Word · Reading', 'تناظر · إكمال جمل · خطأ سياقي · مفردة شاذة · مقروء') },
-        { label: b('Question Bank', 'بنك الأسئلة'), value: b('1,280 Verified Bilingual Items + 10 Full Exams', '١٬٢٨٠ سؤالاً محققاً + ١٠ اختبارات كاملة') },
+        { label: b('Question Bank', 'بنك الأسئلة'), value: b('1,280 Verified Items + 10 Full Exams', '١٬٢٨٠ سؤالاً محققاً + ١٠ اختبارات كاملة') },
       ],
     },
     testGenerator: {
@@ -174,8 +174,8 @@ const QUDV_META = {
         'Section 2: Contextual Error & Odd-One-Out Classification (18 Qs · 16 min)',
         'Section 3: Reading Comprehension, Passages & Centuries (23 Qs · 24 min)',
       ],
-      introText: b('Generate an authentic ETEC / Qiyas GAT Verbal exam from ClipSAT’s 1,280-item bilingual bank, preserving official Verbal Analogy, Sentence Completion, Contextual Error, Odd-Word, and Reading Comprehension proportions.', 'ولّد اختبار قدرات لفظي مطابقاً لمواصفات قياس من بنك ClipSAT المكوّن من ١٬٢٨٠ سؤالاً متوازناً عبر التناظر اللفظي وإكمال الجمل والخطأ السياقي والمفردة الشاذة واستيعاب المقروء والقرون.'),
-      examDescription: b('Simulates Saudi Qiyas Verbal pacing (~65 items, 62 min total across 3 blocks, zero guessing penalty) with instant Arabic/English toggle and step-by-step verbal reasoning explanations.', 'يحاكي توقيت القسم اللفظي في قياس (٦٥ سؤالاً في ٦٢ دقيقة مع شروح وافية وتبديل فوري للغة ومقارنة الأداء).'),
+      introText: b('Generate an authentic ETEC / Qiyas GAT Verbal exam from ClipSAT’s 1,280-item bank, preserving official Verbal Analogy, Sentence Completion, Contextual Error, Odd-Word, and Reading Comprehension proportions.', 'ولّد اختبار قدرات لفظي مطابقاً لمواصفات قياس من بنك ClipSAT المكوّن من ١٬٢٨٠ سؤالاً متوازناً عبر التناظر اللفظي وإكمال الجمل والخطأ السياقي والمفردة الشاذة واستيعاب المقروء والقرون.'),
+      examDescription: b('Simulates Saudi Qiyas Verbal pacing (~65 items, 62 min total across 3 blocks, zero guessing penalty) in Arabic-only or English-only mode with step-by-step verbal reasoning explanations.', 'يحاكي توقيت القسم اللفظي في قياس (٦٥ سؤالاً في ٦٢ دقيقة مع شروح وافية بالعربية فقط).'),
       examButtonLabel: b('Generate Full GAT Verbal Exam (65 Q · 62 min) ↻', 'توليد اختبار القدرات اللفظي الشامل (٦٥ سؤالاً) ↻'),
       examMinutesArg: 62,
       exams: [
@@ -574,7 +574,7 @@ buildTrack({
   dataMod: qData,
   psTitle: 'GAT Qudrat Verbal — 50-Problem Practice Set',
   psIcon: '📖',
-  psIntro: 'Fifty authentic bilingual Saudi ETEC / Qiyas GAT Qudrat Verbal exercises spanning Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Reading Comprehension, and Hijri Century Calculations.',
+  psIntro: 'Fifty authentic Saudi ETEC / Qiyas GAT Qudrat Verbal exercises spanning Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Reading Comprehension, and Hijri Century Calculations.',
   njkTitle: 'GAT Qudrat — Verbal (القسم اللفظي · قياس) · ClipSAT',
   njkDesc: 'Saudi ETEC / Qiyas General Aptitude Test Verbal Section (اختبار القدرات العامة — القسم اللفظي): Verbal Analogies, Sentence Completion, Contextual Error, Odd-One-Out & Reading Comprehension.',
   njkKw: 'القدرات اللفظي, التناظر اللفظي, إكمال الجمل, الخطأ السياقي, استيعاب المقروء, قدرات قياس, ETEC',
@@ -603,15 +603,15 @@ const PGATV_META = {
     ),
     tags: ['PGAT', 'PGAT-V', 'Qiyas', 'ETEC', 'Saudi', 'Critical Reasoning', 'Verbal'],
     officialLinks: [
-      { label: b('ETEC Official Portal — Post-Graduate GAT', 'البوابة الرسمية — قدرات الجامعيين (قياس)'), url: 'https://etec.gov.sa/', note: b('Education and Training Evaluation Commission — graduate Digital CBT standards & scoring', 'هيئة تقويم التعليم والتدريب — معايير اختبار قدرات الجامعيين للدراسات العليا والابتعاث') },
-      { label: b('Qiyas Candidate Services Portal', 'ملف المستفيد — مركز قياس'), url: 'https://e-services.etec.gov.sa/', note: b('CBT center scheduling for Master’s, PhD, Scholarship & Military College candidates', 'حجز المواعيد المحوسبة لخريجي الجامعات والمتقدمين للدراسات العليا') },
+      { label: b('ETEC Official Portal — Post-Graduate GAT', 'البوابة الرسمية — قدرات الجامعيين (قياس)'), url: 'https://etec.gov.sa/ar/service/GeneralAptitudeTestforUniversityGraduates/servicegoal', note: b('Education and Training Evaluation Commission — graduate Digital CBT standards & scoring', 'هيئة تقويم التعليم والتدريب — معايير اختبار قدرات الجامعيين للدراسات العليا والابتعاث') },
+      { label: b('Qiyas Candidate Services Portal', 'ملف المستفيد — مركز قياس'), url: 'https://etec.gov.sa/en/service/GeneralAptitudeTestforUniversityGraduates/serviceSublist', note: b('CBT center scheduling for Master’s, PhD, Scholarship & Military College candidates', 'حجز المواعيد المحوسبة لخريجي الجامعات والمتقدمين للدراسات العليا') },
     ],
     downloadsInfo: {
-      introText: b('Download 8 bilingual graduate verbal & critical-reasoning unit worksheets (with solutions) and 10 full-length PGAT Verbal & Critical CBT simulation papers.', 'نزّل ٨ أوراق عمل متخصصة لقدرات الجامعيين اللفظي والتفكير النقدي مع حلولها، بالإضافة إلى ١٠ اختبارات محاكاة كاملة قابلة للطباعة.'),
+      introText: b('Download 8 graduate verbal & critical-reasoning unit worksheets (with solutions) and 10 full-length PGAT Verbal & Critical CBT simulation papers.', 'نزّل ٨ أوراق عمل متخصصة لقدرات الجامعيين اللفظي والتفكير النقدي مع حلولها، بالإضافة إلى ١٠ اختبارات محاكاة كاملة قابلة للطباعة.'),
       pdfCardTitle: b('PGAT Verbal & Critical guides', 'مذكرة قدرات الجامعيين اللفظي والتفكير النقدي'),
       pdfCardDescription: b('All 8 graduate chapters: epistemic analogies, critical assumption negation, argument strengthening/weakening, syllogistic deduction, and research reading.', 'جميع الفصول الثمانية مع تقنيات كشف الافتراضات الخفية وتوهين الحجج والمغالطات والاستنباط اللغوي جاهزة للطباعة.'),
       docxCardDescription: b('Editable Word packet (.docx) prepared for postgraduate cohort workshops and self-paced academic prep.', 'ملف Word قابل للتحرير مهيأ لحلقات الدراسات العليا وورش التحضير للاختبار المحوسب.'),
-      worksheetLibraryText: b('8 bilingual graduate unit worksheets + 10 printable full-length PGAT Verbal CBT exams with rationales — free to download and print.', '٨ أوراق عمل لوحدات الجامعيين اللفظية و١٠ نماذج اختبارات محاكاة كاملة بالتبريرات النقدية مجاناً.'),
+      worksheetLibraryText: b('8 graduate unit worksheets + 10 printable full-length PGAT Verbal CBT exams with rationales — free to download and print.', '٨ أوراق عمل لوحدات الجامعيين اللفظية و١٠ نماذج اختبارات محاكاة كاملة بالتبريرات النقدية مجاناً.'),
     },
     pageHeader: {
       eyebrow: b('SAUDI GRADUATE ADMISSIONS · ETEC / QIYAS DIGITAL CBT', 'قبول الدراسات العليا والابتعاث · قياس — قدرات الجامعيين اللفظي'),
@@ -620,7 +620,7 @@ const PGATV_META = {
         { label: b('Exam Board', 'الجهة المنظمة'), value: b('ETEC / Qiyas (Saudi Arabia)', 'هيئة تقويم التعليم والتدريب — قياس') },
         { label: b('Delivery', 'نظام التقديم'), value: b('Digital CBT Only · Locked Sections · No Calc', 'محوسب فقط · أقسام مقفلة زمنياً · بدون خصم') },
         { label: b('Core Pillars', 'المحاور السبعة'), value: b('Academic Analogies · Critical Reasoning · Deduction · Research Reading', 'التناظر البحثي · التفكير النقدي · الاستنباط · استيعاب المقروء المتعمق') },
-        { label: b('Question Bank', 'بنك الأسئلة'), value: b('1,280 Verified Bilingual Items + 10 Full Exams', '١٬٢٨٠ سؤالاً محققاً + ١٠ اختبارات كاملة') },
+        { label: b('Question Bank', 'بنك الأسئلة'), value: b('1,280 Verified Items + 10 Full Exams', '١٬٢٨٠ سؤالاً محققاً + ١٠ اختبارات كاملة') },
       ],
     },
     testGenerator: {
@@ -632,7 +632,7 @@ const PGATV_META = {
         'Section 3: Research Comprehension, Critical Argument & Deduction (24 Qs · 26 min)',
       ],
       introText: b('Generate a complete Qiyas PGAT Verbal & Critical Reasoning CBT simulation from ClipSAT’s 1,280-item graduate bank—featuring epistemic analogies, unstated assumption detection, argument strengthening/weakening, logical deduction, and scholarly passages.', 'ولّد اختبار قدرات جامعيين لفظي ونقدي مطابق لقياس من بنك ClipSAT الجامعي المكوّن من ١٬٢٨٠ سؤالاً محققاً في التناظر العلمي والتفكير النقدي والافتراضات والاستنباط اللغوي.'),
-      examDescription: b('Models official graduate Qiyas CBT rigor (60 items, 62 min across 3 timed blocks, zero negative marking) with bilingual EN/AR switching and deep argumentative rationales.', 'يحاكي ضوابط القسم اللفظي والنقدي لقدرات الجامعيين (٦٠ سؤالاً في ٦٢ دقيقة مع شروح استدلالية عميقة وبثنائية اللغة).'),
+      examDescription: b('Models official graduate Qiyas CBT rigor (60 items, 62 min across 3 timed blocks, zero negative marking) in Arabic-only or English-only mode with deep argumentative rationales.', 'يحاكي ضوابط القسم اللفظي والنقدي لقدرات الجامعيين (٦٠ سؤالاً في ٦٢ دقيقة مع شروح استدلالية عميقة بالعربية فقط).'),
       examButtonLabel: b('Generate Full PGAT Verbal CBT Exam (60 Q · 62 min) ↻', 'توليد اختبار قدرات الجامعيين اللفظي الشامل (٦٠ سؤالاً) ↻'),
       examMinutesArg: 62,
       exams: [
@@ -1069,3 +1069,5 @@ patchScopeNotice('pgat', b(
 ));
 
 console.log('✅ Cross-linked scopeNotice in content/qudrat/_meta.json & content/pgat/_meta.json');
+
+require('./purify_verbal_curricula');

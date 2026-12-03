@@ -46,9 +46,27 @@ eleventyExcludeFromCollections: true
         appc:1,apstats:1,ibsl:1,ibhl:1,'ib-myp':1,'ib-aa-sl':1,'ib-ai-sl':1,'ib-aa-hl':1,'ib-ai-hl':1,'ib-hl-p3':1,linalg:1,mvc:1,odes:1,addmath:1,mathai:1,
         edexcel:1,'edexcel-4ma1-f':1,'edexcel-4ma1-h':1,'edexcel-4xma1':1,'edexcel-4mb1':1,'edexcel-4pm1':1,
         'alevel-p1':1,'alevel-p2':1,'alevel-p3':1,'alevel-m':1,'alevel-s1':1,'alevel-s2':1,
-        pgat:1,pgatv:1,qudratv:1,gaten:1,olympiad:1,pricing:1,calculator:1,about:1,trust:1,privacy:1,terms:1,cookies:1
+        pgat:1,pgatv:1,qudratv:1,gaten:1,olympiad:1,pricing:1,calculator:1,about:1,trust:1,privacy:1,terms:1,cookies:1,
+        contact:1,account:1,changelog:1,'rigor-standard':1,'free-tier-promise':1
       };
-      var raw = (window.location.hash || '').replace(/^#/, '').replace(/^view-/, '').toLowerCase();
+      var hashRaw = (window.location.hash || '').replace(/^#/, '');
+      var viewSlash = hashRaw.match(/^view\/([a-z0-9-]+)(?:\/([a-z0-9_-]+))?\/?$/i);
+      if (viewSlash) {
+        var trV = viewSlash[1].toLowerCase();
+        var chV = viewSlash[2] || '';
+        if (trV === 'home') { window.location.replace('/'); return; }
+        if (Object.prototype.hasOwnProperty.call(ALLOW, trV)) {
+          if (chV && /^[a-z0-9_-]+$/i.test(chV)) {
+            if (/-practice$/i.test(chV)) window.location.replace('/' + trV + '/practice/');
+            else if (/-(testgen|downloads)$/i.test(chV)) window.location.replace('/' + trV + '/#' + encodeURIComponent(chV));
+            else window.location.replace('/' + trV + '/' + encodeURIComponent(chV) + '/');
+          } else {
+            window.location.replace('/' + trV + '/');
+          }
+          return;
+        }
+      }
+      var raw = hashRaw.replace(/^view-/, '').toLowerCase();
       if (raw && Object.prototype.hasOwnProperty.call(ALLOW, raw)) {
         window.location.replace('/' + raw + '/');
         return;
@@ -63,7 +81,7 @@ eleventyExcludeFromCollections: true
       }
 
       var pathname = (window.location.pathname || '').replace(/\/+$/, '');
-      var dlMatch = pathname.match(/^\/downloads\/([a-z0-9_-]+\/[a-zA-Z0-9._/-]+\.(pdf|html|docx))$/i);
+      var dlMatch = pathname.match(/^(?:\/ar)?\/downloads\/([a-z0-9_-]+\/[a-zA-Z0-9._/-]+\.(pdf|html|docx))$/i);
       if (!dlMatch) return;
 
       var relPath = dlMatch[1];

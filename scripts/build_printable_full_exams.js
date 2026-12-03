@@ -948,7 +948,7 @@ function loadTrackPool(bankId, langFilter) {
       sol: isArSchema ? (q.sol_ar || q.sol || q.solution || q.exp || '') : (q.sol || q.solution || q.exp || q.expl || ''),
       qc_col_a: isArSchema ? (q.qc_col_a_ar || q.qc_col_a) : q.qc_col_a,
       qc_col_b: isArSchema ? (q.qc_col_b_ar || q.qc_col_b) : q.qc_col_b,
-      figure: q.figure || q.fig || null
+      figure: (isArSchema && q.figure_ar) ? q.figure_ar : (q.figure || q.fig || null)
     }));
   } else if (raw.easy || raw.medium || raw.hard) {
     const cvt = (arr, diff) => (arr || []).map(q => Object.assign({}, q, {

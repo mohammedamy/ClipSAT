@@ -98,7 +98,7 @@ for (const track of ['qudratv', 'pgatv']) {
     }
 
     const toEn = (q) => ({ qtype: 'MCQ', q: q.text, choices: q.choices, correct: q.answer, answer: q.sol, explanation: q.sol, difficulty: q.difficulty, ...(q.figure ? { figure: q.figure } : {}) });
-    const toAr = (q) => ({ qtype: 'MCQ', q: q.text_ar, choices: q.choices_ar, correct: q.answer, answer: q.sol_ar, explanation: q.sol_ar, difficulty: q.difficulty, ...(q.figure ? { figure: q.figure } : {}) });
+    const toAr = (q) => ({ qtype: 'MCQ', q: q.text_ar, choices: q.choices_ar, correct: q.answer, answer: q.sol_ar, explanation: q.sol_ar, difficulty: q.difficulty, ...(q.figure ? { figure: q.figure_ar || q.figure } : {}) });
 
     const partsEn = [
       { heading: 'Part I — Foundational Fluency (1–10)', questions: p1.map(toEn) },

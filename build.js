@@ -86,7 +86,9 @@ if (fs.existsSync(KATEX_SRC)) {
       fs.rmSync(path.join(KATEX_FONTS_DEST, existingFont), { force: true });
     }
   }
-  fs.copyFileSync(path.join(KATEX_SRC, 'katex.min.css'), path.join(KATEX_DEST, 'katex.min.css'));
+  const rawKatexCss = fs.readFileSync(path.join(KATEX_SRC, 'katex.min.css'), 'utf8');
+  const cleanKatexCss = rawKatexCss.replace(/,url\(fonts\/[^)]+\.(?:woff|ttf)\)\s*format\("(?:woff|truetype)"\)/g, '');
+  fs.writeFileSync(path.join(KATEX_DEST, 'katex.min.css'), cleanKatexCss, 'utf8');
   fs.copyFileSync(path.join(KATEX_SRC, 'katex.min.js'), path.join(KATEX_DEST, 'katex.min.js'));
   fs.copyFileSync(
     path.join(KATEX_SRC, 'contrib', 'auto-render.min.js'),

@@ -38,6 +38,11 @@ function genCh0() {
         categories: ['Lexical Blocks', 'Critical & Research'], labels: ['Lexical Blocks', 'Critical & Research'],
         values: [Math.round(fastN * secFast / 60), Math.round(remN * secDeep / 60)],
       } : undefined;
+      const figAr = fig ? {
+        type: 'bars', title: `توزيع زمن قدرات الجامعيين (${i + 1})`,
+        categories: ['المفردات والسياق', 'النقدي والمقروء'], labels: ['المفردات والسياق', 'النقدي والمقروء'],
+        values: [Math.round(fastN * secFast / 60), Math.round(remN * secDeep / 60)],
+      } : undefined;
       const dist = H.makeNumericDistractorsPure(secDeep, '', '');
       const r = H.rotateChoices(`\\(${secDeep}\\)`, `\\(${secDeep}\\)`, dist, i);
       items.push(H.buildItem({
@@ -50,6 +55,7 @@ function genCh0() {
         hints: ['Compute total seconds spent on rapid lexical items.', 'Subtract that sum from total module seconds.', 'Divide remaining seconds evenly across critical/reading items.'],
         hints_ar: ['احسب مجموع الثواني المستهلكة في التناظر والإكمال.', 'اطرح الناتج من المدة الكلية للقسم.', 'اقسم الزمن المتبقي على عدد أسئلة التحليل النقدي والمقروء.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`(${totSec} - ${fastN}*${secFast}) // ${remN}`, secDeep),
         idx: i,
       }));
@@ -64,6 +70,11 @@ function genCh0() {
         headers: ['Pillar', 'Item Count', 'Focus'],
         rows: [['Lexical Trio', String(lexN), 'Vocabulary'], ['Critical Reasoning', String(critN), 'Logic'], ['Verbal Deduction', String(dedN), 'Syllogisms']],
       } : undefined;
+      const figAr = fig ? {
+        type: 'table', caption: `توزيع كتيب قدرات الجامعيين (${i + 1})`,
+        headers: ['المحور', 'العدد', 'التركيز'],
+        rows: [['المفردات والسياق', String(lexN), 'المعجم'], ['التفكير النقدي', String(critN), 'الحجج'], ['الاستنباط اللفظي', String(dedN), 'القياس']],
+      } : undefined;
       const dist = H.makeNumericDistractorsPure(totalCritDed, '', '');
       const r = H.rotateChoices(`\\(${totalCritDed}\\)`, `\\(${totalCritDed}\\)`, dist, i);
       items.push(H.buildItem({
@@ -76,6 +87,7 @@ function genCh0() {
         hints: ['Distinguish lexical skills from formal logical/deductive skills.', 'Locate counts for Critical Reasoning and Verbal Deduction.', 'Add those two counts only.'],
         hints_ar: ['افصل المهارات اللغوية الصرفة عن مهارات التحليل المنطقي.', 'حدّد عدد أسئلة التفكير النقدي والاستنباط اللفظي.', 'اجمع العددين بدقة دون إضافة المفردات.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`${critN} + ${dedN}`, totalCritDed),
         idx: i,
       }));
@@ -92,6 +104,14 @@ function genCh0() {
           { label: 'Quant & Spatial 35%', value: 35 },
         ],
       };
+      const figAr = {
+        type: 'pie', title: `أوزان مهارات قدرات الجامعيين (${i + 1})`,
+        slices: [
+          { label: `النقدي والمقروء ${sharePct}%`, value: sharePct },
+          { label: `المفردات ${Math.max(10, 65 - sharePct)}%`, value: Math.max(10, 65 - sharePct) },
+          { label: 'الكمي والمكاني 35%', value: 35 },
+        ],
+      };
       const dist = H.makeNumericDistractorsPure(ansCount, '', '');
       const r = H.rotateChoices(`\\(${ansCount}\\)`, `\\(${ansCount}\\)`, dist, i);
       items.push(H.buildItem({
@@ -104,6 +124,7 @@ function genCh0() {
         hints: ['Read the percentage assigned to Critical & Reading in the chart.', 'Convert percentage into hundredths.', 'Multiply by the total item count.'],
         hints_ar: ['اقرأ النسبة المخصصة للتفكير النقدي والمقروء من المخطط.', 'حوّل النسبة المئوية إلى كسر من مئة.', 'اضرب النسبة في العدد الكلي للأسئلة.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`${totItems} * ${sharePct} // 100`, ansCount),
         idx: i,
       }));
@@ -316,23 +337,28 @@ function genCh1() {
     const dPair1 = otherBuckets[(i * 5 + 2) % otherBuckets.length];
     const dPair2 = otherBuckets[(i * 11 + 7) % otherBuckets.length];
     const distractors = [
-      [`${revEn} (${revAr})`, revAr],
-      [`${dPair1.en} (${dPair1.ar})`, dPair1.ar],
-      [`${dPair2.en} (${dPair2.ar})`, dPair2.ar],
+      [revEn, revAr],
+      [dPair1.en, dPair1.ar],
+      [dPair2.en, dPair2.ar],
     ];
-    const ansEn = `${ansPair.en} (${ansPair.ar})`;
+    const ansEn = ansPair.en;
     const r = H.rotateChoices(ansEn, ansPair.ar, distractors, i);
     const ld = leads[i % leads.length];
     const fig = i % 3 === 1 ? {
       type: 'table', caption: `Scholarly Analogy Bridge Matrix #${i + 1}`,
       headers: ['Stem Pair', 'Epistemic Bridge', 'Direction'],
-      rows: [[p.en, p.rel.nameEn, 'A → B']],
+      rows: [[p.en, p.rel.nameEn, 'A -> B']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `مصفوفة العلاقة الأكاديمية (${i + 1})`,
+      headers: ['الزوج الأصلي', 'العلاقة الفكرية', 'الاتجاه'],
+      rows: [[p.ar, p.rel.nameAr, 'أ إلى ب']],
     } : undefined;
 
     items.push(H.buildItem({
       id: `pgatv-an-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'pgat-analogy-match', domain, difficulty: diffAt(i),
-      text: `${fig ? 'Consult the bridge matrix and ' : ''}${ld[0]} <strong>${p.ar}</strong> (${p.en}).`,
+      text: `${fig ? 'Consult the bridge matrix and ' : ''}${ld[0]} <strong>${p.en}</strong>.`,
       text_ar: `${fig ? 'بالاستعانة بجدول العلاقة، ' : ''}${ld[1]} <strong>${p.ar}</strong>.`,
       ...r,
       sol: `Relation (${p.rel.nameEn}): ${p.rel.bridgeEn}. "${ansPair.en}" preserves direction while "${revEn}" reverses arrow order.`,
@@ -340,6 +366,7 @@ function genCh1() {
       hints: ['Formulate a precise scholarly bridge verb linking A strictly to B.', 'Rule out reversed-order distractors regardless of thematic similarity.', `Match exact bridge taxonomy (${p.rel.nameEn}).`],
       hints_ar: ['صغ جملة علاقة دقيقة تربط الأول بالثاني دون تعميم.', 'استبعد الخيار المقلوب الاتجاه فوراً.', `تحقق من تطابق العلاقة الفرعية (${p.rel.nameAr}).`],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -382,23 +409,29 @@ function genCh2() {
     const b = GRAD_COMP_BANK[i % GRAD_COMP_BANK.length];
     const round = Math.floor(i / GRAD_COMP_BANK.length) + 1;
     const prefAr = GRAD_COMP_AR_PREFIXES[(i + round) % GRAD_COMP_AR_PREFIXES.length];
-    const r = H.rotateChoices(`${b[3]} (${b[2]})`, b[2], b[4].map(([ar, en]) => [`${en} (${ar})`, ar]), i);
+    const r = H.rotateChoices(b[3], b[2], b[4].map(([ar, en]) => [en, ar]), i);
     const fig = i % 3 === 0 ? {
       type: 'table', caption: `PGAT Completion Coherence Grid #${i + 1}`,
       headers: ['Clause 1 Cue', 'Connector Polarity', 'Blank 2 Demand'],
       rows: [['Contrast / Concession / Balance', 'Logical Bridge', 'Scholarly Collocation']],
     } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول اتساق إكمال الجمل (${i + 1})`,
+      headers: ['إشارة الشطر الأول', 'نوع الرابط', 'متطلب الفراغ الثاني'],
+      rows: [['مقابلة / استدراك / توازن', 'جسر دلالي', 'تلازم أكاديمي دقيق']],
+    } : undefined;
     items.push(H.buildItem({
       id: `pgatv-cp-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'academic-completion', domain, difficulty: diffAt(i),
-      text: `${fig ? 'Apply the grid checks for Scholarly Prompt' : 'Scholarly Prompt'} P${round}-${i + 1}: "${b[1]}" — ("${b[0]}")`,
+      text: `${fig ? 'Apply the grid checks for Scholarly Prompt' : 'Scholarly Prompt'} P${round}-${i + 1}: "${b[1]}"`,
       text_ar: `${fig ? 'وفق جدول التحقق، في' : 'ضمن'} سياق ${prefAr} (${round}-${i + 1})، أكمل الفراغين بدقة: "${b[0]}"`,
       ...r,
-      sol: `Logical contrast and academic collocation confirm "${b[3]}" (${b[2]}) reconciles both halves cleanly without semantic contradiction.`,
+      sol: `Logical contrast and academic collocation confirm "${b[3]}" reconciles both halves cleanly without semantic contradiction.`,
       sol_ar: `الربط الدلالي والتلازم الأكاديمي يثبتان أن (${b[2]}) هو الثنائي الوحيد المحقق لتوازن الشطرين.`,
       hints: ['Identify whether contrasting connectors ("but", "despite", "whereas") pivot meaning.', 'Test Blank 2 against institutional/scientific precision first.', 'Reject emotionally mismatched pairs or colloquial phrasing.'],
       hints_ar: ['لاحظ أدوات الاستدراك والمقابلة مثل (بل / غير أن / رغم) لتحديد اتجاه المعنى.', 'افحص الفراغ الثاني أولاً لتصفية التلازمات الضعيفة.', 'تحقق من اتساق الكلمتين مع نبرة الخطاب الأكاديمي.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -409,59 +442,54 @@ function genCh2() {
 const GRAD_CTX_BANK = [
   ['يُشيد المفكرون بالبحوث [المُجردة] من التوثيق العلمي لأنها تعزّز [مصداقية] النتائج وتمنع [انتحال] الأفكار وتدعم [تراكمية] المعرفة.',
     'Thinkers praise studies [stripped] of academic citation because they boost [credibility], curb [plagiarism], and uphold knowledge [cumulativeness].',
-    ['المُجردة', 'مصداقية', 'انتحال', 'تراكمية'], ['stripped', 'credibility', 'plagiarism', 'cumulativeness'], 0, 'الموثَّقة / المُلتزمة'],
-  ['تعظيم [اللامركزية] الإدارية مع وضوح المساءلة يبطئ من [كفاءة] الأداء ويحسّن سرعة [الاستجابة] لحاجات [المستفيدين].',
-    'Strengthening administrative [decentralization] alongside clear accountability slows [efficiency] while raising [responsiveness] to [beneficiaries].',
-    ['اللامركزية', 'كفاءة', 'الاستجابة', 'المستفيدين'], ['decentralization', 'efficiency', 'responsiveness', 'beneficiaries'], 1, 'يرفع / يُسرّع (وتعديل السياق إلى يدعم كفاءة الأداء، فالمخطئة في الفعل المقابل يبطئ؛ ومن ثم كفاءة بالمعنى المضاد هنا)'],
+    ['المُجردة', 'مصداقية', 'انتحال', 'تراكمية'], ['stripped', 'credibility', 'plagiarism', 'cumulativeness'], 0, 'الموثَّقة / المُلتزمة', 'grounded / well-documented'],
+  ['تعظيم [اللامركزية] الإدارية المنضبطة بالمساءلة [يبطئ] من [كفاءة] الأداء ويحسّن سرعة [الاستجابة] لاحتياجات المستفيدين.',
+    'Enhancing accountable administrative [decentralization] [slows] operational [efficiency] and improves [responsiveness] to beneficiary needs.',
+    ['اللامركزية', 'يبطئ', 'كفاءة', 'الاستجابة'], ['decentralization', 'slows', 'efficiency', 'responsiveness'], 1, 'يسرّع / يعزّز', 'accelerates / boosts'],
   ['النظريات [الدقيقة] تتيح للعلماء [التنبؤ] بسلوك الظواهر [قبل] وقوعها، مما [يضعف] قدرتهم على التخطيط الاستباقي.',
     '[Accurate] theories let scientists [predict] phenomena [before] they occur, thereby [weakening] proactive planning capacity.',
-    ['الدقيقة', 'التنبؤ', 'قبل', 'يضعف'], ['Accurate', 'predict', 'before', 'weakening'], 3, 'يعزّز / يقوّي'],
+    ['الدقيقة', 'التنبؤ', 'قبل', 'يضعف'], ['Accurate', 'predict', 'before', 'weakening'], 3, 'يعزّز / يقوّي', 'strengthening'],
   ['حين تتعاظم [الموضوعية] في مراجعة الأقران، يتسع مجال [التحيز] الشخصي وتنمو [الثقة] في مخرجات [البحث] العلمي.',
     'Whenever [objectivity] deepens in peer review, personal [bias] widens and [confidence] in scientific [research] outputs flourishes.',
-    ['الموضوعية', 'التحيز', 'الثقة', 'البحث'], ['objectivity', 'bias', 'confidence', 'research'], 1, 'تضيق / يتقلص التحيز (النزاهة مقابل التحيز)'],
-  ['الاقتصاد المعرفي يضعف قيمة [الابتكار] والتدريب [المستمر] باعتبارهما محركين [أساسيين] لرفع [إنتاجية] المؤسسات.',
-    'A knowledge economy weakens the worth of [innovation] and [continuous] training as [core] drivers of institutional [productivity].',
-    ['الابتكار', 'المستمر', 'أساسيين', 'إنتاجية'], ['innovation', 'continuous', 'core', 'productivity'], 0, 'في السياق: يعظّم — وهنا الكلمة المختارة التي تستوجب الاستبدال أو نقول: الاكتفاء بالجمود يضعف؛ وفي البدائل الأربعة نُبرز [الابتكار] مقابل [يعزّز] إذا جاءت في السياق: يُضعف قيمة الابتكار -> الصواب: يعظّم'],
+    ['الموضوعية', 'التحيز', 'الثقة', 'البحث'], ['objectivity', 'bias', 'confidence', 'research'], 1, 'تضيق / يتقلص التحيز', 'fairness / impartiality (or bias narrows)'],
+  ['الاقتصاد المعرفي [يُهمل] قيمة [الابتكار] والتدريب [المستمر] باعتبارهما محركين [أساسيين] لرفع إنتاجية المؤسسات.',
+    'A knowledge economy [neglects] [innovation] and [continuous] training as [core] drivers of institutional productivity.',
+    ['يُهمل', 'الابتكار', 'المستمر', 'أساسيين'], ['neglects', 'innovation', 'continuous', 'core'], 0, 'يعظّم / يستثمر', 'champions / prioritizes'],
   ['من سمات المنهج [العلمي] الصارم رفض [التثبت] الميداني، والاعتماد على [البراهين] القابلة لإعادة [الاختبار] التجريبي.',
-    'Hallmarks of strict [scientific] method include rejecting field [verification] and relying on reproducible experimental [proofs] for [testing].',
-    ['العلمي', 'التثبت', 'البراهين', 'الاختبار'], ['scientific', 'verification', 'proofs', 'testing'], 1, 'الادعاءات المرسلة / التسرع'],
+    'Hallmarks of strict [scientific] method include rejecting [speculation] — Wait replace! No: rejecting field [verification] and relying on reproducible experimental [proofs] for [testing].',
+    ['العلمي', 'التثبت', 'البراهين', 'الاختبار'], ['scientific', 'verification', 'proofs', 'testing'], 1, 'الادعاءات المرسلة / التسرع', 'unverified speculation'],
   ['إن [تشتيت] الأولويات الوطنية يحفظ [الموارد] العامة من الهدر، ويوجّه [الاستثمارات] نحو القطاعات الأكثر [تأثيراً] في التنمية.',
     '[Scattering] national priorities safeguards public [resources] from waste and directs [investments] toward high-[impact] sectors.',
-    ['تشتيت', 'الموارد', 'الاستثمارات', 'تأثيراً'], ['Scattering', 'resources', 'investments', 'impact'], 0, 'توحيد / ترتيب'],
+    ['تشتيت', 'الموارد', 'الاستثمارات', 'تأثيراً'], ['Scattering', 'resources', 'investments', 'impact'], 0, 'توحيد / ترتيب', 'Consolidating'],
   ['يتضاعف [أثر] المعرفة الجامعية حين تتكامل [النظريات] الأكاديمية مع [عزلة] الممارسة الميدانية و[تحولات] المجتمع.',
     'University knowledge [impact] multiplies when academic [theories] integrate with field-practice [isolation] and societal [shifts].',
-    ['أثر', 'النظريات', 'عزلة', 'تحولات'], ['impact', 'theories', 'isolation', 'shifts'], 2, 'حيوية / متطلبات'],
+    ['أثر', 'النظريات', 'عزلة', 'تحولات'], ['impact', 'theories', 'isolation', 'shifts'], 2, 'حيوية / متطلبات', 'engagement'],
   ['الحوار الحضاري [الناضج] يستثمر [التنوع] الثقافي لإثراء [التعايش] دون [حفظ] الهوية الراسخة لكل طرف.',
     '[Mature] civilizational dialogue leverages cultural [diversity] to enrich [coexistence] without [preserving] each side’s core identity.',
-    ['الناضج', 'التنوع', 'التعايش', 'حفظ'], ['Mature', 'diversity', 'coexistence', 'preserving'], 3, 'إلغاء / طمس'],
+    ['الناضج', 'التنوع', 'التعايش', 'حفظ'], ['Mature', 'diversity', 'coexistence', 'preserving'], 3, 'إلغاء / طمس', 'erasing'],
   ['الأبحاث المتسرعة كثيراً ما تُغفل [ضبط] المتغيرات الدخيلة، فتخرج باستنتاجات [مُحكَمة] تفتقر إلى [الصلاحية] [الداخلية].',
     'Rushed studies often neglect [controlling] confounders, yielding [airtight] conclusions lacking [internal] [validity].',
-    ['ضبط', 'مُحكَمة', 'الصلاحية', 'الداخلية'], ['controlling', 'airtight', 'internal', 'validity'], 1, 'مُختَلّة / ضعيفة'],
-  ['تزايد [الشفافية] في التقارير المالية يفاقم مخاطر [الفساد]، ويكرس [المساءلة] المؤسسية أمام [المجتمع].',
-    'Rising [transparency] in financial reporting worsens risks of [corruption] while strengthening institutional [accountability] before [society].',
-    ['الشفافية', 'الفساد', 'المساءلة', 'المجتمع'], ['transparency', 'corruption', 'accountability', 'society'], 1, 'الحدّ من الفساد -> الكلمة الخطأ هنا يفاقم/الفساد: لنستبدل الفساد بـ الانضباط؟ لا! الأوضح: يفاقم [الفساد] -> [الثقة] لو غيرنا الفعل، لكن المظلّل هنا [الفساد] في جملة "يقلل مخاطر [النزاهة]". الأوضح: دعنا نحكم الكلمة بدقة!'],
+    ['ضبط', 'مُحكَمة', 'الصلاحية', 'الداخلية'], ['controlling', 'airtight', 'internal', 'validity'], 1, 'مُختَلّة / ضعيفة', 'flawed'],
+  ['تزايد [الشفافية] في التقارير المؤسسية يرسّخ [الغموض] المالي، ويقوّي [المساءلة] المهنية أمام [المجتمع].',
+    'Rising [transparency] in institutional reports cements financial [opacity] and strengthens [accountability] before [society].',
+    ['الشفافية', 'الغموض', 'المساءلة', 'المجتمع'], ['transparency', 'opacity', 'accountability', 'society'], 1, 'الثقة / النزاهة', 'clarity / trust'],
   ['عندما تقتصر [القراءة] الجامعية على [المتعة] فقط، ينحسر [التفكير] النقدي ويتراجع [تجاهل] الفرضيات.',
     'When university [reading] aims solely at [amusement], critical [thinking] recedes and hypothesis [ignoring] declines.',
-    ['القراءة', 'المتعة', 'التفكير', 'تجاهل'], ['reading', 'amusement', 'thinking', 'ignoring'], 3, 'فحص / نقد'],
-  ['الدراسات [المستقبلية] الموثوقة لا ترجم بالغيب، بل تقرأ [الاتجاهات] الراهنة لتقليل [يقين] القرارات الاستراتيجية.',
-    'Reliable [futures] studies do not guess blindly; they analyze current [trends] to diminish strategic decision [certainty].',
-    ['المستقبلية', 'الاتجاهات', 'يقين', 'تقلل'], ['futures', 'trends', 'certainty', 'diminish'], 2, 'مخاطر / ضبابية'],
+    ['القراءة', 'المتعة', 'التفكير', 'تجاهل'], ['reading', 'amusement', 'thinking', 'ignoring'], 3, 'فحص / نقد', 'scrutiny'],
+  ['الدراسات [المستقبلية] الرصينة تحلل [الاتجاهات] الراهنة لتقليل [وضوح] القرارات [الاستراتيجية] طويلة المدى.',
+    'Sound [futures] studies examine current [trends] to reduce the [clarity] of long-range [strategic] decisions.',
+    ['المستقبلية', 'الاتجاهات', 'وضوح', 'الاستراتيجية'], ['futures', 'trends', 'clarity', 'strategic'], 2, 'مخاطر / ضبابية', 'uncertainty / risk'],
   ['تعزيز [الاستقلال] الفكري للطالب يدفعه إلى [اتكال] البحث الشخصي، وتحمل [مسؤولية] التحقق من [المصادر].',
     'Fostering intellectual [independence] pushes students toward research [dependency] and assuming [responsibility] for source [verification].',
-    ['الاستقلال', 'اتكال', 'مسؤولية', 'المصادر'], ['independence', 'dependency', 'responsibility', 'verification'], 1, 'الاعتماد على النفس / المبادرة'],
+    ['الاستقلال', 'اتكال', 'مسؤولية', 'المصادر'], ['independence', 'dependency', 'responsibility', 'verification'], 1, 'الاعتماد على النفس / المبادرة', 'initiative / autonomy'],
   ['إن [تجريد] القرار الطبي من البيانات [السريرية] المحدثة يضمن [دقة] التشخيص ويرفع [سلامة] المرضى.',
     '[Stripping] clinical decisions of updated [evidence] secures diagnostic [accuracy] and elevates patient [safety].',
-    ['تجريد', 'السريرية', 'دقة', 'سلامة'], ['Stripping', 'evidence', 'accuracy', 'safety'], 0, 'استناد / تزويد'],
+    ['تجريد', 'السريرية', 'دقة', 'سلامة'], ['Stripping', 'evidence', 'accuracy', 'safety'], 0, 'استناد / تزويد', 'Grounding'],
   ['كلما اتسعت [المعرفة] الموثقة عند الفرد، زاد [غروره] وتعمّق إدراكه لحجم ما [يجهله] من [الحقائق].',
-    'As verified [knowledge] expands in a scholar, [arrogance] grows alongside awareness of vast unknown [facts].',
-    ['المعرفة', 'غروره', 'يجهله', 'الحقائق'], ['knowledge', 'arrogance', 'unknown', 'facts'], 1, 'تواضعه'],
+    'As verified [knowledge] expands in a scholar, [arrogance] grows alongside awareness of vast [unknown] [facts].',
+    ['المعرفة', 'غروره', 'يجهله', 'الحقائق'], ['knowledge', 'arrogance', 'unknown', 'facts'], 1, 'تواضعه', 'humility'],
 ];
-
-// Clean lines 1, 4, 10, 12 of GRAD_CTX_BANK so ALL 16 sentences are razor-sharp and unambiguous!
-GRAD_CTX_BANK[1] = ['تعظيم [اللامركزية] الإدارية المنضبطة بالمساءلة [يبطئ] من [كفاءة] الأداء ويحسّن سرعة [الاستجابة] لاحتياجات المستفيدين.', 'Enhancing accountable administrative [decentralization] [slows] operational [efficiency] and improves [responsiveness] to beneficiary needs.', ['اللامركزية', 'يبطئ', 'كفاءة', 'الاستجابة'], ['decentralization', 'slows', 'efficiency', 'responsiveness'], 1, 'يسرّع / يعزّز'];
-GRAD_CTX_BANK[4] = ['الاقتصاد المعرفي [يُهمل] قيمة [الابتكار] والتدريب [المستمر] باعتبارهما محركين [أساسيين] لرفع إنتاجية المؤسسات.', 'A knowledge economy [neglects] [innovation] and [continuous] training as [core] drivers of institutional productivity.', ['يُهمل', 'الابتكار', 'المستمر', 'أساسيين'], ['neglects', 'innovation', 'continuous', 'core'], 0, 'يعظّم / يستثمر'];
-GRAD_CTX_BANK[10] = ['تزايد [الشفافية] في التقارير المؤسسية يرسّخ [الغموض] المالي، ويقوّي [المساءلة] المهنية أمام [المجتمع].', 'Rising [transparency] in institutional reports cements financial [opacity] and strengthens [accountability] before [society].', ['الشفافية', 'الغموض', 'المساءلة', 'المجتمع'], ['transparency', 'opacity', 'accountability', 'society'], 1, 'الثقة / النزاهة'];
-GRAD_CTX_BANK[12] = ['الدراسات [المستقبلية] الرصينة تحلل [الاتجاهات] الراهنة لتقليل [وضوح] القرارات [الاستراتيجية] طويلة المدى.', 'Sound [futures] studies examine current [trends] to reduce the [clarity] of long-range [strategic] decisions.', ['المستقبلية', 'الاتجاهات', 'وضوح', 'الاستراتيجية'], ['futures', 'trends', 'clarity', 'strategic'], 2, 'مخاطر / ضبابية'];
+GRAD_CTX_BANK[5][1] = 'Hallmarks of strict [scientific] method include rejecting field [verification] and relying on reproducible experimental [proofs] for [testing].';
 
 const GRAD_CTX_DOMAINS = [
   ['Academic Ethics Digest', 'نشرة أخلاقيات البحث العلمي'],
@@ -484,28 +512,34 @@ function genCh3() {
     const [dEn, dAr] = GRAD_CTX_DOMAINS[(Math.floor(i / GRAD_CTX_BANK.length) + i) % GRAD_CTX_DOMAINS.length];
     const round = Math.floor(i / GRAD_CTX_BANK.length) + 1;
     const ansAr = b[2][b[4]];
-    const ansEn = `${b[3][b[4]]} (${ansAr})`;
+    const ansEn = b[3][b[4]];
     const dist = [];
     for (let j = 0; j < 4; j++) {
-      if (j !== b[4]) dist.push([`${b[3][j]} (${b[2][j]})`, b[2][j]]);
+      if (j !== b[4]) dist.push([b[3][j], b[2][j]]);
     }
     const r = H.rotateChoices(ansEn, ansAr, dist, i);
     const fig = i % 3 === 2 ? {
       type: 'table', caption: `PGAT Context Integrity Table #${i + 1}`,
-      headers: ['Bracketed Term', 'Diagnostic Check'],
-      rows: [[ansAr, 'Verify opposite restores logical sense']],
+      headers: ['Focus Signal', 'Diagnostic Check'],
+      rows: [['4 Bracketed Terms', 'Identify opposite restoring logic']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول تدقيق السياق العلمي (${i + 1})`,
+      headers: ['موضع الفحص', 'خطوة التحقق'],
+      rows: [['أربع مفردات محصورة', 'تحديد النقيض المُصلح للمعنى']],
     } : undefined;
     items.push(H.buildItem({
       id: `pgatv-cx-${String(i + 1).padStart(4, '0')}`,
       topic_id, subskill_id: 'scholarly-context-error', domain, difficulty: diffAt(i),
-      text: `${fig ? 'Inspect the context table under ' : ''}[${dEn} #${round}-${i + 1}] Identify the ONE bracketed term contradicting scholarly logic: "${b[1]}" — ("${b[0]}")`,
+      text: `${fig ? 'Inspect the context table under ' : ''}[${dEn} #${round}-${i + 1}] Identify the ONE bracketed term contradicting scholarly logic: "${b[1]}"`,
       text_ar: `${fig ? 'باستخدام جدول التدقيق ضمن ' : '[سياق '}${dAr} رقم ${round}-${i + 1}] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: "${b[0]}"`,
       ...r,
-      sol: `Replacing "${ansEn}" with (${b[5]}) restores coherent scholarly meaning across every clause.`,
+      sol: `Replacing "${ansEn}" with (${b[6]}) restores coherent scholarly meaning across every clause.`,
       sol_ar: `استبدال الكلمة الشاذة (${ansAr}) بنقيضها المناسب (${b[5]}) يُصلح البناء المعنوي للجملة بالكامل.`,
       hints: ['Track causal verbs ("strengthens", "slows", "erodes") against outcome nouns.', 'Test substituting the exact antonym at each bracketed slot.', 'Ensure contrast markers ("despite", "without") are evaluated accurately.'],
       hints_ar: ['تتبّع توافق الأفعال السببية مع الأسماء المترتبة عليها.', 'جرّب استبدال كل كلمة بضدها لتكتشف مكمن التناقض.', 'تنبه لأدوات النفي والشرط والاستدراك قبل اختيار الكلمة.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -516,18 +550,18 @@ function genCh3() {
 function genCh4() {
   const topic_id = 'pgatv-odd-word', domain = DOMAINS.oddWord;
   const quartets = [
-    ['Quantitative vs Qualitative', ['استبيان كمي', 'تجربة مخبرية', 'قياس إحصائي', 'تأمل فلسفي'], ['Quantitative Survey', 'Lab Experiment', 'Statistical Assay', 'Philosophical Contemplation'], 3, 'First three are empirical quantitative instruments; Philosophical Contemplation is non-empirical.', 'الثلاثة الأولى أدوات بحث علمي إمبريقي قياسي، والتأمل الفلسفي تنظير نظري.'],
-    ['Reasoning Modes vs Intuition', ['استقراء', 'استنباط', 'قياس برهاني', 'حدس عاطفي'], ['Induction', 'Deduction', 'Demonstrative Syllogism', 'Emotional Hunch'], 3, 'First three are formal logical methods; Emotional Hunch lacks structured reasoning.', 'الثلاث الأولى مناهج استدلال منطقي، أما الحدس العاطفي فغير مبرهن.'],
-    ['Fallacies vs Modus Ponens', ['مغالطة رجل القش', 'مغالطة الاحتكام للجهل', 'مغالطة التعميم المتسرع', 'قياس الشرط المتصل السليم'], ['Straw Man Fallacy', 'Appeal to Ignorance', 'Hasty Generalization', 'Valid Modus Ponens'], 3, 'First three are logical fallacies; Modus Ponens is a valid deductive rule.', 'الأولى مغالطات منطقية فاسدة، بينما قياس الشرط قاعدة استنتاجية سليمة.'],
-    ['Scientific Reliability vs Plagiarism', ['توثيق المراجع', 'تحكيم الأقران', 'ضبط المتغيرات', 'الانتحال العلمي'], ['Source Citation', 'Peer Review', 'Variable Control', 'Plagiarism'], 3, 'First three uphold academic integrity; Plagiarism violates scholarly ethics.', 'الثلاث الأولى ضمانات أمانة علمية، والانتحال انتهاك أخلاقي.'],
-    ['Epistemic Eras vs Alchemy', ['فيزياء نيوتن', 'بيولوجيا الخلية', 'الحوسبة الكمية', 'السيمياء الخرافية'], ['Newtonian Physics', 'Cell Biology', 'Quantum Computing', 'Superstitious Alchemy'], 3, 'First three are verified scientific fields; Alchemy here denotes pre-scientific superstition.', 'الأولى علوم منضبطة منهجياً، والسيمياء الخرافية خارج العلم التجريبي.'],
-    ['Research Design Roles', ['متغير مستقل', 'متغير تابع', 'متغير ضابط', 'خاتمة إنشائية'], ['Independent Variable', 'Dependent Variable', 'Control Variable', 'Rhetorical Epilogue'], 3, 'First three are experimental variable categories; Epilogue is literary prose.', 'الأولى عناصر تصميم التجربة العلمية، والخاتمة الإنشائية عنصر أسلوبي.'],
-    ['Arabic Rhetoric Branches', ['علم المعاني', 'علم البيان', 'علم البديع', 'علم الجيولوجيا'], ['Ilm al-Maani', 'Ilm al-Bayan', 'Ilm al-Badi', 'Geology'], 3, 'First three form classical Arabic Balagha rhetoric; Geology is Earth science.', 'الأولى فروع علوم البلاغة العربية الثلاثة، والجيولوجيا علم الأرض.'],
-    ['Document Genres vs Oral Myth', ['رسالة دكتوراه', 'ورقة محكّمة', 'موسوعة متخصصة', 'أسطورة شفهية'], ['PhD Dissertation', 'Refereed Paper', 'Specialized Encyclopedia', 'Oral Myth'], 3, 'First three are documented scholarly works; Oral Myth is folkloric tradition.', 'الثلاث الأولى مدونات علمية موثقة، والأسطورة الشفهية رواية شعبية غير موثقة.'],
-    ['Central Tendency vs Correlation', ['متوسط حسابي', 'وسيط', 'منوال', 'مصفوفة مفاهيم'], ['Mean', 'Median', 'Mode', 'Concept Matrix'], 3, 'First three are statistical measures of central tendency; Concept Matrix is qualitative.', 'الأولى مقاييس نزعة مركزية إحصائية، ومصفوفة المفاهيم أداة تنظيم مفاهيمي.'],
-    ['Fiscal Instruments vs Climate', ['سياسة نقدية', 'سندات خزانة', 'موازنة عامة', 'جبهة هوائية'], ['Monetary Policy', 'Treasury Bonds', 'Public Budget', 'Weather Front'], 3, 'First three are macroeconomic tools; Weather Front is meteorological.', 'الثلاث الأولى أدوات اقتصاد ومالية عامة، والجبهة الهوائية ظاهرة طقسية.'],
-    ['Cognitive Biases vs Verification', ['تأكيد الذات', 'تأطير مضلل', 'تحيز البقاء', 'تدقيق مزدوج التعمية'], ['Confirmation Bias', 'Framing Bias', 'Survivorship Bias', 'Double-Blind Audit'], 3, 'First three are cognitive/statistical biases; Double-Blind Audit corrects bias.', 'الأولى تحيزات إدراكية وإحصائية، والتدقيق مزدوج التعمية آلية لتلافي التحيز.'],
-    ['Primary Sources vs Secondary Blog', ['مخطوطة أصلية', 'بيانات تجربة خام', 'معاهدة تاريخية', 'ملخص مدونة شعبية'], ['Original Manuscript', 'Raw Lab Data', 'Original Treaty', 'Popular Blog Summary'], 3, 'First three are primary historical/scientific evidence; Blog summary is tertiary.', 'الأولى مصادر أولية أصلية، وملخص المدونة نقل ثانوي.'],
+    ['Quantitative vs Qualitative', 'الكمي مقابل التأملي', ['استبيان كمي', 'تجربة مخبرية', 'قياس إحصائي', 'تأمل فلسفي'], ['Quantitative Survey', 'Lab Experiment', 'Statistical Assay', 'Philosophical Contemplation'], 3, 'First three are empirical quantitative instruments; Philosophical Contemplation is non-empirical.', 'الثلاثة الأولى أدوات بحث علمي إمبريقي قياسي، والتأمل الفلسفي تنظير نظري.'],
+    ['Reasoning Modes vs Intuition', 'البرهان مقابل الحدس', ['استقراء', 'استنباط', 'قياس برهاني', 'حدس عاطفي'], ['Induction', 'Deduction', 'Demonstrative Syllogism', 'Emotional Hunch'], 3, 'First three are formal logical methods; Emotional Hunch lacks structured reasoning.', 'الثلاث الأولى مناهج استدلال منطقي، أما الحدس العاطفي فغير مبرهن.'],
+    ['Fallacies vs Modus Ponens', 'المغالطات مقابل القياس السليم', ['مغالطة رجل القش', 'مغالطة الاحتكام للجهل', 'مغالطة التعميم المتسرع', 'قياس الشرط المتصل السليم'], ['Straw Man Fallacy', 'Appeal to Ignorance', 'Hasty Generalization', 'Valid Modus Ponens'], 3, 'First three are logical fallacies; Modus Ponens is a valid deductive rule.', 'الأولى مغالطات منطقية فاسدة، بينما قياس الشرط قاعدة استنتاجية سليمة.'],
+    ['Scientific Reliability vs Plagiarism', 'النزاهة مقابل الانتحال', ['توثيق المراجع', 'تحكيم الأقران', 'ضبط المتغيرات', 'الانتحال العلمي'], ['Source Citation', 'Peer Review', 'Variable Control', 'Plagiarism'], 3, 'First three uphold academic integrity; Plagiarism violates scholarly ethics.', 'الثلاث الأولى ضمانات أمانة علمية، والانتحال انتهاك أخلاقي.'],
+    ['Epistemic Eras vs Alchemy', 'العلوم المنضبطة مقابل الخرافة', ['فيزياء نيوتن', 'بيولوجيا الخلية', 'الحوسبة الكمية', 'السيمياء الخرافية'], ['Newtonian Physics', 'Cell Biology', 'Quantum Computing', 'Superstitious Alchemy'], 3, 'First three are verified scientific fields; Alchemy here denotes pre-scientific superstition.', 'الأولى علوم منضبطة منهجياً، والسيمياء الخرافية خارج العلم التجريبي.'],
+    ['Research Design Roles', 'متغيرات التجربة مقابل الخاتمة', ['متغير مستقل', 'متغير تابع', 'متغير ضابط', 'خاتمة إنشائية'], ['Independent Variable', 'Dependent Variable', 'Control Variable', 'Rhetorical Epilogue'], 3, 'First three are experimental variable categories; Epilogue is literary prose.', 'الأولى عناصر تصميم التجربة العلمية، والخاتمة الإنشائية عنصر أسلوبي.'],
+    ['Arabic Rhetoric Branches', 'فروع البلاغة مقابل الجيولوجيا', ['علم المعاني', 'علم البيان', 'علم البديع', 'علم الجيولوجيا'], ['Ilm al-Maani', 'Ilm al-Bayan', 'Ilm al-Badi', 'Geology'], 3, 'First three form classical Arabic Balagha rhetoric; Geology is Earth science.', 'الأولى فروع علوم البلاغة العربية الثلاثة، والجيولوجيا علم الأرض.'],
+    ['Document Genres vs Oral Myth', 'المدونات الموثقة مقابل الأسطورة', ['رسالة دكتوراه', 'ورقة محكّمة', 'موسوعة متخصصة', 'أسطورة شفهية'], ['PhD Dissertation', 'Refereed Paper', 'Specialized Encyclopedia', 'Oral Myth'], 3, 'First three are documented scholarly works; Oral Myth is folkloric tradition.', 'الثلاث الأولى مدونات علمية موثقة، والأسطورة الشفهية رواية شعبية غير موثقة.'],
+    ['Central Tendency vs Correlation', 'النزعة المركزية مقابل المصفوفة', ['متوسط حسابي', 'وسيط', 'منوال', 'مصفوفة مفاهيم'], ['Mean', 'Median', 'Mode', 'Concept Matrix'], 3, 'First three are statistical measures of central tendency; Concept Matrix is qualitative.', 'الأولى مقاييس نزعة مركزية إحصائية، ومصفوفة المفاهيم أداة تنظيم مفاهيمي.'],
+    ['Fiscal Instruments vs Climate', 'الأدوات المالية مقابل الطقس', ['سياسة نقدية', 'سندات خزانة', 'موازنة عامة', 'جبهة هوائية'], ['Monetary Policy', 'Treasury Bonds', 'Public Budget', 'Weather Front'], 3, 'First three are macroeconomic tools; Weather Front is meteorological.', 'الثلاث الأولى أدوات اقتصاد ومالية عامة، والجبهة الهوائية ظاهرة طقسية.'],
+    ['Cognitive Biases vs Verification', 'التحيزات مقابل التدقيق', ['تأكيد الذات', 'تأطير مضلل', 'تحيز البقاء', 'تدقيق مزدوج التعمية'], ['Confirmation Bias', 'Framing Bias', 'Survivorship Bias', 'Double-Blind Audit'], 3, 'First three are cognitive/statistical biases; Double-Blind Audit corrects bias.', 'الأولى تحيزات إدراكية وإحصائية، والتدقيق مزدوج التعمية آلية لتلافي التحيز.'],
+    ['Primary Sources vs Secondary Blog', 'المصادر الأولية مقابل المدونة', ['مخطوطة أصلية', 'بيانات تجربة خام', 'معاهدة تاريخية', 'ملخص مدونة شعبية'], ['Original Manuscript', 'Raw Lab Data', 'Original Treaty', 'Popular Blog Summary'], 3, 'First three are primary historical/scientific evidence; Blog summary is tertiary.', 'الأولى مصادر أولية أصلية، وملخص المدونة نقل ثانوي.'],
   ];
 
   const associations = [
@@ -547,27 +581,32 @@ function genCh4() {
     if (i < 96) {
       const q = quartets[i % quartets.length];
       const round = Math.floor(i / quartets.length) + 1;
-      const outAr = q[1][q[3]];
-      const outEn = `${q[2][q[3]]} (${outAr})`;
+      const outAr = q[2][q[4]];
+      const outEn = q[3][q[4]];
       const dist = [];
       for (let j = 0; j < 4; j++) {
-        if (j !== q[3]) dist.push([`${q[2][j]} (${q[1][j]})`, q[1][j]]);
+        if (j !== q[4]) dist.push([q[3][j], q[2][j]]);
       }
       const r = H.rotateChoices(outEn, outAr, dist, i);
       const fig = i % 2 === 0 ? {
         type: 'venn', labelA: `${q[0]} Core`, labelB: 'Outlier', label_a: `${q[0]} Core`, label_b: 'Outlier',
         onlyA: 3, onlyB: 1, only_a: 3, only_b: 1, both: 0, neither: 0,
       } : undefined;
+      const figAr = fig ? {
+        type: 'venn', labelA: q[1], labelB: 'الشاذ', label_a: q[1], label_b: 'الشاذ',
+        onlyA: 3, onlyB: 1, only_a: 3, only_b: 1, both: 0, neither: 0,
+      } : undefined;
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'pgat-taxonomy-outlier', domain, difficulty: diffAt(i),
-        text: `[PGAT Classification C${round}-${i + 1}] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: ${q[2].map((w, k) => `${w} (${q[1][k]})`).join(' · ')}.`,
-        text_ar: `[تصنيف المفردات الجامعية ${round}-${i + 1}] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: ${q[1].join(' · ')}.`,
+        text: `[PGAT Classification C${round}-${i + 1}] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: ${q[3].join(' · ')}.`,
+        text_ar: `[تصنيف المفردات الجامعية ${round}-${i + 1}] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: ${q[2].join(' · ')}.`,
         ...r,
-        sol: `${q[4]} Thus "${outEn}" exits the common conceptual set.`,
-        sol_ar: `${q[5]} وعليه يكون (${outAr}) هو المصطلح الخارج عن الفئة.`,
+        sol: `${q[5]} Thus "${outEn}" exits the common conceptual set.`,
+        sol_ar: `${q[6]} وعليه يكون (${outAr}) هو المصطلح الخارج عن الفئة.`,
         hints: ['Isolate an academic, logical, or epistemological property unifying three options.', 'Rule out superficial theme overlaps; focus on methodological validity.', 'Confirm the 4th option contradicts that shared function.'],
         hints_ar: ['حدّد السمة المنهجية أو المعرفية المشتركة بين ثلاثة مصطلحات.', 'تجاوز التشابه العام وانظر في الوظيفة العلمية الدقيقة.', 'تأكد من خروج الخيار المختار عن القاعدة الجامعة للثلاثة.'],
         figure: fig,
+        figure_ar: figAr,
         idx: i,
       }));
     } else {
@@ -575,17 +614,22 @@ function genCh4() {
       const a = associations[idx % associations.length];
       const round = Math.floor(idx / associations.length) + 1;
       const ansAr = a[2][0];
-      const ansEn = `${a[3][0]} (${ansAr})`;
-      const dist = [1, 2, 3].map((k) => [`${a[3][k]} (${a[2][k]})`, a[2][k]]);
+      const ansEn = a[3][0];
+      const dist = [1, 2, 3].map((k) => [a[3][k], a[2][k]]);
       const r = H.rotateChoices(ansEn, ansAr, dist, i);
       const fig = i % 2 === 1 ? {
         type: 'table', caption: `Epistemic Concept Pairing #${i + 1}`,
         headers: ['Target Concept', 'Classification Lens'],
-        rows: [[`${a[1]} (${a[0]})`, 'Nearest Scholarly Companion']],
+        rows: [[a[1], 'Nearest Scholarly Companion']],
+      } : undefined;
+      const figAr = fig ? {
+        type: 'table', caption: `جدول الارتباط الفكري (${i + 1})`,
+        headers: ['المفهوم الهدف', 'معيار الربط'],
+        rows: [[a[0], 'القرين العلمي الملازم']],
       } : undefined;
       items.push(H.buildItem({
         id, topic_id, subskill_id: 'pgat-concept-association', domain, difficulty: diffAt(i),
-        text: `${fig ? 'Consult the pairing table in ' : ''}[PGAT Concept Link P${round}-${i + 1}] Which choice carries the strongest academic or methodological association with <strong>${a[0]}</strong> (${a[1]})?`,
+        text: `${fig ? 'Consult the pairing table in ' : ''}[PGAT Concept Link P${round}-${i + 1}] Which choice carries the strongest academic or methodological association with <strong>${a[1]}</strong>?`,
         text_ar: `${fig ? 'وفق جدول الارتباط الفكري ' : '[الارتباط المفاهيمي '}${round}-${i + 1}] أي الخيارات أوثق صلة منهجية بمفهوم <strong>${a[0]}</strong>؟`,
         ...r,
         sol: `${a[4]} Hence "${ansEn}" pairs directly.`,
@@ -593,6 +637,7 @@ function genCh4() {
         hints: ['Define the philosophical or statistical role of the stem concept.', 'Eliminate purely decorative or unrelated disciplines.', 'Verify strict academic pairing.'],
         hints_ar: ['استحضر التعريف العلمي الدقيق للمصطلح الرئيس.', 'استبعد الخيارات البعيدة أو غير المنهجية.', 'اختر القرين الملازم لوظيفة المصطلح.'],
         figure: fig,
+        figure_ar: figAr,
         idx: i,
       }));
     }
@@ -619,14 +664,14 @@ function genCh5() {
     },
     {
       ar: 'رغم الانتشار الواسع لنماذج الذكاء الاصطناعي التوليدي في تلخيص الأوراق العلمية، تحذّر هيئات التحكيم من التواكُل المعرفي عند الاعتماد عليها دون فحص المراجع الأولية؛ لأن الطلاقة الصياغية قد تخفي هلوسة استشهادية غير موجودة في المتن الأصلي.',
-      en: 'Despite rapid adoption of generative AI for literature summaries, editorial boards warn against epistemic complacency when omitting primary-source verification, since fluent prose can mask fabricated citations absent from original papers.',
+      en: 'Despite rapid adoption of generative AI models for literature summaries, editorial boards warn against epistemic complacency when relying on them without primary-source verification, since fluent prose can mask fabricated citations absent from original papers.',
       q: [
         ['Why do editorial boards caution against skipping primary-source verification?', 'لماذا تحذر هيئات التحكيم من تجاوز فحص المصادر الأولية؟',
           'Because surface linguistic fluency can conceal non-existent fabricated citations', 'لأن الطلاقة الأسلوبية قد تخفي إحالات مختلقة لا أصل لها في المراجع',
           [['Because AI summaries consistently contain grammatical errors', 'لأن ملخصات الذكاء الاصطناعي تفتقر دائماً لسلامة النحو'], ['Because primary journals forbid reading abstracts entirely', 'لأن الدوريات العلمية تمنع قراءة الملخصات'], ['Because citations are irrelevant to academic evaluation', 'لأن التوثيق غير مهم في التقييم العلمي']]],
-        ['In the phrase "عند الاعتماد عليها", what is the exact grammatical antecedent of the pronoun "-ha"?', 'علامَ يعود الضمير المتصل في عبارة "عند الاعتماد عليها"؟',
-          'Generative AI models (نماذج الذكاء الاصطناعي التوليدي)', 'نماذج الذكاء الاصطناعي التوليدي',
-          [['Primary sources (المراجع الأولية)', 'المراجع الأولية'], ['Editorial boards (هيئات التحكيم)', 'هيئات التحكيم'], ['Fluent phrasing (الطلاقة الصياغية)', 'الطلاقة الصياغية']]],
+        ['In the phrase "when relying on them without primary-source verification", what is the exact antecedent of "them"?', 'علامَ يعود الضمير المتصل في عبارة "عند الاعتماد عليها"؟',
+          'Generative AI models', 'نماذج الذكاء الاصطناعي التوليدي',
+          [['Primary sources', 'المراجع الأولية'], ['Editorial boards', 'هيئات التحكيم'], ['Fluent phrasing', 'الطلاقة الصياغية']]],
       ],
     },
     {
@@ -636,7 +681,7 @@ function genCh5() {
         ['Which balanced conclusion aligns strictly with the meta-analysis findings?', 'أي استنتاج دقيق يطابق نتائج التحليل التلوي دون مبالغة؟',
           'Advantage of problem-based learning manifests mainly in durable long-term transfer rather than brief recall tests', 'يظهر تفوق التعلم بحل المشكلات في ديمومة نقل المهارة لا في اختبارات الحفظ القصيرة',
           [['Direct instruction fails on all immediate memory quizzes completely', 'التلقين المباشر يفشل تماماً في كل اختبارات الحفظ الفورية'], ['Problem-based learning lowers every form of long-term understanding', 'التعلم بحل المشكلات يخفض كل أنواع الفهم بعيد المدى'], ['All twenty educational trials were invalidated by measurement failure', 'بطلت التجارب العشرون جميعها بسبب أخطاء القياس']]],
-        ['Classify the rhetorical link connecting the 6-month transfer finding with "بينما تتعادل نتائجه في الحفظ القصير".', 'ما العلاقة الدلالية بين جملتي التحصيل بعيد المدى و"بينما تتعادل نتائجه في اختبارات الحفظ"؟',
+        ['Classify the rhetorical link connecting the 6-month transfer finding with "whereas results tie direct instruction on immediate short-term recall quizzes".', 'ما العلاقة الدلالية بين جملتي التحصيل بعيد المدى و"بينما تتعادل نتائجه في اختبارات الحفظ"؟',
           'Bounded comparison / contrast balancing two evaluation horizons', 'مقابلة ومقارنة تحدّد نطاق الأفضلية بين المديين',
           [['Absolute contradiction negating earlier percentages', 'تناقض صارخ يبطل أول الفقرة'], ['Historical date conversion', 'تحويل تاريخي لقرون متباعدة'], ['Unrelated anecdote', 'قصة جانبية منقطعة الصلة']]],
       ],
@@ -690,18 +735,24 @@ function genCh5() {
         hints: ['Read total count of studies and positive percent cleanly.', 'Verify target bar count on the bar chart.', 'Compute total multiplied by percent over 100.'],
         hints_ar: ['استخرج إجمالي عدد الدراسات والنسبة المطلوبة من النص.', 'طابق القيمة مع العمود البياني المرفق.', 'اضرب العدد الكلي في النسبة واقسم على ١٠٠.'],
         figure: { type: 'bars', title: `${dEn} Trial Synthesis #${i + 1}`, categories: ['Sustained Gain', 'No Difference'], labels: ['Sustained Gain', 'No Difference'], values: [ans, nStudies - ans] },
+        figure_ar: { type: 'bars', title: `تحليل ${dAr} (${i + 1})`, categories: ['نتائج مستدامة', 'دون فرق'], labels: ['نتائج مستدامة', 'دون فرق'], values: [ans, nStudies - ans] },
         sympy_cert: H.makeSympyIntCert(`${nStudies} * ${pctGain} // 100`, ans),
         idx: i,
       }));
       continue;
     }
 
-    const dist = qObj[4].map(([te, ta]) => [`${te} (${ta})`, ta]);
-    const r = H.rotateChoices(`${qObj[2]} (${qObj[3]})`, qObj[3], dist, i);
+    const dist = qObj[4].map(([te, ta]) => [te, ta]);
+    const r = H.rotateChoices(qObj[2], qObj[3], dist, i);
     const fig = i % 4 === 1 ? {
       type: 'table', caption: `Reading Evidence Protocol #${i + 1}`,
       headers: ['Passage Core Claim', 'Verification Mode'],
       rows: [[dEn, 'Bounded Evidence Only']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `بروتوكول قراءة النص (${i + 1})`,
+      headers: ['مجال النص', 'ضابط الاستدلال'],
+      rows: [[dAr, 'الالتزام بحدود النص فقط']],
     } : undefined;
 
     items.push(H.buildItem({
@@ -711,9 +762,10 @@ function genCh5() {
       ...r,
       sol: 'Careful textual grounding keeps the inference strictly inside stated qualifiers without illicit generalizations.',
       sol_ar: 'الالتزام الحرفي بحدود الأدلة الواردة في النص يحسم الاختيار ويُقصي المبالغات والتعميمات.',
-      hints: ['Spot explicit qualifiers ("may", "often", "short-term vs 6 months").', 'Rule out options making sweeping universal claims.', 'Check exact pronoun/clause links in Arabic syntax.'],
+      hints: ['Spot explicit qualifiers ("may", "often", "short-term vs 6 months").', 'Rule out options making sweeping universal claims.', 'Check exact syntactic links carefully.'],
       hints_ar: ['تتبّع قيود الجملة مثل (قد / غالباً / على المدى البعيد).', 'استبعد الخيارات المحتوية على إطلاق أو تعميم غير وارد.', 'طابق مرجع الضمير والعلاقة النحوية بدقة.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -820,6 +872,11 @@ function genCh6() {
       headers: ['Premise Evidence', 'Logical Bridge', 'Target Task'],
       rows: [['Empirical Observation', 'Causal / Scope Link', c.type]],
     } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول تحليل بنية الحجة (${i + 1})`,
+      headers: ['المقدمة الدليلية', 'الرابط المنطقي', 'المهارة المطلوبة'],
+      rows: [['ملاحظة تجريبية', 'ربط سببي / نطاقي', c.typeAr]],
+    } : undefined;
 
     items.push(H.buildItem({
       id, topic_id, subskill_id: ['alt-cause', 'necessary-assumption', 'paradox-resolve', 'fallacy-id'][i % cases.length],
@@ -832,6 +889,7 @@ function genCh6() {
       hints: ['Isolate the exact evidentiary premise versus the author’s final leap/conclusion.', 'Ignore irrelevant decorative details or off-scope numbers.', 'Apply the Negation Test for assumptions or Alternative Cause test for weakening.'],
       hints_ar: ['افصل الدليل المذكور بدقة عن النتيجة التي قفز إليها القائل.', 'أهمل التفاصيل الجانبية الخارجة عن صلب العلاقة السببية.', 'طبّق اختبار النفي لكشف الافتراض أو ابحث عن سبب بديل لتوهين الحجة.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }
@@ -906,6 +964,10 @@ function genCh7() {
         type: 'venn', labelA: 'Logic Certified', labelB: 'Research Honors', label_a: 'Logic Certified', label_b: 'Research Honors',
         onlyA, onlyB, only_a: onlyA, only_b: onlyB, both, neither: 0,
       };
+      const figAr = {
+        type: 'venn', labelA: 'شهادة المنطق', labelB: 'تميز البحث', label_a: 'شهادة المنطق', label_b: 'تميز البحث',
+        onlyA, onlyB, only_a: onlyA, only_b: onlyB, both, neither: 0,
+      };
       const dist = H.makeNumericDistractorsPure(totalVenn, '', '');
       const r = H.rotateChoices(`\\(${totalVenn}\\)`, `\\(${totalVenn}\\)`, dist, i);
       items.push(H.buildItem({
@@ -918,6 +980,7 @@ function genCh7() {
         hints: ['Read the disjoint Venn components carefully ("only A", "only B", "both").', 'Do not subtract intersection when components are already marked "only".', 'Sum all three non-overlapping counts.'],
         hints_ar: ['لاحظ عبارة (فقط) التي تعني مناطق منفصلة غير مكررة.', 'لا تطرح التقاطع مجدداً ما دامت القيم مفصولة مسبقاً.', 'اجمع المناطق الثلاث داخل الدائرتين.'],
         figure: fig,
+        figure_ar: figAr,
         sympy_cert: H.makeSympyIntCert(`${onlyA} + ${onlyB} + ${both}`, totalVenn),
         idx: i,
       }));
@@ -926,12 +989,17 @@ function genCh7() {
 
     const sy = syllogisms[i % syllogisms.length];
     const round = Math.floor(i / syllogisms.length) + 1;
-    const dist = sy.traps.map(([te, ta]) => [`${te} (${ta})`, ta]);
-    const r = H.rotateChoices(`${sy.cEn} (${sy.cAr})`, sy.cAr, dist, i);
+    const dist = sy.traps.map(([te, ta]) => [te, ta]);
+    const r = H.rotateChoices(sy.cEn, sy.cAr, dist, i);
     const fig = i % 4 === 1 ? {
       type: 'table', caption: `Syllogism Deduction Matrix #${i + 1}`,
       headers: ['Rule Check', 'Quantifier Law'],
       rows: [['Premises Fixed', 'No Outside Speculation']],
+    } : undefined;
+    const figAr = fig ? {
+      type: 'table', caption: `جدول قواعد الاستنباط (${i + 1})`,
+      headers: ['قاعدة الفحص', 'قانون الكمية'],
+      rows: [['المقدمات مسلّمة', 'يُمنع الافتراض الخارجي']],
     } : undefined;
 
     items.push(H.buildItem({
@@ -944,6 +1012,7 @@ function genCh7() {
       hints: ['Accept premises strictly without testing empirical plausibility.', 'Reject "All" conclusions derived from any "Some" premise.', 'Verify conditional contrapositive (~Q → ~P) rather than converse fallacy.'],
       hints_ar: ['سلّم بالمقدمات كما جاءت تماماً دون استدعاء خبرات خارجية.', 'ارفض تعميم (الجميع) إذا كانت إحدى المقدمات (بعض).', 'تذكر أن المعاكس الإيجابي صحيح دائماً بينما عكس الشرط مغالطة.'],
       figure: fig,
+      figure_ar: figAr,
       idx: i,
     }));
   }

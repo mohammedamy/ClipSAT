@@ -20,7 +20,7 @@ function createFigureValidator() {
   const figureProblem = sandbox.ClipSATVerifyAI._internal.figureProblem;
   const renderFig = sandbox._renderFig;
 
-  return function verifyFigure(fig, item) {
+  function _checkSingleFigure(fig, item, stemText) {
     const errs = validateFigureSpec(fig);
     if (errs.length) throw new Error(`Invalid figure spec on ${item.id}: ${errs.join('; ')}`);
     const rendered = renderFig(fig);
@@ -32,9 +32,22 @@ function createFigureValidator() {
       throw new Error(`figureProblem failed on ${item.id} (${fig.type}): ${prob}`);
     }
     if (fig.type === 'table' || fig.type === 'two_way_table') {
-      if (!/table|grid|schedule|matrix|جدول/i.test(`${item.text} ${item.text_ar}`)) {
+      if (!/table|grid|schedule|matrix|جدول|مصفوفة/i.test(stemText)) {
         throw new Error(`Uncoupled table on ${item.id}: stem must reference table`);
       }
+    }
+  }
+
+  return function verifyFigure(fig, item) {
+    _checkSingleFigure(fig, item, `${item.text} ${item.text_ar}`);
+    if (item && item.figure_ar) {
+      const arItem = {
+        ...item,
+        text: item.text_ar || item.text,
+        choices: item.choices_ar || item.choices,
+        sol: item.sol_ar || item.sol,
+      };
+      _checkSingleFigure(item.figure_ar, arItem, `${item.text_ar || ''} ${item.text || ''}`);
     }
   };
 }
@@ -99,6 +112,40 @@ function makeNumericDistractorsPure(val, unitEn, unitAr) {
   return out;
 }
 
+function _stripHtmlAndMath(s) {
+  return String(s || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$/g, ' ');
+}
+
+function _collectFigureLabels(fig) {
+  if (!fig || typeof fig !== 'object') return [];
+  const out = [];
+  const labelKeys = ['title', 'caption', 'corner', 'u_label', 'label', 'labelA', 'labelB', 'label_a', 'label_b', 'xLabel', 'yLabel'];
+  for (const k of labelKeys) {
+    if (typeof fig[k] === 'string') out.push(fig[k]);
+  }
+  const arrKeys = ['headers', 'categories', 'labels', 'cols', 'row_headers', 'col_headers'];
+  for (const k of arrKeys) {
+    if (Array.isArray(fig[k])) {
+      fig[k].forEach((v) => { if (typeof v === 'string') out.push(v); });
+    }
+  }
+  if (Array.isArray(fig.rows)) {
+    fig.rows.forEach((row) => {
+      if (Array.isArray(row)) row.forEach((c) => { if (typeof c === 'string') out.push(c); });
+      else if (typeof row === 'string') out.push(row);
+    });
+  }
+  if (Array.isArray(fig.slices)) {
+    fig.slices.forEach((sl) => { if (sl && typeof sl.label === 'string') out.push(sl.label); });
+  }
+  if (Array.isArray(fig.marks)) {
+    fig.marks.forEach((mk) => { if (mk && typeof mk.label === 'string') out.push(mk.label); });
+  }
+  return out;
+}
+
 function assertCleanBilingual(pool) {
   const bannedAr = /في مسألة رياضية ضمن|بتطبيق القوانين الرياضية المعتمدة|إرشاد منهجي|بالاعتماد على العلاقات الرياضية/;
   const arabglish = /\b(?:solve\s+for|find\s+the\s+value|which\s+of\s+the\s+following|calculate\s+the)\b/i;
@@ -130,11 +177,39 @@ function assertCleanBilingual(pool) {
     if (cleanTok.length >= 4 && (`= ${cleanTok}` in [q.hints[0], q.hints[1]] || String(q.hints[0]).includes(`= ${cleanTok}`) || String(q.hints[1]).includes(`= ${cleanTok}`))) {
       throw new Error(`Hint answer leak on ${q.id}`);
     }
+
+    // Strict monolingual separation: .en fields must have zero Arabic script; .ar fields must have zero Latin prose
+    const enBlob = [q.text, ...q.choices, q.sol, ...q.hints, ..._collectFigureLabels(q.figure)]
+      .map(_stripHtmlAndMath).join(' ');
+    if (/[\u0600-\u06FF]/.test(enBlob)) {
+      throw new Error(`Arabic script found in English fields of ${q.id}: ${enBlob.match(/[\u0600-\u06FF][^.,;:\n]{0,40}/)?.[0]}`);
+    }
+    const arBlob = [q.text_ar, ...q.choices_ar, q.sol_ar, ...q.hints_ar]
+      .map(_stripHtmlAndMath).join(' ');
+    if (/[A-Za-z]{2,}/.test(arBlob)) {
+      throw new Error(`English prose found in Arabic fields of ${q.id}: ${arBlob.match(/[A-Za-z]{2,}[^.,;:\n]{0,40}/)?.[0]}`);
+    }
+    if (q.figure) {
+      if (!q.figure_ar || typeof q.figure_ar !== 'object') {
+        throw new Error(`Missing figure_ar alongside figure on ${q.id}`);
+      }
+      const arFigBlob = _collectFigureLabels(q.figure_ar).map(_stripHtmlAndMath).join(' ');
+      if (/[A-Za-z]{2,}/.test(arFigBlob)) {
+        throw new Error(`English prose found in figure_ar of ${q.id}: ${arFigBlob}`);
+      }
+    }
   }
+}
+
+function buildItem(opts) {
+  const item = H.buildItem(opts);
+  if (opts && opts.figure_ar) item.figure_ar = opts.figure_ar;
+  return item;
 }
 
 module.exports = {
   ...H,
+  buildItem,
   createFigureValidator,
   rebalanceMcqAnswers,
   makeSympyIntCert,

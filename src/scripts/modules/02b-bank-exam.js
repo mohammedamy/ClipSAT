@@ -1,3 +1,13 @@
+/* qudratv/pgatv are monolingual: render Arabic OR English only (never both) */
+function _isVerbalMono(v){ return v==='qudratv'||v==='pgatv'; }
+function _verbalLang(){
+  var l=''; try{ l=localStorage.getItem('clipsat_exam_lang')||''; }catch(e){}
+  if(l==='ar'||l==='en') return l;
+  return (document.documentElement&&document.documentElement.lang==='ar')?'ar':'en';
+}
+function _monoWrap(ar,en){
+  return '<span class="q-lang-wrap"><span class="q-lang-ar" dir="rtl">'+ar+'</span><span class="q-lang-en" dir="ltr">'+en+'</span></span>';
+}
 /* The question-bank full exam (bankGenFullExam) and window.examSpecs, the real exam
    configurations. Moved verbatim from 02-core-app.js (Plan 5 Phase 5.015, ADR 0042). Ships as
    public/js/bank-exam.js; 02's _ensureBankExam() loads it the first time a paper is generated
@@ -2661,12 +2671,13 @@
       if(viewId === 'qudrat' || viewId === 'qudratv' || viewId === 'tahsili' || viewId === 'pgat' || viewId === 'pgatv'){
         var curLang = 'both';
         try{ curLang = localStorage.getItem('clipsat_exam_lang') || 'both'; }catch(e){}
+        if(_isVerbalMono(viewId)) curLang = _verbalLang();
         h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
           + '<span style="font-size:.82rem;font-weight:600">Language / لغة الطباعة:</span>'
           + '<div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">'
           + '<button type="button" class="cs-lt-btn'+(curLang==='ar'?' active':'')+'" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)">🇸🇦 عربي فقط</button>'
           + '<button type="button" class="cs-lt-btn'+(curLang==='en'?' active':'')+'" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)">🇬🇧 English</button>'
-          + '<button type="button" class="cs-lt-btn'+(curLang==='both'?' active':'')+'" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)">🌐 ثنائي</button>'
+          + (_isVerbalMono(viewId)?'':'<button type="button" class="cs-lt-btn'+(curLang==='both'?' active':'')+'" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)">🌐 ثنائي</button>')
           + '</div></div>';
       }
       h+='<div class="fep-meta-grid"><div class="fep-meta-cell"><span class="fep-mlabel">Student Name</span><span class="fep-mline"></span></div>';
@@ -2814,12 +2825,13 @@
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}
+      if(_isVerbalMono(viewId)) curLang = _verbalLang();
       h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
         + '<span style="font-size:.82rem;font-weight:600">Language / لغة الطباعة:</span>'
         + '<div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">'
         + '<button type="button" class="cs-lt-btn'+(curLang==='ar'?' active':'')+'" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)">🇸🇦 عربي فقط</button>'
         + '<button type="button" class="cs-lt-btn'+(curLang==='en'?' active':'')+'" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)">🇬🇧 English</button>'
-        + '<button type="button" class="cs-lt-btn'+(curLang==='both'?' active':'')+'" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)">🌐 ثنائي</button>'
+        + (_isVerbalMono(viewId)?'':'<button type="button" class="cs-lt-btn'+(curLang==='both'?' active':'')+'" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)">🌐 ثنائي</button>')
         + '</div></div>';
     }
     h+='<div class="fep-total-bar">';
@@ -2949,10 +2961,11 @@
           var _loc = window.CSItemLocale;
           var _uiAr = _loc && _loc.isAr() && !(spec && spec.defaultLang === 'en');
           var rawQText = (_uiAr ? _loc.text(q) : (q.text || q.q || '')) || '';
-          if(q.text_ar && !(_loc && _loc.isBoilerplateAr(q.text_ar)) && !/[\u0600-\u06FF]/.test(rawQText) && _menaBiPrint[viewId] && (!spec || !spec.defaultLang)){
+          var _vMono = _isVerbalMono(viewId);
+          if(!_vMono && q.text_ar && !(_loc && _loc.isBoilerplateAr(q.text_ar)) && !/[\u0600-\u06FF]/.test(rawQText) && _menaBiPrint[viewId] && (!spec || !spec.defaultLang)){
             rawQText = q.text_ar + '<br><em>' + rawQText + '</em>';
           }
-          var _qBodyHtml = _fmtBi(_maths(rawQText));
+          var _qBodyHtml = _vMono ? _monoWrap(_maths(q.text_ar||rawQText), _maths(q.text||q.q||'')) : _fmtBi(_maths(rawQText));
           if(spec && spec.defaultLang === 'en' && _qBodyHtml.indexOf('q-lang-en') === -1){
             _qBodyHtml = '<span class="q-lang-en" dir="ltr">' + _qBodyHtml + '</span>';
           }
@@ -2960,10 +2973,10 @@
             ? _renderPartsFallback(q, function(s){ return _fmtBi(_maths(s)); })
             : '';
           h+='<div class="fep-qbody">'+_qBodyHtml+_qCardHtml+_subpartsHtml+'</div>';
-          var _fepChoices = (_uiAr ? _loc.choices(q) : q.choices) || [];
+          var _fepChoices = (_vMono ? (q.choices||[]) : (_uiAr ? _loc.choices(q) : q.choices)) || [];
           if(isMCQ&&_fepChoices.length){
             h+='<div class="fep-choices">';
-            _fepChoices.forEach(function(ch,ci){var s=_autoMath(ch);h+='<div class="fep-choice"><span class="fep-cletter">'+pL[ci]+'.</span><span class="fep-ctext">'+_fmtBi(_maths(s))+'</span></div>';});
+            _fepChoices.forEach(function(ch,ci){var s=_autoMath(ch);var ca=(_vMono&&q.choices_ar&&q.choices_ar[ci]!=null)?_autoMath(q.choices_ar[ci]):null;h+='<div class="fep-choice"><span class="fep-cletter">'+pL[ci]+'.</span><span class="fep-ctext">'+(_vMono&&ca!=null?_monoWrap(_maths(ca),_maths(s)):_fmtBi(_maths(s)))+'</span></div>';});
             h+='</div>';
           }
           if(isFree){

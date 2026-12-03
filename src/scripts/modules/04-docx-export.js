@@ -563,6 +563,7 @@ window.CSExport = (function () {
      and re-renders from LaTeX to self-contained SVG — no font dependency.       */
   function _derender(el) {
     var clone = el.cloneNode(true);
+    clone.querySelectorAll('[hidden]').forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
     /* Preserve hydrated SVG diagrams while restoring pre-typeset math on leaf nodes */
     clone.querySelectorAll('[data-raw]').forEach(function (x) {
       if (x.querySelector && (x.querySelector('svg') || x.querySelector('.lesson-figure-svg'))) return;
@@ -579,6 +580,16 @@ window.CSExport = (function () {
     });
     return clone.innerHTML;
   }
+/* text of an element WITHOUT hidden/inactive-language nodes (bilingual spans, .q-lang-*) */
+  function _csTxt(el){
+    if(!el) return '';
+    var c=el.cloneNode(true);
+    var b=document.body.classList;
+    var sel='[hidden],.i18n-ar[hidden],.i18n-en[hidden]'+(b.contains('cs-lang-ar')?',.q-lang-en':'')+(b.contains('cs-lang-en')?',.q-lang-ar':'');
+    c.querySelectorAll(sel).forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
+    return c.textContent;
+  }
+  
   function _esc(t) { return t ? String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : ''; }
   function _today() { return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
@@ -708,12 +719,12 @@ window.CSExport = (function () {
     var view = document.querySelector('.view.active');
     if (!view) { alert(_tt('navigateFirst')); return; }
     var subjEl = view.querySelector('.subject-head h1');
-    var title = subjEl ? subjEl.textContent.trim() : 'ClipSAT Math';
+    var title = subjEl ? _csTxt(subjEl).trim() : 'ClipSAT Math';
     var eyebrow = view.querySelector('.subject-head .eyebrow');
-    var track = eyebrow ? eyebrow.textContent.trim() : '';
+    var track = eyebrow ? _csTxt(eyebrow).trim() : '';
     var chapter = view.querySelector('.chapter.ch-active') || view.querySelector('.chapter:not(.testgen,.testgen *)');
     var chTitle = '';
-    if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = chH.textContent.replace(/^[^a-zA-Z\u0600-\u06FF]+/, '').trim(); }
+    if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = _csTxt(chH).replace(/^[^a-zA-Z\u0600-\u06FF]+/, '').trim(); }
     printChapter({
       element: chapter || view.querySelector('.content'),
       title: title,
@@ -729,12 +740,12 @@ window.CSExport = (function () {
     var view = btn ? btn.closest('main[id^="view-"]') : document.querySelector('.view.active');
     if (!view) { alert(_tt('couldNotFindLesson')); return; }
     var h1 = view.querySelector('.subject-head h1');
-    var title = h1 ? h1.textContent.trim() : 'ClipSAT Math';
+    var title = h1 ? _csTxt(h1).trim() : 'ClipSAT Math';
     var eyebrow = view.querySelector('.subject-head .eyebrow');
-    var track = eyebrow ? eyebrow.textContent.trim() : '';
+    var track = eyebrow ? _csTxt(eyebrow).trim() : '';
     var chapter = view.querySelector('.chapter.ch-active') || view.querySelector('.chapter:not(.testgen,.testgen *)');
     var chTitle = '';
-    if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = chH.textContent.replace(/^[^a-zA-Z\u0600-\u06FF]+/, '').trim(); }
+    if (chapter) { var chH = chapter.querySelector('.chead h1, .chead h2'); if (chH) chTitle = _csTxt(chH).replace(/^[^a-zA-Z\u0600-\u06FF]+/, '').trim(); }
     var probs = (chapter || view).querySelectorAll('.problem');
     if (typeof JSZip === 'undefined') { alert(_tt('docxLoading')); return; }
     if (!probs.length) {

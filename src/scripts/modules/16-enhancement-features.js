@@ -155,9 +155,8 @@
         for (var j = 0; j < map.topics.length; j++) {
           var t = map.topics[j];
           if (t.label === domain) {
-            if (window.showView) window.showView(allViews[i]);
-            /* try to scroll to chapter */
-            setTimeout(function (cid) { var el = document.getElementById(cid); if (el) el.scrollIntoView({ behavior: 'smooth' }); }.bind(null, t.chapterId), 400);
+            if (window.goChapter && t.chapterId) window.goChapter(t.chapterId, allViews[i]);
+            else if (window.showView) window.showView(allViews[i]);
             return;
           }
         }

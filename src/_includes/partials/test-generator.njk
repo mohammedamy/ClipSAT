@@ -36,9 +36,10 @@
   <div class="cs-exam-lang-ctrl" style="margin:12px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
     <span style="font-size:.85rem;font-weight:600;color:var(--text-2,#475569)">Exam Language / لغة الاختبار:</span>
     <div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">
-      <button type="button" class="cs-lt-btn" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">🇸🇦 عربي فقط</button>
-      <button type="button" class="cs-lt-btn" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">🇬🇧 English (GAT/SAAT)</button>
-      <button type="button" class="cs-lt-btn active" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">🌐 ثنائي اللغة</button>
+      {% set _vm = (trackId == 'qudratv' or trackId == 'pgatv') %}
+      <button type="button" class="cs-lt-btn{% if _vm and pageLocale == 'ar' %} active{% endif %}" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">🇸🇦 عربي فقط</button>
+      <button type="button" class="cs-lt-btn{% if _vm and pageLocale != 'ar' %} active{% endif %}" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">🇬🇧 English (GAT/SAAT)</button>
+      {% if not _vm %}<button type="button" class="cs-lt-btn active" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">🌐 ثنائي اللغة</button>{% endif %}
     </div>
   </div>
   {% endif %}

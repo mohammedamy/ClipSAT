@@ -269,26 +269,26 @@
     var R=window.SM.register.bind(window.SM);
 
     R({viewId:'sat', name:'Digital SAT Math', topics:[
-      {id:'sat-algebra',   label:'Algebra',                    tags:['linear','inequality','system','slope'],        examWeight:35, chapterId:'sat-ch-algebra'},
-      {id:'sat-advanced',  label:'Advanced Math',              tags:['quadratic','polynomial','rational','radical'],  examWeight:35, chapterId:'sat-ch-advanced'},
-      {id:'sat-problem',   label:'Problem-Solving & Data',     tags:['ratio','percent','statistics','data'],          examWeight:15, chapterId:'sat-ch-data'},
-      {id:'sat-geometry',  label:'Geometry & Trigonometry',    tags:['circle','triangle','trig','geometry'],          examWeight:15, chapterId:'sat-ch-geometry'}
+      {id:'sat-algebra',   label:'Algebra',                    tags:['linear','inequality','system','slope'],        examWeight:35, chapterId:'sat-linear'},
+      {id:'sat-advanced',  label:'Advanced Math',              tags:['quadratic','polynomial','rational','radical'],  examWeight:35, chapterId:'sat-quad'},
+      {id:'sat-problem',   label:'Problem-Solving & Data',     tags:['ratio','percent','statistics','data'],          examWeight:15, chapterId:'sat-data'},
+      {id:'sat-geometry',  label:'Geometry & Trigonometry',    tags:['circle','triangle','trig','geometry'],          examWeight:15, chapterId:'sat-geo'}
     ]});
 
     R({viewId:'est', name:'EST I Math', topics:[
-      {id:'est-number',    label:'Number & Operations',        tags:['number','integer','fraction'],                  examWeight:20, chapterId:'est-ch-number'},
-      {id:'est-algebra',   label:'Algebra',                    tags:['linear','quadratic','equation'],                examWeight:30, chapterId:'est-ch-algebra'},
-      {id:'est-functions', label:'Functions',                  tags:['function','domain','range','composite'],        examWeight:25, chapterId:'est-ch-functions'},
-      {id:'est-geometry',  label:'Geometry & Measurement',     tags:['geometry','area','volume','trig'],              examWeight:25, chapterId:'est-ch-geometry'}
+      {id:'est-number',    label:'Number & Operations',        tags:['number','integer','fraction'],                  examWeight:20, chapterId:'est-about'},
+      {id:'est-algebra',   label:'Algebra',                    tags:['linear','quadratic','equation'],                examWeight:30, chapterId:'est-algebra'},
+      {id:'est-functions', label:'Functions',                  tags:['function','domain','range','composite'],        examWeight:25, chapterId:'est-functions'},
+      {id:'est-geometry',  label:'Geometry & Measurement',     tags:['geometry','area','volume','trig'],              examWeight:25, chapterId:'est-geometry'}
     ]});
 
     R({viewId:'act', name:'ACT Math', topics:[
-      {id:'act-prepre',    label:'Preparing for HS Math',      tags:['number','fraction','integer'],                  examWeight:20, chapterId:'act-ch-prepre'},
-      {id:'act-essential', label:'Essential Skills',           tags:['ratio','percent','proportion'],                  examWeight:15, chapterId:'act-ch-essential'},
-      {id:'act-algebra',   label:'Algebra',                    tags:['linear','quadratic','polynomial'],              examWeight:15, chapterId:'act-ch-algebra'},
-      {id:'act-functions', label:'Functions',                  tags:['function','exponential','logarithm'],           examWeight:15, chapterId:'act-ch-functions'},
-      {id:'act-geometry',  label:'Geometry',                   tags:['geometry','circle','triangle'],                 examWeight:20, chapterId:'act-ch-geometry'},
-      {id:'act-stats',     label:'Statistics & Probability',   tags:['statistics','probability','data'],              examWeight:15, chapterId:'act-ch-stats'}
+      {id:'act-prepre',    label:'Preparing for HS Math',      tags:['number','fraction','integer'],                  examWeight:20, chapterId:'act-numbers'},
+      {id:'act-essential', label:'Essential Skills',           tags:['ratio','percent','proportion'],                  examWeight:15, chapterId:'act-about'},
+      {id:'act-algebra',   label:'Algebra',                    tags:['linear','quadratic','polynomial'],              examWeight:15, chapterId:'act-algebra'},
+      {id:'act-functions', label:'Functions',                  tags:['function','exponential','logarithm'],           examWeight:15, chapterId:'act-functions'},
+      {id:'act-geometry',  label:'Geometry',                   tags:['geometry','circle','triangle'],                 examWeight:20, chapterId:'act-planegeo'},
+      {id:'act-stats',     label:'Statistics & Probability',   tags:['statistics','probability','data'],              examWeight:15, chapterId:'act-stats'}
     ]});
 
     R({viewId:'igcse', name:'Cambridge IGCSE 0580', topics:[
@@ -299,15 +299,15 @@
     ]});
 
     R({viewId:'aslevel', name:'Cambridge AS Level 9709', topics:[
-      {id:'as-pure1',      label:'Pure Mathematics 1',         tags:['functions','coordinate','sequence','trig','calculus'],  examWeight:40, chapterId:'as-ch-pure1'},
-      {id:'as-mech',       label:'Mechanics',                  tags:['forces','kinematics','newton','energy'],               examWeight:30, chapterId:'as-ch-mech'},
-      {id:'as-stats',      label:'Statistics',                 tags:['probability','distribution','binomial','normal'],      examWeight:30, chapterId:'as-ch-stats'}
+      {id:'as-pure1',      label:'Pure Mathematics 1',         tags:['functions','coordinate','sequence','trig','calculus'],  examWeight:40, chapterId:'as-algebra'},
+      {id:'as-mech',       label:'Mechanics',                  tags:['forces','kinematics','newton','energy'],               examWeight:30, chapterId:'as-mechanics'},
+      {id:'as-stats',      label:'Statistics',                 tags:['probability','distribution','binomial','normal'],      examWeight:30, chapterId:'as-stats'}
     ]});
 
     R({viewId:'a2level', name:'Cambridge A2 Level 9709', topics:[
-      {id:'a2-pure3',      label:'Pure Mathematics 3',         tags:['complex','differential','integration','vector'],       examWeight:40, chapterId:'a2-ch-pure3'},
-      {id:'a2-mech',       label:'Mechanics',                  tags:['circular','momentum','rigid'],                         examWeight:30, chapterId:'a2-ch-mech'},
-      {id:'a2-stats',      label:'Statistics',                 tags:['poisson','hypothesis','chi','regression'],             examWeight:30, chapterId:'a2-ch-stats'}
+      {id:'a2-pure3',      label:'Pure Mathematics 3',         tags:['complex','differential','integration','vector'],       examWeight:40, chapterId:'a2l-functions'},
+      {id:'a2-mech',       label:'Mechanics',                  tags:['circular','momentum','rigid'],                         examWeight:30, chapterId:'a2l-mechanics'},
+      {id:'a2-stats',      label:'Statistics',                 tags:['poisson','hypothesis','chi','regression'],             examWeight:30, chapterId:'a2l-poisson'}
     ]});
 
     R({viewId:'ibsl', name:'IB DP Mathematics SL (AA & AI)', topics:[
@@ -376,9 +376,9 @@
     ]});
 
     R({viewId:'precalc', name:'Precalculus', topics:[
-      {id:'pc-functions',  label:'Functions',                  tags:['function','composition','inverse'],                    examWeight:25, chapterId:'pc-ch-functions'},
-      {id:'pc-trig',       label:'Trigonometry',               tags:['trig','unit-circle','identities'],                    examWeight:30, chapterId:'pc-ch-trig'},
-      {id:'pc-advanced',   label:'Advanced Topics',            tags:['complex','polar','conics','vectors'],                  examWeight:45, chapterId:'pc-ch-advanced'}
+      {id:'pc-functions',  label:'Functions',                  tags:['function','composition','inverse'],                    examWeight:25, chapterId:'pc-rational'},
+      {id:'pc-trig',       label:'Trigonometry',               tags:['trig','unit-circle','identities'],                    examWeight:30, chapterId:'pc-trig'},
+      {id:'pc-advanced',   label:'Advanced Topics',            tags:['complex','polar','conics','vectors'],                  examWeight:45, chapterId:'pc-polar'}
     ]});
 
     R({viewId:'addmath', name:'Additional Mathematics', topics:[
@@ -390,8 +390,8 @@
 
     R({viewId:'mathai', name:'Math for AI & Data Science', topics:[
       {id:'ai-vectors', label:'Vectors & Embeddings', tags:['vector','norm','embedding','cosine'], examWeight:25, chapterId:'ai-vectors-embeddings'},
-      {id:'ai-matrices', label:'Matrices & Neural Layers', tags:['matrix','activation','relu','dense'], examWeight:25, chapterId:'ai-matrices-layers'},
-      {id:'ai-optimization', label:'Gradient Descent & Loss', tags:['gradient','loss','optimization','descent'], examWeight:25, chapterId:'ai-calculus-gradients'},
+      {id:'ai-matrices', label:'Matrices & Neural Layers', tags:['matrix','activation','relu','dense'], examWeight:25, chapterId:'ai-matrices-linear-layers'},
+      {id:'ai-optimization', label:'Gradient Descent & Loss', tags:['gradient','loss','optimization','descent'], examWeight:25, chapterId:'ai-gradient-descent'},
       {id:'ai-probability', label:'Probability, Bayes & PCA', tags:['bayes','mle','regression','pca'], examWeight:25, chapterId:'ai-probability-bayes'}
     ]});
 
@@ -422,7 +422,7 @@
 
     R({viewId:'act2', name:'ACT Subject Test Math 1', topics:[
       {id:'act2-alg', label:'Algebra, Functions & Systems', tags:['algebra','quadratic','polynomial','system'], examWeight:40, chapterId:'act2-algebra'},
-      {id:'act2-geo', label:'Plane, Coordinate & 3D Geometry', tags:['geometry','coordinate','circle','triangle'], examWeight:35, chapterId:'act2-plane-geo'},
+      {id:'act2-geo', label:'Plane, Coordinate & 3D Geometry', tags:['geometry','coordinate','circle','triangle'], examWeight:35, chapterId:'act2-planegeo'},
       {id:'act2-trig-stat', label:'Trigonometry, Statistics & Probability', tags:['trigonometry','statistics','probability'], examWeight:25, chapterId:'act2-trig'}
     ]});
 
@@ -461,32 +461,32 @@
 
     R({viewId:'est2', name:'EST II Math Level 1', topics:[
       {id:'est2-alg', label:'Algebra & Functions', tags:['algebra','functions','polynomial','system'], examWeight:42, chapterId:'est2-algebra'},
-      {id:'est2-geo', label:'Coordinate, Plane & Solid Geometry', tags:['geometry','coordinate','solid','trig'], examWeight:36, chapterId:'est2-coord-geo'},
+      {id:'est2-geo', label:'Coordinate, Plane & Solid Geometry', tags:['geometry','coordinate','solid','trig'], examWeight:36, chapterId:'est2-geometry'},
       {id:'est2-stat', label:'Statistics, Counting & Probability', tags:['statistics','probability','counting'], examWeight:22, chapterId:'est2-stats'}
     ]});
 
     R({viewId:'est2l2', name:'EST II Math Level 2', topics:[
       {id:'est2l2-alg', label:'Complex Numbers, Sequences & Functions', tags:['complex','sequence','functions','matrix'], examWeight:38, chapterId:'est2l2-complex'},
-      {id:'est2l2-calc-stat', label:'Limits, Probability & Normal Distribution', tags:['limits','calculus','probability','statistics'], examWeight:32, chapterId:'est2l2-calculus'},
+      {id:'est2l2-calc-stat', label:'Limits, Probability & Normal Distribution', tags:['limits','calculus','probability','statistics'], examWeight:32, chapterId:'est2l2-intro-calculus'},
       {id:'est2l2-trig-conic', label:'Trigonometry, Polar & Conic Sections', tags:['trigonometry','polar','conics','vectors'], examWeight:30, chapterId:'est2l2-trig-polar-conics'}
     ]});
 
     R({viewId:'apab', name:'AP Calculus AB', topics:[
-      {id:'apab-lim', label:'Limits & Continuity', tags:['limits','continuity','ivt'], examWeight:12, chapterId:'ab-limits'},
-      {id:'apab-diff', label:'Differentiation & Applications', tags:['derivative','chain-rule','implicit','optimization','related-rates'], examWeight:43, chapterId:'ab-diff-fund'},
-      {id:'apab-int', label:'Integration, Differential Equations & Accumulation', tags:['integral','ftc','ode','area','volume'], examWeight:45, chapterId:'ab-integration'}
+      {id:'apab-lim', label:'Limits & Continuity', tags:['limits','continuity','ivt'], examWeight:12, chapterId:'apab-u1'},
+      {id:'apab-diff', label:'Differentiation & Applications', tags:['derivative','chain-rule','implicit','optimization','related-rates'], examWeight:43, chapterId:'apab-u2'},
+      {id:'apab-int', label:'Integration, Differential Equations & Accumulation', tags:['integral','ftc','ode','area','volume'], examWeight:45, chapterId:'apab-u6'}
     ]});
 
     R({viewId:'apbc', name:'AP Calculus BC', topics:[
-      {id:'apbc-int', label:'Advanced Integration & Logistic ODEs', tags:['ibp','partial-fractions','improper','logistic','euler'], examWeight:35, chapterId:'bc-adv-int'},
-      {id:'apbc-param', label:'Parametric, Polar & Vector Calculus', tags:['parametric','polar','vector','arc-length'], examWeight:30, chapterId:'bc-param-polar'},
-      {id:'apbc-series', label:'Infinite Sequences, Taylor & Maclaurin Series', tags:['series','convergence','taylor','maclaurin','lagrange'], examWeight:35, chapterId:'bc-taylor'}
+      {id:'apbc-int', label:'Advanced Integration & Logistic ODEs', tags:['ibp','partial-fractions','improper','logistic','euler'], examWeight:35, chapterId:'apbc-c1'},
+      {id:'apbc-param', label:'Parametric, Polar & Vector Calculus', tags:['parametric','polar','vector','arc-length'], examWeight:30, chapterId:'apbc-c3'},
+      {id:'apbc-series', label:'Infinite Sequences, Taylor & Maclaurin Series', tags:['series','convergence','taylor','maclaurin','lagrange'], examWeight:35, chapterId:'apbc-c6'}
     ]});
 
     R({viewId:'algebra', name:'Algebra I', topics:[
-      {id:'alg1-lin', label:'Linear Equations, Inequalities & Systems', tags:['linear','inequality','system','slope'], examWeight:40, chapterId:'alg1-linear'},
-      {id:'alg1-quad', label:'Polynomials, Factoring & Quadratics', tags:['polynomial','factoring','quadratic','discriminant'], examWeight:35, chapterId:'alg1-quadratics'},
-      {id:'alg1-exp', label:'Exponents, Radicals & Data', tags:['exponent','radical','rational','statistics'], examWeight:25, chapterId:'alg1-exponents'}
+      {id:'alg1-lin', label:'Linear Equations, Inequalities & Systems', tags:['linear','inequality','system','slope'], examWeight:40, chapterId:'ag-linear'},
+      {id:'alg1-quad', label:'Polynomials, Factoring & Quadratics', tags:['polynomial','factoring','quadratic','discriminant'], examWeight:35, chapterId:'ag-quadratics'},
+      {id:'alg1-exp', label:'Exponents, Radicals & Data', tags:['exponent','radical','rational','statistics'], examWeight:25, chapterId:'ag-exponents'}
     ]});
 
     R({viewId:'geo', name:'Euclidean & Coordinate Geometry', topics:[
@@ -496,33 +496,33 @@
     ]});
 
     R({viewId:'alg2', name:'Algebra II', topics:[
-      {id:'alg2-poly', label:'Polynomial, Rational & Radical Functions', tags:['polynomial','rational','radical','complex'], examWeight:40, chapterId:'alg2-polynomials'},
-      {id:'alg2-exp', label:'Exponential, Logarithmic & Sequences', tags:['exponential','logarithm','sequence','series'], examWeight:30, chapterId:'alg2-exp-log'},
-      {id:'alg2-trig', label:'Trigonometry, Conics, Matrices & Probability', tags:['trigonometry','conics','matrices','probability'], examWeight:30, chapterId:'alg2-trig'}
+      {id:'alg2-poly', label:'Polynomial, Rational & Radical Functions', tags:['polynomial','rational','radical','complex'], examWeight:40, chapterId:'a2-polynomials'},
+      {id:'alg2-exp', label:'Exponential, Logarithmic & Sequences', tags:['exponential','logarithm','sequence','series'], examWeight:30, chapterId:'a2-exponential'},
+      {id:'alg2-trig', label:'Trigonometry, Conics, Matrices & Probability', tags:['trigonometry','conics','matrices','probability'], examWeight:30, chapterId:'a2-trig'}
     ]});
 
     R({viewId:'calculus', name:'University Calculus I–II', topics:[
-      {id:'calc-diff', label:'Limits, Derivatives & Applications', tags:['limit','derivative','optimization','related-rates'], examWeight:35, chapterId:'calc-derivatives'},
-      {id:'calc-int', label:'Definite/Indefinite Integrals & Applications', tags:['integral','ftc','volume','techniques'], examWeight:35, chapterId:'calc-integrals'},
-      {id:'calc-series', label:'Infinite Series, Parametric/Polar & ODEs', tags:['series','taylor','parametric','polar','ode'], examWeight:30, chapterId:'calc-series'}
+      {id:'calc-diff', label:'Limits, Derivatives & Applications', tags:['limit','derivative','optimization','related-rates'], examWeight:35, chapterId:'ch-derivatives'},
+      {id:'calc-int', label:'Definite/Indefinite Integrals & Applications', tags:['integral','ftc','volume','techniques'], examWeight:35, chapterId:'ch-integrals'},
+      {id:'calc-series', label:'Infinite Series, Parametric/Polar & ODEs', tags:['series','taylor','parametric','polar','ode'], examWeight:30, chapterId:'ch-series'}
     ]});
 
     R({viewId:'linalg', name:'Linear Algebra', topics:[
       {id:'la-sys', label:'Vectors, Linear Systems, RREF & Matrices', tags:['vector','rref','matrix','inverse','determinant'], examWeight:35, chapterId:'la-systems'},
-      {id:'la-sub', label:'Vector Spaces, Subspaces & Linear Transformations', tags:['subspace','basis','dimension','rank-nullity','transformation'], examWeight:30, chapterId:'la-spaces'},
+      {id:'la-sub', label:'Vector Spaces, Subspaces & Linear Transformations', tags:['subspace','basis','dimension','rank-nullity','transformation'], examWeight:30, chapterId:'la-vectorspaces'},
       {id:'la-eig', label:'Eigenvalues, Diagonalization, Orthogonality & SVD', tags:['eigenvalue','eigenvector','gram-schmidt','least-squares'], examWeight:35, chapterId:'la-eigen'}
     ]});
 
     R({viewId:'mvc', name:'Multivariable Calculus', topics:[
       {id:'mvc-diff', label:'Partial Derivatives, Gradients & Lagrange Multipliers', tags:['partial','gradient','directional','hessian','lagrange'], examWeight:35, chapterId:'mvc-partials'},
-      {id:'mvc-mult', label:'Double & Triple Integrals (Polar, Cylindrical, Spherical)', tags:['double-integral','triple-integral','jacobian','spherical'], examWeight:30, chapterId:'mvc-double'},
-      {id:'mvc-vec', label:'Vector Fields, Line/Surface Integrals, Green, Stokes & Divergence', tags:['line-integral','greens-theorem','stokes','divergence'], examWeight:35, chapterId:'mvc-stokes'}
+      {id:'mvc-mult', label:'Double & Triple Integrals (Polar, Cylindrical, Spherical)', tags:['double-integral','triple-integral','jacobian','spherical'], examWeight:30, chapterId:'mvc-double-integrals'},
+      {id:'mvc-vec', label:'Vector Fields, Line/Surface Integrals, Green, Stokes & Divergence', tags:['line-integral','greens-theorem','stokes','divergence'], examWeight:35, chapterId:'mvc-surface-divergence-stokes'}
     ]});
 
     R({viewId:'odes', name:'Differential Equations', topics:[
-      {id:'ode-1st', label:'First-Order Separable, Linear & Exact ODEs', tags:['separable','integrating-factor','exact','autonomous'], examWeight:25, chapterId:'ode-first-order'},
+      {id:'ode-1st', label:'First-Order Separable, Linear & Exact ODEs', tags:['separable','integrating-factor','exact','autonomous'], examWeight:25, chapterId:'ode-separable'},
       {id:'ode-2nd', label:'Second-Order Linear ODEs, Resonance & Variation of Parameters', tags:['characteristic','undetermined','variation-of-parameters','wronskian'], examWeight:30, chapterId:'ode-second-order'},
-      {id:'ode-adv', label:'Laplace Transforms, Linear Systems, Series & Numerical ODEs', tags:['laplace','phase-plane','power-series','runge-kutta'], examWeight:45, chapterId:'ode-laplace'}
+      {id:'ode-adv', label:'Laplace Transforms, Linear Systems, Series & Numerical ODEs', tags:['laplace','phase-plane','power-series','runge-kutta'], examWeight:45, chapterId:'ode-laplace-transforms'}
     ]});
   }());
 

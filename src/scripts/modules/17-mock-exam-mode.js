@@ -552,11 +552,13 @@
   function _activeExamLang(trackId) {
     try {
       var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('clipsat_exam_lang')) || '';
+      if (saved === 'both' && (trackId === 'qudratv' || trackId === 'pgatv')) saved = '';
       if (saved === 'ar' || saved === 'en' || saved === 'both') {
         if (MENA_BILINGUAL_TRACKS[trackId]) return saved;
       }
     } catch (_e) { }
-    if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv') return 'both';
+    if (trackId === 'qudratv' || trackId === 'pgatv') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
+    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
         return MENA_BILINGUAL_TRACKS[trackId] ? 'ar' : 'en';
@@ -2016,7 +2018,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>'
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
 
@@ -3395,7 +3397,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>'
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
         toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);

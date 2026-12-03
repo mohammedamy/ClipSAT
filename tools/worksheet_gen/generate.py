@@ -122,6 +122,10 @@ CACHE_DIR = os.path.join(HERE, ".mathcache")
 ARABIC_FONT_PATH = os.path.join(HERE, "fonts", "NotoNaskhArabic-Regular.ttf")
 if os.path.exists(ARABIC_FONT_PATH):
     pdfmetrics.registerFont(TTFont("NotoNaskhArabic", ARABIC_FONT_PATH))
+    if _HAS_MPL:
+        from matplotlib import font_manager as _fm
+        _fm.fontManager.addfont(ARABIC_FONT_PATH)
+        matplotlib.rcParams["font.family"] = ["DejaVu Sans", "Noto Naskh Arabic"]
 
 
 def shape_ar(text):
@@ -955,9 +959,14 @@ def _draw_table(ax, spec):
 
     if not rows:
         return
-    if spec.get("title"):
-        ax.set_title(_clean_mpl_label(spec["title"]), fontsize=9, fontweight="bold", color=INK, pad=6)
-    tbl = ax.table(cellText=rows, colLabels=headers, loc="center", cellLoc="center")
+    if spec.get("title") or spec.get("caption"):
+        ax.set_title(_shape_if_ar(_clean_mpl_label(spec.get("title") or spec.get("caption"))), fontsize=9, fontweight="bold", color=INK, pad=6)
+    _cw = spec.get("_colw")
+    if _cw and len(_cw) == len(headers):
+        _s = float(sum(_cw))
+        tbl = ax.table(cellText=rows, colLabels=headers, loc="center", cellLoc="center", colWidths=[c / _s for c in _cw])
+    else:
+        tbl = ax.table(cellText=rows, colLabels=headers, loc="center", cellLoc="center")
     tbl.auto_set_font_size(False)
     tbl.set_fontsize(8.5)
     tbl.scale(1.0, 1.32)
@@ -1401,7 +1410,7 @@ def render_figure(raw_spec):
     """Render a figure spec to PNG; return (path, w_pt, h_pt)."""
     spec = _normalize_fig_spec(raw_spec)
     os.makedirs(CACHE_DIR, exist_ok=True)
-    key = hashlib.sha1(("figv2|" + json.dumps(spec, sort_keys=True)).encode()).hexdigest()[:16]
+    key = hashlib.sha1(("figv4|" + json.dumps(spec, sort_keys=True)).encode()).hexdigest()[:16]
     path = os.path.join(CACHE_DIR, "fig_" + key + ".png")
     ftype = spec.get("type", "plot")
     if not os.path.exists(path):
@@ -1576,7 +1585,15 @@ def render_figure(raw_spec):
                         norm_tbl["rows"] = [[_shape_if_ar(c) for c in r] for r in norm_tbl["rows"]]
                 n_r = len(norm_tbl.get("rows", norm_tbl.get("row_headers", [1, 2, 3]))) + (2 if norm_tbl.get("col_totals") else 1)
                 n_c = len(norm_tbl.get("headers", norm_tbl.get("col_headers", [1, 2]))) + (2 if norm_tbl.get("cells") is not None else 0)
-                fig, ax = plt.subplots(figsize=(max(2.6, min(4.8, 0.95 * n_c)), max(1.3, 0.34 * n_r + 0.35)))
+                _w = [len(str(h)) for h in norm_tbl.get("headers", [])]
+                for _r in norm_tbl.get("rows", []):
+                    if isinstance(_r, (list, tuple)):
+                        for _i, _c in enumerate(_r):
+                            if _i < len(_w):
+                                _w[_i] = max(_w[_i], len(str(_c)))
+                _tot = sum(_w) if _w else 12
+                norm_tbl["_colw"] = [max(w, 4) for w in _w] if _w else None
+                fig, ax = plt.subplots(figsize=(max(2.8, min(6.6, max(0.95 * n_c, 0.105 * _tot + 0.8))), max(1.3, 0.34 * n_r + 0.35)))
                 _draw_table(ax, norm_tbl)
             elif ftype == "transversal":
                 fig, ax = plt.subplots(figsize=(3.4, 2.15))
@@ -1596,7 +1613,7 @@ def render_figure(raw_spec):
     with PILImage.open(path) as im:
         px_w, px_h = im.size
     is_wide = ftype in ("table", "two_way_table", "numberline")
-    max_w = 245.0 if is_wide else 215.0
+    max_w = 340.0 if is_wide else 215.0
     max_h = 160.0
     disp_w = min(float(spec.get("width", 225.0 if is_wide else 205.0)), max_w)
     disp_h = disp_w * px_h / max(px_w, 1)

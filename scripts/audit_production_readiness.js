@@ -465,6 +465,47 @@ if (fs.existsSync(siteDir)) {
   });
 }
 
+audit(`Zero dead diagnostic/SM chapterIds, dead external portal URLs, or missing font fallback URLs`, () => {
+  const chapterByTrack = {};
+  contentTracks.forEach(t => {
+    const m = JSON.parse(fs.readFileSync(path.join(contentDir, t, '_meta.json'), 'utf8'));
+    chapterByTrack[t] = new Set(m.chapterOrder || []);
+    const linksStr = JSON.stringify((m.meta && m.meta.officialLinks) || []);
+    assert.ok(!/e-services\.etec\.gov\.sa|kaustacademy\.kaust\.edu\.sa/.test(linksStr), `content/${t}/_meta.json contains deprecated external URL`);
+  });
+
+  const diagSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '27-diagnostic-test.js'), 'utf8');
+  const mapBlockMatch = diagSrc.match(/var TRACK_CHAPTER_MAP = \{([\s\S]*?)\n  \};/);
+  assert.ok(mapBlockMatch, 'TRACK_CHAPTER_MAP must exist in 27-diagnostic-test.js');
+  for (const m of mapBlockMatch[1].matchAll(/url\s*:\s*['"]\/([a-z0-9_-]+)\/(?:\?ch=([a-z0-9_-]+))?['"]/gi)) {
+    const [, tr, ch] = m;
+    assert.ok(chapterByTrack[tr], `27-diagnostic-test.js references unknown track '${tr}'`);
+    if (ch) assert.ok(chapterByTrack[tr].has(ch), `27-diagnostic-test.js references dead chapter '${tr}/${ch}'`);
+  }
+
+  const qbSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '02e-question-bank-and-syllabus.js'), 'utf8');
+  for (const rm of qbSrc.matchAll(/R\(\{\s*viewId:\s*'([^']+)'[\s\S]*?\]\}\);/g)) {
+    const vid = rm[1];
+    assert.ok(chapterByTrack[vid], `02e SM registers unknown viewId '${vid}'`);
+    for (const cm of rm[0].matchAll(/chapterId:\s*'([^']+)'/g)) {
+      assert.ok(chapterByTrack[vid].has(cm[1]), `02e SM references dead chapterId '${vid}/${cm[1]}'`);
+    }
+  }
+
+  const mainCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf8');
+  const pubRoot = path.join(__dirname, '..', 'public');
+  for (const um of mainCss.matchAll(/url\(\s*['"]?(\/vendor\/[^)'"]+)['"]?\s*\)/g)) {
+    assert.ok(fs.existsSync(path.join(pubRoot, um[1].slice(1))), `src/styles/main.css references missing asset '${um[1]}'`);
+  }
+  const katexCssPath = path.join(pubRoot, 'vendor', 'katex', 'katex.min.css');
+  if (fs.existsSync(katexCssPath)) {
+    const katexCss = fs.readFileSync(katexCssPath, 'utf8');
+    for (const fm of katexCss.matchAll(/url\((fonts\/[^)]+)\)/g)) {
+      assert.ok(fs.existsSync(path.join(pubRoot, 'vendor', 'katex', fm[1])), `katex.min.css references missing font '${fm[1]}'`);
+    }
+  }
+});
+
 // ─────────────────────────────────────────────────────────────────────────────
 // AUDIT SUMMARY & CERTIFICATION
 // ─────────────────────────────────────────────────────────────────────────────

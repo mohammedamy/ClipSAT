@@ -90,6 +90,7 @@ const BANK_SCHEMA_V2 = {
           hints: { type: 'array', items: { type: 'string' } },
           hints_ar: { type: 'array', items: { type: 'string' } },
           figure: { type: 'object' },
+          figure_ar: { type: 'object' },
           marks: { type: 'number' },
           paper: { type: 'string' },
           course: { type: 'string' },
