@@ -639,6 +639,15 @@
 
     if(statsEl) statsEl.style.display = 'none';
 
+    if(window.STANDALONE_ANDROID && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function'){
+      if(frame) frame.style.display = 'none';
+      if(apiBox){
+        apiBox.style.display = 'block';
+        window.CSOfflineCalc.mountInto(apiBox, mode);
+      }
+      return;
+    }
+
     _ensureDesmosAPI().then(function(Desmos){
       if(!apiBox) return;
       apiBox.style.display = 'block';

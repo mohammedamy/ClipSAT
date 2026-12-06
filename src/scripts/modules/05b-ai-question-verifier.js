@@ -172,7 +172,7 @@
 
       // Check topic mismatch: fn graph on pure trig or non-function questions
       if(fig.type === 'fn' || fig.type === 'function_graph' || (Array.isArray(fig.fns) && fig.fns.length)){
-        var hasGraphContext = /(graph|curve|function|f\(|g\(|h\(|y\s*=|x\s*=|axis|axes|parabola|intercept|vertex|asymptote|tangent|derivative|integral|slope|polynomial|domain|range|maximum|minimum)/i.test(stem);
+        var hasGraphContext = /(graph|curve|function|f\(|g\(|h\(|y\s*=|x\s*=|axis|axes|parabola|intercept|vertex|asymptote|tangent|derivative|integral|slope|polynomial|domain|range|maximum|minimum|منحنى|بياني|دالة|رسم|تمثيل|محور|ميل|مماس|مشتق|تكامل|تقاطع|ذروة|أقصى|عظمى|صغرى|مقارب|مجال|مدى|نموذج|علاقة|جدول|بسرعة|التحليق)/i.test(stem);
         var isPureTrigEval = /\\(cos|sin|tan|sec|csc|cot)\s*\(\s*-?\d+/i.test(stem);
         if(!hasGraphContext || isPureTrigEval){
           return 'the figure graph does not fit the question topic';

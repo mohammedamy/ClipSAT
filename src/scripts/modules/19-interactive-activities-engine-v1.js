@@ -495,7 +495,7 @@ function _attachMathPalette(container, getTargetInp, opts){
     var tex=_toLatexPreview(raw);
     if(window.katex&&typeof window.katex.renderToString==='function'){
       try{
-        prevCnt.innerHTML=window.katex.renderToString(tex,{throwOnError:false,displayMode:false});
+        prevCnt.innerHTML=window.katex.renderToString(tex,{throwOnError:false,displayMode:false,output:'html'});
         return;
       }catch(e){}
     }

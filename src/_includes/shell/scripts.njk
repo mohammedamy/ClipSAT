@@ -1,4 +1,5 @@
   <script src="/js/shell-modals.js?v=20261201a"></script>
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}
   <script src="/js/cloud-config.js?v=20261104w2"></script>
   <script defer src="/vendor/supabase/supabase.min.js?v=20261101c"></script>
   <script defer src="/js/cloud-sync.js?v=20261124a"></script>
@@ -13,8 +14,9 @@
   <script defer src="/js/forms-api.js?v=20261202a"></script>
   <script defer src="/js/quiz-capture-ui.js?v=20261202a"></script>
   {% endif %}
+  {% endif %}
   <script src="/js/engine.js?v=20261201a"></script>
-  <script defer src="/sh.js"></script>
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}<script defer src="/sh.js"></script>{% endif %}
   <script src="/js/study-hub-extras.js?v=20261201a"></script>
   {% if trackId == 'dev-content-preview' %}
     <script src="/js/ix-engine.js?v=20261201a"></script><script src="/js/universal-graph-explorers.js?v=20261201a"></script>{% for t in explorerTracks %}<script src="/js/ex/{{ t }}.js?v=20261201a"></script>{% endfor %}

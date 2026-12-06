@@ -198,11 +198,11 @@ test('window.CSOfflinePack builds complete offline URL list for a track and pers
   assert.strictEqual(mockWindow.CSOfflinePack.isTrackSaved('calculus'), true);
 });
 
-test('public/bank-shards/ contains topic shards and _index.json for all 35 tracks', () => {
+test('public/bank-shards/ contains topic shards and _index.json for all 38 tracks', () => {
   const shardsRoot = path.join(ROOT, 'public/bank-shards');
   assert(fs.existsSync(shardsRoot), 'public/bank-shards directory missing');
   const tracks = fs.readdirSync(shardsRoot).filter(d => fs.statSync(path.join(shardsRoot, d)).isDirectory());
-  assert.strictEqual(tracks.length, 35, `Expected 35 sharded tracks, found ${tracks.length}`);
+  assert.strictEqual(tracks.length, 38, `Expected 38 sharded tracks, found ${tracks.length}`);
   for (const tr of tracks) {
     const idxFile = path.join(shardsRoot, tr, '_index.json');
     assert(fs.existsSync(idxFile), `Missing _index.json for ${tr}`);

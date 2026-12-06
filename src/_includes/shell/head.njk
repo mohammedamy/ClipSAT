@@ -1,21 +1,26 @@
 {% set _isAr = (pageLocale == 'ar') or isRtl %}
 {% set _canonPath = canonicalPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
 {% set _enAlt = enAltPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
-{% set _subjectTracks = ['calculus','algebra','apab','apbc','igcse','alg2','geo','qudrat','qudratv','tahsili','pgat','pgatv','sat','act','aslevel','a2level','est','est2','est2l2','act2','act2l2','gmat','precalc','appc','apstats','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','linalg','mvc','odes','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad'] %}
+{% set _subjectTracks = ['calculus','algebra','apab','apbc','igcse','alg2','geo','qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','sat','act','aslevel','a2level','est','est2','est2l2','act2','act2l2','gmat','precalc','appc','apstats','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','linalg','mvc','odes','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad'] %}
 {% set _arAlt = arAltPath or (('/ar/' + trackId + '/') if (trackId in _subjectTracks) else '') %}
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1{% if siteConfig and siteConfig.standaloneAndroid %}, viewport-fit=cover{% endif %}">
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <meta name="theme-color" content="#1E3A6E">
   <meta name="application-name" content="ClipSAT">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  {% if siteConfig and siteConfig.standaloneAndroid %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net; script-src 'self' 'unsafe-inline' https://appassets.androidplatform.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://appassets.androidplatform.net; object-src 'none'; base-uri 'self';">
+  <script>window.STANDALONE_ANDROID=true;</script>
+  {% else %}
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://*.google.com https://*.googlesyndication.com https://*.googletagservices.com https://*.adtrafficquality.google https://www.desmos.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co https://*.googleapis.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://raw.githubusercontent.com; frame-src 'self' blob: https://www.desmos.com https://*.google.com https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google; object-src 'self' blob:; base-uri 'self';">
   {% if siteConfig and siteConfig.adsenseClientId %}
   <meta name="google-adsense-account" content="{{ siteConfig.adsenseClientId }}">
   <script>window._adSenseClientId={{ siteConfig.adsenseClientId | dump | safe }};</script>
+  {% endif %}
   {% endif %}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
@@ -38,16 +43,16 @@
   {% elif trackId in _subjectTracks %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type": "Course","name":{{ title | dump | safe }},"description":{{ description | dump | safe }},"url":"https://clipsat.org{{ _canonPath }}","inLanguage":"{{ 'ar' if _isAr else 'en' }}","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"ClipSAT","sameAs":"https://clipsat.org/"}}</script>
   {% endif %}
-  {% if trackId == 'home' or trackId == 'about' %}
+  {% if (trackId == 'home' or trackId == 'about') and not (siteConfig and siteConfig.standaloneAndroid) %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Abdallah","jobTitle":"Mathematics Teacher","url":"https://clipsat.org/","worksFor":{"@type":"Organization","name":"ClipSAT","url":"https://clipsat.org/"},"sameAs":["https://wa.me/966597688647","https://t.me/ClipSAT22","https://www.youtube.com/@ClipSAT22"]}</script>
   {% endif %}
-  <link rel="stylesheet" href="/vendor/katex/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261206b" {% if not (siteConfig and siteConfig.standaloneAndroid) %}integrity="sha384-EK3bKZbDNonQqBn49merbRz86BceEoPdkQEbU4wwogfGsOFMQtA1N266cAy0ayH0" crossorigin="anonymous"{% endif %}>
   <script>window.MathJax={typeset:function(){},typesetPromise:function(){return Promise.resolve();},startup:{promise:Promise.resolve()}};window.CSRenderMathString=function(s){return s;};</script>
-  <script defer src="/vendor/katex/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
-  <script defer src="/vendor/katex/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
-  <script defer src="/js/katex-runtime.js?v=20261130b"></script>
-  <script defer src="/vendor/jszip/jszip.min.js"></script>
+  <script defer src="/vendor/katex/katex.min.js" {% if not (siteConfig and siteConfig.standaloneAndroid) %}integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"{% endif %}></script>
+  <script defer src="/vendor/katex/contrib/auto-render.min.js" {% if not (siteConfig and siteConfig.standaloneAndroid) %}integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"{% endif %}></script>
+  <script defer src="/js/katex-runtime.js?v=20261206b"></script>
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}<script defer src="/vendor/jszip/jszip.min.js"></script>{% endif %}
   <script defer src="/vendor/dompurify/purify.min.js"></script>
   <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
-  <link rel="stylesheet" href="/css/main.css?v=20261130b">
+  <link rel="stylesheet" href="/css/main.css?v=20261206b">
 </head>

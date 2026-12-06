@@ -41,7 +41,7 @@ const satBank = JSON.parse(fs.readFileSync(path.join(BANK_DIR, 'sat.json'), 'utf
 const satPool = satBank.pool || [];
 
 // ── WP-42: True 2-Stage Adaptive Digital SAT Simulator & Bank Calibration ──
-check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint, ~25% SPR, and 100% 3PL IRT across all 35 banks', () => {
+check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint, ~25% SPR, and 100% 3PL IRT across all 38 banks', () => {
   assert.strictEqual(satPool.length, 1605, `Expected 1,605 SAT items, found ${satPool.length}`);
   const domCounts = {};
   let sprCount = 0;
@@ -62,9 +62,9 @@ check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint,
   const sprRatio = sprCount / satPool.length;
   assert.ok(sprRatio >= 0.24 && sprRatio <= 0.27, `Expected ~25% SAT SPR ratio, got ${(sprRatio * 100).toFixed(2)}%`);
 
-  // Verify 100% of items across all 35 banks carry calibrated 3PL IRT {a, b, c}
+  // Verify 100% of items across all 38 banks carry calibrated 3PL IRT {a, b, c}
   const bankFiles = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(bankFiles.length, 35, 'Expected 35 bank files');
+  assert.strictEqual(bankFiles.length, 38, 'Expected 38 bank files');
   let totalIrt = 0;
   for (const bf of bankFiles) {
     const pool = JSON.parse(fs.readFileSync(path.join(BANK_DIR, bf), 'utf8')).pool || [];
@@ -459,8 +459,8 @@ check('WP-48: sync-docs.js --check passes with 0 drift, Studio CLI validates/blo
   const docRes = syncDocs({ rootDir: ROOT, checkOnly: true });
   assert.strictEqual(docRes.drifted.length, 0, `Docs drifted: ${docRes.drifted.join(', ')}`);
   assert.strictEqual(docRes.staleHits.length, 0, `Stale doc strings: ${docRes.staleHits.join(', ')}`);
-  assert.strictEqual(docRes.metrics.trackCount, 35, 'Expected 35 tracks in collectRepoMetrics');
-  assert.strictEqual(docRes.metrics.chapterCount, 345, 'Expected 345 chapters in collectRepoMetrics');
+  assert.strictEqual(docRes.metrics.trackCount, 38, 'Expected 38 tracks in collectRepoMetrics');
+  assert.strictEqual(docRes.metrics.chapterCount, 369, 'Expected 369 chapters in collectRepoMetrics');
 
   const { scaffoldItem, addItemToTrack, validateAndPrepareItem } = require('./studio-cli');
   const validSpr = scaffoldItem({ track: 'sat', type: 'spr' });

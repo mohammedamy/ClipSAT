@@ -24,7 +24,10 @@
         <a href="/pgat/">PGAT Quant</a> ·
         <a href="/pgatv/">PGAT Verbal &amp; Critical</a> ·
         <a href="/gaten/">GAT English</a> ·
-        <a href="/tahsili/">SAAT Tahsili</a> ·
+        <a href="/tahsili/">SAAT Tahsili Math</a> ·
+        <a href="/tahphys/">SAAT Physics</a> ·
+        <a href="/tahchem/">SAAT Chemistry</a> ·
+        <a href="/tahbio/">SAAT Biology</a> ·
         <a href="/sat/">Digital SAT</a> ·
         <a href="/act/">ACT Math</a> ·
         <a href="/act2/">ACT II Level 1</a> ·
@@ -64,15 +67,20 @@
         <a href="/olympiad/">Olympiad Math</a> ·
         {% endif %}
         <a href="/" data-i18n="foot.all-courses">All courses</a> ·
-        <a href="/calculator/" data-i18n="nav.calculator">Calculator</a> ·
+        <a href="/calculator/" data-i18n="nav.calculator">Calculator</a>{% if not (siteConfig and siteConfig.standaloneAndroid) %} ·
         <a href="https://wa.me/966597688647" target="_blank" rel="noopener">WhatsApp</a> ·
         <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">Telegram</a> ·
         <a href="mailto:admin@clipsat.org?subject=ClipSAT%20feedback" class="foot-report" data-i18n="foot.report">🐛 Report an error or suggestion</a> ·
-        <a href="https://paypal.me/mohammedamy" target="_blank" rel="noopener" class="foot-paypal">☕ Support via PayPal</a>
+        <a href="https://paypal.me/mohammedamy" target="_blank" rel="noopener" class="foot-paypal">☕ Support via PayPal</a>{% endif %}
       </div>
       {% set _lPfx = '/ar' if _isAr else '' %}
       <div class="foot-links-col">
         <div class="foot-col-head" data-i18n="foot.legal">About &amp; Legal</div>
+        {% if siteConfig and siteConfig.standaloneAndroid %}
+        <a href="#about-privacy" onclick="window.openAboutPrivacyModal&&window.openAboutPrivacyModal();return false;">{{ 'حول التطبيق والخصوصية (100% بدون إنترنت)' if _isAr else 'About &amp; Privacy (100% Offline)' }}</a> ·
+        <a href="/rigor-standard.html" data-i18n="foot.rigor">Rigor Standard</a> ·
+        <span style="opacity:.85">{{ 'مجاني بالكامل · يعمل دون إنترنت ولا يجمع أي بيانات' if _isAr else '100% Free &amp; Offline · Zero Data Collected' }}</span>
+        {% else %}
         <a href="{{ _lPfx }}/about/" data-i18n="foot.about">About</a> ·
         <a href="{{ _lPfx }}/trust/" data-i18n="foot.trust">Trust &amp; Safety</a> ·
         <a href="{{ _lPfx }}/contact/" data-i18n="foot.contact">Contact</a> ·
@@ -83,6 +91,7 @@
         <button type="button" class="foot-cookie-btn" onclick="window.openCookieConsent&amp;&amp;window.openCookieConsent()" data-i18n="foot.cookieSettings">Cookie Settings</button> ·
         <a href="/rigor-standard.html" data-i18n="foot.rigor">Rigor Standard</a> ·
         <a href="/free-tier-promise.html" data-i18n="foot.free-tier">Free-Tier Promise</a>
+        {% endif %}
       </div>
     </div>
     <div class="wrap"><p class="foot-note" data-i18n="foot.note">© <span id="yr">2026</span> ClipSAT · Independent educator platform by Mr. Mohamed Abdallah. Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.</p></div>

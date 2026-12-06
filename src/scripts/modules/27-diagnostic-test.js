@@ -54,9 +54,9 @@
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
-    pgatv: 'PGAT Verbal & Critical Reasoning (قدرات الجامعيين اللفظي)',
-    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal (القدرات اللفظي)', sat: 'Digital SAT Math',
-    tahsili: 'SAAT Tahsili (تحصيلي)'
+    pgatv: 'PGAT Verbal & Critical Reasoning',
+    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal', sat: 'Digital SAT Math',
+    tahsili: 'SAAT Tahsili Math (تحصيلي رياضيات)', tahphys: 'SAAT Physics (تحصيلي فيزياء)', tahchem: 'SAAT Chemistry (تحصيلي كيمياء)', tahbio: 'SAAT Biology (تحصيلي أحياء)'
   };
 
   var TRACK_NAMES_AR = {
@@ -85,7 +85,7 @@
     pgat: 'اختبار القدرات العامة للجامعيين (قياس · PGAT)',
     pgatv: 'قدرات الجامعيين — القسم اللفظي والتفكير النقدي (قياس)',
     precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', sat: 'السات الرقمي Digital SAT Math',
-    tahsili: 'اختبار التحصيلي (قياس)'
+    tahsili: 'اختبار التحصيلي — الرياضيات (قياس)', tahphys: 'التحصيلي العلمي — الفيزياء (قياس)', tahchem: 'التحصيلي العلمي — الكيمياء (قياس)', tahbio: 'التحصيلي العلمي — الأحياء (قياس)'
   };
 
   var TRACK_CHAPTER_MAP = {
@@ -111,8 +111,8 @@
       { domain: /data|stat|prob|count/i, title: 'Data Interpretation, Counting & Probability', titleAr: 'تحليل البيانات والعد والاحتمالات', url: '/pgat/?ch=pgat-data-probability', ix: 'Statistical Data Explorer' }
     ],
     qudratv: [
-      { domain: /analog|تناظر/i, title: 'Verbal Analogies (التناظر اللفظي)', titleAr: 'التناظر اللفظي واتجاه العلاقات', url: '/qudratv/?ch=qudv-analogies', ix: 'Analogy Bridge Explorer' },
-      { domain: /completion|إكمال/i, title: 'Sentence Completion (إكمال الجمل)', titleAr: 'إكمال الجمل والروابط المنطقية', url: '/qudratv/?ch=qudv-completion', ix: 'Clause Polarity Explorer' },
+      { domain: /analog|تناظر/i, title: 'Verbal Analogies', titleAr: 'التناظر اللفظي واتجاه العلاقات', url: '/qudratv/?ch=qudv-analogies', ix: 'Analogy Bridge Explorer' },
+      { domain: /completion|إكمال/i, title: 'Sentence Completion', titleAr: 'إكمال الجمل والروابط المنطقية', url: '/qudratv/?ch=qudv-completion', ix: 'Clause Polarity Explorer' },
       { domain: /context|سياقي|odd|شاذة/i, title: 'Contextual Error & Odd-One-Out', titleAr: 'الخطأ السياقي والمفردة الشاذة', url: '/qudratv/?ch=qudv-context-error', ix: 'Antonym Healing Explorer' },
       { domain: /reading|مقروء|centur|قرون|review/i, title: 'Reading Comprehension & Centuries', titleAr: 'استيعاب المقروء والقرون الهجرية', url: '/qudratv/?ch=qudv-reading-comp', ix: 'Century & Reading Scope' }
     ],
@@ -127,6 +127,24 @@
       { domain: /هندسة|مثلث|geo|trig/i, title: 'الهندسة وحساب المثلثات', titleAr: 'الهندسة وحساب المثلثات', url: '/tahsili/?ch=tah-trig', ix: 'دائرة الوحدة والمتطابقات' },
       { domain: /متجه|قطوع|vector|conic/i, title: 'المتجهات والقطوع المخروطية', titleAr: 'المتجهات والقطوع المخروطية', url: '/tahsili/?ch=tah-geometry', ix: 'القطع المكافئ والناقص' },
       { domain: /تفاضل|تكامل|احتمال|calc|stat/i, title: 'التفاضل والتكامل والاحتمالات', titleAr: 'التفاضل والتكامل والاحتمالات', url: '/tahsili/?ch=tah-calc1', ix: 'قواعد الاشتقاق والتكامل' }
+    ],
+    tahphys: [
+      { domain: /kinematic|force|newton|energy|حركة|قوى|طاقة/i, title: 'Kinematics, Forces & Energy', titleAr: 'الميكانيكا والطاقة والزخم', url: '/tahphys/?ch=tphy-kinematics', ix: 'Projectile & Spring Lab' },
+      { domain: /thermo|fluid|wave|optics|حرارة|موجات/i, title: 'Fluids, Thermo, Waves & Optics', titleAr: 'الموائع والحرارة والموجات والبصريات', url: '/tahphys/?ch=tphy-waves', ix: 'Harmonic & Calorimetry Lab' },
+      { domain: /electro|circuit|magnet|كهرباء|دوائر/i, title: 'Electrostatics, Circuits & Magnetism', titleAr: 'الكهرباء والمغناطيسية والدوائر', url: '/tahphys/?ch=tphy-circuits', ix: 'Ohm & Plate Voltage Lab' },
+      { domain: /quantum|nuclear|حديثة|نووية/i, title: 'Quantum, Atomic & Nuclear', titleAr: 'الفيزياء الحديثة والنووية', url: '/tahphys/?ch=tphy-modern', ix: 'Half-Life Decay Explorer' }
+    ],
+    tahchem: [
+      { domain: /atomic|bonding|vsepr|stoich|ذري|روابط|مول/i, title: 'Atomic Trends, Bonding & Mole', titleAr: 'الذرة والتهجين والحسابات الكيميائية', url: '/tahchem/?ch=tche-atomic', ix: 'Aufbau & VSEPR Explorers' },
+      { domain: /gas|solution|thermo|equil|غازات|اتزان/i, title: 'Gases, Solutions & Equilibrium', titleAr: 'الغازات والمحاليل والاتزان', url: '/tahchem/?ch=tche-thermo', ix: 'Boyle & Activation Energy Lab' },
+      { domain: /acid|ph|redox|electro|أحماض|أكسدة/i, title: 'Acids/pH, Titration & Redox', titleAr: 'الأحماض والأكسدة والخلايا الجلفانية', url: '/tahchem/?ch=tche-redox', ix: 'pH & Galvanic Cell Explorer' },
+      { domain: /organic|biochem|عضوية/i, title: 'Organic & Biochemistry', titleAr: 'الكيمياء العضوية والحيوية', url: '/tahchem/?ch=tche-organic', ix: 'Hydrocarbon Classifier' }
+    ],
+    tahbio: [
+      { domain: /cell|energy|mitos|meios|خلية|طاقة/i, title: 'Cells, Osmosis & Bioenergetics', titleAr: 'الخلية والنقل والانقسام والطاقة', url: '/tahbio/?ch=tbio-cells', ix: 'Osmosis & ATP Explorers' },
+      { domain: /genetic|dna|protein|microb|وراثة|ميكروب/i, title: 'Genetics, DNA & Microbes', titleAr: 'الوراثة و DNA والميكروبات والتصنيف', url: '/tahbio/?ch=tbio-genetics', ix: 'Chargaff & Kingdom Lab' },
+      { domain: /plant|animal|نبات|حيوان|سلوك/i, title: 'Botany, Zoology & Behavior', titleAr: 'النباتات واللافقاريات والفقاريات والسلوك', url: '/tahbio/?ch=tbio-plants', ix: 'Phytohormone & Heart Explorers' },
+      { domain: /human|immun|ecolog|إنسان|بيئة/i, title: 'Human Physiology, Immunity & Ecology', titleAr: 'أجهزة الإنسان والمناعة والبيئة', url: '/tahbio/?ch=tbio-human', ix: 'Homeostasis & Pyramid Lab' }
     ],
     igcse: [
       { domain: /number/i, title: 'Number & Estimation', titleAr: 'الأعداد والحسابات', url: '/igcse/?ch=ig-number', ix: 'Fractions & Bounds' },
@@ -399,7 +417,9 @@
   }
 
   function renderFig(q) {
-    var f = q.figure || q.fig || q.table;
+    var f = (window.CSItemLocale && typeof window.CSItemLocale.figure === 'function')
+      ? window.CSItemLocale.figure(q)
+      : (q.figure || q.fig || q.table);
     if (!f) return '';
     if (typeof f === 'string') return '<div class="cs-diag-figure">' + f + '</div>';
     if (_isPlainTableFig(f)) {
@@ -735,7 +755,7 @@
       var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));
       return gmatScore + ' / 805 (GMAT Focus Scale)';
     }
-    if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv' || trackId === 'gaten') {
+    if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat' || trackId === 'pgatv' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }
@@ -1082,24 +1102,32 @@
       + '    <button type="button" class="cs-diag-plan-tab' + (planTab === '30day' ? ' active' : '') + '" onclick="window.setDiagPlanTab(\'30day\')">' + (isArabic ? '📅 خطة 30 يوم شاملة' : '📅 30-Day Mastery Plan') + '</button>'
       + '  </div>'
       + '  <div class="cs-diag-schedule-list">' + planItemsHtml + '</div>'
-      + '  <div class="cs-diag-wa-card" style="margin-top:20px">'
-      + '    <div class="cs-diag-wa-info">'
-      + '      <div class="cs-diag-wa-badge">1:1 Mentorship · الأستاذ محمد عبد الله</div>'
-      + '      <h4>' + (isArabic ? 'مناقشة خطتك الدراسية مباشرة مع الأستاذ محمد' : 'Discuss Your Custom Prep Plan with Mr. Mohamed') + '</h4>'
-      + '      <p>' + (isArabic
-        ? 'هل ترغب في توجيه مخصص لرفع درجتك؟ تواصل عبر واتساب لمراجعة نقاط قوتك وخطة المذاكرة.'
-        : 'Have questions about your diagnostic breakdown? Chat with Mr. Mohamed directly on WhatsApp to get tailored study advice and recommendations.')
-      + '      </p>'
-      + '    </div>'
-      + '    <div style="display:flex;gap:10px;flex-wrap:wrap">'
-      + '      <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn cs-diag-wa-action" onclick="if(window.ClipSATAnalytics)window.ClipSATAnalytics.track(\'whatsapp_click\',{source:\'diagnostic\',track:\'' + state.trackId + '\'})">'
-      + '        <span>💬 ' + (isArabic ? 'مراسلة عبر واتساب (+966 59 768 8647)' : 'Chat on WhatsApp (+966 59 768 8647)') + '</span> ↗'
-      + '      </a>'
-      + '      <button type="button" class="btn cs-diag-nav-btn" onclick="window.printDiagReport()" style="display:inline-flex;align-items:center;gap:6px">'
-      + '        <span>📄 ' + (isArabic ? 'طباعة / حفظ التقرير (PDF)' : 'Print / Save PDF') + '</span>'
-      + '      </button>'
-      + '    </div>'
-      + '  </div>'
+      + (window.STANDALONE_ANDROID ? (
+          '  <div class="cs-diag-report-actions" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'
+        + '    <button type="button" class="btn cs-diag-nav-btn" onclick="window.printDiagReport()" style="display:inline-flex;align-items:center;gap:6px">'
+        + '      <span>📄 ' + (isArabic ? 'طباعة / حفظ التقرير (PDF)' : 'Print / Save PDF') + '</span>'
+        + '    </button>'
+        + '  </div>'
+      ) : (
+          '  <div class="cs-diag-wa-card" style="margin-top:20px">'
+        + '    <div class="cs-diag-wa-info">'
+        + '      <div class="cs-diag-wa-badge">1:1 Mentorship · الأستاذ محمد عبد الله</div>'
+        + '      <h4>' + (isArabic ? 'مناقشة خطتك الدراسية مباشرة مع الأستاذ محمد' : 'Discuss Your Custom Prep Plan with Mr. Mohamed') + '</h4>'
+        + '      <p>' + (isArabic
+          ? 'هل ترغب في توجيه مخصص لرفع درجتك؟ تواصل عبر واتساب لمراجعة نقاط قوتك وخطة المذاكرة.'
+          : 'Have questions about your diagnostic breakdown? Chat with Mr. Mohamed directly on WhatsApp to get tailored study advice and recommendations.')
+        + '      </p>'
+        + '    </div>'
+        + '    <div style="display:flex;gap:10px;flex-wrap:wrap">'
+        + '      <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn cs-diag-wa-action" onclick="if(window.ClipSATAnalytics)window.ClipSATAnalytics.track(\'whatsapp_click\',{source:\'diagnostic\',track:\'' + state.trackId + '\'})">'
+        + '        <span>💬 ' + (isArabic ? 'مراسلة عبر واتساب (+966 59 768 8647)' : 'Chat on WhatsApp (+966 59 768 8647)') + '</span> ↗'
+        + '      </a>'
+        + '      <button type="button" class="btn cs-diag-nav-btn" onclick="window.printDiagReport()" style="display:inline-flex;align-items:center;gap:6px">'
+        + '        <span>📄 ' + (isArabic ? 'طباعة / حفظ التقرير (PDF)' : 'Print / Save PDF') + '</span>'
+        + '      </button>'
+        + '    </div>'
+        + '  </div>'
+      ))
       + '  <div class="cs-diag-solutions-wrap">'
       + '    <button type="button" class="cs-diag-toggle-sol-btn" onclick="document.getElementById(\'cs-diag-sols\').classList.toggle(\'show\')">' + (isArabic ? '📖 مراجعة جميع الأسئلة والحلول بالتفصيل ▾' : '📖 Review All Questions &amp; Worked Solutions ▾') + '</button>'
       + '    <div id="cs-diag-sols" class="cs-diag-solutions-list">' + solutionsHtml + '</div>'
@@ -1125,11 +1153,10 @@
 
     function _run() {
       try {
-        if (window.renderMathInElement && typeof window.renderMathInElement === 'function') {
-          window.renderMathInElement(el, { delimiters: delimiters, throwOnError: false });
-        }
-        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-          window.MathJax.typesetPromise([el]).catch(function () { });
+        if (typeof window.CSRenderMathIn === 'function') {
+          window.CSRenderMathIn(el);
+        } else if (window.renderMathInElement && typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(el, { delimiters: delimiters, ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'], output: 'html', throwOnError: false });
         }
       } catch (e) { }
     }

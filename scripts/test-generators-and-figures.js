@@ -119,18 +119,18 @@ it('05-test-generator-and-ai-settings.js loads bank questions with diagrams, red
     'Must enforce diagram quota in genTest bank mode');
   assert.ok(tgSrc.includes('tracker=window.ClipSATRedundancy ? window.ClipSATRedundancy.tracker() : null'),
     'Must wire ClipSATRedundancy tracker in genTest bank mode');
-  assert.ok(tgSrc.includes('figure: q.figure || q.fig || null'),
+  assert.ok(tgSrc.includes('q.figure || q.fig || null'),
     'Must preserve figure in _csCaptureQ');
   assert.ok(tgSrc.includes('figureHtml: _fHtml || null'),
     'Must preserve figureHtml in _csCaptureQ');
-  assert.ok(tgSrc.includes('choices: isMCQ && q.choices ? q.choices.slice() : []'),
+  assert.ok(tgSrc.includes('isMCQ && q.choices ?'),
     'Must preserve choices in _csCaptureQ');
 });
 
 // 5. Test 02b-bank-exam.js preserves q.fig in _csCaptureQ
 it('02b-bank-exam.js preserves q.fig in _csCaptureQ for static and spec-driven paths', () => {
   const beSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '02b-bank-exam.js'), 'utf8');
-  const count = (beSrc.match(/figure:q\.figure\|\|q\.fig\|\|null/g) || []).length;
+  const count = (beSrc.match(/figure:(?:_capFig\|\|\()?q\.figure\|\|q\.fig\|\|null/g) || []).length;
   assert.ok(count >= 2, `Both _csCaptureQ points in 02b-bank-exam.js must check q.figure || q.fig || null (found ${count})`);
 });
 

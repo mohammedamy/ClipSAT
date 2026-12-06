@@ -1,0 +1,865 @@
+{
+  "heading": "SAAT Tahsili Physics — 50-Problem Practice Set",
+  "icon": "⚡",
+  "introText": "Fifty bilingual Saudi ETEC / Qiyas SAAT Physics problems spanning Kinematics, Newton’s Laws, Work-Energy, Fluids/Thermo, Waves/Optics, Electrostatics, Circuits, and Modern/Nuclear Physics without a calculator.",
+  "items": [
+    {
+      "number": 1,
+      "difficulty": "easy",
+      "question": {
+        "en": "As shown in the kinematic table, a sprinter covers 80 m in 8 s followed by 40 m in 4 s along a straight track. Find average velocity.",
+        "ar": "وفق جدول المسافة والزمن، قطع عداء ٨٠ م في ٨ ثوانٍ ثم ٤٠ م في ٤ ثوانٍ بخط مستقيم. احسب سرعته المتجهة المتوسطة."
+      },
+      "solution": {
+        "en": "Average velocity equals total displacement divided by total elapsed time across both segments: \\((80 + 40)/(8 + 4) = 120 / 12 = \\mathbf{10\\text{ m/s}}\\), maintaining constant straight-line motion.",
+        "ar": "السرعة المتوسطة تساوي الإزاحة الكلية مقسومة على الزمن الكلي: \\((80+40)/(8+4) = 120/12 = \\mathbf{10\\text{ m/s}}\\)."
+      },
+      "fig": {
+        "type": "table",
+        "caption": "Sprinter Split-Segment Table",
+        "headers": [
+          "Segment",
+          "Distance (m)",
+          "Time (s)"
+        ],
+        "rows": [
+          [
+            "1",
+            "80",
+            "8"
+          ],
+          [
+            "2",
+            "40",
+            "4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "difficulty": "easy",
+      "question": {
+        "en": "Refer to the velocity-time graph of an object accelerating from rest at \\(3\\text{ m/s}^2\\) over \\(6\\text{ s}\\). Calculate total displacement.",
+        "ar": "وفق منحنى السرعة والزمن لجسم يتسارع من السكون بمقدار \\(3\\text{ m/s}^2\\) لمدة \\(6\\text{ s}\\). احسب الإزاحة المقطوعة."
+      },
+      "solution": {
+        "en": "Final speed after 6 s is \\(3 \\times 6 = 18\\text{ m/s}\\). Computing triangle area under the velocity graph yields \\(\\frac{1}{2}(6)(18) = \\mathbf{54\\text{ m}}\\) directly from kinematic symmetry.",
+        "ar": "السرعة النهائية ١٨ م/ث، ومساحة المثلث تحت المنحنى \\(\\frac{1}{2}\\times 6 \\times 18 = \\mathbf{54\\text{ m}}\\)."
+      },
+      "fig": {
+        "type": "plot",
+        "title": "Linear Acceleration Velocity-Time Graph v(t) = 3t",
+        "xl": [
+          0,
+          7
+        ],
+        "yl": [
+          0,
+          20
+        ],
+        "fns": [
+          "3*x"
+        ],
+        "pts": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            18
+          ]
+        ],
+        "square": false
+      }
+    },
+    {
+      "number": 3,
+      "difficulty": "easy",
+      "question": {
+        "en": "Two perpendicular displacement vectors of \\(5\\text{ m}\\) east and \\(12\\text{ m}\\) north act sequentially. Determine net displacement magnitude.",
+        "ar": "تحرك جسم \\(5\\text{ m}\\) شرقاً ثم \\(12\\text{ m}\\) شمالاً. ما مقدار محصلة إزاحته النهائية؟"
+      },
+      "solution": {
+        "en": "Combining perpendicular legs via the Pythagorean theorem produces \\(R = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = \\mathbf{13\\text{ m}}\\), a classic 5-12-13 SAAT Pythagorean triple.",
+        "ar": "بنظرية فيثاغورس \\(R = \\sqrt{5^2 + 12^2} = \\sqrt{169} = \\mathbf{13\\text{ m}}\\)."
+      }
+    },
+    {
+      "number": 4,
+      "difficulty": "easy",
+      "question": {
+        "en": "A projectile is launched upward at \\(20\\text{ m/s}\\) (\\(g = 10\\text{ m/s}^2\\)). Find total flight time back to the launch height.",
+        "ar": "أُطلق مقذوف رأسياً للأعلى بسرعة \\(20\\text{ m/s}\\) (\\(g=10\\text{ m/s}^2\\)). ما الزمن الكلي للعودة إلى مستوى الإطلاق؟"
+      },
+      "solution": {
+        "en": "Time to reach peak where \\(v = 0\\) is \\(t_{\\text{up}} = v_0/g = 20/10 = 2\\text{ s}\\). By symmetric free fall, total airborne round-trip duration equals \\(2 + 2 = \\mathbf{4\\text{ s}}\\).",
+        "ar": "زمن الصعود للذروة \\(20/10 = 2\\text{ s}\\)، وبالتماثل يكون الزمن الكلي للصعود والهبوط \\(\\mathbf{4\\text{ s}}\\)."
+      }
+    },
+    {
+      "number": 5,
+      "difficulty": "easy",
+      "question": {
+        "en": "A car travels around a \\(40\\text{ m}\\)-radius curve at steady \\(20\\text{ m/s}\\). Compute its centripetal acceleration.",
+        "ar": "تدور سيارة في منعطف دائري نصف قطره \\(40\\text{ m}\\) بسرعة ثابتة \\(20\\text{ m/s}\\). احسب التسارع المركزي."
+      },
+      "solution": {
+        "en": "Centripetal acceleration depends on speed squared over radius: \\(a_c = v^2 / r = 20^2 / 40 = 400 / 40 = \\mathbf{10\\text{ m/s}^2}\\) directed continuously toward the center of curvature.",
+        "ar": "\\(a_c = \\frac{v^2}{r} = \\frac{400}{40} = \\mathbf{10\\text{ m/s}^2}\\) نحو المركز."
+      }
+    },
+    {
+      "number": 6,
+      "difficulty": "easy",
+      "question": {
+        "en": "According to the force profile chart, a \\(45\\text{ N}\\) forward push opposes \\(15\\text{ N}\\) kinetic friction on a \\(6\\text{ kg}\\) crate. Find acceleration.",
+        "ar": "وفق مخطط القوى الموضح، تدفع قوة \\(45\\text{ N}\\) صندوقاً كتلته \\(6\\text{ kg}\\) ويواجه احتكاكاً \\(15\\text{ N}\\). احسب تسارعه."
+      },
+      "solution": {
+        "en": "Net horizontal force equals \\(45 - 15 = 30\\text{ N}\\). Dividing by mass via Newton’s Second Law yields \\(a = 30 / 6 = \\mathbf{5\\text{ m/s}^2}\\) along the direction of applied push.",
+        "ar": "القوة المحصلة \\(45 - 15 = 30\\text{ N}\\)، ومن قانون نيوتن الثاني يكون التسارع \\(30/6 = \\mathbf{5\\text{ m/s}^2}\\)."
+      },
+      "fig": {
+        "type": "bars",
+        "title": "Horizontal Applied & Friction Forces (N)",
+        "categories": [
+          "Push (N)",
+          "Friction (N)"
+        ],
+        "labels": [
+          "Push (N)",
+          "Friction (N)"
+        ],
+        "values": [
+          45,
+          15
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "difficulty": "easy",
+      "question": {
+        "en": "An object weighs \\(360\\text{ N}\\) on Earth’s surface. What is its weight at orbital radius \\(3R\\) from Earth’s center?",
+        "ar": "جسم وزنه على سطح الأرض \\(360\\text{ N}\\). كم يصبح وزنه على بُعد يساوي ثلاث أمثال نصف قطر الأرض من مركزها؟"
+      },
+      "solution": {
+        "en": "By Newton’s inverse-square law of gravitation, weight scales as \\(1/r^2\\). Tripling radial distance shrinks gravitational weight by \\(3^2 = 9\\), leaving \\(360 / 9 = \\mathbf{40\\text{ N}}\\).",
+        "ar": "بموجب التربيع العكسي للجاذبية ينقسم الوزن على \\(3^2 = 9\\)، فيصبح \\(360 / 9 = \\mathbf{40\\text{ N}}\\)."
+      }
+    },
+    {
+      "number": 8,
+      "difficulty": "easy",
+      "question": {
+        "en": "Planet X orbits a star at \\(9\\) times the orbital radius of Planet Y (period \\(1\\text{ yr}\\)). Compute Planet X’s period.",
+        "ar": "يدور كوكب على بُعد \\(9\\) أضعاف مدار كوكب مرجعي زمنه الدوري سنة واحدة. احسب الزمن الدوري للكوكب البعيد."
+      },
+      "solution": {
+        "en": "By Kepler’s Third Law, \\((T_X/T_Y)^2 = (r_X/r_Y)^3 = 9^3 = 729\\). Taking the positive square root of 729 directly gives \\(T_X = \\mathbf{27\\text{ years}}\\) cleanly without a calculator.",
+        "ar": "من قانون كبلر الثالث \\(T_X^2 = 9^3 = 729\\)، وبأخذ الجذر التربيعي يكون الزمن الدوري \\(\\mathbf{27}\\) سنة."
+      }
+    },
+    {
+      "number": 9,
+      "difficulty": "easy",
+      "question": {
+        "en": "A \\(50\\text{ kg}\\) passenger stands inside an elevator accelerating downward at \\(2\\text{ m/s}^2\\) (\\(g = 10\\)). Find apparent weight.",
+        "ar": "راكب كتلته \\(50\\text{ kg}\\) داخل مصعد يتسارع للأسفل بمعدل \\(2\\text{ m/s}^2\\) (\\(g=10\\)). ما وزنه الظاهري؟"
+      },
+      "solution": {
+        "en": "Accelerating downward decreases upward normal support force: \\(F_N = m(g - a) = 50(10 - 2) = 50 \\times 8 = \\mathbf{400\\text{ N}}\\), noticeably lighter than stationary \\(500\\text{ N}\\).",
+        "ar": "عند التسارع للأسفل يقل الوزن الظاهري: \\(F_N = 50(10 - 2) = \\mathbf{400\\text{ N}}\\)."
+      }
+    },
+    {
+      "number": 10,
+      "difficulty": "easy",
+      "question": {
+        "en": "A \\(30\\text{ N}\\) force pulls perpendicularly on a wrench \\(0.5\\text{ m}\\) long. Compute applied torque.",
+        "ar": "تؤثر قوة عمودية \\(30\\text{ N}\\) على مفتاح شد طوله \\(0.5\\text{ m}\\). ما مقدار العزم الناتج؟"
+      },
+      "solution": {
+        "en": "Torque equals perpendicular force times lever arm radius: \\(\\tau = F r \\sin 90^\\circ = 30 \\times 0.5 \\times 1 = \\mathbf{15\\text{ N}\\cdot\\text{m}}\\), maximizing rotational leverage.",
+        "ar": "\\(\\tau = F r \\sin 90^\\circ = 30 \\times 0.5 = \\mathbf{15\\text{ N}\\cdot\\text{m}}\\)."
+      }
+    },
+    {
+      "number": 11,
+      "difficulty": "easy",
+      "question": {
+        "en": "A spring with stiffness \\(k = 600\\text{ N/m}\\) stretches \\(20\\text{ cm}\\). Calculate stored elastic potential energy.",
+        "ar": "نابض ثابته \\(k = 600\\text{ N/m}\\) استطال مسافة \\(20\\text{ cm}\\). ما طاقة الوضع المرونية المختزنة؟"
+      },
+      "solution": {
+        "en": "First convert displacement into meters: \\(x = 0.2\\text{ m}\\). Evaluating \\(PE_s = \\frac{1}{2}kx^2 = 0.5(600)(0.04) = 300 \\times 0.04 = \\mathbf{12\\text{ J}}\\) yields exact elastic work stored.",
+        "ar": "نحوّل إلى المتر \\(0.2\\text{ m}\\) ثم \\(PE_s = 0.5 \\times 600 \\times 0.04 = \\mathbf{12\\text{ J}}\\)."
+      }
+    },
+    {
+      "number": 12,
+      "difficulty": "easy",
+      "question": {
+        "en": "Inspect the energy pie breakdown of a descending roller coaster at mid-height where total mechanical energy is 100 J; find speed if m = 2 kg and PE = 64 J.",
+        "ar": "وفق مخطط توزيع الطاقة الموضح لعربة تزلج طاقتها الميكانيكية الكلية ١٠٠ جول وطاقة وضعها ٦٤ جول، احسب سرعتها إذا كانت كتلتها ٢ كجم."
+      },
+      "solution": {
+        "en": "By conservation of mechanical energy, remaining kinetic energy is \\(100 - 64 = 36\\text{ J}\\). Setting \\(\\frac{1}{2}(2)v^2 = 36\\) directly gives \\(v^2 = 36 \\Rightarrow v = \\mathbf{6\\text{ m/s}}\\).",
+        "ar": "طاقة الحركة \\(100 - 64 = 36\\text{ J}\\)، ومن \\(\\frac{1}{2}(2)v^2 = 36\\) تكون السرعة \\(\\mathbf{6\\text{ m/s}}\\)."
+      },
+      "fig": {
+        "type": "pie",
+        "title": "Mechanical Energy Partition at Midpoint (Total 100 J)",
+        "slices": [
+          {
+            "label": "Potential 64 J",
+            "value": 64
+          },
+          {
+            "label": "Kinetic 36 J",
+            "value": 36
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "difficulty": "easy",
+      "question": {
+        "en": "A \\(3\\text{ kg}\\) cart moving at \\(8\\text{ m/s}\\) collides and locks onto a stationary \\(1\\text{ kg}\\) cart. Find final velocity.",
+        "ar": "تصادمت عربة كتلتها \\(3\\text{ kg}\\) وسرعتها \\(8\\text{ m/s}\\) بعربة ساكنة كتلتها \\(1\\text{ kg}\\) والتحمتا. ما سرعتهما المشتركة؟"
+      },
+      "solution": {
+        "en": "Conservation of linear momentum in an isolated inelastic collision states \\(3(8) = (3 + 1)v_f\\). Solving \\(24 = 4v_f\\) immediately produces shared final velocity \\(v_f = \\mathbf{6\\text{ m/s}}\\).",
+        "ar": "من حفظ الزخم \\(3 \\times 8 = 4 v_f\\)، إذن السرعة النهائية \\(24 / 4 = \\mathbf{6\\text{ m/s}}\\)."
+      }
+    },
+    {
+      "number": 14,
+      "difficulty": "easy",
+      "question": {
+        "en": "Refer to the work table: a crane lifts a \\(600\\text{ N}\\) beam \\(10\\text{ m}\\) in \\(15\\text{ s}\\). Calculate crane output power.",
+        "ar": "وفق الجدول المرفق، ترفع رافعة جسماً وزنه \\(600\\text{ N}\\) مسافة \\(10\\text{ m}\\) خلال \\(15\\text{ s}\\). احسب قدرتها بالواط."
+      },
+      "solution": {
+        "en": "Work performed against gravity is \\(W = F d = 600 \\times 10 = 6000\\text{ J}\\). Dividing work by elapsed time yields output power \\(P = 6000 / 15 = \\mathbf{400\\text{ W}}\\).",
+        "ar": "الشغل \\(600 \\times 10 = 6000\\text{ J}\\)، وتكون القدرة \\(6000 / 15 = \\mathbf{400\\text{ W}}\\)."
+      },
+      "fig": {
+        "type": "table",
+        "caption": "Crane Lift Telemetry Table",
+        "headers": [
+          "Force (N)",
+          "Height (m)",
+          "Duration (s)"
+        ],
+        "rows": [
+          [
+            "600",
+            "10",
+            "15"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "difficulty": "easy",
+      "question": {
+        "en": "How much mechanical work does Earth’s gravity perform during one full circular revolution of the Moon?",
+        "ar": "كم يبلغ الشغل الميكانيكي الذي تبذله جاذبية الأرض على القمر خلال دورة دائرية كاملة؟"
+      },
+      "solution": {
+        "en": "Gravitational pull points radially inward while orbital displacement stays strictly tangent (\\(\\theta = 90^\\circ\\)), making instantaneous and net work \\(W = Fd\\cos 90^\\circ = \\mathbf{0\\text{ J}}\\).",
+        "ar": "تتعامد قوة الجذب مع اتجاه الحركة المماسي في كل لحظة (\\(\\cos 90^\\circ = 0\\))؛ لذا ينعدم الشغل تماماً ويساوي \\(\\mathbf{0\\text{ J}}\\)."
+      }
+    },
+    {
+      "number": 16,
+      "difficulty": "easy",
+      "question": {
+        "en": "A \\(400\\text{ J}\\) work output is obtained from a pulley supplied with \\(500\\text{ J}\\) of effort. Find machine efficiency.",
+        "ar": "بُذل شغل قدره \\(500\\text{ J}\\) على بكرة فأنتجت شغلاً مفيداً مقداره \\(400\\text{ J}\\). ما كفاءة البكرة؟"
+      },
+      "solution": {
+        "en": "Mechanical efficiency equals useful output work divided by total input work expressed as percent: \\((400 / 500) \\times 100\\% = 0.8 \\times 100\\% = \\mathbf{80\\%}\\).",
+        "ar": "الكفاءة تساوي الشغل الناتج على المبذول \\((400/500)\\times 100\\% = \\mathbf{80\\%}\\)."
+      }
+    },
+    {
+      "number": 17,
+      "difficulty": "easy",
+      "question": {
+        "en": "A hydraulic lift has small piston area \\(4\\text{ cm}^2\\) and large area \\(80\\text{ cm}^2\\). If input force is \\(25\\text{ N}\\), find output lift.",
+        "ar": "مكبس هيدروليكي مساحة الصغرى \\(4\\text{ cm}^2\\) والكبرى \\(80\\text{ cm}^2\\). إذا أثرت قوة \\(25\\text{ N}\\) على الصغرى، فما القوة الناتجة؟"
+      },
+      "solution": {
+        "en": "By Pascal’s Law of equal fluid pressure transmission, \\(F_2 = F_1 (A_2/A_1) = 25 \\times (80/4) = 25 \\times 20 = \\mathbf{500\\text{ N}}\\) supporting heavy vehicle loads.",
+        "ar": "وفق مبدأ باسكال \\(F_2 = 25 \\times (80/4) = 25 \\times 20 = \\mathbf{500\\text{ N}}\\)."
+      }
+    },
+    {
+      "number": 18,
+      "difficulty": "medium",
+      "question": {
+        "en": "How much heat energy warms \\(2\\text{ kg}\\) of aluminum (\\(c = 900\\text{ J/kg}\\cdot\\text{K}\\)) by \\(10^\\circ\\text{C}\\)?",
+        "ar": "ما كمية الحرارة اللازمة لرفع درجة حرارة \\(2\\text{ kg}\\) من الألومنيوم (\\(c=900\\text{ J/kg}\\cdot\\text{K}\\)) بمقدار \\(10^\\circ\\text{C}\\)؟"
+      },
+      "solution": {
+        "en": "Applying single-phase calorimetry equation \\(Q = m c \\Delta T\\) directly gives \\(2 \\times 900 \\times 10 = 18{,}000\\text{ J} = \\mathbf{18\\text{ kJ}}\\) (since \\(\\Delta T_C = \\Delta T_K\\)).",
+        "ar": "\\(Q = mc\\Delta T = 2 \\times 900 \\times 10 = \\mathbf{18{,}000\\text{ J}}\\ (18\\text{ kJ})\\)."
+      }
+    },
+    {
+      "number": 19,
+      "difficulty": "medium",
+      "question": {
+        "en": "Inspect the pressure-depth linear curve P(h) = 10·h kPa under freshwater; find gauge pressure at 6 m.",
+        "ar": "وفق منحنى ضغط الماء مع العمق الموضح، أوجد ضغط السائل (بإهمال الجوي) على عمق ٦ أمتار بالكيلوباسكال."
+      },
+      "solution": {
+        "en": "Evaluating hydrostatic gauge pressure \\(P = \\rho g h = 1000 \\times 10 \\times 6 = 60{,}000\\text{ Pa} = \\mathbf{60\\text{ kPa}}\\), matching the linear depth graph at \\(h = 6\\text{ m}\\).",
+        "ar": "من العلاقة \\(P = \\rho g h = 1000 \\times 10 \\times 6 = 60{,}000\\text{ Pa} = \\mathbf{60\\text{ kPa}}\\)."
+      },
+      "fig": {
+        "type": "plot",
+        "title": "Hydrostatic Gauge Pressure Curve P(h) = 10h kPa",
+        "xl": [
+          0,
+          10
+        ],
+        "yl": [
+          0,
+          105
+        ],
+        "fns": [
+          "10*x"
+        ],
+        "pts": [
+          [
+            6,
+            60
+          ]
+        ],
+        "square": false
+      }
+    },
+    {
+      "number": 20,
+      "difficulty": "medium",
+      "question": {
+        "en": "Convert boiling ethanol temperature \\(78^\\circ\\text{C}\\) into absolute Kelvin units.",
+        "ar": "حوّل درجة غليان الإيثانول \\(78^\\circ\\text{C}\\) إلى مقياس كلفن المطلق."
+      },
+      "solution": {
+        "en": "Adding the exact Celsius-to-Kelvin offset of 273 converts \\(78^\\circ\\text{C}\\) directly to \\(78 + 273 = \\mathbf{351\\text{ K}}\\), required for all gas and Carnot thermodynamic calculations.",
+        "ar": "بإضافة ٢٧٣ نحصل على \\(78 + 273 = \\mathbf{351\\text{ K}}\\)."
+      }
+    },
+    {
+      "number": 21,
+      "difficulty": "medium",
+      "question": {
+        "en": "Why does heating water at \\(100^\\circ\\text{C}\\) keep thermometer temperature steady while turning to steam?",
+        "ar": "لماذا تثبت درجة حرارة الماء عند \\(100^\\circ\\text{C}\\) أثناء استمرار غليانه وتحوله إلى بخار؟"
+      },
+      "solution": {
+        "en": "Added heat enters <strong>latent heat of vaporization</strong> solely to break intermolecular attractions and expand phase spacing, leaving average molecular kinetic energy (temperature) strictly constant.",
+        "ar": "تُستهلك الطاقة المضافة كحرارة كامنة للتبخر في فك الروابط بين الجزيئات وتحويل الحالة دون رفع متوسط طاقتها الحركية."
+      }
+    },
+    {
+      "number": 22,
+      "difficulty": "medium",
+      "question": {
+        "en": "A sound wave in air has speed \\(340\\text{ m/s}\\) and frequency \\(170\\text{ Hz}\\). Calculate its wavelength.",
+        "ar": "تنتشر موجة صوتية في الهواء بسرعة \\(340\\text{ m/s}\\) وتردد \\(170\\text{ Hz}\\). ما طولها الموجي؟"
+      },
+      "solution": {
+        "en": "Rearranging wave speed equation \\(v = \\lambda f\\) gives \\(\\lambda = v / f = 340 / 170 = \\mathbf{2.0\\text{ m}}\\), easily verifiable mentally without calculators.",
+        "ar": "\\(\\lambda = v/f = 340/170 = \\mathbf{2\\text{ m}}\\)."
+      }
+    },
+    {
+      "number": 23,
+      "difficulty": "medium",
+      "question": {
+        "en": "From the sinusoidal wave figure (period 4 ms), compute wave frequency in hertz.",
+        "ar": "من الموجة الجيبية المرسومة بزمن دوري يساوي ٤ ملي ثانية، احسب التردد بالهرتز."
+      },
+      "solution": {
+        "en": "Convert period \\(T = 4\\text{ ms} = 0.004\\text{ s}\\). Frequency equals reciprocal period: \\(f = 1 / 0.004 = 1000 / 4 = \\mathbf{250\\text{ Hz}}\\), corresponding to audible low-mid pitch.",
+        "ar": "الزمن الدوري \\(0.004\\text{ s}\\)، لذا التردد \\(f = 1/0.004 = \\mathbf{250\\text{ Hz}}\\)."
+      },
+      "fig": {
+        "type": "sinusoid",
+        "amplitude": 1.5,
+        "period": 4,
+        "title": "Periodic Sound Waveform (T = 4 ms)"
+      }
+    },
+    {
+      "number": 24,
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the fundamental resonance frequency of an open-open pipe of length \\(1\\text{ m}\\) (\\(v = 340\\text{ m/s}\\))?",
+        "ar": "ما التردد الأساسي لعمود هوائي مفتوح الطرفين طوله \\(1\\text{ m}\\) وسرعة الصوت فيه \\(340\\text{ m/s}\\)؟"
+      },
+      "solution": {
+        "en": "An open-open air column accommodates half a wavelength at fundamental resonance (\\(\\lambda_1 = 2L = 2\\text{ m}\\)), yielding fundamental frequency \\(f_1 = v / (2L) = 340 / 2 = \\mathbf{170\\text{ Hz}}\\).",
+        "ar": "في العمود المفتوح \\(\\lambda_1 = 2L = 2\\text{ m}\\)، إذن \\(f_1 = 340/2 = \\mathbf{170\\text{ Hz}}\\)."
+      }
+    },
+    {
+      "number": 25,
+      "difficulty": "medium",
+      "question": {
+        "en": "An object is placed \\(20\\text{ cm}\\) in front of a convex lens with \\(f = 10\\text{ cm}\\). Where does the image form?",
+        "ar": "وُضع جسم على بُعد \\(20\\text{ cm}\\) أمام عدسة محدبة بعدها البؤري \\(10\\text{ cm}\\). أين تتكون صورته؟"
+      },
+      "solution": {
+        "en": "Notice the object sits at \\(2f\\)! Applying \\(1/d_i = 1/10 - 1/20 = 1/20\\) gives \\(d_i = \\mathbf{20\\text{ cm}}\\), creating a real, inverted image of identical size on the opposite side.",
+        "ar": "الجسم عند ضعف البعد البؤري \\(2f\\)، فتتكون صورة حقيقية مقلوبة مساوية على بُعد \\(\\mathbf{20\\text{ cm}}\\) بالجهة الأخرى."
+      }
+    },
+    {
+      "number": 26,
+      "difficulty": "medium",
+      "question": {
+        "en": "Why can visible light waves pass through polarizing sunglasses while sound waves cannot be polarized?",
+        "ar": "لماذا يمر الضوء المستقطب عبر النظارات المستقطبة بينما لا يحدث استقطاب لموجات الصوت في الهواء؟"
+      },
+      "solution": {
+        "en": "Light consists of <strong>transverse electromagnetic waves</strong> oscillating perpendicular to propagation, permitting directional filtering, whereas airborne sound is a <strong>longitudinal wave</strong> vibrating parallel to travel.",
+        "ar": "لأن الضوء موجة كهرومغناطيسية <strong>مستعرضة</strong> تقبل الاستقطاب، بينما الصوت في الهواء موجة <strong>طولية</strong> تهتز في اتجاه الانتشار نفسه."
+      }
+    },
+    {
+      "number": 27,
+      "difficulty": "medium",
+      "question": {
+        "en": "According to the optical lens table, which lens type always produces a diminished upright virtual image and corrects nearsightedness?",
+        "ar": "بالرجوع إلى جدول العدسات المرفق، أي نوع عدسة يكوّن دائماً صورة خيالية معتدلة مصغرة ويستخدم لعلاج قصر النظر؟"
+      },
+      "solution": {
+        "en": "A diverging <strong>concave lens</strong> has negative focal length (\\(f < 0\\)), spreading incoming rays outward so distant objects focus cleanly onto the myopic retina.",
+        "ar": "<strong>العدسة المقعرة</strong> (المفرقة) هي التي تنتج دائماً صورة خيالية معتدلة مصغرة وتعالج قصر النظر."
+      },
+      "fig": {
+        "type": "table",
+        "caption": "Corrective Optics Classification Table",
+        "headers": [
+          "Lens",
+          "Focus Sign",
+          "Defect Fixed"
+        ],
+        "rows": [
+          [
+            "Convex",
+            "+f",
+            "Hyperopia"
+          ],
+          [
+            "Concave",
+            "-f",
+            "Myopia"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 28,
+      "difficulty": "medium",
+      "question": {
+        "en": "Two point charges exert \\(80\\text{ N}\\) electrostatic force. What force remains if distance doubles?",
+        "ar": "تؤثر شحنتان نقطيتان بقوة كهربائية \\(80\\text{ N}\\). ما مقدار القوة إذا تضاعفت المسافة بينهما؟"
+      },
+      "solution": {
+        "en": "By Coulomb’s inverse-square relation \\(F \\propto 1/r^2\\), doubling distance divides force by \\(2^2 = 4\\), dropping interaction magnitude immediately from 80 N to \\(80 / 4 = \\mathbf{20\\text{ N}}\\).",
+        "ar": "حسب قانون كولوم تنقسم القوة على مربع عامل المسافة \\(2^2 = 4\\)، فتصبح \\(80/4 = \\mathbf{20\\text{ N}}\\)."
+      }
+    },
+    {
+      "number": 29,
+      "difficulty": "medium",
+      "question": {
+        "en": "Uniform electric field \\(E = 400\\text{ N/C}\\) fills a \\(0.05\\text{ m}\\) plate gap. Calculate potential difference.",
+        "ar": "شدة المجال الكهربائي المنتظم بين لوحين متوازيين \\(400\\text{ N/C}\\) والبعد بينهما \\(0.05\\text{ m}\\). احسب فرق الجهد."
+      },
+      "solution": {
+        "en": "Between parallel capacitor plates, potential increases linearly with gap spacing: \\(\\Delta V = E d = 400 \\times 0.05 = \\mathbf{20\\text{ V}}\\) (20 joules per coulomb).",
+        "ar": "\\(\\Delta V = Ed = 400 \\times 0.05 = \\mathbf{20\\text{ V}}\\)."
+      }
+    },
+    {
+      "number": 30,
+      "difficulty": "medium",
+      "question": {
+        "en": "A \\(6\\text{ }\\mu\\text{F}\\) capacitor stores \\(30\\text{ }\\mu\\text{C}\\) of charge. Determine voltage across its plates.",
+        "ar": "مكثف سعته \\(6\\text{ }\\mu\\text{F}\\) يحمل شحنة مقدارها \\(30\\text{ }\\mu\\text{C}\\). ما فرق الجهد بين لوحيه؟"
+      },
+      "solution": {
+        "en": "Applying fundamental capacitance ratio \\(\\Delta V = Q / C = 30\\text{ }\\mu\\text{C} / 6\\text{ }\\mu\\text{F} = \\mathbf{5\\text{ V}}\\), where micro-prefixes cancel cleanly.",
+        "ar": "\\(\\Delta V = Q/C = 30/6 = \\mathbf{5\\text{ V}}\\)."
+      }
+    },
+    {
+      "number": 31,
+      "difficulty": "medium",
+      "question": {
+        "en": "Inspect the electrostatic graph \\(V(r) = 24/r\\) around a positive charge; compute voltage at \\(r = 3\\text{ m}\\).",
+        "ar": "وفق منحنى الجهد الكهربائي \\(V(r)=24/r\\) حول شحنة نقطية، أوجد قيمة الجهد عند مسافة \\(3\\text{ m}\\)."
+      },
+      "solution": {
+        "en": "Point-charge electrostatic potential drops inversely with first power \\(1/r\\): substituting \\(r = 3\\text{ m}\\) into the graphed curve yields \\(V(3) = 24 / 3 = \\mathbf{8\\text{ V}}\\).",
+        "ar": "بالتعويض في دالة المنحنى \\(V(3) = 24 / 3 = \\mathbf{8\\text{ V}}\\)."
+      },
+      "fig": {
+        "type": "plot",
+        "title": "Electrostatic Potential Curve V(r) = 24/r",
+        "xl": [
+          1,
+          8
+        ],
+        "yl": [
+          0,
+          26
+        ],
+        "fns": [
+          "24/x"
+        ],
+        "pts": [
+          [
+            3,
+            8
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "square": false
+      }
+    },
+    {
+      "number": 32,
+      "difficulty": "medium",
+      "question": {
+        "en": "How much electrical work transports a \\(4\\text{ C}\\) charge completely along a \\(12\\text{ V}\\) equipotential surface?",
+        "ar": "ما الشغل المبذول لنقل شحنة \\(4\\text{ C}\\) بين نقطتين تقعان على سطح تساوي جهد قيمته \\(12\\text{ V}\\)؟"
+      },
+      "solution": {
+        "en": "Along any equipotential contour, potential difference vanishes (\\(\\Delta V = 0\\)), so electric work \\(W = q \\Delta V = 4 \\times 0 = \\mathbf{0\\text{ J}}\\) regardless of path shape.",
+        "ar": "لأن فرق الجهد بين نقطتين على السطح نفسه يساوي صفراً فإن الشغل المبذول \\(W = 4 \\times 0 = \\mathbf{0\\text{ J}}\\)."
+      }
+    },
+    {
+      "number": 33,
+      "difficulty": "medium",
+      "question": {
+        "en": "Why are lightning rods sharpened to narrow metallic points atop tall towers?",
+        "ar": "لماذا تُصنع مانعات الصواعق برؤوس مدببة في أعلى الأبراج والمباني المرتفعة؟"
+      },
+      "solution": {
+        "en": "Surface charge density and local electric field intensify sharply at smaller radii of curvature, quietly ionizing surrounding air to neutralize cloud charges without catastrophic strikes.",
+        "ar": "تتجمع الشحنات الكهربائية بكثافة كبيرة عند الرؤوس المدببة، مما يسهل تسريب الشحنة وتفريغها بأمان نحو الأرض."
+      }
+    },
+    {
+      "number": 34,
+      "difficulty": "medium",
+      "question": {
+        "en": "As listed in the resistor table, resistors of \\(4\\text{ }\\Omega\\) and \\(8\\text{ }\\Omega\\) sit in series across \\(36\\text{ V}\\). Find circuit current.",
+        "ar": "وفق جدول الدائرة، وُصلت مقاومتان \\(4\\text{ }\\Omega\\) و\\(8\\text{ }\\Omega\\) على التوالي ببطارية \\(36\\text{ V}\\). ما شدة التيار؟"
+      },
+      "solution": {
+        "en": "Series resistances sum directly: \\(R_{\\text{eq}} = 4 + 8 = 12\\text{ }\\Omega\\). Dividing supply voltage via Ohm’s Law produces uniform circuit current \\(I = 36 / 12 = \\mathbf{3\\text{ A}}\\).",
+        "ar": "المقاومة الكلية على التوالي \\(4+8=12\\text{ }\\Omega\\)، إذن التيار \\(I = 36/12 = \\mathbf{3\\text{ A}}\\)."
+      },
+      "fig": {
+        "type": "table",
+        "caption": "Series DC Circuit Table",
+        "headers": [
+          "R1 (Ω)",
+          "R2 (Ω)",
+          "Battery (V)"
+        ],
+        "rows": [
+          [
+            "4",
+            "8",
+            "36"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 35,
+      "difficulty": "medium",
+      "question": {
+        "en": "Find the equivalent resistance of two \\(18\\text{ }\\Omega\\) lamps connected in parallel.",
+        "ar": "احسب المقاومة المكافئة لمصباحين متماثلين مقاومة كل منهما \\(18\\text{ }\\Omega\\) عند توصيلهما على التوازي."
+      },
+      "solution": {
+        "en": "For \\(n\\) identical resistors in parallel, \\(R_{\\text{eq}} = R / n\\). With two identical \\(18\\text{ }\\Omega\\) branches, parallel resistance cuts cleanly in half to \\(18 / 2 = \\mathbf{9\\text{ }\\Omega}\\).",
+        "ar": "عند تساوي المقاومتين على التوازي تُقسم إحداهما على العدد: \\(18/2 = \\mathbf{9\\text{ }\\Omega}\\)."
+      }
+    },
+    {
+      "number": 36,
+      "difficulty": "hard",
+      "question": {
+        "en": "A \\(120\\text{ V}\\) electric iron draws \\(5\\text{ A}\\) current. Calculate thermal power rating in watts.",
+        "ar": "يعمل مكوى كهربائي على جهد \\(120\\text{ V}\\) ويسحب تياراً شدته \\(5\\text{ A}\\). ما قدرته الكهربائية بالواط؟"
+      },
+      "solution": {
+        "en": "Multiplying terminal voltage by drawn current gives electric power directly: \\(P = I V = 5 \\times 120 = \\mathbf{600\\text{ W}}\\) converted steadily into heat inside the heating coil.",
+        "ar": "القدرة \\(P = I V = 5 \\times 120 = \\mathbf{600\\text{ W}}\\)."
+      }
+    },
+    {
+      "number": 37,
+      "difficulty": "hard",
+      "question": {
+        "en": "A transformer steps \\(200\\text{ V}\\) primary AC down with \\(N_p = 500\\) turns and \\(N_s = 100\\) turns. Find secondary output voltage.",
+        "ar": "محول مثالي يخفض جهد \\(200\\text{ V}\\)؛ لفات ابتدائيه \\(500\\) وثانويه \\(100\\). ما الجهد الثانوي؟"
+      },
+      "solution": {
+        "en": "Applying the ideal transformer turns ratio \\(V_s = V_p (N_s / N_p) = 200 \\times (100 / 500) = 200 / 5 = \\mathbf{40\\text{ V}}\\) (an AC step-down transformer reducing voltage fivefold).",
+        "ar": "\\(V_s = 200 \\times (100/500) = \\mathbf{40\\text{ V}}\\)."
+      }
+    },
+    {
+      "number": 38,
+      "difficulty": "hard",
+      "question": {
+        "en": "Refer to the magnetic Lorentz bar comparison: a \\(2\\text{ C}\\) charge moves at \\(5\\text{ m/s}\\) perpendicular to \\(0.4\\text{ T}\\). Compute force.",
+        "ar": "وفق مخطط العوامل المغناطيسية، تتحرك شحنة \\(2\\text{ C}\\) بسرعة \\(5\\text{ m/s}\\) عمودياً على مجال \\(0.4\\text{ T}\\). احسب القوة."
+      },
+      "solution": {
+        "en": "Perpendicular angle sets \\(\\sin 90^\\circ = 1\\). Applying Lorentz force \\(F = q v B = 2 \\times 5 \\times 0.4 = 10 \\times 0.4 = \\mathbf{4\\text{ N}}\\) perpendicular to both motion and field.",
+        "ar": "\\(F = qvB = 2 \\times 5 \\times 0.4 = \\mathbf{4\\text{ N}}\\)."
+      },
+      "fig": {
+        "type": "bars",
+        "title": "Lorentz Parameters Magnitude Scale",
+        "categories": [
+          "q (C)",
+          "v (m/s)",
+          "B (0.1T)"
+        ],
+        "labels": [
+          "q (C)",
+          "v (m/s)",
+          "B (0.1T)"
+        ],
+        "values": [
+          2,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "number": 39,
+      "difficulty": "hard",
+      "question": {
+        "en": "Why must a voltmeter be wired in parallel and carry extremely high internal resistance?",
+        "ar": "لماذا يجب توصيل الفولتميتر على التوازي في الدائرة وبمقاومة داخلية كبيرة جداً؟"
+      },
+      "solution": {
+        "en": "Parallel connection matches the voltage drop across the component under test, while megaohm internal resistance prevents diverting significant current away from the measured branch.",
+        "ar": "ليتساوى جهده مع طرفي المكون المراد قياسه، وكي لا يسحب تياراً من الدائرة يغيّر قراءتها الأصلية."
+      }
+    },
+    {
+      "number": 40,
+      "difficulty": "hard",
+      "question": {
+        "en": "A \\(3\\text{ kW}\\) water heater operates continuously for \\(4\\text{ hours}\\). How much energy is consumed in kWh?",
+        "ar": "سخان ماء قدرته \\(3\\text{ kW}\\) يعمل لمدة \\(4\\) ساعات. كم الطاقة المستهلكة بالكيلوواط·ساعة؟"
+      },
+      "solution": {
+        "en": "Commercial energy consumption multiplies power in kilowatts by duration in hours: \\(E = P \\cdot t = 3\\text{ kW} \\times 4\\text{ h} = \\mathbf{12\\text{ kWh}}\\).",
+        "ar": "\\(E = P \\cdot t = 3 \\times 4 = \\mathbf{12\\text{ kWh}}\\)."
+      }
+    },
+    {
+      "number": 41,
+      "difficulty": "hard",
+      "question": {
+        "en": "Why can transformers never operate when connected strictly to a steady DC battery?",
+        "ar": "لماذا لا يعمل المحول الكهربائي إذا وُصّل ملفه الابتدائي ببطارية تيار مستمر؟"
+      },
+      "solution": {
+        "en": "By Faraday’s Law, induced secondary EMF requires a <strong>changing magnetic flux</strong> (\\(\\Delta\\Phi/\\Delta t \\neq 0\\)); constant DC produces stationary flux after turn-on and zero sustained voltage.",
+        "ar": "لأن الحث المتبادل يشترط تغيراً مستمراً في التدفق المغناطيسي، وهو ما يولده التيار المتردد دون المستمر."
+      }
+    },
+    {
+      "number": 42,
+      "difficulty": "hard",
+      "question": {
+        "en": "Inspect the half-life decay curve: \\(120\\text{ g}\\) of an isotope has \\(t_{1/2} = 5\\text{ days}\\). Find mass left after \\(15\\text{ days}\\).",
+        "ar": "من منحنى عمر النصف الموضح لعينة \\(120\\text{ g}\\) عمر نصفها \\(5\\) أيام. كم يتبقى بعد \\(15\\) يوماً؟"
+      },
+      "solution": {
+        "en": "Elapsed cycles equal \\(n = 15 / 5 = 3\\) half-lives. Dividing initial sample by \\(2^3 = 8\\) leaves \\(120 / 8 = \\mathbf{15\\text{ g}}\\) remaining undecayed.",
+        "ar": "عدد الفترات \\(15/5=3\\) فترات، فتتبقى كتلة مقدارها \\(120 / 8 = \\mathbf{15\\text{ g}}\\)."
+      },
+      "fig": {
+        "type": "plot",
+        "title": "Radioactive Decay Half-Life Curve m(n) = 120·(0.5)ⁿ",
+        "xl": [
+          0,
+          5
+        ],
+        "yl": [
+          0,
+          125
+        ],
+        "fns": [
+          "120*(0.5^x)"
+        ],
+        "pts": [
+          [
+            3,
+            15
+          ]
+        ],
+        "square": false
+      }
+    },
+    {
+      "number": 43,
+      "difficulty": "hard",
+      "question": {
+        "en": "Uranium \\(^{238}_{92}\\text{U}\\) undergoes single alpha decay. Find the daughter atomic number \\(Z\\) and mass number \\(A\\).",
+        "ar": "تنبعث دقيقة ألفا من نواة اليورانيوم \\(^{238}_{92}\\text{U}\\). أوجد العدد الكتلي والذري للنواة الناتجة."
+      },
+      "solution": {
+        "en": "Emitting an alpha particle (\\(^4_2\\text{He}\\)) removes 4 nucleons and 2 protons: \\(A = 238 - 4 = 234\\) and \\(Z = 92 - 2 = 90\\), yielding Thorium-234 (\\(^{234}_{90}\\mathbf{Th}\\)).",
+        "ar": "تطرح دقيقة ألفا ٤ من الكتلي و٢ من الذري؛ فتنتج نواة الثوريوم \\(^{234}_{90}\\mathbf{Th}\\)."
+      }
+    },
+    {
+      "number": 44,
+      "difficulty": "hard",
+      "question": {
+        "en": "Thorium \\(^{234}_{90}\\text{Th}\\) emits a beta-minus electron (\\(^0_{-1}e\\)). Identify the resulting daughter nucleus.",
+        "ar": "تُصدر نواة \\(^{234}_{90}\\text{Th}\\) جسيم بيتا السالب. ما العدد الذري والكتلي للنواة الناتجة؟"
+      },
+      "solution": {
+        "en": "During beta-minus decay a neutron converts to a proton, leaving mass number unchanged (\\(A = 234\\)) while incrementing atomic number by 1 to \\(Z = 91\\) (Protactinium \\(^{234}_{91}\\mathbf{Pa}\\)).",
+        "ar": "يتحول نيوترون إلى بروتون، فيثبت الكتلي عند ٢٣٤ ويرتفع الذري إلى ٩١."
+      }
+    },
+    {
+      "number": 45,
+      "difficulty": "hard",
+      "question": {
+        "en": "A metal has work function \\(3.0\\text{ eV}\\). Photons of \\(4.5\\text{ eV}\\) eject electrons; find max kinetic energy.",
+        "ar": "دالة الشغل لفلز \\(3.0\\text{ eV}\\) وسقط عليه ضوء طاقة فوتوناته \\(4.5\\text{ eV}\\). احسب الطاقة الحركية العظمى للإلكترونات."
+      },
+      "solution": {
+        "en": "By Einstein’s photoelectric equation \\(KE_{\\max} = hf - W_0\\), subtracting threshold work from photon energy yields \\(4.5 - 3.0 = \\mathbf{1.5\\text{ eV}}\\) kinetic excess.",
+        "ar": "\\(KE_{\\max} = 4.5 - 3.0 = \\mathbf{1.5\\text{ eV}}\\)."
+      }
+    },
+    {
+      "number": 46,
+      "difficulty": "hard",
+      "question": {
+        "en": "In the Bohr hydrogen diagram, an electron drops from \\(n = 5\\) to \\(n = 1\\). Name the emitted radiation series.",
+        "ar": "عند انتقال إلكترون الهيدروجين من المستوى الخامس إلى المستوى الأول، ما السلسلة الناتجة ونوع أشعتها؟"
+      },
+      "solution": {
+        "en": "Every downward transition terminating at the ground state \\(n = 1\\) produces the energetic ultraviolet <strong>Lyman series</strong>, contrasting with visible Balmer (\\(n=2\\)) and infrared Paschen (\\(n=3\\)).",
+        "ar": "الانتقال إلى المستوى الأول يعطي سلسلة <strong>ليمان</strong> ذات الأشعة فوق البنفسجية."
+      }
+    },
+    {
+      "number": 47,
+      "difficulty": "hard",
+      "question": {
+        "en": "Inspect the hydrogen series frequency chart: which emitted transition emits the LONGEST wavelength photon (lowest energy)?",
+        "ar": "وفق الرسم البياني لطيف الهيدروجين، أي انتقال طيفي مما يلي يصاحبه أطول طول موجي (أقل طاقة)؟"
+      },
+      "solution": {
+        "en": "Transitions ending at higher lower-orbit \\(n = 3\\) (<strong>Paschen series</strong>) involve much smaller energy jumps than Lyman or Balmer, giving lowest frequency and longest infrared wavelength.",
+        "ar": "سلسلة <strong>باشن</strong> (الانتقال للمستوى الثالث) تقع في الأشعة تحت الحمراء وتمتلك أقل طاقة وأطول طول موجي هنا."
+      },
+      "fig": {
+        "type": "bars",
+        "title": "Relative Photon Energies in Hydrogen Series (eV)",
+        "categories": [
+          "Lyman n->1",
+          "Balmer n->2",
+          "Paschen n->3"
+        ],
+        "labels": [
+          "Lyman n->1",
+          "Balmer n->2",
+          "Paschen n->3"
+        ],
+        "values": [
+          12,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "number": 48,
+      "difficulty": "hard",
+      "question": {
+        "en": "Which subatomic exchange keeps quarks bound inside protons and prevents nuclear proton-proton repulsion from flying nuclei apart?",
+        "ar": "ما القوة الأساسية المسؤولة عن ربط البروتونات والنيوترونات معاً داخل النواة رغم التنافر الكهربائي؟"
+      },
+      "solution": {
+        "en": "The <strong>strong nuclear force</strong> operates at femtometer ranges between nucleons, overcoming electrostatic proton-proton repulsion with intensity ~100× stronger than electromagnetism.",
+        "ar": "<strong>القوة النووية القوية</strong> قصيرة المدى التي تتغلب على تنافر البروتونات الموجبة وتحفظ استقرار النواة."
+      }
+    },
+    {
+      "number": 49,
+      "difficulty": "hard",
+      "question": {
+        "en": "A nucleus releases pure gamma photons without losing protons or neutrons. How do mass number A and atomic number Z behave?",
+        "ar": "عند انبعاث أشعة جاما من نواة مثارة، كيف يتأثر عددها الكتلي وعددها الذري؟"
+      },
+      "solution": {
+        "en": "Gamma decay simply lowers an excited nucleus to a lower nuclear energy state by emitting high-energy neutral photons; both nucleon count \\(A\\) and proton charge \\(Z\\) remain completely unchanged.",
+        "ar": "أشعة جاما فوتونات متعادلة بلا كتلة؛ لذا يبقى كل من العدد الكتلي والعدد الذري ثابتاً دون تغيير."
+      }
+    },
+    {
+      "number": 50,
+      "difficulty": "hard",
+      "question": {
+        "en": "Refer to the semiconductor doping Venn comparison: Group 15 Arsenic doped into Silicon yields which majority carrier?",
+        "ar": "وفق مخطط التطعيم المرفق، عند تطعيم بلورة سيليكون رباعية بعنصر الزرنيخ خماسي التكافؤ، ما ناقل الشحنة السائد؟"
+      },
+      "solution": {
+        "en": "Group 15 pentavalent donors supply a fifth valence electron unbound in the crystal lattice, producing an <strong>n-type semiconductor</strong> where free negative <strong>electrons</strong> form majority carriers.",
+        "ar": "العنصر الخماسي يوفر إلكتروناً حراً إضافياً فيُنتج شبه موصل من النوع السالب تكون <strong>الإلكترونات</strong> ناقله الرئيس."
+      },
+      "fig": {
+        "type": "venn",
+        "caption": "Semiconductor Doping Carrier Sets",
+        "labelA": "p-type (Gr 13)",
+        "labelB": "n-type (Gr 15)",
+        "label_a": "p-type (Gr 13)",
+        "label_b": "n-type (Gr 15)",
+        "onlyA": 45,
+        "onlyB": 45,
+        "only_a": 45,
+        "only_b": 45,
+        "both": 10,
+        "neither": 0
+      }
+    }
+  ]
+}

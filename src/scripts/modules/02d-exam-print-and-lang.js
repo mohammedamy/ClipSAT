@@ -121,7 +121,20 @@
     var _logoUrl = (document.getElementById('site-logo-img') || { src: '' }).src;
     var brandLogoTag = _logoUrl ? '<img class="pb-logo-img" src="' + _logoUrl + '" alt="ClipSAT">' : '';
     var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    var examHTML = out.innerHTML;
+    var _trkPrint = window.CLIPSAT_TRACK || '';
+    var _examLang = document.body.classList.contains('cs-lang-ar') ? 'ar'
+      : (document.body.classList.contains('cs-lang-en') ? 'en' : 'both');
+    if (_examLang === 'both' && (_trkPrint === 'qudratv' || _trkPrint === 'pgatv')) {
+      _examLang = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ? 'ar' : 'en';
+    }
+    var _clone = out.cloneNode(true);
+    _clone.querySelectorAll('.fep-lang-bar').forEach(function (el) { el.remove(); });
+    if (_examLang === 'ar') {
+      _clone.querySelectorAll('.q-lang-en').forEach(function (el) { el.remove(); });
+    } else if (_examLang === 'en') {
+      _clone.querySelectorAll('.q-lang-ar').forEach(function (el) { el.remove(); });
+    }
+    var examHTML = _clone.innerHTML;
     var _titleEl = out.querySelector('.fep-title,.fep-exam-logo');
     var examTitle = _titleEl ? _titleEl.textContent.trim() : 'ClipSAT Practice Exam';
 
@@ -205,7 +218,7 @@
       '.fep-calc-badge{font-family:sans-serif;font-size:6pt;padding:2pt 7pt;border-radius:2pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
       '.fep-calc-no{background:#e53935!important;color:#fff!important}',
       '.fep-calc-yes{background:#2e7d32!important;color:#fff!important}',
-      '.fep-actions-bar,.fep-ref-toggle-btn,.cs-hint-wrap{display:none!important}',
+      '.fep-actions-bar,.fep-ref-toggle-btn,.cs-hint-wrap,.fep-lang-bar,.cs-lang-ar .q-lang-en,.cs-lang-en .q-lang-ar{display:none!important}',
       '.fep-ref-wrap.collapsed{display:block!important}',
       '.fep-ref-section{page-break-before:always;break-before:always;margin-bottom:20pt;border:1.5pt solid #1a1a2e;background:#fafafa;padding:10pt 14pt}',
       '.fep-ref-header{border-bottom:1.5pt solid #1a1a2e;padding-bottom:6pt;margin-bottom:10pt}',
@@ -254,10 +267,12 @@
       'body[dir="rtl"] mjx-container,body[dir="rtl"] .MathJax,body[dir="rtl"] .katex,body[dir="rtl"] svg{direction:ltr!important;unicode-bidi:isolate}'
     ].join('');
 
-    var isRtl = document.body.classList.contains('rtl') ||
-      (document.documentElement && document.documentElement.lang === 'ar') ||
-      (out && out.getAttribute('dir') === 'rtl') ||
-      (typeof _ttDir === 'function' && _ttDir() === 'rtl');
+    var isRtl = (_examLang === 'ar') ? true
+      : ((_examLang === 'en') ? false
+        : (document.body.classList.contains('rtl') ||
+          (document.documentElement && document.documentElement.lang === 'ar') ||
+          (out && out.getAttribute('dir') === 'rtl') ||
+          (typeof _ttDir === 'function' && _ttDir() === 'rtl')));
     var lang = isRtl ? 'ar' : 'en';
     var dir = isRtl ? 'rtl' : 'ltr';
     var _origin = (window.location && window.location.origin) || '';
@@ -268,13 +283,19 @@
       '<title>' + examTitle + '<\/title>' +
       '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">' +
       '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>' +
-      '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>' +
+      '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>' +
       '<style>' + CSS + '<\/style>' +
       '<\/head><body dir="' + dir + '">' +
       '<div id="print-brand"><span class="pb-left">' + brandLogoTag + '<span><strong>ClipSAT<\/strong> &middot; Mr. Mohamed Abdallah<\/span><\/span><span>' + today + '<\/span><\/div>' +
       '<div class="content-wrap">' + examHTML + '<\/div>' +
       '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},350);});<\/script>' +
       '<\/body><\/html>';
+
+    if (window.ClipSATNative && typeof window.ClipSATNative.printHtmlDocument === 'function') {
+      if (document.documentElement && document.documentElement.classList.contains('device-tv')) return;
+      window.ClipSATNative.printHtmlDocument(examTitle, html.replace(/<script>[\s\S]*?<\/script>/g, ''));
+      return;
+    }
 
     var _blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var _burl = URL.createObjectURL(_blob);

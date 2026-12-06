@@ -43,8 +43,8 @@ def skeleton_stem(s: str) -> str:
 
 def main() -> int:
     files = sorted(glob.glob(os.path.join(BANK_DIR, '*.json')))
-    if len(files) != 35:
-        print(f'❌ Expected 35 bank files, found {len(files)}', file=sys.stderr)
+    if len(files) != 38:
+        print(f'❌ Expected 38 bank files, found {len(files)}', file=sys.stderr)
         return 1
 
     errors: list[str] = []
@@ -151,6 +151,9 @@ def main() -> int:
         ('edexcel', 'igcse'),
         ('addmath', 'igcse'),
         ('mathai', 'ibsl'),
+        ('tahphys', 'tahsili'),
+        ('tahchem', 'tahphys'),
+        ('tahbio', 'tahchem'),
     ]
     for a, b in overlap_pairs:
         shared = len(track_stems[a] & track_stems[b])
@@ -165,7 +168,7 @@ def main() -> int:
         return 1
 
     print(
-        f'✅ CI Gate #3 PASSED: All 35 banks ({total_items:,} items) satisfy chi^2 < 4.0, '
+        f'✅ CI Gate #3 PASSED: All 38 banks ({total_items:,} items) satisfy chi^2 < 4.0, '
         f'0 hint leaks, <5% overlap, 100% 3PL IRT & exact SAT blueprint.'
     )
     return 0

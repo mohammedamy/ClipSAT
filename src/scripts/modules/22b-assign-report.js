@@ -180,7 +180,7 @@ window.CSAssign = {
     var _ie = window.CSExport&&typeof window.CSExport._inlineMjxPaths==='function' ? window.CSExport._inlineMjxPaths : function(x){return x;};
     var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
     /* Build question rows + answer key */
-    function optLetter(i){return String.fromCharCode(65+i);}
+    function optLetter(i){ return _ar ? (['أ','ب','ج','د','هـ'][i] || String.fromCharCode(65+i)) : String.fromCharCode(65+i); }
     function _mesc(s){return String(s||'').replace(/&(?![a-zA-Z#])/g,'&amp;');}
     var qHtml='', keyHtml='';
     var _loc = window.CSItemLocale;
@@ -194,7 +194,7 @@ window.CSAssign = {
         return '<div style="margin:3px 0 3px 12px">'+optLetter(j)+'. '+s+'</div>';
       }).join('');
           var figH = '';
-          var _f = q.figure || q.fig || q.table;
+          var _f = (_loc && typeof _loc.figure === 'function') ? _loc.figure(q) : (q.figure || q.fig || q.table);
           if (_f) {
             if (typeof _f === 'string') {
               figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + _f + '</div>';
@@ -212,7 +212,7 @@ window.CSAssign = {
             }
           }
           qHtml += '<div style="margin-bottom:18pt;page-break-inside:avoid">'
-            + '<div style="margin:0 0 6pt;font-weight:700">Q' + (i + 1) + '. ' + stem + '</div>'
+            + '<div style="margin:0 0 6pt;font-weight:700">' + (_ar ? 'س' : 'Q') + (i + 1) + '. ' + stem + '</div>'
             + figH
             + optHtml
             + '</div>';
@@ -254,7 +254,7 @@ window.CSAssign = {
         var html = '<!DOCTYPE html><html lang="' + (_dir === 'rtl' ? 'ar' : 'en') + '" dir="' + _dir + '"><head><meta charset="UTF-8"><title>' + _tt('assignmentDocTitle', viewId) + '</title><style>' + css + '</style>'
           + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
           + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
-          + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>'
+          + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
           + '</head><body dir="' + _dir + '">'
           + '<div class="hdr"><div class="hdr-brand">' + logoTag + '<div class="brand">ClipSAT<span>' + _tt('assignmentWord', viewId) + ' — ' + viewId.toUpperCase() + '</span></div></div>'
           + '<div style="text-align:right;font-size:8.5pt;color:#566173">' + _tt('dateLabel', viewId) + ' <strong>' + today + '</strong></div></div>'
@@ -406,7 +406,7 @@ window.CSAssign = {
       var html = '<!DOCTYPE html><html lang="' + (_dir === 'rtl' ? 'ar' : 'en') + '" dir="' + _dir + '"><head><meta charset="UTF-8"><title>' + _tt('progressReportDocTitle') + '</title>'
         + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
         + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
-        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>'
+        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
         + '<style>@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0}'
         + '.hdr{border-bottom:2.5pt solid #1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:8pt 0 10pt;margin-bottom:18pt}'
         + '.hdr-brand{display:flex;align-items:center;gap:9pt}'
@@ -820,8 +820,9 @@ window.CSAssign = {
         }
         if (qLower) {
           var txt = String(q.text || q.q || q.stem || '').toLowerCase();
+          var txtAr = String(q.text_ar || q.q_ar || '').toLowerCase();
           var dom = String(q.domain || q.topic_id || '').toLowerCase();
-          if (txt.indexOf(qLower) === -1 && dom.indexOf(qLower) === -1) return false;
+          if (txt.indexOf(qLower) === -1 && txtAr.indexOf(qLower) === -1 && dom.indexOf(qLower) === -1) return false;
         }
         return true;
       });
@@ -847,6 +848,7 @@ window.CSAssign = {
       );
       _searchResults = matches.slice(0, 40);
 
+      var _loc = window.CSItemLocale;
       if (listEl) {
         if (!_searchResults.length) {
           listEl.innerHTML = '<div style="padding:16px;text-align:center;color:#64748b;font-size:12.5px">'
@@ -858,11 +860,12 @@ window.CSAssign = {
             var inCart = _cart.some(function (c) { return c._cartId === qid; });
             var diff = q.difficulty || q.diff || 'Medium';
             var dom = q.domain || q.topic_id || '';
+            var previewTxt = (_loc ? _loc.text(q) : '') || q.text || q.q || '';
             return '<div style="padding:8px 10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:' + (inCart ? '#f0fdf4' : '#fff') + '">'
               + '<div style="font-size:12.5px;line-height:1.45;flex:1">'
               + '<div style="margin-bottom:3px"><span style="font-size:10.5px;font-weight:700;background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:4px">' + esc(diff) + '</span> '
               + '<span style="font-size:10.5px;color:#64748b">' + esc(dom) + '</span></div>'
-              + '<div>' + _safeExcerpt(String(q.text || q.q || ''), 140) + '</div>'
+              + '<div>' + _safeExcerpt(String(previewTxt), 140) + '</div>'
               + '</div>'
               + '<button type="button" onclick="window.CSCustomCart.toggleResultIndex(' + idx + ')" style="padding:5px 10px;border-radius:6px;border:1px solid ' + (inCart ? '#16a34a' : '#4f46e5') + ';background:' + (inCart ? '#16a34a' : '#eef2ff') + ';color:' + (inCart ? '#fff' : '#4f46e5') + ';font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap">'
               + (inCart ? '✓ ' + (ar ? 'في السلة' : 'Added') : '＋ ' + (ar ? 'إضافة' : 'Add'))
@@ -879,8 +882,9 @@ window.CSAssign = {
             + '</div>';
         } else {
           cartEl.innerHTML = _cart.map(function (q, idx) {
+            var cartTxt = (_loc ? _loc.text(q) : '') || q.text || q.q || '';
             return '<div style="padding:7px 9px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px">'
-              + '<div style="flex:1;min-width:0"><strong>#' + (idx + 1) + ' [' + esc((q._trackId || '').toUpperCase()) + ']</strong> ' + _safeExcerpt(String(q.text || q.q || ''), 90) + '</div>'
+              + '<div style="flex:1;min-width:0"><strong>#' + (idx + 1) + ' [' + esc((q._trackId || '').toUpperCase()) + ']</strong> ' + _safeExcerpt(String(cartTxt), 90) + '</div>'
               + '<div style="display:flex;gap:3px;flex-shrink:0">'
               + '<button type="button" onclick="window.CSCustomCart.moveItem(' + idx + ',-1)" title="Move up" style="border:1px solid #cbd5e1;background:#fff;border-radius:4px;padding:2px 6px;cursor:pointer">↑</button>'
               + '<button type="button" onclick="window.CSCustomCart.moveItem(' + idx + ',1)" title="Move down" style="border:1px solid #cbd5e1;background:#fff;border-radius:4px;padding:2px 6px;cursor:pointer">↓</button>'
@@ -928,7 +932,8 @@ window.CSAssign = {
       var _ar = _ttAr(viewId), _dir = _ar ? 'rtl' : 'ltr';
       var _origin = (window.location && window.location.origin) || '';
       var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-      function optLetter(i) { return String.fromCharCode(65 + i); }
+      function optLetter(i) { return _ar ? (['أ', 'ب', 'ج', 'د', 'هـ'][i] || String.fromCharCode(65 + i)) : String.fromCharCode(65 + i); }
+      function _mescCart(s) { return String(s || '').replace(/&(?![a-zA-Z#])/g, '&amp;'); }
       var qHtml = '', keyHtml = '', _loc = window.CSItemLocale;
       _cart.forEach(function (q, i) {
         var rawQ = (_loc ? _loc.text(q) : '') || q.text || q.q || q.stem || '';
@@ -939,13 +944,25 @@ window.CSAssign = {
           return '<div style="margin:3px 0 3px 12px">' + optLetter(j) + '. ' + _wm(o) + '</div>';
         }).join('');
         var figH = '';
-        var _f = q.figure || q.fig;
+        var _f = (_loc && typeof _loc.figure === 'function') ? _loc.figure(q) : (q.figure || q.fig || q.table);
         if (_f) {
-          if (typeof _f === 'string') figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + _f + '</div>';
-          else if (window._renderFig) figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + window._renderFig(_f) + '</div>';
+          if (typeof _f === 'string') {
+            figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + _f + '</div>';
+          } else if (!(_f.type && _f.type !== 'table') && !(_f.cols || _f.columns || _f.colLabels || _f.col_labels || _f.column_labels || _f.columnLabels || _f.col_totals || _f.column_totals || _f.cell_values || _f.observed) && !(Array.isArray(_f.rows) && _f.rows.length && !Array.isArray(_f.rows[0])) && (_f.type === 'table' || Array.isArray(_f.headers) || Array.isArray(_f.rows))) {
+            var _hdrs = (Array.isArray(_f.headers) ? _f.headers : []).map(function (th) { return '<th>' + _mescCart(th != null ? String(th) : '') + '</th>'; }).join('');
+            var _rawRows = Array.isArray(_f.rows) ? _f.rows : (Array.isArray(_f.data) ? _f.data : []);
+            var _rws = _rawRows.map(function (r) {
+              return '<tr>' + (Array.isArray(r) ? r.map(function (c) { return '<td>' + _mescCart(c != null ? String(c) : '') + '</td>'; }).join('') : '<td>' + _mescCart(r != null ? String(r) : '') + '</td>') + '</tr>';
+            }).join('');
+            figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center"><table class="exam-table">' + (_hdrs ? '<thead><tr>' + _hdrs + '</tr></thead>' : '') + '<tbody>' + _rws + '</tbody></table></div>';
+          } else if (window._renderFig) {
+            figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + window._renderFig(_f) + '</div>';
+          } else if (window.renderMathFigure) {
+            figH = '<div class="fep-figure" style="margin:8pt auto;text-align:center">' + window.renderMathFigure(_f) + '</div>';
+          }
         }
         qHtml += '<div style="margin-bottom:18pt;page-break-inside:avoid">'
-          + '<div style="margin:0 0 6pt;font-weight:700">Q' + (i + 1) + '. ' + stem + '</div>'
+          + '<div style="margin:0 0 6pt;font-weight:700">' + (_ar ? 'س' : 'Q') + (i + 1) + '. ' + stem + '</div>'
           + figH + optHtml + '</div>';
         var ansLabel = typeof ans === 'number' ? optLetter(ans) : _wm(ans);
         var rawStem = String(rawQ).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -954,16 +971,16 @@ window.CSAssign = {
           + '<td style="padding:5px 9px;border:1px solid #e2e8f0;text-align:center;color:#166534;font-weight:700">' + ansLabel + '</td>'
           + '<td style="padding:5px 9px;border:1px solid #e2e8f0">' + _safeExcerpt(rawStem, 80) + '</td></tr>';
       });
-      var html = '<!DOCTYPE html><html lang="' + (_dir === 'rtl' ? 'ar' : 'en') + '" dir="' + _dir + '"><head><meta charset="UTF-8"><title>Custom Worksheet — ClipSAT</title>'
+      var html = '<!DOCTYPE html><html lang="' + (_dir === 'rtl' ? 'ar' : 'en') + '" dir="' + _dir + '"><head><meta charset="UTF-8"><title>' + (_ar ? 'ورقة عمل مخصصة — ClipSAT' : 'Custom Worksheet — ClipSAT') + '</title>'
         + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
         + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
-        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>'
-        + '<style>:root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding:0 16pt}.hdr{border-bottom:2pt solid #1a1a2e;display:flex;justify-content:space-between;padding:8pt 0;margin-bottom:14pt}table{width:100%;border-collapse:collapse;font-size:10pt}th{background:#1a1a2e;color:#fff;padding:6px;text-align:left}.fep-figure svg.mfig-svg,.fep-figure > svg{width:auto!important;max-width:260pt!important;max-height:190pt!important;height:auto!important;display:block!important;margin:0 auto!important;direction:ltr!important;unicode-bidi:isolate}.fep-figure mjx-container svg{display:inline-block!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important}body[dir="rtl"]{direction:rtl;text-align:right}body[dir="rtl"] .katex,body[dir="rtl"] svg{direction:ltr!important;unicode-bidi:isolate}@media print{.no-print{display:none!important}}</style>'
+        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
+        + '<style>:root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding:0 16pt}.hdr{border-bottom:2pt solid #1a1a2e;display:flex;justify-content:space-between;padding:8pt 0;margin-bottom:14pt}table{width:100%;border-collapse:collapse;font-size:10pt}th{background:#1a1a2e;color:#fff;padding:6px;text-align:left}.exam-table,.fep-figure table{width:auto!important;max-width:100%;margin:8pt auto!important}.exam-table th,.exam-table td,.fep-figure table th,.fep-figure table td{border:1pt solid #94a3b8;padding:4px 8px;text-align:center}.fep-figure svg.mfig-svg,.fep-figure > svg{width:auto!important;max-width:260pt!important;max-height:190pt!important;height:auto!important;display:block!important;margin:0 auto!important;direction:ltr!important;unicode-bidi:isolate}.fep-figure mjx-container svg{display:inline-block!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important}body[dir="rtl"]{direction:rtl;text-align:right}body[dir="rtl"] th{text-align:right}body[dir="rtl"] .katex,body[dir="rtl"] svg{direction:ltr!important;unicode-bidi:isolate}@media print{.no-print{display:none!important}}</style>'
         + '</head><body dir="' + _dir + '">'
-        + '<div class="hdr"><div><strong style="font-size:15pt">ClipSAT Custom Worksheet</strong><div style="font-size:9pt;color:#566173">' + _cart.length + ' Selected Questions</div></div><div style="font-size:9pt;color:#566173">' + today + '</div></div>'
+        + '<div class="hdr"><div><strong style="font-size:15pt">' + (_ar ? 'ورقة عمل مخصصة — ClipSAT' : 'ClipSAT Custom Worksheet') + '</strong><div style="font-size:9pt;color:#566173">' + _cart.length + ' ' + (_ar ? 'سؤال مختار' : 'Selected Questions') + '</div></div><div style="font-size:9pt;color:#566173">' + today + '</div></div>'
         + qHtml
-        + (withKey ? '<div style="page-break-before:always"></div><h3>Answer Key</h3><table><tr><th>#</th><th>Answer</th><th>Question</th></tr>' + keyHtml + '</table>' : '')
-        + '<div class="no-print" style="margin-top:16pt;text-align:center"><button onclick="window.print()" style="background:#1a1a2e;color:#fff;border:none;border-radius:6pt;padding:8pt 20pt;cursor:pointer">🖨️ Print / Save PDF</button></div>'
+        + (withKey ? '<div style="page-break-before:always"></div><h3>' + (_ar ? 'مفتاح الإجابة' : 'Answer Key') + '</h3><table><tr><th>#</th><th>' + (_ar ? 'الإجابة' : 'Answer') + '</th><th>' + (_ar ? 'السؤال' : 'Question') + '</th></tr>' + keyHtml + '</table>' : '')
+        + '<div class="no-print" style="margin-top:16pt;text-align:center"><button onclick="window.print()" style="background:#1a1a2e;color:#fff;border:none;border-radius:6pt;padding:8pt 20pt;cursor:pointer">' + (_ar ? '🖨️ طباعة / حفظ PDF' : '🖨️ Print / Save PDF') + '</button></div>'
         + '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},350);});<\/script>'
         + '</body></html>';
       var blob = new Blob([html], { type: 'text/html' });
@@ -1177,23 +1194,25 @@ window.CSAssign = {
         });
         return;
       }
-      function optLetter(i) { return String.fromCharCode(65 + i); }
+      var _arDoc = _ttAr(_currentTrack);
+      var _docDir = _arDoc ? 'rtl' : 'ltr';
+      function optLetter(i) { return _arDoc ? (['أ', 'ب', 'ج', 'د', 'هـ'][i] || String.fromCharCode(65 + i)) : String.fromCharCode(65 + i); }
       var _loc = window.CSItemLocale;
       var rowsHtml = _cart.map(function (q, i) {
         var stem = String((_loc ? _loc.text(q) : '') || q.text || q.q || q.stem || '');
         var opts = ((_loc ? _loc.choices(q) : null) || q.choices || q.options || []).map(function (o, j) {
-          return '<div style="margin-left:14pt">' + optLetter(j) + '. ' + String(o) + '</div>';
+          return '<div style="margin-inline-start:14pt">' + optLetter(j) + '. ' + String(o) + '</div>';
         }).join('');
         var ans = typeof q.answer === 'number' ? optLetter(q.answer) : String(q.answer != null ? q.answer : '');
         var sol = String((_loc ? _loc.sol(q) : '') || q.sol || q.explanation || '');
-        return '<div style="margin-bottom:14pt"><p><strong>Q' + (i + 1) + ' [' + esc((q._trackId || _currentTrack).toUpperCase()) + ' — ' + esc(q.difficulty || 'Medium') + ']:</strong> ' + esc(stem) + '</p>'
+        return '<div style="margin-bottom:14pt"><p><strong>' + (_arDoc ? 'س' : 'Q') + (i + 1) + ' [' + esc((q._trackId || _currentTrack).toUpperCase()) + ' — ' + esc(q.difficulty || 'Medium') + ']:</strong> ' + esc(stem) + '</p>'
           + opts
-          + '<p style="color:#166534;font-size:9.5pt"><em>Answer: ' + esc(ans) + (sol ? ' — ' + esc(sol) : '') + '</em></p></div>';
+          + '<p style="color:#166534;font-size:9.5pt"><em>' + (_arDoc ? 'الإجابة: ' : 'Answer: ') + esc(ans) + (sol ? ' — ' + esc(sol) : '') + '</em></p></div>';
       }).join('');
-      var docContent = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
-        + '<head><meta charset="utf-8"><title>ClipSAT Custom Worksheet</title></head>'
-        + '<body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'
-        + '<h2>ClipSAT Custom Worksheet (' + _cart.length + ' Questions) — ' + today + '</h2><hr>'
+      var docContent = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="' + _docDir + '">'
+        + '<head><meta charset="utf-8"><title>' + (_arDoc ? 'ورقة عمل مخصصة — ClipSAT' : 'ClipSAT Custom Worksheet') + '</title></head>'
+        + '<body dir="' + _docDir + '" style="font-family:Calibri,Arial,sans-serif;font-size:11pt;' + (_arDoc ? 'direction:rtl;text-align:right' : '') + '">'
+        + '<h2>' + (_arDoc ? ('ورقة عمل مخصصة — ClipSAT (' + _cart.length + ' سؤال)') : ('ClipSAT Custom Worksheet (' + _cart.length + ' Questions)')) + ' — ' + today + '</h2><hr>'
         + rowsHtml
         + '</body></html>';
       var blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });

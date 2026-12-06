@@ -280,7 +280,7 @@ window.openMistakes = function(){
             + tagPills
             + '</div>'
             + '<div class="m-btns">'
-            + '<button class="m-explain-btn" onclick="closeMistakes();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '">&#129302; Explain this</button>'
+            + (window.STANDALONE_ANDROID ? '' : '<button class="m-explain-btn" onclick="closeMistakes();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '">&#129302; Explain this</button>')
             + '<button class="m-quiz-btn" onclick="reviewMistakeAt(' + realIdx + ')">⚡ Re-test with Hints</button>'
             + '</div></div>';
         }).join('');

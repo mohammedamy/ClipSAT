@@ -59,7 +59,7 @@
   <div class="formula-cards">
     {% for card in info.resourceCards %}
     <div class="fcard{% if card.wide %} wide{% endif %}"><div class="ft">{{ card.title }}</div>{{ card.body | safe }}
-      {% if card.officialLinksInside and courseMeta.officialLinks and courseMeta.officialLinks.length %}
+      {% if card.officialLinksInside and courseMeta.officialLinks and courseMeta.officialLinks.length and not (siteConfig and siteConfig.standaloneAndroid) %}
       {{ ppCard() }}
       {% endif %}</div>
     {% endfor %}
@@ -75,6 +75,7 @@
       <button class="btn primary" onclick="window.print()">{{ bl.text({"en": "Print / Save as PDF ↓", "ar": "طباعة / حفظ كـ PDF ↓"}) }}</button>
     </div>
 
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
     <div class="dl">
       <div class="di">{% if info.docxCardLabel %}{{ bl.text(info.docxCardLabel) }}{% else %}{{ bl.text({"en": "DOCX · on request", "ar": "ملف وورد DOCX"}) }}{% endif %}</div>
       <h4>{% if info.docxCardTitle %}{{ bl.text(info.docxCardTitle) }}{% else %}{{ bl.text({"en": "Native Word packet", "ar": "ملزمة Word قابلة للتعديل"}) }}{% endif %}</h4>
@@ -82,6 +83,14 @@
       <button class="btn amber" onclick="var b=this;window._ensureCSExport().then(function(){window.CSExport.downloadChapterDocx(b)})">{{ bl.text({"en": "📄 Download .docx ↓", "ar": "📄 تنزيل ملف .docx ↓"}) }}</button>
       <button class="btn" style="background:#1a1a2e;color:#fff" onclick="window._ensureCSExport().then(function(){window.CSExport.printActiveChapter()}).catch(function(){window.print()})">{{ bl.text({"en": "🖨 Print Chapter", "ar": "🖨 طباعة الفصل"}) }}</button>
     </div>
+    {% else %}
+    <div class="dl">
+      <div class="di">{{ bl.text({"en": "Offline Print · Ready", "ar": "الطباعة المحلية · جاهز"}) }}</div>
+      <h4>{{ bl.text({"en": "Print Current Chapter", "ar": "طباعة الفصل الحالي"}) }}</h4>
+      <p>{{ bl.text({"en": "Print clean formatted notes and practice problems directly from your device without internet access.", "ar": "اطبع الملخصات والمسائل التدريبية مباشرة من جهازك دون اتصال بالإنترنت."}) }}</p>
+      <button class="btn primary" onclick="window.print()">{{ bl.text({"en": "🖨 Print Chapter", "ar": "🖨 طباعة الفصل"}) }}</button>
+    </div>
+    {% endif %}
 
     {% if info.plannedCard %}
     <div class="dl">
@@ -92,7 +101,7 @@
     </div>
     {% endif %}
 
-    {% if courseMeta.officialLinks and courseMeta.officialLinks.length %}{{ ppCard() }}{% endif %}
+    {% if courseMeta.officialLinks and courseMeta.officialLinks.length and not (siteConfig and siteConfig.standaloneAndroid) %}{{ ppCard() }}{% endif %}
   </div>
   {% endif %}
 

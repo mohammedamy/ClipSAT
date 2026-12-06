@@ -94,10 +94,18 @@ check('Contact page includes support@clipsat.org, contact form, and no personal 
 
 // 6. Security headers & SRI hashes
 check('Subresource Integrity (SRI) on KaTeX assets and security headers in _headers', () => {
-  const baseNjk = fs.readFileSync(path.join(srcDir, '_includes', 'base.njk'), 'utf8');
-  assert.ok(baseNjk.includes('integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"'), 'KaTeX CSS must have valid 0.16.11 SRI');
-  assert.ok(baseNjk.includes('integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"'), 'KaTeX JS must have valid 0.16.11 SRI');
-  assert.ok(baseNjk.includes('integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"'), 'KaTeX auto-render must have valid 0.16.11 SRI');
+  const crypto = require('crypto');
+  const headNjk = fs.readFileSync(path.join(srcDir, '_includes', 'shell', 'head.njk'), 'utf8');
+  const katexDir = path.join(__dirname, '..', 'public', 'vendor', 'katex');
+  for (const [href, rel] of [
+    ['/vendor/katex/katex.min.css', 'katex.min.css'],
+    ['/vendor/katex/katex.min.js', 'katex.min.js'],
+    ['/vendor/katex/contrib/auto-render.min.js', path.join('contrib', 'auto-render.min.js')],
+  ]) {
+    const actualSha = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(katexDir, rel))).digest('base64');
+    const urlPattern = new RegExp(`(?:href|src)="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\?v=[^"]+)?"`);
+    assert.ok(urlPattern.test(headNjk) && headNjk.includes(`integrity="${actualSha}"`), `KaTeX SRI in shell/head.njk must match ${href} (${actualSha})`);
+  }
 
   const headers = fs.readFileSync(path.join(siteDir, '_headers'), 'utf8');
   assert.ok(headers.includes('Content-Security-Policy'), '_headers must include CSP');

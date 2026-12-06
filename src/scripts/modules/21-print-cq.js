@@ -95,7 +95,7 @@
     '<title>ClipSAT Quiz — ' + courseLabel + '</title>' +
     '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">' +
     '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>' +
-    '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>' +
+    '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>' +
     '<style>' +
     ':root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}' +
     '@page{margin:18mm 18mm 22mm 18mm}' +
@@ -190,6 +190,11 @@
       '<script>window.addEventListener("load",function(){setTimeout(window.print,350);});<\/script>' +
       '</body>' +
       '</html>';
+    if (window.ClipSATNative && typeof window.ClipSATNative.printHtmlDocument === 'function') {
+      if (document.documentElement && document.documentElement.classList.contains('device-tv')) return;
+      window.ClipSATNative.printHtmlDocument('ClipSAT Quiz — ' + courseLabel, _cqHtml.replace(/<script>window\.addEventListener[\s\S]*?<\/script>/g, ''));
+      return;
+    }
     var _cqBlob = new Blob([_cqHtml], { type: 'text/html;charset=utf-8' });
     var _cqUrl = URL.createObjectURL(_cqBlob);
     var pw = window.open(_cqUrl, '_blank', 'width=860,height=720');

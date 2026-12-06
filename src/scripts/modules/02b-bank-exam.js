@@ -686,7 +686,7 @@ function _monoWrap(ar,en){
       bankId:'qudratv',
       logo:'QUDRAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · القسم اللفظي)',
       instructions:[
-        '65 bilingual Qiyas Verbal items across 3 timed sections (62 minutes total).',
+        '65 Qiyas Verbal items across 3 timed sections (62 minutes total).',
         'Strictly No Calculator — focus on bridge arrow directionality, clause polarity & bounded passage reading.',
         'Zero penalty for guessing — answer every flagged item before section timer expires.'],
       sections:[
@@ -706,7 +706,7 @@ function _monoWrap(ar,en){
       title:'ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation',totalTime:'62 min',
       bankId:'qudratv',
       logo:'QUDRAT-V · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · القسم اللفظي)',
-      instructions:['65 bilingual Qiyas Verbal items across 3 timed sections (62 minutes total). No negative marking.'],
+      instructions:['65 Qiyas Verbal items across 3 timed sections (62 minutes total). No negative marking.'],
       sections:[
         {title:'Section 1 · Verbal Analogies & Sentence Completion',time:'22 min',domains:['Verbal Analogies (التناظر اللفظي)','Sentence Completion (إكمال الجمل)'],parts:[{label:'',q:24,time:'22 min',calc:false,type:'mcq'}]},
         {title:'Section 2 · Contextual Error & Odd-One-Out',time:'16 min',domains:['Contextual Error (الخطأ السياقي)','Association & Odd-One-Out (الارتباط والمفردة الشاذة)'],parts:[{label:'',q:18,time:'16 min',calc:false,type:'mcq'}]},
@@ -766,6 +766,54 @@ function _monoWrap(ar,en){
       logo:'PGAT-V Reading',org:'ETEC / Qiyas Research Reading Focus',
       instructions:['30 reading & scholarly context items — 30 minutes.'],
       sections:[{title:'Research Reading & Context (30 Q)',time:'30 min',domains:['Deep Research Reading Comprehension','Scientific & Intellectual Contextual Error'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+
+    tahphys:{
+      title:'SAAT Tahsili — Physics (الفيزياء — التحصيلي العلمي)',totalTime:'60 min',bankId:'tahphys',
+      logo:'SAAT Physics',org:'ETEC / Qiyas SAAT Scientific (التحصيلي — الفيزياء)',
+      instructions:['60 physics items (60 min, No Calculator) aligned with Saudi Secondary Pathways Physics 1–3.','Zero guessing penalty.'],
+      sections:[
+        {title:'Part 1 · Mechanics, Energy & Thermal Physics (30 Q)',time:'30 min',domains:['Kinematics & Vectors (الحركة والمتجهات)',"Newton's Laws & Gravitation (القوى والجاذبية)",'Work, Energy & Momentum (الشغل والطاقة والزخم)','Fluids & Thermodynamics (الموائع والديناميكا الحرارية)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]},
+        {title:'Part 2 · Waves, Optics, Electricity & Modern (30 Q)',time:'30 min',domains:['Waves, Sound & Optics (الموجات والصوت والبصريات)','Electrostatics & Fields (الكهرباء الساكنة والمجالات)','Circuits & Electromagnetism (الدوائر والمغناطيسية)','Quantum, Atomic & Nuclear (الفيزياء الحديثة والنووية)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+    'SAAT Physics English Medium (Physics Paths 1–3)':{
+      title:'SAAT Physics English Medium (Paths 1–3)',totalTime:'50 min',bankId:'tahphys',logo:'SAAT-Phys EN',org:'ETEC / Qiyas',
+      instructions:['50 English-medium SAAT physics items — 50 minutes, No Calculator.'],
+      sections:[{title:'SAAT Physics All Paths (50 Q)',time:'50 min',domains:['Kinematics & Vectors (الحركة والمتجهات)',"Newton's Laws & Gravitation (القوى والجاذبية)",'Work, Energy & Momentum (الشغل والطاقة والزخم)','Fluids & Thermodynamics (الموائع والديناميكا الحرارية)','Waves, Sound & Optics (الموجات والصوت والبصريات)','Electrostatics & Fields (الكهرباء الساكنة والمجالات)','Circuits & Electromagnetism (الدوائر والمغناطيسية)','Quantum, Atomic & Nuclear (الفيزياء الحديثة والنووية)'],parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq'}]}]},
+    'SAAT Physics Mechanics & Electromagnetism Sprint (30 Q)':{
+      title:'SAAT Physics Mechanics & EM Sprint',totalTime:'30 min',bankId:'tahphys',logo:'SAAT-Phys 30',org:'ETEC / Qiyas',
+      instructions:['30 high-yield Mechanics & Circuits items — 30 min.'],
+      sections:[{title:'Mechanics & Electromagnetism (30 Q)',time:'30 min',domains:['Kinematics & Vectors (الحركة والمتجهات)',"Newton's Laws & Gravitation (القوى والجاذبية)",'Work, Energy & Momentum (الشغل والطاقة والزخم)','Circuits & Electromagnetism (الدوائر والمغناطيسية)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+
+    tahchem:{
+      title:'SAAT Tahsili — Chemistry (الكيمياء — التحصيلي العلمي)',totalTime:'60 min',bankId:'tahchem',
+      logo:'SAAT Chemistry',org:'ETEC / Qiyas SAAT Scientific (التحصيلي — الكيمياء)',
+      instructions:['60 chemistry items (60 min, No Calculator) aligned with Saudi Secondary Pathways Chemistry 1–3.','Zero guessing penalty.'],
+      sections:[
+        {title:'Part 1 · Atomic, Bonding, Mole & Solutions (30 Q)',time:'30 min',domains:['Matter, Atomic Structure & Periodic Trends (المادة والتركيب الذري والتدرج)','Bonding, VSEPR & Intermolecular Forces (الروابط وأشكال الجزيئات)','Stoichiometry, Mole & Equations (الحسابات الكيميائية والمول)','Gases, Solutions & Colligative Properties (الغازات والمحاليل)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]},
+        {title:'Part 2 · Equilibrium, Acids, Redox & Organic (30 Q)',time:'30 min',domains:['Thermochemistry, Rates & Equilibrium (الحرارة والسرعة والاتزان)','Acids, Bases, pH & Titration (الأحماض والقواعد والرقم الهيدروجيني)','Redox & Electrochemistry (الأكسدة والاختزال والكيمياء الكهربائية)','Organic Chemistry & Biochemistry (الكيمياء العضوية والحيوية)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+    'SAAT Chemistry English Medium (Chemistry Paths 1–3)':{
+      title:'SAAT Chemistry English Medium (Paths 1–3)',totalTime:'50 min',bankId:'tahchem',logo:'SAAT-Chem EN',org:'ETEC / Qiyas',
+      instructions:['50 English-medium SAAT chemistry items — 50 minutes, No Calculator.'],
+      sections:[{title:'SAAT Chemistry All Paths (50 Q)',time:'50 min',domains:['Matter, Atomic Structure & Periodic Trends (المادة والتركيب الذري والتدرج)','Bonding, VSEPR & Intermolecular Forces (الروابط وأشكال الجزيئات)','Stoichiometry, Mole & Equations (الحسابات الكيميائية والمول)','Gases, Solutions & Colligative Properties (الغازات والمحاليل)','Thermochemistry, Rates & Equilibrium (الحرارة والسرعة والاتزان)','Acids, Bases, pH & Titration (الأحماض والقواعد والرقم الهيدروجيني)','Redox & Electrochemistry (الأكسدة والاختزال والكيمياء الكهربائية)','Organic Chemistry & Biochemistry (الكيمياء العضوية والحيوية)'],parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq'}]}]},
+    'SAAT Chemistry Equilibrium, Acids & Organic Sprint (30 Q)':{
+      title:'SAAT Chemistry Eq/Acids/Organic Sprint',totalTime:'30 min',bankId:'tahchem',logo:'SAAT-Chem 30',org:'ETEC / Qiyas',
+      instructions:['30 high-yield Equilibrium, pH & Organic items — 30 min.'],
+      sections:[{title:'Equilibrium, Acids & Organic (30 Q)',time:'30 min',domains:['Thermochemistry, Rates & Equilibrium (الحرارة والسرعة والاتزان)','Acids, Bases, pH & Titration (الأحماض والقواعد والرقم الهيدروجيني)','Organic Chemistry & Biochemistry (الكيمياء العضوية والحيوية)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+
+    tahbio:{
+      title:'SAAT Tahsili — Biology (الأحياء — التحصيلي العلمي)',totalTime:'60 min',bankId:'tahbio',
+      logo:'SAAT Biology',org:'ETEC / Qiyas SAAT Scientific (التحصيلي — الأحياء)',
+      instructions:['60 biology items (60 min, No Calculator) aligned with Saudi Secondary Pathways Biology 1–3.','Zero guessing penalty.'],
+      sections:[
+        {title:'Part 1 · Cell Biology, Bioenergetics, Genetics & Microbes (30 Q)',time:'30 min',domains:['Cell Biology, Membranes & Transport (الخلية والأغشية والنقل)','Cellular Energy, Mitosis & Meiosis (الطاقة الخلوية والانقسام)','Genetics, DNA Replication & Protein Synthesis (الوراثة والجزيئات الحيوية)','Classification, Viruses, Bacteria & Fungi (التصنيف والميكروبات والفطريات)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]},
+        {title:'Part 2 · Botany, Zoology, Physiology & Ecology (30 Q)',time:'30 min',domains:['Plant Structure, Hormones & Reproduction (النباتات والهرمونات والتكاثر)','Invertebrates, Vertebrates & Animal Behavior (اللافقاريات والفقاريات والسلوك)','Human Anatomy, Physiology & Immunity (أجهزة جسم الإنسان والمناعة)','Ecology, Energy Pyramids & Biomes (البيئة وأهرامات الطاقة والمجتمعات)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+    'SAAT Biology English Medium (Biology Paths 1–3)':{
+      title:'SAAT Biology English Medium (Paths 1–3)',totalTime:'50 min',bankId:'tahbio',logo:'SAAT-Bio EN',org:'ETEC / Qiyas',
+      instructions:['50 English-medium SAAT biology items — 50 minutes, No Calculator.'],
+      sections:[{title:'SAAT Biology All Paths (50 Q)',time:'50 min',domains:['Cell Biology, Membranes & Transport (الخلية والأغشية والنقل)','Cellular Energy, Mitosis & Meiosis (الطاقة الخلوية والانقسام)','Genetics, DNA Replication & Protein Synthesis (الوراثة والجزيئات الحيوية)','Classification, Viruses, Bacteria & Fungi (التصنيف والميكروبات والفطريات)','Plant Structure, Hormones & Reproduction (النباتات والهرمونات والتكاثر)','Invertebrates, Vertebrates & Animal Behavior (اللافقاريات والفقاريات والسلوك)','Human Anatomy, Physiology & Immunity (أجهزة جسم الإنسان والمناعة)','Ecology, Energy Pyramids & Biomes (البيئة وأهرامات الطاقة والمجتمعات)'],parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq'}]}]},
+    'SAAT Biology Genetics, Human Systems & Ecology Sprint (30 Q)':{
+      title:'SAAT Biology Genetics/Human/Ecology Sprint',totalTime:'30 min',bankId:'tahbio',logo:'SAAT-Bio 30',org:'ETEC / Qiyas',
+      instructions:['30 high-yield Genetics, Human Systems & Ecology items — 30 min.'],
+      sections:[{title:'Genetics, Physiology & Ecology (30 Q)',time:'30 min',domains:['Genetics, DNA Replication & Protein Synthesis (الوراثة والجزيئات الحيوية)','Human Anatomy, Physiology & Immunity (أجهزة جسم الإنسان والمناعة)','Ecology, Energy Pyramids & Biomes (البيئة وأهرامات الطاقة والمجتمعات)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
 
     'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation':{
       title:'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',totalTime:'40 min',
@@ -1466,7 +1514,7 @@ function _monoWrap(ar,en){
          parts:[{label:'',q:40,time:'41 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Qudrat Verbal (English Medium)':{
-      title:'GAT Qudrat Verbal — Full Practice Exam (English/Bilingual)',totalTime:'62 min',
+      title:'GAT Qudrat Verbal — Full Practice Exam (English)',totalTime:'62 min',
       bankId:'qudratv',
       defaultLang:'en',
       logo:'QUDRAT-V English',org:'Education & Training Evaluation Commission (ETEC / Qiyas · Saudi Arabia)',
@@ -1958,6 +2006,9 @@ function _monoWrap(ar,en){
          note:'18 questions · 1 mark each',
          parts:[{label:'Questions 19–36',q:18,time:'60 min',calc:false,type:'mcq'}]}]}
   };
+  window.examSpecs['SAAT Tahsili Physics (الفيزياء — التحصيلي العلمي)'] = window.examSpecs.tahphys;
+  window.examSpecs['SAAT Tahsili Chemistry (الكيمياء — التحصيلي العلمي)'] = window.examSpecs.tahchem;
+  window.examSpecs['SAAT Tahsili Biology (الأحياء — التحصيلي العلمي)'] = window.examSpecs.tahbio;
   window.examSpecs['ib-aa-sl'] = Object.assign({}, window.examSpecs['IB Math SL (AA)'], { ibCourseSlug: 'ib-aa-sl' });
   window.examSpecs['ib-ai-sl'] = Object.assign({}, window.examSpecs['IB Math SL (AI)'], { ibCourseSlug: 'ib-ai-sl' });
   window.examSpecs['ib-aa-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AA)'], { ibCourseSlug: 'ib-aa-hl' });
@@ -2569,8 +2620,11 @@ function _monoWrap(ar,en){
       if(Array.isArray(f.rows)&&f.rows.length&&!Array.isArray(f.rows[0])) return false;
       return f.type==='table'||Array.isArray(f.headers)||Array.isArray(f.rows);
     }
-    function renderQFig(q){
-      var f = q.figure || q.fig || q.table || (q.svg ? {type:'svg', svg:q.svg} : null);
+    function renderQFig(q, forceLang){
+      var f = (window.CSItemLocale && typeof window.CSItemLocale.figure === 'function')
+        ? window.CSItemLocale.figure(q, forceLang)
+        : ((forceLang === 'ar' && q.figure_ar) ? q.figure_ar : (q.figure || q.fig || q.table));
+      if(!f && q.svg) f = {type:'svg', svg:q.svg};
       if(!f) return '';
       if(typeof f === 'string') return f;
       if(_isPlainTableFig(f)){
@@ -2668,7 +2722,7 @@ function _monoWrap(ar,en){
       var formBadgeHtml = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
       h+='<div class="fep-header"><div class="fep-top-bar"><span class="fep-logo-tag">ClipSAT</span><span class="fep-badge">Practice Examination</span>'+formBadgeHtml+'</div>';
       h+='<h1 class="fep-title">'+esc(examName)+'</h1>';
-      if(viewId === 'qudrat' || viewId === 'qudratv' || viewId === 'tahsili' || viewId === 'pgat' || viewId === 'pgatv'){
+      if(/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId)){
         var curLang = 'both';
         try{ curLang = localStorage.getItem('clipsat_exam_lang') || 'both'; }catch(e){}
         if(_isVerbalMono(viewId)) curLang = _verbalLang();
@@ -2821,9 +2875,9 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
     if(_menaBiPrint[viewId]){
-      var curLang = /^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
+      var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}
       if(_isVerbalMono(viewId)) curLang = _verbalLang();
       h+='<div class="fep-lang-bar" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 12px">'
@@ -2875,7 +2929,7 @@ function _monoWrap(ar,en){
       h += window.CSRenderIBFormulaBooklet(viewId, spec.ibCourse || 'AA');
     }
     /* OFFICIAL ETEC / QIYAS HIGH-SPEED FORMULA & STRATEGY SHEET (for Qudrat, Tahsili, PGAT & Verbal) */
-    if(/^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) && window.CSRenderQiyasReferenceSheet){
+    if(/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) && window.CSRenderQiyasReferenceSheet){
       h += window.CSRenderQiyasReferenceSheet(viewId);
     }
 
@@ -2940,8 +2994,19 @@ function _monoWrap(ar,en){
           var capType = isFree ? ((part.type==='spr' || q.type==='spr') ? 'spr' : 'frq') : 'mcq';
           answerKey.push({n:qNum,type:capType,domain:q.domain,
             marks:qMarks,answer:ansDisplay,sol:q.sol||q.exp||''});
-          var _fHtml=renderQFig(q);
-          _csCaptureQ.push({text:q.text||q.q||'',choices:isMCQ?(q.choices||[]).slice():[],correctIndex:isMCQ?q.answer:null,type:capType,points:qMarks,ans:ansDisplay,sol:q.sol||q.exp||'',figure:q.figure||q.fig||null,figureHtml:_fHtml||null});
+          var _loc = window.CSItemLocale;
+          var _uiAr = _loc && _loc.isAr() && !(spec && spec.defaultLang === 'en');
+          var _vMono = _isVerbalMono(viewId);
+          var _vLang = _vMono ? ((spec && spec.defaultLang) ? spec.defaultLang : _verbalLang()) : (_uiAr ? 'ar' : 'en');
+          var _fHtml = (_vMono && q.figure_ar)
+            ? _monoWrap(renderQFig(q, 'ar'), renderQFig(q, 'en'))
+            : renderQFig(q, _vLang);
+          var _capText = _vMono ? (_vLang === 'ar' ? (q.text_ar || q.text || q.q || '') : (q.text || q.q || '')) : (q.text || q.q || '');
+          var _capChoices = isMCQ ? (_vMono ? (_vLang === 'ar' && Array.isArray(q.choices_ar) && q.choices_ar.length ? q.choices_ar : (q.choices || [])) : (q.choices || [])).slice() : [];
+          var _capSol = _vMono ? (_vLang === 'ar' ? (q.sol_ar || q.sol || q.exp || '') : (q.sol || q.exp || '')) : (q.sol || q.exp || '');
+          var _capFig = _vMono ? ((_vLang === 'ar' && q.figure_ar) ? q.figure_ar : null) : null;
+          var _capFigHtml = _vMono ? renderQFig(q, _vLang) : _fHtml;
+          _csCaptureQ.push({text:_capText,choices:_capChoices,correctIndex:isMCQ?q.answer:null,type:capType,points:qMarks,ans:ansDisplay,sol:_capSol,figure:_capFig||(q.figure||q.fig||null),figureHtml:_capFigHtml||null});
 
           h+='<div class="fep-item '+(isFree?'fep-frq fep-frq-full':'fep-mcq')+(isIBExam?' ib-question-card':'')+'" data-q-id="'+esc(q.id||'')+'" data-topic-id="'+esc(q.topic_id||'')+'" data-track="'+esc(viewId)+'">';
           h+='<div class="fep-item-head"><span class="fep-inum">'+qNum+'.</span>';
@@ -2958,10 +3023,7 @@ function _monoWrap(ar,en){
           if(_fHtml)h+='<div class="fep-figure">'+_fHtml+'</div>';
           var _qCardHtml = (window.CSRenderQiyasComparisonCard && (viewId === 'qudrat' || viewId === 'pgat' || _isQCItem(q)))
             ? window.CSRenderQiyasComparisonCard(q, _maths) : '';
-          var _loc = window.CSItemLocale;
-          var _uiAr = _loc && _loc.isAr() && !(spec && spec.defaultLang === 'en');
           var rawQText = (_uiAr ? _loc.text(q) : (q.text || q.q || '')) || '';
-          var _vMono = _isVerbalMono(viewId);
           if(!_vMono && q.text_ar && !(_loc && _loc.isBoilerplateAr(q.text_ar)) && !/[\u0600-\u06FF]/.test(rawQText) && _menaBiPrint[viewId] && (!spec || !spec.defaultLang)){
             rawQText = q.text_ar + '<br><em>' + rawQText + '</em>';
           }
@@ -3007,7 +3069,10 @@ function _monoWrap(ar,en){
             ? _renderMarkSchemeFallback(q, function(s){ return _fmtBi(_maths(s)); })
             : '';
           var _fepSolRaw = (_uiAr ? _loc.sol(q) : (q.sol || q.exp || '')) || '';
-          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+(isIBExam?'Official IB Markscheme ['+qMarks+' marks]':'Answer'+(isMCQ?' ('+pL[q.answer]+')':''))+(ansDisplay?' — '+_maths(ansDisplay):'')+': </strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button></div>'+_msTableHtml+'<div style="margin-top:6px">'+_fmtBi(_maths(_fepSolRaw))+'</div></div>';
+          var _fepSolHtml = (_vMono && q.sol_ar)
+            ? _monoWrap(_maths(q.sol_ar), _maths(q.sol || q.exp || ''))
+            : _fmtBi(_maths(_fepSolRaw));
+          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+(isIBExam?'Official IB Markscheme ['+qMarks+' marks]':'Answer'+(isMCQ?' ('+pL[q.answer]+')':''))+(ansDisplay?' — '+_maths(ansDisplay):'')+': </strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button></div>'+_msTableHtml+'<div style="margin-top:6px">'+_fepSolHtml+'</div></div>';
           h+='</div>';
           qNum++;
         });
@@ -3368,6 +3433,15 @@ function _monoWrap(ar,en){
 
   /* Official ETEC/Qiyas High-Speed Formula & Strategy Reference Sheet (for Qudrat & Tahsili) */
   window.CSRenderQiyasReferenceSheet = function(viewId){
+    if(viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'){
+      var _refMap={
+        tahphys:['ملخص قوانين الفيزياء التحصيلي (SAAT Physics Reference)',['1. Mechanics: \\(v_f=v_i+at\\), \\(F=ma\\), \\(PE_s=\\frac{1}{2}kx^2\\)','2. Thermal/Waves: \\(Q=mc\\Delta T\\), \\(v=\\lambda f\\), \\(f_1=\\frac{v}{4L}\\)','3. Electro/Circuits: \\(\\Delta V=Ed\\), \\(V=IR\\), \\(V_s/V_p=N_s/N_p\\)','4. Nuclear: \\(KE_{\\max}=hf-W_0\\), \\(N=N_0(1/2)^n\\)']],
+        tahchem:['ملخص قوانين الكيمياء التحصيلي (SAAT Chemistry Reference)',['1. Atomic/VSEPR: \\(sp\\) 180°, \\(sp^2\\) 120°, \\(sp^3\\) 109.5°/104.5°','2. Mole/Gas: \\(n=m/M\\), STP 22.4 L, \\(M_1V_1=M_2V_2\\), \\(\\Delta T=iKm\\)','3. Eq/Acids: omit (s)/(l) in \\(K_{eq}\\), \\(\\text{pH}+\\text{pOH}=14\\)','4. Redox/Org: \\(E^\\circ=E^\\circ_c-E^\\circ_a\\), \\(\\text{C}_n\\text{H}_{2n+2/-2}\\)']],
+        tahbio:['ملخص أحياء التحصيلي (SAAT Biology Reference)',['1. Cell/Energy: Cellulose/Chitin/Peptidoglycan, 36-38 ATP, Crossing Over','2. DNA/Genetics: A=T, G=C (mRNA=U), Down +21 (47), Turner XO (45)','3. Plants/Animals: Xylem/Phloem, Ethylene gas, 4-chamber Birds/Mammals','4. Human/Eco: Nephron, Pancreas Insulin, 10% energy pyramid']]
+      };
+      var _rf=_refMap[viewId];
+      return '<details class="fep-ref-sheet qiyas-formula-sheet" style="margin:14px 0;padding:12px 16px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:var(--sans)"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;color:#1e293b">📘 '+_rf[0]+'</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px;font-size:.8rem">'+_rf[1].map(function(s){return '<div style="background:#fff;padding:8px 10px;border:1px solid #e2e8f0;border-radius:6px">'+s+'</div>';}).join('')+'</div></details>';
+    }
     var isTah = (viewId === 'tahsili');
     if(!isTah){
       return '<details class="fep-ref-sheet qiyas-formula-sheet" style="margin:16px 0;padding:14px 18px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:var(--sans)">'

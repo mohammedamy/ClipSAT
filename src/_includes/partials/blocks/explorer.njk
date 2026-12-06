@@ -43,7 +43,7 @@
 </div>
 {% endmacro %}
 <div class="explorer">
-  <div class="ex-top"><span class="et">{{ bl.text(block.title) }}</span><div class="ex-top-actions"><button type="button" class="cs-voice-btn no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.explainExplorer(this)" {{ bl.attr('title', { en: 'Listen to an interactive voice walkthrough of this explorer', ar: 'استمع إلى شرح صوتي تفاعلي لهذا المستكشف' }) }} {{ bl.attr('aria-label', { en: 'Explain interactive explorer aloud', ar: 'شرح المستكشف التفاعلي صوتيًا' }) }}><span>🔊</span><span>{{ bl.text({ en: 'Explain', ar: 'اشرح صوتيًا' }) }}</span></button><span class="badge">{{ bl.text({ en: 'interactive', ar: 'تفاعلي' }) }}</span></div></div>
+  <div class="ex-top"><span class="et">{{ bl.text(block.title) }}</span><div class="ex-top-actions">{% if not (siteConfig and siteConfig.standaloneAndroid) %}<button type="button" class="cs-voice-btn no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.explainExplorer(this)" {{ bl.attr('title', { en: 'Listen to an interactive voice walkthrough of this explorer', ar: 'استمع إلى شرح صوتي تفاعلي لهذا المستكشف' }) }} {{ bl.attr('aria-label', { en: 'Explain interactive explorer aloud', ar: 'شرح المستكشف التفاعلي صوتيًا' }) }}><span>🔊</span><span>{{ bl.text({ en: 'Explain', ar: 'اشرح صوتيًا' }) }}</span></button>{% endif %}<span class="badge">{{ bl.text({ en: 'interactive', ar: 'تفاعلي' }) }}</span></div></div>
   <div class="ex-body"{% if block.bodyStyle %} style="{{ block.bodyStyle }}"{% endif %}>
     <div class="ex-canvas"{% if block.canvasStyle %} style="{{ block.canvasStyle }}"{% endif %}>
       {% if block.canvasId %}
@@ -85,8 +85,14 @@
       {% if block.extraReadouts and block.extraReadouts.length %}{{ renderReadouts(block.extraReadouts) }}{% endif %}
     </div>
   </div>
+  {% if siteConfig and siteConfig.standaloneAndroid %}
+  <div class="ex-footer">
+    <span>{{ bl.text({ en: 'Interactive offline visualizer · Educator-verified curriculum', ar: 'عارض تفاعلي يعمل دون إنترنت · منهج مراجع تربوياً' }) }}</span>
+  </div>
+  {% else %}
   <div class="ex-footer">
     <span>{{ bl.text({ en: 'Interactive visualizer · AI-assisted, human-reviewed', ar: 'عارض تفاعلي · مدعوم بالذكاء الاصطناعي ومُراجع تربويًا' }) }}</span>
     <a href="/contact/" class="ex-footer-link">{{ bl.text({ en: 'Report errors here ↗', ar: 'الإبلاغ عن خطأ ↗' }) }}</a>
   </div>
+  {% endif %}
 </div>

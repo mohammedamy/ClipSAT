@@ -130,7 +130,7 @@ window.launchAdaptiveMistakeDeck = function(opts){
   if(existing) existing.remove();
   var ov = document.createElement('div');
   ov.id = 'mq-review-overlay';
-  if(window._ensurePracticeQuiz) window._ensurePracticeQuiz().catch(function(){});
+  if(!window.STANDALONE_ANDROID && window._ensurePracticeQuiz) window._ensurePracticeQuiz().catch(function(){});
   ov.style.cssText = 'position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.68);z-index:99500;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
   document.body.appendChild(ov);
 
@@ -202,14 +202,14 @@ window.launchAdaptiveMistakeDeck = function(opts){
       + hintHtml
       + '<div id="mdeck-after" style="display:none;margin-top:12px">'
       + '  <div id="mdeck-verdict" style="padding:10px 14px;border-radius:9px;margin-bottom:10px;font-size:.88rem"></div>'
-      + (m.sol ? '<div class="mdeck-sol-box" style="padding:10px 14px;border-radius:8px;background:var(--paper-2,#f8fafc);border-left:3.5px solid var(--indigo,#1e3a6e);font-size:.85rem;line-height:1.55;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>Worked Solution:</strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to worked solution"><span>🔊</span></button></div><div>' + _wm(m.sol) + '</div></div>' : '')
+      + (m.sol ? '<div class="mdeck-sol-box" style="padding:10px 14px;border-radius:8px;background:var(--paper-2,#f8fafc);border-left:3.5px solid var(--indigo,#1e3a6e);font-size:.85rem;line-height:1.55;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>Worked Solution:</strong>' + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to worked solution"><span>🔊</span></button>') + '</div><div>' + _wm(m.sol) + '</div></div>' : '')
       + '  <div style="display:flex;gap:8px;flex-wrap:wrap">'
       + '    <button type="button" onclick="window._mdeckNext()" style="flex:1;padding:10px 16px;background:var(--indigo,#1e3a6e);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700">' + (idx + 1 < stack.length ? 'Next Card &rarr;' : 'Finish Session ✓') + '</button>'
-      + '    <button type="button" onclick="window.mqStillUnsure()" style="padding:10px 14px;background:var(--paper-2,#f1f5f9);color:var(--ink);border:1px solid var(--line,#cbd5e1);border-radius:8px;cursor:pointer;font-weight:600">🔄 5 Similar AI Questions</button>'
+      + (window.STANDALONE_ANDROID ? '' : '    <button type="button" onclick="window.mqStillUnsure()" style="padding:10px 14px;background:var(--paper-2,#f1f5f9);color:var(--ink);border:1px solid var(--line,#cbd5e1);border-radius:8px;cursor:pointer;font-weight:600">🔄 5 Similar AI Questions</button>')
       + '  </div>'
       + '</div>'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#e2e8f0)">'
-      + '  <button type="button" onclick="window._closeMqReview();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '" style="background:none;border:none;color:#2563eb;font-weight:600;font-size:.8rem;cursor:pointer;padding:4px 0">&#129302; Ask AI Tutor step-by-step</button>'
+      + (window.STANDALONE_ANDROID ? '  <span></span>' : ('  <button type="button" onclick="window._closeMqReview();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '" style="background:none;border:none;color:#2563eb;font-weight:600;font-size:.8rem;cursor:pointer;padding:4px 0">&#129302; Ask AI Tutor step-by-step</button>'))
       + '  <button type="button" id="mdeck-reveal-btn" onclick="window._mdeckPick(-1)" style="background:none;border:none;color:var(--muted);font-size:.78rem;cursor:pointer;padding:4px 0">Reveal answer</button>'
       + '</div>'
       + '</div>';

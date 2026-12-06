@@ -23,7 +23,7 @@ const { validateFigureSpec } = require('./lib/exam-diagrams');
 
 const ROOT = path.join(__dirname, '..');
 const TARGET_TRACKS = [
-  'sat', 'qudrat', 'qudratv', 'tahsili', 'pgat', 'pgatv', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
+  'sat', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
   'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2',
   'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
@@ -352,6 +352,15 @@ function auditTrack(track) {
     if (tablePct < 15) errors.push(`Tahsili Table ratio ${tablePct.toFixed(1)}% < 15.0%`);
     const chStats = byChapter.get('tah-stats');
     if (chStats && (chStats.table / Math.max(1, chStats.total)) * 100 < 55) errors.push('Tahsili Stats/Prob chapter Table ratio < 55%');
+  }
+
+  if (track === 'tahphys' || track === 'tahchem' || track === 'tahbio') {
+    if (pool.length !== 1280) errors.push(`${track} pool expected 1280 (got ${pool.length})`);
+    const calcViol = pool.filter((q) => q.calc !== false).length;
+    if (calcViol > 0) errors.push(`${track} has ${calcViol} items with calc != false`);
+    if (svgPct < 35) errors.push(`${track} SVG figure ratio ${svgPct.toFixed(1)}% < 35.0%`);
+    if (tablePct < 15) errors.push(`${track} Table ratio ${tablePct.toFixed(1)}% < 15.0%`);
+    if (ws.files !== 16) errors.push(`${track} expected 16 worksheets (8 EN + 8 AR), got ${ws.files}`);
   }
 
   if (track === 'gaten') {

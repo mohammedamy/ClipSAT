@@ -525,7 +525,7 @@ function _csTxt(el){
         + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
         + '<style>' + css + '<\/style>'
         + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
-        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>'
+        + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
         + '<\/head><body dir="' + _dir + '">'
         + '<div class="lp-header">'
         + '<div class="lp-brand">'

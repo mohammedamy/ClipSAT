@@ -1,0 +1,559 @@
+{
+  "id": "tphy-circuits",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Electric Circuits & Electromagnetism",
+    "ar": "الدوائر الكهربائية وقانون أوم والمغناطيسية والحث الكهرومغناطيسي"
+  },
+  "railLabel": {
+    "en": "7. Circuits & Electromagnetism",
+    "ar": "٧. الدوائر والمغناطيسية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "SAAT Physics — الفيزياء (التحصيلي العلمي)",
+    "badges": [
+      "Ch.7 الدوائر والمغناطيسية",
+      "Ohm & Lorentz"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Circuits &amp; Electromagnetism:</strong> Connects Ohm’s law (\\(V = IR\\)), series/parallel equivalent resistance, electrical power (\\(P = IV = I^2R = V^2/R\\)), magnetic force on currents and moving charges (\\(F = BIL\\sin\\theta\\), \\(F = qvB\\sin\\theta\\)), Faraday-Lenz induction, and step-up/step-down transformers.</p>",
+          "ar": "<p><strong>الدوائر والمغناطيسية:</strong> يجمع قانون أوم، والمقاومات على التوالي والتوازي، والقدرة الكهربائية وكيلوواط ساعة، والقوة المغناطيسية المؤثرة في سلك أو شحنة متحركة، والحث الكهرومغناطيسي والمحولات الكهربائية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Ohm’s Law, Series/Parallel & Transformer Laws",
+          "ar": "● قانون أوم والمقاومات والمحولات الكهربائية"
+        },
+        "body": {
+          "en": "<ul><li><strong>Series vs. Parallel:</strong> Series shares identical current \\(I\\) with \\(R_{\\text{eq}} = \\sum R_i\\). Parallel shares identical voltage \\(V\\) with \\(\\frac{1}{R_{\\text{eq}}} = \\sum \\frac{1}{R_i}\\) (two equal \\(R\\) give \\(R/2\\)).</li><li><strong>Power &amp; kWh:</strong> \\(P = IV = I^2R = V^2/R\\); electrical energy \\(E = P\\cdot t\\).</li><li><strong>Magnetic &amp; Transformer Equations:</strong> \\(F = BIL\\sin\\theta\\), \\(F = qvB\\sin\\theta\\), \\(\\text{EMF} = BLv\\sin\\theta\\), and ideal transformer \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}\\).</li></ul>",
+          "ar": "<ul><li><strong>التوالي والتوازي:</strong> في التوالي يتساوى التيار وتُجمع المقاومات، وفي التوازي يتساوى الجهد وتنخفض المقاومة المكافئة.</li><li><strong>القدرة الكهربائية:</strong> \\(P = IV = I^2R = V^2/R\\) والطاقة بالكيلوواط·ساعة.</li><li><strong>المغناطيسية والمحولات:</strong> \\(F = BIL\\sin\\theta\\)، والقوة الدافعة الحثية \\(BLv\\)، ونسبة المحول المثالي \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}\\).</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "SAAT Circuits & Magnetism Topic Split (%)",
+          "categories": [
+            "Series/Par",
+            "Power/Ohm",
+            "Lorentz F",
+            "Transformers",
+            "Induction"
+          ],
+          "labels": [
+            "Series/Par",
+            "Power/Ohm",
+            "Lorentz F",
+            "Transformers",
+            "Induction"
+          ],
+          "values": [
+            26,
+            24,
+            20,
+            16,
+            14
+          ]
+        },
+        "caption": {
+          "en": "Equivalent resistance, Ohm’s law current division, and magnetic Lorentz force account for 70% of Chapter 7 questions.",
+          "ar": "حساب المقاومة المكافئة وقانون أوم والقوة المغناطيسية تشكّل ٧٠٪ من أسئلة الكهرباء التيارية والمغناطيسية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Ammeter vs. Voltmeter Wiring:</strong> An ammeter (tiny resistance) MUST be wired in <strong>series</strong> to measure branch current; a voltmeter (huge resistance) MUST be wired in <strong>parallel</strong> across the component to measure potential drop.</p>",
+          "ar": "<p><strong>توصيل أجهزة القياس:</strong> يوصل الأميتر ذو المقاومة الصغيرة جداً <strong>على التوالي</strong>، بينما يوصل الفولتميتر ذو المقاومة الكبيرة جداً <strong>على التوازي</strong>.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Lenz’s Law & Right-Hand Force Orientation",
+          "ar": "📐 قانون لنز وقواعد اليد اليمنى"
+        },
+        "body": {
+          "en": "<p>Induced current always generates a magnetic field opposing the flux change that created it (conservation of energy). Parallel to \\(\\vec{B}\\) (\\(\\theta = 0^\\circ\\)), magnetic force on current or charge is <strong>0 N</strong>.</p>",
+          "ar": "<p>وفق قانون لنز يقاوم المجال المغناطيسي للتيار الحثي التغير المسبب له. وعند حركة شحنة أو سلك بموازاة المجال (\\(\\theta = 0^\\circ\\)) تنعدم القوة المغناطيسية تماماً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Series vs. Parallel Resistors & Power Analyzer",
+          "ar": "⊙ مستكشف · محلل دوائر التوالي والتوازي وقانون أوم"
+        },
+        "canvasId": "tphyCirCanvas",
+        "ariaLabel": {
+          "en": "Interactive series and parallel circuits analyzer",
+          "ar": "مستكشف تفاعلي لدوائر التوالي والتوازي"
+        },
+        "dataPanel": {
+          "btnId": "tphyCirDataBtn",
+          "panelId": "tphyCirDataPanel",
+          "descId": "tphyCirDataDesc",
+          "rowsId": "tphyCirDataRows",
+          "caption": {
+            "en": "Mode, voltage, resistance R, total current, and power",
+            "ar": "جدول نوع التوصيل والجهد والمقاومة والتيار والقدرة"
+          },
+          "columns": [
+            {
+              "en": "Circuit Var",
+              "ar": "عنصر الدائرة"
+            },
+            {
+              "en": "Evaluated Value",
+              "ar": "القيمة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "tphyCirMode",
+            "label": {
+              "en": "Wiring Topology",
+              "ar": "طريقة التوصيل"
+            },
+            "options": [
+              {
+                "value": "series",
+                "label": "Two Equal R in Series (توالي)",
+                "selected": true
+              },
+              {
+                "value": "parallel",
+                "label": "Two Equal R in Parallel (توازي)"
+              }
+            ],
+            "value": "series",
+            "ariaLabel": {
+              "en": "Series vs parallel wiring",
+              "ar": "نوع التوصيل"
+            }
+          },
+          {
+            "id": "tphyCirR",
+            "label": {
+              "en": "Each Resistor <b>\\(R\\)</b> (Ω)",
+              "ar": "قيمة المقاومة <b>\\(R\\)</b>"
+            },
+            "min": 4,
+            "max": 24,
+            "value": 6,
+            "step": 2,
+            "valueDisplayId": "tphyCirRV",
+            "valueDisplay": "6 Ω",
+            "ariaLabel": {
+              "en": "Resistance in ohms",
+              "ar": "المقاومة بالأوم"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "tphyCirReq",
+            "label": {
+              "en": "Equivalent R_eq (12V)",
+              "ar": "المقاومة المكافئة"
+            },
+            "colorClass": "indigo",
+            "value": "12.0 Ω"
+          },
+          {
+            "id": "tphyCirI",
+            "label": {
+              "en": "Battery Current I",
+              "ar": "شدة التيار الكلي"
+            },
+            "colorClass": "amber",
+            "value": "1.00 A"
+          },
+          {
+            "id": "tphyCirP",
+            "label": {
+              "en": "Total Power P",
+              "ar": "القدرة الكلية"
+            },
+            "value": "12.0 W"
+          }
+        ],
+        "note": {
+          "en": "Switch from Series to Parallel across 12 V: equivalent resistance drops 4× (from 2R to R/2), causing battery current and heat power to jump 4×!",
+          "ar": "قارن توصيل التوالي بالتوازي لمقاومتين متساويتين على ١٢ فولت: تنخفض المقاومة المكافئة إلى الربع في التوازي، فيتضاعف التيار والقدرة ٤ مرات!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Ohm Current Curve I(R) = 24/R Graph for V = 24 V",
+          "xl": [
+            1,
+            12
+          ],
+          "yl": [
+            0,
+            26
+          ],
+          "fns": [
+            "24/x"
+          ],
+          "pts": [
+            [
+              2,
+              12
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Inverse Ohm’s law curve I = V/R at fixed 24 V battery voltage: higher circuit resistance sharply lowers drawn current.",
+          "ar": "منحنى قانون أوم العكسي عند ثبات جهد البطارية ٢٤ فولت؛ كلما زادت المقاومة قل التيار المار في الدائرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Ideal Transformer Current Trade-off:</strong> Power conservation (\\(V_p I_p = V_s I_s\\)) explains why high-voltage transmission lines step voltage UP (low current \\(I\\)) to slash \\(I^2 R\\) thermal losses along long cables!</p>",
+          "ar": "<p><strong>فائدة المحول الرافع للجهد في نقل الطاقة:</strong> ترفع المحولات الجهد وتخفض التيار \\(I\\) قبل خطوط النقل الطويلة لتقليل القدرة الحرارية الضائعة \\(I^2 R\\) في الأسلاك.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ SAAT Trap: Transformers Require Alternating Current (AC)!",
+          "ar": "⚠️ فخ تحصيلي: المحول الكهربائي لا يعمل على التيار المستمر (DC)"
+        },
+        "body": {
+          "en": "<p>Connecting a transformer primary coil to a steady <strong>DC battery</strong> gives zero changing flux \\(\\Delta\\Phi/\\Delta t = 0\\), hence <strong>0 V</strong> induced in the secondary coil! Transformers work ONLY with AC.</p>",
+          "ar": "<p>يعتمد المحول الكهربائي على الحث المتبادل وتغير التدفق المغناطيسي؛ لذا يعمل بالتيار <strong>المتردد (AC)</strong> فقط، ولا يولد جهداً ثانوياً عند وصله ببطارية تيار مستمر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Derivation: Parallel vs. Series Equal-Resistor Ratio",
+          "ar": "◆ استنتاج النسبة الرباعية بين التوالي والتوازي"
+        },
+        "body": {
+          "en": "<p>For \\(n\\) identical resistors \\(R\\), series gives \\(R_s = nR\\) while parallel gives \\(R_p = R/n\\), so \\(R_s / R_p = n^2\\) (for \\(n=2\\), ratio is 4; for \\(n=3\\), ratio is 9).</p>",
+          "ar": "<p>لعدد \\(n\\) من المقاومات المتساوية: مقاومة التوالي \\(nR\\) ومقاومة التوازي \\(R/n\\)، لذا النسبة بينهما دائماً \\(n^2\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Electromagnetism & Transformer Reference Table",
+          "ar": "ملخص قوانين المغناطيسية والمحولات والحث"
+        },
+        "columns": [
+          {
+            "en": "Concept",
+            "ar": "المفهوم"
+          },
+          {
+            "en": "Formula",
+            "ar": "القانون"
+          },
+          {
+            "en": "Zero / Max Condition",
+            "ar": "حالة الانعدام / العظمى"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Force on Wire",
+              "ar": "القوة على سلك"
+            },
+            {
+              "en": "F = B I L sin θ",
+              "ar": "المجال × التيار × الطول × جيب الزاوية"
+            },
+            {
+              "en": "0 if I ∥ B",
+              "ar": "ينعدم إذا وازى المجال"
+            }
+          ],
+          [
+            {
+              "en": "Force on Charge",
+              "ar": "قوة لورنتز على شحنة"
+            },
+            {
+              "en": "F = q v B sin θ",
+              "ar": "الشحنة × السرعة × المجال"
+            },
+            {
+              "en": "Circular path if v ⊥ B",
+              "ar": "مسار دائري عند التعامد"
+            }
+          ],
+          [
+            {
+              "en": "Motional EMF",
+              "ar": "القوة الدافعة الحثية"
+            },
+            {
+              "en": "EMF = B L v sin θ",
+              "ar": "المجال × الطول × السرعة"
+            },
+            {
+              "en": "Induced voltage in rod",
+              "ar": "يتولد فرق جهد حثي"
+            }
+          ],
+          [
+            {
+              "en": "Transformer Ratio",
+              "ar": "معادلة المحول المثالي"
+            },
+            {
+              "en": "V_s / V_p = N_s / N_p",
+              "ar": "النسبة بين الجهد وعدد اللفات"
+            },
+            {
+              "en": "Step-up if N_s > N_p",
+              "ar": "رافع إذا زادت لفات الثانوي"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.A — Parallel Pair Plus Series Resistor",
+          "ar": "مثال محلول ٧.أ — المقاومة المكافئة المختلطة"
+        },
+        "problem": {
+          "en": "Two \\(6\\text{ }\\Omega\\) resistors in parallel are connected in series with a \\(5\\text{ }\\Omega\\) resistor across \\(24\\text{ V}\\). Find total current.",
+          "ar": "اتصلت مقاومتان قيمتهما \\(6\\text{ }\\Omega\\) على التوازي ثم وُصلتا على التوالي مع مقاومة \\(5\\text{ }\\Omega\\) ببطارية \\(24\\text{ V}\\). احسب التيار الكلي."
+        },
+        "solution": {
+          "en": "Parallel pair: \\(6/2 = 3\\text{ }\\Omega\\). Total \\(R_{\\text{eq}} = 3 + 5 = 8\\text{ }\\Omega\\). Current \\(I = 24 / 8 = \\mathbf{3\\text{ A}}\\).",
+          "ar": "مكافئة التوازي \\(6/2 = 3\\text{ }\\Omega\\)، وبجمع التوالي \\(R = 8\\text{ }\\Omega\\)، إذن التيار \\(I = 24/8 = \\mathbf{3\\text{ A}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.B — Electrical Power Heating Dissipation",
+          "ar": "مثال محلول ٧.ب — حساب القدرة المستهلكة"
+        },
+        "problem": {
+          "en": "A \\(10\\text{ }\\Omega\\) heater draws \\(4\\text{ A}\\) current. Calculate dissipated thermal power.",
+          "ar": "يسحب سخان كهربائي مقاومته \\(10\\text{ }\\Omega\\) تياراً شدته \\(4\\text{ A}\\). احسب قدرته المستهلكة."
+        },
+        "solution": {
+          "en": "\\(P = I^2 R = 4^2 \\times 10 = 16 \\times 10 = \\mathbf{160\\text{ W}}\\).",
+          "ar": "\\(P = I^2 R = 16 \\times 10 = \\mathbf{160\\text{ W}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.C — Step-Up Transformer Voltage",
+          "ar": "مثال محلول ٧.ج — المحول الكهربائي المثالي"
+        },
+        "problem": {
+          "en": "A transformer has \\(100\\) primary turns and \\(400\\) secondary turns. With \\(110\\text{ V}\\) AC input, find secondary voltage.",
+          "ar": "محول مثالي عدد لفات ملفه الابتدائي \\(100\\) لفة والثانوي \\(400\\) لفة، ووصل بجهد متردد \\(110\\text{ V}\\). ما جهد الملف الثانوي؟"
+        },
+        "solution": {
+          "en": "\\(V_s = V_p \\frac{N_s}{N_p} = 110 \\times \\frac{400}{100} = \\mathbf{440\\text{ V}}\\).",
+          "ar": "\\(V_s = 110 \\times (400/100) = \\mathbf{440\\text{ V}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.D — Force on Current-Carrying Conductor",
+          "ar": "مثال محلول ٧.د — القوة المغناطيسية على سلك"
+        },
+        "problem": {
+          "en": "A \\(0.5\\text{ m}\\) wire carrying \\(6\\text{ A}\\) sits perpendicular to a \\(0.4\\text{ T}\\) magnetic field. Find the magnetic force.",
+          "ar": "سلك طوله \\(0.5\\text{ m}\\) يمر به تيار \\(6\\text{ A}\\) موضوع عمودياً في مجال مغناطيسي \\(0.4\\text{ T}\\). احسب القوة المغناطيسية."
+        },
+        "solution": {
+          "en": "\\(F = BIL\\sin 90^\\circ = 0.4 \\times 6 \\times 0.5 = \\mathbf{1.2\\text{ N}}\\).",
+          "ar": "\\(F = 0.4 \\times 6 \\times 0.5 = \\mathbf{1.2\\text{ N}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.1: Three identical \\(12\\text{ }\\Omega\\) resistors are wired in parallel. Find their equivalent resistance.",
+          "ar": "تمرين ٧.١: وُصلت ثلاث مقاومات متساوية قيمة كل منها \\(12\\text{ }\\Omega\\) على التوازي. ما مقاومتها المكافئة؟"
+        },
+        "solution": {
+          "en": "\\(R_{\\text{eq}} = R / n = 12 / 3 = \\mathbf{4\\text{ }\\Omega}\\).",
+          "ar": "\\(R_{\\text{eq}} = 12 / 3 = \\mathbf{4\\text{ }\\Omega}\\)."
+        },
+        "hints": [
+          {
+            "en": "For n equal resistors in parallel use R/n.",
+            "ar": "للمقاومات المتساوية على التوازي نقسم قيمة الواحدة على عددها."
+          },
+          {
+            "en": "Compute 12 / 3.",
+            "ar": "اقسم ١٢ على ٣."
+          },
+          {
+            "en": "Notice R_eq is smaller than 12.",
+            "ar": "تأكد أن المكافئة أصغر من أي مقاومة منفردة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.2: A wire resistance is measured; if its length doubles and cross-sectional area stays fixed, how does resistance change?",
+          "ar": "تمرين ٧.٢: سلك معدني منتظم المقطع، إذا تضاعف طوله مع ثبات مساحته ونوع مادته فكيف تتغير مقاومته؟"
+        },
+        "solution": {
+          "en": "Since \\(R = \\rho L/A\\), doubling length <strong>doubles</strong> resistance (\\(2R\\)).",
+          "ar": "المقاومة تتناسب طردياً مع الطول \\(R \\propto L\\)، فتتضاعف مرتين."
+        },
+        "hints": [
+          {
+            "en": "Recall R = ρ L / A.",
+            "ar": "تذكر عوامل المقاومة الكهربائية."
+          },
+          {
+            "en": "Length appears linearly in numerator.",
+            "ar": "الطول في البسط بأس واحد."
+          },
+          {
+            "en": "Conclude 2×.",
+            "ar": "تتضاعف مرتين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.3: An electron moves strictly parallel to uniform magnetic field lines. What is the magnetic force on it?",
+          "ar": "تمرين ٧.٣: تحرك إلكترون في مسار يوازي تماماً خطوط المجال المغناطيسي. كم تبلغ القوة المغناطيسية المؤثرة فيه؟"
+        },
+        "solution": {
+          "en": "Parallel velocity makes \\(\\theta = 0^\\circ \\Rightarrow \\sin 0^\\circ = 0\\), so \\(F = \\mathbf{0\\text{ N}}\\).",
+          "ar": "بما أن الحركة موازية للمجال فإن الزاوية صفر وجيبها صفر، لذا القوة \\(\\mathbf{0\\text{ N}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Identify θ = 0° for parallel vector.",
+            "ar": "الزاوية بين السرعة والمجال الموازي صفر."
+          },
+          {
+            "en": "Compute sin(0°).",
+            "ar": "جيب الصفر يساوي صفراً."
+          },
+          {
+            "en": "State 0 N.",
+            "ar": "تكون القوة منعدمة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.4: How is an ammeter always connected inside a DC circuit?",
+          "ar": "تمرين ٧.٤: كيف يجب توصيل جهاز الأميتر في الدائرة الكهربائية؟"
+        },
+        "solution": {
+          "en": "Connected <strong>in series</strong> with low internal resistance so the full branch current passes through without altering circuit load.",
+          "ar": "يُوصل دائماً <strong>على التوالي</strong> وتكون مقاومته الداخلية صغيرة جداً."
+        },
+        "hints": [
+          {
+            "en": "Series shares current; parallel shares voltage.",
+            "ar": "في التوالي يتساوى التيار وفي التوازي يتساوى الجهد."
+          },
+          {
+            "en": "Ammeter measures current flowing through a wire.",
+            "ar": "الأميتر يقيس شدة التيار."
+          },
+          {
+            "en": "Choose Series.",
+            "ar": "اختر التوالي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.5: A \\(2000\\text{ W}\\) AC runs for \\(5\\text{ hours}\\). How many kWh of energy are billed?",
+          "ar": "تمرين ٧.٥: يعمل مكيف قدرته \\(2000\\text{ W}\\) لمدة \\(5\\) ساعات. كم الطاقة المستهلكة بوحدة الكيلوواط·ساعة؟"
+        },
+        "solution": {
+          "en": "\\(P = 2\\text{ kW}\\), so \\(E = 2 \\times 5 = \\mathbf{10\\text{ kWh}}\\).",
+          "ar": "القدرة \\(2\\text{ kW}\\)، فتكون الطاقة \\(2 \\times 5 = \\mathbf{10\\text{ kWh}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert watts to kilowatts by dividing by 1000.",
+            "ar": "حوّل الواط إلى كيلوواط بالقسمة على ١٠٠٠."
+          },
+          {
+            "en": "Multiply kW by hours.",
+            "ar": "اضرب الكيلوواط في عدد الساعات."
+          },
+          {
+            "en": "Obtain 10 kWh.",
+            "ar": "الناتج ١٠ كيلوواط·ساعة."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Electrostatics & Fields",
+            "chapterId": "tphy-electro",
+            "trackId": "tahphys"
+          },
+          {
+            "label": "Quantum, Atomic & Nuclear Physics",
+            "chapterId": "tphy-modern",
+            "trackId": "tahphys"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Circuits & Electromagnetism (الدوائر والمغناطيسية)"
+    ],
+    "enabled": true
+  }
+}

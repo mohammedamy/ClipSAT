@@ -1,0 +1,648 @@
+{
+  "id": "tphy-kinematics",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Kinematics, Motion Graphs & Vectors",
+    "ar": "الحركة في بُعدين ومنحنيات الحركة والمتجهات"
+  },
+  "railLabel": {
+    "en": "1. Kinematics & Vectors",
+    "ar": "١. الحركة والمتجهات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "SAAT Physics — الفيزياء (التحصيلي العلمي)",
+    "badges": [
+      "Ch.1 الحركة والمتجهات",
+      "SAAT Physics"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Kinematics &amp; Vectors in SAAT Physics:</strong> Exam problems pair scalar-versus-vector definitions with motion-graph slopes and area-under-curve integrals. Reading the slope of position-time \\((x\\text{-}t)\\) vs. velocity-time \\((v\\text{-}t)\\) graphs without confusing displacement with total distance resolves over 12% of SAAT Mechanics questions cleanly in under 40 seconds.</p>",
+          "ar": "<p><strong>الحركة والمتجهات في التحصيلي:</strong> تتركز أسئلة قياس حول التمييز بين الكميات القياسية والمتجهة، وقراءة ميل منحنى الموقع والزمن \\((x\\text{-}t)\\) ومنحنى السرعة والزمن \\((v\\text{-}t)\\) ومساحة ما تحت المنحنى لإيجاد الإزاحة والمقذوفات بدقة دون آلة حاسبة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Core Definitions: Motion Equations & Vector Components",
+          "ar": "● القواعد الأساسية: معادلات الحركة بتسارع منتظم وتحليل المتجهات"
+        },
+        "body": {
+          "en": "<ul><li><strong>Constant Acceleration Equations:</strong> \\(v_f = v_i + at\\), \\(\\Delta x = v_i t + \\frac{1}{2}at^2\\), and \\(v_f^2 = v_i^2 + 2a\\Delta x\\).</li><li><strong>Projectile Independence:</strong> Horizontal velocity remains constant \\(v_x = v_0\\cos\\theta\\) (\\(a_x=0\\)), while vertical motion obeys free-fall \\(a_y = -g \\approx -9.8\\text{ or }-10\\text{ m/s}^2\\); time to apex is \\(t_{\\text{up}} = \\frac{v_0\\sin\\theta}{g}\\).</li><li><strong>Vector Resolution:</strong> A resultant of two perpendicular vectors \\(A\\) and \\(B\\) has magnitude \\(R = \\sqrt{A^2 + B^2}\\); with angle \\(\\theta\\), components are \\(A_x = A\\cos\\theta\\), \\(A_y = A\\sin\\theta\\).</li></ul>",
+          "ar": "<ul><li><strong>معادلات الحركة بتسارع ثابت:</strong> \\(v_f = v_i + at\\)، و\\(\\Delta x = v_i t + \\frac{1}{2}at^2\\)، و\\(v_f^2 = v_i^2 + 2a\\Delta x\\).</li><li><strong>استقلالية حركة المقذوفات:</strong> تبقى السرعة الأفقية ثابتة \\(v_x = v_0\\cos\\theta\\)، بينما تخضع المركبة الرأسية لتسارع الجاذبية \\(g\\) وزمن الصعود يساوي \\(t_{\\text{up}} = \\frac{v_0\\sin\\theta}{g}\\).</li><li><strong>محصلة متجهين متعامدين:</strong> تُحسب بنظرية فيثاغورس \\(R = \\sqrt{A^2 + B^2}\\).</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Topic Weight Inside SAAT Mechanics & Kinematics (%)",
+          "categories": [
+            "Graphs",
+            "Projectile",
+            "FreeFall",
+            "Vectors",
+            "Centrip"
+          ],
+          "labels": [
+            "Graphs",
+            "Projectile",
+            "FreeFall",
+            "Vectors",
+            "Centrip"
+          ],
+          "values": [
+            28,
+            22,
+            20,
+            18,
+            12
+          ]
+        },
+        "caption": {
+          "en": "Velocity-time curves, projectile symmetry, and perpendicular vector addition carry nearly 70% of Chapter 1 exam frequency.",
+          "ar": "منحنيات السرعة والزمن وتماثل المقذوفات والمتجهات المتعامدة تمثل النصيب الأكبر من أسئلة الباب الأول في التحصيلي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Graph Slope vs. Area Law:</strong> The slope of \\(x\\text{-}t\\) is instantaneous velocity; the slope of \\(v\\text{-}t\\) is acceleration; and the <em>signed area</em> under a \\(v\\text{-}t\\) curve equals displacement \\(\\Delta x\\). Always check axis labels first!</p>",
+          "ar": "<p><strong>قاعدة الميل والمساحة:</strong> ميل منحنى \\((x\\text{-}t)\\) يساوي السرعة، وميل منحنى \\((v\\text{-}t)\\) يساوي التسارع، بينما المساحة تحت منحنى \\((v\\text{-}t)\\) تساوي الإزاحة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Uniform Circular Motion & Relative Velocity Rule",
+          "ar": "📐 الحركة الدائرية المنتظمة والسرعة النسبية"
+        },
+        "body": {
+          "en": "<p>In uniform circular motion at speed \\(v\\) and radius \\(r\\), velocity is tangent while centripetal acceleration points radially inward: \\(a_c = \\frac{v^2}{r} = \\frac{4\\pi^2 r}{T^2}\\). Perpendicular relative velocities combine via \\(\\sqrt{v_1^2+v_2^2}\\).</p>",
+          "ar": "<p>في الحركة الدائرية المنتظمة يظل مقدار السرعة ثابتاً ولكن الاتجاه يتغير باستمرار نحو المركز بتسارع مركزي \\(a_c = \\frac{v^2}{r} = \\frac{4\\pi^2 r}{T^2}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Projectile Trajectory & Vector Range Simulator",
+          "ar": "⊙ مستكشف · محاكي مسار المقذوفات ومدى الطيران"
+        },
+        "canvasId": "tphyKinCanvas",
+        "ariaLabel": {
+          "en": "Interactive projectile trajectory and kinematics explorer",
+          "ar": "مستكشف تفاعلي لمسار المقذوفات وزمن التحليق"
+        },
+        "dataPanel": {
+          "btnId": "tphyKinDataBtn",
+          "panelId": "tphyKinDataPanel",
+          "descId": "tphyKinDataDesc",
+          "rowsId": "tphyKinDataRows",
+          "caption": {
+            "en": "Launch speed, angle, max height, and range table",
+            "ar": "جدول معطيات الإطلاق وأقصى ارتفاع والمدى الأفقي"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "tphyKinV0",
+            "label": {
+              "en": "Launch Speed <b>\\(v_0\\)</b>",
+              "ar": "سرعة الإطلاق <b>\\(v_0\\)</b>"
+            },
+            "min": 10,
+            "max": 50,
+            "value": 20,
+            "step": 5,
+            "valueDisplayId": "tphyKinV0V",
+            "valueDisplay": "20 m/s",
+            "ariaLabel": {
+              "en": "Initial launch speed",
+              "ar": "سرعة الإطلاق"
+            }
+          },
+          {
+            "id": "tphyKinAng",
+            "label": {
+              "en": "Angle <b>\\(\\theta\\)</b>",
+              "ar": "زاوية القذف <b>\\(\\theta\\)</b>"
+            },
+            "min": 15,
+            "max": 75,
+            "value": 45,
+            "step": 15,
+            "valueDisplayId": "tphyKinAngV",
+            "valueDisplay": "45°",
+            "ariaLabel": {
+              "en": "Launch angle in degrees",
+              "ar": "زاوية القذف"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "tphyKinHmax",
+            "label": {
+              "en": "Max Height H",
+              "ar": "أقصى ارتفاع"
+            },
+            "colorClass": "indigo",
+            "value": "10.0 m"
+          },
+          {
+            "id": "tphyKinTflight",
+            "label": {
+              "en": "Flight Time T",
+              "ar": "زمن التحليق"
+            },
+            "colorClass": "amber",
+            "value": "2.83 s"
+          },
+          {
+            "id": "tphyKinRange",
+            "label": {
+              "en": "Range R",
+              "ar": "المدى الأفقي"
+            },
+            "value": "40.0 m"
+          }
+        ],
+        "note": {
+          "en": "Notice how θ = 45° maximizes horizontal range, while complementary angles like 30° and 60° yield identical ranges.",
+          "ar": "لاحظ أن الزاوية ٤٥° تعطي أكبر مدى أفقي، بينما الزاويتان المتتامتان كـ ٣٠° و٦٠° تعطيان المدى نفسه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Parabolic Projectile Curve Graph y(x) for θ = 45°",
+          "xl": [
+            0,
+            45
+          ],
+          "yl": [
+            0,
+            14
+          ],
+          "fns": [
+            "x - 0.025*x*x"
+          ],
+          "pts": [
+            [
+              20,
+              10
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Parabolic projectile graph showing symmetric ascent and descent: vertical velocity drops to zero at the vertex (x = 20 m, H = 10 m) while horizontal speed stays constant.",
+          "ar": "منحنى حركة مقذوف متماثل؛ تنعدم المركبة الرأسية للسرعة عند أقصى ارتفاع بينما تظل السرعة الأفقية ثابتة طوال المسار."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Free-Fall Symmetry Shortcut:</strong> For an object thrown straight upward, ascent time equals descent time back to launch level, and speed returning to launch height equals initial speed magnitude.</p>",
+          "ar": "<p><strong>تماثل السقوط الحر:</strong> عند قذف جسم رأسياً للأعلى فإن زمن الصعود يساوي زمن الهبوط إلى المستوى نفسه، ومقدار سرعة العودة يساوي سرعة القذف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ SAAT Trap: Velocity Zero vs. Acceleration Zero at Peak",
+          "ar": "⚠️ فخ تحصيلي شائع: انعدام السرعة لا يعني انعدام التسارع"
+        },
+        "body": {
+          "en": "<p>At the top of a vertical throw, instantaneous vertical velocity \\(v_y = 0\\), <strong>NOT acceleration</strong>! Gravity continues acting downward at \\(a = -9.8\\text{ m/s}^2\\) throughout the entire flight.</p>",
+          "ar": "<p>عند أقصى ارتفاع لمقذوف رأسي تصبح السرعة اللحظية صفراً فقط، أما التسارع فلا ينعدم أبداً بل يظل مساوياً لتسارع الجاذبية الأرضية \\(-9.8\\text{ m/s}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Derivation: Time-Independent Kinematic Identity",
+          "ar": "◆ استنتاج معادلة الحركة الخالية من الزمن"
+        },
+        "body": {
+          "en": "<p>Eliminating \\(t = \\frac{v_f - v_i}{a}\\) inside \\(\\Delta x = \\frac{v_i+v_f}{2}\\cdot t\\) immediately yields \\(v_f^2 - v_i^2 = 2a\\Delta x\\).</p>",
+          "ar": "<p>بتعويض الزمن \\(t = \\frac{v_f - v_i}{a}\\) في علاقة الإزاحة بالسرعة المتوسطة نصل مباشرة إلى \\(v_f^2 = v_i^2 + 2a\\Delta x\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Essential Motion Graph & Vector Reference Summary",
+          "ar": "ملخص قراءة منحنيات الحركة وقوانين المتجهات"
+        },
+        "columns": [
+          {
+            "en": "Concept",
+            "ar": "المفهوم"
+          },
+          {
+            "en": "Formula / Property",
+            "ar": "العلاقة / القاعدة"
+          },
+          {
+            "en": "SAAT Unit",
+            "ar": "الوحدة الدولية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "x-t Graph Slope",
+              "ar": "ميل منحنى الموقع-الزمن"
+            },
+            {
+              "en": "Instantaneous velocity v",
+              "ar": "السرعة اللحظية"
+            },
+            {
+              "en": "m/s",
+              "ar": "م/ث"
+            }
+          ],
+          [
+            {
+              "en": "v-t Graph Slope",
+              "ar": "ميل منحنى السرعة-الزمن"
+            },
+            {
+              "en": "Instantaneous acceleration a",
+              "ar": "التسارع اللحظي"
+            },
+            {
+              "en": "m/s²",
+              "ar": "م/ث²"
+            }
+          ],
+          [
+            {
+              "en": "v-t Graph Area",
+              "ar": "المساحة تحت منحنى السرعة-الزمن"
+            },
+            {
+              "en": "Net displacement Δx",
+              "ar": "الإزاحة الكلية"
+            },
+            {
+              "en": "m",
+              "ar": "متر"
+            }
+          ],
+          [
+            {
+              "en": "Pythagorean Resultant",
+              "ar": "محصلة متجهين متعامدين"
+            },
+            {
+              "en": "R = √(A² + B²)",
+              "ar": "جذر مجموع المربعين"
+            },
+            {
+              "en": "Vector unit",
+              "ar": "نفس الوحدة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.A — Velocity-Time Trapezoid Displacement",
+          "ar": "مثال محلول ١.أ — الإزاحة من منحنى السرعة والزمن"
+        },
+        "problem": {
+          "en": "A car starts from rest and accelerates uniformly to \\(20\\text{ m/s}\\) in \\(4\\text{ s}\\), then travels at constant speed for \\(6\\text{ s}\\). Find total displacement.",
+          "ar": "انطلقت سيارة من السكون بتسارع منتظم لتصل سرعتها إلى \\(20\\text{ m/s}\\) خلال \\(4\\text{ s}\\)، ثم سارت بسرعة ثابتة لمدة \\(6\\text{ s}\\). احسب الإزاحة الكلية."
+        },
+        "solution": {
+          "en": "Area 1 (triangle): \\(\\frac{1}{2}(4)(20) = 40\\text{ m}\\). Area 2 (rectangle): \\(6 \\times 20 = 120\\text{ m}\\). Total \\(\\Delta x = 40 + 120 = \\mathbf{160\\text{ m}}\\).",
+          "ar": "مساحة المثلث الأول \\(\\frac{1}{2}\\times 4 \\times 20 = 40\\text{ m}\\)، ومساحة المستطيل \\(6\\times 20 = 120\\text{ m}\\)، فتكون الإزاحة الكلية \\(160\\text{ m}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.B — Perpendicular Vector Resultant",
+          "ar": "مثال محلول ١.ب — محصلة متجهين متعامدين"
+        },
+        "problem": {
+          "en": "A hiker walks \\(9\\text{ km}\\) east and \\(12\\text{ km}\\) north. Find the magnitude of net displacement.",
+          "ar": "قطع متسابق \\(9\\text{ km}\\) شرقاً ثم \\(12\\text{ km}\\) شمالاً. ما مقدار إزاحته الكلية؟"
+        },
+        "solution": {
+          "en": "Notice the \\(3\\text{-}4\\text{-}5\\) multiple: \\(R = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = \\mathbf{15\\text{ km}}\\).",
+          "ar": "باستخدام فيثاغورس (ثلاثية \\(3\\text{-}4\\text{-}5\\)): \\(R = \\sqrt{9^2 + 12^2} = \\mathbf{15\\text{ km}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.C — Vertical Free-Fall Apex Height",
+          "ar": "مثال محلول ١.ج — أقصى ارتفاع في القذف الرأسي"
+        },
+        "problem": {
+          "en": "A ball is thrown vertically upward at \\(v_i = 30\\text{ m/s}\\) (use \\(g = 10\\text{ m/s}^2\\)). Find its maximum height.",
+          "ar": "قُذفت كرة رأسياً للأعلى بسرعة ابتدائية \\(30\\text{ m/s}\\) (باعتبار \\(g = 10\\text{ m/s}^2\\)). ما أقصى ارتفاع تصل إليه؟"
+        },
+        "solution": {
+          "en": "At peak \\(v_f = 0\\). Using \\(0^2 = 30^2 - 2(10)H\\), we get \\(H = \\frac{900}{20} = \\mathbf{45\\text{ m}}\\).",
+          "ar": "عند أقصى ارتفاع \\(v_f = 0\\)، إذن \\(H = \\frac{v_i^2}{2g} = \\frac{900}{20} = \\mathbf{45\\text{ m}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.D — Centripetal Acceleration Scaling",
+          "ar": "مثال محلول ١.د — مضاعفة التسارع المركزي"
+        },
+        "problem": {
+          "en": "A car rounds a circular track of radius \\(r = 25\\text{ m}\\) at speed \\(v = 10\\text{ m/s}\\). Compute its centripetal acceleration.",
+          "ar": "تسير سيارة في مسار دائري نصف قطره \\(25\\text{ m}\\) بسرعة ثابتة \\(10\\text{ m/s}\\). احسب التسارع المركزي."
+        },
+        "solution": {
+          "en": "Apply \\(a_c = \\frac{v^2}{r} = \\frac{10^2}{25} = \\frac{100}{25} = \\mathbf{4\\text{ m/s}^2}\\).",
+          "ar": "بتطبيق القانون \\(a_c = \\frac{v^2}{r} = \\frac{100}{25} = \\mathbf{4\\text{ m/s}^2}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.1: A particle accelerates uniformly from \\(4\\text{ m/s}\\) to \\(22\\text{ m/s}\\) in \\(6\\text{ s}\\). Find its acceleration.",
+          "ar": "تمرين ١.١: تتسارع سيارة بانتظام من \\(4\\text{ m/s}\\) إلى \\(22\\text{ m/s}\\) خلال \\(6\\text{ s}\\). أوجد تسارعها."
+        },
+        "solution": {
+          "en": "\\(a = \\frac{22 - 4}{6} = \\mathbf{3\\text{ m/s}^2}\\).",
+          "ar": "\\(a = \\frac{22-4}{6} = \\mathbf{3\\text{ m/s}^2}\\)."
+        },
+        "hints": [
+          {
+            "en": "Subtract initial from final speed.",
+            "ar": "اطرح السرعة الابتدائية من النهائية."
+          },
+          {
+            "en": "Divide velocity change by time.",
+            "ar": "اقسم التغير في السرعة على الزمن."
+          },
+          {
+            "en": "Verify units are m/s².",
+            "ar": "تأكد أن الوحدة متر لكل ثانية مربعة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.2: A stone drops from rest for \\(3\\text{ s}\\) (\\(g = 10\\text{ m/s}^2\\)). How far does it fall?",
+          "ar": "تمرين ١.٢: سقط جسم من السكون لمدة \\(3\\text{ s}\\) (باعتبار \\(g=10\\text{ m/s}^2\\)). ما المسافة المقطوعة؟"
+        },
+        "solution": {
+          "en": "\\(d = \\frac{1}{2}gt^2 = 0.5(10)(3^2) = \\mathbf{45\\text{ m}}\\).",
+          "ar": "\\(d = \\frac{1}{2}\\times 10 \\times 9 = \\mathbf{45\\text{ m}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Initial velocity from rest is zero.",
+            "ar": "السرعة الابتدائية من السكون تساوي صفراً."
+          },
+          {
+            "en": "Use d = 0.5 g t².",
+            "ar": "استخدم علاقة السقوط الحر."
+          },
+          {
+            "en": "Square 3 before multiplying by 5.",
+            "ar": "ربّع الزمن ثم اضرب في ٥."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.3: Two forces of \\(6\\text{ N}\\) and \\(8\\text{ N}\\) act at \\(90^\\circ\\). Find their resultant.",
+          "ar": "تمرين ١.٣: تؤثر قوتان متعامدتان مقدارهما \\(6\\text{ N}\\) و\\(8\\text{ N}\\) على جسم. ما مقدار محصلتهما؟"
+        },
+        "solution": {
+          "en": "\\(R = \\sqrt{6^2 + 8^2} = \\sqrt{100} = \\mathbf{10\\text{ N}}\\).",
+          "ar": "\\(R = \\sqrt{36 + 64} = \\mathbf{10\\text{ N}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recognize 90° angle uses Pythagorean theorem.",
+            "ar": "المتجهان المتعامدان يطبق لهما فيثاغورس."
+          },
+          {
+            "en": "Compute 36 + 64.",
+            "ar": "احسب مجموع المربعين."
+          },
+          {
+            "en": "Take the square root of 100.",
+            "ar": "خذ الجذر التربيعي للناتج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.4: A cyclist moves north at \\(6\\text{ m/s}\\) for \\(5\\text{ s}\\) then turns back south at \\(6\\text{ m/s}\\) for \\(5\\text{ s}\\). Find net displacement.",
+          "ar": "تمرين ١.٤: تحرك دراج شمالاً بسرعة \\(6\\text{ m/s}\\) لمدة \\(5\\text{ s}\\) ثم عاد جنوباً بالسرعة والزمن نفسهما. ما إزاحته النهائية؟"
+        },
+        "solution": {
+          "en": "Displacement returns to start: \\(+30\\text{ m} - 30\\text{ m} = \\mathbf{0\\text{ m}}\\) (even though distance is \\(60\\text{ m}\\)).",
+          "ar": "عاد لنقطة البداية فتكون الإزاحة النهائية \\(+30 - 30 = \\mathbf{0\\text{ m}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Displacement depends only on start and end position.",
+            "ar": "الإزاحة تعتمد على نقطة البداية والنهاية فقط."
+          },
+          {
+            "en": "Compute +30 m north and -30 m south.",
+            "ar": "احسب الإزاحة الموجبة شمالاً والسالبة جنوباً."
+          },
+          {
+            "en": "Add vector displacements with signs.",
+            "ar": "اجمع الإزاحتين بإشارتهما."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.5: If projectile speed \\(v_0\\) doubles at the same launch angle, by what factor does horizontal range increase?",
+          "ar": "تمرين ١.٥: إذا تضاعفت سرعة إطلاق مقذوف (مرتين) بالزاوية نفسها، فكم مرة يتضاعف مداه الأفقي؟"
+        },
+        "solution": {
+          "en": "Since \\(R = \\frac{v_0^2 \\sin 2\\theta}{g}\\), doubling \\(v_0\\) increases range by \\(2^2 = \\mathbf{4\\text{ times}}\\).",
+          "ar": "المدى الأفقي يتناسب طردياً مع مربع السرعة \\(v_0^2\\)، لذا يتضاعف \\(2^2 = \\mathbf{4}\\) مرات."
+        },
+        "hints": [
+          {
+            "en": "Write the horizontal range formula R = v₀² sin(2θ) / g.",
+            "ar": "اكتب معادلة المدى الأفقي للمقذوف."
+          },
+          {
+            "en": "Look at the exponent on v₀.",
+            "ar": "انظر إلى أس السرعة الابتدائية."
+          },
+          {
+            "en": "Compute 2².",
+            "ar": "ربّع معامل المضاعفة ٢."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📖 Saudi ETEC / Qiyas SAAT Tahsili Physics — Complete 8-Chapter Map",
+        "note": "Eight rigorous bilingual chapters covering 100% of Saudi Secondary Pathways Physics 1, 2, and 3 tested in Qiyas SAAT (1,280 verified bank items).",
+        "rows": [
+          {
+            "topic": "Ch.1 Kinematics, Motion Graphs & Vectors",
+            "barPercent": 14,
+            "pctText": "~14%",
+            "tags": [
+              {
+                "text": "tphy-kinematics",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.2 Newton’s Laws, Friction & Gravitation",
+            "barPercent": 14,
+            "pctText": "~14%",
+            "tags": [
+              {
+                "text": "tphy-forces",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.3 Work, Energy, Power & Momentum",
+            "barPercent": 13,
+            "pctText": "~13%",
+            "tags": [
+              {
+                "text": "tphy-energy",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.4 Fluids, Pressure & Thermodynamics",
+            "barPercent": 12,
+            "pctText": "~12%",
+            "tags": [
+              {
+                "text": "tphy-thermo",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.5 Waves, Sound, Mirrors & Lenses",
+            "barPercent": 13,
+            "pctText": "~13%",
+            "tags": [
+              {
+                "text": "tphy-waves",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.6 Electrostatics & Coulomb Fields",
+            "barPercent": 11,
+            "pctText": "~11%",
+            "tags": [
+              {
+                "text": "tphy-electro",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.7 DC Circuits & Electromagnetism",
+            "barPercent": 12,
+            "pctText": "~12%",
+            "tags": [
+              {
+                "text": "tphy-circuits",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          },
+          {
+            "topic": "Ch.8 Quantum, Photoelectric & Nuclear Physics",
+            "barPercent": 11,
+            "pctText": "~11%",
+            "tags": [
+              {
+                "text": "tphy-modern",
+                "className": "sat-tag",
+                "style": "font-size:11px"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Newton's Laws & Gravitation",
+            "chapterId": "tphy-forces",
+            "trackId": "tahphys"
+          },
+          {
+            "label": "SAAT Mathematics Vectors & Dot Product",
+            "chapterId": "tah-vectors",
+            "trackId": "tahsili"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Kinematics & Vectors (الحركة والمتجهات)"
+    ],
+    "enabled": true
+  }
+}

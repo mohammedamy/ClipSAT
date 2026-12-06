@@ -239,7 +239,9 @@
      ═══════════════════════════════════════════════════════════════════════════ */
   function _rerenderKaTeX(el){
     if(!el) return;
-    if(typeof window.renderMathInElement === 'function'){
+    if(typeof window.CSRenderMathIn === 'function'){
+      window.CSRenderMathIn(el);
+    } else if(typeof window.renderMathInElement === 'function'){
       try {
         window.renderMathInElement(el, {
           delimiters: [
@@ -247,12 +249,11 @@
             {left: '\\[', right: '\\]', display: true},
             {left: '\\(', right: '\\)', display: false}
           ],
+          ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+          output: 'html',
           throwOnError: false
         });
       } catch(e){}
-    }
-    if(window.MathJax && typeof MathJax.typesetPromise === 'function'){
-      MathJax.typesetPromise([el]).catch(function(){});
     }
   }
 

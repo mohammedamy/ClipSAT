@@ -72,7 +72,7 @@ D["qudv-about"] = [
     "ti": "GAT Verbal Blueprint, CBT Pacing & Elimination Tactics · Drill 4",
     "ti_ar": "نظام القسم اللفظي في القدرات واستراتيجيات الحل السريع · تدريب 4",
     "q": "A 150-question diagnostic mock (#55) displays Verbal shares in the pie chart (Analogies 32%, Completion 18%, Context Error 18%, Reading 32%). How many questions belong to Reading Comprehension?",
-    "q_ar": "في اختبار تجريبي مكون من 150 سؤالاً (النموذج 55) يوزع الرسم الدائري المهارات إلى: التناظر 32%، إكمال الجمل 18%، الخطأ السياقي 18%، واستيعاب المقروء 32%. كم سؤالاً يخص استيعاب المقروء؟",
+    "q_ar": "في اختبار تجريبي مكون من 150 سؤالاً (النموذج 55) يوزع الرسم الدائري المهارات إلى: التناظر 32٪، إكمال الجمل 18٪، الخطأ السياقي 18٪، واستيعاب المقروء 32٪. كم سؤالاً يخص استيعاب المقروء؟",
     "o": [
       "\\(49\\)",
       "\\(47\\)",
@@ -273,13 +273,13 @@ D["qudv-analogies"] = [
     "t": "qc",
     "ti": "Verbal Analogies · Drill 1",
     "ti_ar": "التناظر اللفظي وعلاقات قياس الـ ٢٥ المعتمدة · تدريب 1",
-    "q": "Preserve both relation class and right-to-left order for <strong>إِصْبَع : يَد</strong> (Finger : Hand).",
+    "q": "Preserve both relation class and right-to-left order for <strong>Finger : Hand</strong>.",
     "q_ar": "حافظ على نوع العلاقة واتجاهها الصحيحين لـ <strong>إِصْبَع : يَد</strong>.",
     "o": [
-      "Comb : Tooth (مِشْط : سِنّ)",
-      "Scissors : Cloth (مِقَصّ : قُمَاش)",
-      "Wheat : Bread (قَمْح : خُبْز)",
-      "Tooth : Comb (سِنّ : مِشْط)"
+      "Comb : Tooth",
+      "Scissors : Cloth",
+      "Wheat : Bread",
+      "Tooth : Comb"
     ],
     "o_ar": [
       "مِشْط : سِنّ",
@@ -295,13 +295,13 @@ D["qudv-analogies"] = [
     "t": "qc",
     "ti": "Verbal Analogies · Drill 2",
     "ti_ar": "التناظر اللفظي وعلاقات قياس الـ ٢٥ المعتمدة · تدريب 2",
-    "q": "Identify the verbal pair carrying the exact same relation and direction as <strong>اِجْتِهَاد : تَفَوُّق</strong> (Diligence : Excellence).",
+    "q": "Identify the verbal pair carrying the exact same relation and direction as <strong>Diligence : Excellence</strong>.",
     "q_ar": "اختر الزوج المماثل في نوع العلاقة واتجاهها لـ <strong>اِجْتِهَاد : تَفَوُّق</strong>.",
     "o": [
-      "Lightning : Thunder (بَرْق : رَعْد)",
-      "Thunder : Lightning (رَعْد : بَرْق)",
-      "Generosity : Bounty (كَرَم : جُود)",
-      "Water : Ice (مَاء : ثَلْج)"
+      "Lightning : Thunder",
+      "Thunder : Lightning",
+      "Generosity : Bounty",
+      "Water : Ice"
     ],
     "o_ar": [
       "بَرْق : رَعْد",
@@ -317,13 +317,13 @@ D["qudv-analogies"] = [
     "t": "qc",
     "ti": "Verbal Analogies · Drill 3",
     "ti_ar": "التناظر اللفظي وعلاقات قياس الـ ٢٥ المعتمدة · تدريب 3",
-    "q": "Using the relationship analysis table, Determine the authentic Qiyas analogy match for <strong>طَاعَة : رِضَا</strong> (Obedience : Contentment).",
+    "q": "Using the relationship analysis table, Determine the authentic Qiyas analogy match for <strong>Obedience : Contentment</strong>.",
     "q_ar": "وفق الجدول المرجعي للعلاقة، حدّد النظير الأدق للعلاقة في <strong>طَاعَة : رِضَا</strong>.",
     "o": [
-      "Regret : Anger (نَدَم : غَضَب)",
-      "Anger : Regret (غَضَب : نَدَم)",
-      "Quiet : Calm (سُكُوت : هُدُوء)",
-      "Night : Day (لَيْل : نَهَار)"
+      "Regret : Anger",
+      "Anger : Regret",
+      "Quiet : Calm",
+      "Night : Day"
     ],
     "o_ar": [
       "نَدَم : غَضَب",
@@ -339,13 +339,13 @@ D["qudv-analogies"] = [
     "t": "qc",
     "ti": "Verbal Analogies · Drill 4",
     "ti_ar": "التناظر اللفظي وعلاقات قياس الـ ٢٥ المعتمدة · تدريب 4",
-    "q": "Match the exact semantic bridge linking <strong>مِنْظَار : رُؤْيَة</strong> (Telescope : Viewing).",
+    "q": "Match the exact semantic bridge linking <strong>Telescope : Viewing</strong>.",
     "q_ar": "طابق جملة العلاقة الموحدة لثنائية <strong>مِنْظَار : رُؤْيَة</strong>.",
     "o": [
-      "Pressing : Iron (كَيّ : مِكْوَاة)",
-      "Wheat : Bread (قَمْح : خُبْز)",
-      "Iron : Pressing (مِكْوَاة : كَيّ)",
-      "Doctor : Stethoscope (طَبِيب : سَمَّاعَة)"
+      "Pressing : Iron",
+      "Wheat : Bread",
+      "Iron : Pressing",
+      "Doctor : Stethoscope"
     ],
     "o_ar": [
       "كَيّ : مِكْوَاة",
@@ -361,13 +361,13 @@ D["qudv-analogies"] = [
     "t": "qc",
     "ti": "Verbal Analogies · Drill 5",
     "ti_ar": "التناظر اللفظي وعلاقات قياس الـ ٢٥ المعتمدة · تدريب 5",
-    "q": "Preserve both relation class and right-to-left order for <strong>خَوْف : هَلَع</strong> (Fear : Panic).",
+    "q": "Preserve both relation class and right-to-left order for <strong>Fear : Panic</strong>.",
     "q_ar": "حافظ على نوع العلاقة واتجاهها الصحيحين لـ <strong>خَوْف : هَلَع</strong>.",
     "o": [
-      "Refutation : Doubt (تَكْذِيب : شَكّ)",
-      "Water : Ice (مَاء : ثَلْج)",
-      "Scabbard : Sword (غَمْد : سَيْف)",
-      "Doubt : Refutation (شَكّ : تَكْذِيب)"
+      "Refutation : Doubt",
+      "Water : Ice",
+      "Scabbard : Sword",
+      "Doubt : Refutation"
     ],
     "o_ar": [
       "تَكْذِيب : شَكّ",
@@ -541,13 +541,13 @@ D["qudv-completion"] = [
     "t": "qc",
     "ti": "Sentence Completion & Logical Discourse Connectors · Drill 1",
     "ti_ar": "إكمال الجمل والروابط المنطقية والسياقية · تدريب 1",
-    "q": "In educational guidance on Qiyas GAT: Complete both blanks cleanly: \"Sound ___ planning marks the first stride toward ___ lofty goals.\" — \"يُعدّ التخطيطُ ___ أول خطوة نحو ___ الأهداف الكبرى.\"",
+    "q": "In educational guidance on Qiyas GAT: Complete both blanks cleanly: \"Sound ___ planning marks the first stride toward ___ lofty goals.\"",
     "q_ar": "في الإرشاد التربوي لاختبار القدرات: أكمل الفراغين بما يستقيم به المعنى: \"يُعدّ التخطيطُ ___ أول خطوة نحو ___ الأهداف الكبرى.\"",
     "o": [
-      "Random — Neglecting (العشوائي — إهمال)",
-      "Hasty — Wrecking (المتسرع — هدم)",
-      "Vague — Delaying (الغامض — تأخير)",
-      "Strategic — Achieving (السليم — تحقيق)"
+      "Random — Neglecting",
+      "Hasty — Wrecking",
+      "Vague — Delaying",
+      "Strategic — Achieving"
     ],
     "o_ar": [
       "العشوائي — إهمال",
@@ -556,20 +556,20 @@ D["qudv-completion"] = [
       "السليم — تحقيق"
     ],
     "a": 3,
-    "ex": "Discourse connectors and grammatical agreement confirm \"Strategic — Achieving\" (السليم — تحقيق) satisfies both clauses cleanly without polarity contradiction.",
+    "ex": "Discourse connectors and grammatical agreement confirm \"Strategic — Achieving\" satisfies both clauses cleanly without polarity contradiction.",
     "ex_ar": "الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (السليم — تحقيق)."
   },
   {
     "t": "qc",
     "ti": "Sentence Completion & Logical Discourse Connectors · Drill 2",
     "ti_ar": "إكمال الجمل والروابط المنطقية والسياقية · تدريب 2",
-    "q": "According to a Saudi cultural symposium quote: Complete both blanks cleanly: \"Reading is nourishment for ___, through which intellect broadens and ___ flourishes.\" — \"القراءةُ غذاءُ ___، بها تتّسعُ المداركُ وتنمو ___.\"",
+    "q": "According to a Saudi cultural symposium quote: Complete both blanks cleanly: \"Reading is nourishment for ___, through which intellect broadens and ___ flourishes.\"",
     "q_ar": "وفق مأثور ندوة الثقافة والفكر: أكمل الفراغين بما يستقيم به المعنى: \"القراءةُ غذاءُ ___، بها تتّسعُ المداركُ وتنمو ___.\"",
     "o": [
-      "Mind — Knowledge (العقل — المعرفة)",
-      "Stomach — Muscles (المعدة — العضلات)",
-      "Body — Noise (الجسد — الضوضاء)",
-      "Money — Loss (المال — الخسارة)"
+      "Mind — Knowledge",
+      "Stomach — Muscles",
+      "Body — Noise",
+      "Money — Loss"
     ],
     "o_ar": [
       "العقل — المعرفة",
@@ -578,20 +578,20 @@ D["qudv-completion"] = [
       "المال — الخسارة"
     ],
     "a": 0,
-    "ex": "Discourse connectors and grammatical agreement confirm \"Mind — Knowledge\" (العقل — المعرفة) satisfies both clauses cleanly without polarity contradiction.",
+    "ex": "Discourse connectors and grammatical agreement confirm \"Mind — Knowledge\" satisfies both clauses cleanly without polarity contradiction.",
     "ex_ar": "الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (العقل — المعرفة)."
   },
   {
     "t": "qc",
     "ti": "Sentence Completion & Logical Discourse Connectors · Drill 3",
     "ti_ar": "إكمال الجمل والروابط المنطقية والسياقية · تدريب 3",
-    "q": "According to a Saudi cultural symposium quote: Complete both blanks cleanly: \"Cultivating ___ skills is essential to pace rapid workplace ___.\" — \"تنميةُ المهارات ___ شرطٌ أساس لمواكبة ___ المتسارعة في العمل.\"",
+    "q": "According to a Saudi cultural symposium quote: Complete both blanks cleanly: \"Cultivating ___ skills is essential to pace rapid workplace ___.\"",
     "q_ar": "وفق مأثور ندوة الثقافة والفكر: أكمل الفراغين بما يستقيم به المعنى: \"تنميةُ المهارات ___ شرطٌ أساس لمواكبة ___ المتسارعة في العمل.\"",
     "o": [
-      "Obsolete — Limits (البائدة — القيود)",
-      "Digital — Shifts (الرقمية — التحولات)",
-      "Flawed — Barriers (الخاطئة — العقبات)",
-      "Rigid — Outages (الجامدة — الأعطال)"
+      "Obsolete — Limits",
+      "Digital — Shifts",
+      "Flawed — Barriers",
+      "Rigid — Outages"
     ],
     "o_ar": [
       "البائدة — القيود",
@@ -600,20 +600,20 @@ D["qudv-completion"] = [
       "الجامدة — الأعطال"
     ],
     "a": 1,
-    "ex": "Discourse connectors and grammatical agreement confirm \"Digital — Shifts\" (الرقمية — التحولات) satisfies both clauses cleanly without polarity contradiction.",
+    "ex": "Discourse connectors and grammatical agreement confirm \"Digital — Shifts\" satisfies both clauses cleanly without polarity contradiction.",
     "ex_ar": "الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (الرقمية — التحولات)."
   },
   {
     "t": "qc",
     "ti": "Sentence Completion & Logical Discourse Connectors · Drill 4",
     "ti_ar": "إكمال الجمل والروابط المنطقية والسياقية · تدريب 4",
-    "q": "In leadership and institutional excellence training: Complete both blanks cleanly: \"Chasing others’ approval brings ___, while contentment brings ___.\" — \"من راقب الناس ___ همّاً، ومن رضي بقضاء الله عاش ___.\"",
+    "q": "In leadership and institutional excellence training: Complete both blanks cleanly: \"Chasing others’ approval brings ___, while contentment brings ___.\"",
     "q_ar": "في تأهيل القيادات والتميز المؤسسي: أكمل الفراغين بما يستقيم به المعنى: \"من راقب الناس ___ همّاً، ومن رضي بقضاء الله عاش ___.\"",
     "o": [
-      "Wins — Sorrowful (نال — حزيناً)",
-      "Grows — Anxious (ازداد — قلقاً)",
-      "Distress — Joyful (مات — سعيداً)",
-      "Rests — Wretched (ارتاح — شقياً)"
+      "Wins — Sorrowful",
+      "Grows — Anxious",
+      "Distress — Joyful",
+      "Rests — Wretched"
     ],
     "o_ar": [
       "نال — حزيناً",
@@ -622,20 +622,20 @@ D["qudv-completion"] = [
       "ارتاح — شقياً"
     ],
     "a": 2,
-    "ex": "Discourse connectors and grammatical agreement confirm \"Distress — Joyful\" (مات — سعيداً) satisfies both clauses cleanly without polarity contradiction.",
+    "ex": "Discourse connectors and grammatical agreement confirm \"Distress — Joyful\" satisfies both clauses cleanly without polarity contradiction.",
     "ex_ar": "الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (مات — سعيداً)."
   },
   {
     "t": "qc",
     "ti": "Sentence Completion & Logical Discourse Connectors · Drill 5",
     "ti_ar": "إكمال الجمل والروابط المنطقية والسياقية · تدريب 5",
-    "q": "From modern Arabic socioeconomic commentary: Complete both blanks cleanly: \"Diversifying ___ streams shields nations from abrupt market ___.\" — \"تنويعُ مصادر ___ يحمي الاقتصاد من ___ الأسواق العالمية.\"",
+    "q": "From modern Arabic socioeconomic commentary: Complete both blanks cleanly: \"Diversifying ___ streams shields nations from abrupt market ___.\"",
     "q_ar": "من مقالات الفكر الاجتماعي والاقتصادي: أكمل الفراغين بما يستقيم به المعنى: \"تنويعُ مصادر ___ يحمي الاقتصاد من ___ الأسواق العالمية.\"",
     "o": [
-      "Debt — Recovery (الديون — انتعاش)",
-      "Waste — Boom (الهدر — ازدهار)",
-      "Unemployment — Growth (البطالة — نمو)",
-      "Revenue — Volatility (الدخل — تقلّبات)"
+      "Debt — Recovery",
+      "Waste — Boom",
+      "Unemployment — Growth",
+      "Revenue — Volatility"
     ],
     "o_ar": [
       "الديون — انتعاش",
@@ -644,7 +644,7 @@ D["qudv-completion"] = [
       "الدخل — تقلّبات"
     ],
     "a": 3,
-    "ex": "Discourse connectors and grammatical agreement confirm \"Revenue — Volatility\" (الدخل — تقلّبات) satisfies both clauses cleanly without polarity contradiction.",
+    "ex": "Discourse connectors and grammatical agreement confirm \"Revenue — Volatility\" satisfies both clauses cleanly without polarity contradiction.",
     "ex_ar": "الروابط المنطقية والتوافق الدلالي بين شطري العبارة يثبتان صحة البديل (الدخل — تقلّبات)."
   },
   {
@@ -706,7 +706,7 @@ D["qudv-completion"] = [
       },
       {
         "l": "Strategy Focus 2",
-        "r": "Worked Example 2.B — Contrastive Pivot (\"رغم ... إلا أن\")"
+        "r": "Worked Example 2.B — Contrastive Pivot (\"Despite ... nevertheless\")"
       },
       {
         "l": "Strategy Focus 3",
@@ -809,13 +809,13 @@ D["qudv-context-error"] = [
     "t": "qc",
     "ti": "Contextual Error & Semantic Polarity Inversion · Drill 1",
     "ti_ar": "الخطأ السياقي واكتشاف المفردة المعكوسة · تدريب 1",
-    "q": "During Proverb Screening (#4), identify the SINGLE bracketed word breaking contextual truth: \"Who seeks [eminence] keeps [vigil], and whoever [increases] productive effort [lessens] output.\" — \"من طلب [العلا] سهر [الليالي]، ومن [كثر] عمله المثمر [قلّ] إنتاجه.\"",
+    "q": "During Proverb Screening (#4), identify the SINGLE bracketed word breaking contextual truth: \"Whoever seeks [eminence] keeps [vigil], and whoever [increases] productive effort [lessens] output.\"",
     "q_ar": "ضمن فحص الأمثال والحكم (سؤال 4)، حدد الكلمة الشاذة سياقياً في العبارة الآتية: \"من طلب [العلا] سهر [الليالي]، ومن [كثر] عمله المثمر [قلّ] إنتاجه.\"",
     "o": [
-      "eminence (العلا)",
-      "vigil (الليالي)",
-      "increases (كثر)",
-      "lessens (قلّ)"
+      "eminence",
+      "vigil",
+      "increases",
+      "lessens"
     ],
     "o_ar": [
       "العلا",
@@ -824,20 +824,20 @@ D["qudv-context-error"] = [
       "قلّ"
     ],
     "a": 3,
-    "ex": "Replacing bracketed word \"lessens (قلّ)\" with its antonym (زاد) transforms the contradictory statement into coherent wisdom.",
+    "ex": "Replacing bracketed word \"lessens\" with its antonym (multiplies) transforms the contradictory statement into coherent wisdom.",
     "ex_ar": "استبدال الكلمة المخطئة (قلّ) بنقيضها (زاد) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات."
   },
   {
     "t": "qc",
     "ti": "Contextual Error & Semantic Polarity Inversion · Drill 2",
     "ti_ar": "الخطأ السياقي واكتشاف المفردة المعكوسة · تدريب 2",
-    "q": "According to the audit table, during Moral Reflection (#21), identify the SINGLE bracketed word breaking contextual truth: \"Do not delay today’s work; [procrastination] is the key to [success] and wasted [opportunities].\" — \"لا تؤجل [عمل] اليوم إلى الغد؛ فإن [التسويف] مفتاح [النجاح] وضياع [الفرص].\"",
+    "q": "According to the audit table, during Moral Reflection (#21), identify the SINGLE bracketed word breaking contextual truth: \"Do not delay today’s [work]; [procrastination] is the key to [success] and wasted [opportunities].\"",
     "q_ar": "وفق خطوات التحقق في الجدول ضمن تأملات تربوية وسلوكية (سؤال 21)، حدد الكلمة الشاذة سياقياً في العبارة الآتية: \"لا تؤجل [عمل] اليوم إلى الغد؛ فإن [التسويف] مفتاح [النجاح] وضياع [الفرص].\"",
     "o": [
-      "success (النجاح)",
-      "work (عمل)",
-      "procrastination (التسويف)",
-      "opportunities (الفرص)"
+      "success",
+      "work",
+      "procrastination",
+      "opportunities"
     ],
     "o_ar": [
       "النجاح",
@@ -846,20 +846,20 @@ D["qudv-context-error"] = [
       "الفرص"
     ],
     "a": 0,
-    "ex": "Replacing bracketed word \"success (النجاح)\" with its antonym (الفشل) transforms the contradictory statement into coherent wisdom.",
+    "ex": "Replacing bracketed word \"success\" with its antonym (failure) transforms the contradictory statement into coherent wisdom.",
     "ex_ar": "استبدال الكلمة المخطئة (النجاح) بنقيضها (الفشل) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات."
   },
   {
     "t": "qc",
     "ti": "Contextual Error & Semantic Polarity Inversion · Drill 3",
     "ti_ar": "الخطأ السياقي واكتشاف المفردة المعكوسة · تدريب 3",
-    "q": "During Moral Reflection (#38), identify the SINGLE bracketed word breaking contextual truth: \"Learning in [youth] resembles carving in stone, making retention [harder] and roots [deeper] in [memory].\" — \"التعلّم في [الصغر] كالنقش على الحجر؛ لذا يكون حفظ المعلومات [أصعب] ورسوخها [أعمق] في [الذاكرة].\"",
+    "q": "During Moral Reflection (#38), identify the SINGLE bracketed word breaking contextual truth: \"Learning in [youth] resembles carving in stone, making retention [harder] and roots [deeper] in [memory].\"",
     "q_ar": "ضمن تأملات تربوية وسلوكية (سؤال 38)، حدد الكلمة الشاذة سياقياً في العبارة الآتية: \"التعلّم في [الصغر] كالنقش على الحجر؛ لذا يكون حفظ المعلومات [أصعب] ورسوخها [أعمق] في [الذاكرة].\"",
     "o": [
-      "youth (الصغر)",
-      "harder (أصعب)",
-      "deeper (أعمق)",
-      "memory (الذاكرة)"
+      "youth",
+      "harder",
+      "deeper",
+      "memory"
     ],
     "o_ar": [
       "الصغر",
@@ -868,20 +868,20 @@ D["qudv-context-error"] = [
       "الذاكرة"
     ],
     "a": 1,
-    "ex": "Replacing bracketed word \"harder (أصعب)\" with its antonym (أيسر / أسهل) transforms the contradictory statement into coherent wisdom.",
+    "ex": "Replacing bracketed word \"harder\" with its antonym (easier) transforms the contradictory statement into coherent wisdom.",
     "ex_ar": "استبدال الكلمة المخطئة (أصعب) بنقيضها (أيسر / أسهل) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات."
   },
   {
     "t": "qc",
     "ti": "Contextual Error & Semantic Polarity Inversion · Drill 4",
     "ti_ar": "الخطأ السياقي واكتشاف المفردة المعكوسة · تدريب 4",
-    "q": "During Analytical Discourse (#55), identify the SINGLE bracketed word breaking contextual truth: \"An [equitable] competitor [exaggerates] slandering rivals even after an [honorable] and [merited] win.\" — \"الإنسان [المنصف] [يبالغ] في ذمّ منافسيه حتى وإن حققوا فوزاً [نزيهاً] و[مستحقاً].\"",
+    "q": "During Analytical Discourse (#55), identify the SINGLE bracketed word breaking contextual truth: \"An [equitable] competitor [exaggerates] slandering rivals even after an [honorable] and [merited] win.\"",
     "q_ar": "ضمن قراءة السياق الفكري (سؤال 55)، حدد الكلمة الشاذة سياقياً في العبارة الآتية: \"الإنسان [المنصف] [يبالغ] في ذمّ منافسيه حتى وإن حققوا فوزاً [نزيهاً] و[مستحقاً].\"",
     "o": [
-      "equitable (المنصف)",
-      "honorable (نزيهاً)",
-      "exaggerates (يبالغ)",
-      "merited (مستحقاً)"
+      "equitable",
+      "honorable",
+      "exaggerates",
+      "merited"
     ],
     "o_ar": [
       "المنصف",
@@ -890,20 +890,20 @@ D["qudv-context-error"] = [
       "مستحقاً"
     ],
     "a": 2,
-    "ex": "Replacing bracketed word \"exaggerates (يبالغ)\" with its antonym (يمتنع / يتعفف) transforms the contradictory statement into coherent wisdom.",
+    "ex": "Replacing bracketed word \"exaggerates\" with its antonym (refrains from) transforms the contradictory statement into coherent wisdom.",
     "ex_ar": "استبدال الكلمة المخطئة (يبالغ) بنقيضها (يمتنع / يتعفف) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات."
   },
   {
     "t": "qc",
     "ti": "Contextual Error & Semantic Polarity Inversion · Drill 5",
     "ti_ar": "الخطأ السياقي واكتشاف المفردة المعكوسة · تدريب 5",
-    "q": "According to the audit table, during Public Discourse Critique (#72), identify the SINGLE bracketed word breaking contextual truth: \"Overusing [chemical] pesticides [enhances] soil fertility, causing crop [decline] and water [pollution].\" — \"الإسراف في المبيدات [الكيميائية] [يعزز] خصوبة التربة مما يسبّب [تراجع] المحاصيل و[تلوث] المياه.\"",
+    "q": "According to the audit table, during Public Discourse Critique (#72), identify the SINGLE bracketed word breaking contextual truth: \"Overusing [chemical] pesticides [enhances] soil fertility, causing crop [decline] and water [pollution].\"",
     "q_ar": "وفق خطوات التحقق في الجدول ضمن التدقيق اللغوي والاجتماعي (سؤال 72)، حدد الكلمة الشاذة سياقياً في العبارة الآتية: \"الإسراف في المبيدات [الكيميائية] [يعزز] خصوبة التربة مما يسبّب [تراجع] المحاصيل و[تلوث] المياه.\"",
     "o": [
-      "chemical (الكيميائية)",
-      "decline (تراجع)",
-      "pollution (تلوث)",
-      "enhances (يعزز)"
+      "chemical",
+      "decline",
+      "pollution",
+      "enhances"
     ],
     "o_ar": [
       "الكيميائية",
@@ -912,7 +912,7 @@ D["qudv-context-error"] = [
       "يعزز"
     ],
     "a": 3,
-    "ex": "Replacing bracketed word \"enhances (يعزز)\" with its antonym (يُضعف / يتلف) transforms the contradictory statement into coherent wisdom.",
+    "ex": "Replacing bracketed word \"enhances\" with its antonym (degrades / harms) transforms the contradictory statement into coherent wisdom.",
     "ex_ar": "استبدال الكلمة المخطئة (يعزز) بنقيضها (يُضعف / يتلف) يعيد للجملة اتساقها وحكمتها المقصودة دون سائر الخيارات."
   },
   {
@@ -1077,13 +1077,13 @@ D["qudv-odd-word"] = [
     "t": "qc",
     "ti": "Association, Difference & Odd-One-Out · Drill 1",
     "ti_ar": "الارتباط والاختلاف والمفردة الشاذة · تدريب 1",
-    "q": "[Qiyas Drill S1-4] Select the Odd-One-Out lacking the shared class property among: Spring (ربيع) · Winter (شتاء) · Autumn (خريف) · Cloud (غيم).",
+    "q": "[Qiyas Drill S1-4] Select the Odd-One-Out lacking the shared class property among: Spring · Winter · Autumn · Cloud.",
     "q_ar": "[تمرين المفردة الشاذة 1-4] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: ربيع · شتاء · خريف · غيم.",
     "o": [
-      "Spring (ربيع)",
-      "Winter (شتاء)",
-      "Autumn (خريف)",
-      "Cloud (غيم)"
+      "Spring",
+      "Winter",
+      "Autumn",
+      "Cloud"
     ],
     "o_ar": [
       "ربيع",
@@ -1092,20 +1092,20 @@ D["qudv-odd-word"] = [
       "غيم"
     ],
     "a": 3,
-    "ex": "First three are calendar seasons; Cloud is a weather phenomenon. Hence \"Cloud (غيم)\" is the unique outlier.",
+    "ex": "First three are calendar seasons; Cloud is a weather phenomenon. Hence \"Cloud\" is the unique outlier.",
     "ex_ar": "الثلاثة الأولى فصول سنة، والغيم ظاهرة جوية. ولذا تكون (غيم) هي المفردة الشاذة."
   },
   {
     "t": "qc",
     "ti": "Association, Difference & Odd-One-Out · Drill 2",
     "ti_ar": "الارتباط والاختلاف والمفردة الشاذة · تدريب 2",
-    "q": "[Qiyas Drill S2-21] Select the Odd-One-Out lacking the shared class property among: Falcon (صقر) · Eagle (نسر) · Owl (بومة) · Pigeon (حمامة).",
+    "q": "[Qiyas Drill S2-21] Select the Odd-One-Out lacking the shared class property among: Falcon · Eagle · Owl · Pigeon.",
     "q_ar": "[تمرين المفردة الشاذة 2-21] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: صقر · نسر · بومة · حمامة.",
     "o": [
-      "Pigeon (حمامة)",
-      "Falcon (صقر)",
-      "Eagle (نسر)",
-      "Owl (بومة)"
+      "Pigeon",
+      "Falcon",
+      "Eagle",
+      "Owl"
     ],
     "o_ar": [
       "حمامة",
@@ -1114,20 +1114,20 @@ D["qudv-odd-word"] = [
       "بومة"
     ],
     "a": 0,
-    "ex": "First three are birds of prey (طيور جارحة); pigeon is peaceful non-raptor. Hence \"Pigeon (حمامة)\" is the unique outlier.",
+    "ex": "First three are birds of prey; pigeon is peaceful non-raptor. Hence \"Pigeon\" is the unique outlier.",
     "ex_ar": "الصقر والنسر والبومة طيور جارحة، أما الحمامة فأليف غير جارح. ولذا تكون (حمامة) هي المفردة الشاذة."
   },
   {
     "t": "qc",
     "ti": "Association, Difference & Odd-One-Out · Drill 3",
     "ti_ar": "الارتباط والاختلاف والمفردة الشاذة · تدريب 3",
-    "q": "[Qiyas Drill S2-38] Select the Odd-One-Out lacking the shared class property among: Ney Flute (ناي) · Mizmar (مزمار) · Trumpet (بوق) · Oud (عود).",
+    "q": "[Qiyas Drill S2-38] Select the Odd-One-Out lacking the shared class property among: Ney Flute · Mizmar · Trumpet · Oud.",
     "q_ar": "[تمرين المفردة الشاذة 2-38] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: ناي · مزمار · بوق · عود.",
     "o": [
-      "Ney Flute (ناي)",
-      "Oud (عود)",
-      "Mizmar (مزمار)",
-      "Trumpet (بوق)"
+      "Ney Flute",
+      "Oud",
+      "Mizmar",
+      "Trumpet"
     ],
     "o_ar": [
       "ناي",
@@ -1136,20 +1136,20 @@ D["qudv-odd-word"] = [
       "بوق"
     ],
     "a": 1,
-    "ex": "First three are wind instruments; Oud is a stringed instrument. Hence \"Oud (عود)\" is the unique outlier.",
+    "ex": "First three are wind instruments; Oud is a stringed instrument. Hence \"Oud\" is the unique outlier.",
     "ex_ar": "الثلاث الأولى آلات نفخ هوائية، والعود آلة وترية. ولذا تكون (عود) هي المفردة الشاذة."
   },
   {
     "t": "qc",
     "ti": "Association, Difference & Odd-One-Out · Drill 4",
     "ti_ar": "الارتباط والاختلاف والمفردة الشاذة · تدريب 4",
-    "q": "[Qiyas Drill S3-55] Select the Odd-One-Out lacking the shared class property among: Pen (قلم) · Brush (فرشاة) · Quill (ريشة) · Eraser (ممحاة).",
+    "q": "[Qiyas Drill S3-55] Select the Odd-One-Out lacking the shared class property among: Pen · Brush · Quill · Eraser.",
     "q_ar": "[تمرين المفردة الشاذة 3-55] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: قلم · فرشاة · ريشة · ممحاة.",
     "o": [
-      "Pen (قلم)",
-      "Brush (فرشاة)",
-      "Eraser (ممحاة)",
-      "Quill (ريشة)"
+      "Pen",
+      "Brush",
+      "Eraser",
+      "Quill"
     ],
     "o_ar": [
       "قلم",
@@ -1158,20 +1158,20 @@ D["qudv-odd-word"] = [
       "ريشة"
     ],
     "a": 2,
-    "ex": "First three apply ink/paint onto surfaces; Eraser removes marks. Hence \"Eraser (ممحاة)\" is the unique outlier.",
+    "ex": "First three apply ink/paint onto surfaces; Eraser removes marks. Hence \"Eraser\" is the unique outlier.",
     "ex_ar": "الثلاث الأولى أدوات كتابة ورسم، والممحاة للإزالة. ولذا تكون (ممحاة) هي المفردة الشاذة."
   },
   {
     "t": "qc",
     "ti": "Association, Difference & Odd-One-Out · Drill 5",
     "ti_ar": "الارتباط والاختلاف والمفردة الشاذة · تدريب 5",
-    "q": "[Qiyas Drill S4-72] Select the Odd-One-Out lacking the shared class property among: Knife (سكين) · Sword (سيف) · Saw (منشار) · Hammer (مطرقة).",
+    "q": "[Qiyas Drill S4-72] Select the Odd-One-Out lacking the shared class property among: Knife · Sword · Saw · Hammer.",
     "q_ar": "[تمرين المفردة الشاذة 4-72] استخرج المفردة الشاذة الخارجة عن تصنيف الثلاث الأخرى: سكين · سيف · منشار · مطرقة.",
     "o": [
-      "Knife (سكين)",
-      "Sword (سيف)",
-      "Saw (منشار)",
-      "Hammer (مطرقة)"
+      "Knife",
+      "Sword",
+      "Saw",
+      "Hammer"
     ],
     "o_ar": [
       "سكين",
@@ -1180,7 +1180,7 @@ D["qudv-odd-word"] = [
       "مطرقة"
     ],
     "a": 3,
-    "ex": "First three operate via sharp cutting edges; Hammer acts via blunt impact. Hence \"Hammer (مطرقة)\" is the unique outlier.",
+    "ex": "First three operate via sharp cutting edges; Hammer acts via blunt impact. Hence \"Hammer\" is the unique outlier.",
     "ex_ar": "الأدوات الثلاث الأولى تقطع بالحدّ، والمطرقة تدق بالطرق. ولذا تكون (مطرقة) هي المفردة الشاذة."
   },
   {
@@ -1246,7 +1246,7 @@ D["qudv-odd-word"] = [
       },
       {
         "l": "Strategy Focus 3",
-        "r": "Worked Example 4.C — Association Selection (الارتباط)"
+        "r": "Worked Example 4.C — Association Selection"
       }
     ],
     "p_ar": [
@@ -1348,10 +1348,10 @@ D["qudv-reading-comp"] = [
     "q": "[Medical Physiology Review Excerpt 1-4] \"Rock salt is noted for moisture absorption, so ancient peoples used it to preserve food, since dehydration suppresses harmful microbial growth.\" — Choose the best comprehensive title covering the full passage.",
     "q_ar": "[نص مراجعة وظائف الأعضاء رقم 1-4] \"يُعرف الملح الصخري بقدرته على امتصاص الرطوبة، لذلك استعمله القدماء في حفظ الأطعمة؛ إذ يمنع الجفاف البكتيري تكاثر الميكروبات الضارة.\" — اختر العنوان الأنسب والأشمل لمضمون النص كاملاً.",
     "o": [
-      "Gold Mining in Ancient Rivers (التنقيب عن الذهب قديماً)",
-      "Modern Aviation Fuel Engineering (وقود الطائرات النفاثة)",
-      "Why Salt Poisoned Every Ocean (لماذا يضر الملح بكل البحار)",
-      "Rock Salt Moisture Absorption in Food Preservation (دور الملح الصخري في حفظ الأغذية)"
+      "Gold Mining in Ancient Rivers",
+      "Modern Aviation Fuel Engineering",
+      "Why Salt Poisoned Every Ocean",
+      "Rock Salt Moisture Absorption in Food Preservation"
     ],
     "o_ar": [
       "التنقيب عن الذهب قديماً",
@@ -1367,13 +1367,13 @@ D["qudv-reading-comp"] = [
     "t": "qc",
     "ti": "Reading Comprehension · Drill 2",
     "ti_ar": "استيعاب المقروء والاستنتاج والضمائر والعنوان الأنسب · تدريب 2",
-    "q": "[Arabic Heritage Study Excerpt 2-21] \"Coral reefs shelter 25% of marine life while covering under 1% of the seafloor, yet warming and ocean acidification now threaten widespread bleaching and biodiversity loss.\" — To what noun does \"يهددها\" (threatens them) refer?",
+    "q": "[Arabic Heritage Study Excerpt 2-21] \"Coral reefs shelter 25% of marine life while covering under 1% of the seafloor, yet warming and ocean acidification now threaten them with bleaching and biodiversity loss.\" — To what noun phrase does \"them\" in \"threaten them\" refer?",
     "q_ar": "[نص دراسة التراث العربي رقم 2-21] \"تأوي الشعاب المرجانية ربع الكائنات البحرية رغم تغطيتها أقل من ١٪ من قاع المحيطات، غير أن ارتفاع حرارة المياه وحموضتها يهددها اليوم بالابيضاض وفقدان التنوع الحيوي.\" — إلى أي اسم يعود الضمير (ها) في كلمة \"يهددها\"؟",
     "o": [
-      "Coral reefs (الشعاب المرجانية) (الشعاب المرجانية)",
-      "Oceans (المحيطات) (المحيطات)",
-      "Water heat (حرارة المياه) (حرارة المياه)",
-      "Submarine rocks (صخور القاع) (صخور القاع)"
+      "Coral reefs",
+      "Oceans",
+      "Water heat",
+      "Submarine rocks"
     ],
     "o_ar": [
       "الشعاب المرجانية",
@@ -1392,10 +1392,10 @@ D["qudv-reading-comp"] = [
     "q": "Consult the audit table for [Passage Archive Alpha Excerpt 3-38] \"Windbreak trees around farms block fast winds and anchor topsoil, because they curtail evaporation and retain root moisture through arid seasons.\" — Why are trees planted around agricultural fields according to the excerpt?",
     "q_ar": "بالرجوع إلى الجدول المصاحب لنص أرشيف القراءة أ رقم 3-38] \"تُسهم الأشجار المزروعة حول المزارع في صدّ الرياح السريعة وتثبيت التربة السطحية؛ إذ تخفّف التبخر وتحافظ على رطوبة الجذور في المواسم الجافة.\" — لماذا تُزرع الأشجار حول الحقول وفق النص؟",
     "o": [
-      "To block sunlight completely from crops (لحجب ضوء الشمس نهائياً عن المحاصيل)",
-      "To cut wind velocity, anchor soil, and conserve root moisture (لصدّ الرياح وتثبيت التربة وحفظ رطوبة الجذور)",
-      "To drain groundwater aquifers rapidly (لاستنزاف المياه الجوفية سريعاً)",
-      "To eliminate soil minerals entirely (لإزالة معادن التربة تماماً)"
+      "To block sunlight completely from crops",
+      "To cut wind velocity, anchor soil, and conserve root moisture",
+      "To drain groundwater aquifers rapidly",
+      "To eliminate soil minerals entirely"
     ],
     "o_ar": [
       "لحجب ضوء الشمس نهائياً عن المحاصيل",
@@ -1411,13 +1411,13 @@ D["qudv-reading-comp"] = [
     "t": "qc",
     "ti": "Reading Comprehension · Drill 4",
     "ti_ar": "استيعاب المقروء والاستنتاج والضمائر والعنوان الأنسب · تدريب 4",
-    "q": "[Marine Biology Field Report Excerpt 4-55] \"Deep sleep provides vital physiological benefits; among them are tissue restoration, memory consolidation, and daily hormonal regulation.\" — Which grammatical antecedent matches \"منها\" (among them)?",
+    "q": "[Marine Biology Field Report Excerpt 4-55] \"Deep sleep provides vital physiological benefits; among them are tissue restoration, memory consolidation, and daily hormonal regulation.\" — Which grammatical antecedent matches \"them\" in \"among them\"?",
     "q_ar": "[نص التقرير البحري الميداني رقم 4-55] \"يتميز النوم العميق بفوائد حيوية متعددة؛ منها ترميم الأنسجة التالفة، وتعزيز تثبيت الذاكرة، وتنظيم الإفرازات الهرمونية اليومية.\" — علامَ يعود الضمير (ها) في عبارة \"منها ترميم الأنسجة\"؟",
     "o": [
-      "Hormones alone (الهرمونات فقط) (الهرمونات وحدها)",
-      "Daily schedules (الساعات اليومية) (المواعيد اليومية)",
-      "Vital benefits (فوائد حيوية متعددة) (الفوائد الحيوية المتعددة)",
-      "Damaged muscles (الأنسجة التالفة) (الأنسجة التالفة)"
+      "Hormones alone",
+      "Daily schedules",
+      "Vital physiological benefits",
+      "Damaged tissues"
     ],
     "o_ar": [
       "الهرمونات وحدها",
@@ -1433,13 +1433,13 @@ D["qudv-reading-comp"] = [
     "t": "qc",
     "ti": "Reading Comprehension · Drill 5",
     "ti_ar": "استيعاب المقروء والاستنتاج والضمائر والعنوان الأنسب · تدريب 5",
-    "q": "[Educational Psychology Digest Excerpt 5-72] \"Rock salt is noted for moisture absorption, so ancient peoples used it to preserve food, since dehydration suppresses harmful microbial growth.\" — In \"استعمله القدماء\" (the ancients used it), identify the antecedent of \"-hu\".",
+    "q": "[Educational Psychology Digest Excerpt 5-72] \"Rock salt is noted for moisture absorption, so ancient peoples used it to preserve food, since dehydration suppresses harmful microbial growth.\" — In \"ancient peoples used it to preserve food\", identify the antecedent of \"it\".",
     "q_ar": "[نص مجلة علم النفس التربوي رقم 5-72] \"يُعرف الملح الصخري بقدرته على امتصاص الرطوبة، لذلك استعمله القدماء في حفظ الأطعمة؛ إذ يمنع الجفاف البكتيري تكاثر الميكروبات الضارة.\" — في عبارة \"استعمله القدماء\"، إلى أي كلمة يعود الضمير المتصل (الهاء)؟",
     "o": [
-      "Food spoilage (فساد الأغذية) (تلف الأطعمة)",
-      "Microbes (الميكروبات) (الميكروبات)",
-      "Moisture (الرطوبة) (الرطوبة)",
-      "Rock salt (الملح الصخري) (الملح الصخري)"
+      "Food spoilage",
+      "Microbes",
+      "Moisture",
+      "Rock salt"
     ],
     "o_ar": [
       "تلف الأطعمة",
@@ -1514,7 +1514,7 @@ D["qudv-reading-comp"] = [
       },
       {
         "l": "Strategy Focus 3",
-        "r": "Worked Example 5.C — Identifying Sentence Relationship (تعليل vs نتيجة)"
+        "r": "Worked Example 5.C — Identifying Sentence Relationship (Cause vs. Result)"
       }
     ],
     "p_ar": [
@@ -1881,7 +1881,7 @@ D["qudv-verbal-review"] = [
     "t": "qc",
     "ti": "Integrated Qiyas Verbal Mastery & High-Frequency Traps · Drill 1",
     "ti_ar": "المراجعة الشاملة للقسم اللفظي وأشهر مصائد قياس · تدريب 1",
-    "q": "[Root Polarity Discrimination #4] Out of 90 Qudrat Verbal review questions, applying pre-submit arrow & boundary checks eliminates 8 trapped errors. How many clean correct answers remain?",
+    "q": "[Polarity Discrimination #4] Out of 90 Qudrat Verbal review questions, applying pre-submit arrow & boundary checks eliminates 8 trapped errors. How many clean correct answers remain?",
     "q_ar": "[تمييز تقابلات الجذور رقم 4] من أصل 90 سؤال مراجعة لفظي، استبعد الفحص الوقائي 8 مصائد خادعة. كم إجابة صحيحة متبقية تضمنها؟",
     "o": [
       "\\(83\\)",
@@ -1903,13 +1903,13 @@ D["qudv-verbal-review"] = [
     "t": "qc",
     "ti": "Integrated Qiyas Verbal Mastery & High-Frequency Traps · Drill 2",
     "ti_ar": "المراجعة الشاملة للقسم اللفظي وأشهر مصائد قياس · تدريب 2",
-    "q": "[Semantics & Rhetoric Audit #3-21] Beware confusing similar Arabic roots in <strong>السَّأَم : الشَّغَف</strong> (Boredom : Passion). Select the matching pair:",
-    "q_ar": "[مراجعة المتشابهات 3-21] احذر خلط المعنى عند تقارب الجذور في <strong>السَّأَم : الشَّغَف</strong> واختر النظير المطابق:",
+    "q": "[Semantics & Rhetoric Audit #3-21] Beware confusing near-synonyms with true opposites in <strong>Boredom : Passion</strong>. Select the matching antonym pair:",
+    "q_ar": "[تدقيق الدلالة والبلاغة 3-21] احذر خلط المعنى عند تقارب الجذور في <strong>السَّأَم : الشَّغَف</strong> واختر النظير المطابق:",
     "o": [
-      "Fatigue : Enthusiasm (مَلَل : حَمَاس)",
-      "Ennui : Boredom (ضجر : سأم)",
-      "Weariness : Fatigue (ملل : كلل)",
-      "Apathy : Lethargy (فتور : خمول)"
+      "Fatigue : Enthusiasm",
+      "Ennui : Boredom",
+      "Weariness : Fatigue",
+      "Apathy : Lethargy"
     ],
     "o_ar": [
       "مَلَل : حَمَاس",
@@ -1918,20 +1918,20 @@ D["qudv-verbal-review"] = [
       "فتور : خمول"
     ],
     "a": 0,
-    "ex": "Boredom : Passion represents genuine Antonymy (تضاد في الدافعية النفسية), whereas distractors pair synonyms; match is \"Fatigue : Enthusiasm (مَلَل : حَمَاس)\".",
+    "ex": "Boredom : Passion represents genuine Antonymy (direct motivational contrast from apathy to fervor), whereas distractors pair synonyms; match is \"Fatigue : Enthusiasm\".",
     "ex_ar": "العلاقة في (السَّأَم : الشَّغَف) هي تضاد في الدافعية النفسية بينما البدائل الثلاثة مترادفات؛ فالإجابة الدقيقة (مَلَل : حَمَاس)."
   },
   {
     "t": "qc",
     "ti": "Integrated Qiyas Verbal Mastery & High-Frequency Traps · Drill 3",
     "ti_ar": "المراجعة الشاملة للقسم اللفظي وأشهر مصائد قياس · تدريب 3",
-    "q": "Inspect the root matrix in [Final Qiyas Trap Check #5-38] Beware confusing similar Arabic roots in <strong>النُّكُوص : الإِقْدَام</strong> (Retreat : Bold Advance). Select the matching pair:",
+    "q": "Inspect the polarity matrix in [Final Qiyas Trap Check #5-38] Beware confusing near-synonyms with true opposites in <strong>Retreat : Bold Advance</strong>. Select the matching antonym pair:",
     "q_ar": "بالاستعانة بالجدول في 5-38] احذر خلط المعنى عند تقارب الجذور في <strong>النُّكُوص : الإِقْدَام</strong> واختر النظير المطابق:",
     "o": [
-      "Delay : Slack (تأخر : تقاعس)",
-      "Regression : Progress (تَرَاجُع : تَقَدُّم)",
-      "Fleeing : Escape (فرار : هروب)",
-      "Holdback : Doubt (إحجام : تردد)"
+      "Delay : Slack",
+      "Regression : Progress",
+      "Fleeing : Escape",
+      "Holdback : Doubt"
     ],
     "o_ar": [
       "تأخر : تقاعس",
@@ -1940,20 +1940,20 @@ D["qudv-verbal-review"] = [
       "إحجام : تردد"
     ],
     "a": 1,
-    "ex": "Retreat : Bold Advance represents genuine Antonymy (تضاد مباشر في المبادرة), whereas distractors pair synonyms; match is \"Regression : Progress (تَرَاجُع : تَقَدُّم)\".",
+    "ex": "Retreat : Bold Advance represents genuine Antonymy (direct directional contrast in initiative), whereas distractors pair synonyms; match is \"Regression : Progress\".",
     "ex_ar": "العلاقة في (النُّكُوص : الإِقْدَام) هي تضاد مباشر في المبادرة بينما البدائل الثلاثة مترادفات؛ فالإجابة الدقيقة (تَرَاجُع : تَقَدُّم)."
   },
   {
     "t": "qc",
     "ti": "Integrated Qiyas Verbal Mastery & High-Frequency Traps · Drill 4",
     "ti_ar": "المراجعة الشاملة للقسم اللفظي وأشهر مصائد قياس · تدريب 4",
-    "q": "[High-Yield Word Synthesis #7-55] Beware confusing similar Arabic roots in <strong>الحَصَافَة : الرَّعُونَة</strong> (Sound Judgment : Recklessness). Select the matching pair:",
-    "q_ar": "[مراجعة المتشابهات 7-55] احذر خلط المعنى عند تقارب الجذور في <strong>الحَصَافَة : الرَّعُونَة</strong> واختر النظير المطابق:",
+    "q": "[High-Yield Word Synthesis #7-55] Beware confusing near-synonyms with true opposites in <strong>Sound Judgment : Recklessness</strong>. Select the matching antonym pair:",
+    "q_ar": "[تجميع المفردات عالية التكرار 7-55] احذر خلط المعنى عند تقارب الجذور في <strong>الحَصَافَة : الرَّعُونَة</strong> واختر النظير المطابق:",
     "o": [
-      "Sense : Poise (عقل : رزانة)",
-      "Shrewdness : Wit (دهاء : فطنة)",
-      "Wisdom : Folly (حِكْمَة : طَيْش)",
-      "Patience : Deliberation (حلم : أناة)"
+      "Sense : Poise",
+      "Shrewdness : Wit",
+      "Wisdom : Folly",
+      "Patience : Deliberation"
     ],
     "o_ar": [
       "عقل : رزانة",
@@ -1962,7 +1962,7 @@ D["qudv-verbal-review"] = [
       "حلم : أناة"
     ],
     "a": 2,
-    "ex": "Sound Judgment : Recklessness represents genuine Antonymy (تضاد بين رجاحة العقل والطيش), whereas distractors pair synonyms; match is \"Wisdom : Folly (حِكْمَة : طَيْش)\".",
+    "ex": "Sound Judgment : Recklessness represents genuine Antonymy (direct cognitive contrast between prudence and rashness), whereas distractors pair synonyms; match is \"Wisdom : Folly\".",
     "ex_ar": "العلاقة في (الحَصَافَة : الرَّعُونَة) هي تضاد بين رجاحة العقل والطيش بينما البدائل الثلاثة مترادفات؛ فالإجابة الدقيقة (حِكْمَة : طَيْش)."
   },
   {

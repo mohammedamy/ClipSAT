@@ -5,7 +5,7 @@
   <header class="site">
     {% if trackId == 'privacy' or trackId == 'terms' or trackId == 'cookies' %}<h1 class="sr-only">{{ title }}</h1>{% endif %}
     <div class="wrap nav">
-      <button id="cloudSignInBtnMobile" class="mobile-signin-btn" title="Sign in to sync your progress across devices" aria-label="Sign in to sync your progress across devices" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()">☁️</button>
+      {% if not (siteConfig and siteConfig.standaloneAndroid) %}<button id="cloudSignInBtnMobile" class="mobile-signin-btn" title="Sign in to sync your progress across devices" aria-label="Sign in to sync your progress across devices" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()">☁️</button>{% endif %}
       <div class="brand" onclick="showView('home')" title="Home">
         <img id="site-logo-img" class="site-logo-img" src="/clipsat-mark-header.png" alt="ClipSAT Logo" width="128" height="144">
         <span class="name">ClipSAT</span>
@@ -33,7 +33,7 @@
           <input id="topic-search" type="search" placeholder="Search topics…" data-i18n-attr="placeholder:search.placeholder" autocomplete="off" aria-label="Search topics" oninput="window.CSSearch&&window.CSSearch.onInput(this.value)" onkeydown="window.CSSearch&&window.CSSearch.onKey(event)" onfocus="window.CSSearch&&window.CSSearch.onInput(this.value)" onblur="setTimeout(function(){window.CSSearch&&window.CSSearch.close()},200)">
           <div id="topic-search-results" role="listbox"></div>
         </span>
-        <button class="mistake-nav-btn" id="cloudSignInBtn" title="Sign in to sync your progress across devices" aria-label="Sign in to sync your progress" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()">☁️ <span data-i18n="nav.signIn">Sign in</span></button>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<button class="mistake-nav-btn" id="cloudSignInBtn" title="Sign in to sync your progress across devices" aria-label="Sign in to sync your progress" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()">☁️ <span data-i18n="nav.signIn">Sign in</span></button>{% endif %}
         <div class="nav-more-wrap">
           <button type="button" class="mistake-nav-btn nav-more-btn" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePanel" title="More options" aria-label="More options">⋯ <span data-i18n="nav.more">More</span></button>
           <div class="nav-more-panel" id="navMorePanel" role="region" aria-label="More options" hidden></div>

@@ -10,7 +10,7 @@
   /* ===================== FULL EXAM QUESTION BANK ===================== */
   var VALID_BANK_TRACKS = {
     calculus:1, algebra:1, apab:1, apbc:1, igcse:1, alg2:1, geo:1,
-    qudrat:1, tahsili:1, sat:1, act:1, aslevel:1, a2level:1,
+    qudrat:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, sat:1, act:1, aslevel:1, a2level:1,
     est:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1, precalc:1,
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
     addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1
@@ -451,6 +451,24 @@
       {id:'pgatv-cx-od', label:'Scholarly Context Error & Outliers', tags:['contextual-error','odd-word'], examWeight:20, chapterId:'pgatv-context-error'},
       {id:'pgatv-rd', label:'Deep Research Reading Comprehension', tags:['reading'], examWeight:25, chapterId:'pgatv-reading-comp'},
       {id:'pgatv-cr-dd', label:'Critical Reasoning & Deduction', tags:['critical-reasoning','deduction'], examWeight:30, chapterId:'pgatv-critical-arg'}
+    ]});
+
+    R({viewId:'tahphys', name:'SAAT Tahsili Physics (الفيزياء — التحصيلي)', topics:[
+      {id:'tphy-mech', label:'Kinematics, Newton Laws & Energy', tags:['kinematics','forces','energy','momentum'], examWeight:40, chapterId:'tphy-kinematics'},
+      {id:'tphy-th-wv', label:'Fluids, Thermo, Waves & Optics', tags:['thermo','optics','waves','sound'], examWeight:25, chapterId:'tphy-waves'},
+      {id:'tphy-em-md', label:'Electrostatics, Circuits & Nuclear', tags:['electrostatics','circuits','nuclear','quantum'], examWeight:35, chapterId:'tphy-circuits'}
+    ]});
+
+    R({viewId:'tahchem', name:'SAAT Tahsili Chemistry (الكيمياء — التحصيلي)', topics:[
+      {id:'tche-at-st', label:'Atomic Trends, Bonding & Stoichiometry', tags:['atomic','bonding','vsepr','mole'], examWeight:38, chapterId:'tche-atomic'},
+      {id:'tche-gs-eq', label:'Gases, Solutions, Thermo & Equilibrium', tags:['gases','molarity','equilibrium','kinetics'], examWeight:30, chapterId:'tche-gases'},
+      {id:'tche-ac-og', label:'Acids/pH, Redox Cells & Organic', tags:['acids','ph','redox','organic'], examWeight:32, chapterId:'tche-organic'}
+    ]});
+
+    R({viewId:'tahbio', name:'SAAT Tahsili Biology (الأحياء — التحصيلي)', topics:[
+      {id:'tbio-cl-gn', label:'Cell Transport, Bioenergetics & Genetics', tags:['cells','osmosis','atp','dna'], examWeight:38, chapterId:'tbio-cells'},
+      {id:'tbio-tx-pl', label:'Microbes Taxonomy, Plants & Zoology', tags:['taxonomy','viruses','plants','animals'], examWeight:32, chapterId:'tbio-microbes'},
+      {id:'tbio-hm-ec', label:'Human Physiology, Immunity & Ecology', tags:['human','immunity','ecology','biomes'], examWeight:30, chapterId:'tbio-human'}
     ]});
 
     R({viewId:'act2l2', name:'ACT Subject Test Math 2', topics:[

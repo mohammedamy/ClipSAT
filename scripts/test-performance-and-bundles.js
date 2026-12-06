@@ -92,7 +92,7 @@ check('All split & deferred JS bundles exist, parse cleanly, and inject 32 IX tr
 
   const ixEngine = fs.readFileSync(path.join(ROOT, 'public', 'js', 'ix-engine.js'), 'utf8');
   assert.strictEqual(ixEngine.includes('/*@IX_TRACKS@*/'), false, 'Unreplaced IX_TRACKS placeholder in ix-engine.js');
-  for (const t of ['calculus', 'sat', 'qudrat', 'qudratv', 'pgat', 'pgatv', 'olympiad', 'mathai', 'gmat']) {
+  for (const t of ['calculus', 'sat', 'qudrat', 'qudratv', 'pgat', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'olympiad', 'mathai', 'gmat']) {
     assert.ok(ixEngine.includes(`"${t}"`), `ix-engine.js missing track "${t}" in IX_TRACKS`);
   }
 });
@@ -112,7 +112,7 @@ check('Deferred loaders (mock-exam & formula-modal) single-flight load scripts a
     head: {
       appendChild: (scriptEl) => {
         injected.push(scriptEl.src);
-        if (scriptEl.src === '/js/mock-exam.js') {
+        if (scriptEl.src && scriptEl.src.startsWith('/js/mock-exam.js')) {
           win.openMockExam = function (track, pidx) { openedMockArgs = [track, pidx]; };
         } else if (scriptEl.src === '/js/formula-modal.js') {
           win.CSFormula = { open: function (tab) { openedFormulaTab = tab; } };
@@ -135,7 +135,9 @@ check('Deferred loaders (mock-exam & formula-modal) single-flight load scripts a
   // Allow microtasks (.then) to flush cleanly using synchronous check via setImmediate fallback:
   // Wait — since check() is synchronous above, verify synchronous Promise resolution in microtask:
   Promise.resolve().then(() => {
-    assert.deepStrictEqual(injected, ['/js/mock-exam.js', '/js/formula-modal.js']);
+    assert.strictEqual(injected.length, 2, 'Should inject 2 deferred scripts');
+    assert.ok(injected[0].startsWith('/js/mock-exam.js'), 'First injected script should be mock-exam.js');
+    assert.strictEqual(injected[1], '/js/formula-modal.js');
     assert.deepStrictEqual(openedMockArgs, ['olympiad', 1]);
     assert.strictEqual(openedFormulaTab, 'olympiad');
   });

@@ -39,7 +39,7 @@ console.log('\n── Test Suite: 100% Interactives & Figures Relevance, Respons
 const tracks = fs.readdirSync(CONTENT_DIR)
   .filter((d) => fs.statSync(path.join(CONTENT_DIR, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 35, 'Expected 35 curriculum tracks');
+assert.strictEqual(tracks.length, 38, 'Expected 38 curriculum tracks');
 
 let totalChapters = 0;
 let totalExplorers = 0;
@@ -147,7 +147,7 @@ for (const track of tracks) {
         !/تمثيل رياضي وهندسي توضيحي|شكل هندسي لمثلث يوضح العلاقة بين أضلاعه وزواياه/.test(capAr),
         `Generic boilerplate Arabic caption in ${track}/${ch.id}: ${capAr}`
       );
-      if (blk.figure.type === 'triangle' && !/trig|triang|geo|pythag|mensur|circle|similar|right|vector|force|complex|quant-comparisons|bearing|angle|congruen|solid|qud|sat|act|est|tah|olymp|ol-|ig-|edx-trigonometry|edx-geometry|ge-geometry/i.test(ch.id)) {
+      if (blk.figure.type === 'triangle' && !/trig|triang|geo|pythag|mensur|circle|similar|right|vector|force|complex|quant-comparisons|bearing|angle|congruen|solid|qud|sat|act|est|tah|tphy-|olymp|ol-|ig-|edx-trigonometry|edx-geometry|ge-geometry/i.test(ch.id)) {
         assert.fail(`Boilerplate triangle static figure in non-geometric chapter ${track}/${ch.id}`);
       }
       const strippedAr = capAr
@@ -217,7 +217,7 @@ for (const track of tracks) {
   });
 }
 
-pass(`Verified ${totalPsFigs} practice-set figures & ${totalBankFigs} question-bank figures across all 32 tracks (0 figureProblem mismatches)`);
+pass(`Verified ${totalPsFigs} practice-set figures & ${totalBankFigs} question-bank figures across all 38 tracks (0 figureProblem mismatches)`);
 
 // ─── 3. Audit All 2,816 Interactive Practice Activities (IX) ──────────────────
 let totalIxActivities = 0;

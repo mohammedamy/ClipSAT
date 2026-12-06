@@ -61,9 +61,10 @@
 
   function _satBankBaseUrls() {
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/sat/bank-packs/') : '/downloads/sat/bank-packs/');
+    if (window.STANDALONE_ANDROID) return [localBase];
     var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
     var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/sat/bank-packs/';
-    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/sat/bank-packs/') : '/downloads/sat/bank-packs/');
     return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
   }
 
@@ -558,7 +559,7 @@
       }
     } catch (_e) { }
     if (trackId === 'qudratv' || trackId === 'pgatv') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
-    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'pgat') return 'both';
+    if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
         return MENA_BILINGUAL_TRACKS[trackId] ? 'ar' : 'en';
@@ -603,6 +604,21 @@
       { name: 'قسم التفكير النقدي والاستنباط المنطقي (Critical & Deduction CBT)', minutes: 25, qCount: 24, calc: false, domains: ['critical', 'deduction'] },
       { name: 'تدريب المقروء البحثي والخطأ السياقي العلمي (Research Reading & Context)', minutes: 30, qCount: 30, calc: false, domains: ['reading', 'context', 'odd'] },
       { name: 'سبر التناظر الأكاديمي وإكمال الجمل الفكرية (Graduate Verbal Drill)', minutes: 22, qCount: 24, calc: false, domains: ['analogies', 'completion'] }
+    ],
+    tahphys: [
+      { name: 'التحصيلي فيزياء — اختبار محوسب شامل (SAAT Physics Full CBT)', minutes: 60, qCount: 60, calc: false, domains: ['kinematics', 'newton', 'energy', 'thermodynamics', 'waves', 'electrostatics', 'circuits', 'quantum'] },
+      { name: 'الميكانيكا والحرارة والموائع (Mechanics & Thermo High-Yield Sprint)', minutes: 30, qCount: 30, calc: false, domains: ['kinematics', 'newton', 'energy', 'thermodynamics'] },
+      { name: 'الموجات والكهرباء والمغناطيسية والحديثة (Waves, E&M & Quantum Sprint)', minutes: 30, qCount: 30, calc: false, domains: ['waves', 'electrostatics', 'circuits', 'quantum'] }
+    ],
+    tahchem: [
+      { name: 'التحصيلي كيمياء — اختبار محوسب شامل (SAAT Chemistry Full CBT)', minutes: 60, qCount: 60, calc: false, domains: ['atomic', 'bonding', 'stoichiometry', 'gases', 'thermochemistry', 'acids', 'redox', 'organic'] },
+      { name: 'الذرة والروابط والمول والغازات (Structure, Bonding & Stoichiometry Sprint)', minutes: 30, qCount: 30, calc: false, domains: ['atomic', 'bonding', 'stoichiometry', 'gases'] },
+      { name: 'الحرارة والاتزان والأحماض والعضوية (Thermo, Acids, Redox & Organic Sprint)', minutes: 30, qCount: 30, calc: false, domains: ['thermochemistry', 'acids', 'redox', 'organic'] }
+    ],
+    tahbio: [
+      { name: 'التحصيلي أحياء — اختبار محوسب شامل (SAAT Biology Full CBT)', minutes: 60, qCount: 60, calc: false, domains: ['cell', 'mitosis', 'genetics', 'classification', 'plant', 'vertebrates', 'human', 'ecology'] },
+      { name: 'الخلية والطاقة والوراثة والميكروبات (Cell, Genetics & Microbiology Sprint)', minutes: 30, qCount: 30, calc: false, domains: ['cell', 'mitosis', 'genetics', 'classification'] },
+      { name: 'النبات والحيوان وجسم الإنسان والبيئة (Botany, Zoology, Physiology & Ecology)', minutes: 30, qCount: 30, calc: false, domains: ['plant', 'vertebrates', 'human', 'ecology'] }
     ],
     sat: [
       { name: 'Digital SAT® Math — Full 2-Stage Adaptive Test (Module 1 + Module 2)', minutes: 35, qCount: 22, calc: true, adaptiveTwoStage: true, satStratified: true, stage: 1, domains: ['algebra', 'advanced', 'problem-solving', 'geometry'] },
@@ -879,8 +895,10 @@
       .catch(function () { return null; });
   }
 
-  function _renderQFig(q) {
-    var f = q.figure || q.fig || q.table;
+  function _renderQFig(q, activeLang) {
+    var f = (window.CSItemLocale && typeof window.CSItemLocale.figure === 'function')
+      ? window.CSItemLocale.figure(q, activeLang)
+      : ((activeLang === 'ar' && q.figure_ar) ? q.figure_ar : (q.figure || q.fig || q.table));
     if (!f) return '';
     if (typeof f === 'string') return f;
     if ((f.type === 'table' || Array.isArray(f.headers) || Array.isArray(f.rows)) && !(Array.isArray(f.data) || Array.isArray(f.values) || Array.isArray(f.cells) || f.type === 'two_way_table' || f.type === 'twoWayTable' || (Array.isArray(f.rows) && f.rows[0] && typeof f.rows[0] === 'object' && !Array.isArray(f.rows[0])))) {
@@ -1429,6 +1447,8 @@
             { left: '\\[', right: '\\]', display: true },
             { left: '\\(', right: '\\)', display: false }
           ],
+          ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+          output: 'html',
           throwOnError: false
         });
       } catch (e) { }
@@ -1536,7 +1556,7 @@
       var isPre = Boolean(q.preRendered);
       var isComp = !isPre && _isQuantComp(q);
       var isStructured = !isPre && (q.type === 'structured' || q.type === 'proof') && Array.isArray(q.parts) && q.parts.length > 0 && Boolean(window.CSStructuredFRQ);
-      var figHtml = isPre ? (q.figure || '') : _renderQFig(q);
+      var figHtml = isPre ? (q.figure || '') : _renderQFig(q, activeLang);
       var qText = isPre ? (q.text || q.q || '').trim() : _selectBilingualStem(q, activeLang);
       var activeChoices = isPre ? (q.choices || []) : _selectBilingualChoices(q, activeLang);
       var isFlagged = !!_flags[i];
@@ -1646,7 +1666,7 @@
       }
 
       h += '<div class="cbt-practice-actions" style="display:' + (!_isTestingMode() && !_isSubmitted ? 'flex' : 'none') + '">'
-        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>'
+        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArPaper ? '✓ تحقق من الإجابة' : '✓ Check Answer') + '</button>'
         + '</div><div class="cbt-check-feedback-slot"></div>';
       h += '</div>';
     });
@@ -1857,10 +1877,10 @@
     if (!trackId) trackId = 'sat';
 
     pidx = parseInt(pidx, 10) || 0;
-    if (trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
+    if (!window.STANDALONE_ANDROID && trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
       return window.openSatBankCBT(PAPERS.sat[pidx].satBankTier, opts);
     }
-    if (PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
+    if (!window.STANDALONE_ANDROID && PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
       var bp = PAPERS[trackId][pidx];
       if (typeof window.openBookPackCBT === 'function') {
         return window.openBookPackCBT(bp.bookTrack || trackId, bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
@@ -2375,10 +2395,10 @@
       slot.innerHTML = '<div class="mock-res-feedback" style="margin-top:12px;padding:12px 16px;border-radius:8px;font-size:.9rem;line-height:1.6;'
         + (g.ratio >= 0.7 ? 'background:#f0fdf4;border:1px solid #86efac;color:#166534' : (g.ratio > 0 ? 'background:#fffbeb;border:1px solid #fcd34d;color:#92400e' : 'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b'))
         + '"><div style="font-weight:700;font-size:.96rem;margin-bottom:4px">'
-        + (isFull ? '✓ Full Marks' : (g.awardedMarks > 0 ? '◐ Partial Credit' : '📖 Review Markscheme'))
-        + ' — <span>' + g.awardedMarks + ' / ' + g.totalMarks + ' marks</span></div>'
+        + (isFull ? (isArPaper ? '✓ الدرجة الكاملة' : '✓ Full Marks') : (g.awardedMarks > 0 ? (isArPaper ? '◐ درجة جزئية' : '◐ Partial Credit') : (isArPaper ? '📖 راجع نموذج الإجابة' : '📖 Review Markscheme')))
+        + ' — <span>' + g.awardedMarks + ' / ' + g.totalMarks + ' ' + (isArPaper ? 'درجات' : 'marks') + '</span></div>'
         + window.CSStructuredFRQ.renderPrintableMarkScheme(q, _fmtBi, activeLang)
-        + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>Explanation:</strong><br>' + solHtml + '</div>' : '')
+        + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
         + '</div>';
       _typesetMath(slot);
       return;
@@ -2404,9 +2424,9 @@
         : (okNow ? 'background:#f0fdf4;border:1px solid #86efac;color:#166534' : 'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b');
       slot.innerHTML = '<div class="mock-res-feedback" style="margin-top:12px;padding:12px 16px;border-radius:8px;font-size:.9rem;line-height:1.6;' + sprStyle + '">'
         + '<div style="font-weight:700;font-size:.96rem;margin-bottom:4px">'
-        + (!wasAnswered ? ('📖 Official Answer: <code>' + targetSpr + '</code>') : ((okNow ? '✓ Correct Answer' : '✗ Incorrect') + ' · Official Answer: <code>' + targetSpr + '</code>'))
+        + (!wasAnswered ? ((isArPaper ? '📖 الإجابة الصحيحة: ' : '📖 Official Answer: ') + '<code>' + targetSpr + '</code>') : ((okNow ? (isArPaper ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArPaper ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + targetSpr + '</code>'))
         + '</div>'
-        + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>Explanation:</strong><br>' + solHtml + '</div>' : '')
+        + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
         + '</div>';
       _typesetMath(slot);
       return;
@@ -2425,15 +2445,15 @@
         row.style.fontWeight = '';
       }
     });
-    var ansLbl = 'Choice ' + (letters[q.answer] || String.fromCharCode(65 + (q.answer || 0)));
+    var ansLbl = (isArPaper ? 'الخيار ' : 'Choice ') + (letters[q.answer] || String.fromCharCode(65 + (q.answer || 0)));
     var mcqStyle = !wasAnswered
       ? 'background:#eef2ff;border:1px solid #93c5fd;color:#1e3a8a'
       : (okNow ? 'background:#f0fdf4;border:1px solid #86efac;color:#166534' : 'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b');
     slot.innerHTML = '<div class="mock-res-feedback" style="margin-top:12px;padding:12px 16px;border-radius:8px;font-size:.9rem;line-height:1.6;' + mcqStyle + '">'
       + '<div style="font-weight:700;font-size:.96rem;margin-bottom:4px">'
-      + (!wasAnswered ? ('📖 Official Answer: <code>' + ansLbl + '</code>') : ((okNow ? '✓ Correct Answer' : '✗ Incorrect') + ' · Official Answer: <code>' + ansLbl + '</code>'))
+      + (!wasAnswered ? ((isArPaper ? '📖 الإجابة الصحيحة: ' : '📖 Official Answer: ') + '<code>' + ansLbl + '</code>') : ((okNow ? (isArPaper ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArPaper ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + ansLbl + '</code>'))
       + '</div>'
-      + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>Explanation:</strong><br>' + solHtml + '</div>' : '')
+      + (solHtml ? '<div style="margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;color:var(--ink,#1e293b)"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
       + '</div>';
     _typesetMath(slot);
   }
@@ -2461,7 +2481,7 @@
     if (_cbtPracticeMode) {
       if (_tmr) { clearInterval(_tmr); _tmr = null; }
       var tEl = document.getElementById('mock-exam-timer');
-      if (tEl) { tEl.textContent = 'Practice · Untimed'; tEl.style.color = '#fde68a'; }
+      if (tEl) { tEl.textContent = (_activeExamLang(_trackId) === 'ar') ? 'تدريب · بلا مؤقت' : 'Practice · Untimed'; tEl.style.color = '#fde68a'; }
     } else {
       _renderTimer();
       if (_secs > 0 && !_tmr) {
@@ -2581,6 +2601,10 @@
   };
 
   window.openSatBankCBT = function (tier, opts) {
+    if (window.STANDALONE_ANDROID) {
+      var satIdx = tier === 'medium' ? 5 : (tier === 'hard' ? 6 : 4);
+      return window.openMockExam('sat', satIdx, opts);
+    }
     tier = String(tier || 'easy').toLowerCase().trim();
     if (tier !== 'easy' && tier !== 'medium' && tier !== 'hard') tier = 'easy';
     opts = opts || {};
@@ -2800,9 +2824,10 @@
   function _bookBankBaseUrls(bookTrack) {
     var tr = BOOK_TRACK_META[bookTrack] ? bookTrack : 'qudrat';
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
+    if (window.STANDALONE_ANDROID) return [localBase];
     var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
     var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
-    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
     return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
   }
 
@@ -2932,8 +2957,17 @@
     });
 
     var baseDl = '/downloads/' + bt + '/bank-packs/';
-    var pdfHref = baseDl + _bookEsc(idxData.pdf || '');
-    var docxHref = baseDl + _bookEsc(idxData.docx || '');
+    var pageIsAr = Boolean(typeof document !== 'undefined' && document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+    var preferArBook = (bt === 'qudrat' || bt === 'tahsili') && (lang === 'ar' || (lang === 'both' && pageIsAr));
+    var pdfFile = preferArBook
+      ? (idxData.pdf_ar || (idxData.pdf ? idxData.pdf.replace(/_ClipSAT\.pdf$/i, '_AR_ClipSAT.pdf') : ''))
+      : (idxData.pdf || '');
+    var docxFile = preferArBook
+      ? (idxData.docx_ar || (idxData.docx ? idxData.docx.replace(/_ClipSAT\.docx$/i, '_AR_ClipSAT.docx') : ''))
+      : (idxData.docx || '');
+    var pdfHref = baseDl + _bookEsc(pdfFile);
+    var docxHref = baseDl + _bookEsc(docxFile);
+    var dlTitle = (preferArBook && idxData.title_ar) ? idxData.title_ar : (idxData.title || '');
     var timedLabelEn = 'Timed Mock (' + trackMeta.timedQs + ' Qs · ' + trackMeta.timedMin + ' min' + (trackMeta.calc ? ' · Calc' : ' · No Calc') + ')';
     var timedLabelAr = 'اختبار موقوت (' + trackMeta.timedQs + ' سؤال · ' + trackMeta.timedMin + ' د · بدون حاسبة)';
 
@@ -2952,8 +2986,8 @@
         : '')
       + '</div>'
       + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-      + (idxData.pdf ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + _bookEsc(idxData.title) + ' PDF\'):true">📄<span class="cbt-hide-sm"> Book PDF</span></a>') : '')
-      + (idxData.docx ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + _bookEsc(idxData.title) + ' DOCX\'):true">📝<span class="cbt-hide-sm"> Word DOCX</span></a>') : '')
+      + (pdfFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener" data-dl-title="' + _bookEsc(dlTitle + ' PDF') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📄<span class="cbt-hide-sm">' + (preferArBook ? ' الكتاب بالعربية PDF' : ' Book PDF') + '</span></a>') : '')
+      + (docxFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener" data-dl-title="' + _bookEsc(dlTitle + ' DOCX') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📝<span class="cbt-hide-sm">' + (preferArBook ? ' وورد عربي' : ' Word DOCX') + '</span></a>') : '')
       + '  <span style="display:inline-flex;align-items:center;gap:4px">'
       + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Q#</label>'
       + '    <input type="number" id="cs-book-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpBookBankInput();}">'
@@ -3415,18 +3449,36 @@
   }
 
   window.openBookPackCBT = function (bookTrack, packId, opts) {
+    if (window.STANDALONE_ANDROID) {
+      var bpMatch = String(packId || '').match(/(\d+)/);
+      var bpIdx = bpMatch ? Math.max(0, parseInt(bpMatch[1], 10) - 1) : 0;
+      return window.openMockExam((opts && opts.hostTrack) || bookTrack || 'qudrat', bpIdx, opts);
+    }
     return _openBookPackCBT(bookTrack, packId, opts);
   };
 
   window.openQudratBankCBT = function (packId, opts) {
+    if (window.STANDALONE_ANDROID) {
+      var qMatch = String(packId || '').match(/(\d+)/);
+      return window.openMockExam('qudrat', qMatch ? Math.max(0, parseInt(qMatch[1], 10) - 1) : 0, opts);
+    }
     return _openBookPackCBT('qudrat', packId || 'q1', opts);
   };
 
   window.openTahsiliBankCBT = function (packId, opts) {
+    if (window.STANDALONE_ANDROID) {
+      var tMatch = String(packId || '').match(/(\d+)/);
+      return window.openMockExam('tahsili', tMatch ? Math.max(0, parseInt(tMatch[1], 10) - 1) : 0, opts);
+    }
     return _openBookPackCBT('tahsili', packId || 'p1', opts);
   };
 
   window.openDownloadExamCBT = function (trackId, examFilename, examTitle, lang, opts) {
+    if (window.STANDALONE_ANDROID) {
+      var dlMatch = String(examFilename || '').match(/(\d+)/);
+      var dlIdx = dlMatch ? Math.max(0, parseInt(dlMatch[1], 10) - 1) : 0;
+      return window.openMockExam(trackId || 'sat', dlIdx, opts);
+    }
     opts = opts || {};
     trackId = String(trackId || 'sat').toLowerCase().trim();
     _trackId = trackId;
@@ -3446,8 +3498,8 @@
     _lastDownloadArgs = [trackId, examFilename, examTitle, lang];
 
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
-    var rawGhExamUrl = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + trackId + '/' + examFilename;
+    var isProdNoCdn = !window.STANDALONE_ANDROID && !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var rawGhExamUrl = window.STANDALONE_ANDROID ? ('/downloads/' + trackId + '/' + examFilename) : ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + trackId + '/' + examFilename);
     var examUrl = (isProdNoCdn ? rawGhExamUrl : (cdnPrefix + '/downloads/' + trackId + '/' + examFilename));
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) {
@@ -3652,7 +3704,7 @@
       else if (p >= 0.50) satScore = 500 + Math.round((p - 0.50) * 600);
       return { label: 'Projected SAT Math Score', value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
     }
-    if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
+    if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'tahphys' || baseTrack === 'tahchem' || baseTrack === 'tahbio' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
       var qScore = Math.round(50 + p * 50);
       return { label: 'Estimated Qiyas Scale Score', value: qScore + ' / 100', badge: qScore >= 90 ? 'ممتاز (Top 5%)' : 'جيد جداً' };
     }

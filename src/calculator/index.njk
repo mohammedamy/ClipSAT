@@ -12,7 +12,11 @@ isRtl: false
 <main class="view active" id="view-calculator">
   <div class="wrap" style="max-width:1100px; margin:0 auto; padding:28px 20px 80px">
     <h1 data-i18n="calc.page.h1">Graphing, 3D, Scientific, Geometry &amp; Exam-Mode Calculator</h1>
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    <p class="lu" data-i18n="calc.page.lede">Built-in offline Graphing &amp; Scientific Calculator plus Statistical Distributions Suite — evaluates formulas, plots curves, and runs completely locally without an internet connection.</p>
+    {% else %}
     <p class="lu" data-i18n="calc.page.lede">This is the real Desmos calculator, not a lookalike — the same engine the digital SAT, many AP exams, and most U.S. state tests actually hand students. Switch modes below: full Graphing, 3D, and Geometry calculators for coursework, a Scientific calculator for quick computation, or Exam Mode, a restricted skin matching what you get on test day (no images, no notes, no extra menus).</p>
+    {% endif %}
 
     <div class="calc-mode-bar">
       <div class="calc-mode-row" role="tablist" aria-label="Calculator mode">
@@ -25,22 +29,14 @@ isRtl: false
       </div>
       <div class="calc-bar-actions">
         <button type="button" id="calc-presets-toggle" aria-expanded="false" aria-controls="calc-presets-panel">✨ <span data-i18n="calc.presets.toggle">Presets</span> <span class="calc-presets-count"></span></button>
-        <a id="calc-external-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" title="Open this calculator in its own browser tab">↗ <span data-i18n="calc.openExternal">Open in a tab</span></a>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a id="calc-external-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" title="Open this calculator in its own browser tab">↗ <span data-i18n="calc.openExternal">Open in a tab</span></a>{% endif %}
       </div>
     </div>
 
     <div class="calc-body">
-      <div id="calc-container" role="tabpanel" aria-label="Desmos calculator"></div>
+      <div id="calc-container" role="tabpanel" aria-label="{{ 'Interactive Offline Calculator' if (siteConfig and siteConfig.standaloneAndroid) else 'Desmos calculator' }}"></div>
 
-      <!-- Curriculum presets drawer — ported from the ClipSAT for Egypt sister
-           site (mohammedamy.github.io/EGBaccalaureate, src/data/desmosPresets.ts
-           + src/components/DesmosSuite.tsx): a fixed set of curated Desmos
-           expression sets (calculus, solid 3D geometry, statics/dynamics,
-           scientific) a student can apply with one click — switches to the
-           right mode and copies the expressions to the clipboard so they just
-           paste (Ctrl+V) into Desmos's own expression list. Pasting works
-           the same way whether the calculator is the JS-API instance or a
-           plain iframe, since either way it's the real Desmos app underneath. -->
+      <!-- Curated expression presets drawer -->
       <aside id="calc-presets-panel" hidden aria-label="Curriculum presets">
         <div class="calc-presets-head">
           <h3>✨ <span data-i18n="calc.presets.heading">Curriculum Presets</span></h3>
@@ -54,7 +50,11 @@ isRtl: false
 
     <div id="calc-toast" class="calc-toast" role="status" aria-live="polite" hidden></div>
 
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    <p class="calc-attribution">Offline Graphing &amp; Scientific Calculator built into ClipSAT — runs 100% locally on your device with zero internet access.</p>
+    {% else %}
     <p class="calc-attribution">Powered by the real <a href="https://www.desmos.com/" target="_blank" rel="noopener">Desmos</a> web app. Graphing, 3D, Scientific, and Geometry are the same calculator embedded directly from desmos.com — not a lookalike. Exam Mode uses Desmos's own JS API with its documented restricted-function options (no images, notes, or extra menus) to match what real digital exams hand students; it isn't a security boundary, just the same restricted feature set real test platforms select.</p>
+    {% endif %}
   </div>
 </main>
 
@@ -132,19 +132,8 @@ isRtl: false
   .calc-dist-graph-card{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:220px}
 </style>
 
-<!-- Desmos setup, matching the ClipSAT for Egypt sister site
-     (mohammedamy.github.io/EGBaccalaureate): Graphing, 3D, Scientific, and
-     Geometry are plain iframe embeds of the real desmos.com web app
-     (?embed URLs) rather than the JS API — no API key needed for those four,
-     and they pick up Desmos's own feature set exactly since it IS the real
-     site, just framed. Exam Mode is the one mode that still needs the JS
-     API (calculator.js below): iframes can't apply Desmos's
-     restrictedFunctions/authorFeatures/etc. options, so the only way to get
-     a genuinely restricted skin is GraphingCalculator(container, EXAM_OPTS).
-     Trade-off versus the iframe modes: the embedded desmos.com page renders
-     in Desmos's own light UI regardless of ClipSAT's dark mode (a plain
-     iframe can't be handed our --theme), where Exam Mode's JS-API instance
-     still respects it via invertedColors. -->
+{% if not (siteConfig and siteConfig.standaloneAndroid) %}
+<!-- Desmos calculator integration -->
 <script>
 (function () {
   'use strict';
@@ -157,6 +146,7 @@ isRtl: false
   }
 })();
 </script>
+{% endif %}
 <script>
 (function () {
   'use strict';
@@ -190,6 +180,10 @@ isRtl: false
     border: false
   };
 
+  {% if siteConfig and siteConfig.standaloneAndroid %}
+  var EXTERNAL_LINKS = { graphing: null, threeD: null, scientific: null, geometry: null, exam: null, distributions: null };
+  var IFRAME_FALLBACKS = {};
+  {% else %}
   var EXTERNAL_LINKS = {
     graphing:      'https://www.desmos.com/calculator',
     threeD:        'https://www.desmos.com/3d',
@@ -206,6 +200,7 @@ isRtl: false
     scientific: 'https://www.desmos.com/scientific?embed',
     exam:       'https://www.desmos.com/calculator?embed'
   };
+  {% endif %}
 
   var container = document.getElementById('calc-container');
   var externalLink = document.getElementById('calc-external-link');
@@ -228,6 +223,12 @@ isRtl: false
   function mountIframe(modeKey) {
     destroyApiInstance();
     container.innerHTML = '';
+    if (window.STANDALONE_ANDROID && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function') {
+      window.CSOfflineCalc.mountInto(container, modeKey === 'scientific' ? 'scientific' : 'graphing');
+      if (externalLink) externalLink.hidden = true;
+      return;
+    }
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
     var src = IFRAME_FALLBACKS[modeKey] || IFRAME_FALLBACKS.graphing;
     var frame = document.createElement('iframe');
     frame.src = src;
@@ -242,9 +243,14 @@ isRtl: false
         externalLink.hidden = true;
       }
     }
+    {% endif %}
   }
 
   function mountApiCalculator(modeKey, token, savedState) {
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    mountIframe(modeKey);
+    return;
+    {% else %}
     var hasApiKey = !!(typeof window.CLIPSAT_DESMOS_API_KEY === 'string' && window.CLIPSAT_DESMOS_API_KEY.trim());
     if (!hasApiKey && (!window.Desmos || typeof window.Desmos.GraphingCalculator !== 'function')) {
       mountIframe(modeKey);
@@ -314,6 +320,7 @@ isRtl: false
       console.warn('Native Desmos init error, falling back to iframe:', err);
       mountIframe(modeKey);
     }
+    {% endif %}
   }
 
   // ── Statistical Distributions Suite (Pillar 4.4) ──
@@ -1203,7 +1210,7 @@ isRtl: false
     attempt = attempt || 0;
     if (window.katex) {
       try {
-        el.innerHTML = window.katex.renderToString(latex, { throwOnError: false });
+        el.innerHTML = window.katex.renderToString(latex, { throwOnError: false, output: 'html' });
       } catch (e) { /* leave the raw-text fallback already in el */ }
       return;
     }

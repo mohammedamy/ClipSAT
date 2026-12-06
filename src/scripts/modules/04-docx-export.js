@@ -691,7 +691,7 @@ window.CSExport = (function () {
       + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
       + '<style>' + _popupCSS() + '</style>'
       + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
-      + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],throwOnError:false})"><\/script>'
+      + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
       + '</head><body dir="' + _dir + '">'
       + _brandHeader(opts)
       + '<div class="cs-body">' + contentHtml + '</div>'
@@ -768,7 +768,7 @@ window.CSExport = (function () {
             var _letterhead = _buildLetterhead(zip, { title: title, chapter: (isAr ? 'حزمة تدريب مختارة' : 'Curated Practice Packet'), track: track }, _logoB64);
             var body = para(_today(), { italic: true, color: '566173', size: 20, spaceAfter: 200 });
             body += para(_tt('practiceProblemsCaps'), { bold: true, size: 26, color: '1A1A2E', spaceAfter: 100 });
-            var LTR = ['A', 'B', 'C', 'D', 'E'];
+            var LTR = isAr ? ['أ', 'ب', 'ج', 'د', 'هـ'] : ['A', 'B', 'C', 'D', 'E'];
             sample.forEach(function (q, qi) {
               var stem = (window.CSItemLocale ? window.CSItemLocale.text(q) : (q.text || q.q || ''));
               var chs = (window.CSItemLocale ? window.CSItemLocale.choices(q) : (q.choices || []));
@@ -967,7 +967,7 @@ window.CSExport = (function () {
       var _letterhead = _buildLetterhead(zip, { title: titleText || 'ClipSAT Math', chapter: chapterSub || (isAr ? 'حزمة تدريب مختارة' : 'Curated Practice Packet'), track: trackLabel || '' }, _logoB64);
       var body = para(_today(), { italic: true, color: '566173', size: 20, spaceAfter: 200 });
       body += para(_tt('practiceProblemsCaps'), { bold: true, size: 26, color: '1A1A2E', spaceAfter: 100 });
-      var LTR = ['A', 'B', 'C', 'D', 'E'];
+      var LTR = isAr ? ['أ', 'ب', 'ج', 'د', 'هـ'] : ['A', 'B', 'C', 'D', 'E'];
       sample.forEach(function (q, qi) {
         var stem = (window.CSItemLocale ? window.CSItemLocale.text(q) : (q.text || q.q || q.stem || ''));
         var chs = (window.CSItemLocale ? window.CSItemLocale.choices(q) : (q.choices || q.options || []));

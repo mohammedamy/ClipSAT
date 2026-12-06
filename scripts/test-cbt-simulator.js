@@ -166,6 +166,23 @@ it('CBT Simulator guarantees figure loading, error recovery, and diagram quota',
   assert.ok(cbtContent.includes('CBT Preparation Error'), 'Must render error UI on initialization exception');
 });
 
+it('CBT Simulator enforces HTML-only KaTeX output without duplicate MathML trees', () => {
+  const m = cbtContent.match(/function _typesetMath\s*\([\s\S]*?\n  \}/);
+  assert.ok(m, '17-mock-exam-mode.js must define _typesetMath');
+  assert.ok(/output:\s*['"]html['"]/.test(m[0]), '_typesetMath must specify output: "html"');
+  assert.ok(m[0].includes('ignoredClasses') && m[0].includes('katex-mathml'), '_typesetMath must configure ignoredClasses');
+
+  const katexRt = fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'katex-runtime.js'), 'utf8');
+  assert.ok(!katexRt.includes('htmlAndMathml'), 'katex-runtime.js must use HTML-only KaTeX output without htmlAndMathml');
+  assert.ok(/output:\s*['"]html['"]/.test(katexRt), 'katex-runtime.js must specify output: "html"');
+
+  const loaderSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17b-mock-exam-loader.js'), 'utf8');
+  assert.ok(/\/js\/mock-exam\.js\?v=/.test(loaderSrc), '17b-mock-exam-loader.js must cache-bust /js/mock-exam.js?v=');
+
+  const headNjk = fs.readFileSync(path.join(__dirname, '..', 'src', '_includes', 'shell', 'head.njk'), 'utf8');
+  assert.ok(/\/vendor\/katex\/katex\.min\.css\?v=/.test(headNjk), 'head.njk must cache-bust /vendor/katex/katex.min.css?v=');
+});
+
 console.log(`\n── CBT Simulator Tests Summary: ${passed} passed, ${failed} failed ──`);
 if (failed > 0) process.exit(1);
 console.log('✅ All CBT Simulator unit tests passed successfully!\n');

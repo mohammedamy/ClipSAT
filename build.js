@@ -27,8 +27,13 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const UglifyJS = require('uglify-js');
 const csso = require('csso');
+
+const IS_STANDALONE_ANDROID = process.env.CLIPSAT_STANDALONE_ANDROID === '1';
+const ASSET_ROOT = IS_STANDALONE_ANDROID ? '_android_public' : 'public';
+const standaloneHelpers = IS_STANDALONE_ANDROID ? require('./scripts/standalone-build-helpers') : null;
 
 // ─── Site config ──────────────────────────────────────────────────────────────
 // Base path — served at the clipsat.org root, so this is empty. Was
@@ -39,8 +44,8 @@ const BASE_PATH = '';
 
 // ─── Paths ────────────────────────────────────────────────────────────────────
 const ROOT = __dirname;
-const PUBLIC_CSS = path.join(ROOT, 'public', 'css', 'main.css');
-const PUBLIC_JS = path.join(ROOT, 'public', 'js', 'engine.js');
+const PUBLIC_CSS = path.join(ROOT, ASSET_ROOT, 'css', 'main.css');
+const PUBLIC_JS = path.join(ROOT, ASSET_ROOT, 'js', 'engine.js');
 const SRC_DIR = path.join(ROOT, 'src');
 const INCLUDES_DIR = path.join(SRC_DIR, '_includes');
 
@@ -59,7 +64,7 @@ function write(filePath, content) {
 console.log('\nClipSAT build.js\n');
 
 // Clean _site/ before rebuild so stale pre-offload binaries or old paginated routes never accumulate
-const SITE_OUT_DIR = path.join(ROOT, '_site');
+const SITE_OUT_DIR = path.join(ROOT, process.env.CLIPSAT_OUT_DIR || (IS_STANDALONE_ANDROID ? '_site_android' : '_site'));
 if (fs.existsSync(SITE_OUT_DIR)) {
   fs.rmSync(SITE_OUT_DIR, { recursive: true, force: true });
 }
@@ -69,14 +74,15 @@ if (fs.existsSync(SITE_OUT_DIR)) {
 // minifies it. (Formerly regex-extracted from index.html's <style> blocks.)
 console.log('── Step 1: Read CSS (src/styles/main.css) ───────────');
 const SRC_CSS = path.join(SRC_DIR, 'styles', 'main.css');
-const cssOut = fs.readFileSync(SRC_CSS, 'utf8').trim();
+let cssOut = fs.readFileSync(SRC_CSS, 'utf8').trim();
+if (standaloneHelpers) cssOut = standaloneHelpers.transformCssForAndroid(SRC_DIR, cssOut);
 const cssMinified = csso.minify(cssOut).css;
 console.log(`  Minified CSS: ${cssOut.length} → ${cssMinified.length} bytes`);
 write(PUBLIC_CSS, cssMinified + '\n');
 
 // Copy self-hosted KaTeX 0.16.11 assets from node_modules/katex/dist → public/vendor/katex
 const KATEX_SRC = path.join(ROOT, 'node_modules', 'katex', 'dist');
-const KATEX_DEST = path.join(ROOT, 'public', 'vendor', 'katex');
+const KATEX_DEST = path.join(ROOT, ASSET_ROOT, 'vendor', 'katex');
 if (fs.existsSync(KATEX_SRC)) {
   mkdirp(path.join(KATEX_DEST, 'contrib'));
   const KATEX_FONTS_DEST = path.join(KATEX_DEST, 'fonts');
@@ -98,7 +104,20 @@ if (fs.existsSync(KATEX_SRC)) {
     if (!fontFile.endsWith('.woff2')) continue;
     fs.copyFileSync(path.join(KATEX_SRC, 'fonts', fontFile), path.join(KATEX_FONTS_DEST, fontFile));
   }
-  console.log('  ✓  public/vendor/katex (self-hosted KaTeX 0.16.11 + woff2 fonts)');
+  const headHtml = fs.readFileSync(path.join(INCLUDES_DIR, 'shell', 'head.njk'), 'utf8');
+  for (const [href, rel] of [
+    ['/vendor/katex/katex.min.css', 'katex.min.css'],
+    ['/vendor/katex/katex.min.js', 'katex.min.js'],
+    ['/vendor/katex/contrib/auto-render.min.js', path.join('contrib', 'auto-render.min.js')],
+  ]) {
+    const actualSha = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(KATEX_DEST, rel))).digest('base64');
+    const escapedHref = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = headHtml.match(new RegExp(escapedHref + '[^>]*integrity="([^"]+)"'));
+    if (!match || match[1] !== actualSha) {
+      throw new Error(`KaTeX SRI mismatch for ${href}: head.njk has ${match ? match[1] : 'none'}, emitted file has ${actualSha}`);
+    }
+  }
+  console.log('  ✓  public/vendor/katex (self-hosted KaTeX 0.16.11 + woff2 fonts + verified SRI)');
 }
 
 // ─── 2. Read JS ─────────────────────────────────────────────────────────────
@@ -126,7 +145,10 @@ if (fs.existsSync(KATEX_SRC)) {
 // would change which wrapper wins.
 console.log('── Step 2: Read JS (src/scripts/modules/*.js) ────────');
 const MODULES_DIR = path.join(SRC_DIR, 'scripts', 'modules');
-const moduleManifest = JSON.parse(fs.readFileSync(path.join(MODULES_DIR, 'manifest.json'), 'utf8'));
+const rawModuleManifest = JSON.parse(fs.readFileSync(path.join(MODULES_DIR, 'manifest.json'), 'utf8'));
+const moduleManifest = standaloneHelpers
+  ? rawModuleManifest.filter((name) => standaloneHelpers.shouldIncludeEngineModule(name))
+  : rawModuleManifest;
 // Interactive Practice data (Plan 5 Phase 5.015, ADR 0033): one file per track
 // in src/scripts/ix-data/, shipped as public/js/ix/{track}.js and loaded only on
 // that track's page by 19-interactive-activities-engine-v1.js. The engine is told
@@ -137,15 +159,20 @@ const ixTracks = fs.existsSync(IX_DATA_DIR)
   ? fs.readdirSync(IX_DATA_DIR).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort()
   : [];
 const IX_PLACEHOLDER = '/*@IX_TRACKS@*/[]';
-const SOURCEMAP_DIR = path.join(ROOT, 'artifacts', 'sourcemaps');
+const SOURCEMAP_DIR = IS_STANDALONE_ANDROID
+  ? path.join(ROOT, '_android_public', 'sourcemaps')
+  : path.join(ROOT, 'artifacts', 'sourcemaps');
 mkdirp(SOURCEMAP_DIR);
-const MINIFY_OPTS = { compress: { toplevel: false }, mangle: { toplevel: false } };
+const MINIFY_OPTS = IS_STANDALONE_ANDROID
+  ? { compress: { toplevel: false, global_defs: { 'window.STANDALONE_ANDROID': true } }, mangle: { toplevel: false } }
+  : { compress: { toplevel: false }, mangle: { toplevel: false } };
 let ixInjected = false;
 const engineSources = {};
 const engineModuleOffsets = [];
 let runningLine = 1;
 const enginePieces = moduleManifest.map((name, idx) => {
   let piece = fs.readFileSync(path.join(MODULES_DIR, name), 'utf8');
+  if (standaloneHelpers) piece = standaloneHelpers.transformModuleSource(name, piece);
   if (idx === 0) piece = piece.replace(/^\s+/, '');
   if (idx === moduleManifest.length - 1) piece = piece.replace(/\s+$/, '');
   if (piece.includes(IX_PLACEHOLDER)) {
@@ -161,6 +188,9 @@ const enginePieces = moduleManifest.map((name, idx) => {
   runningLine += newlineCount;
   return piece;
 });
+if (standaloneHelpers) {
+  enginePieces.push('\n' + standaloneHelpers.getStandaloneTailScripts(SRC_DIR));
+}
 const engineJs = enginePieces.join('');
 fs.writeFileSync(path.join(SOURCEMAP_DIR, 'engine.js.modules.json'), JSON.stringify(engineModuleOffsets, null, 2), 'utf8');
 console.log(`  ${moduleManifest.length} modules concatenated`);
@@ -181,11 +211,14 @@ const jsMinified = UglifyJS.minify(
 const deferredManifest = JSON.parse(fs.readFileSync(path.join(MODULES_DIR, 'deferred-manifest.json'), 'utf8'));
 // An entry may list several modules as "sources"; they ship concatenated, in order, as one file.
 deferredManifest.forEach(({ source, sources, output }) => {
-  const srcList = sources || [source];
+  if (standaloneHelpers && !standaloneHelpers.shouldIncludeDeferredOutput(output)) return;
+  let srcList = sources || [source];
+  if (standaloneHelpers) srcList = standaloneHelpers.filterDeferredSources(output, srcList);
   const defOffsets = [];
   let defLine = 1;
   const defPieces = srcList.map((f) => {
     let part = fs.readFileSync(path.join(MODULES_DIR, f), 'utf8').trim();
+    if (standaloneHelpers) part = standaloneHelpers.transformModuleSource(f, part);
     if (part.includes(IX_PLACEHOLDER)) {
       part = part.replace(IX_PLACEHOLDER, () => { ixInjected = true; return JSON.stringify(ixTracks); });
     }
@@ -205,7 +238,7 @@ deferredManifest.forEach(({ source, sources, output }) => {
     { [output]: src },
     Object.assign({}, MINIFY_OPTS, { sourceMap: { filename: output } })
   );
-  const outPath = path.join(ROOT, 'public', 'js', output);
+  const outPath = path.join(ROOT, ASSET_ROOT, 'js', output);
   if (minified.error) {
     console.error(`  ⚠  ${source} minification failed, shipping unminified:`, minified.error.message);
     write(outPath, src);
@@ -223,7 +256,7 @@ if (ixTracks.length && !ixInjected) {
 
 // ─── 2a-ix. Per-track Interactive Practice data (ADR 0033) ─────────────────
 {
-  const outDir = path.join(ROOT, 'public', 'js', 'ix');
+  const outDir = path.join(ROOT, ASSET_ROOT, 'js', 'ix');
   fs.mkdirSync(outDir, { recursive: true });
   // Drop outputs whose source file was removed, so a deleted track can't keep shipping stale data.
   fs.readdirSync(outDir).filter((f) => f.endsWith('.js') && !ixTracks.includes(f.replace(/\.js$/, '')))
@@ -244,7 +277,7 @@ if (ixTracks.length && !ixInjected) {
 // lists the same directory, so base.njk only emits a <script> for tracks that have a file.
 {
   const exDir = path.join(SRC_DIR, 'scripts', 'explorers');
-  const outDir = path.join(ROOT, 'public', 'js', 'ex');
+  const outDir = path.join(ROOT, ASSET_ROOT, 'js', 'ex');
   const exTracks = fs.existsSync(exDir)
     ? fs.readdirSync(exDir).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort()
     : [];
@@ -390,24 +423,34 @@ Object.keys(migratedContent).sort().forEach((view) => {
 console.log(`  ${searchIndex.length} entries (${keywordCount} keywords) across ${Object.keys(migratedContent).length} tracks`);
 const searchIndexJs = `window.SEARCH_CHAPTER_INDEX = ${JSON.stringify(searchIndex)};\n`;
 
+const ENGINE_PRELUDE = IS_STANDALONE_ANDROID ? "window['STANDALONE_ANDROID']=true;" : '';
 if (jsMinified.error) {
   // Never ship broken JS: fall back to the unminified source and keep building.
   console.error('  ⚠  JS minification failed, shipping unminified engine.js:', jsMinified.error.message);
-  write(PUBLIC_JS, engineJs);
+  write(PUBLIC_JS, ENGINE_PRELUDE + engineJs);
 } else {
   console.log(`  Minified JS: ${engineJs.length} → ${jsMinified.code.length} bytes`);
-  write(PUBLIC_JS, jsMinified.code);
+  write(PUBLIC_JS, ENGINE_PRELUDE + jsMinified.code);
   if (jsMinified.map) {
     fs.writeFileSync(path.join(SOURCEMAP_DIR, 'engine.js.map'), jsMinified.map, 'utf8');
   }
 }
 // The index ships on its own (ADR 0044): only the topic search reads it, and it loads it the
 // first time the search box is used, instead of every page carrying it inside engine.js.
-write(path.join(ROOT, 'public', 'js', 'search-index.js'), searchIndexJs);
+write(path.join(ROOT, ASSET_ROOT, 'js', 'search-index.js'), searchIndexJs);
+
+if (IS_STANDALONE_ANDROID) {
+  for (const staticScript of ['katex-runtime.js', 'home-pathway.js']) {
+    const srcScript = path.join(ROOT, 'public', 'js', staticScript);
+    if (fs.existsSync(srcScript)) {
+      write(path.join(ROOT, ASSET_ROOT, 'js', staticScript), fs.readFileSync(srcScript, 'utf8'));
+    }
+  }
+}
 
 // Emit lightweight per-track Flashcard JSON packs (public/data/flashcards/{track}.json)
 // so Flashcards work on both Track Syllabus Hubs and single-chapter SSG routes ("All Lessons").
-const FLASHCARDS_DIR = path.join(ROOT, 'public', 'data', 'flashcards');
+const FLASHCARDS_DIR = path.join(ROOT, ASSET_ROOT, 'data', 'flashcards');
 fs.mkdirSync(FLASHCARDS_DIR, { recursive: true });
 let fcTrackCount = 0, fcCardTotal = 0;
 const _metaFrontRe = /^(?:format|calculator|delivery|questions|duration|scoring|sections|time|papers?|marks?|grade|exam\s*code|المدة|الأسئلة|الآلة\s*الحاسبة|التسليم|التصحيح|الأقسام|النمط|نظام\s*الاختبار)\b/i;
@@ -511,10 +554,18 @@ const combinedShellSrc = [
       .replace(/>\s+</g, '><')
       .trim();
   }
-  const modalsHtml = extractSection('modals');
-  const studyChromeHtml = extractSection('studyChrome');
-  const navMoreHtml = extractSection('navMore');
-  const overlaysHtml = extractSection('overlays');
+  let modalsHtml = extractSection('modals');
+  let studyChromeHtml = extractSection('studyChrome');
+  let navMoreHtml = extractSection('navMore');
+  let overlaysHtml = extractSection('overlays');
+  if (standaloneHelpers) {
+    ({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml } = standaloneHelpers.sanitizeShellModals({
+      modalsHtml,
+      studyChromeHtml,
+      navMoreHtml,
+      overlaysHtml,
+    }));
+  }
 
   const NAV_TREE_DATA = [
     {
@@ -551,7 +602,10 @@ const combinedShellSrc = [
           tracks: [
             { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat', ar: 'اختبار القدرات العامة (كمي)' },
             { id: 'qudratv', code: 'QUDRAT-V', en: 'GAT Qudrat Verbal', ar: 'القدرات العامة — القسم اللفظي' },
-            { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili', ar: 'الاختبار التحصيلي' },
+            { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili Math', ar: 'التحصيلي — رياضيات' },
+            { id: 'tahphys', code: 'SAAT-PHY', en: 'SAAT Physics', ar: 'التحصيلي — فيزياء' },
+            { id: 'tahchem', code: 'SAAT-CHM', en: 'SAAT Chemistry', ar: 'التحصيلي — كيمياء' },
+            { id: 'tahbio', code: 'SAAT-BIO', en: 'SAAT Biology', ar: 'التحصيلي — أحياء' },
             { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين (كمي)' },
             { id: 'pgatv', code: 'PGAT-V', en: 'PGAT Verbal & Critical', ar: 'قدرات الجامعيين — القسم اللفظي' },
             { id: 'gaten', code: 'QIYAS-EN', en: 'English GAT & SAAT', ar: 'قدرات وتحصيلي بالإنجليزية' }
@@ -1222,7 +1276,7 @@ const combinedShellSrc = [
     var BASE = '';
     var URLS = {
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
-      igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',
+      igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',tahphys:'tahphys',tahchem:'tahchem',tahbio:'tahbio',
       sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
       est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
@@ -1295,7 +1349,7 @@ const combinedShellSrc = [
   };
 })();\n`;
   const minModals = UglifyJS.minify(shellModalsSrc, MINIFY_OPTS);
-  write(path.join(ROOT, 'public', 'js', 'shell-modals.js'), minModals.error ? shellModalsSrc : minModals.code);
+  write(path.join(ROOT, ASSET_ROOT, 'js', 'shell-modals.js'), minModals.error ? shellModalsSrc : minModals.code);
 }
 
 const REQUIRED_SHELL_MARKERS = [
@@ -1308,7 +1362,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
+  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   if (!combinedShellSrc.includes(marker)) {
@@ -1336,7 +1390,9 @@ console.log('\n── Step 6: Copy worksheet topic JSON for Google Forms ──'
 const TOPICS_DIR = path.join(ROOT, 'tools', 'worksheet_gen', 'topics');
 const WORKSHEET_DATA_DIR = path.join(ROOT, 'public', 'worksheet-data');
 let wsCount = 0;
-if (fs.existsSync(TOPICS_DIR)) {
+if (IS_STANDALONE_ANDROID && fs.existsSync(WORKSHEET_DATA_DIR) && fs.readdirSync(WORKSHEET_DATA_DIR).length >= 30) {
+  wsCount = fs.readdirSync(WORKSHEET_DATA_DIR).length;
+} else if (fs.existsSync(TOPICS_DIR)) {
   fs.readdirSync(TOPICS_DIR, { withFileTypes: true }).forEach((trackEnt) => {
     if (!trackEnt.isDirectory()) return;
     const track = trackEnt.name;
@@ -1374,12 +1430,17 @@ function toClientBankItem(q) {
 }
 let shardCount = 0;
 if (fs.existsSync(BANK_DATA_DIR)) {
-  if (fs.existsSync(BANK_SHARDS_DIR)) {
+  if (!IS_STANDALONE_ANDROID && fs.existsSync(BANK_SHARDS_DIR)) {
     fs.rmSync(BANK_SHARDS_DIR, { recursive: true, force: true });
   }
   fs.readdirSync(BANK_DATA_DIR).forEach((fn) => {
     if (!fn.endsWith('.json') || fn.startsWith('_')) return;
     const track = fn.replace(/\.json$/, '');
+    const trackShardDir = path.join(BANK_SHARDS_DIR, track);
+    if (IS_STANDALONE_ANDROID && fs.existsSync(path.join(trackShardDir, '_index.json'))) {
+      shardCount += fs.readdirSync(trackShardDir).filter((f) => f.endsWith('.json') && !f.startsWith('_')).length;
+      return;
+    }
     const raw = JSON.parse(fs.readFileSync(path.join(BANK_DATA_DIR, fn), 'utf8'));
     const pool = Array.isArray(raw)
       ? raw
@@ -1415,7 +1476,6 @@ if (fs.existsSync(BANK_DATA_DIR)) {
         chapterAliases[cid] = matchedTopics;
       });
     }
-    const trackShardDir = path.join(BANK_SHARDS_DIR, track);
     mkdirp(trackShardDir);
     const topicSummary = {};
     canonicalTopics.forEach((tid) => {

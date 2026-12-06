@@ -118,6 +118,9 @@ function examSystemPrompt(examId){
     pgat:{name:'Post-Graduate Qudrat (PGAT · قدرات الجامعيين)',letters:'A B C D',desc:'Saudi ETEC / Qiyas Post-Graduate General Aptitude Test (PGAT): no calculator permitted. Covers Graduate Arithmetic/Ratios/Work Rates, Graduate Algebra & Identities, ~30% Quantitative Comparisons (A>B/B>A/Equal/Cannot determine), Syllogisms & Deductive Logic, Sequences & Matrix Patterns, Geometry & 3D Cube-Net Spatial Reasoning, and Data Interpretation/Counting. Bilingual Arabic/English.'},
     pgatv:{name:'PGAT Verbal & Critical Reasoning (قدرات الجامعيين اللفظي)',letters:'A B C D',desc:'Saudi ETEC / Qiyas Post-Graduate PGAT Verbal & Critical Reasoning CBT: Scholarly Analogies, Academic Sentence Completion, Scientific Contextual Error, Conceptual Outliers, Research Reading Comprehension, Critical Reasoning (Necessary Assumptions, Strengthen/Weaken, Paradox, Fallacies), and Verbal Deduction/Syllogisms. Write each question, all choices and the solution in ONE language only ('+(_csVerbalAr()?'Arabic (Modern Standard) ONLY - no English words':'English ONLY - no Arabic script')+'); never mix or translate inline.'},
     tahsili:{name:'SAAT Tahsili Mathematics',letters:'A B C D',desc:'Saudi SAAT Tahsili (Qiyas) mathematics, secondary curriculum, four-option MCQ, no calculator. Algebra: logic and sets, relations and functions, domain, even/odd functions, limits and continuity, increasing/decreasing and extreme values, average rate of change, parent functions and transformations, exponential and logarithmic functions, polynomials, rational and radical expressions, direct and inverse variation, matrices and determinants, complex numbers, arithmetic and geometric sequences and series, combinations and the binomial theorem, vectors (dot and cross product), polar coordinates and De Moivre. Geometry: angles and parallel lines, triangles, quadrilaterals, polygon angles, reflections, translations, rotations, dilations, circles, slope and linear equations, similarity, parabolas, ellipses, hyperbolas. Trigonometry: right-triangle trigonometry, laws of sines and cosines, identities and equations. Calculus: limits, derivatives, integrals. Statistics and probability: counting, permutations and combinations, geometric probability, expected value, probability, statistics, the normal distribution. Include Arabic question then English translation.'},
+    tahphys:{name:'SAAT Tahsili Physics',letters:'A B C D',desc:'Saudi SAAT Tahsili (Qiyas) Physics, secondary curriculum, four-option MCQ, no calculator. Units: kinematics and vectors, Newton laws and gravitation, work energy and momentum, fluids and thermodynamics, waves sound and optics, electrostatics and electric fields, DC circuits and electromagnetism, quantum atomic and nuclear physics. Include Arabic question then English translation.'},
+    tahchem:{name:'SAAT Tahsili Chemistry',letters:'A B C D',desc:'Saudi SAAT Tahsili (Qiyas) Chemistry, secondary curriculum, four-option MCQ, no calculator. Units: matter atomic structure and periodic trends, chemical bonding VSEPR and intermolecular forces, stoichiometry and mole calculations, gases solutions and colligative properties, thermochemistry rates and equilibrium, acids bases pH and titration, redox and electrochemistry, organic chemistry and biochemistry. Include Arabic question then English translation.'},
+    tahbio:{name:'SAAT Tahsili Biology',letters:'A B C D',desc:'Saudi SAAT Tahsili (Qiyas) Biology, secondary curriculum, four-option MCQ, no calculator. Units: cell biology membranes and transport, cellular energy photosynthesis respiration mitosis and meiosis, genetics DNA replication and protein synthesis, classification viruses bacteria and fungi, plant structure hormones and reproduction, invertebrates vertebrates and animal behavior, human anatomy physiology and immunity, ecology energy pyramids and biomes. Include Arabic question then English translation.'},
     sat:{name:'Digital SAT Mathematics',letters:'A B C D',desc:'College Board Digital SAT Math: Algebra (35%: linear equations, linear functions, systems of two linear equations, linear inequalities), Advanced Math (35%: equivalent expressions, quadratic equations, vertex form, discriminant, exponential growth/decay, polynomials, radicals, rational expressions, nonlinear functions), Problem-Solving and Data Analysis (15%: ratios, rates, proportions, unit conversions, percentages, scatterplots, bar charts, mean, median, range, standard deviation, margin of error, two-way frequency tables, conditional probability), and Geometry and Trigonometry (15%: area, volume, lines, angles, similar/congruent triangles, right-triangle trigonometry and sin(x°)=cos(90°−x°), circles, arc length, sector area). MCQ (4 choices) plus SPR (student-produced response). STRICT EXCLUSIONS — NEVER INCLUDE: logarithms (log, ln), normal distribution (z-scores, empirical rule, bell curves), interquartile range (IQR, quartiles, box plots, cumulative frequency), advanced trigonometry (Law of Sines, Law of Cosines, sinusoidal graphs, amplitude/period/phase shift, sec/csc/cot, inverse trig, polar coordinates, double-angle identities), advanced probability (permutations, combinations, factorials, binomial/Poisson distributions, Bayes\' theorem, tree diagrams, Venn diagrams), complex/imaginary numbers (a+bi, i^2=-1), rational function asymptotes, or decorative non-essential figures when the question stem already provides the complete equation or values.'},
     act:{name:'ACT Mathematics',letters:'A B C D',desc:'Enhanced ACT Math (from September 2025): number and quantity, algebra, functions, geometry, statistics and probability, and integrating essential skills. 45 questions in 50 minutes, calculator allowed, 4 choices per MCQ.'},
     est:{name:'EST I Mathematics',letters:'A B C D',desc:'EST I (Academic Assessment Ltd.) Mathematics: a 20-question no-calculator section and a 38-question calculator section, all four-option multiple choice. Linear equations, inequalities and systems; quadratics, polynomials, rational and radical expressions; functions and graphs; exponents and exponential growth; ratios, rates, percentages and data in tables and charts; statistics and probability; geometry; right-triangle trigonometry and complex numbers.'},
@@ -255,7 +258,7 @@ function examRefSheet(viewId){
   var id=String(viewId||'').toLowerCase();
   var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|geo|algebra|alg2|olympiad)/.test(id);
   var isCambridge=/^(igcse|edexcel|addmath|aslevel|a2level)/.test(id);
-  var isArabic=/^(qudrat|qudratv|tahsili|pgat|pgatv|gaten)/.test(id);
+  var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);
   var isAP=/^(apab|apbc|calculus|apstats|appc|precalc|mvc|linalg|odes|mathai)/.test(id);
 
@@ -279,7 +282,7 @@ function examRefSheet(viewId){
   } else if(isArabic){
     title=(id==='qudratv'||id==='pgatv')
       ? (id==='pgatv'?'مرجع قدرات الجامعيين اللفظي والتفكير النقدي (PGAT Verbal)':'مرجع القدرات العامة — القسم اللفظي (قياس)')
-      : ((id==='pgat')?'ورقة القوانين والتكتيكات الأساسية (قدرات الجامعيين PGAT)':((id==='qudrat')?'ورقة القوانين والمفاهيم الرياضية الأساسية (القدرات العامة)':'ورقة القوانين والمفاهيم الرياضية (التحصيلي)'));
+      : ((id==='pgat')?'ورقة القوانين والتكتيكات الأساسية (قدرات الجامعيين PGAT)':((id==='qudrat')?'ورقة القوانين والمفاهيم الرياضية الأساسية (القدرات العامة)':((id==='tahphys')?'ورقة القوانين والثوابت الفيزيائية (التحصيلي فيزياء)':((id==='tahchem')?'ورقة القوانين والثوابت الكيميائية (التحصيلي كيمياء)':((id==='tahbio')?'مرجع المفاهيم والعمليات الحيوية (التحصيلي أحياء)':'ورقة القوانين والمفاهيم الرياضية (التحصيلي)')))));
     subtitle='قواعد ومفاهيم أساسية للاختبار المحوسب والورقي — لا يُسمح باستخدام الآلة الحاسبة';
     if(id==='qudratv'||id==='pgatv'){
       cards=[
@@ -294,6 +297,27 @@ function examRefSheet(viewId){
         {title:'المتطابقات والتحليل',content:'\\((a+b)^2 = a^2 + 2ab + b^2\\)<br>\\((a-b)^2 = a^2 - 2ab + b^2\\)<br>\\(a^2 - b^2 = (a-b)(a+b)\\)'},
         {title:'الحركة والسرعة والمتوسط',content:'المسافة = السرعة \\(\\times\\) الزمن<br>السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي (\\(\\bar{v} = \\frac{D}{T}\\))<br>المتوسط الحسابي = مجموع القيم ÷ عددها (\\(\\bar{x} = \\frac{\\sum x}{n}\\))'},
         {title:'النسبة والربح والتناسب',content:'التناسب الطردي: \\(\\frac{x_1}{y_1} = \\frac{x_2}{y_2}\\) (زيادة يقابلها زيادة)<br>التناسب العكسي: \\(x_1 y_1 = x_2 y_2\\) (زيادة يقابلها نقصان)<br>نسبة التغير = (مقدار التغير ÷ القيمة الأصلية) \\(\\times 100\\%\\)'}
+      ];
+    } else if(id==='tahphys'){
+      cards=[
+        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
+        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
+        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(id==='tahchem'){
+      cards=[
+        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
+        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
+        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
+        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
+      ];
+    } else if(id==='tahbio'){
+      cards=[
+        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
+        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
+        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
+        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
       ];
     } else {
       cards=[
@@ -312,6 +336,27 @@ function examRefSheet(viewId){
         {title:'Mensuration (Geometry & Solids)',content:'Curved surface area of cone = \\(\\pi r l\\)<br>Surface area of sphere = \\(4\\pi r^2\\)<br>Volume of sphere = \\(\\frac{4}{3}\\pi r^3\\)<br>Volume of cone = \\(\\frac{1}{3}\\pi r^2 h\\)'},
         {title:'Trigonometry',content:'Sine rule: \\(\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}\\)<br>Cosine rule: \\(a^2 = b^2 + c^2 - 2bc\\cos A\\)<br>Area of triangle = \\(\\frac{1}{2}ab\\sin C\\)'},
         {title:'Statistics',content:'Mean \\(\\bar{x} = \\frac{\\sum f x}{\\sum f}\\)<br>Probability: \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)'}
+      ];
+    } else if(id==='tahphys'){
+      cards=[
+        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
+        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
+        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(id==='tahchem'){
+      cards=[
+        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
+        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
+        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
+        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
+      ];
+    } else if(id==='tahbio'){
+      cards=[
+        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
+        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
+        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
+        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
       ];
     } else {
       cards=[
@@ -339,6 +384,27 @@ function examRefSheet(viewId){
         {title:'Probability & Distributions',content:'\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)<br>Conditional: \\(P(A|B) = \\frac{P(A \\cap B)}{P(B)}\\)<br>Binomial: \\(P(X = k) = \\binom{n}{k}p^k(1-p)^{n-k}\\), \\(\\mu = np\\), \\(\\sigma = \\sqrt{np(1-p)}\\)'},
         {title:'Inference',content:'Standardized test statistic: \\(\\frac{\\text{statistic} - \\text{parameter}}{\\text{standard error of statistic}}\\)<br>Confidence interval: \\(\\text{statistic} \\pm (\\text{critical value})(\\text{SE})\\)<br>One-proportion \\(z\\): \\(SE = \\sqrt{\\frac{p_0(1-p_0)}{n}}\\)'},
         {title:'Normal Distribution Facts',content:'68% of data within \\(\\mu \\pm 1\\sigma\\)<br>95% of data within \\(\\mu \\pm 2\\sigma\\)<br>99.7% of data within \\(\\mu \\pm 3\\sigma\\)'}
+      ];
+    } else if(id==='tahphys'){
+      cards=[
+        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
+        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
+        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(id==='tahchem'){
+      cards=[
+        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
+        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
+        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
+        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
+      ];
+    } else if(id==='tahbio'){
+      cards=[
+        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
+        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
+        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
+        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
       ];
     } else {
       cards=[
@@ -441,7 +507,7 @@ function renderAIQuestion(q,idx,totalLetters,viewId){
   var letters=totalLetters||['A','B','C','D'];
   var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
   var _loc=window.CSItemLocale;
-  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
+  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
   var _rawTxt=(_locIsAr&&_loc&&q.text_ar&&!_loc.isBoilerplateAr(q.text_ar))?q.text_ar:(q.text||q.q||'');
   var isAr=_locIsAr||/[\u0600-\u06FF]/.test(String(_rawTxt)+String(q.colA||''));
 
@@ -483,6 +549,27 @@ function renderAIQuestion(q,idx,totalLetters,viewId){
   if(_aiFig){
     if(typeof _aiFig === 'string'){
       html+='<div class="mfig">'+_aiFig+'</div>';
+    } else if(id==='tahphys'){
+      cards=[
+        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
+        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
+        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(id==='tahchem'){
+      cards=[
+        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
+        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
+        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
+        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
+      ];
+    } else if(id==='tahbio'){
+      cards=[
+        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
+        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
+        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
+        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
+      ];
     } else {
       var fig=(typeof window._renderFig==='function'?window._renderFig(_aiFig):'')||(typeof renderMathFigure==='function'?renderMathFigure(_aiFig):'');
       if(fig){
@@ -764,8 +851,8 @@ function aiGenTest(btn){
     // Get letter set from fullExamBank if available
     var letters=examLetters(viewId);
     var lvlLabel=(lvl==='all'?'all levels':lvl);
-    var estTimeMin=Math.round(data.length * (/^(qudrat|qudratv|tahsili|pgat|pgatv)$/.test(viewId) ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
-    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel');
+    var estTimeMin=Math.round(data.length * (/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
+    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel');
     var spec=window.examSpecs&&window.examSpecs[viewId];
     var examTitle=(spec&&spec.title)||viewId.toUpperCase();
 
@@ -974,7 +1061,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
 
     var examTitle=(spec&&spec.title)||examName;
     var examOrg=(spec&&spec.org)||(
-      /qudrat|qudratv|tahsili|pgat|pgatv/.test(viewId)?'المركز الوطني للقياس (Qiyas) · Saudi Arabia':
+      /qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv/.test(viewId)?'المركز الوطني للقياس (Qiyas) · Saudi Arabia':
       /sat|ap/.test(viewId)?'College Board Advanced Testing Standards':
       /igcse|aslevel|a2level/.test(viewId)?'Cambridge Assessment International Education':
       /est/.test(viewId)?'Egyptian Scholastic Test (Academic Assessment Ltd.)':
@@ -1098,7 +1185,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
         }
         var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
         var _loc2=window.CSItemLocale;
-        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
+        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
         var _pStem=(_locIsAr2&&_loc2&&q.text_ar&&!_loc2.isBoilerplateAr(q.text_ar))?q.text_ar:String(q.text||q.q||q.question||'');
         var isAr=_locIsAr2||/[\u0600-\u06FF]/.test(_pStem+String(q.colA||''));
 
@@ -1162,7 +1249,28 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
             html+='<span class="fep-ctext">'+_maths(s)+'</span></div>';
           });
           html+='</div>';
-        } else {
+        } else if(id==='tahphys'){
+      cards=[
+        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
+        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
+        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(id==='tahchem'){
+      cards=[
+        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
+        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
+        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
+        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
+      ];
+    } else if(id==='tahbio'){
+      cards=[
+        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
+        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
+        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
+        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
+      ];
+    } else {
           html+='<div class="fep-work-space aiq-workspace" contenteditable="true" spellcheck="false">';
           html+='<div style="font-size:.8rem;color:var(--muted);margin-bottom:6px;font-style:italic">Show your working here…</div>';
           for(var li=0;li<6;li++) html+='<div class="fep-ws-line"></div>';

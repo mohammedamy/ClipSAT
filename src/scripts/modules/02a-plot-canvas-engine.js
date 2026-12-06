@@ -99,7 +99,13 @@
     'qudvAboutCanvas': true, 'qudvAnalogyCanvas': true, 'qudvCompCanvas': true, 'qudvCtxCanvas': true,
     'qudvOddCanvas': true, 'qudvReadCanvas': true, 'qudvCentCanvas': true, 'qudvRevCanvas': true,
     'pgatvAboutCanvas': true, 'pgatvAnalogyCanvas': true, 'pgatvCompCanvas': true, 'pgatvCtxCanvas': true,
-    'pgatvOddCanvas': true, 'pgatvReadCanvas': true, 'pgatvCritCanvas': true, 'pgatvDedCanvas': true
+    'pgatvOddCanvas': true, 'pgatvReadCanvas': true, 'pgatvCritCanvas': true, 'pgatvDedCanvas': true,
+    'tphyKinCanvas': true, 'tphyForCanvas': true, 'tphyEngCanvas': true, 'tphyThmCanvas': true,
+    'tphyWavCanvas': true, 'tphyEleCanvas': true, 'tphyCirCanvas': true, 'tphyModCanvas': true,
+    'tcheAtomCanvas': true, 'tcheBondCanvas': true, 'tcheStoiCanvas': true, 'tcheGasCanvas': true,
+    'tcheThmCanvas': true, 'tcheAcidCanvas': true, 'tcheRedxCanvas': true, 'tcheOrgCanvas': true,
+    'tbioCellCanvas': true, 'tbioEngCanvas': true, 'tbioGenCanvas': true, 'tbioMicCanvas': true,
+    'tbioPltCanvas': true, 'tbioAniCanvas': true, 'tbioHumCanvas': true, 'tbioEcoCanvas': true
   };
 
   function _fitAxisSpan(lo, hi, targetSpan, forceCenter){
@@ -769,7 +775,8 @@
   /* ---------- canvas registry & sizing ---------- */
   var widgets=[];
   function sizeOf(canvas){
-    var dpr=window.devicePixelRatio||1, rect=canvas.getBoundingClientRect();
+    var dprCap=(typeof window!=='undefined' && window.__csLowRam)?2.0:(typeof window!=='undefined' && window.STANDALONE_ANDROID ? 2.25 : 4);
+    var dpr=Math.min(dprCap, window.devicePixelRatio||1), rect=canvas.getBoundingClientRect();
     if(rect.width<2||rect.height<2) return null;
     canvas.width=Math.round(rect.width*dpr); canvas.height=Math.round(rect.height*dpr);
     var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -867,17 +874,23 @@
     _syncLiveSummary(wd.canvas);
     if(ok){
       wd.seen=true;
-      if(_io){ try { _io.unobserve(wd.canvas); } catch(_){} }
+      if(_io && !(typeof window!=='undefined' && window.STANDALONE_ANDROID)){ try { _io.unobserve(wd.canvas); } catch(_){} }
     }
     return ok;
   }
   var _io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
-      if(!entry.isIntersecting) return;
       var wd=entry.target._cswd;
-      if(wd && !wd.seen) drawWidget(wd);
+      if(!wd) return;
+      if(entry.isIntersecting){
+        if(!wd.seen || entry.target.width <= 1) drawWidget(wd);
+      } else if(typeof window!=='undefined' && window.STANDALONE_ANDROID && wd.seen){
+        entry.target.width = 1;
+        entry.target.height = 1;
+        wd.seen = false;
+      }
     });
-  }, {rootMargin:'200px 0px'}) : null;
+  }, {rootMargin:(typeof window!=='undefined' && window.STANDALONE_ANDROID)?'800px 0px':'200px 0px'}) : null;
   function _isArDoc(){
     return (document.documentElement && document.documentElement.lang === 'ar') ||
            (document.body && document.body.classList && document.body.classList.contains('rtl'));
@@ -1282,6 +1295,7 @@
     var rect=canvas.getBoundingClientRect();
     if(rect.top<window.innerHeight && rect.bottom>0 && canvas.offsetParent!==null){
       drawWidget(wd);
+      if(typeof window!=='undefined' && window.STANDALONE_ANDROID) _io.observe(canvas);
     } else {
       _io.observe(canvas);
     }
@@ -1421,6 +1435,12 @@
       var pos = getPos(e);
       if(typeof opts.hitTest === 'function'){
         dragging = opts.hitTest(pos.x, pos.y);
+        if(!dragging && e.pointerType !== 'mouse'){
+          var offs = [[18,0],[-18,0],[0,18],[0,-18],[12,12],[-12,-12]];
+          for(var oi=0; oi<offs.length && !dragging; oi++){
+            dragging = opts.hitTest(pos.x + offs[oi][0], pos.y + offs[oi][1]);
+          }
+        }
         if(dragging){
           try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
           canvas.style.cursor = 'grabbing';
@@ -1568,7 +1588,8 @@
       var camera=new T.PerspectiveCamera(38, w/h, 0.1, 100);
       var renderer=new T.WebGLRenderer({antialias:true, alpha:true});
       renderer.setSize(w,h);
-      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+      var webglDprCap=(typeof window!=='undefined' && window.__csLowRam)?1.75:2;
+      renderer.setPixelRatio(Math.min(webglDprCap, window.devicePixelRatio||1));
       renderer.domElement.style.touchAction='none';
       wrapEl.appendChild(renderer.domElement);
 

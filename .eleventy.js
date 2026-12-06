@@ -3,16 +3,50 @@ const { stampSwVersion } = require("./scripts/stamp-sw-version.js");
 const UglifyJS = require("uglify-js");
 
 module.exports = function (eleventyConfig) {
+  const IS_STANDALONE_ANDROID = process.env.CLIPSAT_STANDALONE_ANDROID === "1";
+  const ASSET_ROOT = IS_STANDALONE_ANDROID ? "_android_public" : "public";
   // Exclude internal developer preview page from production builds unless explicitly opted in
   if (process.env.CLIPSAT_INCLUDE_DEV_PREVIEW !== "1") {
     eleventyConfig.ignores.add("src/dev-content-preview/**");
   }
+  if (IS_STANDALONE_ANDROID) {
+    [
+      "src/about/**",
+      "src/account/**",
+      "src/contact/**",
+      "src/cookies/**",
+      "src/pricing/**",
+      "src/privacy/**",
+      "src/terms/**",
+      "src/trust/**",
+      "src/ar/about/**",
+      "src/ar/account/**",
+      "src/ar/contact/**",
+      "src/ar/cookies/**",
+      "src/ar/pricing/**",
+      "src/ar/privacy/**",
+      "src/ar/terms/**",
+      "src/ar/trust/**",
+      "src/ads.txt.njk",
+      "src/free-tier-promise.njk",
+      "src/sitemap.xml.njk",
+      "src/changelog.njk",
+    ].forEach((pat) => eleventyConfig.ignores.add(pat));
+  }
 
   // ── Static assets: copy public/css → _site/css, public/js → _site/js ──────
-  eleventyConfig.addPassthroughCopy({ "public/css": "css" });
-  eleventyConfig.addPassthroughCopy({ "public/js": "js" });
-  eleventyConfig.addPassthroughCopy({ "public/vendor": "vendor" });
-  eleventyConfig.addPassthroughCopy({ "public/data": "data" });
+  eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/css`]: "css" });
+  eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/js`]: "js" });
+  if (IS_STANDALONE_ANDROID) {
+    eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/vendor/katex`]: "vendor/katex" });
+    eleventyConfig.addPassthroughCopy({ "public/vendor/dompurify": "vendor/dompurify" });
+    eleventyConfig.addPassthroughCopy({ "public/vendor/fonts": "vendor/fonts" });
+    eleventyConfig.addPassthroughCopy({ "public/vendor/three": "vendor/three" });
+    eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/data`]: "data" });
+  } else {
+    eleventyConfig.addPassthroughCopy({ "public/vendor": "vendor" });
+    eleventyConfig.addPassthroughCopy({ "public/data": "data" });
+  }
 
   // ── Build-time KaTeX pre-rendering (all 31 tracks + 612 chapter pages) ────
   // Executed sequentially per HTML file in eleventy.after (before stampSwVersion)
@@ -96,22 +130,24 @@ module.exports = function (eleventyConfig) {
   // back to null on a future deploy. Keeping it in the repo/build output is
   // the same belt-and-suspenders approach classic branch-based Pages deploys
   // get for free via their auto-managed CNAME file.
-  eleventyConfig.addPassthroughCopy("CNAME");
-  eleventyConfig.addPassthroughCopy("_headers");
-  eleventyConfig.addPassthroughCopy("_redirects");
-  eleventyConfig.addPassthroughCopy("sw.js");
-  eleventyConfig.addPassthroughCopy("sh.js");
-  eleventyConfig.addPassthroughCopy("manifest.json");
+  if (!IS_STANDALONE_ANDROID) {
+    eleventyConfig.addPassthroughCopy("CNAME");
+    eleventyConfig.addPassthroughCopy("_headers");
+    eleventyConfig.addPassthroughCopy("_redirects");
+    eleventyConfig.addPassthroughCopy("sw.js");
+    eleventyConfig.addPassthroughCopy("sh.js");
+    eleventyConfig.addPassthroughCopy("manifest.json");
+    eleventyConfig.addPassthroughCopy("teacher-avatar.jpg");
+    eleventyConfig.addPassthroughCopy("teacher-avatar.webp");
+    eleventyConfig.addPassthroughCopy("og-image.png");
+    eleventyConfig.addPassthroughCopy("robots.txt");
+  }
   eleventyConfig.addPassthroughCopy("clipsat-logo.jpg");
-  eleventyConfig.addPassthroughCopy("teacher-avatar.jpg");
-  eleventyConfig.addPassthroughCopy("teacher-avatar.webp");
   eleventyConfig.addPassthroughCopy("clipsat-mark.png");
   eleventyConfig.addPassthroughCopy("clipsat-mark-header.png");
   eleventyConfig.addPassthroughCopy("favicon.png");
   eleventyConfig.addPassthroughCopy("icon-192.png");
   eleventyConfig.addPassthroughCopy("icon-512.png");
-  eleventyConfig.addPassthroughCopy("og-image.png");
-  eleventyConfig.addPassthroughCopy("robots.txt");
   // WP-23: Offload heavy static data directories (downloads, bank-shards, worksheet-data)
   // to Cloudflare R2 CDN (cdn.clipsat.org) when CLIPSAT_CDN_BASE is set.
   // When no external CDN is configured, bundle bank-shards + worksheet-data + downloads/*/manifest.json
@@ -186,7 +222,9 @@ module.exports = function (eleventyConfig) {
         }
       } catch (_e) {}
     });
-    stampSwVersion(dir.output);
+    if (!IS_STANDALONE_ANDROID) {
+      stampSwVersion(dir.output);
+    }
   });
 
   // ── Watch for changes to JS/CSS in development ───────────────────────────
@@ -237,7 +275,10 @@ module.exports = function (eleventyConfig) {
   // renderFig filter to render theme-aware SVG diagrams at build time.
   const fs = require("fs");
   const path = require("path");
-  const figuresPath = path.join(__dirname, "public", "js", "figures.js");
+  const figuresPrimary = path.join(__dirname, ASSET_ROOT, "js", "figures.js");
+  const figuresPath = fs.existsSync(figuresPrimary)
+    ? figuresPrimary
+    : path.join(__dirname, "public", "js", "figures.js");
   let _renderFigFn = null;
   if (fs.existsSync(figuresPath)) {
     try {
@@ -279,7 +320,7 @@ module.exports = function (eleventyConfig) {
     pathPrefix: "/",
     dir: {
       input: "src",
-      output: "_site",
+      output: process.env.CLIPSAT_OUT_DIR || (IS_STANDALONE_ANDROID ? "_site_android" : "_site"),
       includes: "_includes",
       data: "_data",
     },

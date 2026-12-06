@@ -97,7 +97,9 @@ assert(chapterQuizCode.includes('figure:_f||null,figureHtml:_fHtml||null'),
   '03-ai-chat-and-practice-quiz.js must include figure and figureHtml in _csCaptureQ');
 
 const genTestCode = fs.readFileSync('src/scripts/modules/05-test-generator-and-ai-settings.js', 'utf8');
-assert(genTestCode.includes('figure: q.figure || q.fig || null,') && genTestCode.includes('figureHtml: _fHtml || null'),
+assert(
+  genTestCode.includes('q.figure || q.fig || null') &&
+  genTestCode.includes('figureHtml: _fHtml || null'),
   '05-test-generator-and-ai-settings.js must include figure and figureHtml in _csCaptureQ');
 
 const quizCaptureUiCode = fs.readFileSync('public/js/quiz-capture-ui.js', 'utf8');

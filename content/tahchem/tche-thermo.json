@@ -1,0 +1,555 @@
+{
+  "id": "tche-thermo",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Thermochemistry, Reaction Rates & Chemical Equilibrium",
+    "ar": "الكيمياء الحرارية وسرعة التفاعل والاتزان الكيميائي ولو شاتلييه"
+  },
+  "railLabel": {
+    "en": "5. Thermo, Rates & Eq.",
+    "ar": "٥. الحرارة والسرعة والاتزان"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "SAAT Chemistry — الكيمياء (التحصيلي العلمي)",
+    "badges": [
+      "Ch.5 الحرارة والاتزان",
+      "Hess & Le Chatelier"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Thermochemistry, Kinetics &amp; Equilibrium:</strong> Unifies enthalpy sign (\\(\\Delta H < 0\\) exothermic vs. \\(\\Delta H > 0\\) endothermic), Hess’s Law, Gibbs spontaneity (\\(\\Delta G = \\Delta H - T\\Delta S < 0\\)), catalyst activation-energy lowering, rate orders, \\(K_{\\text{eq}}\\) expressions (excluding solids &amp; pure liquids!), and Le Chatelier stress shifts.</p>",
+          "ar": "<p><strong>الكيمياء الحرارية وسرعة التفاعل والاتزان:</strong> يغطي التفاعلات الطاردة والماصة للحرارة، وقانون هس، وتلقائية التفاعل بجيبس، والمحفزات وطاقة التنشيط، وقانون سرعة التفاعل، وثابت الاتزان \\(K_{\\text{eq}}\\) (واستبعاد المواد الصلبة والسائلة النقية)، ومبدأ لو شاتلييه.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Enthalpy, Gibbs Free Energy & Equilibrium Constant",
+          "ar": "● قوانين المحتوى الحراري وسرعة التفاعل والاتزان"
+        },
+        "body": {
+          "en": "<ul><li><strong>Enthalpy &amp; Spontaneity:</strong> Exothermic releases heat (\\(\\Delta H < 0\\)); Endothermic absorbs heat (\\(\\Delta H > 0\\)). Reaction is spontaneous when \\(\\Delta G = \\Delta H - T\\Delta S < 0\\).</li><li><strong>Catalysts &amp; Rate Law:</strong> A catalyst lowers activation energy \\(E_a\\) (raising speed equally for forward and reverse!) WITHOUT altering \\(\\Delta H\\) or shifting equilibrium \\(K_{\\text{eq}}\\)!</li><li><strong>Equilibrium Expression \\(K_{\\text{eq}}\\):</strong> Products over reactants raised to coefficients, <strong>omitting solids \\((s)\\) and pure liquids \\((l)\\)</strong>. Remember ONLY temperature changes \\(K_{\\text{eq}}\\)!</li></ul>",
+          "ar": "<ul><li><strong>المحتوى الحراري والتلقائية:</strong> الطارد للحرارة \\(\\Delta H < 0\\) والماص \\(\\Delta H > 0\\). ويكون التفاعل تلقائياً إذا كان \\(\\Delta G = \\Delta H - T\\Delta S < 0\\).</li><li><strong>دور المحفز:</strong> يخفض المحفز طاقة التنشيط \\(E_a\\) فيسرّع الوصول للاتزان دون تغيير موضع الاتزان أو قيمة \\(K_{\\text{eq}}\\) أو \\(\\Delta H\\).</li><li><strong>ثابت الاتزان:</strong> النواتج على المتفاعلات مرفوعة لمعاملاتها، مع <strong>استبعاد المواد الصلبة والسائلة النقية</strong>، وقيمته لا تتغير إلا بتغير <strong>درجة الحرارة فقط</strong>!</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Equilibrium & Thermo Core Exam Topics (%)",
+          "categories": [
+            "Le Chatelier",
+            "Keq Expr",
+            "ΔH / Hess",
+            "Catalyst/Ea",
+            "Gibbs ΔG"
+          ],
+          "labels": [
+            "Le Chatelier",
+            "Keq Expr",
+            "ΔH / Hess",
+            "Catalyst/Ea",
+            "Gibbs ΔG"
+          ],
+          "values": [
+            28,
+            22,
+            20,
+            16,
+            14
+          ]
+        },
+        "caption": {
+          "en": "Le Chatelier shifts and heterogeneous Keq omission rules represent half of Chapter 5 exam items.",
+          "ar": "مبدأ لو شاتلييه وكتابة تعبير ثابت الاتزان مع حذف الصلب والسائل يمثلان نصف أسئلة الباب الخامس."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Le Chatelier Stress Guide:</strong> Adding reactant or removing product pushes shift forward; increasing pressure shifts toward FEWER total moles of gas; heating pushes an exothermic reaction backward (lowering \\(K_{\\text{eq}}\\)) and an endothermic one forward (raising \\(K_{\\text{eq}}\\)).</p>",
+          "ar": "<p><strong>مبدأ لو شاتلييه:</strong> زيادة الضغط تزيح الاتزان نحو الطرف الأقل في عدد مولات الغاز، ورفع الحرارة يزيح التفاعل الماص للأمام والطارد للخلف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Heterogeneous Equilibrium Exclusion Law",
+          "ar": "📐 قاعدة الحذف في الاتزان غير المتجانس"
+        },
+        "body": {
+          "en": "<p>Pure solids (\\((s)\\)) and pure liquids (\\((l)\\)) keep constant molar density regardless of total amount; hence they are ALWAYS omitted from \\(K_{\\text{eq}}\\) expressions and \\(K_{sp}\\) solubility products!</p>",
+          "ar": "<p>تركيز المواد الصلبة والسائلة النقية ثابت دائماً؛ لذا يُحذف من تعبير ثابت الاتزان \\(K_{\\text{eq}}\\) وتعبير حاصل الذائبية \\(K_{sp}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Reaction Coordinate (Ea, ΔH) & Le Chatelier Lab",
+          "ar": "⊙ مستكشف · منحنى طاقة التنشيط والمحفز ومبدأ لو شاتلييه"
+        },
+        "canvasId": "tcheThmCanvas",
+        "ariaLabel": {
+          "en": "Interactive activation energy and enthalpy reaction curve explorer",
+          "ar": "مستكشف تفاعلي لطاقة التنشيط والمحتوى الحراري"
+        },
+        "dataPanel": {
+          "btnId": "tcheThmDataBtn",
+          "panelId": "tcheThmDataPanel",
+          "descId": "tcheThmDataDesc",
+          "rowsId": "tcheThmDataRows",
+          "caption": {
+            "en": "Reaction type, catalyst toggle, Ea peak, and enthalpy ΔH",
+            "ar": "جدول طاقة التنشيط والمحفز والتغير في المحتوى الحراري"
+          },
+          "columns": [
+            {
+              "en": "Thermo Metric",
+              "ar": "المؤشر الحراري"
+            },
+            {
+              "en": "Computed Result",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "tcheThmSign",
+            "label": {
+              "en": "Reaction Thermicity",
+              "ar": "نوع التفاعل الحراري"
+            },
+            "options": [
+              {
+                "value": "exo",
+                "label": "Exothermic (ΔH = -40 kJ/mol)",
+                "selected": true
+              },
+              {
+                "value": "endo",
+                "label": "Endothermic (ΔH = +40 kJ/mol)"
+              }
+            ],
+            "value": "exo",
+            "ariaLabel": {
+              "en": "Exothermic vs endothermic curve",
+              "ar": "طارد أم ماص للحرارة"
+            }
+          },
+          {
+            "id": "tcheThmCat",
+            "label": {
+              "en": "Catalyst Active <b>(0=No / 1=Yes)</b>",
+              "ar": "إضافة عامل محفز"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "tcheThmCatV",
+            "valueDisplay": "No Catalyst",
+            "ariaLabel": {
+              "en": "Toggle catalyst lowering Ea",
+              "ar": "تفعيل المحفز"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "tcheThmEa",
+            "label": {
+              "en": "Activation Energy Ea",
+              "ar": "طاقة التنشيط"
+            },
+            "colorClass": "indigo",
+            "value": "80 kJ/mol"
+          },
+          {
+            "id": "tcheThmDH",
+            "label": {
+              "en": "Enthalpy ΔH",
+              "ar": "التغير في المحتوى الحراري"
+            },
+            "colorClass": "amber",
+            "value": "-40 kJ/mol"
+          },
+          {
+            "id": "tcheThmSp",
+            "label": {
+              "en": "Keq Impact",
+              "ar": "أثر المحفز على Keq"
+            },
+            "value": "Faster Rate · ΔH Unchanged"
+          }
+        ],
+        "note": {
+          "en": "Toggle Catalyst ON (1): watch activation barrier Ea drop sharply (from 80 down to 45 kJ/mol) while reactant-to-product ΔH stays strictly fixed!",
+          "ar": "فعّل العامل المحفز لتلاحظ هبوط قمة طاقة التنشيط بوضوح مع بقاء قيمة المحتوى الحراري ΔH وثابت الاتزان دون أي تغيير!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Reaction Activation Energy Curve: Peak Barrier with Catalyst Comparison",
+          "xl": [
+            0,
+            6
+          ],
+          "yl": [
+            0,
+            100
+          ],
+          "fns": [
+            "60*exp(-0.5*(x-3)^2) + 40 - 6*x"
+          ],
+          "pts": [
+            [
+              0.5,
+              40
+            ],
+            [
+              3,
+              82
+            ],
+            [
+              5.5,
+              10
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Exothermic energy profile graph: reactants at high enthalpy pass over activation transition state and release net energy ΔH < 0 to products.",
+          "ar": "منحنى طاقة التفاعل الطارد للحرارة: تمر المتفاعلات بحاجز طاقة التنشيط لتصل لنواتج ذات محتوى حراري أقل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Reaction Order &amp; Rate Units:</strong> For \\(R = k[A]^m[B]^n\\), overall reaction order is \\(m + n\\). Doubling \\([A]\\) in a 2nd-order dependency quadruples rate; in zero-order dependency rate stays flat!</p>",
+          "ar": "<p><strong>رتبة التفاعل الكلية:</strong> مجموع أسس التراكيز في قانون سرعة التفاعل \\(R = k[A]^m[B]^n\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ SAAT Trap: Catalysts NEVER Change Keq or Final Equilibrium Yield",
+          "ar": "⚠️ فخ تحصيلي: المحفز لا يزيد كمية الناتج ولا يغير ثابت الاتزان"
+        },
+        "body": {
+          "en": "<p>Catalysts speed up forward and reverse reactions identically, cutting wait time to equilibrium without shifting concentrations or increasing percent yield!</p>",
+          "ar": "<p>يسرّع المحفز التفاعلين الأمامي والعكسي بنفس المقدار؛ لذا يوفر الوقت للوصول للاتزان لكنه لا يغير التراكيز النهائية أو قيمة ثابت الاتزان.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Rule: Temperature as the Sole Changer of Keq",
+          "ar": "◆ قاعدة تغيّر ثابت الاتزان بالحرارة فقط"
+        },
+        "body": {
+          "en": "<p>Changing concentration or total pressure only changes \\(Q\\), causing a shift back to the SAME \\(K_{\\text{eq}}\\). ONLY changing temperature moves equilibrium constant \\(K_{\\text{eq}}\\) itself!</p>",
+          "ar": "<p>تغيير التركيز أو الضغط يجعل النظام يعوض الاختلال ليبقى ثابت الاتزان ثابتاً، أما <strong>درجة الحرارة</strong> فهي العامل الوحيد الذي يغيّر قيمة \\(K_{\\text{eq}}\\) نفسها.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Le Chatelier Shift & Gibbs Spontaneity Matrix",
+          "ar": "دليل مبدأ لو شاتلييه وتلقائية جيبس"
+        },
+        "columns": [
+          {
+            "en": "Condition / Stress",
+            "ar": "العامل المؤثر"
+          },
+          {
+            "en": "Equilibrium Shift",
+            "ar": "اتجاه الإزاحة"
+          },
+          {
+            "en": "Effect on Keq",
+            "ar": "أثره على ثابت الاتزان"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Add Reactant / Remove Product",
+              "ar": "إضافة متفاعل / سحب ناتج"
+            },
+            {
+              "en": "Shifts Forward (→)",
+              "ar": "ينزاح نحو النواتج"
+            },
+            {
+              "en": "Unchanged",
+              "ar": "لا يتغير"
+            }
+          ],
+          [
+            {
+              "en": "Increase Pressure (Gas)",
+              "ar": "زيادة الضغط على الغازات"
+            },
+            {
+              "en": "Toward FEWER gas moles",
+              "ar": "نحو عدد المولات الغازية الأقل"
+            },
+            {
+              "en": "Unchanged",
+              "ar": "لا يتغير"
+            }
+          ],
+          [
+            {
+              "en": "Heat Exothermic Reaction",
+              "ar": "تسخين تفاعل طارد"
+            },
+            {
+              "en": "Shifts Reverse (←)",
+              "ar": "ينزاح عكسياً نحو المتفاعلات"
+            },
+            {
+              "en": "Keq Decreases",
+              "ar": "يقل ثابت الاتزان"
+            }
+          ],
+          [
+            {
+              "en": "Add Catalyst",
+              "ar": "إضافة عامل محفز"
+            },
+            {
+              "en": "No shift (faster both ways)",
+              "ar": "لا إزاحة (توازن أسرع)"
+            },
+            {
+              "en": "Unchanged",
+              "ar": "لا يتغير"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.A — Heterogeneous Keq Filtering Solids",
+          "ar": "مثال محلول ٥.أ — كتابة ثابت الاتزان وحذف الصلب"
+        },
+        "problem": {
+          "en": "Write \\(K_{\\text{eq}}\\) for \\(\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)\\).",
+          "ar": "ما تعبير ثابت الاتزان \\(K_{\\text{eq}}\\) للتفاعل: \\(\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)\\)؟"
+        },
+        "solution": {
+          "en": "Omit solids \\(\\text{CaCO}_3(s)\\) and \\(\\text{CaO}(s)\\), leaving only gaseous product: \\(\\mathbf{K_{\\text{eq}} = [\\text{CO}_2]}\\).",
+          "ar": "نحذف المواد الصلبة تماماً فيتبقى فقط الغاز الناتج: \\(\\mathbf{K_{\\text{eq}} = [\\text{CO}_2]}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.B — Pressure Shift in Haber Ammonia Synthesis",
+          "ar": "مثال محلول ٥.ب — أثر الضغط في تفاعل الأمونيا"
+        },
+        "problem": {
+          "en": "In \\(\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)\\), increasing container pressure shifts equilibrium which way?",
+          "ar": "في التفاعل \\(\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)\\)، ما أثر زيادة الضغط على موضع الاتزان؟"
+        },
+        "solution": {
+          "en": "Left side has \\(1+3 = 4\\) gas moles; right side has \\(2\\) gas moles. Higher pressure shifts toward fewer moles → <strong>Forward (more \\(\\text{NH}_3\\))</strong>.",
+          "ar": "عدد مولات الغازات يساراً ٤ ويميناً ٢؛ وبزيادة الضغط ينزاح نحو المولات الأقل أي <strong>نحو اليمين (زيادة الأمونيا)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.C — Reaction Order & Concentration Scaling",
+          "ar": "مثال محلول ٥.ج — حساب مضاعفة سرعة التفاعل"
+        },
+        "problem": {
+          "en": "If \\(\\text{Rate} = k[A]^2[B]\\) and \\([A]\\) triples while \\([B]\\) stays fixed, by what factor does rate multiply?",
+          "ar": "إذا كان قانون سرعة تفاعل \\(\\text{Rate} = k[A]^2[B]\\) وتضاعف تركيز \\([A]\\) ثلاث مرات مع ثبات \\([B]\\)، فكم تتضاعف السرعة؟"
+        },
+        "solution": {
+          "en": "\\(3^2 = \\mathbf{9\\text{ times faster}}\\). Overall reaction order is \\(2 + 1 = 3\\).",
+          "ar": "بما أن رتبة \\(A\\) هي ٢، تتضاعف السرعة بمقدار \\(3^2 = \\mathbf{9}\\) مرات (والرتبة الكلية ٣)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.D — Hess Law Reaction Enthalpy Reversal",
+          "ar": "مثال محلول ٥.د — قاعدة قانون هس الحرارية"
+        },
+        "problem": {
+          "en": "If \\(A \\to B\\) has \\(\\Delta H = -90\\text{ kJ}\\), find \\(\\Delta H\\) for \\(2B \\to 2A\\).",
+          "ar": "إذا كان المحتوى الحراري للتفاعل \\(A \\to B\\) يساوي \\(-90\\text{ kJ}\\)، فما قيمة \\(\\Delta H\\) للتفاعل \\(2B \\to 2A\\)؟"
+        },
+        "solution": {
+          "en": "Reversing flips sign to \\(+90\\text{ kJ}\\), and doubling stoichiometric coefficients gives \\(2 \\times (+90) = \\mathbf{+180\\text{ kJ}}\\).",
+          "ar": "عكس المعادلة يعكس الإشارة إلى \\(+90\\text{ kJ}\\) ومضاعفة المعاملات تضرب في ٢، إذن \\(\\mathbf{+180\\text{ kJ}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: For a reaction with \\(\\Delta H < 0\\) (exothermic) and \\(\\Delta S > 0\\) (more disorder), when is it spontaneous?",
+          "ar": "تمرين ٥.١: متى يكون تفاعل ما تلقائياً دائماً عند جميع درجات الحرارة؟"
+        },
+        "solution": {
+          "en": "When \\(\\Delta H < 0\\) and \\(\\Delta S > 0\\), \\(\\Delta G = \\Delta H - T\\Delta S\\) is ALWAYS negative: spontaneous at <strong>all temperatures</strong>.",
+          "ar": "عندما يكون طارداً للحرارة \\(\\Delta H < 0\\) وتزداد العشوائية \\(\\Delta S > 0\\)، يكون تلقائياً عند <strong>جميع درجات الحرارة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Write ΔG = ΔH - TΔS.",
+            "ar": "اكتب معادلة طاقة جيبس الحرة."
+          },
+          {
+            "en": "Check sign of -TΔS when ΔS > 0.",
+            "ar": "عند زيادة الإنتروبي يكون حد -TΔS سالباً دائماً."
+          },
+          {
+            "en": "Negative plus negative is always < 0.",
+            "ar": "سالب مع سالب يظل سالباً دائماً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Which factor alone changes the numerical equilibrium constant \\(K_{\\text{eq}}\\)?",
+          "ar": "تمرين ٥.٢: ما العامل الوحيد الذي يُغيّر القيمة العددية لثابت الاتزان \\(K_{\\text{eq}}\\)؟"
+        },
+        "solution": {
+          "en": "<strong>Temperature</strong> ONLY.",
+          "ar": "<strong>درجة الحرارة فقط</strong> (التركيز والضغط والمحفز لا تغيّر القيمة العددية لثابت الاتزان)."
+        },
+        "hints": [
+          {
+            "en": "Does adding reactant change Keq?",
+            "ar": "هل إضافة متفاعل تغير ثابت الاتزان؟ لا."
+          },
+          {
+            "en": "Does a catalyst change Keq?",
+            "ar": "المحفز يسرّع فقط ولا يغير الثابت."
+          },
+          {
+            "en": "Select Temperature.",
+            "ar": "اختر درجة الحرارة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: Why does finely powdered zinc react much faster with acid than a single zinc chunk?",
+          "ar": "تمرين ٥.٣: لماذا يتفاعل مسحوق الخارصين مع الحمض أسرع بكثير من قطعة خارصين متماسكة؟"
+        },
+        "solution": {
+          "en": "Grinding solid into powder sharply increases exposed <strong>surface area</strong>, multiplying effective collision frequency.",
+          "ar": "لزيادة <strong>مساحة السطح</strong> المعرضة للتفاعل فتزداد التصادمات الفعالة."
+        },
+        "hints": [
+          {
+            "en": "Compare solid surface area exposed to HCl.",
+            "ar": "قارن المساحة المعرضة للأيونات في المسحوق مقابل القطعة."
+          },
+          {
+            "en": "More collisions per second raise reaction rate.",
+            "ar": "زيادة التصادمات ترفع سرعة التفاعل."
+          },
+          {
+            "en": "State Surface Area.",
+            "ar": "اذكر مساحة السطح."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: For \\(R = k[X][Y]^2\\), find overall kinetic reaction order.",
+          "ar": "تمرين ٥.٤: إذا كان قانون سرعة تفاعل \\(R = k[X][Y]^2\\)، فما الرتبة الكلية للتفاعل؟"
+        },
+        "solution": {
+          "en": "Sum the concentration exponents: \\(1 + 2 = \\mathbf{3\\text{ (third order)}}\\).",
+          "ar": "مجموع الأسس \\(1 + 2 = \\mathbf{3}\\) (الرتبة الثالثة)."
+        },
+        "hints": [
+          {
+            "en": "Exponent on [X] without printed digit is 1.",
+            "ar": "الأس غير المكتوب فوق X هو ١."
+          },
+          {
+            "en": "Add exponents 1 + 2.",
+            "ar": "اجمع الأسين ١ + ٢."
+          },
+          {
+            "en": "Answer 3.",
+            "ar": "النتيجة الرتبة الثالثة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: An exothermic reaction is written \\(\\text{Reactants} \\rightleftharpoons \\text{Products} + \\text{Heat}\\). What happens upon cooling?",
+          "ar": "تمرين ٥.٥: تفاعل طارد للحرارة في حالة اتزان، ماذا يحدث عند تبريد وعاء التفاعل؟"
+        },
+        "solution": {
+          "en": "Cooling removes Heat from the product side, shifting equilibrium <strong>forward toward more products</strong> and raising \\(K_{\\text{eq}}\\).",
+          "ar": "التبريد يسحب الحرارة من جهة النواتج فينزاح الاتزان <strong>أمامياً</strong> وتزداد النواتج."
+        },
+        "hints": [
+          {
+            "en": "Treat Heat as a product in exothermic reactions.",
+            "ar": "تُعامل الحرارة كناتج في التفاعل الطارد."
+          },
+          {
+            "en": "Cooling lowers product Heat.",
+            "ar": "التبريد يقلل الحرارة في النواتج."
+          },
+          {
+            "en": "Equilibrium shifts forward.",
+            "ar": "يتجه التفاعل للأمام للتعويض."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Gases, Solutions & Colligative Properties",
+            "chapterId": "tche-gases",
+            "trackId": "tahchem"
+          },
+          {
+            "label": "Acids, Bases, pH & Titration",
+            "chapterId": "tche-acids",
+            "trackId": "tahchem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Thermochemistry, Rates & Equilibrium (الحرارة والسرعة والاتزان)"
+    ],
+    "enabled": true
+  }
+}

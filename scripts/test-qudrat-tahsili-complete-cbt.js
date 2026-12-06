@@ -137,4 +137,43 @@ assert(!barOut.includes('>Boys<'), 'English bar label should be translated in Ar
 assert(/[\u0600-\u06FF]/.test(barOut), 'Rendered Arabic bar figure must contain Arabic text');
 ok('02c-figures.js strips (#NNN) and localizes chart titles & labels into Arabic');
 
+// 5. Arabic book PDF & DOCX editions + AR download links + RTL library default
+const arQBooks = [1, 2, 3, 4, 5, 6, 7].map((n) => `qudrat/bank-packs/Qudrat_${n}_GAT_AR_ClipSAT`);
+const arTBooks = [1, 2, 3, 4].map((n) => `tahsili/bank-packs/Tahsili_Math_Part${n}_AR_ClipSAT`);
+for (const rel of [...arQBooks, ...arTBooks]) {
+  const pdfSt = fs.statSync(path.join(ROOT, 'public', 'downloads', `${rel}.pdf`));
+  const docxSt = fs.statSync(path.join(ROOT, 'public', 'downloads', `${rel}.docx`));
+  assert(pdfSt.size > 50000, `Arabic book PDF too small: ${rel}.pdf`);
+  assert(docxSt.size > 50000, `Arabic book DOCX too small: ${rel}.docx`);
+}
+for (const [route, needle] of [
+  ['_site/ar/qudrat/index.html', 'Qudrat_7_GAT_AR_ClipSAT.pdf'],
+  ['_site/ar/tahsili/index.html', 'Tahsili_Math_Part4_AR_ClipSAT.pdf'],
+  ['_site/qudrat/index.html', 'Qudrat_7_GAT_AR_ClipSAT.pdf'],
+  ['_site/tahsili/index.html', 'Tahsili_Math_Part4_AR_ClipSAT.pdf'],
+]) {
+  const fp = path.join(ROOT, route);
+  if (fs.existsSync(fp)) {
+    const html = fs.readFileSync(fp, 'utf8');
+    assert(html.includes(needle), `${route} missing ${needle}`);
+    assert(Buffer.byteLength(html) < 95000, `${route} exceeds 95 KB budget`);
+  }
+}
+const legalSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '12-legal-modal.js'), 'utf8');
+assert(/curLang\s*=\s*\(?\s*(?:hasAr\s*&&\s*)?pageIsAr\s*\)?\s*\?\s*'ar'\s*:\s*'en'/.test(legalSrc), '12-legal-modal.js must default curLang to ar on RTL/ar pages');
+for (const idxRel of [
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => `qudrat/bank-packs/cbt/q${n}-index.json`),
+  ...[1, 2, 3, 4].map((n) => `tahsili/bank-packs/cbt/p${n}-index.json`),
+]) {
+  const idxObj = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'downloads', idxRel), 'utf8'));
+  const packTrack = idxRel.split('/')[0];
+  assert(typeof idxObj.pdf_ar === 'string' && idxObj.pdf_ar.endsWith('_AR_ClipSAT.pdf'), `${idxRel} missing pdf_ar`);
+  assert(typeof idxObj.docx_ar === 'string' && idxObj.docx_ar.endsWith('_AR_ClipSAT.docx'), `${idxRel} missing docx_ar`);
+  assert(fs.existsSync(path.join(ROOT, 'public', 'downloads', packTrack, 'bank-packs', idxObj.pdf_ar)), `${idxObj.pdf_ar} missing on disk`);
+  assert(fs.existsSync(path.join(ROOT, 'public', 'downloads', packTrack, 'bank-packs', idxObj.docx_ar)), `${idxObj.docx_ar} missing on disk`);
+}
+const mockExamSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '17-mock-exam-mode.js'), 'utf8');
+assert(mockExamSrc.includes('idxData.pdf_ar') && mockExamSrc.includes('idxData.docx_ar'), '17-mock-exam-mode.js must wire pdf_ar and docx_ar in CBT control bar');
+ok('All 11 Arabic PDF+DOCX editions verified (>50 KB) and wired in templates + CBT indexes');
+
 console.log(`\n✅ All ${passed} complete 12-book Qudrat/Tahsili/SAT integration checks passed.`);

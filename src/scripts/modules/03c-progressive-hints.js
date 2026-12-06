@@ -247,7 +247,9 @@
       btn.style.cursor = 'default';
     }
 
-    if(targetTier && typeof window.renderMathInElement === 'function'){
+    if(targetTier && typeof window.CSRenderMathIn === 'function'){
+      window.CSRenderMathIn(targetTier);
+    } else if(targetTier && typeof window.renderMathInElement === 'function'){
       try {
         window.renderMathInElement(targetTier, {
           delimiters: [
@@ -255,12 +257,11 @@
             {left: '\\[', right: '\\]', display: true},
             {left: '\\(', right: '\\)', display: false}
           ],
+          ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+          output: 'html',
           throwOnError: false
         });
       } catch(e){}
-    }
-    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && targetTier){
-      MathJax.typesetPromise([targetTier]).catch(function(){});
     }
   }
 

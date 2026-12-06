@@ -41,7 +41,7 @@ eleventyExcludeFromCollections: true
   <script>
     (function(){
       var ALLOW = {
-        calculus:1,algebra:1,apab:1,apbc:1,igcse:1,alg2:1,geo:1,qudrat:1,tahsili:1,
+        calculus:1,algebra:1,apab:1,apbc:1,igcse:1,alg2:1,geo:1,qudrat:1,tahsili:1,tahphys:1,tahchem:1,tahbio:1,
         sat:1,act:1,aslevel:1,a2level:1,est:1,est2:1,est2l2:1,act2:1,act2l2:1,gmat:1,precalc:1,
         appc:1,apstats:1,ibsl:1,ibhl:1,'ib-myp':1,'ib-aa-sl':1,'ib-ai-sl':1,'ib-aa-hl':1,'ib-ai-hl':1,'ib-hl-p3':1,linalg:1,mvc:1,odes:1,addmath:1,mathai:1,
         edexcel:1,'edexcel-4ma1-f':1,'edexcel-4ma1-h':1,'edexcel-4xma1':1,'edexcel-4mb1':1,'edexcel-4pm1':1,
@@ -83,6 +83,9 @@ eleventyExcludeFromCollections: true
       var pathname = (window.location.pathname || '').replace(/\/+$/, '');
       var dlMatch = pathname.match(/^(?:\/ar)?\/downloads\/([a-z0-9_-]+\/[a-zA-Z0-9._/-]+\.(pdf|html|docx))$/i);
       if (!dlMatch) return;
+      {% if siteConfig and siteConfig.standaloneAndroid %}
+      return;
+      {% else %}
 
       var relPath = dlMatch[1];
       var ext = dlMatch[2].toLowerCase();
@@ -139,7 +142,7 @@ eleventyExcludeFromCollections: true
           var dlDirUrl = origin + '/downloads/' + relDir;
           var patched = html
             .replace(/((?:href|src)=["'])\/(?!\/)/gi, '$1' + origin + '/')
-            .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|mailto:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
+            .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
               var addTop = /\btarget\s*=/i.test(pre + post) ? '' : ' target="_top"';
               return '<a' + pre + dlDirUrl + fileHref + post + addTop + '>';
             })
@@ -164,6 +167,7 @@ eleventyExcludeFromCollections: true
         if (titleEl) titleEl.textContent = 'Page not found · الصفحة غير موجودة';
         if (descEl) descEl.textContent = 'The requested document could not be loaded. Use ClipSAT Home below to browse all 52 curriculum routes.';
       });
+      {% endif %}
     })();
   </script>
 </body>

@@ -170,7 +170,7 @@ D["pgatv-about"] = [
       },
       {
         "l": "Strategy Focus 2",
-        "r": "Worked Example i.B — Modality Sensitivity Filter (\"قد\" vs \"حتماً\")"
+        "r": "Worked Example i.B — Modality Sensitivity Filter (\"May\" vs. \"Inevitably\")"
       },
       {
         "l": "Strategy Focus 3",
@@ -273,13 +273,13 @@ D["pgatv-analogies"] = [
     "t": "qc",
     "ti": "Advanced Academic & Epistemological Verbal Analogies · Drill 1",
     "ti_ar": "التناظر اللفظي المتقدم ومصطلحات البحث العلمي والفكر · تدريب 1",
-    "q": "Preserve logical polarity and directional arrow for pair <strong>بَحْث : تَوْثِيق</strong> (Research : Citation).",
+    "q": "Preserve logical polarity and directional arrow for pair <strong>Research : Citation</strong>.",
     "q_ar": "اختر البديل المطابق في العلاقة والترتيب لـ <strong>بَحْث : تَوْثِيق</strong>.",
     "o": [
-      "Critical Edition : Manuscript (تَحْقِيق : مَخْطُوطَة)",
-      "Continuity : Discontinuity (تَوَاتُر : اِنْقِطَاع)",
-      "Linguistic Academy : Terminology (مَجْمَع لُغَوِيّ : مُصْطَلَح)",
-      "Manuscript : Critical Edition (مَخْطُوطَة : تَحْقِيق)"
+      "Critical Edition : Manuscript",
+      "Continuity : Discontinuity",
+      "Linguistic Academy : Terminology",
+      "Manuscript : Critical Edition"
     ],
     "o_ar": [
       "تَحْقِيق : مَخْطُوطَة",
@@ -295,13 +295,13 @@ D["pgatv-analogies"] = [
     "t": "qc",
     "ti": "Advanced Academic & Epistemological Verbal Analogies · Drill 2",
     "ti_ar": "التناظر اللفظي المتقدم ومصطلحات البحث العلمي والفكر · تدريب 2",
-    "q": "Identify the academic analogy sharing exact logical relationship & order with <strong>اِسْتِقْرَاء : اِسْتِنْبَاط</strong> (Induction : Deduction).",
+    "q": "Identify the academic analogy sharing exact logical relationship & order with <strong>Induction : Deduction</strong>.",
     "q_ar": "اختر الزوج المماثل في العلاقة الفكرية واتجاهها لثنائية <strong>اِسْتِقْرَاء : اِسْتِنْبَاط</strong>.",
     "o": [
-      "Conciseness : Prolixity (إِيجَاز : إِسْهَاب)",
-      "Prolixity : Conciseness (إِسْهَاب : إِيجَاز)",
-      "Plagiarism : Proper Attribution (اِنْتِحَال : تَوْثِيق أَصِيل)",
-      "Economics : Inflation (اِقْتِصَاد : تَضَخُّم)"
+      "Conciseness : Prolixity",
+      "Prolixity : Conciseness",
+      "Plagiarism : Proper Attribution",
+      "Economics : Inflation"
     ],
     "o_ar": [
       "إِيجَاز : إِسْهَاب",
@@ -317,13 +317,13 @@ D["pgatv-analogies"] = [
     "t": "qc",
     "ti": "Advanced Academic & Epistemological Verbal Analogies · Drill 3",
     "ti_ar": "التناظر اللفظي المتقدم ومصطلحات البحث العلمي والفكر · تدريب 3",
-    "q": "Consult the bridge matrix and Select the graduate-level pair preserving the precise epistemic bridge of <strong>تَوَاتُر : اِنْقِطَاع</strong> (Continuity : Discontinuity).",
+    "q": "Consult the bridge matrix and Select the graduate-level pair preserving the precise epistemic bridge of <strong>Continuity : Discontinuity</strong>.",
     "q_ar": "بالاستعانة بجدول العلاقة، حدّد النظير الأدق للعلاقة المنهجية في <strong>تَوَاتُر : اِنْقِطَاع</strong>.",
     "o": [
-      "Folly : Soundness (طَيْش : رَجَاحَة)",
-      "Soundness : Folly (رَجَاحَة : طَيْش)",
-      "Economist : Resource Allocation (اِقْتِصَادِيّ : مَوَارِد)",
-      "Apprehension : Caution (تَوَجُّس : حَذَر)"
+      "Folly : Soundness",
+      "Soundness : Folly",
+      "Economist : Resource Allocation",
+      "Apprehension : Caution"
     ],
     "o_ar": [
       "طَيْش : رَجَاحَة",
@@ -339,13 +339,13 @@ D["pgatv-analogies"] = [
     "t": "qc",
     "ti": "Advanced Academic & Epistemological Verbal Analogies · Drill 4",
     "ti_ar": "التناظر اللفظي المتقدم ومصطلحات البحث العلمي والفكر · تدريب 4",
-    "q": "Match both semantic tie and directionality for scholarly stem <strong>تَوَازُن : اِسْتِقْرَار</strong> (Balance : Equilibrium).",
+    "q": "Match both semantic tie and directionality for scholarly stem <strong>Balance : Equilibrium</strong>.",
     "q_ar": "طابق نوع العلاقة الأكاديمية واتجاهها الصحيح لـ <strong>تَوَازُن : اِسْتِقْرَار</strong>.",
     "o": [
-      "Quality : Peer Review (جَوْدَة : مُرَاجَعَة نَظِير)",
-      "Deliberation : Thoughtfulness (تَرَوٍّ : أَنَاة)",
-      "Peer Review : Quality (مُرَاجَعَة نَظِير : جَوْدَة)",
-      "Observatory : Celestial Bodies (مَرْصَد فَلَكِيّ : أَجْرَام)"
+      "Quality : Peer Review",
+      "Deliberation : Thoughtfulness",
+      "Peer Review : Quality",
+      "Observatory : Celestial Bodies"
     ],
     "o_ar": [
       "جَوْدَة : مُرَاجَعَة نَظِير",
@@ -361,13 +361,13 @@ D["pgatv-analogies"] = [
     "t": "qc",
     "ti": "Advanced Academic & Epistemological Verbal Analogies · Drill 5",
     "ti_ar": "التناظر اللفظي المتقدم ومصطلحات البحث العلمي والفكر · تدريب 5",
-    "q": "Preserve logical polarity and directional arrow for pair <strong>مُعْجَم : مَعَانٍ</strong> (Lexicon : Word Meanings).",
+    "q": "Preserve logical polarity and directional arrow for pair <strong>Lexicon : Word Meanings</strong>.",
     "q_ar": "اختر البديل المطابق في العلاقة والترتيب لـ <strong>مُعْجَم : مَعَانٍ</strong>.",
     "o": [
-      "Chronicles : Historian (حَوْلِيَّات : مُؤَرِّخ)",
-      "Draft : Refereed Edition (مَسْوَدَّة : نُسْخَة مُحَكَّمَة)",
-      "Statistics : Variance (إِحْصَاء : تَبَايُن)",
-      "Historian : Chronicles (مُؤَرِّخ : حَوْلِيَّات)"
+      "Chronicles : Historian",
+      "Draft : Refereed Edition",
+      "Statistics : Variance",
+      "Historian : Chronicles"
     ],
     "o_ar": [
       "حَوْلِيَّات : مُؤَرِّخ",
@@ -541,13 +541,13 @@ D["pgatv-completion"] = [
     "t": "qc",
     "ti": "Scholarly Sentence Completion & Rhetorical Structure · Drill 1",
     "ti_ar": "إكمال الجمل الأكاديمية والروابط الاستدلالية · تدريب 1",
-    "q": "Apply the grid checks for Scholarly Prompt P1-4: \"Despite ....... initial funding, ....... governance practices ensured the project’s sustainability across two decades.\" — (\"رغم ....... التمويل المبدئي للمشروع، فإن ....... الحوكمة الرشيدة ضمنت استدامته لعقدين.\")",
+    "q": "Apply the grid checks for Scholarly Prompt P1-4: \"Despite ....... initial funding, ....... governance practices ensured the project’s sustainability across two decades.\"",
     "q_ar": "وفق جدول التحقق، في سياق مراجعة الدوريات (1-4)، أكمل الفراغين بدقة: \"رغم ....... التمويل المبدئي للمشروع، فإن ....... الحوكمة الرشيدة ضمنت استدامته لعقدين.\"",
     "o": [
-      "abundant – chaotic (وفرة – فوضى)",
-      "massive – absent (ضخامة – غياب)",
-      "growing – negligent (تزايد – إهمال)",
-      "limited – rigorous (محدودية – صرامة)"
+      "abundant – chaotic",
+      "massive – absent",
+      "growing – negligent",
+      "limited – rigorous"
     ],
     "o_ar": [
       "وفرة – فوضى",
@@ -556,20 +556,20 @@ D["pgatv-completion"] = [
       "محدودية – صرامة"
     ],
     "a": 3,
-    "ex": "Logical contrast and academic collocation confirm \"limited – rigorous\" (محدودية – صرامة) reconciles both halves cleanly without semantic contradiction.",
+    "ex": "Logical contrast and academic collocation confirm \"limited – rigorous\" reconciles both halves cleanly without semantic contradiction.",
     "ex_ar": "الربط الدلالي والتلازم الأكاديمي يثبتان أن (محدودية – صرامة) هو الثنائي الوحيد المحقق لتوازن الشطرين."
   },
   {
     "t": "qc",
     "ti": "Scholarly Sentence Completion & Rhetorical Structure · Drill 2",
     "ti_ar": "إكمال الجمل الأكاديمية والروابط الاستدلالية · تدريب 2",
-    "q": "Scholarly Prompt P2-21: \"Scientific renaissance rests not merely on ....... heritage, but on critical ....... that sifts authentic foundations and builds upward.\" — (\"لا تقوم النهضة العلمية على ....... التراث فحسب، بل على ....... النقدي الذي يفرز الأصيل ويبني عليه.\")",
+    "q": "Scholarly Prompt P2-21: \"Scientific renaissance rests not merely on ....... heritage, but on critical ....... that sifts authentic foundations and builds upward.\"",
     "q_ar": "ضمن سياق النقاش الفلسفي (2-21)، أكمل الفراغين بدقة: \"لا تقوم النهضة العلمية على ....... التراث فحسب، بل على ....... النقدي الذي يفرز الأصيل ويبني عليه.\"",
     "o": [
-      "replicating – scrutiny (استنساخ – الفحص)",
-      "renewing – deficiency (تجديد – القصور)",
-      "neglecting – laziness (إهمال – الكسل)",
-      "glorifying – imitation (تعظيم – التقليد)"
+      "replicating – scrutiny",
+      "renewing – deficiency",
+      "neglecting – laziness",
+      "glorifying – imitation"
     ],
     "o_ar": [
       "استنساخ – الفحص",
@@ -578,20 +578,20 @@ D["pgatv-completion"] = [
       "تعظيم – التقليد"
     ],
     "a": 0,
-    "ex": "Logical contrast and academic collocation confirm \"replicating – scrutiny\" (استنساخ – الفحص) reconciles both halves cleanly without semantic contradiction.",
+    "ex": "Logical contrast and academic collocation confirm \"replicating – scrutiny\" reconciles both halves cleanly without semantic contradiction.",
     "ex_ar": "الربط الدلالي والتلازم الأكاديمي يثبتان أن (استنساخ – الفحص) هو الثنائي الوحيد المحقق لتوازن الشطرين."
   },
   {
     "t": "qc",
     "ti": "Scholarly Sentence Completion & Rhetorical Structure · Drill 3",
     "ti_ar": "إكمال الجمل الأكاديمية والروابط الاستدلالية · تدريب 3",
-    "q": "Scholarly Prompt P2-38: \"Strategic planning succeeds only through accurate ....... metrics exposing gaps between desired ....... and achieved reality.\" — (\"نجاح التخطيط الاستراتيجي مرهون بوجود ....... قياس دقيقة تكشف الفجوة بين ....... المنشود والواقع المتحقق.\")",
+    "q": "Scholarly Prompt P2-38: \"Strategic planning succeeds only through accurate ....... metrics exposing gaps between desired ....... and achieved reality.\"",
     "q_ar": "ضمن سياق ورقة العمل (2-38)، أكمل الفراغين بدقة: \"نجاح التخطيط الاستراتيجي مرهون بوجود ....... قياس دقيقة تكشف الفجوة بين ....... المنشود والواقع المتحقق.\"",
     "o": [
-      "slogans – excluded (شعارات – المستبعد)",
-      "performance – targets (مؤشرات – المستهدف)",
-      "illusions – forgotten (أوهام – المنسي)",
-      "hurdles – hoped (عوائق – المأمول)"
+      "slogans – excluded",
+      "performance – targets",
+      "illusions – forgotten",
+      "hurdles – hoped"
     ],
     "o_ar": [
       "شعارات – المستبعد",
@@ -600,20 +600,20 @@ D["pgatv-completion"] = [
       "عوائق – المأمول"
     ],
     "a": 1,
-    "ex": "Logical contrast and academic collocation confirm \"performance – targets\" (مؤشرات – المستهدف) reconciles both halves cleanly without semantic contradiction.",
+    "ex": "Logical contrast and academic collocation confirm \"performance – targets\" reconciles both halves cleanly without semantic contradiction.",
     "ex_ar": "الربط الدلالي والتلازم الأكاديمي يثبتان أن (مؤشرات – المستهدف) هو الثنائي الوحيد المحقق لتوازن الشطرين."
   },
   {
     "t": "qc",
     "ti": "Scholarly Sentence Completion & Rhetorical Structure · Drill 4",
     "ti_ar": "إكمال الجمل الأكاديمية والروابط الاستدلالية · تدريب 4",
-    "q": "Apply the grid checks for Scholarly Prompt P3-55: \"Calm intellectual critique converts opinion ....... from a trigger for discord into an opportunity for conceptual .......\" — (\"المراجعة الفكرية الهادئة تحوّل ....... الآراء من سبب للشقاق إلى فرصة لـ ....... الرؤية.\")",
+    "q": "Apply the grid checks for Scholarly Prompt P3-55: \"Calm intellectual critique converts opinion ....... from a trigger for discord into an opportunity for conceptual .......\"",
     "q_ar": "وفق جدول التحقق، في سياق الندوة الفكرية (3-55)، أكمل الفراغين بدقة: \"المراجعة الفكرية الهادئة تحوّل ....... الآراء من سبب للشقاق إلى فرصة لـ ....... الرؤية.\"",
     "o": [
-      "uniformity – tearing (تطابق – تمزيق)",
-      "agreement – weakening (توافق – إضعاف)",
-      "divergence – enrichment (تباين – إثراء)",
-      "similarity – scattering (تشابه – تشتيت)"
+      "uniformity – tearing",
+      "agreement – weakening",
+      "divergence – enrichment",
+      "similarity – scattering"
     ],
     "o_ar": [
       "تطابق – تمزيق",
@@ -622,20 +622,20 @@ D["pgatv-completion"] = [
       "تشابه – تشتيت"
     ],
     "a": 2,
-    "ex": "Logical contrast and academic collocation confirm \"divergence – enrichment\" (تباين – إثراء) reconciles both halves cleanly without semantic contradiction.",
+    "ex": "Logical contrast and academic collocation confirm \"divergence – enrichment\" reconciles both halves cleanly without semantic contradiction.",
     "ex_ar": "الربط الدلالي والتلازم الأكاديمي يثبتان أن (تباين – إثراء) هو الثنائي الوحيد المحقق لتوازن الشطرين."
   },
   {
     "t": "qc",
     "ti": "Scholarly Sentence Completion & Rhetorical Structure · Drill 5",
     "ti_ar": "إكمال الجمل الأكاديمية والروابط الاستدلالية · تدريب 5",
-    "q": "Scholarly Prompt P4-72: \"Once administrative ....... standards vanish, institutional trust erodes even within organizations staffing highly ....... teams.\" — (\"عندما تغيب ....... المحاسبة الإدارية، تتآكل الثقة حتى في المنظمات ذات الكوادر .......\")",
+    "q": "Scholarly Prompt P4-72: \"Once administrative ....... standards vanish, institutional trust erodes even within organizations staffing highly ....... teams.\"",
     "q_ar": "ضمن سياق الرسالة العلمية (4-72)، أكمل الفراغين بدقة: \"عندما تغيب ....... المحاسبة الإدارية، تتآكل الثقة حتى في المنظمات ذات الكوادر .......\"",
     "o": [
-      "benefits – idle (فوائد – الخاملة)",
-      "flaws – creative (نواقص – المبدعة)",
-      "slogans – quarreling (شعارات – المتنازعة)",
-      "accountability – competent (معايير – الكفاءة)"
+      "benefits – idle",
+      "flaws – creative",
+      "slogans – quarreling",
+      "accountability – competent"
     ],
     "o_ar": [
       "فوائد – الخاملة",
@@ -644,7 +644,7 @@ D["pgatv-completion"] = [
       "معايير – الكفاءة"
     ],
     "a": 3,
-    "ex": "Logical contrast and academic collocation confirm \"accountability – competent\" (معايير – الكفاءة) reconciles both halves cleanly without semantic contradiction.",
+    "ex": "Logical contrast and academic collocation confirm \"accountability – competent\" reconciles both halves cleanly without semantic contradiction.",
     "ex_ar": "الربط الدلالي والتلازم الأكاديمي يثبتان أن (معايير – الكفاءة) هو الثنائي الوحيد المحقق لتوازن الشطرين."
   },
   {
@@ -702,7 +702,7 @@ D["pgatv-completion"] = [
     "p": [
       {
         "l": "Strategy Focus 1",
-        "r": "Worked Example 2.A — Epistemic Concession (\"مع التسليم بـ ... غير أن ...\")"
+        "r": "Worked Example 2.A — Epistemic Concession (\"While granting ... nevertheless ...\")"
       },
       {
         "l": "Strategy Focus 2",
@@ -809,13 +809,13 @@ D["pgatv-context-error"] = [
     "t": "qc",
     "ti": "Contextual Error in Scientific & Intellectual Prose · Drill 1",
     "ti_ar": "الخطأ السياقي في النصوص العلمية والفكرية · تدريب 1",
-    "q": "[Graduate Management Seminar #1-4] Identify the ONE bracketed term contradicting scholarly logic: \"Whenever [objectivity] deepens in peer review, personal [bias] widens and [confidence] in scientific [research] outputs flourishes.\" — (\"حين تتعاظم [الموضوعية] في مراجعة الأقران، يتسع مجال [التحيز] الشخصي وتنمو [الثقة] في مخرجات [البحث] العلمي.\")",
+    "q": "[Graduate Management Seminar #1-4] Identify the ONE bracketed term contradicting scholarly logic: \"Whenever [objectivity] deepens in peer review, personal [bias] widens and [confidence] in scientific [research] outputs flourishes.\"",
     "q_ar": "[سياق ندوة الإدارة الاستراتيجية رقم 1-4] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: \"حين تتعاظم [الموضوعية] في مراجعة الأقران، يتسع مجال [التحيز] الشخصي وتنمو [الثقة] في مخرجات [البحث] العلمي.\"",
     "o": [
-      "objectivity (الموضوعية)",
-      "confidence (الثقة)",
-      "research (البحث)",
-      "bias (التحيز)"
+      "objectivity",
+      "confidence",
+      "research",
+      "bias"
     ],
     "o_ar": [
       "الموضوعية",
@@ -824,20 +824,20 @@ D["pgatv-context-error"] = [
       "التحيز"
     ],
     "a": 3,
-    "ex": "Replacing \"bias (التحيز)\" with (تضيق / يتقلص التحيز (النزاهة مقابل التحيز)) restores coherent scholarly meaning across every clause.",
-    "ex_ar": "استبدال الكلمة الشاذة (التحيز) بنقيضها المناسب (تضيق / يتقلص التحيز (النزاهة مقابل التحيز)) يُصلح البناء المعنوي للجملة بالكامل."
+    "ex": "Replacing \"bias\" with (fairness / impartiality (or bias narrows)) restores coherent scholarly meaning across every clause.",
+    "ex_ar": "استبدال الكلمة الشاذة (التحيز) بنقيضها المناسب (تضيق / يتقلص التحيز) يُصلح البناء المعنوي للجملة بالكامل."
   },
   {
     "t": "qc",
     "ti": "Contextual Error in Scientific & Intellectual Prose · Drill 2",
     "ti_ar": "الخطأ السياقي في النصوص العلمية والفكرية · تدريب 2",
-    "q": "Inspect the context table under [Policy Governance Review #2-21] Identify the ONE bracketed term contradicting scholarly logic: \"A knowledge economy [neglects] [innovation] and [continuous] training as [core] drivers of institutional productivity.\" — (\"الاقتصاد المعرفي [يُهمل] قيمة [الابتكار] والتدريب [المستمر] باعتبارهما محركين [أساسيين] لرفع إنتاجية المؤسسات.\")",
+    "q": "Inspect the context table under [Policy Governance Review #2-21] Identify the ONE bracketed term contradicting scholarly logic: \"A knowledge economy [neglects] [innovation] and [continuous] training as [core] drivers of institutional productivity.\"",
     "q_ar": "باستخدام جدول التدقيق ضمن مراجعة الحوكمة والسياسات رقم 2-21] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: \"الاقتصاد المعرفي [يُهمل] قيمة [الابتكار] والتدريب [المستمر] باعتبارهما محركين [أساسيين] لرفع إنتاجية المؤسسات.\"",
     "o": [
-      "neglects (يُهمل)",
-      "innovation (الابتكار)",
-      "continuous (المستمر)",
-      "core (أساسيين)"
+      "neglects",
+      "innovation",
+      "continuous",
+      "core"
     ],
     "o_ar": [
       "يُهمل",
@@ -846,20 +846,20 @@ D["pgatv-context-error"] = [
       "أساسيين"
     ],
     "a": 0,
-    "ex": "Replacing \"neglects (يُهمل)\" with (يعظّم / يستثمر) restores coherent scholarly meaning across every clause.",
+    "ex": "Replacing \"neglects\" with (champions / prioritizes) restores coherent scholarly meaning across every clause.",
     "ex_ar": "استبدال الكلمة الشاذة (يُهمل) بنقيضها المناسب (يعظّم / يستثمر) يُصلح البناء المعنوي للجملة بالكامل."
   },
   {
     "t": "qc",
     "ti": "Contextual Error in Scientific & Intellectual Prose · Drill 3",
     "ti_ar": "الخطأ السياقي في النصوص العلمية والفكرية · تدريب 3",
-    "q": "[Cultural Studies Forum #3-38] Identify the ONE bracketed term contradicting scholarly logic: \"Hallmarks of strict [scientific] method include rejecting field [verification] and relying on reproducible experimental [proofs] for [testing].\" — (\"من سمات المنهج [العلمي] الصارم رفض [التثبت] الميداني، والاعتماد على [البراهين] القابلة لإعادة [الاختبار] التجريبي.\")",
+    "q": "[Cultural Studies Forum #3-38] Identify the ONE bracketed term contradicting scholarly logic: \"Hallmarks of strict [scientific] method include rejecting field [verification] and relying on reproducible experimental [proofs] for [testing].\"",
     "q_ar": "[سياق منتدى الدراسات الحضارية رقم 3-38] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: \"من سمات المنهج [العلمي] الصارم رفض [التثبت] الميداني، والاعتماد على [البراهين] القابلة لإعادة [الاختبار] التجريبي.\"",
     "o": [
-      "scientific (العلمي)",
-      "verification (التثبت)",
-      "proofs (البراهين)",
-      "testing (الاختبار)"
+      "scientific",
+      "verification",
+      "proofs",
+      "testing"
     ],
     "o_ar": [
       "العلمي",
@@ -868,20 +868,20 @@ D["pgatv-context-error"] = [
       "الاختبار"
     ],
     "a": 1,
-    "ex": "Replacing \"verification (التثبت)\" with (الادعاءات المرسلة / التسرع) restores coherent scholarly meaning across every clause.",
+    "ex": "Replacing \"verification\" with (unverified speculation) restores coherent scholarly meaning across every clause.",
     "ex_ar": "استبدال الكلمة الشاذة (التثبت) بنقيضها المناسب (الادعاءات المرسلة / التسرع) يُصلح البناء المعنوي للجملة بالكامل."
   },
   {
     "t": "qc",
     "ti": "Contextual Error in Scientific & Intellectual Prose · Drill 4",
     "ti_ar": "الخطأ السياقي في النصوص العلمية والفكرية · تدريب 4",
-    "q": "[Peer Review Standards Forum #4-55] Identify the ONE bracketed term contradicting scholarly logic: \"[Scattering] national priorities safeguards public [resources] from waste and directs [investments] toward high-[impact] sectors.\" — (\"إن [تشتيت] الأولويات الوطنية يحفظ [الموارد] العامة من الهدر، ويوجّه [الاستثمارات] نحو القطاعات الأكثر [تأثيراً] في التنمية.\")",
+    "q": "[Peer Review Standards Forum #4-55] Identify the ONE bracketed term contradicting scholarly logic: \"[Scattering] national priorities safeguards public [resources] from waste and directs [investments] toward high-[impact] sectors.\"",
     "q_ar": "[سياق منتدى التحكيم العلمي رقم 4-55] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: \"إن [تشتيت] الأولويات الوطنية يحفظ [الموارد] العامة من الهدر، ويوجّه [الاستثمارات] نحو القطاعات الأكثر [تأثيراً] في التنمية.\"",
     "o": [
-      "resources (الموارد)",
-      "investments (الاستثمارات)",
-      "Scattering (تشتيت)",
-      "impact (تأثيراً)"
+      "resources",
+      "investments",
+      "Scattering",
+      "impact"
     ],
     "o_ar": [
       "الموارد",
@@ -890,20 +890,20 @@ D["pgatv-context-error"] = [
       "تأثيراً"
     ],
     "a": 2,
-    "ex": "Replacing \"Scattering (تشتيت)\" with (توحيد / ترتيب) restores coherent scholarly meaning across every clause.",
+    "ex": "Replacing \"Scattering\" with (Consolidating) restores coherent scholarly meaning across every clause.",
     "ex_ar": "استبدال الكلمة الشاذة (تشتيت) بنقيضها المناسب (توحيد / ترتيب) يُصلح البناء المعنوي للجملة بالكامل."
   },
   {
     "t": "qc",
     "ti": "Contextual Error in Scientific & Intellectual Prose · Drill 5",
     "ti_ar": "الخطأ السياقي في النصوص العلمية والفكرية · تدريب 5",
-    "q": "Inspect the context table under [Public Economics Quarterly #5-72] Identify the ONE bracketed term contradicting scholarly logic: \"University knowledge [impact] multiplies when academic [theories] integrate with field-practice [isolation] and societal [shifts].\" — (\"يتضاعف [أثر] المعرفة الجامعية حين تتكامل [النظريات] الأكاديمية مع [عزلة] الممارسة الميدانية و[تحولات] المجتمع.\")",
+    "q": "Inspect the context table under [Public Economics Quarterly #5-72] Identify the ONE bracketed term contradicting scholarly logic: \"University knowledge [impact] multiplies when academic [theories] integrate with field-practice [isolation] and societal [shifts].\"",
     "q_ar": "باستخدام جدول التدقيق ضمن فصلية الاقتصاد المعرفي رقم 5-72] حدّد الكلمة المحصورة التي تُفسد اتساق العبارة العلمية: \"يتضاعف [أثر] المعرفة الجامعية حين تتكامل [النظريات] الأكاديمية مع [عزلة] الممارسة الميدانية و[تحولات] المجتمع.\"",
     "o": [
-      "impact (أثر)",
-      "theories (النظريات)",
-      "shifts (تحولات)",
-      "isolation (عزلة)"
+      "impact",
+      "theories",
+      "shifts",
+      "isolation"
     ],
     "o_ar": [
       "أثر",
@@ -912,7 +912,7 @@ D["pgatv-context-error"] = [
       "عزلة"
     ],
     "a": 3,
-    "ex": "Replacing \"isolation (عزلة)\" with (حيوية / متطلبات) restores coherent scholarly meaning across every clause.",
+    "ex": "Replacing \"isolation\" with (engagement) restores coherent scholarly meaning across every clause.",
     "ex_ar": "استبدال الكلمة الشاذة (عزلة) بنقيضها المناسب (حيوية / متطلبات) يُصلح البناء المعنوي للجملة بالكامل."
   },
   {
@@ -1077,13 +1077,13 @@ D["pgatv-odd-word"] = [
     "t": "qc",
     "ti": "Conceptual Classification & Methodological Odd-One-Out · Drill 1",
     "ti_ar": "المفردة الشاذة والتصنيف الدلالي والمنهجي للجامعيين · تدريب 1",
-    "q": "[PGAT Classification C1-4] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Source Citation (توثيق المراجع) · Peer Review (تحكيم الأقران) · Variable Control (ضبط المتغيرات) · Plagiarism (الانتحال العلمي).",
+    "q": "[PGAT Classification C1-4] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Source Citation · Peer Review · Variable Control · Plagiarism.",
     "q_ar": "[تصنيف المفردات الجامعية 1-4] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: توثيق المراجع · تحكيم الأقران · ضبط المتغيرات · الانتحال العلمي.",
     "o": [
-      "Source Citation (توثيق المراجع)",
-      "Peer Review (تحكيم الأقران)",
-      "Variable Control (ضبط المتغيرات)",
-      "Plagiarism (الانتحال العلمي)"
+      "Source Citation",
+      "Peer Review",
+      "Variable Control",
+      "Plagiarism"
     ],
     "o_ar": [
       "توثيق المراجع",
@@ -1092,20 +1092,20 @@ D["pgatv-odd-word"] = [
       "الانتحال العلمي"
     ],
     "a": 3,
-    "ex": "First three uphold academic integrity; Plagiarism violates scholarly ethics. Thus \"Plagiarism (الانتحال العلمي)\" exits the common conceptual set.",
+    "ex": "First three uphold academic integrity; Plagiarism violates scholarly ethics. Thus \"Plagiarism\" exits the common conceptual set.",
     "ex_ar": "الثلاث الأولى ضمانات أمانة علمية، والانتحال انتهاك أخلاقي. وعليه يكون (الانتحال العلمي) هو المصطلح الخارج عن الفئة."
   },
   {
     "t": "qc",
     "ti": "Conceptual Classification & Methodological Odd-One-Out · Drill 2",
     "ti_ar": "المفردة الشاذة والتصنيف الدلالي والمنهجي للجامعيين · تدريب 2",
-    "q": "[PGAT Classification C2-21] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Mean (متوسط حسابي) · Median (وسيط) · Mode (منوال) · Concept Matrix (مصفوفة مفاهيم).",
+    "q": "[PGAT Classification C2-21] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Mean · Median · Mode · Concept Matrix.",
     "q_ar": "[تصنيف المفردات الجامعية 2-21] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: متوسط حسابي · وسيط · منوال · مصفوفة مفاهيم.",
     "o": [
-      "Concept Matrix (مصفوفة مفاهيم)",
-      "Mean (متوسط حسابي)",
-      "Median (وسيط)",
-      "Mode (منوال)"
+      "Concept Matrix",
+      "Mean",
+      "Median",
+      "Mode"
     ],
     "o_ar": [
       "مصفوفة مفاهيم",
@@ -1114,20 +1114,20 @@ D["pgatv-odd-word"] = [
       "منوال"
     ],
     "a": 0,
-    "ex": "First three are statistical measures of central tendency; Concept Matrix is qualitative. Thus \"Concept Matrix (مصفوفة مفاهيم)\" exits the common conceptual set.",
+    "ex": "First three are statistical measures of central tendency; Concept Matrix is qualitative. Thus \"Concept Matrix\" exits the common conceptual set.",
     "ex_ar": "الأولى مقاييس نزعة مركزية إحصائية، ومصفوفة المفاهيم أداة تنظيم مفاهيمي. وعليه يكون (مصفوفة مفاهيم) هو المصطلح الخارج عن الفئة."
   },
   {
     "t": "qc",
     "ti": "Conceptual Classification & Methodological Odd-One-Out · Drill 3",
     "ti_ar": "المفردة الشاذة والتصنيف الدلالي والمنهجي للجامعيين · تدريب 3",
-    "q": "[PGAT Classification C4-38] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Induction (استقراء) · Deduction (استنباط) · Demonstrative Syllogism (قياس برهاني) · Emotional Hunch (حدس عاطفي).",
+    "q": "[PGAT Classification C4-38] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Induction · Deduction · Demonstrative Syllogism · Emotional Hunch.",
     "q_ar": "[تصنيف المفردات الجامعية 4-38] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: استقراء · استنباط · قياس برهاني · حدس عاطفي.",
     "o": [
-      "Induction (استقراء)",
-      "Emotional Hunch (حدس عاطفي)",
-      "Deduction (استنباط)",
-      "Demonstrative Syllogism (قياس برهاني)"
+      "Induction",
+      "Emotional Hunch",
+      "Deduction",
+      "Demonstrative Syllogism"
     ],
     "o_ar": [
       "استقراء",
@@ -1136,20 +1136,20 @@ D["pgatv-odd-word"] = [
       "قياس برهاني"
     ],
     "a": 1,
-    "ex": "First three are formal logical methods; Emotional Hunch lacks structured reasoning. Thus \"Emotional Hunch (حدس عاطفي)\" exits the common conceptual set.",
+    "ex": "First three are formal logical methods; Emotional Hunch lacks structured reasoning. Thus \"Emotional Hunch\" exits the common conceptual set.",
     "ex_ar": "الثلاث الأولى مناهج استدلال منطقي، أما الحدس العاطفي فغير مبرهن. وعليه يكون (حدس عاطفي) هو المصطلح الخارج عن الفئة."
   },
   {
     "t": "qc",
     "ti": "Conceptual Classification & Methodological Odd-One-Out · Drill 4",
     "ti_ar": "المفردة الشاذة والتصنيف الدلالي والمنهجي للجامعيين · تدريب 4",
-    "q": "[PGAT Classification C5-55] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Ilm al-Maani (علم المعاني) · Ilm al-Bayan (علم البيان) · Ilm al-Badi (علم البديع) · Geology (علم الجيولوجيا).",
+    "q": "[PGAT Classification C5-55] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Ilm al-Maani · Ilm al-Bayan · Ilm al-Badi · Geology.",
     "q_ar": "[تصنيف المفردات الجامعية 5-55] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: علم المعاني · علم البيان · علم البديع · علم الجيولوجيا.",
     "o": [
-      "Ilm al-Maani (علم المعاني)",
-      "Ilm al-Bayan (علم البيان)",
-      "Geology (علم الجيولوجيا)",
-      "Ilm al-Badi (علم البديع)"
+      "Ilm al-Maani",
+      "Ilm al-Bayan",
+      "Geology",
+      "Ilm al-Badi"
     ],
     "o_ar": [
       "علم المعاني",
@@ -1158,20 +1158,20 @@ D["pgatv-odd-word"] = [
       "علم البديع"
     ],
     "a": 2,
-    "ex": "First three form classical Arabic Balagha rhetoric; Geology is Earth science. Thus \"Geology (علم الجيولوجيا)\" exits the common conceptual set.",
+    "ex": "First three form classical Arabic Balagha rhetoric; Geology is Earth science. Thus \"Geology\" exits the common conceptual set.",
     "ex_ar": "الأولى فروع علوم البلاغة العربية الثلاثة، والجيولوجيا علم الأرض. وعليه يكون (علم الجيولوجيا) هو المصطلح الخارج عن الفئة."
   },
   {
     "t": "qc",
     "ti": "Conceptual Classification & Methodological Odd-One-Out · Drill 5",
     "ti_ar": "المفردة الشاذة والتصنيف الدلالي والمنهجي للجامعيين · تدريب 5",
-    "q": "[PGAT Classification C6-72] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Original Manuscript (مخطوطة أصلية) · Raw Lab Data (بيانات تجربة خام) · Original Treaty (معاهدة تاريخية) · Popular Blog Summary (ملخص مدونة شعبية).",
+    "q": "[PGAT Classification C6-72] Identify the methodological/conceptual Outlier distinct from the three cohesive terms: Original Manuscript · Raw Lab Data · Original Treaty · Popular Blog Summary.",
     "q_ar": "[تصنيف المفردات الجامعية 6-72] استخرج المصطلح الشاذ الخارج عن الرابطة المنهجية للثلاث الأخرى: مخطوطة أصلية · بيانات تجربة خام · معاهدة تاريخية · ملخص مدونة شعبية.",
     "o": [
-      "Original Manuscript (مخطوطة أصلية)",
-      "Raw Lab Data (بيانات تجربة خام)",
-      "Original Treaty (معاهدة تاريخية)",
-      "Popular Blog Summary (ملخص مدونة شعبية)"
+      "Original Manuscript",
+      "Raw Lab Data",
+      "Original Treaty",
+      "Popular Blog Summary"
     ],
     "o_ar": [
       "مخطوطة أصلية",
@@ -1180,7 +1180,7 @@ D["pgatv-odd-word"] = [
       "ملخص مدونة شعبية"
     ],
     "a": 3,
-    "ex": "First three are primary historical/scientific evidence; Blog summary is tertiary. Thus \"Popular Blog Summary (ملخص مدونة شعبية)\" exits the common conceptual set.",
+    "ex": "First three are primary historical/scientific evidence; Blog summary is tertiary. Thus \"Popular Blog Summary\" exits the common conceptual set.",
     "ex_ar": "الأولى مصادر أولية أصلية، وملخص المدونة نقل ثانوي. وعليه يكون (ملخص مدونة شعبية) هو المصطلح الخارج عن الفئة."
   },
   {
@@ -1246,7 +1246,7 @@ D["pgatv-odd-word"] = [
       },
       {
         "l": "Strategy Focus 3",
-        "r": "Worked Example 4.C — Epistemic Association (الارتباط المعرفي)"
+        "r": "Worked Example 4.C — Epistemic Association"
       }
     ],
     "p_ar": [
@@ -1348,10 +1348,10 @@ D["pgatv-reading-comp"] = [
     "q": "[Educational Evaluation Brief R1-4] \"Erosion of terminological diversity in academia extends beyond shrinking lexicon counts; it blunts conceptual discrimination whenever one loose catch-all word replaces three calibrated scientific terms.\" — According to the passage, what deeper harm arises from replacing calibrated terms with one loose word?",
     "q_ar": "[نص بحثي موجز التقويم التربوي 1-4] \"لا يقتصر أثر تراجع التنوع اللغوي في المصطلح الأكاديمي على انحسار المفردات فحسب، بل يمتد إلى تسطيح القدرة التمييزية بين المفاهيم القريبة عندما تحل لفظة فضفاضة واحدة محل ثلاثة مصطلحات مضبوطة.\" — ما الضرر الأعمق الذي يلحقه استبدال لفظة فضفاضة بثلاثة مصطلحات مضبوطة؟",
     "o": [
-      "Permanent extinction of printed university textbooks (اختفاء الكتب المطبوعة من الجامعات نهائياً)",
-      "Immediate doubling of research grant budgets globally (تضاعف ميزانيات الأبحاث العالمية فوراً)",
-      "Complete disappearance of translation software (انعدام برمجيات الترجمة الآلية)",
-      "Loss of precision in distinguishing closely related academic concepts (ضعف القدرة التحليلية على التمييز الدقيق بين المفاهيم المتقاربة)"
+      "Permanent extinction of printed university textbooks",
+      "Immediate doubling of research grant budgets globally",
+      "Complete disappearance of translation software",
+      "Loss of precision in distinguishing closely related academic concepts"
     ],
     "o_ar": [
       "اختفاء الكتب المطبوعة من الجامعات نهائياً",
@@ -1370,10 +1370,10 @@ D["pgatv-reading-comp"] = [
     "q": "[Cognitive Studies Journal R3-21] \"Observational study reliability hinges on isolating the tested variable from confounders; higher coffee intake may correlate statistically with morning focus yet often mirrors consistent sleep schedules across that cohort rather than the compound alone.\" — Identify the structural role of the coffee-sleep illustration inside the argument.",
     "q_ar": "[نص بحثي مجلة الدراسات الإدراكية 3-21] \"تعتمد موثوقية الدراسات الرصدية على فصل الأثر الفعلي للمتغير المدروس عن العوامل الدخيلة؛ فارتفاع استهلاك القهوة قد يرتبط إحصائياً بتحسن التركيز الصباحي لكنه يعكس غالباً انتظام ساعات النوم لدى الفئة نفسها، لا أثر المادة وحدها.\" — ما الوظيفة البنائية لمثال القهوة وانتظام النوم في الفقرة؟",
     "o": [
-      "Concrete exemplification clarifying how confounders mimic direct cause (تمثيل توضيحي يُظهر كيف يلتبس العامل الدخيل بالسبب المباشر)",
-      "Contradictory dismissal of all nutrition statistics (نقض كلي لجميع الإحصاءات الغذائية)",
-      "Digression into commercial coffee roasting tariffs (استطراد إلى أسعار تحميص القهوة)",
-      "Universal medical prescription for insomnia treatment (وصفة طبية ملزمة لعلاج الأرق)"
+      "Concrete exemplification clarifying how confounders mimic direct cause",
+      "Contradictory dismissal of all nutrition statistics",
+      "Digression into commercial coffee roasting tariffs",
+      "Universal medical prescription for insomnia treatment"
     ],
     "o_ar": [
       "تمثيل توضيحي يُظهر كيف يلتبس العامل الدخيل بالسبب المباشر",
@@ -1389,13 +1389,13 @@ D["pgatv-reading-comp"] = [
     "t": "qc",
     "ti": "Deep Academic Reading Comprehension & Passage Synthesis · Drill 3",
     "ti_ar": "استيعاب المقروء المتعمق وتحليل النصوص البحثية · تدريب 3",
-    "q": "Examine the reading table and answer [Academic Integrity Digest R5-38] \"Despite rapid adoption of generative AI for literature summaries, editorial boards warn against epistemic complacency when omitting primary-source verification, since fluent prose can mask fabricated citations absent from original papers.\" — In the phrase \"عند الاعتماد عليها\", what is the exact grammatical antecedent of the pronoun \"-ha\"?",
+    "q": "Examine the reading table and answer [Academic Integrity Digest R5-38] \"Despite rapid adoption of generative AI models for literature summaries, editorial boards warn against epistemic complacency when relying on them without primary-source verification, since fluent prose can mask fabricated citations absent from original papers.\" — In the phrase \"when relying on them without primary-source verification\", what is the exact antecedent of \"them\"?",
     "q_ar": "بالرجوع لجدول القراءة ضمن نشرة النزاهة الأكاديمية 5-38] \"رغم الانتشار الواسع لنماذج الذكاء الاصطناعي التوليدي في تلخيص الأوراق العلمية، تحذّر هيئات التحكيم من التواكُل المعرفي عند الاعتماد عليها دون فحص المراجع الأولية؛ لأن الطلاقة الصياغية قد تخفي هلوسة استشهادية غير موجودة في المتن الأصلي.\" — علامَ يعود الضمير المتصل في عبارة \"عند الاعتماد عليها\"؟",
     "o": [
-      "Primary sources (المراجع الأولية) (المراجع الأولية)",
-      "Generative AI models (نماذج الذكاء الاصطناعي التوليدي) (نماذج الذكاء الاصطناعي التوليدي)",
-      "Editorial boards (هيئات التحكيم) (هيئات التحكيم)",
-      "Fluent phrasing (الطلاقة الصياغية) (الطلاقة الصياغية)"
+      "Primary sources",
+      "Generative AI models",
+      "Editorial boards",
+      "Fluent phrasing"
     ],
     "o_ar": [
       "المراجع الأولية",
@@ -1436,10 +1436,10 @@ D["pgatv-reading-comp"] = [
     "q": "[Research Methods Quarterly R9-72] \"Erosion of terminological diversity in academia extends beyond shrinking lexicon counts; it blunts conceptual discrimination whenever one loose catch-all word replaces three calibrated scientific terms.\" — Identify the author’s evaluative attitude toward terminological flattening.",
     "q_ar": "[نص بحثي مجلة مناهج البحث 9-72] \"لا يقتصر أثر تراجع التنوع اللغوي في المصطلح الأكاديمي على انحسار المفردات فحسب، بل يمتد إلى تسطيح القدرة التمييزية بين المفاهيم القريبة عندما تحل لفظة فضفاضة واحدة محل ثلاثة مصطلحات مضبوطة.\" — كيف يُوصف موقف الكاتب من تراجع التنوع الاصطلاحي؟",
     "o": [
-      "Celebratory endorsement praising vague catch-all words (مؤيد بحماس لاستخدام الألفاظ الفضفاضة)",
-      "Indifferent humor dismissing academic clarity (ساخر غير مبالٍ بوضوح المفاهيم)",
-      "Nostalgic rejection of all modern disciplines (رافض لكافة العلوم الحديثة دون استثناء)",
-      "Analytical and cautionary against conceptual dilution (تحليلي محذّر من تمييع الفروق الدلالية للمفاهيم)"
+      "Celebratory endorsement praising vague catch-all words",
+      "Indifferent humor dismissing academic clarity",
+      "Nostalgic rejection of all modern disciplines",
+      "Analytical and cautionary against conceptual dilution"
     ],
     "o_ar": [
       "مؤيد بحماس لاستخدام الألفاظ الفضفاضة",
@@ -1906,10 +1906,10 @@ D["pgatv-deduction"] = [
     "q": "[Deduction Model D6-21] Given strict premises: (1) All peer-reviewed articles adhere to ethical disclosure. (2) No plagiarized essay adheres to ethical disclosure. Which statement follows with 100% logical necessity?",
     "q_ar": "[نموذج استنباط 6-21] المقدمات المسلم بها: (١) جميع الأوراق المحكّمة تلتزم بالإفصاح الأخلاقي. (٢) لا يوجد أي بحث منتحل يلتزم بالإفصاح الأخلاقي. أي نتيجة تلزم بالضرورة القطعية؟",
     "o": [
-      "No peer-reviewed article is a plagiarized essay (لا يوجد أي ورقة محكّمة تعد بحثاً منتحلاً)",
-      "All ethical essays are peer-reviewed articles (كل مقال يلتزم بالإفصاح يعد ورقة محكّمة بالضرورة)",
-      "Some plagiarized essays pass peer review (بعض الأبحاث المنتحلة أبحاث محكّمة)",
-      "Every unreviewed paper is automatically plagiarized (كل ورقة غير محكّمة تُعدّ منتحلة حتماً)"
+      "No peer-reviewed article is a plagiarized essay",
+      "All ethical essays are peer-reviewed articles",
+      "Some plagiarized essays pass peer review",
+      "Every unreviewed paper is automatically plagiarized"
     ],
     "o_ar": [
       "لا يوجد أي ورقة محكّمة تعد بحثاً منتحلاً",
@@ -1928,10 +1928,10 @@ D["pgatv-deduction"] = [
     "q": "Apply the rule table to [Deduction Model D10-38] Given strict premises: (1) Some quantitative analysts attend Logic seminars. (2) All attendees of Logic seminars receive formal syllogism training. Which statement follows with 100% logical necessity?",
     "q_ar": "وفق جدول قواعد القياس في [نموذج استنباط 10-38] المقدمات المسلم بها: (١) بعض المحللين الكميين يحضرون ندوات المنطق. (٢) جميع حضور ندوات المنطق يتلقون تدريباً على القياس الصوري. أي نتيجة تلزم بالضرورة القطعية؟",
     "o": [
-      "All quantitative analysts attend Logic seminars (جميع المحللين الكميين يحضرون ندوات المنطق)",
-      "Some quantitative analysts receive formal syllogism training (بعض المحللين الكميين يتلقون تدريباً على القياس الصوري)",
-      "All people trained in syllogisms are quantitative analysts (كل من يتدرب على القياس محلل كمي)",
-      "No quantitative analyst ever misses Logic seminars (لا يغيب أي محلل كمي عن ندوات المنطق)"
+      "All quantitative analysts attend Logic seminars",
+      "Some quantitative analysts receive formal syllogism training",
+      "All people trained in syllogisms are quantitative analysts",
+      "No quantitative analyst ever misses Logic seminars"
     ],
     "o_ar": [
       "جميع المحللين الكميين يحضرون ندوات المنطق",
@@ -1950,10 +1950,10 @@ D["pgatv-deduction"] = [
     "q": "[Deduction Model D14-55] Given strict premises: (1) If a research grant wins international ranking (P), then external audit occurs (Q). (2) External audit did not occur (~Q) for Project M. Which statement follows with 100% logical necessity?",
     "q_ar": "[نموذج استنباط 14-55] المقدمات المسلم بها: (١) إذا فازت المنحة البحثية بتصنيف دولي، خضعت لتدقيق خارجي. (٢) المشروع (م) لم يخضع لتدقيق خارجي. أي نتيجة تلزم بالضرورة القطعية؟",
     "o": [
-      "Whenever external audit occurs, international ranking follows (كل مشروع يخضع لتدقيق خارجي يفوز حتماً بتصنيف دولي)",
-      "If external audit never occurs, the university cancels all grants (غياب التدقيق الخارجي يلغي جميع منح الجامعة)",
-      "Project M did not win international ranking (~P) (المشروع (م) لم يفز بتصنيف دولي)",
-      "Project M will win ranking automatically next cycle (سيفوز المشروع (م) تلقائياً في الدورة القادمة)"
+      "Whenever external audit occurs, international ranking follows",
+      "If external audit never occurs, the university cancels all grants",
+      "Project M did not win international ranking (~P)",
+      "Project M will win ranking automatically next cycle"
     ],
     "o_ar": [
       "كل مشروع يخضع لتدقيق خارجي يفوز حتماً بتصنيف دولي",

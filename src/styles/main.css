@@ -2708,9 +2708,48 @@ mjx-container[display="true"] {
   max-width: 100%
 }
 
+/* Always keep MathML accessibility subtree visually hidden so it can never double-render beside .katex-html */
+.katex .katex-mathml {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Isolate LTR math cleanly inside any RTL modal/card even outside body.rtl */
+[dir="rtl"] .katex,
+[dir="rtl"] .katex-display,
+[dir="rtl"] .katex-html {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .katex {
+  margin: 0 .14em;
+}
+
+.mock-q .katex,
+.cs-diag-modal .katex,
+.fep-q .katex {
+  font-size: 1.06em;
+}
+
+.mock-q .mq-text,
+.mock-choice-text {
+  line-height: 1.75;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
+  padding: 4px 2px;
   margin: 1.05rem 0 !important;
   display: block;
   max-width: 100%
@@ -9306,9 +9345,18 @@ body.rtl .i18n-en {
 }
 
 body.track-qudrat.rtl .calc-body>.content,
+body.track-qudratv.rtl .calc-body>.content,
+body.track-pgat.rtl .calc-body>.content,
+body.track-pgatv.rtl .calc-body>.content,
 body.track-tahsili.rtl .calc-body>.content,
+body.track-tahphys.rtl .calc-body>.content,
+body.track-tahchem.rtl .calc-body>.content,
+body.track-tahbio.rtl .calc-body>.content,
 body.track-qudrat.rtl .explorer,
-body.track-tahsili.rtl .explorer {
+body.track-tahsili.rtl .explorer,
+body.track-tahphys.rtl .explorer,
+body.track-tahchem.rtl .explorer,
+body.track-tahbio.rtl .explorer {
   direction: rtl;
   text-align: right;
 }
@@ -9317,12 +9365,18 @@ body.track-tahsili.rtl .explorer {
    standard convention (Arabic math texts write notation left-to-right too),
    matches the inline-math exception already established for .fcard above. */
 body.track-qudrat.rtl .katex,
-body.track-tahsili.rtl .katex {
+body.track-tahsili.rtl .katex,
+body.track-tahphys.rtl .katex,
+body.track-tahchem.rtl .katex,
+body.track-tahbio.rtl .katex {
   direction: ltr;
 }
 
 body.track-qudrat.rtl .katex-display,
-body.track-tahsili.rtl .katex-display {
+body.track-tahsili.rtl .katex-display,
+body.track-tahphys.rtl .katex-display,
+body.track-tahchem.rtl .katex-display,
+body.track-tahbio.rtl .katex-display {
   direction: ltr;
   text-align: center;
 }
@@ -25483,6 +25537,7 @@ body.dark .wn-live-dot {
 
 #catalog .card[href="/mathai/"],
 #catalog .card[href="/qudratv/"],
+#catalog .card[href="/tahbio/"],
 #catalog .card[data-ib="1"],
 #catalog .card[href="/alevel-s1/"],
 #catalog .card[href="/alevel-s2/"],
@@ -25515,6 +25570,7 @@ body.dark .wn-live-dot {
 
 #catalog .card[href="/igcse/"],
 #catalog .card[href="/addmath/"],
+#catalog .card[href="/tahphys/"],
 #catalog .card[href="/est/"],
 #catalog .card[href="/est2/"],
 #catalog .card[href="/est2l2/"],
@@ -25531,6 +25587,7 @@ body.dark .wn-live-dot {
 }
 
 #catalog .card[href^="/edexcel"],
+#catalog .card[href="/tahchem/"],
 .stat-pill[data-stat-tone="rose"],
 #whats-new .wn-card[data-wn-theme="rose"] {
   --card-accent: #A21CAF;
@@ -25624,6 +25681,7 @@ body.dark #whats-new .wn-card[data-wn-theme="violet"] {
 
 body.dark #catalog .card[href="/mathai/"],
 body.dark #catalog .card[href="/qudratv/"],
+body.dark #catalog .card[href="/tahbio/"],
 body.dark #catalog .card[data-ib="1"],
 body.dark #catalog .card[href="/alevel-s1/"],
 body.dark #catalog .card[href="/alevel-s2/"],
@@ -25656,6 +25714,7 @@ body.dark #catalog .card[href="/act/"] {
 
 body.dark #catalog .card[href="/igcse/"],
 body.dark #catalog .card[href="/addmath/"],
+body.dark #catalog .card[href="/tahphys/"],
 body.dark #catalog .card[href="/est/"],
 body.dark #catalog .card[href="/est2/"],
 body.dark #catalog .card[href="/est2l2/"],

@@ -267,6 +267,46 @@ for (const spec of TRACK_SPECS) {
   }
   ok(`${spec.label} (${tr}): 16 worksheets, 32 PDFs (>= 35 KB), 20 full exams, 20 keys & 36 manifest entries verified`);
 
+  // 4b. Monolingual Purity Guardrails (qudratv & pgatv)
+  const AR_RE = /[\u0600-\u06FF]/;
+  const checkEnPure = (node, ctx) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach((v, i) => checkEnPure(v, `${ctx}[${i}]`)); return; }
+    if (Object.prototype.hasOwnProperty.call(node, 'en') && Object.prototype.hasOwnProperty.call(node, 'ar')) {
+      assert(!AR_RE.test(node.en), `${ctx}: .en must contain 0 Arabic characters`);
+      return;
+    }
+    for (const [k, v] of Object.entries(node)) checkEnPure(v, `${ctx}.${k}`);
+  };
+  checkEnPure(meta, `${tr}/_meta.json`);
+  checkEnPure(ps, `${tr}/_practice-set.json`);
+  for (const it of ps.items) {
+    if (it.fig) assert(!AR_RE.test(JSON.stringify(it.fig)), `${tr}/_practice-set item #${it.number}: fig contains Arabic`);
+  }
+  for (const slug of meta.chapterOrder) {
+    const ch = JSON.parse(fs.readFileSync(path.join(ROOT, `content/${tr}/${slug}.json`), 'utf8'));
+    checkEnPure(ch, `${tr}/${slug}`);
+  }
+  for (const card of fc) {
+    assert(!AR_RE.test(String(card.f || '')), `${tr}: flashcard ${card.id} .f contains Arabic`);
+    assert(!AR_RE.test(String(card.b || '')), `${tr}: flashcard ${card.id} .b contains Arabic`);
+  }
+  for (const q of bank.pool) {
+    assert(!AR_RE.test(String(q.text || '')), `${q.id}: English .text contains Arabic`);
+    assert(!AR_RE.test(String(q.sol || '')), `${q.id}: English .sol contains Arabic`);
+    (q.choices || []).forEach((c, ci) => assert(!AR_RE.test(String(c || '')), `${q.id}: English choice[${ci}] contains Arabic`));
+    (q.hints || []).forEach((h, hi) => assert(!AR_RE.test(String(h || '')), `${q.id}: English hint[${hi}] contains Arabic`));
+    if (q.figure) {
+      assert(!AR_RE.test(JSON.stringify(q.figure)), `${q.id}: English figure contains Arabic`);
+      assert.ok(q.figure_ar, `${q.id}: item with figure must provide figure_ar`);
+    }
+  }
+  for (const wf of wsFiles.filter((f) => !f.endsWith('-ar.json'))) {
+    const ws = JSON.parse(fs.readFileSync(path.join(wsDir, wf), 'utf8'));
+    assert(!AR_RE.test(JSON.stringify(ws)), `${tr}/${wf}: EN worksheet JSON must contain 0 Arabic characters`);
+  }
+  ok(`${spec.label} (${tr}): strict EN/AR language purity & figure_ar verified across content, flashcards, bank & worksheets`);
+
   // 5. Square-Lattice Canvas Explorers
   const expSrc = fs.readFileSync(path.join(ROOT, `src/scripts/explorers/${tr}.js`), 'utf8');
   assert(!/\bar:\s*null\b/.test(expSrc), `${tr}: explorers must have 0 ar: null`);

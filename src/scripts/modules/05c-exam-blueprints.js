@@ -205,6 +205,24 @@
         T('Deep Research Reading Comprehension',22,'confounder bounds, meta-analysis synthesis, citation discipline and pronoun clarity',['Deep Research Reading Comprehension']),
         T('Critical Reasoning, Assumptions & Fallacies',22,'Negation Test necessary assumptions, alternative causes, paradox resolution and formal fallacies',['Critical Reasoning, Assumptions & Fallacies']),
         T('Verbal Deduction & Quantified Inferences',16,'Aristotelian syllogisms, quantifier limits, modus tollens contrapositives and Venn set unions',['Verbal Deduction & Quantified Inferences'])]},
+    tahphys:{source:'ETEC / Qiyas SAAT Tahsili Physics (الفيزياء — التحصيلي العلمي): Saudi Secondary Pathways Physics 1–3, no calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Kinematics, Newton Laws & Energy',38,'1D/2D projectile motion, free fall, friction, gravitation, work, springs & momentum',['Kinematics & Vectors (الحركة والمتجهات)',"Newton's Laws & Gravitation (القوى والجاذبية)",'Work, Energy & Momentum (الشغل والطاقة والزخم)']),
+        T('Fluids, Thermodynamics & Waves/Optics',26,'Pascal, buoyancy, calorimetry, sound resonance & mirror/lens optics',['Fluids & Thermodynamics (الموائع والديناميكا الحرارية)','Waves, Sound & Optics (الموجات والصوت والبصريات)']),
+        T('Electricity, Magnetism & Quantum/Nuclear',36,'Coulomb fields, capacitors, Ohm circuits, Lorentz force, transformers, photoelectric & half-life',['Electrostatics & Fields (الكهرباء الساكنة والمجالات)','Circuits & Electromagnetism (الدوائر والمغناطيسية)','Quantum, Atomic & Nuclear (الفيزياء الحديثة والنووية)'])]},
+    tahchem:{source:'ETEC / Qiyas SAAT Tahsili Chemistry (الكيمياء — التحصيلي العلمي): Saudi Secondary Pathways Chemistry 1–3, no calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Atomic Trends, Bonding & Mole Math',38,'Aufbau exceptions, periodic trends, VSEPR geometry, intermolecular forces, empirical & limiting reagents',['Matter, Atomic Structure & Periodic Trends (المادة والتركيب الذري والتدرج)','Bonding, VSEPR & Intermolecular Forces (الروابط وأشكال الجزيئات)','Stoichiometry, Mole & Equations (الحسابات الكيميائية والمول)']),
+        T('Gases, Solutions, Kinetics & Equilibrium',28,'Boyle/Charles/STP, molarity dilution, colligative ions, enthalpy, Keq & Le Chatelier',['Gases, Solutions & Colligative Properties (الغازات والمحاليل)','Thermochemistry, Rates & Equilibrium (الحرارة والسرعة والاتزان)']),
+        T('Acids/pH, Redox & Organic Chemistry',34,'pH/pOH titration, buffer/salt hydrolysis, galvanic E°_cell, functional groups & polymers',['Acids, Bases, pH & Titration (الأحماض والقواعد والرقم الهيدروجيني)','Redox & Electrochemistry (الأكسدة والاختزال والكيمياء الكهربائية)','Organic Chemistry & Biochemistry (الكيمياء العضوية والحيوية)'])]},
+    tahbio:{source:'ETEC / Qiyas SAAT Tahsili Biology (الأحياء — التحصيلي العلمي): Saudi Secondary Pathways Biology 1–3, no calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Cell Biology, Energy & Genetics',39,'organelles, osmosis tonicity, ATP respiration, photosynthesis, mitosis/meiosis, DNA/ABO inheritance',['Cell Biology, Membranes & Transport (الخلية والأغشية والنقل)','Cellular Energy, Mitosis & Meiosis (الطاقة الخلوية والانقسام)','Genetics, DNA Replication & Protein Synthesis (الوراثة والجزيئات الحيوية)']),
+        T('Taxonomy, Microbes, Botany & Zoology',32,'kingdom cell walls, retroviruses/vectors, plant hormones, invertebrate excretion & hearts',['Classification, Viruses, Bacteria & Fungi (التصنيف والميكروبات والفطريات)','Plant Structure, Hormones & Reproduction (النباتات والهرمونات والتكاثر)','Invertebrates, Vertebrates & Animal Behavior (اللافقاريات والفقاريات والسلوك)']),
+        T('Human Anatomy, Immunity & Ecology',29,'brain/enzymes/nephron/immunity, 10% energy pyramid, symbiosis & carrying capacity',['Human Anatomy, Physiology & Immunity (أجهزة جسم الإنسان والمناعة)','Ecology, Energy Pyramids & Biomes (البيئة وأهرامات الطاقة والمجتمعات)'])]},
     /* Cambridge International AS & A Level Mathematics 9709, syllabus 2026–2027 (content unchanged in
        2028–2030). Cambridge publishes no topic weighting, so each topic is weighted by its number of
        learning outcomes in the syllabus (Paper 1: 34, Paper 3: 41). AO balance is the published
@@ -761,6 +779,15 @@
   B['SAAT Tahsili Mathematics'] = B['tahsili'];
   B['SAAT Tahsili — Mathematics'] = B['tahsili'];
   B['Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation'] = B['tahsili'];
+  B['SAAT Tahsili Physics (الفيزياء — التحصيلي العلمي)'] = B['tahphys'];
+  B['SAAT Physics English Medium (Physics Paths 1–3)'] = B['tahphys'];
+  B['SAAT Physics Mechanics & Electromagnetism Sprint (30 Q)'] = B['tahphys'];
+  B['SAAT Tahsili Chemistry (الكيمياء — التحصيلي العلمي)'] = B['tahchem'];
+  B['SAAT Chemistry English Medium (Chemistry Paths 1–3)'] = B['tahchem'];
+  B['SAAT Chemistry Equilibrium, Acids & Organic Sprint (30 Q)'] = B['tahchem'];
+  B['SAAT Tahsili Biology (الأحياء — التحصيلي العلمي)'] = B['tahbio'];
+  B['SAAT Biology English Medium (Biology Paths 1–3)'] = B['tahbio'];
+  B['SAAT Biology Genetics, Human Systems & Ecology Sprint (30 Q)'] = B['tahbio'];
   /* Every other exam (precalc, …) has no
      published topic weighting: provisional even split over its bank domains. */
   var SKIP=/test format|strategy|mixed review|overview|exam format/i;
@@ -848,6 +875,12 @@
     'qudrat — quantitative comparisons & shaded geometry drill':'Qudrat — Quantitative Comparisons & Shaded Geometry Drill',
     'tahsili':'tahsili',
     'saat tahsili — mathematics':'tahsili',
+    'tahphys':'tahphys',
+    'saat tahsili physics الفيزياء التحصيلي العلمي':'tahphys',
+    'tahchem':'tahchem',
+    'saat tahsili chemistry الكيمياء التحصيلي العلمي':'tahchem',
+    'tahbio':'tahbio',
+    'saat tahsili biology الأحياء التحصيلي العلمي':'tahbio',
     'saat tahsili mathematics':'tahsili',
     'saat tahsili':'tahsili',
     'tahsili digital (cbt / المحوسب) — high-yield past papers simulation':'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',
@@ -960,6 +993,9 @@
     if(/qudratv|qudrat.*verbal|gat.*verbal/.test(norm)) return 'qudratv';
     if(/pgat|post[\s-]*graduate.*qudrat/.test(norm)) return 'pgat';
     if(/qudrat|gat/.test(norm)) return 'qudrat';
+    if(/tahphys|tahsili.*phys|saat.*phys/.test(norm)) return 'tahphys';
+    if(/tahchem|tahsili.*chem|saat.*chem/.test(norm)) return 'tahchem';
+    if(/tahbio|tahsili.*bio|saat.*bio/.test(norm)) return 'tahbio';
     if(/tahsili|saat/.test(norm)) return 'tahsili';
     if(/ib.*(?:analysis|aa).*sl/i.test(norm)) return 'IB Math SL (AA)';
     if(/ib.*(?:applications|ai).*sl/i.test(norm)) return 'IB Math SL (AI)';

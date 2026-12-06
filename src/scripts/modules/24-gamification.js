@@ -855,16 +855,17 @@
         { left: "\\[", right: "\\]", display: true },
         { left: "\\(", right: "\\)", display: false }
       ];
-      if (window.renderMathInElement && card) {
+      if (card && typeof window.CSRenderMathIn === 'function') {
+        window.CSRenderMathIn(card);
+      } else if (window.renderMathInElement && card) {
         try {
           window.renderMathInElement(card, {
             delimiters: fcDelims,
+            ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+            output: 'html',
             throwOnError: false
           });
         } catch(e) {}
-      }
-      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && card) {
-        try { window.MathJax.typesetPromise([card]).catch(function(){}); } catch(e) {}
       }
     },
 
@@ -872,17 +873,23 @@
       var card = document.getElementById('active-flashcard');
       if (card) {
         card.classList.toggle('flipped');
-        if (window.renderMathInElement && card.classList.contains('flipped')) {
-          try {
-            window.renderMathInElement(card, {
-              delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "\\[", right: "\\]", display: true },
-                { left: "\\(", right: "\\)", display: false }
-              ],
-              throwOnError: false
-            });
-          } catch(e) {}
+        if (card.classList.contains('flipped')) {
+          if (typeof window.CSRenderMathIn === 'function') {
+            window.CSRenderMathIn(card);
+          } else if (window.renderMathInElement) {
+            try {
+              window.renderMathInElement(card, {
+                delimiters: [
+                  { left: "$$", right: "$$", display: true },
+                  { left: "\\[", right: "\\]", display: true },
+                  { left: "\\(", right: "\\)", display: false }
+                ],
+                ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+                output: 'html',
+                throwOnError: false
+              });
+            } catch(e) {}
+          }
         }
       }
     },
@@ -1074,7 +1081,7 @@
         'cambridge-igcse':  ['algebra', 'geo', 'igcse', 'edexcel', 'edexcel-4ma1-f', 'edexcel-4ma1-h', 'edexcel-4xma1', 'edexcel-4mb1', 'edexcel-4pm1', 'addmath', 'aslevel', 'a2level', 'alevel-p1', 'alevel-p2', 'alevel-p3', 'alevel-m', 'alevel-s1', 'alevel-s2', 'olympiad'],
         'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2', 'apab', 'apbc', 'appc', 'apstats', 'gmat'],
         'ib-diploma':       ['algebra', 'geo', 'alg2', 'precalc', 'calculus', 'ibsl', 'ibhl', 'ib-myp', 'ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'ib-ai-hl', 'ib-hl-p3', 'olympiad'],
-        'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'qudratv', 'tahsili', 'pgat', 'pgatv', 'gaten', 'est', 'est2', 'est2l2', 'olympiad'],
+        'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'est', 'est2', 'est2l2', 'olympiad'],
         'university-stem':  ['precalc', 'calculus', 'mvc', 'linalg', 'odes', 'mathai', 'apab', 'apbc', 'apstats', 'olympiad']
       }[val] || [];
       railLinks.forEach(function(link) {

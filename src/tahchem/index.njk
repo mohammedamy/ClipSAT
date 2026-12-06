@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: tahchem
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/tahchem/"
+enAltPath: "/tahchem/"
+arAltPath: "/ar/tahchem/"
+title: "SAAT Tahsili Chemistry (الكيمياء · قياس) · ClipSAT"
+description: "Saudi ETEC / Qiyas Standardized Achievement Admission Test (SAAT Chemistry — 25% of Exam): Atomic Structure, Bonding & VSEPR, Stoichiometry, Gas Laws & Solutions, Equilibrium, Acids/pH, Redox, and Organic Chemistry."
+keywords: "التحصيلي كيمياء, الاختبار التحصيلي العلمي, قياس كيمياء, ETEC SAAT Chemistry, ClipSAT"
+---
+{% set trackData = migratedContent.tahchem %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'tche-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '⚗️' %}
+{% set testGeneratorId = 'tche-testgen' %}
+{% set downloadsId = 'tche-downloads' %}
+<main id="view-tahchem" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'tche-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'tche-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

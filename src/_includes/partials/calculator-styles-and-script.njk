@@ -72,19 +72,8 @@
   .calc-dist-graph-card{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:220px}
 </style>
 
-<!-- Desmos setup, matching the ClipSAT for Egypt sister site
-     (mohammedamy.github.io/EGBaccalaureate): Graphing, 3D, Scientific, and
-     Geometry are plain iframe embeds of the real desmos.com web app
-     (?embed URLs) rather than the JS API — no API key needed for those four,
-     and they pick up Desmos's own feature set exactly since it IS the real
-     site, just framed. Exam Mode is the one mode that still needs the JS
-     API (calculator.js below): iframes can't apply Desmos's
-     restrictedFunctions/authorFeatures/etc. options, so the only way to get
-     a genuinely restricted skin is GraphingCalculator(container, EXAM_OPTS).
-     Trade-off versus the iframe modes: the embedded desmos.com page renders
-     in Desmos's own light UI regardless of ClipSAT's dark mode (a plain
-     iframe can't be handed our --theme), where Exam Mode's JS-API instance
-     still respects it via invertedColors. -->
+{% if not (siteConfig and siteConfig.standaloneAndroid) %}
+<!-- Desmos calculator integration -->
 <script>
 (function () {
   'use strict';
@@ -97,6 +86,7 @@
   }
 })();
 </script>
+{% endif %}
 <script>
 (function () {
   'use strict';
@@ -130,6 +120,10 @@
     border: false
   };
 
+  {% if siteConfig and siteConfig.standaloneAndroid %}
+  var EXTERNAL_LINKS = { graphing: null, threeD: null, scientific: null, geometry: null, exam: null, distributions: null };
+  var IFRAME_FALLBACKS = {};
+  {% else %}
   var EXTERNAL_LINKS = {
     graphing:      'https://www.desmos.com/calculator',
     threeD:        'https://www.desmos.com/3d',
@@ -146,6 +140,7 @@
     scientific: 'https://www.desmos.com/scientific?embed',
     exam:       'https://www.desmos.com/calculator?embed'
   };
+  {% endif %}
 
   var container = document.getElementById('calc-container');
   var externalLink = document.getElementById('calc-external-link');
@@ -168,6 +163,12 @@
   function mountIframe(modeKey) {
     destroyApiInstance();
     container.innerHTML = '';
+    if (window.STANDALONE_ANDROID && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function') {
+      window.CSOfflineCalc.mountInto(container, modeKey === 'scientific' ? 'scientific' : 'graphing');
+      if (externalLink) externalLink.hidden = true;
+      return;
+    }
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
     var src = IFRAME_FALLBACKS[modeKey] || IFRAME_FALLBACKS.graphing;
     var frame = document.createElement('iframe');
     frame.src = src;
@@ -182,9 +183,14 @@
         externalLink.hidden = true;
       }
     }
+    {% endif %}
   }
 
   function mountApiCalculator(modeKey, token, savedState) {
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    mountIframe(modeKey);
+    return;
+    {% else %}
     var hasApiKey = !!(typeof window.CLIPSAT_DESMOS_API_KEY === 'string' && window.CLIPSAT_DESMOS_API_KEY.trim());
     if (!hasApiKey && (!window.Desmos || typeof window.Desmos.GraphingCalculator !== 'function')) {
       mountIframe(modeKey);
@@ -254,6 +260,7 @@
       console.warn('Native Desmos init error, falling back to iframe:', err);
       mountIframe(modeKey);
     }
+    {% endif %}
   }
 
   // ── Statistical Distributions Suite (Pillar 4.4) ──
@@ -1143,7 +1150,7 @@
     attempt = attempt || 0;
     if (window.katex) {
       try {
-        el.innerHTML = window.katex.renderToString(latex, { throwOnError: false });
+        el.innerHTML = window.katex.renderToString(latex, { throwOnError: false, output: 'html' });
       } catch (e) { /* leave the raw-text fallback already in el */ }
       return;
     }

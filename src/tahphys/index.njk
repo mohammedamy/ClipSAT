@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: tahphys
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/tahphys/"
+enAltPath: "/tahphys/"
+arAltPath: "/ar/tahphys/"
+title: "SAAT Tahsili Physics (الفيزياء · قياس) · ClipSAT"
+description: "Saudi ETEC / Qiyas Standardized Achievement Admission Test (SAAT Physics — 25% of Exam): Kinematics, Forces, Work & Energy, Fluids & Thermodynamics, Waves & Optics, Electrostatics, Circuits, and Modern/Nuclear Physics."
+keywords: "التحصيلي فيزياء, الاختبار التحصيلي العلمي, قياس فيزياء, ETEC SAAT Physics, ClipSAT"
+---
+{% set trackData = migratedContent.tahphys %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'tphy-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '⚡' %}
+{% set testGeneratorId = 'tphy-testgen' %}
+{% set downloadsId = 'tphy-downloads' %}
+<main id="view-tahphys" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'tphy-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'tphy-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

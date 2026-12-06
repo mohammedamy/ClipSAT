@@ -469,6 +469,65 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       </div>`, 'en');
   }
 
+  if (trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio') {
+    const CARDS = {
+      tahphys: {
+        arTitle: '📘 ملخص قوانين الفيزياء التحصيلي (SAAT Physics Reference)',
+        enTitle: '📘 Official ETEC / Qiyas SAAT Physics Reference Sheet',
+        ar: [
+          '<strong>١. الميكانيكا والطاقة:</strong> \\(v_f=v_i+at\\)، \\(F_{\\text{net}}=ma\\)، \\(PE_s=\\frac{1}{2}kx^2\\)، حفظ الزخم في كل التصادمات.',
+          '<strong>٢. الموائع والموجات:</strong> \\(P=\\rho gh\\)، \\(Q=mc\\Delta T\\)، \\(T_K=T_C+273\\)، \\(v=\\lambda f\\)، \\(\\frac{1}{f}=\\frac{1}{d_o}+\\frac{1}{d_i}\\).',
+          '<strong>٣. الكهرباء والمغناطيسية:</strong> \\(F=k\\frac{q_1q_2}{r^2}\\)، \\(\\Delta V=Ed\\)، \\(V=IR\\)، \\(F=BIL\\sin\\theta\\)، \\(\\frac{V_s}{V_p}=\\frac{N_s}{N_p}\\).',
+          '<strong>٤. الحديثة والنووية:</strong> \\(KE_{\\max}=hf-W_0\\)، ليمان (١) بالمر (٢) باشن (٣)، عمر النصف \\(N=N_0(1/2)^n\\).',
+        ],
+        en: [
+          '<strong>1. Mechanics & Energy:</strong> \\(v_f=v_i+at\\), \\(F_{\\text{net}}=ma\\), \\(PE_s=\\frac{1}{2}kx^2\\), momentum conserved in all collisions.',
+          '<strong>2. Thermo & Optics:</strong> \\(Q=mc\\Delta T\\), \\(T_K=T_C+273\\), \\(v=\\lambda f\\), \\(f_1=v/(4L)\\) closed pipe, \\(\\frac{1}{f}=\\frac{1}{d_o}+\\frac{1}{d_i}\\).',
+          '<strong>3. Circuits & EM:</strong> \\(F=k q_1q_2/r^2\\), \\(\\Delta V=Ed\\), \\(V=IR\\), \\(F=qvB\\sin\\theta\\), AC transformer \\(V_s/V_p=N_s/N_p\\).',
+          '<strong>4. Quantum & Nuclear:</strong> \\(KE_{\\max}=hf-W_0\\), alpha \\((A-4,Z-2)\\), beta\\(^-\\) \\((A,Z+1)\\), half-life \\(N_0(1/2)^n\\).',
+        ],
+      },
+      tahchem: {
+        arTitle: '📘 ملخص قوانين الكيمياء التحصيلي (SAAT Chemistry Reference)',
+        enTitle: '📘 Official ETEC / Qiyas SAAT Chemistry Reference Sheet',
+        ar: [
+          '<strong>١. الذرة والتهجين:</strong> أقصى سعة \\(2n^2\\)، شواذ \\(\\text{Cr/Cu}\\)، \\(sp\\ (180^\\circ)\\)، \\(sp^2\\ (120^\\circ)\\)، \\(sp^3\\ (109.5^\\circ / 104.5^\\circ\\) ماء).',
+          '<strong>٢. المول والغازات والمحاليل:</strong> \\(n=m/M\\)، الحجم المولي ٢٢٫٤ لتر عند STP، \\(M_1V_1=M_2V_2\\)، الخواص الجامعة \\(i\\cdot m\\).',
+          '<strong>٣. الاتزان والأحماض:</strong> تحذف المواد الصلبة والسائلة من \\(K_{eq}\\)، لا تتغير القيمة إلا بالحرارة، \\(\\text{pH}+\\text{pOH}=14\\).',
+          '<strong>٤. الأكسدة والعضوية:</strong> المصعد أكسدة والمهبط اختزال، \\(E^\\circ_{\\text{cell}}=E^\\circ_c-E^\\circ_a\\)، الهيدروكربونات والكحولات والإسترات.',
+        ],
+        en: [
+          '<strong>1. Atomic & VSEPR:</strong> Shell max \\(2n^2\\), Cr/Cu half-fill, \\(sp\\) 180°, \\(sp^2\\) 120°, \\(sp^3\\) 109.5° (NH₃ 107°, H₂O 104.5°).',
+          '<strong>2. Mole & Solutions:</strong> \\(n=m/M\\), STP 22.4 L/mol, \\(M_1V_1=M_2V_2\\), colligative \\(\\Delta T = iKm\\).',
+          '<strong>3. Eq & Acids:</strong> Omit (s)/(l) in \\(K_{\\text{eq}}\\), only Temp alters \\(K_{\\text{eq}}\\), \\(\\text{pH}+\\text{pOH}=14\\), \\(M_aV_an_a=M_bV_bn_b\\).',
+          '<strong>4. Redox & Organic:</strong> Anode Ox / Cathode Red, \\(E^\\circ_{\\text{cell}}=E^\\circ_{\\text{cath}}-E^\\circ_{\\text{ano}}\\), alkane \\(\\text{C}_n\\text{H}_{2n+2}\\), ester RCOOR.',
+        ],
+      },
+      tahbio: {
+        arTitle: '📘 ملخص أحياء التحصيلي (SAAT Biology Reference)',
+        enTitle: '📘 Official ETEC / Qiyas SAAT Biology Reference Sheet',
+        ar: [
+          '<strong>١. الخلية والطاقة:</strong> السليلوز للنبات والكايتين للفطريات والببتيدوجلايكان للبكتيريا، التنفس الهوائي ٣٦–٣٨ ATP، العبور بالتمهيدي الأول.',
+          '<strong>٢. الوراثة و DNA:</strong> تشارجاف \\(A=T\\) و\\(G=C\\)، اليوراسيل في mRNA، داون (٤٧) وكلاينفلتر XXY وتيرنر XO (٤٥).',
+          '<strong>٣. النبات والحيوان:</strong> الخشب للماء واللحاء للغذاء، الإيثيلين غاز النضج، أنابيب ملبيجي للحشرات، ٤ حجرات بالطيور والثدييات.',
+          '<strong>٤. الإنسان والبيئة:</strong> المخ للتفكير والمخيخ للتوازن والنخاع للتنفس، النفرون للكلية، هرم الطاقة ١٠٪ والتعاقب الثانوي.',
+        ],
+        en: [
+          '<strong>1. Cell & Energy:</strong> Walls (Cellulose/Chitin/Peptidoglycan), 36–38 aerobic ATP vs 2 lactic ATP, Prophase I Crossing Over.',
+          '<strong>2. DNA & Genetics:</strong> Chargaff A=T, G=C (Uracil in RNA), ABO AB codominance, Trisomy 21 (47) & Turner XO (45).',
+          '<strong>3. Botany & Zoology:</strong> Xylem water / Phloem sugar, Ethylene gas, Malpighian tubules, 4-chamber heart in Birds/Mammals.',
+          '<strong>4. Physiology & Ecology:</strong> Cerebellum balance, Medulla breathing, Nephron filter, Insulin, 10% trophic energy pyramid.',
+        ],
+      },
+    }[trackId];
+    const items = langMode === 'ar' ? CARDS.ar : CARDS.en;
+    return formatMarkdownAndMath(`
+      <div class="fep-ref-sheet qiyas-formula-sheet" dir="${langMode === 'ar' ? 'rtl' : 'ltr'}">
+        <div class="fep-ref-title">${langMode === 'ar' ? CARDS.arTitle : CARDS.enTitle}</div>
+        <div class="fep-ref-grid">${items.map(c => `<div class="fep-ref-card">${c}</div>`).join('')}</div>
+      </div>`, langMode === 'ar' ? 'ar' : 'en');
+  }
+
   if (trackId === 'tahsili') {
     if (langMode === 'ar') {
       const arTah = `
@@ -939,7 +998,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = ((bankId === 'pgat' || bankId === 'qudratv' || bankId === 'pgatv') && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -1999,7 +2058,7 @@ function renderPrintableDocument({
           'لا توجد درجات سالبة للإجابات الخاطئة في قياس؛ أجب عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
-          `يتكون هذا الاختبار من (${totalQ}) سؤالاً تغطي مقررات الرياضيات للمرحلة الثانوية (نظام المسارات ١، ٢، ٣)، والزمن المخصص (${spec.totalTime}).`,
+          `يتكون هذا الاختبار من (${totalQ}) سؤالاً تغطي مقررات ${trackId === 'tahphys' ? 'الفيزياء' : trackId === 'tahchem' ? 'الكيمياء' : trackId === 'tahbio' ? 'الأحياء' : 'الرياضيات'} للمرحلة الثانوية (نظام المسارات ١، ٢، ٣)، والزمن المخصص (${spec.totalTime}).`,
           'يُمنع استخدام الآلة الحاسبة منعاً باتاً.',
           'اختر الإجابة الصحيحة الوحيدة من بين الخيارات الأربعة (أ، ب، ج، د) لكل سؤال.',
           'لا يُخصم شيء مقابل الإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة.'
@@ -2732,6 +2791,32 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── SAAT Tahsili Scientific: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
+  {
+    trackId: 'tahphys',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'tahphys', slug: 'tahphys-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — SAAT Physics (60 Questions · 60 Minutes · No Calc)', shortTitle: 'SAAT Physics — Full Practice Exam' },
+      { specKey: 'tahphys', slug: 'tahphys-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — التحصيلي الفيزياء (٦٠ سؤالاً · ٦٠ دقيقة · دون آلة)', shortTitle: 'اختبار الفيزياء التحصيلي — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'tahchem',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'tahchem', slug: 'tahchem-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — SAAT Chemistry (60 Questions · 60 Minutes · No Calc)', shortTitle: 'SAAT Chemistry — Full Practice Exam' },
+      { specKey: 'tahchem', slug: 'tahchem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — التحصيلي الكيمياء (٦٠ سؤالاً · ٦٠ دقيقة · دون آلة)', shortTitle: 'اختبار الكيمياء التحصيلي — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'tahbio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'tahbio', slug: 'tahbio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — SAAT Biology (60 Questions · 60 Minutes · No Calc)', shortTitle: 'SAAT Biology — Full Practice Exam' },
+      { specKey: 'tahbio', slug: 'tahbio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — التحصيلي الأحياء (٦٠ سؤالاً · ٦٠ دقيقة · دون آلة)', shortTitle: 'اختبار الأحياء التحصيلي — الاختبار الكامل' }
+    ]
+  },
+
   // ── ACT 1, ACT 2 Level 1, ACT 2 Level 2 (10 Full Exams each) ──
   {
     trackId: 'act',
@@ -2932,7 +3017,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'pgat' || trackId === 'pgatv')
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

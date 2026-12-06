@@ -167,8 +167,7 @@
       + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
       + '<button type="button" class="cbt-nav-btn cs-sfrq-toggle-ms" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleRubric(' + qIdx + ')" style="padding:4px 10px;font-size:.76rem">'
       + (isAr ? '📋 سلم التصحيح [M1/A1/B1]' : '📋 Self-Score Rubric [M1/A1/B1]') + '</button>'
-      + '<button type="button" class="cbt-nav-btn cs-sfrq-ai-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.requestAIRubricCheck(' + qIdx + ')" style="padding:4px 10px;font-size:.76rem">'
-      + (isAr ? '🤖 فحص بالذكاء الاصطناعي' : '🤖 AI Rubric Check') + '</button>'
+      + (root.STANDALONE_ANDROID ? '' : ('<button type="button" class="cbt-nav-btn cs-sfrq-ai-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.requestAIRubricCheck(' + qIdx + ')" style="padding:4px 10px;font-size:.76rem">' + (isAr ? '🤖 فحص بالذكاء الاصطناعي' : '🤖 AI Rubric Check') + '</button>'))
       + '</div></div>';
 
     for (var pi = 0; pi < parts.length; pi++) {
@@ -361,7 +360,7 @@
       return 'Part ' + (Number(k) + 1) + ': ' + st.partInputs[k];
     }).join('; ');
     toggleRubric(qIdx, true);
-    if (typeof root.openChatWith === 'function') {
+    if (!root.STANDALONE_ANDROID && typeof root.openChatWith === 'function') {
       var prompt = 'Please grade my multi-part structured working against [M1]/[A1]/[B1] criteria.'
         + (stemCtx ? '\nQuestion: ' + stemCtx : '')
         + (schemeCtx ? '\nParts & Mark Scheme: ' + schemeCtx : '')
@@ -371,7 +370,7 @@
     }
     if (fb) {
       fb.style.display = 'block';
-      fb.innerHTML = '<strong>Rubric Opened Above:</strong> Tick each earned <code>[M1]</code>, <code>[A1]</code>, and <code>[B1]</code> criterion directly, or sign in to run live AI step grading.';
+      fb.innerHTML = '<strong>Rubric Opened Above:</strong> Tick each earned <code>[M1]</code>, <code>[A1]</code>, and <code>[B1]</code> criterion directly' + (root.STANDALONE_ANDROID ? '.' : ', or sign in to run live AI step grading.');
     }
   }
 

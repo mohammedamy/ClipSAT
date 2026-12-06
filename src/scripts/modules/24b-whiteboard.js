@@ -76,7 +76,7 @@
       this._wbOverlay = entry;
       this._sizeOverlay();
 
-      var drawing = false, rectCache = null, activeStroke = null;
+      var drawing = false, rectCache = null, activeStroke = null, lastPenTs = 0;
       // Precisely map clientX/clientY into canvas 2D context logical units.
       // Because ctx has setTransform(curDpr, 0, 0, curDpr, 0, 0), any coordinate
       // passed to ctx is multiplied by curDpr into buffer pixels. The browser
@@ -108,6 +108,8 @@
       }
 
       overlay.addEventListener('pointerdown', function(e) {
+        if (e.pointerType === 'pen') lastPenTs = Date.now();
+        else if (e.pointerType === 'touch' && (Date.now() - lastPenTs) < 600) return;
         if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return; // left-click only for a mouse
         try { overlay.setPointerCapture(e.pointerId); } catch (err) {}
         drawing = true;
@@ -139,6 +141,8 @@
 
       overlay.addEventListener('pointermove', function(e) {
         if (!drawing) return;
+        if (e.pointerType === 'pen') lastPenTs = Date.now();
+        else if (e.pointerType === 'touch' && (Date.now() - lastPenTs) < 600) return;
         if (e.shiftKey && self.wbMode !== 'eraser' && activeStroke && activeStroke.pts.length >= 1) {
           var p0s = activeStroke.pts[0];
           var rawPt = _wbLocalXY(e);
@@ -688,12 +692,15 @@
 
       var actionGroup = document.createElement('div');
       actionGroup.className = 'wb-group';
-      var aiBtn = document.createElement('button');
-      aiBtn.type = 'button'; aiBtn.className = 'wb-mode-btn wb-ai-btn'; aiBtn.id = 'wbAiCheckBtn';
-      aiBtn.textContent = ar ? '🤖 راجع حلي' : '🤖 Check work';
-      aiBtn.title = ar ? 'إرسال السبورة للمعلم الذكي لمراجعة خطواتك' : 'Send scratchpad to AI Tutor to check your work';
-      aiBtn.disabled = true;
-      aiBtn.onclick = function() { self.checkScratchpadWithAI(); };
+      var aiBtn = null;
+      if (!window.STANDALONE_ANDROID) {
+        aiBtn = document.createElement('button');
+        aiBtn.type = 'button'; aiBtn.className = 'wb-mode-btn wb-ai-btn'; aiBtn.id = 'wbAiCheckBtn';
+        aiBtn.textContent = ar ? '🤖 راجع حلي' : '🤖 Check work';
+        aiBtn.title = ar ? 'إرسال السبورة للمعلم الذكي لمراجعة خطواتك' : 'Send scratchpad to AI Tutor to check your work';
+        aiBtn.disabled = true;
+        aiBtn.onclick = function() { self.checkScratchpadWithAI(); };
+      }
       var undoBtn = document.createElement('button');
       undoBtn.type = 'button'; undoBtn.className = 'wb-undo-btn'; undoBtn.id = 'wbUndoBtn';
       undoBtn.textContent = ar ? '↺ تراجع' : '↺ Undo';
@@ -711,7 +718,7 @@
       closeBtn.textContent = ar ? '✕ إغلاق' : '✕ Close';
       closeBtn.title = ar ? 'إغلاق المسودة (Esc)' : 'Close scratchpad (Esc)';
       closeBtn.onclick = function() { self.toggleWhiteboard(); };
-      actionGroup.appendChild(aiBtn);
+      if (aiBtn) actionGroup.appendChild(aiBtn);
       actionGroup.appendChild(undoBtn);
       actionGroup.appendChild(clearBtn);
       actionGroup.appendChild(closeBtn);

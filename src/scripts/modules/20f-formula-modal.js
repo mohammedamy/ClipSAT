@@ -279,7 +279,7 @@
     ibsl: 'alevel', ibhl: 'alevel',
     'ib-myp': 'alevel', 'ib-aa-sl': 'alevel', 'ib-ai-sl': 'alevel',
     'ib-aa-hl': 'alevel', 'ib-ai-hl': 'alevel', 'ib-hl-p3': 'alevel',
-    qudrat: 'qudrat', qudratv: 'qudrat', tahsili: 'qudrat', pgat: 'qudrat', pgatv: 'qudrat', gaten: 'qudrat',
+    qudrat: 'qudrat', qudratv: 'qudrat', tahsili: 'qudrat', tahphys: 'qudrat', tahchem: 'qudrat', tahbio: 'qudrat', pgat: 'qudrat', pgatv: 'qudrat', gaten: 'qudrat',
     apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', calculus: 'ap',
     mathai: 'mathai',
     olympiad: 'olympiad',
@@ -394,7 +394,9 @@
 
       body.innerHTML = h;
 
-      if(window.renderMathInElement){
+      if(window.CSRenderMathIn){
+        window.CSRenderMathIn(body);
+      } else if(window.renderMathInElement){
         try {
           window.renderMathInElement(body, {
             delimiters: [
@@ -402,11 +404,11 @@
               {left: '\\[', right: '\\]', display: true},
               {left: '\\(', right: '\\)', display: false}
             ],
+            ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+            output: 'html',
             throwOnError: false
           });
         } catch(e){}
-      } else if(window.MathJax && MathJax.typesetPromise){
-        MathJax.typesetPromise([body]).catch(function(){});
       }
     }
   };

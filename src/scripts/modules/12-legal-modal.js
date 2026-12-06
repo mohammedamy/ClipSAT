@@ -13,14 +13,15 @@
 
   function renderLibrary(el, trackId, data){
     var hasAr = data.some(function(d){ return d.lang === 'ar'; });
-    var curLang = 'en';
+    var pageIsAr = Boolean(document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+    var curLang = (hasAr && pageIsAr) ? 'ar' : 'en';
     el.innerHTML = (hasAr
         ? '<div class="fightoggle wl-langtoggle"><span class="seg">'
-          + '<button type="button" class="on" data-lang="en">English</button>'
-          + '<button type="button" data-lang="ar">العربية</button>'
+          + '<button type="button"' + (curLang === 'en' ? ' class="on"' : '') + ' data-lang="en">English</button>'
+          + '<button type="button"' + (curLang === 'ar' ? ' class="on"' : '') + ' data-lang="ar">العربية</button>'
           + '</span></div>'
         : '')
-      + '<input type="search" class="wl-search" placeholder="Search worksheets & full exams…" aria-label="Search worksheets and full exams">'
+      + '<input type="search" class="wl-search" placeholder="' + _esc(WL_I18N[curLang].searchPh) + '" aria-label="Search worksheets and full exams">'
       + '<div class="wl-count"></div><div class="wl-list"></div>';
     var listEl = el.querySelector('.wl-list');
     var countEl = el.querySelector('.wl-count');
@@ -177,7 +178,7 @@
         var dlDirUrl = origin + '/downloads/' + relDir;
         var patched = html
           .replace(/((?:href|src)=["'])\/(?!\/)/gi, '$1' + origin + '/')
-          .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|mailto:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
+          .replace(/<a\b([^>]*?\bhref=["'])(?!(?:https?:|blob:|data:|tel:|#|\/))([^"'#?]+\.html(?:[?#][^"']*)?)(["'][^>]*)>/gi, function(m, pre, fileHref, post){
             var addTop = /\btarget\s*=/i.test(pre + post) ? '' : ' target="_top"';
             return '<a' + pre + dlDirUrl + fileHref + post + addTop + '>';
           })
@@ -227,6 +228,10 @@
 })();
 
 function openLegal(which){
+  if(window.STANDALONE_ANDROID && typeof window.openAboutPrivacyModal === 'function'){
+    window.openAboutPrivacyModal();
+    return;
+  }
   var ov=document.getElementById('legal-overlay'); if(!ov) return;
   var priv=document.getElementById('legal-privacy'), terms=document.getElementById('legal-terms');
   if(priv) priv.style.display = which==='privacy' ? '' : 'none';
@@ -341,6 +346,7 @@ window.openCookieConsent = function(){
 };
 
 window.loadConsentedScripts = function(){
+  if(window.STANDALONE_ANDROID) return;
   if(window.getCookieConsent() !== 'accepted') return;
   updateGoogleConsentMode('accepted');
   if(window._adSenseClientId && !document.getElementById('google-adsense-script') && window.isAdSenseEligiblePage()){
@@ -361,6 +367,7 @@ window.loadConsentedScripts = function(){
 };
 
 function initCookieConsent(){
+  if(window.STANDALONE_ANDROID) return;
   var consent = window.getCookieConsent();
   if(!consent){
     var banner = document.getElementById('cookieConsentBanner');

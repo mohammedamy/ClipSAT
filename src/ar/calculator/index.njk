@@ -12,7 +12,11 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
 <main class="view active" id="view-calculator">
   <div class="wrap" style="max-width:1100px; margin:0 auto; padding:28px 20px 80px">
     <h1 data-i18n="calc.page.h1">الآلة الحاسبة البيانية والعلمية والهندسية ووضع الاختبار</h1>
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    <p class="lu" data-i18n="calc.page.lede">آلة حاسبة علمية وبيانية مدمجة وحزمة التوزيعات الإحصائية — تحسب القيم وترسم المنحنيات بالكامل على جهازك دون الحاجة إلى إنترنت.</p>
+    {% else %}
     <p class="lu" data-i18n="calc.page.lede">هذه هي حاسبة Desmos الحقيقية وليست مجرد محاكاة — نفس المحرك المعتمد في SAT الرقمي واختبارات AP. بدّل بين الأوضاع أدناه: الرسم البياني، ثلاثي الأبعاد 3D، الهندسة، العلمية، وضع الاختبار المقيّد، وحزمة التوزيعات الإحصائية.</p>
+    {% endif %}
 
     <div class="calc-mode-bar">
       <div class="calc-mode-row" role="tablist" aria-label="وضع الآلة الحاسبة">
@@ -25,12 +29,12 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
       </div>
       <div class="calc-bar-actions">
         <button type="button" id="calc-presets-toggle" aria-expanded="false" aria-controls="calc-presets-panel">✨ <span data-i18n="calc.presets.toggle">نماذج جاهزة</span> <span class="calc-presets-count"></span></button>
-        <a id="calc-external-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" title="فتح هذه الحاسبة في تبويب مستقل">↗ <span data-i18n="calc.openExternal">فتح في تبويب</span></a>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a id="calc-external-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" title="فتح هذه الحاسبة في تبويب مستقل">↗ <span data-i18n="calc.openExternal">فتح في تبويب</span></a>{% endif %}
       </div>
     </div>
 
     <div class="calc-body">
-      <div id="calc-container" role="tabpanel" aria-label="حاسبة Desmos"></div>
+      <div id="calc-container" role="tabpanel" aria-label="{{ 'الآلة الحاسبة التفاعلية' if (siteConfig and siteConfig.standaloneAndroid) else 'حاسبة Desmos' }}"></div>
 
       <aside id="calc-presets-panel" hidden aria-label="نماذج المنهج الدراسي">
         <div class="calc-presets-head">
@@ -45,7 +49,11 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
 
     <div id="calc-toast" class="calc-toast" role="status" aria-live="polite" hidden></div>
 
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    <p class="calc-attribution">آلة حاسبة علمية وبيانية مدمجة داخل ClipSAT تعمل بالكامل دون إنترنت على جهازك بدون أي اتصال خارجي.</p>
+    {% else %}
     <p class="calc-attribution">مدعوم بالتطبيق الرسمي من <a href="https://www.desmos.com/" target="_blank" rel="noopener">Desmos</a>. أوضاع الرسم البياني وثلاثي الأبعاد والعلمية والهندسية تفتح حاسبة Desmos مباشرة، بينما يوفّر وضع الاختبار نفس الخيارات المقيّدة المعتمدة في يوم الاختبار.</p>
+    {% endif %}
   </div>
 </main>
 

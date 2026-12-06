@@ -71,6 +71,8 @@ function render(){
       +'<p class="cq-msg">'+_tt('avIntro')+'</p>';
     if(missing) h+='<p class="cq-msg cs-assign-missing">'+missing+' '+_tt('avMissing')+'</p>';
     var _loc = window.CSItemLocale;
+    var _isAr = Boolean((_loc && _loc.isAr()) || (typeof _ttAr === 'function' && _ttAr(viewId)));
+    var _LTR = _isAr ? ['أ', 'ب', 'ج', 'د', 'هـ', 'و'] : LTR;
     qs.forEach(function(q,i){
       var choices=(_loc?_loc.choices(q):null)||q.choices||[], sol=(_loc?_loc.sol(q):'')||q.sol||q.explanation||'';
       var rawStem=(_loc?_loc.text(q):'')||q.text||q.q||'';
@@ -78,7 +80,7 @@ function render(){
       var mcq=choices.length>0&&typeof q.answer==='number'&&q.answer>=0&&q.answer<choices.length;
       if(mcq) nMcq++;
       h+='<div class="cq-item"'+(mcq?' data-ans="'+q.answer+'"':'')+' data-raw="'+attr(rawStem)+'">';
-      var _f = q.figure || q.fig || q.table;
+      var _f = (_loc && typeof _loc.figure === 'function') ? _loc.figure(q) : (q.figure || q.fig || q.table);
       var _isPlainT = _f && typeof _f === 'object' && !(_f.type && _f.type !== 'table') && !(_f.cols || _f.columns || _f.colLabels || _f.col_labels || _f.column_labels || _f.columnLabels || _f.col_totals || _f.column_totals || _f.cell_values || _f.observed) && !(Array.isArray(_f.rows) && _f.rows.length && !Array.isArray(_f.rows[0])) && (_f.type === 'table' || Array.isArray(_f.headers) || Array.isArray(_f.rows));
       if(_f){
         if(typeof _f === 'string'){
@@ -102,12 +104,12 @@ function render(){
       if(mcq){
         h+='<ul class="cq-opts" role="radiogroup" aria-label="Question '+(i+1)+' choices">'+choices.map(function(c,ci){
           var s=typeof window.CSAutoMath==='function'?window.CSAutoMath(c):String(c||'');
-          return '<li><button type="button" class="cq-opt" role="radio" aria-checked="false" tabindex="'+(ci===0?'0':'-1')+'" onclick="cqPick(this)" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+attr(c)+'"><span class="cq-lt">'+LTR[ci]+'.</span><span class="cq-ct">'+M(s)+'</span></button></li>';
+          return '<li><button type="button" class="cq-opt" role="radio" aria-checked="false" tabindex="'+(ci===0?'0':'-1')+'" onclick="cqPick(this)" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+attr(c)+'"><span class="cq-lt">'+_LTR[ci]+'.</span><span class="cq-ct">'+M(s)+'</span></button></li>';
         }).join('')+'</ul>';
       } else if(sol){
         h+='<button type="button" class="cq-print-btn" onclick="var s=this.nextElementSibling;s.style.display=\'block\';this.remove()">'+_tt('avShowSol')+'</button>';
       }
-      if(sol) h+='<div class="cq-sol-box" style="display:none"><strong>Solution:</strong> '+M(sol)+'</div>';
+      if(sol) h+='<div class="cq-sol-box" style="display:none"><strong>'+(_isAr?'الحل:':'Solution:')+'</strong> '+M(sol)+'</div>';
       h+='</div>';
     });
     if(nMcq) h+='<div class="cq-score-bar">'+_tt('avAnswered')+' <strong class="cq-ans-v">0</strong> / '+nMcq

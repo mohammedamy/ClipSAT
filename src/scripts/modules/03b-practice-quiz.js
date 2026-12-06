@@ -165,7 +165,7 @@ function showPracticeQuiz(ov, questions, origMistake){
       ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:24px 28px;max-width:580px;width:90%;margin:auto;position:relative" dir="' + (_isArUI ? 'rtl' : 'ltr') + '">'
       + '<button onclick="document.getElementById(\'pq-overlay\').remove()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:4px" title="Close">&times;</button>'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">'
-      + '<span style="font-size:.78rem;color:var(--muted)">Practice Quiz &mdash; Question '+(current+1)+' of '+total+'</span>'
+      + '<span style="font-size:.78rem;color:var(--muted)">'+(_isArUI ? ('تدريب سريع &mdash; السؤال '+(current+1)+' من '+total) : ('Practice Quiz &mdash; Question '+(current+1)+' of '+total))+'</span>'
       + '<div style="flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden">'
       + '<div style="height:100%;width:'+pct+'%;background:var(--indigo)"></div></div>'
       + '</div>'
@@ -173,12 +173,14 @@ function showPracticeQuiz(ov, questions, origMistake){
       + '<div id="pq-choices">'
       + rawChoices.map(function(c,i){
           var letter = String.fromCharCode(65+i);
+          var dispLtr = _isArUI ? (['أ','ب','ج','د','هـ'][i] || letter) : letter;
+          var hasPrefix = _isArUI && /^\s*(?:\(?[أبجده]|\d+[.)])/i.test(String(c || ''));
           var s = typeof window.CSAutoMath==='function' ? window.CSAutoMath(c) : c;
           var m = typeof window.CSQuizMath==='function' ? window.CSQuizMath(s) : escHtml(s);
           return '<button onclick="pqPick(\''+letter+'\')" id="pqbtn-'+letter+'" '
-            + 'style="display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:8px;'
+            + 'style="display:block;width:100%;text-align:'+(_isArUI?'right':'left')+';padding:10px 14px;margin-bottom:8px;'
             + 'border:1.5px solid var(--line);border-radius:9px;background:var(--paper);'
-            + 'color:var(--ink);cursor:pointer;font-size:.9rem;transition:background .15s">'+_fmtBi(m)+'</button>';
+            + 'color:var(--ink);cursor:pointer;font-size:.9rem;transition:background .15s">'+(_isArUI && !hasPrefix ? '<span style="font-weight:700;margin-inline-end:6px">'+dispLtr+'.</span>' : '')+_fmtBi(m)+'</button>';
         }).join('')
       + '</div>'
       + pqHintHtml
@@ -210,13 +212,17 @@ function showPracticeQuiz(ov, questions, origMistake){
       else if(l === letter && !isRight) btn.style.background = '#fee2e2', btn.style.borderColor = '#dc2626';
     });
 
+    var _loc = window.CSItemLocale;
+    var _isArFB = Boolean((_loc && _loc.isAr()) || (typeof document !== 'undefined' && ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl')))));
+    var _arLetters = { A: 'أ', B: 'ب', C: 'ج', D: 'د', E: 'هـ' };
+    var _dispAns = _isArFB ? (_arLetters[correct] || correct) : correct;
     var fb = document.getElementById('pq-feedback');
     if(fb) fb.innerHTML = (isRight
-      ? '<span style="color:#16a34a;font-weight:700">&#x2713; Correct!</span>'
-      : '<span style="color:#dc2626;font-weight:700">&#x2717; Answer is '+correct+'</span>')
-      + ' &nbsp;<button onclick="pqNext()" style="margin-left:10px;padding:4px 16px;'
+      ? ('<span style="color:#16a34a;font-weight:700">&#x2713; ' + (_isArFB ? 'إجابة صحيحة!' : 'Correct!') + '</span>')
+      : ('<span style="color:#dc2626;font-weight:700">&#x2717; ' + (_isArFB ? ('الإجابة الصحيحة هي ' + _dispAns) : ('Answer is ' + _dispAns)) + '</span>'))
+      + ' &nbsp;<button onclick="pqNext()" style="margin-inline-start:10px;padding:4px 16px;'
       + 'background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">'
-      + (current+1<total?'Next &rarr;':'See Results')+'</button>';
+      + (current+1<total ? (_isArFB ? 'التالي &larr;' : 'Next &rarr;') : (_isArFB ? 'عرض النتيجة' : 'See Results'))+'</button>';
   };
 
   window.pqNext = function(){ current++; renderQ(); };
