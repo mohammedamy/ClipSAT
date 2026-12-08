@@ -1,0 +1,595 @@
+/* ClipSAT — Cross-Platform Responsive Shell, Progressive Disclosure & Stacked Tables */
+(function () {
+  'use strict';
+
+  var _enhanceTimer = 0;
+  var _observing = false;
+
+  function _isAr() {
+    if (window.i18n && typeof window.i18n.getLocale === 'function') {
+      return window.i18n.getLocale() === 'ar';
+    }
+    var docEl = document.documentElement;
+    var body = document.body;
+    return window.CLIPSAT_LOCALE === 'ar' ||
+      Boolean(docEl && (docEl.lang === 'ar' || docEl.dir === 'rtl')) ||
+      Boolean(body && body.classList && body.classList.contains('rtl'));
+  }
+
+  function _visibleText(node) {
+    if (!node) return '';
+    var ar = _isAr();
+    var pref = node.querySelector && node.querySelector(ar ? '.i18n-ar' : '.i18n-en');
+    if (pref && !pref.hasAttribute('hidden')) {
+      return (pref.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    var clone = node.cloneNode(true);
+    var hiddenEls = clone.querySelectorAll ? clone.querySelectorAll('[hidden]') : [];
+    for (var i = 0; i < hiddenEls.length; i++) {
+      if (hiddenEls[i].parentNode) hiddenEls[i].parentNode.removeChild(hiddenEls[i]);
+    }
+    return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function _hasComplexSpans(tbl) {
+    var cells = tbl.querySelectorAll('th, td');
+    for (var i = 0; i < cells.length; i++) {
+      var cs = parseInt(cells[i].getAttribute('colspan') || '1', 10);
+      var rs = parseInt(cells[i].getAttribute('rowspan') || '1', 10);
+      if (cs > 1 || rs > 1) return true;
+    }
+    return false;
+  }
+
+  function _ensureTableRoles(tbl) {
+    if (!tbl.hasAttribute('role')) tbl.setAttribute('role', 'table');
+    var groups = tbl.querySelectorAll('thead, tbody, tfoot');
+    for (var g = 0; g < groups.length; g++) {
+      if (!groups[g].hasAttribute('role')) groups[g].setAttribute('role', 'rowgroup');
+    }
+    var rows = tbl.querySelectorAll('tr');
+    for (var r = 0; r < rows.length; r++) {
+      if (!rows[r].hasAttribute('role')) rows[r].setAttribute('role', 'row');
+    }
+    var ths = tbl.querySelectorAll('th');
+    for (var h = 0; h < ths.length; h++) {
+      if (!ths[h].hasAttribute('role')) ths[h].setAttribute('role', 'columnheader');
+    }
+    var tds = tbl.querySelectorAll('td');
+    for (var d = 0; d < tds.length; d++) {
+      if (!tds[d].hasAttribute('role')) tds[d].setAttribute('role', 'cell');
+    }
+  }
+
+  function _ensureScrollWrapA11y(wrap) {
+    if (!wrap || !wrap.setAttribute) return;
+    if (wrap.scrollWidth > wrap.clientWidth + 2) {
+      if (!wrap.hasAttribute('tabindex')) wrap.setAttribute('tabindex', '0');
+      if (!wrap.hasAttribute('role')) wrap.setAttribute('role', 'region');
+      if (!wrap.hasAttribute('aria-label')) {
+        wrap.setAttribute('aria-label', _isAr() ? 'جدول قابل للتمرير' : 'Scrollable table');
+      }
+    } else if (wrap.getAttribute('role') === 'region') {
+      wrap.removeAttribute('tabindex');
+    }
+  }
+
+  function _wrapOverflowSafeTable(tbl) {
+    var p = tbl.parentElement;
+    if (!p || !p.classList) return;
+    if (p.classList.contains('exam-table-wrap') ||
+        p.classList.contains('table-wrap') ||
+        p.classList.contains('ex-data-panel') ||
+        p.classList.contains('cs-cbt-tbl-wrap')) {
+      _ensureScrollWrapA11y(p);
+      return;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'exam-table-wrap';
+    p.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+    _ensureScrollWrapA11y(wrap);
+  }
+
+  function _enhanceTables(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var tables = scope.querySelectorAll('table');
+    for (var i = 0; i < tables.length; i++) {
+      var tbl = tables[i];
+      if (!tbl || (tbl.closest && tbl.closest('#cbt-palette-modal, .calc-presets-list'))) continue;
+      if (tbl.classList.contains('exam-table-horiz') || _hasComplexSpans(tbl)) {
+        _wrapOverflowSafeTable(tbl);
+        continue;
+      }
+      var theadRows = tbl.querySelectorAll('thead tr');
+      var hdrRow = theadRows.length ? theadRows[theadRows.length - 1] : null;
+      if (!hdrRow) {
+        var firstTr = tbl.querySelector('tr');
+        if (firstTr && firstTr.querySelector('th')) hdrRow = firstTr;
+      }
+      if (!hdrRow) {
+        _wrapOverflowSafeTable(tbl);
+        continue;
+      }
+      var hdrCells = hdrRow.children;
+      var headers = [];
+      for (var c = 0; c < hdrCells.length; c++) {
+        headers.push(_visibleText(hdrCells[c]));
+      }
+      if (headers.length < 3) {
+        _wrapOverflowSafeTable(tbl);
+        continue;
+      }
+      if (!tbl.classList.contains('cs-stack-table')) {
+        tbl.classList.add('cs-stack-table');
+      }
+      _ensureTableRoles(tbl);
+      if (tbl.parentElement && tbl.parentElement.classList && tbl.parentElement.classList.contains('exam-table-wrap')) {
+        _ensureScrollWrapA11y(tbl.parentElement);
+      }
+      var bodyRows = tbl.querySelectorAll('tbody tr');
+      for (var r = 0; r < bodyRows.length; r++) {
+        if (bodyRows[r] === hdrRow) continue;
+        var cells = bodyRows[r].children;
+        for (var k = 0; k < cells.length; k++) {
+          var cell = cells[k];
+          if (cell.tagName !== 'TD' && cell.tagName !== 'TH') continue;
+          var lbl = headers[k] || '';
+          if (cell.getAttribute('data-label') !== lbl) {
+            cell.setAttribute('data-label', lbl);
+          }
+        }
+      }
+    }
+  }
+
+  function _scheduleTableEnhance() {
+    if (_enhanceTimer) return;
+    _enhanceTimer = setTimeout(function () {
+      _enhanceTimer = 0;
+      _enhanceTables(document);
+      _syncStudyBannersState();
+    }, 60);
+  }
+
+  /* ── Collapsible Study Banners (Countdown / Daily Goal / Weak Recs) on Mobile ── */
+  function _syncStudyBannersState() {
+    var fold = document.getElementById('cs-study-banners-fold');
+    var body = document.getElementById('cs-study-banners-body');
+    if (!fold || !body) return;
+    var hasVisible = false;
+    var kids = body.children;
+    for (var i = 0; i < kids.length; i++) {
+      if ((kids[i].textContent || '').replace(/\s+/g, '').length > 0 && kids[i].style.display !== 'none') {
+        hasVisible = true;
+        break;
+      }
+    }
+    fold.setAttribute('data-has-content', hasVisible ? '1' : '0');
+  }
+
+  function _mountStudyBannersFold() {
+    if (document.getElementById('cs-study-banners-fold')) {
+      _syncStudyBannersState();
+      return;
+    }
+    var cdown = document.getElementById('exam-countdown-bar');
+    var dgoal = document.getElementById('daily-goal-bar');
+    var weak = document.getElementById('weak-recs');
+    if (!cdown || !cdown.parentNode) return;
+
+    var fold = document.createElement('div');
+    fold.id = 'cs-study-banners-fold';
+    fold.className = 'cs-study-banners-fold';
+    fold.setAttribute('data-open', '0');
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'cs-study-banners-btn';
+    btn.className = 'cs-study-banners-btn no-print';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'cs-study-banners-body');
+
+    function syncLabel() {
+      var open = fold.getAttribute('data-open') === '1';
+      var ar = _isAr();
+      btn.textContent = (ar ? '📊 أهداف الدراسة والعد التنازلي' : '📊 Study Goals & Countdown') + (open ? ' ▴' : ' ▾');
+    }
+    syncLabel();
+
+    var body = document.createElement('div');
+    body.id = 'cs-study-banners-body';
+    body.className = 'cs-study-banners-body';
+
+    cdown.parentNode.insertBefore(fold, cdown);
+    fold.appendChild(btn);
+    fold.appendChild(body);
+    body.appendChild(cdown);
+    if (dgoal) body.appendChild(dgoal);
+    if (weak) body.appendChild(weak);
+
+    btn.addEventListener('click', function () {
+      var nextOpen = fold.getAttribute('data-open') !== '1';
+      fold.setAttribute('data-open', nextOpen ? '1' : '0');
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      syncLabel();
+    });
+    document.addEventListener('clipsat:locale-changed', syncLabel);
+    _syncStudyBannersState();
+  }
+
+  /* ── Collapsible Long Chapter Tags / Scope Notices on < 768px ── */
+  function _mountFoldableMeta() {
+    var nodes = document.querySelectorAll('.cs-scope-notice');
+    for (var i = 0; i < nodes.length; i++) {
+      var box = nodes[i];
+      if (box._csFoldWired) continue;
+      var p = box.querySelector('p');
+      if (!p || ((p.textContent || '').trim().length < 140)) continue;
+      box._csFoldWired = true;
+      box.classList.add('cs-mob-foldable');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cs-fold-toggle no-print';
+      btn.setAttribute('aria-expanded', 'false');
+      (function (targetBox, toggleBtn) {
+        function syncTxt() {
+          var ar = _isAr();
+          var open = targetBox.classList.contains('cs-fold-open');
+          toggleBtn.textContent = open
+            ? (ar ? 'عرض أقل ▴' : 'Show less ▴')
+            : (ar ? 'عرض تفاصيل النطاق ▾' : 'Read full scope ▾');
+        }
+        syncTxt();
+        toggleBtn.addEventListener('click', function () {
+          var open = targetBox.classList.toggle('cs-fold-open');
+          toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          syncTxt();
+        });
+        document.addEventListener('clipsat:locale-changed', syncTxt);
+      })(box, btn);
+      box.appendChild(btn);
+    }
+  }
+
+  /* ── Tablet Collapsible Side Navigation Rail (768px - 1024px) ── */
+  function _wireTabletRailCollapse() {
+    var btn = document.getElementById('rail-toggle-btn');
+    if (!btn || btn._csTabWired) return;
+    btn._csTabWired = true;
+    btn.addEventListener('click', function (e) {
+      var vw = window.innerWidth || 0;
+      var isDevMob = document.documentElement && document.documentElement.classList.contains('device-mobile');
+      if (vw >= 768 && vw <= 1024 && !isDevMob) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var collapsed = document.body.classList.toggle('cs-tablet-rail-collapsed');
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        if (window.CSExplorerKit && typeof window.CSExplorerKit.redrawAll === 'function') {
+          setTimeout(window.CSExplorerKit.redrawAll, 60);
+        }
+      }
+    }, true);
+    function syncAria() {
+      var vw = window.innerWidth || 0;
+      var isDevMob = document.documentElement && document.documentElement.classList.contains('device-mobile');
+      if (vw >= 768 && vw <= 1024 && !isDevMob) {
+        btn.setAttribute('aria-expanded', document.body.classList.contains('cs-tablet-rail-collapsed') ? 'false' : 'true');
+      }
+    }
+    syncAria();
+    window.addEventListener('resize', syncAria);
+  }
+
+  /* ── Mobile Drawer Accessibility Controls (Text Size + Contrast inside #navlinks) ── */
+  function _mountDrawerDisplayControls() {
+    var nl = document.getElementById('navlinks');
+    if (!nl || document.getElementById('cs-mob-a11y-row')) return;
+    var row = document.createElement('div');
+    row.id = 'cs-mob-a11y-row';
+    row.className = 'cs-mob-a11y-row';
+
+    var fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.className = 'cs-mob-a11y-btn';
+
+    var hcBtn = document.createElement('button');
+    hcBtn.type = 'button';
+    hcBtn.className = 'cs-mob-a11y-btn';
+
+    function syncStates() {
+      var ar = _isAr();
+      var fsSrc = document.getElementById('fsToggle');
+      var hcSrc = document.getElementById('hcToggle');
+      var fsLbl = (fsSrc && fsSrc.textContent) || 'A';
+      var hcOn = hcSrc ? hcSrc.getAttribute('aria-pressed') === 'true' : document.body.classList.contains('hc');
+      fsBtn.textContent = (ar ? 'حجم الخط: ' : 'Text: ') + fsLbl;
+      fsBtn.setAttribute('aria-label', ar ? 'تكبير أو تصغير الخط' : 'Adjust text size');
+      hcBtn.textContent = (ar ? 'تباين عالٍ' : 'High Contrast') + (hcOn ? ' ✓' : '');
+      hcBtn.setAttribute('aria-pressed', hcOn ? 'true' : 'false');
+    }
+
+    fsBtn.addEventListener('click', function () {
+      var fsSrc = document.getElementById('fsToggle');
+      if (fsSrc) fsSrc.click();
+      syncStates();
+    });
+    hcBtn.addEventListener('click', function () {
+      var hcSrc = document.getElementById('hcToggle');
+      if (hcSrc) hcSrc.click();
+      syncStates();
+    });
+
+    row.appendChild(fsBtn);
+    row.appendChild(hcBtn);
+    nl.appendChild(row);
+    syncStates();
+    document.addEventListener('clipsat:locale-changed', syncStates);
+  }
+
+  /* ── Native Web Mobile 5-Tab Bottom Navigation & Tools Sheet ── */
+  function _openWebToolsSheet() {
+    if (window.STANDALONE_ANDROID) return;
+    var sheet = document.getElementById('cs-mobile-tools-sheet');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.id = 'cs-mobile-tools-sheet';
+      sheet.className = 'cs-mtools-overlay no-print';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.hidden = true;
+      sheet.inert = true;
+
+      function renderSheet() {
+        var ar = _isAr();
+        var calcHref = ar ? '/ar/calculator/' : '/calculator/';
+        var fsSrc = document.getElementById('fsToggle');
+        var hcSrc = document.getElementById('hcToggle');
+        var fsTxt = (fsSrc && fsSrc.textContent) || 'A';
+        var hcOn = hcSrc ? hcSrc.getAttribute('aria-pressed') === 'true' : document.body.classList.contains('hc');
+        var hasAuth = Boolean(document.querySelector('.mobile-signin-btn'));
+
+        sheet.setAttribute('aria-label', ar ? 'أدوات الدراسة والعرض' : 'Study & Display Tools');
+        sheet.innerHTML = ''
+          + '<div class="cs-mtools-card">'
+          +   '<div class="cs-mtools-head">'
+          +     '<strong>' + (ar ? 'أدوات الدراسة والعرض' : 'Study & Display Tools') + '</strong>'
+          +     '<button type="button" class="cs-mtools-close" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">✕</button>'
+          +   '</div>'
+          +   '<div class="cs-mtools-grid">'
+          +     '<button type="button" data-tool="calc">🧮 <span>' + (ar ? 'حاسبة سريعة' : 'Quick Calculator') + '</span></button>'
+          +     '<a class="cs-mtools-link" href="' + calcHref + '">📈 <span>' + (ar ? 'الحاسبة البيانية' : 'Graphing Suite') + '</span></a>'
+          +     '<button type="button" data-tool="formulas">📐 <span>' + (ar ? 'أوراق القوانين' : 'Formula Sheets') + '</span></button>'
+          +     '<button type="button" data-tool="glossary">📖 <span>' + (ar ? 'القاموس الرياضي' : 'Math Glossary') + '</span></button>'
+          +     '<button type="button" data-tool="whiteboard">✏️ <span>' + (ar ? 'السبورة التفاعلية' : 'Whiteboard') + '</span></button>'
+          +     '<button type="button" data-tool="mistakes">📋 <span>' + (ar ? 'سجل الأخطاء' : 'Mistake Log') + '</span></button>'
+          +     '<button type="button" data-tool="progress">📊 <span>' + (ar ? 'تقرير التقدم' : 'Progress') + '</span></button>'
+          +     '<button type="button" data-tool="textsize">🔤 <span>' + (ar ? 'حجم الخط: ' : 'Text Size: ') + _esc(fsTxt) + '</span></button>'
+          +     '<button type="button" data-tool="contrast">◐ <span>' + (ar ? 'تباين عالٍ' : 'High Contrast') + (hcOn ? ' ✓' : '') + '</span></button>'
+          +     (hasAuth ? '<button type="button" data-tool="auth">☁️ <span>' + (ar ? 'المزامنة والحساب' : 'Sync & Account') + '</span></button>' : '')
+          +   '</div>'
+          + '</div>';
+      }
+
+      sheet._csRenderSheet = renderSheet;
+      renderSheet();
+
+      function closeSheet() {
+        sheet.classList.remove('show');
+        sheet.hidden = true;
+        sheet.inert = true;
+      }
+      sheet._csCloseSheet = closeSheet;
+
+      sheet.addEventListener('click', function (ev) {
+        if (ev.target === sheet || (ev.target.closest && ev.target.closest('.cs-mtools-close'))) {
+          closeSheet();
+          return;
+        }
+        var btn = ev.target.closest ? ev.target.closest('button[data-tool]') : null;
+        if (!btn) return;
+        var tool = btn.getAttribute('data-tool');
+        if (tool === 'textsize') {
+          var fs = document.getElementById('fsToggle');
+          if (fs) fs.click();
+          renderSheet();
+          return;
+        }
+        if (tool === 'contrast') {
+          var hc = document.getElementById('hcToggle');
+          if (hc) hc.click();
+          renderSheet();
+          return;
+        }
+        closeSheet();
+        if (tool === 'calc' && window.toggleFloatingCalc) window.toggleFloatingCalc();
+        else if (tool === 'formulas' && window.openFormulaModal) window.openFormulaModal();
+        else if (tool === 'glossary' && window.openGlossaryModal) window.openGlossaryModal();
+        else if (tool === 'whiteboard') {
+          if (window._ensureWhiteboard) window._ensureWhiteboard().then(function () { window.CSGamify && window.CSGamify.toggleWhiteboard(); });
+          else if (window.toggleWhiteboard) window.toggleWhiteboard();
+        } else if (tool === 'mistakes' && window.openMistakes) window.openMistakes();
+        else if (tool === 'progress' && window.openProgress) window.openProgress();
+        else if (tool === 'auth' && window.openCloudAuthModal) window.openCloudAuthModal();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheet.classList.contains('show')) closeSheet();
+      });
+      document.addEventListener('clipsat:locale-changed', renderSheet);
+      document.body.appendChild(sheet);
+    } else if (sheet._csRenderSheet) {
+      sheet._csRenderSheet();
+    }
+
+    sheet.hidden = false;
+    sheet.inert = false;
+    sheet.classList.add('show');
+    var clsBtn = sheet.querySelector('.cs-mtools-close');
+    if (clsBtn && clsBtn.focus) clsBtn.focus();
+  }
+
+  function _esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function _openMobileTracksTree() {
+    var ntb = document.getElementById('navTreeBtn');
+    if (ntb && ntb.offsetParent !== null) {
+      ntb.click();
+      return;
+    }
+    var nl = document.getElementById('navlinks');
+    var mb = document.getElementById('menuBtn');
+    if (nl && !nl.classList.contains('open') && mb) mb.click();
+    var mbtn = document.getElementById('navTreeMobileBtn');
+    var mpanel = document.getElementById('navTreeMobilePanel');
+    if (mbtn && mpanel && mpanel.hidden) mbtn.click();
+    var mobWrap = document.getElementById('navTreeMobile');
+    if (mobWrap && mobWrap.scrollIntoView) {
+      try { mobWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_s) {}
+    }
+  }
+
+  function _mountWebMobileBottomNav() {
+    if (window.STANDALONE_ANDROID) return;
+    if (!document.body || document.getElementById('cs-mobile-bottom-nav')) return;
+
+    var bar = document.createElement('nav');
+    bar.id = 'cs-mobile-bottom-nav';
+    bar.className = 'cs-mobile-bnav cs-web-bnav no-print';
+
+    function renderBar() {
+      var ar = _isAr();
+      var hasRail = Boolean(document.getElementById('rail-toggle-btn') || document.querySelector('aside.rail'));
+      var hasChat = Boolean(document.getElementById('chatFab'));
+      var trk = window.CLIPSAT_TRACK || 'home';
+      bar.setAttribute('aria-label', ar ? 'التنقل السريع' : 'Quick navigation');
+      bar.innerHTML = ''
+        + '<button type="button" class="cs-bnav-btn' + (trk === 'home' ? ' is-active' : '') + '" data-tab="home"><span class="cs-bnav-ico">🏠</span><span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn' + (trk !== 'home' ? ' is-active' : '') + '" data-tab="' + (hasRail ? 'chapters' : 'tracks') + '"><span class="cs-bnav-ico">' + (hasRail ? '📑' : '📚') + '</span><span>' + (hasRail ? (ar ? 'الفصول' : 'Chapters') : (ar ? 'المسارات' : 'Tracks')) + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn" data-tab="flashcards"><span class="cs-bnav-ico">🃏</span><span>' + (ar ? 'البطاقات' : 'Cards') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn" data-tab="tools"><span class="cs-bnav-ico">🧮</span><span>' + (ar ? 'الأدوات' : 'Tools') + '</span></button>'
+        + (hasChat
+            ? '<button type="button" class="cs-bnav-btn" data-tab="tutor"><span class="cs-bnav-ico">💬</span><span>' + (ar ? 'المساعد' : 'Helper') + '</span></button>'
+            : '<button type="button" class="cs-bnav-btn" data-tab="progress"><span class="cs-bnav-ico">📊</span><span>' + (ar ? 'التقدم' : 'Progress') + '</span></button>');
+    }
+
+    bar.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.cs-bnav-btn') : null;
+      if (!btn) return;
+      var ar = _isAr();
+      var tab = btn.getAttribute('data-tab');
+      var all = bar.querySelectorAll('.cs-bnav-btn');
+      for (var i = 0; i < all.length; i++) all[i].classList.toggle('is-active', all[i] === btn);
+
+      if (tab === 'home') {
+        if (window.showView) window.showView('home');
+        else window.location.href = ar ? '/ar/' : '/';
+      } else if (tab === 'chapters') {
+        var rtb = document.getElementById('rail-toggle-btn');
+        if (rtb) rtb.click();
+        else _openMobileTracksTree();
+      } else if (tab === 'tracks') {
+        _openMobileTracksTree();
+      } else if (tab === 'flashcards') {
+        if (window.CSGamify && typeof window.CSGamify.toggleFlashcards === 'function') window.CSGamify.toggleFlashcards();
+      } else if (tab === 'tools') {
+        _openWebToolsSheet();
+      } else if (tab === 'tutor') {
+        var fab = document.getElementById('chatFab');
+        if (fab) fab.click();
+        else if (typeof window.openProgress === 'function') window.openProgress();
+      } else if (tab === 'progress') {
+        if (typeof window.openProgress === 'function') window.openProgress();
+      }
+    });
+
+    renderBar();
+    document.body.appendChild(bar);
+    document.addEventListener('clipsat:locale-changed', renderBar);
+    setTimeout(renderBar, 120);
+  }
+
+  var _wrapRo = null;
+  var _wrapRoRaf = 0;
+  function _scheduleExplorerRedraw() {
+    if (_wrapRoRaf || typeof requestAnimationFrame !== 'function') return;
+    _wrapRoRaf = requestAnimationFrame(function () {
+      _wrapRoRaf = 0;
+      if (window.CSExplorerKit && typeof window.CSExplorerKit.redrawAll === 'function') {
+        window.CSExplorerKit.redrawAll();
+      }
+    });
+  }
+  function _wireExplorerContainerResize() {
+    if (typeof ResizeObserver === 'undefined') return;
+    if (!_wrapRo) {
+      _wrapRo = new ResizeObserver(function () { _scheduleExplorerRedraw(); });
+    }
+    var mc = document.getElementById('main-content');
+    if (mc && !mc._csWrapRo) { mc._csWrapRo = true; _wrapRo.observe(mc); }
+    var wraps = document.querySelectorAll('.canvas-wrap:not(.ex-3d-wrap)');
+    for (var i = 0; i < wraps.length; i++) {
+      if (!wraps[i]._csWrapRo) { wraps[i]._csWrapRo = true; _wrapRo.observe(wraps[i]); }
+    }
+  }
+
+  function _initResponsiveUx() {
+    _enhanceTables(document);
+    _mountStudyBannersFold();
+    _mountFoldableMeta();
+    _wireTabletRailCollapse();
+    _mountDrawerDisplayControls();
+    _mountWebMobileBottomNav();
+    _wireExplorerContainerResize();
+
+    // Deferred pass so async/late-mounted chapter widgets & rail toggles are caught cleanly
+    setTimeout(function () {
+      _enhanceTables(document);
+      _wireTabletRailCollapse();
+      _syncStudyBannersState();
+      _wireExplorerContainerResize();
+    }, 250);
+
+    if (typeof MutationObserver !== 'undefined' && !_observing && document.body) {
+      _observing = true;
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) {
+              var n = m.addedNodes[j];
+              if (n.nodeType === 1) {
+                if (n.tagName === 'TABLE' || n.tagName === 'TR' ||
+                    (n.querySelector && n.querySelector('table')) ||
+                    (n.closest && n.closest('table, #exam-countdown-bar, #daily-goal-bar, #weak-recs'))) {
+                  _scheduleTableEnhance();
+                  return;
+                }
+              }
+            }
+          }
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.CSEnhanceTables = _enhanceTables;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _initResponsiveUx);
+  } else {
+    _initResponsiveUx();
+  }
+  document.addEventListener('clipsat:chapter-change', function () {
+    _scheduleTableEnhance();
+    _wireExplorerContainerResize();
+  });
+  document.addEventListener('clipsat:locale-changed', _scheduleTableEnhance);
+  document.addEventListener('clipsat:view-change', function () {
+    _scheduleTableEnhance();
+    _wireExplorerContainerResize();
+  });
+})();

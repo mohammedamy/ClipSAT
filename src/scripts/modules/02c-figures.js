@@ -6500,6 +6500,7 @@ function renderTwoWayTable(s){
         }
       }
       if (!/\bdirection\s*=/i.test(a)) a += ' direction="ltr"';
+      if (!/\bpreserveAspectRatio\s*=/i.test(a)) a += ' preserveAspectRatio="xMidYMid meet"';
       if (!/\brole\s*=/i.test(a)) a += ' role="img"';
       if (!/\baria-label\s*=/i.test(a)) a += ' aria-label="' + desc + '"';
       if (!/\btabindex\s*=/i.test(a)) a += ' tabindex="0"';

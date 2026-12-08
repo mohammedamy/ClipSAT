@@ -441,7 +441,7 @@
       }
       if(inShade) dShade += ' L' + sx(Math.min(maxX, b)).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg width="100%" height="130" viewBox="0 0 '+W+' '+H+'" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:32dvh">';
       svg += '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#94a3b8" stroke-width="1.5"/>';
       if(dShade.length > 5) svg += '<path d="'+dShade+' Z" fill="rgba(79,70,229,0.25)"/>';
       svg += '<path d="'+d+'" fill="none" stroke="#4f46e5" stroke-width="2"/>';

@@ -26101,4 +26101,806 @@ body.hc #whats-new .wn-card {
 .ex-step-btn:hover { border-color: var(--indigo-2); color: var(--indigo-2); }
 .ex-speed-btn, .ex-zoom-btn { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 26px; justify-content: center; }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   Unified Native Responsive Architecture (Mobile <768px · Tablet · TV >=1920px)
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --cs-safe-top: max(var(--safe-top, 0px), env(safe-area-inset-top, 0px));
+  --cs-safe-bottom: max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  --cs-safe-start: max(var(--safe-left, 0px), env(safe-area-inset-left, 0px));
+  --cs-safe-end: max(var(--safe-right, 0px), env(safe-area-inset-right, 0px));
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.wrap,
+#main-content,
+.calc-body,
+.calc-body > .content,
+.chapter,
+.card,
+.fcard,
+.callout,
+.problem,
+.explorer,
+.ix-box,
+.mock-q,
+.cq-item,
+.we-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Logical RTL/LTR coordinates for canvas coordinate HUDs & figure captions */
+.ex-coord-hud,
+.ix-fn-hud {
+  inset-inline-end: 8px;
+  inset-inline-start: auto;
+  right: auto;
+  left: auto;
+}
+
+.ix-fn-hud {
+  inset-inline-start: 44px;
+  inset-inline-end: auto;
+}
+
+/* Fluid heading scale with accessible readability */
+.hero h1 {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+}
+
+.sec-head h2 {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.chapter > .chead h1,
+.chapter > .chead h2 {
+  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+  line-height: 1.3;
+}
+
+/* Overflow-safe equations & card content on every screen */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.callout,
+.fcard,
+.problem,
+.cq-opt,
+.mock-choice-row,
+.readrow .v,
+.we-problem,
+.we-solution-body {
+  overflow-wrap: anywhere;
+}
+
+/* Shared Native Bottom Navigation Bar & Tools Bottom Sheet */
+.cs-mobile-bnav {
+  display: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 9500;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px calc(6px + var(--cs-safe-end)) calc(6px + var(--cs-safe-bottom)) calc(6px + var(--cs-safe-start));
+  background: var(--panel, #ffffff);
+  border-top: 1px solid var(--line, #cbd5e1);
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.1);
+}
+
+body.dark .cs-mobile-bnav {
+  background: #0f172a;
+  border-top-color: #1e293b;
+}
+
+.cs-bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 4px 2px;
+  background: transparent;
+  border: none;
+  color: #334155;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.cs-bnav-btn .cs-bnav-ico {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.cs-bnav-btn.is-active {
+  color: var(--indigo, #1e3a6e);
+  background: var(--indigo-50, rgba(30, 58, 110, 0.09));
+}
+
+body.dark .cs-bnav-btn {
+  color: #cbd5e1;
+}
+
+body.dark .cs-bnav-btn.is-active {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+body.cbt-open #cs-mobile-bottom-nav {
+  display: none !important;
+}
+
+.cs-mtools-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99750;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.cs-mtools-overlay.show {
+  display: flex;
+}
+
+.cs-mtools-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 82dvh;
+  overflow-y: auto;
+  margin: 0 auto;
+  background: var(--panel, #ffffff);
+  color: var(--ink, #0f172a);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(20px + var(--cs-safe-bottom));
+  box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.25);
+}
+
+body.dark .cs-mtools-card {
+  background: #131e32;
+  color: #f8fafc;
+}
+
+.cs-mtools-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cs-mtools-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.cs-mtools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-mtools-grid button,
+.cs-mtools-grid a.cs-mtools-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--paper-2, #f8fafc);
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: none;
+}
+
+body.dark .cs-mtools-grid button,
+body.dark .cs-mtools-grid a.cs-mtools-link {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+/* Desktop/Default: progressive wrappers are transparent */
+.cs-study-banners-fold,
+.cs-study-banners-body {
+  display: contents;
+}
+
+.cs-study-banners-btn,
+.cs-fold-toggle,
+.cs-mob-a11y-row {
+  display: none;
+}
+
+/* Touch Targets >= 44x44px across touch/mobile/tablet pointers */
+@media screen and (max-width: 1023px), (pointer: coarse) {
+  .btn,
+  .cat-pill,
+  .cq-opt,
+  .ix-opt,
+  .cbt-choice,
+  .mock-choice-row,
+  .fc-rate-btn,
+  .sol-btn,
+  .we-solution-summary,
+  .hint-tier-sum,
+  .cs-lt-btn,
+  .ex-data-btn,
+  .ex-3d-btn,
+  .ex-tool-btn,
+  .ex-reset-btn,
+  .cs-fig-zoom-btn,
+  .radios button,
+  aside.rail a,
+  .cs-pager-link,
+  .cs-hub-card,
+  .cs-ocalc-key {
+    min-height: 44px;
+  }
+
+  .ex-step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .ex-range-row,
+  .we-actions,
+  .problem-actions,
+  .ps-item-actions,
+  .radios {
+    gap: 8px;
+  }
+}
+
+/* Header Accessibility Row inside Mobile Hamburger Drawer */
+.cs-mob-a11y-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--paper-2, #f8fafc);
+  color: var(--ink, #0f172a);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.dark .cs-mob-a11y-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+/* ── TIER 1: Native Mobile App Shell (< 768px) ───────────────────────────── */
+@media screen and (max-width: 767px) {
+  body {
+    font-size: 1rem !important;
+    line-height: 1.65;
+    padding-bottom: calc(74px + var(--cs-safe-bottom)) !important;
+  }
+
+  header.site {
+    padding-top: var(--cs-safe-top);
+  }
+
+  header.site .wrap.nav {
+    padding-inline: 12px;
+    gap: 6px !important;
+    height: auto;
+    min-height: 56px;
+  }
+
+  /* Clean mobile top bar: Brand + Dark Mode + Language + Drawer Menu */
+  .nav .nav-tree-wrap,
+  #fsToggle,
+  #hcToggle,
+  .nav .mobile-signin-btn {
+    display: none !important;
+  }
+
+  .nav .dm-toggle,
+  .nav .menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-tree-mobile {
+    display: block;
+    width: 100%;
+    margin: 0 0 10px;
+  }
+
+  .nav-links:not(.open) {
+    display: none !important;
+  }
+
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    max-height: calc(100dvh - 130px - var(--cs-safe-bottom));
+    overflow-y: auto;
+    padding: 12px 16px;
+  }
+
+  .nav-links.open #topic-search-wrap,
+  .nav-links.open #topic-search {
+    width: 100% !important;
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  .cs-mob-a11y-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  /* Show Native Bottom Nav and hide overlapping floating pills on mobile */
+  .cs-mobile-bnav {
+    display: grid;
+  }
+
+  #fsb-toggle,
+  #fc-toggle-btn,
+  #formula-fab,
+  .formula-fab,
+  #chatFab,
+  .chat-fab,
+  .wb-fab {
+    display: none !important;
+  }
+
+  .wrap,
+  .wrap.calc-body {
+    padding-inline: 14px !important;
+  }
+
+  .wrap.calc-body {
+    display: block !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Single-column vertical flow with breathing room */
+  #catalog .cards,
+  .cs-hub-grid,
+  .syllabus-hub-grid,
+  .formula-cards,
+  .topic-grid,
+  .dl-grid,
+  .wn-grid,
+  .hero-grid,
+  .ex-body,
+  .mock-choices-list.mock-choices-grid-2,
+  .tg-controls {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .ex-canvas {
+    border-inline-end: none !important;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+  }
+
+  /* Remove nested vertical scrollbars inside explorer panels */
+  .ex-controls,
+  .ex-data-panel,
+  .fcard,
+  .callout {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* Progressive disclosure for banners and long scope metadata */
+  .cs-study-banners-fold[data-has-content="1"] {
+    display: block;
+    margin: 8px 14px;
+  }
+
+  .cs-study-banners-fold[data-has-content="0"] {
+    display: none;
+  }
+
+  .cs-study-banners-fold[data-has-content="1"] .cs-study-banners-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--panel, #ffffff);
+    color: var(--ink, #0f172a);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  body.dark .cs-study-banners-fold[data-has-content="1"] .cs-study-banners-btn {
+    background: #141b29;
+    border-color: #2a3650;
+    color: #f1f5f9;
+  }
+
+  .cs-study-banners-fold[data-open="0"] .cs-study-banners-body {
+    display: none;
+  }
+
+  .cs-study-banners-fold[data-open="1"] .cs-study-banners-body {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .cs-mob-foldable:not(.cs-fold-open) p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cs-fold-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--paper-2, #f8fafc);
+    color: var(--indigo, #1e3a6e);
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Mobile Rail Drawer positioning respecting safe area + bottom bar */
+  .view.active aside.rail.rail-open,
+  aside.rail.rail-open {
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: calc(58px + var(--cs-safe-top)) !important;
+    bottom: calc(62px + var(--cs-safe-bottom)) !important;
+    border-inline-end: 1px solid var(--border, #cbd5e1);
+    border-inline-start: none;
+  }
+
+  /* Full-width bottom-sheet chat & drawers on mobile */
+  .chat-panel {
+    inset-inline: 8px !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: calc(74px + var(--cs-safe-bottom)) !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: min(72dvh, 520px) !important;
+    max-height: calc(100dvh - 140px - var(--cs-safe-bottom)) !important;
+  }
+
+  .cookie-consent-bar,
+  body.rtl .cookie-consent-bar {
+    inset-inline: 12px !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: calc(68px + var(--cs-safe-bottom)) !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  #flashcards-sidebar {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  /* Graphs, SVGs & Canvases: 100% Fit-to-Viewport (<= 45dvh, zero overflow) */
+  .ex-canvas .canvas-wrap:not(.ex-3d-wrap):not(.ex-dual-pane),
+  .ex-canvas .canvas-wrap[style*="aspect-ratio"],
+  .ix-fn-wrap,
+  .ix-gp-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 4 / 3 !important;
+    max-height: 44dvh !important;
+    min-height: 200px;
+  }
+
+  .ex-canvas .canvas-wrap.ex-dual-pane {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 10 / 11 !important;
+    min-height: 240px !important;
+    max-height: 44dvh !important;
+  }
+
+  .ix-fn-wrap canvas,
+  .ix-gp-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 44dvh !important;
+  }
+
+  .lesson-figure-svg svg.mfig-svg,
+  .cq-figure svg.mfig-svg,
+  .mock-q-figure svg.mfig-svg,
+  .cs-diag-figure svg.mfig-svg,
+  .mfig svg.mfig-svg {
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: min(44dvh, 300px) !important;
+    display: block;
+    margin-inline: auto;
+  }
+
+  /* Wide Data Tables -> Stacked Responsive Cards (zero horizontal scroll) */
+  .exam-table-wrap:has(> table.cs-stack-table) {
+    overflow-x: visible !important;
+  }
+
+  table.cs-stack-table,
+  table.cs-stack-table > tbody {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  table.cs-stack-table > thead {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  table.cs-stack-table > tbody > tr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--panel, #ffffff);
+    box-shadow: var(--elev-1);
+  }
+
+  body.dark table.cs-stack-table > tbody > tr {
+    background: #141b29;
+    border-color: #243047;
+  }
+
+  table.cs-stack-table > tbody > tr > td {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 6px 0 !important;
+    border: none !important;
+    border-bottom: 1px dashed var(--line, #e2e8f0) !important;
+    text-align: start !important;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word;
+  }
+
+  table.cs-stack-table > tbody > tr > td .katex {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  table.cs-stack-table > tbody > tr > td:last-child {
+    border-bottom: none !important;
+  }
+
+  table.cs-stack-table > tbody > tr > td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted, #475569);
+    text-align: start;
+  }
+
+  body.dark table.cs-stack-table > tbody > tr > td::before {
+    color: #94a3b8;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .cs-mtools-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  header.site .brand .name {
+    font-size: 1rem;
+  }
+
+  #i18n-toggle-btn {
+    font-size: 0.78rem !important;
+    padding: 6px 8px !important;
+  }
+}
+
+/* ── TIER 2: Tablet Adaptive Workspace (768px – 1024px) ─────────────────── */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  html:not(.device-mobile) .cs-mobile-bnav {
+    display: none !important;
+  }
+
+  html:not(.device-mobile) .nav .dm-toggle {
+    min-width: 36px;
+    min-height: 44px;
+  }
+
+  html:not(.device-mobile) #catalog .cards,
+  html:not(.device-mobile) .cs-hub-grid,
+  html:not(.device-mobile) .syllabus-hub-grid,
+  html:not(.device-mobile) .formula-cards,
+  html:not(.device-mobile) .topic-grid,
+  html:not(.device-mobile) .dl-grid,
+  html:not(.device-mobile) .wn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  html:not(.device-mobile) .wrap.calc-body {
+    display: grid;
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  html:not(.device-mobile) #rail-toggle-btn {
+    display: inline-flex !important;
+    grid-column: 1 / -1;
+    width: auto !important;
+    justify-self: start;
+    margin: 4px 0 6px !important;
+  }
+
+  html:not(.device-mobile) body.cs-tablet-rail-collapsed .wrap.calc-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:not(.device-mobile) body.cs-tablet-rail-collapsed .wrap.calc-body > aside.rail {
+    display: none;
+  }
+
+  html:not(.device-mobile) .explorer:not(.ex-expanded) .ex-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:not(.device-mobile) .explorer:not(.ex-expanded) .ex-canvas {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+  }
+
+  html:not(.device-mobile) .explorer:not(.ex-expanded) .ex-canvas .canvas-wrap:not(.ex-3d-wrap) {
+    max-width: 680px;
+    margin-inline: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 52dvh;
+  }
+}
+
+/* ── TIER 3: Desktop (>=1280px) & Android TV / Large Displays (>=1920px) ── */
+@media screen and (min-width: 1280px) {
+  .explorer:not(.ex-expanded) .ex-canvas .canvas-wrap:not(.ex-3d-wrap) {
+    max-height: min(60dvh, 480px);
+  }
+
+  .ix-fn-wrap canvas,
+  .ix-gp-wrap canvas {
+    max-height: min(56dvh, 420px);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--indigo, #1e3a6e);
+    outline-offset: 3px;
+  }
+
+  body.dark :focus-visible {
+    outline-color: #38bdf8;
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  html {
+    font-size: clamp(18px, 1.02vw, 22px);
+  }
+
+  .wrap {
+    max-width: min(1680px, 92vw);
+  }
+
+  #catalog .cards,
+  .cs-hub-grid,
+  .syllabus-hub-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .explorer:not(.ex-expanded) .ex-canvas .canvas-wrap:not(.ex-3d-wrap) {
+    max-height: min(62dvh, 560px);
+  }
+
+  .card,
+  .fcard,
+  .callout,
+  .explorer {
+    border-width: 1.5px;
+    box-shadow: var(--elev-2);
+  }
+}
+
+@media print {
+  .cs-mobile-bnav,
+  .cs-mtools-overlay,
+  .cs-study-banners-btn,
+  .cs-fold-toggle,
+  .cs-mob-a11y-row {
+    display: none !important;
+  }
+
+  .cs-study-banners-fold,
+  .cs-study-banners-body {
+    display: block !important;
+  }
+}
+
+
 

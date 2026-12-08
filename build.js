@@ -1348,8 +1348,11 @@ const combinedShellSrc = [
     }
   };
 })();\n`;
-  const minModals = UglifyJS.minify(shellModalsSrc, MINIFY_OPTS);
-  write(path.join(ROOT, ASSET_ROOT, 'js', 'shell-modals.js'), minModals.error ? shellModalsSrc : minModals.code);
+  const rawResponsiveUx = fs.readFileSync(path.join(SRC_DIR, 'scripts', 'shell-responsive-ux.js'), 'utf8');
+  const responsiveUxSrc = standaloneHelpers ? standaloneHelpers.scrubPolicyLiterals(rawResponsiveUx) : rawResponsiveUx;
+  const fullShellModalsSrc = shellModalsSrc + '\n' + responsiveUxSrc;
+  const minModals = UglifyJS.minify(fullShellModalsSrc, MINIFY_OPTS);
+  write(path.join(ROOT, ASSET_ROOT, 'js', 'shell-modals.js'), minModals.error ? fullShellModalsSrc : minModals.code);
 }
 
 const REQUIRED_SHELL_MARKERS = [

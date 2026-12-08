@@ -74,11 +74,11 @@ isRtl: false
   #calc-external-link[hidden]{display:none}
 
   .calc-body{display:flex;gap:14px;align-items:flex-start}
-  #calc-container{flex:1;min-width:0;width:100%;height:min(78vh,720px);min-height:480px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel);position:relative}
+  #calc-container{flex:1;min-width:0;width:100%;height:min(76dvh,720px);min-height:440px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel);position:relative}
   #calc-container iframe{width:100%;height:100%;border:0;display:block}
   .calc-loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted,#667085);font-size:14px}
 
-  #calc-presets-panel{width:320px;flex-shrink:0;max-height:min(72vh,640px);min-height:420px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;background:var(--panel);overflow:hidden}
+  #calc-presets-panel{width:min(320px,100%);flex-shrink:0;max-height:min(72dvh,640px);min-height:420px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;background:var(--panel);overflow:hidden}
   #calc-presets-panel[hidden]{display:none}
   .calc-presets-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border)}
   .calc-presets-head h3{margin:0;font-size:14px;font-weight:700}
@@ -108,7 +108,8 @@ isRtl: false
 
   @media (max-width:860px){
     .calc-body{flex-direction:column}
-    #calc-presets-panel{width:100%}
+    #calc-presets-panel{width:100%;max-height:none;min-height:0}
+    #calc-container{height:min(72dvh,620px);min-height:360px}
   }
 
   /* Statistical Distributions Suite (Pillar 4.4) */
@@ -117,8 +118,11 @@ isRtl: false
   .calc-dist-tab{font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;white-space:nowrap;transition:all .15s}
   .calc-dist-tab:hover{border-color:var(--indigo,#4F46E5)}
   .calc-dist-tab.active{background:var(--indigo,#4F46E5);border-color:var(--indigo,#4F46E5);color:#fff}
-  .calc-dist-body{flex:1;overflow-y:auto;display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px}
-  @media(max-width:760px){.calc-dist-body{grid-template-columns:1fr}}
+  .calc-dist-body{flex:1;overflow-y:auto;display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:16px;padding:16px}
+  @media(max-width:767px){
+    .calc-dist-body{grid-template-columns:minmax(0,1fr)}
+    .calc-mode-btn,#calc-presets-toggle,.calc-cat-pill,.calc-dist-tab,.calc-preset-apply,.calc-preset-copy,#calc-presets-close{min-height:44px}
+  }
   .calc-dist-controls{display:flex;flex-direction:column;gap:12px}
   .calc-dist-panel{background:var(--paper-2,#f8fafc);border:1px solid var(--border);border-radius:10px;padding:14px}
   .calc-dist-panel h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--indigo,#4F46E5)}
@@ -590,7 +594,7 @@ isRtl: false
       }
       if (inShade) dShade += ' L' + sx(Math.min(maxX, b)).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       if (dShade.length > 5) svg += '<path d="' + dShade + ' Z" fill="rgba(79,70,229,0.28)"/>';
       svg += '<path d="' + d + '" fill="none" stroke="var(--indigo,#4F46E5)" stroke-width="2.5"/>';
@@ -682,7 +686,7 @@ isRtl: false
       }
       if (inShade) dShade += ' L' + sx(tail === 'left' ? k : maxX).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       if (dShade.length > 5) svg += '<path d="' + dShade + ' Z" fill="rgba(79,70,229,0.28)"/>';
       svg += '<path d="' + d + '" fill="none" stroke="var(--indigo,#4F46E5)" stroke-width="2.5"/>';
@@ -754,7 +758,7 @@ isRtl: false
       if (maxP === 0) maxP = 1;
 
       var barW = (W - 2 * pad) / (maxVal + 1);
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       probs.forEach(function (pr, idx) {
         var bh = (pr / maxP) * (H - 2 * pad);
@@ -824,7 +828,7 @@ isRtl: false
       if (maxP === 0) maxP = 1;
 
       var barW = (W - 2 * pad) / (maxVal + 1);
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       probs.forEach(function (pr, idx) {
         var bh = (pr / maxP) * (H - 2 * pad);
@@ -908,7 +912,7 @@ isRtl: false
       }
       if (inShade) dShade += ' L' + sx(Math.min(maxX, b)).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       if (dShade.length > 5) svg += '<path d="' + dShade + ' Z" fill="rgba(79,70,229,0.28)"/>';
       svg += '<path d="' + d + '" fill="none" stroke="var(--indigo,#4F46E5)" stroke-width="2.5"/>';
@@ -994,7 +998,7 @@ isRtl: false
       }
       if (inShade) dShade += ' L' + sx(maxX).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg width="100%" height="200" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:42dvh">';
       svg += '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>';
       if (dShade.length > 5) svg += '<path d="' + dShade + ' Z" fill="rgba(79,70,229,0.28)"/>';
       svg += '<path d="' + d + '" fill="none" stroke="var(--indigo,#4F46E5)" stroke-width="2.5"/>';

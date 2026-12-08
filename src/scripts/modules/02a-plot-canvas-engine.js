@@ -180,7 +180,7 @@
           var s = Math.max(spanX / pw, spanY / ph);
           var xr = _fitAxisSpan(xmin, xmax, s * pw, forceIso);
           var yr = _fitAxisSpan(ymin, ymax, s * ph, forceIso);
-          var stepMaj = view.step || niceStep(Math.min(xr[1] - xr[0], yr[1] - yr[0]), 6);
+          var stepMaj = view.step || niceStep(Math.min(xr[1] - xr[0], yr[1] - yr[0]), this.w < 420 ? 4 : 6);
           this.v = {
             xmin: xr[0], xmax: xr[1], ymin: yr[0], ymax: yr[1],
             square: true, squareLattice: true,
@@ -241,22 +241,22 @@
   };
   Plot.prototype.clear=function(){ this._obs=[]; this.ctx.clearRect(0,0,this.w,this.h); };
   Plot.prototype.grid=function(){
-    var c=this.ctx,v=this.v,p=this.pad;
+    var c=this.ctx,v=this.v,p=this.pad,isCompact=this.w<420;
     var sx, sy;
     if(v && v.stepX && v.stepY){
       sx = v.stepX; sy = v.stepY;
     } else if(this.square || (v && v.square)){
       var spanMin = Math.min(v.xmax - v.xmin, v.ymax - v.ymin);
-      var s = (v && v.step) ? v.step : niceStep(spanMin, 6);
+      var s = (v && v.step) ? v.step : niceStep(spanMin, isCompact ? 4 : 6);
       sx = s; sy = s;
     } else {
-      sx = niceStep(v.xmax-v.xmin,7);
-      sy = niceStep(v.ymax-v.ymin,5);
+      sx = niceStep(v.xmax-v.xmin, isCompact ? 4 : 7);
+      sy = niceStep(v.ymax-v.ymin, isCompact ? 3 : 5);
     }
     c.save();
-    c.font=FONT; c.fillStyle=MUTED; c.textBaseline='middle';
+    c.font=isCompact ? FONT.replace('13','12') : FONT; c.fillStyle=MUTED; c.textBaseline='middle';
     var cellPx = Math.abs(this.X(v.xmin + sx) - this.X(v.xmin));
-    if(cellPx >= 40){
+    if(cellPx >= (isCompact ? 54 : 40)){
       var mxStep = sx / 2, myStep = sy / 2;
       c.save();
       c.lineWidth=0.75; c.strokeStyle=GRID; c.globalAlpha=0.45;
@@ -275,7 +275,7 @@
       c.restore();
     }
     c.lineWidth=1; c.strokeStyle=GRID;
-    var lastTx=-1e9, minPxX=this.w<380?40:28;
+    var lastTx=-1e9, minPxX=isCompact?48:(this.w<380?40:28);
     for(var kx=Math.ceil(v.xmin/sx - 1e-9); kx<=Math.floor(v.xmax/sx + 1e-9); kx++){
       var x = Math.round(kx*sx*1e9)/1e9, px=this.X(x);
       if(px<p.l-0.5 || px>this.w-p.r+0.5) continue;
@@ -285,7 +285,7 @@
         lastTx=px;
       }
     }
-    var lastTy=1e9, minPyY=20;
+    var lastTy=1e9, minPyY=isCompact?28:20;
     for(var ky=Math.ceil(v.ymin/sy - 1e-9); ky<=Math.floor(v.ymax/sy + 1e-9); ky++){
       var y = Math.round(ky*sy*1e9)/1e9, py=this.Y(y);
       if(py<p.t-0.5 || py>this.h-p.b+0.5) continue;
@@ -322,6 +322,10 @@
   Plot.prototype._lbl=function(n){
     var r=Math.round(n*100)/100;
     if(Math.abs(r)<1e-9) return '0';
+    if(this.w<420 && Math.abs(r)>=1e4){
+      var sgn=r<0?'\u2212':'', ar=Math.abs(r), k=ar>=1e6;
+      return sgn+(+((ar/(k?1e6:1e3)).toFixed(1)))+(k?'M':'k');
+    }
     return r<0 ? '\u2212'+Math.abs(r) : String(r);
   };
   Plot.prototype.curve=function(f,color,width,dash){
@@ -839,23 +843,6 @@
       } catch(_){}
     });
   }
-  var _roRaf = 0;
-  var _roPending = [];
-  var _ro = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(function(entries){
-    entries.forEach(function(ent){
-      if(ent.target && ent.target._cswd && _roPending.indexOf(ent.target._cswd) === -1){
-        _roPending.push(ent.target._cswd);
-      }
-    });
-    if(!_roRaf && typeof requestAnimationFrame === 'function'){
-      _roRaf = requestAnimationFrame(function(){
-        _roRaf = 0;
-        var list = _roPending.slice();
-        _roPending = [];
-        list.forEach(function(wd){ drawWidget(wd); });
-      });
-    }
-  }) : null;
   function drawWidget(wd){
     if(!wd || !wd.canvas || wd.canvas.offsetParent===null) return false;
     var s=sizeOf(wd.canvas); if(!s) return false;
@@ -943,25 +930,33 @@
       var d = span < 6 ? 2 : (span < 80 ? 1 : 0);
       var r = Number(n.toFixed(d));
       if(Math.abs(r) < 1e-9) return '0';
-      return r < 0 ? '\u2212' + Math.abs(r).toFixed(d).replace(/\.0+$/, '') : r.toFixed(d).replace(/\.0+$/, '');
+      return (r < 0 ? '\u2212' : '') + Math.abs(r);
     }
-    canvas.addEventListener('pointermove', function(e){
+    var hudTimer = 0;
+    function hideHud(){ hud.classList.remove('is-visible'); hudTimer = 0; }
+    function updateHud(e){
       var pl = canvas._csLastPlot;
       if(!pl || !pl.v || !pl.pad) return;
       var rect = canvas.getBoundingClientRect();
       var px = e.clientX - rect.left, py = e.clientY - rect.top;
       var pw = pl.w - pl.pad.l - pl.pad.r, ph = pl.h - pl.pad.t - pl.pad.b;
-      if(pw <= 0 || ph <= 0 || px < pl.pad.l || px > pl.w - pl.pad.r || py < pl.pad.t || py > pl.h - pl.pad.b){
-        hud.classList.remove('is-visible');
-        return;
-      }
+      if(pw <= 0 || ph <= 0 || px < pl.pad.l || px > pl.w - pl.pad.r || py < pl.pad.t || py > pl.h - pl.pad.b) return hideHud();
       var wx = pl.v.xmin + ((px - pl.pad.l) / pw) * (pl.v.xmax - pl.v.xmin);
       var wy = pl.v.ymin + ((pl.h - pl.pad.b - py) / ph) * (pl.v.ymax - pl.v.ymin);
       hud.textContent = '(' + fmtAxisVal(wx, pl.v.xmax - pl.v.xmin) + ', ' + fmtAxisVal(wy, pl.v.ymax - pl.v.ymin) + ')';
       hud.classList.add('is-visible');
+      if(hudTimer){ clearTimeout(hudTimer); hudTimer = 0; }
+    }
+    canvas.addEventListener('pointerdown', updateHud);
+    canvas.addEventListener('pointermove', updateHud);
+    canvas.addEventListener('pointerup', function(e){
+      if(e.pointerType === 'touch'){
+        clearTimeout(hudTimer);
+        hudTimer = setTimeout(hideHud, 1400);
+      }
     });
-    canvas.addEventListener('pointerleave', function(){ hud.classList.remove('is-visible'); });
-    canvas.addEventListener('pointercancel', function(){ hud.classList.remove('is-visible'); });
+    canvas.addEventListener('pointerleave', hideHud);
+    canvas.addEventListener('pointercancel', hideHud);
   }
   function _wireExplorerReset(canvas){
     if(!canvas || !canvas.closest) return;
@@ -1289,7 +1284,6 @@
     _wireExplorerReset(canvas);
     _wireCanvasInspector(canvas);
     _wireCanvasKeyboard(canvas);
-    if(_ro){ try { _ro.observe(canvas); } catch(_){} }
     var redrawOne = function(){ drawWidget(wd); };
     if(!_io){ drawWidget(wd); return redrawOne; }
     var rect=canvas.getBoundingClientRect();
