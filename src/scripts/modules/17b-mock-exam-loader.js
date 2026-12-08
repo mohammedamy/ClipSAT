@@ -10,7 +10,7 @@
     if (_promise) return _promise;
     _promise = new Promise(function(resolve, reject){
       var s = document.createElement('script');
-      s.src = '/js/mock-exam.js?v=20261206b';
+      s.src = '/js/mock-exam.js?v=20261207a';
       s.onload = function(){
         window._mockExamLoaded = true;
         resolve();

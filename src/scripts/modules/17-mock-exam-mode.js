@@ -14,6 +14,7 @@
   var _trackId = '', _pidx = 0;
   var _paper = null;
   var _pool = [];
+  var _poolMeta = [];
   var _curIdx = 0;
   var _answers = {}; // qIndex -> string or choice index
   var _flags = {}; // qIndex -> bool
@@ -40,6 +41,20 @@
       return Boolean(_bookBankState && _bookBankState.mode === 'timed');
     }
     return !_cbtPracticeMode;
+  }
+
+  function _isVirtualizedStandardCBT() {
+    if (_isSubmitted || (_paper && (_paper.isSatBank || _paper.isBookBank))) return false;
+    if (_viewMode !== 'cbt') return false;
+    return Boolean(window.STANDALONE_ANDROID) || (_pool && _pool.length > 65);
+  }
+
+  function _findPaperIndex(trackId, predicate, fallbackIdx) {
+    var list = PAPERS[trackId] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (predicate(list[i], i)) return i;
+    }
+    return fallbackIdx || 0;
   }
 
   function _cbtScaleCrop(cropObj, kind) {
@@ -1144,6 +1159,14 @@
       return;
     }
 
+    if (_isVirtualizedStandardCBT()) {
+      _renderActiveVirtualizedStandardQuestion();
+      _updateHeaderTools();
+      _updateFooterNav();
+      body.scrollTop = 0;
+      return;
+    }
+
     var qs = body.querySelectorAll('.mock-q');
     qs.forEach(function (el, i) {
       if (_viewMode === 'all') {
@@ -1159,7 +1182,7 @@
     if (!_isTestingMode() && !_isSubmitted && _checkedItems[idx]) {
       _renderStandardCheckFeedback(idx);
     }
-    _typesetMath(body);
+    _typesetMath(_viewMode === 'all' ? body : (document.getElementById('mock-q-' + idx) || body));
 
     body.scrollTop = 0;
   }
@@ -1185,6 +1208,9 @@
         body.scrollTop = 0;
         return;
       }
+    }
+    if (!(_paper && (_paper.isSatBank || _paper.isBookBank)) && !_isSubmitted) {
+      _renderQuestionsDOM(_viewMode === 'all');
     }
     _goToQuestion(_curIdx);
   }
@@ -1254,7 +1280,7 @@
     var checkBtnHtml = showCheck
       ? '<button type="button" class="cbt-nav-btn cbt-footer-check-btn" style="padding:6px 12px;font-size:.78rem;background:#eef2ff;color:#1e3a8a;border-color:#93c5fd" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>'
       : '';
-    var viewAllBtnHtml = (isSatBank || isBookBank)
+    var viewAllBtnHtml = (isSatBank || isBookBank || _pool.length > 65)
       ? ''
       : '<button type="button" class="cbt-nav-btn" style="padding:6px 12px;font-size:.78rem" onclick="window.cbtToggleViewMode()">' + (_viewMode === 'cbt' ? '📄<span class="cbt-hide-sm"> View All</span>' : '🎯<span class="cbt-hide-sm"> Single Q</span>') + '</button>';
 
@@ -1367,6 +1393,9 @@
     var answeredCount = 0;
     var flaggedCount = 0;
     var rowsHtml = '';
+    var largePool = _pool.length > 80;
+    var unansShown = 0;
+    var omittedUnans = 0;
 
     for (var i = 0; i < _pool.length; i++) {
       var q = _pool[i];
@@ -1374,6 +1403,14 @@
       var flg = !!_flags[i];
       if (ans) answeredCount++;
       if (flg) flaggedCount++;
+
+      if (largePool && !ans && !flg) {
+        if (unansShown >= 50) {
+          omittedUnans++;
+          continue;
+        }
+        unansShown++;
+      }
 
       var statusBadge = ans
         ? '<span style="background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">✓ Answered</span>'
@@ -1393,6 +1430,9 @@
         + '  <button type="button" class="cbt-nav-btn" style="padding:4px 10px;font-size:.76rem" onclick="window.cbtReturnToQuestion(' + i + ')">Go to Q →</button>'
         + '</div>'
         + '</div>';
+    }
+    if (omittedUnans > 0) {
+      rowsHtml += '<div style="padding:10px 14px;font-size:.8rem;color:var(--muted,#64748b);text-align:center;background:var(--paper-2,#f8fafc)">… plus ' + omittedUnans + ' more unanswered questions. Use Question Navigator Palette to jump to any question number.</div>';
     }
 
     var alertMsg = (answeredCount === _pool.length)
@@ -1540,156 +1580,197 @@
     return enCh;
   }
 
-  function _renderQuestionsDOM() {
-    var body = document.getElementById('mock-exam-body');
-    if (!body) return;
-
-    var h = '';
-    var activeLang = (_paper && _paper.lang) ? _paper.lang : _activeExamLang(_trackId);
-    var isArPaper = (activeLang === 'ar');
-    var letters = (_paper && Array.isArray(_paper.letters) && _paper.letters.length)
-      ? _paper.letters
-      : (isArPaper ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D', 'E']);
+  function _buildStandardQCardHtml(q, i, activeLang, isArPaper, letters, isVisible) {
     var _fmtBi = window.CSFormatBilingual || function (s) { return s; };
-
-    _pool.forEach(function (q, i) {
-      var isPre = Boolean(q.preRendered);
-      var isComp = !isPre && _isQuantComp(q);
-      var isStructured = !isPre && (q.type === 'structured' || q.type === 'proof') && Array.isArray(q.parts) && q.parts.length > 0 && Boolean(window.CSStructuredFRQ);
-      var figHtml = isPre ? (q.figure || '') : _renderQFig(q, activeLang);
-      var qText = isPre ? (q.text || q.q || '').trim() : _selectBilingualStem(q, activeLang);
-      var activeChoices = isPre ? (q.choices || []) : _selectBilingualChoices(q, activeLang);
-      var isFlagged = !!_flags[i];
-      var diffKey = ['easy', 'medium', 'hard'].indexOf((q.difficulty || '').toLowerCase()) !== -1
-        ? q.difficulty.toLowerCase()
-        : 'medium';
-      var diffLabel = isArPaper
-        ? (diffKey === 'easy' ? 'أساسي' : (diffKey === 'hard' ? 'متقدم / تحدي' : 'قياسي'))
-        : (diffKey === 'easy' ? 'Foundational' : (diffKey === 'hard' ? 'Challenging' : 'Standard'));
-      var diffStyle = diffKey === 'easy'
-        ? 'background:#dcfce7;color:#166534;border:1px solid #bbf7d0'
-        : (diffKey === 'hard'
-          ? 'background:#fee2e2;color:#991b1b;border:1px solid #fecaca'
-          : 'background:#fef3c7;color:#92400e;border:1px solid #fde68a');
-      var secBanner = '';
-      if (q.sectionTitle) {
-        var _itemCalc = (typeof q.calc === 'boolean') ? q.calc : ((_paper && typeof _paper.calc === 'boolean') ? _paper.calc : undefined);
-        secBanner = '<div style="font-size:.75rem;font-weight:700;color:var(--indigo,#1e3e70);background:var(--paper-2,#f1f5f9);padding:5px 10px;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">'
-          + '<span>' + q.sectionTitle + (q.partLabel ? ' · ' + q.partLabel : '') + '</span>'
-          + (typeof _itemCalc === 'boolean'
-            ? '<span style="font-size:.7rem;padding:2px 7px;border-radius:4px;color:#fff;background:' + (_itemCalc ? '#15803d' : '#dc2626') + '">' + (_itemCalc ? (isArPaper ? '🖩 مسموح بالآلة الحاسبة' : '🖩 Calculator Permitted') : (isArPaper ? '🚫 بدون آلة حاسبة' : '🚫 No Calculator')) + '</span>'
-            : '')
-          + '</div>';
-      }
-      var marksBadge = q.marks
-        ? '<span style="font-size:.74rem;font-weight:700;background:#e2e8f0;color:#1e293b;padding:2px 8px;border-radius:4px;margin-left:6px">[' + q.marks + ' ' + (q.marks === 1 ? (isArPaper ? 'درجة' : 'mark') : (isArPaper ? 'درجات' : 'marks')) + ']</span>'
-        : '';
-
-      h += '<div class="mock-q' + (i === _curIdx ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + (isArPaper ? 'rtl' : 'ltr') + '">'
-        + secBanner
-        + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
-        + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3e70)">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
-        + '    <span style="font-size:.74rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + '</span>'
-        + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
-        + marksBadge
-        + '  </div>'
+    var isPre = Boolean(q.preRendered);
+    var isComp = !isPre && _isQuantComp(q);
+    var isStructured = !isPre && (q.type === 'structured' || q.type === 'proof') && Array.isArray(q.parts) && q.parts.length > 0 && Boolean(window.CSStructuredFRQ);
+    var figHtml = isPre ? (q.figure || '') : _renderQFig(q, activeLang);
+    var qText = isPre ? (q.text || q.q || '').trim() : _selectBilingualStem(q, activeLang);
+    var activeChoices = isPre ? (q.choices || []) : _selectBilingualChoices(q, activeLang);
+    var diffKey = ['easy', 'medium', 'hard'].indexOf((q.difficulty || '').toLowerCase()) !== -1
+      ? q.difficulty.toLowerCase()
+      : 'medium';
+    var diffLabel = isArPaper
+      ? (diffKey === 'easy' ? 'أساسي' : (diffKey === 'hard' ? 'متقدم / تحدي' : 'قياسي'))
+      : (diffKey === 'easy' ? 'Foundational' : (diffKey === 'hard' ? 'Challenging' : 'Standard'));
+    var diffStyle = diffKey === 'easy'
+      ? 'background:#dcfce7;color:#166534;border:1px solid #bbf7d0'
+      : (diffKey === 'hard'
+        ? 'background:#fee2e2;color:#991b1b;border:1px solid #fecaca'
+        : 'background:#fef3c7;color:#92400e;border:1px solid #fde68a');
+    var secBanner = '';
+    if (q.sectionTitle) {
+      var _itemCalc = (typeof q.calc === 'boolean') ? q.calc : ((_paper && typeof _paper.calc === 'boolean') ? _paper.calc : undefined);
+      secBanner = '<div style="font-size:.75rem;font-weight:700;color:var(--indigo,#1e3e70);background:var(--paper-2,#f1f5f9);padding:5px 10px;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">'
+        + '<span>' + q.sectionTitle + (q.partLabel ? ' · ' + q.partLabel : '') + '</span>'
+        + (typeof _itemCalc === 'boolean'
+          ? '<span style="font-size:.7rem;padding:2px 7px;border-radius:4px;color:#fff;background:' + (_itemCalc ? '#15803d' : '#dc2626') + '">' + (_itemCalc ? (isArPaper ? '🖩 مسموح بالآلة الحاسبة' : '🖩 Calculator Permitted') : (isArPaper ? '🚫 بدون آلة حاسبة' : '🚫 No Calculator')) + '</span>'
+          : '')
         + '</div>';
-
-      if (figHtml) {
-        h += '<div class="mock-q-figure" style="margin-bottom:14px;text-align:center">' + figHtml + '</div>';
-      }
-
-      if (isComp) {
-        var comp = _parseCompBoxes(q, activeLang);
-        h += '<div class="mq-text" dir="rtl" style="font-weight:700;margin-bottom:10px">' + (activeLang === 'en' ? 'Compare the two quantities:' : (activeLang === 'ar' ? 'قارن بين القيمتين التاليتين:' : 'قارن بين القيمتين التاليتين / Compare the two quantities:')) + '</div>';
-        if (comp.context) {
-          h += '<div class="mock-qc-context" style="background:var(--paper-2,#f8fafc);border-left:3px solid var(--indigo,#1e3e70);border-right:3px solid var(--indigo,#1e3e70);padding:8px 12px;margin-bottom:12px;border-radius:4px;font-size:1rem;font-weight:600">' + _fmtBi(comp.context) + '</div>';
-        }
-        h += '<div class="mock-qc-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">'
-          + '<div class="mock-qc-box" style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;text-align:center">'
-          + '<div style="font-size:.82rem;font-weight:700;color:var(--indigo,#1e3e70);margin-bottom:4px">' + (activeLang === 'en' ? 'Column A' : (activeLang === 'ar' ? 'القيمة الأولى' : 'القيمة الأولى (Column A)')) + '</div>'
-          + '<div style="font-size:1.05rem;font-weight:600">' + _fmtBi(comp.val1 || qText) + '</div>'
-          + '</div>'
-          + '<div class="mock-qc-box" style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;text-align:center">'
-          + '<div style="font-size:.82rem;font-weight:700;color:var(--amber,#9e6515);margin-bottom:4px">' + (activeLang === 'en' ? 'Column B' : (activeLang === 'ar' ? 'القيمة الثانية' : 'القيمة الثانية (Column B)')) + '</div>'
-          + '<div style="font-size:1.05rem;font-weight:600">' + _fmtBi(comp.val2 || '—') + '</div>'
-          + '</div>'
-          + '</div>';
-      } else {
-        h += '<div class="mq-text" style="font-size:1.02rem;line-height:1.65;margin-bottom:16px">' + (isPre ? qText : _fmtBi(qText)) + '</div>';
-      }
-
-      var isSPR = (q.type === 'spr' || q.isSPR);
-      var isFRQ = (q.type === 'frq');
-      var currentAns = _answers[i];
-
-      if (isStructured) {
-        h += window.CSStructuredFRQ.renderCBTWidget(q, i, currentAns, {
-          lang: activeLang,
-          formatMath: _fmtBi
-        });
-      } else {
-        if (isFRQ) {
-          h += '<div style="margin:12px 0">'
-            + '<label style="display:block;font-size:.82rem;color:var(--muted,#64748b);margin-bottom:5px;font-weight:700">✏️ Structured Mathematical Working Space (Optional Scratchpad):</label>'
-            + '<textarea class="mock-frq-area" placeholder="Write your step-by-step derivation, equations, and working here..." style="width:100%;min-height:85px;padding:10px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-family:var(--sans);font-size:.9rem;margin-bottom:10px"></textarea>'
-            + '</div>';
-        }
-
-        if (isSPR || (isFRQ && (!activeChoices || !activeChoices.length))) {
-          h += '<div class="mock-spr-wrap" style="margin:14px 0">'
-            + '<label style="display:block;font-size:.84rem;color:var(--muted,#64748b);margin-bottom:6px;font-weight:600">' + (isFRQ ? 'Final Verified Numerical / Algebraic Answer:' : (isArPaper ? 'الإجابة الرقمية (Grid-in):' : 'Student-Produced Response (Grid-in):')) + '</label>'
-            + '<input type="text" class="mock-spr-input" name="mq' + i + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + (currentAns != null && typeof currentAns !== 'object' ? String(currentAns).replace(/"/g, '&quot;') : '') + '" placeholder="e.g. 7/4 or 1.75" oninput="window.cbtRecordAnswer(' + i + ', this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if(window.cbtCheckCurrentAnswer)window.cbtCheckCurrentAnswer();}" style="width:230px;padding:10px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-family:var(--mono,monospace);font-size:1.1rem">'
-            + '</div>';
-        } else if (activeChoices && activeChoices.length) {
-          if (isFRQ) {
-            h += '<div style="font-size:.83rem;font-weight:700;color:var(--indigo,#1e3e70);margin-bottom:8px">Select your verified final analytical result for CBT auto-grading:</div>';
-          }
-          h += '<div class="mock-choices-list" style="display:flex;flex-direction:column;gap:8px">';
-          activeChoices.forEach(function (c, ci) {
-            var letLabel = letters[ci] || String.fromCharCode(65 + ci);
-            var chText = isPre ? String(c || '') : (typeof window.CSAutoMath === 'function' ? window.CSAutoMath(c) : String(c || ''));
-            var plainChoice = String(c || '').replace(/<[^>]*>/g, '').replace(/\\\(|\\\)/g, '').replace(/"/g, '&quot;').trim();
-            var isChecked = (currentAns === ci);
-            h += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
-              + '<label class="mock-choice-row" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + (isChecked ? '#3b82f6' : 'var(--border,#e2e8f0)') + ';border-radius:8px;cursor:pointer;background:' + (isChecked ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)') + ';transition:all .15s ease">'
-              + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="' + letLabel + ': ' + plainChoice + '" ' + (isChecked ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
-              + '<span style="font-weight:800;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
-              + '<span class="mock-choice-text" style="flex:1">' + (isPre ? chText : _fmtBi(chText)) + '</span>'
-              + '</label>'
-              + '<button type="button" class="cbt-strike-btn" title="' + (isArPaper ? 'استبعاد الخيار (شطب)' : 'Cross out / eliminate option') + '" aria-label="' + (isArPaper ? 'استبعاد الخيار ' + letLabel : 'Cross out option ' + letLabel) + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>'
-              + '</div>';
-          });
-          h += '</div>';
-        }
-      }
-
-      h += '<div class="cbt-practice-actions" style="display:' + (!_isTestingMode() && !_isSubmitted ? 'flex' : 'none') + '">'
-        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArPaper ? '✓ تحقق من الإجابة' : '✓ Check Answer') + '</button>'
-        + '</div><div class="cbt-check-feedback-slot"></div>';
-      h += '</div>';
-    });
-
-    body.innerHTML = h;
-    if (window.CSStructuredFRQ && typeof window.CSStructuredFRQ.bindCanvases === 'function') {
-      window.CSStructuredFRQ.bindCanvases(body);
     }
-    body.setAttribute('data-pool', JSON.stringify(_pool.map(function (q) {
-      var _loc = window.CSItemLocale;
+    var marksBadge = q.marks
+      ? '<span style="font-size:.74rem;font-weight:700;background:#e2e8f0;color:#1e293b;padding:2px 8px;border-radius:4px;margin-left:6px">[' + q.marks + ' ' + (q.marks === 1 ? (isArPaper ? 'درجة' : 'mark') : (isArPaper ? 'درجات' : 'marks')) + ']</span>'
+      : '';
+
+    var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + (isArPaper ? 'rtl' : 'ltr') + '">'
+      + secBanner
+      + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
+      + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
+      + '    <span style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3e70)">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
+      + '    <span style="font-size:.74rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + '</span>'
+      + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
+      + marksBadge
+      + '  </div>'
+      + '</div>';
+
+    if (figHtml) {
+      h += '<div class="mock-q-figure" style="margin-bottom:14px;text-align:center">' + figHtml + '</div>';
+    }
+
+    if (isComp) {
+      var comp = _parseCompBoxes(q, activeLang);
+      h += '<div class="mq-text" dir="rtl" style="font-weight:700;margin-bottom:10px">' + (activeLang === 'en' ? 'Compare the two quantities:' : (activeLang === 'ar' ? 'قارن بين القيمتين التاليتين:' : 'قارن بين القيمتين التاليتين / Compare the two quantities:')) + '</div>';
+      if (comp.context) {
+        h += '<div class="mock-qc-context" style="background:var(--paper-2,#f8fafc);border-left:3px solid var(--indigo,#1e3e70);border-right:3px solid var(--indigo,#1e3e70);padding:8px 12px;margin-bottom:12px;border-radius:4px;font-size:1rem;font-weight:600">' + _fmtBi(comp.context) + '</div>';
+      }
+      h += '<div class="mock-qc-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">'
+        + '<div class="mock-qc-box" style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;text-align:center">'
+        + '<div style="font-size:.82rem;font-weight:700;color:var(--indigo,#1e3e70);margin-bottom:4px">' + (activeLang === 'en' ? 'Column A' : (activeLang === 'ar' ? 'القيمة الأولى' : 'القيمة الأولى (Column A)')) + '</div>'
+        + '<div style="font-size:1.05rem;font-weight:600">' + _fmtBi(comp.val1 || qText) + '</div>'
+        + '</div>'
+        + '<div class="mock-qc-box" style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;text-align:center">'
+        + '<div style="font-size:.82rem;font-weight:700;color:var(--amber,#9e6515);margin-bottom:4px">' + (activeLang === 'en' ? 'Column B' : (activeLang === 'ar' ? 'القيمة الثانية' : 'القيمة الثانية (Column B)')) + '</div>'
+        + '<div style="font-size:1.05rem;font-weight:600">' + _fmtBi(comp.val2 || '—') + '</div>'
+        + '</div>'
+        + '</div>';
+    } else {
+      h += '<div class="mq-text" style="font-size:1.02rem;line-height:1.65;margin-bottom:16px">' + (isPre ? qText : _fmtBi(qText)) + '</div>';
+    }
+
+    var isSPR = (q.type === 'spr' || q.isSPR);
+    var isFRQ = (q.type === 'frq');
+    var currentAns = _answers[i];
+
+    if (isStructured) {
+      h += window.CSStructuredFRQ.renderCBTWidget(q, i, currentAns, {
+        lang: activeLang,
+        formatMath: _fmtBi
+      });
+    } else {
+      if (isFRQ) {
+        h += '<div style="margin:12px 0">'
+          + '<label style="display:block;font-size:.82rem;color:var(--muted,#64748b);margin-bottom:5px;font-weight:700">✏️ Structured Mathematical Working Space (Optional Scratchpad):</label>'
+          + '<textarea class="mock-frq-area" placeholder="Write your step-by-step derivation, equations, and working here..." style="width:100%;min-height:85px;padding:10px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-family:var(--sans);font-size:.9rem;margin-bottom:10px"></textarea>'
+          + '</div>';
+      }
+
+      if (isSPR || (isFRQ && (!activeChoices || !activeChoices.length))) {
+        h += '<div class="mock-spr-wrap" style="margin:14px 0">'
+          + '<label style="display:block;font-size:.84rem;color:var(--muted,#64748b);margin-bottom:6px;font-weight:600">' + (isFRQ ? 'Final Verified Numerical / Algebraic Answer:' : (isArPaper ? 'الإجابة الرقمية (Grid-in):' : 'Student-Produced Response (Grid-in):')) + '</label>'
+          + '<input type="text" class="mock-spr-input" name="mq' + i + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + (currentAns != null && typeof currentAns !== 'object' ? String(currentAns).replace(/"/g, '&quot;') : '') + '" placeholder="e.g. 7/4 or 1.75" oninput="window.cbtRecordAnswer(' + i + ', this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if(window.cbtCheckCurrentAnswer)window.cbtCheckCurrentAnswer();}" style="width:230px;padding:10px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-family:var(--mono,monospace);font-size:1.1rem">'
+          + '</div>';
+      } else if (activeChoices && activeChoices.length) {
+        if (isFRQ) {
+          h += '<div style="font-size:.83rem;font-weight:700;color:var(--indigo,#1e3e70);margin-bottom:8px">Select your verified final analytical result for CBT auto-grading:</div>';
+        }
+        h += '<div class="mock-choices-list" style="display:flex;flex-direction:column;gap:8px">';
+        activeChoices.forEach(function (c, ci) {
+          var letLabel = letters[ci] || String.fromCharCode(65 + ci);
+          var chText = isPre ? String(c || '') : (typeof window.CSAutoMath === 'function' ? window.CSAutoMath(c) : String(c || ''));
+          var plainChoice = String(c || '').replace(/<[^>]*>/g, '').replace(/\\\(|\\\)/g, '').replace(/"/g, '&quot;').trim();
+          var isChecked = (currentAns === ci);
+          h += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
+            + '<label class="mock-choice-row" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + (isChecked ? '#3b82f6' : 'var(--border,#e2e8f0)') + ';border-radius:8px;cursor:pointer;background:' + (isChecked ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)') + ';transition:all .15s ease">'
+            + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="' + letLabel + ': ' + plainChoice + '" ' + (isChecked ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
+            + '<span style="font-weight:800;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
+            + '<span class="mock-choice-text" style="flex:1">' + (isPre ? chText : _fmtBi(chText)) + '</span>'
+            + '</label>'
+            + '<button type="button" class="cbt-strike-btn" title="' + (isArPaper ? 'استبعاد الخيار (شطب)' : 'Cross out / eliminate option') + '" aria-label="' + (isArPaper ? 'استبعاد الخيار ' + letLabel : 'Cross out option ' + letLabel) + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>'
+            + '</div>';
+        });
+        h += '</div>';
+      }
+    }
+
+    h += '<div class="cbt-practice-actions" style="display:' + (!_isTestingMode() && !_isSubmitted ? 'flex' : 'none') + '">'
+      + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArPaper ? '✓ تحقق من الإجابة' : '✓ Check Answer') + '</button>'
+      + '</div><div class="cbt-check-feedback-slot"></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function _buildStandardPoolMeta(poolArr, isArPaper) {
+    var _loc = window.CSItemLocale;
+    return (poolArr || []).map(function (q) {
       var _arSol = (q.sol_ar && !(_loc && _loc.isBoilerplateAr(q.sol_ar))) ? q.sol_ar : '';
       var solStr = (isArPaper && _arSol) ? _arSol : (q.sol || q.expl || '');
       return {
         answer: q.answer,
         ans: q.sprAnswer || q.finalAnswer || q.ans || q.answer,
         sprAnswer: q.sprAnswer || q.finalAnswer || q.ans || '',
+        sprAnswers: Array.isArray(q.sprAnswers) ? q.sprAnswers : undefined,
         type: (q.type === 'frq' && (!q.choices || !q.choices.length)) ? 'spr' : (q.type || 'mcq'),
+        isSPR: Boolean(q.isSPR),
         marks: q.marks || 1,
         domain: q.domain || 'Math',
         sol: solStr,
         sol_ar: _arSol
       };
-    })));
+    });
+  }
+
+  function _renderActiveVirtualizedStandardQuestion() {
+    var body = document.getElementById('mock-exam-body');
+    if (!body || !_pool.length) return;
+    if (_curIdx < 0 || _curIdx >= _pool.length) _curIdx = 0;
+    var activeLang = (_paper && _paper.lang) ? _paper.lang : _activeExamLang(_trackId);
+    var isArPaper = (activeLang === 'ar');
+    var letters = (_paper && Array.isArray(_paper.letters) && _paper.letters.length)
+      ? _paper.letters
+      : (isArPaper ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D', 'E']);
+    body.innerHTML = _buildStandardQCardHtml(_pool[_curIdx], _curIdx, activeLang, isArPaper, letters, true);
+    if (window.CSStructuredFRQ && typeof window.CSStructuredFRQ.bindCanvases === 'function') {
+      window.CSStructuredFRQ.bindCanvases(body);
+    }
+    if (!_isTestingMode() && !_isSubmitted && _checkedItems[_curIdx]) {
+      _renderStandardCheckFeedback(_curIdx);
+    }
+    _typesetMath(body);
+  }
+
+  function _renderQuestionsDOM(forceAllCards) {
+    var body = document.getElementById('mock-exam-body');
+    if (!body) return;
+
+    var activeLang = (_paper && _paper.lang) ? _paper.lang : _activeExamLang(_trackId);
+    var isArPaper = (activeLang === 'ar');
+    var letters = (_paper && Array.isArray(_paper.letters) && _paper.letters.length)
+      ? _paper.letters
+      : (isArPaper ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D', 'E']);
+
+    _poolMeta = _buildStandardPoolMeta(_pool, isArPaper);
+
+    if (!forceAllCards && _isVirtualizedStandardCBT()) {
+      body.removeAttribute('data-pool');
+      _renderActiveVirtualizedStandardQuestion();
+      return;
+    }
+
+    var h = '';
+    _pool.forEach(function (q, i) {
+      h += _buildStandardQCardHtml(q, i, activeLang, isArPaper, letters, _viewMode === 'all' || i === _curIdx);
+    });
+
+    body.innerHTML = h;
+    if (window.CSStructuredFRQ && typeof window.CSStructuredFRQ.bindCanvases === 'function') {
+      window.CSStructuredFRQ.bindCanvases(body);
+    }
+    if (!window.STANDALONE_ANDROID && _poolMeta.length <= 65) {
+      body.setAttribute('data-pool', JSON.stringify(_poolMeta));
+    } else {
+      body.removeAttribute('data-pool');
+    }
   }
 
   window.cbtToggleStrike = function (qIdx, ci, btn) {
@@ -1901,6 +1982,9 @@
     _isSubmitted = false;
     _cbtPracticeMode = Boolean(opts.practice);
     _checkedItems = {};
+    _poolMeta = [];
+    _paper = null;
+    _pool = [];
     _unansweredCheckWarnIdx = -1;
     if (window.CSStructuredFRQ && typeof window.CSStructuredFRQ.resetStore === 'function') {
       window.CSStructuredFRQ.resetStore();
@@ -1957,6 +2041,10 @@
       ];
       var paper = papers[pidx] || papers[0];
       _paper = paper;
+      var isUntimedPaper = Boolean(paper && (paper.minutes === 0 || paper.satBankTier || paper.bookPackId));
+      if (typeof opts.practice !== 'boolean' && isUntimedPaper) {
+        _cbtPracticeMode = true;
+      }
 
       // Extract pool
       var allPool = [];
@@ -2045,7 +2133,7 @@
         toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);
       }
 
-      _secs = (paper.minutes || 45) * 60;
+      _secs = isUntimedPaper ? 0 : ((paper.minutes || 45) * 60);
       _totalSecs = _secs;
 
       // Render questions DOM and navigate to question 0
@@ -2053,9 +2141,9 @@
       _goToQuestion(0);
 
       if (_tmr) clearInterval(_tmr);
-      if (_cbtPracticeMode) {
+      if (_cbtPracticeMode || _secs <= 0) {
         var ptEl = document.getElementById('mock-exam-timer');
-        if (ptEl) { ptEl.textContent = 'Practice · Untimed'; ptEl.style.color = '#fde68a'; }
+        if (ptEl) { ptEl.textContent = (_activeExamLang(_trackId) === 'ar') ? 'تدريب · بلا مؤقت' : 'Practice · Untimed'; ptEl.style.color = '#fde68a'; }
       } else {
         _renderTimer();
         _tmr = setInterval(function () {
@@ -2109,8 +2197,8 @@
         : '')
       + '</div>'
       + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-      + '  <a class="cs-sat-bar-pdf-link" href="' + pracPdfUrl + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Practice PDF\'):true" title="Open ClipSAT Branded Practice PDF">📄<span class="cbt-hide-sm"> Practice PDF</span><span class="cbt-show-sm"> PDF</span></a>'
-      + '  <a class="cs-sat-bar-pdf-link" href="' + akPdfUrl + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Answer Key PDF\'):true" title="Open Answer Key & Solutions PDF">✓<span class="cbt-hide-sm"> Key PDF</span><span class="cbt-show-sm"> Key</span></a>'
+      + '  <a class="cs-sat-bar-pdf-link" href="' + pracPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Practice PDF\'):true" title="Open ClipSAT Branded Practice PDF">📄<span class="cbt-hide-sm"> Practice PDF</span><span class="cbt-show-sm"> PDF</span></a>'
+      + '  <a class="cs-sat-bar-pdf-link" href="' + akPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Answer Key PDF\'):true" title="Open Answer Key & Solutions PDF">✓<span class="cbt-hide-sm"> Key PDF</span><span class="cbt-show-sm"> Key</span></a>'
       + '  <span style="display:inline-flex;align-items:center;gap:4px">'
       + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Jump Q#</label>'
       + '    <input type="number" id="cs-sat-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question number" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpSatBankInput();}">'
@@ -2314,6 +2402,7 @@
       _pool = _drawSatAdaptiveModule(allWrapped, { stage: 1, sprCount: 5 });
       _answers = {};
       _flags = {};
+      _checkedItems = {};
       _curIdx = 0;
       _viewMode = 'cbt';
       _isSubmitted = false;
@@ -2496,6 +2585,13 @@
         }, 1000);
       }
     }
+    if (_isVirtualizedStandardCBT()) {
+      if (!_cbtPracticeMode) _checkedItems = {};
+      _renderActiveVirtualizedStandardQuestion();
+      _updateHeaderTools();
+      _updateFooterNav();
+      return;
+    }
     var body = document.getElementById('mock-exam-body');
     if (body) {
       body.querySelectorAll('.cbt-practice-actions').forEach(function (actEl) {
@@ -2601,12 +2697,14 @@
   };
 
   window.openSatBankCBT = function (tier, opts) {
+    var normTier = String(tier || 'easy').toLowerCase().trim();
+    if (normTier !== 'easy' && normTier !== 'medium' && normTier !== 'hard') normTier = 'easy';
     if (window.STANDALONE_ANDROID) {
-      var satIdx = tier === 'medium' ? 5 : (tier === 'hard' ? 6 : 4);
-      return window.openMockExam('sat', satIdx, opts);
+      var fallbackIdx = normTier === 'medium' ? 5 : (normTier === 'hard' ? 6 : 4);
+      var satIdx = _findPaperIndex('sat', function (p) { return p && p.satBankTier === normTier; }, fallbackIdx);
+      return window.openMockExam('sat', satIdx, Object.assign({ practice: true }, opts));
     }
-    tier = String(tier || 'easy').toLowerCase().trim();
-    if (tier !== 'easy' && tier !== 'medium' && tier !== 'hard') tier = 'easy';
+    tier = normTier;
     opts = opts || {};
     _trackId = 'sat';
     _pidx = tier === 'easy' ? 4 : (tier === 'medium' ? 5 : 6);
@@ -2625,6 +2723,7 @@
 
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
+    _poolMeta = [];
     var body = document.getElementById('mock-exam-body');
     if (body) {
       body.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)">'
@@ -2986,8 +3085,8 @@
         : '')
       + '</div>'
       + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-      + (pdfFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener" data-dl-title="' + _bookEsc(dlTitle + ' PDF') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📄<span class="cbt-hide-sm">' + (preferArBook ? ' الكتاب بالعربية PDF' : ' Book PDF') + '</span></a>') : '')
-      + (docxFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener" data-dl-title="' + _bookEsc(dlTitle + ' DOCX') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📝<span class="cbt-hide-sm">' + (preferArBook ? ' وورد عربي' : ' Word DOCX') + '</span></a>') : '')
+      + (pdfFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + pdfHref + '" target="_blank" rel="noopener nofollow" data-dl-title="' + _bookEsc(dlTitle + ' PDF') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📄<span class="cbt-hide-sm">' + (preferArBook ? ' الكتاب بالعربية PDF' : ' Book PDF') + '</span></a>') : '')
+      + (docxFile ? ('  <a class="cs-sat-bar-pdf-link" href="' + docxHref + '" target="_blank" rel="noopener nofollow" data-dl-title="' + _bookEsc(dlTitle + ' DOCX') + '" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute(\'data-dl-title\')):true">📝<span class="cbt-hide-sm">' + (preferArBook ? ' وورد عربي' : ' Word DOCX') + '</span></a>') : '')
       + '  <span style="display:inline-flex;align-items:center;gap:4px">'
       + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Q#</label>'
       + '    <input type="number" id="cs-book-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpBookBankInput();}">'
@@ -3247,6 +3346,7 @@
       _pool = picked;
       _answers = {};
       _flags = {};
+      _checkedItems = {};
       _curIdx = 0;
       _viewMode = 'cbt';
       _isSubmitted = false;
@@ -3362,6 +3462,7 @@
 
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
+    _poolMeta = [];
     var body = document.getElementById('mock-exam-body');
     if (body) {
       body.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)">'
@@ -3450,25 +3551,36 @@
 
   window.openBookPackCBT = function (bookTrack, packId, opts) {
     if (window.STANDALONE_ANDROID) {
-      var bpMatch = String(packId || '').match(/(\d+)/);
-      var bpIdx = bpMatch ? Math.max(0, parseInt(bpMatch[1], 10) - 1) : 0;
-      return window.openMockExam((opts && opts.hostTrack) || bookTrack || 'qudrat', bpIdx, opts);
+      var targetTrack = (opts && opts.hostTrack) || bookTrack || 'qudrat';
+      var pid = String(packId || '').toLowerCase().trim();
+      var bpIdx = _findPaperIndex(targetTrack, function (p) {
+        return p && p.bookPackId === pid && (!p.bookTrack || !bookTrack || p.bookTrack === bookTrack);
+      }, 0);
+      return window.openMockExam(targetTrack, bpIdx, Object.assign({ practice: true }, opts));
     }
     return _openBookPackCBT(bookTrack, packId, opts);
   };
 
   window.openQudratBankCBT = function (packId, opts) {
     if (window.STANDALONE_ANDROID) {
-      var qMatch = String(packId || '').match(/(\d+)/);
-      return window.openMockExam('qudrat', qMatch ? Math.max(0, parseInt(qMatch[1], 10) - 1) : 0, opts);
+      var targetTrackQ = (opts && opts.hostTrack) || 'qudrat';
+      var qPid = String(packId || 'q1').toLowerCase().trim();
+      var qIdx = _findPaperIndex(targetTrackQ, function (p) {
+        return p && p.bookPackId === qPid && (!p.bookTrack || p.bookTrack === 'qudrat');
+      }, 0);
+      return window.openMockExam(targetTrackQ, qIdx, Object.assign({ practice: true }, opts));
     }
     return _openBookPackCBT('qudrat', packId || 'q1', opts);
   };
 
   window.openTahsiliBankCBT = function (packId, opts) {
     if (window.STANDALONE_ANDROID) {
-      var tMatch = String(packId || '').match(/(\d+)/);
-      return window.openMockExam('tahsili', tMatch ? Math.max(0, parseInt(tMatch[1], 10) - 1) : 0, opts);
+      var targetTrackT = (opts && opts.hostTrack) || 'tahsili';
+      var tPid = String(packId || 'p1').toLowerCase().trim();
+      var tIdx = _findPaperIndex(targetTrackT, function (p) {
+        return p && p.bookPackId === tPid && (!p.bookTrack || p.bookTrack === 'tahsili');
+      }, 0);
+      return window.openMockExam(targetTrackT, tIdx, Object.assign({ practice: true }, opts));
     }
     return _openBookPackCBT('tahsili', packId || 'p1', opts);
   };
@@ -3490,6 +3602,7 @@
     _isSubmitted = false;
     _cbtPracticeMode = Boolean(opts.practice);
     _checkedItems = {};
+    _poolMeta = [];
     _unansweredCheckWarnIdx = -1;
     if (window.CSStructuredFRQ && typeof window.CSStructuredFRQ.resetStore === 'function') {
       window.CSStructuredFRQ.resetStore();
@@ -3622,7 +3735,7 @@
             ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
             : '';
 
-          var printLinkHtml = '<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>';
+          var printLinkHtml = '<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>';
 
           toolsDiv.innerHTML = _buildCBTToolsHtml(printLinkHtml, calcBtnHtml);
         }
@@ -3771,6 +3884,7 @@
       });
       _answers = {};
       _flags = {};
+      _checkedItems = {};
       _curIdx = 0;
       _isSubmitted = false;
       _secs = (_paper.minutes || 35) * 60;
@@ -3809,7 +3923,7 @@
       });
       _pool = _satAdaptiveState.m1Pool.concat(_pool);
       _answers = mergedAnswers;
-      _renderQuestionsDOM();
+      _renderQuestionsDOM(true);
     }
 
     if (_paper && _paper.isSatBank && _satBankState) {
@@ -3855,8 +3969,13 @@
       _pool = sbSubPool;
       _answers = sbSubAnswers;
       _flags = sbSubFlags;
+      _poolMeta = sbPoolMeta;
       body.innerHTML = sbHtml;
-      body.setAttribute('data-pool', JSON.stringify(sbPoolMeta));
+      if (!window.STANDALONE_ANDROID && sbPoolMeta.length <= 65) {
+        body.setAttribute('data-pool', JSON.stringify(sbPoolMeta));
+      } else {
+        body.removeAttribute('data-pool');
+      }
     }
 
     if (_paper && _paper.isBookBank && _bookBankState) {
@@ -3910,8 +4029,37 @@
       _pool = bbSubPool;
       _answers = bbSubAnswers;
       _flags = bbSubFlags;
+      _poolMeta = bbPoolMeta;
       body.innerHTML = bbHtml;
-      body.setAttribute('data-pool', JSON.stringify(bbPoolMeta));
+      if (!window.STANDALONE_ANDROID && bbPoolMeta.length <= 65) {
+        body.setAttribute('data-pool', JSON.stringify(bbPoolMeta));
+      } else {
+        body.removeAttribute('data-pool');
+      }
+    } else if (!(_paper && _paper.isSatBank)) {
+      if (_pool.length > 65) {
+        var stdTargetIdxs = [];
+        for (var sti = 0; sti < _pool.length; sti++) {
+          if (_isQuestionAnswered(sti) || _flags[sti]) stdTargetIdxs.push(sti);
+        }
+        if (!stdTargetIdxs.length) {
+          for (var sd0 = 0; sd0 < Math.min(10, _pool.length); sd0++) stdTargetIdxs.push(sd0);
+        }
+        var stdSubPool = [];
+        var stdSubAnswers = {};
+        var stdSubFlags = {};
+        stdTargetIdxs.forEach(function (origPos, newPos) {
+          stdSubPool.push(_pool[origPos]);
+          if (_answers[origPos] !== undefined) stdSubAnswers[newPos] = _answers[origPos];
+          if (_flags[origPos]) stdSubFlags[newPos] = true;
+        });
+        _pool = stdSubPool;
+        _answers = stdSubAnswers;
+        _flags = stdSubFlags;
+        _renderQuestionsDOM(true);
+      } else if (body.querySelectorAll('.mock-q').length !== _pool.length) {
+        _renderQuestionsDOM(true);
+      }
     }
 
     _isSubmitted = true;
@@ -3927,7 +4075,9 @@
     var allQEls = body.querySelectorAll('.mock-q');
     allQEls.forEach(function (el) { el.classList.remove('cbt-hidden'); });
 
-    var pool = JSON.parse(body.getAttribute('data-pool') || '[]');
+    var pool = (_poolMeta && _poolMeta.length === _pool.length)
+      ? _poolMeta
+      : JSON.parse(body.getAttribute('data-pool') || '[]');
     var correct = 0, totalGraded = 0;
     var domainStats = {};
     var activeLang = (_paper && _paper.lang) ? _paper.lang : _activeExamLang(_trackId);

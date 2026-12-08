@@ -94,7 +94,7 @@
     modal.setAttribute('aria-label', 'About ClipSAT & Offline Privacy');
     modal.innerHTML = [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.5.5</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 38 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, flashcards, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, flashcards, and mistakes are stored solely in your local on-device storage.</p>',
@@ -146,7 +146,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (_isAr() ? 'أدوات الدراسة' : 'Study Tools') + '</strong>',
+        '    <strong>' + (_isAr() ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.5.5</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -429,7 +429,18 @@
     _wireFlashcardSwipe();
 
     document.addEventListener('click', function (e) {
-      if (e.target && e.target.closest && e.target.closest('.cq-opt, .cbt-choice, .fc-rate-btn')) {
+      var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (anchor && _isAr() && !e.defaultPrevented) {
+        var rawHref = anchor.getAttribute('href') || '';
+        if (rawHref.charAt(0) === '/' && rawHref.indexOf('//') !== 0 &&
+            !/^\/(ar\/|pdfs\/|worksheets\/|downloads\/|vendor\/|css\/|js\/|#)/.test(rawHref) &&
+            /\/([?#].*)?$/.test(rawHref)) {
+          e.preventDefault();
+          window.location.href = (rawHref === '/') ? '/ar/' : ('/ar' + rawHref);
+          return;
+        }
+      }
+      if (e.target && e.target.closest && e.target.closest('.cq-opt, .cbt-choice, .mock-choice-row, .cbt-check-ans-btn, .fc-rate-btn')) {
         _haptic('light');
       }
     });

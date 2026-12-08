@@ -5,6 +5,7 @@
      directly; index.html's own copy is dead (rollback path only, same
      convention as the other 21 tracks per docs/DECISIONS/0005-qudrat-
      cutover.md). -->
+{% set _lp = '/ar' if pageLocale == 'ar' else '' %}
 <main id="view-home" class="view active">
 
 
@@ -12,9 +13,9 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="hero-kicker">
-          <span class="hero-badge">Curated Curriculum</span>
+          <span class="hero-badge">{% if pageLocale == 'ar' %}منهج متكامل ومعتمد{% else %}Curated Curriculum{% endif %}</span>
           <span class="hero-kicker-sep">/</span>
-          <span class="eyebrow">IGCSE · Edexcel · A-Level · IB · AP · SAT · ACT · GMAT · PGAT · Qudrat</span>
+          <span class="eyebrow">{% if pageLocale == 'ar' %}القدرات · التحصيلي · قدرات الجامعيين · SAT · ACT · IGCSE · إدكسل · IB · AP{% else %}IGCSE · Edexcel · A-Level · IB · AP · SAT · ACT · GMAT · PGAT · Qudrat{% endif %}</span>
         </div>
         <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>New v4.4 · GAT Qudrat Verbal &amp; PGAT Verbal + Critical</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>جديد v4.4 · القدرات اللفظي وقدرات الجامعيين اللفظي والنقدي</span></span> <span aria-hidden="true">→</span></a>
         <h1 data-i18n-html="hero.h1">Math you can <span class="q1">see</span> —<br>built for the <span
@@ -24,10 +25,28 @@
           <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()"><span
               data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>⚡ Find My Pathway</span><span class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>⚡ حدد
                 مسارك الدراسي</span></span> <span class="arr">→</span></button>
-          <a class="btn ghost" href="/sat/">Digital SAT Math</a>
-          <a class="btn amber" href="#pathway-navigator" style="font-weight:600">🗺️ MENA Pathways</a>
+          <a class="btn ghost" href="{{ _lp }}/sat/">{% if pageLocale == 'ar' %}اختبار SAT الرقمي{% else %}Digital SAT Math{% endif %}</a>
+          <a class="btn amber" href="#pathway-navigator" style="font-weight:600">{% if pageLocale == 'ar' %}🗺️ المسارات الدراسية{% else %}🗺️ MENA Pathways{% endif %}</a>
         </div>
         <div class="hero-quick-tracks">
+          {% if pageLocale == 'ar' %}
+          <span class="hqt-label">المسارات الأكثر طلباً</span>
+          <a href="{{ _lp }}/qudrat/" class="hqt-pill"><span class="hqt-sym">كمي</span> القدرات كمي</a>
+          <a href="{{ _lp }}/qudratv/" class="hqt-pill"><span class="hqt-sym">لفظي</span> القدرات لفظي</a>
+          <a href="{{ _lp }}/tahsili/" class="hqt-pill"><span class="hqt-sym">رياضيات</span> التحصيلي</a>
+          <a href="{{ _lp }}/tahphys/" class="hqt-pill"><span class="hqt-sym">فيزياء</span> الفيزياء</a>
+          <a href="{{ _lp }}/tahchem/" class="hqt-pill"><span class="hqt-sym">كيمياء</span> الكيمياء</a>
+          <a href="{{ _lp }}/tahbio/" class="hqt-pill"><span class="hqt-sym">أحياء</span> الأحياء</a>
+          <a href="{{ _lp }}/pgat/" class="hqt-pill"><span class="hqt-sym">PGAT</span> الجامعيين كمي</a>
+          <a href="{{ _lp }}/pgatv/" class="hqt-pill"><span class="hqt-sym">PGAT-V</span> الجامعيين لفظي</a>
+          <a href="{{ _lp }}/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT الرقمي</a>
+          <a href="{{ _lp }}/olympiad/" class="hqt-pill"><span class="hqt-sym">🏆</span> الأولمبياد</a>
+          <a href="{{ _lp }}/gmat/" class="hqt-pill"><span class="hqt-sym">QR</span> GMAT</a>
+          <a href="{{ _lp }}/igcse/" class="hqt-pill"><span class="hqt-sym">0580</span> كامبريدج IGCSE</a>
+          <a href="{{ _lp }}/edexcel/" class="hqt-pill"><span class="hqt-sym">EDX</span> إدكسل</a>
+          <a href="{{ _lp }}/ib-aa-hl/" class="hqt-pill"><span class="hqt-sym">IB</span> البكالوريا</a>
+          <a href="{{ _lp }}/calculus/" class="hqt-pill"><span class="hqt-sym">∫</span> التفاضل والتكامل</a>
+          {% else %}
           <span class="hqt-label">Popular Tracks</span>
           <a href="/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT Math</a>
           <a href="/calculus/" class="hqt-pill"><span class="hqt-sym">∫</span> Calculus</a>
@@ -44,6 +63,7 @@
           <a href="/tahchem/" class="hqt-pill"><span class="hqt-sym">كيمياء</span> Chemistry</a>
           <a href="/tahbio/" class="hqt-pill"><span class="hqt-sym">أحياء</span> Biology</a>
           <a href="/linalg/" class="hqt-pill"><span class="hqt-sym">[A]</span> Linear Alg</a>
+          {% endif %}
         </div>
       </div>
 
@@ -100,37 +120,37 @@
     <div class="wrap">
       <div class="pathway-nav-box">
         <div class="pathway-nav-header">
-          <span class="eyebrow amber">🎯 Personalized Pathway / مسارك التعليمي المخصص</span>
-          <h2 class="pathway-nav-title">Find Your Curriculum Track in Arab International Schools</h2>
-          <p class="pathway-nav-desc">Whether you are preparing for American Diploma (Digital SAT/AP), British Cambridge
+          <span class="eyebrow amber">{% if pageLocale == 'ar' %}🎯 مسارك التعليمي المخصص{% else %}🎯 Personalized Pathway / مسارك التعليمي المخصص{% endif %}</span>
+          <h2 class="pathway-nav-title">{% if pageLocale == 'ar' %}اختر مسارك الدراسي حسب نظام مدرستك{% else %}Find Your Curriculum Track in Arab International Schools{% endif %}</h2>
+          <p class="pathway-nav-desc">{% if pageLocale == 'ar' %}سواء كنت تستعد لاختبارات قياس السعودية (القدرات والتحصيلي) أو الدبلومة الأمريكية (Digital SAT/AP) أو النظام البريطاني (كامبريدج وإدكسل) أو البكالوريا الدولية (IB)، اختر نظامك لاستعراض مسارك المناسب.{% else %}Whether you are preparing for American Diploma (Digital SAT/AP), British Cambridge
             &amp; Edexcel IGCSE/A-Level, International Baccalaureate (IB), or Saudi Qiyas (Qudrat &amp; Tahsili), select
-            your school system below to explore your tailored learning pathway.</p>
+            your school system below to explore your tailored learning pathway.{% endif %}</p>
         </div>
 
-        <div class="pathway-tabs" role="tablist" aria-label="Curriculum Systems">
+        <div class="pathway-tabs" role="tablist" aria-label="{{ 'الأنظمة التعليمية' if pageLocale == 'ar' else 'Curriculum Systems' }}">
           <button type="button" class="pathway-tab-btn active" data-path="saudi" onclick="selectPathway('saudi', this)"
             role="tab" aria-selected="true">
-            <span>🇸🇦</span> <span>Saudi &amp; GCC / المسار الوطني والثنائي</span>
+            <span>🇸🇦</span> <span>{% if pageLocale == 'ar' %}قياس والخليج{% else %}Saudi &amp; GCC / المسار الوطني والثنائي{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="american" onclick="selectPathway('american', this)"
             role="tab" aria-selected="false">
-            <span>🇺🇸</span> <span>American Diploma / الدبلومة الأمريكية</span>
+            <span>🇺🇸</span> <span>{% if pageLocale == 'ar' %}الدبلومة الأمريكية{% else %}American Diploma / الدبلومة الأمريكية{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="british" onclick="selectPathway('british', this)"
             role="tab" aria-selected="false">
-            <span>🇬🇧</span> <span>Cambridge &amp; Edexcel / البريطاني</span>
+            <span>🇬🇧</span> <span>{% if pageLocale == 'ar' %}كامبريدج وإدكسل{% else %}Cambridge &amp; Edexcel / البريطاني{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="ib" onclick="selectPathway('ib', this)" role="tab"
             aria-selected="false">
-            <span>🌐</span> <span>IB World Schools / البكالوريا الدولية</span>
+            <span>🌐</span> <span>{% if pageLocale == 'ar' %}البكالوريا الدولية{% else %}IB World Schools / البكالوريا الدولية{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="stem" onclick="selectPathway('stem', this)"
             role="tab" aria-selected="false">
-            <span>🚀</span> <span>STEM &amp; Olympiad / الأولمبياد والجامعة</span>
+            <span>🚀</span> <span>{% if pageLocale == 'ar' %}الأولمبياد والجامعة{% else %}STEM &amp; Olympiad / الأولمبياد والجامعة{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="foundation"
             onclick="selectPathway('foundation', this)" role="tab" aria-selected="false">
-            <span>🌱</span> <span>Middle School &amp; Foundations / التأسيس الإعدادي</span>
+            <span>🌱</span> <span>{% if pageLocale == 'ar' %}التأسيس الإعدادي{% else %}Middle School &amp; Foundations / التأسيس الإعدادي{% endif %}</span>
           </button>
         </div>
 
@@ -146,7 +166,7 @@
           <h2><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>What's New on ClipSAT</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>أحدث التحديثات في ClipSAT</span></span></h2>
           <p class="wn-sub"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Recent curriculum expansions, Saudi Qiyas SAAT Sciences &amp; Verbal prep, and visual engine upgrades across all 38 tracks.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>توسعات المناهج وإضافة الفيزياء والكيمياء والأحياء التحصيلي ومسارات القدرات عبر ٣٨ مسارًا.</span></span></p>
         </div>
-        <a class="btn ghost wn-history-btn" href="/changelog.html"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Full Release History</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>سجل التحديثات الكامل</span></span> <span aria-hidden="true">→</span></a>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a class="btn ghost wn-history-btn" href="/changelog.html"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Full Release History</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>سجل التحديثات الكامل</span></span> <span aria-hidden="true">→</span></a>{% endif %}
       </div>
 
       <div class="wn-grid">
@@ -159,10 +179,10 @@
           <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Saudi Qiyas Verbal &amp; PGAT Critical Reasoning</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>إضافة القدرات اللفظي وقدرات الجامعيين اللفظي والتفكير النقدي</span></span></h3>
           <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Two full Saudi Qiyas Verbal tracks (16 bilingual chapters, 2,560 verified items, 16 explorers, 64 worksheet PDFs &amp; 40 full CBT exams): Verbal Analogies, Sentence Completion, Context Errors, Hijri Centuries, Negation Tests &amp; Syllogisms.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>مساران متكاملان لقياس (١٦ فصلاً ثنائية اللغة، ٢٬٥٦٠ سؤالاً محققاً، ١٦ مستكشفاً، ٦٤ ملف PDF، و٤٠ اختباراً كاملاً): التناظر اللفظي، إكمال الجمل، الخطأ السياقي، القرون، التفكير النقدي والاستنباط.</span></span></p>
           <div class="wn-links">
-            <a href="/qudratv/">Qudrat Verbal</a>
-            <a href="/pgatv/">PGAT Verbal</a>
-            <a href="/pgatv/pgatv-critical-arg/">Critical Logic</a>
-            <a href="/qudratv/qudv-analogies/">Analogies</a>
+            <a href="{{ _lp }}/qudratv/">{% if pageLocale == 'ar' %}القدرات اللفظي{% else %}Qudrat Verbal{% endif %}</a>
+            <a href="{{ _lp }}/pgatv/">{% if pageLocale == 'ar' %}الجامعيين لفظي{% else %}PGAT Verbal{% endif %}</a>
+            <a href="{{ _lp }}/pgatv/pgatv-critical-arg/">{% if pageLocale == 'ar' %}التفكير النقدي{% else %}Critical Logic{% endif %}</a>
+            <a href="{{ _lp }}/qudratv/qudv-analogies/">{% if pageLocale == 'ar' %}التناظر اللفظي{% else %}Analogies{% endif %}</a>
           </div>
         </article>
 
@@ -175,9 +195,9 @@
           <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Post-Graduate Qudrat (قدرات الجامعيين · PGAT Quant)</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>مسار قدرات الجامعيين الكمي والمنطق والمكاني</span></span></h3>
           <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Saudi ETEC / Qiyas graduate Quant &amp; Logic across 8 bilingual chapters, 1,280 No-Calc items (30% Comparisons, Matrix Sequences &amp; 3D Cube Nets), 32 worksheet PDFs, and 20 full 120-Q CBT exams.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>تحضير قياس للجامعيين عبر ٨ فصول ثنائية اللغة، و١٬٢٨٠ سؤالاً (مقارنات كمية، قياس منطقي، مصفوفات، وفرد المكعب)، و٣٢ ملف PDF، و٢٠ اختباراً كاملاً.</span></span></p>
           <div class="wn-links">
-            <a href="/pgat/">PGAT Quant</a>
-            <a href="/pgat/pgat-quant-comparisons/">Comparisons</a>
-            <a href="/pgat/pgat-geometry-spatial/">Spatial 3D</a>
+            <a href="{{ _lp }}/pgat/">{% if pageLocale == 'ar' %}الجامعيين كمي{% else %}PGAT Quant{% endif %}</a>
+            <a href="{{ _lp }}/pgat/pgat-quant-comparisons/">{% if pageLocale == 'ar' %}المقارنات الكمية{% else %}Comparisons{% endif %}</a>
+            <a href="{{ _lp }}/pgat/pgat-geometry-spatial/">{% if pageLocale == 'ar' %}الهندسة المكانية{% else %}Spatial 3D{% endif %}</a>
           </div>
         </article>
 
@@ -190,9 +210,9 @@
           <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>IB Suite, Edexcel &amp; Square-Lattice Visual Engine</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>منظومة IB وإدكسل ومحرك الشبكة التربيعية</span></span></h3>
           <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Dedicated hubs for IB MYP/AA/AI + HL Paper 3 and Edexcel 4MA1/4XMA1/4MB1/4PM1 + AS/AL2, with equal-pixel square coordinate lattices across 510 live explorers and 37,500+ vector figures.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>بوابات IB وإدكسل الكاملة وAS/AL2، مع تطبيق الشبكات التربيعية متساوية الأبعاد عبر ٥١٠ مستكشفات حية وأكثر من ٣٧٬٥٠٠ رسم بياني متجه.</span></span></p>
           <div class="wn-links">
-            <a href="/ib-aa-hl/">IB AA HL</a>
-            <a href="/edexcel/">Edexcel 4MA1</a>
-            <a href="/calculus/">Calculus</a>
+            <a href="{{ _lp }}/ib-aa-hl/">IB AA HL</a>
+            <a href="{{ _lp }}/edexcel/">{% if pageLocale == 'ar' %}إدكسل 4MA1{% else %}Edexcel 4MA1{% endif %}</a>
+            <a href="{{ _lp }}/calculus/">{% if pageLocale == 'ar' %}التفاضل والتكامل{% else %}Calculus{% endif %}</a>
           </div>
         </article>
 
@@ -205,9 +225,9 @@
           <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>GMAT™ Focus, NSMO/KAUST Olympiad &amp; 950 Exams</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>GMAT™ Focus وأولمبياد نسما وكاوست و٩٥٠ اختباراً</span></span></h3>
           <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>GMAT Focus Data Insights, Saudi NSMO &amp; KAUST Olympiad labs, and past-paper calibrated CBT simulators totaling 78,510 questions and 950 printable full exam papers.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>تحليل بيانات GMAT، ومختبرات أولمبياد نسما وكاوست، و٩٥٠ نموذج اختبار كامل بإجمالي ٧٨٬٥١٠ أسئلة متاحة مجاناً.</span></span></p>
           <div class="wn-links">
-            <a href="/gmat/">GMAT Focus</a>
-            <a href="/olympiad/">Olympiad</a>
-            <a href="/sat/">Digital SAT</a>
+            <a href="{{ _lp }}/gmat/">GMAT Focus</a>
+            <a href="{{ _lp }}/olympiad/">{% if pageLocale == 'ar' %}الأولمبياد{% else %}Olympiad{% endif %}</a>
+            <a href="{{ _lp }}/sat/">{% if pageLocale == 'ar' %}SAT الرقمي{% else %}Digital SAT{% endif %}</a>
           </div>
         </article>
       </div>
@@ -222,30 +242,29 @@
         <h2 data-i18n="home.catalog.h2">Every track ClipSAT covers.</h2>
         <p data-i18n="home.catalog.p">All 35 curriculum tracks and 17 exam-paper hubs (345 chapters, 78,510 practice &amp; CBT questions, 510 live explorers, and 950 full-length exam papers) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable PDFs.</p>
       </div>
-      <div class="catalog-filters" role="tablist" aria-label="Curricular tracks">
-        <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">All Tracks
+      <div class="catalog-filters" role="tablist" aria-label="{{ 'المسارات الدراسية' if pageLocale == 'ar' else 'Curricular tracks' }}">
+        <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">{% if pageLocale == 'ar' %}كل المسارات{% else %}All Tracks{% endif %}
           <span class="cat-count">52</span></button>
-        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">🇬🇧 IGCSE &amp; A-Level
-          <span class="cat-count">16</span></button>
-        <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false" data-i18n="home.cat.filter.alevel">📐 AS &amp; AL2 (P1–P3 · M · S1–S2)
-          <span class="cat-count">8</span></button>
-        <button class="cat-pill" onclick="filterCatalog('ib', this)" role="tab" aria-selected="false" data-i18n="home.cat.filter.ib">🌐 IB Math (MYP · AA · AI)
-          <span class="cat-count">8</span></button>
-        <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">Core Math <span
-            class="cat-count">5</span></button>
-        <button class="cat-pill" onclick="filterCatalog('univ', this)" role="tab" aria-selected="false">University <span
-            class="cat-count">4</span></button>
-        <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">AP® Courses <span
-            class="cat-count">4</span></button>
-        <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">Cambridge, Edexcel &amp;
-          IB <span class="cat-count">24</span></button>
-        <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">Standardized
+        <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">6</span></button>
+        <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الاختبارات المعيارية{% else %}Standardized{% endif %}
           <span class="cat-count">9</span></button>
-        <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">National
-          &amp; Bilingual <span class="cat-count">6</span></button>
+        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇬🇧 كامبريدج وإدكسل{% else %}🇬🇧 IGCSE &amp; A-Level{% endif %}
+          <span class="cat-count">16</span></button>
+        <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}📐 المستوى المتقدم AS و AL2{% else %}📐 AS &amp; AL2 (P1–P3 · M · S1–S2){% endif %}
+          <span class="cat-count">8</span></button>
+        <button class="cat-pill" onclick="filterCatalog('ib', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🌐 البكالوريا الدولية IB{% else %}🌐 IB Math (MYP · AA · AI){% endif %}
+          <span class="cat-count">8</span></button>
+        <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات التأسيسية{% else %}Core Math{% endif %} <span
+            class="cat-count">5</span></button>
+        <button class="cat-pill" onclick="filterCatalog('univ', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات الجامعية{% else %}University{% endif %} <span
+            class="cat-count">4</span></button>
+        <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}مسارات AP®{% else %}AP® Courses{% endif %} <span
+            class="cat-count">4</span></button>
+        <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}المناهج الدولية{% else %}Cambridge, Edexcel &amp;
+          IB{% endif %} <span class="cat-count">24</span></button>
       </div>
       <div class="cards">
-        <a class="card active" href="/calculus/" data-category="core"
+        <a class="card active" href="{{ _lp }}/calculus/" data-category="core"
           onclick="if(window.showView){event.preventDefault();showView('calculus');}">
           <span class="card-watermark" aria-hidden="true">∫</span>
           <div class="topbar-accent"></div>
@@ -257,12 +276,12 @@
           <p data-i18n="home.cat.calculus.p">Limits, derivatives, integrals, and the Fundamental Theorem — with
             interactive tangent and area explorers.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/algebra/" data-category="core"
+        <a class="card active" href="{{ _lp }}/algebra/" data-category="core"
           onclick="if(window.showView){event.preventDefault();showView('algebra');}">
           <span class="card-watermark" aria-hidden="true">x²</span>
           <div class="topbar-accent"></div>
@@ -274,12 +293,12 @@
           <p data-i18n="home.cat.algebra.p">Linear equations, quadratics, exponents and polynomials — with live line and
             parabola explorers.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alg2/" data-category="core"
+        <a class="card active" href="{{ _lp }}/alg2/" data-category="core"
           onclick="if(window.showView){event.preventDefault();showView('alg2');}">
           <span class="card-watermark" aria-hidden="true">f(x)</span>
           <div class="topbar-accent"></div>
@@ -291,12 +310,12 @@
           <p data-i18n="home.cat.alg2.p">Functions, quadratics &amp; complex numbers, polynomials, rationals, exp/log,
             radicals, series and conics — 11 chapters, 19 explorers, and 1,732 verified questions.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/geo/" data-category="core"
+        <a class="card active" href="{{ _lp }}/geo/" data-category="core"
           onclick="if(window.showView){event.preventDefault();showView('geo');}">
           <span class="card-watermark" aria-hidden="true">△</span>
           <div class="topbar-accent"></div>
@@ -309,12 +328,12 @@
             right-triangle trigonometry, circles, and area &amp; volume — 11 chapters, 14 explorers, and 1,831 verified questions.
           </p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/precalc/" data-category="core"
+        <a class="card active" href="{{ _lp }}/precalc/" data-category="core"
           onclick="if(window.showView){event.preventDefault();showView('precalc');}">
           <span class="card-watermark" aria-hidden="true">sin θ</span>
           <div class="topbar-accent"></div>
@@ -326,12 +345,12 @@
           <p data-i18n="home.cat.precalc.p">Trigonometry, conic sections, vectors, polar & parametric coordinates, and
             limits — the essential bridge from Algebra 2 to Calculus.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/linalg/" data-category="univ"
+        <a class="card active" href="{{ _lp }}/linalg/" data-category="univ"
           onclick="if(window.showView){event.preventDefault();showView('linalg');}">
           <span class="card-watermark" aria-hidden="true">[A]</span>
           <div class="topbar-accent"></div>
@@ -343,12 +362,12 @@
           <p data-i18n="home.cat.linalg.p">Vectors, systems of equations, matrices, determinants, subspaces,
             eigenvalues, orthogonality and SVD — every theorem proved in full across eight chapters.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/mvc/" data-category="univ"
+        <a class="card active" href="{{ _lp }}/mvc/" data-category="univ"
           onclick="if(window.showView){event.preventDefault();showView('mvc');}">
           <span class="card-watermark" aria-hidden="true">∇f</span>
           <div class="topbar-accent"></div>
@@ -360,12 +379,12 @@
           <p data-i18n="home.cat.mvc.p">3D vectors, space curves, partial derivatives, gradients, Lagrange multipliers,
             multiple integrals and vector calculus (Green, Stokes, Divergence) — eight complete chapters.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/odes/" data-category="univ"
+        <a class="card active" href="{{ _lp }}/odes/" data-category="univ"
           onclick="if(window.showView){event.preventDefault();showView('odes');}">
           <span class="card-watermark" aria-hidden="true">y′</span>
           <div class="topbar-accent"></div>
@@ -377,12 +396,12 @@
           <p data-i18n="home.cat.odes.p">First-order and second-order ODEs, Laplace transforms, linear systems &amp;
             phase portraits, power series and Fourier boundary value problems — nine rigorous chapters.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/mathai/" data-category="univ"
+        <a class="card active" href="{{ _lp }}/mathai/" data-category="univ"
           onclick="if(window.showView){event.preventDefault();showView('mathai');}">
           <span class="card-watermark" aria-hidden="true">AI</span>
           <div class="topbar-accent"></div>
@@ -395,12 +414,12 @@
             distributions, regression and PCA — eight chapters with interactive cosine similarity and loss landscape
             explorers.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/apab/" data-category="ap"
+        <a class="card active" href="{{ _lp }}/apab/" data-category="ap"
           onclick="if(window.showView){event.preventDefault();showView('apab');}">
           <span class="card-watermark" aria-hidden="true">AB</span>
           <div class="topbar-accent"></div>
@@ -412,12 +431,12 @@
           <p data-i18n="home.cat.apab.p">Units 1–8 at AP depth — limits through integrals, with exam-style multiple
             choice and free response.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/apbc/" data-category="ap"
+        <a class="card active" href="{{ _lp }}/apbc/" data-category="ap"
           onclick="if(window.showView){event.preventDefault();showView('apbc');}">
           <span class="card-watermark" aria-hidden="true">BC</span>
           <div class="topbar-accent"></div>
@@ -429,12 +448,12 @@
           <p data-i18n="home.cat.apbc.p">All of AB plus series, parametric and polar curves, and advanced integration
             techniques.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/appc/" data-category="ap"
+        <a class="card active" href="{{ _lp }}/appc/" data-category="ap"
           onclick="if(window.showView){event.preventDefault();showView('appc');}">
           <span class="card-watermark" aria-hidden="true">PC</span>
           <div class="topbar-accent"></div>
@@ -446,12 +465,12 @@
           <p data-i18n="home.cat.appc.p">College Board AP Precalculus: polynomial, rational, exponential, logarithmic,
             trigonometric, and sinusoidal functions — with full exam prep.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/apstats/" data-category="ap"
+        <a class="card active" href="{{ _lp }}/apstats/" data-category="ap"
           onclick="if(window.showView){event.preventDefault();showView('apstats');}">
           <span class="card-watermark" aria-hidden="true">∑</span>
           <div class="topbar-accent"></div>
@@ -463,12 +482,12 @@
           <p data-i18n="home.cat.apstats.p">Exploring data, sampling distributions, probability, inference — confidence
             intervals, hypothesis tests, regression — full College Board coverage.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/igcse/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/igcse/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('igcse');}">
           <span class="card-watermark" aria-hidden="true">0580</span>
           <div class="topbar-accent"></div>
@@ -480,12 +499,12 @@
           <p data-i18n="home.cat.igcse.p">Cambridge IGCSE Mathematics (0580) — Core and Extended across 10 chapters, 15
             explorers, and a 1,511-question paper-style bank.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel');}">
           <span class="card-watermark" aria-hidden="true">EDX</span>
           <div class="topbar-accent"></div>
@@ -496,12 +515,12 @@
           <h3 data-i18n="home.cat.edexcel.h3">Pearson Edexcel IGCSE Math</h3>
           <p data-i18n="home.cat.edexcel.p">All Edexcel IGCSE specifications: Linear 4MA1 (Foundation 1F/2F &amp; Higher 1H/2H), Modular 4WM1/4WM2, Math B (4MB1 Matrices &amp; Factor Theorem), and Further Pure 4PM1.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel-4ma1-f/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel-4ma1-f/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel-4ma1-f');}">
           <span class="card-watermark" aria-hidden="true">1F·2F</span>
           <div class="topbar-accent"></div>
@@ -512,12 +531,12 @@
           <h3 data-i18n="home.cat.edexcel-4ma1-f.h3">Edexcel 4MA1 Foundation (1F &amp; 2F)</h3>
           <p data-i18n="home.cat.edexcel-4ma1-f.p">Grades 1–5 Foundation Tier: Paper 1F (Non-Calc), Paper 2F (Calc), Foundation chapters, printable PDFs, and CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1F · 2F</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Paper 1F · 2F{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel-4ma1-h/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel-4ma1-h/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel-4ma1-h');}">
           <span class="card-watermark" aria-hidden="true">1H·2H</span>
           <div class="topbar-accent"></div>
@@ -528,12 +547,12 @@
           <h3 data-i18n="home.cat.edexcel-4ma1-h.h3">Edexcel 4MA1 Higher (1H &amp; 2H)</h3>
           <p data-i18n="home.cat.edexcel-4ma1-h.p">Grades 4–9 Higher Tier: surds, bounds, 3D trig, vectors, differentiation, histograms, and Paper 1H/2H CBT exams.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1H · 2H</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Paper 1H · 2H{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel-4xma1/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel-4xma1/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel-4xma1');}">
           <span class="card-watermark" aria-hidden="true">4XMA1</span>
           <div class="topbar-accent"></div>
@@ -544,12 +563,12 @@
           <h3 data-i18n="home.cat.edexcel-4xma1.h3">Edexcel Modular (4WM1 &amp; 4WM2)</h3>
           <p data-i18n="home.cat.edexcel-4xma1.p">Unit-by-unit Modular route with Foundation Units 1F/2F and Higher Units 1H/2H, 40 printable papers, and CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 4WM1 · 4WM2</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}4WM1 · 4WM2{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel-4mb1/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel-4mb1/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel-4mb1');}">
           <span class="card-watermark" aria-hidden="true">4MB1</span>
           <div class="topbar-accent"></div>
@@ -560,12 +579,12 @@
           <h3 data-i18n="home.cat.edexcel-4mb1.h3">Edexcel Mathematics B (4MB1)</h3>
           <p data-i18n="home.cat.edexcel-4mb1.p">2×2 matrices, geometric matrix transformations, Remainder/Factor Theorems, and timed Paper 1 (90m) &amp; Paper 2 (2h30).</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1 · Paper 2</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Paper 1 · Paper 2{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/edexcel-4pm1/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/edexcel-4pm1/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('edexcel-4pm1');}">
           <span class="card-watermark" aria-hidden="true">4PM1</span>
           <div class="topbar-accent"></div>
@@ -576,12 +595,12 @@
           <h3 data-i18n="home.cat.edexcel-4pm1.h3">Edexcel Further Pure (4PM1)</h3>
           <p data-i18n="home.cat.edexcel-4pm1.p">Logarithms, binomial series, trig identities, advanced calculus, 2D vectors, and Paper 1 &amp; Paper 2 CBT simulators.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 4PM1 P1 · P2</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}4PM1 P1 · P2{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/addmath/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/addmath/" data-category="intl" data-igcse="1"
           onclick="if(window.showView){event.preventDefault();showView('addmath');}">
           <span class="card-watermark" aria-hidden="true">0606</span>
           <div class="topbar-accent"></div>
@@ -593,12 +612,12 @@
           <p data-i18n="home.cat.addmath.p">Functions, quadratics, polynomials, logs, circular measure, permutations,
             rates of change, kinematics and 2D vectors — eight chapters bridging IGCSE to A-Level &amp; IB HL.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/aslevel/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/aslevel/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('aslevel');}">
           <span class="card-watermark" aria-hidden="true">AS</span>
           <div class="topbar-accent"></div>
@@ -609,12 +628,12 @@
           <h3 data-i18n="home.cat.aslevel.h3">AS Level Math (A.S. · P1, P2, M, S1)</h3>
           <p data-i18n="home.cat.aslevel.p">Pure 1 &amp; Pure 2, Mechanics (WME01) &amp; Statistics 1 (WST01) — 21 chapters, 27 explorers, 80 printable full exams &amp; 2,995 verified items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/a2level/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/a2level/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('a2level');}">
           <span class="card-watermark" aria-hidden="true">AL2</span>
           <div class="topbar-accent"></div>
@@ -625,12 +644,12 @@
           <h3 data-i18n="home.cat.a2level.h3">A2 Level Math (AL2 · P3, P4, M, S2)</h3>
           <p data-i18n="home.cat.a2level.p">Pure 3 &amp; IAL P3/P4, Mechanics (M2) &amp; Statistics 2 (WST02) — 17 chapters, 24 explorers, 70 printable full exams &amp; 2,887 verified items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-p1/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-p1/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-p1');}">
           <span class="card-watermark" aria-hidden="true">P1</span>
           <div class="topbar-accent"></div>
@@ -641,12 +660,12 @@
           <h3 data-i18n="home.cat.alevel-p1.h3">Pure Mathematics 1 (P1 · 9709/1 &amp; WMA11)</h3>
           <p data-i18n="home.cat.alevel-p1.p">Quadratics, functions, coordinate geometry, circular measure, trigonometry, binomial series, differentiation &amp; Paper 1 / WMA11 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-p2/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-p2/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-p2');}">
           <span class="card-watermark" aria-hidden="true">P2</span>
           <div class="topbar-accent"></div>
@@ -657,12 +676,12 @@
           <h3 data-i18n="home.cat.alevel-p2.h3">Pure Mathematics 2 (P2 · 9709/2 &amp; WMA12)</h3>
           <p data-i18n="home.cat.alevel-p2.p">Polynomial division, factor theorem, modulus equations, exponentials &amp; logs, trapezium rule, iteration &amp; Paper 2 / WMA12 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-p3/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-p3/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-p3');}">
           <span class="card-watermark" aria-hidden="true">P3</span>
           <div class="topbar-accent"></div>
@@ -673,12 +692,12 @@
           <h3 data-i18n="home.cat.alevel-p3.h3">Pure Mathematics 3 &amp; 4 (P3 · WMA13/14)</h3>
           <p data-i18n="home.cat.alevel-p3.p">Partial fractions, parametric/implicit calculus, integration by parts, 3D vectors, Argand complex numbers, ODEs &amp; P3/WMA13–14 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-m/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-m/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-m');}">
           <span class="card-watermark" aria-hidden="true">M</span>
           <div class="topbar-accent"></div>
@@ -689,12 +708,12 @@
           <h3 data-i18n="home.cat.alevel-m.h3">Mechanics (M · Paper 4 · WME01 &amp; WME02)</h3>
           <p data-i18n="home.cat.alevel-m.p">Kinematics, Newton's laws, connected particles, energy/power, momentum, projectiles, rigid-body moments &amp; 9709 / M1 / M2 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-s1/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-s1/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-s1');}">
           <span class="card-watermark" aria-hidden="true">S1</span>
           <div class="topbar-accent"></div>
@@ -705,12 +724,12 @@
           <h3 data-i18n="home.cat.alevel-s1.h3">Probability &amp; Statistics 1 (S1 · 9709/5 &amp; WST01)</h3>
           <p data-i18n="home.cat.alevel-s1.p">Data coding, permutations &amp; combinations, conditional probability, discrete RVs, Binomial &amp; Normal Z-scores + Paper 5 / WST01 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/alevel-s2/" data-category="intl" data-igcse="1" data-alevel="1"
+        <a class="card active" href="{{ _lp }}/alevel-s2/" data-category="intl" data-igcse="1" data-alevel="1"
           onclick="if(window.showView){event.preventDefault();showView('alevel-s2');}">
           <span class="card-watermark" aria-hidden="true">S2</span>
           <div class="topbar-accent"></div>
@@ -721,12 +740,12 @@
           <h3 data-i18n="home.cat.alevel-s2.h3">Probability &amp; Statistics 2 (S2 · 9709/6 &amp; WST02)</h3>
           <p data-i18n="home.cat.alevel-s2.p">Poisson distribution &amp; approximations, continuous RVs, Central Limit Theorem, hypothesis testing + Paper 6 / WST02 CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Unit Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Unit Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ibsl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ibsl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ibsl');}">
           <span class="card-watermark" aria-hidden="true">IB</span>
           <div class="topbar-accent"></div>
@@ -738,12 +757,12 @@
           <p data-i18n="home.cat.ibsl.p">IB Mathematics Standard Level covering algebra, functions, trigonometry,
             statistics and calculus for both Analysis &amp; Approaches and Applications &amp; Interpretation.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ibhl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ibhl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ibhl');}">
           <span class="card-watermark" aria-hidden="true">HL</span>
           <div class="topbar-accent"></div>
@@ -755,12 +774,12 @@
           <p data-i18n="home.cat.ibhl.p">IB Mathematics Higher Level — all SL topics plus complex numbers, proof, 3D
             vectors, advanced calculus, differential equations and (AI HL) matrices and graph theory.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-myp/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-myp/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-myp');}">
           <span class="card-watermark" aria-hidden="true">MYP</span>
           <div class="topbar-accent"></div>
@@ -771,12 +790,12 @@
           <h3 data-i18n="home.cat.ib-myp.h3">IB MYP Math (Standard &amp; Extended)</h3>
           <p data-i18n="home.cat.ib-myp.p">Digital eAssessment prep (Criteria A–D): Criterion B patterns, Criterion D modeling, 20 printable exams &amp; CBT.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> eAssessment Hub</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}eAssessment Hub{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-aa-sl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-aa-sl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-aa-sl');}">
           <span class="card-watermark" aria-hidden="true">AA</span>
           <div class="topbar-accent"></div>
@@ -787,12 +806,12 @@
           <h3 data-i18n="home.cat.ib-aa-sl.h3">Analysis &amp; Approaches SL</h3>
           <p data-i18n="home.cat.ib-aa-sl.p">Paper 1 (No Technology · Sec A/B) &amp; Paper 2 (GDC): logs, binomial proofs, trig &amp; calculus.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Paper 1 · Paper 2</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Paper 1 · Paper 2{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-ai-sl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-ai-sl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-ai-sl');}">
           <span class="card-watermark" aria-hidden="true">AI</span>
           <div class="topbar-accent"></div>
@@ -803,12 +822,12 @@
           <h3 data-i18n="home.cat.ib-ai-sl.h3">Applications &amp; Interpretation SL</h3>
           <p data-i18n="home.cat.ib-ai-sl.p">Full GDC suite: Voronoi diagrams, TVM finance, Spearman/Chi-square, t-tests &amp; trapezoidal integration.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> GDC P1 · P2</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}GDC P1 · P2{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-aa-hl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-aa-hl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-aa-hl');}">
           <span class="card-watermark" aria-hidden="true">AA+</span>
           <div class="topbar-accent"></div>
@@ -819,12 +838,12 @@
           <h3 data-i18n="home.cat.ib-aa-hl.h3">Analysis &amp; Approaches HL</h3>
           <p data-i18n="home.cat.ib-aa-hl.p">Induction, De Moivre, 3D planes, Maclaurin series, ODEs &amp; Papers 1, 2 &amp; 3 (75m Investigation).</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Papers 1 · 2 · 3</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Papers 1 · 2 · 3{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-ai-hl/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-ai-hl/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-ai-hl');}">
           <span class="card-watermark" aria-hidden="true">AI+</span>
           <div class="topbar-accent"></div>
@@ -835,12 +854,12 @@
           <h3 data-i18n="home.cat.ib-ai-hl.h3">Applications &amp; Interpretation HL</h3>
           <p data-i18n="home.cat.ib-ai-hl.p">Markov chains, eigenvalues, graph theory, coupled DE phase planes, Poisson tests &amp; Papers 1–3.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> GDC P1 · P2 · P3</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}GDC P1 · P2 · P3{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/ib-hl-p3/" data-category="intl" data-ib="1"
+        <a class="card active" href="{{ _lp }}/ib-hl-p3/" data-category="intl" data-ib="1"
           onclick="if(window.showView){event.preventDefault();showView('ib-hl-p3');}">
           <span class="card-watermark" aria-hidden="true">P3</span>
           <div class="topbar-accent"></div>
@@ -851,12 +870,12 @@
           <h3 data-i18n="home.cat.ib-hl-p3.h3">HL Paper 3 Investigations (AA &amp; AI)</h3>
           <p data-i18n="home.cat.ib-hl-p3.p">Dedicated 75-minute · 55-mark Paper 3 training lab: unfamiliar proofs (AA) &amp; matrix/phase modeling (AI).</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> 75m · 55 Marks</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}75m · 55 Marks{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/sat/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/sat/" data-category="tests" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('sat');}">
           <span class="card-watermark" aria-hidden="true">SAT</span>
           <div class="topbar-accent"></div>
@@ -868,12 +887,12 @@
           <p data-i18n="home.cat.sat.p">The four math domains with Desmos tactics — 11 chapters, 18 explorers, 3,700
             questions (1,605 adaptive bank + 2,095 SAT Suite CBT items), and 6 printable practice books.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/act/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/act/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('act');}">
           <span class="card-watermark" aria-hidden="true">ACT</span>
           <div class="topbar-accent"></div>
@@ -885,12 +904,12 @@
           <p data-i18n="home.cat.act.p">All 45 questions in 50 minutes of the enhanced ACT — pre-algebra through
             trigonometry across 9 chapters, 14 explorers, and 1,247 verified questions.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/act2/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/act2/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('act2');}">
           <span class="card-watermark" aria-hidden="true">L1</span>
           <div class="topbar-accent"></div>
@@ -902,12 +921,12 @@
           <p data-i18n="home.cat.act2.p">Deep-dive ACT practice — advanced algebra, functions, coordinate geometry and
             trigonometry with timed section strategy and full-length drills.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/act2l2/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/act2l2/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('act2l2');}">
           <span class="card-watermark" aria-hidden="true">L2</span>
           <div class="topbar-accent"></div>
@@ -919,12 +938,12 @@
           <p data-i18n="home.cat.act2l2.p">The advanced AIST Math 2 test — complex numbers, matrices and vectors,
             advanced functions, limits, and polar/trigonometric precalculus.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/gmat/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/gmat/" data-category="tests" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('gmat');}">
           <span class="card-watermark" aria-hidden="true">📊</span>
           <div class="topbar-accent"></div>
@@ -935,12 +954,12 @@
           <h3 data-i18n="home.cat.gmat.h3">GMAT™ Focus Quant &amp; Data Insights</h3>
           <p data-i18n="home.cat.gmat.p">Full GMAT Focus prep — Quantitative Reasoning (21 Qs · No Calc) and Data Insights (20 Qs · DS, TA, GI, TPA &amp; MSR).</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/est/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/est/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('est');}">
           <span class="card-watermark" aria-hidden="true">EST</span>
           <div class="topbar-accent"></div>
@@ -952,12 +971,12 @@
           <p data-i18n="home.cat.est.p">The Electronic Scholastic Test — algebra, functions, geometry and data analysis,
             for American Diploma students seeking Egyptian university admission.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/est2/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/est2/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('est2');}">
           <span class="card-watermark" aria-hidden="true">E2</span>
           <div class="topbar-accent"></div>
@@ -969,12 +988,12 @@
           <p data-i18n="home.cat.est2.p">Advanced EST — extended content covering trigonometry, sequences, logarithms
             and introductory calculus for the second-level paper.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/est2l2/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/est2l2/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('est2l2');}">
           <span class="card-watermark" aria-hidden="true">E2+</span>
           <div class="topbar-accent"></div>
@@ -986,12 +1005,12 @@
           <p data-i18n="home.cat.est2l2.p">The advanced EST II component — complex numbers, matrices and vectors,
             sequences and series, and an introduction to calculus.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/qudrat/" data-category="national"
+        <a class="card active" href="{{ _lp }}/qudrat/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('qudrat');}">
           <span class="card-watermark" aria-hidden="true">قدرات</span>
           <div class="topbar-accent"></div>
@@ -1003,12 +1022,12 @@
           <p data-i18n="home.cat.qudrat.p">The quantitative section of the General Aptitude Test — ratios, algebra,
             geometry, data, and quantitative comparisons across 9 chapters, 11 explorers, and 1,900 bilingual questions.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/qudratv/" data-category="national"
+        <a class="card active" href="{{ _lp }}/qudratv/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('qudratv');}">
           <span class="card-watermark" aria-hidden="true">لفظي</span>
           <div class="topbar-accent"></div>
@@ -1019,12 +1038,12 @@
           <h3 data-i18n="home.cat.qudratv.h3">GAT Qudrat Verbal</h3>
           <p data-i18n="home.cat.qudratv.p">Saudi ETEC / Qiyas GAT Verbal section (القدرات اللفظي) — Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Passages &amp; Hijri Centuries across 8 chapters and 1,280 bilingual items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/pgat/" data-category="national"
+        <a class="card active" href="{{ _lp }}/pgat/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('pgat');}">
           <span class="card-watermark" aria-hidden="true">جامعيين</span>
           <div class="topbar-accent"></div>
@@ -1036,12 +1055,12 @@
           <p data-i18n="home.cat.pgat.p">Saudi ETEC / Qiyas graduate exam (قدرات الجامعيين كمي) — Quantitative Comparisons,
             Deductive Logic &amp; Syllogisms, Sequences &amp; Matrices, Spatial 3D Cube Nets &amp; Data across 8 chapters and 1,280 bilingual questions.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/pgatv/" data-category="national"
+        <a class="card active" href="{{ _lp }}/pgatv/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('pgatv');}">
           <span class="card-watermark" aria-hidden="true">نقدي</span>
           <div class="topbar-accent"></div>
@@ -1052,12 +1071,12 @@
           <h3 data-i18n="home.cat.pgatv.h3">PGAT Verbal &amp; Critical Reasoning</h3>
           <p data-i18n="home.cat.pgatv.p">Graduate ETEC / Qiyas Verbal &amp; Logic (قدرات الجامعيين اللفظي) — Epistemic Analogies, Scholarly Context Error, Research Passages, Negation Test &amp; Syllogisms across 8 chapters and 1,280 items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/tahsili/" data-category="national"
+        <a class="card active" href="{{ _lp }}/tahsili/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('tahsili');}">
           <span class="card-watermark" aria-hidden="true">تحصيلي</span>
           <div class="topbar-accent"></div>
@@ -1069,12 +1088,12 @@
           <p data-i18n="home.cat.tahsili.p">Achievement-test mathematics — high-school algebra, functions, sequences,
             trigonometry, vectors, and calculus across 10 chapters, 16 explorers, and 2,000 bilingual questions.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/tahphys/" data-category="national"
+        <a class="card active" href="{{ _lp }}/tahphys/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('tahphys');}">
           <span class="card-watermark" aria-hidden="true">فيزياء</span>
           <div class="topbar-accent"></div>
@@ -1085,12 +1104,12 @@
           <h3 data-i18n="home.cat.tahphys.h3">SAAT Tahsili Physics</h3>
           <p data-i18n="home.cat.tahphys.p">Saudi ETEC / Qiyas SAAT Physics (الفيزياء التحصيلي) — Mechanics, Energy, Thermodynamics, Waves &amp; Optics, Electrostatics, Circuits &amp; Nuclear across 8 chapters and 1,280 bilingual items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/tahchem/" data-category="national"
+        <a class="card active" href="{{ _lp }}/tahchem/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('tahchem');}">
           <span class="card-watermark" aria-hidden="true">كيمياء</span>
           <div class="topbar-accent"></div>
@@ -1101,12 +1120,12 @@
           <h3 data-i18n="home.cat.tahchem.h3">SAAT Tahsili Chemistry</h3>
           <p data-i18n="home.cat.tahchem.p">Saudi ETEC / Qiyas SAAT Chemistry (الكيمياء التحصيلي) — Atomic Trends, VSEPR Bonding, Mole Stoichiometry, Gas/Solutions, Equilibrium, Acids &amp; Organic across 8 chapters and 1,280 bilingual items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/tahbio/" data-category="national"
+        <a class="card active" href="{{ _lp }}/tahbio/" data-category="national" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('tahbio');}">
           <span class="card-watermark" aria-hidden="true">أحياء</span>
           <div class="topbar-accent"></div>
@@ -1117,12 +1136,12 @@
           <h3 data-i18n="home.cat.tahbio.h3">SAAT Tahsili Biology</h3>
           <p data-i18n="home.cat.tahbio.p">Saudi ETEC / Qiyas SAAT Biology (الأحياء التحصيلي) — Cells, ATP &amp; Cell Division, Genetics/DNA, Taxonomy &amp; Microbes, Botany, Zoology, Physiology &amp; Ecology across 8 chapters and 1,280 items.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/gaten/" data-category="national"
+        <a class="card active" href="{{ _lp }}/gaten/" data-category="national"
           onclick="if(window.showView){event.preventDefault();showView('gaten');}">
           <span class="card-watermark" aria-hidden="true">GAT-EN</span>
           <div class="topbar-accent"></div>
@@ -1134,12 +1153,12 @@
           <p data-i18n="home.cat.gaten.p">English-medium Quantitative Aptitude &amp; Subject Achievement Test (Tahsili)
             for international school students in Saudi Arabia and the GCC applying to top STEM programs.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a class="card active" href="/olympiad/" data-category="tests"
+        <a class="card active" href="{{ _lp }}/olympiad/" data-category="tests" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('olympiad');}">
           <span class="card-watermark" aria-hidden="true">OLYMP</span>
           <div class="topbar-accent"></div>
@@ -1152,7 +1171,7 @@
             Stages 1–3) and KAUST Mathematics Competition (KMC &amp; Academy), alongside AMC 10/12, AIME, and IMO
             foundations.</p>
           <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> Interactive Track</span>
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -1495,15 +1514,15 @@
           example — not just answers.</p>
       </div>
       <div class="res-grid">
-        <a class="res-card" href="/calculus/ch-ftc/" data-prefetch="1">
+        <a class="res-card" href="{{ _lp }}/calculus/ch-ftc/" data-prefetch="1">
           <h3 data-i18n="home.deep.h3-1">1 · Fundamental Theorem of Calculus</h3>
           <p>\(\int_a^b f(x)\,dx = F(b)-F(a)\)</p>
         </a>
-        <a class="res-card" href="/algebra/ag-quadratics/" data-prefetch="1">
+        <a class="res-card" href="{{ _lp }}/algebra/ag-quadratics/" data-prefetch="1">
           <h3 data-i18n="home.deep.h3-2">2 · Completing the Square &amp; Quadratics</h3>
           <p>\(x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}\)</p>
         </a>
-        <a class="res-card" href="/precalc/pc-trig/" data-prefetch="1">
+        <a class="res-card" href="{{ _lp }}/precalc/pc-trig/" data-prefetch="1">
           <h3 data-i18n="home.deep.h3-3">3 · The Unit Circle &amp; Exact Values</h3>
           <p>\(\sin^2\theta + \cos^2\theta = 1\)</p>
         </a>
@@ -1586,7 +1605,7 @@
           </p>
         </div>
         <div style="display:flex; gap:12px; flex-wrap:wrap">
-          <a href="/pricing/" class="btn primary" data-bilingual
+          <a href="{{ _lp }}/pricing/" class="btn primary" data-bilingual
             style="padding:10px 18px; border-radius:8px; font-weight:700; text-decoration:none; font-size:.9rem">
             <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>View Plans &amp; Pricing</span>
             <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>عرض الباقات والأسعار</span>
@@ -1612,7 +1631,7 @@
       <div class="visitor-badge">
         <span class="visitor-count" id="clipsat-visit-count" aria-live="polite">15,000+</span>
         <p class="visitor-note" data-i18n-html="home.visitors.note">Counts one visit per browser tab, site-wide — see
-          the <a href="/cookies/">Cookie Policy</a> for details.</p>
+          the <a href="{{ _lp }}/cookies/">Cookie Policy</a> for details.</p>
       </div>
     </div>
   </section>
@@ -1622,21 +1641,21 @@
 
   <!-- 3-Step Pathway Matcher Modal (Pillar 4.1) -->
   <div id="cs-pathway-modal" class="cs-pw-modal-overlay" role="dialog" aria-modal="true"
-    aria-label="Find My Curriculum Pathway">
+    aria-label="{{ 'حدد مسارك الدراسي' if pageLocale == 'ar' else 'Find My Curriculum Pathway' }}">
     <div class="cs-pw-card">
       <div class="cs-diag-head">
         <div class="cs-diag-meta">
-          <span class="cs-diag-track-badge">🧭 Find My Pathway / حدد مسارك</span>
-          <span class="cs-diag-counter" id="csPwStepCounter">Step 1 of 3</span>
+          <span class="cs-diag-track-badge">{% if pageLocale == 'ar' %}🧭 حدد مسارك الدراسي{% else %}🧭 Find My Pathway / حدد مسارك{% endif %}</span>
+          <span class="cs-diag-counter" id="csPwStepCounter">{% if pageLocale == 'ar' %}الخطوة 1 من 3{% else %}Step 1 of 3{% endif %}</span>
         </div>
-        <button type="button" class="cs-diag-close" onclick="closePathwayWizard()" aria-label="Close wizard">✕</button>
+        <button type="button" class="cs-diag-close" onclick="closePathwayWizard()" aria-label="{{ 'إغلاق' if pageLocale == 'ar' else 'Close wizard' }}">✕</button>
       </div>
 
       <div class="cs-pw-step-indicator">
-        <div class="cs-pw-step-pill active" id="pwPill1">1. Region / المنطقة</div>
-        <div class="cs-pw-step-pill" id="pwPill2">2. Curriculum / النظام</div>
-        <div class="cs-pw-step-pill" id="pwPill3">3. Grade / المرحلة</div>
-        <div class="cs-pw-step-pill" id="pwPill4">4. Pathway / مسارك</div>
+        <div class="cs-pw-step-pill active" id="pwPill1">{% if pageLocale == 'ar' %}1. المنطقة{% else %}1. Region / المنطقة{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill2">{% if pageLocale == 'ar' %}2. النظام{% else %}2. Curriculum / النظام{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill3">{% if pageLocale == 'ar' %}3. المرحلة{% else %}3. Grade / المرحلة{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill4">{% if pageLocale == 'ar' %}4. مسارك{% else %}4. Pathway / مسارك{% endif %}</div>
       </div>
 
       <div class="cs-pw-body" id="csPwBody">
@@ -1645,9 +1664,9 @@
 
       <div class="cs-diag-footer">
         <button type="button" class="cs-diag-nav-btn" id="csPwBackBtn" onclick="prevPathwayStep()"
-          style="display:none">← Previous</button>
+          style="display:none">{% if pageLocale == 'ar' %}→ السابق{% else %}← Previous{% endif %}</button>
         <div class="cs-diag-footer-spacer"></div>
-        <button type="button" class="cs-diag-nav-btn" onclick="closePathwayWizard()">Cancel</button>
+        <button type="button" class="cs-diag-nav-btn" onclick="closePathwayWizard()">{% if pageLocale == 'ar' %}إلغاء{% else %}Cancel{% endif %}</button>
       </div>
     </div>
   </div>

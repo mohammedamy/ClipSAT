@@ -2,6 +2,11 @@ package org.clipsat.app
 
 import android.content.Context
 import android.net.Uri
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -16,7 +21,8 @@ import java.io.IOException
  */
 class LocalAssetWebViewClient(
     context: Context,
-    private val onPageReady: (url: String) -> Unit
+    private val onPageReady: (url: String) -> Unit,
+    private val onRendererGone: () -> Unit = {}
 ) : WebViewClient() {
 
     private class WwwPathHandler(private val appContext: Context) : WebViewAssetLoader.PathHandler {
@@ -39,6 +45,9 @@ class LocalAssetWebViewClient(
                     return WebResourceResponse(
                         mimeTypeFor(assetPath),
                         charsetFor(assetPath),
+                        200,
+                        "OK",
+                        RESPONSE_HEADERS,
                         stream
                     )
                 } catch (_: IOException) {
@@ -116,6 +125,15 @@ class LocalAssetWebViewClient(
         if (url != null) onPageReady(url)
     }
 
+    override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+        runCatching { (view?.parent as? ViewGroup)?.removeView(view) }
+        Handler(Looper.getMainLooper()).post {
+            runCatching { view?.destroy() }
+            onRendererGone()
+        }
+        return true
+    }
+
     private fun blockedResponse(): WebResourceResponse {
         return WebResourceResponse(
             "text/plain",
@@ -131,5 +149,8 @@ class LocalAssetWebViewClient(
         const val APP_DOMAIN = "appassets.androidplatform.net"
         const val START_URL_EN = "https://$APP_DOMAIN/"
         const val START_URL_AR = "https://$APP_DOMAIN/ar/"
+        private val RESPONSE_HEADERS = mapOf(
+            "Access-Control-Allow-Origin" to "https://$APP_DOMAIN"
+        )
     }
 }

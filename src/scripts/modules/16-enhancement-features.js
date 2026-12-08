@@ -219,6 +219,11 @@
 
 
   /* ── 65: STICKY NOTES ── */
+  function _isArEnh() {
+    return (document.documentElement.lang === 'ar') ||
+      (document.documentElement.dir === 'rtl') ||
+      (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar');
+  }
   var NOTE_KEY = 'clipsat_notes';
   function _loadNotes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch (e) { return {}; } }
   function _saveNote(id, text) { var n = _loadNotes(); if (text) n[id] = text; else delete n[id]; localStorage.setItem(NOTE_KEY, JSON.stringify(n)); }
@@ -228,11 +233,13 @@
     var text = a.querySelector('textarea').value.trim();
     _saveNote(id, text);
     var btn = document.querySelector('.ch-note-btn[data-id="' + id + '"]');
-    if (btn) { btn.textContent = text ? '📝 Note ✓' : '📝 Add note'; btn.classList.toggle('has-note', !!text); }
+    var ar = _isArEnh();
+    if (btn) { btn.textContent = text ? (ar ? '📝 ملاحظة ✓' : '📝 Note ✓') : (ar ? '📝 أضف ملاحظة' : '📝 Add note'); btn.classList.toggle('has-note', !!text); }
     a.classList.remove('open');
   };
   function _injectNoteButtons() {
     var notes = _loadNotes();
+    var ar = _isArEnh();
     document.querySelectorAll('section.chapter').forEach(function (sec) {
       var id = sec.id; if (!id || document.querySelector('.ch-note-btn[data-id="' + id + '"]')) return;
       var chead = sec.querySelector('.chead'); if (!chead) return;
@@ -240,13 +247,13 @@
       var btn = document.createElement('button');
       btn.className = 'ch-note-btn' + (hasNote ? ' has-note' : '');
       btn.setAttribute('data-id', id);
-      btn.textContent = hasNote ? '📝 Note ✓' : '📝 Add note';
+      btn.textContent = hasNote ? (ar ? '📝 ملاحظة ✓' : '📝 Note ✓') : (ar ? '📝 أضف ملاحظة' : '📝 Add note');
       btn.setAttribute('onclick', 'toggleNote("' + id + '")');
       chead.appendChild(btn);
       var areaDiv = document.createElement('div');
       areaDiv.className = 'ch-note-area'; areaDiv.id = 'note-area-' + id;
-      areaDiv.innerHTML = '<textarea placeholder="Add your notes for this chapter..."></textarea>'
-        + '<button class="note-save" onclick="saveNote(\'' + id + '\')">Save</button>';
+      areaDiv.innerHTML = '<textarea placeholder="' + (ar ? 'أضف ملاحظاتك لهذا الفصل...' : 'Add your notes for this chapter...') + '"></textarea>'
+        + '<button class="note-save" onclick="saveNote(\'' + id + '\')">' + (ar ? 'حفظ' : 'Save') + '</button>';
       chead.after(areaDiv);
     });
   }

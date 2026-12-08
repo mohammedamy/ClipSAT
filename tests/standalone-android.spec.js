@@ -209,4 +209,231 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
 
     await context.close();
   });
+
+  test('Mobile Lesson Layout (Portrait 393x852 & Landscape 852x393, EN & AR): zero blank gap between Chapters box and lesson content, and drawer opens/closes cleanly', async ({ browser }) => {
+    for (const vp of [{ width: 393, height: 852 }, { width: 852, height: 393 }]) {
+      for (const route of ['/sat/sat-linear/', '/ar/qudrat/qud-algebra/']) {
+        const context = await browser.newContext({ viewport: vp });
+        const page = await context.newPage();
+        const externalRequests = [];
+        await injectMockNativeBridge(page, { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true });
+        await mountOfflineAssetRouter(page, externalRequests);
+
+        await page.goto('https://appassets.androidplatform.net' + route, { waitUntil: 'networkidle' });
+        await page.waitForSelector('#rail-toggle-btn');
+
+        const closedLayout = await page.evaluate(() => {
+          const btn = document.getElementById('rail-toggle-btn');
+          const rail = document.querySelector('aside.rail');
+          const content = document.querySelector('.calc-body > .content');
+          const br = btn.getBoundingClientRect();
+          const cr = content.getBoundingClientRect();
+          const rcs = getComputedStyle(rail);
+          const bcs = getComputedStyle(btn);
+          return {
+            btnVisible: bcs.display !== 'none' && br.height > 20,
+            railDisplay: rcs.display,
+            gap: Math.round(cr.top - br.bottom),
+            contentTopBeforeOpen: Math.round(cr.top),
+          };
+        });
+
+        expect(closedLayout.btnVisible, `${route} ${vp.width}x${vp.height}`).toBe(true);
+        expect(closedLayout.railDisplay, `${route} closed rail must be display:none`).toBe('none');
+        expect(closedLayout.gap, `${route} gap too small`).toBeGreaterThanOrEqual(0);
+        expect(closedLayout.gap, `${route} blank gap must be <= 24px`).toBeLessThanOrEqual(24);
+
+        await page.locator('#rail-toggle-btn').click();
+        const openLayout = await page.evaluate(() => {
+          const rail = document.querySelector('aside.rail');
+          const content = document.querySelector('.calc-body > .content');
+          const rcs = getComputedStyle(rail);
+          return {
+            hasOpen: rail.classList.contains('rail-open'),
+            railDisplay: rcs.display,
+            railPos: rcs.position,
+            contentTopAfterOpen: Math.round(content.getBoundingClientRect().top),
+          };
+        });
+
+        expect(openLayout.hasOpen).toBe(true);
+        expect(openLayout.railDisplay).toBe('flex');
+        expect(openLayout.railPos).toBe('fixed');
+        expect(openLayout.contentTopAfterOpen).toBe(closedLayout.contentTopBeforeOpen);
+
+        const targetLink = page.locator('aside.rail a[data-target]').nth(1);
+        const expectedHref = await targetLink.getAttribute('href');
+        await targetLink.click();
+        await page.waitForURL('**' + expectedHref);
+        expect(externalRequests).toEqual([]);
+
+        await context.close();
+      }
+    }
+  });
+
+  test('CBT Simulator: Practice Check Answer, Show Answer, SPR & Large-Bank Virtualization (EN & AR, zero 404/console errors)', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 393, height: 852 } });
+    const page = await context.newPage();
+    const externalRequests = [];
+    const failedAssets = [];
+    const pageErrors = [];
+    const consoleErrors = [];
+
+    await injectMockNativeBridge(page, { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true });
+    await page.route('**/*', async (route) => {
+      const urlStr = route.request().url();
+      if (urlStr.startsWith('data:') || urlStr.startsWith('blob:') || urlStr === 'about:blank') {
+        return route.continue();
+      }
+      let parsed;
+      try {
+        parsed = new URL(urlStr);
+      } catch (_e) {
+        return route.abort('failed');
+      }
+      if (parsed.hostname !== 'appassets.androidplatform.net') {
+        externalRequests.push(urlStr);
+        return route.abort('internetdisconnected');
+      }
+      const filePath = resolveAsset(parsed.pathname);
+      if (!filePath) {
+        failedAssets.push(parsed.pathname);
+        return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      return route.fulfill({
+        status: 200,
+        contentType: MIME[ext] || 'application/octet-stream',
+        body: fs.readFileSync(filePath),
+      });
+    });
+
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+
+    // 1. Standard SAT CBT -> virtualized single card -> Practice Mode -> Check Answer -> Blank Show Answer -> Submit
+    await page.goto('https://appassets.androidplatform.net/sat/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => window.openMockExam('sat', 0));
+    await page.waitForSelector('#mock-exam-overlay.show .mock-q', { timeout: 12000 });
+
+    const stdStats = await page.evaluate(() => {
+      const b = document.getElementById('mock-exam-body');
+      return {
+        qCards: b ? b.querySelectorAll('.mock-q').length : 0,
+        allNodes: b ? b.querySelectorAll('*').length : 0,
+        hasDataPoolAttr: b ? b.hasAttribute('data-pool') : true,
+      };
+    });
+    expect(stdStats.qCards).toBe(1);
+    expect(stdStats.allNodes).toBeLessThan(600);
+    expect(stdStats.hasDataPoolAttr).toBe(false);
+
+    // Switch from Timed Testing Mode -> Practice Mode
+    await page.locator('#cbt-mode-switch-btn').click();
+    await expect(page.locator('#mock-exam-body .cbt-check-ans-btn')).toBeVisible();
+
+    // Select a choice (or enter SPR if Q1 happens to be SPR) and click Check Answer
+    const q1HasChoice = (await page.locator('#mock-exam-body .mock-choice-row').count()) > 0;
+    if (q1HasChoice) {
+      await page.locator('#mock-exam-body .mock-choice-row').first().click();
+    } else {
+      await page.locator('#mock-exam-body .mock-spr-input').fill('5');
+    }
+    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
+    expect(await page.evaluate(() => (window.__csTestHaptics || []).length)).toBeGreaterThan(0);
+
+    // Advance to Q2, click Check Answer while blank -> Show Answer
+    await page.locator('#mock-exam-footer .cbt-nav-primary').click();
+    await page.waitForSelector('#mock-q-1');
+    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await expect(page.locator('#mock-exam-body .cbt-reveal-ans-btn')).toBeVisible();
+    await page.locator('#mock-exam-body .cbt-reveal-ans-btn').click();
+    await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
+
+    // Submit Stage 1 -> transitions to Module 2 (still virtualized to 1 card), then submit Stage 2 -> 44 merged Qs + report
+    await page.evaluate(() => window.submitMockExam && window.submitMockExam());
+    await expect(page.locator('#mock-exam-title')).toContainText(/Module 2/i);
+    expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(1);
+    await page.evaluate(() => window.submitMockExam && window.submitMockExam());
+    await expect(page.locator('#cbt-results-hero')).toBeVisible();
+    expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(44);
+    await page.evaluate(() => window.exitMockExam && window.exitMockExam());
+
+    // 2. Large SAT Bank CBT (770 items) -> opens directly in untimed Practice Mode & strictly virtualized
+    await page.evaluate(() => window.openSatBankCBT('easy'));
+    await page.waitForSelector('#mock-exam-overlay.show .mock-q', { timeout: 12000 });
+    const satBankStats = await page.evaluate(() => {
+      const b = document.getElementById('mock-exam-body');
+      const timer = document.getElementById('mock-exam-timer');
+      const pill = document.querySelector('#mock-exam-footer .cbt-q-pill');
+      return {
+        qCards: b ? b.querySelectorAll('.mock-q').length : 0,
+        allNodes: b ? b.querySelectorAll('*').length : 0,
+        hasDataPoolAttr: b ? b.hasAttribute('data-pool') : true,
+        timerText: timer ? timer.textContent : '',
+        pillText: pill ? pill.textContent : '',
+      };
+    });
+    expect(satBankStats.qCards).toBe(1);
+    expect(satBankStats.allNodes).toBeLessThan(600);
+    expect(satBankStats.hasDataPoolAttr).toBe(false);
+    expect(satBankStats.timerText).toMatch(/Practice/i);
+    expect(satBankStats.pillText).toMatch(/770/);
+
+    const satHasChoice = (await page.locator('#mock-exam-body .mock-choice-row').count()) > 0;
+    if (satHasChoice) {
+      await page.locator('#mock-exam-body .mock-choice-row').first().click();
+    } else {
+      await page.locator('#mock-exam-body .mock-spr-input').fill('12');
+    }
+    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
+
+    // Navigate next & prev and confirm feedback persists on Q1
+    await page.locator('#mock-exam-footer .cbt-nav-primary').click();
+    await page.waitForSelector('#mock-q-1');
+    await page.locator('#mock-exam-footer .cbt-nav-btn', { hasText: /Previous/i }).click();
+    await page.waitForSelector('#mock-q-0 .mock-res-feedback');
+
+    // Submit attempted SAT bank item cleanly (1 card instead of 770)
+    await page.evaluate(() => window.submitMockExam && window.submitMockExam());
+    await expect(page.locator('#cbt-results-hero')).toBeVisible();
+    expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(1);
+    await page.evaluate(() => window.exitMockExam && window.exitMockExam());
+
+    // 3. Arabic Qudrat Large Bank Pack (q6 -> 1,900 Qs) -> RTL, Practice Mode, < 600 DOM nodes, Check Answer & Submit
+    await page.goto('https://appassets.androidplatform.net/ar/qudrat/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => window.openQudratBankCBT('q6'));
+    await page.waitForSelector('#mock-exam-overlay.show .mock-q', { timeout: 12000 });
+    const qudStats = await page.evaluate(() => {
+      const b = document.getElementById('mock-exam-body');
+      const pill = document.querySelector('#mock-exam-footer .cbt-q-pill');
+      return {
+        qCards: b ? b.querySelectorAll('.mock-q').length : 0,
+        allNodes: b ? b.querySelectorAll('*').length : 0,
+        hasDataPoolAttr: b ? b.hasAttribute('data-pool') : true,
+        pillText: pill ? pill.textContent : '',
+      };
+    });
+    expect(qudStats.qCards).toBe(1);
+    expect(qudStats.allNodes).toBeLessThan(600);
+    expect(qudStats.hasDataPoolAttr).toBe(false);
+    expect(qudStats.pillText).toMatch(/1900/);
+
+    await page.locator('#mock-exam-body .mock-choice-row').first().click();
+    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
+    await page.evaluate(() => window.submitMockExam && window.submitMockExam());
+    await expect(page.locator('#cbt-results-hero')).toBeVisible();
+
+    expect(failedAssets).toEqual([]);
+    expect(externalRequests).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    await context.close();
+  });
 });

@@ -7,10 +7,14 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.view.HapticFeedbackConstants
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import org.json.JSONObject
@@ -21,6 +25,14 @@ class ClipSATJsBridge(
     private val onCanInterceptBackChanged: (Boolean) -> Unit
 ) {
     private var printWebView: WebView? = null
+    @Volatile
+    private var cachedProfile: DeviceProfile = computeDeviceProfile()
+
+    fun refreshDeviceProfile(): DeviceProfile {
+        val updated = runCatching { computeDeviceProfile() }.getOrDefault(cachedProfile)
+        cachedProfile = updated
+        return updated
+    }
 
     fun computeDeviceProfile(): DeviceProfile {
         val res = activity.resources
@@ -42,80 +54,115 @@ class ClipSATJsBridge(
 
     @JavascriptInterface
     fun getDeviceProfileJson(): String {
-        val p = computeDeviceProfile()
-        return JSONObject()
-            .put("formFactor", p.formFactor)
-            .put("lowRam", p.lowRam)
-            .put("isTv", p.isTv)
-            .put("isTablet", p.isTablet)
-            .put("hasTouch", p.hasTouch)
-            .put("apiLevel", Build.VERSION.SDK_INT)
-            .toString()
+        val p = cachedProfile
+        return runCatching {
+            JSONObject()
+                .put("formFactor", p.formFactor)
+                .put("lowRam", p.lowRam)
+                .put("isTv", p.isTv)
+                .put("isTablet", p.isTablet)
+                .put("hasTouch", p.hasTouch)
+                .put("apiLevel", Build.VERSION.SDK_INT)
+                .toString()
+        }.getOrDefault("""{"formFactor":"mobile","lowRam":false,"isTv":false,"isTablet":false,"hasTouch":true}""")
     }
 
     @JavascriptInterface
     fun hapticTick(kind: String?) {
-        val p = computeDeviceProfile()
+        val p = cachedProfile
         if (p.isTv || !p.hasTouch) return
-        activity.runOnUiThread {
-            val constant = when (kind) {
-                "success" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    HapticFeedbackConstants.CONFIRM
-                } else {
-                    HapticFeedbackConstants.VIRTUAL_KEY
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val constant = when (kind) {
+                        "success" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                            HapticFeedbackConstants.CONFIRM
+                        } else {
+                            HapticFeedbackConstants.VIRTUAL_KEY
+                        }
+                        "heavy" -> HapticFeedbackConstants.LONG_PRESS
+                        else -> HapticFeedbackConstants.CLOCK_TICK
+                    }
+                    webView.performHapticFeedback(constant)
                 }
-                "heavy" -> HapticFeedbackConstants.LONG_PRESS
-                else -> HapticFeedbackConstants.CLOCK_TICK
             }
-            webView.performHapticFeedback(constant)
         }
     }
 
     @JavascriptInterface
     fun printCurrentPage(jobName: String?) {
-        val p = computeDeviceProfile()
+        val p = cachedProfile
         if (p.isTv) return
         val safeTitle = sanitizeJobName(jobName)
-        activity.runOnUiThread {
-            val printManager = activity.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return@runOnUiThread
-            val adapter = webView.createPrintDocumentAdapter(safeTitle)
-            printManager.print(safeTitle, adapter, PrintAttributes.Builder().build())
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val printManager = activity.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return@runOnUiThread
+                    val adapter = webView.createPrintDocumentAdapter(safeTitle)
+                    printManager.print(safeTitle, adapter, PrintAttributes.Builder().build())
+                }
+            }
         }
     }
 
     @JavascriptInterface
     fun printHtmlDocument(jobName: String?, htmlContent: String?) {
-        val p = computeDeviceProfile()
+        val p = cachedProfile
         if (p.isTv || htmlContent.isNullOrBlank()) return
         val safeTitle = sanitizeJobName(jobName)
-        activity.runOnUiThread {
-            val offscreen = WebView(activity)
-            offscreen.settings.javaScriptEnabled = false
-            offscreen.settings.allowFileAccess = false
-            offscreen.settings.allowContentAccess = false
-            offscreen.webViewClient = object : WebViewClient() {
-                override fun onPageFinished(view: WebView?, url: String?) {
-                    val printManager = activity.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
-                    val adapter = offscreen.createPrintDocumentAdapter(safeTitle)
-                    printManager.print(safeTitle, adapter, PrintAttributes.Builder().build())
-                    printWebView = null
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val offscreen = WebView(activity)
+                    offscreen.settings.javaScriptEnabled = false
+                    offscreen.settings.allowFileAccess = false
+                    offscreen.settings.allowContentAccess = false
+                    offscreen.webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView?, url: String?) {
+                            if (activity.isFinishing || activity.isDestroyed) return
+                            runCatching {
+                                val printManager = activity.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
+                                val adapter = offscreen.createPrintDocumentAdapter(safeTitle)
+                                printManager.print(safeTitle, adapter, PrintAttributes.Builder().build())
+                            }
+                            if (printWebView === offscreen) printWebView = null
+                        }
+
+                        override fun onRenderProcessGone(
+                            view: WebView?,
+                            detail: RenderProcessGoneDetail?
+                        ): Boolean {
+                            runCatching { (view?.parent as? ViewGroup)?.removeView(view) }
+                            Handler(Looper.getMainLooper()).post {
+                                runCatching { view?.destroy() }
+                                if (printWebView === view) printWebView = null
+                            }
+                            return true
+                        }
+                    }
+                    printWebView = offscreen
+                    offscreen.loadDataWithBaseURL(
+                        "https://${LocalAssetWebViewClient.APP_DOMAIN}/",
+                        htmlContent,
+                        "text/html",
+                        "utf-8",
+                        null
+                    )
                 }
             }
-            printWebView = offscreen
-            offscreen.loadDataWithBaseURL(
-                "https://${LocalAssetWebViewClient.APP_DOMAIN}/",
-                htmlContent,
-                "text/html",
-                "utf-8",
-                null
-            )
         }
     }
 
     @JavascriptInterface
     fun setCanInterceptBack(enabled: Boolean) {
-        activity.runOnUiThread {
-            onCanInterceptBackChanged(enabled)
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching { onCanInterceptBackChanged(enabled) }
+            }
         }
     }
 

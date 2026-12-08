@@ -18,103 +18,128 @@ function filterCatalog(cat, btn) {
   }
 }
 
+function _isArHome() {
+  return window.CLIPSAT_LOCALE === 'ar' ||
+    Boolean(window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') ||
+    Boolean(typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar');
+}
+
 /* ══ MENA School System Pathway Navigator ══ */
 var PATHWAYS = {
   saudi: {
     name: 'Saudi Arabia & GCC National/Bilingual Pathway (المسار السعودي والخليجي)',
+    nameAr: 'المسار السعودي والخليجي (الوطني وثنائي اللغة)',
     grade: 'Grades 10–12 / الأول إلى الثالث الثانوي',
+    gradeAr: 'الصف الأول إلى الثالث الثانوي',
     desc: 'Designed for students and graduates in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat Quant & Verbal, Post-Graduate Qudrat PGAT Quant & Verbal, & SAAT Tahsili) in Arabic or English, alongside secondary school mathematics.',
+    descAr: 'مصمم لطلاب وخريجي المملكة والخليج المستعدين لاختبارات قياس المعيارية (القدرات العامة كمي ولفظي، قدرات الجامعيين كمي ولفظي، والتحصيلي العلمي) بالعربية أو الإنجليزية مع تأسيس الرياضيات.',
     tracks: [
-      { id: 'qudrat', code: 'GAT', name: 'GAT Qudrat Quant', tag: 'القدرات الكمي' },
-      { id: 'qudratv', code: 'GAT-V', name: 'GAT Qudrat Verbal', tag: 'القدرات اللفظي' },
-      { id: 'pgat', code: 'PGAT', name: 'PGAT Quant & Logic', tag: 'قدرات الجامعيين كمي' },
-      { id: 'pgatv', code: 'PGAT-V', name: 'PGAT Verbal & Critical', tag: 'قدرات الجامعيين لفظي' },
-      { id: 'tahsili', code: 'SAAT', name: 'SAAT Tahsili Math', tag: 'تحصيلي ثانوي' },
-      { id: 'geo', code: 'GEOM', name: 'Geometry & Mensuration', tag: 'الهندسة والقياس' },
-      { id: 'algebra', code: 'ALG-1', name: 'Algebra Foundations', tag: 'الجبر التأسيسي' }
+      { id: 'qudrat', code: 'قدرات', name: 'GAT Qudrat Quant', nameAr: 'القدرات العامة — الكمي', tag: 'القدرات الكمي', tagAr: 'القدرات الكمي' },
+      { id: 'qudratv', code: 'لفظي', name: 'GAT Qudrat Verbal', nameAr: 'القدرات العامة — اللفظي', tag: 'القدرات اللفظي', tagAr: 'القدرات اللفظي' },
+      { id: 'pgat', code: 'PGAT', name: 'PGAT Quant & Logic', nameAr: 'قدرات الجامعيين — كمي ومنطق', tag: 'قدرات الجامعيين كمي', tagAr: 'قدرات الجامعيين كمي' },
+      { id: 'pgatv', code: 'PGAT-V', name: 'PGAT Verbal & Critical', nameAr: 'قدرات الجامعيين — لفظي ونقدي', tag: 'قدرات الجامعيين لفظي', tagAr: 'قدرات الجامعيين لفظي' },
+      { id: 'tahsili', code: 'تحصيلي', name: 'SAAT Tahsili Math', nameAr: 'التحصيلي العلمي — الرياضيات', tag: 'تحصيلي ثانوي', tagAr: 'تحصيلي ثانوي' },
+      { id: 'tahphys', code: 'فيزياء', name: 'SAAT Physics', nameAr: 'التحصيلي العلمي — الفيزياء', tag: 'فيزياء', tagAr: 'فيزياء' },
+      { id: 'tahchem', code: 'كيمياء', name: 'SAAT Chemistry', nameAr: 'التحصيلي العلمي — الكيمياء', tag: 'كيمياء', tagAr: 'كيمياء' },
+      { id: 'tahbio', code: 'أحياء', name: 'SAAT Biology', nameAr: 'التحصيلي العلمي — الأحياء', tag: 'أحياء', tagAr: 'أحياء' }
     ],
     features: 'Non-calculator mental arithmetic drills, Quantitative Comparison (قارن بين القيمة الأولى والثانية) practice, and integrated Bilingual Math Glossary tooltips.',
+    featuresAr: 'تدريبات الحساب الذهني بدون آلة حاسبة، المقارنات الكمية، اختبارات المحاكاة المحوسبة، والقاموس الرياضي الثنائي.',
     cat: 'national'
   },
   american: {
     name: 'American High School Diploma (SAT · AP · ACT · EST)',
+    nameAr: 'الدبلومة الأمريكية (SAT · AP · ACT · EST)',
     grade: 'Grades 9–12 / High School Diploma',
+    gradeAr: 'الصفوف 9–12 · المرحلة الثانوية',
     desc: 'Comprehensive US curriculum pathway mapping to College Board Digital SAT, Advanced Placement (AP) courses, ACT, and the Egyptian Scholastic Test (EST I & II).',
+    descAr: 'مسار متكامل لطلاب الدبلومة الأمريكية يشمل اختبار Digital SAT ودورات AP واختبارات ACT وEST I & II مع شروحات وخطط عربية.',
     tracks: [
-      { id: 'sat', code: 'SAT', name: 'Digital SAT Math', tag: 'College Board' },
-      { id: 'apab', code: 'AP-AB', name: 'AP Calculus AB', tag: 'College Board' },
-      { id: 'apbc', code: 'AP-BC', name: 'AP Calculus BC', tag: 'College Board' },
-      { id: 'apstats', code: 'AP-STAT', name: 'AP Statistics', tag: 'College Board' },
-      { id: 'act', code: 'ACT', name: 'ACT Mathematics', tag: 'Enhanced 4-Choice' },
-      { id: 'est', code: 'EST-1', name: 'EST I Math', tag: 'Egypt Diploma' }
+      { id: 'sat', code: 'SAT', name: 'Digital SAT Math', nameAr: 'رياضيات SAT الرقمي', tag: 'College Board', tagAr: 'عربي + إنجليزي' },
+      { id: 'apab', code: 'AP-AB', name: 'AP Calculus AB', nameAr: 'التفاضل والتكامل AP Calc AB', tag: 'College Board', tagAr: 'منهج دولي' },
+      { id: 'apbc', code: 'AP-BC', name: 'AP Calculus BC', nameAr: 'التفاضل والتكامل AP Calc BC', tag: 'College Board', tagAr: 'منهج دولي' },
+      { id: 'apstats', code: 'AP-STAT', name: 'AP Statistics', nameAr: 'الإحصاء AP Statistics', tag: 'College Board', tagAr: 'منهج دولي' },
+      { id: 'act', code: 'ACT', name: 'ACT Mathematics', nameAr: 'رياضيات ACT', tag: 'Enhanced 4-Choice', tagAr: 'منهج دولي' },
+      { id: 'est', code: 'EST-1', name: 'EST I Math', nameAr: 'رياضيات EST I (مصر)', tag: 'Egypt Diploma', tagAr: 'دبلومة مصر' }
     ],
     features: 'Adaptive Digital SAT simulation, Desmos scientific/graphing calculator access, and authentic Student-Produced Response (SPR) grid-in problem sets.',
+    featuresAr: 'محاكي SAT التكيفي، حاسبة علمية وبيانية مدمجة دون إنترنت، وتدريبات الإدخال المباشر للأرقام.',
     cat: 'tests'
   },
   british: {
     name: 'British International (Pearson Edexcel & Cambridge IGCSE / A-Level)',
+    nameAr: 'النظام البريطاني (كامبريدج وإدكسل IGCSE / A-Level)',
     grade: 'Years 10–13 / Key Stages 4 & 5',
+    gradeAr: 'السنوات 10–13 (المراحل KS4 و KS5)',
     desc: 'Complete British syllabus coverage across all Pearson Edexcel IGCSE exams (4MA1 Foundation & Higher, Modular 4XMA1, Mathematics B 4MB1, Further Pure 4PM1) and Cambridge 0580, 0606 & 9709 AS/A2.',
+    descAr: 'تغطية كاملة لمناهج كامبريدج وإدكسل الدولية من التأسيسي حتى مستوى A-Level والبحتة والميكانيكا والإحصاء.',
     tracks: [
-      { id: 'edexcel-4ma1-f', code: '4MA1-F', name: 'Edexcel 4MA1 Foundation', tag: 'Papers 1F & 2F' },
-      { id: 'edexcel-4ma1-h', code: '4MA1-H', name: 'Edexcel 4MA1 Higher', tag: 'Papers 1H & 2H' },
-      { id: 'edexcel-4xma1', code: '4XMA1', name: 'Edexcel Modular 4XMA1', tag: 'Units 4WM1 & 4WM2' },
-      { id: 'edexcel-4mb1', code: '4MB1', name: 'Edexcel Math B (4MB1)', tag: 'Matrices & Cubics' },
-      { id: 'edexcel-4pm1', code: '4PM1', name: 'Edexcel Further Pure 4PM1', tag: 'Papers 1 & 2' },
-      { id: 'igcse', code: '0580', name: 'Cambridge IGCSE Math', tag: 'Core & Extended' },
-      { id: 'addmath', code: '0606', name: 'Cambridge Additional Maths', tag: '0606 / 4PM1' },
-      { id: 'aslevel', code: 'A.S.', name: 'AS Level Math (9709 / IAL)', tag: 'P1, P2, M, S1' },
-      { id: 'a2level', code: 'AL2', name: 'A2 Level Math (9709 / IAL)', tag: 'P3, P4, M, S2' },
-      { id: 'alevel-p1', code: 'P1', name: 'Pure 1 (9709/1 · WMA11)', tag: 'AS Pure Core' },
-      { id: 'alevel-p2', code: 'P2', name: 'Pure 2 (9709/2 · WMA12)', tag: 'Logs & Iteration' },
-      { id: 'alevel-p3', code: 'P3', name: 'Pure 3 & 4 (WMA13/14)', tag: 'AL2 Core' },
-      { id: 'alevel-m', code: 'M', name: 'Mechanics (Paper 4 · M1/M2)', tag: 'WME01 & WME02' },
-      { id: 'alevel-s1', code: 'S1', name: 'Statistics 1 (Paper 5 · WST01)', tag: 'Binomial & Normal' },
-      { id: 'alevel-s2', code: 'S2', name: 'Statistics 2 (Paper 6 · WST02)', tag: 'Poisson & Tests' }
+      { id: 'edexcel-4ma1-f', code: '4MA1-F', name: 'Edexcel 4MA1 Foundation', nameAr: 'إدكسل 4MA1 التأسيسي', tag: 'Papers 1F & 2F', tagAr: 'أوراق 1F و 2F' },
+      { id: 'edexcel-4ma1-h', code: '4MA1-H', name: 'Edexcel 4MA1 Higher', nameAr: 'إدكسل 4MA1 المتقدم', tag: 'Papers 1H & 2H', tagAr: 'أوراق 1H و 2H' },
+      { id: 'edexcel-4xma1', code: '4XMA1', name: 'Edexcel Modular 4XMA1', nameAr: 'إدكسل المعياري 4XMA1', tag: 'Units 4WM1 & 4WM2', tagAr: 'وحدات 4WM1/2' },
+      { id: 'edexcel-4mb1', code: '4MB1', name: 'Edexcel Math B (4MB1)', nameAr: 'إدكسل رياضيات B (4MB1)', tag: 'Matrices & Cubics', tagAr: 'الورقة 1 و 2' },
+      { id: 'edexcel-4pm1', code: '4PM1', name: 'Edexcel Further Pure 4PM1', nameAr: 'إدكسل البحتة 4PM1', tag: 'Papers 1 & 2', tagAr: 'الورقة 1 و 2' },
+      { id: 'igcse', code: '0580', name: 'Cambridge IGCSE Math', nameAr: 'كامبريدج IGCSE 0580', tag: 'Core & Extended', tagAr: 'عادي ومتقدم' },
+      { id: 'addmath', code: '0606', name: 'Cambridge Additional Maths', nameAr: 'الرياضيات الإضافية 0606', tag: '0606 / 4PM1', tagAr: '0606 / 4PM1' },
+      { id: 'aslevel', code: 'A.S.', name: 'AS Level Math (9709 / IAL)', nameAr: 'المستوى التكميلي AS', tag: 'P1, P2, M, S1', tagAr: 'P1, P2, M, S1' },
+      { id: 'a2level', code: 'AL2', name: 'A2 Level Math (9709 / IAL)', nameAr: 'المستوى المتقدم A2', tag: 'P3, P4, M, S2', tagAr: 'P3, P4, M, S2' }
     ],
     features: 'Multi-part structured questions (a, b, c), official [M1/A1/B1] mark schemes, Paper 1 non-calculator vs. Paper 2 calculator guidance, 120 printable papers & CBT simulators.',
+    featuresAr: 'مسائل متعددة الفقرات مع نماذج التصحيح الرسمية [M1/A1/B1] وتمييز أوراق الحاسبة من غير الحاسبة.',
     cat: 'igcse-edexcel'
   },
   ib: {
     name: 'International Baccalaureate (IB MYP & DP · AA / AI · SL / HL / Paper 3)',
+    nameAr: 'البكالوريا الدولية (IB MYP & DP · AA / AI · SL / HL)',
     grade: 'IB Middle Years (MYP 4–5) & Diploma (DP Years 1–2)',
+    gradeAr: 'السنوات المتوسطة MYP 4–5 والدبلوما DP 1–2',
     desc: 'Complete inquiry-led IB suite: MYP Standard & Extended digital eAssessment (Criteria A–D), DP Analysis & Approaches (AA SL/HL), Applications & Interpretation (AI SL/HL), and 75-minute HL Paper 3 investigations.',
+    descAr: 'منظومة IB الكاملة: التقييم الرقمي لسنوات MYP ومسارات التحليل والطرق AA والتطبيقات والتفسير AI والورقة الثالثة HL.',
     tracks: [
-      { id: 'ib-myp', code: 'MYP', name: 'IB MYP Standard & Extended', tag: 'Criteria A–D (120m)' },
-      { id: 'ib-aa-sl', code: 'AA-SL', name: 'IB AA SL (Paper 1 & 2)', tag: 'No-GDC P1 + GDC P2' },
-      { id: 'ib-ai-sl', code: 'AI-SL', name: 'IB AI SL (Paper 1 & 2)', tag: 'Voronoi · GDC Modeling' },
-      { id: 'ib-aa-hl', code: 'AA-HL', name: 'IB AA HL (Papers 1–3)', tag: 'Proofs · Maclaurin · DEs' },
-      { id: 'ib-ai-hl', code: 'AI-HL', name: 'IB AI HL (Papers 1–3)', tag: 'Markov · Graphs · Phase' },
-      { id: 'ib-hl-p3', code: 'HL-P3', name: 'HL Paper 3 Investigation Lab', tag: '75 Min · 55 Marks' }
+      { id: 'ib-myp', code: 'MYP', name: 'IB MYP Standard & Extended', nameAr: 'IB MYP (عادي ومتقدم)', tag: 'Criteria A–D (120m)', tagAr: 'معايير A–D' },
+      { id: 'ib-aa-sl', code: 'AA-SL', name: 'IB AA SL (Paper 1 & 2)', nameAr: 'IB التحليل والطرق AA SL', tag: 'No-GDC P1 + GDC P2', tagAr: 'P1 و P2' },
+      { id: 'ib-ai-sl', code: 'AI-SL', name: 'IB AI SL (Paper 1 & 2)', nameAr: 'IB التطبيقات والتفسير AI SL', tag: 'Voronoi · GDC Modeling', tagAr: 'P1 و P2' },
+      { id: 'ib-aa-hl', code: 'AA-HL', name: 'IB AA HL (Papers 1–3)', nameAr: 'IB التحليل والطرق AA HL', tag: 'Proofs · Maclaurin · DEs', tagAr: 'الأوراق 1–3' },
+      { id: 'ib-ai-hl', code: 'AI-HL', name: 'IB AI HL (Papers 1–3)', nameAr: 'IB التطبيقات والتفسير AI HL', tag: 'Markov · Graphs · Phase', tagAr: 'الأوراق 1–3' },
+      { id: 'ib-hl-p3', code: 'HL-P3', name: 'HL Paper 3 Investigation Lab', nameAr: 'الورقة الثالثة HL Paper 3', tag: '75 Min · 55 Marks', tagAr: '75 دقيقة' }
     ],
     features: 'Paper 1 (non-calculator AA) and Paper 2/3 (GDC) simulations, 120+ printable IB exams, Criterion B/D rubrics, and authentic Paper 3 multi-part investigations.',
+    featuresAr: 'تدريبات الورقة 1 بدون حاسبة والورقتين 2 و3 بالحاسبة مع اختبارات تحكيم المعايير.',
     cat: 'ib'
   },
   stem: {
     name: 'Advanced STEM, Olympiad (NSMO & KAUST) & AI / Data Science Foundations',
+    nameAr: 'الأولمبياد العلمي (نسما وكاوست) والرياضيات الجامعية والذكاء الاصطناعي',
     grade: 'Advanced High School & University Prep',
+    gradeAr: 'المرحلة المتقدمة والجامعة',
     desc: 'Advanced mathematics for ambitious students competing in Saudi NSMO (أولمبياد نسما الوطني — موهبة), KAUST Mathematics Competition (KMC & KAUST Academy), AMC 10/12, or mastering Linear Algebra and AI foundations.',
+    descAr: 'رياضيات متقدمة لطلاب أولمبياد نسما الوطني (موهبة) ومسابقة جامعة كاوست KMC والجبر الخطي ورياضيات الذكاء الاصطناعي.',
     tracks: [
-      { id: 'olympiad', code: 'OLYMP', name: 'Olympiad · NSMO & KAUST', tag: 'NSMO · KMC · IMO' },
-      { id: 'linalg', code: '[A]', name: 'Linear Algebra', tag: 'Vectors & Matrices' },
-      { id: 'mathai', code: 'AI', name: 'Math for AI', tag: 'Machine Learning' },
-      { id: 'mvc', code: '∇', name: 'Multivariable Calculus', tag: 'Vector Fields' },
-      { id: 'odes', code: 'dy/dx', name: 'Differential Equations', tag: 'Modeling' }
+      { id: 'olympiad', code: 'OLYMP', name: 'Olympiad · NSMO & KAUST', nameAr: 'الأولمبياد · نسما وكاوست', tag: 'NSMO · KMC · IMO', tagAr: 'محتوى عربي كامل' },
+      { id: 'linalg', code: '[A]', name: 'Linear Algebra', nameAr: 'الجبر الخطي', tag: 'Vectors & Matrices', tagAr: 'جامعي' },
+      { id: 'mathai', code: 'AI', name: 'Math for AI', nameAr: 'رياضيات الذكاء الاصطناعي', tag: 'Machine Learning', tagAr: 'تطبيقي' },
+      { id: 'mvc', code: '∇', name: 'Multivariable Calculus', nameAr: 'التفاضل متعدد المتغيرات', tag: 'Vector Fields', tagAr: 'جامعي' },
+      { id: 'odes', code: 'dy/dx', name: 'Differential Equations', nameAr: 'المعادلات التفاضلية', tag: 'Modeling', tagAr: 'جامعي' }
     ],
     features: 'Dedicated NSMO of KSA & KAUST KMC subsections, 15 interactive Olympiad labs, 3D vector fields, matrix transformation visualizers, and 1,910 Olympiad problems.',
+    featuresAr: 'مسارات نسما وكاوست بالعربية ومختبرات تفاعلية ثلاثية الأبعاد وبنوك مسائل أولمبياد محققة.',
     cat: 'univ'
   },
   foundation: {
     name: 'Middle School & Foundation Bridge (Pre-Algebra & Checkpoint)',
+    nameAr: 'التأسيس الإعدادي وبناء الجسر الرياضي',
     grade: 'Grades 7–9 / Years 8–10 (Pre-IGCSE & Checkpoint)',
+    gradeAr: 'الصفوف 7–9 · المرحلة التأسيسية',
     desc: 'Master the core algebraic manipulation, Euclidean geometry, and arithmetic foundations before high-stakes exams. Directly addresses early gaps that hold students back in SAT and Calculus.',
+    descAr: 'إتقان المهارات الجبرية والهندسة الإقليدية والحساب الذهني قبل المرحلة الثانوية واختبارات القبول الجامعي.',
     tracks: [
-      { id: 'algebra', code: 'ALG-1', name: 'Algebra 1', tag: 'Equations & Quadratics' },
-      { id: 'geo', code: 'GEOM', name: 'Euclidean Geometry', tag: 'Triangles & Proofs' },
-      { id: 'alg2', code: 'ALG-2', name: 'Algebra 2 Foundations', tag: 'Functions & Radicals' },
-      { id: 'igcse', code: '0580', name: 'Cambridge Checkpoint / IGCSE', tag: 'Core Foundation' }
+      { id: 'algebra', code: 'ALG-1', name: 'Algebra 1', nameAr: 'الجبر الأساسي', tag: 'Equations & Quadratics', tagAr: 'تأسيسي' },
+      { id: 'geo', code: 'GEOM', name: 'Euclidean Geometry', nameAr: 'الهندسة الإقليدية', tag: 'Triangles & Proofs', tagAr: 'تأسيسي' },
+      { id: 'alg2', code: 'ALG-2', name: 'Algebra 2 Foundations', nameAr: 'الجبر 2 والدوال', tag: 'Functions & Radicals', tagAr: 'متوسط' },
+      { id: 'igcse', code: '0580', name: 'Cambridge Checkpoint / IGCSE', nameAr: 'كامبريدج Checkpoint / IGCSE', tag: 'Core Foundation', tagAr: 'دولي' }
     ],
     features: 'Interactive linear and parabolic graph manipulatives, tactile geometric angle discovery, and step-by-step algebraic derivation drills.',
+    featuresAr: 'مختبرات رسوم بيانية تفاعلية لاكتشاف المعادلات والزوايا وتدريبات متدرجة الخطوات.',
     cat: 'core'
   }
 };
@@ -128,27 +153,37 @@ function selectPathway(pathId, btn) {
     t.setAttribute('aria-selected', active ? 'true' : 'false');
   }
 
+  var ar = _isArHome();
   var data = PATHWAYS[pathId] || PATHWAYS.saudi;
   var el = document.getElementById('pathwayDetails');
   if (!el) return;
 
+  var pName = (ar && data.nameAr) ? data.nameAr : data.name;
+  var pGrade = (ar && data.gradeAr) ? data.gradeAr : data.grade;
+  var pDesc = (ar && data.descAr) ? data.descAr : data.desc;
+  var pFeat = (ar && data.featuresAr) ? data.featuresAr : data.features;
+  var filterLbl = ar ? '⚡ تصفية المسارات حسب هذه الحزمة' : '⚡ Filter Catalog to This Track Bundle';
+  var featLbl = ar ? 'أبرز المزايا التعليمية:' : 'Key Pedagogical Features:';
+
   var h = '<div class="pathway-meta-row">'
-    + '<div><h3 style="margin:0 0 4px;font-size:1.15rem;font-weight:750;color:var(--ink)">' + data.name + '</h3>'
-    + '<span class="pathway-grade-badge">🎓 ' + data.grade + '</span></div>'
-    + '<button type="button" class="btn primary" onclick="filterCatalogToPathway(\'' + data.cat + '\')" style="padding:7px 14px;font-size:.82rem;border-radius:8px">⚡ Filter Catalog to This Track Bundle</button>'
+    + '<div><h3 style="margin:0 0 4px;font-size:1.15rem;font-weight:750;color:var(--ink)">' + pName + '</h3>'
+    + '<span class="pathway-grade-badge">🎓 ' + pGrade + '</span></div>'
+    + '<button type="button" class="btn primary" onclick="filterCatalogToPathway(\'' + data.cat + '\')" style="padding:7px 14px;font-size:.82rem;border-radius:8px">' + filterLbl + '</button>'
     + '</div>'
-    + '<p style="margin:8px 0;font-size:.88rem;color:var(--muted);line-height:1.5">' + data.desc + '</p>'
+    + '<p style="margin:8px 0;font-size:.88rem;color:var(--muted);line-height:1.5">' + pDesc + '</p>'
     + '<div class="pathway-tracks-grid">';
 
   data.tracks.forEach(function(tr){
+    var trName = (ar && tr.nameAr) ? tr.nameAr : tr.name;
+    var trTag = (ar && tr.tagAr) ? tr.tagAr : tr.tag;
     h += '<div class="pathway-track-pill" onclick="showView(\'' + tr.id + '\')">'
-      + '<div><b style="color:var(--indigo,#1e3e70);margin-right:6px">[' + tr.code + ']</b> ' + tr.name + '</div>'
-      + '<span style="font-size:.75rem;color:var(--amber-text,#8a550c);font-weight:600">' + tr.tag + ' →</span>'
+      + '<div><b style="color:var(--indigo,#1e3e70);margin-inline-end:6px">[' + tr.code + ']</b> ' + trName + '</div>'
+      + '<span style="font-size:.75rem;color:var(--amber-text,#8a550c);font-weight:600">' + trTag + (ar ? ' ←' : ' →') + '</span>'
       + '</div>';
   });
   h += '</div>'
     + '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:.82rem;color:var(--faint)">'
-    + '<strong>Key Pedagogical Features:</strong> ' + data.features
+    + '<strong>' + featLbl + '</strong> ' + pFeat
     + '</div>';
 
   el.innerHTML = h;
@@ -172,6 +207,11 @@ if (document.readyState === 'loading') {
   selectPathway('saudi');
   renderPinnedPathwayTray();
 }
+document.addEventListener('clipsat:locale-changed', function(){
+  var activeTab = document.querySelector('.pathway-tab-btn.active');
+  selectPathway(activeTab ? (activeTab.getAttribute('data-path') || 'saudi') : 'saudi', activeTab);
+  renderPinnedPathwayTray();
+});
 
 // ─── 3-Step Pathway Matcher Wizard Engine (Pillar 4.1) ───────────
 var wizardState = {
@@ -232,58 +272,59 @@ var TRACK_DESCRIPTORS = {
 };
 
 function getRecommendedPathway(country, curriculum, grade) {
+  var ar = _isArHome();
   var rec = { title: '', tracks: [], note: '' };
   if (curriculum === 'american') {
     if (grade === '9-10') {
-      rec.title = 'American High School (Grades 9–10)';
+      rec.title = ar ? 'الدبلومة الأمريكية (الصفوف 9–10)' : 'American High School (Grades 9–10)';
       rec.tracks = (country === 'saudi') ? ['qudrat', 'algebra', 'geo', 'alg2'] : ['algebra', 'geo', 'alg2', 'precalc'];
-      rec.note = 'Build strong foundations in Algebra, Geometry and early standardized test readiness.';
+      rec.note = ar ? 'بناء أساس قوي في الجبر والهندسة والاستعداد المبكر للاختبارات المعيارية.' : 'Build strong foundations in Algebra, Geometry and early standardized test readiness.';
     } else if (grade === 'advanced') {
-      rec.title = 'Advanced STEM, Olympiad & AP Honors';
+      rec.title = ar ? 'المسار المتقدم STEM والأولمبياد و AP' : 'Advanced STEM, Olympiad & AP Honors';
       rec.tracks = (country === 'saudi') ? ['olympiad', 'apbc', 'linalg', 'mvc'] : ['apbc', 'linalg', 'mvc', 'odes'];
-      rec.note = 'Elite preparation for NSMO of KSA, KAUST KMC, AMC 10/12, and university STEM.';
+      rec.note = ar ? 'إعداد متقدم لأولمبياد نسما وكاوست ورياضيات الجامعة والتفاضل المتقدم.' : 'Elite preparation for NSMO of KSA, KAUST KMC, AMC 10/12, and university STEM.';
     } else {
       if (country === 'saudi') {
-        rec.title = 'American Diploma · Saudi Arabia (Grades 11–12)';
+        rec.title = ar ? 'الدبلومة الأمريكية · السعودية (الصفوف 11–12)' : 'American Diploma · Saudi Arabia (Grades 11–12)';
         rec.tracks = ['sat', 'qudrat', 'tahsili', 'apab'];
-        rec.note = 'Target top scores on Digital SAT, Qiyas Qudrat & Tahsili, and AP Calculus.';
+        rec.note = ar ? 'خطة مركزة لأعلى الدرجات في SAT الرقمي والقدرات والتحصيلي والتفاضل AP.' : 'Target top scores on Digital SAT, Qiyas Qudrat & Tahsili, and AP Calculus.';
       } else if (country === 'egypt') {
-        rec.title = 'American Diploma · Egypt (Grades 11–12)';
+        rec.title = ar ? 'الدبلومة الأمريكية · مصر (الصفوف 11–12)' : 'American Diploma · Egypt (Grades 11–12)';
         rec.tracks = ['est', 'est2', 'act', 'sat'];
-        rec.note = 'Optimized for Egyptian Scholastic Test (EST I & II), ACT, and Digital SAT.';
+        rec.note = ar ? 'مسار مخصص لاختبارات EST I & II و ACT و SAT الرقمي.' : 'Optimized for Egyptian Scholastic Test (EST I & II), ACT, and Digital SAT.';
       } else {
-        rec.title = 'American Diploma (Grades 11–12)';
+        rec.title = ar ? 'الدبلومة الأمريكية (الصفوف 11–12)' : 'American Diploma (Grades 11–12)';
         rec.tracks = ['sat', 'apab', 'apbc', 'apstats'];
-        rec.note = 'Optimized for Digital SAT and AP Calculus/Statistics college credits.';
+        rec.note = ar ? 'مسار مخصص لاختبار SAT الرقمي ومواد AP المتقدمة.' : 'Optimized for Digital SAT and AP Calculus/Statistics college credits.';
       }
     }
   } else if (curriculum === 'british') {
     if (grade === '9-10') {
-      rec.title = 'British Curriculum · IGCSE (Years 10–11)';
+      rec.title = ar ? 'المنهج البريطاني · IGCSE (السنوات 10–11)' : 'British Curriculum · IGCSE (Years 10–11)';
       rec.tracks = (country === 'saudi') ? ['igcse', 'edexcel-4ma1-h', 'addmath', 'qudrat'] : ['igcse', 'edexcel-4ma1-h', 'edexcel-4mb1', 'addmath'];
-      rec.note = 'Complete preparation for Cambridge 0580/0606 & Pearson Edexcel 4MA1/4PM1.';
+      rec.note = ar ? 'إعداد متكامل لمناهج كامبريدج 0580/0606 وإدكسل 4MA1/4PM1.' : 'Complete preparation for Cambridge 0580/0606 & Pearson Edexcel 4MA1/4PM1.';
     } else if (grade === 'advanced') {
-      rec.title = 'AL2 / A2 Further Pure, Mechanics & University STEM';
+      rec.title = ar ? 'المستوى المتقدم A2 والميكانيكا والإحصاء' : 'AL2 / A2 Further Pure, Mechanics & University STEM';
       rec.tracks = ['a2level', 'alevel-p3', 'alevel-m', 'alevel-s2'];
-      rec.note = 'Complete AL2 pure mathematics, M2 mechanics, and S2 statistical inference.';
+      rec.note = ar ? 'تغطية كاملة لوحدات P3 و P4 والميكانيكا والإحصاء S2.' : 'Complete AL2 pure mathematics, M2 mechanics, and S2 statistical inference.';
     } else {
-      rec.title = 'British Curriculum · A.S. & AL2 (Years 12–13)';
+      rec.title = ar ? 'المنهج البريطاني · AS & A2 (السنوات 12–13)' : 'British Curriculum · A.S. & AL2 (Years 12–13)';
       rec.tracks = (country === 'saudi') ? ['aslevel', 'a2level', 'alevel-p2', 'qudrat'] : ['aslevel', 'a2level', 'alevel-p1', 'alevel-m'];
-      rec.note = 'Target A* grades across Cambridge 9709 (P1–P3, M, S1–S2) & Pearson Edexcel IAL.';
+      rec.note = ar ? 'تحضير كامل للوصول إلى درجات A* في كامبريدج 9709 وإدكسل IAL.' : 'Target A* grades across Cambridge 9709 (P1–P3, M, S1–S2) & Pearson Edexcel IAL.';
     }
   } else if (curriculum === 'ib') {
     if (grade === '9-10') {
-      rec.title = 'IB Middle Years Programme (MYP 4–5 Standard & Extended)';
+      rec.title = ar ? 'البكالوريا الدولية · السنوات المتوسطة MYP' : 'IB Middle Years Programme (MYP 4–5 Standard & Extended)';
       rec.tracks = ['ib-myp', 'ibsl', 'algebra', 'geo'];
-      rec.note = 'Criteria A–D eAssessment mastery leading smoothly to IB DP Mathematics.';
+      rec.note = ar ? 'تأسيس معايير A–D للتقييم الرقمي والانتقال إلى دبلوما IB.' : 'Criteria A–D eAssessment mastery leading smoothly to IB DP Mathematics.';
     } else if (grade === 'advanced') {
-      rec.title = 'IB DP Higher Level (AA HL · AI HL · Paper 3)';
+      rec.title = ar ? 'دبلوما IB المستوى العالي (AA HL · AI HL · Paper 3)' : 'IB DP Higher Level (AA HL · AI HL · Paper 3)';
       rec.tracks = ['ib-aa-hl', 'ib-ai-hl', 'ib-hl-p3', 'ibhl'];
-      rec.note = 'Comprehensive preparation for IB HL AA/AI Paper 1, Paper 2 & 75-minute Paper 3 investigations.';
+      rec.note = ar ? 'تحضير شامل للأوراق 1 و 2 و 3 في مسارات AA HL و AI HL.' : 'Comprehensive preparation for IB HL AA/AI Paper 1, Paper 2 & 75-minute Paper 3 investigations.';
     } else {
-      rec.title = 'IB Diploma Programme (DP SL & HL)';
+      rec.title = ar ? 'دبلوما البكالوريا الدولية (IB DP SL & HL)' : 'IB Diploma Programme (DP SL & HL)';
       rec.tracks = (country === 'saudi') ? ['ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'qudrat'] : ['ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'ib-ai-hl'];
-      rec.note = 'Target Grade 7 across IB DP AA SL/HL & AI SL/HL with real Paper 1, 2 & 3 simulations.';
+      rec.note = ar ? 'استهداف الدرجة 7 في مسارات التحليل والتطبيقات SL و HL.' : 'Target Grade 7 across IB DP AA SL/HL & AI SL/HL with real Paper 1, 2 & 3 simulations.';
     }
   } else { // national
     if (country === 'saudi') {
@@ -335,7 +376,8 @@ function updateWizardPills(step) {
     else if (i < step) p.classList.add('done');
   }
   var cnt = document.getElementById('csPwStepCounter');
-  if (cnt) cnt.textContent = step <= 3 ? 'Step ' + step + ' of 3' : 'Your Customized Recommendation';
+  var ar = _isArHome();
+  if (cnt) cnt.textContent = step <= 3 ? (ar ? ('الخطوة ' + step + ' من 3') : ('Step ' + step + ' of 3')) : (ar ? 'توصيتك الدراسية المخصصة' : 'Your Customized Recommendation');
   var backBtn = document.getElementById('csPwBackBtn');
   if (backBtn) backBtn.style.display = step > 1 ? 'block' : 'none';
 }
@@ -481,12 +523,17 @@ function renderPinnedPathwayTray() {
     }
 
     var titleEl = document.getElementById('mptTitle');
-    if (titleEl) titleEl.textContent = data.title || 'My Pinned Curriculum';
+    var ar = _isArHome();
+    if (titleEl) titleEl.textContent = data.title || (ar ? 'مساري الدراسي المثبّت' : 'My Pinned Curriculum');
 
     var tracksContainer = document.getElementById('mptTracks');
     if (tracksContainer) {
       tracksContainer.innerHTML = data.tracks.map(function(tId) {
-        var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: 'Interactive curriculum & exam prep' };
+        var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum & exam prep' };
+        var trackHref = (ar ? '/ar/' : '/') + encodeURIComponent(tId) + '/';
+        var openLbl = ar ? '📖 افتح المسار' : '📖 Open Subject';
+        var diagLbl = ar ? '🎯 اختبار تشخيصي' : '🎯 Diagnostic';
+        var cbtLbl = ar ? '💻 اختبار محاكي' : '💻 CBT Exam';
         return '<div class="mpt-track-card">'
           + '<div class="mpt-track-top">'
           + '  <span class="mpt-track-code">[' + d.code + ']</span>'
@@ -495,9 +542,9 @@ function renderPinnedPathwayTray() {
           + '<h3 class="mpt-track-name">' + d.name + '</h3>'
           + '<p class="mpt-track-desc">' + d.desc + '</p>'
           + '<div class="mpt-track-actions">'
-          + '  <a href="/' + tId + '/" class="mpt-act-btn primary">📖 Open Subject</a>'
-          + '  <button type="button" class="mpt-act-btn" onclick="openDiagnosticTest(\'' + tId + '\')">🎯 Diagnostic</button>'
-          + '  <button type="button" class="mpt-act-btn" onclick="openMockExam(\'' + tId + '\', 0)">💻 CBT Exam</button>'
+          + '  <a href="' + trackHref + '" class="mpt-act-btn primary">' + openLbl + '</a>'
+          + '  <button type="button" class="mpt-act-btn" onclick="openDiagnosticTest(\'' + tId + '\')">' + diagLbl + '</button>'
+          + '  <button type="button" class="mpt-act-btn" onclick="openMockExam(\'' + tId + '\', 0)">' + cbtLbl + '</button>'
           + '</div>'
           + '</div>';
       }).join('');

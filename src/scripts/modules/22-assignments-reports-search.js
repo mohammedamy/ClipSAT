@@ -176,13 +176,21 @@ document.addEventListener('clipsat:chapter-change', function(ev) {
 });
 
 /* ── C. Chapter objectives ── */
-function _injectObjectives() {
+function _injectObjectives(forceRefresh) {
   document.querySelectorAll('section.chapter').forEach(function(sec) {
-    if (sec.querySelector('.chapter-objectives')) return;
+    var existing = sec.querySelector('.chapter-objectives');
+    if (existing) {
+      if (!forceRefresh) return;
+      existing.remove();
+    }
     var id    = sec.id;
     var items = [];
     var raw = sec.getAttribute('data-objectives');
-    if (raw) items = raw.split('|');
+    var arMap = window.CS_CHAPTER_OBJECTIVES_AR || null;
+    var _arObj = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ||
+      (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar');
+    if (raw && !(_arObj && arMap && arMap[id])) items = raw.split('|');
+    else if (_arObj && arMap && arMap[id]) items = arMap[id];
     else if (CHAPTER_OBJECTIVES[id]) items = CHAPTER_OBJECTIVES[id];
     if (!items.length) return;
     var ul = document.createElement('ul');
@@ -195,6 +203,7 @@ function _injectObjectives() {
     else if (chead) sec.appendChild(ul);
   });
 }
+document.addEventListener('clipsat:locale-changed', function(){ _injectObjectives(true); });
 
 /* ── D. Difficulty pills ── */
 function _upgradeDifficultyControls() {
@@ -209,7 +218,11 @@ function _upgradeDifficultyControls() {
     var groupName = 'diff-' + chId;
     var pills = document.createElement('span');
     pills.className = 'cq-difficulty';
-    [{value:'all',label:'All'},{value:'Easy',label:'Easy'},{value:'Medium',label:'Medium'},{value:'Hard',label:'Hard'}]
+    var _arDiff = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ||
+      (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar');
+    (_arDiff
+      ? [{value:'all',label:'الكل'},{value:'Easy',label:'سهل'},{value:'Medium',label:'متوسط'},{value:'Hard',label:'صعب'}]
+      : [{value:'all',label:'All'},{value:'Easy',label:'Easy'},{value:'Medium',label:'Medium'},{value:'Hard',label:'Hard'}])
     .forEach(function(opt) {
       var lbl   = document.createElement('label');
       var radio = document.createElement('input');

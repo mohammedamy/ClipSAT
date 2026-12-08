@@ -18633,39 +18633,73 @@ body.dark .tm-chapter-panel {
 }
 
 /* ── v5.1 Responsive ── */
-@media (max-width:768px) {
-  #rail-toggle-btn {
-    display: flex;
+@media screen and (max-width:768px) {
+  .view.active {
+    animation: none !important;
+    transform: none !important;
   }
 
-  .view.active aside.rail {
-    position: fixed;
+  #rail-toggle-btn {
+    display: flex;
+    width: 100%;
+    margin: 4px 0 6px !important;
+  }
+
+  .calc-body > .content {
+    padding-top: 4px !important;
+  }
+
+  .chapter.ch-active {
+    padding-top: 2px !important;
+  }
+
+  aside.rail:not(.rail-open),
+  .view aside.rail:not(.rail-open),
+  [id^="rail-"]:not(.rail-open) {
+    display: none !important;
+  }
+
+  .view.active aside.rail.rail-open,
+  aside.rail.rail-open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 2px;
+    position: fixed !important;
     top: 88px;
     left: 0;
+    right: auto;
     bottom: 0;
     width: min(300px, 85vw);
+    max-height: 100%;
     z-index: 210;
     background: var(--surface-1);
     box-shadow: var(--elev-3);
-    transform: translateX(-105%);
-    transition: transform .28s cubic-bezier(.4, 0, .2, 1);
-    max-height: 100%;
+    transform: none !important;
     border-right: 1px solid var(--border);
     padding-top: var(--sp-4);
-    /* Override older horizontal-scroll-strip rail rules (display:flex,
-         flex-direction:row from earlier ≤900/≤920px breakpoints) — the
-         slide-out drawer needs a plain vertical list, scrollable on its
-         own axis, independent of the (now off-screen) horizontal ones. */
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
     overflow-y: auto;
     overflow-x: hidden;
   }
 
-  .view.active aside.rail.rail-open {
-    transform: translateX(0);
+  body.rtl .view.active aside.rail.rail-open,
+  body.rtl aside.rail.rail-open {
+    left: auto !important;
+    right: 0 !important;
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    transform: none !important;
+  }
+
+  body.rtl .view.active aside.rail a {
+    border-left: 0;
+    border-right: 3px solid transparent;
+  }
+
+  body.rtl .view.active aside.rail a.active {
+    border-right-color: var(--indigo);
+    border-left-color: transparent;
+    box-shadow: inset -3px 0 0 var(--indigo-500);
   }
 
   .view.active aside.rail .rt {
@@ -18687,7 +18721,9 @@ body.dark .tm-chapter-panel {
   }
 
   .wrap.calc-body {
+    display: block !important;
     grid-template-columns: 1fr !important;
+    padding-top: 6px !important;
     padding-left: var(--sp-4);
     padding-right: var(--sp-4);
   }
@@ -23361,15 +23397,8 @@ body.track-trust .formula-fab {
   display: none !important;
 }
 
-/* Mobile (390×844) ergonomic polish: touch targets, non-sticky rail, horizontal tables, non-overlapping bottom study dock */
+/* Mobile (390×844) ergonomic polish: touch targets, horizontal tables, non-overlapping bottom study dock */
 @media (max-width: 767px) {
-
-  .rail,
-  [id^="rail-"] {
-    position: static !important;
-    top: auto !important;
-    max-height: none !important;
-  }
 
   input[type="text"],
   input[type="email"],

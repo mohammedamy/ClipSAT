@@ -1,4 +1,4 @@
-if('serviceWorker' in navigator){
+if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
   // Must be an absolute URL, not './sw.js' — this file runs on every page,
   // including subject-track pages nested one level below the site root
   // (e.g. /qudrat/). A relative './sw.js' from a page at that depth

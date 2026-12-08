@@ -46,7 +46,7 @@
   window.showView=function(name){
     var targetEl=document.getElementById('view-'+name);
     if(!targetEl){
-      var isAr=(window.CLIPSAT_LOCALE==='ar');
+      var isAr=(window.CLIPSAT_LOCALE==='ar')||Boolean(window.i18n&&window.i18n.getLocale&&window.i18n.getLocale()==='ar')||(document.documentElement.lang==='ar');
       window.location.href = (name==='home') ? (isAr?'/ar/':'/') : ((isAr?'/ar/':'/') + encodeURIComponent(name) + '/');
       return;
     }
@@ -61,7 +61,7 @@
     }
     var _nl=document.getElementById('navlinks'),_mb=document.getElementById('menuBtn');
     if(_nl) _nl.classList.remove('open');
-    if(_mb){_mb.setAttribute('aria-expanded','false');_mb.innerHTML='&#9776; Menu';}
+    if(_mb){_mb.setAttribute('aria-expanded','false');_mb.innerHTML='&#9776; <span data-i18n="nav.menu">'+((window.i18n&&window.i18n.t)?window.i18n.t('nav.menu'):'Menu')+'</span>';}
     if(history.replaceState && !el.hasAttribute('data-chapter-route') && !el.hasAttribute('data-syllabus-hub') && !el.hasAttribute('data-practice-route') && (location.hash||'').indexOf('access_token=')===-1){
       var pathNorm=(location.pathname||'/').replace(/index\.html$/,'');
       if((pathNorm==='/' || pathNorm==='/ar/') && name!=='home') history.replaceState(null,'','#view/'+name);
@@ -81,7 +81,8 @@
     var _av0=document.querySelector('.view.active');
     var vn=view||(_av0?_av0.id.replace(/^view-/,''):(window.CLIPSAT_TRACK||'calculus'));
     var viewEl=document.getElementById('view-'+vn), targetSec=id?document.getElementById(id):null;
-    var locPrefix=(window.CLIPSAT_LOCALE==='ar')?'/ar':'';
+    var isArGo=(window.CLIPSAT_LOCALE==='ar')||Boolean(window.i18n&&window.i18n.getLocale&&window.i18n.getLocale()==='ar')||(document.documentElement.lang==='ar');
+    var locPrefix=isArGo?'/ar':'';
     if(!viewEl || (id && !targetSec)){
       if(vn==='home'){ window.location.href = locPrefix ? '/ar/' : '/'; return; }
       var trackBase = locPrefix + '/' + encodeURIComponent(vn) + '/';

@@ -90,8 +90,8 @@ permalink: "{{ st.permalink }}"
             <div class="di">PDF · {{ st.code }}</div>
             <h4>{% if _isAr %}{{ st.featuredPdf.ar }}{% else %}{{ st.featuredPdf.en }}{% endif %}</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <a class="btn primary" href="{{ st.featuredPdf.ws }}" target="_blank" rel="noopener" data-dl-title="{{ st.code }} — Worksheet PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 ورقة العمل PDF{% else %}📄 Worksheet PDF{% endif %}</a>
-              <a class="btn amber" href="{{ st.featuredPdf.ak }}" target="_blank" rel="noopener" data-dl-title="{{ st.code }} — Answer Key PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ مفتاح الحل PDF{% else %}✓ Answer Key PDF{% endif %}</a>
+              <a class="btn primary" href="{{ st.featuredPdf.ws }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Worksheet PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 ورقة العمل PDF{% else %}📄 Worksheet PDF{% endif %}</a>
+              <a class="btn amber" href="{{ st.featuredPdf.ak }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Answer Key PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ مفتاح الحل PDF{% else %}✓ Answer Key PDF{% endif %}</a>
             </div>
           </div>
           <div class="dl">
@@ -112,8 +112,8 @@ permalink: "{{ st.permalink }}"
             <h4 style="font-size:.9rem;margin:4px 0 8px">{{ ex.title }}</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn ghost" style="padding:6px 10px;font-size:.78rem" data-title="{{ ex.title }}" onclick="window.openDownloadExamCBT&&window.openDownloadExamCBT('{{ ex.track }}','{{ ex.worksheet }}',this.dataset.title,'en')">{% if _isAr %}💻 محاكي{% else %}💻 CBT{% endif %}</button>
-              <a class="btn primary" style="padding:6px 10px;font-size:.78rem" href="{{ ex.examHref }}" target="_blank" rel="noopener" data-dl-title="{{ ex.title }} — Exam Paper" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 الورقة{% else %}📄 Exam Paper{% endif %}</a>
-              <a class="btn amber" style="padding:6px 10px;font-size:.78rem" href="{{ ex.keyHref }}" target="_blank" rel="noopener" data-dl-title="{{ ex.title }} — Answer Key" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ الحل{% else %}✓ Answer Key{% endif %}</a>
+              <a class="btn primary" style="padding:6px 10px;font-size:.78rem" href="{{ ex.examHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Exam Paper" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 الورقة{% else %}📄 Exam Paper{% endif %}</a>
+              <a class="btn amber" style="padding:6px 10px;font-size:.78rem" href="{{ ex.keyHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Answer Key" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ الحل{% else %}✓ Answer Key{% endif %}</a>
             </div>
           </div>
           {% endfor %}

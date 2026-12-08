@@ -14,8 +14,8 @@ android {
         applicationId = "org.clipsat.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "4.5.0"
+        versionCode = 6
+        versionName = "4.5.5"
 
         ndk {
             debugSymbolLevel = "FULL"
@@ -31,15 +31,24 @@ android {
         val ksPass = providers.gradleProperty("keystorePassword").orNull
             ?: providers.environmentVariable("CLIPSAT_KEYSTORE_PASSWORD").orNull
             ?: ksProps.getProperty("storePassword")
+        val ksAlias = providers.gradleProperty("keyAlias").orNull
+            ?: providers.environmentVariable("CLIPSAT_KEY_ALIAS").orNull
+            ?: ksProps.getProperty("keyAlias")
+            ?: "clipsat-upload"
+        val ksKeyPass = providers.gradleProperty("keyPassword").orNull
+            ?: providers.environmentVariable("CLIPSAT_KEY_PASSWORD").orNull
+            ?: ksProps.getProperty("keyPassword")
+            ?: ksPass
         val ksPath = providers.gradleProperty("keystoreFile").orNull
+            ?: providers.environmentVariable("CLIPSAT_KEYSTORE_FILE").orNull
             ?: ksProps.getProperty("storeFile")
         val ksFile = if (!ksPath.isNullOrBlank()) file(ksPath) else File(System.getProperty("user.home"), "clipsat-upload-key.jks")
         if (!ksPass.isNullOrBlank() && ksFile.exists()) {
             create("release") {
                 storeFile = ksFile
                 storePassword = ksPass
-                keyAlias = ksProps.getProperty("keyAlias") ?: "clipsat-upload"
-                keyPassword = providers.gradleProperty("keyPassword").orNull ?: ksPass
+                keyAlias = ksAlias
+                keyPassword = ksKeyPass
             }
         }
     }
@@ -51,7 +60,7 @@ android {
         }
         release {
             isMinifyEnabled = true
-            isShrinkResources = true
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -90,6 +99,5 @@ android {
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-ktx:1.10.1")
-    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.webkit:webkit:1.12.1")
 }

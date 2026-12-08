@@ -16,8 +16,75 @@
 
   Expects: chapterTag
 #}
+{% set _ctAr = (pageLocale == 'ar') or isRtl %}
+{% set _trackAr = {
+  "GAT Qudrat — Quantitative": "القدرات العامة — القسم الكمي",
+  "SAAT Tahsili — Mathematics": "التحصيلي العلمي — الرياضيات",
+  "SAAT Tahsili": "التحصيلي العلمي",
+  "AP Precalculus": "AP ما قبل التفاضل والتكامل",
+  "AP Statistics": "AP الإحصاء",
+  "IB Mathematics SL": "البكالوريا الدولية IB SL",
+  "IB Mathematics HL": "البكالوريا الدولية IB HL",
+  "IB Mathematics SL — AI": "البكالوريا الدولية IB AI SL",
+  "IB Mathematics HL — AA": "البكالوريا الدولية IB AA HL",
+  "IB Mathematics HL — AI": "البكالوريا الدولية IB AI HL",
+  "IB MYP Mathematics (Years 4–5)": "البكالوريا الدولية IB MYP (4–5)",
+  "IB DP Math HL — Paper 3 (AA & AI)": "IB HL الورقة الثالثة (AA & AI)"
+} %}
+{% set _catAr = {
+  "Algebra": "الجبر",
+  "Advanced Math": "الرياضيات المتقدمة",
+  "Problem-Solving & Data Analysis": "حل المسائل وتحليل البيانات",
+  "Geometry & Trigonometry": "الهندسة وحساب المثلثات",
+  "Number": "الأعداد",
+  "Geometry": "الهندسة",
+  "Trigonometry": "حساب المثلثات",
+  "Probability": "الاحتمالات",
+  "Statistics": "الإحصاء",
+  "Calculus": "التفاضل والتكامل",
+  "Functions": "الدوال",
+  "Sequences & Series": "المتتابعات والمتسلسلات",
+  "Complex Numbers": "الأعداد المركبة",
+  "Vectors": "المتجهات",
+  "Differentiation": "الاشتقاق",
+  "Integration": "التكامل",
+  "Differential Equations": "المعادلات التفاضلية",
+  "Exponential & Logarithmic Functions": "الدوال الأسية واللوغاريتمية",
+  "Linear Equations & Lines": "المعادلات الخطية والمستقيمات",
+  "Linear Equations & Graphs": "المعادلات الخطية والتمثيل البياني",
+  "Poisson Distribution": "توزيع بواسون",
+  "Sampling & Estimation": "العينات والتقدير",
+  "Hypothesis Testing": "اختبار الفرضيات",
+  "Numerical Methods": "الطرق العددية",
+  "Continuous Random Variables": "المتغيرات العشوائية المستمرة",
+  "ACT Math · Test format & strategy": "رياضيات ACT · تنسيق الاختبار والاستراتيجية"
+} %}
+{% set _badgeAr = {
+  "No calculator": "بدون آلة حاسبة",
+  "Calculator allowed": "مسموح بالآلة الحاسبة",
+  "Desmos Graphing Calculator": "حاسبة Desmos البيانية",
+  "Format & Strategy": "التنسيق والاستراتيجية",
+  "Format & CBT Strategy": "تنسيق الاختبار والمحاكي",
+  "Core Mastery": "إتقان أساسي",
+  "All Units": "كل الوحدات",
+  "Unit 1": "الوحدة 1",
+  "Unit 2": "الوحدة 2",
+  "Unit 3": "الوحدة 3",
+  "Unit 4": "الوحدة 4",
+  "Qiyas Verbal": "قياس · اللفظي",
+  "High-Frequency Traps": "أشهر المصائد الامتحانية",
+  "Ch.1 Arithmetic": "الفصل 1 · الحساب",
+  "Ch.2 Ratios & %": "الفصل 2 · النسب والمئوية",
+  "Ch.3 Algebra": "الفصل 3 · الجبر",
+  "Ch.4 Geometry": "الفصل 4 · الهندسة",
+  "Ch.5 QC Questions": "الفصل 5 · المقارنات الكمية",
+  "Ch.6 Sequences": "الفصل 6 · المتتابعات",
+  "Ch.7 Data": "الفصل 7 · البيانات",
+  "Ch.8 Word Problems": "الفصل 8 · المسائل اللفظية"
+} %}
+{% macro trBadge(v) %}{{ (_badgeAr[v] or (v | replace('Ch.', 'الفصل ') | replace('Unit ', 'الوحدة '))) if _ctAr else v }}{% endmacro %}
 {% if chapterTag.variant == 'pill' %}
-<span class="{{ chapterTag.className }}">{{ chapterTag.trackLabel }}{% for b in chapterTag.badges %} <span class="{{ b.className or chapterTag.badgeClassName }}">{{ b.text or b }}</span>{% endfor %}</span>
+<span class="{{ chapterTag.className }}">{{ (_trackAr[chapterTag.trackLabel] or chapterTag.trackLabel) if _ctAr else chapterTag.trackLabel }}{% for b in chapterTag.badges %} {% set _bt = b.text or b %}<span class="{{ b.className or chapterTag.badgeClassName }}">{{ trBadge(_bt) }}</span>{% endfor %}</span>
 {% elif chapterTag.variant == 'category' %}
-<p class="{{ chapterTag.className }}">{{ chapterTag.emoji }} {% if chapterTag.categoryPrefix %}{{ chapterTag.categoryPrefix }} {% endif %}<strong>{{ chapterTag.category }}</strong>{% if chapterTag.weightBadge %} <span class="{{ chapterTag.badgeClassName }}">{{ chapterTag.weightBadge }}</span>{% endif %}{% for b in chapterTag.badges %} <span class="{{ b.className or chapterTag.badgeClassName }}">{{ b.text or b }}</span>{% endfor %}{% for t in chapterTag.topics %} &nbsp;&middot;&nbsp; {{ t }}{% endfor %}</p>
+<p class="{{ chapterTag.className }}">{{ chapterTag.emoji }} {% if chapterTag.categoryPrefix %}{{ (chapterTag.categoryPrefix | replace('Domain:', 'المجال:') | replace('Overview:', 'نظرة عامة:') | replace('Unit ', 'الوحدة ')) if _ctAr else chapterTag.categoryPrefix }} {% endif %}<strong>{{ (_catAr[chapterTag.category] or chapterTag.category) if _ctAr else chapterTag.category }}</strong>{% if chapterTag.weightBadge %} <span class="{{ chapterTag.badgeClassName }}">{{ trBadge(chapterTag.weightBadge) }}</span>{% endif %}{% for b in chapterTag.badges %} {% set _bt = b.text or b %}<span class="{{ b.className or chapterTag.badgeClassName }}">{{ trBadge(_bt) }}</span>{% endfor %}{% if not _ctAr %}{% for t in chapterTag.topics %} &nbsp;&middot;&nbsp; {{ t }}{% endfor %}{% endif %}</p>
 {% endif %}

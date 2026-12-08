@@ -76,8 +76,8 @@
           var wsOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + wsLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           var akOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + akLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           html += '<div class="wl-row' + (isExam ? ' wl-row-exam' : '') + '"><span class="wl-num">' + _esc(d.num) + '</span><span class="wl-title">' + _esc(d.title) + '</span>'
-            + '<span class="wl-links">' + cbtBtn + '<a class="wl-link ws" href="' + _esc(base + safeWs) + '" target="_blank" rel="noopener"' + wsOpenClick + '>' + _esc(wsLabel) + '</a>'
-            + '<a class="wl-link ak" href="' + _esc(base + safeAk) + '" target="_blank" rel="noopener"' + akOpenClick + '>' + _esc(akLabel) + '</a>'
+            + '<span class="wl-links">' + cbtBtn + '<a class="wl-link ws" href="' + _esc(base + safeWs) + '" target="_blank" rel="noopener nofollow"' + wsOpenClick + '>' + _esc(wsLabel) + '</a>'
+            + '<a class="wl-link ak" href="' + _esc(base + safeAk) + '" target="_blank" rel="noopener nofollow"' + akOpenClick + '>' + _esc(akLabel) + '</a>'
             + gformBtn + '</span></div>';
         });
         html += '</div>';

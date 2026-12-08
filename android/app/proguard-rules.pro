@@ -1,5 +1,6 @@
-# Keep JavascriptInterface methods exposed to standalone offline WebView
--keepclassmembers class org.clipsat.app.ClipSATJsBridge {
+# Keep ClipSAT Activity, WebViewClient, and JavascriptInterface bridge intact under R8 fullMode
+-keep public class org.clipsat.app.** { *; }
+-keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
--keepattributes *Annotation*
+-keepattributes *Annotation*,JavascriptInterface,Signature,InnerClasses,EnclosingMethod

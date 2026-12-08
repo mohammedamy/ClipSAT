@@ -191,6 +191,26 @@ module.exports = function (eleventyConfig) {
               fsMod.copyFileSync(mf, pathMod.join(destDir, "manifest.json"));
             }
           }
+          if (!IS_STANDALONE_ANDROID) {
+            const legacyDir = pathMod.join(dlSrc, ent.name, "legacy");
+            if (fsMod.existsSync(legacyDir) && fsMod.statSync(legacyDir).isDirectory()) {
+              const destDir = pathMod.join(dir.output, "downloads", ent.name);
+              fsMod.mkdirSync(destDir, { recursive: true });
+              for (const lf of fsMod.readdirSync(legacyDir)) {
+                if (lf.endsWith(".pdf")) {
+                  fsMod.copyFileSync(pathMod.join(legacyDir, lf), pathMod.join(destDir, lf));
+                }
+              }
+            }
+          }
+        }
+        if (!IS_STANDALONE_ANDROID) {
+          const apbcPdf = pathMod.join(dlSrc, "apbc", "2.01-euler-s-method-and-logistic-growth-answerkey.pdf");
+          if (fsMod.existsSync(apbcPdf)) {
+            const apbcDestDir = pathMod.join(dir.output, "downloads", "apbc");
+            fsMod.mkdirSync(apbcDestDir, { recursive: true });
+            fsMod.copyFileSync(apbcPdf, pathMod.join(apbcDestDir, "2.01-euler-s-method-and-logistic-growth-answerkey.pdf"));
+          }
         }
       }
     }
@@ -242,6 +262,13 @@ module.exports = function (eleventyConfig) {
         var rel = decodeURIComponent(reqUrl.slice("/downloads/".length)).replace(/^\/+/, "");
         var target = pathMod.resolve(dlRoot, rel);
         if (!target.startsWith(dlRoot + pathMod.sep)) return next();
+        if (!fsMod.existsSync(target) && rel.indexOf("/") !== -1) {
+          var slashIdx = rel.indexOf("/");
+          var legacyTarget = pathMod.resolve(dlRoot, rel.slice(0, slashIdx), "legacy", rel.slice(slashIdx + 1));
+          if (legacyTarget.startsWith(dlRoot + pathMod.sep) && fsMod.existsSync(legacyTarget)) {
+            target = legacyTarget;
+          }
+        }
         fsMod.readFile(target, function (err, buf) {
           if (err) return next();
           var ext = pathMod.extname(target).toLowerCase();

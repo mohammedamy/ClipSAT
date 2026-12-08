@@ -43,7 +43,7 @@ module.exports = function () {
       return chaptersById[id];
     });
 
-    store[track.name] = { meta, chapters, practiceSet };
+    store[track.name] = { meta, chapters, chaptersById, practiceSet };
   }
 
   _cachedStore = store;

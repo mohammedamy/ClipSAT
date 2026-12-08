@@ -1365,7 +1365,8 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
-  if (!combinedShellSrc.includes(marker)) {
+  const lPfxMarker = marker.startsWith('href="/') ? marker.replace('href="/', 'href="{{ _lPfx }}/') : null;
+  if (!combinedShellSrc.includes(marker) && (!lPfxMarker || !combinedShellSrc.includes(lPfxMarker))) {
     throw new Error(`Modular shell missing required marker: ${marker}`);
   }
 });

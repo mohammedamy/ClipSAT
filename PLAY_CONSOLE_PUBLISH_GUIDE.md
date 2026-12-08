@@ -9,7 +9,7 @@ Complete step-by-step release checklist for publishing **ClipSAT** across **Andr
 | Property | Value |
 | :--- | :--- |
 | **Application ID** | `org.clipsat.app` |
-| **Version Name / Code** | `4.5.0` / `1` |
+| **Version Name / Code** | `4.5.5` / `6` |
 | **Min / Compile / Target SDK** | `24` / `36` / `36` (Android 16) |
 | **Release Bundle (`.aab`) Size** | `31 MB` (`android/app/build/outputs/bundle/release/app-release.aab`, well below Play's 200 MB base-module limit) |
 | **16 KB Page Alignment** | Verified via `zipalign -c -v -P 16 4` + `jniLibs.useLegacyPackaging = false` |
@@ -29,18 +29,13 @@ keytool -genkeypair -v \
   -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Rebuild and sign using `apksigner` / `jarsigner` (or configure `signingConfigs` via environment variables / `keystore.properties` excluded from Git), then enable **Play App Signing** when creating the app in Play Console:
+Rebuild and sign using the paste-safe interactive helper (never commit or regenerate `~/clipsat-upload-key.jks`), then enable **Play App Signing** when creating the app in Play Console:
 
 ```bash
 npm run build:android-web
-export JAVA_HOME="/Users/mohammedamy/Library/Java/JavaVirtualMachines/jbr-21.0.11/Contents/Home"
-export ANDROID_HOME="/Users/mohammedamy/Library/Android/sdk"
-./android/gradlew -p android clean bundleRelease lintRelease
-
-jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
-  -keystore ~/clipsat-upload-key.jks \
-  android/app/build/outputs/bundle/release/app-release.aab \
-  clipsat-upload
+npm run android:sign
+# If you suspect keyboard layout / invisible characters while typing blind:
+npm run android:sign -- --visible
 ```
 
 *(Recommended: verify locally before uploading using `bundletool build-apks --bundle=... --output=out.apks` on a physical phone, tablet, or Android TV emulator.)*

@@ -1,4 +1,9 @@
 (function () {
+  function _isArTm() {
+    return (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ||
+      (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar');
+  }
+
   /* Time options: [label, seconds] */
   var TIME_OPTS = [
     ['No limit', 0],
@@ -12,17 +17,31 @@
     ['1.5 h', 5400],
     ['2 hours', 7200]
   ];
+  var TIME_OPTS_AR = [
+    ['بدون وقت', 0],
+    ['5 دقائق', 300],
+    ['10 دقائق', 600],
+    ['15 دقيقة', 900],
+    ['20 دقيقة', 1200],
+    ['30 دقيقة', 1800],
+    ['45 دقيقة', 2700],
+    ['ساعة', 3600],
+    ['ساعة ونصف', 5400],
+    ['ساعتان', 7200]
+  ];
 
   /* Inject selector into every quiz bar */
   function injectTimerSelectors() {
+    var ar = _isArTm();
+    var opts = ar ? TIME_OPTS_AR : TIME_OPTS;
     document.querySelectorAll('.ch-quiz-bar').forEach(function (bar) {
       if (bar.querySelector('.cq-time-sel-wrap')) return; /* already done */
       var wrap = document.createElement('label');
       wrap.className = 'cq-time-sel-wrap';
-      wrap.innerHTML = 'Timer ';
+      wrap.innerHTML = ar ? 'المؤقت ' : 'Timer ';
       var sel = document.createElement('select');
       sel.className = 'cq-timer-sel';
-      TIME_OPTS.forEach(function (o) {
+      opts.forEach(function (o) {
         var opt = document.createElement('option');
         opt.value = o[1];
         opt.textContent = o[0];
@@ -53,10 +72,11 @@
     _cqTotal = secs;
 
     /* Build timer bar at the top of the quiz output */
+    var arT = _isArTm();
     var bar = document.createElement('div');
     bar.className = 'cq-timer-bar';
     bar.id = 'cq-active-timer';
-    bar.innerHTML = '<span>&#9201; Time remaining:</span>'
+    bar.innerHTML = '<span>&#9201; ' + (arT ? 'الوقت المتبقي:' : 'Time remaining:') + '</span>'
       + '<span class="cq-timer-digits" id="cq-tdigits"></span>'
       + '<div class="cq-timer-track"><div class="cq-timer-fill" id="cq-tfill" style="width:100%"></div></div>';
     var paper = out.querySelector('.cq-paper');
@@ -87,7 +107,7 @@
           var sol=item.querySelector('.cq-sol-box');
           if(sol) sol.style.display='block';
         });
-        if (tbar) { tbar.style.background = '#7f1d1d'; tbar.innerHTML = '<span>&#9201; Time\'s up! Exam auto-submitted.</span>'; }
+        if (tbar) { tbar.style.background = '#7f1d1d'; tbar.innerHTML = '<span>&#9201; ' + (arT ? 'انتهى الوقت! تم إنهاء الاختبار تلقائياً.' : "Time's up! Exam auto-submitted.") + '</span>'; }
         /* recalculate score — unanswered timed-out items receive 0 credit */
         var paper2 = out.querySelector('.cq-paper');
         if (paper2) {

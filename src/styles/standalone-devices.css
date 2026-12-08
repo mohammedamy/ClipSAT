@@ -42,6 +42,11 @@ html.standalone-android svg.mfig-svg {
 }
 
 /* ── Mobile Layout (device-mobile): Thumb Bottom Nav & >=48dp Targets ── */
+html.standalone-android,
+html.standalone-android body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
 html.device-mobile body {
   padding-bottom: calc(64px + var(--safe-bottom));
 }
@@ -101,6 +106,58 @@ html.device-mobile .cbt-choice,
 html.device-mobile .btn,
 html.device-mobile .fc-rate-btn {
   min-height: 48px;
+}
+
+html.device-mobile .subject-head.subject-head-compact {
+  padding: 6px 0 !important;
+}
+@media screen {
+  html.device-mobile .wrap.calc-body {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    padding-top: 6px !important;
+  }
+  html.device-mobile #rail-toggle-btn {
+    display: flex !important;
+    width: 100%;
+    margin: 4px 0 6px !important;
+  }
+  html.device-mobile aside.rail:not(.rail-open),
+  html.device-mobile [id^="rail-"]:not(.rail-open) {
+    display: none !important;
+  }
+  html.device-mobile aside.rail.rail-open,
+  html.device-mobile .view.active aside.rail.rail-open {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: calc(56px + var(--safe-top)) !important;
+    bottom: calc(60px + var(--safe-bottom)) !important;
+    left: 0 !important;
+    right: auto !important;
+    width: min(300px, 85vw) !important;
+    max-height: none !important;
+    z-index: 9600 !important;
+    transform: none !important;
+    background: var(--surface-1, var(--panel, #ffffff)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  html.device-mobile[dir="rtl"] aside.rail.rail-open,
+  html.device-mobile body.rtl aside.rail.rail-open,
+  html.device-mobile body.rtl .view.active aside.rail.rail-open {
+    left: auto !important;
+    right: 0 !important;
+  }
+  html.device-mobile .rail-overlay {
+    z-index: 9590 !important;
+  }
+}
+body.rtl #catalog .cards .card[data-category="national"] {
+  order: -3;
+}
+body.rtl #catalog .cards .card[data-ar-full="1"]:not([data-category="national"]) {
+  order: -2;
 }
 
 .cs-mtools-overlay,
