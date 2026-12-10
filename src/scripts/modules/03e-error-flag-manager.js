@@ -380,14 +380,30 @@
   /* ═══════════════════════════════════════════════════════════════════════════
      Cloud Sync to Supabase (report_question_error RPC + log_client_error backup)
      ═══════════════════════════════════════════════════════════════════════════ */
+  function _showFlagToast(msg){
+    if(typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function') return;
+    var el = document.getElementById('cs-flag-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'cs-flag-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      if(el.style) el.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#0f766e;color:#fff;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:90vw;text-align:center;pointer-events:none;';
+      document.body.appendChild(el);
+    }
+    el.textContent = String(msg || '');
+    if(el.style) el.style.display = 'block';
+    clearTimeout(_showFlagToast._t);
+    _showFlagToast._t = setTimeout(function(){ if(el && el.style) el.style.display = 'none'; }, 3200);
+  }
+
   function _syncFlagToCloud(flagRecord){
     var cloud = window.ClipSATCloud;
     if(!cloud || !cloud.configured || !cloud.ready) return;
     cloud.ready.then(function(){
       var sb = cloud.getClient && cloud.getClient();
       if(!sb) return;
-      /* 1. Dedicated question_error_flags table RPC */
-      sb.rpc('report_question_error', {
+      var payload = {
         p_flag_id: flagRecord.flagId,
         p_track: flagRecord.track,
         p_topic_id: flagRecord.topicId || null,
@@ -402,19 +418,28 @@
           hints: flagRecord.hints
         },
         p_content_signature: flagRecord.contentSignature
-      }).then(function(){}, function(){});
-
-      /* 2. Also log through log_client_error so it works even before schema migration is applied */
-      sb.rpc('log_client_error', {
-        p_message: '[QUESTION_ERROR_FLAG] ' + flagRecord.flagId + ' (' + flagRecord.category + ')' + (flagRecord.note ? ': ' + flagRecord.note : ''),
-        p_track: flagRecord.track,
-        p_source: 'question-error-flag:' + flagRecord.sourceType + ':' + flagRecord.itemId,
-        p_line: 0,
-        p_col: 0,
-        p_stack: JSON.stringify(flagRecord).slice(0, 3900),
-        p_page_url: location.origin + location.pathname,
-        p_user_agent: navigator.userAgent
-      }).then(function(){}, function(){});
+      };
+      var sendLog = function(){
+        sb.rpc('log_client_error', {
+          p_message: '[QUESTION_ERROR_FLAG] ' + flagRecord.flagId + ' (' + flagRecord.category + ')' + (flagRecord.note ? ': ' + flagRecord.note : ''),
+          p_track: flagRecord.track,
+          p_source: 'question-error-flag:' + flagRecord.sourceType + ':' + flagRecord.itemId,
+          p_line: 0,
+          p_col: 0,
+          p_stack: JSON.stringify(flagRecord).slice(0, 3900),
+          p_page_url: location.origin + location.pathname,
+          p_user_agent: navigator.userAgent
+        }).then(function(){}, function(){});
+      };
+      var checkAuth = (typeof cloud.isSignedIn === 'function')
+        ? Promise.resolve(!!cloud.isSignedIn())
+        : ((sb.auth && typeof sb.auth.getSession === 'function')
+            ? sb.auth.getSession().then(function(r){ return !!(r && r.data && r.data.session); }).catch(function(){ return false; })
+            : Promise.resolve(false));
+      checkAuth.then(function(isAuth){
+        if(isAuth) sb.rpc('report_question_error', payload).then(function(){}, function(){});
+        sendLog();
+      });
     }, function(){});
   }
 
@@ -430,7 +455,7 @@
       '.cs-flag-btn:hover{border-color:#f59e0b;color:#b45309;background:#fffbeb}',
       '.cs-flag-btn.is-flagged{border-color:#ef4444;background:#fef2f2;color:#b91c1c;font-weight:700}',
       '.cs-flag-btn.is-auto-fixed{border-color:#10b981;background:#ecfdf5;color:#047857;font-weight:700}',
-      '.cs-flag-popover{position: fixed;z-index:99999;width:min(340px,calc(100vw - 24px));background:var(--paper,#fff);border:1.5px solid var(--border,#cbd5e1);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px;font-family:var(--sans,sans-serif);color:var(--ink,#0f172a);font-size:.82rem}',
+      '.cs-flag-popover{position:fixed;z-index:2147483000;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;background:var(--paper,#fff);border:1.5px solid var(--border,#cbd5e1);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px;font-family:var(--sans,sans-serif);color:var(--ink,#0f172a);font-size:.82rem}',
       '.cs-flag-cat-list{display:flex;flex-direction:column;gap:5px;margin:8px 0}',
       '.cs-flag-cat-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--border,#e2e8f0);background:var(--paper-2,#f8fafc);color:var(--ink,#1e293b);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .12s}',
       '.cs-flag-cat-btn:hover,.cs-flag-cat-btn.selected{border-color:#f59e0b;background:#fffbeb;color:#92400e}',
@@ -601,17 +626,20 @@
       };
     }
 
-    document.body.appendChild(pop);
+    var mountHost = (typeof document !== 'undefined' && document.fullscreenElement) || document.body;
+    mountHost.appendChild(pop);
     _activePopover = pop;
 
     /* Position popover near trigger button */
     var rect = btn.getBoundingClientRect();
     var popRect = pop.getBoundingClientRect();
+    var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+    var vh = (document.documentElement && document.documentElement.clientHeight) || window.innerHeight;
     var top = rect.bottom + 8;
-    if(top + popRect.height > window.innerHeight - 12){
+    if(top + popRect.height > vh - 12){
       top = Math.max(12, rect.top - popRect.height - 8);
     }
-    var left = Math.min(Math.max(12, rect.left), window.innerWidth - popRect.width - 12);
+    var left = Math.max(8, Math.min(rect.left, vw - popRect.width - 8));
     pop.style.top = top + 'px';
     pop.style.left = left + 'px';
   }
@@ -646,7 +674,9 @@
     saveFlagsMap(map);
 
     if(btn) _syncButtonAppearance(btn, ctx.card);
+    _updateQueuePill();
     _syncFlagToCloud(record);
+    _showFlagToast(_isArabicUI() ? '✓ تم حفظ البلاغ وإرساله للمراجعة' : '✓ Error report saved & sent for review');
     return record;
   }
 
@@ -657,17 +687,27 @@
       saveFlagsMap(map);
     }
     if(btn) _syncButtonAppearance(btn, card);
-    /* Also notify Supabase if configured */
+    _updateQueuePill();
+    _showFlagToast(_isArabicUI() ? '✓ تمت إزالة البلاغ' : '✓ Error flag cleared');
+    /* Also notify Supabase if signed in */
     var cloud = window.ClipSATCloud;
     if(cloud && cloud.configured && cloud.ready){
       cloud.ready.then(function(){
         var sb = cloud.getClient && cloud.getClient();
-        if(sb){
-          sb.rpc('resolve_question_error', {
-            p_flag_id: flagId,
-            p_build_version: _resolvedManifest.buildVersion || BUILD_VERSION
-          }).then(function(){}, function(){});
-        }
+        if(!sb) return;
+        var checkAuth = (typeof cloud.isSignedIn === 'function')
+          ? Promise.resolve(!!cloud.isSignedIn())
+          : ((sb.auth && typeof sb.auth.getSession === 'function')
+              ? sb.auth.getSession().then(function(r){ return !!(r && r.data && r.data.session); }).catch(function(){ return false; })
+              : Promise.resolve(false));
+        checkAuth.then(function(isAuth){
+          if(isAuth){
+            sb.rpc('resolve_question_error', {
+              p_flag_id: flagId,
+              p_build_version: _resolvedManifest.buildVersion || BUILD_VERSION
+            }).then(function(){}, function(){});
+          }
+        });
       }, function(){});
     }
   }

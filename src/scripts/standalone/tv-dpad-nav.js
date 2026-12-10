@@ -38,8 +38,6 @@
       '#mock-exam-overlay.show',
       '#cbt-palette-modal.show',
       '#cs-diag-overlay.show',
-      '#flashcards-sidebar.open',
-      '#flashcards-sidebar.show',
       '#formulaOverlay.open, #formulaOverlay.show',
       '#glossaryOverlay.open, #glossaryOverlay.show',
       '#mistake-overlay.open, #mistake-overlay.show',
@@ -214,7 +212,7 @@
   function _syncNativeBackIntercept() {
     var hasState = Boolean(
       _adjustSlider ||
-      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #flashcards-sidebar.open, #flashcards-sidebar.show, #formulaOverlay.show, #glossaryOverlay.show, #mistake-overlay.show, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.show, #glossaryOverlay.show, #mistake-overlay.show, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -257,13 +255,6 @@
 
     var diagOv = document.getElementById('cs-diag-overlay');
     if (diagOv && diagOv.classList.contains('show') && window.closeDiagnosticTest) { window.closeDiagnosticTest(); _syncNativeBackIntercept(); return true; }
-
-    var fcBar = document.getElementById('flashcards-sidebar');
-    if (fcBar && (fcBar.classList.contains('open') || fcBar.classList.contains('show')) && window.CSGamify) {
-      window.CSGamify.closeFlashcards();
-      _syncNativeBackIntercept();
-      return true;
-    }
 
     var flCalc = document.getElementById('cs-floating-calc');
     if (flCalc && flCalc.style.display === 'flex' && window.closeFloatingCalc) { window.closeFloatingCalc(); _syncNativeBackIntercept(); return true; }

@@ -1185,7 +1185,7 @@ window.launchPracticeQuiz=function(mistake){
         h+=window.CSHintEngine.renderHintWidget(q, _qId);
       }
       var _solRaw=rawSol.replace(/"/g,'&quot;').replace(/\n/g,' ');
-      if(rawSol) h+='<div class="cq-sol-box" data-raw="'+_solRaw+'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>'+(_isArLocale?'الحل:':'Solution:')+'</strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button></div><div class="cq-sol-body">'+_maths(rawSol)+'</div></div>';
+      if(rawSol) h+='<div class="cq-sol-box" data-raw="'+_solRaw+'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>'+(_isArLocale?'الحل:':'Solution:')+'</strong>'+(window.STANDALONE_ANDROID?'':'<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button>')+'</div><div class="cq-sol-body">'+_maths(rawSol)+'</div></div>';
       h+='</div>';
     });
     var _cqAr = _loc && _loc.isAr();

@@ -238,6 +238,7 @@
     a.classList.remove('open');
   };
   function _injectNoteButtons() {
+    if (window.STANDALONE_ANDROID) return; // Android app: chapter notes removed for a simpler UI
     var notes = _loadNotes();
     var ar = _isArEnh();
     document.querySelectorAll('section.chapter').forEach(function (sec) {
@@ -405,7 +406,9 @@
         + '<div style="font-size:.82rem;color:var(--muted,#64748b)">' + (s.dueMistakes > 0 ? (s.dueMistakes + (ar ? ' بطاقة مستحقة في صندوق لايتنر' : ' Leitner cards due for active recall')) : (ar ? 'راجع بطاقات القوانين والمفاهيم الأساسية' : 'Review key formula flashcards for this chapter')) + '</div></div>'
         + (s.totalMistakes > 0
           ? '<button type="button" onclick="document.getElementById(\'cs-daily-plan-modal\').remove();window.Mastery.startMistakeQuiz()" style="background:var(--indigo,#4f46e5);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer">🔁 ' + (ar ? 'ابدأ المراجعة' : 'Review Mistakes') + '</button>'
-          : '<button type="button" onclick="document.getElementById(\'cs-daily-plan-modal\').remove();if(window.CSGamify&&window.CSGamify.toggleFlashcards)window.CSGamify.toggleFlashcards()" style="background:var(--indigo,#4f46e5);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer">🃏 ' + (ar ? 'بطاقات القوانين' : 'Open Flashcards') + '</button>')
+          : (window.STANDALONE_ANDROID
+            ? '<button type="button" onclick="document.getElementById(\'cs-daily-plan-modal\').remove();if(window.openMistakes)window.openMistakes()" style="background:var(--indigo,#4f46e5);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer">📋 ' + (ar ? 'سجل الأخطاء' : 'Review Mistakes') + '</button>'
+            : '<button type="button" onclick="document.getElementById(\'cs-daily-plan-modal\').remove();if(window.CSGamify&&window.CSGamify.toggleFlashcards)window.CSGamify.toggleFlashcards()" style="background:var(--indigo,#4f46e5);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer">🃏 ' + (ar ? 'بطاقات القوانين' : 'Open Flashcards') + '</button>'))
         + '</div>'
         /* Step 2 */
         + '<div style="border:1px solid var(--border,#e2e8f0);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'

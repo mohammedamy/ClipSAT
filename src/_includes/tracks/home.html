@@ -17,10 +17,12 @@
           <span class="hero-kicker-sep">/</span>
           <span class="eyebrow">{% if pageLocale == 'ar' %}القدرات · التحصيلي · قدرات الجامعيين · SAT · ACT · IGCSE · إدكسل · IB · AP{% else %}IGCSE · Edexcel · A-Level · IB · AP · SAT · ACT · GMAT · PGAT · Qudrat{% endif %}</span>
         </div>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}
         <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>New v4.4 · GAT Qudrat Verbal &amp; PGAT Verbal + Critical</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>جديد v4.4 · القدرات اللفظي وقدرات الجامعيين اللفظي والنقدي</span></span> <span aria-hidden="true">→</span></a>
+        {% endif %}
         <h1 data-i18n-html="hero.h1">Math you can <span class="q1">see</span> —<br>built for the <span
             class="q2">exam</span>.</h1>
-        <p class="lede" data-i18n="hero.lede">ClipSAT turns every topic into something you can watch move: 35 tracks (52 exam &amp; unit hubs), 345 chapters, 510 live explorers, 78,510 practice &amp; CBT questions, 926 printable PDFs, and 950 full-length exam papers — all free and live now.</p>
+        <p class="lede" data-i18n="hero.lede">ClipSAT turns every topic into something you can watch move: 38 tracks, 369 chapters (738 pages), 59,809 verified questions, 3,694 interactive activities, 495 topic worksheets, and 990 printable PDFs — all free and live now.</p>
         <div class="hero-cta">
           <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()"><span
               data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>⚡ Find My Pathway</span><span class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>⚡ حدد
@@ -67,6 +69,7 @@
         </div>
       </div>
 
+      {% if not (siteConfig and siteConfig.standaloneAndroid) %}
       <div class="hero-figure">
         <div class="figbar">
           <div class="fig-header-meta">
@@ -93,6 +96,7 @@
         <div class="fighint" data-i18n="hero.fig-hint">Indigo tangent = the derivative · amber region = the integral
         </div>
       </div>
+      {% endif %}
     </div>
   </section>
 
@@ -159,6 +163,7 @@
     </div>
   </section>
 
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}
   <section class="band alt" id="whats-new">
     <div class="wrap">
       <div class="wn-head">
@@ -233,6 +238,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
 
   <section class="band" id="catalog">
@@ -240,7 +246,7 @@
       <div class="sec-head">
         <span class="eyebrow" data-i18n="home.catalog.eyebrow">Course catalog</span>
         <h2 data-i18n="home.catalog.h2">Every track ClipSAT covers.</h2>
-        <p data-i18n="home.catalog.p">All 35 curriculum tracks and 17 exam-paper hubs (345 chapters, 78,510 practice &amp; CBT questions, 510 live explorers, and 950 full-length exam papers) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable PDFs.</p>
+        <p data-i18n="home.catalog.p">All 38 curriculum tracks (369 chapters, 59,809 verified questions, 3,694 interactive activities, and 990 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable worksheets.</p>
       </div>
       <div class="catalog-filters" role="tablist" aria-label="{{ 'المسارات الدراسية' if pageLocale == 'ar' else 'Curricular tracks' }}">
         <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">{% if pageLocale == 'ar' %}كل المسارات{% else %}All Tracks{% endif %}
@@ -1203,8 +1209,6 @@
       </a>
     </div>
   </section>
-  {% endif %}
-
   <section class="band" id="about-educator">
     <div class="wrap about-grid">
       <div class="about-copy">
@@ -1238,27 +1242,27 @@
           <div class="l" data-i18n="home.about.stat-years">Years teaching</div>
         </div>
         <div class="stat-pill" data-stat-tone="violet">
-          <div class="v">35</div>
-          <div class="l" data-i18n="home.about.stat-tracks">Tracks (52 exam hubs)</div>
+          <div class="v">38</div>
+          <div class="l" data-i18n="home.about.stat-tracks">Curriculum tracks</div>
         </div>
         <div class="stat-pill" data-stat-tone="teal">
-          <div class="v">345</div>
-          <div class="l" data-i18n="home.about.stat-chapters">Chapters (690 pages)</div>
+          <div class="v">369</div>
+          <div class="l" data-i18n="home.about.stat-chapters">Chapters (738 pages)</div>
         </div>
         <div class="stat-pill" data-stat-tone="amber">
-          <div class="v">78,510</div>
+          <div class="v">59,809</div>
           <div class="l" data-i18n="home.about.stat-questions">Verified &amp; CBT questions</div>
         </div>
         <div class="stat-pill" data-stat-tone="emerald">
-          <div class="v">510</div>
-          <div class="l" data-i18n="home.about.stat-explorers">Interactive explorers</div>
+          <div class="v">495</div>
+          <div class="l" data-i18n="home.about.stat-explorers">Topic worksheets</div>
         </div>
         <div class="stat-pill" data-stat-tone="rose">
-          <div class="v">3,454</div>
+          <div class="v">3,694</div>
           <div class="l" data-i18n="home.about.stat-activities">Interactive activities</div>
         </div>
         <div class="stat-pill" data-stat-tone="ocean">
-          <div class="v">926</div>
+          <div class="v">990</div>
           <div class="l" data-i18n="home.about.stat-pdfs">Printable PDFs &amp; books</div>
         </div>
         <div class="stat-pill" data-stat-tone="coral">
@@ -1548,7 +1552,7 @@
               <polyline points="10 9 9 9 8 9" />
             </svg></div>
           <h3 data-i18n="home.res.h3-1">Printable PDF packets</h3>
-          <p data-i18n="home.res.p1">Download 926 print-ready PDFs (447 topic worksheets with answer keys plus 32 Preparation &amp; 20-Exam Practice Books), formatted cleanly with the ClipSAT letterhead.</p>
+          <p data-i18n="home.res.p1">Download 990 print-ready PDFs across 495 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.</p>
         </div>
         <div class="res-card">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1582,7 +1586,6 @@
     </div>
   </section>
 
-  {% if not (siteConfig and siteConfig.standaloneAndroid) %}
   <section class="band alt" id="free-tier-band">
     <div class="wrap">
       <div

@@ -932,11 +932,14 @@ body.dark .btn.ghost:hover {
 
 .figbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 4px 6px 12px;
-  border-bottom: 1px solid var(--grid)
+  border-bottom: 1px solid var(--grid);
+  max-width: 100%;
+  box-sizing: border-box
 }
 
 body.dark .figbar {
@@ -989,6 +992,9 @@ body.dark .fig-status-dot {
 
 .chips {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
   gap: 8px
 }
 
@@ -2747,16 +2753,17 @@ mjx-container[display="true"] {
 }
 
 .katex-display {
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
-  padding: 4px 2px;
+  padding: 4px 0;
   margin: 1.05rem 0 !important;
   display: block;
   max-width: 100%
 }
 
 .katex-display>.katex {
-  white-space: nowrap
+  white-space: nowrap;
+  margin: 0 !important
 }
 
 .callout {
@@ -2912,7 +2919,10 @@ mjx-container[display="true"] {
   border-radius: 14px;
   background: var(--panel);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
-  text-align: center
+  text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip
 }
 
 .lesson-figure-title {
@@ -2943,7 +2953,9 @@ mjx-container[display="true"] {
   color: var(--muted);
   margin-top: .85rem;
   line-height: 1.6;
-  max-width: 680px;
+  max-width: min(680px, 100%);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   margin-left: auto;
   margin-right: auto
 }
@@ -3574,7 +3586,10 @@ body.dark .ex-challenge-card.is-solved {
   padding: 7px 8px;
   border-radius: 8px;
   font-size: .85rem;
-  flex-wrap: wrap
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box
 }
 
 .wl-row:hover {
@@ -3589,16 +3604,30 @@ body.dark .ex-challenge-card.is-solved {
 }
 
 .wl-title {
-  flex: 1;
-  min-width: 160px;
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--ink)
 }
 
 .wl-links {
   display: flex;
   gap: 6px;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap
+}
+
+@media (max-width: 560px) {
+  .wl-links {
+    width: 100%;
+  }
+  .wl-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
 }
 
 .wl-link {
@@ -14836,9 +14865,11 @@ body.dark .glossary-filter-pill.active {
 .glossary-body {
   padding: 16px 20px;
   overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 12px;
 }
 
@@ -21617,6 +21648,73 @@ body.dark .cs-voice-btn.is-speaking {
   }
 }
 
+.cs-hint-wrap {
+  margin: 10px 0 8px;
+}
+
+.cs-hint-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #f59e0b;
+  background: var(--amber-bg, #fffbeb);
+  color: #b45309;
+  font-size: .79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.cs-hint-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.cs-hdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  display: inline-block;
+}
+
+.cs-hint-tier {
+  margin-top: 8px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--amber-bg, #fffbeb);
+  border-inline-start: 3.5px solid #d97706;
+  font-size: .86rem;
+  line-height: 1.55;
+  color: var(--ink, #1e293b);
+}
+
+.cs-hint-tier-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.cs-hint-tier-lbl {
+  font-weight: 700;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #b45309;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    Interactive Explorers & Practice Activities — Responsive, RTL & UX Polish
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -21960,7 +22058,7 @@ body {
 .ix-box .katex-display,
 .explorer .katex-display {
   max-width: 100%;
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
 }
 
@@ -21973,9 +22071,13 @@ body {
   .explorer .ex-note .katex {
     display: inline-block;
     max-width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: hidden;
     vertical-align: middle;
+  }
+
+  .explorer .ex-top .badge {
+    display: none !important;
   }
 }
 
@@ -22091,6 +22193,16 @@ html[lang="ar"] body,
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
   transition: top 0.15s ease;
+}
+
+.skip-link:not(:focus) {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
 }
 
 .skip-link:focus {
@@ -24340,6 +24452,9 @@ body.dark .exam-table-caption {
   padding: 16px 18px;
   margin: 18px 0;
   background: var(--surface, #fff);
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 body.dark .cs-chapter-frq {
@@ -24422,6 +24537,9 @@ body.dark .cs-frq-nocalc {
   border-radius: 8px;
   padding: 10px 12px;
   background: var(--surface-2, #f8fafc);
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 body.dark .cs-chapter-frq-part {
@@ -24444,6 +24562,16 @@ body.dark .cs-chapter-frq-part {
 
 body.dark .cs-chapter-frq-part-pts {
   color: #94a3b8;
+}
+
+.cs-chapter-frq-rubric,
+.cs-chapter-frq-solution,
+.cs-chapter-frq-sol-body,
+.cs-chapter-frq-stem,
+.cs-chapter-frq-part-prompt {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 .cs-chapter-frq-rubric,
@@ -26518,6 +26646,73 @@ body.dark .cs-mob-a11y-btn {
     border-bottom: 1px solid var(--line, #e2e8f0);
   }
 
+  .testgen .tg-controls,
+  .tg-controls {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .testgen .tg-controls > *,
+  .testgen .tg-controls .tg-field,
+  .testgen .tg-controls select,
+  select.tg-cbt-paper,
+  .testgen .tg-controls .btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .testgen .tg-controls .btn {
+    align-self: stretch !important;
+    justify-content: center;
+    text-align: center;
+    height: auto;
+  }
+
+  .ex-tool-btn,
+  .ex-step-btn {
+    min-height: 40px;
+    min-width: 40px;
+    touch-action: manipulation;
+  }
+
+  .explorer input[type="range"] {
+    min-height: 36px;
+    touch-action: pan-y;
+  }
+
+  .ix-cat-pill,
+  .ix-ord-btn,
+  .ix-mt-item,
+  .ix-qc-opt,
+  .ix-tf-btn,
+  .ix-sr-btn,
+  .ix-sr-all-btn,
+  .ix-sb-go,
+  .ix-mp-toggle-btn {
+    min-height: 42px;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+
+  .exam-table-wrap {
+    max-width: 100%;
+  }
+
+  table.exam-table td,
+  table.exam-table th {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
   /* Remove nested vertical scrollbars inside explorer panels */
   .ex-controls,
   .ex-data-panel,
@@ -26689,14 +26884,21 @@ body.dark .cs-mob-a11y-btn {
     background: transparent !important;
   }
 
-  table.cs-stack-table > thead {
+  table.cs-stack-table > thead,
+  table.cs-stack-table > thead > tr,
+  table.cs-stack-table > thead th {
     position: absolute !important;
+    inset-inline-start: 0 !important;
+    top: 0 !important;
+    display: block !important;
     width: 1px !important;
+    max-width: 1px !important;
     height: 1px !important;
     padding: 0 !important;
-    margin: -1px !important;
+    margin: 0 !important;
     overflow: hidden !important;
     clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
     white-space: nowrap !important;
     border: 0 !important;
   }
@@ -26737,7 +26939,7 @@ body.dark .cs-mob-a11y-btn {
 
   table.cs-stack-table > tbody > tr > td .katex {
     max-width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: hidden;
   }
 

@@ -27,6 +27,23 @@
     }
   } catch(e){}
 
+  function _showVoiceNotice(msg){
+    if(typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function') return;
+    var el = document.getElementById('cs-voice-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'cs-voice-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      if(el.style) el.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#1e293b;color:#fff;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:90vw;text-align:center;pointer-events:none;';
+      document.body.appendChild(el);
+    }
+    el.textContent = String(msg || '');
+    if(el.style) el.style.display = 'block';
+    clearTimeout(_showVoiceNotice._t);
+    _showVoiceNotice._t = setTimeout(function(){ if(el && el.style) el.style.display = 'none'; }, 3600);
+  }
+
   function _hasSpeechSupport(){
     return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   }
@@ -544,14 +561,14 @@
     /* Determine target language based on page locale or explicit parameter */
     var activeLocale = lang || ((window.i18n && typeof window.i18n.getLocale === 'function') ? window.i18n.getLocale() : 'en');
     if(activeLocale === 'ar'){
-      var arNodes = clone.querySelectorAll('[data-i18n-ar], .q-lang-ar');
+      var arNodes = clone.querySelectorAll('[data-i18n-ar], .q-lang-ar, .i18n-ar');
       if(arNodes.length > 0){
-        clone.querySelectorAll('[data-i18n-en], .q-lang-en, .en-trans').forEach(function(n){ n.remove(); });
+        clone.querySelectorAll('[data-i18n-en], .q-lang-en, .en-trans, .i18n-en').forEach(function(n){ n.remove(); });
       }
     } else {
-      var enNodes = clone.querySelectorAll('[data-i18n-en], .q-lang-en, .en-trans');
+      var enNodes = clone.querySelectorAll('[data-i18n-en], .q-lang-en, .en-trans, .i18n-en');
       if(enNodes.length > 0){
-        clone.querySelectorAll('[data-i18n-ar], .q-lang-ar').forEach(function(n){ n.remove(); });
+        clone.querySelectorAll('[data-i18n-ar], .q-lang-ar, .i18n-ar').forEach(function(n){ n.remove(); });
       }
     }
 
@@ -628,7 +645,7 @@
      ═══════════════════════════════════════════════════════════════════════════ */
   var TTS_PROXY_URL = 'https://ynnqrxeprxhtdimzwxwx.supabase.co/functions/v1/tts-proxy';
   var CLOUD_CHUNK_MAX = 600;
-  var CLOUD_FETCH_TIMEOUT_MS = 15000;
+  var CLOUD_FETCH_TIMEOUT_MS = 4500;
   var CLOUD_CACHE_MAX = 40;
   var _playToken = 0;
   var _cloudAudio = null;
@@ -651,6 +668,7 @@
     if(typeof window.URL === 'undefined' || typeof window.URL.createObjectURL !== 'function') return false;
     var cloud = window.ClipSATCloud;
     if(!cloud || !cloud.configured) return false;
+    if(typeof cloud.isSignedIn === 'function' && !cloud.isSignedIn()) return false;
     return Date.now() > _cloudPausedUntil();
   }
 
@@ -794,7 +812,11 @@
       _cloudAudio = null;
     }
     if(_hasSpeechSupport()){
-      try { window.speechSynthesis.cancel(); } catch(e){}
+      try {
+        if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+          window.speechSynthesis.cancel();
+        }
+      } catch(e){}
     }
     if(_activeBtn){
       _setBtnState(_activeBtn, false);
@@ -882,15 +904,17 @@
         idx++;
         speakNextChunk();
       };
-      u.onerror = function(){
+      u.onerror = function(ev){
         if(token !== _playToken) return;
-        var errBtn = _activeBtn;
-        _isSpeaking = false;
-        _activeBtn = null;
-        if(errBtn) _setBtnState(errBtn, false);
+        _finishPlayback(token, opts);
+        if(ev && ev.error === 'not-allowed'){
+          var isAr = (lang === 'ar') || (document.documentElement && document.documentElement.lang === 'ar');
+          _showVoiceNotice(isAr ? 'اضغط على زر الاستماع مرة أخرى لتفعيل الصوت في المتصفح.' : 'Tap Listen directly to enable browser speech playback.');
+        }
       };
       _utteranceQueue.push(u);
       try {
+        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.speak(u);
       } catch(e){
         stop();
@@ -960,6 +984,8 @@
 
     var useCloud = _cloudAvailable();
     if(!useCloud && !_hasSpeechSupport()){
+      var isAr = (lang === 'ar') || (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar');
+      _showVoiceNotice(isAr ? 'القراءة الصوتية غير مدعومة في هذا المتصفح.' : 'Voice playback is not supported in this browser.');
       return false;
     }
 
@@ -1047,7 +1073,7 @@
     /* If inside a lesson/practice-set .problem and solution is collapsed, open it so student can follow along visually */
     if(prob.classList.contains('problem') && !prob.classList.contains('open')){
       var solBtn = prob.querySelector('.sol-btn, .sol-toggle');
-      if(solBtn && typeof window.toggleSol === 'function' && solBtn.classList.contains('sol-btn')){
+      if(solBtn && typeof window.toggleSol === 'function'){
         window.toggleSol(solBtn);
       } else {
         prob.classList.add('open');

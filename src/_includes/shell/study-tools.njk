@@ -18,7 +18,7 @@
   </nav>
   <div id="cs-study-chrome-mount"{% if trackId in _nonSubjectPages %} hidden{% endif %}></div>
   <div id="cs-study-modals-mount"></div>
-  {% if trackId not in _nonSubjectPages %}
+  {% if trackId not in _nonSubjectPages and not (siteConfig and siteConfig.standaloneAndroid) %}
   <button id="fc-toggle-btn" class="fc-side-trigger" type="button" onclick="window.CSGamify&&window.CSGamify.toggleFlashcards()" aria-label="CARDS — Open Flashcards" title="Active recall flashcards">
     <span class="fc-trigger-text" data-i18n="fc.btnText">CARDS</span>
     <span id="fc-due-badge" class="fc-due-badge empty" title="Cards due for review">{{ flashcardCount if flashcardCount is defined else 0 }}</span>

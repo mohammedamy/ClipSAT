@@ -44,14 +44,37 @@ html.standalone-android svg.mfig-svg {
 /* ── Mobile Layout (device-mobile): Thumb Bottom Nav & >=48dp Targets ── */
 html.standalone-android,
 html.standalone-android body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+  max-width: 100%;
+  width: 100%;
+}
+html.device-mobile .ex-tool-btn,
+html.device-mobile .ex-step-btn,
+html.device-mobile .ix-cat-pill,
+html.device-mobile .ix-ord-btn,
+html.device-mobile .ix-mt-item,
+html.device-mobile .ix-qc-opt,
+html.device-mobile .ix-tf-btn,
+html.device-mobile .ix-sr-btn,
+html.device-mobile .ix-sr-all-btn,
+html.device-mobile .ix-sb-go,
+html.device-mobile .ix-mp-toggle-btn {
+  min-height: 44px;
+  touch-action: manipulation;
 }
 html.device-mobile body {
   padding-bottom: calc(64px + var(--safe-bottom));
 }
+html.standalone-android #cs-study-banners-fold,
+html.standalone-android #cs-study-chrome-mount,
+html.standalone-android #csReadingProgress,
+html.standalone-android #cs-tablet-split-companion,
 html.device-mobile #fsb-toggle,
 html.device-mobile #fc-toggle-btn,
+html.device-mobile #fsToggle,
+html.device-mobile #hcToggle,
+html.device-mobile #menuBtn,
 html.device-tablet #fsb-toggle,
 html.device-tablet #fc-toggle-btn,
 html.device-tv #fsb-toggle,
@@ -65,7 +88,7 @@ html.device-tv #fc-toggle-btn {
   bottom: 0;
   z-index: 9500;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 4px calc(4px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(4px + var(--safe-left));
   background: var(--panel, #ffffff);
   border-top: 1px solid var(--line, #cbd5e1);

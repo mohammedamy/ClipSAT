@@ -1914,7 +1914,7 @@
       + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="Highlight selected question text">🖍️ Highlight</button>'
       + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="Clear highlights">Clear</button>'
       + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="Reference Formulas">📐 Formulas</button>'
-      + '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="Open Scratchpad (Alt+S)">✏️ Scratchpad</button>'
+      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="Open Scratchpad (Alt+S)">✏️ Scratchpad</button>')
       + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">🏳️ Flag</button>'
       + '<button type="button" class="hdr-btn" id="cbt-fs-btn" onclick="window.cbtToggleFullscreen()" title="Toggle Fullscreen">⛶</button>';
   }

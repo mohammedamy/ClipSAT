@@ -1030,6 +1030,7 @@
     },
 
     toggleFlashcards: function() {
+      if (window.STANDALONE_ANDROID) return;
       var sb = document.getElementById('flashcards-sidebar');
       if (sb && sb.classList.contains('open')) this.closeFlashcards();
       else this.openFlashcards();
@@ -1126,6 +1127,7 @@
      never hit a method that isn't there yet. */
   var _wbPromise = null;
   window._ensureWhiteboard = function() {
+    if (window.STANDALONE_ANDROID) return Promise.resolve();
     if (window.CSGamify.setupWhiteboard) return Promise.resolve();
     if (_wbPromise) return _wbPromise;
     _wbPromise = new Promise(function(resolve, reject) {
@@ -1139,6 +1141,7 @@
   };
 
   window.toggleWhiteboard = function() {
+    if (window.STANDALONE_ANDROID) return;
     window._ensureWhiteboard().then(function() {
       if (window.CSGamify) {
         if (!document.getElementById('wbToolbar') && window.CSGamify.setupWhiteboard) {
@@ -1154,6 +1157,7 @@
   };
 
   var wasTeacher = false;
+  if (!window.STANDALONE_ANDROID) {
   var observer = new MutationObserver(function() {
     var isTeacher = document.body.classList.contains('tm-on');
     var isCbt = document.body.classList.contains('cbt-open');
@@ -1176,6 +1180,7 @@
     }
   });
   observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
 
   /* Daily streak tracking (awards daily streak bonus at most once per calendar day) */
   (function trackStreak() {

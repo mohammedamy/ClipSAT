@@ -98,9 +98,23 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(errors).toEqual([]);
 
     await expect(page.locator('#cs-mobile-bottom-nav')).toBeVisible();
-    for (const sel of ['#chatFab', '#chatPanel', '#cookieConsentBanner', '#cloudSignInBtn', '#cloudSignInBtnMobile', '#teacherModeBtn', 'a[href*="paypal"]', 'a[href*="wa.me"]', 'a[href*="t.me"]']) {
-      expect(await page.locator(sel).count()).toBe(0);
+    await expect(page.locator('#cs-mobile-bottom-nav .cs-bnav-btn')).toHaveCount(4);
+    await expect(page.locator('#cs-mobile-bottom-nav [data-tab="flashcards"]')).toHaveCount(0);
+    for (const sel of ['#chatFab', '#chatPanel', '#cookieConsentBanner', '#cloudSignInBtn', '#cloudSignInBtnMobile', '#teacherModeBtn', 'a[href*="paypal"]', 'a[href*="wa.me"]', 'a[href*="t.me"]', '.cs-voice-btn', '.cs-flag-btn', '.btn-twin-prob', '.ch-note-btn', '#fc-toggle-btn', '#flashcards-sidebar', '#moreWhiteboardBtn', '#cbt-scratchpad-btn', '#cs-tablet-split-companion', '.hero-figure', '#whats-new', '#about-educator']) {
+      expect(await page.locator(sel).count(), `Removed element ${sel} must be absent on app home`).toBe(0);
     }
+    await expect(page.locator('#menuBtn')).toBeHidden();
+    await expect(page.locator('#fsToggle')).toBeHidden();
+    await expect(page.locator('#hcToggle')).toBeHidden();
+
+    // Tools sheet must omit Whiteboard and surface Text Size & High Contrast
+    await page.locator('#cs-mobile-bottom-nav [data-tab="tools"]').click();
+    await expect(page.locator('#cs-mobile-tools-sheet')).toBeVisible();
+    await expect(page.locator('#cs-mobile-tools-sheet [data-tool="whiteboard"]')).toHaveCount(0);
+    await expect(page.locator('#cs-mobile-tools-sheet [data-tool="textsize"]')).toBeVisible();
+    await expect(page.locator('#cs-mobile-tools-sheet [data-tool="contrast"]')).toBeVisible();
+    await page.locator('#cs-mobile-tools-sheet .cs-mtools-close').click();
+    await expect(page.locator('#cs-mobile-tools-sheet')).not.toHaveClass(/\bshow\b/);
 
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toMatch(/ClipSAT Plus|Support via PayPal|Buy Me a Coffee|AI Tutor|Sign in with Google/i);
@@ -164,6 +178,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     // Launch CBT Simulator offline via /bank-shards/
     await page.evaluate(() => window.openMockExam && window.openMockExam('sat', 0));
     await page.waitForSelector('#mock-exam-overlay.show .mock-choice-row', { timeout: 10000 });
+    expect(await page.locator('#mock-exam-overlay #cbt-scratchpad-btn, #mock-exam-overlay .cs-flag-btn, #mock-exam-overlay .cs-voice-btn').count()).toBe(0);
     await page.locator('#mock-exam-overlay .mock-choice-row').first().click();
 
     // Press Android Back during active CBT -> must show confirmation & autosave
@@ -435,5 +450,118 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
     await context.close();
+  });
+
+  test('Zero Horizontal Scroll & Interactive Canvas Audit (320px · 360px · 412px, EN & AR + all 38 tracks)', async ({ browser }) => {
+    test.setTimeout(180000);
+    const primaryRoutes = [
+      '/', '/ar/', '/sat/', '/ar/sat/', '/sat/sat-quad/', '/ar/sat/sat-quad/',
+      '/qudrat/', '/ar/qudrat/', '/calculus/', '/calculus/ch-derivatives/',
+      '/geo/', '/olympiad/ol-algebraic-techniques/', '/sat/practice/', '/calculator/'
+    ];
+    const contentDir = path.join(ROOT, 'content');
+    const trackSampleRoutes = fs.readdirSync(contentDir)
+      .filter((d) => fs.existsSync(path.join(contentDir, d, '_meta.json')))
+      .sort()
+      .map((slug) => {
+        const meta = JSON.parse(fs.readFileSync(path.join(contentDir, slug, '_meta.json'), 'utf8'));
+        const ch = Array.isArray(meta.chapterOrder) && meta.chapterOrder.length ? meta.chapterOrder[0] : null;
+        return ch ? `/${slug}/${ch}/` : `/${slug}/`;
+      });
+
+    async function auditPage(page, route, vp) {
+      await page.goto('https://appassets.androidplatform.net' + route, { waitUntil: 'load' });
+      await page.waitForTimeout(route.includes('sat-quad') ? 800 : 350);
+
+      if (route === '/sat/sat-quad/' || route === '/ar/sat/sat-quad/') {
+        for (const sel of ['.cs-voice-btn', '.cs-flag-btn', '.btn-twin-prob', '.ch-note-btn', '#fc-toggle-btn', '#flashcards-sidebar', '#moreWhiteboardBtn', '#cs-tablet-split-companion']) {
+          expect(await page.locator(sel).count(), `${route} (${vp.width}px) must omit ${sel}`).toBe(0);
+        }
+        await page.evaluate(() => {
+          document.querySelectorAll('details').forEach((d) => { d.open = true; });
+        });
+        await page.waitForTimeout(250);
+        const canvasCount = await page.locator('.explorer canvas').count();
+        expect(canvasCount, `${route} explorer canvas count`).toBeGreaterThanOrEqual(3);
+        for (let ci = 0; ci < canvasCount; ci++) {
+          const cv = page.locator('.explorer canvas').nth(ci);
+          await cv.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(200);
+          const pxStats = await cv.evaluate((c) => {
+            const r = c.getBoundingClientRect();
+            let nonZero = 0;
+            try {
+              const ctx = c.getContext('2d');
+              const d = ctx.getImageData(0, 0, Math.min(80, c.width), Math.min(80, c.height)).data;
+              for (let k = 3; k < d.length; k += 16) {
+                if (d[k] > 0) { nonZero = 1; break; }
+              }
+            } catch (_e) {}
+            return { w: c.width, h: c.height, cw: Math.round(r.width), ch: Math.round(r.height), nonZero };
+          });
+          expect(pxStats.cw, `${route} canvas #${ci} CSS width`).toBeGreaterThan(100);
+          expect(pxStats.ch, `${route} canvas #${ci} CSS height`).toBeGreaterThan(100);
+          expect(pxStats.nonZero, `${route} canvas #${ci} rendered non-blank pixels`).toBe(1);
+        }
+      }
+
+      const m = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const docSW = document.documentElement.scrollWidth;
+        const bodySW = document.body.scrollWidth;
+        const innerOverflow = [];
+        document.querySelectorAll('.katex-display, #glossaryBody, .wl-links, .tg-controls, table.cs-stack-table').forEach((el) => {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden]')) return;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0) return;
+          if (el.scrollWidth > el.clientWidth + 2) {
+            innerOverflow.push((el.id || el.className) + ' sw=' + el.scrollWidth + ' cw=' + el.clientWidth);
+          }
+        });
+        const unclipped = [];
+        for (const el of document.querySelectorAll('body *')) {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+          if (el.closest('[hidden], svg, .katex-mathml, .sr-only')) continue;
+          const b = el.getBoundingClientRect();
+          if (b.width <= 0 || b.height <= 0) continue;
+          let clipped = false;
+          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const po = getComputedStyle(p).overflowX;
+            if (po !== 'visible') { clipped = true; break; }
+          }
+          if (!clipped && (b.right > vw + 1 || b.left < -1)) {
+            unclipped.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' [' + Math.round(b.left) + '..' + Math.round(b.right) + ']');
+          }
+        }
+        return { vw, docSW, bodySW, innerOverflow: innerOverflow.slice(0, 8), unclipped: unclipped.slice(0, 8) };
+      });
+
+      expect(m.docSW, `${route} (${vp.width}px) doc scrollWidth <= ${m.vw}`).toBeLessThanOrEqual(m.vw);
+      expect(m.bodySW, `${route} (${vp.width}px) body scrollWidth <= ${m.vw}`).toBeLessThanOrEqual(m.vw);
+      expect(m.innerOverflow, `${route} (${vp.width}px) zero inner horizontal overflow`).toEqual([]);
+      expect(m.unclipped, `${route} (${vp.width}px) zero unclipped elements past viewport`).toEqual([]);
+    }
+
+    for (const vp of [{ width: 320, height: 740 }, { width: 360, height: 780 }, { width: 412, height: 892 }]) {
+      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true });
+      const page = await context.newPage();
+      await injectMockNativeBridge(page, { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true });
+      await mountOfflineAssetRouter(page, []);
+      for (const route of primaryRoutes) {
+        await auditPage(page, route, vp);
+      }
+      await context.close();
+    }
+
+    const sampleCtx = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+    const samplePage = await sampleCtx.newPage();
+    await injectMockNativeBridge(samplePage, { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true });
+    await mountOfflineAssetRouter(samplePage, []);
+    for (const route of trackSampleRoutes) {
+      await auditPage(samplePage, route, { width: 360, height: 780 });
+    }
+    await sampleCtx.close();
   });
 });

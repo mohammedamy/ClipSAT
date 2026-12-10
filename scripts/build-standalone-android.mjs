@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const SITE_ANDROID_DIR = path.join(ROOT, '_site_android');
+const ANDROID_PUBLIC_DIR = path.join(ROOT, '_android_public');
 const ASSETS_WWW_DIR = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'www');
 const VERIFY_ONLY = process.argv.includes('--verify-only');
 
@@ -57,7 +58,12 @@ const FORBIDDEN_PATHS = [
   'js/visit-counter.js',
   'js/analytics.js',
   'js/docx-export.js',
+  'js/whiteboard.js',
 ];
+
+const BANNED_APP_UI_RE =
+  /\b(?:cs-voice-btn|cs-flag-btn|CSVoiceTutor|CSErrorFlagManager|btn-twin-prob|CSTwinProblem|ch-note-btn|cbt-scratchpad-btn|fc-toggle-btn)\b/g;
+const BANNED_APP_SHELL_RE = /\b(?:flashcards-sidebar|moreWhiteboardBtn|fc-backdrop)\b/g;
 
 function copyRecursiveSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -83,6 +89,9 @@ function walkFiles(dir, out = []) {
 }
 
 function runStandaloneBuild() {
+  if (fs.existsSync(ANDROID_PUBLIC_DIR)) {
+    fs.rmSync(ANDROID_PUBLIC_DIR, { recursive: true, force: true });
+  }
   const env = Object.assign({}, process.env, {
     CLIPSAT_STANDALONE_ANDROID: '1',
     CLIPSAT_OUT_DIR: '_site_android',
@@ -165,6 +174,22 @@ function verifyStandaloneAssets(targetRoot) {
     if (m && m.length) {
       const uniq = Array.from(new Set(m.slice(0, 6))).join(', ');
       violations.push(`Banned token(s) [${uniq}] in ${rel}`);
+    }
+    if (rel.endsWith('.html') || rel.endsWith('.js')) {
+      BANNED_APP_UI_RE.lastIndex = 0;
+      const uiMatch = text.match(BANNED_APP_UI_RE);
+      if (uiMatch && uiMatch.length) {
+        const uniqUi = Array.from(new Set(uiMatch.slice(0, 6))).join(', ');
+        violations.push(`Banned app-removed UI token(s) [${uniqUi}] in ${rel}`);
+      }
+      if (rel.endsWith('.html') || rel === 'js/shell-modals.js') {
+        BANNED_APP_SHELL_RE.lastIndex = 0;
+        const shMatch = text.match(BANNED_APP_SHELL_RE);
+        if (shMatch && shMatch.length) {
+          const uniqSh = Array.from(new Set(shMatch.slice(0, 6))).join(', ');
+          violations.push(`Banned app-removed shell token(s) [${uniqSh}] in ${rel}`);
+        }
+      }
     }
   }
 

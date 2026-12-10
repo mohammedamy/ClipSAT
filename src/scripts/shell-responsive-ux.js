@@ -116,7 +116,9 @@
       for (var c = 0; c < hdrCells.length; c++) {
         headers.push(_visibleText(hdrCells[c]));
       }
-      if (headers.length < 3) {
+      var stackTwoCol = headers.length === 2 && (window.innerWidth || 1024) <= 480 &&
+        tbl.scrollWidth > (((tbl.parentElement && tbl.parentElement.clientWidth) || 320) + 2);
+      if (headers.length < 3 && !stackTwoCol) {
         _wrapOverflowSafeTable(tbl);
         continue;
       }
@@ -143,11 +145,79 @@
     }
   }
 
+  /* ── Fit Wide KaTeX Equations Without Horizontal Scrollbars ── */
+  function _fitWideMath(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var displays = scope.querySelectorAll('.katex-display');
+    for (var i = 0; i < displays.length; i++) {
+      var el = displays[i];
+      if (!el || (el.closest && el.closest('[hidden]'))) continue;
+      el.style.overflowX = 'hidden';
+      el.style.fontSize = '';
+      var inner = el.querySelector('.katex');
+      if (!inner) continue;
+      inner.style.fontSize = '';
+      inner.style.zoom = '';
+      inner.style.transform = '';
+      inner.style.display = '';
+      var avail = el.clientWidth - 2;
+      if (avail <= 40) continue;
+      var need = Math.max(inner.scrollWidth, el.scrollWidth);
+      if (need > avail) {
+        var baseFs = parseFloat(window.getComputedStyle(inner).fontSize) || 18;
+        var ratio = Math.max(0.45, (avail / need) * 0.96);
+        inner.style.fontSize = Math.max(8.5, baseFs * ratio).toFixed(2) + 'px';
+        var afterW = Math.max(inner.scrollWidth, el.scrollWidth);
+        if (afterW > el.clientWidth) {
+          var s2 = Math.max(0.35, ((el.clientWidth - 2) / afterW) * 0.96);
+          inner.style.zoom = s2.toFixed(3);
+        }
+      }
+    }
+
+    var boxSel = '.lesson-figure-caption, .cs-hint-body, td, label.chk, .callout, .solution, .problem-q, .pq, .qt, .ix-box, .cs-chapter-frq-stem, .cs-chapter-frq-part-prompt, .cs-chapter-frq-sol-body, .cs-chapter-frq-scheme, .we-card, .card';
+    var inlineSel = '.lesson-figure-caption .katex, .cs-hint-body .katex, td .katex, label.chk .katex, .callout .katex, .solution .katex, .problem-q .katex, .pq .katex, .qt .katex, .ix-box .katex, .cs-chapter-frq-stem .katex, .cs-chapter-frq-part-prompt .katex, .cs-chapter-frq-sol-body .katex, .cs-chapter-frq-scheme .katex, .we-card .katex, .card .katex';
+    var inlines = scope.querySelectorAll(inlineSel);
+    for (var j = 0; j < inlines.length; j++) {
+      var k = inlines[j];
+      if (!k || (k.closest && (k.closest('.katex-display') || k.closest('[hidden]')))) continue;
+      k.style.fontSize = '';
+      k.style.zoom = '';
+      var box = k.closest(boxSel);
+      if (!box) continue;
+      var boxAvail = box.clientWidth - 6;
+      if (boxAvail <= 40) continue;
+      var kw = k.getBoundingClientRect().width;
+      if (kw > boxAvail + 1) {
+        var kBase = parseFloat(window.getComputedStyle(k).fontSize) || 16;
+        var r2 = Math.max(0.50, (boxAvail / kw) * 0.96);
+        k.style.fontSize = Math.max(9, kBase * r2).toFixed(2) + 'px';
+        k.style.maxWidth = '100%';
+        k.style.overflowX = 'hidden';
+        k.style.verticalAlign = 'middle';
+        var kw2 = k.getBoundingClientRect().width;
+        if (kw2 > boxAvail + 1) {
+          k.style.zoom = Math.max(0.40, (boxAvail / kw2) * 0.96).toFixed(3);
+        }
+      }
+    }
+  }
+
+  var _mathTimer = 0;
+  function _scheduleFitWideMath(root) {
+    if (_mathTimer) return;
+    _mathTimer = setTimeout(function () {
+      _mathTimer = 0;
+      _fitWideMath(root || document);
+    }, 60);
+  }
+
   function _scheduleTableEnhance() {
     if (_enhanceTimer) return;
     _enhanceTimer = setTimeout(function () {
       _enhanceTimer = 0;
       _enhanceTables(document);
+      _fitWideMath(document);
       _syncStudyBannersState();
     }, 60);
   }
@@ -537,6 +607,7 @@
 
   function _initResponsiveUx() {
     _enhanceTables(document);
+    _fitWideMath(document);
     _mountStudyBannersFold();
     _mountFoldableMeta();
     _wireTabletRailCollapse();
@@ -544,13 +615,29 @@
     _mountWebMobileBottomNav();
     _wireExplorerContainerResize();
 
-    // Deferred pass so async/late-mounted chapter widgets & rail toggles are caught cleanly
+    // Deferred passes so async/late-mounted chapter widgets & KaTeX hydration are caught cleanly
     setTimeout(function () {
       _enhanceTables(document);
+      _fitWideMath(document);
       _wireTabletRailCollapse();
       _syncStudyBannersState();
       _wireExplorerContainerResize();
     }, 250);
+    setTimeout(function () { _fitWideMath(document); }, 900);
+
+    document.addEventListener('toggle', function (ev) {
+      if (ev && ev.target && ev.target.tagName === 'DETAILS') {
+        _fitWideMath(ev.target);
+      }
+    }, true);
+    document.addEventListener('clipsat:quiz-ready', function () {
+      _scheduleTableEnhance();
+      _scheduleFitWideMath(document);
+    });
+    window.addEventListener('resize', function () {
+      _scheduleTableEnhance();
+      _scheduleFitWideMath(document);
+    });
 
     if (typeof MutationObserver !== 'undefined' && !_observing && document.body) {
       _observing = true;

@@ -922,14 +922,18 @@ function _buildSR(cfg,box){
     var d=document.createElement('div');d.className='ix-sr-step';
     var n=document.createElement('div');n.className='ix-sr-n';n.textContent=String(idx+1);
     var body=document.createElement('div');body.className='ix-sr-body';body.style.flex='1';body.innerHTML=stepsArr[idx];
-    var vBtn=document.createElement('button');vBtn.type='button';vBtn.className='cs-voice-btn cs-voice-btn-sm no-print';
-    vBtn.title='Listen to Step '+(idx+1);vBtn.setAttribute('aria-label','Listen to Step '+(idx+1));
-    vBtn.innerHTML='<span>🔊</span>';
-    vBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(window.CSVoiceTutor) window.CSVoiceTutor.toggleSpeak(vBtn, body);
-    });
-    d.appendChild(n);d.appendChild(body);d.appendChild(vBtn);steps.appendChild(d);
+    d.appendChild(n);d.appendChild(body);
+    if(!window.STANDALONE_ANDROID){
+      var vBtn=document.createElement('button');vBtn.type='button';vBtn.className='cs-voice-btn cs-voice-btn-sm no-print';
+      vBtn.title='Listen to Step '+(idx+1);vBtn.setAttribute('aria-label','Listen to Step '+(idx+1));
+      vBtn.innerHTML='<span>🔊</span>';
+      vBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(window.CSVoiceTutor) window.CSVoiceTutor.toggleSpeak(vBtn, body);
+      });
+      d.appendChild(vBtn);
+    }
+    steps.appendChild(d);
     _mjax(d);
   }
 
@@ -2631,6 +2635,8 @@ function _buildMS(cfg,box){
 }
 
 function _decorateIxBox(box,loc){
+  // Android app: no Listen / Report Error controls (voice + error-flag modules are not bundled offline).
+  if(window.STANDALONE_ANDROID)return;
   var badgeEl=box.querySelector('.ix-badge');
   if(!badgeEl||(badgeEl.parentNode&&badgeEl.parentNode.classList&&badgeEl.parentNode.classList.contains('ix-box-top')))return;
   var topRow=document.createElement('div');

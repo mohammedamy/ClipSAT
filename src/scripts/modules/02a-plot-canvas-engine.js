@@ -41,6 +41,21 @@
   }
   function tr(en, ar){ return (isArLocale() && ar) ? ar : en; }
   refreshPlotColors();
+  function _mkBtn(cls){ var b = document.createElement('button'); b.type = 'button'; b.className = cls + ' no-print'; return b; }
+  function _setLbl(b, lbl){ b.setAttribute('aria-label', lbl); b.title = lbl; }
+  function _renderSafeMath(s){
+    return window.CSRenderMathString(String(s).split(/(\\\([\s\S]*?\\\))/g).map(function(p, i){
+      return i % 2 ? p : window.esc(p);
+    }).join(''));
+  }
+  function _unparen(t){ return t.charAt(0) === '(' && t.slice(-1) === ')' ? t.slice(1, -1) : t; }
+  function _fireIC(el){ try { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } catch(_){} }
+  function _schedRedraw(){ if(typeof requestAnimationFrame === 'function') requestAnimationFrame(redrawAll); setTimeout(redrawAll, 60); }
+  function _getExTitle(ex, fb){
+    var et = ex.querySelector('.ex-top .et');
+    var tn = et && (isArLocale() ? et.querySelector('.i18n-ar:not([hidden])') : et.querySelector('.i18n-en:not([hidden])')) || et;
+    return tn ? tn.textContent.replace(/\s+/g, ' ').trim() : fb;
+  }
   window.CSPlotRefresh = function(){ refreshPlotColors(); if(typeof redrawAll==='function') redrawAll(); };
   window.esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -688,10 +703,7 @@
       if(!raw || !raw.trim()) return;
       var formatted = CSFormatExplorerMath(raw, isValueMode);
       if(formatted.indexOf('\\(') === -1 && formatted.indexOf('\\[') === -1 && formatted.indexOf('$$') === -1) return;
-      var safeHtml = formatted.split(/(\\\([\s\S]*?\\\))/g).map(function(part, idx){
-        return idx % 2 === 1 ? part : window.esc(part);
-      }).join('');
-      el.innerHTML = window.CSRenderMathString(safeHtml);
+      el.innerHTML = _renderSafeMath(formatted);
     } else {
       var html = el.innerHTML;
       var fmtHtml = CSFormatExplorerMath(html, isValueMode);
@@ -721,34 +733,25 @@
     var origFill = ctx.fillText;
     var origStroke = ctx.strokeText;
     function drawSegmented(origFn, str, x, y, maxW){
-      var s = _stripUnitCoeffs(String(str == null ? '' : str));
-      if(s.indexOf('^') === -1 && s.indexOf('_') === -1){
-        if(maxW !== undefined) origFn.call(ctx, s, x, y, maxW);
-        else origFn.call(ctx, s, x, y);
-        return;
-      }
+      var s = _stripUnitCoeffs(String(str == null ? '' : str)), al = ctx.textAlign || 'left';
+      var wCss = ctx._csCssW, lSp = x - 4, rSp = wCss - x - 4;
+      var availW = maxW > 0 ? maxW : (wCss > 40 ? Math.max(28, al === 'center' ? 2 * Math.min(lSp, rSp) : (al[0] === 'r' || al[0] === 'e' ? lSp : rSp)) : 0);
+      var call = [s, x, y];
+      if(availW && ctx.measureText(s).width > availW) call.push(availW);
+      else if(maxW !== undefined) call.push(maxW);
+      if(s.indexOf('^') === -1 && s.indexOf('_') === -1){ origFn.apply(ctx, call); return; }
       var tokens = [];
       var re = /\^(\([^()]+\)|[a-zA-Z0-9+\-−.\/]+)|_(\([^()]+\)|[a-zA-Z0-9∞+\-−]+)/g;
       var last = 0, m;
       while((m = re.exec(s)) !== null){
         if(m.index > last) tokens.push({type:'norm', text:s.slice(last, m.index)});
-        if(m[1] != null){
-          var supTxt = m[1].charAt(0) === '(' && m[1].charAt(m[1].length - 1) === ')' ? m[1].slice(1, -1) : m[1];
-          tokens.push({type:'sup', text:supTxt});
-        } else if(m[2] != null){
-          var subTxt = m[2].charAt(0) === '(' && m[2].charAt(m[2].length - 1) === ')' ? m[2].slice(1, -1) : m[2];
-          tokens.push({type:'sub', text:subTxt});
-        }
+        tokens.push(m[1] != null ? {type:'sup', text:_unparen(m[1])} : {type:'sub', text:_unparen(m[2])});
         last = re.lastIndex;
       }
       if(last < s.length) tokens.push({type:'norm', text:s.slice(last)});
-      if(tokens.length <= 1){
-        if(maxW !== undefined) origFn.call(ctx, s, x, y, maxW);
-        else origFn.call(ctx, s, x, y);
-        return;
-      }
+      if(tokens.length <= 1){ origFn.apply(ctx, call); return; }
       var baseFont = ctx.font || FONT;
-      var baseAlign = ctx.textAlign || 'left';
+      var baseAlign = al;
       var szMatch = baseFont.match(/(\d+(?:\.\d+)?)px/);
       var baseSize = szMatch ? parseFloat(szMatch[1]) : 12;
       var subFont = baseFont.replace(/(\d+(?:\.\d+)?)px/, (baseSize * 0.78).toFixed(1) + 'px');
@@ -758,17 +761,19 @@
         tokens[i].w = ctx.measureText(tokens[i].text).width;
         totalW += tokens[i].w;
       }
-      var curX = x;
-      if(baseAlign === 'center') curX = x - totalW / 2;
-      else if(baseAlign === 'right' || baseAlign === 'end') curX = x - totalW;
+      var sc = (availW && totalW > availW) ? Math.max(0.60, availW / totalW) : 1;
+      var curX = (baseAlign === 'center') ? -totalW / 2 : ((baseAlign === 'right' || baseAlign === 'end') ? -totalW : 0);
+      ctx.save();
+      ctx.translate(x, y);
+      if(sc < 1) ctx.scale(sc, sc);
       ctx.textAlign = 'left';
       for(var j=0;j<tokens.length;j++){
         var tk = tokens[j];
         ctx.font = tk.type === 'norm' ? baseFont : subFont;
-        var dy = tk.type === 'sup' ? -baseSize * 0.36 : (tk.type === 'sub' ? baseSize * 0.24 : 0);
-        origFn.call(ctx, tk.text, curX, y + dy);
+        origFn.call(ctx, tk.text, curX, tk.type === 'sup' ? -baseSize * 0.36 : (tk.type === 'sub' ? baseSize * 0.24 : 0));
         curX += tk.w;
       }
+      ctx.restore();
       ctx.font = baseFont;
       ctx.textAlign = baseAlign;
     }
@@ -784,6 +789,7 @@
     if(rect.width<2||rect.height<2) return null;
     canvas.width=Math.round(rect.width*dpr); canvas.height=Math.round(rect.height*dpr);
     var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx._csCssW = rect.width; ctx._csCssH = rect.height;
     try { ctx.direction = 'ltr'; } catch(_){}
     _patchCanvasMathText(ctx);
     return {ctx:ctx, w:rect.width, h:rect.height};
@@ -822,14 +828,9 @@
       if(!ex) return;
       var ranges = ex.querySelectorAll('.ex-controls input[type="range"]');
       if(!ranges.length) return;
-      var target = null, dir = 0;
-      if(e.key === 'ArrowRight'){ target = ranges[0]; dir = 1; }
-      else if(e.key === 'ArrowLeft'){ target = ranges[0]; dir = -1; }
-      else if(e.key === 'ArrowUp'){ target = ranges[1] || ranges[0]; dir = 1; }
-      else if(e.key === 'ArrowDown'){ target = ranges[1] || ranges[0]; dir = -1; }
-      else if(e.key === 'Home'){ target = ranges[0]; dir = -9999; }
-      else if(e.key === 'End'){ target = ranges[0]; dir = 9999; }
-      if(!target) return;
+      var km = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], Home: [0, -9999], End: [0, 9999] }[e.key];
+      if(!km) return;
+      var target = ranges[km[0]] || ranges[0], dir = km[1];
       e.preventDefault();
       var step = parseFloat(target.step) || 1;
       var min = target.min !== '' ? parseFloat(target.min) : -Infinity;
@@ -837,11 +838,11 @@
       var cur = parseFloat(target.value) || 0;
       var next = dir === -9999 ? (isFinite(min) ? min : cur) : (dir === 9999 ? (isFinite(max) ? max : cur) : Math.min(max, Math.max(min, Math.round((cur + dir * step) * 1e6) / 1e6)));
       target.value = String(next);
-      try {
-        target.dispatchEvent(new Event('input', { bubbles: true }));
-        target.dispatchEvent(new Event('change', { bubbles: true }));
-      } catch(_){}
+      _fireIC(target);
     });
+  }
+  function _isLowRamPool(){
+    return typeof window !== 'undefined' && window.__csLowRam && widgets.length > 6;
   }
   function drawWidget(wd){
     if(!wd || !wd.canvas || wd.canvas.offsetParent===null) return false;
@@ -861,7 +862,7 @@
     _syncLiveSummary(wd.canvas);
     if(ok){
       wd.seen=true;
-      if(_io && !(typeof window!=='undefined' && window.STANDALONE_ANDROID)){ try { _io.unobserve(wd.canvas); } catch(_){} }
+      if(_io && !_isLowRamPool()){ try { _io.unobserve(wd.canvas); } catch(_){} }
     }
     return ok;
   }
@@ -870,18 +871,23 @@
       var wd=entry.target._cswd;
       if(!wd) return;
       if(entry.isIntersecting){
-        if(!wd.seen || entry.target.width <= 1) drawWidget(wd);
-      } else if(typeof window!=='undefined' && window.STANDALONE_ANDROID && wd.seen){
-        entry.target.width = 1;
-        entry.target.height = 1;
-        wd.seen = false;
+        wd.inView = true;
+        if(!wd.seen || entry.target.width <= 2){
+          if(!drawWidget(wd) && typeof requestAnimationFrame === 'function'){
+            requestAnimationFrame(function(){ drawWidget(wd); });
+          }
+        }
+      } else {
+        wd.inView = false;
+        if(_isLowRamPool() && wd.seen){
+          entry.target.width = 1;
+          entry.target.height = 1;
+          wd.seen = false;
+        }
       }
     });
   }, {rootMargin:(typeof window!=='undefined' && window.STANDALONE_ANDROID)?'800px 0px':'200px 0px'}) : null;
-  function _isArDoc(){
-    return (document.documentElement && document.documentElement.lang === 'ar') ||
-           (document.body && document.body.classList && document.body.classList.contains('rtl'));
-  }
+  function _isArDoc(){ return isArLocale(); }
   function _syncRangeFill(el){
     if(!el || el.type !== 'range' || !el.style) return;
     var mn = parseFloat(el.min); if(!isFinite(mn)) mn = 0;
@@ -895,14 +901,17 @@
     var rs = root.querySelectorAll('input[type="range"]');
     for(var i=0;i<rs.length;i++) _syncRangeFill(rs[i]);
   }
+  function _exSvg(b, fill){
+    return '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" ' + (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"') + ' aria-hidden="true">' + b + '</svg>';
+  }
   var _EX_ICONS = {
-    play: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-    pause: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
-    reset: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
-    expand: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
-    close: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-    png: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
-    orbit: '<svg class="ex-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/></svg>'
+    play: _exSvg('<polygon points="6 4 20 12 6 20 6 4"/>', 1),
+    pause: _exSvg('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>', 1),
+    reset: _exSvg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'),
+    expand: _exSvg('<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>'),
+    close: _exSvg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+    png: _exSvg('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'),
+    orbit: _exSvg('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/>')
   };
   var _activeExpandedClose = null;
   function _getFocusBackdrop(){
@@ -988,7 +997,7 @@
     grp.className = 'ex-tool-group no-print';
 
     // Animation state (Play / Pause primary or last-adjusted slider) + speed + steppers
-    var animId = 0, animStart = 0, activeRange = ranges[0] || null, isStepping = false, playBtn = null, speedMul = 1;
+    var animId = 0, animStart = 0, activeRange = ranges[0] || null, isStepping = false, playBtn = null, spdBtn = null, speedMul = 1;
     function stepRange(r, dir){
       var mn = parseFloat(r.min); if(!isFinite(mn)) mn = 0;
       var mx = parseFloat(r.max); if(!isFinite(mx)) mx = 100;
@@ -998,7 +1007,7 @@
       if(Math.abs(nxt - cur) > 1e-9){
         activeRange = r; if(animId) stopAnim();
         r.value = String(nxt); _syncRangeFill(r);
-        try { r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); } catch(_){}
+        _fireIC(r);
       }
     }
     function setAnimCtrlHighlight(on){
@@ -1016,6 +1025,7 @@
         playBtn.setAttribute('aria-pressed', 'false');
         if(playBtn._csSyncLbl) playBtn._csSyncLbl();
       }
+      if(spdBtn) spdBtn.hidden = true;
     }
     ranges.forEach(function(r){
       r.addEventListener('pointerdown', function(){ activeRange = r; if(animId) stopAnim(); });
@@ -1027,37 +1037,34 @@
       if(!r._csStepWired && r.parentNode){
         r._csStepWired = true;
         var row = document.createElement('div'); row.className = 'ex-range-row';
-        var bDec = document.createElement('button'); bDec.type = 'button'; bDec.className = 'ex-step-btn no-print';
-        bDec.textContent = '\u2212'; bDec.setAttribute('aria-label', _isArDoc() ? 'إنقاص القيمة' : 'Decrease value');
-        var bInc = document.createElement('button'); bInc.type = 'button'; bInc.className = 'ex-step-btn no-print';
-        bInc.textContent = '+'; bInc.setAttribute('aria-label', _isArDoc() ? 'زيادة القيمة' : 'Increase value');
-        bDec.addEventListener('click', function(ev){ stepRange(r, ev.shiftKey ? -5 : -1); });
-        bInc.addEventListener('click', function(ev){ stepRange(r, ev.shiftKey ? 5 : 1); });
+        function mkS(d, t, l){ var b = _mkBtn('ex-step-btn'); b.textContent = t; b.setAttribute('aria-label', l); b.addEventListener('click', function(ev){ stepRange(r, (ev.shiftKey ? 5 : 1) * d); }); return b; }
+        var arS = _isArDoc();
         r.parentNode.insertBefore(row, r);
-        row.appendChild(bDec); row.appendChild(r); row.appendChild(bInc);
+        row.appendChild(mkS(-1, '\u2212', arS ? 'إنقاص القيمة' : 'Decrease value'));
+        row.appendChild(r);
+        row.appendChild(mkS(1, '+', arS ? 'زيادة القيمة' : 'Increase value'));
       }
     });
     if(plot2dCanvas){
+      function setZoom(f){
+        plot2dCanvas._csZoom = Math.max(0.5, Math.min(2.5, Math.round((plot2dCanvas._csZoom || 1) * f * 100) / 100));
+        redrawAll();
+      }
       plot2dCanvas.addEventListener('pointerdown', function(){ if(animId) stopAnim(); });
       plot2dCanvas.addEventListener('wheel', function(ev){
         if(!ev.ctrlKey && !ev.metaKey) return;
         ev.preventDefault();
-        var z = plot2dCanvas._csZoom || 1;
-        plot2dCanvas._csZoom = Math.max(0.5, Math.min(2.5, Math.round((z * (ev.deltaY < 0 ? 1.15 : 0.87)) * 100) / 100));
-        redrawAll();
+        setZoom(ev.deltaY < 0 ? 1.15 : 0.87);
       }, { passive: false });
     }
 
     if(ranges.length){
-      playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'ex-tool-btn ex-play-btn no-print';
+      playBtn = _mkBtn('ex-tool-btn ex-play-btn');
       playBtn.setAttribute('aria-pressed', 'false');
       playBtn._csSyncLbl = function(){
         var ar = _isArDoc(), playing = !!animId;
         playBtn.innerHTML = _EX_ICONS[playing ? 'pause' : 'play'] + '<span class="ex-btn-lbl">' + (playing ? (ar ? 'إيقاف' : 'Pause') : (ar ? 'تشغيل' : 'Play')) + '</span>';
-        playBtn.setAttribute('aria-label', playing ? (ar ? 'إيقاف التحريك التلقائي' : 'Pause parameter animation') : (ar ? 'تشغيل تحريك تلقائي للمتغير' : 'Animate active parameter'));
-        playBtn.title = playBtn.getAttribute('aria-label');
+        _setLbl(playBtn, playing ? (ar ? 'إيقاف التحريك التلقائي' : 'Pause parameter animation') : (ar ? 'تشغيل تحريك تلقائي للمتغير' : 'Animate active parameter'));
       };
       playBtn._csSyncLbl();
       playBtn.addEventListener('click', function(){
@@ -1075,6 +1082,7 @@
         animStart = performance.now() - u0 * dur;
         playBtn.classList.add('is-playing');
         playBtn.setAttribute('aria-pressed', 'true');
+        if(spdBtn) spdBtn.hidden = false;
         setAnimCtrlHighlight(true);
         playBtn._csSyncLbl();
         function frame(now){
@@ -1104,8 +1112,8 @@
         visObs.observe(ex);
       }
       grp.appendChild(playBtn);
-      var spdBtn = document.createElement('button');
-      spdBtn.type = 'button'; spdBtn.className = 'ex-tool-btn ex-speed-btn no-print';
+      spdBtn = _mkBtn('ex-tool-btn ex-speed-btn');
+      spdBtn.hidden = true;
       spdBtn._csSyncLbl = function(){
         spdBtn.textContent = speedMul + '×';
         spdBtn.title = _isArDoc() ? 'سرعة التحريك' : 'Animation speed';
@@ -1121,15 +1129,10 @@
 
     if(plot2dCanvas){
       function mkZoomBtn(delta, txt, enLbl, arLbl){
-        var zb = document.createElement('button');
-        zb.type = 'button'; zb.className = 'ex-tool-btn ex-zoom-btn no-print'; zb.textContent = txt;
-        zb._csSyncLbl = function(){ var ar = _isArDoc(); zb.setAttribute('aria-label', ar ? arLbl : enLbl); zb.title = zb.getAttribute('aria-label'); };
+        var zb = _mkBtn('ex-tool-btn ex-zoom-btn'); zb.textContent = txt;
+        zb._csSyncLbl = function(){ _setLbl(zb, _isArDoc() ? arLbl : enLbl); };
         zb._csSyncLbl();
-        zb.addEventListener('click', function(){
-          var z = plot2dCanvas._csZoom || 1;
-          plot2dCanvas._csZoom = Math.max(0.5, Math.min(2.5, Math.round(z * delta * 100) / 100));
-          redrawAll();
-        });
+        zb.addEventListener('click', function(){ setZoom(delta); });
         grp.appendChild(zb);
       }
       mkZoomBtn(1 / 1.25, '\u2212', 'Zoom out graph', 'تصغير الرسم');
@@ -1137,9 +1140,7 @@
     }
 
     if(inputs.length || radioGroups.length){
-      var resetBtn = document.createElement('button');
-      resetBtn.type = 'button';
-      resetBtn.className = 'ex-reset-btn ex-tool-btn no-print';
+      var resetBtn = _mkBtn('ex-reset-btn ex-tool-btn');
       resetBtn._csSyncLbl = function(){
         var ar = _isArDoc();
         resetBtn.innerHTML = _EX_ICONS.reset + '<span class="ex-btn-lbl">' + (ar ? 'إعادة' : 'Reset') + '</span>';
@@ -1154,10 +1155,7 @@
           if(s.el.type === 'checkbox') s.el.checked = s.chk;
           else s.el.value = s.val;
           _syncRangeFill(s.el);
-          try {
-            s.el.dispatchEvent(new Event('input', { bubbles: true }));
-            s.el.dispatchEvent(new Event('change', { bubbles: true }));
-          } catch(_){}
+          _fireIC(s.el);
         });
         snapRadios.forEach(function(g){
           if(g.btns[g.activeIdx]) g.btns[g.activeIdx].click();
@@ -1168,9 +1166,7 @@
     }
 
     // Expand / Focus workspace mode (portal into body backdrop to bypass ancestor stacking contexts)
-    var expandBtn = document.createElement('button');
-    expandBtn.type = 'button';
-    expandBtn.className = 'ex-tool-btn ex-expand-btn no-print';
+    var expandBtn = _mkBtn('ex-tool-btn ex-expand-btn');
     expandBtn.setAttribute('aria-expanded', 'false');
     var focusPlaceholder = document.createComment('cs-ex-placeholder');
     function closeExpanded(){
@@ -1192,16 +1188,14 @@
       expandBtn._csSyncLbl();
       document.removeEventListener('keydown', onExpandKey);
       if(_activeExpandedClose === closeExpanded) _activeExpandedClose = null;
-      if(typeof requestAnimationFrame === 'function') requestAnimationFrame(redrawAll);
-      setTimeout(redrawAll, 60);
+      _schedRedraw();
       try { expandBtn.focus(); } catch(_){}
     }
     function onExpandKey(ev){ if(ev.key === 'Escape'){ ev.preventDefault(); closeExpanded(); } }
     expandBtn._csSyncLbl = function(){
       var ar = _isArDoc(), open = ex.classList.contains('ex-expanded');
       expandBtn.innerHTML = _EX_ICONS[open ? 'close' : 'expand'] + '<span class="ex-btn-lbl">' + (open ? (ar ? 'إغلاق' : 'Close') : (ar ? 'تكبير' : 'Expand')) + '</span>';
-      expandBtn.setAttribute('aria-label', open ? (ar ? 'إغلاق وضع التركيز' : 'Exit expanded view') : (ar ? 'تكبير المستكشف لملء الشاشة' : 'Expand explorer to focus view'));
-      expandBtn.title = expandBtn.getAttribute('aria-label');
+      _setLbl(expandBtn, open ? (ar ? 'إغلاق وضع التركيز' : 'Exit expanded view') : (ar ? 'تكبير المستكشف لملء الشاشة' : 'Expand explorer to focus view'));
     };
     expandBtn._csSyncLbl();
     expandBtn.addEventListener('click', function(){
@@ -1210,9 +1204,7 @@
       if(!ex.parentNode) return;
       _activeExpandedClose = closeExpanded;
       var bd = _getFocusBackdrop();
-      var et = ex.querySelector('.ex-top .et');
-      var titleNode = et && (_isArDoc() ? et.querySelector('.i18n-ar:not([hidden])') : et.querySelector('.i18n-en:not([hidden])')) || et;
-      var focusTitle = titleNode ? titleNode.textContent.replace(/\s+/g, ' ').trim() : (_isArDoc() ? 'المستكشف التفاعلي' : 'Interactive Explorer');
+      var focusTitle = _getExTitle(ex, _isArDoc() ? 'المستكشف التفاعلي' : 'Interactive Explorer');
       ex.parentNode.insertBefore(focusPlaceholder, ex);
       ex.classList.add('ex-expanded');
       if(bd){
@@ -1226,21 +1218,17 @@
       expandBtn.setAttribute('aria-expanded', 'true');
       expandBtn._csSyncLbl();
       document.addEventListener('keydown', onExpandKey);
-      if(typeof requestAnimationFrame === 'function') requestAnimationFrame(redrawAll);
-      setTimeout(redrawAll, 60);
+      _schedRedraw();
     });
     grp.appendChild(expandBtn);
 
-    // Save PNG snapshot button (when a 2D canvas is present)
-    if(plot2dCanvas){
-      var snapBtn = document.createElement('button');
-      snapBtn.type = 'button';
-      snapBtn.className = 'ex-tool-btn ex-snap-btn no-print';
+    // Save PNG snapshot button (web only — Android WebView has no data-URL download handler)
+    if(plot2dCanvas && !window.STANDALONE_ANDROID){
+      var snapBtn = _mkBtn('ex-tool-btn ex-snap-btn');
       snapBtn._csSyncLbl = function(){
         var ar = _isArDoc();
         snapBtn.innerHTML = _EX_ICONS.png + '<span class="ex-btn-lbl">PNG</span>';
-        snapBtn.setAttribute('aria-label', ar ? 'حفظ الرسم كصورة PNG' : 'Save graph as PNG image');
-        snapBtn.title = snapBtn.getAttribute('aria-label');
+        _setLbl(snapBtn, ar ? 'حفظ الرسم كصورة PNG' : 'Save graph as PNG image');
       };
       snapBtn._csSyncLbl();
       snapBtn.addEventListener('click', function(){
@@ -1253,9 +1241,7 @@
         var ox = out.getContext('2d'); if(!ox) return;
         ox.fillStyle = PAPER || '#FFFFFF';
         ox.fillRect(0, 0, out.width, out.height);
-        var et = ex.querySelector('.ex-top .et');
-        var titleNode = et && (_isArDoc() ? et.querySelector('.i18n-ar:not([hidden])') : et.querySelector('.i18n-en:not([hidden])')) || et;
-        var title = titleNode ? titleNode.textContent.replace(/\s+/g, ' ').trim() : 'ClipSAT Interactive Graph';
+        var title = _getExTitle(ex, 'ClipSAT Interactive Graph');
         ox.fillStyle = INK || '#0E1726';
         ox.font = '600 ' + Math.round(13 * dpr) + 'px ui-sans-serif, system-ui, sans-serif';
         ox.textAlign = 'left'; ox.textBaseline = 'middle';
@@ -1278,18 +1264,19 @@
     actRow.insertBefore(grp, actRow.firstChild);
   }
   function register(canvas, drawFn){
-    var wd={canvas:canvas, draw:drawFn, seen:false};
+    var wd={canvas:canvas, draw:drawFn, seen:false, inView:false};
     canvas._cswd=wd;
     widgets.push(wd);
     _wireExplorerReset(canvas);
     _wireCanvasInspector(canvas);
     _wireCanvasKeyboard(canvas);
     var redrawOne = function(){ drawWidget(wd); };
-    if(!_io){ drawWidget(wd); return redrawOne; }
+    if(!_io){ wd.inView=true; drawWidget(wd); return redrawOne; }
     var rect=canvas.getBoundingClientRect();
     if(rect.top<window.innerHeight && rect.bottom>0 && canvas.offsetParent!==null){
+      wd.inView=true;
       drawWidget(wd);
-      if(typeof window!=='undefined' && window.STANDALONE_ANDROID) _io.observe(canvas);
+      if(_isLowRamPool()) _io.observe(canvas);
     } else {
       _io.observe(canvas);
     }
@@ -1359,11 +1346,8 @@
       for(j=0;j<rows[i].length;j++){
         var cell = String(rows[i][j]==null ? '' : rows[i][j]);
         var fmtCell = CSFormatExplorerMath(cell, true);
-        var safeCell = fmtCell.split(/(\\\([\s\S]*?\\\))/g).map(function(part, idx){
-          return idx % 2 === 1 ? part : window.esc(part);
-        }).join('');
-        var outCell = (window.katex && typeof window.CSRenderMathString === 'function' && safeCell.indexOf('\\(') !== -1)
-          ? window.CSRenderMathString(safeCell)
+        var outCell = (window.katex && typeof window.CSRenderMathString === 'function' && fmtCell.indexOf('\\(') !== -1)
+          ? _renderSafeMath(fmtCell)
           : window.esc(cell);
         html+='<td>'+outCell+'</td>';
       }
@@ -1509,7 +1493,7 @@
 
     card.innerHTML =
       '<div class="ex-ch-header">' +
-        '<div class="ex-ch-tag"><svg class="ex-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> <strong class="ex-ch-title"></strong></div>' +
+        '<div class="ex-ch-tag">' + _exSvg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>') + ' <strong class="ex-ch-title"></strong></div>' +
         '<span class="ex-ch-status"></span>' +
       '</div>' +
       '<p class="ex-ch-prompt"></p>';
@@ -1648,13 +1632,9 @@
         if(wrapEl.id) bar.setAttribute('data-for', wrapEl.id);
         bar.hidden = !!wrapEl.hidden;
 
-        var orbBtn = document.createElement('button');
-        orbBtn.type = 'button';
-        orbBtn.className = 'ex-3d-pill';
+        var orbBtn = _mkBtn('ex-3d-pill');
         orbBtn.setAttribute('aria-pressed', 'false');
-        var rstBtn = document.createElement('button');
-        rstBtn.type = 'button';
-        rstBtn.className = 'ex-3d-pill';
+        var rstBtn = _mkBtn('ex-3d-pill');
 
         function sync3dLbl(){
           var ar = _isArDoc();

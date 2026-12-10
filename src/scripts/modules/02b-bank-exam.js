@@ -2771,7 +2771,7 @@ function _monoWrap(ar,en){
           if(window.CSHintEngine && typeof window.CSHintEngine.renderHintWidget === 'function'){
             h+='<div style="margin-left:28pt">' + window.CSHintEngine.renderHintWidget(q, 'fep-fb-' + qNum) + '</div>';
           }
-          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>Answer'+(isMCQ?' ('+globalLetters[q.answer]+')':'')+': </strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button></div><div>'+_fmtBi(_maths(q.sol||''))+'</div></div></div>';
+          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>Answer'+(isMCQ?' ('+globalLetters[q.answer]+')':'')+': </strong>'+(window.STANDALONE_ANDROID?'':'<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button>')+'</div><div>'+_fmtBi(_maths(q.sol||''))+'</div></div></div>';
           qNum++;
         });
         h+='</div>';
@@ -3072,7 +3072,7 @@ function _monoWrap(ar,en){
           var _fepSolHtml = (_vMono && q.sol_ar)
             ? _monoWrap(_maths(q.sol_ar), _maths(q.sol || q.exp || ''))
             : _fmtBi(_maths(_fepSolRaw));
-          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+(isIBExam?'Official IB Markscheme ['+qMarks+' marks]':'Answer'+(isMCQ?' ('+pL[q.answer]+')':''))+(ansDisplay?' — '+_maths(ansDisplay):'')+': </strong><button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button></div>'+_msTableHtml+'<div style="margin-top:6px">'+_fepSolHtml+'</div></div>';
+          h+='<div class="fep-sol-block" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+(isIBExam?'Official IB Markscheme ['+qMarks+' marks]':'Answer'+(isMCQ?' ('+pL[q.answer]+')':''))+(ansDisplay?' — '+_maths(ansDisplay):'')+': </strong>'+(window.STANDALONE_ANDROID?'':'<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button>')+'</div>'+_msTableHtml+'<div style="margin-top:6px">'+_fepSolHtml+'</div></div>';
           h+='</div>';
           qNum++;
         });

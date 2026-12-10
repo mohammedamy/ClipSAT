@@ -14,6 +14,7 @@ const EXCLUDED_DEFERRED_OUTPUTS = new Set([
   'ai-exam.js',
   'assignment-view.js',
   'docx-export.js',
+  'whiteboard.js',
 ]);
 
 const EXCLUDED_STUDY_HUB_SOURCES = new Set([
@@ -175,10 +176,19 @@ function transformModuleSource(name, src) {
   } else if (name === '20e-i18n-ar.js') {
     out = sanitizeI18nDictionary(out, true);
   } else if (name === '16-enhancement-features.js') {
-    out = out.replace(
-      /function _buildExplainStepBtn\(\)\{[\s\S]*?return b;\s*\}/,
-      "function _buildExplainStepBtn(){ return document.createComment('offline'); }"
-    );
+    out = out
+      .replace(
+        /function _buildExplainStepBtn\(\)\{[\s\S]*?return b;\s*\}/,
+        "function _buildExplainStepBtn(){ return document.createComment('offline'); }"
+      )
+      .replace(
+        /var NOTE_KEY = 'clipsat_notes';[\s\S]*?function _injectNoteButtons\(\)\s*\{[\s\S]*?\n  \}/,
+        'window.toggleNote = function () {};\n  window.saveNote = function () {};\n  function _injectNoteButtons() {}'
+      )
+      .replace(
+        /\/\* ── 68: WORKED EXAMPLE "TRY A SIMILAR PROBLEM"[\s\S]*?(?=\/\* ── 69: WORKED EXAMPLE GRAPH)/,
+        '/* similar-problem omitted on standalone Android */\n  '
+      );
   } else if (name === '03b-practice-quiz.js') {
     out = out.replace(
       /window\.pqExplain\s*=\s*function\(\)\{[\s\S]*?\n  \};/,
@@ -244,6 +254,9 @@ function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlay
     '#teacherViewBtn',
     '#shareClassroomBtn',
     '#nav-social',
+    '#moreWhiteboardBtn',
+    '#fc-backdrop',
+    '#flashcards-sidebar',
   ];
 
   function cleanFrag(html, opts) {
@@ -275,8 +288,8 @@ function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlay
         '<div class="cs-ap-card">' +
         '<div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION</div>' +
         '<h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>' +
-        '<p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 38 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, flashcards, and CBT practice exams are bundled directly inside the app.</p>' +
-        '<p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, flashcards, and mistakes are stored solely in your local on-device storage.</p>' +
+        '<p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 38 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>' +
+        '<p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>' +
         '<p dir="rtl" lang="ar">يعمل تطبيق ClipSAT بالكامل (100% محلياً) على جهازك دون الحاجة إلى اتصال بالإنترنت، ولا يطلب أي أذونات، ولا يجمع أو يرسل أو يشارك أي بيانات شخصية إطلاقاً.</p>' +
         '<div style="display:flex;justify-content:flex-end;margin-top:16px"><button type="button" class="btn" onclick="window.closeAboutPrivacyModal&&window.closeAboutPrivacyModal()">Close · إغلاق</button></div>' +
         '</div></div>';

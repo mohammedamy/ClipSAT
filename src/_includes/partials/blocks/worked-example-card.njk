@@ -8,7 +8,9 @@
     <div class="solution we-solution-body">{{ bl.text(block.solution, 'div') }}</div>
   </details>
   <div class="we-actions no-print">
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
     <button type="button" class="btn-twin-prob" onclick="window.CSTwinProblem&&window.CSTwinProblem.open(this)" {{ bl.attr('title', {"en": "Practice a similar question from the verified question bank", "ar": "تدرّب على مسألة مشابهة من بنك الأسئلة الموثق"}) }}><span>🔄</span>{{ bl.text({"en": "Try a Similar Problem", "ar": "جرب مسألة مشابهة"}) }}</button>
+    {% endif %}
     <button type="button" class="btn-ex-graph" onclick="window.CSExampleGrapher&&window.CSExampleGrapher.graphFromExample(this)" {{ bl.attr('title', {"en": "Plot functions from this example in the interactive graphing calculator", "ar": "ارسم دوال هذا المثال في الآلة الحاسبة البيانية التفاعلية"}) }}><span>📈</span>{{ bl.text({"en": "Graph in Calculator", "ar": "مثّل في الحاسبة"}) }}</button>
     {% if not (siteConfig and siteConfig.standaloneAndroid) %}
     <button type="button" class="cs-flag-btn no-print" onclick="window.CSErrorFlagManager&&window.CSErrorFlagManager.openReportPopover(this,event)" {{ bl.attr('title', {"en": "Report an error in this example", "ar": "الإبلاغ عن خطأ في هذا المثال"}) }} {{ bl.attr('aria-label', {"en": "Report Error", "ar": "إبلاغ عن خطأ"}) }}><span>🚩</span><span class="cs-flag-lbl">{{ bl.text({"en": "Report Error", "ar": "إبلاغ عن خطأ"}) }}</span></button>
