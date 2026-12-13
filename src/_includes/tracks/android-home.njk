@@ -7,7 +7,7 @@
       <button type="button" class="cs-ah-cat-card cs-ah-c-us" data-cat="us">
         <span class="cs-ah-cat-icon" aria-hidden="true">🎯</span>
         <span class="cs-ah-cat-title">{{ 'SAT و ACT و EST' if _isAr else 'SAT · ACT · EST' }}</span>
-        <span class="cs-ah-cat-badge">{{ '٨ مسارات' if _isAr else '8 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ '١١ مساراً' if _isAr else '11 Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-saudi" data-cat="saudi">
@@ -73,17 +73,20 @@
   var pfx = {{ (_pfx) | dump | safe }};
   var DATA = {
     us: {
-      title: isAr ? 'SAT و ACT و EST' : 'SAT · ACT · EST',
+      title: isAr ? 'SAT و ACT و EST (رياضيات وإنجليزي)' : 'SAT · ACT · EST (Math & English)',
       accent: 'cs-ah-c-us',
       items: [
-        { slug: 'sat',    en: 'Digital SAT Math',    ar: 'السات الرقمي SAT' },
-        { slug: 'act',    en: 'ACT Math',            ar: 'اختبار ACT رياضيات' },
-        { slug: 'act2',   en: 'ACT 2 Math Level 1',  ar: 'ACT 2 المستوى الأول' },
-        { slug: 'act2l2', en: 'ACT 2 Math Level 2',  ar: 'ACT 2 المستوى الثاني' },
-        { slug: 'est',    en: 'EST Math',            ar: 'اختبار EST رياضيات' },
-        { slug: 'est2',   en: 'EST 2 Math Level 1',  ar: 'EST 2 المستوى الأول' },
-        { slug: 'est2l2', en: 'EST 2 Math Level 2',  ar: 'EST 2 المستوى الثاني' },
-        { slug: 'gmat',   en: 'GMAT Focus Math',     ar: 'GMAT Focus رياضيات' }
+        { slug: 'sat',    en: 'SAT Math',              ar: 'SAT رياضيات',          accent: 'cs-ah-c-us' },
+        { slug: 'satrw',  en: 'SAT English (R&W)',     ar: 'SAT إنجليزي (R&W)',    accent: 'cs-ah-c-rw' },
+        { slug: 'act',    en: 'ACT Math',              ar: 'ACT رياضيات',          accent: 'cs-ah-c-us' },
+        { slug: 'acter',  en: 'ACT English & Reading', ar: 'ACT إنجليزي وقراءة',   accent: 'cs-ah-c-rw' },
+        { slug: 'est',    en: 'EST I Math',            ar: 'EST I رياضيات',        accent: 'cs-ah-c-us' },
+        { slug: 'estlw',  en: 'EST I English (R&W)',   ar: 'EST I إنجليزي (R&W)',  accent: 'cs-ah-c-rw' },
+        { slug: 'act2',   en: 'ACT 2 Math L1',         ar: 'ACT 2 المستوى ١',      accent: 'cs-ah-c-us' },
+        { slug: 'act2l2', en: 'ACT 2 Math L2',         ar: 'ACT 2 المستوى ٢',      accent: 'cs-ah-c-us' },
+        { slug: 'est2',   en: 'EST 2 Math L1',         ar: 'EST 2 المستوى ١',      accent: 'cs-ah-c-us' },
+        { slug: 'est2l2', en: 'EST 2 Math L2',         ar: 'EST 2 المستوى ٢',      accent: 'cs-ah-c-us' },
+        { slug: 'gmat',   en: 'GMAT Focus Math',       ar: 'GMAT Focus رياضيات',   accent: 'cs-ah-c-us' }
       ]
     },
     saudi: {
@@ -163,12 +166,12 @@
     var cat = DATA[catId];
     if (!cat) return;
     subTitle.textContent = cat.title;
-    subList.className = 'cs-ah-sub-grid' + (cat.items.length >= 6 ? ' cs-ah-sub-dense' : '');
+    subList.className = 'cs-ah-sub-grid' + (cat.items.length >= 6 ? ' cs-ah-sub-dense' : '') + (catId === 'us' ? ' cs-ah-sub-paired' : '');
     subList.innerHTML = '';
     for (var i = 0; i < cat.items.length; i++) {
       var item = cat.items[i];
       var a = document.createElement('a');
-      a.className = 'cs-ah-track-card ' + cat.accent;
+      a.className = 'cs-ah-track-card ' + (item.accent || cat.accent);
       a.href = pfx + '/' + item.slug + '/';
       var t = document.createElement('span');
       t.className = 'cs-ah-track-name';

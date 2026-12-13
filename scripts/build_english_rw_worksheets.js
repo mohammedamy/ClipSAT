@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { stripExamTail, jaccardWords } = require('./validate_en_rw_chapter');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -74,32 +75,88 @@ const SPECS = {
   },
 };
 
-function sample30NonRepeating(items) {
-  const easy = items.filter((q) => q.difficulty === 'easy');
-  const med = items.filter((q) => q.difficulty === 'medium');
-  const hard = items.filter((q) => q.difficulty === 'hard');
-  const pick = (arr, n, used) => {
+function sample30NonRepeating(items, unitLabel) {
+  const bodyNormCache = new Map();
+  const normBody = (q) => {
+    if (!bodyNormCache.has(q.id)) bodyNormCache.set(q.id, stripExamTail(q.text));
+    return bodyNormCache.get(q.id);
+  };
+  const choiceSetKey = (q) => JSON.stringify((q.choices || []).map((c) => String(c).trim()).sort());
+
+  const pickMaxDiversity = (poolArr, need, chosen, usedIds, usedChoiceSets, usedSubskills, usedAnswers) => {
     const out = [];
-    for (let i = arr.length - 1; i >= 0 && out.length < n; i--) {
-      if (!used.has(arr[i].id)) {
-        used.add(arr[i].id);
-        out.push(arr[i]);
+    while (out.length < need) {
+      let best = null;
+      let bestScore = -1e9;
+      for (const cand of poolArr) {
+        if (usedIds.has(cand.id)) continue;
+        const csKey = choiceSetKey(cand);
+        const bn = normBody(cand);
+        let maxJac = 0;
+        for (const prev of chosen) {
+          const j = jaccardWords(bn, normBody(prev));
+          if (j > maxJac) maxJac = j;
+        }
+        const ansKey = String((cand.choices && cand.choices[cand.answer]) || '').trim().toLowerCase();
+        let score = 0;
+        if (usedChoiceSets.has(csKey)) score -= 50;
+        if (!usedSubskills.has(cand.subskill_id)) score += 12;
+        if (!usedAnswers.has(ansKey)) score += 10;
+        if (cand.figure && chosen.filter((x) => x.figure).length < 6) score += 6;
+        score -= maxJac * 40;
+        if (score > bestScore) {
+          bestScore = score;
+          best = cand;
+        }
       }
+      if (!best) break;
+      usedIds.add(best.id);
+      usedChoiceSets.add(choiceSetKey(best));
+      usedSubskills.add(best.subskill_id);
+      usedAnswers.add(String((best.choices && best.choices[best.answer]) || '').trim().toLowerCase());
+      chosen.push(best);
+      out.push(best);
     }
     return out;
   };
-  const used = new Set();
-  const p1 = pick(easy, 10, used);
-  const p2 = pick(med, 10, used);
-  const p3 = pick(hard, 10, used);
+
+  const easy = items.filter((q) => q.difficulty === 'easy');
+  const med = items.filter((q) => q.difficulty === 'medium');
+  const hard = items.filter((q) => q.difficulty === 'hard');
+
+  const chosen = [];
+  const usedIds = new Set();
+  const usedChoiceSets = new Set();
+  const usedSubskills = new Set();
+  const usedAnswers = new Set();
+
+  const p1 = pickMaxDiversity(easy, 10, chosen, usedIds, usedChoiceSets, usedSubskills, usedAnswers);
+  const p2 = pickMaxDiversity(med, 10, chosen, usedIds, usedChoiceSets, usedSubskills, usedAnswers);
+  const p3 = pickMaxDiversity(hard, 10, chosen, usedIds, usedChoiceSets, usedSubskills, usedAnswers);
+
   const combined = [...p1, ...p2, ...p3];
-  for (const q of items) {
-    if (combined.length >= 30) break;
-    if (!used.has(q.id)) {
-      used.add(q.id);
-      combined.push(q);
+  if (combined.length < 30) {
+    const extra = pickMaxDiversity(items, 30 - combined.length, chosen, usedIds, usedChoiceSets, usedSubskills, usedAnswers);
+    combined.push(...extra);
+  }
+  if (combined.length !== 30) {
+    throw new Error(`${unitLabel}: expected 30 worksheet items, got ${combined.length}`);
+  }
+
+  // Enforce strict anti-redundancy gate on every 30-item worksheet
+  const cSets = new Set(combined.map(choiceSetKey));
+  if (cSets.size !== 30) {
+    throw new Error(`${unitLabel}: worksheet has duplicate choice sets (${cSets.size}/30 unique)`);
+  }
+  for (let i = 0; i < combined.length; i++) {
+    for (let j = i + 1; j < combined.length; j++) {
+      const jac = jaccardWords(normBody(combined[i]), normBody(combined[j]));
+      if (jac >= 0.35) {
+        throw new Error(`${unitLabel}: worksheet items ${combined[i].id} and ${combined[j].id} overlap (Jaccard=${jac.toFixed(2)})`);
+      }
     }
   }
+
   return [combined.slice(0, 10), combined.slice(10, 20), combined.slice(20, 30)];
 }
 
@@ -130,7 +187,7 @@ function buildTrackWorksheets(trackId) {
 
   for (const u of spec.units) {
     const unitPool = bank.pool.filter((q) => q.topic_id === u.topic);
-    const parts = sample30NonRepeating(unitPool);
+    const parts = sample30NonRepeating(unitPool, `${trackId}/${u.topic}`);
 
     for (const lang of ['en', 'ar']) {
       const isAr = lang === 'ar';

@@ -94,7 +94,7 @@
     modal.setAttribute('aria-label', 'About ClipSAT & Offline Privacy');
     modal.innerHTML = [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.5.8</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.6.1</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 41 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -147,13 +147,12 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.5.8</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.6.1</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
         '    <button type="button" data-tool="glossary">📖 <span>' + (ar ? 'القاموس الرياضي' : 'Bilingual Glossary') + '</span></button>',
         '    <button type="button" data-tool="formulas">📐 <span>' + (ar ? 'أوراق القوانين' : 'Formula Sheets') + '</span></button>',
-        '    <button type="button" data-tool="calc">🧮 <span>' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</span></button>',
         '    <button type="button" data-tool="mistakes">📋 <span>' + (ar ? 'سجل الأخطاء' : 'Mistake Log') + '</span></button>',
         '    <button type="button" data-tool="textsize">🔠 <span>' + (ar ? 'حجم الخط: ' : 'Text Size: ') + fsTxt + '</span></button>',
         '    <button type="button" data-tool="contrast" aria-pressed="' + (hcOn ? 'true' : 'false') + '">◐ <span>' + (ar ? 'تباين عالٍ' : 'High Contrast') + (hcOn ? ' ✓' : '') + '</span></button>',
@@ -195,16 +194,180 @@
         sheet.classList.remove('show');
         if (tool === 'glossary' && window.openGlossaryModal) window.openGlossaryModal();
         else if (tool === 'formulas' && window.openFormulaModal) window.openFormulaModal();
-        else if (tool === 'calc') {
-          if (typeof window.toggleFloatingCalc === 'function') window.toggleFloatingCalc();
-          else if (window.openFloatingCalc) window.openFloatingCalc();
-        } else if (tool === 'mistakes' && window.openMistakes) window.openMistakes();
+        else if (tool === 'mistakes' && window.openMistakes) window.openMistakes();
         else if (tool === 'privacy' && window.openAboutPrivacyModal) window.openAboutPrivacyModal();
       });
       document.body.appendChild(sheet);
     } else if (sheet._csRenderSheet) {
       sheet._csRenderSheet();
     }
+    sheet.classList.add('show');
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+  }
+
+  function _esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function _closeMobileSheets() {
+    var ts = document.getElementById('cs-mobile-tools-sheet');
+    if (ts) ts.classList.remove('show');
+    var trs = document.getElementById('cs-mobile-tracks-sheet');
+    if (trs) trs.classList.remove('show');
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+  }
+
+  /* ── Tracks Picker Sheet (Mobile Bottom Nav & Tablet Rail) ── */
+  function _openTracksPickerSheet() {
+    var ar = _isAr();
+    if (!window.CSNavTree || typeof window.CSNavTree.getData !== 'function') {
+      if (typeof window.__csCloseAndroidHomeSub === 'function') window.__csCloseAndroidHomeSub();
+      else window.location.href = ar ? '/ar/' : '/';
+      return;
+    }
+    var sheet = document.getElementById('cs-mobile-tracks-sheet');
+    var curTrack = window.CLIPSAT_TRACK || 'home';
+    var data = window.CSNavTree.getData() || [];
+    var expCats = {};
+    for (var ci = 0; ci < data.length; ci++) {
+      var c = data[ci];
+      var foundActive = false;
+      for (var gi = 0; gi < c.groups.length; gi++) {
+        for (var ti = 0; ti < c.groups[gi].tracks.length; ti++) {
+          if (c.groups[gi].tracks[ti].id === curTrack) { foundActive = true; break; }
+        }
+        if (foundActive) break;
+      }
+      if (foundActive || (curTrack === 'home' && ci === 0)) expCats[c.id] = true;
+    }
+    var filterQuery = '';
+
+    function renderList() {
+      var listEl = sheet && sheet.querySelector('#cs-mtracks-list');
+      if (!listEl) return;
+      var q = filterQuery.trim().toLowerCase();
+      var html = '';
+      var matchCount = 0;
+      for (var i = 0; i < data.length; i++) {
+        var cat = data[i];
+        var catHit = q && ((cat.en || '').toLowerCase().indexOf(q) !== -1 || (cat.ar || '').toLowerCase().indexOf(q) !== -1);
+        var grpHtml = '';
+        var catVis = 0;
+        for (var j = 0; j < cat.groups.length; j++) {
+          var grp = cat.groups[j];
+          var grpHit = catHit || (q && ((grp.en || '').toLowerCase().indexOf(q) !== -1 || (grp.ar || '').toLowerCase().indexOf(q) !== -1));
+          var itemsHtml = '';
+          for (var k = 0; k < grp.tracks.length; k++) {
+            var tr = grp.tracks[k];
+            var hit = !q || grpHit ||
+              (tr.id || '').toLowerCase().indexOf(q) !== -1 ||
+              (tr.code || '').toLowerCase().indexOf(q) !== -1 ||
+              (tr.en || '').toLowerCase().indexOf(q) !== -1 ||
+              (tr.ar || '').toLowerCase().indexOf(q) !== -1;
+            if (!hit) continue;
+            catVis++;
+            matchCount++;
+            var cls = 'cs-mtracks-leaf'
+              + (tr.rw ? ' is-rw' : '')
+              + (tr.id === curTrack ? ' is-current' : '');
+            itemsHtml += '<button type="button" class="' + cls + '" data-track="' + _esc(tr.id) + '">'
+              + '<span class="cs-mtracks-code">' + _esc(tr.code) + '</span>'
+              + '<span class="cs-mtracks-name">' + _esc(ar ? tr.ar : tr.en) + '</span>'
+              + '</button>';
+          }
+          if (!itemsHtml) continue;
+          grpHtml += '<div class="cs-mtracks-grp">'
+            + '<div class="cs-mtracks-grp-title">' + _esc(ar ? grp.ar : grp.en) + '</div>'
+            + '<div class="cs-mtracks-grid' + (grp.paired && !q ? ' is-paired' : '') + '">'
+            + itemsHtml
+            + '</div>'
+            + '</div>';
+        }
+        if (!catVis) continue;
+        var isExp = Boolean(q || expCats[cat.id]);
+        html += '<div class="cs-mtracks-cat">'
+          + '<button type="button" class="cs-mtracks-cat-btn" data-mcat="' + _esc(cat.id) + '" aria-expanded="' + (isExp ? 'true' : 'false') + '">'
+          + '<span>' + _esc(ar ? cat.ar : cat.en) + '</span>'
+          + '<span class="cs-mtracks-badge">' + catVis + (isExp ? ' ▾' : ' ▸') + '</span>'
+          + '</button>'
+          + '<div class="cs-mtracks-cat-body"' + (isExp ? '' : ' hidden') + '>' + grpHtml + '</div>'
+          + '</div>';
+      }
+      if (!matchCount) {
+        html = '<p class="cs-mtracks-empty">' + _esc(ar ? 'لا توجد مسارات مطابقة للبحث.' : 'No matching tracks found.') + '</p>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.id = 'cs-mobile-tracks-sheet';
+      sheet.className = 'cs-mtools-overlay';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.innerHTML = [
+        '<div class="cs-mtools-card cs-mtracks-card">',
+        '  <div class="cs-mtools-head">',
+        '    <strong id="cs-mtracks-heading"></strong>',
+        '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
+        '  </div>',
+        '  <input id="cs-mtracks-filter" type="search" class="cs-mtracks-filter" autocomplete="off">',
+        '  <div id="cs-mtracks-list" class="cs-mtracks-list"></div>',
+        '</div>'
+      ].join('');
+
+      sheet.addEventListener('click', function (ev) {
+        if (ev.target === sheet || ev.target.closest('.cs-mtools-close')) {
+          sheet.classList.remove('show');
+          if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+          return;
+        }
+        var catBtn = ev.target.closest('button[data-mcat]');
+        if (catBtn) {
+          _haptic('light');
+          var cid = catBtn.getAttribute('data-mcat');
+          expCats[cid] = !expCats[cid];
+          renderList();
+          return;
+        }
+        var trBtn = ev.target.closest('button[data-track]');
+        if (trBtn) {
+          var tid = trBtn.getAttribute('data-track');
+          if (!tid) return;
+          _haptic('light');
+          sheet.classList.remove('show');
+          if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+          if (window.showView) window.showView(tid);
+          else window.location.href = (ar ? '/ar/' : '/') + tid + '/';
+        }
+      });
+
+      var fltInput = sheet.querySelector('#cs-mtracks-filter');
+      if (fltInput) {
+        fltInput.addEventListener('input', function () {
+          filterQuery = fltInput.value || '';
+          renderList();
+        });
+      }
+      document.body.appendChild(sheet);
+    }
+
+    var hd = sheet.querySelector('#cs-mtracks-heading');
+    if (hd) hd.textContent = ar ? '📚 جميع المسارات (58)' : '📚 All Tracks (58)';
+    sheet.setAttribute('aria-label', ar ? 'اختيار المسار' : 'Select Track');
+    var flt = sheet.querySelector('#cs-mtracks-filter');
+    if (flt) {
+      flt.value = '';
+      filterQuery = '';
+      flt.setAttribute('placeholder', ar ? 'ابحث في المسارات… (مثل SAT أو ACT أو قدرات)' : 'Filter 58 tracks… (e.g. SAT, ACT, EST)');
+    }
+    var ts = document.getElementById('cs-mobile-tools-sheet');
+    if (ts) ts.classList.remove('show');
+    renderList();
     sheet.classList.add('show');
     if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
   }
@@ -221,7 +384,7 @@
     bar.innerHTML = [
       '<button type="button" class="cs-bnav-btn" data-tab="home"><span class="cs-bnav-ico">🏠</span><span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>',
       '<button type="button" class="cs-bnav-btn" data-tab="tracks"><span class="cs-bnav-ico">📚</span><span>' + (ar ? 'المسارات' : 'Tracks') + '</span></button>',
-      '<button type="button" class="cs-bnav-btn" data-tab="tools"><span class="cs-bnav-ico">🧮</span><span>' + (ar ? 'الأدوات' : 'Tools') + '</span></button>',
+      '<button type="button" class="cs-bnav-btn" data-tab="tools"><span class="cs-bnav-ico">🧰</span><span>' + (ar ? 'الأدوات' : 'Tools') + '</span></button>',
       '<button type="button" class="cs-bnav-btn" data-tab="progress"><span class="cs-bnav-ico">📊</span><span>' + (ar ? 'التقدم' : 'Progress') + '</span></button>'
     ].join('');
 
@@ -237,9 +400,18 @@
       var tab = btn.getAttribute('data-tab');
       bar.querySelectorAll('.cs-bnav-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
       if (tab === 'home') {
+        _closeMobileSheets();
+        if (trk === 'home' && typeof window.__csCloseAndroidHomeSub === 'function') {
+          window.__csCloseAndroidHomeSub();
+          return;
+        }
         if (window.showView) window.showView('home');
         else window.location.href = ar ? '/ar/' : '/';
       } else if (tab === 'tracks') {
+        if (window.STANDALONE_ANDROID && _profile.formFactor === 'mobile') {
+          _openTracksPickerSheet();
+          return;
+        }
         var ntb = document.getElementById('navTreeBtn');
         var nl = document.getElementById('navlinks');
         if (ntb && ntb.offsetParent !== null) {
@@ -309,8 +481,18 @@
       if (!btn) return;
       _haptic('light');
       var act = btn.getAttribute('data-rail');
-      if (act === 'home') { if (window.showView) window.showView('home'); }
-      else if (act === 'tracks') { var ntb = document.getElementById('navTreeBtn'); if (ntb) ntb.click(); }
+      if (act === 'home') {
+        _closeMobileSheets();
+        if (trk === 'home' && typeof window.__csCloseAndroidHomeSub === 'function') {
+          window.__csCloseAndroidHomeSub();
+        } else if (window.showView) {
+          window.showView('home');
+        }
+      }
+      else if (act === 'tracks') {
+        if (window.STANDALONE_ANDROID) _openTracksPickerSheet();
+        else { var ntb = document.getElementById('navTreeBtn'); if (ntb) ntb.click(); }
+      }
       else if (act === 'formulas' && window.openFormulaModal) window.openFormulaModal();
       else if (act === 'glossary' && window.openGlossaryModal) window.openGlossaryModal();
       else if (act === 'calc' && window.toggleFloatingCalc) window.toggleFloatingCalc();

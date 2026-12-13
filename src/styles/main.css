@@ -23253,7 +23253,7 @@ body.dark .cs-pw-step-pill.done {
   top: calc(100% + 8px);
   inset-inline-start: 0;
   z-index: 1200;
-  width: min(372px, calc(100vw - 24px));
+  width: min(440px, calc(100vw - 24px));
   max-height: min(76vh, 540px);
   display: flex;
   flex-direction: column;
@@ -23601,6 +23601,46 @@ body.rtl .nav-tree-chev {
   white-space: nowrap;
 }
 
+.nav-tree-leaves-paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  border-inline-start: none;
+  padding-inline-start: 4px;
+  margin-inline-start: 6px;
+}
+
+.nav-tree-leaves-paired .nav-tree-item::before {
+  display: none;
+}
+
+.nav-tree-leaves-paired .nav-tree-leaf {
+  padding: 5px 7px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e2e8f0;
+}
+
+.nav-tree-leaf-rw .nav-tree-leaf-code {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.nav-tree-leaf-rw[aria-current="page"] {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.nav-tree-leaf-rw[aria-current="page"] .nav-tree-leaf-code {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+@media (max-width: 360px) {
+  .nav-tree-leaves-paired {
+    grid-template-columns: 1fr;
+  }
+}
+
 .nav-tree-empty {
   margin: 14px 8px;
   text-align: center;
@@ -23779,6 +23819,26 @@ body.dark .nav-tree-leaf-code {
 body.dark .nav-tree-leaf[aria-current="page"] .nav-tree-leaf-code {
   background: #0f172a;
   color: #bfdbfe;
+}
+
+body.dark .nav-tree-leaves-paired .nav-tree-leaf {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: #334155;
+}
+
+body.dark .nav-tree-leaf-rw .nav-tree-leaf-code {
+  background: #3b0764;
+  color: #e9d5ff;
+}
+
+body.dark .nav-tree-leaf-rw[aria-current="page"] {
+  background: #4c1d95;
+  color: #ffffff;
+}
+
+body.dark .nav-tree-leaf-rw[aria-current="page"] .nav-tree-leaf-code {
+  background: #0f172a;
+  color: #e9d5ff;
 }
 
 body.dark .nav-tree-empty {
@@ -26388,6 +26448,30 @@ body.dark .stat-pill[data-stat-tone="coral"] {
   --card-badge-fg: #FFEDD5;
   --card-eyebrow: #FDBA74;
   --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(251, 146, 60, .35);
+}
+
+#catalog .card.card-rw {
+  --card-accent: #6D28D9;
+  --card-accent-2: #4F46E5;
+  --card-tint: rgba(109, 40, 217, .07);
+  --card-border: rgba(109, 40, 217, .24);
+  --card-border-hover: #6D28D9;
+  --card-badge-bg: #EDE9FE;
+  --card-badge-fg: #4C1D95;
+  --card-eyebrow: #5B21B6;
+  --card-shadow-hover: 0 14px 30px -6px rgba(109, 40, 217, .16), 0 0 0 1px rgba(109, 40, 217, .28);
+}
+
+body.dark #catalog .card.card-rw {
+  --card-accent: #A78BFA;
+  --card-accent-2: #818CF8;
+  --card-tint: rgba(167, 139, 250, .14);
+  --card-border: rgba(167, 139, 250, .30);
+  --card-border-hover: #A78BFA;
+  --card-badge-bg: #3B0764;
+  --card-badge-fg: #EDE9FE;
+  --card-eyebrow: #C4B5FD;
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(167, 139, 250, .35);
 }
 
 /* ── Colorful Catalog Cards Presentation ── */

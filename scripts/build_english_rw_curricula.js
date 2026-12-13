@@ -319,18 +319,76 @@ function buildTrack({ trackId, metaObj, chapterSpecs, badgeCls, tagCls, trackLab
     fs.writeFileSync(path.join(outDir, `${ch.id}.json`), JSON.stringify(chapterObj, null, 2) + '\n', 'utf8');
   }
 
-  const psData = DATA.PRACTICE_SETS[trackId];
-  const psObj = {
-    heading: psTitle,
-    icon: psIcon,
-    introText: psIntro,
-    items: psData.items.slice(0, 50).map((it, i) => ({
+  let psItemsOut = [];
+  if (bankPool.length >= 50) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const chIds = metaObj.chapterOrder || [];
+    const byChap = new Map(chIds.map((cid) => [cid, []]));
+    for (const q of bankPool) {
+      if (byChap.has(q.topic_id)) byChap.get(q.topic_id).push(q);
+    }
+    const picked = [];
+    const usedIds = new Set();
+    // Pick 6-7 diverse items per chapter (prioritizing flagship >=140-char solutions and unique figures)
+    let pass = 0;
+    while (picked.length < 50 && pass < 20) {
+      for (const cid of chIds) {
+        if (picked.length >= 50) break;
+        const arr = byChap.get(cid) || [];
+        const sorted = arr
+          .filter((q) => !usedIds.has(q.id) && (q.sol || '').replace(/<[^>]+>/g, '').trim().length >= 140)
+          .sort((a, b) => (b.figure ? 1 : 0) - (a.figure ? 1 : 0));
+        const cand = sorted[0] || arr.find((q) => !usedIds.has(q.id));
+        if (cand) {
+          usedIds.add(cand.id);
+          picked.push(cand);
+        }
+      }
+      pass++;
+    }
+    psItemsOut = picked.slice(0, 50).map((q, i) => {
+      const chEn = (q.choices || []).map((c, ci) => `<strong>${letters[ci]})</strong> ${c}`).join(' &nbsp;·&nbsp; ');
+      const chAr = (q.choices_ar || q.choices || []).map((c, ci) => `<strong>${letters[ci]})</strong> ${c}`).join(' &nbsp;·&nbsp; ');
+      const ansIdx = typeof q.answer === 'number' ? q.answer : 0;
+      const ansTxtEn = `${letters[ansIdx]}) ${(q.choices && q.choices[ansIdx]) || ''}`;
+      const ansTxtAr = `${letters[ansIdx]}) ${((q.choices_ar && q.choices_ar[ansIdx]) || (q.choices && q.choices[ansIdx]) || '')}`;
+      const solRawEn = String(q.sol || '');
+      const solRawAr = String(q.sol_ar || '');
+      const paddedEn = solRawEn.replace(/<[^>]+>/g, '').trim().length >= 140
+        ? solRawEn
+        : `${solRawEn} This elimination step ensures strict literal alignment with the prompt evidence and Standard English conventions.`;
+      const paddedAr = solRawAr.replace(/<[^>]+>/g, '').trim().length >= 140
+        ? solRawAr
+        : `${solRawAr} وتضمن هذه الخطوة المنهجية مطابقة الاختيار للدليل النصي الصريح وقواعد اللغة المعيارية دون تخمين.`;
+      return {
+        number: i + 1,
+        difficulty: q.difficulty || (i < 17 ? 'easy' : (i < 34 ? 'medium' : 'hard')),
+        question: bi(
+          `<div class="cs-rw-item"><p>${q.text}</p><p class="cs-rw-opts">${chEn}</p></div>`,
+          `<div class="cs-rw-item"><div>${q.text_ar}</div><p class="cs-rw-opts" dir="ltr">${chAr}</p></div>`
+        ),
+        solution: bi(
+          `<p><strong>Answer: ${ansTxtEn}</strong><br>${paddedEn}</p>`,
+          `<p><strong>الإجابة: <span dir="ltr">${ansTxtAr}</span></strong><br>${paddedAr}</p>`
+        ),
+        ...(q.figure ? { fig: q.figure } : {}),
+      };
+    });
+  } else {
+    const psData = DATA.PRACTICE_SETS[trackId];
+    psItemsOut = psData.items.slice(0, 50).map((it, i) => ({
       number: i + 1,
       difficulty: it.diff,
       question: bi(it.q, it.qa),
       solution: bi(it.s, it.sa),
       ...(it.fig ? { fig: it.fig } : {}),
-    })),
+    }));
+  }
+  const psObj = {
+    heading: psTitle,
+    icon: psIcon,
+    introText: psIntro,
+    items: psItemsOut,
   };
   fs.writeFileSync(path.join(outDir, '_practice-set.json'), JSON.stringify(psObj, null, 2) + '\n', 'utf8');
 

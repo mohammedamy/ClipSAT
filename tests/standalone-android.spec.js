@@ -107,14 +107,37 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await expect(page.locator('#fsToggle')).toBeHidden();
     await expect(page.locator('#hcToggle')).toBeHidden();
 
-    // Tools sheet must omit Whiteboard and surface Text Size & High Contrast
+    // Tools sheet must omit Whiteboard and Calculator while surfacing Text Size & High Contrast
     await page.locator('#cs-mobile-bottom-nav [data-tab="tools"]').click();
     await expect(page.locator('#cs-mobile-tools-sheet')).toBeVisible();
     await expect(page.locator('#cs-mobile-tools-sheet [data-tool="whiteboard"]')).toHaveCount(0);
+    await expect(page.locator('#cs-mobile-tools-sheet [data-tool="calc"]')).toHaveCount(0);
     await expect(page.locator('#cs-mobile-tools-sheet [data-tool="textsize"]')).toBeVisible();
     await expect(page.locator('#cs-mobile-tools-sheet [data-tool="contrast"]')).toBeVisible();
     await page.locator('#cs-mobile-tools-sheet .cs-mtools-close').click();
     await expect(page.locator('#cs-mobile-tools-sheet')).not.toHaveClass(/\bshow\b/);
+
+    // Footer Tracks button must open All-Tracks picker sheet cleanly, dismiss via Back, and support filtering/opening tracks
+    await page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]').click();
+    await expect(page.locator('#cs-mobile-tracks-sheet')).toBeVisible();
+    await expect(page.locator('#cs-mobile-tracks-sheet .cs-mtracks-leaf.is-rw')).toHaveCount(3);
+    const closedTracksViaBack = await page.evaluate(() => window.__csHandleAndroidBack && window.__csHandleAndroidBack());
+    expect(closedTracksViaBack).toBe(true);
+    await expect(page.locator('#cs-mobile-tracks-sheet')).not.toHaveClass(/\bshow\b/);
+
+    await page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]').click();
+    await expect(page.locator('#cs-mobile-tracks-sheet')).toBeVisible();
+    await page.locator('#cs-mtracks-filter').fill('satrw');
+    await expect(page.locator('#cs-mobile-tracks-sheet [data-track="satrw"]')).toBeVisible();
+    await page.locator('#cs-mobile-tracks-sheet [data-track="satrw"]').click();
+    await page.waitForURL('**/satrw/');
+    await expect(page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]')).toBeVisible();
+    await page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]').click();
+    await expect(page.locator('#cs-mobile-tracks-sheet')).toBeVisible();
+    await page.locator('#cs-mobile-tracks-sheet .cs-mtools-close').click();
+    await expect(page.locator('#cs-mobile-tracks-sheet')).not.toHaveClass(/\bshow\b/);
+    await page.goto('https://appassets.androidplatform.net/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('html.device-mobile');
 
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toMatch(/ClipSAT Plus|Support via PayPal|Buy Me a Coffee|AI Tutor|Sign in with Google/i);

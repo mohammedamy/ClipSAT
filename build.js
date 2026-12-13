@@ -575,13 +575,22 @@ const combinedShellSrc = [
       groups: [
         {
           id: 'us-exams',
-          en: 'Digital SAT & ACT',
-          ar: 'اختبارات SAT و ACT',
+          en: 'Digital SAT (Math & English)',
+          ar: 'اختبار SAT الرقمي (رياضيات وإنجليزي)',
+          paired: true,
           tracks: [
-            { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'اختبار SAT الرقمي' },
-            { id: 'satrw', code: 'SAT-RW', en: 'Digital SAT R&W', ar: 'SAT القراءة والكتابة' },
-            { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'اختبار ACT للرياضيات' },
-            { id: 'acter', code: 'ACT-ER', en: 'ACT English & Reading', ar: 'ACT الإنجليزية والقراءة' },
+            { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'SAT الرقمي — رياضيات' },
+            { id: 'satrw', code: 'SAT-RW', en: 'Digital SAT R&W', ar: 'SAT الرقمي — إنجليزي (R&W)', rw: true }
+          ]
+        },
+        {
+          id: 'act-exams',
+          en: 'ACT & GMAT (Math & English)',
+          ar: 'اختبارات ACT و GMAT (رياضيات وإنجليزي)',
+          paired: true,
+          tracks: [
+            { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'ACT — رياضيات' },
+            { id: 'acter', code: 'ACT-ER', en: 'ACT English & Reading', ar: 'ACT — إنجليزي وقراءة', rw: true },
             { id: 'act2', code: 'ACT-L1', en: 'ACT II Math Level 1', ar: 'اختبار ACT II المستوى 1' },
             { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' },
             { id: 'gmat', code: 'GMAT', en: 'GMAT™ Focus Quant & DI', ar: 'اختبار GMAT™ Focus' }
@@ -589,11 +598,12 @@ const combinedShellSrc = [
         },
         {
           id: 'est-exams',
-          en: 'Egyptian Scholastic Test (EST)',
-          ar: 'الدبلومة الأمريكية (EST)',
+          en: 'EST (Math & English)',
+          ar: 'اختبارات EST (رياضيات وإنجليزي)',
+          paired: true,
           tracks: [
-            { id: 'est', code: 'EST', en: 'EST I Math', ar: 'اختبار EST I للرياضيات' },
-            { id: 'estlw', code: 'EST-RW', en: 'EST I Literacy (R&W)', ar: 'EST القراءة والكتابة' },
+            { id: 'est', code: 'EST', en: 'EST I Math', ar: 'EST I — رياضيات' },
+            { id: 'estlw', code: 'EST-RW', en: 'EST I Literacy (R&W)', ar: 'EST I — إنجليزي (قراءة وكتابة)', rw: true },
             { id: 'est2', code: 'EST-L1', en: 'EST II Math Level 1', ar: 'اختبار EST II المستوى 1' },
             { id: 'est2l2', code: 'EST-L2', en: 'EST II Math Level 2', ar: 'اختبار EST II المستوى 2' }
           ]
@@ -872,7 +882,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 52 مسارًا…' : 'Filter all 52 courses…';
+      var filterPh = ar ? 'تصفية الـ 58 مسارًا…' : 'Filter all 58 courses…';
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -900,7 +910,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (52 مسارًا)' : 'Overview · All 52 Tracks';
+      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (58 مسارًا)' : 'Overview · All 58 Tracks';
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -934,7 +944,7 @@ const combinedShellSrc = [
             totalMatches++;
             var isCur = state.activeTrack === tr.id;
             leavesHtml += '<li class="nav-tree-item">'
-              + '<a href="' + _escHtml(trackUrl(tr.id)) + '" data-track="' + _escHtml(tr.id) + '" data-prefetch="1" class="nav-tree-leaf"'
+              + '<a href="' + _escHtml(trackUrl(tr.id)) + '" data-track="' + _escHtml(tr.id) + '" data-prefetch="1" class="nav-tree-leaf' + (tr.rw ? ' nav-tree-leaf-rw' : '') + '"'
               + (isCur ? ' aria-current="page"' : '') + '>'
               + '<span class="nav-tree-leaf-code">' + _escHtml(tr.code) + '</span>'
               + '<span class="nav-tree-leaf-title">' + _escHtml(ar ? tr.ar : tr.en) + '</span>'
@@ -950,7 +960,7 @@ const combinedShellSrc = [
             + '<span class="nav-tree-sub-title">' + _escHtml(ar ? grp.ar : grp.en) + '</span>'
             + '<span class="nav-tree-count">' + visLeaves + '</span>'
             + '</button>'
-            + '<ul class="nav-tree-leaves"' + (grpExpanded ? '' : ' hidden') + '>'
+            + '<ul class="nav-tree-leaves' + (grp.paired && !q ? ' nav-tree-leaves-paired' : '') + '"' + (grpExpanded ? '' : ' hidden') + '>'
             + leavesHtml
             + '</ul>'
             + '</li>';

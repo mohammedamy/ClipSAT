@@ -12,6 +12,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { stripExamTail, getWordShingles, jaccardWords } = require('./validate_en_rw_chapter');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -157,6 +158,11 @@ for (const spec of TRACK_SPECS) {
   const ansDist = [0, 0, 0, 0];
   const stems = new Set();
 
+  const BANNED_DOSSIER_RE = /\[(?:SAT R&W Dossier|ACT Passage Review|EST Literacy Analysis|Digital SAT R&W Domain Triage|Enhanced ACT English|EST I Literacy)[^\]]*\]|\b(?:Run|Set)\s+\d+\.\d+\b|\btrial\s+\d+\b/i;
+  const bankShingles = new Map();
+  const satrwWordsKeys = new Set();
+  let acterPunctItems = 0;
+
   for (let i = 0; i < pool.length; i++) {
     const q = pool[i];
     assert.ok(chSet.has(q.topic_id), `${tr}[${i}] invalid topic_id: ${q.topic_id}`);
@@ -169,14 +175,42 @@ for (const spec of TRACK_SPECS) {
     assert.ok(typeof q.sol_ar === 'string' && q.sol_ar.trim().length > 0, `${tr}[${i}] missing sol_ar`);
     assert.ok(Array.isArray(q.hints) && q.hints.length === 3, `${tr}[${i}] missing 3 hints`);
     assert.ok(Array.isArray(q.hints_ar) && q.hints_ar.length === 3, `${tr}[${i}] missing 3 hints_ar`);
+    assert.ok(!BANNED_DOSSIER_RE.test(q.text), `${tr}[${i}] (${q.id}) contains banned boilerplate token`);
+
+    const bNorm = stripExamTail(q.text);
+    const hits = new Map();
+    for (const sh of getWordShingles(bNorm, 7)) {
+      const prev = bankShingles.get(sh) || [];
+      for (const pid of prev) {
+        hits.set(pid, (hits.get(pid) || 0) + 1);
+        assert.ok(hits.get(pid) < 2, `${tr}: ${q.id} shares >= 2 7-word body shingles with ${pid} ("${sh}")`);
+      }
+      prev.push(q.id);
+      bankShingles.set(sh, prev);
+    }
+    if (q.topic_id === 'satrw-words-context') {
+      satrwWordsKeys.add(String(q.choices[q.answer]).trim().toLowerCase());
+    }
+    if (q.topic_id === 'acter-punctuation') {
+      if (/[;:,—–'()]/.test(q.choices[q.answer]) || /comma|semicolon|colon|apostrophe|dash|parenthes/i.test(`${q.text} ${q.sol}`)) {
+        acterPunctItems++;
+      }
+    }
+
     ansDist[q.answer]++;
     stems.add(normStem(q.text));
+  }
+  if (tr === 'satrw') {
+    assert.ok(satrwWordsKeys.size >= 150, `satrw-words-context expected >= 150 distinct target words, got ${satrwWordsKeys.size}`);
+  }
+  if (tr === 'acter') {
+    assert.ok(acterPunctItems >= 145, `acter-punctuation expected >= 145 punctuation items, got ${acterPunctItems}`);
   }
   const exp = pool.length / 4;
   const chi2 = ansDist.reduce((acc, c) => acc + Math.pow(c - exp, 2) / exp, 0);
   assert.ok(chi2 < 1.5, `${tr} answer-key chi^2 ${chi2.toFixed(3)} >= 1.5`);
   trackStems[tr] = stems;
-  ok(`${spec.label} (${tr}) bank: 1,280 Schema v2 SHA-256 signed items, calc=false, chi^2=${chi2.toFixed(3)} (${ansDist.join('/')})`);
+  ok(`${spec.label} (${tr}) bank: 1,280 unique Schema v2 SHA-256 signed items, 0 shingle cloning, calc=false, chi^2=${chi2.toFixed(3)} (${ansDist.join('/')})`);
 
   // 3. Explorers, IX Activities (80) & Flashcards (16)
   const exPath = path.join(ROOT, 'src/scripts/explorers', `${tr}.js`);
@@ -275,9 +309,24 @@ for (const spec of TRACK_SPECS) {
     const sz = fs.statSync(path.join(dlDir, pdf)).size;
     assert.ok(sz >= 35000, `${tr}/${pdf} below 35 KB (${sz} B)`);
   }
+  for (const wf of wsJson) {
+    if (wf.endsWith('-ar.json')) continue;
+    const ws = JSON.parse(fs.readFileSync(path.join(wsDir, wf), 'utf8'));
+    const qs = (ws.sections || []).flatMap((sec) => sec.questions || []);
+    assert.strictEqual(qs.length, 30, `${tr}/${wf}: expected 30 questions`);
+    const cs = new Set(qs.map((q) => JSON.stringify((q.choices || []).map((c) => String(c).trim()).sort())));
+    assert.strictEqual(cs.size, 30, `${tr}/${wf}: duplicate choice sets found in worksheet (${cs.size}/30 unique)`);
+    const norms = qs.map((q) => stripExamTail(q.q));
+    for (let i = 0; i < norms.length; i++) {
+      for (let j = i + 1; j < norms.length; j++) {
+        const jac = jaccardWords(norms[i], norms[j]);
+        assert.ok(jac < 0.35, `${tr}/${wf}: Q${i + 1} & Q${j + 1} pairwise Jaccard ${jac.toFixed(2)} >= 0.35`);
+      }
+    }
+  }
   const manifest = JSON.parse(fs.readFileSync(path.join(dlDir, 'manifest.json'), 'utf8'));
   assert.strictEqual(manifest.filter((m) => m.isFullExam).length, 20, `${tr} manifest missing full exams`);
-  ok(`${spec.label} (${tr}): 16 worksheets, 32 PDFs (>=35 KB), 20 full printable exams & keys, manifest verified`);
+  ok(`${spec.label} (${tr}): 16 zero-redundancy worksheets, 32 PDFs (>=35 KB), 20 full printable exams & keys, manifest verified`);
 }
 
 // 5. Cross-bank stem overlap vs Math tracks & sibling R&W tracks (< 5%)

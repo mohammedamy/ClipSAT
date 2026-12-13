@@ -118,6 +118,8 @@ check('WP-35: Legacy regex Arabic translator is deleted and all 393 chapters hav
   let chapterCount = 0;
   function stripProtected(s) {
     return String(s || '')
+      .replace(/<div[^>]*class=["'][^"']*\bcs-en-quote\b[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, ' ')
+      .replace(/<p[^>]*class=["'][^"']*\bcs-rw-opts\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi, ' ')
       .replace(/\\\([\s\S]*?\\\)/g, ' ')
       .replace(/\\\[[\s\S]*?\\\]/g, ' ')
       .replace(/\$\$[\s\S]*?\$\$/g, ' ')

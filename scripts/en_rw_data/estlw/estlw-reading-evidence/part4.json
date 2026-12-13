@@ -1,0 +1,1960 @@
+[
+  {
+    "d": "hard",
+    "sub": "goodharts-law-metric",
+    "arPrompt": "أي ملاحظة تفسّر تراجع جودة الخدمة الفعلية رغم الارتفاع الظاهري لمؤشر الأداء الرسمي في مراكز الاتصالات البلدية؟",
+    "t": "Municipal transit managers tied annual team bonuses strictly to reducing average telephone call duration at customer help desks. Within one year, recorded mean call duration dropped sharply from six minutes to ninety seconds, yet follow-up rider surveys showed unresolved ticket complaints had doubled because agents began terminating complex route inquiries abruptly to beat the stopwatch.\n\nWhich measurement distortion explains why the improved call-duration metric coincided with worse customer service?",
+    "c": [
+      "Customer help-desk telephone headsets require quarterly foam microphone replacements in busy downtown call centers.",
+      "Weekend bus schedules change slightly whenever municipal street parades close central civic avenues.",
+      "Incentivizing a narrow proxy metric caused agents to game response speed by cutting off unresolved calls rather than solving inquiries.",
+      "Telephone switchboards automatically archive voice recordings onto encrypted municipal servers every midnight."
+    ],
+    "a": 2,
+    "s": "When bonuses reward short call duration exclusively, agents optimize the target metric by disconnecting complex calls prematurely—a classic case of Goodhart's Law, where an operational proxy ceases to measure true service resolution once incentivized.",
+    "sa": "عند ربط المكافآت بتقليص متوسط مدة المكالمة وحده، يسعى الموظفون لإنهاء الاستفسارات المعقدة سريعاً لتحقيق الرقم المستهدف، وهو ما يفسد المؤشر البديل (قانون غودهارت)؛ فهبط زمن المكالمة إلى 90 ثانية بينما تضاعفت الشكاوى غير المحلولة. أما استبدال الميكروفونات أو مواعيد المواكب أو الأرشفة فلا تفسر هذا الخلل.",
+    "h": [
+      "Contrast what managers rewarded (short call times) with what customers needed (resolved issues).",
+      "Examine how agents changed their behavior in response to the stopwatch incentive.",
+      "Select the option explaining metric gaming when a proxy target is tied to bonuses."
+    ],
+    "ha": [
+      "قارن بين ما كافأته الإدارة (قصر زمن المكالمة) وما يحتاجه الراكب (حل المشكلة).",
+      "لاحظ كيف أدى الحافز المالي إلى تعديل سلوك الموظفين على حساب الجودة.",
+      "اختر الإجابة التي تفسر التلاعب بالمؤشر البديل عندما يصبح هدفاً للمكافآت."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-synthesis",
+    "arPrompt": "استناداً إلى الجدول والنص التاليين، أي نظام بطاريات شمسية منزلي يحقق أقل تكلفة إجمالية خلال عشر سنوات بعد احتساب تكلفة الصيانة؟",
+    "t": "Home-energy economists evaluated four residential battery-backup packages over a ten-year horizon. Each system's ten-year total cost equals its initial purchase price plus ten times its annual maintenance fee, while warranty rules mandate a usable capacity of at least 12 kilowatt-hours. Specifications are compiled in the table.\n\nWhich battery package delivers at least 12 kilowatt-hours of capacity at the lowest ten-year total cost?",
+    "c": [
+      "Iron-Flow Unit, because 6,400 dollars upfront plus ten annual fees of 140 dollars totals 7,800 dollars while delivering 14 kilowatt-hours.",
+      "Sodium-Ion Tower, because its 5,900-dollar purchase price is the lowest upfront expense in the table.",
+      "Cobalt Wall Pack, because its 11-kilowatt-hour module requires zero annual maintenance over ten years.",
+      "Saltwater Cell, because its 95-dollar annual fee keeps ten-year upkeep lower than any maintained unit."
+    ],
+    "a": 0,
+    "s": "Computing 10-year cost = Upfront + 10 × Annual and checking Capacity >= 12 kWh: Cobalt Wall Pack (11 kWh < 12) fails capacity despite $7,600 cost; Iron-Flow Unit (14 kWh >= 12, 6,400 + 10 × 140 = $7,800); Sodium-Ion Tower (13 kWh >= 12, 5,900 + 10 × 240 = $8,300); Saltwater Cell (15 kWh >= 12, 7,100 + 10 × 95 = $8,050). Thus Iron-Flow Unit is cheapest among eligible packages ($7,800).",
+    "sa": "بحساب التكلفة العشرية (السعر الأولي + 10 × الصيانة السنوية) مع شرط سعة لا تقل عن 12 كيلوواط-ساعة نجد: حزمة الكوبالت (11 ك.و.س) تقل عن شرط السعة؛ وحدة الحديد السائل (14 ك.و.س، 6400 + 1400 = 7800 دولار)؛ برج الصوديوم (13 ك.و.س، 5900 + 2400 = 8300 دولار)؛ الخلية الملحية (15 ك.و.س، 7100 + 950 = 8050 دولاراً). إذن وحدة الحديد السائل هي الأرخص بين المؤهلات.",
+    "h": [
+      "First eliminate any system whose usable capacity falls below 12 kWh.",
+      "Compute Upfront + (10 × Annual Fee) for every remaining qualifying row.",
+      "Compare USD 7,800 (Iron-Flow), USD 8,300 (Sodium-Ion), and USD 8,050 (Saltwater)."
+    ],
+    "ha": [
+      "استبعد أولاً أي نظام تقل سعته عن 12 كيلوواط-ساعة.",
+      "احسب التكلفة الكلية (السعر الأولي + 10 × الصيانة السنوية) لكل صف مؤهل.",
+      "قارن بين 7800 دولار (الحديد السائل) و8300 (الصوديوم) و8050 (الملحية)."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Ten-Year Home Battery Cost Comparison",
+      "headers": [
+        "Package",
+        "Capacity (kWh)",
+        "Upfront ($)",
+        "Annual ($)"
+      ],
+      "rows": [
+        [
+          "Cobalt Wall Pack",
+          "11",
+          "7,600",
+          "0"
+        ],
+        [
+          "Iron-Flow Unit",
+          "14",
+          "6,400",
+          "140"
+        ],
+        [
+          "Sodium-Ion Tower",
+          "13",
+          "5,900",
+          "240"
+        ],
+        [
+          "Saltwater Cell",
+          "15",
+          "7,100",
+          "95"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "مقارنة تكلفة البطاريات المنزلية خلال عشر سنوات",
+      "headers": [
+        "النظام",
+        "السعة (ك.و.س)",
+        "السعر ($)",
+        "الصيانة السنوية ($)"
+      ],
+      "rows": [
+        [
+          "حزمة الكوبالت",
+          "11",
+          "7600",
+          "0"
+        ],
+        [
+          "وحدة الحديد السائل",
+          "14",
+          "6400",
+          "140"
+        ],
+        [
+          "برج الصوديوم",
+          "13",
+          "5900",
+          "240"
+        ],
+        [
+          "الخلية الملحية",
+          "15",
+          "7100",
+          "95"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "lead-time-bias",
+    "arPrompt": "أي مغالطة إحصائية قد تفسر ارتفاع مدة البقاء المقيسة بعد التشخيص المبكر دون إطالة العمر الفعلي للمرضى؟",
+    "t": "Medical epidemiologists evaluated a new high-resolution blood biomarker that detects a slow-growing kidney condition three full years earlier than standard ultrasound exams. Among patients diagnosed via the blood biomarker, average five-year survival measured from the date of diagnosis climbed from 60 percent to 85 percent, even though regional kidney-mortality age curves did not shift downward.\n\nWhich statistical distortion best explains why five-year survival from diagnosis rose without reducing actual mortality?",
+    "c": [
+      "Ultrasound gel packets stored inside clinic examination drawers warm rapidly under overhead fluorescent lamps.",
+      "Blood draw phlebotomists record fasting morning glucose levels before centrifuging serum vials.",
+      "Five-year clinical follow-up spreadsheets separate urban hospital clinics from rural outpatient laboratories.",
+      "Earlier detection advances the starting clock by three years (lead-time bias), inflating measured survival duration even if death occurs at the exact same age."
+    ],
+    "a": 3,
+    "s": "Detecting a condition 3 years earlier starts the survival stopwatch 3 years sooner; even if the biomarker adds zero extra lifespan and patients die at the identical age, the measured time from diagnosis to death automatically lengthens by 3 years—classic lead-time bias.",
+    "sa": "اكتشاف المرض مبكراً بثلاث سنوات يبدأ احتساب مدة البقاء أبكر بثلاث سنوات؛ وحتى لو لم يمدد الفحص عمر المريض الفعلي وتوفي في العمر نفسه، فإن الفترة المقيسة من تاريخ التشخيص حتى الوفاة تزداد تلقائياً ثلاث سنوات (تحيّز المهلة الزمنية)، مما يرفع نسبة البقاء لخمس سنوات ظاهرياً.",
+    "h": [
+      "Focus on when the five-year survival clock starts ticking under each screening tool.",
+      "Notice that overall regional mortality age did not improve despite higher five-year post-diagnosis survival.",
+      "Identify the screening distortion where starting diagnosis earlier artificially lengthens measured survival time."
+    ],
+    "ha": [
+      "انتبه للحظة بدء حساب سنوات البقاء الخمس في كلا الفحصين.",
+      "لاحظ ثبات منحنى أعمار الوفاة الإقليمية رغم قفزة نسبة البقاء بعد التشخيص.",
+      "اختر التفسير الذي يشرح كيف يطيل التبكير بموعد التشخيص المدة المقيسة شكلياً."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-discrepancy",
+    "arPrompt": "بالاعتماد على الرسم البياني والنص التاليين، أي عبارة تفسّر لماذا تجاوزت محطة الضخ الشمالية نسبة الإنذار رغم قلة استهلاكها اليومي؟",
+    "t": "Water utility engineers monitored peak electrical demand (in kilowatts) across four neighborhood pumping stations. Grid contracts assess a heavy surcharge whenever a station's peak draw exceeds 80 percent of its transformer's rated kilowatt limit: Station Alpha is rated at 100 kW, Beta at 150 kW, Gamma at 120 kW, and Delta at 200 kW. Recorded peak draws appear in the chart.\n\nWhich choice accurately determines which stations triggered the 80-percent transformer surcharge?",
+    "c": [
+      "Only Station Delta triggered the surcharge because its 152-kilowatt peak was the largest absolute load on the graph.",
+      "Stations Alpha (86% of 100 kW) and Gamma (85% of 120 kW) triggered the surcharge, whereas Beta (76%) and Delta (76%) stayed below 80 percent.",
+      "Stations Beta and Delta triggered the surcharge because both exceeded 110 kilowatts at peak demand.",
+      "Every station except Alpha triggered the surcharge because all three exceeded 100 kilowatts."
+    ],
+    "a": 1,
+    "s": "Dividing each bar's peak kW by its prose transformer rating: Alpha = 86/100 = 86% (>80%, surcharge); Beta = 114/150 = 76% (ok); Gamma = 102/120 = 85% (>80%, surcharge); Delta = 152/200 = 76% (ok). Thus smaller-draw stations Alpha and Gamma triggered the surcharge while largest-draw Delta did not.",
+    "sa": "بقسمة ذروة السحب في الأعمدة على سعة المحوّل المذكورة في النص نجد: ألفا = 86 ÷ 100 = 86% (يتجاوز 80%)؛ بيتا = 114 ÷ 150 = 76%؛ غاما = 102 ÷ 120 = 85% (يتجاوز 80%)؛ دلتا = 152 ÷ 200 = 76%. إذن استحقت محطتا ألفا وغاما الغرامة رغم قلة سحبهما المطلق مقارنة بدلتا.",
+    "h": [
+      "Compute 80 percent of each station's transformer rating given in the passage (80, 120, 96, and 160 kW).",
+      "Compare each bar height (86, 114, 102, and 152) against its corresponding 80 percent threshold.",
+      "Verify why Station Delta (152 vs 160 threshold) avoided the surcharge despite the tallest bar."
+    ],
+    "ha": [
+      "احسب 80% من سعة محول كل محطة المذكورة في النص (80، 120، 96، 160 كيلوواط).",
+      "قارن ارتفاع كل عمود (86، 114، 102، 152) بالعتبة الخاصة به.",
+      "تأكد من أن المحطة دلتا (152 مقابل حد 160) لم تتجاوز 80% رغم امتلاكها أطول عمود."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Pumping Station Peak Draw (kW)",
+      "categories": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Delta"
+      ],
+      "labels": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Delta"
+      ],
+      "values": [
+        86,
+        114,
+        102,
+        152
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "ذروة سحب محطات الضخ (كيلوواط)",
+      "categories": [
+        "ألفا",
+        "بيتا",
+        "غاما",
+        "دلتا"
+      ],
+      "labels": [
+        "ألفا",
+        "بيتا",
+        "غاما",
+        "دلتا"
+      ],
+      "values": [
+        86,
+        114,
+        102,
+        152
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "immortal-time-bias",
+    "arPrompt": "أي تحيّز زمني يفسد المقارنة بين المرضى الذين أُدرجوا في برنامج التأهيل القلبي وبين بقية الناجين؟",
+    "t": "Cardiologists studying hospital discharge records tracked one-year survival after heart surgery. Patients who survived long enough after discharge to attend at least three weekly outpatient rehab sessions—typically beginning six weeks post-surgery—were placed in the 'rehab' group, while patients never attending three sessions (including those who died or suffered severe relapses during weeks one through five) were counted in the 'no-rehab' group. Because one-year survival reached 94 percent for rehab versus 76 percent for no-rehab, researchers claimed rehab tripled early survival odds.\n\nWhich hidden design flaw inflated the apparent survival benefit of cardiac rehab?",
+    "c": [
+      "Requiring patients to survive six weeks before entering the rehab group guaranteed zero early deaths in that group, creating immortal-time bias.",
+      "Outpatient rehabilitation treadmills require quarterly belt-tension adjustments by certified hospital biomedical technicians.",
+      "Discharge nurses routinely hand printed dietary sodium pamphlets to family caregivers prior to hospital checkout.",
+      "Heart surgery operating rooms maintain cooler thermostat settings than post-operative recovery corridors."
+    ],
+    "a": 0,
+    "s": "Classifying treatment using future milestones (attending three sessions starting at week 6) assigns all early week 1–5 deaths automatically to the no-rehab control group while granting the rehab group guaranteed survival across that window—classic immortal-time bias.",
+    "sa": "اشتراط بقاء المريض على قيد الحياة لستة أسابيع حتى يشارك في ثلاث جلسات تأهيل يضمن خلو مجموعة التأهيل من أي وفيات مبكرة، ويلقي بجميع وفيات الأسابيع الخمسة الأولى تلقائياً في مجموعة غير المؤهلين؛ وهو ما يُعرف بتحيّز الزمن المحصّن الذي يضخم أثر التأهيل.",
+    "h": [
+      "Notice when patients actually became eligible to enter the 'rehab' group (week six onward).",
+      "Ask which group automatically received every patient who died during weeks one through five.",
+      "Identify the bias created when post-baseline survival is required to earn treatment classification."
+    ],
+    "ha": [
+      "انتبه للتوقيت الذي يصبح فيه المريض مؤهلاً لدخول مجموعة التأهيل (بعد ستة أسابيع).",
+      "في أي مجموعة صُنّف تلقائياً كل من توفي أو انتكس في الأسابيع الخمسة الأولى؟",
+      "اختر الإجابة التي تشرح التحيّز الزمني الناتج عن اشتراط البقاء للانضمام لمجموعة العلاج."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-claim-precision",
+    "arPrompt": "اختر الجملة التي تكمل الاستنتاج في نهاية المقطع التالي بأعلى دقة منطقية تستوعب قيد السعة:",
+    "t": "Grid battery planners modeled an island microgrid supplied by solar panels and lithium-iron storage banks. Under moderate winter sunshine, expanding battery storage from 100 megawatt-hours to 200 megawatt-hours eliminated diesel backup generator fuel completely. Yet expanding storage further from 200 to 400 megawatt-hours reduced remaining diesel usage by barely 2 percent, because winter daylight output itself stayed too low across multi-day storm fronts to ever charge the second 200 megawatt-hours of empty cells. Consequently, microgrid planners seeking zero winter diesel reliance should recognize that ______\n\nWhich choice most logically completes the text?",
+    "c": [
+      "lithium-iron batteries lose all chemical charge stability whenever ambient island air drops below freezing.",
+      "doubling solar panel generation capacity during sunny summer months eliminates storm-front battery deficits.",
+      "installing battery capacity beyond available winter charging generation yields negligible fuel reductions during multi-day storms.",
+      "diesel backup generators consume substantially less fuel per kilowatt-hour than lithium-iron inverters."
+    ],
+    "a": 2,
+    "s": "Expanding storage from 200 to 400 MWh failed to cut diesel further because limited winter solar generation during multi-day storms left the added 200 MWh uncharged. Thus adding storage without matching winter charging generation yields negligible fuel gains during storms.",
+    "sa": "مضاعفة سعة التخزين من 200 إلى 400 ميغاواط-ساعة لم تخفض وقود الديزل إلا بنسبة 2%؛ لأن ضعف التوليد الشمسي الشتوي خلال العواصف الممتدة يترك السعة الإضافية فارغة دون شحن. ومن ثم فإن زيادة البطاريات فوق قدرة التوليد المتاح لا تجدي أثناء العواصف الشتوية.",
+    "h": [
+      "Identify why the second 200 MWh of battery capacity sat empty during multi-day winter storms.",
+      "Distinguish between storage capacity (MWh) and actual winter charging generation.",
+      "Choose the statement pointing out that extra batteries cannot help without adequate winter generation to fill them."
+    ],
+    "ha": [
+      "حدّد سبب بقاء الـ 200 ميغاواط-ساعة الإضافية فارغة أثناء العواصف الشتوية.",
+      "فرّق بين حجم البطاريات (سعة التخزين) وبين توفر الكهرباء المولّدة لشحنها شتاءً.",
+      "اختر الاستنتاج الذي يؤكد عدم جدوى توسيع التخزين دون زيادة التوليد الشتوي."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-discrepancy",
+    "arPrompt": "بالرجوع إلى الجدول والنص التاليين، أي عبارة تفسّر مفارقة تراجع الكلفة الإجمالية للشركة رغم ارتفاع تكلفة الطن في كل فرع على حدة؟",
+    "t": "Supply-chain analysts auditing a cement distributor noticed a perplexing pattern between 2020 and 2023: haulage cost per metric ton rose inside BOTH the Rail Division (from 18 to 22 dollars per ton) AND the Truck Division (from 42 to 48 dollars per ton), yet the company's blended average haulage cost per ton across all shipments FELL from 30.00 dollars to 27.20 dollars. Tonnage data appear in the table.\n\nWhich choice accurately resolves how the blended average fell while both divisions became costlier per ton?",
+    "c": [
+      "Total company tonnage tripled between 2020 and 2023 while truck haulage costs fell by 6 dollars per ton.",
+      "Shifting freight volume heavily from expensive trucks (down to 2,000 tons) toward cheaper rail (up to 8,000 tons) lowered the overall weighted average to 27.20 dollars per ton.",
+      "Rail haulage rose to 8,000 tons in 2023 because rail rates dropped below 18 dollars per ton during winter.",
+      "Truck haulage accounted for half of total freight tonnage in 2023, balancing the higher rail costs."
+    ],
+    "a": 1,
+    "s": "Check weighted averages from the table: In 2020, 5,000 rail (USD 18) + 5,000 truck (USD 42) = (90,000 + 210,000)/10,000 = USD 30.00/t. In 2023, 8,000 rail (USD 22) + 2,000 truck (USD 48) = (176,000 + 96,000)/10,000 = USD 27.20/t. Shifting the mode share heavily toward cheaper rail (50% to 80%) lowered the blended mean despite increases within both modes (Simpson's reversal).",
+    "sa": "بحساب المتوسط الموزون من الجدول: في 2020 كان النقل مناصفة (5000 بالقطار بسعر 18 + 5000 بالشاحنة بسعر 42) = 300 ألف ÷ 10 آلاف = 30.00 دولاراً/طن. وفي 2023 انتقل 80% إلى القطار الأرخص (8000 بسعر 22 + 2000 شاحنة بسعر 48) = 272 ألفاً ÷ 10 آلاف = 27.20 دولاراً/طن. فإعادة توزيع الحصص نحو القطار الأرخص خفّضت المتوسط الكلي رغم زيادة سعر كل وسيلة منفردة.",
+    "h": [
+      "Compute the total weighted cost divided by 10,000 tons for both 2020 and 2023.",
+      "Notice how the share of cheaper Rail tonnage jumped from 50 percent (5,000) to 80 percent (8,000).",
+      "Understand how changing weights between two categories can reverse the direction of the combined average."
+    ],
+    "ha": [
+      "احسب متوسط التكلفة الموزون لـ 10 آلاف طن في عامَي 2020 و2023.",
+      "لاحظ ارتفاع حصة السكك الحديدية الأرخص من 50% (5000 طن) إلى 80% (8000 طن).",
+      "تتبع كيف تغلب إعادة توزيع الأوزان بين الفئتين على ارتفاع الأسعار داخل كل فئة."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Freight Volume and Rate Shift (2020 vs 2023)",
+      "headers": [
+        "Mode & Year",
+        "Tons",
+        "Rate ($/t)"
+      ],
+      "rows": [
+        [
+          "Rail 2020",
+          "5,000",
+          "18"
+        ],
+        [
+          "Truck 2020",
+          "5,000",
+          "42"
+        ],
+        [
+          "Rail 2023",
+          "8,000",
+          "22"
+        ],
+        [
+          "Truck 2023",
+          "2,000",
+          "48"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "تغير حجم الشحن وأسعاره (2020 مقابل 2023)",
+      "headers": [
+        "الوسيلة والسنة",
+        "الأطنان",
+        "السعر ($/طن)"
+      ],
+      "rows": [
+        [
+          "قطار 2020",
+          "5000",
+          "18"
+        ],
+        [
+          "شاحنة 2020",
+          "5000",
+          "42"
+        ],
+        [
+          "قطار 2023",
+          "8000",
+          "22"
+        ],
+        [
+          "شاحنة 2023",
+          "2000",
+          "48"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "study-design-limitation",
+    "arPrompt": "أي ملاحظة تتعلق بالتزامن التاريخي تمنع نسبة انخفاض وفيات الطيور الليلية إلى تعديل سرعة المراوح وحده؟",
+    "t": "Avian biologists evaluating offshore wind turbines raised the minimum cut-in wind speed required for blades to start spinning from 3 meters per second to 5 meters per second throughout autumn migration, noting a 52 percent drop in nocturnal bat and songbird collisions compared with the prior autumn. However, offshore weather buoys revealed that unusually strong crosswinds pushed migration flocks thirty kilometers inland during the second autumn, leaving radar-tracked nocturnal airspace density over the turbines less than half of the previous year.\n\nWhich factor most directly weakens attributing the 52 percent collision drop solely to the higher cut-in wind speed?",
+    "c": [
+      "Offshore turbine blades use fiberglass composite shells coated with hydrophobic marine epoxy resin.",
+      "Marine radar dishes mounted on coastal lighthouses scan horizon sectors once every four seconds.",
+      "Higher inland temperatures during September frequently delay northern waterfowl departures by one week.",
+      "Migration flocks largely bypassed the offshore turbine corridor in the second year, shrinking collision exposure independently of blade speed."
+    ],
+    "a": 3,
+    "s": "With nocturnal airspace density over the turbines dropping by more than half because crosswinds pushed flocks 30 km inland, a >50% reduction in collision exposure alone could explain the 52% collision drop without any effect from raising the cut-in wind speed (a historical co-occurring confounder).",
+    "sa": "تراجع كثافة أسراب الطيور والخفافيش فوق التوربينات البحرية بأكثر من النصف في العام الثاني لأن الرياح العرضية أزاحتها ثلاثين كيلومتراً نحو الداخل يفسّر انخفاض التصادمات بنسبة 52% بفعل قلة مرور الطيور نفسها، مستقلاً عن رفع سرعة بدء دوران الشفرات.",
+    "h": [
+      "Compare how many birds and bats actually flew over the offshore turbines in year 1 versus year 2.",
+      "Observe what the offshore radar logged regarding flock density during the second autumn.",
+      "Connect the > 50% decline in airspace traffic over the turbines to the 52% drop in collisions."
+    ],
+    "ha": [
+      "قارن كثافة أسراب الطيور والخفافيش المارّة فوق التوربينات بين الخريف الأول والثاني.",
+      "انتبه لما سجلته الرادارات البحرية من انحراف الأسراب ثلاثين كيلومتراً نحو اليابسة.",
+      "اربط هبوط الكثافة الجوية بأكثر من النصف بتراجع حوادث الاصطدام بنسبة 52%."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-synthesis",
+    "arPrompt": "بالرجوع إلى الرسم البياني والنص التاليين، أي عبارة تفسّر الفارق بين ترتيب الكمية المطلقة وترتيب نسبة الخطر لكل حصة من الأبقار؟",
+    "t": "Veterinary epidemiologists surveyed heat-stress illness counts across four dairy farms of differing herd sizes: Valley View keeps 800 cows, Meadow Brook keeps 500, Clover Hill keeps 250, and Pine Ridge keeps 200. Monthly summer illness counts appear in the bar graph.\n\nWhich choice accurately integrates the passage herd counts with the bar graph to identify the farm with the highest per-cow illness rate?",
+    "c": [
+      "Valley View experienced the highest per-cow illness rate because 48 sick cows topped the bar chart.",
+      "Meadow Brook and Clover Hill recorded identical per-cow illness rates despite differing herd totals.",
+      "Pine Ridge had the highest per-cow illness rate at 14 percent (28 of 200 cows), exceeding Clover Hill (12 percent), Meadow Brook (8 percent), and Valley View (6 percent).",
+      "Clover Hill suffered only a 6 percent illness rate because its 250-cow herd stayed shaded in hillside barns."
+    ],
+    "a": 2,
+    "s": "Dividing sick cow counts (bars) by herd totals (prose): Valley View = 48/800 = 6%; Meadow Brook = 40/500 = 8%; Clover Hill = 30/250 = 12%; Pine Ridge = 28/200 = 14%. Even though Pine Ridge has the shortest bar (28 cases), it suffers the highest illness incidence rate (14%).",
+    "sa": "بقسمة أعداد الإصابات (من الأعمدة) على حجم القطيع (من النص) نجد: إطلالة الوادي = 48 ÷ 800 = 6%؛ جدول المرج = 40 ÷ 500 = 8%؛ تلة النفل = 30 ÷ 250 = 12%؛ حافة الصنوبر = 28 ÷ 200 = 14%. وهكذا تسجل حافة الصنوبر أعلى معدل إصابة نسبي (14%) رغم أنها صاحبة أقصر عمود من حيث العدد المطلق.",
+    "h": [
+      "Divide each farm's monthly sick count on the bar chart by its herd size from the passage.",
+      "Compute all four percentages: 48/800, 40/500, 30/250, and 28/200.",
+      "Notice how the farm with the fewest raw cases (28) actually has the highest incidence rate (14%)."
+    ],
+    "ha": [
+      "اقسم عدد الحالات الشهرية في الرسم البياني على حجم القطيع الوارد في النص لكل مزرعة.",
+      "احسب النسب الأربع: 48÷800، 40÷500، 30÷250، 28÷200.",
+      "لاحظ كيف تحوز المزرعة ذات أقل عدد إصابات مطلق (28) أعلى نسبة مئوية للإصابة (14%)."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Summer Heat-Stress Cases by Farm",
+      "categories": [
+        "Pine Ridge",
+        "Clover Hill",
+        "Meadow Brook",
+        "Valley View"
+      ],
+      "labels": [
+        "Pine Ridge",
+        "Clover Hill",
+        "Meadow Brook",
+        "Valley View"
+      ],
+      "values": [
+        28,
+        30,
+        40,
+        48
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "حالات الإجهاد الحراري الصيفية حسب المزرعة",
+      "categories": [
+        "الصنوبر",
+        "النفل",
+        "المرج",
+        "الوادي"
+      ],
+      "labels": [
+        "الصنوبر",
+        "النفل",
+        "المرج",
+        "الوادي"
+      ],
+      "values": [
+        28,
+        30,
+        40,
+        48
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "measurement-validity",
+    "arPrompt": "أي خلل في أسلوب الرصد يوضّح سبب تضخّم أرقام إقبال القراء بعد تطبيق البطاقات الرقمية الجديدة في المكتبة؟",
+    "t": "Public librarians replaced traditional physical library cards with a cloud e-book platform requiring every borrower to renew digital checkouts manually every seven days rather than keeping items for a single twenty-eight-day loan. By the end of the quarter, total logged checkout transactions surged by 140 percent, prompting trustees to celebrate massive growth in community reading volume.\n\nWhich accounting artifact undermines interpreting the 140 percent jump in transactions as proportional growth in books read?",
+    "c": [
+      "Breaking a single twenty-eight-day loan into repeated seven-day renewals multiplies transaction counts up to fourfold without any increase in books read.",
+      "Digital e-book catalogs allow borrowers to enlarge serif typeface sizes on backlit tablet screens during evening reading.",
+      "Traditional laminated library cards occasionally crack along magnetic strips after years of wallet storage.",
+      "Public library branches normally schedule quiet adult literacy workshops inside basement conference rooms."
+    ],
+    "a": 0,
+    "s": "Under the old 28-day rule, one book read over 4 weeks generated 1 checkout; under the 7-day renewal rule, keeping that same book for 4 weeks generates up to 4 transactions (1 initial + 3 renewals)—inflating transaction counts up to 300% (+4x) without any extra books read.",
+    "sa": "في النظام القديم كانت استعارة كتاب واحد لمدة 28 يوماً تُسجَّل معاملة واحدة، أما في النظام الجديد ذي التجديد الأسبوعي كل 7 أيام فإن بقاء الكتاب نفسه لدى القارئ ذاته أربعة أسابيع يسجّل أربع معاملات؛ مما يضخم إجمالي المعاملات بنسبة 140% دون زيادة حقيقية في عدد الكتب المقروءة.",
+    "h": [
+      "Compare how many transactions one four-week reader generates under a 28-day rule versus a 7-day renewal rule.",
+      "Notice what changed in how borrowing activity was counted after the software switch.",
+      "Choose the answer explaining transaction inflation from repeated short-cycle renewals."
+    ],
+    "ha": [
+      "قارن عدد المعاملات المسجلة لقارئ واحد خلال 28 يوماً في النظام القديم والجديد.",
+      "انتبه لتبدّل قاعدة احتساب المعاملة بعد التحول إلى التجديد الأسبوعي.",
+      "اختر الإجابة التي تشرح تضخم المعاملات بسبب تكرار التجديد دون قراءة كتب جديدة."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "hypothesis-support-quantitative",
+    "arPrompt": "أي نتيجة مختبرية، إذا صحّت، تحسم الجدل بين الفرضيتين المتنافستين حول سبب بطء صدى القاعات الموسيقية التاريخية؟",
+    "t": "Architectural acousticians debated why an eighteenth-century wooden concert hall preserves warm bass resonance longer than modern gypsum-board auditoriums of identical seating volume. Group A hypothesized that aged spruce wall paneling vibrates sympathetically at low frequencies to re-radiate bass notes, whereas Group B contended that recessed plaster ceiling coffers trap and bounce sound waves longer regardless of wall material.\n\nWhich controlled test result would most decisively support Group A's vibrating-spruce hypothesis over Group B's ceiling-geometry explanation?",
+    "c": [
+      "Modern auditoriums install padded velvet theater chairs that absorb high-frequency vocal echoes above four kilohertz.",
+      "Mounting identical aged spruce paneling onto modern flat-ceilinged rooms extended bass decay significantly, whereas rigidifying the historic hall's spruce panels with steel backing—leaving ceiling coffers untouched—eliminated the long bass warmth.",
+      "Historic timber roof beams above the eighteenth-century ceiling show slight seasonal expansion during humid coastal summers.",
+      "Symphony cellists generally tune open C strings slightly lower during winter rehearsals than summer outdoor festivals."
+    ],
+    "a": 1,
+    "s": "Testing both interventions independently breaks the tie cleanly: adding spruce to flat ceilings creates bass resonance (ruling out ceiling coffers as necessary), while damping/rigidifying the historic hall's spruce panels while keeping ceiling coffers intact removes the resonance—proving vibrating spruce is the causal factor.",
+    "sa": "إثبات أن تثبيت ألواح التنوب المعتّقة في قاعات حديثة ذات أسقف مسطحة يطيل رنين الصوت الجهير، بينما يؤدي تدعيم ألواح القاعة التاريخية بالفولاذ لمنع اهتزازها مع بقاء السقف المجوّف كما هو إلى زوال الرنين، يحسم الجدل لصالح اهتزاز خشب التنوب على حساب شكل السقف.",
+    "h": [
+      "Identify the two competing causes: vibrating aged spruce walls (Group A) vs recessed ceiling coffers (Group B).",
+      "Look for an experiment that independently manipulates spruce vibration while holding ceiling geometry fixed.",
+      "Eliminate options about velvet seats, winter cello tuning, or roof-beam humidity."
+    ],
+    "ha": [
+      "حدّد الفرضيتين المتنافستين: اهتزاز جدران التنوب مقابل تجاويف السقف الجصية.",
+      "ابحث عن اختبار يثبت أثر السقف أو يعطله مع تغيير اهتزاز الخشب فقط.",
+      "استبعد الخيارات المتعلقة بالمقاعد المخملية أو ضبط الكمان أو رطوبة السقف."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-discrepancy",
+    "arPrompt": "بالرجوع إلى الجدول والنص التاليين، أي عبارة تبيّن سبب تضليل المقارنة السطحية بين نتائج الامتحانين؟",
+    "t": "University registrars compared passing rates on a calculus placement exam across two academic years. Course rules define overall pass rate as combined passing students divided by combined test-takers across Engineering and Humanities tracks, and records in the table reveal why overall pass rates dropped from 60 percent to 52 percent even though pass rates improved inside Engineering (80 to 82 percent) and inside Humanities (40 to 42 percent).\n\nWhich choice accurately accounts for the drop in overall pass rate despite gains in both tracks?",
+    "c": [
+      "Humanities test-takers improved by 5 percentage points while Engineering enrollment shrank to 100 students.",
+      "Engineering test-takers failed at higher rates in Year 2, pulling the combined average down to 52 percent.",
+      "Both academic tracks experienced declining student enrollment simultaneously between Year 1 and Year 2.",
+      "Humanities share of total test-takers jumped from 50 percent (500 of 1,000) in Year 1 to 75 percent (750 of 1,000) in Year 2, weighting the lower-passing track more heavily."
+    ],
+    "a": 3,
+    "s": "Computing weighted passing counts from the table: Year 1 had 500 Eng (80% = 400) + 500 Hum (40% = 200) = 600/1,000 = 60%. Year 2 had 250 Eng (82% = 205) + 750 Hum (42% = 315) = 520/1,000 = 52%. Even though both subgroups rose by 2 percentage points, shifting total enrollment heavily toward Humanities (50% to 75%) dragged down the combined pass rate.",
+    "sa": "بحساب أعداد الناجحين الموزونة من الجدول نجد: في السنة الأولى نجح 400 من 500 في الهندسة (80%) و200 من 500 في الإنسانيات (40%)، أي 600 من 1000 (60%). وفي السنة الثانية نجح 205 من 250 في الهندسة (82%) و315 من 750 في الإنسانيات (42%)، أي 520 من 1000 (52%). وهكذا أدى تضاعف ثقل المسار ذي النسبة الأقل إلى هبوط المتوسط العام رغم تحسّن المسارين.",
+    "h": [
+      "Check how many of the 1,000 test-takers came from Engineering versus Humanities in Year 1 and Year 2.",
+      "Multiply each subgroup's count by its pass rate to verify the overall passing count (600 vs 520).",
+      "Recognize how shifting enrollment toward the lower-passing subgroup drags down the combined average."
+    ],
+    "ha": [
+      "قارن توزيع الألف طالب بين الهندسة والعلوم الإنسانية في السنة الأولى والسنة الثانية.",
+      "اضرب عدد كل مسار في نسبة نجاحه للتحقق من إجمالي الناجحين (600 مقابل 520).",
+      "افهم كيف يخفض تزايد ثقل المسار الأقل نجاحاً المتوسط الإجمالي رغم تحسّن الفئتين."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Placement Exam Pass Rates by Track",
+      "headers": [
+        "Track & Year",
+        "Takers",
+        "Pass (%)"
+      ],
+      "rows": [
+        [
+          "Eng Yr 1",
+          "500",
+          "80"
+        ],
+        [
+          "Hum Yr 1",
+          "500",
+          "40"
+        ],
+        [
+          "Eng Yr 2",
+          "250",
+          "82"
+        ],
+        [
+          "Hum Yr 2",
+          "750",
+          "42"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "نسب النجاح في اختبار تحديد المستوى حسب المسار",
+      "headers": [
+        "المسار والسنة",
+        "المتقدمون",
+        "النجاح (%)"
+      ],
+      "rows": [
+        [
+          "هندسة س1",
+          "500",
+          "80"
+        ],
+        [
+          "إنسانيات س1",
+          "500",
+          "40"
+        ],
+        [
+          "هندسة س2",
+          "250",
+          "82"
+        ],
+        [
+          "إنسانيات س2",
+          "750",
+          "42"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "sample-bias-generalizability",
+    "arPrompt": "أي ثغرة في تصميم المسح الإحصائي تمنع تعميم نتائج استطلاع الرضا عن التعليم عن بُعد على جميع طلبة الجامعة؟",
+    "t": "Academic deans polled undergraduate satisfaction with asynchronous video lectures by placing an optional feedback button at the end of the final week-twelve recorded module. Nearly 91 percent of clicking respondents praised the pacing and clarity, leading the administration to phase out live in-person seminars.\n\nWhich sampling distortion most severely invalidates using the week-twelve click data to abolish live seminars?",
+    "c": [
+      "Students who struggled with video lectures dropped the course or stopped watching before week twelve, leaving only persistent finishers to click the survey.",
+      "High-definition lecture videos require stable fiber-optic uploads from studio recording booths.",
+      "Asynchronous course discussion boards automatically sort student comments chronologically by timestamp.",
+      "In-person seminar classrooms typically seat twenty-five students around modular wooden tables."
+    ],
+    "a": 0,
+    "s": "Placing the survey at the end of week twelve systematically omits students who withdrew or stopped engaging with video lectures early—combining survivorship bias with voluntary click selection so the 91% score captures only resilient finishers.",
+    "sa": "وضع زر الاستطلاع الاختياري في نهاية الأسبوع الثاني عشر يستبعد تلقائياً جميع الطلبة الذين انسحبوا من المساق أو توقفوا عن متابعة المقاطع مبكراً بسبب تعثّرهم؛ مما يجمع بين تحيّز البقاء والاختيار الطوعي ويجعل نسبة 91% عاجزة عن تبرير إلغاء الندوات الحضورية.",
+    "h": [
+      "Ask which students actually reached the end of the week-twelve recorded module.",
+      "Think about what happened to dissatisfied learners who dropped out in weeks two through ten.",
+      "Select the option identifying survivorship exclusion of early course dropouts."
+    ],
+    "ha": [
+      "فكر في فئة الطلبة التي وصلت فعلاً إلى نهاية محاضرات الأسبوع الثاني عشر.",
+      "ماذا حدث للطلبة غير الراضين الذين انسحبوا أو انقطعوا خلال الأسابيع الأولى؟",
+      "اختر الإجابة التي تشرح استبعاد المنسحبين مبكراً عبر تحيّز البقاء."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-synthesis",
+    "arPrompt": "استناداً إلى الرسم البياني والنص التاليين، أي عبارة تبيّن بدقة متى تحقّقت أكبر زيادة نسبية مقارنة بالفترة السابقة في استهلاك الطاقة؟",
+    "t": "Grid analysts plotted quarterly electric-vehicle public charger energy delivered (in megawatt-hours) across five sequential quarters after a regional highway corridor opened.\n\nWhich choice most effectively uses data from the graph to identify the quarter-to-quarter step with the largest percentage growth?",
+    "c": [
+      "From Q3 to Q4, delivered energy grew by 44 megawatt-hours, giving Q3 to Q4 the largest percentage gain on the chart.",
+      "From Q4 to Q5, delivered energy climbed by 32 megawatt-hours, yielding a 33 percent increase over Q4.",
+      "From Q1 to Q2, delivered energy more than doubled (+110 percent, from 20 to 42 megawatt-hours), surpassing the percentage growth of every later step.",
+      "Quarterly percentage growth accelerated steadily in every consecutive interval from Q1 through Q5."
+    ],
+    "a": 2,
+    "s": "Checking quarter-to-quarter percentage growth on the 5 bars: Q1->Q2: (42-20)/20 = +110%; Q2->Q3: (64-42)/42 = +52.4%; Q3->Q4: (96-64)/64 = +50%; Q4->Q5: (128-96)/96 = +33.3%. Notice absolute gains grew (+22, +22, +32, +32), whereas percentage growth was largest in Q1->Q2 (+110%) and slowed steadily thereafter.",
+    "sa": "بحساب النمو النسبي بين الأرباع المتعاقبة في الأعمدة الخمسة نجد: الأول إلى الثاني = (42-20)÷20 = +110%؛ الثاني إلى الثالث = +52.4%؛ الثالث إلى الرابع = +50%؛ الرابع إلى الخامس = +33.3%. ورغم كبر الزيادات المطلقة لاحقاً (+32 ميغاواط-ساعة)، فإن أعلى نمو مئوي حدث بين الربع الأول والثاني (+110%).",
+    "h": [
+      "Compute relative percentage change ((New - Old) ÷ Old) for all four transitions rather than raw differences.",
+      "Compare +22 over 20 (+110%) in Q1->Q2 against +32 over 64 (+50%) in Q3->Q4.",
+      "Avoid mistaking the largest raw jump (+32 MWh) for the largest percentage increase."
+    ],
+    "ha": [
+      "احسب نسبة التغير المئوية ((الجديد - القديم) ÷ القديم) لكل انتقال ربعي لا الفارق العددي فقط.",
+      "قارن زيادة 22 على أساس 20 (+110%) بزيادة 32 على أساس 64 (+50%).",
+      "احذر الخلط بين أكبر زيادة مطلقة وأعلى نسبة نمو مئوية."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Public EV Charger Energy (MWh)",
+      "categories": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "values": [
+        20,
+        42,
+        64,
+        96,
+        128
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "طاقة شواحن المركبات الكهربائية (م.و.س)",
+      "categories": [
+        "ر1",
+        "ر2",
+        "ر3",
+        "ر4",
+        "ر5"
+      ],
+      "labels": [
+        "ر1",
+        "ر2",
+        "ر3",
+        "ر4",
+        "ر5"
+      ],
+      "values": [
+        20,
+        42,
+        64,
+        96,
+        128
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-claim-precision",
+    "arPrompt": "اختر العبارة التي تكمل الاستنتاج في نهاية المقطع التالي بأعلى درجات الدقة والتحفظ العلمي:",
+    "t": "Atmospheric chemists measured indoor ozone concentrations across thirty elementary classrooms outfitted with dual-stage carbon-HEPA air scrubbers versus thirty rooms relying solely on open-window cross-ventilation during urban smog alerts. Scrubbers reduced fine soot particulates by 82 percent compared with open windows, yet indoor ozone stayed nearly identical across both sets of classrooms whenever outdoor afternoon smog spiked above 90 parts per billion—likely because rapid air infiltration around leaky window seals continuously replenished indoor ozone faster than aging carbon filters could adsorb it. Therefore, facilities directors purchasing these dual-stage scrubbers for high-smog districts should not expect ______\n\nWhich choice most logically completes the text?",
+    "c": [
+      "HEPA filters to stop trapping fine soot particles during calm winter mornings.",
+      "cross-ventilation through open classroom windows to lower indoor airborne carbon dioxide levels.",
+      "carbon filter cartridges to retain indoor soot longer than sealed electrostatic precipitators.",
+      "the scrubbers alone to protect students from elevated indoor ozone during severe outdoor smog spikes unless window infiltration is also sealed."
+    ],
+    "a": 3,
+    "s": "While the scrubbers cut fine soot by 82%, leaky window seals let outdoor ozone infiltrate faster than aging carbon filters could adsorb it during >90 ppb spikes, leaving indoor ozone similar to open-window rooms. Thus directors cannot expect the scrubbers alone to prevent high indoor ozone without sealing window leaks.",
+    "sa": "على الرغم من خفض أجهزة التنقية للسخام الدقيق بنسبة 82%، فإن تسرب الهواء الخارجي عبر فواصل النوافذ غير المحكمة أدخل الأوزون أسرع من قدرة مرشحات الكربون المستهلكة على امتصاصه خلال ذروات التلوث؛ لذا ينبغي عدم توقع حماية التلاميذ من ارتفاع الأوزون الداخلي بالأجهزة وحدها دون إحكام إغلاق النوافذ.",
+    "h": [
+      "Contrast the scrubber's strong success on fine soot (82% drop) with its failure on indoor ozone.",
+      "Identify why indoor ozone stayed elevated during > 90 ppb outdoor smog alerts (leaky window seals).",
+      "Choose the statement tying scrubber effectiveness on ozone to controlling outdoor infiltration."
+    ],
+    "ha": [
+      "قارن نجاح الأجهزة في حجز السخام (82%) بإخفاقها في خفض الأوزون الداخلي.",
+      "حدّد سبب تسلل الأوزون بسرعة عبر فواصل النوافذ أثناء ذروة الضباب الدخاني.",
+      "اختر الاستنتاج الذي يربط خفض الأوزون بسد تسربات النوافذ مع تشغيل المنقّي."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "reverse-causality",
+    "arPrompt": "أي ملاحظة تتعلق بتوقيت تغير السلوك توضح احتمالية السببية العكسية في العلاقة بين مبيعات مظلات المطر وحجوزات المواصلات العامة؟",
+    "t": "Urban retail analysts tracking weekly commuter trends noticed that whenever citywide bus ridership spiked more than 15 percent above normal, weekday sales of compact folding umbrellas at subway kiosks climbed sharply two days earlier. One marketing executive deduced that carrying newly purchased compact umbrellas encourages suburban residents to switch from driving to taking public buses.\n\nWhich alternative mechanism explains why umbrella purchases consistently preceded bus ridership surges without umbrellas causing bus commuting?",
+    "c": [
+      "Subway kiosk attendants display bright yellow umbrellas along glass counter racks near commuter turnstiles.",
+      "Advance multi-day meteorological forecasts of incoming heavy rain storms prompt commuters both to buy umbrellas ahead of the storm and to leave cars parked in favor of buses when rain hits.",
+      "Municipal transit buses feature wider rubber floor mats along front boarding steps during rainy spring weeks.",
+      "Compact folding umbrellas sold at train platforms weigh roughly two hundred grams less than wooden-handle canes."
+    ],
+    "a": 1,
+    "s": "Advance storm forecasts act as an anticipatory common cause: commuters see a forecast for rain in two days, buy an umbrella immediately ahead of time, and then ride the bus once the forecasted storm arrives—explaining the 2-day lead without umbrellas motivating bus riding.",
+    "sa": "توقعات الطقس المسبقة للعواصف المطرية تُعد سبباً مشتركاً استباقياً؛ إذ يشتري الركاب المظلات قبل وصول العاصفة بيومين استعداداً لها، ثم يتركون سياراتهم ويركبون الحافلات فور هطول المطر؛ مما يفسر تتابع الحدثين زمنياً دون أن تكون المظلة سبباً في ركوب الحافلات.",
+    "h": [
+      "Think about an outside signal available two days before a rainstorm begins.",
+      "Explain why umbrella buying happens two days before the bus ridership surge.",
+      "Rule out kiosk displays, bus floor mats, and umbrella weight."
+    ],
+    "ha": [
+      "فكر في تنبيه مسبق يتلقاه السكان قبل بدء المطر بيومين.",
+      "فسّر سبب شراء المظلات قبل ارتفاع ركوب الحافلات بيومين دون أن تسبب المظلة ركوب الحافلة.",
+      "استبعد التفاصيل الشكلية مثل رفوف العرض أو وزن المظلة."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-synthesis",
+    "arPrompt": "استناداً إلى الجدول والنص التاليين، أي خلطة خرسانية تحقق أعلى كفاءة اقتصادية لكل ميغاباسكال من المقاومة مع الالتزام بحد الوزن الأقصى؟",
+    "t": "Structural bridge designers screened four lightweight concrete mixtures under two rules: slab density must remain at or below 1,900 kilograms per cubic meter, and cost efficiency—defined as price per cubic meter divided by 28-day compressive strength (dollars per megapascal)—must be as low as possible. Laboratory results appear in the table.\n\nWhich mixture satisfies the density cap while achieving the lowest cost per megapascal of compressive strength?",
+    "c": [
+      "Expanded Shale Mix, because dividing 156 dollars by 52 megapascals yields 3.00 dollars per megapascal while meeting the 1,820-kilogram density cap.",
+      "Perlite Aggregate Mix, because its 114-dollar price per cubic meter was the lowest total cost listed.",
+      "Silica Basalt Mix, because its 64-megapascal compressive strength was the strongest blend tested.",
+      "Pumice Blend, because its 1,680-kilogram density stayed furthest below the 1,900-kilogram structural ceiling."
+    ],
+    "a": 0,
+    "s": "Checking Density <= 1,900 kg/m³ first removes Silica Basalt (2,180 kg/m³ > 1,900). Computing cost per MPa on the remaining three: Expanded Shale = 156/52 = USD 3.00/MPa; Pumice Blend = 128/32 = USD 4.00/MPa; Perlite Aggregate = 114/30 = USD 3.80/MPa. Thus Expanded Shale satisfies density (1,820 <= 1,900) with the lowest cost per MPa (USD 3.00).",
+    "sa": "بتطبيق شرط الكثافة (1900 كغم/م³ فأقل) يُستبعد خليط البازلت والسيليكا (2180 كغم/م³). وبحساب التكلفة لكل ميغاباسكال (السعر ÷ المقاومة) في الخلطات الثلاث المؤهلة نجد: خلطة الطفل الممدد = 156 ÷ 52 = 3.00 دولارات/ميغاباسكال؛ الخفاف = 128 ÷ 32 = 4.00؛ البيرلايت = 114 ÷ 30 = 3.80. إذن خلطة الطفل الممدد هي الأكفأ والأرخص لكل وحدة مقاومة.",
+    "h": [
+      "Eliminate any concrete mixture whose density exceeds 1,900 kg/m³ first.",
+      "Divide Cost ($/m³) by Strength (MPa) for the remaining eligible rows.",
+      "Compare USD 3.00, USD 4.00, and USD 3.80 per megapascal to find the lowest ratio."
+    ],
+    "ha": [
+      "استبعد أولاً الخلطة التي تتجاوز كثافتها حد 1900 كغم/م³.",
+      "اقسم السعر على مقاومة الضغط للخلطات الثلاث المؤهلة.",
+      "قارن بين 3.00 و4.00 و3.80 دولار لكل ميغاباسكال لتحديد الأقل تكلفة."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Lightweight Bridge Concrete Mix Trials",
+      "headers": [
+        "Mixture",
+        "Density (kg/m3)",
+        "Strength (MPa)",
+        "Cost ($/m3)"
+      ],
+      "rows": [
+        [
+          "Expanded Shale",
+          "1,820",
+          "52",
+          "156"
+        ],
+        [
+          "Pumice Blend",
+          "1,680",
+          "32",
+          "128"
+        ],
+        [
+          "Perlite Aggregate",
+          "1,540",
+          "30",
+          "114"
+        ],
+        [
+          "Silica Basalt",
+          "2,180",
+          "64",
+          "160"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "تجارب خلطات الخرسانة الخفيفة للجسور",
+      "headers": [
+        "الخلطة",
+        "الكثافة (كغم/م³)",
+        "المقاومة (م.ب)",
+        "السعر ($/م³)"
+      ],
+      "rows": [
+        [
+          "الطفل الممدد",
+          "1820",
+          "52",
+          "156"
+        ],
+        [
+          "مزيج الخفاف",
+          "1680",
+          "32",
+          "128"
+        ],
+        [
+          "ركام البيرلايت",
+          "1540",
+          "30",
+          "114"
+        ],
+        [
+          "بازلت السيليكا",
+          "2180",
+          "64",
+          "160"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "experimental-control-design",
+    "arPrompt": "أي ملاحظة تتعلق بتأثير المراقب تمنع تعميم نتائج مصنع التعبئة من أسبوع الاختبار على ساعات العمل الاعتيادية؟",
+    "t": "Industrial psychologists mounted bright overhead tripod spotlights beside assembly tables and stationed clip-board observers directly behind bottling operators for three days to test whether softer background instrumental music boosts hourly bottling speed. Output jumped 19 percent during the three monitored days regardless of whether speakers played jazz, ambient noise, or silence, prompting managers to proclaim music a universal productivity enhancer.\n\nWhich methodological flaw explains why output jumped across all conditions during the three-day trial?",
+    "c": [
+      "Commercial bottling conveyor belts require food-grade silicone grease along stainless roller bearings.",
+      "Glass olive-oil bottles moving along metal chutes produce faint clinking sounds near forty decibels.",
+      "Operators worked faster simply because spotlighted clipboard observers stood watching them closely (a Hawthorne effect), rather than because of background sound.",
+      "Factory shift breaks typically alternate fifteen-minute morning intervals with thirty-minute midday meals."
+    ],
+    "a": 2,
+    "s": "Hourly bottling speed rose 19% equally under jazz, ambient noise, and complete silence, proving music did not cause the gain. Instead, placing spotlights and clipboard observers directly behind workers altered behavior through awareness of observation (the Hawthorne effect).",
+    "sa": "ارتفعت سرعة التعبئة بنسبة 19% بالقدر نفسه أثناء موسيقى الجاز والضجيج المحيط والصمت التام؛ مما ينفي أن تكون الموسيقى سبب الزيادة. ويفسّر التحسن الجماعي تسليط الأضواء الكاشفة ووقوف المراقبين مباشرة خلف العمال (أثر هوثورن الناتج عن الشعور بالمراقبة).",
+    "h": [
+      "Notice that output rose 19 percent even during the silence condition.",
+      "Examine what remained visibly present across all three audio conditions (spotlights and observers).",
+      "Identify the psychological bias where workers change pace simply because they know they are being watched."
+    ],
+    "ha": [
+      "لاحظ ارتفاع الإنتاج بنسبة 19% حتى أثناء تشغيل الصمت التام دون موسيقى.",
+      "انتبه لما كان موجوداً طوال الأيام الثلاثة (الأضواء الكاشفة والمراقبون بلوحات التسجيل).",
+      "اختر التفسير الذي يشير إلى تغيّر أداء العمال لمجرد شعورهم بالمراقبة المباشرة."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-discrepancy",
+    "arPrompt": "استناداً إلى الرسم البياني والنص التاليين، أي عبارة تدمج معيار الاستهلاك لكل مستأجر مع بيانات المباني بدقة؟",
+    "t": "Building sustainability auditors compared four municipal apartment towers for annual heating efficiency. Rather than total fuel spending, energy codes evaluate annual kilowatt-hours per occupied apartment: Tower North houses 40 apartments, Tower South houses 60, Tower East houses 50, and Tower West houses 80. Total annual building heating consumption (in thousands of kilowatt-hours) is plotted in the chart.\n\nWhich choice accurately integrates apartment counts with the bar graph to rank per-apartment efficiency?",
+    "c": [
+      "Tower North consumed the least heating per apartment because its 180-thousand-kilowatt-hour total was shortest on the graph.",
+      "Tower South and Tower East recorded identical per-apartment heating loads because both used more than 200 thousand kilowatt-hours.",
+      "Tower West achieved the highest total consumption and therefore the worst per-apartment heating efficiency.",
+      "Tower West recorded the lowest consumption per apartment at 3.5 thousand kilowatt-hours (280 ÷ 80), whereas Tower North posted the highest at 4.5 thousand (180 ÷ 40)."
+    ],
+    "a": 3,
+    "s": "Dividing each building's total consumption (in thousands of kWh) by its apartment count from prose: North = 180/40 = 4.5 thousand kWh/unit; South = 240/60 = 4.0; East = 210/50 = 4.2; West = 280/80 = 3.5. Thus Tower West—despite the tallest total bar (280)—is actually the most efficient per apartment (3.5), while North (4.5) is least efficient.",
+    "sa": "بقسمة الاستهلاك الكلي للمبنى (بآلاف الكيلوواط-ساعة من الرسم) على عدد الشقق (من النص) نجد: الشمالي = 180 ÷ 40 = 4.5 ألفاً للشقة؛ الجنوبي = 240 ÷ 60 = 4.0؛ الشرقي = 210 ÷ 50 = 4.2؛ الغربي = 280 ÷ 80 = 3.5 ألفاً للشقة. وهكذا يحقق البرج الغربي أفضل كفاءة للشقة الواحدة رغم امتلاكه أطول عمود إجمالي (280).",
+    "h": [
+      "Divide each tower's total annual heating bar by the exact number of apartments stated in the text.",
+      "Compute all four per-apartment rates: 180/40, 240/60, 210/50, and 280/80.",
+      "Notice how the tower with the largest total building usage (280) achieves the smallest rate per unit (3.5)."
+    ],
+    "ha": [
+      "اقسم إجمالي استهلاك كل برج في الرسم البياني على عدد شققه المذكور في النص.",
+      "احسب معدلات الشقة الواحدة الأربعة: 180÷40، 240÷60، 210÷50، 280÷80.",
+      "لاحظ كيف يحقق البرج الأكبر استهلاكاً كلياً (280) أدنى متوسط للشقة الواحدة (3.5)."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Total Building Heating (1,000 kWh)",
+      "categories": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "labels": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "values": [
+        180,
+        210,
+        240,
+        280
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "إجمالي تدفئة الأبراج السكنية (ألف ك.و.س)",
+      "categories": [
+        "الشمالي",
+        "الشرقي",
+        "الجنوبي",
+        "الغربي"
+      ],
+      "labels": [
+        "الشمالي",
+        "الشرقي",
+        "الجنوبي",
+        "الغربي"
+      ],
+      "values": [
+        180,
+        210,
+        240,
+        280
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "regression-to-mean",
+    "arPrompt": "أي ملاحظة منهجية تكشف لماذا لا يثبت انخفاض حوادث الأجنحة الأعلى تسرعاً نجاح برنامج التدخل التمريضي؟",
+    "t": "Quality officers at a network of thirty nursing homes selected the six facilities with the sharpest first-quarter surge in patient falls and assigned an extra fall-prevention coordinator to each for six months. Meanwhile, the six facilities with the lowest first-quarter falls received no coordinator. When the six high-fall homes improved by 29 percent while the six low-fall homes worsened by 14 percent, officers claimed the coordinator saved lives while warning that neglecting low-fall homes caused deterioration.\n\nWhich statistical phenomenon could generate both the 29 percent improvement and the 14 percent worsening even if the coordinator had zero effect?",
+    "c": [
+      "Nursing shift handoff binders commonly summarize patient mobility scores at morning rounds.",
+      "Selecting extreme top and bottom outlier cohorts from a noisy single quarter guarantees regression toward the network average in both directions afterward.",
+      "Extra fall-prevention coordinators generally wear high-visibility teal scrubs during afternoon hallway walks.",
+      "Corridor handrail heights inside licensed nursing facilities follow uniform municipal building codes."
+    ],
+    "a": 1,
+    "s": "Selecting only extreme high-fall and low-fall outliers based on one volatile quarter induces bidirectional regression to the mean: high extremes naturally drop (-29%) while unusually lucky low extremes naturally drift back up (+14%) toward true long-run averages even with zero intervention effect.",
+    "sa": "اختيار أعلى ست منشآت في السقوط وأدنى ست منشآت بناءً على ربع سنة متقلب واحد يولّد انحداراً ثنائي الاتجاه نحو المتوسط؛ إذ تميل المنشآت التي سجلت قمة شاذة للهبوط (-29%)، بينما ترتفع المنشآت المحظوظة جداً تلقائياً (+14%) نحو متوسطها الحقيقي دون أي أثر فعلي للمنسّق.",
+    "h": [
+      "Notice how BOTH comparison groups were picked strictly from extreme tails of a single quarter.",
+      "Ask what random chance predicts will happen next quarter to both extreme highs and extreme lows.",
+      "Select the option describing bidirectional regression toward long-term averages."
+    ],
+    "ha": [
+      "لاحظ كيف اختيرت المجموعتان من طرفَي التطرف في ربع سنة واحد.",
+      "توقع أثر الصدفة العشوائية في الربع التالي على القيم المتطرفة ارتفاعاً وهبوطاً.",
+      "اختر التفسير الإحصائي الخاص بالانحدار نحو المتوسط من كلا الطرفين."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-claim-precision",
+    "arPrompt": "اختر الجملة التي تكمل الاستنتاج في نهاية المقطع التالي بأعلى قدر من التطابق المنطقي مع حدود المعايرة:",
+    "t": "Geophysicists calibrated an automated seismic tremor classifier using two thousand earthquake waveforms recorded exclusively across shallow sedimentary river basins between 1995 and 2015. Inside blind validation tests on held-out sedimentary basin recordings, the classifier correctly separated quarry blasts from tectonic micro-quakes 96 percent of the time. Yet when deployed along deep volcanic basalt ridges, accuracy plunged to 58 percent because high-frequency wave scattering through fractured basalt mimicked quarry-blast signatures. Consequently, seismologists evaluating national monitoring software must verify that ______\n\nWhich choice most logically completes the text?",
+    "c": [
+      "quarry mining engineers use identical explosive charge weights inside both river valleys and volcanic mountain ridges.",
+      "held-out validation accuracy on sedimentary recordings predicts identical performance when seismic waveforms scatter through volcanic rock.",
+      "classifier accuracy is tested across diverse geological formations rather than assumed from homogeneous training terrain.",
+      "automated seismic instruments installed prior to 1995 failed to record shallow tectonic tremors."
+    ],
+    "a": 2,
+    "s": "Although the classifier scored 96% on held-out waveforms from the same sedimentary basin terrain, accuracy collapsed to 58% on fractured volcanic basalt due to wave scattering. Thus held-out validation within one geology cannot establish generalization to new terrains; software must be tested across diverse formations.",
+    "sa": "رغم تحقيق المصنّف الآلي دقة 96% في اختبارات التحقق على تسجيلات الأحواض الرسوبية المشابهة لبيانات التدريب، هوت دقته إلى 58% فوق البازلت البركاني بسبب تشتت الموجات؛ مما يثبت وجوب اختبار دقة البرمجيات عبر تكوينات جيولوجية متنوعة بدلاً من الاكتفاء ببيئة تدريب متجانسة.",
+    "h": [
+      "Compare the classifier's 96% score on held-out sedimentary tests with its 58% drop on volcanic basalt.",
+      "Understand why internal cross-validation on one rock type failed to warn of domain shift.",
+      "Choose the statement requiring cross-terrain validation rather than homogeneous testing."
+    ],
+    "ha": [
+      "قارن دقة 96% على بيانات الأحواض الرسوبية بهبوطها إلى 58% فوق البازلت البركاني.",
+      "تأمل لماذا لم تكشف اختبارات التحقق داخل الصخور الرسوبية نفسها عن مشكلة تشتت الموجات.",
+      "اختر الاستنتاج الداعي لاختبار الأنظمة عبر تضاريس جيولوجية متعددة."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-synthesis",
+    "arPrompt": "استناداً إلى الجدول والنص التاليين، أي مسار للتنقل الجماعي يقلّص تكلفة التخفيض الكربوني إلى أدنى حد مع استيعاب الحد الأدنى للركاب؟",
+    "t": "Metropolitan transit planners ranked four commuter rail modernization proposals, requiring any funded project to transport at least 18,000 daily riders and minimize capital cost per annual ton of carbon dioxide avoided (calculated as total project cost in millions of dollars divided by annual tons avoided). Engineering estimates appear in the table.\n\nWhich proposal satisfies the ridership floor while delivering the lowest cost per ton of carbon dioxide avoided?",
+    "c": [
+      "East Valley Electrification, because it carries 24,000 daily riders at 5,000 dollars per annual ton avoided (120 million ÷ 24,000 tons).",
+      "Harbor Tunnel Loop, because its 36,000 daily ridership volume was the highest passenger capacity proposed.",
+      "South Ridge Extension, because spending 84 million dollars represented the lowest upfront capital budget.",
+      "West Corridor Express, because its 20,000 daily ridership paired with 16,000 tons avoided at moderate capital expense."
+    ],
+    "a": 0,
+    "s": "First check Riders >= 18,000: South Ridge (14,000 < 18,000) is ineligible despite USD 84M cost. Next compute Cost (USD M) ÷ Tons Avoided for the remaining three: East Valley = USD 120M / 24,000 t = USD 5,000/t; West Corridor = USD 112M / 16,000 t = USD 7,000/t; Harbor Tunnel = USD 270M / 30,000 t = USD 9,000/t. East Valley meets ridership (24,000 >= 18,000) with the lowest cost per ton (USD 5,000).",
+    "sa": "نستبعد أولاً مشروع التلة الجنوبية (14,000 راكب < 18,000). وبحساب التكلفة لكل طن كربون مُتجنَّب (التكلفة الإجمالية ÷ الأطنان المتجنبة) في المشاريع الثلاثة المؤهلة نجد: الوادي الشرقي = 120 مليوناً ÷ 24,000 طن = 5,000 دولار/طن؛ الممر الغربي = 112 مليوناً ÷ 16,000 = 7,000 دولار/طن؛ نفق الميناء = 270 مليوناً ÷ 30,000 = 9,000 دولار/طن. إذن يحقق الوادي الشرقي أقل تكلفة للطن بين المؤهلين.",
+    "h": [
+      "Filter out any proposal carrying fewer than 18,000 daily riders first.",
+      "Divide Project Cost (millions of $) by Annual CO2 Avoided (tons) for each eligible row.",
+      "Compare USD 5,000/t (East Valley), USD 7,000/t (West Corridor), and USD 9,000/t (Harbor Tunnel)."
+    ],
+    "ha": [
+      "استبعد أولاً المشروع الذي يقل عدد ركابه اليوميين عن 18 ألف راكب.",
+      "اقسم التكلفة الكلية بالملايين على أطنان الكربون المتجنبة للمشاريع المؤهلة.",
+      "قارن 5000 دولار/طن (الوادي الشرقي) مع 7000 (الممر الغربي) و9000 (نفق الميناء)."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Commuter Rail Modernization Proposals",
+      "headers": [
+        "Proposal",
+        "Riders/day",
+        "Cost ($M)",
+        "CO2 Cut (t/yr)"
+      ],
+      "rows": [
+        [
+          "East Valley",
+          "24,000",
+          "120",
+          "24,000"
+        ],
+        [
+          "West Corridor",
+          "20,000",
+          "112",
+          "16,000"
+        ],
+        [
+          "Harbor Tunnel",
+          "36,000",
+          "270",
+          "30,000"
+        ],
+        [
+          "South Ridge",
+          "14,000",
+          "84",
+          "15,000"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "مقترحات تحديث السكك الحديدية الحضرية",
+      "headers": [
+        "المقترح",
+        "الركاب/يوم",
+        "التكلفة (مليون $)",
+        "خفض الكربون (طن)"
+      ],
+      "rows": [
+        [
+          "الوادي الشرقي",
+          "24000",
+          "120",
+          "24000"
+        ],
+        [
+          "الممر الغربي",
+          "20000",
+          "112",
+          "16000"
+        ],
+        [
+          "نفق الميناء",
+          "36000",
+          "270",
+          "30000"
+        ],
+        [
+          "التلة الجنوبية",
+          "14000",
+          "84",
+          "15000"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "study-design-limitation",
+    "arPrompt": "أي ملاحظة تتعلق بقيمة الأساس قبل الإجراء تمنع نسبة التحسّن المفاجئ إلى نظام المكافآت الضريبية الجديد؟",
+    "t": "Municipal revenue analysts compared commercial storefront renovations across two districts after North District launched a historic-facade tax credit in January 2022 while South District offered none. Over 2022–2023, North District issued 65 percent more renovation permits than South District, leading officials to celebrate the credit's economic stimulus. Yet pre-policy zoning maps showed that North District had sat under a temporary construction moratorium from 2019 through December 2021, creating a three-year backlog of delayed repairs cleared as soon as the moratorium expired on the same day the tax credit began.\n\nHow do the pre-policy zoning maps challenge the officials' conclusion?",
+    "c": [
+      "Historic masonry restoration permits require structural architect stamps before exterior scaffolding goes up.",
+      "South District commercial avenues contain higher shares of single-story retail warehouses built during the 1990s.",
+      "North District property owners routinely renew municipal business licenses via online tax portals each spring.",
+      "Pent-up construction demand released by the ending moratorium coincides exactly with the tax credit, confounding the 65 percent permit surge."
+    ],
+    "a": 3,
+    "s": "Because North District was locked under a construction freeze from 2019–2021 that expired simultaneously with the January 2022 tax credit launch, a three-year backlog of delayed repairs would have produced a renovation surge even without any tax credit—confounding policy stimulus with lifted moratorium timing.",
+    "sa": "بما أن الحي الشمالي كان خاضعاً لحظر بناء مؤقت بين 2019 وديسمبر 2021 انتهى في اليوم ذاته لبدء الحافز الضريبي، فإن تدفق طلبات الترميم المتراكمة طوال ثلاث سنوات كان سيحدث تلقائياً فور رفع الحظر حتى دون حوافز ضريبية، مما يخلط أثر رفع الحظر بأثر السياسة الضريبية.",
+    "h": [
+      "Inspect what changed in North District on the exact day the tax credit began in January 2022.",
+      "Consider what three years of blocked repairs (2019–2021) would cause as soon as restrictions lifted.",
+      "Select the option linking pent-up backlog release to the 65 percent surge."
+    ],
+    "ha": [
+      "انظر لما تغيّر في الحي الشمالي في اليوم نفسه الذي بدأ فيه الحافز الضريبي.",
+      "فكر في أثر تراكم ثلاث سنوات من الإصلاحات المؤجلة بمجرد انتهاء الحظر المؤقت.",
+      "اختر الإجابة التي تشير إلى تداخل تحرير الطلب المكبوت مع الحافز الضريبي."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-discrepancy",
+    "arPrompt": "بالاعتماد على الرسم البياني والنص التاليين، أي عبارة تفسّر التعارض الظاهري بين متوسط الأجور الحقيقي وتغير تركيبة الموظفين؟",
+    "t": "Labor economists tracked average hourly wage (in dollars) across three sequential years at a regional hospital network. Surprisingly, while individual salary scales stayed completely frozen across every job grade—nurses remained at 36 dollars per hour and technicians at 24 dollars per hour—the hospital network's reported overall mean hourly wage rose steadily from 28 to 33 dollars in the chart.\n\nWhich shift in workforce composition reconciles frozen job-grade pay with the rising network average shown in the graph?",
+    "c": [
+      "Hospital payroll computers changed from biweekly paper checks to weekly direct bank deposits in 2022.",
+      "Shifting the staff mix from one-third nurses in 2021 (28 dollars mean) to three-quarters nurses in 2023 (33 dollars mean) raised the blended average despite frozen pay rates.",
+      "Hospital technicians received a 5-dollar hourly pay raise between 2021 and 2023 while nurse pay fell slightly.",
+      "Nurse hourly wages jumped from 28 dollars in 2021 to 33 dollars in 2023 following new overtime rules."
+    ],
+    "a": 1,
+    "s": "Notice the arithmetic! With Nurses at $36/hr and Technicians at $24/hr: at 1/3 nurses + 2/3 techs, mean = (1/3)(36) + (2/3)(24) = 12 + 16 = $28/hr (2021). At 1/2 nurses + 1/2 techs, mean = $30/hr (2022). At 3/4 nurses + 1/4 techs, mean = (3/4)(36) + (1/4)(24) = 27 + 6 = $33/hr (2023). Changing workforce composition lifts the blended mean even with zero raises.",
+    "sa": "بالتحقق الحسابي مع ثبات أجر الممرض عند 36 دولاراً والفني عند 24 دولاراً: إذا شكّل الممرضون ثلث الطاقم عام 2021 فالمتوسط = (1/3×36 + 2/3×24) = 28 دولاراً، وإذا صاروا النصف عام 2022 فالمتوسط = 30 دولاراً، وإذا ارتفعت نسبتهم إلى ثلاثة أرباع عام 2023 فالمتوسط = (3/4×36 + 1/4×24) = 33 دولاراً. فتبدّل التركيبة الوظيفية يرفع المتوسط دون أي زيادة في الأجور.",
+    "h": [
+      "Notice in the passage that individual hourly rates (36 for nurses, 24 for technicians) stayed completely frozen.",
+      "Check how shifting the proportion of higher-paid nurses versus lower-paid technicians alters the weighted mean.",
+      "Compute (1/3)(36) + (2/3)(24) = 28 versus (3/4)(36) + (1/4)(24) = 33."
+    ],
+    "ha": [
+      "انتبه في النص إلى ثبات أجر كل فئة تماماً (36 للممرضين و24 للفنيين).",
+      "اختبر كيف يرفع تزايد نسبة الممرضين ذوي الأجر الأعلى المتوسط الإجمالي للشبكة.",
+      "تحقق من الحساب الموزون: ثلث ممرضين يعطي 28 دولاراً، وثلاثة أرباع يعطي 33 دولاراً."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Hospital Network Mean Wage ($/hr)",
+      "categories": [
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "labels": [
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "values": [
+        28,
+        30,
+        33
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "متوسط الأجر بالساعة في شبكة المستشفيات ($)",
+      "categories": [
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "labels": [
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "values": [
+        28,
+        30,
+        33
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "hypothesis-support-quantitative",
+    "arPrompt": "أي نتيجة مختبرية، إذا صحّت، تؤيد مباشرة الفرضية القائلة بأن التباين يعود لإلغاء الإشارات البصرية عند العصافير المهاجرة؟",
+    "t": "Animal navigation researchers placed migrating European robins inside funnel cages during spring nights and observed steady northward orientation under artificial starfields, yet noticed birds fluttered randomly whenever researchers blocked blue-green wavelengths above 500 nanometers while keeping dim orange light intact. Scientists hypothesized that an avian magnetic compass inside the retina strictly requires short-wavelength blue light to trigger quantum chemical reactions, rather than birds merely needing enough overall brightness to see cage landmarks.\n\nWhich finding, if true, would most directly support the blue-light-compass hypothesis over the general-brightness explanation?",
+    "c": [
+      "Robins remained completely disoriented under bright orange illumination ten times stronger than natural starlight, yet oriented accurately north under ultra-dim blue light barely above visual threshold.",
+      "Migratory robins store dense subcutaneous fat reserves along chest muscles prior to crossing wide Mediterranean sea stretches.",
+      "Wooden outdoor aviary frames treated with linseed oil resist spring rainwater warping longer than untreated pine boards.",
+      "Songbirds sleeping in dense hawthorn hedges lower resting heart rates slightly during cold clear nights."
+    ],
+    "a": 0,
+    "s": "If bright orange light (10× brighter than starlight, providing ample vision) fails completely while ultra-dim blue light restores accurate magnetic orientation, brightness is ruled out and wavelength-specific blue light is confirmed as essential to the retinal magnetic compass.",
+    "sa": "عجز الطيور تماماً عن تحديد الشمال تحت ضوء برتقالي ساطع يفوق ضوء النجوم بعشر مرات، مقابل نجاحها الدقيق تحت ضوء أزرق خافت جداً بالكاد يكفي للرؤية، يفنّد فرضية كفاية السطوع العام للرؤية ويثبت حاجة البوصلة المغناطيسية الشبكية لطول الموجة الأزرق تحديداً.",
+    "h": [
+      "Contrast the two competing explanations: blue wavelength specificity vs general visual brightness.",
+      "Look for an experiment reversing brightness levels (bright orange vs dim blue).",
+      "Rule out options discussing fat reserves, wooden aviaries, or sleeping heart rates."
+    ],
+    "ha": [
+      "ميّز بين الفرضيتين: حاجة البوصلة لطول الموجة الأزرق مقابل كفاية أي إضاءة ساطعة للرؤية.",
+      "ابحث عن اختبار يقارن ضوءاً برتقالياً ساطعاً جداً بضوء أزرق خافت للغاية.",
+      "استبعد الخيارات المتعلقة بدهون الطيور أو أخشاب الأقفاص أو نبض القلب."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "measurement-validity",
+    "arPrompt": "أي ملاحظة تتعلق بطريقة التبليغ تكشف أن ارتفاع إحصاءات الجرائم المعلنة قد يعود لتحسّن التسجيل لا لارتفاع الجرائم الفعلي؟",
+    "t": "Criminologists reviewing municipal records across forty towns noticed a sharp 38 percent jump in officially logged neighborhood bicycle thefts in the year immediately following installation of a 24-hour mobile theft-reporting portal with automatic serial-number lookup. Previously, victims had to wait up to two hours inside downtown police precincts to file paper reports.\n\nWhy does the rollout of the mobile portal complicate concluding that actual bicycle thefts rose by 38 percent?",
+    "c": [
+      "Bicycle frame serial numbers are typically stamped underneath bottom-bracket crank shells near pedal chains.",
+      "Downtown police precincts replaced fluorescent ceiling tubes with energy-efficient warm LED fixtures that year.",
+      "Making reporting fast and convenient via mobile portal likely raised the fraction of victims reporting thefts rather than increasing actual theft frequency.",
+      "Electric commuter bicycles generally carry heavier steel U-locks than lightweight road racing bikes."
+    ],
+    "a": 2,
+    "s": "Reducing reporting friction from a 2-hour precinct wait to an instant 24-hour mobile app dramatically increases reporting propensity (detection/reporting bias); thus logged theft records can jump 38% even if true underlying theft incidence stayed flat or declined.",
+    "sa": "تسهيل الإبلاغ عبر تطبيق محمول فوري بدلاً من الانتظار ساعتين في مراكز الشرطة يرفع نسبة المبلّغين من بين الضحايا الفعليين (تحيّز الرصد والتبليغ)، مما قد يرفع السجلات الرسمية بنسبة 38% حتى لو ظل العدد الحقيقي للسرقات ثابتاً أو انخفض.",
+    "h": [
+      "Ask what changed simultaneously with the 38 percent jump in logged theft reports.",
+      "Distinguish between the actual number of stolen bicycles and the fraction of victims who bother reporting them.",
+      "Choose the option linking frictionless mobile reporting to higher reporting rates."
+    ],
+    "ha": [
+      "حدّد التغيّر الإجرائي الذي رافق القفزة البالغة 38% في السجلات الرسمية.",
+      "فرّق بين عدد السرقات الفعلي ونسبة الضحايا الذين يتقدمون ببلاغ رسمي.",
+      "اختر الإجابة التي تربط سهولة التطبيق بارتفاع نسبة الإبلاغ دون زيادة الجرائم نفسها."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-discrepancy",
+    "arPrompt": "بالرجوع إلى الجدول والنص التاليين، أي عبارة تفسّر سبب اختيار الجسر الرابع رغم كونه الأعلى تكلفة في سعر الكيلوواط-ساعة؟",
+    "t": "Microgrid engineers compared four backup power generators for a remote mountain clinic requiring 1,000 continuous operating hours per year. Total annual operating cost equals fixed annual lease fee plus hourly fuel burn (1,000 hours multiplied by fuel cost per hour), while clinic acoustic standards forbid noise above 62 decibels. Data appear in the table.\n\nWhich generator satisfies the noise ceiling while achieving the lowest total annual operating cost?",
+    "c": [
+      "Micro-Turbine Gas, because its 4-dollar hourly fuel rate yielded the lowest annual energy burn.",
+      "Inverter Diesel Pro, because its 58-decibel noise rating paired with a zero-dollar lease fee.",
+      "Biogas Engine, because its 1,200-dollar annual lease fee stayed below the Propane Hybrid lease.",
+      "Propane Hybrid, because combining its 2,000-dollar lease with 5,000 dollars in annual fuel totals 7,000 dollars while staying at 59 decibels."
+    ],
+    "a": 3,
+    "s": "Applying Noise <= 62 dB eliminates Micro-Turbine Gas (68 dB > 62). Computing Annual Cost = Lease + (1,000 × fuel rate per hr) for the three quiet units: Inverter Diesel Pro = 0 + 8,000 = USD 8,000 (58 dB); Biogas Engine = 1,200 + 6,500 = USD 7,700 (61 dB); Propane Hybrid = 2,000 + 5,000 = USD 7,000 (59 dB). Thus Propane Hybrid meets Noise <= 62 dB at lowest total cost (USD 7,000).",
+    "sa": "تستبعد قاعدة الضجيج (62 ديسيبل فأقل) التوربين الغازي (68 ديسيبل). وبحساب التكلفة السنوية الكلية (الإيجار + 1000 × تكلفة الوقود بالساعة) للوحدات الهادئة الثلاث نجد: الديزل العاكس = 0 + 8000 = 8000 دولار (58 ديسيبل)؛ الغاز الحيوي = 1200 + 6500 = 7700 دولار (61 ديسيبل)؛ هجين البروبان = 2000 + 5000 = 7000 دولار (59 ديسيبل). إذن يحقق هجين البروبان أقل تكلفة سنوية ضمن حد الضجيج.",
+    "h": [
+      "Eliminate any generator louder than 62 decibels before checking costs.",
+      "Compute Lease + (1,000 × Hourly Fuel) for the three remaining quiet units.",
+      "Compare USD 8,000 (Inverter Diesel), USD 7,700 (Biogas), and USD 7,000 (Propane Hybrid)."
+    ],
+    "ha": [
+      "استبعد أولاً أي مولد يتجاوز ضجيجه 62 ديسيبل.",
+      "احسب التكلفة السنوية (الإيجار + 1000 × وقود الساعة) للمولدات الثلاثة الهادئة.",
+      "قارن بين 8000 دولار و7700 دولار و7000 دولار لاختيار الأرخص."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Clinic Backup Generator Annual Costs",
+      "headers": [
+        "Generator",
+        "Noise (dB)",
+        "Lease ($/yr)",
+        "Fuel ($/hr)"
+      ],
+      "rows": [
+        [
+          "Micro-Turbine Gas",
+          "68",
+          "2,200",
+          "4.00"
+        ],
+        [
+          "Inverter Diesel Pro",
+          "58",
+          "0",
+          "8.00"
+        ],
+        [
+          "Biogas Engine",
+          "61",
+          "1,200",
+          "6.50"
+        ],
+        [
+          "Propane Hybrid",
+          "59",
+          "2,000",
+          "5.00"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "التكلفة السنوية لمولدات العيادة الجبلية",
+      "headers": [
+        "المولد",
+        "الضجيج (ديسيبل)",
+        "الإيجار ($/سنة)",
+        "الوقود ($/س)"
+      ],
+      "rows": [
+        [
+          "توربين غازي دقيق",
+          "68",
+          "2200",
+          "4.00"
+        ],
+        [
+          "ديزل عاكس",
+          "58",
+          "0",
+          "8.00"
+        ],
+        [
+          "محرك غاز حيوي",
+          "61",
+          "1200",
+          "6.50"
+        ],
+        [
+          "هجين البروبان",
+          "59",
+          "2000",
+          "5.00"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-claim-precision",
+    "arPrompt": "اختر الجملة التي تكمل الاستنتاج في نهاية المقطع التالي بأعلى قدر من الصرامة الاستدلالية:",
+    "t": "Paleoclimatologists drilled two sediment cores from an alpine lakebed to reconstruct wildfire frequency over the past two millennia. Core A from the shallow littoral shelf revealed sparse charcoal layers between 800 and 1200 CE, whereas Core B from the deep central basin revealed dense charcoal peaks during those exact centuries. Follow-up hydraulic surveys established that seasonal shoreline storms during warmer medieval centuries repeatedly scoured shallow shelf sediments toward the central basin while leaving deep-basin layers undisturbed. Therefore, paleoclimatologists reconstructing regional fire history strictly from shallow Core A would mistakenly conclude that ______\n\nWhich choice most logically completes the text?",
+    "c": [
+      "alpine lakebed sediment cores cannot preserve charred pine needles older than five hundred years.",
+      "wildfire activity declined sharply between 800 and 1200 CE, when in fact storm scouring removed charcoal from the shallow shelf.",
+      "seasonal shoreline storms extinguished coastal forest fires before smoke drifted over lake valleys.",
+      "deep central basin sediments accumulate slower than littoral mud flats during arid centuries."
+    ],
+    "a": 1,
+    "s": "Deep Core B shows dense charcoal peaks between 800 and 1200 CE while shallow Core A shows sparse charcoal because shoreline storms scoured shallow sediments into the deep basin. Thus reading only shallow Core A causes researchers to misinterpret eroded gaps as an era of low wildfire activity.",
+    "sa": "تُظهر العينة العميقة ذروات كثيفة للفحم بين عامَي 800 و1200 للميلاد بينما تبدو العينة الضحلة فقيرة؛ لأن عواصف الشاطئ جرفته نحو الحوض العميق. ومن ثم فإن الاعتماد على العينة الضحلة وحدها يدفع الباحثين إلى افتراض تراجع حرائق الغابات خطأً في حقبة جرفَت العواصف آثارها.",
+    "h": [
+      "Trace why shallow Core A looks charcoal-poor between 800 and 1200 CE while deep Core B is charcoal-rich.",
+      "Note what happened physically to shallow-shelf sediments during warmer medieval storm centuries.",
+      "Deduce the false fire-history conclusion someone reading only Core A would draw."
+    ],
+    "ha": [
+      "قارن شحّ الفحم في العينة الضحلة الأولى بوفرته في العينة العميقة الثانية للفترة نفسها.",
+      "لاحظ تأثير عواصف الشواطئ في جرف رواسب الرف الضحل دون المساس بالحوض العميق.",
+      "استنتج الخطأ الذي يقع فيه من يقرأ العينة الضحلة وحدها عن نشاط الحرائق التاريخي."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-synthesis",
+    "arPrompt": "استناداً إلى الرسم البياني والنص التاليين، أي عبارة تقارن بدقة بين الزيادة المطلقة وحصة التحول في انبعاثات المصنع؟",
+    "t": "Environmental auditors tracked quarterly airborne solvent emissions (in kilograms) across five successive quarters after a furniture plant began switching spray booths from oil lacquer to waterborne varnish. Facility permit rules state that total cumulative reduction over the first four transitions (Q1 through Q5) must reach at least 60 percent below Q1 baseline to avoid state filtering fees.\n\nWhich choice most effectively uses data from the graph to determine whether the plant satisfied the 60-percent permit goal?",
+    "c": [
+      "Emissions fell from 160 kilograms in Q1 to 56 kilograms in Q5—a 104-kilogram (65 percent) reduction that exceeded the 60-percent permit threshold.",
+      "Emissions dropped by 48 kilograms between Q4 and Q5 alone, pushing total reductions to 55 percent below Q1.",
+      "Emissions fell continuously across Q1 through Q4 before rebounding slightly upward in Q5.",
+      "Quarterly reductions accelerated in size each period, dropping 20 kilograms first and 48 kilograms in the final quarter."
+    ],
+    "a": 0,
+    "s": "Reading the 5 bars: Q1 = 160, Q2 = 128, Q3 = 96, Q4 = 72, Q5 = 56 kg. Total reduction from Q1 to Q5 is 160 - 56 = 104 kg, and 104 / 160 = 65%, exceeding the 60% target (60% of 160 = 96 kg drop, i.e. <= 64 kg). Distractors misread Q4->Q5 (72 - 56 = 16 kg, not 48), invent a Q5 rebound, or reverse acceleration.",
+    "sa": "تُظهر الأعمدة الخمسة هبوط الانبعاثات من 160 كغم في الربع الأول إلى 128 ثم 96 ثم 72 وصولاً إلى 56 كغم في الربع الخامس؛ أي بانخفاض قدره 104 كغم يعادل 65% (104 ÷ 160 = 65%)، وهو يتجاوز عتبة التصريح البالغة 60% (الحد المسموح <= 64 كغم). أما البدائل الأخرى فتخطئ في حساب الفروق أو تزعم ارتداداً.",
+    "h": [
+      "Calculate 60 percent of the Q1 baseline (160 kg) to find the minimum drop required (96 kg, or reaching <= 64 kg).",
+      "Compare the Q5 bar height (56 kg) against that 64-kilogram cutoff.",
+      "Verify the exact percentage reduction: (160 - 56) ÷ 160."
+    ],
+    "ha": [
+      "احسب 60% من قيمة الربع الأول (160 كغم) لمعرفة الخفض المطلوب (96 كغم، أي الهبوط إلى 64 كغم فأقل).",
+      "قارن ارتفاع عمود الربع الخامس (56 كغم) بعتبة 64 كغم.",
+      "تحقق من النسبة المئوية الدقيقة للانخفاض: (160 - 56) ÷ 160."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Quarterly Solvent Emissions (kg)",
+      "categories": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "values": [
+        160,
+        128,
+        96,
+        72,
+        56
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "انبعاثات المذيبات الفصلية (كغم)",
+      "categories": [
+        "ر1",
+        "ر2",
+        "ر3",
+        "ر4",
+        "ر5"
+      ],
+      "labels": [
+        "ر1",
+        "ر2",
+        "ر3",
+        "ر4",
+        "ر5"
+      ],
+      "values": [
+        160,
+        128,
+        96,
+        72,
+        56
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "study-design-limitation",
+    "arPrompt": "أي خلل في أسلوب التحقق من التنبؤ يوضح لماذا لا يبرهن تشابه نسب الإجابة على دقة النموذج التنبؤي؟",
+    "t": "Software engineers trained an emergency-triage algorithm to predict rare post-surgical blood clots across a hospital database where only 2 percent of admissions actually developed clots. Proudly announcing 98 percent overall accuracy on validation records, the team recommended deploying the algorithm immediately without further tuning—until a clinical statistician pointed out that a trivial rule predicting 'no clots' for every single patient also achieves 98 percent overall accuracy.\n\nWhich statistical weakness in the evaluation metric explains the statistician's critique?",
+    "c": [
+      "Hospital electronic admission databases normally separate surgical billing timestamps from laboratory blood-panel codes.",
+      "Clinical statisticians routinely evaluate rare-event warning systems using paper diagnostic charts alongside mobile tablets.",
+      "Severe class imbalance (98 percent negative cases) makes raw overall accuracy blind to whether the model detects any rare positive cases at all.",
+      "Emergency-triage nurses record patient body temperatures orally rather than via forehead infrared thermometers."
+    ],
+    "a": 2,
+    "s": "When positive events occur in only 2% of records, raw overall accuracy is dominated by the 98% negative majority—so even a useless classifier that misses 100% of real blood clots scores 98% accuracy (class-imbalance / accuracy paradox). Sensitivity and precision must be evaluated instead.",
+    "sa": "عندما لا تتجاوز الحالات النادرة 2% من السجلات، تهيمن الفئة السالبة (98%) على مقياس الدقة الكلية؛ فيحصل نموذج عاجز تماماً عن رصد أي جلطة فعلية على دقة ظاهرية قدرها 98% لمجرد توقع السلامة للجميع. لذا فإن اختلال توازن الفئات يجعل الدقة الكلية عمياء عن كفاءة الرصد الحقيقي.",
+    "h": [
+      "Look at the base rate of blood clots in the database (only 2 percent).",
+      "Test what happens to overall accuracy if a dummy rule predicts 'zero clots' for 100 percent of patients.",
+      "Identify why raw accuracy fails under severe class imbalance."
+    ],
+    "ha": [
+      "انتبه لنسبة حدوث الجلطات الفعلية في قاعدة البيانات (2% فقط).",
+      "احسب الدقة الكلية لنموذج ساذج يعلن عدم وجود جلطات لجميع المرضى بنسبة 100%.",
+      "اختر الإجابة التي تشرح قصور مقياس الدقة الكلية عند عدم توازن الفئات."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "ecological-fallacy",
+    "arPrompt": "أي خطأ استدلالي يكشف عدم صحة استنتاج دراسة استهلاك الكهرباء على مستوى الأسر انطلاقاً من متوسطات المقاطعات؟",
+    "t": "Energy sociologists analyzing census summaries across forty coastal provinces discovered that provinces with the highest average number of desktop computers per household also recorded the lowest average household residential water bills. An industry newsletter claimed that owning desktop computers causes individual homeowners to take shorter showers and water lawns less frequently.\n\nWhich analytical error undermines inferring individual water-saving behavior from these provincial averages?",
+    "c": [
+      "Desktop computer power supplies draw modest electrical wattage even when displays enter sleep mode overnight.",
+      "Inferring individual household habits from province-level correlations ignores that apartment-dense urban provinces combine smaller water-free residences with higher tech ownership (ecological fallacy).",
+      "Municipal water utilities inspect residential brass meter valves manually twice each decade.",
+      "Coastal humidity levels during summer months slow backyard lawn moisture evaporation across narrow urban lots."
+    ],
+    "a": 1,
+    "s": "Provinces with dense urban high-rise apartments naturally have both more tech/desktop ownership and minimal lawn irrigation or smaller per-unit water meters—meaning province-level correlation reflects regional urbanization mix rather than computer owners personally conserving water (ecological fallacy).",
+    "sa": "المقاطعات الحضرية الكثيفة بالشقق السكنية تجمع بطبيعتها بين ارتفاع اقتناء الحواسيب وقلة الحدائق المنزلية المستهلكة للمياه؛ وبالتالي فإن الارتباط الإجمالي على مستوى المقاطعة يعكس طابع التحضر العام ولا يثبت أن اقتناء الحاسوب يدفع الأفراد لتقليص استهلاكهم الشخصي للماء (مغالطة بيئية).",
+    "h": [
+      "Contrast the unit of measurement (provincial averages) with the newsletter's conclusion (individual homeowner habits).",
+      "Think about what kind of coastal province has both many desktop computers and few lawns to water.",
+      "Identify the error of projecting aggregate geographic patterns onto individual behavior."
+    ],
+    "ha": [
+      "قارن مستوى البيانات (متوسطات المقاطعات) بالاستنتاج المزعوم (سلوك مالك المنزل الفرد).",
+      "فكر في طبيعة المقاطعات الحضرية كثيفة الشقق مقارنة بالمناطق الريفية ذات الحدائق.",
+      "اختر المصطلح الدال على المغالطة البيئية في إسقاط الارتباط الإجمالي على سلوك الأفراد."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-synthesis",
+    "arPrompt": "بالرجوع إلى الجدول والنص التاليين، أي نظام تنقية مياه استوفى شرطَي الملوحة والقدرة الإنتاجية بأقل استهلاك كهربائي لكل متر مكعب؟",
+    "t": "Desalination planners tested four membrane modules for an island facility, requiring processed water salinity to remain at or below 350 parts per million and daily unit production to reach at least 400 cubic meters. Energy performance is judged by kilowatt-hours consumed per cubic meter produced (Total Daily kWh ÷ Daily m³). Specs appear in the table.\n\nWhich membrane module satisfies both water standards while consuming the least energy per cubic meter?",
+    "c": [
+      "Hollow Fiber-X, because its 380-cubic-meter output used only 1,140 kilowatt-hours daily.",
+      "Spiral Thin-Film, because its 260-ppm salinity was the purest permeate produced in the study.",
+      "Graphene Oxide-S, because consuming 1,620 kilowatt-hours across 450 cubic meters stayed under 3.7 kilowatt-hours per cubic meter.",
+      "Reverse Ceramic-Z, because it produced 420 cubic meters daily at 310 parts per million using only 3.0 kilowatt-hours per cubic meter (1,260 ÷ 420)."
+    ],
+    "a": 3,
+    "s": "Check both thresholds first: Salinity <= 350 ppm and Output >= 400 m³/day. Hollow Fiber-X (380 m³ < 400) fails output despite 3.0 kWh/m³! Check energy per m³ on the three eligible rows: Spiral Thin-Film = 1,760/440 = 4.0 kWh/m³; Graphene Oxide-S = 1,620/450 = 3.6 kWh/m³; Reverse Ceramic-Z = 1,260/420 = 3.0 kWh/m³ (salinity 310 <= 350, output 420 >= 400). Thus Reverse Ceramic-Z wins.",
+    "sa": "بتطبيق الشرطين أولاً (ملوحة <= 350 جزءاً بالمليون وإنتاج >= 400 م³/يوم) يُستبعد نظام الألياف المجوفة لنقص إنتاجه (380 م³). وبقسمة الكهرباء اليومية على الإنتاج للأنظمة الثلاثة المؤهلة نجد: الغشاء الحلزوني = 1760 ÷ 440 = 4.0 ك.و.س/م³؛ أكسيد الغرافين = 1620 ÷ 450 = 3.6 ك.و.س/م³؛ السيراميك العكسي = 1260 ÷ 420 = 3.0 ك.و.س/م³ مع ملوحة 310 وإنتاج 420. إذن يحقق السيراميك العكسي أقل استهلاك للطاقة لكل متر مكعب.",
+    "h": [
+      "First eliminate any module failing either Salinity <= 350 ppm or Daily Output >= 400 m³.",
+      "Divide Daily Energy (kWh) by Daily Output (m³) for each qualifying module.",
+      "Notice why Hollow Fiber-X is disqualified despite tying the 3.0 kWh/m³ efficiency ratio."
+    ],
+    "ha": [
+      "استبعد أولاً أي وحدة تخفق في شرط الملوحة (<= 350) أو شرط الإنتاج (>= 400 م³).",
+      "اقسم الطاقة اليومية على الإنتاج اليومي لكل وحدة مؤهلة.",
+      "انتبه لسبب استبعاد وحدة الألياف المجوفة رغم انخفاض استهلاكها النسبي (3.0)."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Island Desalination Membrane Evaluation",
+      "headers": [
+        "Module",
+        "Salinity (ppm)",
+        "Output (m3/d)",
+        "Energy (kWh/d)"
+      ],
+      "rows": [
+        [
+          "Hollow Fiber-X",
+          "290",
+          "380",
+          "1,140"
+        ],
+        [
+          "Spiral Thin-Film",
+          "260",
+          "440",
+          "1,760"
+        ],
+        [
+          "Graphene Oxide-S",
+          "330",
+          "450",
+          "1,620"
+        ],
+        [
+          "Reverse Ceramic-Z",
+          "310",
+          "420",
+          "1,260"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "تقييم وحدات أغشية التحلية للجزيرة",
+      "headers": [
+        "الوحدة",
+        "الملوحة (جزء/مليون)",
+        "الإنتاج (م³/يوم)",
+        "الطاقة (ك.و.س/يوم)"
+      ],
+      "rows": [
+        [
+          "الألياف المجوفة",
+          "290",
+          "380",
+          "1140"
+        ],
+        [
+          "الغشاء الحلزوني",
+          "260",
+          "440",
+          "1760"
+        ],
+        [
+          "أكسيد الغرافين",
+          "330",
+          "450",
+          "1620"
+        ],
+        [
+          "السيراميك العكسي",
+          "310",
+          "420",
+          "1260"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "hypothesis-support-quantitative",
+    "arPrompt": "أي ملاحظة بحثية، إذا صحّت، تفنّد الفرضية القائلة بأن التباين السلوكي لدى الأسماك المرجانية ناتج عن التعلم الاجتماعي وليس الوراثة؟",
+    "t": "Reef ecologists noted that juvenile damselfish raised in quiet coastal lagoons fled immediately from unfamiliar striped lionfish silhouettes, whereas juveniles hatched in noisy shipping harbors ignored the silhouettes. Researchers hypothesized that harbor engine noise masks parental alarm signals, preventing young harbor fish from socially learning predator recognition from adults.\n\nWhich finding, if true, would most directly undermine the researchers' acoustic-masking learning hypothesis?",
+    "c": [
+      "Striped lionfish hunting near coral outcrops primarily ambush nocturnal cardinalfish during twilight hours.",
+      "Harbor cargo vessels emit low-frequency engine rumble peaking around eighty hertz throughout daylight loading hours.",
+      "Damselfish eggs collected from both lagoon and harbor reefs and hatched in silent, adult-free isolation tanks still differed identically—with lagoon hatchlings fleeing lionfish silhouettes and harbor hatchlings ignoring them.",
+      "Underwater hydrophones mounted along harbor pilings require zinc sacrificial anodes to prevent saltwater rust."
+    ],
+    "a": 2,
+    "s": "If eggs collected from both habitats and raised in complete silence without adults still reproduce the exact behavioral difference (lagoon hatchlings flee while harbor hatchlings ignore silhouettes), neither parental social learning nor harbor engine noise can explain the gap—pointing instead to inherited/maternal or genetic differences.",
+    "sa": "إذا أظهر البيض المجموع من كلا الموقعين والمفقوس في أحواض عزل صامتة تماماً وخالية من البالغين السلوك نفسه (هروب صغار البحيرة وتجاهل صغار الميناء للظلال)، فإن الضجيج وعدم التعلم الاجتماعي من الآباء لا يفسران الفارق، مما يدحض الفرضية ويشير إلى عوامل وراثية أو أمومية مسبقة.",
+    "h": [
+      "Identify the two essential ingredients of the researchers' hypothesis: adult alarm cues and harbor engine noise.",
+      "Look for an experiment that removes BOTH adult fish and engine noise from birth.",
+      "Notice what it proves if the behavioral gap persists even in silent isolation without adults."
+    ],
+    "ha": [
+      "حدّد عنصري الفرضية في النص: إشارات الإنذار من البالغين وضوضاء محركات الميناء.",
+      "ابحث عن تجربة تزيل البالغين والضوضاء معاً منذ لحظة التفقيس.",
+      "تأمّل دلالة استمرار الاختلاف السلوكي حتى في العزلة الصامتة التامة."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-comparison",
+    "arPrompt": "بالرجوع إلى الرسم البياني والنص التاليين، أي عبارة تصف بدقة الفجوة بين الهدف المرجوّ والأداء المحقّق عبر السنوات الأربع؟",
+    "t": "Forestry directors set a watershed restoration benchmark of planting 120 thousand native oak saplings annually (480 thousand total over four years). Recorded annual planting figures (in thousands) are displayed alongside that goal.\n\nHow do the four plotted bars compare with the directors' cumulative restoration benchmark?",
+    "c": [
+      "Because planting peaked at 112 thousand in 2022, cumulative planting totaled 376 thousand saplings—104 thousand short of the 480-thousand four-year target.",
+      "Planting met the 120-thousand annual target only in 2022 and 2023, leaving a cumulative deficit of 24 thousand saplings.",
+      "Cumulative planting over the four years reached 480 thousand saplings despite missing the benchmark in 2020 and 2021.",
+      "The shortfall narrowed continuously from 2020 through 2023 until planting surpassed 120 thousand in 2023."
+    ],
+    "a": 0,
+    "s": "Reading the four bars: 74 (2020) + 92 (2021) + 112 (2022) + 98 (2023) = 376 thousand total saplings. Notice EVERY year stayed below the 120 thousand annual goal, and cumulative total (376) fell short of the 480 thousand four-year benchmark by 480 - 376 = 104 thousand saplings.",
+    "sa": "بجمع قيم الأعمدة الأربعة نجد: 74 (2020) + 92 (2021) + 112 (2022) + 98 (2023) = 376 ألف شتلة إجمالاً. ونلاحظ أن جميع السنوات بقيت دون الهدف السنوي البالغ 120 ألفاً (فبلغت الذروة 112 ألفاً عام 2022)، وأن الإجمالي المتراكم قلّ عن هدف السنوات الأربع (480 ألفاً) بمقدار 104 آلاف شتلة.",
+    "h": [
+      "Add all four annual planting bars (74 + 92 + 112 + 98) to get the four-year total.",
+      "Check whether ANY single bar reached or exceeded 120 thousand saplings.",
+      "Subtract the cumulative sum (376) from the 480-thousand four-year benchmark."
+    ],
+    "ha": [
+      "اجمع قيم الأعمدة الأربعة (74 + 92 + 112 + 98) لحساب الإجمالي التراكمي.",
+      "تحقق مما إذا كان أي عام قد بلغ عتبة 120 ألف شتلة.",
+      "اطرح المجموع التراكمي (376) من هدف السنوات الأربع (480 ألفاً)."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Oak Saplings Planted (Thousands)",
+      "categories": [
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "values": [
+        74,
+        92,
+        112,
+        98
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "شتلات البلوط المزروعة سنوياً (بالآلاف)",
+      "categories": [
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "values": [
+        74,
+        92,
+        112,
+        98
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "confounding-variable-analysis",
+    "arPrompt": "أي تداخل في المتغيرات يوضح تعذّر نسب ارتفاع نتائج التلاميذ في المدرسة التجريبية إلى تقليل حجم الفصل الدراسي؟",
+    "t": "Education evaluators praised a pilot reducing third-grade reading classes from 28 students to 18 students across four suburban schools, noting average spring comprehension percentiles rose 14 points over the prior year. However, district payroll files disclosed that the district simultaneously granted a 20 percent salary stipend to attract veteran reading specialists exclusively into those four pilot schools while shifting novice teachers to non-pilot campuses.\n\nWhich experimental flaw undermines attributing the 14-point comprehension gain primarily to smaller class sizes?",
+    "c": [
+      "Suburban third-grade classrooms frequently install colorful alphabet wall banners above magnetic chalkboards.",
+      "Concentrating experienced reading specialists exclusively inside the smaller pilot classes confounds teacher expertise with class size.",
+      "Spring standardized reading assessments allow forty-five minutes per literary passage across all district schools.",
+      "District school buses adjust morning pickup schedules slightly when winter road salt crews clear suburban intersections."
+    ],
+    "a": 1,
+    "s": "Reallocating veteran reading specialists (via a 20% salary stipend) specifically into the four small-class pilot schools while transferring novices out confounds teacher quality/experience with class size, preventing clean isolation of class-size effects.",
+    "sa": "توجيه معلمي القراءة ذوي الخبرة حصراً إلى الفصول الصغيرة في المدارس التجريبية الأربع عبر حافز مالي قدره 20% مع نقل المعلمين الجدد خارجها يُحدث تداخلاً بين كفاءة المعلم وحجم الفصل؛ مما يمنع عزل أثر تقليص عدد الطلاب في رفع الدرجات 14 نقطة.",
+    "h": [
+      "Look at what else changed inside the four pilot schools besides dropping class size from 28 to 18.",
+      "Ask whether transferring veteran teachers in and novice teachers out independently raises comprehension scores.",
+      "Rule out wall banners, test timing, and winter bus routes."
+    ],
+    "ha": [
+      "تتبّع التغيير الإضافي داخل المدارس التجريبية الأربع غير تقليل عدد التلاميذ.",
+      "هل يؤثر تركيز المعلمين المخضرمين في نتائج القراءة بمعزل عن حجم الفصل؟",
+      "استبعد الملصقات الحائطية أو مدة الاختبار أو مواعيد الحافلات."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "rate-vs-raw-count",
+    "arPrompt": "أي ملاحظة تتعلق بطريقة احتساب المعدّل السنوي توضح خداع المقارنة الرقمية بين الجيلين من القطارات؟",
+    "t": "Rail safety analysts noted that newly deployed high-speed commuter trains averaged 1.8 mechanical delay incidents per million passenger-kilometers in 2023, whereas older legacy diesel trains averaged 1.2 incidents per million passenger-kilometers. A headline warned riders that the new high-speed trains suffer 50 percent worse mechanical reliability per train trip.\n\nWhich metric distortion explains why the passenger-kilometer ratio does not prove worse reliability per train trip?",
+    "c": [
+      "Commuter train passenger seats undergo seasonal steam-cleaning every six months inside municipal rail depots.",
+      "High-speed electric locomotives draw traction power from overhead copper catenary wires rated at twenty-five kilovolts.",
+      "Railway station platform clocks synchronize automatically via radio signals to prevent boarding schedule drift.",
+      "If new high-speed trains currently carry fewer passengers per train—halving the passenger-kilometers denominator per trip—their rate per passenger-kilometer looks higher even when per-train delays are lower."
+    ],
+    "a": 3,
+    "s": "Mechanical failures occur per train-kilometer, not per passenger! When ridership occupancy per train differs, dividing per-train delays by passenger-kilometers inflates the rate for less-crowded trains (smaller denominator), making per-passenger-km unreliable for judging per-train mechanical reliability.",
+    "sa": "الأعطال الميكانيكية ترتبط برحلة القطار ومسافته لا بعدد ركابه؛ فإذا كانت القطارات السريعة الجديدة تنقل عدداً أقل من الركاب في الرحلة الواحدة (أي مقام أصغر من ركاب-كيلومتر)، فإن معدل الأعطال لكل مليون راكب-كيلومتر يبدو أعلى بـ 50% حتى لو كانت أعطال القطار نفسه أقل.",
+    "h": [
+      "Notice the denominator used in the reported rate: 'per million passenger-kilometers' rather than per train-kilometer.",
+      "Test what happens if each high-speed train runs with half as many passengers aboard as a packed legacy train.",
+      "Choose the statement exposing how passenger occupancy distorts a mechanical reliability ratio."
+    ],
+    "ha": [
+      "دقّق في المقام المستخدم في المعدّل: 'لكل مليون راكب-كيلومتر' وليس لكل رحلة قطار.",
+      "تأمّل كيف يتأثر الناتج إذا حمل القطار السريع ركاباً أقل في الرحلة الواحدة.",
+      "اختر الإجابة التي تشرح تشوّه مقياس الأعطال الميكانيكية بتغير كثافة الركاب."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-table-discrepancy",
+    "arPrompt": "بالرجوع إلى الجدول والنص التاليين، أي عبارة تكشف عن الفجوة في معادلة الدرجة المركّبة لاختيار المرشحين؟",
+    "t": "University scholarship reviewers ranked four finalists using a weighted composite score equal to 0.60 times Exam Score plus 0.40 times Research Portfolio Score. When reviewers switched to an unweighted simple average (0.50 of each), the top-ranked winner changed completely. Finalist scores appear in the table.\n\nWhich choice accurately identifies which finalist wins under the 60/40 weighted rule versus the 50/50 unweighted average?",
+    "c": [
+      "Finalist Nabil leads under both systems because his 92 Exam Score outweighs every portfolio difference.",
+      "Finalist Rami leads under both weighting rules because his 95 Research Portfolio Score dominates the ranking.",
+      "Finalist Nabil wins the 60/40 weighted rule (87.2 vs 86.0), whereas Finalist Rami wins the 50/50 unweighted average (87.5 vs 86.0).",
+      "Finalist Tariq ties Finalist Sami under the 60/40 weighted rule at exactly 84.0 composite points."
+    ],
+    "a": 2,
+    "s": "Applying both scoring formulas to the table: Nabil (92 Exam, 80 Portfolio) gets 0.6(92) + 0.4(80) = 87.2 weighted and (92+80)/2 = 86.0 unweighted. Rami (80 Exam, 95 Portfolio) gets 0.6(80) + 0.4(95) = 86.0 weighted and (80+95)/2 = 87.5 unweighted. Tariq (85, 85) scores 85.0 and Sami (88, 78) scores 84.0 weighted. Thus Nabil wins 60/40 while Rami wins 50/50.",
+    "sa": "بتطبيق معادلتي التقييم على الجدول نجد: نبيل (92 اختبار، 80 ملف بحث) يحرز 87.2 بالنظام المرجّح (0.6×92 + 0.4×80) و86.0 بالمتوسط البسيط؛ بينما يحرز رامي (80 اختبار، 95 ملف بحث) 86.0 بالنظام المرجّح و87.5 بالمتوسط البسيط. وبذلك يتصدر نبيل في الترجيح 60/40 بينما ينقلب المركز الأول لرامي في المتوسط المتساوي 50/50.",
+    "h": [
+      "Compute (0.60 × Exam) + (0.40 × Portfolio) for Nabil (92, 80) and Rami (80, 95).",
+      "Compute the simple 50/50 average ((Exam + Portfolio) ÷ 2) for both finalists.",
+      "Compare how switching weights flips the top rank between Nabil and Rami."
+    ],
+    "ha": [
+      "احسب الدرجة المرجحة (0.60 × الاختبار + 0.40 × ملف البحث) لكل من نبيل ورامي.",
+      "احسب المتوسط البسيط (50/50) لكل من المتأهلين.",
+      "قارن كيف يقلب تعديل الأوزان المركز الأول بين نبيل ورامي."
+    ],
+    "fig": {
+      "type": "table",
+      "caption": "Scholarship Finalist Evaluation Scores",
+      "headers": [
+        "Finalist",
+        "Exam Score",
+        "Portfolio"
+      ],
+      "rows": [
+        [
+          "Nabil",
+          "92",
+          "80"
+        ],
+        [
+          "Rami",
+          "80",
+          "95"
+        ],
+        [
+          "Tariq",
+          "85",
+          "85"
+        ],
+        [
+          "Sami",
+          "88",
+          "78"
+        ]
+      ]
+    },
+    "figAr": {
+      "type": "table",
+      "caption": "درجات المتأهلين النهائيين للمنحة",
+      "headers": [
+        "المتأهل",
+        "الاختبار",
+        "ملف البحث"
+      ],
+      "rows": [
+        [
+          "نبيل",
+          "92",
+          "80"
+        ],
+        [
+          "رامي",
+          "80",
+          "95"
+        ],
+        [
+          "طارق",
+          "85",
+          "85"
+        ],
+        [
+          "سامي",
+          "88",
+          "78"
+        ]
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "study-design-limitation",
+    "arPrompt": "أي ملاحظة تتعلق بالفترة المرجعية تكشف تضليل الادعاء بشأن استهلاك المياه بعد تركيب العدادات الذكية؟",
+    "t": "Water utilities installed smart leak-alert water meters in five thousand volunteer homes during November 2022 and compared monthly billing totals from January through March 2023 against peak lawn-watering months from June through August 2022. Observing a 46 percent drop in average water consumption, executives attributed nearly half of all household conservation directly to the real-time leak notifications.\n\nWhich flaw in the utility's comparison makes the 46 percent conservation claim largely untenable?",
+    "c": [
+      "Comparing winter indoor usage (January–March) against summer outdoor lawn-irrigation months (June–August) confounds seasonal irrigation drops with smart meter alerts.",
+      "Smart water meters transmit encrypted consumption packets hourly over low-power municipal radio towers.",
+      "Volunteer homeowners residing in historic bungalows frequently insulate exposed basement copper water pipes.",
+      "Municipal water billing statements mail out on the fifteenth calendar day regardless of seasonal usage."
+    ],
+    "a": 0,
+    "s": "Measuring winter months (Jan–Mar) against peak summer outdoor watering months (Jun–Aug) confounds seasonal outdoor irrigation cessation with smart meter alerts; household water use always drops steeply in winter even with old mechanical meters.",
+    "sa": "مقارنة استهلاك الشتاء الداخلي (يناير–مارس) بذروة ري الحدائق الصيفي (يونيو–أغسطس) تخلط التوقف الطبيعي للري الموسمي بأثر تنبيهات العدادات الذكية؛ إذ ينخفض استهلاك المنازل شتاءً بشدة في كل الأحوال حتى دون عدادات ذكية.",
+    "h": [
+      "Inspect the exact calendar months compared before and after installing the smart meters.",
+      "Ask how outdoor household water use changes naturally between June–August and January–March.",
+      "Select the answer identifying the seasonal summer-versus-winter baseline mismatch."
+    ],
+    "ha": [
+      "تأمل الشهور المقارنة قبل تركيب العدادات الذكية وبعده (يونيو–أغسطس مقابل يناير–مارس).",
+      "كيف يتغير استهلاك ري الحدائق طبيعياً بين ذروة الصيف وفصل الشتاء؟",
+      "اختر الإجابة التي تكشف عدم تكافؤ المقارنة الفصلية بين الصيف والشتاء."
+    ],
+    "fig": null,
+    "figAr": null
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-bars-discrepancy",
+    "arPrompt": "بالاعتماد على الرسم البياني والنص التاليين، أي عبارة تفسّر الفارق بين ترتيب العواصم حسب إجمالي الدراجات وحسب الكثافة السكانية؟",
+    "t": "Urban planners measured bike-share fleets across five mid-sized European cities, noting differing city populations: City K has 100,000 residents, City L has 200,000, City M has 300,000, City N has 400,000, and City P has 500,000. Total active rental bicycles per city appear in the bar chart.\n\nWhich choice accurately integrates city populations with the bar graph to compare bicycles per 10,000 residents?",
+    "c": [
+      "City P achieved the highest fleet density because 1,250 bikes topped the five-city bar chart.",
+      "City K provided the highest bike density at 45 bikes per 10,000 residents (450 ÷ 10), whereas City P provided only 25 bikes per 10,000 residents (1,250 ÷ 50).",
+      "City M matched City K in bicycles per 10,000 residents despite having triple the population.",
+      "City L had fewer bikes per 10,000 residents than City N because its total fleet was 320 bikes smaller."
+    ],
+    "a": 1,
+    "s": "Dividing fleet size (bars) by 10,000-resident units (10, 20, 30, 40, 50 from prose): City K = 450/10 = 45 per 10k; City L = 760/20 = 38; City M = 990/30 = 33; City N = 1,080/40 = 27; City P = 1,250/50 = 25 per 10k. Notice City K has the smallest bar (450) yet the highest per-capita density (45), while City P has the tallest bar (1,250) yet lowest density (25).",
+    "sa": "بقسمة عدد الدراجات (من الأعمدة) على وحدات العشرة آلاف نسمة (10، 20، 30، 40، 50 من النص) نجد: المدينة الأولى = 450 ÷ 10 = 45 دراجة؛ الثانية = 760 ÷ 20 = 38؛ الثالثة = 990 ÷ 30 = 33؛ الرابعة = 1080 ÷ 40 = 27؛ الخامسة = 1250 ÷ 50 = 25 دراجة لكل عشرة آلاف نسمة. وبذلك تتصدر المدينة الأصغر (450) في الكثافة الفردية بينما تتذيل المدينة الأكبر (1250).",
+    "h": [
+      "Convert each city's population into units of 10,000 residents (10, 20, 30, 40, and 50).",
+      "Divide each city's bike count on the bar chart by its 10,000-resident divisor.",
+      "Compare 45 per 10k in City K against 25 per 10k in City P."
+    ],
+    "ha": [
+      "حوّل عدد سكان كل مدينة إلى وحدات من 10 آلاف نسمة (10، 20، 30، 40، 50).",
+      "اقسم عدد دراجات كل مدينة في الرسم البياني على عدد وحدات الـ 10 آلاف الخاص بها.",
+      "قارن 45 دراجة في المدينة الأولى بـ 25 دراجة في المدينة الخامسة."
+    ],
+    "fig": {
+      "type": "bars",
+      "title": "Active Bike-Share Fleet by City",
+      "categories": [
+        "City K",
+        "City L",
+        "City M",
+        "City N",
+        "City P"
+      ],
+      "labels": [
+        "City K",
+        "City L",
+        "City M",
+        "City N",
+        "City P"
+      ],
+      "values": [
+        450,
+        760,
+        990,
+        1080,
+        1250
+      ]
+    },
+    "figAr": {
+      "type": "bars",
+      "title": "أسطول الدراجات التشاركية حسب المدينة",
+      "categories": [
+        "أولى",
+        "ثانية",
+        "ثالثة",
+        "رابعة",
+        "خامسة"
+      ],
+      "labels": [
+        "أولى",
+        "ثانية",
+        "ثالثة",
+        "رابعة",
+        "خامسة"
+      ],
+      "values": [
+        450,
+        760,
+        990,
+        1080,
+        1250
+      ]
+    }
+  },
+  {
+    "d": "hard",
+    "sub": "quantitative-claim-precision",
+    "arPrompt": "اختر الجملة التي تكمل الاستنتاج في نهاية المقطع التالي بدقة تتوافق مع حدود التحليل الميداني:",
+    "t": "Hydrogeologists drilled monitoring wells across sixty coastal farms to test whether switching from flood irrigation to drip hoses halts saltwater intrusion into shallow freshwater aquifers. Surprisingly, five years after universal drip adoption, groundwater salinity continued rising along thirty-five farms despite cutting total water pumped by half. Aquifer tracer dyes revealed that while flood irrigation previously flushed surface rainwater downward to recharge fresh lenses, drip irrigation dropped pumping without restoring freshwater recharge—leaving deeper saline wedges unopposed when nearby municipal wells ramped up pumping. Therefore, coastal water managers cannot expect agricultural drip conversion alone to stabilize aquifer salinity if ______\n\nWhich choice most logically completes the text?",
+    "c": [
+      "drip irrigation polymer hoses degrade under summer ultraviolet sunlight after five growing seasons.",
+      "monitoring well steel casings corrode slightly faster inside sandy coastal dunes than clay inland valleys.",
+      "coastal vegetable farmers apply potassium sulfate fertilizers at half the rates used on upland terraces.",
+      "freshwater recharge declines concurrently or neighboring municipal pumping continues drawing down the shared water table."
+    ],
+    "a": 3,
+    "s": "Tracer dyes showed flood irrigation previously replenished fresh aquifer lenses via downward rainwater flushing, whereas drip irrigation cut pumping without restoring recharge while nearby municipal wells kept pumping heavily. Thus drip conversion alone fails if recharge declines or neighboring pumping draws down the shared aquifer.",
+    "sa": "أوضحت صبغات التتبع أن الري بالغمر كان يغذي الخزان الجوفي العذب بتسريب مياه الأمطار للأسفل، بينما قلّص الري بالتنقيط الضخ دون تعويض التغذية الجوفية في وقت واصلت فيه الآبار البلدية القريبة الضخ الكثيف؛ لذا لا يكفي التحول للتنقيط وحده لاستقرار الملوحة إذا تراجعت التغذية العذبة أو استمر سحب الآبار المجاورة.",
+    "h": [
+      "Notice the two mechanisms identified by the tracer dyes: lost downward recharge plus neighboring municipal pumping.",
+      "Ask why cutting farm pumping alone failed to stop saltwater intrusion.",
+      "Choose the statement capturing both lost recharge and competing external pumping."
+    ],
+    "ha": [
+      "انتبه للعاملين اللذين كشفتهما صبغات التتبع: انخفاض التغذية العذبة وازدياد ضخ الآبار البلدية المجاورة.",
+      "فكر في سبب استمرار تسرب الملوحة رغم تقليص ضخ المزارع إلى النصف.",
+      "اختر الاستنتاج الذي يربط فشل التنقيط وحده بفقدان التغذية واستمرار الضخ المجاور."
+    ],
+    "fig": null,
+    "figAr": null
+  }
+]

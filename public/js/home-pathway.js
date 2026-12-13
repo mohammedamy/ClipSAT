@@ -10,7 +10,7 @@ function filterCatalog(cat, btn) {
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1')) {
+    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'english-rw' && c.getAttribute('data-rw') === '1') || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1')) {
       c.style.display = '';
     } else {
       c.style.display = 'none';
@@ -56,11 +56,14 @@ var PATHWAYS = {
     descAr: 'مسار متكامل لطلاب الدبلومة الأمريكية يشمل اختبار Digital SAT ودورات AP واختبارات ACT وEST I & II مع شروحات وخطط عربية.',
     tracks: [
       { id: 'sat', code: 'SAT', name: 'Digital SAT Math', nameAr: 'رياضيات SAT الرقمي', tag: 'College Board', tagAr: 'عربي + إنجليزي' },
+      { id: 'satrw', code: 'SAT-RW', name: 'Digital SAT Reading & Writing', nameAr: 'SAT الرقمي — القراءة والكتابة', tag: 'College Board R&W', tagAr: 'عربي + إنجليزي' },
+      { id: 'act', code: 'ACT', name: 'ACT Mathematics', nameAr: 'رياضيات ACT', tag: 'Enhanced 4-Choice', tagAr: 'منهج دولي' },
+      { id: 'acter', code: 'ACT-ER', name: 'ACT English & Reading', nameAr: 'ACT — الإنجليزية والقراءة', tag: 'Enhanced E&R', tagAr: 'عربي + إنجليزي' },
+      { id: 'est', code: 'EST-1', name: 'EST I Math', nameAr: 'رياضيات EST I (مصر)', tag: 'Egypt Diploma', tagAr: 'دبلومة مصر' },
+      { id: 'estlw', code: 'EST-RW', name: 'EST I Literacy (R&W)', nameAr: 'EST I — القراءة والكتابة', tag: 'Egypt Literacy', tagAr: 'عربي + إنجليزي' },
       { id: 'apab', code: 'AP-AB', name: 'AP Calculus AB', nameAr: 'التفاضل والتكامل AP Calc AB', tag: 'College Board', tagAr: 'منهج دولي' },
       { id: 'apbc', code: 'AP-BC', name: 'AP Calculus BC', nameAr: 'التفاضل والتكامل AP Calc BC', tag: 'College Board', tagAr: 'منهج دولي' },
-      { id: 'apstats', code: 'AP-STAT', name: 'AP Statistics', nameAr: 'الإحصاء AP Statistics', tag: 'College Board', tagAr: 'منهج دولي' },
-      { id: 'act', code: 'ACT', name: 'ACT Mathematics', nameAr: 'رياضيات ACT', tag: 'Enhanced 4-Choice', tagAr: 'منهج دولي' },
-      { id: 'est', code: 'EST-1', name: 'EST I Math', nameAr: 'رياضيات EST I (مصر)', tag: 'Egypt Diploma', tagAr: 'دبلومة مصر' }
+      { id: 'apstats', code: 'AP-STAT', name: 'AP Statistics', nameAr: 'الإحصاء AP Statistics', tag: 'College Board', tagAr: 'منهج دولي' }
     ],
     features: 'Adaptive Digital SAT simulation, Desmos scientific/graphing calculator access, and authentic Student-Produced Response (SPR) grid-in problem sets.',
     featuresAr: 'محاكي SAT التكيفي، حاسبة علمية وبيانية مدمجة دون إنترنت، وتدريبات الإدخال المباشر للأرقام.',

@@ -37,7 +37,9 @@ ARABGLISH_RE = re.compile(
 
 
 def strip_protected(s: str) -> str:
-    s = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|\$[^$\n]+\$', ' ', s or '', flags=re.S)
+    s = re.sub(r'<div[^>]*class=["\'][^"\']*\bcs-en-quote\b[^"\']*["\'][^>]*>.*?</div>', ' ', s or '', flags=re.S | re.I)
+    s = re.sub(r'<p[^>]*class=["\'][^"\']*\bcs-rw-opts\b[^"\']*["\'][^>]*>.*?</p>', ' ', s, flags=re.S | re.I)
+    s = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|\$[^$\n]+\$', ' ', s, flags=re.S)
     return aat.TAG_RE.sub(' ', s)
 
 

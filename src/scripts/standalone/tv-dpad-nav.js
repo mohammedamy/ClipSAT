@@ -212,7 +212,7 @@
   function _syncNativeBackIntercept() {
     var hasState = Boolean(
       _adjustSlider ||
-      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.show, #glossaryOverlay.show, #mistake-overlay.show, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.show, #glossaryOverlay.show, #mistake-overlay.show, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -231,6 +231,9 @@
 
     var mTools = document.getElementById('cs-mobile-tools-sheet');
     if (mTools && mTools.classList.contains('show')) { mTools.classList.remove('show'); _syncNativeBackIntercept(); return true; }
+
+    var mTracks = document.getElementById('cs-mobile-tracks-sheet');
+    if (mTracks && mTracks.classList.contains('show')) { mTracks.classList.remove('show'); _syncNativeBackIntercept(); return true; }
 
     var aboutM = document.getElementById('about-privacy-modal');
     if (aboutM && aboutM.classList.contains('show')) { window.closeAboutPrivacyModal(); return true; }

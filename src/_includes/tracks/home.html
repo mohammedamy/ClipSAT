@@ -43,8 +43,10 @@
           <a href="{{ _lp }}/pgatv/" class="hqt-pill"><span class="hqt-sym">PGAT-V</span> الجامعيين لفظي</a>
           <a href="{{ _lp }}/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT كمي</a>
           <a href="{{ _lp }}/satrw/" class="hqt-pill"><span class="hqt-sym">R&amp;W</span> SAT قراءة وكتابة</a>
-          <a href="{{ _lp }}/acter/" class="hqt-pill"><span class="hqt-sym">ACT</span> الإنجليزية والقراءة</a>
-          <a href="{{ _lp }}/estlw/" class="hqt-pill"><span class="hqt-sym">EST</span> القراءة والكتابة</a>
+          <a href="{{ _lp }}/act/" class="hqt-pill"><span class="hqt-sym">ACT</span> ACT رياضيات</a>
+          <a href="{{ _lp }}/acter/" class="hqt-pill"><span class="hqt-sym">E&amp;R</span> ACT الإنجليزية والقراءة</a>
+          <a href="{{ _lp }}/est/" class="hqt-pill"><span class="hqt-sym">EST</span> EST رياضيات</a>
+          <a href="{{ _lp }}/estlw/" class="hqt-pill"><span class="hqt-sym">LIT</span> EST القراءة والكتابة</a>
           <a href="{{ _lp }}/olympiad/" class="hqt-pill"><span class="hqt-sym">🏆</span> الأولمبياد</a>
           <a href="{{ _lp }}/gmat/" class="hqt-pill"><span class="hqt-sym">QR</span> GMAT</a>
           <a href="{{ _lp }}/igcse/" class="hqt-pill"><span class="hqt-sym">0580</span> كامبريدج IGCSE</a>
@@ -55,8 +57,10 @@
           <span class="hqt-label">Popular Tracks</span>
           <a href="/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT Math</a>
           <a href="/satrw/" class="hqt-pill"><span class="hqt-sym">R&amp;W</span> SAT R&amp;W</a>
-          <a href="/acter/" class="hqt-pill"><span class="hqt-sym">ACT</span> ACT E&amp;R</a>
-          <a href="/estlw/" class="hqt-pill"><span class="hqt-sym">EST</span> EST Literacy</a>
+          <a href="/act/" class="hqt-pill"><span class="hqt-sym">ACT</span> ACT Math</a>
+          <a href="/acter/" class="hqt-pill"><span class="hqt-sym">E&amp;R</span> ACT E&amp;R</a>
+          <a href="/est/" class="hqt-pill"><span class="hqt-sym">EST</span> EST Math</a>
+          <a href="/estlw/" class="hqt-pill"><span class="hqt-sym">LIT</span> EST Literacy</a>
           <a href="/calculus/" class="hqt-pill"><span class="hqt-sym">∫</span> Calculus</a>
           <a href="/igcse/" class="hqt-pill"><span class="hqt-sym">0580</span> IGCSE</a>
           <a href="/edexcel/" class="hqt-pill"><span class="hqt-sym">EDX</span> Edexcel</a>
@@ -260,6 +264,7 @@
         <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">9</span></button>
         <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الاختبارات المعيارية{% else %}Standardized{% endif %}
           <span class="cat-count">12</span></button>
+        <button class="cat-pill" onclick="filterCatalog('english-rw', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}✍️ القراءة والكتابة الإنجليزية{% else %}✍️ English R&amp;W{% endif %} <span class="cat-count">3</span></button>
         <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇬🇧 كامبريدج وإدكسل{% else %}🇬🇧 IGCSE &amp; A-Level{% endif %}
           <span class="cat-count">16</span></button>
         <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}📐 المستوى المتقدم AS و AL2{% else %}📐 AS &amp; AL2 (P1–P3 · M · S1–S2){% endif %}
@@ -904,7 +909,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/satrw/" data-category="tests" data-ar-full="1"
+        <a class="card active card-rw" href="{{ _lp }}/satrw/" data-category="tests" data-rw="1" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('satrw');}">
           <span class="card-watermark" aria-hidden="true">R&amp;W</span>
           <div class="topbar-accent"></div>
@@ -937,7 +942,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/acter/" data-category="tests" data-ar-full="1"
+        <a class="card active card-rw" href="{{ _lp }}/acter/" data-category="tests" data-rw="1" data-ar-full="1"
           onclick="if(window.showView){event.preventDefault();showView('acter');}">
           <span class="card-watermark" aria-hidden="true">E&amp;R</span>
           <div class="topbar-accent"></div>
@@ -947,6 +952,39 @@
           </div>
           <h3 data-i18n="home.cat.acter.h3">ACT English &amp; Reading</h3>
           <p data-i18n="home.cat.acter.p">Enhanced ACT English (50 Qs · 35m) &amp; Reading (36 Qs · 40m) — conciseness, sentence repair, rhetorical POV, and paired passages across 8 chapters &amp; 1,280 verified items.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="{{ _lp }}/est/" data-category="tests"
+          onclick="if(window.showView){event.preventDefault();showView('est');}">
+          <span class="card-watermark" aria-hidden="true">EST</span>
+          <div class="topbar-accent"></div>
+          <div class="card-head">
+            <span class="track-code">EST-I</span>
+            <div class="ct" data-i18n="home.cat.est.ct">EST I · EGYPT</div>
+          </div>
+          <h3 data-i18n="home.cat.est.h3">EST Math</h3>
+          <p data-i18n="home.cat.est.p">The Electronic Scholastic Test — algebra, functions, geometry and data analysis,
+            for American Diploma students seeking Egyptian university admission.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active card-rw" href="{{ _lp }}/estlw/" data-category="tests" data-rw="1" data-ar-full="1"
+          onclick="if(window.showView){event.preventDefault();showView('estlw');}">
+          <span class="card-watermark" aria-hidden="true">LIT</span>
+          <div class="topbar-accent"></div>
+          <div class="card-head">
+            <span class="track-code">EST-LIT</span>
+            <div class="ct" data-i18n="home.cat.estlw.ct">EST I · LITERACY (R&amp;W)</div>
+          </div>
+          <h3 data-i18n="home.cat.estlw.h3">EST I Literacy (Reading &amp; Writing)</h3>
+          <p data-i18n="home.cat.estlw.p">Complete EST I Literacy I (52 Reading Qs · 65m) &amp; Literacy II (44 Writing Qs · 35m) — coupled evidence, quant graphs, paired texts, concord &amp; punctuation across 8 chapters and 1,280 verified items.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
@@ -999,39 +1037,6 @@
           <p data-i18n="home.cat.gmat.p">Full GMAT Focus prep — Quantitative Reasoning (21 Qs · No Calc) and Data Insights (20 Qs · DS, TA, GI, TPA &amp; MSR).</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى عربي كامل{% else %}Interactive Track{% endif %}</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-
-        <a class="card active" href="{{ _lp }}/est/" data-category="tests"
-          onclick="if(window.showView){event.preventDefault();showView('est');}">
-          <span class="card-watermark" aria-hidden="true">EST</span>
-          <div class="topbar-accent"></div>
-          <div class="card-head">
-            <span class="track-code">EST-I</span>
-            <div class="ct" data-i18n="home.cat.est.ct">EST I · EGYPT</div>
-          </div>
-          <h3 data-i18n="home.cat.est.h3">EST Math</h3>
-          <p data-i18n="home.cat.est.p">The Electronic Scholastic Test — algebra, functions, geometry and data analysis,
-            for American Diploma students seeking Egyptian university admission.</p>
-          <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-
-        <a class="card active" href="{{ _lp }}/estlw/" data-category="tests" data-ar-full="1"
-          onclick="if(window.showView){event.preventDefault();showView('estlw');}">
-          <span class="card-watermark" aria-hidden="true">LIT</span>
-          <div class="topbar-accent"></div>
-          <div class="card-head">
-            <span class="track-code">EST-LIT</span>
-            <div class="ct" data-i18n="home.cat.estlw.ct">EST I · LITERACY (R&amp;W)</div>
-          </div>
-          <h3 data-i18n="home.cat.estlw.h3">EST I Literacy (Reading &amp; Writing)</h3>
-          <p data-i18n="home.cat.estlw.p">Complete EST I Literacy I (52 Reading Qs · 65m) &amp; Literacy II (44 Writing Qs · 35m) — coupled evidence, quant graphs, paired texts, concord &amp; punctuation across 8 chapters and 1,280 verified items.</p>
-          <div class="card-foot">
-            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>

@@ -255,6 +255,173 @@ body.dark .cs-mtools-card { background: #131e32; color: #f8fafc; }
 }
 body.dark .cs-mtools-grid button { background: #1e293b; border-color: #334155; }
 
+/* ── Mobile & Tablet All-Tracks Picker Bottom Sheet ── */
+.cs-mtracks-card {
+  max-height: 78dvh;
+  display: flex;
+  flex-direction: column;
+}
+.cs-mtracks-card .cs-mtools-head,
+.cs-mtracks-filter {
+  flex-shrink: 0;
+}
+.cs-mtracks-filter {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line, #cbd5e1);
+  background: var(--paper-2, #f8fafc);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+}
+body.dark .cs-mtracks-filter {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+.cs-mtracks-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+  padding-inline-end: 2px;
+}
+.cs-mtracks-cat {
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper-2, #f8fafc);
+}
+.cs-mtracks-cat + .cs-mtracks-cat {
+  margin-top: 8px;
+}
+body.dark .cs-mtracks-cat {
+  background: #0f172a;
+  border-color: #334155;
+}
+.cs-mtracks-cat-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: start;
+}
+.cs-mtracks-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+.cs-mtracks-cat-body {
+  padding: 4px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cs-mtracks-cat-body[hidden] {
+  display: none !important;
+}
+.cs-mtracks-grp-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  opacity: 0.78;
+  margin-bottom: 6px;
+}
+.cs-mtracks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs-mtracks-grid.is-paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.cs-mtracks-leaf {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--panel, #ffffff);
+  color: var(--ink, #0f172a);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+}
+body.dark .cs-mtracks-leaf {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+.cs-mtracks-leaf.is-rw {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #4c1d95;
+}
+body.dark .cs-mtracks-leaf.is-rw {
+  background: #2e1065;
+  border-color: #7c3aed;
+  color: #ede9fe;
+}
+.cs-mtracks-leaf.is-current {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.28);
+}
+.cs-mtracks-code {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+body.dark .cs-mtracks-code {
+  background: rgba(96, 165, 250, 0.2);
+  color: #bfdbfe;
+}
+.cs-mtracks-leaf.is-rw .cs-mtracks-code {
+  background: rgba(109, 40, 217, 0.14);
+  color: #5b21b6;
+}
+body.dark .cs-mtracks-leaf.is-rw .cs-mtracks-code {
+  background: rgba(167, 139, 250, 0.22);
+  color: #ddd6fe;
+}
+.cs-mtracks-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.cs-mtracks-empty {
+  text-align: center;
+  padding: 16px 8px;
+  opacity: 0.75;
+  font-size: 0.88rem;
+}
+
 /* ── Tablet & Foldable Layout (device-tablet): Rail + 2-Column Split View ── */
 html.device-tablet body {
   padding-inline-start: calc(74px + var(--safe-left));
@@ -723,6 +890,7 @@ html.standalone-android .cs-ah-cat-badge {
 
 /* Vibrant, high-contrast category palettes */
 html.standalone-android .cs-ah-c-us       { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+html.standalone-android .cs-ah-c-rw       { background: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%); }
 html.standalone-android .cs-ah-c-saudi    { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
 html.standalone-android .cs-ah-c-ap       { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
 html.standalone-android .cs-ah-c-uk       { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
@@ -1104,6 +1272,20 @@ html.standalone-android.device-tv .cs-ah-sub-grid {
 html.standalone-android.device-tv .cs-ah-sub-grid.cs-ah-sub-dense {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+html.standalone-android.device-tv .cs-ah-sub-grid.cs-ah-sub-paired {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Remove calculator UI triggers from Android mobile app interface */
+html.standalone-android.device-mobile .cq-tool-btn[onclick*="toggleFloatingCalc"],
+html.standalone-android.device-mobile .cs-diag-nav-btn[onclick*="toggleFloatingCalc"],
+html.standalone-android.device-mobile #mock-exam-header .hdr-btn[onclick*="toggleFloatingCalc"],
+html.standalone-android.device-mobile [data-tool="calc"],
+html.standalone-android.device-mobile a[href$="/calculator/"] {
+  display: none !important;
 }
 
 html.standalone-android.device-tv .cs-ah-track-card {
