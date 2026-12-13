@@ -2929,6 +2929,39 @@
         ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
         ['exams', '20 Practice Exams (820 Qs)', '20 نموذج اختبار (820 س)']
       ]
+    },
+    satrw: {
+      label: 'Digital SAT Reading & Writing',
+      bilingual: false,
+      calc: false,
+      timedQs: 27,
+      timedMin: 32,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Modules (540 Qs)', '20 اختباراً موقّتاً (540 س)']
+      ]
+    },
+    acter: {
+      label: 'ACT English & Reading',
+      bilingual: false,
+      calc: false,
+      timedQs: 40,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Exams (800 Qs)', '20 اختباراً موقّتاً (800 س)']
+      ]
+    },
+    estlw: {
+      label: 'EST I Literacy (Reading & Writing)',
+      bilingual: false,
+      calc: false,
+      timedQs: 40,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Exams (800 Qs)', '20 اختباراً موقّتاً (800 س)']
+      ]
     }
   };
 

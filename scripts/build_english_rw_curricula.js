@@ -45,6 +45,153 @@ function makeWe(titleEn, titleAr, probEn, probAr, solEn, solAr) {
   };
 }
 
+const SUBSKILL_TITLES = {
+  'adaptive-module-pacing': ['Adaptive Timing & Routing Pacing', 'توزيع الزمن واستراتيجية التوجيه التكيّفي'],
+  'domain-strategy': ['Domain Strategy & Evidence Triage', 'استراتيجية المحور وفرز الأدلة'],
+  'precision-vocab': ['Context Clue & Polarity Match', 'المفردات السياقية والقطبية الدلالية'],
+  'structure-analysis': ['Text Structure & Rhetorical Function', 'البنية النصية والوظيفة البلاغية'],
+  'cross-text-connection': ['Paired & Cross-Text Response Synthesis', 'الربط والمقابلة بين نصين'],
+  'central-analysis': ['Central Claim & Key Idea Isolation', 'استخلاص الفكرة الرئيسة والادعاء'],
+  'evidence-analysis': ['Textual Evidence & Control Comparison', 'الدليل النصي ومقارنة الضوابط'],
+  'evidence-data': ['Quantitative Chart & Claim Alignment', 'توظيف الرسوم والبيانات الكمية'],
+  'clause-boundaries': ['Clause Boundaries & Punctuation Mechanics', 'حدود الجمل وعلامات الترقيم'],
+  'agreement-tense-forms': ['Subject-Verb Concord & Modifier Forms', 'المطابقة النحوية والأزمنة والضمائر'],
+  'transitions-logic': ['Logical Transition Polarity Selection', 'اختيار أداة الانتقال المنطقية'],
+  'rhetorical-synthesis': ['Notes-to-Goal Rhetorical Synthesis', 'التوليف البلاغي من الملاحظات'],
+  'exam-pacing': ['Section Timing & Review Allocation', 'توزيع زمن القسم وهامش المراجعة'],
+  'strategy-blueprint': ['Zero-Penalty Guessing & Evidence Rule', 'قاعدة عدم الخصم والتحقق النصي'],
+  'conciseness-word-choice': ['Redundancy Elimination & Concise Style', 'إزالة الحشو والإيجاز الأسلوبي'],
+  'topic-development-focus': ['Add/Delete Paragraph Unity Audit', 'مراجعة الإضافة والحذف ووحدة الفقرة'],
+  'key-analysis': ['Key Details & Supported Inference Check', 'التفاصيل الرئيسة والاستنتاج المدعوم'],
+  'craft-analysis': ['Authorial Craft & Structural Intent', 'الصنعة البلاغية وقصد الكاتب'],
+  'ideas-analysis': ['Literal Idea & Passage Claim Verification', 'التحقق من الفكرة المباشرة في النص'],
+};
+
+function getSubskillTitle(q, appIdx) {
+  const sid = String(q.subskill_id || '');
+  const matchedKey = Object.keys(SUBSKILL_TITLES).find((k) => sid.endsWith(k));
+  const pair = matchedKey ? SUBSKILL_TITLES[matchedKey] : [q.domain || 'Exam Application', 'تطبيق امتحاني متكامل'];
+  const roman = appIdx === 1 ? 'I' : (appIdx === 2 ? 'II' : String(appIdx));
+  const arNum = appIdx === 1 ? '١' : (appIdx === 2 ? '٢' : String(appIdx));
+  return {
+    en: `${pair[0]} — Practice Case ${roman}`,
+    ar: `${pair[1]} — نموذج تطبيقي ${arNum}`,
+  };
+}
+
+function buildQuickCardsForChapter(ch) {
+  const dom = (ch.domainList && ch.domainList[0]) || 'Reading & Writing';
+  const defClean = String(ch.defLabelEn || '').replace(/^[●📐💡⚠️]\s*/u, '').trim() || 'Core Principle';
+  const defCleanAr = String(ch.defLabelAr || '').replace(/^[●📐💡⚠️]\s*/u, '').trim() || 'القاعدة الأساسية';
+  const thmClean = String(ch.thmLabelEn || '').replace(/^[●📐💡⚠️]\s*/u, '').trim() || 'Verification Check';
+  const thmCleanAr = String(ch.thmLabelAr || '').replace(/^[●📐💡⚠️]\s*/u, '').trim() || 'فحص التحقق';
+  const sigEn = ch.id.includes('bound') || ch.id.includes('punct') || ch.id.includes('sentence')
+    ? 'Semicolon (IC; IC) · Colon (IC: Spec) · Pair Em-Dashes'
+    : ch.id.includes('form') || ch.id.includes('conventions') || ch.id.includes('usage')
+      ? 'Cross out prep phrases · Match finite verb & pronoun number'
+      : ch.id.includes('trans') || ch.id.includes('prod') || ch.id.includes('expr')
+        ? 'Label logic (+ / − / ⇒ / e.g.) before peeking choices'
+        : 'Predict polarity & scope strictly from explicit lines';
+  const sigAr = ch.id.includes('bound') || ch.id.includes('punct') || ch.id.includes('sentence')
+    ? 'فاصلة منقوطة بين جملتين · نقطتان للتفسير · شرطتان للاعتراض'
+    : ch.id.includes('form') || ch.id.includes('conventions') || ch.id.includes('usage')
+      ? 'احذف حروف الجر المعترضة وطابق الفاعل الحقيقي والزمن'
+      : ch.id.includes('trans') || ch.id.includes('prod') || ch.id.includes('expr')
+        ? 'حدّد العلاقة المنطقية (إضافة/تضاد/نتيجة) قبل الخيارات'
+        : 'توقّع المعنى وحجم الادعاء من الدليل النصي الصريح فقط';
+  return [
+    ['Target Domain', 'المحور المستهدف', dom, dom],
+    ['Anchor Rule', 'القاعدة المحورية', defClean, defCleanAr],
+    ['Decision Gate', 'معيار الحسم', thmClean, thmCleanAr],
+    ['Quick Signal Test', 'فحص الإشارة السريع', sigEn, sigAr],
+  ];
+}
+
+function buildTrapMatrixTable(ch) {
+  const id = ch.id;
+  if (id.includes('bound') || id.includes('punct') || id.includes('sentence')) {
+    return {
+      kind: 'table',
+      caption: bi('Clause Boundary & Punctuation Trap Elimination Matrix', 'مصفوفة كشف واستبعاد مصائد الترقيم وحدود الجمل'),
+      columns: [bi('Frequent Trap', 'الفخ الشائع'), bi('Structural Flaw', 'الخلل النحوي'), bi('2-Second Elimination Test', 'اختبار الاستبعاد السريع')],
+      rows: [
+        [bi('Comma Splice', 'وصل جملتين بفاصلة'), bi('IC , IC (no FANBOYS)', 'ربط جملتين تامتين بفاصلة فقط'), bi('Upgrade comma to period, semicolon (;), or ", and"', 'استبدلها بنقطة أو فاصلة منقوطة أو أداة عطف')],
+        [bi('Semicolon Fragment', 'فاصلة منقوطة مع جملة ناقصة'), bi('DC ; IC or IC ; DC', 'وضع (;) بعد عبارة تابعة أو قبل عبارة ناقصة'), bi('Require full subject + finite verb on BOTH sides of (;)', 'تأكد أن ما قبل (;) وما بعدها جملتان مستقلتان')],
+        [bi('Dangling Nonrestrictive Comma', 'نقص إحدى فاصلتي الاعتراض'), bi('Subj , nonessential phrase V', 'فتح عبارة معترضة بفاصلة أو شرطة وعدم إغلاقها'), bi('Delete between pair commas/dashes; sentence must read clean', 'احذف ما بين العلامتين وتحقق من تمام الجملة')],
+        [bi('Split Colon After Verb/Prep', 'نقطتان بعد فعل أو حرف جر'), bi('Includes: A, B, and C', 'وضع النقطتين مباشرة بعد such as أو are أو of'), bi('Preceding side of a colon (:) MUST stand as a complete sentence', 'ما قبل النقطتين (:) يجب أن يكون جملة تامة المعنى')],
+      ],
+    };
+  }
+  if (id.includes('form') || id.includes('conventions') || id.includes('usage')) {
+    return {
+      kind: 'table',
+      caption: bi('Grammar Agreement, Modifier & Conciseness Elimination Matrix', 'مصفوفة استبعاد أخطاء المطابقة والإيجاز والأسلوب'),
+      columns: [bi('Trap Category', 'نوع المشتت'), bi('How Exams Plant It', 'طريقة صياغة الفخ'), bi('Fast Correction Protocol', 'بروتوكول التصحيح السريع')],
+      rows: [
+        [bi('Prepositional Decoy Noun', 'اسم مضلل داخل حرف جر'), bi('The collection [of rare fossils] *were*...', 'جر الفاعل نحو اسم الجمع القريب من الفعل'), bi('Bracket "of/with/among..." phrases; match verb to head noun', 'ضع أقواساً حول شبه الجملة وطابق الفعل مع المبتدأ الأصلي')],
+        [bi('Contraction vs. Possessive', 'الخلط بين الملكية والاختصار'), bi('it’s / they’re vs. its / their', 'تشتيت الاختصار بضمير الملكية'), bi('Expand mentally to "it is / they are"; if nonsensical, drop apostrophe', 'فك الاختصار إلى "it is"؛ فإن اختل المعنى فاختر الملكية بدون فاصلة')],
+        [bi('Dangling Introductory Modifier', 'واصف معترض غير مطابق للفاعل'), bi('Walking through ruins, the arch...', 'بدء الجملة بعبارة وصفية لا يطابقها أول اسم بعد الفاصلة'), bi('True doer of opening phrase must appear immediately after comma', 'يجب أن يلي الفاصلة مباشرة الفاعل الحقيقي للحدث')],
+        [bi('Pleonasms & Filler Words', 'الإطناب والتكرار اللفظي'), bi('"returned back" / "past history"', 'تضمين كلمتين تؤديان المعنى ذاته'), bi('When all options preserve meaning grammatically, pick shortest clear choice', 'إذا استقامت القواعد في عدة بدائل فالأقصر الواضح هو الصحيح')],
+      ],
+    };
+  }
+  if (id.includes('trans') || id.includes('prod') || id.includes('expr')) {
+    return {
+      kind: 'table',
+      caption: bi('Transitions & Rhetorical Synthesis Decision Matrix', 'مصفوفة قرار الروابط المنطقية والتوليف البلاغي'),
+      columns: [bi('Semantic Trap', 'الفخ البلاغي'), bi('Typical Symptom', 'مؤشر الخطأ'), bi('Winning Verification Rule', 'قاعدة الاختيار الرابح')],
+      rows: [
+        [bi('Reversed Logic Pivot', 'عكس اتجاه العلاقة المنطقية'), bi('Using "Therefore" where S2 contradicts S1', 'اختيار أداة نتيجة في سياق تضاد أو العكس'), bi('Test polarity (+/-) between S1 and S2 before reading choices', 'حدّد علاقة الجملتين (إضافة/تضاد/سبب/مثال) قبل رؤية البدائل')],
+        [bi('Dropped Research Goal', 'إغفال شرط الهدف في التوليف'), bi('True fact summarizing wrong aspect of prompt', 'جملة صحيحة عن الملاحظات لكنها لا تنفذ فعل السؤال'), bi('Match the exact bold goal verb (contrast / introduce / explain)', 'طابق الجملة مع الفعل المطلوب في هدف السؤال حرفياً')],
+        [bi('Synonym Clutter Choices', 'ازدواج خيارين متكافئين منطقياً'), bi('"Also" and "In addition" both in A–D', 'تطابق رابطين من نفس الفئة الدلالية'), bi('Two grammatically identical synonyms eliminate each other immediately', 'تساوي أداتين في المعنى والوظيفة يسقط كلتيهما فوراً')],
+        [bi('Off-Topic Insertion', 'إضافة جملة مفسدة لوحدة الفقرة'), bi('Interesting detail unrelated to controlling claim', 'معلومة جانبية صحيحة لكنها تشتت هدف الفقرة'), bi('Reject any addition breaking transition from previous to next sentence', 'ارفض كل إضافة تقطع التسلسل المنطقي بين الجملتين المجاورتين')],
+      ],
+    };
+  }
+  return {
+    kind: 'table',
+    caption: bi('High-Frequency Reading & Evidence Distractor Traps', 'مصفوفة أشهر مصائد خيارات الفهم والأدلة الكمية'),
+    columns: [bi('Classic Distractor', 'المشتت المعتاد'), bi('Why Students Fall For It', 'سبب الانخداع به'), bi('Immediate Elimination Check', 'اختبار الاستبعاد الفوري')],
+    rows: [
+      [bi('Half-Right / Wrong Twist', 'نصف صحيح مع تحريف في آخره'), bi('Repeats exact passage vocabulary loudly', 'يكرر نفس كلمات النص الظاهرة بجاذبية'), bi('Inspect the final clause, verb, or swapped cause/effect direction', 'افحص العبارة الأخيرة والفعل واتجاه السبب والنتيجة بدقة')],
+      [bi('Unsupported Extreme Absolute', 'التعميم المطلق بلا سند'), bi('Uses "always", "never", "proves all", "zero"', 'يوظف ألفاظ الإطلاق الجازمة'), bi('Reject any option exceeding the passage’s measured scope', 'استبعد أي خيار يعمم الحكم دون قيد عددي أو زمني صريح')],
+      [bi('True Outside Real Fact', 'معلومة صحيحة خارجياً لا نصياً'), bi('Matches prior school science or history trivia', 'يطابق ما يعرفه الطالب من خارج النص'), bi('Judge purely by the 50–120 words printed inside the stimulus box', 'احكم حصراً بما هو مكتوب داخل حدود النص والجدول المرفقين')],
+      [bi('Swapped Graph Axis / Metric', 'قلب محاور أو فئات الرسم'), bi('Quotes real numbers attached to wrong category', 'ينقل الأرقام الصحيحة مع عكس أسماء الفئات'), bi('Read axis titles, units, and bar labels sequentially before choosing', 'راجع عناوين المحاور والوحدات والفئة المقابلة لكل رقم أولاً')],
+    ],
+  };
+}
+
+function buildAnnotatedWalkthroughCallout(ch) {
+  const dom = (ch.domainList && ch.domainList[0]) || 'English R&W';
+  const isGrammar = /bound|punct|form|conventions|usage|sentence|concise/i.test(ch.id);
+  const isRhetoric = /trans|prod|expr/i.test(ch.id);
+  if (isGrammar) {
+    return makeCallout(
+      'tip',
+      'Annotated Classroom Drill — [Signal] · [Clause] · [Verification]',
+      'نموذج تحليل تطبيقي داخل الحصة — [الإشارة] · [البنية] · [التحقق]',
+      `<p><strong>3-Step Rapid Audit (${dom}):</strong> <code>[1. Clause Split]</code> Isolate every finite verb and conjunction around the blank &rarr; <code>[2. Modifier Bracket]</code> Ignore prepositional/appositive distractors between subject and verb &rarr; <code>[3. Punctuation Proof]</code> Confirm comma pairs, semicolons (IC; IC), and colons (IC: spec) match Standard English conventions.</p>`,
+      `<p><strong>بروتوكول الحسم الثلاثي (${ch.titleAr}):</strong> <code>[١. فرز الجمل]</code> عدّ الأفعال التامة وأدوات الربط حول الفراغ &rarr; <code>[٢. عزل الاعتراضات]</code> تجاوز حروف الجر وعبارات الاعتراض لتكشف الفاعل الحقيقي &rarr; <code>[٣. فحص الترقيم]</code> تأكد من توازن الفواصل والفاصلة المنقوطة والنقطتين قبل تثبيت الاختيار.</p>`
+    );
+  }
+  if (isRhetoric) {
+    return makeCallout(
+      'tip',
+      'Annotated Classroom Drill — [Setup] · [Pivot] · [Rhetorical Proof]',
+      'نموذج تحليل تطبيقي داخل الحصة — [التمهيد] · [الانتقال] · [البرهان البلاغي]',
+      `<p><strong>3-Step Synthesis Protocol (${dom}):</strong> <code>[1. Polarity Map]</code> Summarize Sentence 1 and Sentence 2 in 5 words each &rarr; <code>[2. Goal Lock]</code> Highlight the prompt’s required action verb (<em>contrast, explain, synthesize</em>) &rarr; <code>[3. Scope Guard]</code> Discard verbose filler and choices missing a mandatory note bullet.</p>`,
+      `<p><strong>بروتوكول التوليف الثلاثي (${ch.titleAr}):</strong> <code>[١. خريطة الاتجاه]</code> لخّص الفكرة قبل الفراغ وبعده في بضع كلمات &rarr; <code>[٢. قفل الهدف]</code> التزم بالفعل المطلوب في السؤال (مقارنة/تعليل/تقديم) &rarr; <code>[٣. حارس الإيجاز]</code> استبعد التكرار والحشو وأي بديل يُسقط حقيقة مطلوبة.</p>`
+    );
+  }
+  return makeCallout(
+    'tip',
+    'Annotated Passage Walkthrough — [Signal] · [Claim] · [Evidence] · [Proof]',
+    'قراءة تحليلية موجهة للمعلم والطالب — [الإشارة] · [الدعوى] · [الدليل] · [البرهان]',
+    `<p><strong>4-Marker Reading Method (${dom}):</strong> <code>[Signal]</code> Spot stance pivots (<em>however, notably, whereas</em>) &rarr; <code>[Claim]</code> Pinpoint the author’s central hypothesis &rarr; <code>[Evidence]</code> Match concrete experimental/chart metrics &rarr; <code>[Proof]</code> Reject any option with out-of-scope extremes or swapped cause-effect labels.</p>`,
+    `<p><strong>منهجية العلامات الأربع (${ch.titleAr}):</strong> <code>[الإشارة]</code> التقط كلمات التحول والاستدراك &rarr; <code>[الدعوى]</code> حدد فرضية الباحث بدقة &rarr; <code>[الدليل]</code> اربط الحكم بالقياس الرقمي أو المثال التجريبي &rarr; <code>[البرهان]</code> استبعد كل تعميم مطلق أو عكس سببي غير مذكور في النص.</p>`
+  );
+}
+
 function formatMcqForChapter(q, idx) {
   const letters = ['A', 'B', 'C', 'D'];
   const chEn = (q.choices || []).map((c, i) => `<strong>${letters[i]})</strong> ${c}`).join(' &nbsp;·&nbsp; ');
@@ -57,7 +204,8 @@ function formatMcqForChapter(q, idx) {
   const solEn = `<p><strong>Answer: ${ansTxtEn}</strong><br>${q.sol}</p>`;
   const solAr = `<p><strong>الإجابة: <span dir="ltr">${ansTxtAr}</span></strong><br>${q.sol_ar}</p>`;
   const hints = [0, 1, 2].map((hi) => bi((q.hints && q.hints[hi]) || 'Examine structure and evidence.', (q.hints_ar && q.hints_ar[hi]) || 'افحص التركيب والدليل النصي.'));
-  return { probEn, probAr, solEn, solAr, hints, titleEn: `${q.domain || 'Exam Practice'} #${idx}`, titleAr: `${q.domain || 'تطبيق امتحاني'} #${idx}` };
+  const t = getSubskillTitle(q, idx);
+  return { probEn, probAr, solEn, solAr, hints, titleEn: t.en, titleAr: t.ar };
 }
 
 function buildTrack({ trackId, metaObj, chapterSpecs, badgeCls, tagCls, trackLabel, psTitle, psIcon, psIntro, njkTitle, njkDesc, njkKw }) {
@@ -80,18 +228,32 @@ function buildTrack({ trackId, metaObj, chapterSpecs, badgeCls, tagCls, trackLab
       usedStems.add(key);
       return true;
     });
-    const extraWeItems = chBankItems.slice(0, 2);
-    const extraPpItems = chBankItems.slice(2, 5);
+    const pickSpread = (fracs) => {
+      const n = chBankItems.length;
+      const seen = new Set();
+      const chosen = [];
+      for (const frac of fracs) {
+        if (!n) break;
+        let ix = Math.min(n - 1, Math.max(0, Math.floor(n * frac)));
+        while (seen.has(ix) && ix + 1 < n) ix++;
+        if (!seen.has(ix) && chBankItems[ix]) {
+          seen.add(ix);
+          chosen.push(chBankItems[ix]);
+        }
+      }
+      return chosen;
+    };
+    const extraWeItems = pickSpread([0.11, 0.57]);
+    const extraPpItems = pickSpread([0.27, 0.71, 0.89]);
 
     const blocks = [
       { kind: 'text', body: bi(ch.introEn, ch.introAr) },
     ];
-    if (Array.isArray(ch.cards) && ch.cards.length > 0) {
-      blocks.push({
-        kind: 'cards',
-        items: ch.cards.map(([le, la, ve, va]) => ({ label: bi(le, la), value: bi(ve, va) })),
-      });
-    }
+    const quickCards = (Array.isArray(ch.cards) && ch.cards.length > 0) ? ch.cards : buildQuickCardsForChapter(ch);
+    blocks.push({
+      kind: 'cards',
+      items: quickCards.map(([le, la, ve, va]) => ({ label: bi(le, la), value: bi(ve, va) })),
+    });
     if (Array.isArray(ch.syllabusRows) && ch.syllabusRows.length > 0) {
       blocks.push({
         kind: 'syllabusMap',
@@ -106,11 +268,11 @@ function buildTrack({ trackId, metaObj, chapterSpecs, badgeCls, tagCls, trackLab
       });
     }
     const extraWeBlocks = extraWeItems.map((q, k) => {
-      const f = formatMcqForChapter(q, k + 3);
+      const f = formatMcqForChapter(q, k + 1);
       return makeWe(f.titleEn, f.titleAr, f.probEn, f.probAr, f.solEn, f.solAr);
     });
     const extraPpBlocks = extraPpItems.map((q, k) => {
-      const f = formatMcqForChapter(q, k + 3);
+      const f = formatMcqForChapter(q, k + 1);
       return makePp(f.probEn, f.probAr, f.solEn, f.solAr, f.hints);
     });
 
@@ -131,6 +293,8 @@ function buildTrack({ trackId, metaObj, chapterSpecs, badgeCls, tagCls, trackLab
       makeCallout('tip', ch.tipLabelEn, ch.tipLabelAr, ch.tipEn, ch.tipAr),
       makeCallout('warn', ch.warnLabelEn, ch.warnLabelAr, ch.warnEn, ch.warnAr),
       { kind: 'table', caption: bi(ch.tableCaptionEn, ch.tableCaptionAr), columns: ch.headers, rows: ch.rows },
+      buildTrapMatrixTable(ch),
+      buildAnnotatedWalkthroughCallout(ch),
       ...ch.we.map(([te, ta, pe, pa, se, sa]) => makeWe(te, ta, pe, pa, se, sa)),
       ...extraWeBlocks,
       ...ch.pp.map(([pe, pa, se, sa, hs]) => makePp(pe, pa, se, sa, hs)),

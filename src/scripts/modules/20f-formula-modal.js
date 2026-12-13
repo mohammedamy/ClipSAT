@@ -263,12 +263,39 @@
           body: '1st-Order Linear Integrating Factor: \\(y\' + P(x)y = Q(x) \\implies \\mu(x) = e^{\\int P(x)dx}\\)<br>2nd-Order Characteristic Eq: \\(ay\'\' + by\' + cy = 0 \\implies ar^2 + br + c = 0\\)<br>Laplace Transforms: \\(\\mathcal{L}\\{y\'\\} = sY(s) - y(0)\\), \\(\\mathcal{L}\\{e^{at}\\} = \\frac{1}{s-a}\\), \\(\\mathcal{L}\\{\\sin(\\omega t)\\} = \\frac{\\omega}{s^2+\\omega^2}\\)'
         }
       ]
+    },
+    'rw': {
+      title: 'English Reading & Writing Rules Reference (SAT R&W · ACT Eng/Read · EST Literacy)',
+      titleAr: 'مرجع قواعد القراءة والكتابة الإنجليزية (SAT R&W · ACT · EST Literacy)',
+      desc: 'Essential clause boundaries, Standard English punctuation, agreement & modifiers, transitions, rhetorical synthesis, and reading elimination rules.',
+      cards: [
+        {
+          title: 'Clause Boundaries & Punctuation (IC vs. DC)',
+          titleAr: 'حدود الجمل وعلامات الترقيم المعيارية',
+          body: '<b>Period / Semicolon:</b> <code>IC. IC</code> or <code>IC; IC</code> (two complete clauses; never splice two ICs with just a comma).<br><b>FANBOYS Coordination:</b> <code>IC, (for/and/nor/but/or/yet/so) IC</code>.<br><b>Colon:</b> <code>IC: specification, list, or explanation</code> (left side MUST be complete).<br><b>Pair Commas / Em-Dashes:</b> Nonessential appositives/modifiers open and close identically (<code>—aside—</code> or <code>, aside,</code>).'
+        },
+        {
+          title: 'Subject-Verb Concord, Tense & Modifiers',
+          titleAr: 'المطابقة النحوية والأزمنة والواصفات',
+          body: '<b>Strip Prep Phrases:</b> Bracket <code>of / with / along with / among...</code> to match the true head noun.<br><b>Compound Correlatives:</b> <code>Neither A nor B</code> matches the closer subject; preserve <code>to V1 ... to V2</code> parallelism.<br><b>Dangling Modifiers:</b> After an opening participial phrase (<code>Walking...,</code>), place the true doer immediately after the comma.<br><b>Possessives:</b> <code>its</code> (belonging to it) vs. <code>it\'s</code> (it is); <code>their</code> vs. <code>they\'re</code>.'
+        },
+        {
+          title: 'Transitions, Synthesis & Conciseness',
+          titleAr: 'الروابط المنطقية والتوليف والإيجاز',
+          body: '<b>Polarity Check:</b> Classify S1 &rarr; S2 BEFORE peeking: Contrast (<em>However, Nevertheless</em>), Cause (<em>Therefore, Consequently</em>), Addition (<em>Moreover</em>), Example (<em>For instance</em>).<br><b>Notes-to-Goal Synthesis:</b> Prioritize the exact prompt verb (contrast vs. explain) and include all required facts.<br><b>ACT/EST Conciseness:</b> Drop pleonasms (<em>returned back, free gift, annual year</em>); when all options are grammatical, prefer the shortest clear wording.'
+        },
+        {
+          title: 'Reading Evidence, Claims & Data Graphs',
+          titleAr: 'استيعاب المقروء والأدلة والرسوم البيانية',
+          body: '<b>Blank-Before-Choices:</b> Predict both semantic direction (+/-) and intensity before testing A–D.<br><b>Strict Scope Rule:</b> True outside facts are still WRONG unless anchored in the 50–120 word stimulus.<br><b>Trap Audit:</b> Discard choices with extreme absolutes (<em>always, never, proves all</em>) or swapped chart categories/units.<br><b>Cross-Text / Paired:</b> Pinpoint Text 1’s claim first, then classify Text 2 (support, qualify, or refute).'
+        }
+      ]
     }
   };
 
   var TRACK_TO_FORMULA_TAB = {
-    sat: 'sat', satrw: 'sat', act: 'sat', acter: 'sat', act2: 'sat', act2l2: 'sat', gmat: 'sat',
-    est: 'sat', estlw: 'sat', est2: 'sat', est2l2: 'sat',
+    sat: 'sat', satrw: 'rw', act: 'sat', acter: 'rw', act2: 'sat', act2l2: 'sat', gmat: 'sat',
+    est: 'sat', estlw: 'rw', est2: 'sat', est2l2: 'sat',
     algebra: 'sat', geo: 'sat', alg2: 'sat', precalc: 'sat',
     igcse: 'cambridge', edexcel: 'cambridge',
     'edexcel-4ma1-f': 'cambridge', 'edexcel-4ma1-h': 'cambridge', 'edexcel-4xma1': 'cambridge', 'edexcel-4mb1': 'cambridge',
@@ -441,6 +468,32 @@
 
       body.innerHTML = h;
       _typesetFormulaMath(body);
+    },
+    printActiveTab: function(){
+      var cur = FORMULA_DATA[CSFormula.activeTab] || FORMULA_DATA.sat;
+      if(!cur) return;
+      var isAr = (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') || (document.documentElement && document.documentElement.dir === 'rtl');
+      var title = (isAr && cur.titleAr) ? cur.titleAr : cur.title;
+      var cardsHtml = cur.cards.map(function(c){
+        return '<div class="fpc-card"><div class="fpc-head"><h3>' + c.title + '</h3>' + (c.titleAr ? '<span dir="rtl">' + c.titleAr + '</span>' : '') + '</div><div class="fpc-body">' + c.body + '</div></div>';
+      }).join('');
+      var origin = (window.location && window.location.origin) || '';
+      var html = '<!DOCTYPE html><html lang="' + (isAr ? 'ar' : 'en') + '" dir="' + (isAr ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8">'
+        + '<title>ClipSAT Reference Sheet — ' + title + '</title>'
+        + '<link rel="stylesheet" href="' + origin + '/vendor/katex/katex.min.css">'
+        + '<script defer src="' + origin + '/vendor/katex/katex.min.js"><\/script>'
+        + '<script defer src="' + origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false});setTimeout(function(){window.print()},260)"><\/script>'
+        + '<style>@page{margin:14mm}body{font-family:Georgia,system-ui,sans-serif;color:#0f172a;background:#fff;margin:0;padding:12px}h1{font-size:16pt;margin:0 0 4px;color:#132746}p.sub{margin:0 0 12px;color:#475569;font-size:9.5pt}.hdr{border-bottom:2px solid #132746;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}.brand{font-weight:800;color:#B8801F;font-size:10pt}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fpc-card{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;break-inside:avoid}.fpc-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:6px;font-weight:700;font-size:10pt;color:#132746}.fpc-head h3{margin:0;font-size:10pt}.fpc-body{font-size:9pt;line-height:1.5}.fpc-body .katex{direction:ltr;unicode-bidi:isolate}@media print{.noprint{display:none}}@media(max-width:640px){.grid{grid-template-columns:1fr}}</style>'
+        + '</head><body><div class="hdr"><div><h1>' + title + '</h1><p class="sub">' + cur.desc + '</p></div><span class="brand">ClipSAT · Mr. Mohamed Abdallah</span></div>'
+        + '<div class="grid">' + cardsHtml + '</div></body></html>';
+      if(window.ClipSATNative && typeof window.ClipSATNative.printHtmlDocument === 'function'){
+        window.ClipSATNative.printHtmlDocument('ClipSAT Reference Sheet — ' + title, html);
+        return;
+      }
+      var blobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      var win = window.open(blobUrl, '_blank');
+      if(!win){ alert(isAr ? 'يرجى السماح بالنوافذ المنبثقة لطباعة ورقة المراجعة.' : 'Please allow pop-ups to print the reference sheet.'); }
+      setTimeout(function(){ try { URL.revokeObjectURL(blobUrl); } catch(_e){} }, 60000);
     }
   };
 

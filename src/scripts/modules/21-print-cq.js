@@ -3,12 +3,38 @@
    ══════════════════════════════════════════════════════════════════ */
 (function () {
 
-  /* ── Retrieve course label from nav or active view ── */
+  var TRACK_LABELS = {
+    sat: 'Digital SAT Math', satrw: 'Digital SAT Reading & Writing',
+    act: 'ACT Math', acter: 'ACT English & Reading',
+    act2: 'ACT 2 Math Level 1', act2l2: 'ACT 2 Math Level 2',
+    est: 'EST I Math', estlw: 'EST I Literacy (Reading & Writing)',
+    est2: 'EST 2 Math Level 1', est2l2: 'EST 2 Math Level 2',
+    gmat: 'GMAT Focus Math & Data Insights',
+    qudrat: 'GAT Qudrat Quantitative', qudratv: 'GAT Qudrat Verbal',
+    tahsili: 'SAAT Tahsili Math', tahphys: 'SAAT Tahsili Physics', tahchem: 'SAAT Tahsili Chemistry', tahbio: 'SAAT Tahsili Biology',
+    pgat: 'Post-Graduate Qudrat (PGAT)', pgatv: 'Post-Graduate Qudrat Verbal', gaten: 'English GAT & SAAT',
+    apab: 'AP Calculus AB', apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
+    igcse: 'Cambridge IGCSE 0580', edexcel: 'Pearson Edexcel IGCSE Math', addmath: 'Additional Mathematics (0606/4PM1)',
+    aslevel: 'AS Level Mathematics', a2level: 'A2 Level Mathematics',
+    ibsl: 'IB Math SL (AA/AI)', ibhl: 'IB Math HL (AA/AI)',
+    olympiad: 'Mathematical Olympiad (NSMO & KAUST)',
+    algebra: 'Algebra 1', alg2: 'Algebra 2', geo: 'Geometry', precalc: 'Pre-Calculus',
+    calculus: 'Calculus', mvc: 'Multivariable Calculus', linalg: 'Linear Algebra', odes: 'Differential Equations', mathai: 'Math for AI & Data Science'
+  };
+
+  /* ── Retrieve course label from nav, metadata, or track map ── */
   function _getCourseLabel() {
+    var tr = window.CLIPSAT_TRACK || (document.body && document.body.getAttribute('data-track')) || '';
+    if (window.CLIPSAT_TRACK_TITLE) return String(window.CLIPSAT_TRACK_TITLE).trim();
+    var h1 = document.querySelector('.subject-head h1, .sh-title, h1');
+    if (h1 && tr && tr !== 'home' && h1.textContent.trim()) {
+      return h1.textContent.trim();
+    }
     var treeLbl = document.getElementById('navTreeLabel');
-    if (treeLbl && treeLbl.textContent.trim() && window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home') {
+    if (treeLbl && treeLbl.textContent.trim() && tr && tr !== 'home') {
       return treeLbl.textContent.trim();
     }
+    if (tr && TRACK_LABELS[tr]) return TRACK_LABELS[tr];
     var sel = document.querySelector('.nav-select');
     if (sel && sel.options && sel.options[sel.selectedIndex]) {
       return sel.options[sel.selectedIndex].text.trim();
@@ -16,6 +42,7 @@
     var active = document.querySelector('.view.active');
     if (active) {
       var id = (active.id || '').replace(/^view-/, '');
+      if (id && TRACK_LABELS[id]) return TRACK_LABELS[id];
       if (window.VIEW_META && window.VIEW_META[id] && window.VIEW_META[id].label) {
         return window.VIEW_META[id].label;
       }

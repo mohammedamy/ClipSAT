@@ -147,8 +147,8 @@ function buildSatRwWordsContext() {
       }
       const textEn = `${stemSentence}\n\nWhich choice completes the text with the most logical and precise word or phrase?`;
       const corEn = cor;
-      const solEn = `Context clue ("${clue}") aligns directly with "${cor}". The alternatives (${dists.join(', ')}) contradict the evidentiary direction stated in the sentence.`;
-      const solAr = `يشير الدليل السياقي داخل الجملة إلى المعنى (${arMeaning})، مما يجعل الكلمة الإنجليزية الدقيقة هي "${corEn}". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.`;
+      const solEn = `Context clue ("${clue}") matches "${cor}" in both semantic polarity and academic intensity. The alternatives (${dists.join(', ')}) fail elimination because each either reverses the stated evidence or exaggerates scope beyond what "${clue}" supports.`;
+      const solAr = `يشير الدليل السياقي داخل الجملة مباشرةً إلى المعنى (${arMeaning})؛ ولذلك فإن المفردة الإنجليزية الأدق هي "${corEn}" من حيث الدلالة والدرجة العلمية. أما بقية البدائل فتُستبعد لأنها تعاكس اتجاه الحجة النصية أو تفرض تعميماً غير مسنود بالبرهان المذكور.`;
       out.push(makeEnRwItem({
         id: `satrw-wc-${String(idx + 1).padStart(3, '0')}`,
         domain: 'Craft and Structure',
@@ -244,8 +244,8 @@ function buildGrammarBoundaryChapter(prefix, domain, topicId, labelArPrefix) {
         arPrompt: 'اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية:',
         corEn: cor,
         distractors: dists.map((x) => [x, x]),
-        solEn: `${cor} is grammatically sound. ${ruleEn}`,
-        solAr: arSol,
+        solEn: `${cor} satisfies Standard English punctuation boundaries. ${ruleEn} Each alternative (${dists.join(' | ')}) produces a comma splice, fused sentence, or misplaced separator.`,
+        solAr: `${arSol} وبفحص البدائل الثلاثة الأخرى نجد أن كلاً منها يُحدث خللاً ترقيمياً مثل وصل جملتين تامتين بفاصلة فقط أو فصل عبارة تابعة بنقطة أو فاصلة منقوطة.`,
         hintsEn: [
           'Classify each side of the blank as either an independent clause (full subject + finite verb) or a dependent/modifying phrase.',
           'Check whether a FANBOYS coordinating conjunction or subordinator joins the clauses.',
@@ -310,8 +310,8 @@ function buildGrammarFormsChapter(prefix, domain, topicId, variantsPrefix) {
         arPrompt: 'اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية:',
         corEn: cor,
         distractors: dists.map((x) => [x, x]),
-        solEn: `"${cor}" is correct. ${ruleEn}`,
-        solAr: arSol,
+        solEn: `"${cor}" is grammatically accurate. ${ruleEn} The rejected options (${dists.join(', ')}) introduce subject-verb discord, faulty tense sequence, pronoun ambiguity, or broken parallelism.`,
+        solAr: `${arSol} أما البدائل المستبعدة فتقع في خطأ مطابقة العدد للفاعل الحقيقي أو اضطراب التناسق الزمني أو اختلال التوازي بين المتعاطفات.`,
         hintsEn: [
           'Temporarily cross out prepositional phrases ("of...", "with...", "along with...") between subject and blank.',
           'Identify whether the true grammatical subject or antecedent is singular or plural, and check explicit time markers.',
@@ -386,8 +386,8 @@ function buildTransitionAndSyntaxItems(prefix, domain, topicId, trackLabel) {
           arPrompt: 'اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي:',
           corEn: cor,
           distractors: dists.map((x) => [x, x]),
-          solEn: `"${cor}" cleanly expresses the logical relationship (${logicDesc}). The alternatives misrepresent the direction between sentence 1 and sentence 2.`,
-          solAr: `العلاقة المنطقية بين الجملة الأولى والثانية هي (${arType})، ولذلك تناسبها أداة الانتقال "${cor}" دون غيرها من الأدوات المضللة.`,
+          solEn: `"${cor}" accurately captures the logical relationship (${logicDesc}) linking the two sentences. Alternatives (${dists.join(' / ')}) belong to incompatible logical categories that invert or distort the argument flow.`,
+          solAr: `العلاقة المنطقية بين الفكرة الأولى والفكرة الثانية هي (${arType})، ولذلك تؤدي أداة الانتقال "${cor}" الربط الدقيق المطلوب. بينما تنتمي الأدوات الأخرى إلى فئات منطقية مغايرة (مثل التضاد بدل السببية أو الإضافة بدل الاستدراك) فتفسد تسلسل المعنى.`,
           hintsEn: [
             'Read sentence 1 and sentence 2 WITHOUT any transition word first.',
             'Label the relationship: Addition (+), Contrast (-), Cause/Effect (->), or Example (e.g.).',
@@ -428,8 +428,8 @@ function buildTransitionAndSyntaxItems(prefix, domain, topicId, trackLabel) {
           arPrompt: 'اعتماداً على ملاحظات الباحث والهدف المطلوب، اختر الجملة التي تحقق الغرض البلاغي بدقة:',
           corEn: corSynth,
           distractors: dSynth.map((x) => [x, x]),
-          solEn: `This sentence directly incorporates both relevant notes while fulfilling the exact goal ("${goal}"). Other options omit key information or add unsupported claims.`,
-          solAr: 'يجمع الخيار الصحيح بين المعلومتين المتصلتين من الملاحظات ويحقق الهدف المحدد بالضبط دون حذف معلومة لازمة أو إضافة ادعاء غير موثق.',
+          solEn: `This synthesis incorporates both relevant research facts concisely while directly executing the rhetorical prompt ("${goal}"). Every rejected choice omits an essential bullet, swaps cause for effect, or asserts claims outside the student’s notes.`,
+          solAr: 'يجمع الخيار الصحيح بين حقيقتي البحث المتصلتين بصياغة سلسة تنفذ الغرض البلاغي المحدد تماماً في السؤال دون إسقاط معطى رئيسي أو إقحام ادعاء غير مذكور في الملاحظات. أما البدائل الثلاثة فتختل لأنها تهمل إحدى المعلومتين أو تفشل في تحقيق هدف المقارنة والتلخيص.',
           hintsEn: [
             'Focus primarily on the EXACT action verb in the goal prompt (contrast vs. explain vs. introduce).',
             'Eliminate choices that drop one of the required facts or invent outside claims.',
@@ -481,6 +481,14 @@ const DATA_GRAPH_SETS = [
   ['Artifact Count', ['Kiln A', 'Kiln B', 'Kiln C', 'Kiln D'], [19, 34, 57, 26], 'ceramic workshop excavation'],
   ['Flow Rate (L/min)', ['Filter 1', 'Filter 2', 'Filter 3', 'Filter 4'], [12, 25, 38, 17], 'membrane desalination benchmark'],
   ['Nest Survival (%)', ['Hedgerow', 'Fallow', 'Lawn', 'Orchard'], [41, 56, 23, 78], 'pollinator habitat audit'],
+  ['Resonance Q-Factor', ['Maple A', 'Spruce B', 'Cedar C', 'Birch D'], [33, 64, 51, 28], 'acoustic violin plate test'],
+  ['Signal Bandwidth (Hz)', ['Park Zone', 'Alley', 'avenue', 'Suburb'], [920, 680, 1140, 540], 'songbird traffic-noise survey'],
+  ['Pollen Taxa Density', ['Stratum 1', 'Stratum 2', 'Stratum 3', 'Stratum 4'], [16, 39, 62, 24], 'lakebed sediment core log'],
+  ['Compressive Index (MPa)', ['Mix 1', 'Mix 2', 'Mix 3', 'Mix 4'], [24, 42, 69, 31], 'mineral marine mortar assay'],
+  ['Dust Runoff Efficiency (%)', ['Coat A', 'Coat B', 'Coat C', 'Coat D'], [47, 63, 94, 55], 'hydrophobic surface wetting test'],
+  ['Waggle Orientation Accuracy (%)', ['Run 1', 'Run 2', 'Run 3', 'Run 4'], [58, 73, 89, 64], 'circadian hive light trial'],
+  ['Heat Retention (Deg C)', ['Slope N', 'Ridge W', 'Pocket E', 'Crest S'], [4, 7, 13, 6], 'alpine cushion microclimate log'],
+  ['Downstream Flow (L/s)', ['Creek A', 'Creek B', 'Creek C', 'Creek D'], [21, 37, 54, 15], 'riparian beaver dam monitoring'],
 ];
 
 function buildReadingTrackChapter(opts) {
@@ -493,34 +501,56 @@ function buildReadingTrackChapter(opts) {
     const [who, subj, detail, concept, titleSummary] = SCIENCE_LIT_PASSAGES[p];
     for (let k = 0; k < 8; k++) {
       const d = diffAt(idx);
-      // Mix Quantitative Data Graph questions (guaranteed >= 30+ figures per bank!)
+      // Mix Quantitative Data Graph & Table Evidence questions (target >= 22% verified figures per bank)
       if (withChartsEvery && (idx % withChartsEvery === 0)) {
-        const g = DATA_GRAPH_SETS[(p + k) % DATA_GRAPH_SETS.length];
+        const g = DATA_GRAPH_SETS[(p * 3 + k) % DATA_GRAPH_SETS.length];
         const [metric, cats, vals, ctxName] = g;
         const maxIdx = vals.indexOf(Math.max(...vals));
         const minIdx = vals.indexOf(Math.min(...vals));
         const diffVal = vals[maxIdx] - vals[minIdx];
-        const textEn = `[${venueLabel} · ${topicId}] To support a report on ${subj} during a ${ctxName}, ${who} compiled the bar chart shown below measuring ${metric}.\n\nWhich statement uses data from the bar graph to best support the claim that ${cats[maxIdx]} achieved the strongest result, outperforming ${cats[minIdx]} by ${diffVal} units?`;
-        const corEn = `${cats[maxIdx]} recorded ${vals[maxIdx]} while ${cats[minIdx]} recorded ${vals[minIdx]}, a difference of ${diffVal}.`;
+        const useTable = (Math.floor(idx / withChartsEvery) % 2 === 1);
+        const textEn = useTable
+          ? `[${venueLabel} · ${topicId}] Investigating ${subj} (${concept}, Set ${p + 1}.${k + 1}), ${who} recorded the comparative measurements in the summary table (${metric}).\n\nWhich conclusion cites data from the table to accurately contrast the highest and lowest performing ${ctxName} cohorts?`
+          : `[${venueLabel} · ${topicId}] To evaluate ${subj} (${concept}, Run ${p + 1}.${k + 1}) during a ${ctxName}, ${who} compiled the bar chart shown below measuring ${metric}.\n\nWhich statement uses data from the bar graph to best support the claim that ${cats[maxIdx]} achieved the strongest result, outperforming ${cats[minIdx]} by ${diffVal} units?`;
+        const corEn = `${cats[maxIdx]} recorded ${vals[maxIdx]} while ${cats[minIdx]} recorded ${vals[minIdx]}, a verified margin of ${diffVal} (${metric}).`;
         const dList = [
-          `${cats[minIdx]} reached ${vals[maxIdx]}, surpassing ${cats[maxIdx]} by ${diffVal}.`,
-          `All four groups posted identical readings near ${vals[1]}.`,
-          `${cats[0]} exceeded ${cats[maxIdx]} by twice the measured total.`,
+          `${cats[minIdx]} reached ${vals[maxIdx]}, surpassing ${cats[maxIdx]} by ${diffVal} in the ${ctxName}.`,
+          `All four ${ctxName} groups posted identical readings clustered near ${vals[1]}.`,
+          `${cats[0]} exceeded ${cats[maxIdx]} by exactly double the measured ${metric} total.`,
         ];
-        const fig = {
-          type: 'bars',
-          title: `${metric} — ${ctxName}`,
-          categories: cats,
-          labels: cats,
-          values: vals,
-        };
-        const figAr = {
-          type: 'bars',
-          title: `مؤشر القياس المقارن (${vals[maxIdx]} كحد أقصى)`,
-          categories: ['الفئة أ', 'الفئة ب', 'الفئة ج', 'الفئة د'],
-          labels: ['الفئة أ', 'الفئة ب', 'الفئة ج', 'الفئة د'],
-          values: vals,
-        };
+        const fig = useTable
+          ? {
+              type: 'table',
+              caption: `${metric} — ${ctxName} (${subj})`,
+              headers: ['Group', metric, 'Rank'],
+              rows: cats.map((cName, ci) => [cName, String(vals[ci]), ci === maxIdx ? 'Highest' : (ci === minIdx ? 'Lowest' : 'Intermediate')]),
+            }
+          : {
+              type: 'bars',
+              title: `${metric} — ${ctxName}`,
+              categories: cats,
+              labels: cats,
+              values: vals,
+            };
+        const figAr = useTable
+          ? {
+              type: 'table',
+              caption: `جدول بيانات ${ctxName} (${vals[maxIdx]} أعلى قيمة)`,
+              headers: ['المجموعة', 'القياس المسجل', 'الترتيب'],
+              rows: [
+                ['الفئة أ', String(vals[0]), 0 === maxIdx ? 'الأعلى' : (0 === minIdx ? 'الأدنى' : 'متوسط')],
+                ['الفئة ب', String(vals[1]), 1 === maxIdx ? 'الأعلى' : (1 === minIdx ? 'الأدنى' : 'متوسط')],
+                ['الفئة ج', String(vals[2]), 2 === maxIdx ? 'الأعلى' : (2 === minIdx ? 'الأدنى' : 'متوسط')],
+                ['الفئة د', String(vals[3]), 3 === maxIdx ? 'الأعلى' : (3 === minIdx ? 'الأدنى' : 'متوسط')],
+              ],
+            }
+          : {
+              type: 'bars',
+              title: `مؤشر القياس المقارن (${vals[maxIdx]} كحد أقصى)`,
+              categories: ['الفئة أ', 'الفئة ب', 'الفئة ج', 'الفئة د'],
+              labels: ['الفئة أ', 'الفئة ب', 'الفئة ج', 'الفئة د'],
+              values: vals,
+            };
         out.push(makeEnRwItem({
           id: `${prefix}-${focusMode}-${String(idx + 1).padStart(3, '0')}`,
           domain,
@@ -530,20 +560,20 @@ function buildReadingTrackChapter(opts) {
           idx,
           ansTarget: idx % 4,
           textEn,
-          arPrompt: 'اعتماداً على الرسم البياني بالأعمدة (bar graph) المرفق، اختر العبارة التي توظف البيانات بدقة لدعم الدعوى:',
+          arPrompt: 'اعتماداً على البيانات الرقمية في الرسم أو الجدول المرفق، اختر العبارة التي توظف الأرقام بدقة لدعم الاستنتاج:',
           corEn,
           distractors: dList.map((x) => [x, x]),
-          solEn: `Reading the bar heights directly shows ${cats[maxIdx]} at ${vals[maxIdx]} and ${cats[minIdx]} at ${vals[minIdx]} (${vals[maxIdx]} − ${vals[minIdx]} = ${diffVal}).`,
-          solAr: `بقراءة ارتفاعات الأعمدة مباشرة نجد أن أعلى قيمة (${vals[maxIdx]}) تتفوق على أدنى قيمة (${vals[minIdx]}) بفارق ${diffVal} نقطة، مما يؤكد الدعوى رقمياً.`,
+          solEn: `Reading the ${useTable ? 'table rows' : 'bar heights'} directly confirms ${cats[maxIdx]} = ${vals[maxIdx]} vs. ${cats[minIdx]} = ${vals[minIdx]} (${vals[maxIdx]} − ${vals[minIdx]} = ${diffVal}). Distractors fail by inverting labels (${cats[minIdx]} vs. ${cats[maxIdx]}), falsely claiming equal outputs, or fabricating unstated multiples.`,
+          solAr: `بقراءة القيم الرقمية مباشرة في ${useTable ? 'الجدول' : 'الأعمدة البيانية'} نجد أن أعلى قيمة (${vals[maxIdx]}) تتفوق على أدنى قيمة (${vals[minIdx]}) بفارق ${diffVal}، مما يثبت الدعوى. أما بقية البدائل فتعكس أسماء الفئات أو تدعي تساوي القيم خلاف المعطيات.`,
           hintsEn: [
-            `Locate the tallest bar (${cats[maxIdx]}) and shortest bar (${cats[minIdx]}) on the chart first.`,
-            'Read exact numerical values before comparing gaps or multiples.',
-            'Eliminate statements that swap category labels or invent unsupported totals.',
+            `Locate the peak value (${cats[maxIdx]} = ${vals[maxIdx]}) and lowest reading (${cats[minIdx]} = ${vals[minIdx]}) first.`,
+            'Compute the exact arithmetic difference before evaluating comparative phrases.',
+            'Eliminate choices that invert group labels or fabricate unmeasured ratios.',
           ],
           hintsAr: [
-            'حدد أطول عمود وأقصر عمود في الرسم البياني المرفق أولاً.',
-            'اقرأ الأرقام الدقيقة لكل فئة واحسب الفرق مباشرة.',
-            'استبعد البدائل التي تعكس أسماء الفئات أو تذكر قيماً غير مطابقة للرسم.',
+            'حدد القيمة الأعلى والقيمة الأدنى من الجدول أو الرسم البياني أولاً.',
+            'احسب الفرق الحسابي المباشر بين القيمتين قبل مقارنة الخيارات.',
+            'استبعد البدائل التي تبدّل بين المجموعات أو تدّعي نسباً غير موجودة بالمعطيات.',
           ],
           figure: fig,
           figure_ar: figAr,
@@ -580,8 +610,8 @@ function buildReadingTrackChapter(opts) {
             `To summarize an unrelated debate regarding nineteenth-century printing costs.`,
             `To assert without evidence that ${who} fabricated earlier archival records.`,
           ];
-          solEn = `The passage introduces ${who}'s findings on ${subj}, explaining how ${concept} accounts for the observed evidence.`;
-          solAr = 'يعرض النص خلاصة بحثية توضح الآلية الفعلية التي تفسر الظاهرة المذكورة وفق شواهد الدراسة، بينما تخرج الخيارات الأخرى إلى تعميمات غير مذكورة.';
+          solEn = `The passage focuses on ${who}'s investigation of ${subj}, showing how ${concept} operates (${detail}). Alternatives distort the text by recommending abandoning field research, dragging in an unrelated topic, or inventing unstated fabrication allegations.`;
+          solAr = 'يعرض النص خلاصة بحثية مركزة توضح الآلية الفعلية التي تفسر الظاهرة المذكورة وفق شواهد الدراسة، بينما تخرج الخيارات الثلاثة الأخرى إلى وقف الدراسات الميدانية أو إقحام موضوع خارجي أو اتهام بلا دليل.';
         } else {
           questionAsk = 'Wait';
           // Cross-text or underlined function!
@@ -592,8 +622,8 @@ function buildReadingTrackChapter(opts) {
             `By arguing that neither field observations nor historical logs exist for ${subj}.`,
             `By claiming that all variables in Text 2 behave identically regardless of context.`,
           ];
-          solEn = `Text 2 specifically identifies how ${detail}, directly refuting Text 1’s claim of random variation.`;
-          solAr = 'يقدم النص الثاني دليلاً عملياً يفسر الظاهرة بآلية محددة ومنضبطة، مما يفنّد فرضية العشوائية المطروحة في النص الأول.';
+          solEn = `Text 2 documents that ${detail}, refuting Text 1’s randomness claim with a mechanistic explanation (${concept}). Other choices fail by conceding to Text 1 unnecessarily or making extreme "neither/all identical" claims contradicted by Text 2.`;
+          solAr = 'يقدم النص الثاني دليلاً عملياً يفسر الظاهرة بآلية محددة ومنضبطة، مما يفنّد فرضية العشوائية المطروحة في النص الأول. بينما تقع البدائل الأخرى في الاستسلام المفرط أو التعميم المطلق المخالف للنص.';
           out.push(makeEnRwItem({
             id: `${prefix}-${focusMode}-${String(idx + 1).padStart(3, '0')}`,
             domain,
@@ -633,8 +663,8 @@ function buildReadingTrackChapter(opts) {
           `${who} concluded that external environment has zero measurable impact on ${subj}.`,
           `Modern technology has permanently eliminated every instance of ${subj}.`,
         ];
-        solEn = `The core statement directly establishes that ${detail}, matching "${titleSummary}".`;
-        solAr = 'تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.';
+        solEn = `The correct statement directly captures that ${detail}, matching "${titleSummary}". Remaining options fail Text-Scope check by insisting past studies needed zero revision, claiming external factors have zero impact, or inventing extreme absolutes ("permanently eliminated every instance").`;
+        solAr = 'تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي. أما البدائل الثلاثة فتسقط في فخ الإطلاق المبالغ فيه (صفر تأثير / زالت تماماً / لم تحتج أي تعديل).';
       } else {
         // Evidence / Rhetorical Inference / Production of Writing
         questionAsk = `Which finding from ${who}'s investigation would most directly support the claim regarding ${concept}?`;
@@ -645,8 +675,8 @@ function buildReadingTrackChapter(opts) {
           `Participants expressed subjective preferences without completing baseline measurements.`,
           `Several unverified blog essays speculated about trends unrelated to ${subj}.`,
         ];
-        solEn = `Comparing an experimental group exhibiting ${concept} directly against a control lacking it isolates the exact causal claim (${detail}).`;
-        solAr = 'الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.';
+        solEn = `Comparing an experimental group exhibiting ${concept} directly against a control group lacking it isolates and validates the causal claim (${detail}). Distractors cite irrelevant budgets, unmeasured subjective preferences, or outside blogs that prove nothing about ${subj}.`;
+        solAr = 'الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بينما تُستبعد البدائل الأخرى لكونها بيانات مالية غير متصلة أو انطباعات غير مقيسة أو تدوينات خارج نطاق الدراسة.';
       }
 
       const fullStem = `${angleVariations[k]}\n\n${questionAsk}`;
@@ -735,8 +765,8 @@ function buildUsageConciseChapter(prefix, domain, topicId) {
         arPrompt: 'اختر التعديل الأصح لغوياً والأكثر إيجازاً دون تكرار أو حشو للعبارة الإنجليزية المحددة:',
         corEn: cor,
         distractors: dists.map((x) => [x, x]),
-        solEn: `"${cor}" eliminates redundancy cleanly. ${ruleEn}`,
-        solAr: `${ruleAr} لذا يمثل البديل "${cor}" الصياغة الرشيقة الخالية من الحشو.`,
+        solEn: `"${cor}" eliminates redundancy while preserving full academic clarity. ${ruleEn} Each competing revision introduces awkward wordiness, duplicated modifiers, or bloated filler words.`,
+        solAr: `${ruleAr} لذا يمثل البديل "${cor}" الصياغة الأوضح والأكثر إيجازاً، بينما تكرر البدائل الأخرى الكلمات ذاتها بلا فائدة دلالية.`,
         hintsEn: [
           'Read the underlined phrase aloud and look for two words expressing the exact same meaning.',
           'On ACT/EST Writing, when all options are grammatical and preserve meaning, prefer the shortest clear wording.',
@@ -787,8 +817,8 @@ function buildProductionOrgChapter(prefix, domain, topicId) {
         arPrompt: 'حدد ما إذا كان ينبغي على الكاتب إضافة الجملة أو حذفها مع التعليل المنطقي الصحيح:',
         corEn: cor,
         distractors: dists.map((x) => [x, x]),
-        solEn: `Check passage relevance carefully: "${cor}" accurately judges BOTH the decision (Yes vs. No) and the actual content/purpose reason.`,
-        solAr: 'لحل أسئلة الإضافة والحذف بدقة، نفحص الأمرين معاً: القرار (نعم أم لا) والتعليل (هل يخدم هدف الفقرة فعلاً أم يخرج عن محورها؟).',
+        solEn: `Check BOTH passage relevance and factual justification: "${cor}" matches the paragraph’s controlling topic and accurately evaluates the proposed addition or deletion. Each distractor selects the wrong Yes/No verdict or attaches a false reason.`,
+        solAr: 'لحل أسئلة الإضافة والحذف في الإنتاج الكتابي بدقة، نفحص الأمرين معاً: القرار (نعم أم لا) والتعليل (هل يخدم هدف الفقرة فعلاً أم يخرج عن محورها؟)، وبذلك نستبعد البدائل ذات القرار المعكوس أو التعليل المضلّل.',
         hintsEn: [
           'Identify the exact main topic sentence of the paragraph first.',
           'First decide whether the proposed sentence supports focus (Yes) or blurs focus (No).',
@@ -811,8 +841,8 @@ function buildSatRwAboutChapter() {
   const out = [];
   for (let i = 0; i < 160; i++) {
     const d = diffAt(i);
-    if (i % 4 === 0) {
-      const q = Math.floor(i / 4);
+    if (i % 3 === 0) {
+      const q = Math.floor(i / 3);
       const m1Time = 32;
       const qRead = 11 + (q % 8);
       const secStd = 35 + Math.floor(q / 8) * 5;
@@ -848,12 +878,12 @@ function buildSatRwAboutChapter() {
         diff: d,
         idx: i,
         ansTarget: i % 4,
-        textEn: `In a 32-minute Digital SAT Reading & Writing module (table shown), a student answers ${27 - qRead} Standard English Conventions & Transitions items at ${secStd} seconds each. Approximately how many seconds per question remain for the ${qRead} denser reading items?`,
+        textEn: `In a 32-minute Digital SAT Reading & Writing module (table shown, trial ${q + 1}), a student answers ${27 - qRead} Standard English Conventions & Transitions items at ${secStd} seconds each. Approximately how many seconds per question remain for the ${qRead} denser reading items?`,
         arPrompt: 'اعتماداً على جدول التوقيت الموضح لوحدة SAT Reading & Writing البالغة ٣٢ دقيقة (٢٧ سؤالاً)، احسب الزمن المتاح لكل سؤال من أسئلة المقروء:',
         corEn,
         distractors: dists.map((x) => [x, x]),
-        solEn: `Total time is 32 × 60 = 1,920 s. Rapid items use ${27 - qRead} × ${secStd} = ${(27 - qRead) * secStd} s, leaving ${remSec} s across ${qRead} passages: ${remSec} / ${qRead} ≈ ${perRead} seconds per item.`,
-        solAr: `إجمالي الزمن ١٩٢٠ ثانية. بعد خصم ${(27 - qRead) * secStd} ثانية للأسئلة السريعة يتبقى ${remSec} ثانية لـ ${qRead} نصوص، أي قرابة ${perRead} ثانية للسؤال.`,
+        solEn: `Convert 32 minutes to 32 × 60 = 1,920 s. Rapid Conventions & Transitions items use ${27 - qRead} × ${secStd} = ${(27 - qRead) * secStd} s, leaving ${remSec} s across ${qRead} reading items: ${remSec} / ${qRead} ≈ ${perRead} seconds per item. Distractors fail by forgetting to subtract ${(27 - qRead) * secStd} s or miscomputing the quotient.`,
+        solAr: `نحوّل ٣٢ دقيقة إلى ١٩٢٠ ثانية أولاً. وبعد خصم ${(27 - qRead) * secStd} ثانية المخصصة لأسئلة القواعد والانتقالات يتبقى ${remSec} ثانية لـ ${qRead} نصوص، أي قرابة ${perRead} ثانية لكل سؤال قراءة؛ بينما تخطئ البدائل الأخرى بسبب عدم خصم زمن القواعد أو خطأ القسمة.`,
         hintsEn: [
           'Convert 32 minutes into 1,920 total seconds first.',
           `Subtract ${(27 - qRead) * secStd} seconds used by Conventions & Transitions from 1,920.`,
@@ -916,8 +946,8 @@ function buildActOrEstAboutChapter(prefix, domain, topicId, totalMins, totalQs, 
   const out = [];
   for (let i = 0; i < 160; i++) {
     const d = diffAt(i);
-    if (i % 4 === 0) {
-      const q = Math.floor(i / 4);
+    if (i % 3 === 0) {
+      const q = Math.floor(i / 3);
       const focusUnits = ['Prose Fiction', 'Social Science', 'Humanities', 'Natural Science', 'Paired Passages', 'Historical Source', 'Literary Memoir', 'Science Critique'];
       const focusUnit = focusUnits[q % 8];
       const reserve = 2 + Math.floor(q / 8);
@@ -950,12 +980,12 @@ function buildActOrEstAboutChapter(prefix, domain, topicId, totalMins, totalQs, 
         diff: d,
         idx: i,
         ansTarget: i % 4,
-        textEn: `Referring to the ${examName} timing bar graph (${focusUnit} block), the Reading section allocates ${readMins} minutes across ${readQs} questions. If a test-taker reserves ${reserve} minutes for final answer verification, approximately how many seconds remain per Reading question?`,
+        textEn: `Referring to the ${examName} timing bar graph (${focusUnit} block, trial ${q + 1}), the Reading section allocates ${readMins} minutes across ${readQs} questions. If a test-taker reserves ${reserve} minutes for final answer verification, approximately how many seconds remain per Reading question?`,
         arPrompt: 'استناداً إلى الرسم البياني الموضح لزمن قسمي الاختبار، احسب متوسط الثواني المتاحة لكل سؤال في قسم القراءة بعد خصم زمن المراجعة:',
         corEn,
         distractors: dists.map((x) => [x, x]),
-        solEn: `Subtract ${reserve} review minutes from ${readMins} minutes to get ${readMins - reserve} minutes (${(readMins - reserve) * 60} seconds). Dividing evenly by ${readQs} questions yields ≈ ${netReadSec} seconds per item.`,
-        solAr: `نطرح ${reserve} دقيقة للمراجعة من ${readMins} دقيقة ليتبقى ${readMins - reserve} دقيقة (${(readMins - reserve) * 60} ثانية)، وبقسمتها على ${readQs} سؤالاً نحصل على قرابة ${netReadSec} ثانية لكل سؤال.`,
+        solEn: `Subtract ${reserve} review minutes from the ${readMins}-minute Reading budget to get ${readMins - reserve} minutes (${(readMins - reserve) * 60} seconds). Dividing evenly across ${readQs} Reading questions yields ≈ ${netReadSec} seconds per item; distracting timings fail to reserve review minutes or misdivide across total items.`,
+        solAr: `نطرح ${reserve} دقيقة للمراجعة من إجمالي ${readMins} دقيقة لقسم القراءة ليتبقى ${readMins - reserve} دقيقة (${(readMins - reserve) * 60} ثانية)، وبقسمتها على ${readQs} سؤالاً نحصل على قرابة ${netReadSec} ثانية لكل سؤال، بخلاف البدائل التي تغفل زمن المراجعة.`,
         hintsEn: [
           `Read the Reading bar height (${readMins} minutes) and subtract the ${reserve}-minute verification buffer.`,
           `Convert the remaining ${readMins - reserve} minutes into seconds (× 60).`,
@@ -987,8 +1017,8 @@ function buildActOrEstAboutChapter(prefix, domain, topicId, totalMins, totalQs, 
         arPrompt: 'اختر الاستراتيجية القياسية الصحيحة لتحقيق أعلى دقة واستثمار للوقت في القسم الأدبي:',
         corEn: rulePair[0],
         distractors: rulePair[1].map((x) => [x, x]),
-        solEn: `${examName} has zero negative guessing penalty and anchors Reading/Writing items directly to stated evidence and Standard English conciseness.`,
-        solAr: 'لا يوجد خصم على الإجابة الخاطئة في الاختبار، كما تستند جميع الأسئلة إلى الدليل المباشر من النص والقواعد التحريرية الدقيقة.',
+        solEn: `${examName} applies zero negative guessing penalty and grounds every correct Reading or Writing answer strictly in textual evidence, clause logic, and Standard English conciseness—unlike shortcuts such as skimming single words, leaving tough blanks, or picking the wordiest option.`,
+        solAr: 'لا يفرض الاختبار خصماً على الإجابة الخاطئة، وتستند الإجابات الصحيحة فيه حصراً إلى الشواهد النصية المباشرة والقواعد النحوية والإيجاز، مما يبطل استراتيجيات التخمين السطحي أو ترك الأسئلة الصعبة فارغة.',
         hintsEn: [
           'Remember how standardized English & Reading rubrics treat blank items vs. educated guesses.',
           'Consider whether outside knowledge or passage evidence governs correctness.',
@@ -1010,9 +1040,9 @@ function buildAllSatrw() {
   return [].concat(
     buildSatRwAboutChapter(),
     buildSatRwWordsContext(),
-    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Craft and Structure', topicId: 'satrw-structure-purpose', focusMode: 'structure', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Information and Ideas', topicId: 'satrw-central-ideas', focusMode: 'central', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Information and Ideas', topicId: 'satrw-evidence-inf', focusMode: 'evidence', withChartsEvery: 4 }),
+    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Craft and Structure', topicId: 'satrw-structure-purpose', focusMode: 'structure', withChartsEvery: 4 }),
+    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Information and Ideas', topicId: 'satrw-central-ideas', focusMode: 'central', withChartsEvery: 3 }),
+    buildReadingTrackChapter({ prefix: 'satrw', domain: 'Information and Ideas', topicId: 'satrw-evidence-inf', focusMode: 'evidence', withChartsEvery: 2 }),
     buildGrammarBoundaryChapter('satrw', 'Standard English Conventions', 'satrw-conventions-bounds', 'قواعد حدود الجمل والترقيم في SAT'),
     buildGrammarFormsChapter('satrw', 'Standard English Conventions', 'satrw-conventions-forms', ['For Digital SAT grammar clarity,', 'Across college-level writing edits,', 'In peer-reviewed syntax checks,', 'During module conventions review,', 'Across scholarly prose samples,', 'When editing laboratory summaries,', 'Evaluating museum catalog prose,', 'Following Standard English rules,']),
     buildTransitionAndSyntaxItems('satrw', 'Expression of Ideas', 'satrw-rhetorical-trans', 'Digital SAT Synthesis')
@@ -1026,19 +1056,19 @@ function buildAllActer() {
     buildGrammarFormsChapter('acter', 'Conventions of Standard English', 'acter-punctuation', ['In ACT punctuation & mechanics drills,', 'Across humanities essay revisions,', 'Reviewing historical feature drafts,', 'During editorial mechanics editing,', 'In ACT Standard English checks,', 'Checking clause & verb precision,', 'When polishing literary memoirs,', 'In field-report syntax editing,']),
     buildUsageConciseChapter('acter', 'Knowledge of Language', 'acter-usage-style'),
     buildProductionOrgChapter('acter', 'Production of Writing', 'acter-production-org'),
-    buildReadingTrackChapter({ prefix: 'acter', domain: 'Key Ideas and Details', topicId: 'acter-key-ideas', focusMode: 'key', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'acter', domain: 'Craft and Structure', topicId: 'acter-craft-structure', focusMode: 'craft', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'acter', domain: 'Integration of Knowledge and Ideas', topicId: 'acter-integration-paired', focusMode: 'evidence', withChartsEvery: 5 })
+    buildReadingTrackChapter({ prefix: 'acter', domain: 'Key Ideas and Details', topicId: 'acter-key-ideas', focusMode: 'key', withChartsEvery: 3 }),
+    buildReadingTrackChapter({ prefix: 'acter', domain: 'Craft and Structure', topicId: 'acter-craft-structure', focusMode: 'craft', withChartsEvery: 4 }),
+    buildReadingTrackChapter({ prefix: 'acter', domain: 'Integration of Knowledge and Ideas', topicId: 'acter-integration-paired', focusMode: 'evidence', withChartsEvery: 2 })
   );
 }
 
 function buildAllEstlw() {
   return [].concat(
     buildActOrEstAboutChapter('estlw', 'EST I Literacy Strategy & Timing', 'estlw-about', 100, 96, 'EST I Literacy (Reading & Writing)'),
-    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Information & Ideas', topicId: 'estlw-reading-ideas', focusMode: 'ideas', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Quantitative Evidence', topicId: 'estlw-reading-evidence', focusMode: 'evidence', withChartsEvery: 4 }),
-    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Craft & Rhetoric', topicId: 'estlw-reading-rhetoric', focusMode: 'craft', withChartsEvery: 0 }),
-    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Paired Passages', topicId: 'estlw-reading-paired', focusMode: 'structure', withChartsEvery: 0 }),
+    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Information & Ideas', topicId: 'estlw-reading-ideas', focusMode: 'ideas', withChartsEvery: 3 }),
+    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Quantitative Evidence', topicId: 'estlw-reading-evidence', focusMode: 'evidence', withChartsEvery: 2 }),
+    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Craft & Rhetoric', topicId: 'estlw-reading-rhetoric', focusMode: 'craft', withChartsEvery: 4 }),
+    buildReadingTrackChapter({ prefix: 'estlw', domain: 'Literacy I — Paired Passages', topicId: 'estlw-reading-paired', focusMode: 'structure', withChartsEvery: 4 }),
     buildUsageConciseChapter('estlw', 'Literacy II — Expression & Transitions', 'estlw-writing-expression'),
     buildGrammarFormsChapter('estlw', 'Literacy II — Grammar & Usage', 'estlw-writing-conventions', ['In EST Literacy II grammar drills,', 'Across academic essay editing,', 'Reviewing scientific passage drafts,', 'During regional exam writing edits,', 'For EST I standard verb concord,', 'Inspecting formal essay transitions,', 'When revising university essays,', 'Following EST English conventions,']),
     buildGrammarBoundaryChapter('estlw', 'Literacy II — Punctuation & Boundaries', 'estlw-writing-punctuation', 'الترقيم وحدود الجمل في EST Literacy II')

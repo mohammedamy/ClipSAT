@@ -494,22 +494,61 @@ function buildFlashcardsFromContent(trackId) {
   const cards = [];
   for (const chId of meta.chapterOrder) {
     const ch = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', trackId, `${chId}.json`), 'utf8'));
+    const chCards = [];
+    const seenFront = new Set();
+    const pushCard = (tag, f, fAr, b, bAr) => {
+      const fClean = stripTags(f).replace(/^[●📐💡⚠️🔍]\s*/u, '').trim();
+      const fArClean = stripTags(fAr || fClean).replace(/^[●📐💡⚠️🔍]\s*/u, '').trim();
+      const bStr = String(b || '').trim();
+      const bArStr = String(bAr || bStr).trim();
+      if (!fClean || !bStr || seenFront.has(fClean.toLowerCase())) return;
+      seenFront.add(fClean.toLowerCase());
+      chCards.push({
+        id: `${trackId}:${chId}:${tag}:${cards.length + chCards.length}`,
+        ch: chId,
+        chEn: stripTags(ch.title.en),
+        chAr: stripTags(ch.title.ar),
+        tag,
+        f: fClean,
+        f_ar: fArClean,
+        b: bStr,
+        b_ar: bArStr,
+      });
+    };
+
     for (const blk of ch.content.blocks || []) {
-      if (blk.kind === 'callout' && (blk.style === 'def' || blk.style === 'thm')) {
-        const tag = blk.style === 'def' ? 'Definition' : 'Theorem';
-        cards.push({
-          id: `${trackId}:${chId}:${tag}:${cards.length}`,
-          ch: chId,
-          chEn: stripTags(ch.title.en),
-          chAr: stripTags(ch.title.ar),
-          tag,
-          f: stripTags(blk.label.en).replace(/^[●📐]\s*/, ''),
-          f_ar: stripTags(blk.label.ar).replace(/^[●📐]\s*/, ''),
-          b: blk.body.en,
-          b_ar: blk.body.ar,
-        });
+      if (blk.kind === 'callout' && ['def', 'thm', 'pf', 'tip', 'warn'].includes(blk.style)) {
+        const tag = blk.style === 'def' ? 'Definition' : (blk.style === 'thm' ? 'Theorem' : (blk.style === 'tip' ? 'Strategy' : 'Rule'));
+        pushCard(tag, blk.label.en, blk.label.ar, blk.body.en, blk.body.ar);
+      } else if (blk.kind === 'cards' && Array.isArray(blk.items)) {
+        for (const it of blk.items) {
+          if (it && it.label && it.value) {
+            pushCard('Key Rule', it.label.en, it.label.ar, it.value.en, it.value.ar);
+          }
+        }
       }
     }
+    for (const blk of ch.content.blocks || []) {
+      if (chCards.length >= 6) break;
+      if (blk.kind === 'table' && Array.isArray(blk.rows)) {
+        for (const row of blk.rows) {
+          if (chCards.length >= 6) break;
+          if (!Array.isArray(row) || row.length < 3) continue;
+          const col0 = row[0] && row[0].en ? row[0] : null;
+          const col1 = row[1] && row[1].en ? row[1] : null;
+          const colLast = row[row.length - 1] && row[row.length - 1].en ? row[row.length - 1] : null;
+          if (!col0 || !col1 || !colLast) continue;
+          pushCard(
+            'Trap Check',
+            `${col0.en} (${col1.en})`,
+            `${col0.ar || col0.en} (${col1.ar || col1.en})`,
+            colLast.en,
+            colLast.ar || colLast.en
+          );
+        }
+      }
+    }
+    cards.push(...chCards.slice(0, 6));
   }
   const outDir = path.join(ROOT, 'public', 'data', 'flashcards');
   fs.mkdirSync(outDir, { recursive: true });

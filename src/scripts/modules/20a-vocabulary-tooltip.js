@@ -529,6 +529,68 @@
       ar: 'الاستقراء الرياضي',
       arDef: 'أسلوب برهان رياضي يُثبت صحة خاصية لجميع الأعداد الطبيعية بإثبات خطوة الأساس والخطوة الاستقرائية.',
       domain: 'combinatorics'
+    },
+
+    /* ── English Reading, Rhetoric & Standard English Conventions ── */
+    'appositive': {
+      en: 'A noun or noun phrase placed beside another noun to rename or explain it; nonrestrictive appositives are enclosed in matching commas or em-dashes.',
+      ar: 'البدل التفسيري (Appositive)',
+      arDef: 'عبارة اسمية تشرح اسماً قبلها؛ وتُحاط بفاصلتين أو شرطتين طويلتين متماثلتين إذا كانت إضافية غير مقيدة للمعنى الأساسي.',
+      domain: 'englishrw'
+    },
+    'comma splice': {
+      en: 'A punctuation error created by joining two independent clauses with only a comma; fix with a period, semicolon (;), or comma + FANBOYS conjunction.',
+      ar: 'وصل جملتين بفاصلة فقط (Comma Splice)',
+      arDef: 'خطأ ترقيمي شائع ينشأ عن ربط جملتين مستقلتين بفاصلة دون أداة عطف؛ ويُصحح بنقطة أو فاصلة منقوطة أو فاصلة مع أداة عطف (FANBOYS).',
+      domain: 'englishrw'
+    },
+    'dangling modifier': {
+      en: 'An introductory descriptive phrase whose implied subject does not immediately follow the opening comma as the sentence’s grammatical subject.',
+      ar: 'الواصف المعلّق (Dangling Modifier)',
+      arDef: 'عبارة استهلالية تصف فاعلاً لا يرد مباشرةً بعد الفاصلة كفاعل حقيقي للجملة الرئيسة، مما يسبب غموضاً نحوياً.',
+      domain: 'englishrw'
+    },
+    'semicolon': {
+      en: 'Punctuation mark (;) used to link two closely related independent clauses (IC; IC) or before conjunctive adverbs like however and moreover.',
+      ar: 'الفاصلة المنقوطة (Semicolon)',
+      arDef: 'علامة ترقيم (;) تفصل بين جملتين تامتين مستقلتين مترابطتين معنوياً، أو تسبق ظروف الانتقال مثل however و therefore بين جملتين كاملتين.',
+      domain: 'englishrw'
+    },
+    'parallelism': {
+      en: 'Maintaining identical grammatical structure (infinitives, gerunds, or finite verbs) across items in a list or correlative pairs (not only... but also).',
+      ar: 'التوازي النحوي (Parallelism)',
+      arDef: 'توحيد الصيغة الصرفية والنحوية للعناصر المتعاطفة في السلسلة الواحدة أو التراكيب المتقابلة لضمان سلامة الجملة.',
+      domain: 'englishrw'
+    },
+    'rhetorical synthesis': {
+      en: 'A writing task requiring selecting and combining specific bulleted research notes to accomplish a stated rhetorical goal without adding unsupported claims.',
+      ar: 'التوليف البلاغي للملاحظات (Rhetorical Synthesis)',
+      arDef: 'مهارة دمج معلومات منتقاة من ملاحظات بحثية في جملة واحدة موجزة تنفّذ الغرض البلاغي المطلوب في السؤال بدقة.',
+      domain: 'englishrw'
+    },
+    'inference': {
+      en: 'A conclusion logically necessitated by explicit statements and premises in the passage without extrapolating extreme absolutes.',
+      ar: 'الاستنتاج المنطقي النصي (Inference)',
+      arDef: 'خلاصة يلزم صحتها عقلياً من المعطيات الصريحة في النص مباشرةً دون تعميمات مبالغ فيها أو استيراد معلومات خارجية.',
+      domain: 'englishrw'
+    },
+    'paired passage': {
+      en: 'Two related short excerpts (Text 1 & Text 2) compared on agreement, qualification, methodology critique, or counterclaim response.',
+      ar: 'النصوص المزدوجة المتقابلة (Paired Passages)',
+      arDef: 'مقطعان مترابطان حول قضية واحدة يُقاس فيهما مدى اتفاق الباحثين أو اختلافهما أو كيفية ردّ النص الثاني على الأول.',
+      domain: 'englishrw'
+    },
+    'tone': {
+      en: 'The author’s measurable attitude toward a subject (analytical, skeptical, laudatory, cautious) revealed by diction and qualifier words.',
+      ar: 'النبرة والموقف الأسلوبي (Tone)',
+      arDef: 'موقف الكاتب القابل للقياس تجاه الموضوع (تحليلي، متحفظ، نقدي، مؤيد) كما يظهر من اختيار الألفاظ وأدوات الحصر.',
+      domain: 'englishrw'
+    },
+    'nonrestrictive clause': {
+      en: 'A supplementary clause adding extra non-essential detail (typically introduced by "which") set off by matching commas so deletion preserves core sentence sense.',
+      ar: 'العبارة الإضافية غير المقيّدة (Nonrestrictive)',
+      arDef: 'عبارة توضيحية يمكن حذفها دون إخلال بالمعنى الجوهري للجملة، وتُفصل بفاصلتين مع اسم الموصول which.',
+      domain: 'englishrw'
     }
   };
 

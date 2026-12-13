@@ -66,12 +66,13 @@
   </div>
   {% else %}
   <p>{{ bl.text(info.introText) }}</p>
+  {% endif %}
 
   <div class="dl-grid">
     <div class="dl">
       <div class="di">{{ bl.text({"en": "PDF · ready now", "ar": "ملف PDF · جاهز الآن"}) }}</div>
-      <h4>{{ bl.text(info.pdfCardTitle) }}</h4>
-      <p>{{ bl.text(info.pdfCardDescription) }}</p>
+      <h4>{% if info.pdfCardTitle %}{{ bl.text(info.pdfCardTitle) }}{% else %}{{ bl.text({"en": "Course Notes &amp; Practice PDF", "ar": "ملخصات وتدريبات المسار بصيغة PDF"}) }}{% endif %}</h4>
+      <p>{% if info.pdfCardDescription %}{{ bl.text(info.pdfCardDescription) }}{% else %}{{ bl.text({"en": "Print clean ClipSAT-branded lessons, formulas, and worked examples for classroom handouts or offline review.", "ar": "اطبع الدروس والقوانين والأمثلة المحلولة بتنسيق ClipSAT المعتمد للمراجعة الصفية أو المنزلية."}) }}{% endif %}</p>
       <button class="btn primary" onclick="window.print()">{{ bl.text({"en": "Print / Save as PDF ↓", "ar": "طباعة / حفظ كـ PDF ↓"}) }}</button>
     </div>
 
@@ -79,7 +80,7 @@
     <div class="dl">
       <div class="di">{% if info.docxCardLabel %}{{ bl.text(info.docxCardLabel) }}{% else %}{{ bl.text({"en": "DOCX · on request", "ar": "ملف وورد DOCX"}) }}{% endif %}</div>
       <h4>{% if info.docxCardTitle %}{{ bl.text(info.docxCardTitle) }}{% else %}{{ bl.text({"en": "Native Word packet", "ar": "ملزمة Word قابلة للتعديل"}) }}{% endif %}</h4>
-      <p>{{ bl.text(info.docxCardDescription) }}</p>
+      <p>{% if info.docxCardDescription %}{{ bl.text(info.docxCardDescription) }}{% else %}{{ bl.text({"en": "Export an editable Word (.docx) handout with native Office equations and classroom figures.", "ar": "نزّل ملف وورد (.docx) قابلاً للتعديل مع المعادلات والرسوم الصفية."}) }}{% endif %}</p>
       <button class="btn amber" onclick="var b=this;window._ensureCSExport().then(function(){window.CSExport.downloadChapterDocx(b)})">{{ bl.text({"en": "📄 Download .docx ↓", "ar": "📄 تنزيل ملف .docx ↓"}) }}</button>
       <button class="btn" style="background:#1a1a2e;color:#fff" onclick="window._ensureCSExport().then(function(){window.CSExport.printActiveChapter()}).catch(function(){window.print()})">{{ bl.text({"en": "🖨 Print Chapter", "ar": "🖨 طباعة الفصل"}) }}</button>
     </div>
@@ -101,7 +102,23 @@
     </div>
     {% endif %}
 
-    {% if courseMeta.officialLinks and courseMeta.officialLinks.length and not (siteConfig and siteConfig.standaloneAndroid) %}{{ ppCard() }}{% endif %}
+    {% if info.variant != 'ib' and courseMeta.officialLinks and courseMeta.officialLinks.length and not (siteConfig and siteConfig.standaloneAndroid) %}{{ ppCard() }}{% endif %}
+  </div>
+
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}
+  <div class="cs-teacher-print-bar" role="region" aria-label="{{ bl.text({"en": "Educator Printables Toolkit", "ar": "حقيبة المطبوعات والأدوات التعليمية للمعلم"}) }}">
+    <div class="cs-tpb-head">
+      <span class="cs-tpb-badge">{{ bl.text({"en": "👩‍🏫 Teacher Printables · All Formats Ready", "ar": "👩‍🏫 مطبوعات المعلم · جاهزة بجميع الصيغ"}) }}</span>
+      <span class="cs-tpb-sub">{{ bl.text({"en": "Instant chapter packets, editable Word handouts, lesson plans, custom exams & formula sheets:", "ar": "تصدير فوري لملازم الفصول، ملفات وورد قابلة للتعديل، خطط الدروس، الاختبارات المخصصة وأوراق القوانين:"}) }}</span>
+    </div>
+    <div class="cs-tpb-actions">
+      <button type="button" class="btn primary" onclick="window._ensureCSExport().then(function(){window.CSExport.printActiveChapter()}).catch(function(){window.print()})">{{ bl.text({"en": "🖨 Print Chapter PDF", "ar": "🖨 طباعة الفصل PDF"}) }}</button>
+      <button type="button" class="btn amber" onclick="var b=this;window._ensureCSExport().then(function(){window.CSExport.downloadChapterDocx(b)})">{{ bl.text({"en": "📝 Word (.docx)", "ar": "📝 ملف وورد (.docx)"}) }}</button>
+      <button type="button" class="btn ghost" onclick="(window._ensureTeacherMode?window._ensureTeacherMode():Promise.resolve()).then(function(){if(window.CSTeacher&&window.CSTeacher.printLessonPlan)window.CSTeacher.printLessonPlan()})">{{ bl.text({"en": "📋 Lesson Plan PDF", "ar": "📋 خطة الدرس PDF"}) }}</button>
+      <button type="button" class="btn ghost" onclick="var tg=document.getElementById('{{ trackId }}-testgen')||document.querySelector('.testgen');if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'})">{{ bl.text({"en": "🎯 Custom Exam + Key", "ar": "🎯 اختبار مخصص + المفتاح"}) }}</button>
+      <button type="button" class="btn ghost" onclick="window.openFormulaModal&&window.openFormulaModal()">{{ bl.text({"en": "📐 Printable Rules / Formulas", "ar": "📐 طباعة القوانين والقواعد"}) }}</button>
+      <button type="button" class="btn ghost" onclick="var wl=document.querySelector('#{{ sectionId }} .worksheet-library');if(wl)wl.scrollIntoView({behavior:'smooth',block:'start'})">{{ bl.text({"en": "📚 Worksheets &amp; Full Exams", "ar": "📚 أوراق العمل والاختبارات"}) }}</button>
+    </div>
   </div>
   {% endif %}
 
@@ -161,7 +178,7 @@
   <h3 style="margin-top:26px">{{ bl.text({"en": "Complete English GAT & SAAT Books 1–11 (11,471 Questions · Interactive CBT + PDF & DOCX)", "ar": "جميع كتب القدرات والتحصيلي باللغة الإنجليزية (11,471 سؤالًا · محاكي CBT + PDF و Word)"}) }}</h3>
   <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Full interactive CBT access and downloadable PDF/DOCX packs for Qudrat GAT Books 1–7 (8,072 Qs) and Tahsili SAAT Parts 1–4 (3,399 Qs).", "ar": "وصول كامل إلى جميع كتب القدرات (1–7) والتحصيلي (1–4) عبر محاكي CBT وملفات PDF و Word."}) }}</p>
   {% include "partials/book-packs-grid.njk" %}
-  {% elif trackId in ['est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat'] %}
+  {% elif trackId in ['est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'satrw', 'acter', 'estlw'] %}
   <h3 style="margin-top:26px">{{ bl.text({"en": "Complete ClipSAT Branded Preparation Book & 20 Practice Exams (CBT + PDF & DOCX)", "ar": "الكتاب الشامل للتأسيس و20 نموذج اختبار كامل بهوية ClipSAT (محاكي CBT + PDF و Word)"}) }}</h3>
   <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Solve every chapter practice question and all 20 full-length Model Tests interactively inside the CBT simulator or download the printable ClipSAT PDF & editable Word (.docx) editions.", "ar": "تدرّب على جميع أسئلة الفصول والنماذج الـ 20 الكاملة داخل محاكي الاختبار CBT أو نزّل النسخ المطبوعة بصيغتي PDF و Word القابلة للتعديل."}) }}</p>
   {% include "partials/book-packs-grid.njk" %}

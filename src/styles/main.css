@@ -9624,6 +9624,7 @@ body.dark #fsb-toggle:hover {
 #formula-sidebar.open {
   width: min(300px, 86vw);
   overflow: hidden;
+  z-index: 10050;
 }
 
 #formula-sidebar.open~#fsb-toggle,
@@ -15068,6 +15069,39 @@ body.dark .formula-header {
   gap: 8px;
 }
 
+.formula-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.formula-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--indigo, #132746);
+  background: var(--panel, #fff);
+  color: var(--indigo, #132746);
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formula-print-btn:hover {
+  background: var(--indigo, #132746);
+  color: #fff;
+}
+
+body.dark .formula-print-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
 .formula-close {
   background: none;
   border: none;
@@ -15257,7 +15291,40 @@ body.dark .formula-card {
   }
 
   .glossary-close,
-  .formula-close {
+  .formula-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.formula-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--indigo, #132746);
+  background: var(--panel, #fff);
+  color: var(--indigo, #132746);
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formula-print-btn:hover {
+  background: var(--indigo, #132746);
+  color: #fff;
+}
+
+body.dark .formula-print-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.formula-close {
     min-width: 44px;
     min-height: 44px;
     display: inline-flex;
@@ -25396,6 +25463,61 @@ body.dark .cs-chapter-frq-solution summary {
 [data-dark="1"] .cs-sat-pack-card h4,
 .dark .cs-sat-pack-card h4 {
   color: #f8fafc;
+}
+
+.cs-teacher-print-bar {
+  background: var(--paper-2, #f8fafc);
+  border: 1.5px solid var(--border, #cbd5e1);
+  border-inline-start: 4px solid var(--indigo, #132746);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-tpb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-tpb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--indigo, #132746);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.cs-tpb-sub {
+  font-size: .84rem;
+  color: var(--muted, #475569);
+}
+
+.cs-tpb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-tpb-actions .btn {
+  min-height: 40px;
+  font-size: .82rem;
+}
+
+body.dark .cs-teacher-print-bar {
+  background: var(--surface-2, #192132);
+  border-color: var(--border, #334155);
+}
+
+body.dark .cs-tpb-sub {
+  color: #cbd5e1;
 }
 
 .cbt-show-sm {
