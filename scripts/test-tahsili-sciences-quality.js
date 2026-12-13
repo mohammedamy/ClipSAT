@@ -338,10 +338,10 @@ const homeHtml = fs.readFileSync(path.join(ROOT, 'src/_includes/tracks/home.html
 const mainCss = fs.readFileSync(path.join(ROOT, 'src/styles/main.css'), 'utf8');
 const buildJs = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
 
-// Verify monolingual verbal guards stay strictly scoped to qudratv & pgatv
-assert(/function _isVerbalMono\(v\)\{\s*return v==='qudratv'\|\|v==='pgatv';\s*\}/.test(examCode), '02b-bank-exam.js _isVerbalMono must remain qudratv/pgatv only so SAAT Sciences retain dual-language mode');
+// Verify SAAT Sciences are NOT treated as monolingual verbal tracks
+assert(/function _isVerbalMono\(v\)\{[^}]*\}/.test(examCode) && !/tahphys|tahchem|tahbio/.test(examCode.match(/function _isVerbalMono\(v\)\{[^}]*\}/)[0]), '02b-bank-exam.js _isVerbalMono must exclude SAAT Sciences so they retain dual-language mode');
 assert(!/qudratv.*tahphys|qudratv.*tahchem|qudratv.*tahbio/.test(printLangCode), '02d-exam-print-and-lang.js must not strip dual-language from SAAT Sciences');
-assert(/var _isVerbal = \(trackId === 'qudratv' \|\| trackId === 'pgatv'\)/.test(tgCode), '05-test-generator must keep _isVerbal scoped to qudratv/pgatv only');
+assert(/var _isVerbal = \([^)]+\)/.test(tgCode) && !/tahphys|tahchem|tahbio/.test(tgCode.match(/var _isVerbal = \([^)]+\)/)[0]), '05-test-generator _isVerbal must exclude SAAT Sciences');
 
 for (const spec of TRACK_SPECS) {
   const t = spec.id;

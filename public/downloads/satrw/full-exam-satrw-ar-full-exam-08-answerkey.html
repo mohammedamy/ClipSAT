@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital SAT Reading &amp; Writing — Full 2-Module Simulation — مفتاح الإجابة والحلول النموذجية #8 | ClipSAT</title>
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <style>
+@page { margin: 18mm 16mm 20mm 16mm; }
+@page :first { margin-top: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0; background: #f1f5f9;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0f172a; font-size: 10.5pt; line-height: 1.58;
+}
+body[dir="rtl"] {
+  direction: rtl; text-align: right;
+  font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+}
+/* Prevent splitting inline equations across lines */
+.katex {
+  white-space: nowrap !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-size: 1.03em;
+}
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  margin: 8pt 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.page-shell {
+  max-width: 210mm; margin: 20px auto 40px; background: #fff;
+  padding: 18mm 16mm 20mm; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  border-radius: 6px; position: relative;
+}
+@media print {
+  body { background: #fff; }
+  .page-shell { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .no-print { display: none !important; }
+}
+/* Floating Action Bar */
+.print-toolbar {
+  position: sticky; top: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #0f172a; color: #fff; padding: 10px 20px;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.print-toolbar .pt-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.print-toolbar .pt-brand img { height: 26px; width: auto; border-radius: 4px; background: #fff; padding: 2px; }
+.print-toolbar .pt-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pt-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 5px; font-weight: 700; font-size: 12.5px;
+  text-decoration: none; cursor: pointer; border: none; transition: opacity 0.15s;
+}
+.pt-btn:hover { opacity: 0.92; }
+.pt-btn-primary { background: #f59e0b; color: #0f172a; }
+.pt-btn-secondary { background: #334155; color: #fff; border: 1px solid #475569; }
+.pt-btn-cbt { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: 1px solid #3b82f6; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35); }
+.pt-btn-cbt.active { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #22c55e; }
+
+/* Running Brand Header */
+#print-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 10pt;
+  border-bottom: 2pt solid #1a1a2e; padding-bottom: 6pt; margin-bottom: 14pt;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 8.5pt; color: #1a1a2e;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+#print-brand .pb-left { display: flex; align-items: center; gap: 8pt; }
+.pb-logo-img { height: 22pt; width: auto; object-fit: contain; }
+.pb-badge {
+  background: #1a1a2e; color: #fff; padding: 2pt 8pt; border-radius: 3pt;
+  font-weight: 700; font-size: 7.5pt; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pb-badge-ak { background: #15803d; color: #fff; }
+
+/* Cover Page */
+.fep-cover-page { page-break-after: always; margin-bottom: 22pt; }
+.fep-official-bar {
+  background: #1a1a2e !important; color: #fff !important;
+  padding: 5pt 14pt; font-family: sans-serif; font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10pt;
+  display: flex; justify-content: space-between; align-items: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-header {
+  border: 2pt solid #0f172a; margin-bottom: 16pt; background: #fafcff;
+  overflow: hidden; page-break-inside: avoid; border-radius: 3pt;
+}
+.fep-logo-wrap { text-align: center; padding: 12pt 0 4pt; }
+.fep-logo-img { max-width: 64pt; max-height: 44pt; object-fit: contain; }
+.fep-top-bar {
+  background: #1a1a2e !important; color: #fff !important;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8pt 16pt; margin-bottom: 12pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-exam-logo { font-family: Georgia, serif; font-size: 10pt; font-weight: 900; letter-spacing: 0.06em; color: #fff !important; text-transform: uppercase; }
+.fep-badge {
+  font-family: sans-serif; font-size: 7pt; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; background: #B8801F !important; color: #fff !important;
+  padding: 2.5pt 10pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-title { font-size: 16.5pt; font-weight: 700; color: #0f172a; margin: 0 16pt 4pt; text-align: center; }
+.fep-subtitle { font-family: sans-serif; font-size: 9pt; font-weight: 600; color: #475569; text-align: center; margin: 0 16pt 10pt; }
+.fep-total-bar {
+  display: flex; justify-content: space-around; gap: 14pt; padding: 8pt 16pt;
+  background: #f1f5f9; border-top: 1.5pt solid #cbd5e1; border-bottom: 1.5pt solid #cbd5e1;
+  margin: 8pt 0 0; font-family: sans-serif; font-size: 8pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-total-item { display: flex; flex-direction: column; align-items: center; gap: 2pt; }
+.fep-total-val { font-size: 11pt; font-weight: 800; color: #0f172a; }
+.fep-total-lbl { font-size: 6.8pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+.fep-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 18pt; padding: 12pt 16pt; }
+.fep-meta-cell { display: flex; align-items: center; gap: 8pt; font-size: 8.5pt; }
+.fep-mlabel { font-weight: 700; white-space: nowrap; font-family: sans-serif; font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; min-width: 78pt; }
+.fep-mline { flex: 1; border-bottom: 1pt solid #64748b; height: 14pt; }
+.fep-mval { flex: 1; font-family: sans-serif; color: #0f172a; font-weight: 600; }
+.fep-score-cell { border: 1.5pt solid #0f172a; padding: 4pt 8pt; background: #fff; }
+.fep-score-box-big { font-family: sans-serif; font-size: 10.5pt; font-weight: 800; color: #0f172a; margin-left: auto; }
+.fep-instr-box {
+  margin: 0 16pt 14pt; background: #eef2fb !important; border-left: 4pt solid #3b4fc8;
+  padding: 9pt 12pt; font-size: 8.5pt; border-radius: 0 3pt 3pt 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-instr-box { border-left: none; border-right: 4pt solid #3b4fc8; border-radius: 3pt 0 0 3pt; }
+.fep-instr-box strong { display: block; margin-bottom: 4pt; font-family: sans-serif; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.05em; color: #1e3a8a !important; }
+.fep-instr-list { margin: 0; padding-left: 16pt; line-height: 1.6; color: #1e293b; }
+body[dir="rtl"] .fep-instr-list { padding-left: 0; padding-right: 16pt; }
+
+/* Reference / Formula Sheet */
+.fep-ref-sheet {
+  margin: 14pt 0 20pt; padding: 12pt 14pt; border: 1.5pt solid #94a3b8;
+  border-radius: 4pt; background: #f8fafc; font-family: sans-serif;
+  page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-ref-title {
+  font-weight: 800; font-size: 9pt; color: #0f172a; margin-bottom: 8pt;
+  padding-bottom: 5pt; border-bottom: 1pt solid #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.fep-ref-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195pt, 1fr));
+  gap: 8pt; font-size: 8pt; line-height: 1.55; color: #1e293b;
+}
+.fep-ref-card { background: #fff; padding: 8pt 10pt; border: 1pt solid #e2e8f0; border-radius: 3pt; }
+
+/* Scantron Bubble Sheet */
+.fep-anssheet {
+  border: 1.5pt solid #94a3b8; padding: 12pt 16pt; margin-bottom: 22pt;
+  background: #fff; page-break-after: always; border-radius: 3pt;
+}
+.fep-anssheet-title {
+  font-family: sans-serif; font-size: 8pt; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.07em; color: #1e293b; margin-bottom: 8pt; padding-bottom: 5pt; border-bottom: 1pt solid #cbd5e1;
+}
+.fep-bubbles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(125pt, 1fr)); gap: 6pt 14pt;
+}
+.fep-bubble-row { display: flex; align-items: center; gap: 5pt; font-size: 8pt; font-family: sans-serif; break-inside: avoid; }
+.fep-bnum { width: 20pt; text-align: right; font-weight: 700; color: #475569; flex-shrink: 0; }
+.fep-bubble {
+  width: 17pt; height: 17pt; border-radius: 50%; border: 1.3pt solid #0f172a !important;
+  display: flex; align-items: center; justify-content: center; font-size: 7pt; font-weight: 700;
+  flex-shrink: 0; background: #fff !important;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* Sections & Parts */
+.fep-section { margin-bottom: 24pt; page-break-before: always; }
+.fep-section-head {
+  display: flex; align-items: center; gap: 10pt;
+  background: #1a1a2e !important; color: #fff !important;
+  padding: 7pt 14pt; margin-bottom: 6pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-sec-label { font-family: sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+.fep-sec-title { flex: 1; font-family: sans-serif; font-size: 9.5pt; font-weight: 700; }
+.fep-sec-time { font-family: sans-serif; font-size: 7.5pt; background: rgba(255,255,255,0.18) !important; padding: 2pt 8pt; border-radius: 2pt; white-space: nowrap; }
+.fep-sec-note {
+  font-family: sans-serif; font-size: 8pt; color: #334155; background: #fff8ee !important;
+  border-left: 3pt solid #B8801F; padding: 5pt 10pt; margin-bottom: 10pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-sec-note { border-left: none; border-right: 3pt solid #B8801F; }
+.fep-part-head {
+  display: flex; align-items: center; gap: 10pt; background: #2d3a6b !important; color: #fff !important;
+  padding: 6pt 12pt; margin: 12pt 0 8pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-part-label { font-family: sans-serif; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.fep-part-info { font-family: sans-serif; font-size: 7.5pt; opacity: 0.9; flex: 1; }
+.fep-calc-badge { font-family: sans-serif; font-size: 6.5pt; padding: 2pt 7pt; border-radius: 2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fep-calc-no { background: #dc2626 !important; color: #fff !important; }
+.fep-calc-yes { background: #15803d !important; color: #fff !important; }
+
+/* Question Items */
+.fep-item {
+  margin-bottom: 16pt; padding-bottom: 14pt; border-bottom: 1pt dashed #cbd5e1;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.fep-item:last-child { border-bottom: none; }
+.fep-item-head { display: flex; align-items: center; gap: 7pt; margin-bottom: 6pt; flex-wrap: wrap; }
+.fep-inum {
+  min-width: 22pt; height: 22pt; padding: 0 5pt; border-radius: 11pt;
+  background: #1a1a2e !important; color: #fff !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: sans-serif; font-weight: 700; font-size: 8pt; flex-shrink: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-domain-tag {
+  font-family: sans-serif; font-size: 6.8pt; color: #475569; background: #f1f5f9;
+  border: 1pt solid #e2e8f0; padding: 1.5pt 6pt; border-radius: 2pt;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.fep-diff-tag {
+  font-family: sans-serif; font-size: 6.5pt; font-weight: 700;
+  padding: 1.5pt 6pt; border-radius: 2pt; text-transform: uppercase; letter-spacing: 0.04em;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-diff-easy { background: #dcfce7; color: #166534; border: 1pt solid #bbf7d0; }
+.fep-diff-medium { background: #fef3c7; color: #92400e; border: 1pt solid #fde68a; }
+.fep-diff-hard { background: #fee2e2; color: #991b1b; border: 1pt solid #fecaca; }
+.fep-marks-tag {
+  margin-left: auto; font-family: sans-serif; font-weight: 700; font-size: 7.8pt;
+  color: #1e293b; background: #e2e8f0; padding: 1.5pt 7pt; border-radius: 2pt;
+}
+body[dir="rtl"] .fep-marks-tag { margin-left: 0; margin-right: auto; }
+.fep-figure {
+  margin: 6pt 0 8pt 26pt; text-align: center;
+  page-break-inside: avoid; break-inside: avoid;
+}
+body[dir="rtl"] .fep-figure { margin: 6pt 26pt 8pt 0; }
+.fep-figure svg.mfig-svg, .fep-figure > svg {
+  width: auto !important; max-width: 260pt !important; max-height: 190pt !important;
+  height: auto !important; display: block !important; margin: 0 auto !important;
+  direction: ltr !important; unicode-bidi: isolate;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-figure mjx-container svg {
+  display: inline-block !important; width: auto !important;
+  max-width: none !important; max-height: none !important; margin: 0 !important;
+}
+.fep-qbody { margin-left: 26pt; margin-bottom: 9pt; font-size: 10pt; line-height: 1.65; }
+body[dir="rtl"] .fep-qbody { margin-left: 0; margin-right: 26pt; }
+.fep-choices { margin-left: 26pt; display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 14pt; }
+body[dir="rtl"] .fep-choices { margin-left: 0; margin-right: 26pt; }
+.fep-choice { display: flex; align-items: baseline; gap: 6pt; font-size: 9.5pt; padding: 3.5pt 7pt; border: 1pt solid #e2e8f0; border-radius: 3pt; background: #fafcff; transition: all 0.15s; }
+.fep-choice-correct { border: 1.5pt solid #15803d !important; background: #f0fdf4 !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fep-choice-wrong { border: 1.5pt solid #dc2626 !important; background: #fef2f2 !important; }
+.fep-cletter { font-weight: 700; font-family: sans-serif; min-width: 15pt; flex-shrink: 0; color: #1a1a2e; }
+.fep-ctext { flex: 1; }
+
+/* Qiyas Two-Column Quantitative Comparison Card */
+.qiyas-qc-box {
+  display: grid; grid-template-columns: 1fr 1fr; border: 1.5pt solid #475569;
+  border-radius: 4pt; overflow: hidden; margin: 8pt 0 6pt; background: #f8fafc;
+  text-align: center; font-family: sans-serif; page-break-inside: avoid;
+}
+.qiyas-qc-col:first-child { border-right: 1.5pt solid #94a3b8; }
+body[dir="rtl"] .qiyas-qc-col:first-child { border-right: none; border-left: 1.5pt solid #94a3b8; }
+.qiyas-qc-hdr { background: #e2e8f0 !important; padding: 4pt 8pt; font-weight: 700; font-size: 8pt; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.qiyas-qc-val { padding: 9pt 10pt; font-weight: 700; font-size: 9.5pt; color: #0f172a; }
+
+/* Written Working Space */
+.fep-work-space {
+  margin: 8pt 0 0 26pt; border: 1.2pt solid #94a3b8; border-radius: 3pt;
+  padding: 8pt 12pt; background: #fcfdff; page-break-inside: avoid;
+}
+body[dir="rtl"] .fep-work-space { margin: 8pt 26pt 0 0; }
+.fep-ws-label { font-family: sans-serif; font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4pt; }
+.fep-ws-line { border-bottom: 1pt dotted #cbd5e1; height: 22pt; }
+.fep-ws-ans { display: flex; align-items: center; justify-content: flex-end; gap: 8pt; margin-top: 8pt; font-family: sans-serif; font-size: 8.5pt; font-weight: 700; }
+.fep-ws-ans-line { width: 140pt; border-bottom: 1.5pt solid #0f172a; height: 14pt; }
+
+/* Answer Key Solution Box */
+.fep-sol-box {
+  margin: 8pt 0 0 26pt; padding: 9pt 12pt; border-left: 3.5pt solid #15803d;
+  background: #f0fdf4 !important; border-radius: 0 4pt 4pt 0; font-size: 9.2pt; line-height: 1.62;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-sol-box { margin: 8pt 26pt 0 0; border-left: none; border-right: 3.5pt solid #15803d; border-radius: 4pt 0 0 4pt; }
+.fep-sol-hdr { font-family: sans-serif; font-weight: 800; font-size: 8.2pt; color: #166534; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4pt; }
+
+/* Answer Key Quick Grid */
+.ak-summary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(115pt, 1fr));
+  gap: 5pt 8pt; margin: 10pt 0 18pt; font-family: sans-serif; font-size: 8pt;
+}
+.ak-summary-cell {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4pt 8pt; border: 1pt solid #cbd5e1; border-radius: 3pt; background: #f8fafc;
+}
+.ak-snum { font-weight: 700; color: #334155; }
+.ak-sans { font-weight: 800; color: #15803d; }
+
+/* Tables */
+table.exam-table { border-collapse: collapse; margin: 8pt auto; font-family: sans-serif; font-size: 8.5pt; }
+table.exam-table th, table.exam-table td { border: 1pt solid #64748b; padding: 4pt 8pt; text-align: center; }
+table.exam-table th { background: #e2e8f0 !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Footer */
+.fep-footer {
+  margin-top: 24pt; padding-top: 8pt; border-top: 1pt solid #cbd5e1;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: sans-serif; font-size: 7.5pt; color: #64748b;
+}
+
+/* Interactive In-Page CBT Simulator Bar & Controls */
+#cbt-live-dock {
+  display: none; position: sticky; top: 48px; z-index: 990;
+  background: #1e293b; color: #fff; padding: 10px 20px;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px;
+  border-bottom: 2px solid #3b82f6; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+}
+body.cbt-interactive-active #cbt-live-dock { display: block; }
+body.cbt-interactive-active .fep-cover-page,
+body.cbt-interactive-active .fep-anssheet { display: none; }
+body.cbt-interactive-active .fep-choice {
+  cursor: pointer; border-width: 1.5pt; padding: 6pt 10pt;
+}
+body.cbt-interactive-active .fep-choice:hover {
+  border-color: #3b82f6; background: #eff6ff;
+}
+body.cbt-interactive-active .fep-choice.cbt-selected {
+  border-color: #2563eb !important; background: #dbeafe !important; font-weight: 700;
+}
+.cbt-dock-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cbt-timer-pill {
+  background: #0f172a; border: 1px solid #475569; padding: 5px 12px;
+  border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 800; font-size: 14px; color: #38bdf8;
+}
+.cbt-nav-strip {
+  display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid #334155; max-height: 76px; overflow-y: auto;
+}
+.cbt-qpill {
+  min-width: 28px; height: 26px; padding: 0 6px; border-radius: 5px;
+  background: #334155; color: #e2e8f0; border: 1px solid #475569;
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cbt-qpill.answered { background: #2563eb; border-color: #60a5fa; color: #fff; }
+.cbt-qpill.graded-ok { background: #16a34a; border-color: #4ade80; color: #fff; }
+.cbt-qpill.graded-bad { background: #dc2626; border-color: #f87171; color: #fff; }
+.cbt-inline-input-wrap {
+  display: none; margin: 8pt 0 0 26pt; padding: 10pt 12pt;
+  background: #eff6ff; border: 1.5pt solid #93c5fd; border-radius: 4pt;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+body[dir="rtl"] .cbt-inline-input-wrap { margin: 8pt 26pt 0 0; }
+body.cbt-interactive-active .cbt-inline-input-wrap { display: block; }
+body.cbt-interactive-active .fep-work-space { display: none; }
+.cbt-spr-input {
+  padding: 7px 12px; font-size: 14px; font-weight: 700; border: 2px solid #2563eb;
+  border-radius: 5px; width: 220px; font-family: ui-monospace, monospace;
+}
+.cbt-work-textarea {
+  width: 100%; min-height: 70px; padding: 8px 10px; border: 1px solid #cbd5e1;
+  border-radius: 5px; font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 8px;
+}
+.cbt-score-banner {
+  display: none; margin: 12px 0; padding: 14px 18px; border-radius: 6px;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+  font-family: system-ui, sans-serif;
+}
+</style>
+</head>
+<body dir="rtl">
+  <div class="print-toolbar no-print" dir="ltr">
+    <div class="pt-brand">
+      <img src="/clipsat-mark.png" alt="ClipSAT Logo">
+      <span>ClipSAT Official Printable Exam Suite &middot; Digital SAT Reading &amp; Writing — Full 2-Module Simulation (Exam #8)</span>
+    </div>
+    <div class="pt-actions">
+      <a class="pt-btn pt-btn-cbt" href="full-exam-satrw-ar-full-exam-08-exam.html?cbt=1">💻 حل هذا الاختبار في المحاكي (CBT)</a>
+      <a class="pt-btn pt-btn-secondary" href="full-exam-satrw-ar-full-exam-08-exam.html">📄 عرض ورقة الاختبار</a>
+      <button type="button" class="pt-btn pt-btn-primary" onclick="window.print()">🖨️ طباعة / حفظ كملف PDF</button>
+    </div>
+  </div>
+  
+  <div class="page-shell">
+    <div id="print-brand">
+      <span class="pb-left">
+        <img class="pb-logo-img" src="/clipsat-mark.png" alt="ClipSAT Logo">
+        <span><strong>ClipSAT</strong> &middot; College Board Digital SAT (Bluebook Reading &amp; Writing)</span>
+      </span>
+      <span class="pb-badge pb-badge-ak">مفتاح الإجابة والحلول النموذجية</span>
+    </div>
+<div class="fep-header" style="margin-bottom:14pt">
+      <div class="fep-logo-wrap"><img src="/clipsat-mark.png" class="fep-logo-img" alt="ClipSAT Logo"></div>
+      <div class="fep-top-bar" style="background:#14532d!important">
+        <span class="fep-exam-logo">SAT® R&amp;W</span>
+        <span class="fep-badge" style="background:#16a34a!important">مفتاح الإجابة والحلول النموذجية</span>
+      </div>
+      <h1 class="fep-title">Digital SAT Reading &amp; Writing — Full 2-Module Simulation</h1>
+      <div class="fep-subtitle">نموذج الإجابة التفصيلي للاختبار الكامل رقم 8</div>
+    </div>
+    <div class="fep-ref-sheet" style="page-break-inside:auto">
+      <div class="fep-ref-title">جدول مفتاح الإجابات السريع (Quick Grading Summary)</div>
+      <div class="ak-summary-grid"><div class="ak-summary-cell"><span class="ak-snum">Q1</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q2</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q3</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q4</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q5</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q6</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q7</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q8</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q9</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q10</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q11</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q12</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q13</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q14</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q15</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q16</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q17</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q18</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q19</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q20</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q21</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q22</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q23</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q24</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q25</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q26</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q27</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q28</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q29</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q30</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q31</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q32</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q33</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q34</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q35</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q36</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q37</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q38</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q39</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q40</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q41</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q42</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q43</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q44</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q45</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q46</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q47</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q48</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q49</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q50</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q51</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q52</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q53</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q54</span><span class="ak-sans">ب</span></div></div></div><div class="fep-section" style="page-break-before:auto">
+      <div class="fep-section-head">
+        <span class="fep-sec-label">القسم 1</span>
+        <span class="fep-sec-title">Module 1 · Craft, Information, Conventions &amp; Expression (27 Q)</span>
+        <span class="fep-sec-time">&#9201; 32 min</span>
+      </div><div id="fep-q-1" data-qnum="1" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">1</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية: <div class="cs-en-quote" dir="ltr" lang="en">Across twenty coastal sites, archaeologists uncovered three obsidian workshops at the ______ scrapers, and notched spearheads.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="1" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">site blades;</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="1" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">site: blades, ✓</span>
+            </div><div class="fep-choice " data-qnum="1" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">site; blades,</span>
+            </div><div class="fep-choice " data-qnum="1" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">site, blades, and,</span>
+            </div></div><div id="fep-sol-1" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — site: blades,</div>
+          <div class="fep-sol-body">قواعد حدود الجمل والترقيم في SAT: جاءت الجملة الأولى تامة لتمهد لتفصيل أو قائمة محددة؛ لذا نستخدم النقطتين (colon).</div>
+        </div></div><div id="fep-q-2" data-qnum="2" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">2</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">In laboratory evaluations, early battery prototypes lost charge quickly below freezing. ______ Modern solid-state cells retain ninety percent capacity in arctic trials.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="2" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">However, ✓</span>
+            </div><div class="fep-choice " data-qnum="2" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">For example,</span>
+            </div><div class="fep-choice " data-qnum="2" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Consequently,</span>
+            </div><div class="fep-choice " data-qnum="2" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Furthermore,</span>
+            </div></div><div id="fep-sol-2" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — However,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (التناقض / الاستدراك)، ولذلك تناسبها أداة الانتقال "However," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-3" data-qnum="3" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">3</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">Across college-level writing edits, each batch of sediment samples collected along the canyon ridges ______ careful spectroscopic testing before archiving.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="3" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">have required</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="3" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">requires ✓</span>
+            </div><div class="fep-choice " data-qnum="3" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">require</span>
+            </div><div class="fep-choice " data-qnum="3" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">are requiring</span>
+            </div></div><div id="fep-sol-3" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — requires</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "requires"؛ لأن الفاعل الرئيس في الجملة مفرد (تُهمل الأسماء الواقعة داخل حروف الجر بين الفاعل والفعل).</div>
+        </div></div><div id="fep-q-4" data-qnum="4" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">4</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الفكرة الرئيسية الأدق التي يعبر عنها النص التالي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Summarizing decade-long evidence on seventeenth-century harbor ledgers (Report 7), historian Amira Hassan highlighted that small spice merchants diversified into shipping insurance whenever monsoon storms delayed fleets, underscoring the practical weight of risk diversification.<br><br>Which choice best states the main idea of the text?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="4" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">historian Amira Hassan concluded that external environment has zero measurable impact on seventeenth-century harbor ledgers.</span>
+            </div><div class="fep-choice " data-qnum="4" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Earlier studies on seventeenth-century harbor ledgers were completely accurate and required zero revision.</span>
+            </div><div class="fep-choice " data-qnum="4" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of seventeenth-century harbor ledgers.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="4" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Maritime merchants buffered weather delays through shared insurance contracts, demonstrating the functional significance of risk diversification. ✓</span>
+            </div></div><div id="fep-sol-4" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — Maritime merchants buffered weather delays through shared insurance contracts, demonstrating the functional significance of risk diversification.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-5" data-qnum="5" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">5</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الكلمة الإنجليزية الأدق منطقياً ومعنوياً لإكمال الفراغ في النص التالي: <div class="cs-en-quote" dir="ltr" lang="en">Examining coastal trade creole glossaries, linguist Samira Haddad emphasized that nautical loanwords appear in nearly every recorded harbor transcript. Critics agreed the adjective ______ best fits the case.<br><br>Which choice completes the text with the most logical and precise word or phrase?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="5" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">clandestine</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="5" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">ubiquitous ✓</span>
+            </div><div class="fep-choice " data-qnum="5" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">anomalous</span>
+            </div><div class="fep-choice " data-qnum="5" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">negligible</span>
+            </div></div><div id="fep-sol-5" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — ubiquitous</div>
+          <div class="fep-sol-body">يشير الدليل السياقي داخل الجملة إلى المعنى (منتشرة في كل مكان)، مما يجعل الكلمة الإنجليزية الدقيقة هي "ubiquitous". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.</div>
+        </div></div><div id="fep-q-6" data-qnum="6" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">6</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><svg direction="ltr" class="mfig-svg" shape-rendering="geometricPrecision" role="img" aria-label="Bar chart: مؤشر القياس المقارن (78 كحد أقصى) with categories: الفئة أ (41), الفئة ب (56), الفئة ج (23), الفئة د (78)" width="280" height="210" viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);background:var(--fig-bg, var(--paper, #fbfcfe));border-radius:8px;border:1px solid var(--fig-border, var(--line, #dde4f0));box-shadow:0 1px 3px rgba(0,0,0,0.04)" preserveAspectRatio="xMidYMid meet" tabindex="0"><title>Bar chart: مؤشر القياس المقارن (78 كحد أقصى) with categories: الفئة أ (41), الفئة ب (56), الفئة ج (23), الفئة د (78)</title><line x1="38" y1="30" x2="38" y2="172" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="38" y1="172" x2="270" y2="172" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="35" y1="172.0" x2="270" y2="172.0" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><text x="32.0" y="175.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">0</text><line x1="35" y1="136.5" x2="270" y2="136.5" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="139.5" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">20</text><line x1="35" y1="101.0" x2="270" y2="101.0" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="104.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">39</text><line x1="35" y1="65.5" x2="270" y2="65.5" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="68.5" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">59</text><line x1="35" y1="30.0" x2="270" y2="30.0" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="33.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">78</text><rect x="45.0" y="97.4" width="44.1" height="74.6" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" rx="2" opacity="0.92"/><text x="67.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">الفئة أ</text><text x="67.0" y="93.4" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">41</text><rect x="103.0" y="70.1" width="44.1" height="101.9" fill="var(--fig-amber, var(--amber-2, #C8902A))" rx="2" opacity="0.92"/><text x="125.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">الفئة ب</text><text x="125.0" y="66.1" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">56</text><rect x="161.0" y="130.1" width="44.1" height="41.9" fill="var(--fig-teal, var(--teal, #0e9f8f))" rx="2" opacity="0.92"/><text x="183.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">الفئة ج</text><text x="183.0" y="126.1" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">23</text><rect x="219.0" y="30.0" width="44.1" height="142.0" fill="var(--fig-purple, #8B5CF6)" rx="2" opacity="0.92"/><text x="241.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">الفئة د</text><text x="241.0" y="28.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">78</text><text x="140.0" y="12.2" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="3.2" stroke-linejoin="round">مؤشر القياس المقارن (78 كحد أقصى)</text></svg></div><div class="fep-qbody">اعتماداً على الرسم البياني بالأعمدة (bar graph) المرفق، اختر العبارة التي توظف البيانات بدقة لدعم الدعوى: <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] To support a report on alpine cushion plants during a pollinator habitat audit, botanist Lukas Meyer compiled the bar chart shown below measuring Nest Survival (%).<br><br>Which statement uses data from the bar graph to best support the claim that Orchard achieved the strongest result, outperforming Lawn by 55 units?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="6" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Hedgerow exceeded Orchard by twice the measured total.</span>
+            </div><div class="fep-choice " data-qnum="6" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Lawn reached 78, surpassing Orchard by 55.</span>
+            </div><div class="fep-choice " data-qnum="6" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">All four groups posted identical readings near 56.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="6" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Orchard recorded 78 while Lawn recorded 23, a difference of 55. ✓</span>
+            </div></div><div id="fep-sol-6" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — Orchard recorded 78 while Lawn recorded 23, a difference of 55.</div>
+          <div class="fep-sol-body">بقراءة ارتفاعات الأعمدة مباشرة نجد أن أعلى قيمة (78) تتفوق على أدنى قيمة (23) بفارق 55 نقطة، مما يؤكد الدعوى رقمياً.</div>
+        </div></div><div id="fep-q-7" data-qnum="7" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">7</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Writing in a review on lakebed pollen cores (Cohort 3), geochemist Sofia Alvarez emphasized paleoclimate linkage: specifically, charcoal spikes align cleanly with drought layers preceding regional pottery-style transitions.<br><br>Which finding from geochemist Sofia Alvarez's investigation would most directly support the claim regarding paleoclimate linkage?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="7" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="7" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when paleoclimate linkage is present, charcoal spikes align cleanly with drought layers preceding regional pottery-style transitions, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="7" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div><div class="fep-choice " data-qnum="7" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to lakebed pollen cores.</span>
+            </div></div><div id="fep-sol-7" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Controlled measurements confirmed that when paleoclimate linkage is present, charcoal spikes align cleanly with drought layers preceding regional pottery-style transitions, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div><div id="fep-q-8" data-qnum="8" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">8</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">في سياق الاستعداد لمحور Information and Ideas ضمن اختبار Digital SAT، اختر الاستراتيجية الأدق والأكثر موثوقية: <div class="cs-en-quote" dir="ltr" lang="en">[Digital SAT R&W Domain Triage #22] Reviewing a study on bioluminescent squid where oceanographer Kenji Takahashi proved that ventral photophores match downward sunlight brightness so predators scanning upward miss the silhouette, a student wants to target high-yield skills within "Information and Ideas" during Module 1 routing.<br><br>Which core tactic best strengthens accuracy on Information and Ideas items?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="8" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Rely on memorized outside biology trivia over text evidence</span>
+            </div><div class="fep-choice " data-qnum="8" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Pick extreme options containing "never" and "always"</span>
+            </div><div class="fep-choice " data-qnum="8" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Match isolated keywords without verifying causal direction</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="8" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Anchor every answer strictly to explicit passage evidence and quantitative figures rather than outside prior knowledge. ✓</span>
+            </div></div><div id="fep-sol-8" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — Anchor every answer strictly to explicit passage evidence and quantitative figures rather than outside prior knowledge.</div>
+          <div class="fep-sol-body">يرتكز اختبار Digital SAT في القراءة والكتابة على التثبت المنضبط من النص والقواعد النحوية والمنطقية الدقيقة بدلاً من الانطباع السماعي أو المعلومات الخارجية.</div>
+        </div></div><div id="fep-q-9" data-qnum="9" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">9</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">Following Standard English rules, if early astronomers had measured parallax with orbital telescopes, they ______ nearby stellar distances centuries sooner.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="9" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">would have calculated ✓</span>
+            </div><div class="fep-choice " data-qnum="9" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">would calculate</span>
+            </div><div class="fep-choice " data-qnum="9" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">calculated</span>
+            </div><div class="fep-choice " data-qnum="9" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">will calculate</span>
+            </div></div><div id="fep-sol-9" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — would have calculated</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "would have calculated"؛ لأن القواعد المعيارية توجب مطابقة الضمير أو الفعل للمرجع الحقيقي في الجملة.</div>
+        </div></div><div id="fep-q-10" data-qnum="10" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">10</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">For Digital SAT grammar clarity, a collection of handwritten letters from four nineteenth-century composers ______ on display inside the east gallery.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="10" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">is ✓</span>
+            </div><div class="fep-choice " data-qnum="10" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">have been</span>
+            </div><div class="fep-choice " data-qnum="10" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">were</span>
+            </div><div class="fep-choice " data-qnum="10" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">are</span>
+            </div></div><div id="fep-sol-10" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — is</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "is"؛ لأن الفاعل الرئيس في الجملة مفرد (تُهمل الأسماء الواقعة داخل حروف الجر بين الفاعل والفعل).</div>
+        </div></div><div id="fep-q-11" data-qnum="11" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">11</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">Across peer-reviewed trials, industrial glassmakers must cool kiln sheets gradually in annealing ovens. ______ Rapid ambient cooling traps internal stress that can shatter finished panes.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="11" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Otherwise, ✓</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">In fact,</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Moreover,</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">For instance,</span>
+            </div></div><div id="fep-sol-11" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Otherwise,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (وإلا (نتيجة الإخلال بالشرط))، ولذلك تناسبها أداة الانتقال "Otherwise," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-12" data-qnum="12" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">12</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><table class="exam-table"><thead><tr><th>المحور</th><th>العدد</th><th>الزمن المستهدف</th></tr></thead><tbody><tr><td>القواعد والانتقالات</td><td>10</td><td>40 ث</td></tr><tr><td>نصوص المقروء</td><td>17</td><td>؟ ث</td></tr><tr><td>الإجمالي</td><td>٢٧ سؤالاً</td><td>٣٢ دقيقة</td></tr></tbody></table></div><div class="fep-qbody">اعتماداً على جدول التوقيت الموضح لوحدة SAT Reading & Writing البالغة ٣٢ دقيقة (٢٧ سؤالاً)، احسب الزمن المتاح لكل سؤال من أسئلة المقروء: <div class="cs-en-quote" dir="ltr" lang="en">In a 32-minute Digital SAT Reading & Writing module (table shown), a student answers 10 Standard English Conventions & Transitions items at 40 seconds each. Approximately how many seconds per question remain for the 17 denser reading items?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="12" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">103 seconds</span>
+            </div><div class="fep-choice " data-qnum="12" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">73 seconds</span>
+            </div><div class="fep-choice " data-qnum="12" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">113 seconds</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="12" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">89 seconds ✓</span>
+            </div></div><div id="fep-sol-12" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — 89 seconds</div>
+          <div class="fep-sol-body">إجمالي الزمن ١٩٢٠ ثانية. بعد خصم 400 ثانية للأسئلة السريعة يتبقى 1520 ثانية لـ 17 نصوص، أي قرابة 89 ثانية للسؤال.</div>
+        </div></div><div id="fep-q-13" data-qnum="13" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">13</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">بناءً على النص، أي استنتاج هو الأكثر دعماً بالمعطيات؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Comparing multiple populations of municipal bike-share expansions (Set 6), economist Nora Lind proved that ridership climbed fastest along protected curb lanes linking commuter rail hubs to campuses. Critics had expected negligible variation across samples.<br><br>Based on the text, which conclusion is most strongly supported?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="13" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of municipal bike-share expansions.</span>
+            </div><div class="fep-choice " data-qnum="13" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">economist Nora Lind concluded that external environment has zero measurable impact on municipal bike-share expansions.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="13" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Protected lanes near transit hubs drove the largest adoption gains, demonstrating the functional significance of first-mile connectivity. ✓</span>
+            </div><div class="fep-choice " data-qnum="13" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Earlier studies on municipal bike-share expansions were completely accurate and required zero revision.</span>
+            </div></div><div id="fep-sol-13" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — Protected lanes near transit hubs drove the largest adoption gains, demonstrating the functional significance of first-mile connectivity.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-14" data-qnum="14" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">14</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الغرض الرئيسي (Main Purpose) من هذا المقطع النصي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-structure-purpose] In an investigation of wooden violas (Case 1), acoustics engineer Maya Patel found that varnish thickness alters high-frequency damping slightly, whereas rib spruce stiffness governs core resonance. Researchers previously assumed this trait served merely a passive decorative role.<br><br>Which choice best states the main purpose of the text?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="14" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">To present evidence that structural timbre explains wooden violas behavior through a documented mechanism (varnish thickness alters high-frequency damping slightly,...). ✓</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">To assert without evidence that acoustics engineer Maya Patel fabricated earlier archival records.</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">To summarize an unrelated debate regarding nineteenth-century printing costs.</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">To argue that researchers should abandon field studies of wooden violas entirely.</span>
+            </div></div><div id="fep-sol-14" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — To present evidence that structural timbre explains wooden violas behavior through a documented mechanism (varnish thickness alters high-frequency damping slightly,...).</div>
+          <div class="fep-sol-body">يعرض النص خلاصة بحثية توضح الآلية الفعلية التي تفسر الظاهرة المذكورة وفق شواهد الدراسة، بينما تخرج الخيارات الأخرى إلى تعميمات غير مذكورة.</div>
+        </div></div><div id="fep-q-15" data-qnum="15" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">15</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الكلمة الإنجليزية الأدق منطقياً ومعنوياً لإكمال الفراغ في النص التالي: <div class="cs-en-quote" dir="ltr" lang="en">Examining responses on bilingual working-memory trials, cognitive researcher David Cho observed that reaction times diverged sharply from the self-reported survey averages, confirming an unmistakable ______ across groups.<br><br>Which choice completes the text with the most logical and precise word or phrase?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="15" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">conformity</span>
+            </div><div class="fep-choice " data-qnum="15" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">consensus</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="15" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">discrepancy ✓</span>
+            </div><div class="fep-choice " data-qnum="15" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">equivalence</span>
+            </div></div><div id="fep-sol-15" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — discrepancy</div>
+          <div class="fep-sol-body">يشير الدليل السياقي داخل الجملة إلى المعنى (تباين / اختلاف واضح)، مما يجعل الكلمة الإنجليزية الدقيقة هي "discrepancy". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.</div>
+        </div></div><div id="fep-q-16" data-qnum="16" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">16</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اعتماداً على ملاحظات الباحث والهدف المطلوب، اختر الجملة التي تحقق الغرض البلاغي بدقة: <div class="cs-en-quote" dir="ltr" lang="en">While researching a topic, a student has taken the following notes:<br>• Fact 1: Architects often associate concrete domes with ancient Roman temples.<br>• Fact 2: Japanese tea houses achieve comparable acoustics using woven cedar latticework.<br><br>The student wants to emphasize a contrasting advantage or surprising finding. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="16" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Japanese tea houses achieve comparable acoustics using woven cedar latticework. Neither mechanism has ever been studied by researchers.</span>
+            </div><div class="fep-choice " data-qnum="16" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">A student took brief notes while researching Digital SAT Synthesis topics (62) without stating any clear relationship.</span>
+            </div><div class="fep-choice " data-qnum="16" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Only architects often associate concrete domes with ancient roman temples.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="16" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Although architects often associate concrete domes with ancient Roman temples, japanese tea houses achieve comparable acoustics using woven cedar latticework. ✓</span>
+            </div></div><div id="fep-sol-16" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — Although architects often associate concrete domes with ancient Roman temples, japanese tea houses achieve comparable acoustics using woven cedar latticework.</div>
+          <div class="fep-sol-body">يجمع الخيار الصحيح بين المعلومتين المتصلتين من الملاحظات ويحقق الهدف المحدد بالضبط دون حذف معلومة لازمة أو إضافة ادعاء غير موثق.</div>
+        </div></div><div id="fep-q-17" data-qnum="17" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">17</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">في سياق الاستعداد لمحور Expression of Ideas ضمن اختبار Digital SAT، اختر الاستراتيجية الأدق والأكثر موثوقية: <div class="cs-en-quote" dir="ltr" lang="en">[Digital SAT R&W Domain Triage #78] Reviewing a study on superhydrophobic lotus leaves where physicist Rachel Gold proved that dual-scale waxy papillae trap microscopic air cushions so droplets roll off carrying dust grains, a student wants to target high-yield skills within "Expression of Ideas" during Module 1 routing.<br><br>Which core tactic best strengthens accuracy on Expression of Ideas items?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="17" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Always pick "However" regardless of clause logic</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="17" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Verify exact logical transition polarity between clauses or match synthesized bullet notes to the student’s specific goal. ✓</span>
+            </div><div class="fep-choice " data-qnum="17" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Choose synthesis sentences omitting the stated rhetorical goal</span>
+            </div><div class="fep-choice " data-qnum="17" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Prioritize informal slang over academic register</span>
+            </div></div><div id="fep-sol-17" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Verify exact logical transition polarity between clauses or match synthesized bullet notes to the student’s specific goal.</div>
+          <div class="fep-sol-body">يرتكز اختبار Digital SAT في القراءة والكتابة على التثبت المنضبط من النص والقواعد النحوية والمنطقية الدقيقة بدلاً من الانطباع السماعي أو المعلومات الخارجية.</div>
+        </div></div><div id="fep-q-18" data-qnum="18" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">18</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">في سياق الاستعداد لمحور Standard English Conventions ضمن اختبار Digital SAT، اختر الاستراتيجية الأدق والأكثر موثوقية: <div class="cs-en-quote" dir="ltr" lang="en">[Digital SAT R&W Domain Triage #107] Reviewing a study on honeybee waggle dances where entomologist Daniel Park proved that foragers adjust angle relative to sunlight movement even after spending hours inside darkened hives, a student wants to target high-yield skills within "Standard English Conventions" during Module 1 routing.<br><br>Which core tactic best strengthens accuracy on Standard English Conventions items?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="18" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Isolate independent vs. dependent clause boundaries and check true subject number before reading modifier distractions. ✓</span>
+            </div><div class="fep-choice " data-qnum="18" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Select the longest prepositional option automatically</span>
+            </div><div class="fep-choice " data-qnum="18" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Judge punctuation purely by where a speaker pauses aloud</span>
+            </div><div class="fep-choice " data-qnum="18" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Skip reading after the blank whenever commas appear</span>
+            </div></div><div id="fep-sol-18" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Isolate independent vs. dependent clause boundaries and check true subject number before reading modifier distractions.</div>
+          <div class="fep-sol-body">يرتكز اختبار Digital SAT في القراءة والكتابة على التثبت المنضبط من النص والقواعد النحوية والمنطقية الدقيقة بدلاً من الانطباع السماعي أو المعلومات الخارجية.</div>
+        </div></div><div id="fep-q-19" data-qnum="19" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">19</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Summarizing decade-long evidence on early Victorian serial novels (Report 7), literary scholar Hannah Brooks highlighted that cliffhanger endings clustered precisely near monthly installment boundaries rather than thematic climaxes, underscoring the practical weight of serial publishing craft.<br><br>Which finding from literary scholar Hannah Brooks's investigation would most directly support the claim regarding serial publishing craft?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="19" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div><div class="fep-choice " data-qnum="19" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to early Victorian serial novels.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="19" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when serial publishing craft is present, cliffhanger endings clustered precisely near monthly installment boundaries rather than thematic climaxes, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="19" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div></div><div id="fep-sol-19" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — Controlled measurements confirmed that when serial publishing craft is present, cliffhanger endings clustered precisely near monthly installment boundaries rather than thematic climaxes, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div><div id="fep-q-20" data-qnum="20" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">20</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">بناءً على النصين (Text 1 & Text 2)، كيف سيردّ باحث النص الثاني على الرأي الوارد في النص الأول؟ <div class="cs-en-quote" dir="ltr" lang="en">Text 1<br>Historians once argued that intercropped cowpea and millet changed randomly without structural drivers.<br><br>Text 2<br>[SAT R&W Dossier · satrw-structure-purpose] Analyzing historic records of intercropped cowpea and millet (Series 4), agronomist Samuel Kofi observed that legume root nodules enrich nitrogen while deeper millet roots stabilize sandy topsoil moisture. Therefore, previous one-factor explanations remain incomplete.<br><br>Based on the texts, how would agronomist Samuel Kofi (Text 2) most likely respond to the earlier view in Text 1?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="20" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">By noting that specific documented mechanisms involving ecological complementarity account for the pattern rather than pure chance. ✓</span>
+            </div><div class="fep-choice " data-qnum="20" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">By conceding that Text 1 completely disproves any role for ecological complementarity.</span>
+            </div><div class="fep-choice " data-qnum="20" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">By claiming that all variables in Text 2 behave identically regardless of context.</span>
+            </div><div class="fep-choice " data-qnum="20" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">By arguing that neither field observations nor historical logs exist for intercropped cowpea and millet.</span>
+            </div></div><div id="fep-sol-20" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — By noting that specific documented mechanisms involving ecological complementarity account for the pattern rather than pure chance.</div>
+          <div class="fep-sol-body">يقدم النص الثاني دليلاً عملياً يفسر الظاهرة بآلية محددة ومنضبطة، مما يفنّد فرضية العشوائية المطروحة في النص الأول.</div>
+        </div></div><div id="fep-q-21" data-qnum="21" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">21</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية: <div class="cs-en-quote" dir="ltr" lang="en">Under controlled summer conditions, astronomer Vera Rubin measured galactic rotation curves ______ stars orbited just as swiftly as inner stars.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="21" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(21, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">meticulously: outer ✓</span>
+            </div><div class="fep-choice " data-qnum="21" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(21, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">meticulously, outer</span>
+            </div><div class="fep-choice " data-qnum="21" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(21, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">meticulously; because outer</span>
+            </div><div class="fep-choice " data-qnum="21" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(21, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">meticulously outer</span>
+            </div></div><div id="fep-sol-21" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — meticulously: outer</div>
+          <div class="fep-sol-body">قواعد حدود الجمل والترقيم في SAT: جاءت الجملة الأولى تامة لتمهد لتفصيل أو قائمة محددة؛ لذا نستخدم النقطتين (colon).</div>
+        </div></div><div id="fep-q-22" data-qnum="22" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">22</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الفكرة الرئيسية الأدق التي يعبر عنها النص التالي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Writing in a review on beaver riparian dams (Cohort 3), zoologist David Kim emphasized hydrologic buffering: specifically, stepped pond chains slow spring meltwater, trapping sediment and keeping downstream creeks flowing in August.<br><br>Which choice best states the main idea of the text?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="22" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(22, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Beaver wetlands regulate seasonal water retention across droughts, demonstrating the functional significance of hydrologic buffering. ✓</span>
+            </div><div class="fep-choice " data-qnum="22" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(22, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Earlier studies on beaver riparian dams were completely accurate and required zero revision.</span>
+            </div><div class="fep-choice " data-qnum="22" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(22, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of beaver riparian dams.</span>
+            </div><div class="fep-choice " data-qnum="22" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(22, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">zoologist David Kim concluded that external environment has zero measurable impact on beaver riparian dams.</span>
+            </div></div><div id="fep-sol-22" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Beaver wetlands regulate seasonal water retention across droughts, demonstrating the functional significance of hydrologic buffering.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-23" data-qnum="23" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">23</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية: <div class="cs-en-quote" dir="ltr" lang="en">Among independent engineers, unlike metallic hulls that oxidize in ______ composite panels remain corrosion-free.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="23" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(23, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">brine, basalt-fiber ✓</span>
+            </div><div class="fep-choice " data-qnum="23" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(23, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">brine. Basalt-fiber</span>
+            </div><div class="fep-choice " data-qnum="23" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(23, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">brine: basalt-fiber</span>
+            </div><div class="fep-choice " data-qnum="23" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(23, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">brine; basalt-fiber</span>
+            </div></div><div id="fep-sol-23" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — brine, basalt-fiber</div>
+          <div class="fep-sol-body">قواعد حدود الجمل والترقيم في SAT: الجملة الأولى تابعة (dependent clause) أو عبارة استهلالية تحتاج إلى فاصلة واحدة للربط بالجملة الرئيسة، وليس نقطة أو فاصلة منقوطة.</div>
+        </div></div><div id="fep-q-24" data-qnum="24" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">24</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">In recent comparative studies, biographers often rely on published letters to reconstruct an author’s career. ______ Draft marginalia inside personal books frequently reveal truer aesthetic doubts.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="24" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(24, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Accordingly,</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="24" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(24, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">In reality, ✓</span>
+            </div><div class="fep-choice " data-qnum="24" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(24, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">For example,</span>
+            </div><div class="fep-choice " data-qnum="24" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(24, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Moreover,</span>
+            </div></div><div id="fep-sol-24" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — In reality,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (في الواقع (تصحيح انطباع))، ولذلك تناسبها أداة الانتقال "In reality," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-25" data-qnum="25" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">25</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الكلمة الإنجليزية الأدق منطقياً ومعنوياً لإكمال الفراغ في النص التالي: <div class="cs-en-quote" dir="ltr" lang="en">While testing graphene-lined desalination membranes, materials chemist Kenji Ito observed that nano-pore geometry bypasses salt-fouling bottlenecks during filtration, demonstrating how targeted design can ______ unintended effects.<br><br>Which choice completes the text with the most logical and precise word or phrase?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="25" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(25, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">embrace</span>
+            </div><div class="fep-choice " data-qnum="25" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(25, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">precipitate</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="25" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(25, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">circumvent ✓</span>
+            </div><div class="fep-choice " data-qnum="25" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(25, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">magnify</span>
+            </div></div><div id="fep-sol-25" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — circumvent</div>
+          <div class="fep-sol-body">يشير الدليل السياقي داخل الجملة إلى المعنى (تتجاوز / تلتف حول)، مما يجعل الكلمة الإنجليزية الدقيقة هي "circumvent". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.</div>
+        </div></div><div id="fep-q-26" data-qnum="26" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">26</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اعتماداً على ملاحظات الباحث والهدف المطلوب، اختر الجملة التي تحقق الغرض البلاغي بدقة: <div class="cs-en-quote" dir="ltr" lang="en">While researching a topic, a student has taken the following notes:<br>• Fact 1: Chefs traditionally sear vegetables in hot cast-iron skillets for browning.<br>• Fact 2: Steaming preserves bright chlorophyll pigments better than dry roasting.<br><br>The student wants to emphasize a contrasting advantage or surprising finding. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="26" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(26, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">A student took brief notes while researching Digital SAT Synthesis topics (142) without stating any clear relationship.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="26" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(26, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Although chefs traditionally sear vegetables in hot cast-iron skillets for browning, steaming preserves bright chlorophyll pigments better than dry roasting. ✓</span>
+            </div><div class="fep-choice " data-qnum="26" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(26, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Steaming preserves bright chlorophyll pigments better than dry roasting. Neither mechanism has ever been studied by researchers.</span>
+            </div><div class="fep-choice " data-qnum="26" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(26, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Only chefs traditionally sear vegetables in hot cast-iron skillets for browning.</span>
+            </div></div><div id="fep-sol-26" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Although chefs traditionally sear vegetables in hot cast-iron skillets for browning, steaming preserves bright chlorophyll pigments better than dry roasting.</div>
+          <div class="fep-sol-body">يجمع الخيار الصحيح بين المعلومتين المتصلتين من الملاحظات ويحقق الهدف المحدد بالضبط دون حذف معلومة لازمة أو إضافة ادعاء غير موثق.</div>
+        </div></div><div id="fep-q-27" data-qnum="27" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">27</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Examining superhydrophobic lotus leaves (Study 2), physicist Rachel Gold recorded clear evidence showing dual-scale waxy papillae trap microscopic air cushions so droplets roll off carrying dust grains. Follow-up observations confirmed the mechanism across three habitats.<br><br>Which finding from physicist Rachel Gold's investigation would most directly support the claim regarding self-cleaning microstructure?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="27" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(27, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="27" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(27, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when self-cleaning microstructure is present, dual-scale waxy papillae trap microscopic air cushions so droplets roll off carrying dust grains, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="27" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(27, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to superhydrophobic lotus leaves.</span>
+            </div><div class="fep-choice " data-qnum="27" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(27, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div></div><div id="fep-sol-27" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Controlled measurements confirmed that when self-cleaning microstructure is present, dual-scale waxy papillae trap microscopic air cushions so droplets roll off carrying dust grains, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div></div><div class="fep-section" style="page-break-before:always">
+      <div class="fep-section-head">
+        <span class="fep-sec-label">القسم 2</span>
+        <span class="fep-sec-title">Module 2 · Adaptive Routing Tier Reading &amp; Grammar (27 Q)</span>
+        <span class="fep-sec-time">&#9201; 32 min</span>
+      </div><div id="fep-q-28" data-qnum="28" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">28</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">When editing laboratory summaries, the acoustics of the newly renovated conservatory ______ listeners even in the furthest upper balcony.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="28" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(28, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">has astonished</span>
+            </div><div class="fep-choice " data-qnum="28" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(28, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">was astonishing</span>
+            </div><div class="fep-choice " data-qnum="28" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(28, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">astonishes</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="28" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(28, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">astonish ✓</span>
+            </div></div><div id="fep-sol-28" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — astonish</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "astonish"؛ لأن القواعد المعيارية توجب مطابقة الضمير أو الفعل للمرجع الحقيقي في الجملة.</div>
+        </div></div><div id="fep-q-29" data-qnum="29" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">29</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">According to field reports, acoustic panels reduce classroom reverberation significantly. ______ They require zero electrical power and remain maintenance-free for decades.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="29" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(29, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Moreover, ✓</span>
+            </div><div class="fep-choice " data-qnum="29" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(29, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Instead,</span>
+            </div><div class="fep-choice " data-qnum="29" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(29, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Even so,</span>
+            </div><div class="fep-choice " data-qnum="29" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(29, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">On the contrary,</span>
+            </div></div><div id="fep-sol-29" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Moreover,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (الإضافة والتعزيز)، ولذلك تناسبها أداة الانتقال "Moreover," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-30" data-qnum="30" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">30</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الفكرة الرئيسية الأدق التي يعبر عنها النص التالي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Summarizing decade-long evidence on city sparrows (Report 7), ornithologist Clara Jensen highlighted that urban birds sing at higher minimum frequencies to rise above low-frequency traffic rumble, underscoring the practical weight of acoustic adaptation.<br><br>Which choice best states the main idea of the text?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="30" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(30, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">ornithologist Clara Jensen concluded that external environment has zero measurable impact on city sparrows.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="30" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(30, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Noise-masking theory explains pitch shifts in city songbirds, demonstrating the functional significance of acoustic adaptation. ✓</span>
+            </div><div class="fep-choice " data-qnum="30" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(30, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Earlier studies on city sparrows were completely accurate and required zero revision.</span>
+            </div><div class="fep-choice " data-qnum="30" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(30, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of city sparrows.</span>
+            </div></div><div id="fep-sol-30" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Noise-masking theory explains pitch shifts in city songbirds, demonstrating the functional significance of acoustic adaptation.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-31" data-qnum="31" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">31</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">Within historical records, deep-sea octopuses guard eggs continuously for over four years. ______ Scientists recently documented a hydrothermal-vent specimen brooding without feeding for fifty-three months.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="31" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(31, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Therefore,</span>
+            </div><div class="fep-choice " data-qnum="31" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(31, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Despite this,</span>
+            </div><div class="fep-choice " data-qnum="31" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(31, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">In contrast,</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="31" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(31, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">For instance, ✓</span>
+            </div></div><div id="fep-sol-31" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — For instance,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (التمثيل / إعطاء مثال)، ولذلك تناسبها أداة الانتقال "For instance," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-32" data-qnum="32" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">32</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">بناءً على النصين (Text 1 & Text 2)، كيف سيردّ باحث النص الثاني على الرأي الوارد في النص الأول؟ <div class="cs-en-quote" dir="ltr" lang="en">Text 1<br>Historians once argued that jazz improvisers changed randomly without structural drivers.<br><br>Text 2<br>[SAT R&W Dossier · satrw-structure-purpose] Comparing multiple populations of jazz improvisers (Set 6), neuroscientist Priya Desai proved that fMRI scans show relaxed self-monitoring regions alongside heightened sensorimotor integration during solos. Critics had expected negligible variation across samples.<br><br>Based on the texts, how would neuroscientist Priya Desai (Text 2) most likely respond to the earlier view in Text 1?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="32" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(32, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">By conceding that Text 1 completely disproves any role for creative flow state.</span>
+            </div><div class="fep-choice " data-qnum="32" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(32, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">By arguing that neither field observations nor historical logs exist for jazz improvisers.</span>
+            </div><div class="fep-choice " data-qnum="32" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(32, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">By claiming that all variables in Text 2 behave identically regardless of context.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="32" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(32, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">By noting that specific documented mechanisms involving creative flow state account for the pattern rather than pure chance. ✓</span>
+            </div></div><div id="fep-sol-32" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — By noting that specific documented mechanisms involving creative flow state account for the pattern rather than pure chance.</div>
+          <div class="fep-sol-body">يقدم النص الثاني دليلاً عملياً يفسر الظاهرة بآلية محددة ومنضبطة، مما يفنّد فرضية العشوائية المطروحة في النص الأول.</div>
+        </div></div><div id="fep-q-33" data-qnum="33" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">33</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">For Digital SAT grammar clarity, unlike passive radar trackers that merely echo signals, active lidar beacons pulse rapidly and ______ millimeter-scale terrain maps.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="33" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(33, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">generating</span>
+            </div><div class="fep-choice " data-qnum="33" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(33, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">to generate</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="33" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(33, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">generate ✓</span>
+            </div><div class="fep-choice " data-qnum="33" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(33, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">generates</span>
+            </div></div><div id="fep-sol-33" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — generate</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "generate"؛ لأن القواعد المعيارية توجب مطابقة الضمير أو الفعل للمرجع الحقيقي في الجملة.</div>
+        </div></div><div id="fep-q-34" data-qnum="34" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">34</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">In laboratory evaluations, architects often associate concrete domes with ancient Roman temples. ______ Japanese tea houses achieve comparable acoustics using woven cedar latticework.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="34" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(34, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Indeed,</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="34" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(34, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">By contrast, ✓</span>
+            </div><div class="fep-choice " data-qnum="34" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(34, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">In addition,</span>
+            </div><div class="fep-choice " data-qnum="34" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(34, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Therefore,</span>
+            </div></div><div id="fep-sol-34" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — By contrast,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (المقابلة والاختلاف)، ولذلك تناسبها أداة الانتقال "By contrast," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-35" data-qnum="35" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">35</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">When editing laboratory summaries, the violinist, along with two orchestral cellists and a harpsichordist, ______ scheduled to premiere the chamber suite tonight.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="35" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(35, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">are</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="35" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(35, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">is ✓</span>
+            </div><div class="fep-choice " data-qnum="35" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(35, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">were</span>
+            </div><div class="fep-choice " data-qnum="35" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(35, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">have been</span>
+            </div></div><div id="fep-sol-35" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — is</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "is"؛ لأن الفاعل الرئيس في الجملة مفرد (تُهمل الأسماء الواقعة داخل حروف الجر بين الفاعل والفعل).</div>
+        </div></div><div id="fep-q-36" data-qnum="36" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">36</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">Within historical records, economists initially expected automated kiosks to shrink bank staffing immediately. ______ Branches instead reallocated tellers toward complex financial advising.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="36" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(36, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Thus,</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="36" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(36, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Instead, ✓</span>
+            </div><div class="fep-choice " data-qnum="36" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(36, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Similarly,</span>
+            </div><div class="fep-choice " data-qnum="36" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(36, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Specifically,</span>
+            </div></div><div id="fep-sol-36" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Instead,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (بدلاً من ذلك)، ولذلك تناسبها أداة الانتقال "Instead," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-37" data-qnum="37" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">37</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية: <div class="cs-en-quote" dir="ltr" lang="en">According to recent station logs, cartographers digitized eighty nautical charts from the museum ______ folio revealed subtle shifts in river deltas.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="37" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(37, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">vault each</span>
+            </div><div class="fep-choice " data-qnum="37" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(37, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">vault, each</span>
+            </div><div class="fep-choice " data-qnum="37" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(37, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">vault: whereas each</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="37" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(37, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">vault; each ✓</span>
+            </div></div><div id="fep-sol-37" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — vault; each</div>
+          <div class="fep-sol-body">قواعد حدود الجمل والترقيم في SAT: تتكون الجملة من جملتين تامتين مستقلتين؛ لذا يلزم الفصل بينهما بفاصلة منقوطة (semicolon) أو نقطة، وتجنب وصل الجملتين بفاصلة فقط (comma splice).</div>
+        </div></div><div id="fep-q-38" data-qnum="38" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">38</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الفكرة الرئيسية الأدق التي يعبر عنها النص التالي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Summarizing decade-long evidence on municipal bike-share expansions (Report 7), economist Nora Lind highlighted that ridership climbed fastest along protected curb lanes linking commuter rail hubs to campuses, underscoring the practical weight of first-mile connectivity.<br><br>Which choice best states the main idea of the text?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="38" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(38, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Earlier studies on municipal bike-share expansions were completely accurate and required zero revision.</span>
+            </div><div class="fep-choice " data-qnum="38" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(38, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of municipal bike-share expansions.</span>
+            </div><div class="fep-choice " data-qnum="38" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(38, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">economist Nora Lind concluded that external environment has zero measurable impact on municipal bike-share expansions.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="38" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(38, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Protected lanes near transit hubs drove the largest adoption gains, demonstrating the functional significance of first-mile connectivity. ✓</span>
+            </div></div><div id="fep-sol-38" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — Protected lanes near transit hubs drove the largest adoption gains, demonstrating the functional significance of first-mile connectivity.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-39" data-qnum="39" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">39</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الغرض الرئيسي (Main Purpose) من هذا المقطع النصي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-structure-purpose] Writing in a review on icy outer moons (Cohort 3), astronomer Tarek Nabil emphasized tidal heating: specifically, tidal flexing from orbital resonance sustains subsurface oceans far beyond the Sun’s habitable zone.<br><br>Which choice best states the main purpose of the text?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="39" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(39, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">To present evidence that tidal heating explains icy outer moons behavior through a documented mechanism (tidal flexing from orbital resonance sustains...). ✓</span>
+            </div><div class="fep-choice " data-qnum="39" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(39, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">To assert without evidence that astronomer Tarek Nabil fabricated earlier archival records.</span>
+            </div><div class="fep-choice " data-qnum="39" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(39, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">To summarize an unrelated debate regarding nineteenth-century printing costs.</span>
+            </div><div class="fep-choice " data-qnum="39" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(39, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">To argue that researchers should abandon field studies of icy outer moons entirely.</span>
+            </div></div><div id="fep-sol-39" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — To present evidence that tidal heating explains icy outer moons behavior through a documented mechanism (tidal flexing from orbital resonance sustains...).</div>
+          <div class="fep-sol-body">يعرض النص خلاصة بحثية توضح الآلية الفعلية التي تفسر الظاهرة المذكورة وفق شواهد الدراسة، بينما تخرج الخيارات الأخرى إلى تعميمات غير مذكورة.</div>
+        </div></div><div id="fep-q-40" data-qnum="40" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">40</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الفكرة الرئيسية الأدق التي يعبر عنها النص التالي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] In an investigation of early Victorian serial novels (Case 1), literary scholar Hannah Brooks found that cliffhanger endings clustered precisely near monthly installment boundaries rather than thematic climaxes. Researchers previously assumed this trait served merely a passive decorative role.<br><br>Which choice best states the main idea of the text?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="40" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(40, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Commercial installment schedules shaped nineteenth-century narrative pacing, demonstrating the functional significance of serial publishing craft. ✓</span>
+            </div><div class="fep-choice " data-qnum="40" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(40, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of early Victorian serial novels.</span>
+            </div><div class="fep-choice " data-qnum="40" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(40, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">literary scholar Hannah Brooks concluded that external environment has zero measurable impact on early Victorian serial novels.</span>
+            </div><div class="fep-choice " data-qnum="40" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(40, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Earlier studies on early Victorian serial novels were completely accurate and required zero revision.</span>
+            </div></div><div id="fep-sol-40" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Commercial installment schedules shaped nineteenth-century narrative pacing, demonstrating the functional significance of serial publishing craft.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-41" data-qnum="41" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">41</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">بناءً على النص، أي استنتاج هو الأكثر دعماً بالمعطيات؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-central-ideas] Revisiting an earlier paradox regarding early Victorian serial novels (Phase 8), literary scholar Hannah Brooks established that cliffhanger endings clustered precisely near monthly installment boundaries rather than thematic climaxes, resolving conflicting prior interpretations.<br><br>Based on the text, which conclusion is most strongly supported?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="41" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(41, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Modern technology has permanently eliminated every instance of early Victorian serial novels.</span>
+            </div><div class="fep-choice " data-qnum="41" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(41, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">literary scholar Hannah Brooks concluded that external environment has zero measurable impact on early Victorian serial novels.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="41" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(41, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Commercial installment schedules shaped nineteenth-century narrative pacing, demonstrating the functional significance of serial publishing craft. ✓</span>
+            </div><div class="fep-choice " data-qnum="41" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(41, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Earlier studies on early Victorian serial novels were completely accurate and required zero revision.</span>
+            </div></div><div id="fep-sol-41" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — Commercial installment schedules shaped nineteenth-century narrative pacing, demonstrating the functional significance of serial publishing craft.</div>
+          <div class="fep-sol-body">تتطابق الإجابة الصحيحة تطابقاً مباشراً مع النتيجة المثبتة في النص دون زيادة أو تعميم خارجي.</div>
+        </div></div><div id="fep-q-42" data-qnum="42" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">42</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ما الغرض الرئيسي (Main Purpose) من هذا المقطع النصي؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-structure-purpose] In an investigation of icy outer moons (Case 1), astronomer Tarek Nabil found that tidal flexing from orbital resonance sustains subsurface oceans far beyond the Sun’s habitable zone. Researchers previously assumed this trait served merely a passive decorative role.<br><br>Which choice best states the main purpose of the text?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="42" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(42, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">To present evidence that tidal heating explains icy outer moons behavior through a documented mechanism (tidal flexing from orbital resonance sustains...). ✓</span>
+            </div><div class="fep-choice " data-qnum="42" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(42, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">To assert without evidence that astronomer Tarek Nabil fabricated earlier archival records.</span>
+            </div><div class="fep-choice " data-qnum="42" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(42, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">To argue that researchers should abandon field studies of icy outer moons entirely.</span>
+            </div><div class="fep-choice " data-qnum="42" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(42, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">To summarize an unrelated debate regarding nineteenth-century printing costs.</span>
+            </div></div><div id="fep-sol-42" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — To present evidence that tidal heating explains icy outer moons behavior through a documented mechanism (tidal flexing from orbital resonance sustains...).</div>
+          <div class="fep-sol-body">يعرض النص خلاصة بحثية توضح الآلية الفعلية التي تفسر الظاهرة المذكورة وفق شواهد الدراسة، بينما تخرج الخيارات الأخرى إلى تعميمات غير مذكورة.</div>
+        </div></div><div id="fep-q-43" data-qnum="43" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">43</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الكلمة الإنجليزية الأدق منطقياً ومعنوياً لإكمال الفراغ في النص التالي: <div class="cs-en-quote" dir="ltr" lang="en">Documenting variations across cantilevered timber pavilions, architectural critic Naomi Vance proved that modular joints let local crews assemble roofs without cranes; editors called this tendency distinctly ______.<br><br>Which choice completes the text with the most logical and precise word or phrase?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="43" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(43, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">ornamental</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="43" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(43, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">pragmatic ✓</span>
+            </div><div class="fep-choice " data-qnum="43" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(43, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">fanciful</span>
+            </div><div class="fep-choice " data-qnum="43" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(43, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">unwieldy</span>
+            </div></div><div id="fep-sol-43" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — pragmatic</div>
+          <div class="fep-sol-body">يشير الدليل السياقي داخل الجملة إلى المعنى (عملية / واقعية)، مما يجعل الكلمة الإنجليزية الدقيقة هي "pragmatic". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.</div>
+        </div></div><div id="fep-q-44" data-qnum="44" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">44</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اعتماداً على ملاحظات الباحث والهدف المطلوب، اختر الجملة التي تحقق الغرض البلاغي بدقة: <div class="cs-en-quote" dir="ltr" lang="en">While researching a topic, a student has taken the following notes:<br>• Fact 1: Several migrating songbirds navigate partly via Earth’s magnetic field.<br>• Fact 2: Cryptochrome proteins inside retinal cells appear to sense magnetic inclination angles.<br><br>The student wants to summarize how the two facts relate logically in one concise sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="44" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(44, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Cryptochrome proteins inside retinal cells appear to sense magnetic inclination angles. Neither mechanism has ever been studied by researchers.</span>
+            </div><div class="fep-choice " data-qnum="44" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(44, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Only several migrating songbirds navigate partly via earth’s magnetic field.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="44" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(44, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Several migrating songbirds navigate partly via Earth’s magnetic field. Specifically, cryptochrome proteins inside retinal cells appear to sense magnetic inclination angles. ✓</span>
+            </div><div class="fep-choice " data-qnum="44" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(44, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">A student took brief notes while researching Digital SAT Synthesis topics (71) without stating any clear relationship.</span>
+            </div></div><div id="fep-sol-44" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — Several migrating songbirds navigate partly via Earth’s magnetic field. Specifically, cryptochrome proteins inside retinal cells appear to sense magnetic inclination angles.</div>
+          <div class="fep-sol-body">يجمع الخيار الصحيح بين المعلومتين المتصلتين من الملاحظات ويحقق الهدف المحدد بالضبط دون حذف معلومة لازمة أو إضافة ادعاء غير موثق.</div>
+        </div></div><div id="fep-q-45" data-qnum="45" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">45</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Examining wooden violas (Study 2), acoustics engineer Maya Patel recorded clear evidence showing varnish thickness alters high-frequency damping slightly, whereas rib spruce stiffness governs core resonance. Follow-up observations confirmed the mechanism across three habitats.<br><br>Which finding from acoustics engineer Maya Patel's investigation would most directly support the claim regarding structural timbre?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="45" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(45, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div><div class="fep-choice " data-qnum="45" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(45, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="45" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(45, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when structural timbre is present, varnish thickness alters high-frequency damping slightly, whereas rib spruce stiffness governs core resonance, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="45" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(45, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to wooden violas.</span>
+            </div></div><div id="fep-sol-45" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — Controlled measurements confirmed that when structural timbre is present, varnish thickness alters high-frequency damping slightly, whereas rib spruce stiffness governs core resonance, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div><div id="fep-q-46" data-qnum="46" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">46</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصيغة الفعلية أو الضمير الصحيح نحوياً لإكمال الجملة التالية: <div class="cs-en-quote" dir="ltr" lang="en">When editing laboratory summaries, to ensure archival films remain playable, technicians store reels vertically, monitor humidity daily, and ______ acetate seams annually.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="46" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(46, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">to inspect</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="46" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(46, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">inspect ✓</span>
+            </div><div class="fep-choice " data-qnum="46" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(46, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">inspected</span>
+            </div><div class="fep-choice " data-qnum="46" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(46, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">inspecting</span>
+            </div></div><div id="fep-sol-46" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — inspect</div>
+          <div class="fep-sol-body">المطابقة النحوية الصحيحة تتطلب اختيار "inspect"؛ لأن التوازي النحوي (Parallelism) يستلزم توحيد صيغة الأفعال المتعاطفة.</div>
+        </div></div><div id="fep-q-47" data-qnum="47" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">47</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">Within historical records, satellite imagery pinpoints illegal logging clearings within hours. ______ Local forestry rangers can dispatch patrols before timber trucks depart.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="47" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(47, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Meanwhile,</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="47" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(47, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">As a result, ✓</span>
+            </div><div class="fep-choice " data-qnum="47" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(47, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">However,</span>
+            </div><div class="fep-choice " data-qnum="47" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(47, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Still,</span>
+            </div></div><div id="fep-sol-47" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — As a result,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (ونتيجةً لذلك)، ولذلك تناسبها أداة الانتقال "As a result," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-48" data-qnum="48" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">48</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر أداة الربط المنطقية الأنسب للربط بين الفكرتين في المقطع التالي: <div class="cs-en-quote" dir="ltr" lang="en">According to field reports, public libraries lend books, digital tablets, and museum passes freely. ______ Smaller rural branches increasingly function as emergency Wi-Fi hubs.<br><br>Which choice completes the text with the most logical transition?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="48" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(48, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">In addition, ✓</span>
+            </div><div class="fep-choice " data-qnum="48" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(48, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Conversely,</span>
+            </div><div class="fep-choice " data-qnum="48" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(48, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Previously,</span>
+            </div><div class="fep-choice " data-qnum="48" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(48, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Nevertheless,</span>
+            </div></div><div id="fep-sol-48" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — In addition,</div>
+          <div class="fep-sol-body">العلاقة المنطقية بين الجملة الأولى والثانية هي (علاوة على ذلك (إضافة))، ولذلك تناسبها أداة الانتقال "In addition," دون غيرها من الأدوات المضللة.</div>
+        </div></div><div id="fep-q-49" data-qnum="49" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">49</span>
+            <span class="fep-domain-tag">Standard English Conventions</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الصياغة النحوية والترقيمية الصحيحة وفق قواعد اللغة الإنجليزية المعيارية: <div class="cs-en-quote" dir="ltr" lang="en">Among independent engineers, botanists isolated one alpine moss thriving beside sulfur ______ thick cuticle blocks acidic condensation.<br><br>Which choice completes the text so that it conforms to the conventions of Standard English?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="49" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(49, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">vents its</span>
+            </div><div class="fep-choice " data-qnum="49" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(49, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">vents, its’</span>
+            </div><div class="fep-choice " data-qnum="49" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(49, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">vents, its</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="49" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(49, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">vents; its ✓</span>
+            </div></div><div id="fep-sol-49" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — vents; its</div>
+          <div class="fep-sol-body">قواعد حدود الجمل والترقيم في SAT: تتكون الجملة من جملتين تامتين مستقلتين؛ لذا يلزم الفصل بينهما بفاصلة منقوطة (semicolon) أو نقطة، وتجنب وصل الجملتين بفاصلة فقط (comma splice).</div>
+        </div></div><div id="fep-q-50" data-qnum="50" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">50</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اختر الكلمة الإنجليزية الأدق منطقياً ومعنوياً لإكمال الفراغ في النص التالي: <div class="cs-en-quote" dir="ltr" lang="en">Reviewing historical notes on subglacial bedrock radar echoes, geophysicist Lukas Lindqvist noticed that liquid pockets beneath dry-zone ice clash with existing thermal models, illustrating why the effect remains ______.<br><br>Which choice completes the text with the most logical and precise word or phrase?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="50" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(50, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">incongruous ✓</span>
+            </div><div class="fep-choice " data-qnum="50" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(50, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">predictable</span>
+            </div><div class="fep-choice " data-qnum="50" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(50, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">customary</span>
+            </div><div class="fep-choice " data-qnum="50" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(50, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">harmonious</span>
+            </div></div><div id="fep-sol-50" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — incongruous</div>
+          <div class="fep-sol-body">يشير الدليل السياقي داخل الجملة إلى المعنى (متعارضة / شاذة عن المتوقع)، مما يجعل الكلمة الإنجليزية الدقيقة هي "incongruous". أما بقية الخيارات فتتعارض دلالياً مع سياق البرهان المذكور.</div>
+        </div></div><div id="fep-q-51" data-qnum="51" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">51</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Writing in a review on obsidian trade routes (Cohort 3), archaeologist Jonas Weber emphasized long-distance exchange: specifically, chemical trace profiles match Anatolian quarry veins over nine hundred kilometers from coastal settlements.<br><br>Which finding from archaeologist Jonas Weber's investigation would most directly support the claim regarding long-distance exchange?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="51" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(51, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to obsidian trade routes.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="51" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(51, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when long-distance exchange is present, chemical trace profiles match Anatolian quarry veins over nine hundred kilometers from coastal settlements, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="51" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(51, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div><div class="fep-choice " data-qnum="51" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(51, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div></div><div id="fep-sol-51" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Controlled measurements confirmed that when long-distance exchange is present, chemical trace profiles match Anatolian quarry veins over nine hundred kilometers from coastal settlements, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div><div id="fep-q-52" data-qnum="52" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">52</span>
+            <span class="fep-domain-tag">Expression of Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">اعتماداً على ملاحظات الباحث والهدف المطلوب، اختر الجملة التي تحقق الغرض البلاغي بدقة: <div class="cs-en-quote" dir="ltr" lang="en">While researching a topic, a student has taken the following notes:<br>• Fact 1: Economists initially expected automated kiosks to shrink bank staffing immediately.<br>• Fact 2: Branches instead reallocated tellers toward complex financial advising.<br><br>The student wants to summarize how the two facts relate logically in one concise sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="52" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(52, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Economists initially expected automated kiosks to shrink bank staffing immediately. Instead, branches instead reallocated tellers toward complex financial advising. ✓</span>
+            </div><div class="fep-choice " data-qnum="52" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(52, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Branches instead reallocated tellers toward complex financial advising. Neither mechanism has ever been studied by researchers.</span>
+            </div><div class="fep-choice " data-qnum="52" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(52, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">A student took brief notes while researching Digital SAT Synthesis topics (111) without stating any clear relationship.</span>
+            </div><div class="fep-choice " data-qnum="52" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(52, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Only economists initially expected automated kiosks to shrink bank staffing immediately.</span>
+            </div></div><div id="fep-sol-52" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Economists initially expected automated kiosks to shrink bank staffing immediately. Instead, branches instead reallocated tellers toward complex financial advising.</div>
+          <div class="fep-sol-body">يجمع الخيار الصحيح بين المعلومتين المتصلتين من الملاحظات ويحقق الهدف المحدد بالضبط دون حذف معلومة لازمة أو إضافة ادعاء غير موثق.</div>
+        </div></div><div id="fep-q-53" data-qnum="53" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">53</span>
+            <span class="fep-domain-tag">Information and Ideas</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">أي نتيجة من نتائج الدراسة تدعم مباشرةً الدعوى المطروحة في النص؟ <div class="cs-en-quote" dir="ltr" lang="en">[SAT R&W Dossier · satrw-evidence-inf] Summarizing decade-long evidence on Safavid illuminated borders (Report 7), art historian Layla Mansour highlighted that ground lapis and gold leaf were burnished with agate before finer ink calligraphy was added, underscoring the practical weight of layered studio workflow.<br><br>Which finding from art historian Layla Mansour's investigation would most directly support the claim regarding layered studio workflow?</div></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="53" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(53, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Controlled measurements confirmed that when layered studio workflow is present, ground lapis and gold leaf were burnished with agate before finer ink calligraphy was added, whereas control groups without it failed to show the effect. ✓</span>
+            </div><div class="fep-choice " data-qnum="53" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(53, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Several unverified blog essays speculated about trends unrelated to Safavid illuminated borders.</span>
+            </div><div class="fep-choice " data-qnum="53" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(53, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Participants expressed subjective preferences without completing baseline measurements.</span>
+            </div><div class="fep-choice " data-qnum="53" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(53, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Unrelated budgets in a neighboring department fluctuated during winter months.</span>
+            </div></div><div id="fep-sol-53" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — Controlled measurements confirmed that when layered studio workflow is present, ground lapis and gold leaf were burnished with agate before finer ink calligraphy was added, whereas control groups without it failed to show the effect.</div>
+          <div class="fep-sol-body">الدليل التجريبي المقارن بين المجموعة الحاملة للآلية والمجموعة الضابطة يثبت الأثر المذكور مباشرة، بعكس البيانات الإدارية أو الانطباعات غير المقيسة.</div>
+        </div></div><div id="fep-q-54" data-qnum="54" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">54</span>
+            <span class="fep-domain-tag">Craft and Structure</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">في سياق الاستعداد لمحور Information and Ideas ضمن اختبار Digital SAT، اختر الاستراتيجية الأدق والأكثر موثوقية: <div class="cs-en-quote" dir="ltr" lang="en">[Digital SAT R&W Domain Triage #142] Reviewing a study on bioluminescent squid where oceanographer Kenji Takahashi proved that ventral photophores match downward sunlight brightness so predators scanning upward miss the silhouette, a student wants to target high-yield skills within "Information and Ideas" during Module 1 routing.<br><br>Which core tactic best strengthens accuracy on Information and Ideas items?</div></div><div class="fep-choices"><div class="fep-choice " data-qnum="54" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(54, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">Pick extreme options containing "never" and "always"</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="54" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(54, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">Anchor every answer strictly to explicit passage evidence and quantitative figures rather than outside prior knowledge. ✓</span>
+            </div><div class="fep-choice " data-qnum="54" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(54, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">Rely on memorized outside biology trivia over text evidence</span>
+            </div><div class="fep-choice " data-qnum="54" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(54, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">Match isolated keywords without verifying causal direction</span>
+            </div></div><div id="fep-sol-54" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — Anchor every answer strictly to explicit passage evidence and quantitative figures rather than outside prior knowledge.</div>
+          <div class="fep-sol-body">يرتكز اختبار Digital SAT في القراءة والكتابة على التثبت المنضبط من النص والقواعد النحوية والمنطقية الدقيقة بدلاً من الانطباع السماعي أو المعلومات الخارجية.</div>
+        </div></div></div><div class="fep-footer">
+      <span>&copy; ClipSAT &middot; Official Printable Examination Series (Digital SAT Reading &amp; Writing — Full 2-Module Simulation — #8)</span>
+      <span>clipsat.org</span>
+    </div>
+  </div>
+  <script id="clipsat-cbt-payload" type="application/json">{"trackId":"satrw","paperTitle":"Digital SAT Reading & Writing — Full 2-Module Simulation","examNumber":8,"totalExams":10,"lang":"ar","dir":"rtl","org":"College Board Digital SAT (Bluebook Reading & Writing)","totalTime":"64 min","durationMinutes":64,"totalMarks":54,"letters":["أ","ب","ج","د"],"examFilename":"full-exam-satrw-ar-full-exam-08-exam.html","akFilename":"full-exam-satrw-ar-full-exam-08-answerkey.html","questions":[{"qNum":1,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Standard English Conventions","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":2,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Expression of Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":3,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Standard English Conventions","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":4,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Information and Ideas","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":5,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Craft and Structure","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":6,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Information and Ideas","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":7,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Information and Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":8,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Craft and Structure","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":9,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Standard English Conventions","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":10,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Standard English Conventions","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":11,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Expression of Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":12,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":13,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":14,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":15,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":16,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Expression of Ideas","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":17,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":18,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":19,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":20,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":21,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Standard English Conventions","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":22,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Information and Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":23,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Standard English Conventions","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":24,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Expression of Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":25,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Craft and Structure","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":26,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Expression of Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":27,"secIdx":0,"partIdx":0,"sectionTitle":"Module 1 · Craft, Information, Conventions & Expression (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Information and Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":28,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Standard English Conventions","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":29,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Expression of Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":30,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Information and Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":31,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Expression of Ideas","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":32,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"easy","marks":1,"domain":"Craft and Structure","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":33,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Standard English Conventions","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":34,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Expression of Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":35,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Standard English Conventions","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":36,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Expression of Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":37,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Standard English Conventions","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":38,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":39,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":40,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":41,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":42,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":43,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Craft and Structure","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":44,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Expression of Ideas","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":45,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"medium","marks":1,"domain":"Information and Ideas","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":46,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Standard English Conventions","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":47,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Expression of Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":48,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Expression of Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":49,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Standard English Conventions","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":50,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Craft and Structure","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":51,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Information and Ideas","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":52,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Expression of Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":53,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Information and Ideas","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":54,"secIdx":1,"partIdx":0,"sectionTitle":"Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)","partLabel":"","calc":false,"type":"mcq","difficulty":"hard","marks":1,"domain":"Craft and Structure","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]}]}</script>
+  
+</body>
+</html>

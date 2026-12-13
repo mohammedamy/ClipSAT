@@ -998,7 +998,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2051,11 +2051,11 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (trackId === 'qudratv' || trackId === 'pgatv'
+        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw'].includes(trackId)
         ? [
-          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر 3 أقسام زمنية موقوتة (${spec.totalTime})، بدون آلة حاسبة وبنظام الخيارات الأربعة.`,
-          'التزم بحدود المقدمات والنصوص المذكورة دون استدعاء فرضيات خارجية أو تعميم غير مسند.',
-          'لا توجد درجات سالبة للإجابات الخاطئة في قياس؛ أجب عن جميع الأسئلة قبل انتهاء الوقت.'
+          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر أقسام زمنية موقوتة (${spec.totalTime})، بدون آلة حاسبة وبنظام الخيارات الأربعة.`,
+          'التزم بحدود النصوص والأدلة الكمية والقواعد الإنجليزية المعيارية الدقيقة دون استدعاء فرضيات خارجية.',
+          'لا توجد درجات سالبة للإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً تغطي مقررات ${trackId === 'tahphys' ? 'الفيزياء' : trackId === 'tahchem' ? 'الكيمياء' : trackId === 'tahbio' ? 'الأحياء' : 'الرياضيات'} للمرحلة الثانوية (نظام المسارات ١، ٢، ٣)، والزمن المخصص (${spec.totalTime}).`,
@@ -2791,6 +2791,32 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── Digital SAT Reading & Writing, ACT English & Reading, EST I Literacy (10 EN + 10 AR Full Exams each) ──
+  {
+    trackId: 'satrw',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'satrw', slug: 'satrw-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — Digital SAT Reading & Writing (2 Modules · 54 Qs · 64 Min)', shortTitle: 'Digital SAT Reading & Writing — Full Exam' },
+      { specKey: 'satrw', slug: 'satrw-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — SAT الرقمي القراءة والكتابة بشرح عربي (٥٤ سؤالاً · ٦٤ دقيقة)', shortTitle: 'اختبار SAT القراءة والكتابة — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'acter',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'acter', slug: 'acter-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — Enhanced ACT English & Reading (50 Eng + 36 Read · 86 Qs · 75 Min)', shortTitle: 'ACT English & Reading — Full Exam' },
+      { specKey: 'acter', slug: 'acter-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — ACT الإنجليزية والقراءة بشرح عربي (٨٦ سؤالاً · ٧٥ دقيقة)', shortTitle: 'اختبار ACT الإنجليزية والقراءة — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'estlw',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'estlw', slug: 'estlw-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — EST I Literacy I & II (52 Read + 44 Write · 96 Qs · 100 Min)', shortTitle: 'EST I Literacy (Reading & Writing) — Full Exam' },
+      { specKey: 'estlw', slug: 'estlw-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — EST I القراءة والكتابة بشرح عربي (٩٦ سؤالاً · ١٠٠ دقيقة)', shortTitle: 'اختبار EST القراءة والكتابة — الاختبار الكامل' }
+    ]
+  },
+
   // ── SAAT Tahsili Scientific: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
   {
     trackId: 'tahphys',
@@ -3017,7 +3043,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

@@ -56,7 +56,7 @@ function makeEnv(fetchImpl, signedIn) {
     },
     CLIPSAT_CLOUD_CONFIG: { anonKey: 'anon' },
     speechSynthesis: {
-      speak(u) { log.browserSpoken.push(u.text); setTimeout(() => u.onend && u.onend(), 0); },
+      speak(u) { if (u && u.volume !== 0 && String(u.text || '').trim()) log.browserSpoken.push(u.text); setTimeout(() => u.onend && u.onend(), 0); },
       cancel() {}, getVoices: () => [], onvoiceschanged: null
     },
     SpeechSynthesisUtterance: function (t) { this.text = t; },

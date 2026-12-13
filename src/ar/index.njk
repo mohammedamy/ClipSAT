@@ -9,4 +9,4 @@ arAltPath: "/ar/"
 title: "ClipSAT · رياضيات الأستاذ محمد عبدالله"
 description: "منصة ClipSAT المجانية للرياضيات — ٣٨ مسارًا، ٣٦٩ فصلًا (٧٣٨ صفحة)، ٥٩٬٨٠٩ سؤالًا موثقًا، ٣٬٦٩٤ نشاطًا تفاعليًا، ٤٩٥ ورقة عمل، و٩٩٠ ملف PDF للقدرات والتحصيلي وقدرات الجامعيين وSAT وACT وGMAT وكامبريدج وإدكسل وIB وAP والجامعة."
 ---
-{% include "tracks/home.html" %}
+{% if siteConfig and siteConfig.standaloneAndroid %}{% include "tracks/android-home.njk" %}{% else %}{% include "tracks/home.html" %}{% endif %}

@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: satrw
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/satrw/"
+enAltPath: "/satrw/"
+arAltPath: "/ar/satrw/"
+title: "Digital SAT Reading & Writing — Complete Bluebook R&W Guide | ClipSAT"
+description: "Free bilingual Digital SAT Reading & Writing guide: 8 interactive chapters, 1,280 verified items, adaptive timing, evidence charts, grammar boundaries, and 10 full exams."
+keywords: "Digital SAT Reading and Writing, Bluebook SAT R&W, SAT grammar boundaries, rhetorical synthesis, ClipSAT"
+---
+{% set trackData = migratedContent.satrw %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'satrw-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '📘' %}
+{% set testGeneratorId = 'satrw-testgen' %}
+{% set downloadsId = 'satrw-downloads' %}
+<main id="view-satrw" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'satrw-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'satrw-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

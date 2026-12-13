@@ -1,0 +1,170 @@
+'use strict';
+
+/**
+ * Generates bilingual English & Arabic worksheet JSONs (8 EN + 8 AR units each, 30 items per unit)
+ * for `satrw`, `acter`, and `estlw` in:
+ *   - tools/worksheet_gen/topics/{track}/*.json
+ *   - public/worksheet-data/{track}/*.json
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+
+function cleanTextForPdf(s) {
+  return String(s || '')
+    .replace(/<div[^>]*class=["']cs-en-quote["'][^>]*>/gi, '\n')
+    .replace(/<\/div>/gi, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&mdash;/g, '—')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+const SPECS = {
+  satrw: {
+    subEn: 'College Board Digital SAT Reading & Writing · No Calculator',
+    subAr: 'SAT الرقمي (القراءة والكتابة — College Board) · بدون آلة حاسبة',
+    hdrEn: 'ClipSAT Digital SAT R&W',
+    hdrAr: 'SAT الرقمي القراءة والكتابة',
+    units: [
+      { topic: 'satrw-about', num: '0.01', slug: 'satrw-blueprint-and-pacing', titleEn: 'Digital SAT R&W Adaptive Blueprint & Pacing', titleAr: 'نظام القراءة والكتابة التكيّفي وإدارة الوقت في SAT' },
+      { topic: 'satrw-words-context', num: '1.01', slug: 'satrw-words-in-context', titleEn: 'Words in Context: Tone Polarity & Collocations', titleAr: 'المفردات في السياق والقطبية الدلالية' },
+      { topic: 'satrw-structure-purpose', num: '2.01', slug: 'satrw-structure-cross-text', titleEn: 'Text Structure, Purpose & Cross-Text Connections', titleAr: 'البنية الوظيفية والربط بين النصّين' },
+      { topic: 'satrw-central-ideas', num: '3.01', slug: 'satrw-central-ideas-details', titleEn: 'Central Ideas & Close Textual Details', titleAr: 'الفكرة المركزية والتفاصيل الدقيقة' },
+      { topic: 'satrw-evidence-inf', num: '4.01', slug: 'satrw-command-of-evidence', titleEn: 'Command of Evidence (Text & Data) & Inferences', titleAr: 'دعم الادعاء بالأدلة النصية والرسوم والاستدلال' },
+      { topic: 'satrw-conventions-bounds', num: '5.01', slug: 'satrw-sentence-boundaries', titleEn: 'Conventions I: Sentence Boundaries & Punctuation', titleAr: 'حدود الجمل والفاصلة المنقوطة والنقطتان' },
+      { topic: 'satrw-conventions-forms', num: '6.01', slug: 'satrw-form-structure-sense', titleEn: 'Conventions II: Subject-Verb, Tense & Modifiers', titleAr: 'الصيغة ومطابقة الفعل والضمائر والمعدِّلات' },
+      { topic: 'satrw-rhetorical-trans', num: '7.01', slug: 'satrw-transitions-synthesis', titleEn: 'Expression of Ideas: Transitions & Rhetorical Synthesis', titleAr: 'الانتقالات المنطقية والتوليف البلاغي للملاحظات' },
+    ],
+  },
+  acter: {
+    subEn: 'Enhanced ACT English & Reading · Scale 1–36 · No Calculator',
+    subAr: 'اختبار ACT الإنجليزية والقراءة (مقياس ١–٣٦) · بدون آلة حاسبة',
+    hdrEn: 'ClipSAT Enhanced ACT E&R',
+    hdrAr: 'ACT الإنجليزية والقراءة',
+    units: [
+      { topic: 'acter-about', num: '0.01', slug: 'acter-format-and-conciseness', titleEn: 'ACT English & Reading Format, Pacing & Conciseness', titleAr: 'نظام ACT الإنجليزية والقراءة وقانون الإيجاز' },
+      { topic: 'acter-sentence-struct', num: '1.01', slug: 'acter-sentence-structure', titleEn: 'ACT Sentence Structure: Run-Ons, Parallelism & Mods', titleAr: 'بنية الجملة وإصلاح الشظايا والتوازي في ACT' },
+      { topic: 'acter-punctuation', num: '2.01', slug: 'acter-punctuation-mechanics', titleEn: 'ACT Punctuation: Parentheticals, Apostrophes & Colons', titleAr: 'علامات الترقيم والملكية والشرطات في ACT' },
+      { topic: 'acter-usage-style', num: '3.01', slug: 'acter-knowledge-of-language', titleEn: 'Knowledge of Language: Conciseness, Tone & Idioms', titleAr: 'فصاحة اللغة والإيجاز وتناسق الأسلوب' },
+      { topic: 'acter-production-org', num: '4.01', slug: 'acter-production-of-writing', titleEn: 'Production of Writing: Add/Delete & Organization', titleAr: 'إنتاج الكتابة وقرار الإضافة والربط بين الفقرات' },
+      { topic: 'acter-key-ideas', num: '5.01', slug: 'acter-reading-key-ideas', titleEn: 'ACT Reading: Key Ideas, Details & Chronology', titleAr: 'قراءة ACT: الأفكار والتفاصيل والتسلسل الزمني' },
+      { topic: 'acter-craft-structure', num: '6.01', slug: 'acter-reading-craft-pov', titleEn: 'ACT Reading: Secondary Word Sense, Tone & POV', titleAr: 'قراءة ACT: المعاني السياقية والنبرة ووجهة النظر' },
+      { topic: 'acter-integration-paired', num: '7.01', slug: 'acter-reading-paired-synthesis', titleEn: 'ACT Reading: Integration & Paired Passages (A + B)', titleAr: 'قراءة ACT: التكامل والنصوص المزدوجة أ وب' },
+    ],
+  },
+  estlw: {
+    subEn: 'EST I Literacy I (Reading) & II (Writing) · Scale 200–800 · No Calculator',
+    subAr: 'اختبار EST I القراءة والكتابة (مقياس ٢٠٠–٨٠٠) · بدون آلة حاسبة',
+    hdrEn: 'ClipSAT EST I Literacy',
+    hdrAr: 'EST I القراءة والكتابة',
+    units: [
+      { topic: 'estlw-about', num: '0.01', slug: 'estlw-literacy-blueprint', titleEn: 'EST I Literacy I + II Timing & Blueprint', titleAr: 'نظام اختبار EST Literacy I + II وتوزيع الدقائق' },
+      { topic: 'estlw-reading-ideas', num: '1.01', slug: 'estlw-coupled-evidence-ideas', titleEn: 'Literacy I: Central Ideas & Coupled Evidence Pairs', titleAr: 'القراءة I: الأفكار المركزية وثنائيات الدليل' },
+      { topic: 'estlw-reading-evidence', num: '2.01', slug: 'estlw-quantitative-integration', titleEn: 'Literacy I: Charts, Tables & Data Synthesis', titleAr: 'القراءة I: دمج الرسوم والجداول مع النص' },
+      { topic: 'estlw-reading-rhetoric', num: '3.01', slug: 'estlw-rhetoric-persuasion', titleEn: 'Literacy I: Rhetorical Devices, Diction & Purpose', titleAr: 'القراءة I: البلاغة وأساليب الإقناع والنبرة' },
+      { topic: 'estlw-reading-paired', num: '4.01', slug: 'estlw-paired-passages-critique', titleEn: 'Literacy I: Paired Passages & Author Critique', titleAr: 'القراءة I: النصوص المزدوجة والحوار النقدي' },
+      { topic: 'estlw-writing-expression', num: '5.01', slug: 'estlw-writing-expression-org', titleEn: 'Literacy II: Expression, Transitions & Organization', titleAr: 'الكتابة II: التعبير البلاغي والانتقالات والترتيب' },
+      { topic: 'estlw-writing-conventions', num: '6.01', slug: 'estlw-writing-grammar-concord', titleEn: 'Literacy II: Verbs, Inverted Subjects & Pronouns', titleAr: 'الكتابة II: مطابقة الفعل والضمائر والأزمنة' },
+      { topic: 'estlw-writing-punctuation', num: '7.01', slug: 'estlw-writing-punctuation-rules', titleEn: 'Literacy II: Punctuation, Restrictive Clauses & Lists', titleAr: 'الكتابة II: الترقيم وقوائم المنقوطة وحدود الجمل' },
+    ],
+  },
+};
+
+function sample30NonRepeating(items) {
+  const easy = items.filter((q) => q.difficulty === 'easy');
+  const med = items.filter((q) => q.difficulty === 'medium');
+  const hard = items.filter((q) => q.difficulty === 'hard');
+  const pick = (arr, n, used) => {
+    const out = [];
+    for (let i = arr.length - 1; i >= 0 && out.length < n; i--) {
+      if (!used.has(arr[i].id)) {
+        used.add(arr[i].id);
+        out.push(arr[i]);
+      }
+    }
+    return out;
+  };
+  const used = new Set();
+  const p1 = pick(easy, 10, used);
+  const p2 = pick(med, 10, used);
+  const p3 = pick(hard, 10, used);
+  const combined = [...p1, ...p2, ...p3];
+  for (const q of items) {
+    if (combined.length >= 30) break;
+    if (!used.has(q.id)) {
+      used.add(q.id);
+      combined.push(q);
+    }
+  }
+  return [combined.slice(0, 10), combined.slice(10, 20), combined.slice(20, 30)];
+}
+
+function formatQuestion(q, lang) {
+  const isAr = lang === 'ar';
+  const textRaw = isAr ? (q.text_ar || q.text) : q.text;
+  const obj = {
+    qtype: 'MCQ',
+    q: cleanTextForPdf(textRaw),
+    choices: (isAr ? (q.choices_ar || q.choices) : q.choices).map(cleanTextForPdf),
+    correct: q.answer,
+    answer: cleanTextForPdf(isAr ? (q.sol_ar || q.sol) : q.sol),
+    explanation: cleanTextForPdf(isAr ? (q.sol_ar || q.sol) : q.sol),
+    difficulty: q.difficulty || 'medium',
+  };
+  const fig = isAr ? (q.figure_ar || q.figure) : q.figure;
+  if (fig) obj.figure = fig;
+  return obj;
+}
+
+function buildTrackWorksheets(trackId) {
+  const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data', `${trackId}.json`), 'utf8'));
+  const spec = SPECS[trackId];
+  const topicsDir = path.join(ROOT, 'tools', 'worksheet_gen', 'topics', trackId);
+  const dataDir = path.join(ROOT, 'public', 'worksheet-data', trackId);
+  fs.mkdirSync(topicsDir, { recursive: true });
+  fs.mkdirSync(dataDir, { recursive: true });
+
+  for (const u of spec.units) {
+    const unitPool = bank.pool.filter((q) => q.topic_id === u.topic);
+    const parts = sample30NonRepeating(unitPool);
+
+    for (const lang of ['en', 'ar']) {
+      const isAr = lang === 'ar';
+      const hdgs = isAr
+        ? ['القسم الأول — التأسيس السريع (١–١٠)', 'القسم الثاني — التحليل والتطبيق (١١–٢٠)', 'القسم الثالث — الإتقان والتحدي (٢١–٣٠)']
+        : ['Part I — Foundational Fluency (1–10)', 'Part II — Intermediate Analysis (11–20)', 'Part III — Advanced Exam Mastery (21–30)'];
+      const payload = {
+        track: trackId,
+        num: u.num,
+        slug: u.slug,
+        title: isAr ? u.titleAr : u.titleEn,
+        sub: isAr ? spec.subAr : spec.subEn,
+        lang,
+        subtitle: isAr
+          ? `${spec.hdrAr} • الوحدة ${u.num} • ٣٠ سؤالاً + الحلول الشارحة الكاملة`
+          : `${spec.hdrEn} • Unit ${u.num} • 30 Problems + Worked Solutions`,
+        sections: parts.map((list, idx) => ({
+          heading: hdgs[idx],
+          questions: list.map((item) => formatQuestion(item, lang)),
+        })),
+      };
+      const topicFname = isAr ? `${u.num}-${u.slug}-ar.json` : `${u.num}-${u.slug}.json`;
+      const dataFname = isAr ? `${u.num}-ar.json` : `${u.num}.json`;
+      fs.writeFileSync(path.join(topicsDir, topicFname), JSON.stringify(payload, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(path.join(dataDir, dataFname), JSON.stringify(payload), 'utf8');
+    }
+  }
+  console.log(`✅ Built 16 bilingual worksheets (8 EN + 8 AR, 480 problems) for ${trackId}`);
+}
+
+function main() {
+  for (const trackId of ['satrw', 'acter', 'estlw']) {
+    buildTrackWorksheets(trackId);
+  }
+}
+
+main();

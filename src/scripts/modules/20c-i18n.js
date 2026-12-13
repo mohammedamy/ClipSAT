@@ -86,7 +86,7 @@
         'diagnostic.whatsappCta':'Discuss Plan on WhatsApp with Mr. Mohamed',
         'diagnostic.reviewSolutions':'Review Questions & Solutions',
         'hero.h1':'Math you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.',
-        'hero.lede':'ClipSAT turns every topic into something you can watch move: 38 tracks, 369 chapters (738 pages), 59,809 verified questions, 3,694 interactive activities, 495 topic worksheets, and 990 printable PDFs — all free and live now.',
+        'hero.lede':'ClipSAT turns every topic into something you can watch move: 41 tracks, 393 chapters (786 pages), 63,649 verified questions, 3,934 interactive activities, 543 topic worksheets, and 1,086 printable PDFs — all free and live now.',
         'hero.cta-calc':'Start with Calculus <span class="arr">→</span>',
         'hero.cta-algebra':'Explore Algebra',
         'hero.fig-title':'Calculus preview · drag the point',
@@ -120,7 +120,7 @@
         'home.about.p3':'That breadth across curricula is the real asset: the algebra mistake that trips up a Digital SAT student is the same one that trips up an AP Calculus student a year later, and teaching every level at once makes those patterns hard to miss.',
         'home.about.p4':'ClipSAT grew directly out of that classroom experience. Every explorer on this site exists because a verbal explanation of "the tangent line\'s slope approaches the derivative" wasn\'t landing — but dragging a point and watching it happen always did. The same philosophy shapes every track: read the idea in plain language, watch it move, practice it until it\'s automatic, then keep a clean copy for review before the exam.',
         'home.about.stat-years':'Years teaching','home.about.stat-tracks':'Curriculum tracks',
-        'home.about.stat-chapters':'Chapters (738 pages)','home.about.stat-questions':'Verified & CBT questions',
+        'home.about.stat-chapters':'Chapters (786 pages)','home.about.stat-questions':'Verified & CBT questions',
         'home.about.stat-explorers':'Topic worksheets','home.about.stat-activities':'Interactive activities',
         'home.about.stat-pdfs':'Printable PDFs & books','home.about.stat-exams':'Full-length exam papers',
         'home.about.credentials':'B.Sc. Mathematics &amp; Education, Alexandria University · Diploma in Math Education, UMBC (USA) · Google Certified Educator · Microsoft Certified Innovator. Curricula ClipSAT covers: IGCSE · Edexcel · Cambridge A-Level · IB (MYP/AA/AI) · AP · Digital SAT &amp; ACT · GMAT Focus · EST II · Qudrat (Quant &amp; Verbal), PGAT (Quant &amp; Verbal) &amp; Tahsili · Olympiad (NSMO &amp; KAUST) · university-track math (Linear Algebra, ODEs, Multivariable Calculus, Math for AI). <a href="https://wa.me/966597688647" target="_blank" rel="noopener">1:1 tutoring on WhatsApp →</a>',
@@ -141,7 +141,7 @@
         'home.testi.p3':'We highly recommend Mr. Mohamed Abdallah for any student aiming for excellence in IGCSE, AP, or ACT mathematics. He is truly one of the best math tutors in Jeddah!',
         'home.testi.attr':'— Satisfied Parents & Students, Jeddah International Schools',
         'home.catalog.eyebrow':'Course catalog','home.catalog.h2':'Every track ClipSAT covers.',
-        'home.catalog.p':'All 38 curriculum tracks (369 chapters, 59,809 verified questions, 3,694 interactive activities, and 990 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT & adaptive practice, and printable worksheets.',
+        'home.catalog.p':'All 41 curriculum tracks (393 chapters, 63,649 verified questions, 3,934 interactive activities, and 1,086 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT & adaptive practice, and printable worksheets.',
         'home.cat.calculus.ct':'MATH · DIFFERENTIAL & INTEGRAL','home.cat.calculus.h3':'Calculus',        'home.cat.calculus.p':'Limits, derivatives, integrals, and the Fundamental Theorem — with interactive tangent and area explorers.',
         'home.cat.algebra.ct':'MATH · FOUNDATIONS','home.cat.algebra.h3':'Algebra',
         'home.cat.algebra.p':'Linear equations, quadratics, exponents and polynomials — with live line and parabola explorers.',
@@ -188,6 +188,12 @@
         'home.cat.est2l2.ct':'EST II · LEVEL 2','home.cat.est2l2.h3':'EST 2 Math Level 2',
         'home.cat.est2l2.p':'The advanced EST II component — complex numbers, matrices and vectors, sequences and series, and an introduction to calculus.',
         'home.cat.est2.p':'Advanced EST — extended content covering trigonometry, sequences, logarithms and introductory calculus for the second-level paper.',
+        'home.cat.satrw.ct':'SAT · READING & WRITING','home.cat.satrw.h3':'Digital SAT Reading & Writing',
+        'home.cat.satrw.p':'Bluebook R&W (54 Qs · 64 min) — Words in Context, Craft, Info & Evidence Charts, Conventions & Transitions across 8 chapters & 1,280 items.',
+        'home.cat.acter.ct':'ACT · ENGLISH & READING','home.cat.acter.h3':'ACT English & Reading',
+        'home.cat.acter.p':'Enhanced ACT English (50 Qs · 35m) & Reading (36 Qs · 40m) — Conciseness, Punctuation, Production, Craft & Paired Texts across 8 chapters.',
+        'home.cat.estlw.ct':'EST I · LITERACY (R&W)','home.cat.estlw.h3':'EST I Literacy (Reading & Writing)',
+        'home.cat.estlw.p':'EST Literacy I (52 Qs) & Literacy II (44 Qs) — Coupled evidence, quantitative graphs, rhetoric, concord & punctuation across 8 chapters & 1,280 items.',
         'home.cat.qudrat.ct':'QIYAS · GAT (QUDRAT)','home.cat.qudrat.h3':'GAT Qudrat Math',
         'home.cat.qudrat.p':'The quantitative section of the General Aptitude Test — ratios, algebra, geometry, data, and quantitative comparisons across 9 chapters, 11 explorers, and 1,900 bilingual questions.',
         'home.cat.qudratv.ct':'QIYAS · GAT VERBAL','home.cat.qudratv.h3':'GAT Qudrat Verbal',
@@ -257,10 +263,10 @@
         'home.deep.rmk3-body':'Since adding a full turn returns \\( P \\) to the same point, \\( \\sin(\\theta+2\\pi)=\\sin\\theta \\) and \\( \\cos(\\theta+2\\pi)=\\cos\\theta \\) — both functions are periodic with period \\( 2\\pi \\).',
 
         'home.res.eyebrow':'Resources & downloads','home.res.h2':'Take it with you.',        'home.res.p':'Everything below is real and working today — not a roadmap.',
-        'home.res.h3-1':'Printable PDF packets','home.res.p1':'Download 990 print-ready PDFs across 495 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.',
+        'home.res.h3-1':'Printable PDF packets','home.res.p1':'Download 1,086 print-ready PDFs across 543 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.',
         'home.res.h3-2':'Native Word exports','home.res.p2':'Download a .docx version with real, editable equations — not images or plain-text LaTeX.',
         'home.res.h3-3':'Formula quick-reference','home.res.p3':'A collapsible sidebar surfaces the formulas for whichever chapter is open, so you never lose your place.',
-        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from 950 printable exam papers and 56+ official CBT exam modes against the built-in countdown timer, same as test day.',
+        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from 1,010 printable exam papers and 59+ official CBT exam modes against the built-in countdown timer, same as test day.',
         'home.visitors.eyebrow':'Community',
         'home.visitors.h2':'Growing every day.',
         'home.visitors.p':'A live, public tally of visits to ClipSAT — privacy-first visit count, no tracking cookies required.',
@@ -272,14 +278,9 @@
         'foot.report':'🐛 Report an error or suggestion',
         'foot.note':'© 2026 ClipSAT · Independent educator platform by Mr. Mohamed Abdallah. Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.',
         'nav.about':'About','nav.trust':'Trust & Safety',
-        /* Contact / Privacy / Terms / Cookies pages — none of these had any
-           Arabic support at all before (no data-i18n anywhere in their
-           source), so the footer's language toggle silently left them in
-           English even when every other page switched. EN entries here
-           intentionally match the raw HTML verbatim — _applyToDOM() always
-           runs the swap, in either locale, so a missing/mismatched EN
-           value would blank these out on first load in English too, not
-           just fail to translate. */
+        /* Static legal/contact prose (contact.*, privacy.*, terms.*, cookies.*) is
+           already rendered verbatim in English HTML (and reloaded from /ar/ on switch);
+           _applyToDOM preserves el._i18nOrigHtml when switching back to 'en'. */
         'calc.page.h1':'Graphing, 3D, Scientific, Geometry & Exam-Mode Calculator',
         'calc.page.lede':'This is the real Desmos calculator, not a lookalike — the same engine the digital SAT, many AP exams, and most U.S. state tests actually hand students. Switch modes below: full Graphing, 3D, and Geometry calculators for coursework, a Scientific calculator for quick computation, or Exam Mode, a restricted skin matching what you get on test day (no images, no notes, no extra menus).',
         'calc.mode.graphing':'Graphing','calc.mode.threeD':'3D','calc.mode.3d':'3D','calc.mode.scientific':'Scientific','calc.mode.geometry':'Geometry','calc.mode.exam':'Exam Mode','calc.mode.distributions':'Distributions',
@@ -292,53 +293,6 @@
         'calc.presets.cat.all':'All','calc.presets.cat.stats_regression':'Stats & Regression','calc.presets.cat.calculus':'Calculus',
         'calc.presets.cat.solid_3d':'3D Solid','calc.presets.cat.statics_dynamics':'Applied',
         'calc.presets.cat.scientific':'Scientific',
-        'contact.h1':'Contact',
-        'contact.lede':'For questions about ClipSAT, tutoring, or anything else',
-        'contact.p1':'Stuck on a specific problem right now? The <strong>"ClipSAT AI Tutor"</strong> chat button on every page is the fastest way to get unstuck — it\'s an AI math assistant trained to walk through your exact question.',
-        'contact.p2':'For everything else — tutoring, feedback, corrections, or just to say hello — reach Mr. Mohamed Abdallah directly:',
-        'contact.p3':'Found a bug, a math error, or have a suggestion? Email <a href="mailto:support@clipsat.org">support@clipsat.org</a> or <a href="mailto:admin@clipsat.org">admin@clipsat.org</a> — every page also has a "Report an error or suggestion" link in the footer.',
-        'contact.p4':'WhatsApp and Telegram are available as optional direct channels for tutoring inquiries. Professional support and error reports are handled primarily via email.',
-        'privacy.h2':'Privacy Policy',
-        'privacy.updated':'Last updated December 6, 2026',
-        'privacy.intro':'ClipSAT is an educational mathematics platform founded by Mr. Mohamed Abdallah, serving students preparing for Saudi national examinations (GAT Qudrat, SAAT Tahsili, PGAT) and international curricula (AP, Cambridge IGCSE/A-Level, Edexcel, IB, SAT, ACT, GMAT, and university mathematics). We believe in privacy by design, minimal data collection, and full transparency. This policy explains what data exists, how it is processed, and your rights, in compliance with applicable standards including the Saudi Personal Data Protection Law (PDPL), GDPR/COPPA, Google API Services User Data Policy, and Google AdSense requirements.',
-        'privacy.h3-device':'1. What\'s Stored Locally on Your Device',
-        'privacy.li-device1':'<strong>Study Progress &amp; Preferences:</strong> Your completed chapters, accuracy statistics, streak counts, mistake log, flashcard review schedule, and dark-mode setting are stored directly in your browser\'s local storage (<code>localStorage</code>). This data remains on your device by default and is never transmitted to our servers without your explicit action.',
-        'privacy.li-device2':'<strong>Clearing Local Data:</strong> You can reset your local study data at any time from within the platform (via the Progress or Mistake reset buttons) or by clearing your browser\'s site data.',
-        'privacy.h3-cloud':'2. User Accounts, Cloud Sync &amp; Third-Party Processors',
-        'privacy.cloud-intro':'To enable cross-device synchronization between your phone, tablet, and computer, ClipSAT offers an optional account system (ClipSAT Free and ClipSAT Plus) powered by Supabase Inc.:',
-        'privacy.h3-counter':'7. Visitor Counter &amp; Cookieless Analytics',
-        'privacy.counter':'The home page displays an aggregate, live visit count stored in our Supabase database. Each browser tab increments the shared counter at most once per session using session storage. ClipSAT also uses privacy-first analytics to record aggregate educational interactions (such as diagnostic test completions and feature usage) without tracking personal browsing histories across other sites.',
-        'privacy.h3-forms':'4. Google Forms Integration, Drive Permissions & Google API Limited Use Disclosure',
-        'privacy.forms-intro':'Educators may optionally connect Google to export ClipSAT quizzes to their Google Forms account directly in the browser with minimal incremental scopes:',
-        'privacy.forms-li1':'<strong>Minimal Incremental Scopes:</strong> Optional Google Sign-In uses basic profile scopes (<code>openid</code>, <code>email</code>, <code>profile</code>). Exporting a Form requests <code>https://www.googleapis.com/auth/forms.body</code> solely to create the quiz; <code>https://www.googleapis.com/auth/drive.file</code> is requested only when diagrams are opted in, limited strictly to ClipSAT-created PNGs. Existing Drive files and Form responses are never accessed.',
-        'privacy.forms-li2':'<strong>Restricted Sharing & Opt-In Diagrams:</strong> Unchecking diagrams skips Google Drive and exports plain text via <code>forms.body</code>. When enabled, only ClipSAT\'s new PNGs become link-viewable so Google Forms can display diagrams.',
-        'privacy.forms-li3':'<strong>In-Memory Tokens:</strong> Forms/Drive OAuth tokens (~1h) stay strictly in volatile browser memory — never saved in <code>localStorage</code>, cookies, or ClipSAT servers.',
-        'privacy.forms-limited-use':'<strong>Limited Use Policy:</strong> ClipSAT\'s use and transfer of Google API data adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including Limited Use.',
-        'privacy.forms-no-ai-training':'<strong>No AI/ML Training:</strong> ClipSAT never uses, transfers, or retains Google Workspace API data (Forms or Drive) to train or improve AI/ML models.',
-        'privacy.forms-li4':'<strong>Disconnect & Guardian Consent:</strong> Revoke active tokens anytime from the export panel, <a href="/account/">Account Settings</a>, or <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions</a>. Users under 13 need parent/school permission for Cloud Sync.',
-        'privacy.h3-contact':'8. Contact &amp; Privacy Requests',
-        'privacy.contact-p':'If you have any questions about this privacy policy, data practices, or wish to exercise your data rights under the Saudi PDPL or GDPR, please contact our support team at <a href="mailto:support@clipsat.org">support@clipsat.org</a>. You may also contact us via <a href="https://wa.me/966597688647" target="_blank" rel="noopener">WhatsApp (+966 59 768 8647)</a> or <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">Telegram (@ClipSAT22)</a>.',
-        'terms.h2':'Terms of Service',
-        'terms.updated':'Last updated December 2, 2026',
-        'terms.intro':'By accessing or using ClipSAT ("the Platform"), you agree to these Terms of Service. If you do not agree, please do not use the Platform.',
-        'terms.free':'ClipSAT provides free access to foundational mathematics and Qiyas verbal lessons, proofs, formula sheets, question banks, and interactive visualizers across all 35 curriculum tracks. Under our Free-Tier Promise, content that is free today will remain free and will never be moved behind a paywall.',
-        'terms.h3-content':'4. Acceptable Use of Content & Copyright',
-        'terms.content':'Study notes, dynamic explorers, and practice problems are provided for personal academic use and classroom teaching. Downloaded packets and worksheets may be printed for personal study or non-commercial classroom distribution; commercial resale or unauthorized redistribution is strictly prohibited.',
-        'terms.h3-guarantee':'5. Educational Study Aid, Trademarks & Non-Affiliation',
-        'terms.guarantee':'ClipSAT is an independent educational study aid designed to reinforce mathematical understanding and does not guarantee any specific examination score or percentile. SAT® and AP® are registered trademarks of the College Board; ACT® is a trademark of ACT, Inc.; GMAT™ is a trademark of GMAC; IB® is a trademark of the International Baccalaureate Organization; IGCSE® is a trademark of Cambridge University Press & Assessment; Edexcel® is a trademark of Pearson Education; and Qudrat, Tahsili, and PGAT are administered by ETEC/Qiyas — none of which are affiliated with, sponsor, or endorse ClipSAT. Users should always consult official exam bodies for authoritative syllabi and regulations.',
-        'terms.h3-ai':'3. ClipSAT AI Tutor Disclaimer',
-        'terms.ai':'The "ClipSAT AI Tutor" is an automated artificial intelligence assistant, not Mr. Mohamed Abdallah or a licensed human tutor. AI-generated explanations and math solutions may occasionally contain inaccuracies or omissions. The AI tutor is provided solely as a supplementary learning tool; you should independently verify important derivation steps, formulas, and final answers.',
-        'terms.h3-paid':'2. ClipSAT Plus Subscriptions, Billing & 14-Day Refund Policy',
-        'terms.paid':'ClipSAT Plus is an optional convenience tier offering cross-device cloud synchronization, expanded spaced-repetition synchronization, and a 10× expanded daily AI Tutor allowance (200 daily credits vs. 20 free daily credits).',
-        'terms.h3-contact':'6. Contact & Support',
-        'terms.contact-p':'Questions can be sent via email to <a href="mailto:support@clipsat.org">support@clipsat.org</a>, or via <a href="https://wa.me/966597688647" target="_blank" rel="noopener">WhatsApp (+966 59 768 8647)</a> or <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">Telegram (@ClipSAT22)</a>.',
-        'cookies.h2':'Cookie Policy',
-        'cookies.updated':'Last updated December 2, 2026',
-        'cookies.intro':'ClipSAT is committed to privacy and data transparency. This policy explains what browser storage mechanisms and cookies are used on ClipSAT, why they are used, and how you can manage your preferences, in alignment with our <a href="/privacy/">Privacy Policy</a>.',
-        'cookies.h3-stores':'1. Essential Local & Session Storage',
-        'cookies.stores':'By default, ClipSAT relies on browser <strong>local storage</strong> and <strong>session storage</strong> rather than third-party tracking cookies:',
-        'cookies.h3-contact':'3. Contact & Inquiries',
-        'cookies.contact-p':'Questions regarding our cookie practices or browser storage can be sent directly to <a href="mailto:support@clipsat.org">support@clipsat.org</a>, or via <a href="https://wa.me/966597688647" target="_blank" rel="noopener">WhatsApp (+966 59 768 8647)</a> or <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">Telegram (@ClipSAT22)</a>.',
         'exp.interactive':'interactive','exp.viewAsData':'📊 View as data (non-visual equivalent)',
         'exp.quantity':'quantity','exp.value':'value',
         'rail.chapters':'Chapters','rail.practiceSet':'Practice set','rail.testGenerator':'Test generator','rail.downloads':'Downloads',
@@ -446,8 +400,10 @@
         }
         if(el._i18nOrigHtml === undefined) el._i18nOrigHtml = el.innerHTML;
         if(_hasKey(_locale, key)){
+          el._i18nSwapped = true;
           el.textContent = t(key);
-        } else if(_locale === 'en'){
+        } else if(_locale === 'en' && el._i18nSwapped){
+          el._i18nSwapped = false;
           el.innerHTML = el._i18nOrigHtml;
         }
       });
@@ -455,9 +411,11 @@
         var key = el.getAttribute('data-i18n-html');
         if(el._i18nOrigHtml === undefined) el._i18nOrigHtml = el.innerHTML;
         if(_hasKey(_locale, key)){
+          el._i18nSwapped = true;
           var raw = t(key);
           el.innerHTML = typeof window.CSRenderMathString === 'function' ? window.CSRenderMathString(raw) : raw;
-        } else if(_locale === 'en'){
+        } else if(_locale === 'en' && el._i18nSwapped){
+          el._i18nSwapped = false;
           el.innerHTML = el._i18nOrigHtml;
         }
       });

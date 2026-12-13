@@ -44,7 +44,7 @@
     var valid = ['ar', 'en', 'both'];
     if (valid.indexOf(lang) === -1) lang = 'both';
     var _trk = window.CLIPSAT_TRACK || '';
-    if (lang === 'both' && (_trk === 'qudratv' || _trk === 'pgatv')) lang = (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'ar' : 'en';
+    if (lang === 'both' && (_trk === 'qudratv' || _trk === 'pgatv' || _trk === 'satrw' || _trk === 'acter' || _trk === 'estlw')) lang = (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'ar' : 'en';
     try { localStorage.setItem('clipsat_exam_lang', lang); } catch (e) { }
     document.body.classList.remove('cs-lang-ar', 'cs-lang-en', 'cs-lang-both');
     document.body.classList.add('cs-lang-' + lang);
@@ -90,7 +90,7 @@
     var saved = 'both';
     try { saved = localStorage.getItem('clipsat_exam_lang') || 'both'; } catch (e) { }
     var _t0 = window.CLIPSAT_TRACK || '';
-    if (saved === 'both' && (_t0 === 'qudratv' || _t0 === 'pgatv')) saved = (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'ar' : 'en';
+    if (saved === 'both' && (_t0 === 'qudratv' || _t0 === 'pgatv' || _t0 === 'satrw' || _t0 === 'acter' || _t0 === 'estlw')) saved = (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'ar' : 'en';
     document.body.classList.add('cs-lang-' + saved);
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () {
@@ -124,7 +124,7 @@
     var _trkPrint = window.CLIPSAT_TRACK || '';
     var _examLang = document.body.classList.contains('cs-lang-ar') ? 'ar'
       : (document.body.classList.contains('cs-lang-en') ? 'en' : 'both');
-    if (_examLang === 'both' && (_trkPrint === 'qudratv' || _trkPrint === 'pgatv')) {
+    if (_examLang === 'both' && (_trkPrint === 'qudratv' || _trkPrint === 'pgatv' || _trkPrint === 'satrw' || _trkPrint === 'acter' || _trkPrint === 'estlw')) {
       _examLang = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ? 'ar' : 'en';
     }
     var _clone = out.cloneNode(true);

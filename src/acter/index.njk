@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: acter
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/acter/"
+enAltPath: "/acter/"
+arAltPath: "/ar/acter/"
+title: "ACT English & Reading — Complete Enhanced Prep Guide | ClipSAT"
+description: "Free bilingual ACT English & Reading curriculum: 8 interactive chapters, 1,280 verified items, conciseness rules, paired passages, and 10 printable exams."
+keywords: "ACT English, ACT Reading, Enhanced ACT prep, paired passages, conciseness, ClipSAT"
+---
+{% set trackData = migratedContent.acter %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'acter-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '📖' %}
+{% set testGeneratorId = 'acter-testgen' %}
+{% set downloadsId = 'acter-downloads' %}
+<main id="view-acter" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'acter-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'acter-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: estlw
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/estlw/"
+enAltPath: "/estlw/"
+arAltPath: "/ar/estlw/"
+title: "EST I Literacy (Reading & Writing) — Complete Study Guide | ClipSAT"
+description: "Free bilingual EST I Literacy I & II curriculum: 8 interactive chapters, 1,280 verified items, coupled evidence, quantitative editing, grammar & punctuation, and 10 exams."
+keywords: "EST I Literacy, EST Reading, EST Writing, EST Egypt prep, ClipSAT"
+---
+{% set trackData = migratedContent.estlw %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'estlw-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🖋️' %}
+{% set testGeneratorId = 'estlw-testgen' %}
+{% set downloadsId = 'estlw-downloads' %}
+<main id="view-estlw" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'estlw-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'estlw-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

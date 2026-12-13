@@ -535,7 +535,7 @@
 
   var MENA_BILINGUAL_TRACKS = {
     qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
-    sat: 1, est: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
+    sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
   };
 
   function _resolveBankTrack(viewId) {
@@ -568,12 +568,12 @@
   function _activeExamLang(trackId) {
     try {
       var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('clipsat_exam_lang')) || '';
-      if (saved === 'both' && (trackId === 'qudratv' || trackId === 'pgatv')) saved = '';
+      if (saved === 'both' && (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw')) saved = '';
       if (saved === 'ar' || saved === 'en' || saved === 'both') {
         if (MENA_BILINGUAL_TRACKS[trackId]) return saved;
       }
     } catch (_e) { }
-    if (trackId === 'qudratv' || trackId === 'pgatv') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
+    if (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
     if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
@@ -664,6 +664,18 @@
       { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
       { name: 'ACT® Math Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'act', bookPackId: 'prep' },
       { name: 'ACT® Math Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act', bookPackId: 'exams' }
+    ],
+    satrw: [
+      { name: 'Digital SAT® Reading & Writing — Module 1 (Adaptive Routing)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] },
+      { name: 'Digital SAT® Reading & Writing — Module 2 (Upper Tier)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] }
+    ],
+    acter: [
+      { name: 'ACT® English — Mechanics, Style & Organization (50 Qs)', minutes: 35, qCount: 50, calc: false, domains: ['Conventions', 'Knowledge of Language', 'Production of Writing'] },
+      { name: 'ACT® Reading — 4 Passages & Paired Synthesis (36 Qs)', minutes: 40, qCount: 36, calc: false, domains: ['Key Ideas', 'Craft', 'Integration'] }
+    ],
+    estlw: [
+      { name: 'EST I — Literacy I: Reading Comprehension & Graphs (52 Qs)', minutes: 65, qCount: 52, calc: false, domains: ['Literacy I'] },
+      { name: 'EST I — Literacy II: Writing, Expression & Punctuation (44 Qs)', minutes: 35, qCount: 44, calc: false, domains: ['Literacy II'] }
     ],
     est: [
       { name: 'EST I — Section 3: Mathematics (No Calculator)', minutes: 25, qCount: 20, calc: false, domains: ['algebra', 'functions', 'geometry'] },
@@ -2126,7 +2138,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
 
@@ -3532,7 +3544,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
         toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);
@@ -3809,21 +3821,22 @@
   function _getScaledScoreEstimate(trackId, correct, total) {
     var p = total > 0 ? (correct / total) : 0;
     var baseTrack = _resolveBankTrack(trackId);
-    if (baseTrack === 'sat') {
+    if (baseTrack === 'sat' || baseTrack === 'satrw' || baseTrack === 'estlw') {
       var satScore = 200 + Math.round(p * 600);
       if (p >= 0.95) satScore = 800;
       else if (p >= 0.88) satScore = 740 + Math.round((p - 0.88) * 800);
       else if (p >= 0.75) satScore = 650 + Math.round((p - 0.75) * 690);
       else if (p >= 0.50) satScore = 500 + Math.round((p - 0.50) * 600);
-      return { label: 'Projected SAT Math Score', value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
+      var lbl200 = baseTrack === 'satrw' ? 'Projected SAT R&W Score' : (baseTrack === 'estlw' ? 'Projected EST Literacy Score' : 'Projected SAT Math Score');
+      return { label: lbl200, value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
     }
     if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'tahphys' || baseTrack === 'tahchem' || baseTrack === 'tahbio' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
       var qScore = Math.round(50 + p * 50);
       return { label: 'Estimated Qiyas Scale Score', value: qScore + ' / 100', badge: qScore >= 90 ? 'ممتاز (Top 5%)' : 'جيد جداً' };
     }
-    if (baseTrack === 'act') {
+    if (baseTrack === 'act' || baseTrack === 'acter') {
       var actScore = Math.max(1, Math.min(36, Math.round(p * 36)));
-      return { label: 'Projected ACT Math Score', value: actScore + ' / 36', badge: actScore >= 30 ? 'Elite' : 'Standard' };
+      return { label: baseTrack === 'acter' ? 'Projected ACT English/Reading Score' : 'Projected ACT Math Score', value: actScore + ' / 36', badge: actScore >= 30 ? 'Elite' : 'Standard' };
     }
     if (baseTrack === 'gmat') {
       var gmatTotal = Math.max(205, Math.min(805, Math.round((205 + p * 600) / 10) * 10 + 5));

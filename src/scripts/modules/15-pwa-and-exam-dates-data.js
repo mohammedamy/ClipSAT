@@ -72,8 +72,12 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
     // ── College Board: SAT
     sat:     ['2026-08-22','2026-10-03','2026-11-07','2026-12-05',
                '2027-03-13','2027-05-01','2027-06-05'],
+    satrw:   ['2026-08-22','2026-10-03','2026-11-07','2026-12-05',
+               '2027-03-13','2027-05-01','2027-06-05'],
     // ── ACT (same schedule for all ACT tracks)
     act:     ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
+               '2027-02-06','2027-04-17','2027-06-12'],
+    acter:   ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
                '2027-02-06','2027-04-17','2027-06-12'],
     act2:    ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
                '2027-02-06','2027-04-17','2027-06-12'],
@@ -97,6 +101,7 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
     ibhl:    ['2026-10-28','2027-04-28','2027-10-27'],
     // ── Saudi / Qiyas: EST (approx. — verify at qiyas.org)
     est:     ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
+    estlw:   ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     est2:    ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     est2l2:  ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     // ── Saudi / Qiyas: GAT Qudrat & English GAT/SAAT (approx.)
@@ -125,12 +130,12 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
 
   /* Label shown beside the number */
   var LABEL = {
-    sat:'Digital SAT', act:'ACT', act2:'ACT Subject', act2l2:'ACT Math 2', gmat:'GMAT Focus',
+    sat:'Digital SAT', satrw:'SAT Reading & Writing', act:'ACT', acter:'ACT English & Reading', act2:'ACT Subject', act2l2:'ACT Math 2', gmat:'GMAT Focus',
     apab:'AP Calc AB', apbc:'AP Calc BC', appc:'AP Precalc', apstats:'AP Stats',
     igcse:'Cambridge IGCSE', edexcel:'Edexcel 4MA1', addmath:'Add Math 0606',
     aslevel:'AS Level', a2level:'A2 Level',
     ibsl:'IB May/Nov', ibhl:'IB May/Nov',
-    est:'EST (approx.)', est2:'EST II (approx.)', est2l2:'EST II L2 (approx.)',
+    est:'EST (approx.)', estlw:'EST Literacy (R&W)', est2:'EST II (approx.)', est2l2:'EST II L2 (approx.)',
     qudrat:'Qudrat (approx.)', qudratv:'Qudrat Verbal', tahsili:'Tahsili Math', tahphys:'SAAT Physics', tahchem:'SAAT Chemistry', tahbio:'SAAT Biology', pgat:'PGAT CBT (Continuous)', pgatv:'PGAT Verbal CBT', gaten:'GAT/SAAT (approx.)',
     olympiad:'NSMO / KAUST / AMC',
     algebra:'Semester Final', geo:'Semester Final', alg2:'Semester Final',

@@ -96,7 +96,7 @@
       '<div class="cs-ap-card">',
       '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.5.8</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
-      '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 38 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
+      '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 41 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
       '  <p dir="rtl" lang="ar">يعمل تطبيق ClipSAT بالكامل (100% محلياً) على جهازك دون الحاجة إلى اتصال بالإنترنت، ولا يطلب أي أذونات، ولا يجمع أو يرسل أو يشارك أي بيانات شخصية إطلاقاً.</p>',
       '  <div style="display:flex;justify-content:flex-end;margin-top:16px">',

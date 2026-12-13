@@ -2,6 +2,80 @@
 {% set _locPrefix = '/ar' if pageLocale == 'ar' else '' %}
 {% set _hubMeta = (trackData and trackData.meta and trackData.meta.meta) or _courseMeta %}
 <section class="chapter ch-active cs-syllabus-hub" id="{{ trackId }}-syllabus">
+  {% if siteConfig and siteConfig.standaloneAndroid %}
+  <div class="cs-android-ch-list">
+    {% for ch in chapters %}
+    <a class="cs-android-ch-row" href="{{ _locPrefix }}/{{ trackId }}/{{ ch.id }}/" data-prefetch="1">
+      <span class="cs-android-ch-num">{{ ch.chapterNumber or loop.index }}</span>
+      <span class="cs-android-ch-title">{{ bl.text(ch.title, 'span', pageLocale) }}</span>
+      <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
+    </a>
+    {% endfor %}
+    {% if practiceSetId %}
+    <a class="cs-android-ch-row cs-android-ch-practice" href="{{ _locPrefix }}/{{ trackId }}/practice/" data-prefetch="1">
+      <span class="cs-android-ch-num">★</span>
+      <span class="cs-android-ch-title">{% if pageLocale == 'ar' %}تدريب شامل (٥٠ مسألة){% else %}Practice Set (50 Problems){% endif %}</span>
+      <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
+    </a>
+    {% endif %}
+    {% if testGeneratorId %}
+    <button type="button" class="cs-android-ch-row cs-android-ch-tool cs-android-ch-testgen" data-cs-hub-panel="{{ testGeneratorId }}">
+      <span class="cs-android-ch-num">📝</span>
+      <span class="cs-android-ch-title">{% if pageLocale == 'ar' %}مولّد الاختبارات والمحاكي (CBT){% else %}Test Generator &amp; Mock Exam{% endif %}</span>
+      <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
+    </button>
+    {% endif %}
+    {% if downloadsId %}
+    <button type="button" class="cs-android-ch-row cs-android-ch-tool cs-android-ch-dl" data-cs-hub-panel="{{ downloadsId }}">
+      <span class="cs-android-ch-num">📥</span>
+      <span class="cs-android-ch-title">{% if pageLocale == 'ar' %}التحميلات وأوراق العمل (PDF){% else %}Downloads &amp; Worksheets (PDF){% endif %}</span>
+      <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
+    </button>
+    {% endif %}
+  </div>
+  <script>
+  (function(){
+    var listEl = document.querySelector('.cs-android-ch-list');
+    var mainEl = document.querySelector('main[data-syllabus-hub="1"]');
+    if (!listEl || !mainEl) return;
+    var activePanel = null;
+
+    function closePanel() {
+      if (!activePanel) return false;
+      activePanel.classList.remove('cs-android-panel-visible');
+      activePanel = null;
+      listEl.hidden = false;
+      mainEl.classList.remove('cs-android-panel-open');
+      window.scrollTo(0, 0);
+      return true;
+    }
+
+    function openPanel(id) {
+      var sec = document.getElementById(id);
+      if (!sec) return;
+      if (activePanel) activePanel.classList.remove('cs-android-panel-visible');
+      activePanel = sec;
+      listEl.hidden = true;
+      mainEl.classList.add('cs-android-panel-open');
+      sec.classList.add('cs-android-panel-visible');
+      window.scrollTo(0, 0);
+      try {
+        if (window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function') {
+          window.CSTvNav.focusFirstInScope();
+        }
+      } catch (e) {}
+    }
+
+    listEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('button[data-cs-hub-panel]');
+      if (!btn) return;
+      openPanel(btn.getAttribute('data-cs-hub-panel'));
+    });
+
+    window.__csCloseAndroidHubPanel = closePanel;
+  })();
+  </script>
+  {% else %}
   {% if _hubMeta and _hubMeta.scopeNotice %}
   <div class="callout note cs-scope-notice" role="note" style="margin-bottom:14px">
     <span class="lab">{% if pageLocale == 'ar' %}نطاق الاختبار والتغطية{% else %}Exam Scope &amp; Coverage{% endif %}</span>
@@ -76,5 +150,6 @@
     </div>
     <a class="btn primary" href="{{ _locPrefix }}/{{ trackId }}/practice/" data-prefetch="1">{% if pageLocale == 'ar' %}ابدأ التدريب (50 سؤالًا) ←{% else %}Open Practice Set (50 Qs) →{% endif %}</a>
   </div>
+  {% endif %}
   {% endif %}
 </section>

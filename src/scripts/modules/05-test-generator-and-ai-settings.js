@@ -263,7 +263,7 @@ function _genTestOriginal(btn, optTrackId){
       if(out){
         out.innerHTML='';
         var _loc = window.CSItemLocale;
-        var _isVerbal = (trackId === 'qudratv' || trackId === 'pgatv');
+        var _isVerbal = (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw');
         var _useAr = false;
         if (_isVerbal) {
           var _savedL = '';

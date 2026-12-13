@@ -579,7 +579,9 @@ const combinedShellSrc = [
           ar: 'اختبارات SAT و ACT',
           tracks: [
             { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'اختبار SAT الرقمي' },
+            { id: 'satrw', code: 'SAT-RW', en: 'Digital SAT R&W', ar: 'SAT القراءة والكتابة' },
             { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'اختبار ACT للرياضيات' },
+            { id: 'acter', code: 'ACT-ER', en: 'ACT English & Reading', ar: 'ACT الإنجليزية والقراءة' },
             { id: 'act2', code: 'ACT-L1', en: 'ACT II Math Level 1', ar: 'اختبار ACT II المستوى 1' },
             { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' },
             { id: 'gmat', code: 'GMAT', en: 'GMAT™ Focus Quant & DI', ar: 'اختبار GMAT™ Focus' }
@@ -591,6 +593,7 @@ const combinedShellSrc = [
           ar: 'الدبلومة الأمريكية (EST)',
           tracks: [
             { id: 'est', code: 'EST', en: 'EST I Math', ar: 'اختبار EST I للرياضيات' },
+            { id: 'estlw', code: 'EST-RW', en: 'EST I Literacy (R&W)', ar: 'EST القراءة والكتابة' },
             { id: 'est2', code: 'EST-L1', en: 'EST II Math Level 1', ar: 'اختبار EST II المستوى 1' },
             { id: 'est2l2', code: 'EST-L2', en: 'EST II Math Level 2', ar: 'اختبار EST II المستوى 2' }
           ]
@@ -1277,8 +1280,8 @@ const combinedShellSrc = [
     var URLS = {
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
       igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',tahphys:'tahphys',tahchem:'tahchem',tahbio:'tahbio',
-      sat:'sat',act:'act',aslevel:'aslevel',a2level:'a2level',
-      est:'est',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
+      sat:'sat',satrw:'satrw',act:'act',acter:'acter',aslevel:'aslevel',a2level:'a2level',
+      est:'est',estlw:'estlw',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
       addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
     };
@@ -1365,7 +1368,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"',
+  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"', 'href="/satrw/"', 'href="/acter/"', 'href="/estlw/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   const lPfxMarker = marker.startsWith('href="/') ? marker.replace('href="/', 'href="{{ _lPfx }}/') : null;

@@ -9,7 +9,7 @@ document.addEventListener('clipsat:chapter-change', function(e){
   var vid = d.viewId || d.view;
   if(cid) _currentChapterId = cid;
   if(vid) _currentViewName = vid;
-  if(_sidebarOpen) setTimeout(_renderSidebar, 120);
+  if(_sidebarOpen) setTimeout(_renderSidebar, 80);
 });
 document.addEventListener('clipsat:view-change', function(e){
   var d = (e && e.detail) || {};
@@ -17,62 +17,112 @@ document.addEventListener('clipsat:view-change', function(e){
   if(vid) loadSidebarForView(vid);
 });
 
+function _isSidebarAr(){
+  return (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') ||
+    (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+}
+
+function _typesetSidebar(el){
+  if(!el) return;
+  if(window.CSRenderMathIn){
+    window.CSRenderMathIn(el);
+  } else if(window.renderMathInElement){
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false}
+        ],
+        ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+        output: 'html',
+        throwOnError: false
+      });
+    } catch(_){}
+  } else if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([el]).catch(function(){});
+  }
+}
+
+function _collectChapterCards(viewName){
+  var chEl = _currentChapterId ? document.getElementById(_currentChapterId) : null;
+  if(!chEl){
+    chEl = document.querySelector('section.chapter.ch-active') ||
+      document.querySelector('section.chapter[data-chapter-id]') ||
+      (viewName ? document.getElementById('view-' + viewName) : null) ||
+      document.querySelector('main.view.active');
+  }
+  if(!chEl) return null;
+  var fcs = chEl.querySelectorAll('.formula-cards');
+  if(!fcs || !fcs.length) return null;
+  var html = '';
+  fcs.forEach(function(fc){ html += fc.innerHTML; });
+  if(!html.trim()) return null;
+  var heading = chEl.querySelector('h1, h2, h3');
+  return { html: html, title: heading ? heading.textContent.trim() : '' };
+}
+
 function _renderSidebar(){
   var body = document.getElementById('fsb-body');
   var titleEl = document.getElementById('fsb-title');
   if(!body) return;
 
-  // 1. Try current chapter's formula-cards
-  if(_currentChapterId){
-    var chEl = document.getElementById(_currentChapterId);
-    if(chEl){
-      var fcs = chEl.querySelectorAll('.formula-cards');
-      if(fcs && fcs.length){
-        var h=''; fcs.forEach(function(fc){ h+=fc.innerHTML; });
-        body.innerHTML = h;
-        var th = chEl.querySelector('h2,h3,h1');
-        if(titleEl) titleEl.textContent = (th?th.textContent:'Formulas').slice(0,30);
-        if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([body]);
-        return;
-      }
-    }
-  }
-
-  // 2. Fall back to any formula-cards in the active view
-  var viewName = _currentViewName;
+  var isAr = _isSidebarAr();
+  var viewName = _currentViewName || window.CLIPSAT_TRACK || (document.body && document.body.getAttribute('data-track')) || '';
   if(!viewName){
     var av = document.querySelector('.view.active');
-    if(av && av.id){ viewName = av.id.replace('view-',''); _currentViewName = viewName; }
+    if(av && av.id){ viewName = av.id.replace(/^view-/, ''); _currentViewName = viewName; }
   }
-  if(!viewName){ body.innerHTML='<p class="fsb-empty">Open a chapter to see its formulas here.</p>'; return; }
 
-  var viewEl = document.getElementById('view-'+viewName);
-  if(!viewEl){ body.innerHTML='<p class="fsb-empty">Open a chapter to see its formulas here.</p>'; return; }
-
-  var fcs = viewEl.querySelectorAll('.formula-cards');
-  if(!fcs || !fcs.length){
-    body.innerHTML='<p class="fsb-empty">No formula cards in this section.</p>';
+  // 1. Render current chapter/view .formula-cards if present
+  var found = _collectChapterCards(viewName);
+  if(found){
+    var safeTrack = String(viewName || 'sat').replace(/[^a-z0-9_-]/gi, '');
+    body.innerHTML = found.html +
+      '<button type="button" class="fsb-sheet-btn" onclick="window.openFormulaModal&&window.openFormulaModal()">' +
+      (isAr ? 'فتح ورقة القوانين الكاملة ↗' : 'Open Full Formula Sheet ↗') +
+      '</button>';
+    if(titleEl){
+      var fallbackT = isAr ? 'القوانين' : 'Formulas';
+      var t = found.title || fallbackT;
+      titleEl.textContent = t.length > 34 ? (t.slice(0, 33) + '…') : t;
+    }
+    _typesetSidebar(body);
     return;
   }
-  var h=''; fcs.forEach(function(fc){ h+=fc.innerHTML; });
-  body.innerHTML = h;
-  var th = viewEl.querySelector('h1,h2,h3');
-  if(titleEl) titleEl.textContent = (th?th.textContent:'Formulas').slice(0,30);
-  if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([body]);
+
+  // 2. Fall back to the track's full formula reference cards (works on every hub, chapter, and page)
+  if(window.CSFormula && typeof window.CSFormula.renderIntoSidebar === 'function'){
+    window.CSFormula.renderIntoSidebar(viewName, body, titleEl);
+    return;
+  }
+  body.innerHTML = '<p class="fsb-empty">' + (isAr ? 'جارٍ تحميل ورقة القوانين…' : 'Loading formula reference sheet…') + '</p>';
+  if(typeof window._ensureFormulaModal === 'function'){
+    window._ensureFormulaModal().then(function(){
+      if(_sidebarOpen && window.CSFormula && typeof window.CSFormula.renderIntoSidebar === 'function'){
+        window.CSFormula.renderIntoSidebar(viewName, body, titleEl);
+      }
+    }).catch(function(){
+      body.innerHTML = '<button type="button" class="fsb-sheet-btn" onclick="window.openFormulaModal&&window.openFormulaModal()">' +
+        (isAr ? 'فتح ورقة القوانين الكاملة ↗' : 'Open Full Formula Sheet ↗') + '</button>';
+    });
+  }
 }
 
 function toggleSidebar(){
   var sb = document.getElementById('formula-sidebar');
+  if(!sb) return;
   _sidebarOpen = !_sidebarOpen;
   sb.classList.toggle('open', _sidebarOpen);
   var tog = document.getElementById('fsb-toggle');
   var isRtl = document.documentElement.dir === 'rtl' || document.body.dir === 'rtl' || (document.body && document.body.getAttribute('dir') === 'rtl');
   if(tog) {
+    var openW = (sb.offsetWidth && sb.offsetWidth > 100) ? sb.offsetWidth : Math.min(300, Math.round((window.innerWidth || 360) * 0.86));
     if(isRtl) {
-      tog.style.left = _sidebarOpen ? '270px' : '0';
+      tog.style.left = _sidebarOpen ? (openW + 'px') : '0';
       tog.style.right = 'auto';
     } else {
-      tog.style.right = _sidebarOpen ? '270px' : '0';
+      tog.style.right = _sidebarOpen ? (openW + 'px') : '0';
       tog.style.left = 'auto';
     }
   }
@@ -87,5 +137,7 @@ function loadSidebarForView(name){
   _currentViewName = name;
   if(_sidebarOpen) _renderSidebar();
 }
+window.toggleSidebar = toggleSidebar;
+window.loadSidebarForView = loadSidebarForView;
 
 /* ── MISTAKE LOG v2 (window.ML) ── */

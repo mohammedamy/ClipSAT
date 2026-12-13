@@ -607,6 +607,186 @@
     } catch(e){}
   }
 
+  function _evalFloatingMath(expr, degMode, ansVal){
+    var s = String(expr || '');
+    var tokens = [], i = 0;
+    while(i < s.length){
+      var ch = s[i];
+      if(ch === ' ' || ch === '\t'){ i++; continue; }
+      if((ch >= '0' && ch <= '9') || ch === '.'){
+        var num = '';
+        while(i < s.length && ((s[i] >= '0' && s[i] <= '9') || s[i] === '.')) num += s[i++];
+        var v = parseFloat(num);
+        if(!isNaN(v)) tokens.push({ t: 'num', v: v });
+        continue;
+      }
+      if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')){
+        var id = '';
+        while(i < s.length && ((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z'))) id += s[i++];
+        var low = id.toLowerCase();
+        if(low === 'pi') tokens.push({ t: 'num', v: Math.PI });
+        else if(low === 'e') tokens.push({ t: 'num', v: Math.E });
+        else if(low === 'ans') tokens.push({ t: 'ans', v: 'ans' });
+        else tokens.push({ t: 'fn', v: low });
+        continue;
+      }
+      if(ch === '%'){ tokens.push({ t: 'pct', v: '%' }); i++; continue; }
+      if('+-*/^()'.indexOf(ch) !== -1){ tokens.push({ t: (ch === '(' || ch === ')') ? 'paren' : 'op', v: ch }); i++; continue; }
+      if(ch === 'π'){ tokens.push({ t: 'num', v: Math.PI }); i++; continue; }
+      if(ch === '×'){ tokens.push({ t: 'op', v: '*' }); i++; continue; }
+      if(ch === '÷'){ tokens.push({ t: 'op', v: '/' }); i++; continue; }
+      if(ch === '−'){ tokens.push({ t: 'op', v: '-' }); i++; continue; }
+      i++;
+    }
+    var out = [];
+    for(var k = 0; k < tokens.length; k++){
+      var cur = tokens[k];
+      if(k > 0){
+        var prev = tokens[k - 1];
+        var pv = prev.t === 'num' || prev.t === 'ans' || prev.t === 'pct' || (prev.t === 'paren' && prev.v === ')');
+        var cs = cur.t === 'ans' || cur.t === 'fn' || (cur.t === 'paren' && cur.v === '(') || (pv && cur.t === 'num' && prev.t !== 'num');
+        if(pv && cs && cur.t !== 'pct') out.push({ t: 'op', v: '*' });
+      }
+      out.push(cur);
+    }
+    if(!out.length) return NaN;
+    var pos = 0;
+    function peek(){ return out[pos] || null; }
+    function consume(){ return out[pos++]; }
+    function post(v){ while(peek() && peek().t === 'pct'){ consume(); v *= 0.01; } return v; }
+    function primary(){
+      var tk = peek(); if(!tk) return NaN;
+      if(tk.t === 'op' && tk.v === '-'){ consume(); return -pow(); }
+      if(tk.t === 'op' && tk.v === '+'){ consume(); return pow(); }
+      if(tk.t === 'num'){ consume(); return post(tk.v); }
+      if(tk.t === 'ans'){ consume(); return post(typeof ansVal === 'number' && Number.isFinite(ansVal) ? ansVal : 0); }
+      if(tk.t === 'paren' && tk.v === '('){
+        consume(); var inner = addSub();
+        if(peek() && peek().t === 'paren' && peek().v === ')') consume();
+        return post(inner);
+      }
+      if(tk.t === 'fn'){
+        var fn = consume().v;
+        var arg = (peek() && peek().t === 'paren' && peek().v === '(') ? primary() : pow();
+        var rad = degMode ? (arg * Math.PI / 180) : arg;
+        var res = NaN;
+        if(fn === 'sin') res = Math.sin(rad);
+        else if(fn === 'cos') res = Math.cos(rad);
+        else if(fn === 'tan') res = Math.tan(rad);
+        else if(fn === 'asin') res = degMode ? (Math.asin(arg) * 180 / Math.PI) : Math.asin(arg);
+        else if(fn === 'acos') res = degMode ? (Math.acos(arg) * 180 / Math.PI) : Math.acos(arg);
+        else if(fn === 'atan') res = degMode ? (Math.atan(arg) * 180 / Math.PI) : Math.atan(arg);
+        else if(fn === 'sqrt') res = Math.sqrt(arg);
+        else if(fn === 'abs') res = Math.abs(arg);
+        else if(fn === 'ln') res = Math.log(arg);
+        else if(fn === 'log') res = Math.log10 ? Math.log10(arg) : (Math.log(arg) / Math.LN10);
+        return post(res);
+      }
+      return NaN;
+    }
+    function pow(){ var b = primary(); if(peek() && peek().t === 'op' && peek().v === '^'){ consume(); return Math.pow(b, pow()); } return b; }
+    function mulDiv(){ var v = pow(); while(peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')){ var o = consume().v, r = pow(); v = o === '*' ? v * r : v / r; } return v; }
+    function addSub(){ var v = mulDiv(); while(peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')){ var o = consume().v, r = mulDiv(); v = o === '+' ? v + r : v - r; } return v; }
+    var ans = addSub();
+    return Number.isFinite(ans) ? ans : NaN;
+  }
+
+  function _formatFloatingNum(n, asFrac){
+    if(!Number.isFinite(n)) return '—';
+    var clean = Math.abs(n) < 1e-12 ? 0 : n;
+    if(asFrac && Math.abs(clean) < 1e7){
+      var sign = clean < 0 ? -1 : 1, abs = Math.abs(clean), ip = Math.floor(abs), fr = abs - ip;
+      if(fr > 1e-9){
+        var h1=1, h0=0, k1=0, k0=1, b=fr;
+        for(var it=0; it<16; it++){
+          var a=Math.floor(b), ah=h1; h1=a*h1+h0; h0=ah; var ak=k1; k1=a*k1+k0; k0=ak;
+          if(k1>2000) break;
+          if(Math.abs(h1/k1 - fr) < 1e-8){ if(k1>1) return (sign*(ip*k1+h1)) + '/' + k1; break; }
+          if(Math.abs(b-a) < 1e-12) break;
+          b = 1/(b-a);
+        }
+      }
+    }
+    if(Math.abs(clean) >= 1e9 || (clean !== 0 && Math.abs(clean) < 1e-6)) return clean.toPrecision(6).replace(/\.?0+(e|$)/, '$1');
+    return String(Number(clean.toFixed(8)));
+  }
+
+  function _renderBuiltInSciCalc(container, mode){
+    var ar = (document.documentElement && document.documentElement.lang === 'ar');
+    if(window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function'){
+      window.CSOfflineCalc.mountInto(container, mode);
+      return;
+    }
+    var degMode = true, fracMode = false, ansVal = 0, hist = [];
+    var isQuick = mode === 'fourFunction';
+    var fnRow = isQuick
+      ? [{ k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: 'sqrt(', lbl: '√' }, { k: 'x^2', lbl: 'x²' }, { k: '%', lbl: '%' }]
+      : [{ k: 'sin(', lbl: 'sin' }, { k: 'cos(', lbl: 'cos' }, { k: 'tan(', lbl: 'tan' }, { k: 'ln(', lbl: 'ln' }, { k: 'log(', lbl: 'log' }, { k: 'sqrt(', lbl: '√' }, { k: 'π', lbl: 'π' }, { k: '%', lbl: '%' }];
+    var keys = [
+      { k: '(', lbl: '(', cls: 'is-op' }, { k: ')', lbl: ')', cls: 'is-op' }, { k: 'x^2', lbl: 'x²', cls: 'is-fn' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' }, { k: 'AC', lbl: 'AC', cls: 'is-clr' },
+      { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '÷', lbl: '÷', cls: 'is-op' }, { k: '^', lbl: '^', cls: 'is-fn' },
+      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '×', lbl: '×', cls: 'is-op' }, { k: 'Ans', lbl: 'Ans', cls: 'is-fn' },
+      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '−', lbl: '−', cls: 'is-op' }, { k: 'NEG', lbl: '±', cls: 'is-op' },
+      { k: '0', lbl: '0' }, { k: '.', lbl: '.' }, { k: '+', lbl: '+', cls: 'is-op' }, { k: '=', lbl: '=', cls: 'is-eq is-span2' }
+    ];
+    container.innerHTML = [
+      '<div class="cs-ocalc-wrap" dir="ltr">',
+        '<div class="cs-ocalc-bar">',
+          '<button type="button" class="cs-ocalc-pill is-on" data-act="deg">DEG</button>',
+          '<button type="button" class="cs-ocalc-pill" data-act="frac">a/b</button>',
+          '<button type="button" class="cs-ocalc-pill" data-act="hist">🕒</button>',
+          '<button type="button" class="cs-ocalc-pill" data-act="desmos" style="margin-left:auto">' + (ar ? 'ديسموس ↗' : 'Desmos ↗') + '</button>',
+        '</div>',
+        '<div class="cs-ocalc-history" hidden></div>',
+        '<div class="cs-ocalc-display">',
+          '<div class="cs-ocalc-meta"><span class="cs-ocalc-ans">Ans = 0</span><span class="cs-ocalc-mode-lbl">DEG</span></div>',
+          '<div class="cs-ocalc-main-row"><input type="text" class="cs-ocalc-input" inputmode="none" autocomplete="off" value="12 + 3^2" aria-label="Expression"><div class="cs-ocalc-result">= 21</div></div>',
+        '</div>',
+        '<div class="cs-ocalc-fn-row">' + fnRow.map(function(b){ return '<button type="button" class="cs-ocalc-fnbtn" data-k="' + b.k + '">' + b.lbl + '</button>'; }).join('') + '</div>',
+        '<div class="cs-ocalc-keys cs-ocalc-keys-5">' + keys.map(function(b){ return '<button type="button" class="cs-ocalc-key ' + (b.cls || '') + '" data-k="' + b.k + '">' + b.lbl + '</button>'; }).join('') + '</div>',
+      '</div>'
+    ].join('');
+    var inp = container.querySelector('.cs-ocalc-input'), resEl = container.querySelector('.cs-ocalc-result');
+    var ansEl = container.querySelector('.cs-ocalc-ans'), modeEl = container.querySelector('.cs-ocalc-mode-lbl'), histEl = container.querySelector('.cs-ocalc-history');
+    function update(commit){
+      var v = inp.value || '', n = _evalFloatingMath(v, degMode, ansVal), out = _formatFloatingNum(n, fracMode);
+      resEl.textContent = Number.isFinite(n) ? ('= ' + out) : '—';
+      if(commit && Number.isFinite(n)){
+        ansVal = n; if(ansEl) ansEl.textContent = 'Ans = ' + _formatFloatingNum(ansVal, false);
+        if(!hist.length || hist[0].expr !== v){ hist.unshift({ expr: v, out: out }); if(hist.length > 6) hist.pop(); }
+      }
+    }
+    inp.oninput = function(){ update(false); };
+    inp.onkeydown = function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); update(true); } };
+    container.querySelectorAll('.cs-ocalc-pill').forEach(function(b){
+      b.onclick = function(){
+        var a = b.getAttribute('data-act');
+        if(a === 'deg'){ degMode = !degMode; b.textContent = degMode ? 'DEG' : 'RAD'; b.classList.toggle('is-on', degMode); if(modeEl) modeEl.textContent = degMode ? 'DEG' : 'RAD'; update(false); }
+        else if(a === 'frac'){ fracMode = !fracMode; b.classList.toggle('is-on', fracMode); update(false); }
+        else if(a === 'hist'){
+          histEl.hidden = !histEl.hidden; b.classList.toggle('is-on', !histEl.hidden);
+          histEl.innerHTML = hist.length ? hist.map(function(it, ix){ return '<button type="button" class="cs-ocalc-hist-row" data-hi="' + ix + '"><span>' + it.expr + '</span><strong>= ' + it.out + '</strong></button>'; }).join('') : '<div class="cs-ocalc-hist-empty">Empty</div>';
+        } else if(a === 'desmos'){
+          var fr = _calcEl && _calcEl.querySelector('#cs-fcalc-frame');
+          container.style.display = 'none';
+          if(fr){ fr.style.display = 'block'; if(fr.src !== MODES[mode].url) fr.src = MODES[mode].url; }
+        }
+      };
+    });
+    if(histEl) histEl.onclick = function(ev){ var r = ev.target && ev.target.closest ? ev.target.closest('.cs-ocalc-hist-row') : null; if(r){ var it = hist[parseInt(r.getAttribute('data-hi'),10)]; if(it){ inp.value = it.expr; update(false); } } };
+    container.querySelectorAll('.cs-ocalc-key, .cs-ocalc-fnbtn').forEach(function(b){
+      b.onclick = function(){
+        var k = b.getAttribute('data-k');
+        if(k === 'AC'){ inp.value = ''; resEl.textContent = '= 0'; return; }
+        if(k === 'BKSP'){ var s = inp.value; var m = s.match(/(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log|ln|Ans|π|pi)\(?$|x\^2$|[\s\S]$/i); inp.value = s.slice(0, s.length - (m ? m[0].length : 1)); update(false); return; }
+        if(k === 'NEG'){ inp.value = inp.value.charAt(0) === '-' ? inp.value.slice(1) : ('-' + inp.value); update(false); return; }
+        if(k === '='){ update(true); return; }
+        inp.value += k; update(false);
+      };
+    });
+    update(false);
+  }
+
   function _switchMode(mode){
     if(!MODES[mode]) mode = 'graphing';
     _activeMode = mode;
@@ -620,7 +800,7 @@
 
     var presetsBar = _calcEl.querySelector('#cs-fcalc-presets-bar');
     if(presetsBar){
-      presetsBar.style.display = (mode === 'graphing' && !_isMinimized) ? 'flex' : 'none';
+      presetsBar.style.display = (mode === 'graphing' && !_isMinimized && !window.STANDALONE_ANDROID) ? 'flex' : 'none';
     }
 
     var apiBox = _calcEl.querySelector('#cs-fcalc-api-box');
@@ -644,6 +824,18 @@
       if(apiBox){
         apiBox.style.display = 'block';
         window.CSOfflineCalc.mountInto(apiBox, mode);
+      }
+      return;
+    }
+
+    // Web Scientific & Quick Calc open instantaneously with built-in keypad (zero iframe lag)
+    if((mode === 'scientific' || mode === 'fourFunction') && !_getDesmosApiKey()){
+      if(frame) frame.style.display = 'none';
+      if(apiBox){
+        if(_apiCalc && typeof _apiCalc.destroy === 'function'){ try { _apiCalc.destroy(); } catch(_){} }
+        _apiCalc = null; _apiMode = null;
+        apiBox.style.display = 'block';
+        _renderBuiltInSciCalc(apiBox, mode);
       }
       return;
     }
@@ -758,14 +950,34 @@
   }
 
   function _applyMobileCalcLayout(el){
-    if(!el || typeof window === 'undefined' || window.innerWidth > 640 || _hasMoved || _isMaximized) return;
+    if(!el || typeof window === 'undefined' || _isMaximized) return;
+    var vw = window.innerWidth || 360;
+    var isSmall = vw <= 767 || (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'));
+    if(!isSmall){
+      if(!_hasMoved){
+        el.style.top = '72px';
+        el.style.bottom = 'auto';
+        el.style.left = 'auto';
+        el.style.right = '12px';
+        el.style.width = 'min(520px, calc(100vw - 24px))';
+        el.style.height = 'min(580px, calc(100dvh - 96px))';
+        el.style.maxHeight = 'calc(100dvh - 96px)';
+        el.style.resize = 'both';
+      }
+      return;
+    }
+    if(_hasMoved) return;
+    var bnav = document.getElementById('cs-mobile-bottom-nav');
+    var bnavVisible = !!(bnav && typeof getComputedStyle === 'function' && getComputedStyle(bnav).display !== 'none');
+    var bottomOff = bnavVisible ? 68 : 8;
     el.style.top = 'auto';
-    el.style.bottom = '8px';
-    el.style.left = '6px';
-    el.style.right = '6px';
-    el.style.width = 'calc(100vw - 12px)';
-    el.style.height = Math.min(380, Math.max(240, Math.round((window.innerHeight || 667) * 0.5))) + 'px';
-    el.style.minHeight = '240px';
+    el.style.bottom = 'calc(' + bottomOff + 'px + var(--safe-bottom, 0px) + var(--ime-bottom, 0px))';
+    el.style.left = 'calc(6px + var(--safe-left, 0px))';
+    el.style.right = 'calc(6px + var(--safe-right, 0px))';
+    el.style.width = 'calc(100vw - 12px - var(--safe-left, 0px) - var(--safe-right, 0px))';
+    el.style.height = 'min(74dvh, calc(100dvh - ' + (bottomOff + 56) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px)))';
+    el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 20) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px))';
+    el.style.minHeight = '280px';
     el.style.resize = 'none';
   }
 
@@ -783,8 +995,8 @@
       if(minBtn) { minBtn.textContent = '▢'; minBtn.title = 'Restore'; }
     } else {
       if(body) body.style.display = 'block';
-      if(presetsBar && _activeMode === 'graphing') presetsBar.style.display = 'flex';
-      if(typeof window !== 'undefined' && window.innerWidth <= 640 && !_hasMoved && !_isMaximized){
+      if(presetsBar && _activeMode === 'graphing' && !window.STANDALONE_ANDROID) presetsBar.style.display = 'flex';
+      if(typeof window !== 'undefined' && (window.innerWidth <= 767 || (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'))) && !_hasMoved && !_isMaximized){
         _applyMobileCalcLayout(_calcEl);
       } else {
         _calcEl.style.height = _isMaximized ? Math.min(720, Math.floor(window.innerHeight * 0.88)) + 'px' : '600px';

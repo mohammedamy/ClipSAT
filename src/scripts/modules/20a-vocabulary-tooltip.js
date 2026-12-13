@@ -672,23 +672,78 @@
   });
 
   /* ── Interactive Bilingual Glossary Modal ── */
+  var _lastGlossaryFocus = null;
+  var _glossaryEscHandler = null;
+  var _glossaryMockWasShown = false;
+
   var CSGlossary = {
     vocab: VOCAB,
     activeDomain: 'all',
     open: function(){
       var overlay = document.getElementById('glossaryOverlay');
       if(!overlay) return;
+      _lastGlossaryFocus = document.activeElement;
+      var mockEl = document.getElementById('mock-exam-overlay');
+      if(mockEl && mockEl.classList.contains('show')){
+        _glossaryMockWasShown = true;
+        mockEl.setAttribute('aria-modal', 'false');
+        mockEl.setAttribute('aria-hidden', 'true');
+      } else {
+        _glossaryMockWasShown = false;
+      }
+      overlay.inert = false;
+      overlay.removeAttribute('inert');
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-modal', 'true');
       var inp = document.getElementById('glossarySearchInput');
-      if(inp){ inp.value = ''; inp.focus(); }
+      if(inp){
+        inp.value = '';
+        var isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+          document.documentElement.classList.contains('device-mobile') ||
+          document.documentElement.classList.contains('standalone-android');
+        if(!isCoarse && typeof inp.focus === 'function'){
+          try { inp.focus({ preventScroll: true }); } catch(_) { inp.focus(); }
+        }
+      }
       CSGlossary.filter('all');
+      if(!_glossaryEscHandler){
+        _glossaryEscHandler = function(e){
+          if(e.key === 'Escape'){
+            var ov = document.getElementById('glossaryOverlay');
+            if(ov && ov.classList.contains('open')){
+              e.preventDefault();
+              e.stopPropagation();
+              CSGlossary.close();
+            }
+          }
+        };
+        document.addEventListener('keydown', _glossaryEscHandler, true);
+      }
     },
     close: function(){
       var overlay = document.getElementById('glossaryOverlay');
       if(!overlay) return;
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
+      overlay.inert = true;
+      overlay.setAttribute('inert', '');
+      if(_glossaryEscHandler){
+        document.removeEventListener('keydown', _glossaryEscHandler, true);
+        _glossaryEscHandler = null;
+      }
+      var mockEl = document.getElementById('mock-exam-overlay');
+      if(mockEl && (mockEl.classList.contains('show') || _glossaryMockWasShown)){
+        if(mockEl.classList.contains('show')){
+          mockEl.setAttribute('aria-modal', 'true');
+          mockEl.setAttribute('aria-hidden', 'false');
+        }
+        _glossaryMockWasShown = false;
+      }
+      if(_lastGlossaryFocus && typeof _lastGlossaryFocus.focus === 'function' && document.body.contains(_lastGlossaryFocus)){
+        try { _lastGlossaryFocus.focus({ preventScroll: true }); } catch(_) {}
+      }
+      _lastGlossaryFocus = null;
     },
     filter: function(domain){
       CSGlossary.activeDomain = domain || 'all';

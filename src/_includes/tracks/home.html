@@ -18,11 +18,11 @@
           <span class="eyebrow">{% if pageLocale == 'ar' %}القدرات · التحصيلي · قدرات الجامعيين · SAT · ACT · IGCSE · إدكسل · IB · AP{% else %}IGCSE · Edexcel · A-Level · IB · AP · SAT · ACT · GMAT · PGAT · Qudrat{% endif %}</span>
         </div>
         {% if not (siteConfig and siteConfig.standaloneAndroid) %}
-        <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>New v4.4 · GAT Qudrat Verbal &amp; PGAT Verbal + Critical</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>جديد v4.4 · القدرات اللفظي وقدرات الجامعيين اللفظي والنقدي</span></span> <span aria-hidden="true">→</span></a>
+        <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>New v4.6 · Digital SAT R&amp;W, ACT English &amp; Reading + EST Literacy</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>جديد v4.6 · SAT القراءة والكتابة وACT الإنجليزية وEST Literacy</span></span> <span aria-hidden="true">→</span></a>
         {% endif %}
         <h1 data-i18n-html="hero.h1">Math you can <span class="q1">see</span> —<br>built for the <span
             class="q2">exam</span>.</h1>
-        <p class="lede" data-i18n="hero.lede">ClipSAT turns every topic into something you can watch move: 38 tracks, 369 chapters (738 pages), 59,809 verified questions, 3,694 interactive activities, 495 topic worksheets, and 990 printable PDFs — all free and live now.</p>
+        <p class="lede" data-i18n="hero.lede">ClipSAT turns every topic into something you can watch move: 41 tracks, 393 chapters (786 pages), 63,649 verified questions, 3,934 interactive activities, 543 topic worksheets, and 1,086 printable PDFs — all free and live now.</p>
         <div class="hero-cta">
           <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()"><span
               data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>⚡ Find My Pathway</span><span class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>⚡ حدد
@@ -41,7 +41,10 @@
           <a href="{{ _lp }}/tahbio/" class="hqt-pill"><span class="hqt-sym">أحياء</span> الأحياء</a>
           <a href="{{ _lp }}/pgat/" class="hqt-pill"><span class="hqt-sym">PGAT</span> الجامعيين كمي</a>
           <a href="{{ _lp }}/pgatv/" class="hqt-pill"><span class="hqt-sym">PGAT-V</span> الجامعيين لفظي</a>
-          <a href="{{ _lp }}/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT الرقمي</a>
+          <a href="{{ _lp }}/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT كمي</a>
+          <a href="{{ _lp }}/satrw/" class="hqt-pill"><span class="hqt-sym">R&amp;W</span> SAT قراءة وكتابة</a>
+          <a href="{{ _lp }}/acter/" class="hqt-pill"><span class="hqt-sym">ACT</span> الإنجليزية والقراءة</a>
+          <a href="{{ _lp }}/estlw/" class="hqt-pill"><span class="hqt-sym">EST</span> القراءة والكتابة</a>
           <a href="{{ _lp }}/olympiad/" class="hqt-pill"><span class="hqt-sym">🏆</span> الأولمبياد</a>
           <a href="{{ _lp }}/gmat/" class="hqt-pill"><span class="hqt-sym">QR</span> GMAT</a>
           <a href="{{ _lp }}/igcse/" class="hqt-pill"><span class="hqt-sym">0580</span> كامبريدج IGCSE</a>
@@ -51,6 +54,9 @@
           {% else %}
           <span class="hqt-label">Popular Tracks</span>
           <a href="/sat/" class="hqt-pill"><span class="hqt-sym">∑</span> SAT Math</a>
+          <a href="/satrw/" class="hqt-pill"><span class="hqt-sym">R&amp;W</span> SAT R&amp;W</a>
+          <a href="/acter/" class="hqt-pill"><span class="hqt-sym">ACT</span> ACT E&amp;R</a>
+          <a href="/estlw/" class="hqt-pill"><span class="hqt-sym">EST</span> EST Literacy</a>
           <a href="/calculus/" class="hqt-pill"><span class="hqt-sym">∫</span> Calculus</a>
           <a href="/igcse/" class="hqt-pill"><span class="hqt-sym">0580</span> IGCSE</a>
           <a href="/edexcel/" class="hqt-pill"><span class="hqt-sym">EDX</span> Edexcel</a>
@@ -169,7 +175,7 @@
       <div class="wn-head">
         <div>
           <h2><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>What's New on ClipSAT</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>أحدث التحديثات في ClipSAT</span></span></h2>
-          <p class="wn-sub"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Recent curriculum expansions, Saudi Qiyas SAAT Sciences &amp; Verbal prep, and visual engine upgrades across all 38 tracks.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>توسعات المناهج وإضافة الفيزياء والكيمياء والأحياء التحصيلي ومسارات القدرات عبر ٣٨ مسارًا.</span></span></p>
+          <p class="wn-sub"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Recent curriculum expansions: SAT R&amp;W, ACT English &amp; Reading, EST Literacy, Saudi Qiyas SAAT Sciences &amp; Verbal prep across all 41 tracks.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>توسعات المناهج: مسارات القراءة والكتابة في SAT وACT وEST والتحصيلي العلمي والقدرات عبر ٤١ مسارًا.</span></span></p>
         </div>
         {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a class="btn ghost wn-history-btn" href="/changelog.html"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Full Release History</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>سجل التحديثات الكامل</span></span> <span aria-hidden="true">→</span></a>{% endif %}
       </div>
@@ -246,14 +252,14 @@
       <div class="sec-head">
         <span class="eyebrow" data-i18n="home.catalog.eyebrow">Course catalog</span>
         <h2 data-i18n="home.catalog.h2">Every track ClipSAT covers.</h2>
-        <p data-i18n="home.catalog.p">All 38 curriculum tracks (369 chapters, 59,809 verified questions, 3,694 interactive activities, and 990 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable worksheets.</p>
+        <p data-i18n="home.catalog.p">All 41 curriculum tracks (393 chapters, 63,649 verified questions, 3,934 interactive activities, and 1,086 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable worksheets.</p>
       </div>
       <div class="catalog-filters" role="tablist" aria-label="{{ 'المسارات الدراسية' if pageLocale == 'ar' else 'Curricular tracks' }}">
         <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">{% if pageLocale == 'ar' %}كل المسارات{% else %}All Tracks{% endif %}
-          <span class="cat-count">52</span></button>
-        <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">6</span></button>
+          <span class="cat-count">58</span></button>
+        <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">9</span></button>
         <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الاختبارات المعيارية{% else %}Standardized{% endif %}
-          <span class="cat-count">9</span></button>
+          <span class="cat-count">12</span></button>
         <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇬🇧 كامبريدج وإدكسل{% else %}🇬🇧 IGCSE &amp; A-Level{% endif %}
           <span class="cat-count">16</span></button>
         <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}📐 المستوى المتقدم AS و AL2{% else %}📐 AS &amp; AL2 (P1–P3 · M · S1–S2){% endif %}
@@ -898,6 +904,22 @@
           </div>
         </a>
 
+        <a class="card active" href="{{ _lp }}/satrw/" data-category="tests" data-ar-full="1"
+          onclick="if(window.showView){event.preventDefault();showView('satrw');}">
+          <span class="card-watermark" aria-hidden="true">R&amp;W</span>
+          <div class="topbar-accent"></div>
+          <div class="card-head">
+            <span class="track-code">SAT-RW</span>
+            <div class="ct" data-i18n="home.cat.satrw.ct">COLLEGE BOARD · READING &amp; WRITING</div>
+          </div>
+          <h3 data-i18n="home.cat.satrw.h3">Digital SAT Reading &amp; Writing</h3>
+          <p data-i18n="home.cat.satrw.p">54 adaptive module items across Words in Context, Craft &amp; Structure, Info &amp; Evidence Charts, Standard English Conventions, and Transitions — 8 chapters &amp; 1,280 verified items.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
         <a class="card active" href="{{ _lp }}/act/" data-category="tests"
           onclick="if(window.showView){event.preventDefault();showView('act');}">
           <span class="card-watermark" aria-hidden="true">ACT</span>
@@ -911,6 +933,22 @@
             trigonometry across 9 chapters, 14 explorers, and 1,247 verified questions.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="{{ _lp }}/acter/" data-category="tests" data-ar-full="1"
+          onclick="if(window.showView){event.preventDefault();showView('acter');}">
+          <span class="card-watermark" aria-hidden="true">E&amp;R</span>
+          <div class="topbar-accent"></div>
+          <div class="card-head">
+            <span class="track-code">ACT-ER</span>
+            <div class="ct" data-i18n="home.cat.acter.ct">ACT · ENGLISH &amp; READING</div>
+          </div>
+          <h3 data-i18n="home.cat.acter.h3">ACT English &amp; Reading</h3>
+          <p data-i18n="home.cat.acter.p">Enhanced ACT English (50 Qs · 35m) &amp; Reading (36 Qs · 40m) — conciseness, sentence repair, rhetorical POV, and paired passages across 8 chapters &amp; 1,280 verified items.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -978,6 +1016,22 @@
             for American Diploma students seeking Egyptian university admission.</p>
           <div class="card-foot">
             <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🌐 منهج دولي (إنجليزي + أدوات عربية){% else %}Interactive Track{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="card active" href="{{ _lp }}/estlw/" data-category="tests" data-ar-full="1"
+          onclick="if(window.showView){event.preventDefault();showView('estlw');}">
+          <span class="card-watermark" aria-hidden="true">LIT</span>
+          <div class="topbar-accent"></div>
+          <div class="card-head">
+            <span class="track-code">EST-LIT</span>
+            <div class="ct" data-i18n="home.cat.estlw.ct">EST I · LITERACY (R&amp;W)</div>
+          </div>
+          <h3 data-i18n="home.cat.estlw.h3">EST I Literacy (Reading &amp; Writing)</h3>
+          <p data-i18n="home.cat.estlw.p">Complete EST I Literacy I (52 Reading Qs · 65m) &amp; Literacy II (44 Writing Qs · 35m) — coupled evidence, quant graphs, paired texts, concord &amp; punctuation across 8 chapters and 1,280 verified items.</p>
+          <div class="card-foot">
+            <span class="card-meta"><span class="status-dot" aria-hidden="true"></span> {% if pageLocale == 'ar' %}🇸🇦 محتوى وشرح عربي كامل{% else %}Interactive Track{% endif %}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -1242,31 +1296,31 @@
           <div class="l" data-i18n="home.about.stat-years">Years teaching</div>
         </div>
         <div class="stat-pill" data-stat-tone="violet">
-          <div class="v">38</div>
+          <div class="v">41</div>
           <div class="l" data-i18n="home.about.stat-tracks">Curriculum tracks</div>
         </div>
         <div class="stat-pill" data-stat-tone="teal">
-          <div class="v">369</div>
-          <div class="l" data-i18n="home.about.stat-chapters">Chapters (738 pages)</div>
+          <div class="v">393</div>
+          <div class="l" data-i18n="home.about.stat-chapters">Chapters (786 pages)</div>
         </div>
         <div class="stat-pill" data-stat-tone="amber">
-          <div class="v">59,809</div>
+          <div class="v">63,649</div>
           <div class="l" data-i18n="home.about.stat-questions">Verified &amp; CBT questions</div>
         </div>
         <div class="stat-pill" data-stat-tone="emerald">
-          <div class="v">495</div>
+          <div class="v">543</div>
           <div class="l" data-i18n="home.about.stat-explorers">Topic worksheets</div>
         </div>
         <div class="stat-pill" data-stat-tone="rose">
-          <div class="v">3,694</div>
+          <div class="v">3,934</div>
           <div class="l" data-i18n="home.about.stat-activities">Interactive activities</div>
         </div>
         <div class="stat-pill" data-stat-tone="ocean">
-          <div class="v">990</div>
+          <div class="v">1,086</div>
           <div class="l" data-i18n="home.about.stat-pdfs">Printable PDFs &amp; books</div>
         </div>
         <div class="stat-pill" data-stat-tone="coral">
-          <div class="v">950</div>
+          <div class="v">1,010</div>
           <div class="l" data-i18n="home.about.stat-exams">Full-length exam papers</div>
         </div>
       </div>
@@ -1552,7 +1606,7 @@
               <polyline points="10 9 9 9 8 9" />
             </svg></div>
           <h3 data-i18n="home.res.h3-1">Printable PDF packets</h3>
-          <p data-i18n="home.res.p1">Download 990 print-ready PDFs across 495 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.</p>
+          <p data-i18n="home.res.p1">Download 1,086 print-ready PDFs across 543 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.</p>
         </div>
         <div class="res-card">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"

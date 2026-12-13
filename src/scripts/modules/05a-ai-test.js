@@ -114,6 +114,9 @@ function examSystemPrompt(examId){
     igcse:{name:'Cambridge IGCSE Mathematics 0580 Extended',letters:'A B C D',desc:'Cambridge IGCSE 0580 Extended, 2025–2030 syllabus: number, algebra and graphs, coordinate geometry, geometry, mensuration, trigonometry, transformations and vectors, probability, statistics. Paper 2 non-calculator and Paper 4 calculator, 100 marks each, structured and unstructured questions with marks shown. Matrices and linear programming are NOT in this syllabus.'},
     geo:{name:'Geometry',letters:'A B C D',desc:'Euclidean geometry: triangles, circles, quadrilaterals, 3D solids, coordinate geometry, proofs.'},
     qudrat:{name:'GAT Qudrat Quantitative',letters:'A B C D',desc:'Saudi GAT Qudrat quantitative section (Qiyas): arithmetic, geometry, algebra, statistics and analysis; no calculator. Standard MCQ and quantitative comparison (A>B/B>A/Equal/Cannot determine). Bilingual Arabic/English.'},
+    satrw:{name:'Digital SAT Reading & Writing',letters:'A B C D',desc:'College Board Digital SAT Reading & Writing (200-800): Words in Context, Text Structure & Cross-Text Connections, Central Ideas, Command of Textual/Quantitative Evidence, Standard English Sentence Boundaries/Forms, Transitions & Rhetorical Synthesis. Short 25-150 word passage per MCQ; strictly No Calculator.'},
+    acter:{name:'ACT English & Reading',letters:'A B C D',desc:'Enhanced ACT English (50 Qs) & Reading (36 Qs): Clause boundaries, punctuation, concise diction, paragraph unity/transitions, key details, secondary word sense, POV & paired passages. Scale 1-36; zero negative marking; strictly No Calculator.'},
+    estlw:{name:'EST I Literacy (Reading & Writing)',letters:'A B C D',desc:'Academic Assessment Ltd. EST I Literacy I (Reading: 52 Qs) & Literacy II (Writing: 44 Qs): Coupled evidence pairs, quantitative data synthesis, rhetoric, paired passages, transitions, subject-verb concord & punctuation. Scale 200-800; strictly No Calculator.'},
     qudratv:{name:'GAT Qudrat Verbal (القدرات العامة اللفظي)',letters:'A B C D',desc:'Saudi ETEC / Qiyas GAT Verbal section (Qudrat Verbal): Verbal Analogies (التناظر اللفظي), Sentence Completion (إكمال الجمل), Contextual Error (الخطأ السياقي), Association & Odd-One-Out (المفردة الشاذة), Reading Comprehension (استيعاب المقروء), and Hijri Centuries/Decades. Strictly No Calculator. Write each question, all choices and the solution in ONE language only ('+(_csVerbalAr()?'Arabic (Modern Standard) ONLY - no English words':'English ONLY - no Arabic script')+'); never mix or translate inline.'},
     pgat:{name:'Post-Graduate Qudrat (PGAT · قدرات الجامعيين)',letters:'A B C D',desc:'Saudi ETEC / Qiyas Post-Graduate General Aptitude Test (PGAT): no calculator permitted. Covers Graduate Arithmetic/Ratios/Work Rates, Graduate Algebra & Identities, ~30% Quantitative Comparisons (A>B/B>A/Equal/Cannot determine), Syllogisms & Deductive Logic, Sequences & Matrix Patterns, Geometry & 3D Cube-Net Spatial Reasoning, and Data Interpretation/Counting. Bilingual Arabic/English.'},
     pgatv:{name:'PGAT Verbal & Critical Reasoning (قدرات الجامعيين اللفظي)',letters:'A B C D',desc:'Saudi ETEC / Qiyas Post-Graduate PGAT Verbal & Critical Reasoning CBT: Scholarly Analogies, Academic Sentence Completion, Scientific Contextual Error, Conceptual Outliers, Research Reading Comprehension, Critical Reasoning (Necessary Assumptions, Strengthen/Weaken, Paradox, Fallacies), and Verbal Deduction/Syllogisms. Write each question, all choices and the solution in ONE language only ('+(_csVerbalAr()?'Arabic (Modern Standard) ONLY - no English words':'English ONLY - no Arabic script')+'); never mix or translate inline.'},
@@ -258,7 +261,7 @@ function examRefSheet(viewId){
   var id=String(viewId||'').toLowerCase();
   var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|geo|algebra|alg2|olympiad)/.test(id);
   var isCambridge=/^(igcse|edexcel|addmath|aslevel|a2level)/.test(id);
-  var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten)/.test(id);
+  var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten|satrw|acter|estlw)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);
   var isAP=/^(apab|apbc|calculus|apstats|appc|precalc|mvc|linalg|odes|mathai)/.test(id);
 
@@ -507,7 +510,7 @@ function renderAIQuestion(q,idx,totalLetters,viewId){
   var letters=totalLetters||['A','B','C','D'];
   var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
   var _loc=window.CSItemLocale;
-  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
+  var _locIsAr=(_loc&&_loc.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv'||viewId==='satrw'||viewId==='acter'||viewId==='estlw')&&_csVerbalAr(viewId));
   var _rawTxt=(_locIsAr&&_loc&&q.text_ar&&!_loc.isBoilerplateAr(q.text_ar))?q.text_ar:(q.text||q.q||'');
   var isAr=_locIsAr||/[\u0600-\u06FF]/.test(String(_rawTxt)+String(q.colA||''));
 
@@ -852,7 +855,7 @@ function aiGenTest(btn){
     var letters=examLetters(viewId);
     var lvlLabel=(lvl==='all'?'all levels':lvl);
     var estTimeMin=Math.round(data.length * (/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
-    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel');
+    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel'||viewId==='satrw'||viewId==='acter'||viewId==='estlw');
     var spec=window.examSpecs&&window.examSpecs[viewId];
     var examTitle=(spec&&spec.title)||viewId.toUpperCase();
 
@@ -1185,7 +1188,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
         }
         var isQC=!!(q.isQC||q.qc||(q.colA!=null&&q.colB!=null));
         var _loc2=window.CSItemLocale;
-        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv')&&_csVerbalAr(viewId));
+        var _locIsAr2=(_loc2&&_loc2.isAr())||viewId==='qudrat'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||((viewId==='qudratv'||viewId==='pgatv'||viewId==='satrw'||viewId==='acter'||viewId==='estlw')&&_csVerbalAr(viewId));
         var _pStem=(_locIsAr2&&_loc2&&q.text_ar&&!_loc2.isBoilerplateAr(q.text_ar))?q.text_ar:String(q.text||q.q||q.question||'');
         var isAr=_locIsAr2||/[\u0600-\u06FF]/.test(_pStem+String(q.colA||''));
 

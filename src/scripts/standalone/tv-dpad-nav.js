@@ -274,13 +274,42 @@
     }
 
     var ar = _isArRtl();
+    var pfx = ar ? '/ar' : '';
     var trk = window.CLIPSAT_TRACK || 'home';
-    if (window.CLIPSAT_CHAPTER_ID && trk && trk !== 'home') {
-      window.location.href = (ar ? '/ar/' : '/') + trk + '/';
+    var path = window.location.pathname || '/';
+
+    // 1. If a Track Hub sub-panel (Test Generator / Downloads) is open, close it back to Chapters list
+    if (typeof window.__csCloseAndroidHubPanel === 'function' && window.__csCloseAndroidHubPanel()) {
+      _syncNativeBackIntercept();
       return true;
     }
+
+    // 2. If on Home Stage 2 (Category sub-tracks), return to Home Stage 1 (Main Categories)
+    if (typeof window.__csCloseAndroidHomeSub === 'function' && window.__csCloseAndroidHomeSub()) {
+      _syncNativeBackIntercept();
+      return true;
+    }
+
+    // 3. If on a Chapter or Practice page, go up 1 level to Track Hub
+    var isPracticeRoute = /\/practice\/?$/.test(path);
+    if ((window.CLIPSAT_CHAPTER_ID || isPracticeRoute) && trk && trk !== 'home') {
+      window.location.href = pfx + '/' + trk + '/';
+      return true;
+    }
+
+    // 4. If on a Track Hub, go up 1 level to its parent Category on Home
     if (trk && trk !== 'home') {
-      window.location.href = ar ? '/ar/' : '/';
+      var TRACK_TO_CAT = {
+        sat: 'us', satrw: 'us', act: 'us', acter: 'us', act2: 'us', act2l2: 'us', est: 'us', estlw: 'us', est2: 'us', est2l2: 'us', gmat: 'us',
+        qudrat: 'saudi', qudratv: 'saudi', tahsili: 'saudi', tahphys: 'saudi', tahchem: 'saudi', tahbio: 'saudi', pgat: 'saudi', pgatv: 'saudi', gaten: 'saudi',
+        apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap',
+        igcse: 'uk', edexcel: 'uk', addmath: 'uk', aslevel: 'uk', a2level: 'uk',
+        ibsl: 'ib', ibhl: 'ib',
+        algebra: 'school', alg2: 'school', geo: 'school', precalc: 'school',
+        calculus: 'uni', mvc: 'uni', linalg: 'uni', odes: 'uni', mathai: 'uni'
+      };
+      var parentCat = TRACK_TO_CAT[trk];
+      window.location.href = (pfx || '') + '/' + (parentCat ? ('#cat=' + parentCat) : '');
       return true;
     }
 

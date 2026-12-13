@@ -267,8 +267,8 @@
   };
 
   var TRACK_TO_FORMULA_TAB = {
-    sat: 'sat', act: 'sat', act2: 'sat', act2l2: 'sat', gmat: 'sat',
-    est: 'sat', est2: 'sat', est2l2: 'sat',
+    sat: 'sat', satrw: 'sat', act: 'sat', acter: 'sat', act2: 'sat', act2l2: 'sat', gmat: 'sat',
+    est: 'sat', estlw: 'sat', est2: 'sat', est2l2: 'sat',
     algebra: 'sat', geo: 'sat', alg2: 'sat', precalc: 'sat',
     igcse: 'cambridge', edexcel: 'cambridge',
     'edexcel-4ma1-f': 'cambridge', 'edexcel-4ma1-h': 'cambridge', 'edexcel-4xma1': 'cambridge', 'edexcel-4mb1': 'cambridge',
@@ -286,12 +286,59 @@
     linalg: 'univ', mvc: 'univ', odes: 'univ'
   };
 
+  function _typesetFormulaMath(body){
+    if(!body) return;
+    if(window.CSRenderMathIn){
+      window.CSRenderMathIn(body);
+    } else if(window.renderMathInElement){
+      try {
+        window.renderMathInElement(body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false}
+          ],
+          ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
+          output: 'html',
+          throwOnError: false
+        });
+      } catch(e){}
+    }
+  }
+
   var _lastFormulaFocus = null;
   var _formulaEscHandler = null;
   var _mockModalWasShown = false;
 
   var CSFormula = {
     activeTab: 'sat',
+    getTabForTrack: function(trackId){
+      return (trackId && TRACK_TO_FORMULA_TAB[trackId]) || 'sat';
+    },
+    renderIntoSidebar: function(trackId, bodyEl, titleEl){
+      if(!bodyEl) return;
+      var tabKey = CSFormula.getTabForTrack(trackId || (document.body && document.body.getAttribute('data-track')) || window.CLIPSAT_TRACK);
+      var cur = FORMULA_DATA[tabKey] || FORMULA_DATA.sat;
+      if(!cur) return;
+      var isAr = (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') || (document.documentElement && document.documentElement.dir === 'rtl');
+      if(titleEl){
+        var fullTitle = isAr && cur.titleAr ? cur.titleAr : cur.title;
+        titleEl.textContent = fullTitle.length > 34 ? (fullTitle.slice(0, 33) + '…') : fullTitle;
+      }
+      var h = '';
+      cur.cards.forEach(function(c){
+        var cardTitle = isAr && c.titleAr ? c.titleAr : c.title;
+        h += '<div class="fcard">'
+          + '<div class="ft">' + cardTitle + '</div>'
+          + '<div class="fsb-card-body">' + c.body + '</div>'
+          + '</div>';
+      });
+      h += '<button type="button" class="fsb-sheet-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'' + tabKey + '\')">'
+        + (isAr ? 'فتح ورقة القوانين الكاملة ↗' : 'Open Full Formula Sheet ↗')
+        + '</button>';
+      bodyEl.innerHTML = h;
+      _typesetFormulaMath(bodyEl);
+    },
     open: function(tab){
       var overlay = document.getElementById('formulaOverlay');
       if(!overlay) return;
@@ -393,23 +440,7 @@
       h += '</div>';
 
       body.innerHTML = h;
-
-      if(window.CSRenderMathIn){
-        window.CSRenderMathIn(body);
-      } else if(window.renderMathInElement){
-        try {
-          window.renderMathInElement(body, {
-            delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '\\[', right: '\\]', display: true},
-              {left: '\\(', right: '\\)', display: false}
-            ],
-            ignoredClasses: ['katex', 'katex-display', 'katex-html', 'katex-mathml', 'sr-only'],
-            output: 'html',
-            throwOnError: false
-          });
-        } catch(e){}
-      }
+      _typesetFormulaMath(body);
     }
   };
 

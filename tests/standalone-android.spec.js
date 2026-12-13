@@ -452,7 +452,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await context.close();
   });
 
-  test('Zero Horizontal Scroll & Interactive Canvas Audit (320px · 360px · 412px, EN & AR + all 38 tracks)', async ({ browser }) => {
+  test('Zero Horizontal Scroll & Interactive Canvas Audit (320px · 360px · 412px, EN & AR + all 41 tracks)', async ({ browser }) => {
     test.setTimeout(180000);
     const primaryRoutes = [
       '/', '/ar/', '/sat/', '/ar/sat/', '/sat/sat-quad/', '/ar/sat/sat-quad/',
@@ -563,5 +563,102 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
       await auditPage(samplePage, route, { width: 360, height: 780 });
     }
     await sampleCtx.close();
+  });
+
+  test('Dictionary, Formula Sheets & Calculator Fit 100% Inside Screen & Respond Cleanly (360x780 Android)', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await injectMockNativeBridge(page, { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true });
+    await mountOfflineAssetRouter(page, []);
+
+    await page.goto('https://appassets.androidplatform.net/sat/sat-quad/', { waitUntil: 'load' });
+    await page.waitForTimeout(350);
+
+    // 1. Glossary / Dictionary modal must remove inert, fit within 360x780, and scroll cleanly
+    await page.evaluate(() => window.openGlossaryModal && window.openGlossaryModal());
+    await page.waitForTimeout(250);
+    const glMetrics = await page.evaluate(() => {
+      const ov = document.getElementById('glossaryOverlay');
+      const modal = ov && ov.querySelector('.glossary-modal');
+      const card = ov && ov.querySelector('.glossary-card');
+      const r = modal ? modal.getBoundingClientRect() : null;
+      const cr = card ? card.getBoundingClientRect() : null;
+      return {
+        inert: ov ? ov.inert : true,
+        open: ov ? ov.classList.contains('open') : false,
+        modalBounds: r ? { left: r.left, right: r.right, top: r.top, bottom: r.bottom } : null,
+        cardCount: ov ? ov.querySelectorAll('.glossary-card').length : 0,
+        cardRight: cr ? cr.right : 9999
+      };
+    });
+    expect(glMetrics.open).toBe(true);
+    expect(glMetrics.inert).toBe(false);
+    expect(glMetrics.cardCount).toBeGreaterThan(5);
+    expect(glMetrics.modalBounds.left).toBeGreaterThanOrEqual(-1);
+    expect(glMetrics.modalBounds.right).toBeLessThanOrEqual(361);
+    expect(glMetrics.modalBounds.top).toBeGreaterThanOrEqual(-1);
+    expect(glMetrics.modalBounds.bottom).toBeLessThanOrEqual(781);
+    expect(glMetrics.cardRight).toBeLessThanOrEqual(361);
+    await page.evaluate(() => window.closeGlossaryModal && window.closeGlossaryModal());
+
+    // 2. Formula Sheets modal must fit 100% within 360x780 (cards grid must not exceed screen border)
+    await page.evaluate(() => window.openFormulaModal && window.openFormulaModal('sat'));
+    await page.waitForTimeout(300);
+    const fmMetrics = await page.evaluate(() => {
+      const ov = document.getElementById('formulaOverlay');
+      const modal = ov && ov.querySelector('.formula-modal');
+      const cards = ov ? Array.from(ov.querySelectorAll('.formula-card')) : [];
+      const mr = modal ? modal.getBoundingClientRect() : null;
+      const maxCardRight = cards.length ? Math.max(...cards.map((c) => c.getBoundingClientRect().right)) : 0;
+      const minCardLeft = cards.length ? Math.min(...cards.map((c) => c.getBoundingClientRect().left)) : 999;
+      return {
+        open: ov ? ov.classList.contains('open') : false,
+        cardCount: cards.length,
+        modalRight: mr ? mr.right : 999,
+        modalBottom: mr ? mr.bottom : 999,
+        maxCardRight,
+        minCardLeft
+      };
+    });
+    expect(fmMetrics.open).toBe(true);
+    expect(fmMetrics.cardCount).toBeGreaterThanOrEqual(4);
+    expect(fmMetrics.modalRight).toBeLessThanOrEqual(361);
+    expect(fmMetrics.modalBottom).toBeLessThanOrEqual(781);
+    expect(fmMetrics.minCardLeft).toBeGreaterThanOrEqual(0);
+    expect(fmMetrics.maxCardRight).toBeLessThanOrEqual(361);
+    await page.evaluate(() => window.closeFormulaModal && window.closeFormulaModal());
+
+    // 3. Ergonomic Calculator must fit above bottom nav, support DEG/RAD, a/b frac, Backspace & Ans
+    await page.evaluate(() => window.openFloatingCalc && window.openFloatingCalc('scientific'));
+    await page.waitForTimeout(300);
+    const calcBox = await page.evaluate(() => {
+      const fc = document.getElementById('cs-floating-calc');
+      const r = fc ? fc.getBoundingClientRect() : null;
+      return {
+        visible: fc ? getComputedStyle(fc).display !== 'none' : false,
+        left: r ? r.left : -1,
+        right: r ? r.right : 999,
+        bottom: r ? r.bottom : 999,
+        hasBksp: Boolean(fc && fc.querySelector('[data-k="BKSP"]')),
+        hasDeg: Boolean(fc && fc.querySelector('[data-act="deg"]')),
+        hasFrac: Boolean(fc && fc.querySelector('[data-act="frac"]'))
+      };
+    });
+    expect(calcBox.visible).toBe(true);
+    expect(calcBox.left).toBeGreaterThanOrEqual(0);
+    expect(calcBox.right).toBeLessThanOrEqual(361);
+    expect(calcBox.bottom).toBeLessThanOrEqual(781);
+    expect(calcBox.hasBksp).toBe(true);
+    expect(calcBox.hasDeg).toBe(true);
+    expect(calcBox.hasFrac).toBe(true);
+    await page.locator('#cs-floating-calc [data-k="AC"]').click();
+    await page.locator('#cs-floating-calc [data-k="3"]').click();
+    await page.locator('#cs-floating-calc [data-k="÷"]').click();
+    await page.locator('#cs-floating-calc [data-k="4"]').click();
+    await page.locator('#cs-floating-calc [data-k="="]').click();
+    await expect(page.locator('#cs-floating-calc .cs-ocalc-result')).toContainText('0.75');
+    await page.locator('#cs-floating-calc [data-act="frac"]').click();
+    await expect(page.locator('#cs-floating-calc .cs-ocalc-result')).toContainText('3/4');
+    await context.close();
   });
 });

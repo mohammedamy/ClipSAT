@@ -45,8 +45,8 @@ console.log('── Pillar 1: Question Banks, Mathematical Validity & Skeletons 
 const bankDir = path.join(__dirname, '..', 'bank-data');
 const bankFiles = fs.readdirSync(bankDir).filter(f => f.endsWith('.json'));
 
-audit(`Catalog contains all 38 verified question banks`, () => {
-  assert.strictEqual(bankFiles.length, 38, `Expected 38 banks, found ${bankFiles.length}`);
+audit(`Catalog contains all 41 verified question banks`, () => {
+  assert.strictEqual(bankFiles.length, 41, `Expected 41 banks, found ${bankFiles.length}`);
 });
 
 let totalQuestions = 0;
@@ -182,8 +182,8 @@ console.log('\n── Pillar 3: Interactive Practice & 100% Bilingual Arabic Par
 const ixDir = path.join(__dirname, '..', 'src', 'scripts', 'ix-data');
 const ixFiles = fs.readdirSync(ixDir).filter(f => f.endsWith('.js'));
 
-audit(`Interactive practice data files exist for all 38 curriculum tracks`, () => {
-  assert.strictEqual(ixFiles.length, 38, `Expected 38 ix-data files, found ${ixFiles.length}`);
+audit(`Interactive practice data files exist for all 41 curriculum tracks`, () => {
+  assert.strictEqual(ixFiles.length, 41, `Expected 41 ix-data files, found ${ixFiles.length}`);
 });
 
 let totalActivities = 0;
@@ -271,7 +271,7 @@ audit(`Floating calculator implements Desmos API, regression modeling, and exam 
   assert.ok(calcCode.includes('openFloatingCalc'), 'Must support openFloatingCalc');
 });
 
-audit(`All 38 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.js), CAT Diagnostic (27-diagnostic-test.js), Teacher Assignments & Search (22-assignments-reports-search.js), AI Test Prompts (05a-ai-test.js), Blueprints (05c-exam-blueprints.js), Homepage Catalog (home.html), and Bilingual i18n (20c-i18n.js / 20e-i18n-ar.js)`, () => {
+audit(`All 41 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.js), CAT Diagnostic (27-diagnostic-test.js), Teacher Assignments & Search (22-assignments-reports-search.js), AI Test Prompts (05a-ai-test.js), Blueprints (05c-exam-blueprints.js), Homepage Catalog (home.html), and Bilingual i18n (20c-i18n.js / 20e-i18n-ar.js)`, () => {
   const all32 = fs.readdirSync(path.join(__dirname, '..', 'content')).filter(f => fs.statSync(path.join(__dirname, '..', 'content', f)).isDirectory());
   const mockCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17-mock-exam-mode.js'), 'utf8');
   const diagCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '27-diagnostic-test.js'), 'utf8');
@@ -311,8 +311,8 @@ console.log('\n── Pillar 5: Curriculum Coverage & Multi-Page SSG Structure �
 const contentDir = path.join(__dirname, '..', 'content');
 const contentTracks = fs.readdirSync(contentDir).filter(f => fs.statSync(path.join(contentDir, f)).isDirectory());
 
-audit(`Curriculum directory covers 38 complete tracks with _meta.json, >= 8 chapters per track (369 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
-  assert.strictEqual(contentTracks.length, 38, `Expected 38 content tracks, found ${contentTracks.length}`);
+audit(`Curriculum directory covers 41 complete tracks with _meta.json, >= 8 chapters per track (393 total chapters), and >= 1 PDF worksheet pair per chapter (100% manifest coverage)`, () => {
+  assert.strictEqual(contentTracks.length, 41, `Expected 41 content tracks, found ${contentTracks.length}`);
   let totalChapters = 0;
   contentTracks.forEach(t => {
     const metaP = path.join(contentDir, t, '_meta.json');
@@ -350,10 +350,10 @@ audit(`Curriculum directory covers 38 complete tracks with _meta.json, >= 8 chap
     assert.ok(Array.isArray(meta.meta.officialLinks) && meta.meta.officialLinks.length >= 1, `Track ${t} _meta.json must define >= 1 officialLinks`);
     assert.ok(meta.meta.testGenerator && meta.meta.testGenerator.hasFullExam !== false && meta.meta.testGenerator.examTitle, `Track ${t} _meta.json must enable full exam generation`);
   });
-  assert.ok(totalChapters >= 369, `Expected >= 369 chapters across 38 tracks, found ${totalChapters}`);
+  assert.ok(totalChapters >= 393, `Expected >= 393 chapters across 41 tracks, found ${totalChapters}`);
 });
 
-audit(`Every chapter across all 369 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
+audit(`Every chapter across all 393 chapters meets Gold-Standard Block Parity (>=4 worked examples, >=5 bilingual practiceProblems, >=2 figures, >=1 trap/proof/table/explorer, and Chapter 1 syllabusMap)`, () => {
   contentTracks.forEach(t => {
     const meta = JSON.parse(fs.readFileSync(path.join(contentDir, t, '_meta.json'), 'utf8'));
     const bank = JSON.parse(fs.readFileSync(path.join(bankDir, `${t}.json`), 'utf8'));
@@ -426,7 +426,7 @@ audit(`Every chapter across all 369 chapters meets Gold-Standard Block Parity (>
   });
 });
 
-audit(`Every curriculum track has a 50-question _practice-set.json (1,900 total practice-set items)`, () => {
+audit(`Every curriculum track has a 50-question _practice-set.json (2,050 total practice-set items)`, () => {
   let totalPracticeItems = 0;
   let totalPracticeFigs = 0;
   contentTracks.forEach(t => {
@@ -436,7 +436,7 @@ audit(`Every curriculum track has a 50-question _practice-set.json (1,900 total 
     assert.ok(Array.isArray(ps.items), `content/${t}/_practice-set.json must have items[]`);
     assert.strictEqual(ps.items.length, 50, `Expected 50 items in content/${t}/_practice-set.json, found ${ps.items.length}`);
     let trackFigs = 0;
-    const requireFullArPs = (t === 'qudrat' || t === 'qudratv' || t === 'tahsili' || t === 'tahphys' || t === 'tahchem' || t === 'tahbio' || t === 'pgat' || t === 'pgatv');
+    const requireFullArPs = (t === 'qudrat' || t === 'qudratv' || t === 'tahsili' || t === 'tahphys' || t === 'tahchem' || t === 'tahbio' || t === 'pgat' || t === 'pgatv' || t === 'satrw' || t === 'acter' || t === 'estlw');
     ps.items.forEach((it, idx) => {
       assert.ok(it.question && it.question.en && (requireFullArPs ? it.question.ar : (it.question.ar === null || it.question.ar)), `${t} practice item[${idx}] must have valid question`);
       assert.ok(it.solution && it.solution.en && (requireFullArPs ? it.solution.ar : (it.solution.ar === null || it.solution.ar)), `${t} practice item[${idx}] must have valid solution`);
@@ -450,13 +450,13 @@ audit(`Every curriculum track has a 50-question _practice-set.json (1,900 total 
     assert.ok(trackFigs >= 12, `Expected >= 12 diagrams in content/${t}/_practice-set.json, found ${trackFigs}`);
     totalPracticeItems += ps.items.length;
   });
-  assert.strictEqual(totalPracticeItems, 1900, `Expected 1,900 total practice-set items, found ${totalPracticeItems}`);
-  assert.ok(totalPracticeFigs >= 500, `Expected >= 500 practice-set diagrams across 38 tracks, found ${totalPracticeFigs}`);
+  assert.strictEqual(totalPracticeItems, 2050, `Expected 2,050 total practice-set items, found ${totalPracticeItems}`);
+  assert.ok(totalPracticeFigs >= 500, `Expected >= 500 practice-set diagrams across 41 tracks, found ${totalPracticeFigs}`);
 });
 
 const siteDir = path.join(__dirname, '..', '_site');
 if (fs.existsSync(siteDir)) {
-  audit(`Compiled _site contains entrypoints for all 38 tracks and index.html`, () => {
+  audit(`Compiled _site contains entrypoints for all 41 tracks and index.html`, () => {
     assert.ok(fs.existsSync(path.join(siteDir, 'index.html')), 'index.html must exist in _site');
     contentTracks.forEach(t => {
       const pageP = path.join(siteDir, t, 'index.html');

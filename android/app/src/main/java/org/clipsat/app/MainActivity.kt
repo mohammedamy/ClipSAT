@@ -175,10 +175,8 @@ class MainActivity : ComponentActivity() {
             }
             created.webViewClient = LocalAssetWebViewClient(
                 context = this,
-                onPageReady = { url ->
-                    val atHome = url == LocalAssetWebViewClient.START_URL_EN ||
-                        url == LocalAssetWebViewClient.START_URL_AR
-                    backCallback.isEnabled = !atHome
+                onPageReady = { _ ->
+                    backCallback.isEnabled = true
                     if (lastInsetsJs.isNotEmpty()) {
                         runCatching { created.evaluateJavascript(lastInsetsJs, null) }
                     }

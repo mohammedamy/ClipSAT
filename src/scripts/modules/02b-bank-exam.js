@@ -1,5 +1,5 @@
-/* qudratv/pgatv are monolingual: render Arabic OR English only (never both) */
-function _isVerbalMono(v){ return v==='qudratv'||v==='pgatv'; }
+/* qudratv/pgatv/satrw/acter/estlw are monolingual-toggleable: render Arabic OR English only (never both stacked) */
+function _isVerbalMono(v){ return v==='qudratv'||v==='pgatv'||v==='satrw'||v==='acter'||v==='estlw'; }
 function _verbalLang(){
   var l=''; try{ l=localStorage.getItem('clipsat_exam_lang')||''; }catch(e){}
   if(l==='ar'||l==='en') return l;
@@ -814,6 +814,89 @@ function _monoWrap(ar,en){
       title:'SAAT Biology Genetics/Human/Ecology Sprint',totalTime:'30 min',bankId:'tahbio',logo:'SAAT-Bio 30',org:'ETEC / Qiyas',
       instructions:['30 high-yield Genetics, Human Systems & Ecology items — 30 min.'],
       sections:[{title:'Genetics, Physiology & Ecology (30 Q)',time:'30 min',domains:['Genetics, DNA Replication & Protein Synthesis (الوراثة والجزيئات الحيوية)','Human Anatomy, Physiology & Immunity (أجهزة جسم الإنسان والمناعة)','Ecology, Energy Pyramids & Biomes (البيئة وأهرامات الطاقة والمجتمعات)'],parts:[{label:'',q:30,time:'30 min',calc:false,type:'mcq'}]}]},
+
+    satrw:{
+      title:'Digital SAT Reading & Writing — Full 2-Module Simulation',totalTime:'64 min',bankId:'satrw',
+      logo:'SAT® R&W',org:'College Board Digital SAT (Bluebook Reading & Writing)',
+      instructions:[
+        '54 discrete-passage items across two 32-minute adaptive-style modules (27 Qs each).',
+        'Domain order mirrors Bluebook: Craft & Structure -> Information & Ideas -> Standard English Conventions -> Expression of Ideas.',
+        'Zero wrong-answer penalty — answer every question cleanly within time.'],
+      sections:[
+        {title:'Module 1 · Craft, Information, Conventions & Expression (27 Q)',time:'32 min',domains:['Craft and Structure','Information and Ideas','Standard English Conventions','Expression of Ideas'],parts:[{label:'',q:27,time:'32 min',calc:false,type:'mcq'}]},
+        {title:'Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)',time:'32 min',domains:['Craft and Structure','Information and Ideas','Standard English Conventions','Expression of Ideas'],parts:[{label:'',q:27,time:'32 min',calc:false,type:'mcq'}]}]},
+    'College Board Digital SAT Reading & Writing — Full 2-Module Simulation':{
+      title:'Digital SAT Reading & Writing — Full 2-Module Simulation',totalTime:'64 min',bankId:'satrw',
+      logo:'SAT® R&W',org:'College Board Digital SAT (Bluebook Reading & Writing)',
+      instructions:['54 discrete-passage items across two 32-minute modules (64 min total). Zero guessing penalty.'],
+      sections:[
+        {title:'Module 1 · Craft, Information, Conventions & Expression (27 Q)',time:'32 min',domains:['Craft and Structure','Information and Ideas','Standard English Conventions','Expression of Ideas'],parts:[{label:'',q:27,time:'32 min',calc:false,type:'mcq'}]},
+        {title:'Module 2 · Adaptive Routing Tier Reading & Grammar (27 Q)',time:'32 min',domains:['Craft and Structure','Information and Ideas','Standard English Conventions','Expression of Ideas'],parts:[{label:'',q:27,time:'32 min',calc:false,type:'mcq'}]}]},
+    'SAT Reading Module Sprint (Craft, Central Ideas & Evidence · 27 Q · 32 min)':{
+      title:'SAT Reading Module Sprint (Craft, Ideas & Evidence · 27 Q)',totalTime:'32 min',bankId:'satrw',
+      logo:'SAT R&W Read',org:'College Board Bluebook Comprehension Sprint',
+      instructions:['27 passage comprehension items targeting Words in Context, Purpose, Central Ideas & Quantitative Evidence (32 min).'],
+      sections:[{title:'SAT Reading Domains Sprint (27 Q)',time:'32 min',domains:['Craft and Structure','Information and Ideas'],parts:[{label:'',q:27,time:'32 min',calc:false,type:'mcq'}]}]},
+    'SAT Writing Conventions & Rhetorical Synthesis Drill (27 Q · 20 min)':{
+      title:'SAT Writing Conventions & Rhetorical Synthesis Drill (27 Q)',totalTime:'20 min',bankId:'satrw',
+      logo:'SAT R&W Write',org:'College Board Bluebook Conventions & Expression',
+      instructions:['27 rapid grammar boundaries, verb/modifier forms, transitions & synthesis items (20 min).'],
+      sections:[{title:'Conventions & Expression Sprint (27 Q)',time:'20 min',domains:['Standard English Conventions','Expression of Ideas'],parts:[{label:'',q:27,time:'20 min',calc:false,type:'mcq'}]}]},
+
+    acter:{
+      title:'Enhanced ACT English & Reading — Combined 86-Question Simulation',totalTime:'75 min',bankId:'acter',
+      logo:'ACT® E&R',org:'ACT, Inc. (Enhanced English & Reading)',letters:['A','B','C','D'],
+      instructions:[
+        'Section 1 ACT English: 50 questions in 35 minutes (42 s/Q). Section 2 ACT Reading: 36 questions in 40 minutes across 4 passage pillars.',
+        'Favor the shortest grammatically complete phrasing free of redundancy on English drills; anchor Reading answers strictly inside text.',
+        'Zero penalty for guessing (Scale 1–36) — answer all 86 items.'],
+      sections:[
+        {title:'Section 1 · ACT English Mechanics, Usage & Production (50 Q)',time:'35 min',domains:['Conventions of Standard English','Knowledge of Language','Production of Writing'],parts:[{label:'',q:50,time:'35 min',calc:false,type:'mcq',letters:['A','B','C','D']}]},
+        {title:'Section 2 · ACT Reading Comprehension & Paired Synthesis (36 Q)',time:'40 min',domains:['Key Ideas and Details','Craft and Structure','Integration of Knowledge and Ideas'],parts:[{label:'',q:36,time:'40 min',calc:false,type:'mcq',letters:['A','B','C','D']}]}]},
+    'Enhanced ACT English & Reading — Combined 86-Question Simulation':{
+      title:'Enhanced ACT English & Reading — Combined 86-Question Simulation',totalTime:'75 min',bankId:'acter',
+      logo:'ACT® E&R',org:'ACT, Inc. (Enhanced English & Reading)',letters:['A','B','C','D'],
+      instructions:['86 Enhanced ACT English & Reading questions (75 min total). Zero guessing penalty.'],
+      sections:[
+        {title:'Section 1 · ACT English (50 Q)',time:'35 min',domains:['Conventions of Standard English','Knowledge of Language','Production of Writing'],parts:[{label:'',q:50,time:'35 min',calc:false,type:'mcq',letters:['A','B','C','D']}]},
+        {title:'Section 2 · ACT Reading (36 Q)',time:'40 min',domains:['Key Ideas and Details','Craft and Structure','Integration of Knowledge and Ideas'],parts:[{label:'',q:36,time:'40 min',calc:false,type:'mcq',letters:['A','B','C','D']}]}]},
+    'ACT English Mechanics & Rhetoric Sprint (50 Q · 35 min)':{
+      title:'ACT English Mechanics & Rhetoric Sprint (50 Q · 35 min)',totalTime:'35 min',bankId:'acter',
+      logo:'ACT English',org:'ACT, Inc.',letters:['A','B','C','D'],
+      instructions:['50 ACT English editing questions across 35 minutes. Focus on clause boundaries, concise diction & essay unity.'],
+      sections:[{title:'ACT English Full Timing (50 Q)',time:'35 min',domains:['Conventions of Standard English','Knowledge of Language','Production of Writing'],parts:[{label:'',q:50,time:'35 min',calc:false,type:'mcq',letters:['A','B','C','D']}]}]},
+    'ACT Reading 4-Passage Sprint (36 Q · 40 min)':{
+      title:'ACT Reading 4-Passage Sprint (36 Q · 40 min)',totalTime:'40 min',bankId:'acter',
+      logo:'ACT Reading',org:'ACT, Inc.',letters:['A','B','C','D'],
+      instructions:['36 ACT Reading questions across 40 minutes covering Prose, Social Science, Humanities & Natural Science.'],
+      sections:[{title:'ACT Reading Full Timing (36 Q)',time:'40 min',domains:['Key Ideas and Details','Craft and Structure','Integration of Knowledge and Ideas'],parts:[{label:'',q:36,time:'40 min',calc:false,type:'mcq',letters:['A','B','C','D']}]}]},
+
+    estlw:{
+      title:'EST I Literacy (Reading & Writing) — Full 96-Question Simulation',totalTime:'100 min',bankId:'estlw',
+      logo:'EST® Literacy',org:'Academic Assessment Ltd. (EST Board · Literacy I + II)',
+      instructions:[
+        'Literacy I (Reading): 52 questions in 65 minutes (13 min per passage). Literacy II (Writing): 44 questions in 35 minutes.',
+        '200–800 combined Literacy score scale. Zero guessing penalty — answer all 96 questions.'],
+      sections:[
+        {title:'Literacy I · Reading Passages, Coupled Evidence & Graphs (52 Q)',time:'65 min',domains:['Literacy I — Information & Ideas','Literacy I — Quantitative Evidence','Literacy I — Craft & Rhetoric','Literacy I — Paired Passages'],parts:[{label:'',q:52,time:'65 min',calc:false,type:'mcq'}]},
+        {title:'Literacy II · Writing Expression, Grammar & Punctuation (44 Q)',time:'35 min',domains:['Literacy II — Expression & Transitions','Literacy II — Grammar & Usage','Literacy II — Punctuation & Boundaries'],parts:[{label:'',q:44,time:'35 min',calc:false,type:'mcq'}]}]},
+    'EST I Literacy (Reading & Writing) — Full 96-Question Simulation':{
+      title:'EST I Literacy (Reading & Writing) — Full 96-Question Simulation',totalTime:'100 min',bankId:'estlw',
+      logo:'EST® Literacy',org:'Academic Assessment Ltd. (EST Board · Literacy I + II)',
+      instructions:['96 EST Literacy I & II items (100 minutes total). Zero negative marking.'],
+      sections:[
+        {title:'Literacy I · Reading (52 Q)',time:'65 min',domains:['Literacy I — Information & Ideas','Literacy I — Quantitative Evidence','Literacy I — Craft & Rhetoric','Literacy I — Paired Passages'],parts:[{label:'',q:52,time:'65 min',calc:false,type:'mcq'}]},
+        {title:'Literacy II · Writing (44 Q)',time:'35 min',domains:['Literacy II — Expression & Transitions','Literacy II — Grammar & Usage','Literacy II — Punctuation & Boundaries'],parts:[{label:'',q:44,time:'35 min',calc:false,type:'mcq'}]}]},
+    'EST Literacy I — Reading Section Simulation (52 Q · 65 min)':{
+      title:'EST Literacy I — Reading Simulation (52 Q · 65 min)',totalTime:'65 min',bankId:'estlw',
+      logo:'EST Lit I',org:'EST Board',
+      instructions:['52 Reading comprehension, coupled evidence, quantitative chart & paired-passage questions (65 min).'],
+      sections:[{title:'Literacy I Reading (52 Q)',time:'65 min',domains:['Literacy I — Information & Ideas','Literacy I — Quantitative Evidence','Literacy I — Craft & Rhetoric','Literacy I — Paired Passages'],parts:[{label:'',q:52,time:'65 min',calc:false,type:'mcq'}]}]},
+    'EST Literacy II — Writing & Editing Simulation (44 Q · 35 min)':{
+      title:'EST Literacy II — Writing Simulation (44 Q · 35 min)',totalTime:'35 min',bankId:'estlw',
+      logo:'EST Lit II',org:'EST Board',
+      instructions:['44 Writing editing items covering Expression, Conciseness, Subject Concord & Punctuation (35 min).'],
+      sections:[{title:'Literacy II Writing (44 Q)',time:'35 min',domains:['Literacy II — Expression & Transitions','Literacy II — Grammar & Usage','Literacy II — Punctuation & Boundaries'],parts:[{label:'',q:44,time:'35 min',calc:false,type:'mcq'}]}]},
 
     'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation':{
       title:'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',totalTime:'40 min',
@@ -2875,7 +2958,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, est:1, est2:1, est2l2:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, igcse:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}

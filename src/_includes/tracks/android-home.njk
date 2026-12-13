@@ -1,0 +1,249 @@
+{% set _isAr = (pageLocale == 'ar') or isRtl %}
+{% set _pfx = '/ar' if _isAr else '' %}
+<main id="view-home" class="view active cs-android-home" data-android-home="1">
+  {# Stage 1: Main Categories — Zero-scroll 2x4 native mobile grid #}
+  <section id="cs-ah-cats" class="cs-ah-stage cs-ah-cats-stage" aria-label="{{ 'التصنيفات الرئيسية' if _isAr else 'Main Categories' }}">
+    <div class="cs-ah-grid">
+      <button type="button" class="cs-ah-cat-card cs-ah-c-us" data-cat="us">
+        <span class="cs-ah-cat-icon" aria-hidden="true">🎯</span>
+        <span class="cs-ah-cat-title">{{ 'SAT و ACT و EST' if _isAr else 'SAT · ACT · EST' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٨ مسارات' if _isAr else '8 Tracks' }}</span>
+      </button>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-saudi" data-cat="saudi">
+        <span class="cs-ah-cat-icon" aria-hidden="true">🇸🇦</span>
+        <span class="cs-ah-cat-title">{{ 'قياس السعودية' if _isAr else 'Saudi Qiyas' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٩ مسارات' if _isAr else '9 Tracks' }}</span>
+      </button>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-ap" data-cat="ap">
+        <span class="cs-ah-cat-icon" aria-hidden="true">🎓</span>
+        <span class="cs-ah-cat-title">{{ 'اختبارات AP' if _isAr else 'AP Exams' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٤ مسارات' if _isAr else '4 Tracks' }}</span>
+      </button>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-uk" data-cat="uk">
+        <span class="cs-ah-cat-icon" aria-hidden="true">📘</span>
+        <span class="cs-ah-cat-title">{{ 'IGCSE و A-Level' if _isAr else 'IGCSE & A-Level' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٥ مسارات' if _isAr else '5 Tracks' }}</span>
+      </button>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-ib" data-cat="ib">
+        <span class="cs-ah-cat-icon" aria-hidden="true">🌐</span>
+        <span class="cs-ah-cat-title">{{ 'البكالوريا IB' if _isAr else 'IB Math' }}</span>
+        <span class="cs-ah-cat-badge">{{ 'مساران' if _isAr else '2 Tracks' }}</span>
+      </button>
+
+      <a class="cs-ah-cat-card cs-ah-c-olympiad" href="{{ _pfx }}/olympiad/">
+        <span class="cs-ah-cat-icon" aria-hidden="true">🏆</span>
+        <span class="cs-ah-cat-title">{{ 'الأولمبياد' if _isAr else 'Olympiad' }}</span>
+        <span class="cs-ah-cat-badge">{{ '١٢ فصلًا' if _isAr else '12 Chapters' }}</span>
+      </a>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-school" data-cat="school">
+        <span class="cs-ah-cat-icon" aria-hidden="true">📐</span>
+        <span class="cs-ah-cat-title">{{ 'الرياضيات المدرسية' if _isAr else 'School Math' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٤ مسارات' if _isAr else '4 Tracks' }}</span>
+      </button>
+
+      <button type="button" class="cs-ah-cat-card cs-ah-c-uni" data-cat="uni">
+        <span class="cs-ah-cat-icon" aria-hidden="true">∫</span>
+        <span class="cs-ah-cat-title">{{ 'الرياضيات الجامعية' if _isAr else 'University STEM' }}</span>
+        <span class="cs-ah-cat-badge">{{ '٥ مسارات' if _isAr else '5 Tracks' }}</span>
+      </button>
+    </div>
+  </section>
+
+  {# Stage 2: Sub-tracks (Papers) for the selected category #}
+  <section id="cs-ah-sub" class="cs-ah-stage cs-ah-sub-stage" hidden aria-label="{{ 'المسارات الفرعية' if _isAr else 'Sub-tracks' }}">
+    <div class="cs-ah-sub-bar">
+      <button type="button" id="cs-ah-back" class="cs-ah-back-btn" aria-label="{{ 'رجوع للتصنيفات' if _isAr else 'Back to categories' }}">
+        <span aria-hidden="true">{{ '→' if _isAr else '←' }}</span>
+        <span>{{ 'رجوع' if _isAr else 'Back' }}</span>
+      </button>
+      <h1 id="cs-ah-sub-title" class="cs-ah-sub-title"></h1>
+    </div>
+    <div id="cs-ah-sub-list" class="cs-ah-sub-grid"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var isAr = {{ 'true' if _isAr else 'false' }};
+  var pfx = {{ (_pfx) | dump | safe }};
+  var DATA = {
+    us: {
+      title: isAr ? 'SAT و ACT و EST' : 'SAT · ACT · EST',
+      accent: 'cs-ah-c-us',
+      items: [
+        { slug: 'sat',    en: 'Digital SAT Math',    ar: 'السات الرقمي SAT' },
+        { slug: 'act',    en: 'ACT Math',            ar: 'اختبار ACT رياضيات' },
+        { slug: 'act2',   en: 'ACT 2 Math Level 1',  ar: 'ACT 2 المستوى الأول' },
+        { slug: 'act2l2', en: 'ACT 2 Math Level 2',  ar: 'ACT 2 المستوى الثاني' },
+        { slug: 'est',    en: 'EST Math',            ar: 'اختبار EST رياضيات' },
+        { slug: 'est2',   en: 'EST 2 Math Level 1',  ar: 'EST 2 المستوى الأول' },
+        { slug: 'est2l2', en: 'EST 2 Math Level 2',  ar: 'EST 2 المستوى الثاني' },
+        { slug: 'gmat',   en: 'GMAT Focus Math',     ar: 'GMAT Focus رياضيات' }
+      ]
+    },
+    saudi: {
+      title: isAr ? 'قياس السعودية' : 'Saudi Qiyas',
+      accent: 'cs-ah-c-saudi',
+      items: [
+        { slug: 'qudrat',  en: 'GAT Qudrat (Quant)',  ar: 'القدرات العامة (كمي)' },
+        { slug: 'qudratv', en: 'GAT Qudrat (Verbal)', ar: 'القدرات العامة (لفظي)' },
+        { slug: 'tahsili', en: 'Tahsili Math',        ar: 'التحصيلي (رياضيات)' },
+        { slug: 'tahphys', en: 'Tahsili Physics',     ar: 'التحصيلي (فيزياء)' },
+        { slug: 'tahchem', en: 'Tahsili Chemistry',   ar: 'التحصيلي (كيمياء)' },
+        { slug: 'tahbio',  en: 'Tahsili Biology',     ar: 'التحصيلي (أحياء)' },
+        { slug: 'pgat',    en: 'PGAT (Quant)',        ar: 'قدرات الجامعيين (كمي)' },
+        { slug: 'pgatv',   en: 'PGAT (Verbal)',       ar: 'قدرات الجامعيين (لفظي)' },
+        { slug: 'gaten',   en: 'English GAT & SAAT',  ar: 'القدرات والتحصيلي (إنجليزي)' }
+      ]
+    },
+    ap: {
+      title: isAr ? 'اختبارات AP' : 'AP Exams',
+      accent: 'cs-ah-c-ap',
+      items: [
+        { slug: 'apab',    en: 'AP Calculus AB',  ar: 'AP التفاضل والتكامل AB' },
+        { slug: 'apbc',    en: 'AP Calculus BC',  ar: 'AP التفاضل والتكامل BC' },
+        { slug: 'appc',    en: 'AP Precalculus',  ar: 'AP ما قبل التفاضل' },
+        { slug: 'apstats', en: 'AP Statistics',   ar: 'AP الإحصاء' }
+      ]
+    },
+    uk: {
+      title: isAr ? 'IGCSE و A-Level' : 'IGCSE & A-Level',
+      accent: 'cs-ah-c-uk',
+      items: [
+        { slug: 'igcse',   en: 'IGCSE 0580',       ar: 'كامبريدج IGCSE 0580' },
+        { slug: 'edexcel', en: 'Edexcel IGCSE',    ar: 'إدكسل IGCSE' },
+        { slug: 'addmath', en: 'Additional Math',  ar: 'الرياضيات الإضافية' },
+        { slug: 'aslevel', en: 'AS Level Math',    ar: 'المستوى AS (P1, P2, M, S1)' },
+        { slug: 'a2level', en: 'A2 Level Math',    ar: 'المستوى A2 (P3, M, S2)' }
+      ]
+    },
+    ib: {
+      title: isAr ? 'البكالوريا IB' : 'IB Math',
+      accent: 'cs-ah-c-ib',
+      items: [
+        { slug: 'ibsl', en: 'IB Math SL (AA / AI)', ar: 'IB رياضيات SL (AA / AI)' },
+        { slug: 'ibhl', en: 'IB Math HL (AA / AI)', ar: 'IB رياضيات HL (AA / AI)' }
+      ]
+    },
+    school: {
+      title: isAr ? 'الرياضيات المدرسية' : 'School Math',
+      accent: 'cs-ah-c-school',
+      items: [
+        { slug: 'algebra', en: 'Algebra 1',    ar: 'الجبر 1' },
+        { slug: 'alg2',    en: 'Algebra 2',    ar: 'الجبر 2' },
+        { slug: 'geo',     en: 'Geometry',     ar: 'الهندسة' },
+        { slug: 'precalc', en: 'Pre-Calculus', ar: 'ما قبل التفاضل' }
+      ]
+    },
+    uni: {
+      title: isAr ? 'الرياضيات الجامعية' : 'University STEM',
+      accent: 'cs-ah-c-uni',
+      items: [
+        { slug: 'calculus', en: 'Calculus',               ar: 'التفاضل والتكامل' },
+        { slug: 'mvc',      en: 'Multivariable Calculus', ar: 'تفاضل متعدد المتغيرات' },
+        { slug: 'linalg',   en: 'Linear Algebra',         ar: 'الجبر الخطي' },
+        { slug: 'odes',     en: 'Differential Equations', ar: 'المعادلات التفاضلية' },
+        { slug: 'mathai',   en: 'Math for AI & Data',     ar: 'رياضيات الذكاء الاصطناعي' }
+      ]
+    }
+  };
+
+  var catsEl = document.getElementById('cs-ah-cats');
+  var subEl = document.getElementById('cs-ah-sub');
+  var subTitle = document.getElementById('cs-ah-sub-title');
+  var subList = document.getElementById('cs-ah-sub-list');
+  var backBtn = document.getElementById('cs-ah-back');
+
+  function openCategory(catId, push) {
+    var cat = DATA[catId];
+    if (!cat) return;
+    subTitle.textContent = cat.title;
+    subList.className = 'cs-ah-sub-grid' + (cat.items.length >= 6 ? ' cs-ah-sub-dense' : '');
+    subList.innerHTML = '';
+    for (var i = 0; i < cat.items.length; i++) {
+      var item = cat.items[i];
+      var a = document.createElement('a');
+      a.className = 'cs-ah-track-card ' + cat.accent;
+      a.href = pfx + '/' + item.slug + '/';
+      var t = document.createElement('span');
+      t.className = 'cs-ah-track-name';
+      t.textContent = isAr ? item.ar : item.en;
+      var arrow = document.createElement('span');
+      arrow.className = 'cs-ah-track-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = isAr ? '‹' : '›';
+      a.appendChild(t);
+      a.appendChild(arrow);
+      subList.appendChild(a);
+    }
+    catsEl.hidden = true;
+    subEl.hidden = false;
+    try {
+      if (window.ClipSATNative && typeof window.ClipSATNative.setCanInterceptBack === 'function') {
+        window.ClipSATNative.setCanInterceptBack(true);
+      }
+      if (window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') {
+        var firstCard = subList.querySelector('a, button');
+        if (firstCard) window.CSTvNav.focusElement(firstCard);
+      }
+    } catch (e) {}
+    if (push) {
+      try { history.pushState({ csCat: catId }, '', '#cat=' + catId); } catch (e) {}
+    }
+  }
+
+  function showCategories(fromPop) {
+    subEl.hidden = true;
+    catsEl.hidden = false;
+    if (!fromPop && location.hash && location.hash.indexOf('#cat=') === 0) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) { location.hash = ''; }
+    }
+    try {
+      if (window.ClipSATNative && typeof window.ClipSATNative.setCanInterceptBack === 'function') {
+        window.ClipSATNative.setCanInterceptBack(false);
+      }
+      if (window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') {
+        var firstCat = catsEl.querySelector('button, a');
+        if (firstCat) window.CSTvNav.focusElement(firstCat);
+      }
+    } catch (e) {}
+  }
+
+  window.__csCloseAndroidHomeSub = function() {
+    if (!subEl.hidden) {
+      showCategories(false);
+      return true;
+    }
+    return false;
+  };
+
+  catsEl.addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    openCategory(btn.getAttribute('data-cat'), true);
+  });
+
+  backBtn.addEventListener('click', function() {
+    showCategories(false);
+  });
+
+  window.addEventListener('popstate', function() {
+    var m = (location.hash || '').match(/^#cat=([a-z]+)$/);
+    if (m && DATA[m[1]]) {
+      openCategory(m[1], false);
+    } else {
+      showCategories(true);
+    }
+  });
+
+  var initMatch = (location.hash || '').match(/^#cat=([a-z]+)$/);
+  if (initMatch && DATA[initMatch[1]]) {
+    openCategory(initMatch[1], false);
+  }
+})();
+</script>

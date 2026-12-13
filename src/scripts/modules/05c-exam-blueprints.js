@@ -189,6 +189,25 @@
         T('Deductive Logic & Syllogisms (الاستدلال المنطقي)',10,'Aristotelian syllogisms, conditional contrapositives, Euler Venn partitions, quantifier negation, ordering puzzles',['Logical & Analytical Deduction']),
         T('Sequences & Matrix Patterns',8,'arithmetic/geometric steps, second differences, interleaved odd/even patterns, 3x3 matrix rules, Gauss series',['Sequences & Matrix Patterns']),
         T('Data Interpretation, Counting & Probability',8,'table cohorts, weighted means, sector graphs, combinatorics, committee probability',['Data Interpretation, Statistics & Probability'])]},
+    satrw:{source:'College Board Digital SAT Reading & Writing (200–800, two 32-min modules of 27 questions = 54 discrete passages): Craft & Structure (28%), Information & Ideas (26%), Standard English Conventions (26%), and Expression of Ideas (20%). Zero guessing penalty; no calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Craft & Structure (Words, Purpose & Cross-Text)',28,'vocabulary in context, underlined rhetorical function, overall text structure and paired passage connections',['Craft and Structure']),
+        T('Information & Ideas (Central Ideas & Evidence)',26,'main idea summaries, textual quotation evidence, quantitative charts/tables and deductive completion',['Information and Ideas']),
+        T('Standard English Conventions (Boundaries & Forms)',26,'clauses, semicolons, colons, nonessential modifiers, subject-verb concord, tense harmony and dangling participles',['Standard English Conventions']),
+        T('Expression of Ideas (Transitions & Synthesis)',20,'contrast/causal/addition logical transitions and rhetorical note-to-goal synthesis',['Expression of Ideas'])]},
+    acter:{source:'ACT, Inc. Enhanced ACT English (50 Qs · 35 min) & ACT Reading (36 Qs · 40 min), 1–36 composite scale, zero penalty, no calculator: Sentence Structure/Punctuation/Style/Production + Key Ideas/Craft/Paired Synthesis.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Conventions of Standard English (Clauses & Punctuation)',32,'comma splices, compound predicates, symmetrical dashes, apostrophes and possessive vs contraction',['Conventions of Standard English']),
+        T('Knowledge of Language & Production of Writing',26,'conciseness, redundancy deletion, register match, add/delete decisions and paragraph transitions',['Knowledge of Language','Production of Writing']),
+        T('Key Ideas, Craft, POV & Paired Passages',42,'4-passage genre mapping, switcheroo detection, secondary word sense and Passage A+B synthesis',['Key Ideas and Details','Craft and Structure','Integration of Knowledge and Ideas'])]},
+    estlw:{source:'Academic Assessment Ltd. EST I Literacy (200–800 combined): Literacy I Reading (52 Qs · 65 min) + Literacy II Writing (44 Qs · 35 min), zero penalty, no calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Literacy I: Coupled Evidence & Quantitative Data',32,'two-part inference-evidence pairs, passage arcs and reading charts/tables alongside text claims',['Literacy I — Information & Ideas','Literacy I — Quantitative Evidence']),
+        T('Literacy I: Rhetoric & Paired Passages',22,'metaphor/analogy function, concessive framing and cross-author critique in paired passages',['Literacy I — Craft & Rhetoric','Literacy I — Paired Passages']),
+        T('Literacy II: Expression, Concord & Punctuation',46,'prompt goal alignment, inverted subject-verb agreement, restrictive that vs which and semicolon lists',['Literacy II — Expression & Transitions','Literacy II — Grammar & Usage','Literacy II — Punctuation & Boundaries'])]},
     qudratv:{source:'ETEC / Qiyas GAT Qudrat Verbal (القدرات العامة — القسم اللفظي): Digital CBT & Paper verbal assessment across Verbal Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Reading Comprehension & Hijri Centuries.',
       difficulty:MIX, order:'mixed',
       topics:[
@@ -768,6 +787,15 @@
   B['PGAT Single Section Sprint (24 Qs · 25 min)'] = B['pgat'];
   B['PGAT Logic, Sequences & Spatial Drill (30 Qs)'] = B['pgat'];
   B['PGAT Quantitative (English Medium)'] = B['pgat'];
+  B['College Board Digital SAT Reading & Writing — Full 2-Module Simulation'] = B['satrw'];
+  B['SAT Reading Module Sprint (Craft, Central Ideas & Evidence · 27 Q · 32 min)'] = B['satrw'];
+  B['SAT Writing Conventions & Rhetorical Synthesis Drill (27 Q · 20 min)'] = B['satrw'];
+  B['Enhanced ACT English & Reading — Combined 86-Question Simulation'] = B['acter'];
+  B['ACT English Mechanics & Rhetoric Sprint (50 Q · 35 min)'] = B['acter'];
+  B['ACT Reading 4-Passage Sprint (36 Q · 40 min)'] = B['acter'];
+  B['EST I Literacy (Reading & Writing) — Full 96-Question Simulation'] = B['estlw'];
+  B['EST Literacy I — Reading Section Simulation (52 Q · 65 min)'] = B['estlw'];
+  B['EST Literacy II — Writing & Editing Simulation (44 Q · 35 min)'] = B['estlw'];
   B['ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation'] = B['qudratv'];
   B['GAT Verbal Single CBT Section (24 Q · 25 min)'] = B['qudratv'];
   B['Qiyas Verbal Analogies & Context Errors Sprint (30 Q)'] = B['qudratv'];
@@ -853,6 +881,12 @@
     'est ii — mathematics level 2':'est2l2',
     'est ii mathematics level 2':'est2l2',
     'qudrat':'qudrat',
+    'satrw':'satrw',
+    'college board digital sat reading & writing — full 2-module simulation':'satrw',
+    'acter':'acter',
+    'enhanced act english & reading — combined 86-question simulation':'acter',
+    'estlw':'estlw',
+    'est i literacy (reading & writing) — full 96-question simulation':'estlw',
     'qudratv':'qudratv',
     'etec qiyas gat qudrat verbal full verbal simulation':'qudratv',
     'gat verbal single cbt section 24 q 25 min':'GAT Verbal Single CBT Section (24 Q · 25 min)',
@@ -977,7 +1011,9 @@
     if(/ib.*(?:analysis|aa).*hl.*paper\s*1/.test(norm)) return 'IB Math HL (AA) — Paper 1 (Non-Calculator)';
     if(/ib.*(?:analysis|aa).*hl.*paper\s*2/.test(norm)) return 'IB Math HL (AA) — Paper 2 (GDC Required)';
     if(/0580|igcse/.test(norm)) return 'igcse';
+    if(/satrw|sat.*reading|sat.*writing|sat.*r&w/.test(norm)) return 'satrw';
     if(/sat/.test(norm)) return 'sat';
+    if(/acter|act.*english|act.*reading/.test(norm)) return 'acter';
     if(/act\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'act2l2';
     if(/\bgmat\b/.test(norm)) return 'gmat';
     if(/act\s*2|subject\s*test\s*1/.test(norm)) return 'act2';
@@ -986,6 +1022,7 @@
     if(/calculus\s*bc\b|apbc/.test(norm)) return 'apbc';
     if(/precalc|appc/.test(norm)) return 'appc';
     if(/stats|apstats/.test(norm)) return 'apstats';
+    if(/estlw|est.*literacy/.test(norm)) return 'estlw';
     if(/est\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'est2l2';
     if(/est\s*2|est\s*ii/.test(norm)) return 'est2';
     if(/est/.test(norm)) return 'est';

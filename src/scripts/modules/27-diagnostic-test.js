@@ -55,7 +55,7 @@
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
     pgatv: 'PGAT Verbal & Critical Reasoning',
-    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal', sat: 'Digital SAT Math',
+    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal', sat: 'Digital SAT Math', satrw: 'Digital SAT Reading & Writing', acter: 'ACT English & Reading', estlw: 'EST I Literacy (Reading & Writing)',
     tahsili: 'SAAT Tahsili Math (تحصيلي رياضيات)', tahphys: 'SAAT Physics (تحصيلي فيزياء)', tahchem: 'SAAT Chemistry (تحصيلي كيمياء)', tahbio: 'SAAT Biology (تحصيلي أحياء)'
   };
 
@@ -84,7 +84,7 @@
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
     pgat: 'اختبار القدرات العامة للجامعيين (قياس · PGAT)',
     pgatv: 'قدرات الجامعيين — القسم اللفظي والتفكير النقدي (قياس)',
-    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', sat: 'السات الرقمي Digital SAT Math',
+    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', sat: 'السات الرقمي Digital SAT Math', satrw: 'SAT الرقمي — القراءة والكتابة', acter: 'ACT الإنجليزية والقراءة', estlw: 'EST I — القراءة والكتابة (Literacy)',
     tahsili: 'اختبار التحصيلي — الرياضيات (قياس)', tahphys: 'التحصيلي العلمي — الفيزياء (قياس)', tahchem: 'التحصيلي العلمي — الكيمياء (قياس)', tahbio: 'التحصيلي العلمي — الأحياء (قياس)'
   };
 
@@ -109,6 +109,19 @@
       { domain: /logic|syllogism|deduct|venn|order/i, title: 'Deductive Logic, Syllogisms & Venn Diagrams', titleAr: 'الاستدلال المنطقي والقياس وأشكال فن', url: '/pgat/?ch=pgat-logic-deduction', ix: 'Syllogism & Venn Explorer' },
       { domain: /sequence|matrix|pattern/i, title: 'Sequences, Second Differences & Matrices', titleAr: 'المتتابعات ومصفوفات الأنماط', url: '/pgat/?ch=pgat-sequences-patterns', ix: 'Sequence & Matrix Explorer' },
       { domain: /data|stat|prob|count/i, title: 'Data Interpretation, Counting & Probability', titleAr: 'تحليل البيانات والعد والاحتمالات', url: '/pgat/?ch=pgat-data-probability', ix: 'Statistical Data Explorer' }
+    ],
+    satrw: [
+      { domain: /craft|word|struct|purpose/i, title: 'Words in Context & Structure/Purpose', titleAr: 'المفردات السياقية والبنية البلاغية', url: '/satrw/?ch=satrw-words-context', ix: 'Polarity & Purpose Explorer' },
+      { domain: /info|idea|evid|inf/i, title: 'Central Ideas & Command of Evidence', titleAr: 'الفكرة المركزية والأدلة الكمية', url: '/satrw/?ch=satrw-evidence-inf', ix: 'Data Matcher Explorer' },
+      { domain: /convent|bound|form|expr|trans/i, title: 'Conventions & Rhetorical Transitions', titleAr: 'حدود الجمل والصيغ والانتقالات', url: '/satrw/?ch=satrw-conventions-bounds', ix: 'Clause Legality Lab' }
+    ],
+    acter: [
+      { domain: /convent|struct|punct|usage|prod/i, title: 'ACT English Mechanics, Conciseness & Org', titleAr: 'قواعد الإنجليزية والإيجاز والتنظيم', url: '/acter/?ch=acter-sentence-struct', ix: 'ACT Conciseness & Clause Lab' },
+      { domain: /key|craft|integ|read/i, title: 'ACT Reading Comprehension & Paired Texts', titleAr: 'القراءة الاستيعابية والنصوص المزدوجة', url: '/acter/?ch=acter-key-ideas', ix: 'Paired Passage Comparator' }
+    ],
+    estlw: [
+      { domain: /literacy i|read|evid|rhet|pair/i, title: 'EST Literacy I: Reading & Graphs', titleAr: 'EST I القراءة والثنائيات والرسوم', url: '/estlw/?ch=estlw-reading-ideas', ix: 'Coupled Evidence Solver' },
+      { domain: /literacy ii|writ|expr|convent|punct/i, title: 'EST Literacy II: Expression & Punctuation', titleAr: 'EST II التعبير والقواعد والترقيم', url: '/estlw/?ch=estlw-writing-expression', ix: 'EST Punctuation Legal Lab' }
     ],
     qudratv: [
       { domain: /analog|تناظر/i, title: 'Verbal Analogies', titleAr: 'التناظر اللفظي واتجاه العلاقات', url: '/qudratv/?ch=qudv-analogies', ix: 'Analogy Bridge Explorer' },
@@ -741,15 +754,16 @@
   }
 
   function getProjectedScore(trackId, pct) {
-    if (trackId === 'sat' || trackId === 'est' || trackId === 'est2' || trackId === 'est2l2') {
+    if (trackId === 'sat' || trackId === 'satrw' || trackId === 'est' || trackId === 'estlw' || trackId === 'est2' || trackId === 'est2l2') {
       var s = 420 + Math.round((pct / 100) * 380);
       var low = Math.max(400, s - 30);
       var high = Math.min(800, s + 30);
-      return low + '–' + high + (trackId === 'sat' ? ' (SAT Math)' : ' (EST Math)');
+      var tag200 = trackId === 'satrw' ? ' (SAT R&W)' : (trackId === 'estlw' ? ' (EST Literacy)' : (trackId === 'sat' ? ' (SAT Math)' : ' (EST Math)'));
+      return low + '–' + high + tag200;
     }
-    if (trackId === 'act' || trackId === 'act2' || trackId === 'act2l2') {
+    if (trackId === 'act' || trackId === 'acter' || trackId === 'act2' || trackId === 'act2l2') {
       var actScore = Math.min(36, Math.max(14, Math.round(14 + (pct / 100) * 22)));
-      return actScore + ' / 36 (ACT Scale)';
+      return actScore + ' / 36 (' + (trackId === 'acter' ? 'ACT E&R Scale' : 'ACT Scale') + ')';
     }
     if (trackId === 'gmat') {
       var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));

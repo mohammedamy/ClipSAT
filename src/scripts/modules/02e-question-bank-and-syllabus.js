@@ -11,9 +11,9 @@
   var VALID_BANK_TRACKS = {
     calculus:1, algebra:1, apab:1, apbc:1, igcse:1, alg2:1, geo:1,
     qudrat:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, sat:1, act:1, aslevel:1, a2level:1,
-    est:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1, precalc:1,
+    sat:1, satrw:1, act:1, acter:1, aslevel:1, a2level:1, est:1, estlw:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1,
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
-    addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1
+    addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1, satrw:1, acter:1, estlw:1
   };
   var SUB_BANK={'edexcel-4ma1-f':'edexcel','edexcel-4ma1-h':'edexcel','edexcel-4xma1':'edexcel','edexcel-4mb1':'edexcel','edexcel-4pm1':'addmath','alevel-p1':'aslevel','alevel-p2':'aslevel','alevel-m':'aslevel','alevel-s1':'aslevel','alevel-p3':'a2level','alevel-s2':'a2level','ib-myp':'ibsl','ib-aa-sl':'ibsl','ib-ai-sl':'ibsl','ib-aa-hl':'ibhl','ib-ai-hl':'ibhl','ib-hl-p3':'ibhl'};
   window.VALID_BANK_TRACKS = VALID_BANK_TRACKS;
@@ -437,6 +437,23 @@
       {id:'pgat-qc', label:'Graduate Quantitative Comparisons (المقارنات الكمية)', tags:['comparison','qc','inequalities','powers'], examWeight:28, chapterId:'pgat-quant-comparisons'},
       {id:'pgat-logic-seq', label:'Deductive Logic, Syllogisms, Sequences & Matrices', tags:['logic','syllogism','venn','sequences','matrices'], examWeight:27, chapterId:'pgat-logic-deduction'},
       {id:'pgat-spatial-data', label:'Spatial Geometry, Cube Nets & Data Analysis', tags:['spatial','cube-net','geometry','statistics','probability'], examWeight:20, chapterId:'pgat-geometry-spatial'}
+    ]});
+
+    R({viewId:'satrw', name:'Digital SAT Reading & Writing', topics:[
+      {id:'satrw-craft', label:'Words in Context & Structure/Purpose', tags:['vocabulary','structure','cross-text'], examWeight:28, chapterId:'satrw-words-context'},
+      {id:'satrw-info', label:'Central Ideas, Evidence & Inferences', tags:['central-idea','evidence','charts'], examWeight:26, chapterId:'satrw-central-ideas'},
+      {id:'satrw-conv', label:'Standard English Conventions', tags:['boundaries','semicolons','verbs','modifiers'], examWeight:26, chapterId:'satrw-conventions-bounds'},
+      {id:'satrw-expr', label:'Expression: Transitions & Synthesis', tags:['transitions','synthesis'], examWeight:20, chapterId:'satrw-rhetorical-trans'}
+    ]});
+
+    R({viewId:'acter', name:'ACT English & Reading', topics:[
+      {id:'acter-eng', label:'Sentence Structure, Punctuation & Style', tags:['clauses','commas','conciseness','organization'], examWeight:58, chapterId:'acter-sentence-struct'},
+      {id:'acter-read', label:'Key Ideas, Craft, POV & Paired Texts', tags:['reading','tone','pov','paired-passages'], examWeight:42, chapterId:'acter-key-ideas'}
+    ]});
+
+    R({viewId:'estlw', name:'EST I Literacy (Reading & Writing)', topics:[
+      {id:'estlw-lit1', label:'Literacy I: Reading, Coupled Evidence & Charts', tags:['reading','evidence','rhetoric','paired'], examWeight:54, chapterId:'estlw-reading-ideas'},
+      {id:'estlw-lit2', label:'Literacy II: Expression, Concord & Punctuation', tags:['transitions','agreement','punctuation'], examWeight:46, chapterId:'estlw-writing-expression'}
     ]});
 
     R({viewId:'qudratv', name:'GAT Qudrat Verbal (القدرات اللفظي)', topics:[

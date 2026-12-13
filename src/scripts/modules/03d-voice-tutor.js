@@ -48,6 +48,18 @@
     return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   }
 
+  function _isArPage(lang){
+    if(lang === 'ar') return true;
+    if(lang === 'en') return false;
+    if(typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar') return true;
+    return !!(window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar');
+  }
+
+  /* Bilingual notice helper: every click that cannot speak still produces a visible + announced message. */
+  function _notice(enMsg, arMsg, lang){
+    _showVoiceNotice(_isArPage(lang) ? arMsg : enMsg);
+  }
+
   function _loadVoices(){
     if(!_hasSpeechSupport()) return [];
     try {
@@ -59,7 +71,9 @@
 
   if(_hasSpeechSupport()){
     _loadVoices();
-    if(typeof window.speechSynthesis.onvoiceschanged !== 'undefined'){
+    if(typeof window.speechSynthesis.addEventListener === 'function'){
+      try { window.speechSynthesis.addEventListener('voiceschanged', _loadVoices); } catch(e){}
+    } else if(typeof window.speechSynthesis.onvoiceschanged !== 'undefined'){
       window.speechSynthesis.onvoiceschanged = _loadVoices;
     }
   }
@@ -532,6 +546,73 @@
   /* ═══════════════════════════════════════════════════════════════════════════
      DOM Speech Text Extractor (KaTeX Annotation + Bilingual Aware)
      ═══════════════════════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     KaTeX HTML -> approximate LaTeX (fractions, sup/subscripts, roots)
+     Used when the rendered math carries no <annotation> / data-tex source.
+     ═══════════════════════════════════════════════════════════════════════════ */
+  function _kxHas(el, cls){
+    return !!(el && el.classList && el.classList.contains(cls));
+  }
+  function _kxDirectChild(el, cls){
+    if(!el || !el.children) return null;
+    for(var i = 0; i < el.children.length; i++){
+      if(_kxHas(el.children[i], cls)) return el.children[i];
+    }
+    return null;
+  }
+  /* Content rows of the first vlist under a .vlist-t wrapper (DOM order = bottom to top). */
+  function _kxRows(vlistT){
+    var out = [];
+    if(!vlistT) return out;
+    var r = _kxDirectChild(vlistT, 'vlist-r');
+    var vl = r ? _kxDirectChild(r, 'vlist') : null;
+    if(!vl) return out;
+    for(var i = 0; i < vl.children.length; i++){
+      var row = vl.children[i];
+      if(_kxDirectChild(row, 'frac-line') || _kxDirectChild(row, 'hide-tail')) continue;
+      var txt = _kxNode(row);
+      if(txt.replace(/\s+/g, '')) out.push(txt.trim());
+    }
+    return out;
+  }
+  function _kxNode(node){
+    if(!node) return '';
+    if(node.nodeType === 3) return node.nodeValue || '';
+    if(node.nodeType !== 1) return '';
+    var tag = String(node.tagName || '').toLowerCase();
+    if(tag === 'svg' || tag === 'script' || tag === 'style') return '';
+    if(_kxHas(node, 'strut') || _kxHas(node, 'pstrut') || _kxHas(node, 'vlist-s') ||
+       _kxHas(node, 'frac-line') || _kxHas(node, 'hide-tail') || _kxHas(node, 'katex-mathml')) return '';
+    if(_kxHas(node, 'mfrac')){
+      var fr = _kxRows(_kxDirectChild(node, 'vlist-t'));
+      if(fr.length >= 2) return '\\frac{' + fr[fr.length - 1] + '}{' + fr[0] + '}';
+      return fr.join(' ');
+    }
+    if(_kxHas(node, 'msupsub')){
+      var vt = _kxDirectChild(node, 'vlist-t');
+      var ss = _kxRows(vt);
+      if(ss.length >= 2) return '_{' + ss[0] + '}^{' + ss[ss.length - 1] + '}';
+      if(ss.length === 1) return (_kxHas(vt, 'vlist-t2') ? '_{' : '^{') + ss[0] + '}';
+      return '';
+    }
+    if(_kxHas(node, 'sqrt')){
+      var rootEl = _kxDirectChild(node, 'root');
+      var body = _kxRows(_kxDirectChild(node, 'vlist-t')).join(' ');
+      var idx = rootEl ? _kxRows(_kxDirectChild(rootEl, 'vlist-t')).join(' ') : '';
+      return idx ? ('\\sqrt[' + idx + ']{' + body + '}') : ('\\sqrt{' + body + '}');
+    }
+    var s = '';
+    for(var i = 0; i < node.childNodes.length; i++) s += _kxNode(node.childNodes[i]);
+    if(_kxHas(node, 'mspace') || _kxHas(node, 'mrel') || _kxHas(node, 'mbin')) s = ' ' + s + ' ';
+    return s;
+  }
+  function katexHtmlToTex(kEl){
+    if(!kEl || kEl.nodeType !== 1) return '';
+    var html = kEl.classList.contains('katex-html') ? kEl : kEl.querySelector('.katex-html');
+    if(!html) return '';
+    return _kxNode(html).replace(/\u2212/g, '-').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
   function extractSpeechText(elOrHtml, lang){
     if(!elOrHtml) return '';
     if(typeof elOrHtml === 'string'){
@@ -578,6 +659,11 @@
       var ann = kEl.querySelector('annotation[encoding="application/x-tex"]');
       var innerK = kEl.classList.contains('katex') ? kEl : kEl.querySelector('.katex');
       var tex = ann ? ann.textContent : ((innerK && innerK.getAttribute('data-tex')) || kEl.getAttribute('data-tex') || '');
+      if(!tex && !kEl.querySelector('.katex-mathml')){
+        /* ClipSAT renders KaTeX with output:'html' (no MathML annotation), so rebuild
+           approximate LaTeX from the rendered HTML instead of dropping the math. */
+        tex = katexHtmlToTex(kEl);
+      }
       if(tex){
         var txtNode = document.createTextNode(' \\(' + tex + '\\) ');
         kEl.parentNode.replaceChild(txtNode, kEl);
@@ -646,6 +732,8 @@
   var TTS_PROXY_URL = 'https://ynnqrxeprxhtdimzwxwx.supabase.co/functions/v1/tts-proxy';
   var CLOUD_CHUNK_MAX = 600;
   var CLOUD_FETCH_TIMEOUT_MS = 4500;
+  var CLOUD_FIRST_CHUNK_MAX_WAIT_MS = 5000;
+  var BROWSER_START_WATCHDOG_MS = 1800;
   var CLOUD_CACHE_MAX = 40;
   var _playToken = 0;
   var _cloudAudio = null;
@@ -829,7 +917,8 @@
     max = max || 210;
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
     if(!clean) return [];
-    var rawParts = clean.split(/(?<=[.!?؛،:])\s+/);
+    /* No regex lookbehind: older Safari (< 16.4) fails to PARSE it, which would kill this whole bundle. */
+    var rawParts = clean.replace(/([.!?؛،:])\s+/g, '$1\u0000').split('\u0000');
     var chunks = [];
     var current = '';
     for(var i = 0; i < rawParts.length; i++){
@@ -904,23 +993,72 @@
         idx++;
         speakNextChunk();
       };
+      u.onstart = function(){ started = true; };
       u.onerror = function(ev){
         if(token !== _playToken) return;
+        var code = ev && ev.error;
+        if(code === 'interrupted' || code === 'canceled') return;
         _finishPlayback(token, opts);
-        if(ev && ev.error === 'not-allowed'){
-          var isAr = (lang === 'ar') || (document.documentElement && document.documentElement.lang === 'ar');
-          _showVoiceNotice(isAr ? 'اضغط على زر الاستماع مرة أخرى لتفعيل الصوت في المتصفح.' : 'Tap Listen directly to enable browser speech playback.');
+        if(code === 'not-allowed'){
+          _notice('Tap Listen again to allow speech playback in this browser.', 'اضغط على زر الاستماع مرة أخرى لتفعيل الصوت في المتصفح.', lang);
+        } else if(code === 'language-unavailable' || code === 'voice-unavailable'){
+          _voiceMissingNotice(lang);
+        } else {
+          _notice('Voice playback failed on this device. Check your volume and try again.', 'تعذّر تشغيل الصوت على هذا الجهاز. تحقّق من مستوى الصوت وحاول مرة أخرى.', lang);
         }
       };
       _utteranceQueue.push(u);
+      if(_utteranceQueue.length > 8) _utteranceQueue.shift();
       try {
         if(window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.speak(u);
       } catch(e){
         stop();
+        _notice('Voice playback failed on this device.', 'تعذّر تشغيل الصوت على هذا الجهاز.', lang);
       }
     }
+    var started = false;
+    if(lang === 'ar' && !voice && _loadVoices().length){
+      /* Voices are loaded but none is Arabic: tell the user why it may sound wrong / stay silent. */
+      _voiceMissingNotice('ar');
+    }
     speakNextChunk();
+    /* Watchdog: some engines (no installed voice, stuck Chrome queue) never start and never error. */
+    setTimeout(function(){
+      if(token !== _playToken || started) return;
+      var ss = window.speechSynthesis;
+      if(ss && ss.speaking && !ss.pending) return;
+      try { ss.cancel(); } catch(e){}
+      _finishPlayback(token, opts);
+      _notice('Could not start voice playback. Check your device volume or installed voices, then try again.', 'تعذّر بدء التشغيل الصوتي. تحقّق من مستوى الصوت أو الأصوات المثبتة ثم حاول مرة أخرى.', lang);
+    }, BROWSER_START_WATCHDOG_MS);
+  }
+
+  function _voiceMissingNotice(lang){
+    if(lang === 'ar'){
+      _notice('No Arabic voice is installed on this device. Add one in your system speech settings.', 'لا يوجد صوت عربي مثبت على هذا الجهاز. أضِف صوتًا عربيًا من إعدادات النطق في النظام.', lang);
+    } else {
+      _notice('No English voice is installed on this device. Add one in your system speech settings.', 'لا يوجد صوت إنجليزي مثبت على هذا الجهاز. أضِف صوتًا من إعدادات النطق في النظام.', lang);
+    }
+  }
+
+  /* Unlock Web Speech inside the click gesture so a later (async) cloud->browser
+     fallback is still allowed on Safari / iOS, which require a user gesture. */
+  function _primeSpeechInGesture(){
+    if(!_hasSpeechSupport()) return;
+    try {
+      var u = new window.SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      _utteranceQueue.push(u);
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  function _withTimeout(promise, ms){
+    return new Promise(function(resolve, reject){
+      var t = setTimeout(function(){ reject(new Error('TTS_TIMEOUT')); }, ms);
+      promise.then(function(v){ clearTimeout(t); resolve(v); }, function(e){ clearTimeout(t); reject(e); });
+    });
   }
 
   /* Cloud voice: chunk -> fetch -> play, prefetching the next chunk while the
@@ -965,14 +1103,20 @@
         fallbackFrom(i);
       });
     }
-    playChunk(0, _fetchCloudAudio(chunks[0], lang));
+    /* Bound the first wait ourselves: the resilient cloud fetch may retry past our AbortController. */
+    var first = _withTimeout(_fetchCloudAudio(chunks[0], lang), CLOUD_FIRST_CHUNK_MAX_WAIT_MS);
+    first.catch(function(e){ if(e && e.message === 'TTS_TIMEOUT') _pauseCloud(2 * 60 * 1000); });
+    playChunk(0, first);
   }
 
   function speak(text, opts){
     opts = opts || {};
     var lang = _detectLang(text, opts.lang);
     var spokenText = opts.alreadyConverted ? String(text || '').trim() : latexToSpeech(text, lang);
-    if(!spokenText) return false;
+    if(!spokenText){
+      _notice('There is no text to read aloud here.', 'لا يوجد نص لقراءته هنا.', lang);
+      return false;
+    }
 
     /* Toggle off if clicking the same active button while speaking */
     if(_isSpeaking && opts.btn && _activeBtn === opts.btn){
@@ -984,10 +1128,10 @@
 
     var useCloud = _cloudAvailable();
     if(!useCloud && !_hasSpeechSupport()){
-      var isAr = (lang === 'ar') || (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang === 'ar');
-      _showVoiceNotice(isAr ? 'القراءة الصوتية غير مدعومة في هذا المتصفح.' : 'Voice playback is not supported in this browser.');
+      _notice('Voice playback is not supported in this browser.', 'القراءة الصوتية غير مدعومة في هذا المتصفح.', lang);
       return false;
     }
+    if(useCloud) _primeSpeechInGesture();
 
     var token = _playToken;
     _activeBtn = opts.btn || null;

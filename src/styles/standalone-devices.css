@@ -556,27 +556,701 @@ body.dark .cs-ap-card { background: #131e32; color: #f8fafc; border-color: #3341
   margin-bottom: 10px;
 }
 
-/* Offline Scientific + Graphing Calculator */
-.cs-ocalc-wrap { display: flex; flex-direction: column; gap: 10px; padding: 10px; height: 100%; box-sizing: border-box; }
-.cs-ocalc-display {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line, #cbd5e1);
-  background: var(--paper, #fff);
+/* Offline calculator styles are shared cleanly in main.css (.cs-ocalc-*) */
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ClipSAT Android App — Native Minimal Drill-Down UI (Zero-Scroll Home)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Global Android clutter removal & strict zero-horizontal-scroll */
+html.standalone-android,
+html.standalone-android body,
+html.standalone-android #main-content,
+html.standalone-android main.view {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  box-sizing: border-box;
 }
-body.dark .cs-ocalc-display { background: #0b1220; border-color: #334155; }
-.cs-ocalc-input {
-  flex: 1; border: none; background: transparent; color: inherit;
-  font-family: var(--mono, monospace); font-size: 1rem; font-weight: 700; outline: none;
+
+/* Simplify top app bar: Brand + Dark Mode + Language only */
+html.standalone-android header.site .nav-tree-wrap,
+html.standalone-android header.site #navlinks,
+html.standalone-android header.site #menuBtn,
+html.standalone-android header.site #fsToggle,
+html.standalone-android header.site #hcToggle,
+html.standalone-android #cs-breadcrumb,
+html.standalone-android footer.site {
+  display: none !important;
 }
-.cs-ocalc-result { font-family: var(--mono, monospace); font-weight: 800; color: #2563eb; white-space: nowrap; }
-body.dark .cs-ocalc-result { color: #38bdf8; }
-.cs-ocalc-canvas { width: 100%; height: 170px; border-radius: 8px; border: 1px solid var(--line, #cbd5e1); display: block; }
-.cs-ocalc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.cs-ocalc-key {
-  min-height: 40px; border-radius: 8px; border: 1px solid var(--line, #cbd5e1);
-  background: var(--paper-2, #f1f5f9); color: inherit; font-weight: 700; cursor: pointer;
+
+html.standalone-android header.site {
+  min-height: 52px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
 }
-body.dark .cs-ocalc-key { background: #1e293b; border-color: #334155; }
-.cs-ocalc-key.is-eq { background: #1e3a6e; color: #fff; border-color: #1e3a6e; }
-.cs-ocalc-key.is-clr { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
-.cs-ocalc-note { font-size: 0.72rem; color: var(--muted, #64748b); text-align: center; }
+
+html.standalone-android header.site .nav {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  gap: 8px;
+}
+
+html.standalone-android header.site .brand .name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ── Stage 1 & Stage 2: Zero-Scroll Native Home Screen ── */
+html.standalone-android body.track-home {
+  height: 100dvh;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(64px + var(--safe-bottom));
+}
+
+html.standalone-android body.track-home #main-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html.standalone-android .cs-android-home {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+  box-sizing: border-box;
+}
+
+html.standalone-android .cs-ah-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+html.standalone-android .cs-ah-stage[hidden] {
+  display: none !important;
+}
+
+/* 2x4 Category Grid: fills remaining viewport cleanly with ZERO scroll */
+html.standalone-android .cs-ah-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+html.standalone-android .cs-ah-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 20px;
+  font-family: inherit !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Tasteful artistic geometric arcs + subtle dot-grid overlay on category & track cards */
+html.standalone-android .cs-ah-cat-card::before,
+html.standalone-android .cs-ah-track-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 92% 90%, rgba(15, 23, 42, 0.22) 0%, transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.2'%3E%3Ccircle cx='102' cy='18' r='34'/%3E%3Ccircle cx='102' cy='18' r='20'/%3E%3Cpath d='M-10 96 Q 28 66 64 94 T 132 88'/%3E%3Ccircle cx='18' cy='26' r='1.8' fill='%23ffffff' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='34' cy='26' r='1.8' fill='%23ffffff' fill-opacity='0.16' stroke='none'/%3E%3Ccircle cx='18' cy='42' r='1.8' fill='%23ffffff' fill-opacity='0.16' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 120px 120px;
+  background-position: center, center, right top;
+}
+
+html.standalone-android .cs-ah-cat-card > *,
+html.standalone-android .cs-ah-track-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.standalone-android .cs-ah-cat-card:active {
+  transform: scale(0.97);
+}
+
+html.standalone-android .cs-ah-cat-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+html.standalone-android .cs-ah-cat-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+html.standalone-android .cs-ah-cat-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+/* Vibrant, high-contrast category palettes */
+html.standalone-android .cs-ah-c-us       { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+html.standalone-android .cs-ah-c-saudi    { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+html.standalone-android .cs-ah-c-ap       { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+html.standalone-android .cs-ah-c-uk       { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+html.standalone-android .cs-ah-c-ib       { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); }
+html.standalone-android .cs-ah-c-olympiad { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+html.standalone-android .cs-ah-c-school   { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); }
+html.standalone-android .cs-ah-c-uni      { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); }
+
+/* ── Stage 2: Sub-Tracks inside a Category ── */
+html.standalone-android .cs-ah-sub-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+html.standalone-android .cs-ah-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--paper-2, #f1f5f9);
+  color: var(--ink, #0f172a) !important;
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+html.standalone-android body.dark .cs-ah-back-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc !important;
+}
+
+html.standalone-android .cs-ah-sub-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink, #0f172a);
+}
+
+html.standalone-android body.dark .cs-ah-sub-title {
+  color: #f8fafc;
+}
+
+html.standalone-android .cs-ah-sub-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 6px;
+}
+
+html.standalone-android .cs-ah-sub-grid.cs-ah-sub-dense {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 10px;
+}
+
+html.standalone-android .cs-ah-track-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 62px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.12s ease;
+}
+
+html.standalone-android .cs-ah-track-card:active {
+  transform: scale(0.98);
+}
+
+html.standalone-android .cs-ah-track-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+html.standalone-android .cs-ah-sub-dense .cs-ah-track-card {
+  min-height: 76px;
+  padding: 12px 13px;
+}
+
+html.standalone-android .cs-ah-sub-dense .cs-ah-track-name {
+  font-size: 0.98rem;
+}
+
+html.standalone-android .cs-ah-track-arrow {
+  font-size: 1.45rem;
+  font-weight: 800;
+  opacity: 0.88;
+  flex-shrink: 0;
+}
+
+/* ── Track Hub Page: Titles Only (Vertical Scroll, Zero Clutter) ── */
+html.standalone-android main[data-syllabus-hub="1"] .subject-head {
+  padding: 12px 0 10px !important;
+  margin-bottom: 4px !important;
+}
+
+html.standalone-android .cs-android-track-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+html.standalone-android .cs-android-track-h1 {
+  margin: 0 !important;
+  font-size: 1.28rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+html.standalone-android main[data-syllabus-hub="1"] .rail,
+html.standalone-android main[data-syllabus-hub="1"] .test-gen-section,
+html.standalone-android main[data-syllabus-hub="1"] .downloads-section,
+html.standalone-android main[data-syllabus-hub="1"] section[id$="-testgen"],
+html.standalone-android main[data-syllabus-hub="1"] section[id$="-downloads"],
+html.standalone-android main[data-syllabus-hub="1"] #olympiad-subsections {
+  display: none !important;
+}
+
+html.standalone-android main[data-syllabus-hub="1"] .calc-body {
+  display: block !important;
+  padding: 8px 14px 24px !important;
+}
+
+html.standalone-android .cs-android-ch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.standalone-android .cs-android-ch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: var(--paper, #ffffff);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  color: var(--ink, #0f172a) !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+html.standalone-android body.dark .cs-android-ch-row {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc !important;
+}
+
+html.standalone-android .cs-android-ch-row:active {
+  transform: scale(0.985);
+}
+
+html.standalone-android .cs-android-ch-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+html.standalone-android .cs-android-ch-practice .cs-android-ch-num {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+html.standalone-android .cs-android-ch-title {
+  flex: 1 1 auto;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+html.standalone-android .cs-android-ch-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--muted, #64748b);
+  flex-shrink: 0;
+}
+
+/* ── Inside Lesson / Chapter: Clean Vertical Scroll, No Horizontal Scroll ── */
+html.standalone-android main[data-chapter-route="1"] .rail {
+  display: none !important;
+}
+
+html.standalone-android main[data-chapter-route="1"] .calc-body {
+  display: block !important;
+  padding: 8px 14px 28px !important;
+}
+
+html.standalone-android main[data-chapter-route="1"] .subject-head {
+  padding: 10px 0 !important;
+}
+
+html.standalone-android main[data-chapter-route="1"] .content,
+html.standalone-android main[data-chapter-route="1"] .chapter {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+html.standalone-android .katex-display {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  font-size: 0.94em;
+}
+
+html.standalone-android table {
+  max-width: 100% !important;
+  width: 100% !important;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+html.standalone-android .ch-quiz-controls,
+html.standalone-android .ex-controls,
+html.standalone-android .ix-tabs,
+html.standalone-android .cs-pill-row {
+  flex-wrap: wrap !important;
+  overflow-x: hidden !important;
+}
+
+/* ── Subtle Academic Math-Grid & Soft Ambient Texture on App Background ── */
+html.standalone-android body {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(124, 58, 237, 0.06) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231e3a6e' stroke-opacity='0.055' stroke-width='0.8'%3E%3Cpath d='M0 24h48M24 0v48'/%3E%3Ccircle cx='24' cy='24' r='1.4' fill='%231e3a6e' fill-opacity='0.09' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 48px 48px;
+}
+
+html.standalone-android body.dark {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.09) 0%, transparent 46%),
+    radial-gradient(circle at 85% 88%, rgba(139, 92, 246, 0.09) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M0 24h48M24 0v48'/%3E%3Ccircle cx='24' cy='24' r='1.4' fill='%2394a3b8' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 48px 48px;
+}
+
+html.standalone-android .cs-ah-track-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: inherit !important;
+}
+
+/* Always show compact Back + Track Title bar on Android Track Hubs & Lessons */
+html.standalone-android .subject-head {
+  display: block !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+html.standalone-android .subject-head::after {
+  display: none !important;
+}
+
+/* Hide redundant mobile Chapters rail button on Track Hub (page IS the chapters list) */
+html.standalone-android main[data-syllabus-hub="1"] #rail-toggle-btn {
+  display: none !important;
+}
+
+/* Track Hub Test Generator & Downloads drill-down rows + panels */
+html.standalone-android button.cs-android-ch-row {
+  width: 100%;
+  text-align: start;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+html.standalone-android .cs-android-ch-testgen .cs-android-ch-num {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+}
+
+html.standalone-android .cs-android-ch-dl .cs-android-ch-num {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+html.standalone-android main[data-syllabus-hub="1"] section.cs-android-panel-visible {
+  display: block !important;
+}
+
+html.standalone-android .cs-android-ch-list[hidden] {
+  display: none !important;
+}
+
+/* ── Android TV / Google TV (16:9 10-Foot Leanback) for New Minimal UI ── */
+html.standalone-android.device-tv body.dark {
+  background-color: #0b1220 !important;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.11) 0%, transparent 46%),
+    radial-gradient(circle at 85% 88%, rgba(139, 92, 246, 0.11) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M0 32h64M32 0v64'/%3E%3Ccircle cx='32' cy='32' r='1.8' fill='%2394a3b8' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 100% 100%, 64px 64px !important;
+}
+
+html.standalone-android.device-tv body.track-home {
+  padding-bottom: max(27px, 2.5vh) !important;
+}
+
+html.standalone-android.device-tv .cs-android-home {
+  padding: 18px 24px 12px;
+}
+
+/* 4x2 Zero-Scroll TV Category Grid */
+html.standalone-android.device-tv .cs-ah-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+html.standalone-android.device-tv .cs-ah-cat-card {
+  border-radius: 24px;
+  gap: 12px;
+  padding: 20px 16px;
+}
+
+html.standalone-android.device-tv .cs-ah-cat-icon {
+  font-size: 2.9rem;
+}
+
+html.standalone-android.device-tv .cs-ah-cat-title {
+  font-size: 1.48rem;
+}
+
+html.standalone-android.device-tv .cs-ah-cat-badge {
+  font-size: 0.98rem;
+  padding: 5px 14px;
+}
+
+/* TV Stage 2 Sub-tracks Grid */
+html.standalone-android.device-tv .cs-ah-sub-title {
+  font-size: 1.75rem;
+}
+
+html.standalone-android.device-tv .cs-ah-back-btn {
+  min-height: 48px;
+  padding: 8px 20px;
+  font-size: 1.15rem;
+  border-radius: 14px;
+}
+
+html.standalone-android.device-tv .cs-ah-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 18px;
+}
+
+html.standalone-android.device-tv .cs-ah-sub-grid.cs-ah-sub-dense {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html.standalone-android.device-tv .cs-ah-track-card {
+  min-height: 92px;
+  padding: 20px 24px;
+  border-radius: 20px;
+}
+
+html.standalone-android.device-tv .cs-ah-track-name {
+  font-size: 1.32rem;
+}
+
+/* TV Track Hub: Clean 2-column Chapter Titles Grid */
+html.standalone-android.device-tv .cs-android-track-h1 {
+  font-size: 1.75rem !important;
+}
+
+html.standalone-android.device-tv .cs-android-ch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html.standalone-android.device-tv .cs-android-ch-row {
+  min-height: 74px;
+  padding: 16px 20px;
+  border-radius: 18px;
+}
+
+html.standalone-android.device-tv .cs-android-ch-num {
+  min-width: 44px;
+  height: 44px;
+  font-size: 1.12rem;
+}
+
+html.standalone-android.device-tv .cs-android-ch-title {
+  font-size: 1.22rem;
+}
+
+/* Android Safe-Area Fit for Dictionary (Glossary), Formula Sheets & Floating Calculator */
+html.standalone-android .glossary-overlay,
+html.standalone-android .formula-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100vw;
+  padding: calc(10px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom) + var(--ime-bottom)) calc(10px + var(--safe-left));
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  z-index: 99998;
+}
+
+html.standalone-android .glossary-modal,
+html.standalone-android .formula-modal {
+  width: 100%;
+  max-width: min(860px, 100%);
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.standalone-android.device-mobile .glossary-modal,
+html.standalone-android.device-mobile .formula-modal {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+html.standalone-android .glossary-header,
+html.standalone-android .formula-header {
+  padding: 10px 14px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+html.standalone-android .glossary-title,
+html.standalone-android .formula-title {
+  font-size: 1rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+html.standalone-android .glossary-close,
+html.standalone-android .formula-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html.standalone-android .glossary-search-wrap,
+html.standalone-android .formula-tabs-wrap {
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+
+html.standalone-android .glossary-filters,
+html.standalone-android .formula-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+  max-width: 100%;
+}
+
+html.standalone-android .glossary-filter-pill,
+html.standalone-android .formula-tab-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 38px;
+}
+
+html.standalone-android .glossary-body,
+html.standalone-android .formula-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+html.standalone-android .formula-cards-grid,
+html.standalone-android.device-mobile .glossary-body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+html.standalone-android .glossary-card,
+html.standalone-android .formula-card,
+html.standalone-android .formula-card-content,
+html.standalone-android .glossary-card-top,
+html.standalone-android .formula-card-head {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+html.standalone-android #calc-container {
+  height: auto;
+  min-height: min(70dvh, 520px);
+}

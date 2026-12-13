@@ -9,4 +9,4 @@ title: "ClipSAT · Math by Mr. Mohamed Abdallah"
 description: "ClipSAT – Free bilingual math & Qiyas across 38 tracks, 369 chapters (738 EN & AR pages), 59,809 verified questions, 3,694 interactive activities, 495 topic worksheets, and 990 printable PDFs by Mr. Mohamed Abdallah"
 isRtl: false
 ---
-{% include "tracks/home.html" %}
+{% if siteConfig and siteConfig.standaloneAndroid %}{% include "tracks/android-home.njk" %}{% else %}{% include "tracks/home.html" %}{% endif %}

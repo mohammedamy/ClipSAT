@@ -1080,9 +1080,9 @@
       var allowedTracks = {
         'reveal-precalc':   ['algebra', 'geo', 'alg2', 'precalc', 'calculus'],
         'cambridge-igcse':  ['algebra', 'geo', 'igcse', 'edexcel', 'edexcel-4ma1-f', 'edexcel-4ma1-h', 'edexcel-4xma1', 'edexcel-4mb1', 'edexcel-4pm1', 'addmath', 'aslevel', 'a2level', 'alevel-p1', 'alevel-p2', 'alevel-p3', 'alevel-m', 'alevel-s1', 'alevel-s2', 'olympiad'],
-        'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2', 'apab', 'apbc', 'appc', 'apstats', 'gmat'],
+        'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'satrw', 'act', 'acter', 'act2', 'act2l2', 'est', 'estlw', 'est2', 'est2l2', 'apab', 'apbc', 'appc', 'apstats', 'gmat'],
         'ib-diploma':       ['algebra', 'geo', 'alg2', 'precalc', 'calculus', 'ibsl', 'ibhl', 'ib-myp', 'ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'ib-ai-hl', 'ib-hl-p3', 'olympiad'],
-        'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'est', 'est2', 'est2l2', 'olympiad'],
+        'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'est', 'estlw', 'est2', 'est2l2', 'olympiad'],
         'university-stem':  ['precalc', 'calculus', 'mvc', 'linalg', 'odes', 'mathai', 'apab', 'apbc', 'apstats', 'olympiad']
       }[val] || [];
       railLinks.forEach(function(link) {
