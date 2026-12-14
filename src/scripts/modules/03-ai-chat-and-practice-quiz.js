@@ -169,9 +169,12 @@
   function _isCloudSignedIn(){
     return !!(window.ClipSATCloud && typeof window.ClipSATCloud.isSignedIn === 'function' && window.ClipSATCloud.isSignedIn());
   }
+  function _cT(k, fb){ return (window.i18n && window.i18n.t) ? window.i18n.t(k, fb) : fb; }
+  function _isArUI(){ return (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar') || window.CLIPSAT_LOCALE === 'ar'; }
   function _updateAiQuotaUI(){
     if(!_chatUIReady || !panel) return;
     var signedIn=_isCloudSignedIn();
+    var ar=_isArUI();
     var guestBanner=document.getElementById('chatGuestBanner');
     if(guestBanner) guestBanner.hidden=signedIn;
     var used=_getAiDailyUsed();
@@ -180,11 +183,11 @@
     var subEl=panel.querySelector ? panel.querySelector('.chat-title .chat-sub') : null;
     if(subEl){
       subEl.textContent = signedIn
-        ? ('AI math assistant \u00B7 '+left+'/'+cap+' credits left today (photo/PDF = '+AI_ATTACH_COST+')')
-        : 'Guest demo (2 free tries) \u00B7 Sign in free for 20/day';
+        ? _cT('chat.subSigned', 'AI math assistant \u00B7 '+left+'/'+cap+' credits left today (photo/PDF = '+AI_ATTACH_COST+')').replace('{left}', left).replace('{cap}', cap).replace('{cost}', AI_ATTACH_COST)
+        : _cT('chat.subGuest', 'Guest demo (2 free tries) \u00B7 Sign in free for 20/day');
     }
     var footEl=panel.querySelector ? panel.querySelector('.chat-foot') : null;
-    if(footEl) footEl.textContent='AI-generated; may contain errors; not a substitute for teacher guidance. '+_aiLimitSummary(false)+'.';
+    if(footEl) footEl.textContent = _cT('chat.foot', 'AI-generated; may contain errors; not a substitute for teacher guidance. {summary}.').replace('{summary}', _aiLimitSummary(ar));
   }
   if(typeof document !== 'undefined' && document && typeof document.addEventListener === 'function'){
     document.addEventListener('clipsat:auth-changed', _updateAiQuotaUI);
@@ -437,9 +440,10 @@
   }
   function greet(){
     if(greeted) return; greeted=true;
-    addMsg('bot',"Hi, I'm the **ClipSAT AI Tutor** \u2014 your interactive AI math assistant (" + _aiLimitSummary(false).toLowerCase() + "). Ask me about any problem, or attach/snap a photo, PDF, or DOCX question and I'll walk you through it step by step.");
+    var ar=_isArUI();
+    addMsg('bot', _cT('chat.greet', "Hi, I'm the **ClipSAT AI Tutor** \u2014 your interactive AI math assistant ({summary}). Ask me about any problem, or attach/snap a photo, PDF, or DOCX question and I'll walk you through it step by step.").replace('{summary}', _aiLimitSummary(ar)));
     var chips=document.createElement('div'); chips.className='chat-chips';
-    ["Solve x\u00B2 \u2212 5x + 6 = 0","Explain the chain rule","How do I find a line of best fit?"].forEach(function(q){
+    [_cT('chat.chip1', "Solve x\u00B2 \u2212 5x + 6 = 0"), _cT('chat.chip2', "Explain the chain rule"), _cT('chat.chip3', "How do I find a line of best fit?")].forEach(function(q){
       var c=document.createElement('button'); c.type='button'; c.className='chat-chip'; c.textContent=q;
       c.addEventListener('click',function(){ input.value=q; sendMsg(); });
       chips.appendChild(c);
@@ -1693,7 +1697,7 @@ window.launchPracticeQuiz=function(mistake){
         history.push({role:'assistant', content: demoText});
         var ctaWrap=document.createElement('div');
         ctaWrap.style.marginTop='8px';
-        ctaWrap.innerHTML='<button type="button" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" style="padding:6px 14px;background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.84em;font-weight:600">☁️ Sign in free for 20 daily AI solutions</button>';
+        ctaWrap.innerHTML='<button type="button" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" style="padding:6px 14px;background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.84em;font-weight:600">' + _cT('chat.signInCta20', '☁️ Sign in free for 20 daily AI solutions') + '</button>';
         demoNode.appendChild(ctaWrap);
         body.scrollTop=body.scrollHeight;
         input.focus();
@@ -1727,10 +1731,10 @@ window.launchPracticeQuiz=function(mistake){
       typing.remove();
       /* Build clickable/formatted error blocks via raw DOM (fmt() escapes HTML). */
       if(e&&e.message==='NOT_SIGNED_IN'){
-        var signInMsg=addMsg('bot','🔒 Sign in to use ClipSAT AI Tutor — it\'s free and only takes an email code.');
+        var signInMsg=addMsg('bot', _cT('chat.signInPrompt', '🔒 Sign in to use ClipSAT AI Tutor — it\'s free and only takes an email code.'));
         var signInExtra=document.createElement('div');
         signInExtra.style.marginTop='8px';
-        signInExtra.innerHTML='<button onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" style="padding:6px 14px;background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em;font-weight:600">☁️ Sign in for free</button>';
+        signInExtra.innerHTML='<button onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" style="padding:6px 14px;background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em;font-weight:600">' + _cT('chat.signInCtaFree', '☁️ Sign in for free') + '</button>';
         signInMsg.appendChild(signInExtra); body.scrollTop=body.scrollHeight;
       } else {
         var em=e&&e.message?e.message:'unknown';
@@ -1750,7 +1754,7 @@ window.launchPracticeQuiz=function(mistake){
         } else {
           hint=' — the AI service returned an error. Please try again in a moment.';
         }
-        var errMsg=addMsg('bot','⚠️ AI error:');
+        var errMsg=addMsg('bot', _cT('chat.errPrefix', '⚠️ AI error:'));
         var errExtra=document.createElement('div');
         errExtra.style.marginTop='4px'; errExtra.style.fontSize='.9em';
         errExtra.innerHTML='<code>'+escHtml(em)+'</code>'+hint;

@@ -5,88 +5,24 @@
           <img class="site-logo-img" src="/clipsat-mark-header.png" alt="ClipSAT Logo" width="128" height="144">
           <span class="name">ClipSAT</span>
         </div>
-        <p data-i18n="foot.tagline">Comprehensive, exam-aligned mathematics for Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT) — taught by Mr. Mohamed Abdallah.</p>
+        <p data-i18n="foot.tagline">{{ 'منصة تعليمية شاملة للرياضيات والعلوم واللغات ومطابقة لمعايير الاختبارات الوطنية السعودية (القدرات، التحصيلي) والمسارات الدولية (AP، كامبريدج، IB، SAT، ACT، EST، GMAT) — إعداد أ. محمد عبد الله.' if _isAr else 'Comprehensive Math, Sciences &amp; Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.' }}</p>
       </div>
       {% set _lPfx = '/ar' if _isAr else '' %}
       <div class="foot-links-col">
-        <div class="foot-col-head" data-i18n="foot.explore">Explore</div>
+        <div class="foot-col-head" data-i18n="foot.explore">{{ 'استكشف' if _isAr else 'Explore' }}</div>
         {% if trackId == 'home' %}
-        <a href="{{ _lPfx }}/calculus/">Calculus</a> ·
-        <a href="{{ _lPfx }}/precalc/">Precalculus</a> ·
-        <a href="{{ _lPfx }}/algebra/">Algebra</a> ·
-        <a href="{{ _lPfx }}/alg2/">Algebra 2</a> ·
-        <a href="{{ _lPfx }}/geo/">Geometry</a> ·
-        <a href="{{ _lPfx }}/linalg/">Linear Algebra</a> ·
-        <a href="{{ _lPfx }}/mvc/">Multivariable Calculus</a> ·
-        <a href="{{ _lPfx }}/odes/">Differential Equations</a> ·
-        <a href="{{ _lPfx }}/mathai/">Math for AI &amp; Data Science</a> ·
-        <a href="{{ _lPfx }}/qudrat/">GAT Qudrat Quant</a> ·
-        <a href="{{ _lPfx }}/qudratv/">GAT Qudrat Verbal</a> ·
-        <a href="{{ _lPfx }}/pgat/">PGAT Quant</a> ·
-        <a href="{{ _lPfx }}/pgatv/">PGAT Verbal &amp; Critical</a> ·
-        <a href="{{ _lPfx }}/gaten/">GAT English</a> ·
-        <a href="{{ _lPfx }}/tahsili/">SAAT Tahsili Math</a> ·
-        <a href="{{ _lPfx }}/tahphys/">SAAT Physics</a> ·
-        <a href="{{ _lPfx }}/tahchem/">SAAT Chemistry</a> ·
-        <a href="{{ _lPfx }}/tahbio/">SAAT Biology</a> ·
-        <a href="{{ _lPfx }}/sat/">Digital SAT Math</a> ·
-        <a href="{{ _lPfx }}/satrw/">Digital SAT R&amp;W</a> ·
-        <a href="{{ _lPfx }}/act/">ACT Math</a> ·
-        <a href="{{ _lPfx }}/acter/">ACT English &amp; Reading</a> ·
-        <a href="{{ _lPfx }}/act2/">ACT II Level 1</a> ·
-        <a href="{{ _lPfx }}/act2l2/">ACT II Level 2</a> ·
-        <a href="{{ _lPfx }}/act2phys/">ACT II Physics</a> ·
-        <a href="{{ _lPfx }}/act2chem/">ACT II Chemistry</a> ·
-        <a href="{{ _lPfx }}/act2bio/">ACT II Biology</a> ·
-        <a href="{{ _lPfx }}/gmat/">GMAT Focus Quant</a> ·
-        <a href="{{ _lPfx }}/gmatdi/">GMAT Focus Data Insights</a> ·
-        <a href="{{ _lPfx }}/gmatvr/">GMAT Focus Verbal</a> ·
-        <a href="{{ _lPfx }}/est/">EST I Math</a> ·
-        <a href="{{ _lPfx }}/estlw/">EST I Literacy</a> ·
-        <a href="{{ _lPfx }}/est2/">EST II Level 1</a> ·
-        <a href="{{ _lPfx }}/est2l2/">EST II Level 2</a> ·
-        <a href="{{ _lPfx }}/est2phys/">EST II Physics</a> ·
-        <a href="{{ _lPfx }}/est2chem/">EST II Chemistry</a> ·
-        <a href="{{ _lPfx }}/est2bio/">EST II Biology</a> ·
-        <a href="{{ _lPfx }}/aslevel/">AS Level</a> ·
-        <a href="{{ _lPfx }}/a2level/">A2 Level</a> ·
-        <a href="{{ _lPfx }}/alevel-p1/">Pure 1 (P1)</a> ·
-        <a href="{{ _lPfx }}/alevel-p2/">Pure 2 (P2)</a> ·
-        <a href="{{ _lPfx }}/alevel-p3/">Pure 3 &amp; 4 (P3)</a> ·
-        <a href="{{ _lPfx }}/alevel-m/">Mechanics (M)</a> ·
-        <a href="{{ _lPfx }}/alevel-s1/">Statistics 1 (S1)</a> ·
-        <a href="{{ _lPfx }}/alevel-s2/">Statistics 2 (S2)</a> ·
-        <a href="{{ _lPfx }}/igcse/">IGCSE 0580</a> ·
-        <a href="{{ _lPfx }}/edexcel/">Edexcel IGCSE Suite</a> ·
-        <a href="{{ _lPfx }}/edexcel-4ma1-f/">Edexcel 4MA1 Foundation</a> ·
-        <a href="{{ _lPfx }}/edexcel-4ma1-h/">Edexcel 4MA1 Higher</a> ·
-        <a href="{{ _lPfx }}/edexcel-4xma1/">Edexcel Modular 4XMA1</a> ·
-        <a href="{{ _lPfx }}/edexcel-4mb1/">Edexcel Math B 4MB1</a> ·
-        <a href="{{ _lPfx }}/edexcel-4pm1/">Edexcel Further Pure 4PM1</a> ·
-        <a href="{{ _lPfx }}/addmath/">Add Math 0606</a> ·
-        <a href="{{ _lPfx }}/ibsl/">IB Math SL (AA/AI)</a> ·
-        <a href="{{ _lPfx }}/ibhl/">IB Math HL (AA/AI)</a> ·
-        <a href="{{ _lPfx }}/ib-myp/">IB MYP (Std &amp; Ext)</a> ·
-        <a href="{{ _lPfx }}/ib-aa-sl/">IB AA SL</a> ·
-        <a href="{{ _lPfx }}/ib-ai-sl/">IB AI SL</a> ·
-        <a href="{{ _lPfx }}/ib-aa-hl/">IB AA HL</a> ·
-        <a href="{{ _lPfx }}/ib-ai-hl/">IB AI HL</a> ·
-        <a href="{{ _lPfx }}/ib-hl-p3/">IB HL Paper 3</a> ·
-        <a href="{{ _lPfx }}/apab/">AP Calculus AB</a> ·
-        <a href="{{ _lPfx }}/apbc/">AP Calculus BC</a> ·
-        <a href="{{ _lPfx }}/appc/">AP Precalculus</a> ·
-        <a href="{{ _lPfx }}/apstats/">AP Statistics</a> ·
-        <a href="{{ _lPfx }}/olympiad/">Olympiad Math</a> ·
+        {% for cat in tracksManifest.navTree %}{% for grp in cat.groups %}{% for tr in grp.tracks %}<a href="{{ _lPfx }}/{{ tr.id }}/">{{ tr.ar if _isAr else tr.en }}</a> ·
+        {% endfor %}{% endfor %}{% endfor %}
         {% endif %}
-        <a href="{{ _lPfx }}/" data-i18n="foot.all-courses">All courses</a> ·
-        <a href="{{ _lPfx }}/calculator/" data-i18n="nav.calculator">Calculator</a>{% if not (siteConfig and siteConfig.standaloneAndroid) %} ·
-        <a href="https://wa.me/966597688647" target="_blank" rel="noopener">WhatsApp</a> ·
-        <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">Telegram</a> ·
-        <a href="mailto:admin@clipsat.org?subject=ClipSAT%20feedback" class="foot-report" data-i18n="foot.report">🐛 Report an error or suggestion</a> ·
-        <a href="https://paypal.me/mohammedamy" target="_blank" rel="noopener" class="foot-paypal">☕ Support via PayPal</a>{% endif %}
+        <a href="{{ _lPfx }}/" data-i18n="foot.all-courses">{{ 'كل المقررات' if _isAr else 'All courses' }}</a> ·
+        <a href="{{ _lPfx }}/calculator/" data-i18n="nav.calculator">{{ 'الآلة الحاسبة' if _isAr else 'Calculator' }}</a>{% if not (siteConfig and siteConfig.standaloneAndroid) %} ·
+        <a href="https://wa.me/966597688647" target="_blank" rel="noopener">{{ 'واتساب' if _isAr else 'WhatsApp' }}</a> ·
+        <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">{{ 'تيليجرام' if _isAr else 'Telegram' }}</a> ·
+        <a href="mailto:admin@clipsat.org?subject=ClipSAT%20feedback" class="foot-report" data-i18n="foot.report">{{ '🐛 الإبلاغ عن خطأ أو اقتراح' if _isAr else '🐛 Report an error or suggestion' }}</a> ·
+        <a href="https://paypal.me/mohammedamy" target="_blank" rel="noopener" class="foot-paypal" data-i18n="foot.paypal">{{ '☕ ادعمنا عبر PayPal' if _isAr else '☕ Support via PayPal' }}</a>{% endif %}
       </div>
       <div class="foot-links-col">
-        <div class="foot-col-head" data-i18n="foot.legal">About &amp; Legal</div>
+        <div class="foot-col-head" data-i18n="foot.legal">{{ 'حول المنصة والقانونية' if _isAr else 'About &amp; Legal' }}</div>
         {% if siteConfig and siteConfig.standaloneAndroid %}
         <a href="#about-privacy" onclick="window.openAboutPrivacyModal&&window.openAboutPrivacyModal();return false;">{{ 'حول التطبيق والخصوصية (100% بدون إنترنت)' if _isAr else 'About &amp; Privacy (100% Offline)' }}</a> ·
         <a href="/rigor-standard.html" data-i18n="foot.rigor">Rigor Standard</a> ·

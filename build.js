@@ -34,6 +34,8 @@ const csso = require('csso');
 const IS_STANDALONE_ANDROID = process.env.CLIPSAT_STANDALONE_ANDROID === '1';
 const ASSET_ROOT = IS_STANDALONE_ANDROID ? '_android_public' : 'public';
 const standaloneHelpers = IS_STANDALONE_ANDROID ? require('./scripts/standalone-build-helpers') : null;
+const { NAV_TREE_DATA, getRouteUrlMap } = require('./src/_data/navTreeData');
+const { computeTracksManifest } = require('./src/_data/tracksManifest');
 
 // ─── Site config ──────────────────────────────────────────────────────────────
 // Base path — served at the clipsat.org root, so this is empty. Was
@@ -62,6 +64,9 @@ function write(filePath, content) {
 }
 
 console.log('\nClipSAT build.js\n');
+
+const _tracksManifest = computeTracksManifest(ROOT);
+write(path.join(ROOT, ASSET_ROOT, 'data', 'tracks-manifest.json'), JSON.stringify(_tracksManifest));
 
 // Clean _site/ before rebuild so stale pre-offload binaries or old paginated routes never accumulate
 const SITE_OUT_DIR = path.join(ROOT, process.env.CLIPSAT_OUT_DIR || (IS_STANDALONE_ANDROID ? '_site_android' : '_site'));
@@ -567,207 +572,33 @@ const combinedShellSrc = [
     }));
   }
 
-  const NAV_TREE_DATA = [
-    {
-      id: 'exams',
-      en: 'Standardized & National Exams',
-      ar: 'الاختبارات المعيارية والوطنية',
-      groups: [
-        {
-          id: 'us-exams',
-          en: 'Digital SAT (Math & English)',
-          ar: 'اختبار SAT الرقمي (رياضيات وإنجليزي)',
-          paired: true,
-          tracks: [
-            { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'SAT الرقمي — رياضيات' },
-            { id: 'satrw', code: 'SAT-RW', en: 'Digital SAT R&W', ar: 'SAT الرقمي — إنجليزي (R&W)', rw: true }
-          ]
-        },
-        {
-          id: 'act-exams',
-          en: 'ACT, ACT II & GMAT™ Focus',
-          ar: 'اختبارات ACT و ACT II و GMAT™ Focus',
-          paired: true,
-          tracks: [
-            { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'ACT — رياضيات' },
-            { id: 'acter', code: 'ACT-ER', en: 'ACT English & Reading', ar: 'ACT — إنجليزي وقراءة', rw: true },
-            { id: 'act2', code: 'ACT-L1', en: 'ACT II Math Level 1', ar: 'اختبار ACT II المستوى 1' },
-            { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' },
-            { id: 'act2phys', code: 'ACT-PHY', en: 'ACT II Physics', ar: 'ACT II — الفيزياء' },
-            { id: 'act2chem', code: 'ACT-CHM', en: 'ACT II Chemistry', ar: 'ACT II — الكيمياء' },
-            { id: 'act2bio', code: 'ACT-BIO', en: 'ACT II Biology', ar: 'ACT II — الأحياء' },
-            { id: 'gmat', code: 'GMAT-QR', en: 'GMAT™ Focus Quantitative Reasoning', ar: 'GMAT™ Focus — الاستدلال الكمي' },
-            { id: 'gmatdi', code: 'GMAT-DI', en: 'GMAT™ Focus Data Insights', ar: 'GMAT™ Focus — تحليل البيانات' },
-            { id: 'gmatvr', code: 'GMAT-VR', en: 'GMAT™ Focus Verbal Reasoning', ar: 'GMAT™ Focus — الاستدلال اللفظي', rw: true }
-          ]
-        },
-        {
-          id: 'est-exams',
-          en: 'EST I & EST II Subject Tests',
-          ar: 'اختبارات EST I و EST II للمواد',
-          paired: true,
-          tracks: [
-            { id: 'est', code: 'EST', en: 'EST I Math', ar: 'EST I — رياضيات' },
-            { id: 'estlw', code: 'EST-RW', en: 'EST I Literacy (R&W)', ar: 'EST I — إنجليزي (قراءة وكتابة)', rw: true },
-            { id: 'est2', code: 'EST-L1', en: 'EST II Math Level 1', ar: 'اختبار EST II المستوى 1' },
-            { id: 'est2l2', code: 'EST-L2', en: 'EST II Math Level 2', ar: 'اختبار EST II المستوى 2' },
-            { id: 'est2phys', code: 'EST-PHY', en: 'EST II Physics', ar: 'EST II — الفيزياء' },
-            { id: 'est2chem', code: 'EST-CHM', en: 'EST II Chemistry', ar: 'EST II — الكيمياء' },
-            { id: 'est2bio', code: 'EST-BIO', en: 'EST II Biology', ar: 'EST II — الأحياء' }
-          ]
-        },
-        {
-          id: 'saudi-qiyas',
-          en: 'Saudi ETEC / Qiyas',
-          ar: 'اختبارات قياس الوطنية',
-          tracks: [
-            { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat', ar: 'اختبار القدرات العامة (كمي)' },
-            { id: 'qudratv', code: 'QUDRAT-V', en: 'GAT Qudrat Verbal', ar: 'القدرات العامة — القسم اللفظي' },
-            { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili Math', ar: 'التحصيلي — رياضيات' },
-            { id: 'tahphys', code: 'SAAT-PHY', en: 'SAAT Physics', ar: 'التحصيلي — فيزياء' },
-            { id: 'tahchem', code: 'SAAT-CHM', en: 'SAAT Chemistry', ar: 'التحصيلي — كيمياء' },
-            { id: 'tahbio', code: 'SAAT-BIO', en: 'SAAT Biology', ar: 'التحصيلي — أحياء' },
-            { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين (كمي)' },
-            { id: 'pgatv', code: 'PGAT-V', en: 'PGAT Verbal & Critical', ar: 'قدرات الجامعيين — القسم اللفظي' },
-            { id: 'gaten', code: 'QIYAS-EN', en: 'English GAT & SAAT', ar: 'قدرات وتحصيلي بالإنجليزية' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'intl',
-      en: 'International Curricula',
-      ar: 'المناهج الدولية',
-      groups: [
-        {
-          id: 'ap-courses',
-          en: 'College Board AP®',
-          ar: 'مقررات AP المتقدمة',
-          tracks: [
-            { id: 'apab', code: 'AP-AB', en: 'AP Calculus AB', ar: 'تفاضل وتكامل AP AB' },
-            { id: 'apbc', code: 'AP-BC', en: 'AP Calculus BC', ar: 'تفاضل وتكامل AP BC' },
-            { id: 'appc', code: 'AP-PC', en: 'AP Precalculus', ar: 'ما قبل التفاضل AP' },
-            { id: 'apstats', code: 'AP-STAT', en: 'AP Statistics', ar: 'الإحصاء المتقدم AP' }
-          ]
-        },
-        {
-          id: 'uk-edexcel',
-          en: 'Pearson Edexcel IGCSE Math',
-          ar: 'مناهج إدكسل الدولية IGCSE',
-          tracks: [
-            { id: 'edexcel-4ma1-f', code: '4MA1-F', en: 'Edexcel 4MA1 — Foundation (1F/2F)', ar: 'إدكسل 4MA1 — التأسيسي (1F/2F)' },
-            { id: 'edexcel-4ma1-h', code: '4MA1-H', en: 'Edexcel 4MA1 — Higher (1H/2H)', ar: 'إدكسل 4MA1 — المتقدم (1H/2H)' },
-            { id: 'edexcel-4xma1', code: '4XMA1', en: 'Edexcel 4XMA1 — Modular (4WM1/2)', ar: 'إدكسل المعياري 4XMA1' },
-            { id: 'edexcel-4mb1', code: '4MB1', en: 'Edexcel IGCSE Math B (4MB1)', ar: 'إدكسل الدولية رياضيات B' },
-            { id: 'edexcel-4pm1', code: '4PM1', en: 'Edexcel Further Pure (4PM1)', ar: 'إدكسل البحتة الإضافية 4PM1' },
-            { id: 'edexcel', code: 'EDEXCEL', en: 'Edexcel IGCSE — All-in-One Hub', ar: 'المركز الشامل لإدكسل IGCSE' }
-          ]
-        },
-        {
-          id: 'uk-cambridge',
-          en: 'Cambridge IGCSE',
-          ar: 'مناهج كامبريدج IGCSE',
-          tracks: [
-            { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580' },
-            { id: 'addmath', code: '0606', en: 'Cambridge Additional Math 0606', ar: 'كامبريدج الإضافية 0606' }
-          ]
-        },
-        {
-          id: 'uk-alevel',
-          en: 'A-Level · AS & AL2 (P1–P3, M, S1–S2)',
-          ar: 'المستوى المتقدم A-Level (A.S. و AL2)',
-          tracks: [
-            { id: 'aslevel', code: 'A.S.', en: 'AS Level Math (9709 & IAL)', ar: 'المستوى التكميلي A.S. (P1·P2·M·S1)' },
-            { id: 'a2level', code: 'AL2', en: 'A2 Level Math (9709 & IAL)', ar: 'المستوى المتقدم AL2 (P3·M·S2)' },
-            { id: 'alevel-p1', code: 'P1', en: 'Pure 1 (9709/1 · WMA11)', ar: 'البحتة 1 (P1 · WMA11)' },
-            { id: 'alevel-p2', code: 'P2', en: 'Pure 2 (9709/2 · WMA12)', ar: 'البحتة 2 (P2 · WMA12)' },
-            { id: 'alevel-p3', code: 'P3', en: 'Pure 3 & 4 (9709/3 · WMA13/14)', ar: 'البحتة 3 و 4 (P3 · WMA13/14)' },
-            { id: 'alevel-m', code: 'M', en: 'Mechanics (9709/4 · WME01/02)', ar: 'الميكانيكا (M · WME01/02)' },
-            { id: 'alevel-s1', code: 'S1', en: 'Statistics 1 (9709/5 · WST01)', ar: 'الإحصاء 1 (S1 · WST01)' },
-            { id: 'alevel-s2', code: 'S2', en: 'Statistics 2 (9709/6 · WST02)', ar: 'الإحصاء 2 (S2 · WST02)' }
-          ]
-        },
-        {
-          id: 'ib-diploma',
-          en: 'IB Math (MYP · AA · AI)',
-          ar: 'البكالوريا الدولية (IB)',
-          tracks: [
-            { id: 'ibsl', code: 'IB-SL', en: 'IB Math SL (AA/AI)', ar: 'رياضيات IB المستوى القياسي SL' },
-            { id: 'ibhl', code: 'IB-HL', en: 'IB Math HL (AA/AI)', ar: 'رياضيات IB المستوى العالي HL' },
-            { id: 'ib-myp', code: 'MYP', en: 'IB MYP (Standard & Extended)', ar: 'IB MYP (عادي ومتقدم)' },
-            { id: 'ib-aa-sl', code: 'AA-SL', en: 'IB AA SL (Paper 1 & Paper 2)', ar: 'التحليل والطرق AA SL' },
-            { id: 'ib-ai-sl', code: 'AI-SL', en: 'IB AI SL (Paper 1 & Paper 2)', ar: 'التطبيقات والتفسير AI SL' },
-            { id: 'ib-aa-hl', code: 'AA-HL', en: 'IB AA HL (Papers 1, 2 & 3)', ar: 'التحليل والطرق AA HL' },
-            { id: 'ib-ai-hl', code: 'AI-HL', en: 'IB AI HL (Papers 1, 2 & 3)', ar: 'التطبيقات والتفسير AI HL' },
-            { id: 'ib-hl-p3', code: 'HL-P3', en: 'HL Paper 3 Investigations', ar: 'الورقة الثالثة HL Paper 3' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'secondary',
-      en: 'Secondary & Olympiad',
-      ar: 'المرحلة الثانوية والأولمبياد',
-      groups: [
-        {
-          id: 'sec-foundations',
-          en: 'Secondary Foundations',
-          ar: 'تأسيس المرحلة الثانوية',
-          tracks: [
-            { id: 'algebra', code: 'ALG-1', en: 'Algebra 1', ar: 'الجبر 1' },
-            { id: 'geo', code: 'GEO', en: 'Geometry', ar: 'الهندسة' },
-            { id: 'alg2', code: 'ALG-2', en: 'Algebra 2', ar: 'الجبر 2' },
-            { id: 'precalc', code: 'PRECALC', en: 'Pre-Calculus', ar: 'ما قبل التفاضل والتكامل' }
-          ]
-        },
-        {
-          id: 'contest-olympiad',
-          en: 'Olympiad & Competitions',
-          ar: 'المسابقات والأولمبياد',
-          tracks: [
-            { id: 'olympiad', code: 'NSMO', en: 'Olympiad · NSMO & KAUST', ar: 'الأولمبياد · نسما وكاوست' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'university',
-      en: 'University & Applied STEM',
-      ar: 'الرياضيات الجامعية والتطبيقية',
-      groups: [
-        {
-          id: 'univ-calc',
-          en: 'Calculus & Differential Equations',
-          ar: 'التفاضل والمعادلات التفاضلية',
-          tracks: [
-            { id: 'calculus', code: 'CALC', en: 'Calculus', ar: 'التفاضل والتكامل' },
-            { id: 'mvc', code: 'MVC', en: 'Multivariable Calculus', ar: 'تفاضل متعدد المتغيرات' },
-            { id: 'odes', code: 'ODEs', en: 'Differential Equations', ar: 'المعادلات التفاضلية' }
-          ]
-        },
-        {
-          id: 'univ-linear-ai',
-          en: 'Linear Algebra & AI Math',
-          ar: 'الجبر الخطي والذكاء الاصطناعي',
-          tracks: [
-            { id: 'linalg', code: 'LINALG', en: 'Linear Algebra', ar: 'الجبر الخطي' },
-            { id: 'mathai', code: 'MATH-AI', en: 'Math for AI & Data Science', ar: 'رياضيات الذكاء الاصطناعي' }
-          ]
-        }
-      ]
-    }
-  ];
-
   const shellModalsSrc = `(function(){
-  var m = document.getElementById('cs-study-modals-mount');
-  if (m) m.outerHTML = ${JSON.stringify(modalsHtml)};
+  var _csModalsHtml = ${JSON.stringify(modalsHtml)};
+  var _csModalsMounted = false;
+  window.__csEnsureShellModals = function(){
+    if (_csModalsMounted) return;
+    _csModalsMounted = true;
+    var m = document.getElementById('cs-study-modals-mount');
+    if (!m) return;
+    m.outerHTML = _csModalsHtml;
+    if (window.i18n && typeof window.i18n._applyToDOM === 'function') {
+      try { window.i18n._applyToDOM(); } catch(e){}
+    }
+    try { document.dispatchEvent(new CustomEvent('clipsat:modals-mounted')); } catch(e){}
+  };
   var sc = document.getElementById('cs-study-chrome-mount');
-  if (sc) sc.outerHTML = ${JSON.stringify(studyChromeHtml)};
+  if (sc && !sc.hasAttribute('hidden')) sc.outerHTML = ${JSON.stringify(studyChromeHtml)};
   var ov = document.getElementById('cs-overlays-mount');
   if (ov) ov.outerHTML = ${JSON.stringify(overlaysHtml)};
   var nm = document.getElementById('navMorePanel');
   if (nm && !nm.firstChild) nm.innerHTML = ${JSON.stringify(navMoreHtml)};
 
+  var TM = ${JSON.stringify({
+    totalTracks: _tracksManifest.totalTracks,
+    totalPathways: _tracksManifest.totalPathways,
+    totalChapters: _tracksManifest.totalChapters,
+    totalQuestions: _tracksManifest.totalBankQuestionsFmt
+  })};
   var TREE_DATA = ${JSON.stringify(NAV_TREE_DATA)};
   var TRACK_IDX = {};
   (function(){
@@ -890,7 +721,7 @@ const combinedShellSrc = [
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? 'تصفية الـ 58 مسارًا…' : 'Filter all 58 courses…';
+      var filterPh = ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…');
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -918,7 +749,7 @@ const combinedShellSrc = [
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? 'الصفحة الرئيسية · نظرة عامة (58 مسارًا)' : 'Overview · All 58 Tracks';
+      var homeLabel = ar ? ('الصفحة الرئيسية · نظرة عامة (' + TM.totalTracks + ' مسارًا)') : ('Overview · All ' + TM.totalTracks + ' Tracks');
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -1005,18 +836,17 @@ const combinedShellSrc = [
         if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
         var flt = panel.querySelector('.nav-tree-filter');
         if (flt) {
-          flt.setAttribute('placeholder', ar ? 'تصفية الـ 31 مسارًا…' : 'Filter all 31 courses…');
+          flt.setAttribute('placeholder', ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…'));
         }
       }
       renderTreeBody(panel.querySelector('.nav-tree-scroll'));
     }
 
-    function syncMobileTree(){
+    function updateMobileTriggerLabel(){
       var mobileWrap = document.getElementById('navTreeMobile');
       if (!mobileWrap) return;
       var ar = _isArLocale();
       var mobBtn = mobileWrap.querySelector('.nav-tree-mobile-btn');
-      var mobPanel = mobileWrap.querySelector('.nav-tree-mobile-body');
       var meta = TRACK_IDX[state.activeTrack];
       if (mobBtn) {
         var lblEl = mobBtn.querySelector('.nav-tree-mobile-lbl');
@@ -1024,6 +854,14 @@ const combinedShellSrc = [
           lblEl.textContent = (ar ? 'المسار: ' : 'Course: ') + (meta ? (ar ? meta.track.ar : meta.track.en) : (ar ? 'نظرة عامة' : 'Overview'));
         }
       }
+    }
+
+    function syncMobileTree(){
+      updateMobileTriggerLabel();
+      var mobileWrap = document.getElementById('navTreeMobile');
+      if (!mobileWrap) return;
+      var ar = _isArLocale();
+      var mobPanel = mobileWrap.querySelector('.nav-tree-mobile-body');
       if (mobPanel) {
         if (!mobPanel.querySelector('.nav-tree-scroll')) {
           mobPanel.innerHTML = buildTreeShell('mob', 'navTreeMobileFilter');
@@ -1031,7 +869,7 @@ const combinedShellSrc = [
           var expBtn = mobPanel.querySelector('.nav-tree-expall');
           if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
           var flt = mobPanel.querySelector('.nav-tree-filter');
-          if (flt) flt.setAttribute('placeholder', ar ? 'تصفية الـ 43 مسارًا…' : 'Filter all 43 courses…');
+          if (flt) flt.setAttribute('placeholder', ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…'));
         }
         renderTreeBody(mobPanel.querySelector('.nav-tree-scroll'));
       }
@@ -1039,8 +877,10 @@ const combinedShellSrc = [
 
     function renderAll(){
       updateTrigger();
-      renderPanel();
-      syncMobileTree();
+      updateMobileTriggerLabel();
+      if (!panel.hidden) renderPanel();
+      var mobPanel = document.querySelector('#navTreeMobile .nav-tree-mobile-body');
+      if (mobPanel && !mobPanel.hidden) syncMobileTree();
     }
 
     function closePanel(restoreFocus){
@@ -1054,6 +894,13 @@ const combinedShellSrc = [
 
     function openPanel(){
       if (typeof window.closeNavMorePanel === 'function') window.closeNavMorePanel();
+      var mobPanel = document.querySelector('#navTreeMobile .nav-tree-mobile-body');
+      if (mobPanel) {
+        mobPanel.hidden = true;
+        mobPanel.innerHTML = '';
+        var mobBtn = document.getElementById('navTreeMobileBtn');
+        if (mobBtn) mobBtn.setAttribute('aria-expanded', 'false');
+      }
       renderPanel();
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
@@ -1248,13 +1095,19 @@ const combinedShellSrc = [
           var open = mobPanelEl.hidden;
           mobPanelEl.hidden = !open;
           mobBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (open) syncMobileTree();
+          if (open) {
+            panel.hidden = true;
+            panel.innerHTML = '';
+            btn.setAttribute('aria-expanded', 'false');
+            syncMobileTree();
+          }
         });
         handleTreeInteraction(mobPanelEl, true);
       }
     }
 
-    renderAll();
+    updateTrigger();
+    updateMobileTriggerLabel();
 
     document.addEventListener('clipsat:view-change', function(ev){
       var v = ev && ev.detail && ev.detail.view;
@@ -1295,14 +1148,7 @@ const combinedShellSrc = [
 
   window.__csInitRouteNav = function(_origShowView) {
     var BASE = '';
-    var URLS = {
-      calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
-      igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',tahphys:'tahphys',tahchem:'tahchem',tahbio:'tahbio',
-      sat:'sat',satrw:'satrw',act:'act',acter:'acter',aslevel:'aslevel',a2level:'a2level',
-      est:'est',estlw:'estlw',est2:'est2',est2l2:'est2l2',est2phys:'est2phys',est2chem:'est2chem',est2bio:'est2bio',act2:'act2',act2l2:'act2l2',act2phys:'act2phys',act2chem:'act2chem',act2bio:'act2bio',gmat:'gmat',gmatdi:'gmatdi',gmatvr:'gmatvr',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
-      appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
-      addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
-    };
+    var URLS = ${JSON.stringify(getRouteUrlMap())};
     var CURRENT = window.CLIPSAT_TRACK || 'home';
     var ACTIVE_CH = window.CLIPSAT_CHAPTER_ID || '';
     var IS_AR_ROUTE = window.CLIPSAT_LOCALE === 'ar';
@@ -1379,21 +1225,21 @@ const combinedShellSrc = [
 const REQUIRED_SHELL_MARKERS = [
   'data-curriculum="olympiad"',
   'data-curriculum="univ"',
-  'href="/calculus/"', 'href="/algebra/"', 'href="/apab/"', 'href="/apbc/"',
-  'href="/igcse/"', 'href="/alg2/"', 'href="/geo/"', 'href="/qudrat/"',
-  'href="/tahsili/"', 'href="/sat/"', 'href="/act/"', 'href="/aslevel/"',
-  'href="/a2level/"', 'href="/est/"', 'href="/est2/"', 'href="/est2l2/"',
-  'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
-  'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
-  'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"', 'href="/gmatdi/"', 'href="/gmatvr/"', 'href="/est2phys/"', 'href="/est2chem/"', 'href="/est2bio/"', 'href="/act2phys/"', 'href="/act2chem/"', 'href="/act2bio/"', 'href="/satrw/"', 'href="/acter/"', 'href="/estlw/"',
+  'tracksManifest.navTree',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
-  const lPfxMarker = marker.startsWith('href="/') ? marker.replace('href="/', 'href="{{ _lPfx }}/') : null;
-  if (!combinedShellSrc.includes(marker) && (!lPfxMarker || !combinedShellSrc.includes(lPfxMarker))) {
+  if (!combinedShellSrc.includes(marker)) {
     throw new Error(`Modular shell missing required marker: ${marker}`);
   }
 });
+{
+  const navLeafSet = new Set(require('./src/_data/navTreeData').getAllNavLeaves().map((l) => l.id));
+  for (const tid of Object.keys(_tracksManifest.tracksById)) {
+    if (!navLeafSet.has(tid)) {
+      throw new Error(`navTreeData missing canonical track: ${tid}`);
+    }
+  }
+}
 console.log(`  ✓  Verified ${REQUIRED_TEMPLATES.length} canonical templates & ${REQUIRED_SHELL_MARKERS.length} shell markers`);
 
 console.log('\n── Step 6: Copy worksheet topic JSON for Google Forms ──');
@@ -1540,7 +1386,7 @@ if (fs.existsSync(BANK_DATA_DIR)) {
     );
   });
 }
-console.log(`  ✓  public/bank-shards/  (${shardCount} topic shards across 32 tracks)`);
+console.log(`  ✓  public/bank-shards/  (${shardCount} topic shards across ${_tracksManifest.totalTracks} tracks)`);
 
 // ─── Done ─────────────────────────────────────────────────────────────────────
 console.log('\n✅  Build complete!\n');

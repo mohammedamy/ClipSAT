@@ -1,8 +1,8 @@
 {% set _isAr = (pageLocale == 'ar') or isRtl %}
-{% set _canonPath = canonicalPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
+{% set _canonPath = canonicalPath or (('/ar/' + (trackId + '/' if trackId != 'home' else '')) if _isAr else (('/' + trackId + '/') if trackId != 'home' else '/')) %}
 {% set _enAlt = enAltPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
 {% set _subjectTracks = ['calculus','algebra','apab','apbc','igcse','alg2','geo','qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','sat','satrw','act','acter','aslevel','a2level','est','estlw','est2','est2l2','est2phys','est2chem','est2bio','act2','act2l2','act2phys','act2chem','act2bio','gmat','gmatdi','gmatvr','precalc','appc','apstats','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','linalg','mvc','odes','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad'] %}
-{% set _arAlt = arAltPath or (('/ar/' + trackId + '/') if (trackId in _subjectTracks) else '') %}
+{% set _arAlt = arAltPath if arAltPath is defined else (('/ar/' + trackId + '/') if (trackId in _subjectTracks) else '') %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,15 +44,25 @@
   <meta property="og:image" content="https://clipsat.org/og-image.png">
   <meta property="og:locale" content="{{ 'ar_SA' if _isAr else 'en_US' }}">
   <meta name="twitter:card" content="summary_large_image">
+  {% if not (siteConfig and siteConfig.standaloneAndroid) %}
   {% if isChapterPage or isPracticePage %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type": "LearningResource","name":{{ title | dump | safe }},"description":{{ description | dump | safe }},"url":"https://clipsat.org{{ _canonPath }}","inLanguage":"{{ 'ar' if _isAr else 'en' }}","learningResourceType":["Lesson","Worked Examples","Practice Quiz"],"educationalUse":["Self-Study","Classroom Instruction","Exam Preparation"],"isAccessibleForFree":true,"isPartOf":{"@type": "Course","name":{{ (courseTitle or trackId) | dump | safe }},"url":"https://clipsat.org{{ '/ar/' + trackId + '/' if _isAr else '/' + trackId + '/' }}"},"provider":{"@type":"Organization","name":"ClipSAT","sameAs":"https://clipsat.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type": "BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ ('الرئيسية' if _isAr else 'Home') | dump | safe }},"item":"https://clipsat.org{{ '/ar/' if _isAr else '/' }}"},{"@type":"ListItem","position":2,"name":{{ (courseTitle or trackId) | dump | safe }},"item":"https://clipsat.org{{ '/ar/' + trackId + '/' if _isAr else '/' + trackId + '/' }}"},{"@type":"ListItem","position":3,"name":{{ (chapterHeading or title) | dump | safe }},"item":"https://clipsat.org{{ _canonPath }}"}]}</script>
   {% elif trackId in _subjectTracks %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type": "Course","name":{{ title | dump | safe }},"description":{{ description | dump | safe }},"url":"https://clipsat.org{{ _canonPath }}","inLanguage":"{{ 'ar' if _isAr else 'en' }}","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"ClipSAT","sameAs":"https://clipsat.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type": "BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ ('الرئيسية' if _isAr else 'Home') | dump | safe }},"item":"https://clipsat.org{{ '/ar/' if _isAr else '/' }}"},{"@type":"ListItem","position":2,"name":{{ (courseTitle or title) | dump | safe }},"item":"https://clipsat.org{{ _canonPath }}"}]}</script>
   {% elif trackId == 'calculator' %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type": "WebApplication","name":{{ title | dump | safe }},"description":{{ description | dump | safe }},"url":"https://clipsat.org{{ _canonPath }}","inLanguage":"{{ 'ar' if _isAr else 'en' }}","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"ClipSAT","sameAs":"https://clipsat.org/"}}</script>
   {% endif %}
-  {% if (trackId == 'home' or trackId == 'about') and not (siteConfig and siteConfig.standaloneAndroid) %}
+  {% if not isChapterPage and not isPracticePage and trackFaqs and trackFaqs[trackId] %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type": "FAQPage","mainEntity":[{% for faq in trackFaqs[trackId] %}{"@type":"Question","name":{{ (faq.q.ar if _isAr else faq.q.en) | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ (faq.a.ar if _isAr else faq.a.en) | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+  {% endif %}
+  {% if trackId == 'home' %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ClipSAT","url":"https://clipsat.org/","description":{{ description | dump | safe }},"founder":{"@type":"Person","name":"Mohamed Abdallah","jobTitle":"Mathematics Educator"},"sameAs":["https://www.youtube.com/@ClipSAT22","https://t.me/ClipSAT22"]}</script>
+  {% endif %}
+  {% if trackId == 'home' or trackId == 'about' %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Abdallah","jobTitle":"Mathematics Teacher","url":"https://clipsat.org/","worksFor":{"@type":"Organization","name":"ClipSAT","url":"https://clipsat.org/"},"sameAs":["https://wa.me/966597688647","https://t.me/ClipSAT22","https://www.youtube.com/@ClipSAT22"]}</script>
+  {% endif %}
   {% endif %}
   <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261206b" {% if not (siteConfig and siteConfig.standaloneAndroid) %}integrity="sha384-EK3bKZbDNonQqBn49merbRz86BceEoPdkQEbU4wwogfGsOFMQtA1N266cAy0ayH0" crossorigin="anonymous"{% endif %}>
   <script>window.MathJax={typeset:function(){},typesetPromise:function(){return Promise.resolve();},startup:{promise:Promise.resolve()}};window.CSRenderMathString=function(s){return s;};</script>

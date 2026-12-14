@@ -212,7 +212,7 @@
   function _syncNativeBackIntercept() {
     var hasState = Boolean(
       _adjustSlider ||
-      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.show, #glossaryOverlay.show, #mistake-overlay.show, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -358,6 +358,7 @@
   function _initTvDpad() {
     if (!window.STANDALONE_ANDROID) return;
     _syncNativeBackIntercept();
+    document.addEventListener('clipsat:modals-mounted', _syncNativeBackIntercept);
     document.addEventListener('keydown', function (e) {
       if (!_isTvMode() && e.key !== 'Escape') return;
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range') {

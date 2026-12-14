@@ -283,6 +283,7 @@ audit(`All 49 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.j
   const i18nAr = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '20e-i18n-ar.js'), 'utf8');
   const datesCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '15-pwa-and-exam-dates-data.js'), 'utf8');
   const buildJs = fs.readFileSync(path.join(__dirname, '..', 'build.js'), 'utf8');
+  const builtHomeHtml = fs.readFileSync(path.join(__dirname, '..', '_site', 'index.html'), 'utf8');
 
   assert.ok(buildJs.includes('data-curriculum="olympiad"'), 'build.js must include olympiad formula tab');
   assert.ok(buildJs.includes('data-curriculum="univ"'), 'build.js must include univ formula tab');
@@ -296,7 +297,7 @@ audit(`All 49 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.j
     assert.ok(new RegExp(`(?:'${t}'|\\b${t})\\s*:\\s*\\{\\s*source`).test(bpCode), `05c-exam-blueprints.js must define explicit blueprint for ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(datesCode), `15-pwa-and-exam-dates-data.js DATES must define ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*'`).test(datesCode), `15-pwa-and-exam-dates-data.js LABEL must define ${t}`);
-    assert.ok(buildJs.includes(`/${t}/"`), `build.js footer must include link to /${t}/`);
+    assert.ok(builtHomeHtml.includes(`/${t}/"`), `compiled footer must include link to /${t}/`);
     assert.ok(homeHtml.includes(`showView('${t}')`), `home.html must include catalog card for ${t}`);
     assert.ok(i18nEn.includes(`'home.cat.${t}.h3':`), `20c-i18n.js must include home.cat.${t}.h3`);
     assert.ok(i18nAr.includes(`'home.cat.${t}.h3':`), `20e-i18n-ar.js must include home.cat.${t}.h3`);

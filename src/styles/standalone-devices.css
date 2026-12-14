@@ -1121,8 +1121,21 @@ html.standalone-android main[data-chapter-route="1"] .chapter {
 
 html.standalone-android .katex-display {
   max-width: 100% !important;
-  overflow-x: hidden !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
   font-size: 0.94em;
+}
+
+html.standalone-android .exam-table-wrap,
+html.standalone-android .table-wrap {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.standalone-android .exam-table-wrap:has(> table.cs-stack-table) {
+  overflow-x: visible !important;
 }
 
 html.standalone-android table {
@@ -1130,6 +1143,15 @@ html.standalone-android table {
   width: 100% !important;
   table-layout: fixed;
   word-wrap: break-word;
+}
+
+html.standalone-android .exam-table-wrap > table.mfig-table,
+html.standalone-android .exam-table-wrap > table.exam-table:not(.cs-stack-table),
+html.standalone-android .table-wrap > table.exam-table:not(.cs-stack-table) {
+  table-layout: auto !important;
+  max-width: none !important;
+  width: max-content !important;
+  min-width: 100% !important;
 }
 
 html.standalone-android .ch-quiz-controls,

@@ -7,16 +7,42 @@ function filterCatalog(cat, btn) {
     p.classList.toggle('active', active);
     p.setAttribute('aria-selected', active ? 'true' : 'false');
   }
+  var cardsWrap = document.querySelector('#catalog .cards');
+  if (cardsWrap) {
+    cardsWrap.classList.toggle('cs-cat-featured', cat === 'featured');
+  }
+  var expBtn = document.getElementById('catalogToggleAllBtn');
+  var ar = _isArHome();
+  if (expBtn) {
+    if (cat === 'featured') {
+      expBtn.style.display = '';
+      expBtn.textContent = ar ? 'عرض جميع المسارات (٤٩ مسارًا · ٦٦ بوابة امتحان) ↓' : 'Explore All 49 Tracks (66 Exam Hubs) ↓';
+      expBtn.setAttribute('aria-expanded', 'false');
+    } else if (cat === 'all') {
+      expBtn.style.display = '';
+      expBtn.textContent = ar ? 'عرض المسارات المميزة فقط (٦) ↑' : 'Show Featured Tracks Only (6) ↑';
+      expBtn.setAttribute('aria-expanded', 'true');
+    } else {
+      expBtn.style.display = 'none';
+    }
+  }
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    if (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'english-rw' && c.getAttribute('data-rw') === '1') || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1')) {
-      c.style.display = '';
-    } else {
-      c.style.display = 'none';
-    }
+    var show = (cat === 'featured')
+      ? (c.getAttribute('data-featured') === '1')
+      : (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'english-rw' && c.getAttribute('data-rw') === '1') || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1'));
+    c.style.display = show ? '' : 'none';
   }
 }
+
+window.toggleCatalogExpandAll = function() {
+  var cardsWrap = document.querySelector('#catalog .cards');
+  var isFeatured = cardsWrap && cardsWrap.classList.contains('cs-cat-featured');
+  var targetCat = isFeatured ? 'all' : 'featured';
+  var targetBtn = document.querySelector('.cat-pill[data-cat="' + targetCat + '"]') || document.querySelector('.cat-pill[onclick*="\'' + targetCat + '\'"]');
+  filterCatalog(targetCat, targetBtn);
+};
 
 function _isArHome() {
   return window.CLIPSAT_LOCALE === 'ar' ||
@@ -27,23 +53,23 @@ function _isArHome() {
 /* ══ MENA School System Pathway Navigator ══ */
 var PATHWAYS = {
   saudi: {
-    name: 'Saudi Arabia & GCC National/Bilingual Pathway (المسار السعودي والخليجي)',
+    name: 'Saudi Arabia & GCC National / Bilingual Pathway',
     nameAr: 'المسار السعودي والخليجي (الوطني وثنائي اللغة)',
-    grade: 'Grades 10–12 / الأول إلى الثالث الثانوي',
-    gradeAr: 'الصف الأول إلى الثالث الثانوي',
+    grade: 'Grades 10–12 & Graduate Admissions',
+    gradeAr: 'الصف الأول إلى الثالث الثانوي والجامعي',
     desc: 'Designed for students and graduates in Saudi Arabia and the GCC taking Qiyas standardized admissions exams (GAT Qudrat Quant & Verbal, Post-Graduate Qudrat PGAT Quant & Verbal, & SAAT Tahsili) in Arabic or English, alongside secondary school mathematics.',
     descAr: 'مصمم لطلاب وخريجي المملكة والخليج المستعدين لاختبارات قياس المعيارية (القدرات العامة كمي ولفظي، قدرات الجامعيين كمي ولفظي، والتحصيلي العلمي) بالعربية أو الإنجليزية مع تأسيس الرياضيات.',
     tracks: [
-      { id: 'qudrat', code: 'قدرات', name: 'GAT Qudrat Quant', nameAr: 'القدرات العامة — الكمي', tag: 'القدرات الكمي', tagAr: 'القدرات الكمي' },
-      { id: 'qudratv', code: 'لفظي', name: 'GAT Qudrat Verbal', nameAr: 'القدرات العامة — اللفظي', tag: 'القدرات اللفظي', tagAr: 'القدرات اللفظي' },
-      { id: 'pgat', code: 'PGAT', name: 'PGAT Quant & Logic', nameAr: 'قدرات الجامعيين — كمي ومنطق', tag: 'قدرات الجامعيين كمي', tagAr: 'قدرات الجامعيين كمي' },
-      { id: 'pgatv', code: 'PGAT-V', name: 'PGAT Verbal & Critical', nameAr: 'قدرات الجامعيين — لفظي ونقدي', tag: 'قدرات الجامعيين لفظي', tagAr: 'قدرات الجامعيين لفظي' },
-      { id: 'tahsili', code: 'تحصيلي', name: 'SAAT Tahsili Math', nameAr: 'التحصيلي العلمي — الرياضيات', tag: 'تحصيلي ثانوي', tagAr: 'تحصيلي ثانوي' },
-      { id: 'tahphys', code: 'فيزياء', name: 'SAAT Physics', nameAr: 'التحصيلي العلمي — الفيزياء', tag: 'فيزياء', tagAr: 'فيزياء' },
-      { id: 'tahchem', code: 'كيمياء', name: 'SAAT Chemistry', nameAr: 'التحصيلي العلمي — الكيمياء', tag: 'كيمياء', tagAr: 'كيمياء' },
-      { id: 'tahbio', code: 'أحياء', name: 'SAAT Biology', nameAr: 'التحصيلي العلمي — الأحياء', tag: 'أحياء', tagAr: 'أحياء' }
+      { id: 'qudrat', code: 'GAT', name: 'GAT Qudrat Quant', nameAr: 'القدرات العامة — الكمي', tag: 'Qiyas Quant', tagAr: 'القدرات الكمي' },
+      { id: 'qudratv', code: 'GAT-V', name: 'GAT Qudrat Verbal', nameAr: 'القدرات العامة — اللفظي', tag: 'Qiyas Verbal', tagAr: 'القدرات اللفظي' },
+      { id: 'pgat', code: 'PGAT', name: 'PGAT Quant & Logic', nameAr: 'قدرات الجامعيين — كمي ومنطق', tag: 'Graduate Quant', tagAr: 'قدرات الجامعيين كمي' },
+      { id: 'pgatv', code: 'PGAT-V', name: 'PGAT Verbal & Critical', nameAr: 'قدرات الجامعيين — لفظي ونقدي', tag: 'Graduate Verbal', tagAr: 'قدرات الجامعيين لفظي' },
+      { id: 'tahsili', code: 'SAAT', name: 'SAAT Tahsili Math', nameAr: 'التحصيلي العلمي — الرياضيات', tag: 'Tahsili Math', tagAr: 'تحصيلي ثانوي' },
+      { id: 'tahphys', code: 'PHY', name: 'SAAT Physics', nameAr: 'التحصيلي العلمي — الفيزياء', tag: 'SAAT Physics', tagAr: 'فيزياء' },
+      { id: 'tahchem', code: 'CHM', name: 'SAAT Chemistry', nameAr: 'التحصيلي العلمي — الكيمياء', tag: 'SAAT Chemistry', tagAr: 'كيمياء' },
+      { id: 'tahbio', code: 'BIO', name: 'SAAT Biology', nameAr: 'التحصيلي العلمي — الأحياء', tag: 'SAAT Biology', tagAr: 'أحياء' }
     ],
-    features: 'Non-calculator mental arithmetic drills, Quantitative Comparison (قارن بين القيمة الأولى والثانية) practice, and integrated Bilingual Math Glossary tooltips.',
+    features: 'Non-calculator mental arithmetic drills, Quantitative Comparison practice, and integrated Bilingual Math Glossary tooltips.',
     featuresAr: 'تدريبات الحساب الذهني بدون آلة حاسبة، المقارنات الكمية، اختبارات المحاكاة المحوسبة، والقاموس الرياضي الثنائي.',
     cat: 'national'
   },
@@ -121,7 +147,7 @@ var PATHWAYS = {
     nameAr: 'الأولمبياد العلمي (نسما وكاوست) والرياضيات الجامعية والذكاء الاصطناعي',
     grade: 'Advanced High School & University Prep',
     gradeAr: 'المرحلة المتقدمة والجامعة',
-    desc: 'Advanced mathematics for ambitious students competing in Saudi NSMO (أولمبياد نسما الوطني — موهبة), KAUST Mathematics Competition (KMC & KAUST Academy), AMC 10/12, or mastering Linear Algebra and AI foundations.',
+    desc: 'Advanced mathematics for ambitious students competing in Saudi NSMO, KAUST Mathematics Competition (KMC & KAUST Academy), AMC 10/12, or mastering Linear Algebra and AI foundations.',
     descAr: 'رياضيات متقدمة لطلاب أولمبياد نسما الوطني (موهبة) ومسابقة جامعة كاوست KMC والجبر الخطي ورياضيات الذكاء الاصطناعي.',
     tracks: [
       { id: 'olympiad', code: 'OLYMP', name: 'Olympiad · NSMO & KAUST', nameAr: 'الأولمبياد · نسما وكاوست', tag: 'NSMO · KMC · IMO', tagAr: 'محتوى عربي كامل' },
@@ -199,7 +225,7 @@ function selectPathway(pathId, btn) {
 }
 
 function filterCatalogToPathway(cat) {
-  var catBtn = document.querySelector('.cat-pill[onclick*="\'' + cat + '\'"]');
+  var catBtn = document.querySelector('.cat-pill[data-cat="' + cat + '"]') || document.querySelector('.cat-pill[onclick*="\'' + cat + '\'"]');
   if (window.filterCatalog) window.filterCatalog(cat, catBtn);
   var catSec = document.getElementById('catalog');
   if (catSec && catSec.scrollIntoView) {
@@ -209,16 +235,22 @@ function filterCatalogToPathway(cat) {
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', function(){
+    var featBtn = document.querySelector('.cat-pill[data-cat="featured"]');
+    if (featBtn) filterCatalog('featured', featBtn);
     selectPathway('saudi');
     renderPinnedPathwayTray();
   });
 } else {
+  var featBtnNow = document.querySelector('.cat-pill[data-cat="featured"]');
+  if (featBtnNow) filterCatalog('featured', featBtnNow);
   selectPathway('saudi');
   renderPinnedPathwayTray();
 }
 document.addEventListener('clipsat:locale-changed', function(){
   var activeTab = document.querySelector('.pathway-tab-btn.active');
   selectPathway(activeTab ? (activeTab.getAttribute('data-path') || 'saudi') : 'saudi', activeTab);
+  var activeCat = document.querySelector('.cat-pill.active');
+  if (activeCat) filterCatalog(activeCat.getAttribute('data-cat') || 'featured', activeCat);
   renderPinnedPathwayTray();
 });
 
@@ -274,7 +306,12 @@ var TRACK_DESCRIPTORS = {
   'ib-aa-hl': { code: 'AA-HL', icon: '🔬', name: 'IB AA HL (Papers 1, 2 & 3)', desc: 'Induction, De Moivre, 3D planes, Maclaurin series, ODEs & Paper 3' },
   'ib-ai-hl': { code: 'AI-HL', icon: '🔬', name: 'IB AI HL (Papers 1, 2 & 3)', desc: 'Matrices, Markov chains, graph theory, phase portraits & Paper 3' },
   'ib-hl-p3': { code: 'HL-P3', icon: '🧩', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
+  satrw: { code: 'SAT-RW', icon: '✍️', name: 'Digital SAT Reading & Writing', desc: 'Craft & Structure, Information & Ideas, Standard English Conventions' },
+  acter: { code: 'ACT-ER', icon: '📖', name: 'ACT English & Reading', desc: 'Rhetoric, grammar, prose fiction, humanities & natural science passages' },
+  estlw: { code: 'EST-RW', icon: '📝', name: 'EST I Literacy (R&W)', desc: 'Coupled evidence, quantitative graphs, concord & punctuation' },
+  qudratv: { code: 'لفظي', icon: '🗣️', name: 'GAT Qudrat Verbal (اللفظي)', desc: 'Verbal analogies, sentence completion, contextual error & reading comprehension' },
   pgat: { code: 'PGAT', icon: '🎓', name: 'Post-Graduate Qudrat (قدرات الجامعيين)', desc: 'Qiyas graduate exam: Quantitative Comparisons, Logic & Syllogisms, Sequences & 3D Nets' },
+  pgatv: { code: 'PGAT-V', icon: '🧠', name: 'PGAT Verbal & Critical Reasoning', desc: 'Critical assumptions, negation tests, syllogisms & research reading' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
   gmat: { code: 'GMAT-QR', icon: '💼', name: 'GMAT™ Focus Quantitative Reasoning', desc: '21 Problem Solving Qs · 45 min · Strictly No Calculator (60–90 Scale)' },
   gmatdi: { code: 'GMAT-DI', icon: '📊', name: 'GMAT™ Focus Data Insights', desc: '20 Qs (DS, Table, Graphics, Two-Part, MSR) · 45 min · Calculator' },
@@ -394,7 +431,7 @@ function updateWizardPills(step) {
   }
   var cnt = document.getElementById('csPwStepCounter');
   var ar = _isArHome();
-  if (cnt) cnt.textContent = step <= 3 ? (ar ? ('الخطوة ' + step + ' من 3') : ('Step ' + step + ' of 3')) : (ar ? 'توصيتك الدراسية المخصصة' : 'Your Customized Recommendation');
+  if (cnt) cnt.textContent = step <= 3 ? (ar ? ('الخطوة ' + step + ' من 4') : ('Step ' + step + ' of 4')) : (ar ? 'الخطوة 4 من 4 · توصيتك المخصصة' : 'Step 4 of 4 · Your Customized Recommendation');
   var backBtn = document.getElementById('csPwBackBtn');
   if (backBtn) backBtn.style.display = step > 1 ? 'block' : 'none';
 }
@@ -404,70 +441,71 @@ function renderWizardStep(step) {
   updateWizardPills(step);
   var body = document.getElementById('csPwBody');
   if (!body) return;
+  var ar = _isArHome();
 
   if (step === 1) {
-    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">Where are you studying? / أين تدرس؟</h3>'
-      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">Select your country or region to tailor local exam tracks and university requirements:</p>'
+    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">' + (ar ? 'أين تدرس حاليًا؟' : 'Where are you studying?') + '</h3>'
+      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'اختر دولتك أو منطقتك لتخصيص الاختبارات المحلية ومتطلبات القبول الجامعي:' : 'Select your country or region to tailor local exam tracks and university requirements:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'saudi' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'saudi\')">'
-      + '    <div class="cs-pw-opt-title">🇸🇦 Saudi Arabia / السعودية</div>'
-      + '    <div class="cs-pw-opt-desc">Qiyas Qudrat &amp; Tahsili, NSMO (Mawhiba), KAUST KMC, International Schools.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🇸🇦 المملكة العربية السعودية' : '🇸🇦 Saudi Arabia') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات قياس (القدرات والتحصيلي)، أولمبياد نسما (موهبة)، مسابقة كاوست، والمدارس الدولية.' : 'Qiyas Qudrat &amp; Tahsili, NSMO (Mawhiba), KAUST KMC, International Schools.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'gulf' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'gulf\')">'
-      + '    <div class="cs-pw-opt-title">🇦🇪 UAE &amp; Gulf / الإمارات والخليج</div>'
-      + '    <div class="cs-pw-opt-desc">Dubai/Abu Dhabi/Doha/Kuwait International Schools (SAT, AP, IGCSE, IB).</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🇦🇪 الإمارات والخليج العربي' : '🇦🇪 UAE &amp; Gulf') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'المدارس الدولية في دبي وأبوظبي والدوحة والكويت (SAT، AP، IGCSE، IB).' : 'Dubai/Abu Dhabi/Doha/Kuwait International Schools (SAT, AP, IGCSE, IB).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'egypt' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'egypt\')">'
-      + '    <div class="cs-pw-opt-title">🇪🇬 Egypt &amp; Levant / مصر وبلاد الشام</div>'
-      + '    <div class="cs-pw-opt-desc">EST I &amp; II, ACT, British IGCSE / A-Levels, Thanawiya Amma prep.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🇪🇬 مصر وبلاد الشام' : '🇪🇬 Egypt &amp; Levant') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات EST I و II وACT، والشهادة البريطانية IGCSE/A-Level، والاستعداد للجامعات.' : 'EST I &amp; II, ACT, British IGCSE / A-Levels, and university entrance prep.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'intl' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'intl\')">'
-      + '    <div class="cs-pw-opt-title">🌍 Global / مدارس دولية أخرى</div>'
-      + '    <div class="cs-pw-opt-desc">Standardized college prep &amp; international university admissions worldwide.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🌍 دول أخرى / مدارس دولية' : '🌍 Global / International') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'الاختبارات المعيارية الدولية ومسارات القبول الجامعي حول العالم.' : 'Standardized college prep &amp; international university admissions worldwide.') + '</div>'
       + '  </div>'
       + '</div>';
   } else if (step === 2) {
-    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">Which educational curriculum? / ما هو نظامك التعليمي؟</h3>'
-      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">Select the academic curriculum of your school:</p>'
+    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">' + (ar ? 'ما هو نظامك التعليمي؟' : 'Which educational curriculum?') + '</h3>'
+      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'اختر المنهج المعتمد في مدرستك:' : 'Select the academic curriculum of your school:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'american' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'american\')">'
-      + '    <div class="cs-pw-opt-title">🇺🇸 American Diploma / الدبلومة الأمريكية</div>'
-      + '    <div class="cs-pw-opt-desc">Digital SAT, AP Calculus/Statistics, ACT Math, EST I &amp; II.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🇺🇸 الدبلومة الأمريكية' : '🇺🇸 American Diploma') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبار SAT الرقمي، مسارات AP، اختبارات ACT، واختبارات EST I و II.' : 'Digital SAT, AP Calculus/Statistics, ACT Math &amp; English, EST I &amp; II.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'british' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'british\')">'
-      + '    <div class="cs-pw-opt-title">🇬🇧 British System / البريطاني (IGCSE / A-Level)</div>'
-      + '    <div class="cs-pw-opt-desc">Cambridge 0580 &amp; 9709, Pearson Edexcel 4MA1 &amp; IAL (P1–P4, M1, S1).</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🇬🇧 النظام البريطاني (IGCSE / A-Level)' : '🇬🇧 British System (IGCSE / A-Level)') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'كامبريدج 0580 و9709، وإدكسل الدولية 4MA1 وIAL (P1–P4، M1، S1).' : 'Cambridge 0580 &amp; 9709, Pearson Edexcel 4MA1 &amp; IAL (P1–P4, M1, S1).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'ib' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'ib\')">'
-      + '    <div class="cs-pw-opt-title">🌐 International Baccalaureate / البكالوريا الدولية</div>'
-      + '    <div class="cs-pw-opt-desc">IB Middle Years (MYP) &amp; Diploma (DP AA / AI Standard &amp; Higher Level).</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🌐 البكالوريا الدولية (IB)' : '🌐 International Baccalaureate (IB)') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'برنامج السنوات المتوسطة MYP والدبلوما AA/AI للمستويين القياسي والعالي.' : 'IB Middle Years (MYP) &amp; Diploma (DP AA / AI Standard &amp; Higher Level).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'national' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'national\')">'
-      + '    <div class="cs-pw-opt-title">🏛️ National Curriculum &amp; Qiyas / الوطني وقياس</div>'
-      + '    <div class="cs-pw-opt-desc">اختبارات قياس (القدرات العامة والتحصيلي)، الثانوية العامة، والرياضيات المدرسية.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🏛️ المنهج الوطني واختبارات قياس' : '🏛️ National Curriculum &amp; Qiyas') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات قياس (القدرات العامة والتحصيلي والجامعيين)، والرياضيات التأسيسية.' : 'Saudi Qiyas (Qudrat, Tahsili &amp; PGAT), secondary tracks, and foundations.') + '</div>'
       + '  </div>'
       + '</div>';
   } else if (step === 3) {
-    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">What is your current grade/stage? / ما هي مرحلتك الدراسية؟</h3>'
-      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">We will tailor subject depth and exam targets to your year:</p>'
+    body.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:750">' + (ar ? 'ما هي مرحلتك الدراسية الحالية؟' : 'What is your current grade or stage?') + '</h3>'
+      + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'سنكيّف عمق المواد وأهداف الاختبارات حسب صفك الدراسي:' : 'We will tailor subject depth and exam targets to your academic stage:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === '9-10' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'9-10\')">'
-      + '    <div class="cs-pw-opt-title">📐 Grade 9–10 / Year 10–11 (المرحلة التأسيسية)</div>'
-      + '    <div class="cs-pw-opt-desc">IGCSE Core/Extended, Algebra 1/2, Geometry, Early Qudrat foundations.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '📐 الصفان 9–10 / المرحلة التأسيسية' : '📐 Grade 9–10 / Year 10–11 (Foundation)') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'IGCSE الأساسي والموسع، الجبر 1 و2، الهندسة، وبدايات التحضير للقدرات.' : 'IGCSE Core/Extended, Algebra 1/2, Geometry, early SAT &amp; Qudrat foundations.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === '11-12' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'11-12\')">'
-      + '    <div class="cs-pw-opt-title">🎯 Grade 11–12 / Year 12–13 (مرحلة التخرج والقبول)</div>'
-      + '    <div class="cs-pw-opt-desc">Digital SAT, AP Exam, Cambridge AS/A2, IB DP, Qudrat &amp; Tahsili.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🎯 الصفان 11–12 / مرحلة القبول الجامعي' : '🎯 Grade 11–12 / Year 12–13 (Admissions)') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'SAT الرقمي، اختبارات AP، كامبريدج AS/A2، دبلوما IB، والقدرات والتحصيلي.' : 'Digital SAT, AP Exams, Cambridge AS/A2, IB DP, Qudrat &amp; Tahsili.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === 'advanced' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'advanced\')">'
-      + '    <div class="cs-pw-opt-title">🚀 Advanced STEM &amp; Olympiad Prep (المرحلة المتقدمة والأولمبياد)</div>'
-      + '    <div class="cs-pw-opt-desc">NSMO of KSA, KAUST KMC, AMC 10/12, Linear Algebra, Multivariable Calculus, ODEs.</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? '🚀 المسار الجامعي والأولمبياد المتقدم' : '🚀 Advanced STEM, Olympiad &amp; Graduate') + '</div>'
+      + '    <div class="cs-pw-opt-desc">' + (ar ? 'أولمبياد نسما وكاوست، قدرات الجامعيين، الجبر الخطي، التفاضل المتعدد، والمعادلات التفاضلية.' : 'NSMO/KAUST Olympiad, GMAT Focus, PGAT, Linear Algebra, Multivariable Calculus &amp; ODEs.') + '</div>'
       + '  </div>'
       + '</div>';
   } else if (step === 4) {
     var rec = getRecommendedPathway(wizardState.country, wizardState.curriculum, wizardState.grade);
     var cardsHtml = rec.tracks.map(function(tId) {
-      var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: 'Interactive curriculum & exam prep' };
+      var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum &amp; exam prep' };
       return '<div style="background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px">'
         + '<span style="font-size:1.5rem">' + d.icon + '</span>'
         + '<div style="flex:1"><b style="color:var(--ink)">[' + d.code + '] ' + d.name + '</b><div style="font-size:.76rem;color:var(--muted)">' + d.desc + '</div></div>'
@@ -481,7 +519,7 @@ function renderWizardStep(step) {
       + '</div>'
       + '<div style="margin-bottom:16px">' + cardsHtml + '</div>'
       + '<button type="button" class="btn primary" onclick="saveAndApplyPathway()" style="width:100%;padding:12px;font-size:.95rem;font-weight:750;border-radius:10px;box-shadow:0 4px 14px rgba(79,70,229,0.25)">'
-      + '⭐ Save &amp; Pin to My Dashboard / حفظ وتثبيت مساري'
+      + (ar ? '⭐ حفظ وتثبيت مساري في الصفحة الرئيسية' : '⭐ Save &amp; Pin to My Dashboard')
       + '</button>';
   }
 }

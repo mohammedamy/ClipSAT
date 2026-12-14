@@ -1741,20 +1741,27 @@
   }
 
   /* ── Auth UI Hook ──────────────────────────────────────────────────────── */
+  function _isArSync() {
+    return (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') ||
+      window.CLIPSAT_LOCALE === 'ar' ||
+      Boolean(document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+  }
+
   function renderAuthUI() {
     var btn = document.getElementById('cloudSignInBtn');
     var mobileBtn = document.getElementById('cloudSignInBtnMobile');
     if (!btn && !mobileBtn) return;
+    var isAr = _isArSync();
     if (btn) {
       btn.textContent = '';
       btn.appendChild(document.createTextNode('☁️ '));
       var label = document.createElement('span');
-      label.textContent = _cachedUser ? (_cachedUser.email || 'Synced') : 'Sign in';
+      label.textContent = _cachedUser ? (_cachedUser.email || (isAr ? 'متزامن' : 'Synced')) : (isAr ? 'تسجيل الدخول' : 'Sign in');
       btn.appendChild(label);
     }
     if (_cachedUser) {
-      var signedInTitle = 'Signed in — click to manage cloud sync & account';
-      var signedInLabel = 'Signed in as ' + (_cachedUser.email || 'a synced account') + ' — click to manage account';
+      var signedInTitle = isAr ? 'تم تسجيل الدخول — انقر لإدارة المزامنة والحساب' : 'Signed in — click to manage cloud sync & account';
+      var signedInLabel = isAr ? ('مسجّل باسم ' + (_cachedUser.email || 'حساب متزامن') + ' — انقر لإدارة الحساب') : ('Signed in as ' + (_cachedUser.email || 'a synced account') + ' — click to manage account');
       var openAccount = function () { window.openCloudAuthModal(); };
       if (btn) { btn.title = signedInTitle; btn.setAttribute('aria-label', signedInLabel); btn.onclick = openAccount; }
       if (mobileBtn) {
@@ -1764,7 +1771,7 @@
         mobileBtn.onclick = openAccount;
       }
     } else {
-      var signedOutTitle = 'Sign in to sync your progress across devices';
+      var signedOutTitle = isAr ? 'سجّل الدخول لمزامنة تقدمك عبر الأجهزة' : 'Sign in to sync your progress across devices';
       var doSignIn = function () { window.openCloudAuthModal(); };
       if (btn) { btn.title = signedOutTitle; btn.setAttribute('aria-label', signedOutTitle); btn.onclick = doSignIn; }
       if (mobileBtn) {
@@ -1785,7 +1792,7 @@
     var accountView = document.getElementById('cloud-auth-account-view');
     var emailSpan = document.getElementById('cloud-auth-account-email');
     var titleEl = document.getElementById('cloud-auth-modal-title');
-    var isAr = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+    var isAr = _isArSync();
     var accountLink = accountView ? accountView.querySelector('a[href$="/account/"]') : null;
     if (accountLink) accountLink.setAttribute('href', isAr ? '/ar/account/' : '/account/');
     if (signInView) signInView.hidden = !!_cachedUser;
@@ -1820,6 +1827,14 @@
     error: 'Email sign-in could not reach the auth server — AVG AntiTrack or a privacy extension is likely blocking background requests to supabase.co. Click "Sign in with Google" below (works with AVG AntiTrack active), or allow clipsat.org in AVG AntiTrack.'
   };
 
+  var HEALTH_MESSAGES_AR = {
+    storage: 'يمنع هذا المتصفح التخزين المحلي اللازم لحفظ جلسة تسجيل الدخول. اسمح ببيانات الموقع أو أوقف إضافات حجب التخزين لـ clipsat.org.',
+    cookies: 'تبدو ملفات تعريف الارتباط معطّلة في هذا المتصفح، مما قد يمنع تسجيل الدخول. فعّل الكوكيز لـ clipsat.org وحاول مرة أخرى.',
+    stalled: 'حجبت إضافة حماية الخصوصية طلبات الخادم في الخلفية. استخدم «تسجيل الدخول بحساب Google» أدناه (يعمل مباشرة)، أو أضف clipsat.org لقائمة المواقع المسموحة لتسجيل الدخول بالبريد.',
+    corrupted: 'تم مسح جلسة تسجيل دخول قديمة تالفة في هذا المتصفح. يرجى تسجيل الدخول مجدداً.',
+    error: 'تعذّر الوصول لخادم المصادقة عبر البريد — يرجى استخدام «تسجيل الدخول بحساب Google» أدناه أو السماح لـ clipsat.org في إضافات الخصوصية.'
+  };
+
   function renderHealthWarning(issues) {
     var box = document.getElementById('cloud-auth-health-warning');
     if (!box) return;
@@ -1828,12 +1843,14 @@
       box.textContent = '';
       return;
     }
+    var isAr = _isArSync();
+    var dict = isAr ? HEALTH_MESSAGES_AR : HEALTH_MESSAGES;
     box.textContent = '';
     var showAntiTrackHelper = false;
     issues.forEach(function (code) {
       if (code === 'stalled' || code === 'error') showAntiTrackHelper = true;
       var p = document.createElement('p');
-      p.textContent = '⚠️ ' + (HEALTH_MESSAGES[code] || code);
+      p.textContent = '⚠️ ' + (dict[code] || code);
       box.appendChild(p);
     });
     if (showAntiTrackHelper || _antiTrackDetected) {
@@ -1842,19 +1859,19 @@
 
       var googleFastBtn = document.createElement('button');
       googleFastBtn.type = 'button';
-      googleFastBtn.textContent = '✓ Sign in with Google (works with AVG AntiTrack)';
+      googleFastBtn.textContent = isAr ? '✓ تسجيل الدخول بحساب Google' : '✓ Sign in with Google (works with AVG AntiTrack)';
       googleFastBtn.style.cssText = 'padding:6px 12px;border-radius:6px;border:none;background:#1d4ed8;color:#fff;font-weight:600;font-size:.8rem;cursor:pointer';
       googleFastBtn.onclick = function () { window.cloudSignInGoogle(); };
       actions.appendChild(googleFastBtn);
 
       var copyDomainBtn = document.createElement('button');
       copyDomainBtn.type = 'button';
-      copyDomainBtn.textContent = '📋 Copy clipsat.org for AVG Allowlist';
+      copyDomainBtn.textContent = isAr ? '📋 نسخ clipsat.org لقائمة السماح' : '📋 Copy clipsat.org for AVG Allowlist';
       copyDomainBtn.style.cssText = 'padding:6px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.78rem;cursor:pointer';
       copyDomainBtn.onclick = function () {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText('clipsat.org').then(function () {
-            copyDomainBtn.textContent = '✓ Copied clipsat.org';
+            copyDomainBtn.textContent = isAr ? '✓ تم نسخ clipsat.org' : '✓ Copied clipsat.org';
           })['catch'](noop);
         }
       };
@@ -1868,7 +1885,7 @@
     var cb = document.getElementById('cloud-auth-age-consent');
     if (cb && !cb.checked) {
       var status = document.getElementById('cloud-auth-status');
-      if (status) status.textContent = 'Please confirm age (13+) or parent/guardian permission above before signing in.';
+      if (status) status.textContent = _isArSync() ? 'يرجى تأكيد العمر (13+) أو موافقة ولي الأمر أعلاه قبل تسجيل الدخول.' : 'Please confirm age (13+) or parent/guardian permission above before signing in.';
       cb.focus();
       return false;
     }
@@ -1876,6 +1893,7 @@
   }
 
   window.openCloudAuthModal = function () {
+    if (window.__csEnsureShellModals) window.__csEnsureShellModals();
     syncModalAccountView();
     var m = document.getElementById('cloud-auth-modal');
     if (m) m.classList.add('show');
@@ -1896,36 +1914,39 @@
   };
 
   window.cloudSyncNow = function () {
+    var isAr = _isArSync();
     var status = document.getElementById('cloud-auth-status');
-    if (status) status.textContent = 'Syncing progress…';
+    if (status) status.textContent = isAr ? 'جارٍ مزامنة التقدم…' : 'Syncing progress…';
     pushAll();
     pullAndMerge().then(function () {
-      if (status) status.textContent = '✓ Progress synced across devices.';
+      if (status) status.textContent = isAr ? '✓ تمت مزامنة تقدمك عبر الأجهزة.' : '✓ Progress synced across devices.';
     })['catch'](function () {
-      if (status) status.textContent = 'Saved locally — cloud sync will retry automatically.';
+      if (status) status.textContent = isAr ? 'تم الحفظ محليًا — ستُعاد المزامنة تلقائيًا.' : 'Saved locally — cloud sync will retry automatically.';
     });
   };
 
   window.cloudSignOut = function () {
+    var isAr = _isArSync();
     var status = document.getElementById('cloud-auth-status');
     signOut().then(function () {
-      if (status) status.textContent = 'Signed out — local progress stays on this device.';
+      if (status) status.textContent = isAr ? 'تم تسجيل الخروج — يبقى تقدمك محفوظًا على هذا الجهاز.' : 'Signed out — local progress stays on this device.';
       syncModalAccountView();
     });
   };
 
   window.cloudDeleteMyAccount = function () {
-    if (!window.confirm('Permanently delete your ClipSAT cloud account, synced progress, and any stored Google Forms token? Local progress on this browser stays unless you clear site data. This cannot be undone.')) {
+    var isAr = _isArSync();
+    if (!window.confirm(isAr ? 'هل تريد حذف حسابك السحابي وتقدمك المتزامن نهائيًا؟ سيبقى تقدمك المحلي على هذا المتصفح ما لم تمسح بيانات الموقع. لا يمكن التراجع عن هذا الإجراء.' : 'Permanently delete your ClipSAT cloud account, synced progress, and any stored Google Forms token? Local progress on this browser stays unless you clear site data. This cannot be undone.')) {
       return;
     }
     var status = document.getElementById('cloud-auth-status');
-    if (status) status.textContent = 'Deleting cloud account…';
+    if (status) status.textContent = isAr ? 'جارٍ حذف الحساب السحابي…' : 'Deleting cloud account…';
     deleteMyAccount().then(function (r) {
       if (r && r.error) {
-        if (status) status.textContent = 'Could not delete account right now: ' + (r.error.message || 'network error');
+        if (status) status.textContent = (isAr ? 'تعذر حذف الحساب حالياً: ' : 'Could not delete account right now: ') + (r.error.message || (isAr ? 'خطأ في الشبكة' : 'network error'));
         return;
       }
-      if (status) status.textContent = '✓ Your cloud account and synced data have been permanently deleted.';
+      if (status) status.textContent = isAr ? '✓ تم حذف حسابك السحابي وبياناتك المتزامنة نهائياً.' : '✓ Your cloud account and synced data have been permanently deleted.';
       syncModalAccountView();
     });
   };
@@ -1938,7 +1959,7 @@
       return;
     }
     var status = document.getElementById('cloud-auth-status');
-    if (status) status.textContent = 'Redirecting to Google…';
+    if (status) status.textContent = _isArSync() ? 'جارٍ التحويل إلى Google…' : 'Redirecting to Google…';
     signInWithGoogle();
   };
 
@@ -1974,12 +1995,13 @@
 
   window.cloudSendCode = function () {
     if (!checkAgeConsentOrWarn()) return;
+    var isAr = _isArSync();
     var input = document.getElementById('cloud-auth-email');
     var status = document.getElementById('cloud-auth-status');
     if (!input || !input.value) return;
-    if (status) status.textContent = 'Sending…';
+    if (status) status.textContent = isAr ? 'جارٍ الإرسال…' : 'Sending…';
     withStallGuard(signInWithEmail(input.value.trim()), status, function () {
-      status.textContent = 'Check your email for a sign-in code.';
+      status.textContent = isAr ? 'تحقّق من بريدك الإلكتروني للحصول على رمز الدخول.' : 'Check your email for a sign-in code.';
       var codeStep = document.getElementById('cloud-auth-code-step');
       if (codeStep) codeStep.hidden = false;
       var codeInput = document.getElementById('cloud-auth-code');
@@ -1988,17 +2010,18 @@
   };
 
   window.cloudVerifyCode = function () {
+    var isAr = _isArSync();
     var emailInput = document.getElementById('cloud-auth-email');
     var codeInput = document.getElementById('cloud-auth-code');
     var status = document.getElementById('cloud-auth-status');
     if (!emailInput || !emailInput.value || !codeInput || !codeInput.value) return;
-    if (status) status.textContent = 'Verifying…';
+    if (status) status.textContent = isAr ? 'جارٍ التحقق…' : 'Verifying…';
     withStallGuard(verifyEmailCode(emailInput.value.trim(), codeInput.value.trim()), status, function (r) {
       if (r && r.data && r.data.session) {
         persistLocalSession(r.data.session);
         hydrateSignedInSession(r.data.session, false);
       }
-      status.textContent = 'Signed in!';
+      status.textContent = isAr ? 'تم تسجيل الدخول!' : 'Signed in!';
       setTimeout(function () { window.closeCloudAuthModal && window.closeCloudAuthModal(); }, 700);
     });
   };
@@ -2019,33 +2042,35 @@
   }
   window.cloudSignInPassword = function () {
     if (!checkAgeConsentOrWarn()) return;
+    var isAr = _isArSync();
     var c = readPasswordCreds();
     var status = document.getElementById('cloud-auth-status');
-    if (!c.email || !c.password) { if (status) status.textContent = 'Enter your email and password.'; return; }
+    if (!c.email || !c.password) { if (status) status.textContent = isAr ? 'أدخل بريدك الإلكتروني وكلمة المرور.' : 'Enter your email and password.'; return; }
     if (!sb) { renderHealthWarning(['error']); return; }
-    if (status) status.textContent = 'Signing in…';
+    if (status) status.textContent = isAr ? 'جارٍ تسجيل الدخول…' : 'Signing in…';
     withStallGuard(sb.auth.signInWithPassword({ email: c.email, password: c.password }), status, function (r) {
-      finishPasswordSession(status, r && r.data && r.data.session, 'Signed in!');
+      finishPasswordSession(status, r && r.data && r.data.session, isAr ? 'تم تسجيل الدخول!' : 'Signed in!');
     });
   };
   window.cloudSignUpPassword = function () {
     if (!checkAgeConsentOrWarn()) return;
+    var isAr = _isArSync();
     var c = readPasswordCreds();
     var status = document.getElementById('cloud-auth-status');
-    if (!c.email || !c.password) { if (status) status.textContent = 'Enter an email and a password.'; return; }
-    if (c.password.length < 8) { if (status) status.textContent = 'Password must be at least 8 characters.'; return; }
+    if (!c.email || !c.password) { if (status) status.textContent = isAr ? 'أدخل البريد الإلكتروني وكلمة المرور.' : 'Enter an email and a password.'; return; }
+    if (c.password.length < 8) { if (status) status.textContent = isAr ? 'يجب أن تكون كلمة المرور 8 أحرف على الأقل.' : 'Password must be at least 8 characters.'; return; }
     if (!sb) { renderHealthWarning(['error']); return; }
-    if (status) status.textContent = 'Creating account…';
+    if (status) status.textContent = isAr ? 'جارٍ إنشاء الحساب…' : 'Creating account…';
     withStallGuard(sb.auth.signUp({
       email: c.email,
       password: c.password,
       options: { emailRedirectTo: window.location.href.split('#')[0] }
     }), status, function (r) {
       if (r && r.data && r.data.session) {
-        finishPasswordSession(status, r.data.session, 'Account created — signed in!');
+        finishPasswordSession(status, r.data.session, isAr ? 'تم إنشاء الحساب وتسجيل الدخول!' : 'Account created — signed in!');
       } else {
         // "Confirm email" is on: no session until the emailed link is clicked.
-        status.textContent = 'Check your email to confirm your account, then sign in.';
+        status.textContent = isAr ? 'تحقّق من بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.' : 'Check your email to confirm your account, then sign in.';
       }
     });
   };

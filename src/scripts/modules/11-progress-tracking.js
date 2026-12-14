@@ -52,7 +52,9 @@ function computeProgress(){
   return list;
 }
 function _progressColor(pct){ return pct>=80?'#16a34a':(pct>=50?'#d97706':'#dc2626'); }
+function _pT(k, fb){ return (window.i18n && window.i18n.t) ? window.i18n.t(k, fb) : fb; }
 window.openProgress = function(){
+  if (window.__csEnsureShellModals) window.__csEnsureShellModals();
   try{
     var ov = document.getElementById('progress-overlay');
     if(!ov){ console.warn('ClipSAT: #progress-overlay not found'); return; }
@@ -62,10 +64,10 @@ window.openProgress = function(){
     var listEl  = document.getElementById('progress-list');
     var cntEl   = document.getElementById('progress-count');
     if(!list.length){
-      if(cntEl) cntEl.textContent = 'Across your visited tracks';
+      if(cntEl) cntEl.textContent = _pT('modal.progress.sub', 'Across your visited tracks');
       if(sumEl) sumEl.innerHTML = '';
       if(trendEl) trendEl.innerHTML = '';
-      if(listEl) listEl.innerHTML = '<div id="progress-empty">📈 No activity yet — answer some chapter quiz questions or review flashcards to see your progress here.</div>';
+      if(listEl) listEl.innerHTML = '<div id="progress-empty">' + _pT('prog.empty', '📈 No activity yet — answer some chapter quiz questions or review flashcards to see your progress here.') + '</div>';
       ov.classList.add('show');
       return;
     }
@@ -73,42 +75,42 @@ window.openProgress = function(){
       var trend = window.AccuracyLog.dailyTrend(14);
       var hasTrend = trend.some(function(d){ return d.total>0; });
       trendEl.innerHTML = !hasTrend ? '' :
-        '<div class="prog-trend-label">Accuracy · last 14 days</div>'
+        '<div class="prog-trend-label">' + _pT('prog.trend', 'Accuracy · last 14 days') + '</div>'
         + '<div class="prog-trend-row">'
         + trend.map(function(d){
             var h = d.total ? Math.max(6, Math.round(d.pct/100*28)) : 2;
             var color = d.total ? _progressColor(d.pct) : 'var(--line)';
-            var title = d.total ? (d.date+': '+d.correct+'/'+d.total+' ('+d.pct+'%)') : (d.date+': no activity');
+            var title = d.total ? (d.date+': '+d.correct+'/'+d.total+' ('+d.pct+'%)') : d.date;
             return '<span class="prog-trend-bar" title="'+title+'" style="height:'+h+'px;background:'+color+'"></span>';
           }).join('')
         + '</div>';
     }
-    if(cntEl) cntEl.textContent = list.length + ' track' + (list.length!==1?'s':'') + ' with activity';
+    if(cntEl) cntEl.textContent = _pT('prog.tracksActive', '{n} tracks with activity').replace('{n}', list.length);
     var totalMistakes = list.reduce(function(s,r){ return s+r.mistakes; },0);
     var totalReviewed = list.reduce(function(s,r){ return s+r.mistakesReviewed; },0);
     var totalCards     = list.reduce(function(s,r){ return s+r.cardsTouched; },0);
     var totalMastered  = list.reduce(function(s,r){ return s+r.cardsMastered; },0);
     if(sumEl){
       sumEl.innerHTML =
-          '<div class="prog-sum-pill"><b>'+list.length+'</b>Tracks active</div>'
-        + '<div class="prog-sum-pill"><b>'+(totalMistakes?Math.round(totalReviewed/totalMistakes*100):0)+'%</b>Mistakes reviewed</div>'
-        + '<div class="prog-sum-pill"><b>'+(totalCards?Math.round(totalMastered/totalCards*100):0)+'%</b>Flashcards mastered</div>';
+          '<div class="prog-sum-pill"><b>'+list.length+'</b>' + _pT('prog.sumTracks', 'Tracks active') + '</div>'
+        + '<div class="prog-sum-pill"><b>'+(totalMistakes?Math.round(totalReviewed/totalMistakes*100):0)+'%</b>' + _pT('prog.sumMistakes', 'Mistakes reviewed') + '</div>'
+        + '<div class="prog-sum-pill"><b>'+(totalCards?Math.round(totalMastered/totalCards*100):0)+'%</b>' + _pT('prog.sumCards', 'Flashcards mastered') + '</div>';
     }
     if(listEl){
       listEl.innerHTML = list.map(function(r){
         var rc = _progressColor(r.reviewPct), mc = _progressColor(r.masteryPct), ac = _progressColor(r.accPct);
         var accRow = r.accTotal
-          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.accCorrect+'/'+r.accTotal+' answered correctly</span>'
+          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.accCorrect+'/'+r.accTotal+' ' + _pT('prog.ansOk', 'answered correctly') + '</span>'
              + '<span class="prog-bar-wrap"><span class="prog-bar" style="width:'+r.accPct+'%;background:'+ac+'"></span></span>'
              + '<span class="prog-pct" style="color:'+ac+'">'+r.accPct+'%</span></div>')
           : '';
         var mistakeRow = r.mistakes
-          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.mistakesReviewed+'/'+r.mistakes+' mistakes reviewed</span>'
+          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.mistakesReviewed+'/'+r.mistakes+' ' + _pT('prog.misRev', 'mistakes reviewed') + '</span>'
              + '<span class="prog-bar-wrap"><span class="prog-bar" style="width:'+r.reviewPct+'%;background:'+rc+'"></span></span>'
              + '<span class="prog-pct" style="color:'+rc+'">'+r.reviewPct+'%</span></div>')
           : '';
         var cardRow = r.cardsTouched
-          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.cardsMastered+'/'+r.cardsTouched+' flashcards mastered</span>'
+          ? ('<div class="prog-stat"><span class="prog-stat-label">'+r.cardsMastered+'/'+r.cardsTouched+' ' + _pT('prog.fcMast', 'flashcards mastered') + '</span>'
              + '<span class="prog-bar-wrap"><span class="prog-bar" style="width:'+r.masteryPct+'%;background:'+mc+'"></span></span>'
              + '<span class="prog-pct" style="color:'+mc+'">'+r.masteryPct+'%</span></div>')
           : '';
@@ -116,7 +118,7 @@ window.openProgress = function(){
         if(window.AccuracyLog){
           var chapters = window.AccuracyLog.chapterMastery(r.id).filter(function(c){ return c.total>=2; });
           if(chapters.length){
-            heatmap = '<div class="prog-heatmap-label">Weakest chapters</div><div class="prog-heatmap">'
+            heatmap = '<div class="prog-heatmap-label">' + _pT('prog.weak', 'Weakest chapters') + '</div><div class="prog-heatmap">'
               + chapters.slice(0,6).map(function(c){
                   var cc = _progressColor(c.pct);
                   return '<span class="prog-heat-cell" title="'+c.domain+': '+c.correct+'/'+c.total+' ('+c.pct+'%)" style="background:'+cc+'">'+
@@ -126,7 +128,7 @@ window.openProgress = function(){
           }
         }
         return '<div class="prog-row">'
-          + '<div class="prog-row-head"><span class="prog-track-name">'+r.name+'</span><span class="prog-visits">'+r.visits+' visit'+(r.visits!==1?'s':'')+'</span></div>'
+          + '<div class="prog-row-head"><span class="prog-track-name">'+r.name+'</span><span class="prog-visits">'+r.visits+' ' + _pT('prog.visits', 'visits') + '</span></div>'
           + accRow + mistakeRow + cardRow + heatmap
           + '</div>';
       }).join('');

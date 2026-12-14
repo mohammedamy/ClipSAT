@@ -155,7 +155,9 @@ window.tagMistakeError = function(id, tag){
 };
 
 /* Bulletproof Mistakes panel — renders Leitner 4-Box Adaptive Deck summary & error tags */
+function _mT(k, fb){ return (window.i18n && window.i18n.t) ? window.i18n.t(k, fb) : fb; }
 window.openMistakes = function(){
+  if (window.__csEnsureShellModals) window.__csEnsureShellModals();
   try {
     var ov   = document.getElementById('mistake-overlay');
     if(!ov){ console.warn('ClipSAT: #mistake-overlay not found'); return; }
@@ -168,13 +170,16 @@ window.openMistakes = function(){
       : { total: mistakes.length, dueNow: mistakes.length, boxCounts: {1:mistakes.length, 2:0, 3:0, 4:0} };
 
     if(cnt){
-      cnt.textContent = mistakes.length + ' mistake' + (mistakes.length !== 1 ? 's' : '')
-        + ' recorded' + (stats.dueNow > 0 ? (' · ⚡ ' + stats.dueNow + ' due for review') : '');
+      var baseCnt = mistakes.length === 0
+        ? _mT('modal.mistakes.zero', '0 mistakes recorded')
+        : (mistakes.length === 1 ? _mT('mistake.recOne', '{n} mistake recorded') : _mT('mistake.recMany', '{n} mistakes recorded')).replace('{n}', mistakes.length);
+      var dueTxt = stats.dueNow > 0 ? (' · ' + _mT('mistake.dueNow', '⚡ {n} due for review').replace('{n}', stats.dueNow)) : '';
+      cnt.textContent = baseCnt + dueTxt;
     }
 
     if(list){
       if(mistakes.length === 0){
-        list.innerHTML = '<div id="mistake-empty">🎉 No mistakes yet! Keep it up.</div>';
+        list.innerHTML = '<div id="mistake-empty">' + _mT('mistake.empty', '🎉 No mistakes yet! Keep it up.') + '</div>';
       } else {
         var _esc = (typeof escHtml === 'function') ? escHtml : function(s){ return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') : ''; };
         var _wm = function(s){
@@ -210,21 +215,21 @@ window.openMistakes = function(){
         };
 
         var BOX_META = [
-          { box: 1, label: 'Box 1 · Due Now', color: '#dc2626', bg: '#fef2f2', border: '#fecaca' },
-          { box: 2, label: 'Box 2 · 1d Review', color: '#d97706', bg: '#fffbeb', border: '#fde68a' },
-          { box: 3, label: 'Box 3 · 3d Review', color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
-          { box: 4, label: 'Box 4 · Mastered', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' }
+          { box: 1, label: _mT('mistake.b1', 'Box 1 · Due Now'), color: '#dc2626', bg: '#fef2f2', border: '#fecaca' },
+          { box: 2, label: _mT('mistake.b2', 'Box 2 · 1d Review'), color: '#d97706', bg: '#fffbeb', border: '#fde68a' },
+          { box: 3, label: _mT('mistake.b3', 'Box 3 · 3d Review'), color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
+          { box: 4, label: _mT('mistake.b4', 'Box 4 · Mastered'), color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' }
         ];
 
         var deckHeaderHtml = '<div class="cs-adaptive-deck-banner" style="background:var(--paper-2,#f8fafc);border:1.5px solid var(--line,#e2e8f0);border-radius:12px;padding:12px 14px;margin-bottom:14px">'
           + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">'
           + '  <div>'
-          + '    <div style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3a6e)">🧠 Leitner Spaced-Repetition Mistake Deck</div>'
-          + '    <div style="font-size:.76rem;color:var(--muted,#64748b)">Active recall with 3-tier progressive hints &amp; error root-cause tagging</div>'
+          + '    <div style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3a6e)">' + _mT('mistake.deckHead', '🧠 Leitner Spaced-Repetition Mistake Deck') + '</div>'
+          + '    <div style="font-size:.76rem;color:var(--muted,#64748b)">' + _mT('mistake.deckSub', 'Active recall with 3-tier progressive hints &amp; error root-cause tagging') + '</div>'
           + '  </div>'
           + '  <button type="button" onclick="window.launchAdaptiveMistakeDeck&&window.launchAdaptiveMistakeDeck({dueOnly:true})" '
           + '    style="padding:7px 14px;border-radius:8px;border:none;background:linear-gradient(135deg,#1e3a6e,#2b5ba8);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;box-shadow:0 2px 8px rgba(30,58,110,.2)">'
-          + '    ⚡ Practice Adaptive Deck (' + (stats.dueNow || mistakes.length) + ')'
+          + '    ' + _mT('mistake.practiceDeck', '⚡ Practice Adaptive Deck ({n})').replace('{n}', (stats.dueNow || mistakes.length))
           + '  </button>'
           + '</div>'
           + '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'
@@ -246,10 +251,10 @@ window.openMistakes = function(){
         }).slice(0, 50);
 
         var ERROR_TAGS = [
-          { key: 'concept', label: '🧠 Concept Gap' },
-          { key: 'algebra', label: '➕ Sign/Algebra' },
-          { key: 'trap',    label: '🪤 Exam Trap' },
-          { key: 'time',    label: '⏱️ Time Rush' }
+          { key: 'concept', label: _mT('mistake.tagConcept', '🧠 Concept Gap') },
+          { key: 'algebra', label: _mT('mistake.tagAlgebra', '➕ Sign/Algebra') },
+          { key: 'trap',    label: _mT('mistake.tagTrap', '🪤 Exam Trap') },
+          { key: 'time',    label: _mT('mistake.tagTime', '⏱️ Time Rush') }
         ];
 
         var itemsHtml = filtered.map(function(m){
@@ -272,20 +277,20 @@ window.openMistakes = function(){
             + (m.domain ? '<span style="font-size:.72rem;color:var(--muted,#64748b);font-weight:600">' + _esc(m.domain) + '</span>' : '')
             + '</div>'
             + '<div class="mq">'  + _wm(m.q)     + '</div>'
-            + '<div class="mw">&#x2717; Your answer: ' + _wm(m.wrong) + '</div>'
-            + '<div class="mr">&#x2713; Correct: '    + _wm(m.right) + '</div>'
+            + '<div class="mw">' + _mT('mistake.yourAns', '&#x2717; Your answer: ') + _wm(m.wrong) + '</div>'
+            + '<div class="mr">' + _mT('mistake.correctAns', '&#x2713; Correct: ') + _wm(m.right) + '</div>'
             + (m.src ? '<div class="ms">' + _esc(m.src) + '</div>' : '')
             + '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0">'
-            + '  <span style="font-size:.7rem;color:var(--muted,#64748b);margin-right:2px">Why missed:</span>'
+            + '  <span style="font-size:.7rem;color:var(--muted,#64748b);margin-inline-end:2px">' + _mT('mistake.whyMissed', 'Why missed:') + '</span>'
             + tagPills
             + '</div>'
             + '<div class="m-btns">'
-            + (window.STANDALONE_ANDROID ? '' : '<button class="m-explain-btn" onclick="closeMistakes();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '">&#129302; Explain this</button>')
-            + '<button class="m-quiz-btn" onclick="reviewMistakeAt(' + realIdx + ')">⚡ Re-test with Hints</button>'
+            + (window.STANDALONE_ANDROID ? '' : '<button class="m-explain-btn" onclick="closeMistakes();window.openChatWith(this.dataset.p)" data-p="' + aiPrompt.replace(/"/g, '&quot;') + '">&#129302; ' + _mT('mistake.explain', 'Explain this') + '</button>')
+            + '<button class="m-quiz-btn" onclick="reviewMistakeAt(' + realIdx + ')">' + _mT('mistake.retest', '⚡ Re-test with Hints') + '</button>'
             + '</div></div>';
         }).join('');
 
-        list.innerHTML = deckHeaderHtml + (itemsHtml || '<div style="text-align:center;padding:18px;color:var(--muted)">No mistakes in this Leitner box filter.</div>');
+        list.innerHTML = deckHeaderHtml + (itemsHtml || '<div style="text-align:center;padding:18px;color:var(--muted)">' + _mT('mistake.noBox', 'No mistakes in this Leitner box filter.') + '</div>');
         if(window.MathJax && MathJax.typesetPromise){
           setTimeout(function(){ MathJax.typesetPromise([list]).catch(function(){}); }, 60);
           setTimeout(function(){ MathJax.typesetPromise([list]).catch(function(){}); }, 700);

@@ -28,6 +28,7 @@
   var stubFormula = {
     activeTab: 'sat',
     open: function(tab){
+      if(window.__csEnsureShellModals) window.__csEnsureShellModals();
       var overlay = document.getElementById('formulaOverlay');
       if (overlay){
         overlay.inert = false;

@@ -1000,6 +1000,7 @@
     },
 
     openFlashcards: function() {
+      if (window.__csEnsureShellModals) window.__csEnsureShellModals();
       if (window.toggleSidebar && document.getElementById('formula-sidebar') && document.getElementById('formula-sidebar').classList.contains('open')) {
         window.toggleSidebar();
       }
@@ -1031,6 +1032,7 @@
 
     toggleFlashcards: function() {
       if (window.STANDALONE_ANDROID) return;
+      if (window.__csEnsureShellModals) window.__csEnsureShellModals();
       var sb = document.getElementById('flashcards-sidebar');
       if (sb && sb.classList.contains('open')) this.closeFlashcards();
       else this.openFlashcards();

@@ -742,6 +742,7 @@
     vocab: VOCAB,
     activeDomain: 'all',
     open: function(){
+      if(window.__csEnsureShellModals) window.__csEnsureShellModals();
       var overlay = document.getElementById('glossaryOverlay');
       if(!overlay) return;
       _lastGlossaryFocus = document.activeElement;

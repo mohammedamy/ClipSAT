@@ -7,7 +7,7 @@ function timerSetTime(mins){
   bar.classList.remove('done');
   bar.classList.add('active');
   _timerPaused = false;
-  document.getElementById('timerPauseBtn').textContent = '⏸ Pause';
+  document.getElementById('timerPauseBtn').textContent = (window.i18n&&window.i18n.t) ? window.i18n.t('timer.pause','⏸ Pause') : '⏸ Pause';
   updateTimerDisplay();
   _timerInterval = setInterval(function(){
     if(!_timerPaused){
@@ -27,7 +27,7 @@ function timerFinish(){
   clearInterval(_timerInterval); _timerInterval = null;
   var bar = document.getElementById('exam-timer-bar');
   var el = document.getElementById('etd');
-  if(el){ el.textContent = "Time's up!"; el.className = 'crit'; }
+  if(el){ el.textContent = (window.i18n&&window.i18n.t) ? window.i18n.t('timer.timesUp',"Time's up!") : "Time's up!"; el.className = 'crit'; }
   bar.classList.add('done');
   setTimeout(function(){ timerStop(); }, 6000);
 }
@@ -40,7 +40,7 @@ function updateTimerDisplay(){
 }
 function timerPause(){
   _timerPaused = !_timerPaused;
-  document.getElementById('timerPauseBtn').textContent = _timerPaused ? '▶ Resume' : '⏸ Pause';
+  document.getElementById('timerPauseBtn').textContent = (window.i18n&&window.i18n.t) ? window.i18n.t(_timerPaused?'timer.resume':'timer.pause', _timerPaused ? '▶ Resume' : '⏸ Pause') : (_timerPaused ? '▶ Resume' : '⏸ Pause');
 }
 function timerStop(){
   clearInterval(_timerInterval); _timerInterval = null;

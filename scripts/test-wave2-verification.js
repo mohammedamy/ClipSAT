@@ -235,7 +235,7 @@ assert.strictEqual(tracks.length, 49, `Expected 49 tracks in content/, found ${t
   const keyMatches = [...shellCombined.matchAll(/data-i18n(?:-html)?="([a-zA-Z0-9_.-]+)"/g)].map((m) => m[1]);
   for (const k of new Set(keyMatches)) {
     assert(
-      arDictSrc.includes(`'${k}':`) || arDictSrc.includes(`"${k}":`),
+      arDictSrc.includes(`'${k}':`) || arDictSrc.includes(`"${k}":`) || arDictSrc.includes(`['${k}']`),
       `WP-28: Missing Arabic translation for UI key "${k}" in 20e-i18n-ar.js`
     );
   }

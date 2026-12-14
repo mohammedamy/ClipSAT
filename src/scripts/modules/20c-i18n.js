@@ -69,7 +69,7 @@
         'cookie.banner.accept':'Accept All',
         'cookie.banner.essential':'Essential Only',
         'foot.cookieSettings':'Cookie Settings',
-        'foot.tagline':'Comprehensive, exam-aligned mathematics for Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT) — taught by Mr. Mohamed Abdallah.',
+        'foot.tagline':'Comprehensive Math, Sciences &amp; Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.',
         'search.placeholder':'Search topics…',
         'nav.progress':'Progress','nav.teacher':'Teacher','nav.support':'Support',
         'nav.calculator':'Calculator','nav.more':'More','nav.whiteboard':'Whiteboard',
@@ -85,7 +85,7 @@
         'diagnostic.studyPath':'Recommended Study Path',
         'diagnostic.whatsappCta':'Discuss Plan on WhatsApp with Mr. Mohamed',
         'diagnostic.reviewSolutions':'Review Questions & Solutions',
-        'hero.h1':'Math you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.',
+        'hero.h1':'STEM &amp; Verbal you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.',
         'hero.lede':'ClipSAT turns every topic into something you can watch move: 49 tracks, 457 chapters (914 pages), 73,969 verified questions, 4,574 interactive activities, 671 topic worksheets, and 1,342 printable PDFs — all free and live now.',
         'hero.cta-calc':'Start with Calculus <span class="arr">→</span>',
         'hero.cta-algebra':'Explore Algebra',
@@ -252,47 +252,21 @@
         'home.tools.n1':'01 · Read','home.tools.h3-1':'Notes & theory','home.tools.p1':'Definitions and theorems set in clean typography, numbered for easy reference.',        'home.tools.n2':'02 · See','home.tools.h3-2':'Visual explorers','home.tools.p2':'Drag a slider and watch a tangent tilt or an area converge in real time.',
         'home.tools.n3':'03 · Practice','home.tools.h3-3':'Problems & solutions','home.tools.p3':'Graded problem sets with full worked solutions hidden until you want them.',        'home.tools.n4':'04 · Keep','home.tools.h3-4':'Downloads','home.tools.p4':'Print a clean PDF packet, or request a native Word version with editable equations.',
 
-        'home.deep.eyebrow':'A sample of the rigor','home.deep.h2':'Three ideas, done properly.',
-        'home.deep.p':'Every chapter on ClipSAT follows this same shape — definition, theorem, proof, worked example — not just answers.',
-        'home.deep.copy-latex':'📋 Copy LaTeX','home.deep.proof-label':'Proof','home.deep.example-label':'Worked example','home.deep.remark-label':'◆ Remark',
-        'home.deep.h3-1':'1 · The Fundamental Theorem of Calculus',
-        'home.deep.def1-label':'● Definition — Antiderivative',
-        'home.deep.def1-body':'A function \\( F \\) is an <strong>antiderivative</strong> of \\( f \\) on an interval if \\( F\'(x)=f(x) \\) for every \\( x \\) in that interval.',
-        'home.deep.thm1-label':'▲ Theorem — Fundamental Theorem of Calculus (evaluation form)',
-        'home.deep.thm1-body':'If \\( f \\) is continuous on \\( [a,b] \\) and \\( F \\) is <em>any</em> antiderivative of \\( f \\), then \\[ \\int_a^b f(x)\\,dx = F(b)-F(a). \\]',
-        'home.deep.pf1-body':"Let \\( G(x)=\\int_a^x f(t)\\,dt \\). The theorem's first part (not restated here) gives \\( G'(x)=f(x) \\), so \\( G \\) is also an antiderivative of \\( f \\). Two antiderivatives of the same function differ by a constant, so \\( F(x)=G(x)+C \\) for some \\( C \\). Then \\[ F(b)-F(a) = \\big(G(b)+C\\big)-\\big(G(a)+C\\big) = G(b)-G(a) = \\int_a^b f(t)\\,dt - \\int_a^a f(t)\\,dt = \\int_a^b f(t)\\,dt, \\] since \\( \\int_a^a f(t)\\,dt=0 \\).",
-        'home.deep.ex1-body':'Evaluate \\( \\displaystyle\\int_1^3 (3x^2-1)\\,dx \\). An antiderivative of \\( 3x^2-1 \\) is \\( F(x)=x^3-x \\). So the integral equals \\[ F(3)-F(1) = (27-3)-(1-1) = 24-0 = 24. \\]',
-        'home.deep.rmk1-body':'This is exactly what the Riemann Sum explorer above is showing you converge to as \\( n\\to\\infty \\) — and \\( F\'(x)=f(x) \\) is exactly the tangent-slope statement from the Derivative explorer, run in reverse.',
-        'home.deep.h3-2':'2 · Completing the Square & the Quadratic Formula',        'home.deep.def2-label':'● Definition — Perfect-square trinomial',
-        'home.deep.def2-body':'For a real number \\( p \\), the trinomial \\( x^2+2px+p^2 \\) factors as \\( (x+p)^2 \\). "Completing the square" means adding the right constant to a quadratic expression so it takes this form.',
-        'home.deep.thm2-label':'▲ Theorem — The Quadratic Formula',
-        'home.deep.thm2-body':'For \\( a\\neq 0 \\), the solutions of \\( ax^2+bx+c=0 \\) are \\[ x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}. \\]',
-        'home.deep.pf2-body':'Divide by \\( a \\): \\( x^2+\\tfrac{b}{a}x+\\tfrac{c}{a}=0 \\), so \\( x^2+\\tfrac{b}{a}x=-\\tfrac{c}{a} \\). Add \\( \\left(\\tfrac{b}{2a}\\right)^2 \\) to both sides to complete the square on the left: \\[ x^2+\\frac{b}{a}x+\\left(\\frac{b}{2a}\\right)^2 = \\left(\\frac{b}{2a}\\right)^2-\\frac{c}{a}. \\] The left side is \\( \\left(x+\\tfrac{b}{2a}\\right)^2 \\); the right side simplifies to \\( \\tfrac{b^2-4ac}{4a^2} \\). Taking square roots, \\( x+\\tfrac{b}{2a} = \\pm\\tfrac{\\sqrt{b^2-4ac}}{2a} \\), so \\( x = \\tfrac{-b\\pm\\sqrt{b^2-4ac}}{2a} \\).',
-        'home.deep.ex2-body':'Solve \\( 2x^2+8x-10=0 \\) by completing the square. Divide by 2: \\( x^2+4x-5=0 \\Rightarrow x^2+4x=5 \\). Add \\( 2^2=4 \\): \\( x^2+4x+4=9 \\Rightarrow (x+2)^2=9 \\Rightarrow x+2=\\pm3 \\Rightarrow x=1 \\) or \\( x=-5 \\).',
-        'home.deep.rmk2-body':'The quantity under the root, \\( b^2-4ac \\), is the <strong>discriminant</strong>: positive gives two real roots, zero gives one repeated root, negative gives two complex roots.',
-        'home.deep.h3-3':'3 · The Unit Circle & Exact Trigonometric Values',        'home.deep.def3-label':'● Definition — Sine and cosine on the unit circle',
-        'home.deep.def3-body':'Let \\( \\theta \\) be an angle measured counterclockwise from the positive \\( x \\)-axis, and let \\( P=(x,y) \\) be the point where its terminal side meets the unit circle \\( x^2+y^2=1 \\). Define \\( \\cos\\theta = x \\) and \\( \\sin\\theta = y \\).',
-        'home.deep.thm3-label':'▲ Theorem — Pythagorean identity',
-        'home.deep.thm3-body':'For every angle \\( \\theta \\), \\[ \\sin^2\\theta + \\cos^2\\theta = 1. \\]',
-        'home.deep.pf3-body':'By definition, \\( P=(\\cos\\theta,\\sin\\theta) \\) lies on the unit circle, which is exactly the set of points satisfying \\( x^2+y^2=1 \\). Substituting gives \\( \\cos^2\\theta+\\sin^2\\theta=1 \\).',
-        'home.deep.ex3-body':'Find the exact values of \\( \\sin\\frac{\\pi}{3} \\) and \\( \\cos\\frac{\\pi}{3} \\) (60°). A 30–60–90 triangle with hypotenuse 1 has legs \\( \\tfrac12 \\) (opposite 30°) and \\( \\tfrac{\\sqrt3}{2} \\) (opposite 60°), so \\( \\cos\\frac{\\pi}{3}=\\tfrac12 \\) and \\( \\sin\\frac{\\pi}{3}=\\tfrac{\\sqrt3}{2} \\). Check: \\( \\left(\\tfrac12\\right)^2+\\left(\\tfrac{\\sqrt3}{2}\\right)^2=\\tfrac14+\\tfrac34=1 \\). ✓',
-        'home.deep.rmk3-body':'Since adding a full turn returns \\( P \\) to the same point, \\( \\sin(\\theta+2\\pi)=\\sin\\theta \\) and \\( \\cos(\\theta+2\\pi)=\\cos\\theta \\) — both functions are periodic with period \\( 2\\pi \\).',
-
         'home.res.eyebrow':'Resources & downloads','home.res.h2':'Take it with you.',        'home.res.p':'Everything below is real and working today — not a roadmap.',
         'home.res.h3-1':'Printable PDF packets','home.res.p1':'Download 1,342 print-ready PDFs across 671 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.',
         'home.res.h3-2':'Native Word exports','home.res.p2':'Download a .docx version with real, editable equations — not images or plain-text LaTeX.',
         'home.res.h3-3':'Formula quick-reference','home.res.p3':'A collapsible sidebar surfaces the formulas for whichever chapter is open, so you never lose your place.',
-        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from 1,010 printable exam papers and 59+ official CBT exam modes against the built-in countdown timer, same as test day.',
+        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from 1,173 printable exam papers and 59+ official CBT exam modes against the built-in countdown timer, same as test day.',
         'home.visitors.eyebrow':'Community',
         'home.visitors.h2':'Growing every day.',
         'home.visitors.p':'A live, public tally of visits to ClipSAT — privacy-first visit count, no tracking cookies required.',
         'home.visitors.note':'Counts one visit per browser tab, site-wide — see the <a href="/cookies/">Cookie Policy</a> for details.',
 
         'foot.explore':'Explore','foot.all-courses':'All courses',
-        'foot.legal':'Legal','foot.about':'About','foot.trust':'Trust & Safety','foot.contact':'Contact','foot.pricing':'Plans & Pricing','foot.privacy':'Privacy Policy','foot.terms':'Terms of Service',
+        'foot.legal':'About &amp; Legal','foot.about':'About','foot.trust':'Trust &amp; Safety','foot.contact':'Contact','foot.pricing':'Plans &amp; Pricing','foot.privacy':'Privacy Policy','foot.terms':'Terms of Service',
         'foot.cookies':'Cookie Policy','foot.rigor':'Rigor Standard','foot.free-tier':'Free-Tier Promise',
         'foot.report':'🐛 Report an error or suggestion',
-        'foot.note':'© 2026 ClipSAT · Independent educator platform by Mr. Mohamed Abdallah. Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.',
+        'foot.note':'© 2026 ClipSAT · Independent educator platform by Mr. Mohamed Abdallah (Math, Sciences & Standardized Test Prep). Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.',
         'nav.about':'About','nav.trust':'Trust & Safety',
         /* Static legal/contact prose (contact.*, privacy.*, terms.*, cookies.*) is
            already rendered verbatim in English HTML (and reloaded from /ar/ on switch);
@@ -324,6 +298,10 @@
       }
     };
 
+    if(typeof window !== 'undefined' && window.__CS_AR_STRINGS){
+      _strings.ar = window.__CS_AR_STRINGS;
+    }
+
     var _savedLoc = '';
     try { _savedLoc = localStorage.getItem('clipsat_locale') || ''; } catch(e){}
     var _locale = window.CLIPSAT_LOCALE || _savedLoc || 'en';
@@ -348,8 +326,13 @@
     if(_locale !== 'en') _ensureStrings(_locale); // start early for a saved Arabic locale
 
     function t(key, vars){
-      var str = (_strings[_locale]||_strings.en)[key] || key;
-      if(vars) Object.keys(vars).forEach(function(k){ str=str.replace('{'+k+'}',vars[k]); });
+      var d = _strings[_locale];
+      var str = (d && Object.prototype.hasOwnProperty.call(d, key))
+        ? d[key]
+        : (Object.prototype.hasOwnProperty.call(_strings.en, key)
+          ? _strings.en[key]
+          : (typeof vars === 'string' ? vars : key));
+      if(vars && typeof vars === 'object') Object.keys(vars).forEach(function(k){ str=str.replace('{'+k+'}',vars[k]); });
       return str;
     }
 
@@ -464,6 +447,7 @@
       } catch(e){}
     }
 
+    if(!window.STANDALONE_ANDROID){ _strings.en['foot.paypal']='☕ Support via PayPal'; }
     if(document.readyState==='loading'){
       document.addEventListener('DOMContentLoaded', function(){ setLocale(_locale, true); });
     } else {

@@ -120,7 +120,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     // Footer Tracks button must open All-Tracks picker sheet cleanly, dismiss via Back, and support filtering/opening tracks
     await page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]').click();
     await expect(page.locator('#cs-mobile-tracks-sheet')).toBeVisible();
-    await expect(page.locator('#cs-mobile-tracks-sheet .cs-mtracks-leaf.is-rw')).toHaveCount(3);
+    await expect(page.locator('#cs-mobile-tracks-sheet .cs-mtracks-leaf.is-rw')).toHaveCount(4);
     const closedTracksViaBack = await page.evaluate(() => window.__csHandleAndroidBack && window.__csHandleAndroidBack());
     expect(closedTracksViaBack).toBe(true);
     await expect(page.locator('#cs-mobile-tracks-sheet')).not.toHaveClass(/\bshow\b/);
@@ -683,5 +683,51 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await page.locator('#cs-floating-calc [data-act="frac"]').click();
     await expect(page.locator('#cs-floating-calc .cs-ocalc-result')).toContainText('3/4');
     await context.close();
+  });
+
+  test('Offline Worksheet Libraries load cleanly with zero duplicates and zero overflow across Phone, Tablet & TV', async ({ browser }) => {
+    const viewports = [
+      { profile: { formFactor: 'mobile', lowRam: false, isTv: false, isTablet: false, hasTouch: true }, width: 360, height: 780 },
+      { profile: { formFactor: 'tablet', lowRam: false, isTv: false, isTablet: true, hasTouch: true }, width: 820, height: 1180 },
+      { profile: { formFactor: 'tv', lowRam: false, isTv: true, isTablet: false, hasTouch: false }, width: 1280, height: 720 },
+    ];
+    for (const vp of viewports) {
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await context.newPage();
+      const externalRequests = [];
+      await injectMockNativeBridge(page, vp.profile);
+      await mountOfflineAssetRouter(page, externalRequests);
+
+      for (const tr of ['calculus', 'qudrat', 'tahsili', 'act', 'igcse']) {
+        await page.goto(`https://appassets.androidplatform.net/${tr}/`, { waitUntil: 'domcontentloaded' });
+        const dlBtn = page.locator('.cs-android-ch-dl');
+        if (await dlBtn.count()) await dlBtn.first().click();
+        await page.waitForSelector('.worksheet-library .wl-row', { timeout: 10000 });
+        await page.waitForTimeout(150);
+
+        const metrics = await page.evaluate(() => {
+          const wl = document.querySelector('.worksheet-library');
+          const rows = wl ? wl.querySelectorAll('.wl-row').length : 0;
+          const retry = wl ? wl.querySelectorAll('.wl-retry-btn').length : 0;
+          const gform = wl ? wl.querySelectorAll('.wl-link.gform').length : 0;
+          const bookTitles = Array.from(document.querySelectorAll('.cs-book-pack-card h4, .cs-book-pack-card strong, .cs-sat-pack-card h4, .cs-sat-pack-card strong')).map((el) => el.textContent.trim());
+          return {
+            rows,
+            retry,
+            gform,
+            hasDupBooks: bookTitles.length !== new Set(bookTitles).size,
+            scrollW: document.documentElement.scrollWidth,
+            innerW: window.innerWidth,
+          };
+        });
+        expect(metrics.rows, `${tr} on ${vp.profile.formFactor} must render worksheet rows`).toBeGreaterThan(0);
+        expect(metrics.retry).toBe(0);
+        expect(metrics.gform).toBe(0);
+        expect(metrics.hasDupBooks).toBe(false);
+        expect(metrics.scrollW, `${tr} overflow on ${vp.profile.formFactor}`).toBeLessThanOrEqual(metrics.innerW + 1);
+      }
+      expect(externalRequests).toEqual([]);
+      await context.close();
+    }
   });
 });

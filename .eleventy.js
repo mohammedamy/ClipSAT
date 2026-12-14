@@ -175,42 +175,40 @@ module.exports = function (eleventyConfig) {
     renderSiteMathSequential(dir.output);
     const fsMod = require("fs");
     const pathMod = require("path");
-    if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_INCLUDE_LOCAL_DOWNLOADS !== "1") {
-      const dlSrc = pathMod.join(__dirname, "public", "downloads");
-      if (fsMod.existsSync(dlSrc)) {
-        for (const ent of fsMod.readdirSync(dlSrc, { withFileTypes: true })) {
-          if (!ent.isDirectory()) continue;
-          const mf = pathMod.join(dlSrc, ent.name, "manifest.json");
-          if (fsMod.existsSync(mf)) {
+    const dlSrc = pathMod.join(__dirname, "public", "downloads");
+    if (process.env.CLIPSAT_INCLUDE_LOCAL_DOWNLOADS !== "1" && fsMod.existsSync(dlSrc)) {
+      for (const ent of fsMod.readdirSync(dlSrc, { withFileTypes: true })) {
+        if (!ent.isDirectory()) continue;
+        const mf = pathMod.join(dlSrc, ent.name, "manifest.json");
+        if (fsMod.existsSync(mf)) {
+          const destDir = pathMod.join(dir.output, "downloads", ent.name);
+          fsMod.mkdirSync(destDir, { recursive: true });
+          try {
+            const rawMf = JSON.parse(fsMod.readFileSync(mf, "utf8"));
+            fsMod.writeFileSync(pathMod.join(destDir, "manifest.json"), JSON.stringify(rawMf), "utf8");
+          } catch (_e) {
+            fsMod.copyFileSync(mf, pathMod.join(destDir, "manifest.json"));
+          }
+        }
+        if (!process.env.CLIPSAT_CDN_BASE && !IS_STANDALONE_ANDROID) {
+          const legacyDir = pathMod.join(dlSrc, ent.name, "legacy");
+          if (fsMod.existsSync(legacyDir) && fsMod.statSync(legacyDir).isDirectory()) {
             const destDir = pathMod.join(dir.output, "downloads", ent.name);
             fsMod.mkdirSync(destDir, { recursive: true });
-            try {
-              const rawMf = JSON.parse(fsMod.readFileSync(mf, "utf8"));
-              fsMod.writeFileSync(pathMod.join(destDir, "manifest.json"), JSON.stringify(rawMf), "utf8");
-            } catch (_e) {
-              fsMod.copyFileSync(mf, pathMod.join(destDir, "manifest.json"));
-            }
-          }
-          if (!IS_STANDALONE_ANDROID) {
-            const legacyDir = pathMod.join(dlSrc, ent.name, "legacy");
-            if (fsMod.existsSync(legacyDir) && fsMod.statSync(legacyDir).isDirectory()) {
-              const destDir = pathMod.join(dir.output, "downloads", ent.name);
-              fsMod.mkdirSync(destDir, { recursive: true });
-              for (const lf of fsMod.readdirSync(legacyDir)) {
-                if (lf.endsWith(".pdf")) {
-                  fsMod.copyFileSync(pathMod.join(legacyDir, lf), pathMod.join(destDir, lf));
-                }
+            for (const lf of fsMod.readdirSync(legacyDir)) {
+              if (lf.endsWith(".pdf")) {
+                fsMod.copyFileSync(pathMod.join(legacyDir, lf), pathMod.join(destDir, lf));
               }
             }
           }
         }
-        if (!IS_STANDALONE_ANDROID) {
-          const apbcPdf = pathMod.join(dlSrc, "apbc", "2.01-euler-s-method-and-logistic-growth-answerkey.pdf");
-          if (fsMod.existsSync(apbcPdf)) {
-            const apbcDestDir = pathMod.join(dir.output, "downloads", "apbc");
-            fsMod.mkdirSync(apbcDestDir, { recursive: true });
-            fsMod.copyFileSync(apbcPdf, pathMod.join(apbcDestDir, "2.01-euler-s-method-and-logistic-growth-answerkey.pdf"));
-          }
+      }
+      if (!process.env.CLIPSAT_CDN_BASE && !IS_STANDALONE_ANDROID) {
+        const apbcPdf = pathMod.join(dlSrc, "apbc", "2.01-euler-s-method-and-logistic-growth-answerkey.pdf");
+        if (fsMod.existsSync(apbcPdf)) {
+          const apbcDestDir = pathMod.join(dir.output, "downloads", "apbc");
+          fsMod.mkdirSync(apbcDestDir, { recursive: true });
+          fsMod.copyFileSync(apbcPdf, pathMod.join(apbcDestDir, "2.01-euler-s-method-and-logistic-growth-answerkey.pdf"));
         }
       }
     }

@@ -33,6 +33,11 @@
   var _bookBankIndexCache = {};
   var _bookBankShardCache = {};
 
+  function _cbtIsAr() {
+    if (window.i18n && typeof window.i18n.getLocale === 'function') return window.i18n.getLocale() === 'ar';
+    return Boolean(document.documentElement && document.documentElement.dir === 'rtl');
+  }
+
   function _isTestingMode() {
     if (_paper && _paper.isSatBank) {
       return Boolean(_satBankState && _satBankState.mode === 'module');
@@ -1442,6 +1447,7 @@
   };
 
   function _renderPalette(container) {
+    var ar = _cbtIsAr();
     var answeredCount = 0;
     var flaggedCount = 0;
     var gridHtml = '';
@@ -1460,18 +1466,18 @@
     container.innerHTML = [
       '<div class="cbt-palette-card">',
       '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border,#cbd5e1);padding-bottom:12px;margin-bottom:14px">',
-      '<h4 style="margin:0;font-size:1.1rem;font-weight:700">Question Navigator Palette</h4>',
-      '<button type="button" class="mock-exit-btn" onclick="window.closeCBTPalette()" style="padding:2px 8px;font-size:1.2rem">&times;</button>',
+      '<h4 style="margin:0;font-size:1.1rem;font-weight:700">' + (ar ? 'لوحة التنقل بين الأسئلة' : 'Question Navigator Palette') + '</h4>',
+      '<button type="button" class="mock-exit-btn" onclick="window.closeCBTPalette()" style="padding:2px 8px;font-size:1.2rem" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">&times;</button>',
       '</div>',
       '<div style="display:flex;gap:12px;font-size:.78rem;color:var(--muted,#64748b);margin-bottom:14px;flex-wrap:wrap">',
-      '<span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:#dbeafe;border:1.5px solid #3b82f6;display:inline-block"></span> Answered (' + answeredCount + ')</span>',
-      '<span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:#fff;border:1.5px solid #cbd5e1;display:inline-block"></span> Unanswered (' + (_pool.length - answeredCount) + ')</span>',
-      '<span style="display:flex;align-items:center;gap:5px">🚩 Marked for Review (' + flaggedCount + ')</span>',
+      '<span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:#dbeafe;border:1.5px solid #3b82f6;display:inline-block"></span> ' + (ar ? 'تمت الإجابة (' : 'Answered (') + answeredCount + ')</span>',
+      '<span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:#fff;border:1.5px solid #cbd5e1;display:inline-block"></span> ' + (ar ? 'غير مجاب (' : 'Unanswered (') + (_pool.length - answeredCount) + ')</span>',
+      '<span style="display:flex;align-items:center;gap:5px">🚩 ' + (ar ? 'مميز للمراجعة (' : 'Marked for Review (') + flaggedCount + ')</span>',
       '</div>',
       '<div class="cbt-palette-grid">' + gridHtml + '</div>',
-      '<div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px">',
-      '<button type="button" class="cbt-nav-btn" onclick="window.cbtShowReviewScreen()">Review Summary Screen</button>',
-      '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.closeCBTPalette()">Back to Current Question</button>',
+      '<div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">',
+      '<button type="button" class="cbt-nav-btn" onclick="window.cbtShowReviewScreen()">' + (ar ? 'شاشة ملخص المراجعة' : 'Review Summary Screen') + '</button>',
+      '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.closeCBTPalette()">' + (ar ? 'العودة للسؤال الحالي' : 'Back to Current Question') + '</button>',
       '</div>',
       '</div>'
     ].join('');
@@ -1486,6 +1492,7 @@
     window.closeCBTPalette();
     var body = document.getElementById('mock-exam-body');
     if (!body) return;
+    var ar = _cbtIsAr();
 
     var answeredCount = 0;
     var flaggedCount = 0;
@@ -1510,42 +1517,42 @@
       }
 
       var statusBadge = ans
-        ? '<span style="background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">✓ Answered</span>'
-        : '<span style="background:#fef3c7;color:#b45309;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">⚠️ Unanswered</span>';
+        ? '<span style="background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">' + (ar ? '✓ مجاب' : '✓ Answered') + '</span>'
+        : '<span style="background:#fef3c7;color:#b45309;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">' + (ar ? '⚠️ غير مجاب' : '⚠️ Unanswered') + '</span>';
 
       var flagBadge = flg
-        ? '<span style="background:#fef2f2;color:#b91c1c;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">🚩 For Review</span>'
+        ? '<span style="background:#fef2f2;color:#b91c1c;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700">' + (ar ? '🚩 للمراجعة' : '🚩 For Review') + '</span>'
         : '';
 
-      rowsHtml += '<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border,#e2e8f0);background:var(--paper,#fff);justify-content:space-between">'
+      rowsHtml += '<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border,#e2e8f0);background:var(--paper,#fff);justify-content:space-between;flex-wrap:wrap">'
         + '<div style="display:flex;align-items:center;gap:12px">'
         + '  <span style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3e70);width:32px">#' + (i + 1) + '</span>'
-        + '  <span style="font-size:.82rem;color:var(--muted,#64748b)">' + (q.domain || 'Mathematics') + '</span>'
+        + '  <span style="font-size:.82rem;color:var(--muted,#64748b)">' + (q.domain || (ar ? 'الرياضيات والعلوم' : 'Mathematics')) + '</span>'
         + '</div>'
         + '<div style="display:flex;align-items:center;gap:8px">'
         + statusBadge + flagBadge
-        + '  <button type="button" class="cbt-nav-btn" style="padding:4px 10px;font-size:.76rem" onclick="window.cbtReturnToQuestion(' + i + ')">Go to Q →</button>'
+        + '  <button type="button" class="cbt-nav-btn" style="padding:4px 10px;font-size:.76rem" onclick="window.cbtReturnToQuestion(' + i + ')">' + (ar ? 'انتقال للسؤال ←' : 'Go to Q →') + '</button>'
         + '</div>'
         + '</div>';
     }
     if (omittedUnans > 0) {
-      rowsHtml += '<div style="padding:10px 14px;font-size:.8rem;color:var(--muted,#64748b);text-align:center;background:var(--paper-2,#f8fafc)">… plus ' + omittedUnans + ' more unanswered questions. Use Question Navigator Palette to jump to any question number.</div>';
+      rowsHtml += '<div style="padding:10px 14px;font-size:.8rem;color:var(--muted,#64748b);text-align:center;background:var(--paper-2,#f8fafc)">' + (ar ? ('… بالإضافة إلى ' + omittedUnans + ' سؤالاً غير مجاب. استخدم لوحة الأسئلة للانتقال إلى أي سؤال.') : ('… plus ' + omittedUnans + ' more unanswered questions. Use Question Navigator Palette to jump to any question number.')) + '</div>';
     }
 
     var alertMsg = (answeredCount === _pool.length)
-      ? '<div style="background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:12px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:600">Great job! You have answered all ' + _pool.length + ' questions. Ready to submit?</div>'
-      : '<div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:12px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:600">⚠️ Notice: You still have <strong>' + (_pool.length - answeredCount) + ' unanswered question(s)</strong>. Are you sure you want to finish now?</div>';
+      ? '<div style="background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:12px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:600">' + (ar ? ('أحسنت! أجبت عن جميع الأسئلة (' + _pool.length + '). هل أنت مستعد للتسليم؟') : ('Great job! You have answered all ' + _pool.length + ' questions. Ready to submit?')) + '</div>'
+      : '<div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:12px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:600">' + (ar ? ('⚠️ تنبيه: لا يزال لديك <strong>' + (_pool.length - answeredCount) + ' سؤال/أسئلة غير مجابة</strong>. هل تريد إنهاء الاختبار الآن؟') : ('⚠️ Notice: You still have <strong>' + (_pool.length - answeredCount) + ' unanswered question(s)</strong>. Are you sure you want to finish now?')) + '</div>';
 
     body.innerHTML = [
       '<div style="max-width:760px;margin:0 auto">',
       '<div style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:12px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">',
-      '<h3 style="margin-top:0;font-size:1.3rem;font-weight:800;color:var(--indigo,#132746)">Examination Section Review</h3>',
-      '<p style="color:var(--muted,#64748b);font-size:.88rem;margin-bottom:16px">Check your answers and flagged items before submitting your paper.</p>',
+      '<h3 style="margin-top:0;font-size:1.3rem;font-weight:800;color:var(--indigo,#132746)">' + (ar ? 'مراجعة قسم الاختبار' : 'Examination Section Review') + '</h3>',
+      '<p style="color:var(--muted,#64748b);font-size:.88rem;margin-bottom:16px">' + (ar ? 'راجع إجاباتك والأسئلة المميزة قبل تسليم ورقة الاختبار.' : 'Check your answers and flagged items before submitting your paper.') + '</p>',
       alertMsg,
       '<div style="border:1px solid var(--border,#cbd5e1);border-radius:8px;overflow:hidden;margin-bottom:20px;max-height:55vh;overflow-y:auto">' + rowsHtml + '</div>',
       '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">',
-      '<button type="button" class="cbt-nav-btn" onclick="window.cbtReturnToQuestion(' + _curIdx + ')">← Return to Questions</button>',
-      '<button type="button" class="mock-submit-btn" style="padding:10px 24px;font-size:.95rem" onclick="submitMockExam()">Submit Final Examination ✓</button>',
+      '<button type="button" class="cbt-nav-btn" onclick="window.cbtReturnToQuestion(' + _curIdx + ')">' + (ar ? 'العودة إلى الأسئلة →' : '← Return to Questions') + '</button>',
+      '<button type="button" class="mock-submit-btn" style="padding:10px 24px;font-size:.95rem" onclick="submitMockExam()">' + (ar ? 'تسليم الاختبار النهائي ✓' : 'Submit Final Examination ✓') + '</button>',
       '</div>',
       '</div>',
       '</div>'
@@ -2005,18 +2012,19 @@
   };
 
   function _buildCBTToolsHtml(prefixHtml, calcBtnHtml){
+    var ar = _cbtIsAr();
     return (prefixHtml || '')
-      + '<button type="button" class="hdr-btn" id="cbt-mode-switch-btn" onclick="window.cbtTogglePracticeMode()" title="Switch between timed Testing Mode and untimed Practice Mode">📖 Practice Mode</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-mode-switch-btn" onclick="window.cbtTogglePracticeMode()" title="' + (ar ? 'التبديل بين وضع الاختبار المؤقت ووضع التدريب' : 'Switch between timed Testing Mode and untimed Practice Mode') + '">' + (ar ? '📖 وضع التدريب' : '📖 Practice Mode') + '</button>'
       + (calcBtnHtml || '')
-      + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="Highlight selected question text">🖍️ Highlight</button>'
-      + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="Clear highlights">Clear</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="' + (ar ? 'تظليل النص المحدد' : 'Highlight selected question text') + '">' + (ar ? '🖍️ تظليل' : '🖍️ Highlight') + '</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="' + (ar ? 'مسح التظليل' : 'Clear highlights') + '">' + (ar ? 'مسح' : 'Clear') + '</button>'
       + ((_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
-        ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="IUPAC Periodic Table of Elements">🧪 Periodic Table</button>'
+        ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="' + (ar ? 'الجدول الدوري للعناصر (IUPAC)' : 'IUPAC Periodic Table of Elements') + '">' + (ar ? '🧪 الجدول الدوري' : '🧪 Periodic Table') + '</button>'
         : '')
-      + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="Reference Formulas">📐 Formulas</button>'
-      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="Open Scratchpad (Alt+S)">✏️ Scratchpad</button>')
-      + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">🏳️ Flag</button>'
-      + '<button type="button" class="hdr-btn" id="cbt-fs-btn" onclick="window.cbtToggleFullscreen()" title="Toggle Fullscreen">⛶</button>';
+      + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="' + (ar ? 'ورقة القوانين المرجعية' : 'Reference Formulas') + '">' + (ar ? '📐 القوانين' : '📐 Formulas') + '</button>'
+      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="' + (ar ? 'فتح لوح المسودة (Alt+S)' : 'Open Scratchpad (Alt+S)') + '">' + (ar ? '✏️ مسودة' : '✏️ Scratchpad') + '</button>')
+      + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">' + (ar ? '🏳️ تمييز' : '🏳️ Flag') + '</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-fs-btn" onclick="window.cbtToggleFullscreen()" title="' + (ar ? 'ملء الشاشة' : 'Toggle Fullscreen') + '">⛶</button>';
   }
 
   window.cbtToggleFlagCurrent = function (idx) {
@@ -2027,8 +2035,9 @@
       var btn = qEl.querySelector('.cbt-flag-btn');
       if (btn) {
         var flg = !!_flags[idx];
+        var ar = _cbtIsAr();
         btn.classList.toggle('flagged', flg);
-        btn.innerHTML = flg ? '🚩 Flagged' : '🏳️ Flag';
+        btn.innerHTML = flg ? (ar ? '🚩 مميز' : '🚩 Flagged') : (ar ? '🏳️ تمييز' : '🏳️ Flag');
       }
     }
     _updateHeaderTools();

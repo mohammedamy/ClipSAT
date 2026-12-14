@@ -362,7 +362,7 @@ const examCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/02b-bank-e
 const diagCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/27-diagnostic-test.js'), 'utf8');
 const homeHtml = fs.readFileSync(path.join(ROOT, 'src/_includes/tracks/home.html'), 'utf8');
 const mainCss = fs.readFileSync(path.join(ROOT, 'src/styles/main.css'), 'utf8');
-const buildJs = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
+const navTreeSrc = fs.readFileSync(path.join(ROOT, 'src/_data/navTreeData.js'), 'utf8');
 
 for (const spec of TRACK_SPECS) {
   const t = spec.id;
@@ -371,7 +371,7 @@ for (const spec of TRACK_SPECS) {
   assert(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(diagCode), `27-diagnostic-test.js must define TRACK_CHAPTER_MAP for ${t}`);
   assert(homeHtml.includes(`showView('${t}')`), `home.html must include track card for ${t}`);
   assert(mainCss.includes(`#catalog .card[href="/${t}/"]`), `main.css must style colorful card for /${t}/`);
-  assert(buildJs.includes(`id: '${t}'`), `build.js nav tree must include ${t}`);
+  assert(navTreeSrc.includes(`id: '${t}'`), `navTreeData.js must include ${t}`);
 }
 ok('Frontend integration verified across 02b-bank-exam, 17-mock-exam-mode, 27-diagnostic-test, home.html, main.css & build.js');
 

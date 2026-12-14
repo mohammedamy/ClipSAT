@@ -151,5 +151,16 @@
     <a class="btn primary" href="{{ _locPrefix }}/{{ trackId }}/practice/" data-prefetch="1">{% if pageLocale == 'ar' %}ابدأ التدريب (50 سؤالًا) ←{% else %}Open Practice Set (50 Qs) →{% endif %}</a>
   </div>
   {% endif %}
+  {% if not (siteConfig and siteConfig.standaloneAndroid) and trackFaqs and trackFaqs[trackId] %}
+  <div class="track-faq-band" aria-label="{{ 'الأسئلة الشائعة' if pageLocale == 'ar' else 'Frequently Asked Questions' }}">
+    <h3>{{ 'الأسئلة الشائعة' if pageLocale == 'ar' else 'Frequently Asked Questions' }}</h3>
+    {% for faq in trackFaqs[trackId] %}
+    <details class="faq-item">
+      <summary>{{ faq.q.ar if pageLocale == 'ar' else faq.q.en }}</summary>
+      <p>{{ faq.a.ar if pageLocale == 'ar' else faq.a.en }}</p>
+    </details>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% endif %}
 </section>

@@ -260,50 +260,11 @@
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
   </div>
-  {% if trackId == 'sat' %}
-  <div class="cs-sat-packs-grid" aria-label="Digital SAT Tiered Question Banks">
-    <div class="cs-sat-pack-card">
-      <span class="cs-sat-pack-badge easy">{{ bl.text({"en": "1 · All Easy", "ar": "1 · المستوى السهل"}) }}</span>
-      <h4>{{ bl.text({"en": "ALL EASY Bank · 770 Questions", "ar": "بنك السهل الكامل · 770 سؤالًا"}) }}</h4>
-      <p>{{ bl.text({"en": "657 MCQs + 113 SPRs across all 4 SAT domains — interactive CBT & ClipSAT practice PDF.", "ar": "657 سؤال اختيار من متعدد + 113 إجابة رقمية عبر المجالات الأربعة — محاكي CBT وملف PDF للطباعة."}) }}</p>
-      <div class="cs-sat-pack-actions">
-        <button type="button" class="btn primary" onclick="openSatBankCBT('easy')">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-        <a class="btn" href="/downloads/sat/bank-packs/clipsat-sat-all-easy-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Easy Practice PDF'):true">{{ bl.text({"en": "📄 Practice PDF", "ar": "📄 ملف التدريب PDF"}) }}</a>
-        <a class="btn ghost" href="/downloads/sat/bank-packs/clipsat-sat-all-easy-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Easy Solutions PDF'):true">{{ bl.text({"en": "✓ Solutions", "ar": "✓ الحلول"}) }}</a>
-      </div>
-    </div>
-    <div class="cs-sat-pack-card">
-      <span class="cs-sat-pack-badge medium">{{ bl.text({"en": "2 · All Medium", "ar": "2 · المستوى المتوسط"}) }}</span>
-      <h4>{{ bl.text({"en": "ALL MEDIUM Bank · 680 Questions", "ar": "بنك المتوسط الكامل · 680 سؤالًا"}) }}</h4>
-      <p>{{ bl.text({"en": "522 MCQs + 158 SPRs across all 4 SAT domains — interactive CBT & ClipSAT practice PDF.", "ar": "522 سؤال اختيار من متعدد + 158 إجابة رقمية عبر المجالات الأربعة — محاكي CBT وملف PDF للطباعة."}) }}</p>
-      <div class="cs-sat-pack-actions">
-        <button type="button" class="btn primary" onclick="openSatBankCBT('medium')">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-        <a class="btn" href="/downloads/sat/bank-packs/clipsat-sat-all-medium-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Medium Practice PDF'):true">{{ bl.text({"en": "📄 Practice PDF", "ar": "📄 ملف التدريب PDF"}) }}</a>
-        <a class="btn ghost" href="/downloads/sat/bank-packs/clipsat-sat-all-medium-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Medium Solutions PDF'):true">{{ bl.text({"en": "✓ Solutions", "ar": "✓ الحلول"}) }}</a>
-      </div>
-    </div>
-    <div class="cs-sat-pack-card">
-      <span class="cs-sat-pack-badge hard">{{ bl.text({"en": "3 · All Hard", "ar": "3 · المستوى الصعب"}) }}</span>
-      <h4>{{ bl.text({"en": "ALL HARD Bank · 645 Questions", "ar": "بنك الصعب الكامل · 645 سؤالًا"}) }}</h4>
-      <p>{{ bl.text({"en": "413 MCQs + 232 SPRs across all 4 SAT domains — interactive CBT & ClipSAT practice PDF.", "ar": "413 سؤال اختيار من متعدد + 232 إجابة رقمية عبر المجالات الأربعة — محاكي CBT وملف PDF للطباعة."}) }}</p>
-      <div class="cs-sat-pack-actions">
-        <button type="button" class="btn primary" onclick="openSatBankCBT('hard')">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-        <a class="btn" href="/downloads/sat/bank-packs/clipsat-sat-all-hard-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Hard Practice PDF'):true">{{ bl.text({"en": "📄 Practice PDF", "ar": "📄 ملف التدريب PDF"}) }}</a>
-        <a class="btn ghost" href="/downloads/sat/bank-packs/clipsat-sat-all-hard-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT Math — All Hard Solutions PDF'):true">{{ bl.text({"en": "✓ Solutions", "ar": "✓ الحلول"}) }}</a>
-      </div>
-    </div>
-    <div class="cs-sat-pack-card">
-      <span class="cs-sat-pack-badge easy">{{ bl.text({"en": "★ Complete Course", "ar": "★ الكتاب الشامل"}) }}</span>
-      <h4>{{ bl.text({"en": "Digital SAT® Math Complete Course Book", "ar": "الكتاب الكامل لمنهج رياضيات Digital SAT®"}) }}</h4>
-      <p>{{ bl.text({"en": "Full ClipSAT Digital SAT® Math textbook with worked examples, formulas, and practice sets (PDF & Word).", "ar": "المرجع الكامل لمنهج رياضيات Digital SAT® مع الأمثلة المحلولة والقوانين والتدريبات (PDF و Word)."}) }}</p>
-      <div class="cs-sat-pack-actions">
-        <a class="btn primary" href="/downloads/sat/bank-packs/ClipSAT_Digital_SAT_Math_Complete_Course.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'ClipSAT Digital SAT Math Complete Course PDF'):true">{{ bl.text({"en": "📄 Course PDF", "ar": "📄 الكتاب PDF"}) }}</a>
-        <a class="btn ghost" href="/downloads/sat/bank-packs/ClipSAT_Digital_SAT_Math_Complete_Course.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'ClipSAT Digital SAT Math Complete Course DOCX'):true">{{ bl.text({"en": "📝 Word DOCX", "ar": "📝 ملف وورد"}) }}</a>
-      </div>
-    </div>
+  {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat'] %}
+  <div class="callout info cs-books-jump-note" style="margin-top:12px">
+    <div class="callout-label">{{ bl.text({"en":"📚 Training Books & Full Paper Packs","ar":"📚 كتب التدريب وحزم الاختبارات الكاملة"}) }}</div>
+    <p>{{ bl.text({"en":"Looking for printable Training &amp; Practice Books? Jump straight to the downloads section below on this page.","ar":"هل تبحث عن كتب التدريب وحزم النماذج للطباعة؟ انتقل مباشرة إلى قسم التنزيلات أدناه في هذه الصفحة."}) }} <a class="btn ghost" style="margin-inline-start:8px" href="#{{ downloadsId or (trackId + '-downloads') }}">{{ bl.text({"en":"View Books & Downloads ↓","ar":"عرض الكتب والتنزيلات ↓"}) }}</a></p>
   </div>
-  {% elif trackId in ['qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat'] %}
-  {% include "partials/book-packs-grid.njk" %}
   {% endif %}
   <div class="tg-out" aria-live="polite"></div>
   {% endif %}

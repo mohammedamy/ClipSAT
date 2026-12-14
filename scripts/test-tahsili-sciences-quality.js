@@ -336,7 +336,7 @@ const aiCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/05a-ai-test.
 const bpCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/05c-exam-blueprints.js'), 'utf8');
 const homeHtml = fs.readFileSync(path.join(ROOT, 'src/_includes/tracks/home.html'), 'utf8');
 const mainCss = fs.readFileSync(path.join(ROOT, 'src/styles/main.css'), 'utf8');
-const buildJs = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
+const navTreeSrc = fs.readFileSync(path.join(ROOT, 'src/_data/navTreeData.js'), 'utf8');
 
 // Verify SAAT Sciences are NOT treated as monolingual verbal tracks
 assert(/function _isVerbalMono\(v\)\{[^}]*\}/.test(examCode) && !/tahphys|tahchem|tahbio/.test(examCode.match(/function _isVerbalMono\(v\)\{[^}]*\}/)[0]), '02b-bank-exam.js _isVerbalMono must exclude SAAT Sciences so they retain dual-language mode');
@@ -357,7 +357,7 @@ for (const spec of TRACK_SPECS) {
   assert(new RegExp(`\\b${t}\\s*:\\s*\\{\\s*source`).test(bpCode), `05c-exam-blueprints.js must define blueprint for ${t}`);
   assert(homeHtml.includes(`showView('${t}')`), `home.html must include track card for ${t}`);
   assert(mainCss.includes(`#catalog .card[href="/${t}/"]`), `main.css must style colorful card for /${t}/`);
-  assert(buildJs.includes(`id: '${t}'`), `build.js nav tree must include ${t}`);
+  assert(navTreeSrc.includes(`id: '${t}'`), `navTreeData.js must include ${t}`);
 
   for (const prefix of ['', 'ar/']) {
     const hubPath = path.join(ROOT, '_site', prefix, t, 'index.html');

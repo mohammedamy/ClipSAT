@@ -486,6 +486,7 @@
       _typesetFormulaMath(bodyEl);
     },
     open: function(tab){
+      if(window.__csEnsureShellModals) window.__csEnsureShellModals();
       var overlay = document.getElementById('formulaOverlay');
       if(!overlay) return;
       _lastFormulaFocus = document.activeElement;
@@ -526,6 +527,7 @@
           try { closeBtn.focus({ preventScroll: true }); } catch(_) { closeBtn.focus(); }
         }
       }, 20);
+      if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     },
     close: function(){
       var overlay = document.getElementById('formulaOverlay');
@@ -534,6 +536,7 @@
       overlay.setAttribute('aria-hidden', 'true');
       overlay.inert = true;
       overlay.setAttribute('inert', '');
+      if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
       if(_formulaEscHandler){
         document.removeEventListener('keydown', _formulaEscHandler, true);
         _formulaEscHandler = null;

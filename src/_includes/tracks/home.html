@@ -18,15 +18,12 @@
           <span class="eyebrow">{% if pageLocale == 'ar' %}القدرات · التحصيلي · قدرات الجامعيين · SAT · ACT · IGCSE · إدكسل · IB · AP{% else %}IGCSE · Edexcel · A-Level · IB · AP · SAT · ACT · GMAT · PGAT · Qudrat{% endif %}</span>
         </div>
         {% if not (siteConfig and siteConfig.standaloneAndroid) %}
-        <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>New v4.7 · EST II &amp; ACT 2 Sciences (Physics · Chem · Bio) + Complete GMAT™ Focus Suite</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>جديد v4.7 · علوم EST II وACT 2 (فيزياء · كيمياء · أحياء) + منظومة GMAT™ Focus الكاملة</span></span> <span aria-hidden="true">→</span></a>
+        <a href="#whats-new" class="hero-whatsnew-pill"><span class="wn-live-dot" aria-hidden="true"></span>{% if pageLocale == 'ar' %}جديد v4.7 · علوم EST II وACT 2 (فيزياء · كيمياء · أحياء) + منظومة GMAT™ Focus الكاملة{% else %}New v4.7 · EST II &amp; ACT 2 Sciences (Physics · Chem · Bio) + Complete GMAT™ Focus Suite{% endif %} <span aria-hidden="true">→</span></a>
         {% endif %}
-        <h1 data-i18n-html="hero.h1">Math you can <span class="q1">see</span> —<br>built for the <span
-            class="q2">exam</span>.</h1>
-        <p class="lede" data-i18n="hero.lede">ClipSAT turns every topic into something you can watch move: 49 tracks, 457 chapters (914 EN &amp; AR pages), 73,769+ verified questions, PDF worksheets, 20 timed exams per track &amp; interactive labs — all free and live now.</p>
+        <h1 data-i18n-html="hero.h1">{% if pageLocale == 'ar' %}مفاهيم <span class="q1">تراها</span> —<br>مصمَّمة <span class="q2">للامتحان</span>.{% else %}STEM &amp; Verbal you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.{% endif %}</h1>
+        <p class="lede" data-i18n="hero.lede">{% if pageLocale == 'ar' %}يحوّل ClipSAT الرياضيات والعلوم والمهارات اللغوية إلى تجربة بصرية حية: {{ tracksManifest.totalTracks }} مسارًا، و{{ tracksManifest.totalChapters }} فصلًا ({{ tracksManifest.totalChapterRoutes }} صفحة)، و{{ tracksManifest.totalBankQuestionsFmt }} سؤالًا موثقًا، و{{ tracksManifest.totalActivitiesFmt }} نشاطًا تفاعليًا، و{{ tracksManifest.totalWorksheets }} ورقة عمل، و{{ tracksManifest.totalPdfsFmt }} ملف PDF للطباعة — متاحة مجانًا الآن.{% else %}ClipSAT turns Math, Sciences, English R&amp;W &amp; Qiyas Verbal into something you can watch move: {{ tracksManifest.totalTracks }} tracks, {{ tracksManifest.totalChapters }} chapters ({{ tracksManifest.totalChapterRoutes }} EN &amp; AR pages), {{ tracksManifest.totalBankQuestionsFmt }} verified questions, {{ tracksManifest.totalPdfsFmt }} printable PDFs &amp; {{ tracksManifest.totalExManifestAllFmt }} timed exam papers — all free and live now.{% endif %}</p>
         <div class="hero-cta">
-          <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()"><span
-              data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>⚡ Find My Pathway</span><span class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>⚡ حدد
-                مسارك الدراسي</span></span> <span class="arr">→</span></button>
+          <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()">{% if pageLocale == 'ar' %}⚡ حدد مسارك الدراسي{% else %}⚡ Find My Pathway{% endif %} <span class="arr">→</span></button>
           <a class="btn ghost" href="{{ _lp }}/sat/">{% if pageLocale == 'ar' %}اختبار SAT الرقمي{% else %}Digital SAT Math{% endif %}</a>
           <a class="btn amber" href="#pathway-navigator" style="font-weight:600">{% if pageLocale == 'ar' %}🗺️ المسارات الدراسية{% else %}🗺️ MENA Pathways{% endif %}</a>
         </div>
@@ -79,11 +76,11 @@
           <a href="/apbc/" class="hqt-pill"><span class="hqt-sym">BC</span> AP Calc BC</a>
           <a href="/qudrat/" class="hqt-pill"><span class="hqt-sym">كمي</span> Qudrat</a>
           <a href="/qudratv/" class="hqt-pill"><span class="hqt-sym">لفظي</span> Qudrat Verbal</a>
-          <a href="/pgat/" class="hqt-pill"><span class="hqt-sym">PGAT</span> الجامعيين كمي</a>
-          <a href="/pgatv/" class="hqt-pill"><span class="hqt-sym">PGAT-V</span> الجامعيين لفظي</a>
-          <a href="/tahphys/" class="hqt-pill"><span class="hqt-sym">فيزياء</span> Physics</a>
-          <a href="/tahchem/" class="hqt-pill"><span class="hqt-sym">كيمياء</span> Chemistry</a>
-          <a href="/tahbio/" class="hqt-pill"><span class="hqt-sym">أحياء</span> Biology</a>
+          <a href="/pgat/" class="hqt-pill"><span class="hqt-sym">PGAT</span> PGAT Quant</a>
+          <a href="/pgatv/" class="hqt-pill"><span class="hqt-sym">PGAT-V</span> PGAT Verbal</a>
+          <a href="/tahphys/" class="hqt-pill"><span class="hqt-sym">PHY</span> SAAT Physics</a>
+          <a href="/tahchem/" class="hqt-pill"><span class="hqt-sym">CHM</span> SAAT Chemistry</a>
+          <a href="/tahbio/" class="hqt-pill"><span class="hqt-sym">BIO</span> SAAT Biology</a>
           <a href="/linalg/" class="hqt-pill"><span class="hqt-sym">[A]</span> Linear Alg</a>
           {% endif %}
         </div>
@@ -125,14 +122,11 @@
       <div class="mpt-card">
         <div class="mpt-header">
           <div class="mpt-info">
-            <span class="mpt-badge" data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>🎯 My Personalized Pathway</span><span
-                class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>🎯 مساري الدراسي المخصص</span></span>
-            <h2 class="mpt-title" id="mptTitle">My Pinned Curriculum</h2>
+            <span class="mpt-badge">{% if pageLocale == 'ar' %}🎯 مساري الدراسي المخصص{% else %}🎯 My Personalized Pathway{% endif %}</span>
+            <h2 class="mpt-title" id="mptTitle">{% if pageLocale == 'ar' %}مساري الدراسي المثبّت{% else %}My Pinned Curriculum{% endif %}</h2>
           </div>
           <div class="mpt-actions">
-            <button type="button" class="btn ghost mpt-change-btn" onclick="openPathwayWizard()"><span
-                data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>⚙️ Change Pathway</span><span class="i18n-ar" dir="rtl"{% if pageLocale != 'ar' %} hidden{% endif %}>⚙️
-                  تعديل المسار</span></span></button>
+            <button type="button" class="btn ghost mpt-change-btn" onclick="openPathwayWizard()">{% if pageLocale == 'ar' %}⚙️ تعديل المسار{% else %}⚙️ Change Pathway{% endif %}</button>
           </div>
         </div>
         <div class="mpt-tracks" id="mptTracks"></div>
@@ -144,37 +138,38 @@
     <div class="wrap">
       <div class="pathway-nav-box">
         <div class="pathway-nav-header">
-          <span class="eyebrow amber">{% if pageLocale == 'ar' %}🎯 مسارك التعليمي المخصص{% else %}🎯 Personalized Pathway / مسارك التعليمي المخصص{% endif %}</span>
-          <h2 class="pathway-nav-title">{% if pageLocale == 'ar' %}اختر مسارك الدراسي حسب نظام مدرستك{% else %}Find Your Curriculum Track in Arab International Schools{% endif %}</h2>
-          <p class="pathway-nav-desc">{% if pageLocale == 'ar' %}سواء كنت تستعد لاختبارات قياس السعودية (القدرات والتحصيلي) أو الدبلومة الأمريكية (Digital SAT/AP) أو النظام البريطاني (كامبريدج وإدكسل) أو البكالوريا الدولية (IB)، اختر نظامك لاستعراض مسارك المناسب.{% else %}Whether you are preparing for American Diploma (Digital SAT/AP), British Cambridge
-            &amp; Edexcel IGCSE/A-Level, International Baccalaureate (IB), or Saudi Qiyas (Qudrat &amp; Tahsili), select
-            your school system below to explore your tailored learning pathway.{% endif %}</p>
+          <span class="eyebrow amber">{% if pageLocale == 'ar' %}🎯 مسارك التعليمي المخصص{% else %}🎯 Personalized Pathway{% endif %}</span>
+          <h2 class="pathway-nav-title">{% if pageLocale == 'ar' %}اختر مسارك الدراسي حسب نظام مدرستك{% else %}Find Your Curriculum Track by School System{% endif %}</h2>
+          <p class="pathway-nav-desc">{% if pageLocale == 'ar' %}سواء كنت تستعد لاختبارات قياس السعودية (القدرات والتحصيلي) أو الدبلومة الأمريكية (Digital SAT/AP) أو النظام البريطاني (كامبريدج وإدكسل) أو البكالوريا الدولية (IB)، اختر نظامك لاستعراض مسارك المناسب.{% else %}Whether you are preparing for American Diploma (Digital SAT/AP), British Cambridge &amp; Edexcel IGCSE/A-Level, International Baccalaureate (IB), or Saudi Qiyas (Qudrat &amp; Tahsili), select your school system below or launch the 4-step pathway finder.{% endif %}</p>
+          <div style="margin-top:10px">
+            <button type="button" class="btn primary" onclick="openPathwayWizard()">{% if pageLocale == 'ar' %}⚡ ابدأ معالج تحديد المسار (٤ خطوات) ←{% else %}⚡ Launch 4-Step Pathway Finder →{% endif %}</button>
+          </div>
         </div>
 
         <div class="pathway-tabs" role="tablist" aria-label="{{ 'الأنظمة التعليمية' if pageLocale == 'ar' else 'Curriculum Systems' }}">
           <button type="button" class="pathway-tab-btn active" data-path="saudi" onclick="selectPathway('saudi', this)"
             role="tab" aria-selected="true">
-            <span>🇸🇦</span> <span>{% if pageLocale == 'ar' %}قياس والخليج{% else %}Saudi &amp; GCC / المسار الوطني والثنائي{% endif %}</span>
+            <span>🇸🇦</span> <span>{% if pageLocale == 'ar' %}قياس والخليج{% else %}Saudi &amp; GCC (Qiyas &amp; National){% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="american" onclick="selectPathway('american', this)"
             role="tab" aria-selected="false">
-            <span>🇺🇸</span> <span>{% if pageLocale == 'ar' %}الدبلومة الأمريكية{% else %}American Diploma / الدبلومة الأمريكية{% endif %}</span>
+            <span>🇺🇸</span> <span>{% if pageLocale == 'ar' %}الدبلومة الأمريكية{% else %}American Diploma (SAT / AP / ACT / EST){% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="british" onclick="selectPathway('british', this)"
             role="tab" aria-selected="false">
-            <span>🇬🇧</span> <span>{% if pageLocale == 'ar' %}كامبريدج وإدكسل{% else %}Cambridge &amp; Edexcel / البريطاني{% endif %}</span>
+            <span>🇬🇧</span> <span>{% if pageLocale == 'ar' %}كامبريدج وإدكسل{% else %}Cambridge &amp; Edexcel (IGCSE / A-Level){% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="ib" onclick="selectPathway('ib', this)" role="tab"
             aria-selected="false">
-            <span>🌐</span> <span>{% if pageLocale == 'ar' %}البكالوريا الدولية{% else %}IB World Schools / البكالوريا الدولية{% endif %}</span>
+            <span>🌐</span> <span>{% if pageLocale == 'ar' %}البكالوريا الدولية{% else %}IB World Schools (MYP / AA / AI){% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="stem" onclick="selectPathway('stem', this)"
             role="tab" aria-selected="false">
-            <span>🚀</span> <span>{% if pageLocale == 'ar' %}الأولمبياد والجامعة{% else %}STEM &amp; Olympiad / الأولمبياد والجامعة{% endif %}</span>
+            <span>🚀</span> <span>{% if pageLocale == 'ar' %}الأولمبياد والجامعة{% else %}STEM, Olympiad &amp; University{% endif %}</span>
           </button>
           <button type="button" class="pathway-tab-btn" data-path="foundation"
             onclick="selectPathway('foundation', this)" role="tab" aria-selected="false">
-            <span>🌱</span> <span>{% if pageLocale == 'ar' %}التأسيس الإعدادي{% else %}Middle School &amp; Foundations / التأسيس الإعدادي{% endif %}</span>
+            <span>🌱</span> <span>{% if pageLocale == 'ar' %}التأسيس الإعدادي{% else %}Middle School &amp; Foundations{% endif %}</span>
           </button>
         </div>
 
@@ -188,21 +183,21 @@
     <div class="wrap">
       <div class="wn-head">
         <div>
-          <h2><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>What's New on ClipSAT</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>أحدث التحديثات في ClipSAT</span></span></h2>
-          <p class="wn-sub"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Recent curriculum expansions: EST II &amp; ACT 2 Sciences (Physics, Chemistry &amp; Biology), Full GMAT™ Focus Edition (QR · DI · VR), SAT/ACT/EST Literacy &amp; Qiyas across all 49 tracks.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>توسعات المناهج: علوم EST II وACT 2 (الفيزياء والكيمياء والأحياء)، وأقسام GMAT™ Focus الثلاثة الكاملة عبر ٤٩ مسارًا.</span></span></p>
+          <h2>{% if pageLocale == 'ar' %}أحدث التحديثات في ClipSAT{% else %}What's New on ClipSAT{% endif %}</h2>
+          <p class="wn-sub">{% if pageLocale == 'ar' %}توسعات المناهج: علوم EST II وACT 2 (الفيزياء والكيمياء والأحياء)، وأقسام GMAT™ Focus الثلاثة الكاملة عبر {{ tracksManifest.totalTracks }} مسارًا.{% else %}Recent curriculum expansions: EST II &amp; ACT 2 Sciences (Physics, Chemistry &amp; Biology), Full GMAT™ Focus Edition (QR · DI · VR), SAT/ACT/EST Literacy &amp; Qiyas across all {{ tracksManifest.totalTracks }} tracks.{% endif %}</p>
         </div>
-        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a class="btn ghost wn-history-btn" href="/changelog.html"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Full Release History</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>سجل التحديثات الكامل</span></span> <span aria-hidden="true">→</span></a>{% endif %}
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a class="btn ghost wn-history-btn" href="/changelog.html">{% if pageLocale == 'ar' %}سجل التحديثات الكامل{% else %}Full Release History{% endif %} <span aria-hidden="true">→</span></a>{% endif %}
       </div>
 
       <div class="wn-grid">
         <article class="wn-card" data-wn-theme="rose">
           <div class="topbar-accent"></div>
           <div class="wn-card-top">
-            <span class="wn-ver-pill"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>v4.4 · Dec 2026</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>v4.4 · ديسمبر ٢٠٢٦</span></span></span>
+            <span class="wn-ver-pill">{% if pageLocale == 'ar' %}v4.4 · ديسمبر ٢٠٢٦{% else %}v4.4 · Dec 2026{% endif %}</span>
             <span class="wn-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
           </div>
-          <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Saudi Qiyas Verbal &amp; PGAT Critical Reasoning</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>إضافة القدرات اللفظي وقدرات الجامعيين اللفظي والتفكير النقدي</span></span></h3>
-          <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Two full Saudi Qiyas Verbal tracks (16 bilingual chapters, 2,560 verified items, 16 explorers, 64 worksheet PDFs &amp; 40 full CBT exams): Verbal Analogies, Sentence Completion, Context Errors, Hijri Centuries, Negation Tests &amp; Syllogisms.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>مساران متكاملان لقياس (١٦ فصلاً ثنائية اللغة، ٢٬٥٦٠ سؤالاً محققاً، ١٦ مستكشفاً، ٦٤ ملف PDF، و٤٠ اختباراً كاملاً): التناظر اللفظي، إكمال الجمل، الخطأ السياقي، القرون، التفكير النقدي والاستنباط.</span></span></p>
+          <h3>{% if pageLocale == 'ar' %}إضافة القدرات اللفظي وقدرات الجامعيين اللفظي والتفكير النقدي{% else %}Saudi Qiyas Verbal &amp; PGAT Critical Reasoning{% endif %}</h3>
+          <p>{% if pageLocale == 'ar' %}مساران متكاملان لقياس (١٦ فصلاً ثنائية اللغة، ٢٬٥٦٠ سؤالاً محققاً، ١٦ مستكشفاً، ٦٤ ملف PDF، و٤٠ اختباراً كاملاً): التناظر اللفظي، إكمال الجمل، الخطأ السياقي، القرون، التفكير النقدي والاستنباط.{% else %}Two full Saudi Qiyas Verbal tracks (16 bilingual chapters, 2,560 verified items, 16 explorers, 64 worksheet PDFs &amp; 40 full CBT exams): Verbal Analogies, Sentence Completion, Context Errors, Hijri Centuries, Negation Tests &amp; Syllogisms.{% endif %}</p>
           <div class="wn-links">
             <a href="{{ _lp }}/qudratv/">{% if pageLocale == 'ar' %}القدرات اللفظي{% else %}Qudrat Verbal{% endif %}</a>
             <a href="{{ _lp }}/pgatv/">{% if pageLocale == 'ar' %}الجامعيين لفظي{% else %}PGAT Verbal{% endif %}</a>
@@ -214,11 +209,11 @@
         <article class="wn-card" data-wn-theme="teal">
           <div class="topbar-accent"></div>
           <div class="wn-card-top">
-            <span class="wn-ver-pill"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>v4.3 · Dec 2026</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>v4.3 · ديسمبر ٢٠٢٦</span></span></span>
+            <span class="wn-ver-pill">{% if pageLocale == 'ar' %}v4.3 · ديسمبر ٢٠٢٦{% else %}v4.3 · Dec 2026{% endif %}</span>
             <span class="wn-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           </div>
-          <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Post-Graduate Qudrat (قدرات الجامعيين · PGAT Quant)</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>مسار قدرات الجامعيين الكمي والمنطق والمكاني</span></span></h3>
-          <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Saudi ETEC / Qiyas graduate Quant &amp; Logic across 8 bilingual chapters, 1,280 No-Calc items (30% Comparisons, Matrix Sequences &amp; 3D Cube Nets), 32 worksheet PDFs, and 20 full 120-Q CBT exams.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>تحضير قياس للجامعيين عبر ٨ فصول ثنائية اللغة، و١٬٢٨٠ سؤالاً (مقارنات كمية، قياس منطقي، مصفوفات، وفرد المكعب)، و٣٢ ملف PDF، و٢٠ اختباراً كاملاً.</span></span></p>
+          <h3>{% if pageLocale == 'ar' %}مسار قدرات الجامعيين الكمي والمنطق والمكاني{% else %}Post-Graduate Qudrat (PGAT Quant){% endif %}</h3>
+          <p>{% if pageLocale == 'ar' %}تحضير قياس للجامعيين عبر ٨ فصول ثنائية اللغة، و١٬٢٨٠ سؤالاً (مقارنات كمية، قياس منطقي، مصفوفات، وفرد المكعب)، و٣٢ ملف PDF، و٢٠ اختباراً كاملاً.{% else %}Saudi ETEC / Qiyas graduate Quant &amp; Logic across 8 bilingual chapters, 1,280 No-Calc items (30% Comparisons, Matrix Sequences &amp; 3D Cube Nets), 32 worksheet PDFs, and 20 full 120-Q CBT exams.{% endif %}</p>
           <div class="wn-links">
             <a href="{{ _lp }}/pgat/">{% if pageLocale == 'ar' %}الجامعيين كمي{% else %}PGAT Quant{% endif %}</a>
             <a href="{{ _lp }}/pgat/pgat-quant-comparisons/">{% if pageLocale == 'ar' %}المقارنات الكمية{% else %}Comparisons{% endif %}</a>
@@ -229,11 +224,11 @@
         <article class="wn-card" data-wn-theme="violet">
           <div class="topbar-accent"></div>
           <div class="wn-card-top">
-            <span class="wn-ver-pill"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>v4.1–4.2</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>v4.1–4.2</span></span></span>
+            <span class="wn-ver-pill">v4.1–4.2</span>
             <span class="wn-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
           </div>
-          <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>IB Suite, Edexcel &amp; Square-Lattice Visual Engine</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>منظومة IB وإدكسل ومحرك الشبكة التربيعية</span></span></h3>
-          <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Dedicated hubs for IB MYP/AA/AI + HL Paper 3 and Edexcel 4MA1/4XMA1/4MB1/4PM1 + AS/AL2, with equal-pixel square coordinate lattices across 510 live explorers and 37,500+ vector figures.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>بوابات IB وإدكسل الكاملة وAS/AL2، مع تطبيق الشبكات التربيعية متساوية الأبعاد عبر ٥١٠ مستكشفات حية وأكثر من ٣٧٬٥٠٠ رسم بياني متجه.</span></span></p>
+          <h3>{% if pageLocale == 'ar' %}منظومة IB وإدكسل ومحرك الشبكة التربيعية{% else %}IB Suite, Edexcel &amp; Square-Lattice Visual Engine{% endif %}</h3>
+          <p>{% if pageLocale == 'ar' %}بوابات IB وإدكسل الكاملة وAS/AL2، مع تطبيق الشبكات التربيعية متساوية الأبعاد عبر {{ tracksManifest.totalExplorers }} مستكشفات حية وأكثر من ٣٧٬٥٠٠ رسم بياني متجه.{% else %}Dedicated hubs for IB MYP/AA/AI + HL Paper 3 and Edexcel 4MA1/4XMA1/4MB1/4PM1 + AS/AL2, with equal-pixel square coordinate lattices across {{ tracksManifest.totalExplorers }} live explorers and 37,500+ vector figures.{% endif %}</p>
           <div class="wn-links">
             <a href="{{ _lp }}/ib-aa-hl/">IB AA HL</a>
             <a href="{{ _lp }}/edexcel/">{% if pageLocale == 'ar' %}إدكسل 4MA1{% else %}Edexcel 4MA1{% endif %}</a>
@@ -244,11 +239,11 @@
         <article class="wn-card" data-wn-theme="rose">
           <div class="topbar-accent"></div>
           <div class="wn-card-top">
-            <span class="wn-ver-pill"><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>v4.0 · Suite</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>v4.0 · التوسع</span></span></span>
+            <span class="wn-ver-pill">{% if pageLocale == 'ar' %}v4.0 · التوسع{% else %}v4.0 · Suite{% endif %}</span>
             <span class="wn-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
           </div>
-          <h3><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>GMAT™ Focus, NSMO/KAUST Olympiad &amp; 950 Exams</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>GMAT™ Focus وأولمبياد نسما وكاوست و٩٥٠ اختباراً</span></span></h3>
-          <p><span data-bilingual><span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>GMAT Focus Data Insights, Saudi NSMO &amp; KAUST Olympiad labs, and past-paper calibrated CBT simulators totaling 78,510 questions and 950 printable full exam papers.</span><span class="i18n-ar" dir="rtl" lang="ar"{% if pageLocale != 'ar' %} hidden{% endif %}>تحليل بيانات GMAT، ومختبرات أولمبياد نسما وكاوست، و٩٥٠ نموذج اختبار كامل بإجمالي ٧٨٬٥١٠ أسئلة متاحة مجاناً.</span></span></p>
+          <h3>{% if pageLocale == 'ar' %}GMAT™ Focus وأولمبياد نسما وكاوست و{{ tracksManifest.totalExManifestAllFmt }} اختبارًا{% else %}GMAT™ Focus, NSMO/KAUST Olympiad &amp; {{ tracksManifest.totalExManifestAllFmt }} Exams{% endif %}</h3>
+          <p>{% if pageLocale == 'ar' %}تحليل بيانات GMAT، ومختبرات أولمبياد نسما وكاوست، و{{ tracksManifest.totalExManifestAllFmt }} نموذج اختبار كامل عبر {{ tracksManifest.totalTracks }} مسارًا بإجمالي {{ tracksManifest.totalBankQuestionsFmt }} سؤال موثق متاح مجانًا.{% else %}GMAT Focus suite, Saudi NSMO &amp; KAUST Olympiad labs, and past-paper calibrated CBT simulators across {{ tracksManifest.totalTracks }} tracks totaling {{ tracksManifest.totalBankQuestionsFmt }} verified questions and {{ tracksManifest.totalExManifestAllFmt }} full exam papers.{% endif %}</p>
           <div class="wn-links">
             <a href="{{ _lp }}/gmat/">GMAT Focus</a>
             <a href="{{ _lp }}/olympiad/">{% if pageLocale == 'ar' %}الأولمبياد{% else %}Olympiad{% endif %}</a>
@@ -266,32 +261,33 @@
       <div class="sec-head">
         <span class="eyebrow" data-i18n="home.catalog.eyebrow">Course catalog</span>
         <h2 data-i18n="home.catalog.h2">Every track ClipSAT covers.</h2>
-        <p data-i18n="home.catalog.p">All 49 curriculum tracks (457 chapters, 73,769+ verified questions, interactive labs, PDF worksheets &amp; 20 timed exams per track) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable worksheets.</p>
+        <p data-i18n="home.catalog.p">{% if pageLocale == 'ar' %}كل المسارات الـ {{ tracksManifest.totalTracks }} ({{ tracksManifest.totalChapters }} فصلًا، {{ tracksManifest.totalBankQuestionsFmt }} سؤالًا موثقًا، {{ tracksManifest.totalActivitiesFmt }} نشاطًا تفاعليًا، و{{ tracksManifest.totalPdfsFmt }} ملف PDF للطباعة) تشترك في البنية نفسها — شروحات، مستكشفات بصرية، تدريب وCBT، وأوراق عمل للطباعة.{% else %}All {{ tracksManifest.totalTracks }} curriculum tracks ({{ tracksManifest.totalChapters }} chapters, {{ tracksManifest.totalBankQuestionsFmt }} verified questions, {{ tracksManifest.totalActivitiesFmt }} interactive activities, and {{ tracksManifest.totalPdfsFmt }} printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT &amp; adaptive practice, and printable worksheets.{% endif %}</p>
       </div>
       <div class="catalog-filters" role="tablist" aria-label="{{ 'المسارات الدراسية' if pageLocale == 'ar' else 'Curricular tracks' }}">
-        <button class="cat-pill active" onclick="filterCatalog('all', this)" role="tab" aria-selected="true">{% if pageLocale == 'ar' %}كل المسارات{% else %}All Tracks{% endif %}
-          <span class="cat-count">66</span></button>
-        <button class="cat-pill" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">9</span></button>
-        <button class="cat-pill" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الاختبارات المعيارية{% else %}Standardized{% endif %}
+        <button class="cat-pill active" data-cat="featured" onclick="filterCatalog('featured', this)" role="tab" aria-selected="true">{% if pageLocale == 'ar' %}★ المميزة{% else %}★ Featured{% endif %} <span class="cat-count">6</span></button>
+        <button class="cat-pill" data-cat="all" onclick="filterCatalog('all', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}كل المسارات ({{ tracksManifest.totalTracks }}){% else %}All Hubs{% endif %}
+          <span class="cat-count">{{ tracksManifest.totalPathways }}</span></button>
+        <button class="cat-pill" data-cat="national" onclick="filterCatalog('national', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇸🇦 قياس والمسارات الوطنية{% else %}National &amp; Bilingual{% endif %} <span class="cat-count">9</span></button>
+        <button class="cat-pill" data-cat="tests" onclick="filterCatalog('tests', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الاختبارات المعيارية{% else %}Standardized{% endif %}
           <span class="cat-count">20</span></button>
-        <button class="cat-pill" onclick="filterCatalog('english-rw', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}✍️ القراءة والكتابة الإنجليزية{% else %}✍️ English R&amp;W{% endif %} <span class="cat-count">3</span></button>
-        <button class="cat-pill" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇬🇧 كامبريدج وإدكسل{% else %}🇬🇧 IGCSE &amp; A-Level{% endif %}
+        <button class="cat-pill" data-cat="english-rw" onclick="filterCatalog('english-rw', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}✍️ القراءة والكتابة الإنجليزية{% else %}✍️ English R&amp;W{% endif %} <span class="cat-count">4</span></button>
+        <button class="cat-pill" data-cat="igcse-edexcel" onclick="filterCatalog('igcse-edexcel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🇬🇧 كامبريدج وإدكسل{% else %}🇬🇧 IGCSE &amp; A-Level{% endif %}
           <span class="cat-count">16</span></button>
-        <button class="cat-pill" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}📐 المستوى المتقدم AS و AL2{% else %}📐 AS &amp; AL2 (P1–P3 · M · S1–S2){% endif %}
+        <button class="cat-pill" data-cat="alevel" onclick="filterCatalog('alevel', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}📐 المستوى المتقدم AS و AL2{% else %}📐 AS &amp; AL2 (P1–P3 · M · S1–S2){% endif %}
           <span class="cat-count">8</span></button>
-        <button class="cat-pill" onclick="filterCatalog('ib', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🌐 البكالوريا الدولية IB{% else %}🌐 IB Math (MYP · AA · AI){% endif %}
+        <button class="cat-pill" data-cat="ib" onclick="filterCatalog('ib', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}🌐 البكالوريا الدولية IB{% else %}🌐 IB Math (MYP · AA · AI){% endif %}
           <span class="cat-count">8</span></button>
-        <button class="cat-pill" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات التأسيسية{% else %}Core Math{% endif %} <span
+        <button class="cat-pill" data-cat="core" onclick="filterCatalog('core', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات التأسيسية{% else %}Core Math{% endif %} <span
             class="cat-count">5</span></button>
-        <button class="cat-pill" onclick="filterCatalog('univ', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات الجامعية{% else %}University{% endif %} <span
+        <button class="cat-pill" data-cat="univ" onclick="filterCatalog('univ', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}الرياضيات الجامعية{% else %}University{% endif %} <span
             class="cat-count">4</span></button>
-        <button class="cat-pill" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}مسارات AP®{% else %}AP® Courses{% endif %} <span
+        <button class="cat-pill" data-cat="ap" onclick="filterCatalog('ap', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}مسارات AP®{% else %}AP® Courses{% endif %} <span
             class="cat-count">4</span></button>
-        <button class="cat-pill" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}المناهج الدولية{% else %}Cambridge, Edexcel &amp;
+        <button class="cat-pill" data-cat="intl" onclick="filterCatalog('intl', this)" role="tab" aria-selected="false">{% if pageLocale == 'ar' %}المناهج الدولية{% else %}Cambridge, Edexcel &amp;
           IB{% endif %} <span class="cat-count">24</span></button>
       </div>
-      <div class="cards">
-        <a class="card active" href="{{ _lp }}/calculus/" data-category="core"
+      <div class="cards cs-cat-featured" id="catalogCards">
+        <a class="card active" href="{{ _lp }}/calculus/" data-category="core" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('calculus');}">
           <span class="card-watermark" aria-hidden="true">∫</span>
           <div class="topbar-accent"></div>
@@ -514,7 +510,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/igcse/" data-category="intl" data-igcse="1"
+        <a class="card active" href="{{ _lp }}/igcse/" data-category="intl" data-igcse="1" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('igcse');}">
           <span class="card-watermark" aria-hidden="true">0580</span>
           <div class="topbar-accent"></div>
@@ -902,7 +898,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/sat/" data-category="tests" data-ar-full="1"
+        <a class="card active" href="{{ _lp }}/sat/" data-category="tests" data-ar-full="1" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('sat');}">
           <span class="card-watermark" aria-hidden="true">SAT</span>
           <div class="topbar-accent"></div>
@@ -1083,7 +1079,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/gmat/" data-category="tests" data-ar-full="1"
+        <a class="card active" href="{{ _lp }}/gmat/" data-category="tests" data-ar-full="1" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('gmat');}">
           <span class="card-watermark" aria-hidden="true">QR</span>
           <div class="topbar-accent"></div>
@@ -1213,7 +1209,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/qudrat/" data-category="national" data-ar-full="1"
+        <a class="card active" href="{{ _lp }}/qudrat/" data-category="national" data-ar-full="1" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('qudrat');}">
           <span class="card-watermark" aria-hidden="true">قدرات</span>
           <div class="topbar-accent"></div>
@@ -1279,7 +1275,7 @@
           </div>
         </a>
 
-        <a class="card active" href="{{ _lp }}/tahsili/" data-category="national" data-ar-full="1"
+        <a class="card active" href="{{ _lp }}/tahsili/" data-category="national" data-ar-full="1" data-featured="1"
           onclick="if(window.showView){event.preventDefault();showView('tahsili');}">
           <span class="card-watermark" aria-hidden="true">تحصيلي</span>
           <div class="topbar-accent"></div>
@@ -1379,6 +1375,9 @@
           </div>
         </a>
       </div>
+      <div class="catalog-expand-bar" id="catalogExpandBar">
+        <button type="button" class="btn ghost" id="catalogToggleAllBtn" aria-expanded="false" onclick="toggleCatalogExpandAll()">{% if pageLocale == 'ar' %}عرض جميع المسارات ({{ tracksManifest.totalTracks }} مسارًا · {{ tracksManifest.totalPathways }} بوابة امتحان) ↓{% else %}Explore All {{ tracksManifest.totalTracks }} Tracks ({{ tracksManifest.totalPathways }} Exam Hubs) ↓{% endif %}</button>
+      </div>
     </div>
   </section>
 
@@ -1439,31 +1438,31 @@
           <div class="l" data-i18n="home.about.stat-years">Years teaching</div>
         </div>
         <div class="stat-pill" data-stat-tone="violet">
-          <div class="v">49</div>
+          <div class="v">{{ tracksManifest.totalTracks }}</div>
           <div class="l" data-i18n="home.about.stat-tracks">Curriculum tracks</div>
         </div>
         <div class="stat-pill" data-stat-tone="teal">
-          <div class="v">457</div>
-          <div class="l" data-i18n="home.about.stat-chapters">Chapters (914 pages)</div>
+          <div class="v">{{ tracksManifest.totalChapters }}</div>
+          <div class="l" data-i18n="home.about.stat-chapters">Chapters ({{ tracksManifest.totalChapterRoutes }} pages)</div>
         </div>
         <div class="stat-pill" data-stat-tone="amber">
-          <div class="v">73,969</div>
+          <div class="v">{{ tracksManifest.totalBankQuestionsFmt }}</div>
           <div class="l" data-i18n="home.about.stat-questions">Verified &amp; CBT questions</div>
         </div>
         <div class="stat-pill" data-stat-tone="emerald">
-          <div class="v">671</div>
+          <div class="v">{{ tracksManifest.totalWorksheets }}</div>
           <div class="l" data-i18n="home.about.stat-explorers">Topic worksheets</div>
         </div>
         <div class="stat-pill" data-stat-tone="rose">
-          <div class="v">4,574</div>
+          <div class="v">{{ tracksManifest.totalActivitiesFmt }}</div>
           <div class="l" data-i18n="home.about.stat-activities">Interactive activities</div>
         </div>
         <div class="stat-pill" data-stat-tone="ocean">
-          <div class="v">1,342</div>
+          <div class="v">{{ tracksManifest.totalPdfsFmt }}</div>
           <div class="l" data-i18n="home.about.stat-pdfs">Printable PDFs &amp; books</div>
         </div>
         <div class="stat-pill" data-stat-tone="coral">
-          <div class="v">1,170</div>
+          <div class="v">{{ tracksManifest.totalExManifestAllFmt }}</div>
           <div class="l" data-i18n="home.about.stat-exams">Full-length exam papers</div>
         </div>
       </div>
@@ -1777,7 +1776,7 @@
               <polyline points="12 6 12 12 16 14" />
             </svg></div>
           <h3 data-i18n="home.res.h3-4">Timed practice sets</h3>
-          <p data-i18n="home.res.p4">Launch from 950 printable exam papers and 56+ official CBT exam modes against the built-in countdown timer, same as test day.</p>
+          <p data-i18n="home.res.p4">Launch from {{ tracksManifest.totalExManifestAllFmt }} printable exam papers and 59+ official CBT exam modes against the built-in countdown timer, same as test day.</p>
         </div>
       </div>
     </div>
@@ -1788,32 +1787,25 @@
       <div
         style="background:var(--panel, #fff); border:1px solid var(--line, #e2e8f0); border-radius:14px; padding:28px 32px; box-shadow:var(--shadow-sm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px">
         <div style="max-width:620px">
-          <span data-bilingual
+          <span
             style="font-size:.75rem; text-transform:uppercase; font-weight:800; letter-spacing:.08em; color:var(--ok); display:block; margin-bottom:6px">
-            <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Our Commitment to Students</span>
-            <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>التزامنا تجاه الطلاب</span>
+            {% if pageLocale == 'ar' %}التزامنا تجاه الطلاب{% else %}Our Commitment to Students{% endif %}
           </span>
-          <h2 data-bilingual style="font-size:1.45rem; font-weight:800; margin:0 0 8px; color:var(--text)">
-            <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Core Content Free Forever · Optional ClipSAT Plus</span>
-            <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>المحتوى الأساسي مجاني دائمًا · اشتراك ClipSAT Plus اختياري</span>
+          <h2 style="font-size:1.45rem; font-weight:800; margin:0 0 8px; color:var(--text)">
+            {% if pageLocale == 'ar' %}المحتوى الأساسي مجاني دائمًا · اشتراك ClipSAT Plus اختياري{% else %}Core Content Free Forever · Optional ClipSAT Plus{% endif %}
           </h2>
-          <p data-bilingual style="margin:0; color:var(--muted); font-size:.92rem; line-height:1.6">
-            <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Core content free forever. Optional ClipSAT Plus for cloud sync, unlimited AI tutor,
-              and mock exams.</span>
-            <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>المحتوى الأساسي مجاني دائمًا. اشتراك ClipSAT Plus اختياري لمزامنة السحابة،
-              والمعلم الذكي غير المحدود، واختبارات المحاكاة.</span>
+          <p style="margin:0; color:var(--muted); font-size:.92rem; line-height:1.6">
+            {% if pageLocale == 'ar' %}المحتوى الأساسي مجاني دائمًا. اشتراك ClipSAT Plus اختياري لمزامنة السحابة، والمعلم الذكي غير المحدود، واختبارات المحاكاة.{% else %}Core content free forever. Optional ClipSAT Plus for cloud sync, unlimited AI tutor, and mock exams.{% endif %}
           </p>
         </div>
         <div style="display:flex; gap:12px; flex-wrap:wrap">
-          <a href="{{ _lp }}/pricing/" class="btn primary" data-bilingual
+          <a href="{{ _lp }}/pricing/" class="btn primary"
             style="padding:10px 18px; border-radius:8px; font-weight:700; text-decoration:none; font-size:.9rem">
-            <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>View Plans &amp; Pricing</span>
-            <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>عرض الباقات والأسعار</span>
+            {% if pageLocale == 'ar' %}عرض الباقات والأسعار{% else %}View Plans &amp; Pricing{% endif %}
           </a>
-          <a href="/free-tier-promise.html" class="btn" data-bilingual
+          <a href="/free-tier-promise.html" class="btn"
             style="background:transparent; color:var(--text); border:1.5px solid var(--line, #cbd5e1); padding:10px 18px; border-radius:8px; font-weight:700; text-decoration:none; font-size:.9rem">
-            <span class="i18n-en"{% if pageLocale == 'ar' %} hidden{% endif %}>Read The Promise</span>
-            <span class="i18n-ar"{% if pageLocale != 'ar' %} hidden{% endif %}>قراءة التعهد الكامل</span>
+            {% if pageLocale == 'ar' %}قراءة التعهد الكامل{% else %}Read The Promise{% endif %}
           </a>
         </div>
       </div>
@@ -1845,17 +1837,17 @@
     <div class="cs-pw-card">
       <div class="cs-diag-head">
         <div class="cs-diag-meta">
-          <span class="cs-diag-track-badge">{% if pageLocale == 'ar' %}🧭 حدد مسارك الدراسي{% else %}🧭 Find My Pathway / حدد مسارك{% endif %}</span>
-          <span class="cs-diag-counter" id="csPwStepCounter">{% if pageLocale == 'ar' %}الخطوة 1 من 3{% else %}Step 1 of 3{% endif %}</span>
+          <span class="cs-diag-track-badge">{% if pageLocale == 'ar' %}🧭 حدد مسارك الدراسي{% else %}🧭 Find My Pathway{% endif %}</span>
+          <span class="cs-diag-counter" id="csPwStepCounter">{% if pageLocale == 'ar' %}الخطوة 1 من 4{% else %}Step 1 of 4{% endif %}</span>
         </div>
         <button type="button" class="cs-diag-close" onclick="closePathwayWizard()" aria-label="{{ 'إغلاق' if pageLocale == 'ar' else 'Close wizard' }}">✕</button>
       </div>
 
       <div class="cs-pw-step-indicator">
-        <div class="cs-pw-step-pill active" id="pwPill1">{% if pageLocale == 'ar' %}1. المنطقة{% else %}1. Region / المنطقة{% endif %}</div>
-        <div class="cs-pw-step-pill" id="pwPill2">{% if pageLocale == 'ar' %}2. النظام{% else %}2. Curriculum / النظام{% endif %}</div>
-        <div class="cs-pw-step-pill" id="pwPill3">{% if pageLocale == 'ar' %}3. المرحلة{% else %}3. Grade / المرحلة{% endif %}</div>
-        <div class="cs-pw-step-pill" id="pwPill4">{% if pageLocale == 'ar' %}4. مسارك{% else %}4. Pathway / مسارك{% endif %}</div>
+        <div class="cs-pw-step-pill active" id="pwPill1">{% if pageLocale == 'ar' %}1. المنطقة{% else %}1. Region{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill2">{% if pageLocale == 'ar' %}2. النظام{% else %}2. Curriculum{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill3">{% if pageLocale == 'ar' %}3. المرحلة{% else %}3. Grade{% endif %}</div>
+        <div class="cs-pw-step-pill" id="pwPill4">{% if pageLocale == 'ar' %}4. مسارك{% else %}4. Pathway{% endif %}</div>
       </div>
 
       <div class="cs-pw-body" id="csPwBody">

@@ -221,6 +221,7 @@
 
   // ── Modal open/close ───────────────────────────────────────────────
   window.openTeacherView = function () {
+    if (window.__csEnsureShellModals) window.__csEnsureShellModals();
     var m = document.getElementById('teacher-view-modal');
     if (!m) return;
     if (m.removeAttribute) m.removeAttribute('inert');

@@ -75,9 +75,11 @@
     }
     return true;
   }
-  MODALS.forEach(function(id){
-    var el=document.getElementById(id);
-    if(!el) return;
+  function bindModals(){
+    MODALS.forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el || el._csA11yBound) return;
+      el._csA11yBound = 1;
     var lastFocus=null, keyHandler=null, wasVisible=isOverlayVisible(el);
     el.inert=!wasVisible;
     if(!wasVisible) el.setAttribute('aria-hidden','true');
@@ -127,8 +129,11 @@
       else if(!visible && wasVisible) onHidden();
       wasVisible=visible;
     });
-    mo.observe(el,{attributes:true,attributeFilter:['class','style']});
-  });
+      mo.observe(el,{attributes:true,attributeFilter:['class','style']});
+    });
+  }
+  bindModals();
+  document.addEventListener('clipsat:modals-mounted', bindModals);
 
   /* #chatPanel Escape & focus return to #chatFab (WP-29) */
   var chatPanel=document.getElementById('chatPanel');

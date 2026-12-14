@@ -2753,8 +2753,10 @@ mjx-container[display="true"] {
 }
 
 .katex-display {
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   padding: 4px 0;
   margin: 1.05rem 0 !important;
   display: block;
@@ -10490,10 +10492,15 @@ body.dark .m-item {
 }
 
 .cloud-auth-google-note {
-  font-size: .72rem !important;
-  opacity: .75;
+  font-size: .75rem !important;
+  color: #475569;
+  opacity: 1;
   margin: 0 0 14px !important;
   text-align: center
+}
+
+body.dark .cloud-auth-google-note {
+  color: #cbd5e1;
 }
 
 .cloud-auth-divider {
@@ -27660,6 +27667,95 @@ body.dark .cs-mob-a11y-btn {
   .cs-study-banners-body {
     display: block !important;
   }
+}
+
+[hidden],
+[data-bilingual] > [hidden] {
+  display: none !important;
+}
+
+#catalog .cards.cs-cat-featured > .card:not([data-featured="1"]) {
+  display: none !important;
+}
+
+.catalog-expand-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.track-faq-band {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border, #dbe3f0);
+  background: var(--panel, #ffffff);
+}
+
+.track-faq-band h3 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  color: var(--ink, #0f172a);
+}
+
+.track-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--paper-2, #f8fafc);
+  overflow: hidden;
+}
+
+.faq-item > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 16px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink, #0f172a);
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item > summary::after {
+  content: '+';
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--indigo, #2563eb);
+  flex-shrink: 0;
+}
+
+.faq-item[open] > summary::after {
+  content: '−';
+}
+
+.faq-item > p {
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ink-2, #334155);
+}
+
+body.dark .track-faq-band {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+body.dark .faq-item {
+  background: #131f35;
+  border-color: #24324b;
 }
 
 

@@ -75,6 +75,7 @@
   }
 
   window.openGoogleAuthModal = function (explainHtml, opts, onDone) {
+    if (window.__csEnsureShellModals) window.__csEnsureShellModals();
     var m = document.getElementById('google-auth-modal');
     if (!m) return;
     var body = document.getElementById('google-auth-explain');
@@ -133,6 +134,7 @@
   // ══════════════════════════ gform-panel-modal ══════════════════════════
 
   function openPanel(innerHtml) {
+    if (window.__csEnsureShellModals) window.__csEnsureShellModals();
     var m = document.getElementById('gform-panel-modal');
     var body = document.getElementById('gform-panel-body');
     if (!m || !body) return;

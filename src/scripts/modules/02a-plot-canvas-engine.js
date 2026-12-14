@@ -846,6 +846,8 @@
   }
   function drawWidget(wd){
     if(!wd || !wd.canvas || wd.canvas.offsetParent===null) return false;
+    wd._lastRoW = wd.canvas.clientWidth;
+    wd._lastRoH = wd.canvas.clientHeight;
     var s=sizeOf(wd.canvas); if(!s) return false;
     var ok=true;
     try {
@@ -1263,13 +1265,31 @@
 
     actRow.insertBefore(grp, actRow.firstChild);
   }
+  var _canvasRo = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      var cv = entries[i].target;
+      var wd = cv && cv._cswd;
+      if(!wd || !wd.draw || cv.offsetParent===null) continue;
+      var cw = cv.clientWidth, ch = cv.clientHeight;
+      if(cw < 2 || ch < 2) continue;
+      if(Math.abs(cw - (wd._lastRoW || 0)) > 1.5 || Math.abs(ch - (wd._lastRoH || 0)) > 1.5){
+        wd._lastRoW = cw;
+        wd._lastRoH = ch;
+        (function(w){
+          if(typeof requestAnimationFrame === 'function') requestAnimationFrame(function(){ drawWidget(w); });
+          else drawWidget(w);
+        })(wd);
+      }
+    }
+  }) : null;
   function register(canvas, drawFn){
-    var wd={canvas:canvas, draw:drawFn, seen:false, inView:false};
+    var wd={canvas:canvas, draw:drawFn, seen:false, inView:false, _lastRoW:0, _lastRoH:0};
     canvas._cswd=wd;
     widgets.push(wd);
     _wireExplorerReset(canvas);
     _wireCanvasInspector(canvas);
     _wireCanvasKeyboard(canvas);
+    if(_canvasRo){ try { _canvasRo.observe(canvas); } catch(_e){} }
     var redrawOne = function(){ drawWidget(wd); };
     if(!_io){ wd.inView=true; drawWidget(wd); return redrawOne; }
     var rect=canvas.getBoundingClientRect();

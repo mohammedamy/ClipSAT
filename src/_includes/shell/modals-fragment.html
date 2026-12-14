@@ -59,11 +59,11 @@
   <div id="mistake-overlay" role="dialog" aria-modal="true" aria-label="Mistake log" inert onclick="if(event.target===this)closeMistakes()">
     <div id="mistake-box">
       <button id="mistake-close" onclick="closeMistakes()" aria-label="✕ — Close">✕</button>
-      <h2>📋 Mistake Log</h2>
-      <p class="mc" id="mistake-count">0 mistakes recorded</p>
+      <h2 data-i18n="modal.mistakes.title">📋 Mistake Log</h2>
+      <p class="mc" id="mistake-count" data-i18n="modal.mistakes.zero">0 mistakes recorded</p>
       <div style="margin-bottom:12px;">
-        <button class="mistake-nav-btn" onclick="reviewMistakes()">🔁 Quiz Me On Mistakes</button>
-        <button class="mistake-clear-btn" onclick="clearMistakes()">🗑 Clear All</button>
+        <button class="mistake-nav-btn" onclick="reviewMistakes()" data-i18n="mistake.quiz-me">🔁 Quiz Me On Mistakes</button>
+        <button class="mistake-clear-btn" onclick="clearMistakes()" data-i18n="mistake.clear">🗑 Clear All</button>
       </div>
       <div id="mistake-list"></div>
     </div>
@@ -71,8 +71,8 @@
   <div id="progress-overlay" role="dialog" aria-modal="true" aria-label="Your progress" inert onclick="if(event.target===this)closeProgress()">
     <div id="progress-box">
       <button id="progress-close" onclick="closeProgress()" aria-label="✕ — Close">✕</button>
-      <h2>📊 Your Progress</h2>
-      <p class="mc" id="progress-count">Across your visited tracks</p>
+      <h2 data-i18n="modal.progress.title">📊 Your Progress</h2>
+      <p class="mc" id="progress-count" data-i18n="modal.progress.sub">Across your visited tracks</p>
       <div id="progress-summary"></div>
       <div id="progress-trend"></div>
       <div id="progress-list"></div>
@@ -83,40 +83,40 @@
   <div id="cloud-auth-modal" role="dialog" aria-modal="true" aria-label="Sign in" inert onclick="if(event.target===this)closeCloudAuthModal()">
     <div id="cloud-auth-box">
       <button class="cloud-auth-close" onclick="closeCloudAuthModal()" aria-label="✕ — Close">✕</button>
-      <h3 id="cloud-auth-modal-title">☁️ Sync Your Progress</h3>
+      <h3 id="cloud-auth-modal-title" data-i18n="auth.title">☁️ Sync Your Progress</h3>
       <div id="cloud-auth-signin-view">
-        <p>Sign in to save your mistake log, flashcard schedule, and streaks across every device — and to use the AI tutor and question generator.</p>
+        <p data-i18n="auth.intro">Sign in to save your mistake log, flashcard schedule, and streaks across every device — and to use the AI tutor and question generator.</p>
         <div id="cloud-auth-health-warning" class="cloud-auth-warn" hidden></div>
-        <label class="cloud-auth-consent" style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;font-size:.78rem;line-height:1.45;color:var(--ink-soft,#475569);cursor:pointer;text-align:left">
+        <label class="cloud-auth-consent" style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;font-size:.78rem;line-height:1.45;color:var(--ink-soft,#475569);cursor:pointer;text-align:start">
           <input type="checkbox" id="cloud-auth-age-consent" style="margin-top:2px;flex-shrink:0">
-          <span>I am 13 or older, or have parent/guardian permission to sync study progress (<a href="/privacy/" style="color:inherit;text-decoration:underline">Privacy Policy</a>).</span>
+          <span data-i18n-html="auth.ageConsent">I am 13 or older, or have parent/guardian permission to sync study progress (<a href="/privacy/" style="color:inherit;text-decoration:underline">Privacy Policy</a>).</span>
         </label>
         <button class="cloud-auth-google" onclick="window.cloudSignInGoogle&&window.cloudSignInGoogle()">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.8 2.73v2.27h2.91c1.7-1.57 2.69-3.87 2.69-6.64z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.17l-2.91-2.27c-.81.54-1.84.86-3.05.86-2.35 0-4.34-1.58-5.05-3.71H.94v2.34C2.43 15.98 5.48 18 9 18z"/><path fill="#FBBC05" d="M3.95 10.71a5.4 5.4 0 010-3.42V4.95H.94a9 9 0 000 8.1l3.01-2.34z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.43 2.02.94 4.95l3.01 2.34C4.66 5.16 6.65 3.58 9 3.58z"/></svg>
-          Sign in with Google
+          <span data-i18n="auth.googleBtn">Sign in with Google</span>
         </button>
-        <p class="cloud-auth-google-note">Google Forms export uses a separate opt-in popup only when you click Export to Google Forms.</p>
-        <div class="cloud-auth-divider"><span>or use email</span></div>
+        <p class="cloud-auth-google-note" data-i18n="auth.googleNote">Google Forms export uses a separate opt-in popup only when you click Export to Google Forms.</p>
+        <div class="cloud-auth-divider"><span data-i18n="auth.orEmail">or use email</span></div>
         <form onsubmit="event.preventDefault();window.cloudSignInPassword&&window.cloudSignInPassword();" novalidate>
-          <input type="email" id="cloud-auth-email" aria-label="Email address" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();window.cloudSendCode&&window.cloudSendCode();}">
-          <input type="password" id="cloud-auth-password" aria-label="Password" placeholder="Password (min 8 characters)" autocomplete="current-password" minlength="8">
-          <button type="submit" class="cloud-auth-send">Sign in with password</button>
+          <input type="email" id="cloud-auth-email" aria-label="Email address" placeholder="you@example.com" data-i18n-attr="placeholder:auth.emailPh" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();window.cloudSendCode&&window.cloudSendCode();}">
+          <input type="password" id="cloud-auth-password" aria-label="Password" placeholder="Password (min 8 characters)" data-i18n-attr="placeholder:auth.passPh" autocomplete="current-password" minlength="8">
+          <button type="submit" class="cloud-auth-send" data-i18n="auth.passBtn">Sign in with password</button>
         </form>
-        <button type="button" class="cloud-auth-resend" onclick="window.cloudSignUpPassword&&window.cloudSignUpPassword()">Create account with this email &amp; password</button>
-        <button type="button" class="cloud-auth-resend" onclick="window.cloudSendCode&&window.cloudSendCode()">Or email me a one-time code instead</button>
+        <button type="button" class="cloud-auth-resend" onclick="window.cloudSignUpPassword&&window.cloudSignUpPassword()" data-i18n="auth.createBtn">Create account with this email &amp; password</button>
+        <button type="button" class="cloud-auth-resend" onclick="window.cloudSendCode&&window.cloudSendCode()" data-i18n="auth.codeBtn">Or email me a one-time code instead</button>
         <div id="cloud-auth-code-step" hidden>
-          <input type="text" id="cloud-auth-code" placeholder="Sign-in code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" onkeydown="if(event.key==='Enter'){event.preventDefault();window.cloudVerifyCode&&window.cloudVerifyCode();}">
-          <button class="cloud-auth-send" onclick="window.cloudVerifyCode&&window.cloudVerifyCode()">Verify code</button>
-          <button type="button" class="cloud-auth-resend" onclick="window.cloudResetAuthStep&&window.cloudResetAuthStep()">‹ use a different email</button>
+          <input type="text" id="cloud-auth-code" placeholder="Sign-in code" data-i18n-attr="placeholder:auth.codePh" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" onkeydown="if(event.key==='Enter'){event.preventDefault();window.cloudVerifyCode&&window.cloudVerifyCode();}">
+          <button class="cloud-auth-send" onclick="window.cloudVerifyCode&&window.cloudVerifyCode()" data-i18n="auth.verifyBtn">Verify code</button>
+          <button type="button" class="cloud-auth-resend" onclick="window.cloudResetAuthStep&&window.cloudResetAuthStep()" data-i18n="auth.diffEmail">‹ use a different email</button>
         </div>
       </div>
       <div id="cloud-auth-account-view" hidden>
-        <p style="margin-bottom:12px">Signed in as <strong id="cloud-auth-account-email"></strong>. Your mistakes, flashcards, and streaks sync automatically across devices.</p>
+        <p style="margin-bottom:12px" data-i18n-html="auth.signedAs">Signed in as <strong id="cloud-auth-account-email"></strong>. Your mistakes, flashcards, and streaks sync automatically across devices.</p>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-          <a href="/account/" class="cloud-auth-send" style="display:block;text-align:center;text-decoration:none;background:transparent;color:inherit;border:1px solid rgba(148,163,184,.45)">⚙️ My Account, Quotas &amp; Billing</a>
-          <button type="button" class="cloud-auth-send" onclick="window.cloudSyncNow&&window.cloudSyncNow()">🔄 Sync Progress Now</button>
-          <button type="button" class="cloud-auth-send" style="background:transparent;color:inherit;border:1px solid rgba(148,163,184,.45)" onclick="window.cloudSignOut&&window.cloudSignOut()">Sign Out (Keep Local Progress)</button>
-          <button type="button" class="cloud-auth-send" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5" onclick="window.cloudDeleteMyAccount&&window.cloudDeleteMyAccount()">🗑 Delete My Account &amp; Cloud Data</button>
+          <a href="/account/" class="cloud-auth-send" style="display:block;text-align:center;text-decoration:none;background:transparent;color:inherit;border:1px solid rgba(148,163,184,.45)" data-i18n="auth.myAccount">⚙️ My Account, Quotas &amp; Billing</a>
+          <button type="button" class="cloud-auth-send" onclick="window.cloudSyncNow&&window.cloudSyncNow()" data-i18n="auth.syncNow">🔄 Sync Progress Now</button>
+          <button type="button" class="cloud-auth-send" style="background:transparent;color:inherit;border:1px solid rgba(148,163,184,.45)" onclick="window.cloudSignOut&&window.cloudSignOut()" data-i18n="auth.signOut">Sign Out (Keep Local Progress)</button>
+          <button type="button" class="cloud-auth-send" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5" onclick="window.cloudDeleteMyAccount&&window.cloudDeleteMyAccount()" data-i18n="auth.deleteAcct">🗑 Delete My Account &amp; Cloud Data</button>
         </div>
       </div>
       <p id="cloud-auth-status" class="cloud-auth-status"></p>
@@ -127,35 +127,35 @@
   <div id="teacher-view-modal" role="dialog" aria-modal="true" aria-label="Classes" inert onclick="if(event.target===this)closeTeacherView()">
     <div id="teacher-view-box">
       <button class="cloud-auth-close" onclick="closeTeacherView()" aria-label="✕ — Close">✕</button>
-      <h3>🏫 Classes</h3>
-      <p>Create a class to get a code you can share with students, or join one with a code your teacher gave you. You can do both.</p>
+      <h3 data-i18n="tv.title">🏫 Classes</h3>
+      <p data-i18n="tv.intro">Create a class to get a code you can share with students, or join one with a code your teacher gave you. You can do both.</p>
       <div class="tv-section">
-        <h4>Join a class</h4>
-        <input type="text" id="tv-join-code" aria-label="Class code" placeholder="Class code, e.g. MATH7F" maxlength="12" style="text-transform:uppercase">
-        <input type="text" id="tv-join-name" aria-label="Display name (optional)" placeholder="Your name (optional — shown to the teacher)">
+        <h4 data-i18n="tv.joinTitle">Join a class</h4>
+        <input type="text" id="tv-join-code" aria-label="Class code" placeholder="Class code, e.g. MATH7F" data-i18n-attr="placeholder:tv.joinCodePh" maxlength="12" style="text-transform:uppercase">
+        <input type="text" id="tv-join-name" aria-label="Display name (optional)" placeholder="Your name (optional — shown to the teacher)" data-i18n-attr="placeholder:tv.joinNamePh">
         <label for="tv-join-consent" style="display:flex;align-items:flex-start;gap:8px;font-size:.78rem;line-height:1.4;margin:8px 0;color:var(--muted);cursor:pointer">
           <input type="checkbox" id="tv-join-consent" style="margin-top:2px;min-width:18px;min-height:18px">
-          <span>I consent to sharing my class-scoped accuracy &amp; assignment scores with this teacher (other tracks stay private; revocable anytime by leaving).</span>
+          <span data-i18n="tv.joinConsent">I consent to sharing my class-scoped accuracy &amp; assignment scores with this teacher (other tracks stay private; revocable anytime by leaving).</span>
         </label>
-        <button class="cloud-auth-send" onclick="window.tvJoinClass&&window.tvJoinClass()">Join class</button>
+        <button class="cloud-auth-send" onclick="window.tvJoinClass&&window.tvJoinClass()" data-i18n="tv.joinBtn">Join class</button>
         <p id="tv-join-status" class="cloud-auth-status"></p>
       </div>
       <div id="tv-my-memberships"></div>
       <div class="tv-section">
-        <h4>Create a class</h4>
-        <input type="text" id="tv-create-name" aria-label="Class name" placeholder="Class name, e.g. Period 3 Calculus">
+        <h4 data-i18n="tv.createTitle">Create a class</h4>
+        <input type="text" id="tv-create-name" aria-label="Class name" placeholder="Class name, e.g. Period 3 Calculus" data-i18n-attr="placeholder:tv.createNamePh">
         <select id="tv-create-track" aria-label="Primary class track" style="width:100%;padding:8px 10px;margin:6px 0;border:1px solid var(--line,#cbd5e1);border-radius:8px;background:var(--paper,#fff);color:var(--text,#0f172a);font-size:.88rem">
-          <option value="">Select primary class track (scopes student privacy)</option>
+          <option value="" data-i18n="tv.createTrackOpt">Select primary class track (scopes student privacy)</option>
         </select>
-        <button class="cloud-auth-send" onclick="window.tvCreateClass&&window.tvCreateClass()">Create class</button>
+        <button class="cloud-auth-send" onclick="window.tvCreateClass&&window.tvCreateClass()" data-i18n="tv.createBtn">Create class</button>
         <p id="tv-create-status" class="cloud-auth-status"></p>
       </div>
       <div id="tv-my-classes"></div>
       <div class="tv-section" style="margin-top:14px">
-        <h4>🔐 Verify Assignment Certificate</h4>
+        <h4 data-i18n="tv.verifyTitle">🔐 Verify Assignment Certificate</h4>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input type="text" id="tv-verify-code" aria-label="Assignment verification certificate" placeholder="CS-VERIFIED-… or CLIP-…" style="flex:1;min-width:180px">
-          <button type="button" class="cloud-auth-send" style="width:auto;padding:8px 14px" onclick="window.tvVerifyAssignmentCode&&window.tvVerifyAssignmentCode()">Verify</button>
+          <input type="text" id="tv-verify-code" aria-label="Assignment verification certificate" placeholder="CS-VERIFIED-… or CLIP-…" data-i18n-attr="placeholder:tv.verifyCodePh" style="flex:1;min-width:180px">
+          <button type="button" class="cloud-auth-send" style="width:auto;padding:8px 14px" onclick="window.tvVerifyAssignmentCode&&window.tvVerifyAssignmentCode()" data-i18n="tv.verifyBtn">Verify</button>
         </div>
         <p id="tv-verify-status" class="cloud-auth-status"></p>
       </div>
@@ -170,12 +170,12 @@
         <img src="/clipsat-mark-header.png" alt="ClipSAT" width="28" height="32" style="border-radius:6px;flex-shrink:0">
         <div>
           <div style="font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">ClipSAT · clipsat.org</div>
-          <h3 style="margin:0;font-size:1.1rem">Connect Google Account</h3>
+          <h3 style="margin:0;font-size:1.1rem" data-i18n="gauth.title">Connect Google Account</h3>
         </div>
       </div>
       <div id="google-auth-explain"></div>
-      <button class="cloud-auth-send" onclick="window.googleAuthContinue()">Continue with Google</button>
-      <p style="font-size:.74rem;line-height:1.45;color:var(--muted);margin:10px 0 0;text-align:center">
+      <button class="cloud-auth-send" onclick="window.googleAuthContinue()" data-i18n="gauth.continue">Continue with Google</button>
+      <p style="font-size:.74rem;line-height:1.45;color:var(--muted);margin:10px 0 0;text-align:center" data-i18n-html="gauth.policy">
         Use adheres to the Google API Services User Data Policy. Review our <a href="/privacy/#google-api-disclosure" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">Privacy Policy &amp; Limited Use Disclosure</a> and <a href="/terms/" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">Terms of Service</a>.
       </p>
       <p id="google-auth-status" class="cloud-auth-status"></p>
@@ -307,7 +307,7 @@
 
     <div class="fc-progress-wrap">
       <div class="fc-progress-meta">
-        <span id="fc-card-idx" class="fc-card-idx">Card 1 of 1</span>
+        <span id="fc-card-idx" class="fc-card-idx" data-i18n="fc.cardOneOfOne">Card 1 of 1</span>
         <div class="fc-nav-arrows">
           <button type="button" id="fc-prev-btn" class="fc-arrow-btn" onclick="window.CSGamify&&window.CSGamify.prevCard()" title="Previous (P or ↑)" aria-label="‹ — Previous card">‹</button>
           <button type="button" id="fc-next-btn" class="fc-arrow-btn" onclick="window.CSGamify&&window.CSGamify.nextCard()" title="Next (N or ↓)" aria-label="› — Next card">›</button>
@@ -333,7 +333,7 @@
                 </div>
               </div>
               <div class="fc-face-center">
-                <div class="fc-card-text" id="fc-front-text">Loading flashcard...</div>
+                <div class="fc-card-text" id="fc-front-text" data-i18n="fc.loading">Loading flashcard...</div>
               </div>
               <div class="fc-face-bottom">
                 <span class="fc-flip-hint">💡 <span data-i18n="fc.flipHint">Click or press Space to reveal</span></span>
@@ -363,11 +363,11 @@
       <div class="fc-controls-wrap">
         <button type="button" id="fc-btn-review" class="fc-rate-btn fc-btn-review" onclick="window.CSGamify&&window.CSGamify.recordSRS(false)">
           <span class="fc-rate-main"><span data-i18n="fc.review">Still Learning</span> (1d)</span>
-          <span class="fc-rate-sub">Press 1 or ←</span>
+          <span class="fc-rate-sub" data-i18n="fc.press1">Press 1 or ←</span>
         </button>
         <button type="button" id="fc-btn-master" class="fc-rate-btn fc-btn-master" onclick="window.CSGamify&&window.CSGamify.recordSRS(true)">
           <span class="fc-rate-main"><span data-i18n="fc.master">Mastered</span> (<span id="fc-master-interval">3d+</span>)</span>
-          <span class="fc-rate-sub">Press 2 or → · +15 XP</span>
+          <span class="fc-rate-sub" data-i18n="fc.press2">Press 2 or → · +15 XP</span>
         </button>
       </div>
 
@@ -384,12 +384,12 @@
 
     <div class="fc-footer">
       <div class="fc-keyboard-hints" aria-hidden="true">
-        <span><kbd>Space</kbd> Flip</span>
-        <span><kbd>1</kbd> Review</span>
-        <span><kbd>2</kbd> Master</span>
-        <span><kbd>S</kbd> Star</span>
-        <span><kbd>R</kbd> Reverse</span>
-        <span><kbd>Esc</kbd> Close</span>
+        <span data-i18n-html="fc.spaceFlip"><kbd>Space</kbd> Flip</span>
+        <span data-i18n-html="fc.kReview"><kbd>1</kbd> Review</span>
+        <span data-i18n-html="fc.kMaster"><kbd>2</kbd> Master</span>
+        <span data-i18n-html="fc.kStar"><kbd>S</kbd> Star</span>
+        <span data-i18n-html="fc.kRev"><kbd>R</kbd> Reverse</span>
+        <span data-i18n-html="fc.kClose"><kbd>Esc</kbd> Close</span>
       </div>
     </div>
   </aside>
@@ -398,21 +398,21 @@
 <!-- @SECTION:studyChrome -->
   <aside id="formula-sidebar" aria-label="Formula quick reference">
     <div class="fsb-header">
-      <span id="fsb-title">Formulas</span>
+      <span id="fsb-title" data-i18n="fsb.title">Formulas</span>
       <button type="button" onclick="toggleSidebar()" style="border:none;background:none;cursor:pointer;font-size:1rem;color:var(--muted)" title="Close" aria-label="✕ — Close formula sidebar">✕</button>
     </div>
-    <div class="fsb-body" id="fsb-body"><p class="fsb-empty">Open a chapter to see its formulas here.</p></div>
+    <div class="fsb-body" id="fsb-body"><p class="fsb-empty" data-i18n="fsb.empty">Open a chapter to see its formulas here.</p></div>
   </aside>
   <button id="fsb-toggle" onclick="toggleSidebar()" title="Formula quick reference" aria-label="FORMULAS — Formula quick reference"><span data-i18n="nav.formulasUpper">FORMULAS</span></button>
   <div id="exam-timer-bar">
-    <span>⏱ Exam Timer: <span id="etd">00:00</span></span>
+    <span><span data-i18n="timer.label">⏱ Exam Timer:</span> <span id="etd">00:00</span></span>
     <div class="timer-controls">
-      <button class="tbtn" onclick="timerSetTime(60)">60 min</button>
-      <button class="tbtn" onclick="timerSetTime(90)">90 min</button>
-      <button class="tbtn" onclick="timerSetTime(120)">120 min</button>
-      <span class="tcustom"><input type="number" id="timerCustomMin" min="1" max="300" placeholder="min" aria-label="Custom minutes"><button class="tbtn" onclick="timerSetCustom()">Start</button></span>
-      <button class="tbtn" id="timerPauseBtn" onclick="timerPause()">⏸ Pause</button>
-      <button class="tbtn" onclick="timerStop()">✕ Stop</button>
+      <button class="tbtn" onclick="timerSetTime(60)" data-i18n="timer.m60">60 min</button>
+      <button class="tbtn" onclick="timerSetTime(90)" data-i18n="timer.m90">90 min</button>
+      <button class="tbtn" onclick="timerSetTime(120)" data-i18n="timer.m120">120 min</button>
+      <span class="tcustom"><input type="number" id="timerCustomMin" min="1" max="300" placeholder="min" data-i18n-attr="placeholder:timer.minPh" aria-label="Custom minutes"><button class="tbtn" onclick="timerSetCustom()" data-i18n="timer.start">Start</button></span>
+      <button class="tbtn" id="timerPauseBtn" onclick="timerPause()" data-i18n="timer.pause">⏸ Pause</button>
+      <button class="tbtn" onclick="timerStop()" data-i18n="timer.stop">✕ Stop</button>
     </div>
   </div>
   <div id="exam-countdown-bar"></div>
@@ -594,24 +594,24 @@
       <button class="legal-close" onclick="closeLegal()" aria-label="✕ — Close">✕</button>
       <div id="legal-privacy" style="display:none">
         <div class="legal-lazy-body"></div>
-        <p><a href="/privacy/">Open Privacy Policy page →</a></p>
+        <p><a href="/privacy/" data-i18n="legal.openPrivacy">Open Privacy Policy page →</a></p>
       </div>
       <div id="legal-terms" style="display:none">
         <div class="legal-lazy-body"></div>
-        <p><a href="/terms/">Open Terms of Use page →</a></p>
+        <p><a href="/terms/" data-i18n="legal.openTerms">Open Terms of Use page →</a></p>
       </div>
     </div>
   </div>
   <div id="mock-exam-overlay">
     <div id="mock-exam-header">
-      <h3 id="mock-exam-title">Mock Exam</h3>
+      <h3 id="mock-exam-title" data-i18n="mock.title">Mock Exam</h3>
       <span id="mock-exam-timer">--:--</span>
-      <button class="mock-exit-btn" onclick="exitMockExam()" style="margin-inline-start:12px;padding:4px 12px;font-size:.82rem">&#x2715; Exit</button>
+      <button class="mock-exit-btn" onclick="exitMockExam()" style="margin-inline-start:12px;padding:4px 12px;font-size:.82rem" data-i18n="mock.exit">&#x2715; Exit</button>
     </div>
     <div id="mock-exam-body"></div>
     <div id="mock-exam-footer">
-      <button class="mock-exit-btn" onclick="exitMockExam()">Exit Without Submitting</button>
-      <button class="mock-submit-btn" onclick="submitMockExam()">Submit Paper &#x2713;</button>
+      <button class="mock-exit-btn" onclick="exitMockExam()" data-i18n="mock.exitNoSubmit">Exit Without Submitting</button>
+      <button class="mock-submit-btn" onclick="submitMockExam()" data-i18n="mock.submit">Submit Paper &#x2713;</button>
     </div>
     <div id="cbt-palette-modal" class="cbt-palette-overlay" onclick="if(event.target===this)window.closeCBTPalette&&window.closeCBTPalette()"></div>
   </div>
@@ -624,7 +624,7 @@
       <span class="chat-fab-status-dot" aria-hidden="true" title="Online AI tutor"></span>
       <span class="chat-fab-badge" aria-hidden="true">AI</span>
     </div>
-    <span class="chat-fab-tooltip" aria-hidden="true">ClipSAT AI Tutor</span>
+    <span class="chat-fab-tooltip" aria-hidden="true" data-i18n="chat.title">ClipSAT AI Tutor</span>
   </button>
   <div id="chatPanel" class="chat-panel" role="dialog" aria-modal="false" aria-label="ClipSAT AI Tutor chat" aria-hidden="true" inert>
     <div class="chat-head" style="flex-direction:column; align-items:stretch; gap:6px">
@@ -634,25 +634,25 @@
             <source srcset="/teacher-avatar.webp" type="image/webp" width="34" height="34">
             <img src="/teacher-avatar.jpg" alt="" class="chat-head-avatar" width="34" height="34" aria-hidden="true" loading="lazy">
           </picture>
-          <span>ClipSAT AI Tutor<span class="chat-sub">AI math assistant</span></span>
+          <span><span data-i18n="chat.title">ClipSAT AI Tutor</span><span class="chat-sub" data-i18n="chat.sub">AI math assistant</span></span>
         </div>
         <button id="chatClose" class="chat-close" aria-label="× — Close chat">&times;</button>
       </div>
       <div id="chatGuestBanner" class="chat-guest-banner" hidden>
-        <span>🔓 <strong>Guest mode:</strong> Try a demo math question below, or sign in free for 20 daily AI questions &amp; photo/PDF solving.</span>
-        <button type="button" class="chat-guest-signin-btn" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()">☁️ Sign in free</button>
+        <span data-i18n-html="chat.guestBanner">🔓 <strong>Guest mode:</strong> Try a demo math question below, or sign in free for 20 daily AI questions &amp; photo/PDF solving.</span>
+        <button type="button" class="chat-guest-signin-btn" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" data-i18n="chat.signInFree">☁️ Sign in free</button>
       </div>
     </div>
     <div id="chatBody" class="chat-body"></div>
     <div id="chatCamOverlay" class="chat-cam-overlay" aria-hidden="true" style="display:none">
       <div class="chat-cam-head">
-        <span>📷 Point camera at 1 math question</span>
+        <span data-i18n="chat.camPrompt">📷 Point camera at 1 math question</span>
         <button type="button" id="chatCamClose" class="chat-cam-close" aria-label="× — Close camera">&times;</button>
       </div>
       <div class="chat-cam-viewport"><video id="chatCamVideo" autoplay playsinline muted></video></div>
       <div class="chat-cam-actions">
-        <button type="button" id="chatCamFlip" class="chat-cam-btn secondary" title="Switch front/back camera">🔄 Flip</button>
-        <button type="button" id="chatCamSnap" class="chat-cam-btn primary">📸 Capture Question</button>
+        <button type="button" id="chatCamFlip" class="chat-cam-btn secondary" title="Switch front/back camera" data-i18n="chat.camFlip">🔄 Flip</button>
+        <button type="button" id="chatCamSnap" class="chat-cam-btn primary" data-i18n="chat.camSnap">📸 Capture Question</button>
       </div>
     </div>
     <div id="chatAttachBar" class="chat-attach-bar" style="display:none" aria-live="polite">
@@ -671,9 +671,9 @@
       <button type="button" id="chatCamBtn" class="chat-tool-btn" aria-label="Take a photo of a math question with camera" title="Take photo with camera">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </button>
-      <textarea id="chatInput" rows="1" placeholder="Ask about a math problem…" aria-label="Type your math question"></textarea>
+      <textarea id="chatInput" rows="1" placeholder="Ask about a math problem…" data-i18n-attr="placeholder:chat.inputPh" aria-label="Type your math question"></textarea>
       <button id="chatSend" class="chat-send" aria-label="Send message">&rarr;</button>
     </div>
-    <div class="chat-foot" style="line-height:1.4">AI-generated; may contain errors; not a substitute for teacher guidance. Free with ClipSAT Account.</div>
+    <div class="chat-foot" style="line-height:1.4" data-i18n="chat.footGuest">AI-generated; may contain errors; not a substitute for teacher guidance. Free with ClipSAT Account.</div>
   </div>
 <!-- @ENDSECTION:overlays -->

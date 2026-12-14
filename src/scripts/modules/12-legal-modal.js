@@ -7,8 +7,8 @@
   var _safeSlug = function(s){ return String(s || '').replace(/[^a-zA-Z0-9._/-]/g, ''); };
 
   var WL_I18N = {
-    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'💻 Solve in CBT', none:'No worksheets or exams match "'},
-    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'💻 حل في المحاكي (CBT)', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "'}
+    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'💻 Solve in CBT', none:'No worksheets or exams match "', wsLbl:'worksheets', exLbl:'full exams', loadFail:'Worksheet library failed to load.', retry:'↻ Retry'},
+    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'💻 حل في المحاكي (CBT)', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "', wsLbl:'أوراق عمل', exLbl:'اختبارات كاملة', loadFail:'تعذّر تحميل مكتبة أوراق العمل والاختبارات.', retry:'↻ إعادة المحاولة'}
   };
 
   function renderLibrary(el, trackId, data){
@@ -21,7 +21,7 @@
           + '<button type="button"' + (curLang === 'ar' ? ' class="on"' : '') + ' data-lang="ar">العربية</button>'
           + '</span></div>'
         : '')
-      + '<input type="search" class="wl-search" placeholder="' + _esc(WL_I18N[curLang].searchPh) + '" aria-label="Search worksheets and full exams">'
+      + '<input type="search" class="wl-search" placeholder="' + _esc(WL_I18N[curLang].searchPh) + '" aria-label="' + _esc(WL_I18N[curLang].searchPh) + '">'
       + '<div class="wl-count"></div><div class="wl-list"></div>';
     var listEl = el.querySelector('.wl-list');
     var countEl = el.querySelector('.wl-count');
@@ -35,7 +35,12 @@
       var filtered = !f ? langData : langData.filter(function(d){
         return d.title.toLowerCase().indexOf(f) >= 0 || d.num.toLowerCase().indexOf(f) >= 0 || (d.sub||'').toLowerCase().indexOf(f) >= 0 || (d.unitTitle||'').toLowerCase().indexOf(f) >= 0;
       });
-      countEl.textContent = filtered.length + t.of + langData.length + t.topics;
+      var wsTotal = langData.filter(function(d){ return !d.isFullExam; }).length;
+      var exTotal = langData.filter(function(d){ return Boolean(d.isFullExam); }).length;
+      var breakdown = [];
+      if (wsTotal > 0) breakdown.push(wsTotal + ' ' + t.wsLbl);
+      if (exTotal > 0) breakdown.push(exTotal + ' ' + t.exLbl);
+      countEl.textContent = filtered.length + t.of + langData.length + t.topics + (breakdown.length ? ' (' + breakdown.join(' · ') + ')' : '');
       listEl.setAttribute('dir', curLang === 'ar' ? 'rtl' : 'ltr');
       if(!filtered.length){
         listEl.innerHTML = '<div class="wl-empty">' + t.none + _esc(f) + '".</div>';
@@ -61,7 +66,7 @@
           var safeWs = _safeSlug(d.worksheet);
           var safeAk = _safeSlug(d.answerkey);
           var safeLang = (d.lang === 'ar') ? 'ar' : 'en';
-          var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+          var cdnPrefix = window.STANDALONE_ANDROID ? '' : String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
           var base = cdnPrefix + '/downloads/' + safeTrack + '/';
           var isExam = Boolean(d.isFullExam);
           var isSatBank = Boolean(d.cbtBankTier);
@@ -72,7 +77,7 @@
             : (isExam
               ? '<button type="button" class="wl-link cbt" data-track="' + _esc(safeTrack) + '" data-ws="' + _esc(safeWs) + '" data-title="' + _esc(d.title) + '" data-lang="' + safeLang + '" onclick="window.openDownloadExamCBT&amp;&amp;window.openDownloadExamCBT(this.dataset.track,this.dataset.ws,this.dataset.title,this.dataset.lang)">' + _esc(t.cbt) + '</button>'
               : '');
-          var gformBtn = isExam ? '' : '<button type="button" class="wl-link gform" data-track="' + _esc(safeTrack) + '" data-num="' + _esc(d.num) + '" data-lang="' + safeLang + '" data-title="' + _esc(d.title) + '" data-ws="' + _esc(safeWs) + '" onclick="window.ClipSATWorksheetForm&amp;&amp;window.ClipSATWorksheetForm(this.dataset.track,this.dataset.num,this.dataset.lang,this.dataset.title,this.dataset.ws)" style="' + (window.ClipSATGoogle&&window.ClipSATGoogle.configured?'':'display:none') + '">📝 Form</button>';
+          var gformBtn = (isExam || window.STANDALONE_ANDROID) ? '' : '<button type="button" class="wl-link gform" data-track="' + _esc(safeTrack) + '" data-num="' + _esc(d.num) + '" data-lang="' + safeLang + '" data-title="' + _esc(d.title) + '" data-ws="' + _esc(safeWs) + '" onclick="window.ClipSATWorksheetForm&amp;&amp;window.ClipSATWorksheetForm(this.dataset.track,this.dataset.num,this.dataset.lang,this.dataset.title,this.dataset.ws)" style="' + (window.ClipSATGoogle&&window.ClipSATGoogle.configured?'':'display:none') + '">📝 Form</button>';
           var wsOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + wsLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           var akOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + akLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           html += '<div class="wl-row' + (isExam ? ' wl-row-exam' : '') + '"><span class="wl-num">' + _esc(d.num) + '</span><span class="wl-title">' + _esc(d.title) + '</span>'
@@ -106,6 +111,9 @@
       if(ev.altKey) return true;
       ev.__csDlHandled = true;
       ev.preventDefault();
+    }
+    if(window.STANDALONE_ANDROID && typeof window.openOfflineWorksheet === 'function'){
+      return window.openOfflineWorksheet(rawUrl, docTitle);
     }
     var isPdf = /\.pdf(?:$|[?#])/i.test(rawUrl || '');
     var isDocx = /\.docx(?:$|[?#])/i.test(rawUrl || '');
@@ -197,18 +205,54 @@
   };
   window._openRawHtmlExam = window._openDownloadInBrowser;
 
+  function loadLibraryEl(el){
+    if(!el) return;
+    if(el.dataset.wlState === 'loaded' || el.dataset.wlState === 'loading') return;
+    var trackId = _safeSlug(el.getAttribute('data-track') || '');
+    if(!trackId) return;
+    el.dataset.wlLoaded = '1';
+    el.dataset.wlState = 'loading';
+    var pageIsAr = Boolean(document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl'));
+    var tErr = WL_I18N[pageIsAr ? 'ar' : 'en'];
+    var cdnPrefix = window.STANDALONE_ANDROID ? '' : String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var sameOriginUrl = '/downloads/' + trackId + '/manifest.json';
+    var urls = [sameOriginUrl];
+    if(cdnPrefix && cdnPrefix !== (typeof location !== 'undefined' ? location.origin : '')){
+      urls.push(cdnPrefix + sameOriginUrl);
+    }
+    function fetchManifest(idx){
+      return fetch(urls[idx]).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function(err){
+        if(idx + 1 < urls.length) return fetchManifest(idx + 1);
+        throw err;
+      });
+    }
+    fetchManifest(0)
+      .then(function(data){
+        el.dataset.wlState = 'loaded';
+        renderLibrary(el, trackId, Array.isArray(data) ? data : []);
+      })
+      .catch(function(){
+        delete el.dataset.wlLoaded;
+        el.dataset.wlState = 'error';
+        el.innerHTML = '<div class="wl-empty">' + _esc(tErr.loadFail)
+          + ' <button type="button" class="btn ghost wl-retry-btn" style="margin-inline-start:8px">' + _esc(tErr.retry) + '</button></div>';
+        var retryBtn = el.querySelector('.wl-retry-btn');
+        if(retryBtn){
+          retryBtn.addEventListener('click', function(){
+            el.dataset.wlState = '';
+            loadLibraryEl(el);
+          });
+        }
+      });
+  }
+
   function initLibraries(){
+    if(!document || typeof document.querySelectorAll !== 'function') return;
     var containers = document.querySelectorAll('.worksheet-library');
-    containers.forEach(function(el){
-      if(el.dataset.wlLoaded) return;
-      el.dataset.wlLoaded = '1';
-      var trackId = el.getAttribute('data-track');
-      var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-      fetch(cdnPrefix + '/downloads/' + trackId + '/manifest.json')
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-        .then(function(data){ renderLibrary(el, trackId, data); })
-        .catch(function(){ el.innerHTML = '<div class="wl-empty">Worksheet library failed to load. Please refresh the page.</div>'; });
-    });
+    containers.forEach(function(el){ loadLibraryEl(el); });
   }
 
   document.addEventListener('click', function(ev){
@@ -220,10 +264,12 @@
     window._openDownloadInBrowser(ev, a.href, a.getAttribute('data-dl-title') || (a.textContent || '').replace(/\s+/g, ' ').trim());
   }, true);
 
+  if(typeof window.addEventListener === 'function') window.addEventListener('pageshow', initLibraries);
+  document.addEventListener('clipsat:view-change', initLibraries);
   if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', function(){ setTimeout(initLibraries, 400); });
+    document.addEventListener('DOMContentLoaded', initLibraries);
   } else {
-    setTimeout(initLibraries, 400);
+    initLibraries();
   }
 })();
 
@@ -236,11 +282,15 @@ function openLegal(which){
   var priv=document.getElementById('legal-privacy'), terms=document.getElementById('legal-terms');
   if(priv) priv.style.display = which==='privacy' ? '' : 'none';
   if(terms) terms.style.display = which==='terms' ? '' : 'none';
+  var isAr = document.documentElement && document.documentElement.lang === 'ar';
+  var pLink = priv && priv.querySelector('a[href$="/privacy/"]');
+  if(pLink) pLink.setAttribute('href', isAr ? '/ar/privacy/' : '/privacy/');
+  var tLink = terms && terms.querySelector('a[href$="/terms/"]');
+  if(tLink) tLink.setAttribute('href', isAr ? '/ar/terms/' : '/terms/');
   var targetBox = (which === 'terms') ? terms : priv;
   var lazyBody = targetBox && targetBox.querySelector('.legal-lazy-body');
   if(lazyBody && !lazyBody.dataset.loaded){
-    lazyBody.innerHTML = '<p style="opacity:.7">Loading…</p>';
-    var isAr = document.documentElement && document.documentElement.lang === 'ar';
+    lazyBody.innerHTML = '<p style="opacity:.7">' + (isAr ? 'جارٍ التحميل…' : 'Loading…') + '</p>';
     var url = (which === 'terms') ? (isAr ? '/ar/terms/' : '/terms/') : (isAr ? '/ar/privacy/' : '/privacy/');
     fetch(url).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
       if(!html) return;
