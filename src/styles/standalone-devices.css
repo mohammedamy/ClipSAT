@@ -1436,3 +1436,38 @@ html.standalone-android #calc-container {
   height: auto;
   min-height: min(70dvh, 520px);
 }
+
+/* Periodic Table & Science Reference responsiveness across Phone, Tablet & Google TV */
+html.standalone-android .cs-pt-scroll {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding-bottom: 6px;
+}
+
+html.device-mobile .cs-pt-grid {
+  min-width: 640px;
+}
+
+html.device-tablet .cs-pt-grid {
+  min-width: 720px;
+}
+
+html.device-tv .cs-pt-grid {
+  min-width: 820px;
+  gap: 3px;
+}
+
+html.device-tv .cs-pt-cell {
+  font-size: 11px;
+  padding: 4px 2px;
+}
+
+html.device-tv .cs-pt-cell b {
+  font-size: 13px;
+}
+
+html.device-tv .cs-pt-legend {
+  font-size: 12px;
+  gap: 8px;
+}

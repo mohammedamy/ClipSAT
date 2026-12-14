@@ -1,0 +1,671 @@
+{
+  "id": "gmatdi-graphics-interp",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Graphics Interpretation — Bar Charts, Scatterplots, Trend Lines, Boxplots & Histograms",
+    "ar": "تفسير الرسوم البيانية — الأعمدة والانتشار وخطوط الاتجاه والمخططات الصندوقية والمدرجات التكرارية"
+  },
+  "railLabel": {
+    "en": "5. Graphics Interpretation",
+    "ar": "٥. تفسير الرسوم البيانية"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Insights · Graphics Interpretation",
+    "weightBadge": "~14% of DI · Calc Allowed",
+    "topics": [
+      "Dual-Axis & Scale Traps",
+      "Scatterplot Residuals & Slopes",
+      "Box Plot 5-Number Summaries",
+      "Histogram Median Binning"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Reading Graphics Interpretation (GI) Charts with Precision:</strong> Graphics Interpretation pairs a chart—bar chart, grouped/stacked bar, scatterplot with trend line, box-and-whisker plot, histogram, bubble chart, or organizational flowchart—with a sentence containing two embedded dropdown menus. Because both dropdowns must be correct for credit, inspect axes, legends, non-zero baselines, and unit multipliers (e.g., <em>in $000s</em> or <em>logarithmic ticks</em>) before interpreting slopes or bar heights.</p>",
+          "ar": "<p><strong>قراءة الرسوم البيانية في GMAT Focus بدقة:</strong> يربط سؤال تفسير الرسوم مخططاً بيانياً (أعمدة، انتشار مع خط اتجاه، مخطط صندوقي، مدرج تكراري، أو مخطط تدفق) بجملة تحتوي على قائمتين منسدلتين يجب صحة كلتيهما معاً. افحص أولاً عناوين المحاور والوحدات ونقاط البداية غير الصفرية قبل قياس الأطوال أو حساب الميول.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Scatterplot Residual & Trend Slope Definitions",
+          "ar": "● تعريف الباقي العمودي وميل خط الاتجاه"
+        },
+        "body": {
+          "en": "<p>Given observed datum \\((x, y)\\) and trend prediction \\(\\hat{y} = mx + b\\), residual \\(e = y - \\hat{y}\\). Percent prediction error equals \\(\\frac{y - \\hat{y}}{\\hat{y}} \\times 100\\%\\).</p>",
+          "ar": "<p>لأي نقطة مرصودة \\((x, y)\\) وقيمة متوقعة على خط الاتجاه \\(\\hat{y}=mx+b\\)، يساوي الباقي \\(y - \\hat{y}\\)، ونسبة الخطأ التنبؤي تساوي الباقي مقسوماً على القيمة المتوقعة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "scatter",
+          "title": "Ad Spend ($K) vs. Monthly Leads with Trend Line y = 2.5x + 15",
+          "xlabel": "Ad Spend ($K)",
+          "ylabel": "Qualified Leads",
+          "pts": [
+            [
+              10,
+              42
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              30,
+              96
+            ],
+            [
+              40,
+              108
+            ],
+            [
+              50,
+              145
+            ]
+          ],
+          "line": {
+            "m": 2.5,
+            "b": 15
+          }
+        },
+        "caption": {
+          "en": "Observed point (30, 96) sits +6 leads above the trend prediction 2.5(30) + 15 = 90 (positive residual), whereas (20, 60) has residual -5.",
+          "ar": "النقطة (٣٠، ٩٦) تقع أعلى خط الاتجاه بمقدار +٦ عن القيمة المتوقعة ٩٠ (باقٍ موجب)، بينما النقطة (٢٠، ٦٠) تقع أسفله بباقٍ \\(-5\\)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Scatterplot Trend Lines, Residuals &amp; Correlation:</strong> On scatterplots featuring a regression line \\(\\hat{y} = mx + b\\), the vertical <strong>residual</strong> at point \\((x_i, y_i)\\) is always \\(y_i - \\hat{y}(x_i)\\) (observed minus predicted: positive when the dot sits <em>above</em> the line, negative when <em>below</em>). Remember that trend lines measure linear association \\(r\\), never causation, and slope \\(m\\) expresses the predicted change in \\(y\\) per 1-unit increase in \\(x\\) (mind the x-axis scale!).</p>",
+          "ar": "<p><strong>مخططات الانتشار وخط الاتجاه والبواقي:</strong> في مخططات الانتشار المزودة بخط انحدار \\(\\hat{y}=mx+b\\)، يُحسب الباقي العمودي عند نقطة بـ (القيمة الفعلية ناقص المتوقعة) \\(y_i - \\hat{y}_i\\)؛ فيكون موجباً فوق الخط وسالباً تحته. ولا يعني الارتباط القوي وجود علاقة سببية، كما يجب الانتباه لوحدة المحور الأفقي عند قراءة الميل.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Box Plot Quartile Density & Skewness Theorem",
+          "ar": "📐 نظرية كثافة الأرباع والالتواء في المخطط الصندوقي"
+        },
+        "body": {
+          "en": "<p>Each of the four segments (\\([\\min, Q_1]\\), \\([Q_1, \\text{med}]\\), \\([\\text{med}, Q_3]\\), \\([Q_3, \\max]\\)) holds approximately <strong>25% of observations</strong>. A shorter box/whisker segment indicates <em>higher data density</em> (more points packed tightly), while a long right whisker signals right-skewness where Mean > Median.</p>",
+          "ar": "<p>كل قسم من الأقسام الأربعة في المخطط الصندوقي يحتوي ربع البيانات تقريباً (٢٥٪)؛ فكلما قصر الجزء دلّ على كثافة أعلى وتقارب في القيم، بينما يشير امتداد الذيل الأيمن لالتواء يميني يجعل الوسط الحسابي أكبر من الوسيط.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Scatterplot Slope, Residual & Correlation Simulator",
+          "ar": "⊙ مستكشف · ميل خط الاتجاه والبواقي في مخططات الانتشار"
+        },
+        "canvasId": "gmatdiGraphCanvas",
+        "ariaLabel": {
+          "en": "Interactive scatterplot trend line residual and prediction explorer",
+          "ar": "مستكشف تفاعلي لخط الاتجاه وحساب البواقي في مخطط الانتشار"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiGraphDataBtn",
+          "panelId": "gmatdiGraphDataPanel",
+          "descId": "gmatdiGraphDataDesc",
+          "rowsId": "gmatdiGraphDataRows",
+          "caption": {
+            "en": "Selected observation, trend prediction, residual, and error %",
+            "ar": "جدول القيمة المرصودة والمتوقعة والباقي ونسبة الخطأ"
+          },
+          "columns": [
+            {
+              "en": "Scatter Metric",
+              "ar": "مقياس الانتشار"
+            },
+            {
+              "en": "Live Value",
+              "ar": "القيمة الآنية"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiGrSlope",
+            "label": {
+              "en": "Trend Slope <b>\\(m =\\)</b>",
+              "ar": "ميل خط الاتجاه <b>\\(m =\\)</b>"
+            },
+            "min": 1.5,
+            "max": 3.5,
+            "value": 2.5,
+            "step": 0.25,
+            "valueDisplayId": "gmatdiGrSlopeV",
+            "valueDisplay": "2.50",
+            "ariaLabel": {
+              "en": "Regression slope m",
+              "ar": "ميل خط الانحدار"
+            }
+          },
+          {
+            "id": "gmatdiGrPt",
+            "label": {
+              "en": "Inspect x-Point <b>\\(x_i =\\)</b>",
+              "ar": "فحص النقطة عند <b>\\(x_i =\\)</b>"
+            },
+            "min": 10,
+            "max": 50,
+            "value": 30,
+            "step": 10,
+            "valueDisplayId": "gmatdiGrPtV",
+            "valueDisplay": "30",
+            "ariaLabel": {
+              "en": "Selected x coordinate",
+              "ar": "الإحداثي الأفقي المختار"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiGrPred",
+            "label": {
+              "en": "Predicted ŷ",
+              "ar": "القيمة المتوقعة"
+            },
+            "colorClass": "indigo",
+            "value": "90.0"
+          },
+          {
+            "id": "gmatdiGrObs",
+            "label": {
+              "en": "Observed y",
+              "ar": "القيمة الفعلية"
+            },
+            "colorClass": "amber",
+            "value": "96.0"
+          },
+          {
+            "id": "gmatdiGrResid",
+            "label": {
+              "en": "Residual (y − ŷ)",
+              "ar": "الباقي العمودي"
+            },
+            "value": "+6.0"
+          }
+        ],
+        "note": {
+          "en": "Move slope m and inspect x = 20 vs x = 30 vs x = 40: residuals turn negative whenever observed dots fall below the dashed trend line.",
+          "ar": "حرّك الميل وافحص النقاط المختلفة؛ يصبح الباقي سالباً عندما تقع النقطة المرصودة أسفل خط الاتجاه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "histogram",
+          "title": "Order Fulfillment Duration (Hours) Across 40 Shipments",
+          "xlabel": "Fulfillment Window (hr)",
+          "bins": [
+            {
+              "label": "0–10",
+              "count": 6
+            },
+            {
+              "label": "10–20",
+              "count": 11
+            },
+            {
+              "label": "20–30",
+              "count": 15
+            },
+            {
+              "label": "30–40",
+              "count": 8
+            }
+          ]
+        },
+        "caption": {
+          "en": "With N = 40 shipments, median sits between ranks 20 and 21; cumulative counts (6, 17, 32, 40) locate the median inside the 20–30 hr bin.",
+          "ar": "من إجمالي ٤٠ شحنة يقع الوسيط بين الترتيبين ٢٠ و٢١، والتكرار المتجمع (٦، ١٧، ٣٢، ٤٠) يضعه داخل الفئة ٢٠–٣٠ ساعة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Boxplots, Histograms &amp; Cumulative Medians:</strong> A box plot exposes the five-number summary (\\(\\min, Q_1, \\text{median}, Q_3, \\max\\)) and interquartile range \\(\\text{IQR} = Q_3 - Q_1\\) (middle 50% of observations), yet tells nothing about sample count \\(N\\) or mean! Conversely, a histogram displays bin counts \\(f_k\\); finding the median bin requires summing total observations \\(N = \\sum f_k\\) and tracking cumulative frequencies until passing rank \\(N/2\\).</p>",
+          "ar": "<p><strong>المخططات الصندوقية والمدرجات التكرارية:</strong> يعرض المخطط الصندوقي ملخص الأرقام الخمسة والمدى الربيعي \\(\\text{IQR}=Q_3-Q_1\\) الذي يضم ٥٠٪ من البيانات الوسطى دون كشف عدد العينة أو الوسط الحسابي. أما المدرج التكراري فيعرض التكرارات داخل الفئات؛ ولإيجاد فئة الوسيط اجمع التكرارات تراكمياً حتى تبلغ الرتبة الوسطى \\(N/2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Non-Zero Y-Axis Visual Distortion Audit",
+          "ar": "💡 فحص بداية المحور الرأسي غير الصفرية"
+        },
+        "body": {
+          "en": "<p>When comparing \"double\" or \"percent change\" between two bars, read the exact numerical tick values rather than comparing visual bar heights! A y-axis starting at 60 makes 80 appear twice as tall as 70 visually, even though \\(80/70\\) is only a 14.3% increase.</p>",
+          "ar": "<p>عند مقارنة نسب الزيادة أو الضعف في المخططات، اقرأ القيم العددية من التدريج بدقة ولا تحكم بطول العمود البصري؛ لأن بدء المحور الرأسي من ٦٠ يوهم بأن ٨٠ ضعف ٧٠ بصرياً مع أن الزيادة الحقيقية ١٤٫٣٪ فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Dual-Y-Axis Cross-Reading & IQR vs Range Mix-Up",
+          "ar": "⚠️ فخ قراءة المحور المزدوج والخلط بين المدى والمدى الربيعي"
+        },
+        "body": {
+          "en": "<p>On dual-axis line+bar charts, confirm whether each line maps to the left or right y-axis before comparing values. On boxplots, never use \\(\\max - \\min\\) (Range) when the dropdown asks for <strong>IQR</strong> (\\(Q_3 - Q_1\\)).</p>",
+          "ar": "<p>في الرسوم ذات المحورين الرأسيين تحقق دائماً من المحور الخاص بكل منحنى قبل المقارنة، وفي المخططات الصندوقية فرّق بين المدى الكلي (العظمى ناقص الصغرى) والمدى الربيعي (\\(Q_3 - Q_1\\)).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Cumulative Frequency Median Location in Histograms",
+          "ar": "◆ تحديد فئة الوسيط في المدرج التكراري بالتكرار التراكمي"
+        },
+        "body": {
+          "en": "<p>If histogram bins carry frequencies \\(f_1, f_2, \\dots, f_k\\) with sum \\(N\\), the median observation sits at rank \\(\\frac{N+1}{2}\\). Letting \\(C_m = \\sum_{j=1}^m f_j\\), the median belongs to the first bin \\(m\\) satisfying \\(C_m \\ge \\frac{N+1}{2}\\).</p>",
+          "ar": "<p>بجمع تكرارات الفئات تصاعدياً حتى الوصول إلى التكرار المتجمع الذي يساوي أو يجاوز الرتبة الوسطى \\((N+1)/2\\)، تتحدد الفئة الحاوية للوسيط بدقة تامة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Graphics Interpretation — Chart Types & Signature Questions",
+          "ar": "أنواع الرسوم البيانية في GMAT Focus وأبرز الأسئلة المرتبطة بكل نوع"
+        },
+        "columns": [
+          {
+            "en": "Chart Family",
+            "ar": "نوع الرسم"
+          },
+          {
+            "en": "Core Metric Tested",
+            "ar": "المقياس المختبَر"
+          },
+          {
+            "en": "Dropdown Watchout",
+            "ar": "نقطة الحذر في القائمة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Scatterplot + Trend",
+              "ar": "انتشار + خط اتجاه"
+            },
+            {
+              "en": "Slope \\(m\\), residual \\(y - \\hat{y}\\), outliers",
+              "ar": "الميل والباقي والقيم الشاذة"
+            },
+            {
+              "en": "Sign of residual (observed minus line)",
+              "ar": "اتجاه طرح الباقي (الفعلي ناقص المتوقع)"
+            }
+          ],
+          [
+            {
+              "en": "Box-and-Whisker",
+              "ar": "المخطط الصندوقي"
+            },
+            {
+              "en": "Median, \\(\\text{IQR} = Q_3 - Q_1\\), range",
+              "ar": "الوسيط والمدى الربيعي والمدى"
+            },
+            {
+              "en": "Cannot determine sample mean or count \\(N\\)",
+              "ar": "لا يحدد المتوسط الحسابي أو عدد العينة"
+            }
+          ],
+          [
+            {
+              "en": "Histogram",
+              "ar": "المدرج التكراري"
+            },
+            {
+              "en": "Median bin, modal class, tail share %",
+              "ar": "فئة الوسيط والمنوال ونسب الأطراف"
+            },
+            {
+              "en": "Median lies in cumulative bin passing \\(N/2\\)",
+              "ar": "تحسب الفئة بالتكرار المتجمع حتى N/2"
+            }
+          ],
+          [
+            {
+              "en": "Grouped / Stacked Bar",
+              "ar": "أعمدة مجمعة أو متكدسة"
+            },
+            {
+              "en": "Part-to-whole vs absolute difference",
+              "ar": "نسبة الجزء للكل مقابل الفرق المطلق"
+            },
+            {
+              "en": "Stacked top value equals cumulative sum, not segment height",
+              "ar": "الارتفاع الكلي يمثل المجموع لا قيمة الطبقة العليا"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Graphics Interpretation — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "Residual Sign Convention",
+              "ar": "قاعدة إشارة الباقي العمودي"
+            },
+            "value": {
+              "en": "Residual = Observed y minus Predicted ŷ; points above the trend line have positive residuals.",
+              "ar": "الباقي يساوي القيمة الفعلية ناقص المتوقعة؛ النقاط فوق خط الاتجاه باقيها موجب وتحته سالب."
+            }
+          },
+          {
+            "label": {
+              "en": "Box Plot 50% Middle Box",
+              "ar": "صندوق الـ ٥٠٪ الأوسط"
+            },
+            "value": {
+              "en": "The central box spans Q1 to Q3 (IQR = Q3 - Q1) and holds the middle 50% of observations.",
+              "ar": "يمتد الصندوق الأوسط من الربيع الأول إلى الثالث ويحتوي ٥٠٪ من البيانات الوسطى."
+            }
+          },
+          {
+            "label": {
+              "en": "Non-Zero Y-Axis Optical Trap",
+              "ar": "فخ المحور غير الصفري بصرياً"
+            },
+            "value": {
+              "en": "Always compute ratios from exact numeric axis ticks, never from visual bar height ratios.",
+              "ar": "احسب النسب من قيم التدريج الفعلية أبداً لا من الطول البصري للأعمدة إذا لم يبدأ المحور من الصفر."
+            }
+          },
+          {
+            "label": {
+              "en": "Histogram Cumulative Median",
+              "ar": "وسيط المدرج بالتكرار المتجمع"
+            },
+            "value": {
+              "en": "Sum bin frequencies N and walk cumulatively from left until cumulative count reaches N/2.",
+              "ar": "اجمع تكرارات الفئات وتتبّع المجموع التراكمي حتى تجاوز نصف الإجمالي لتحديد فئة الوسيط."
+            }
+          },
+          {
+            "label": {
+              "en": "Stacked Bar Segment Subtraction",
+              "ar": "طرح طبقات الأعمدة المتكدسة"
+            },
+            "value": {
+              "en": "To read an upper stacked segment value, subtract its bottom boundary from its top boundary.",
+              "ar": "لقراءة قيمة طبقة عليا في عمود متكدس، اطرح حدها السفلي من حدها العلوي لا القيمة الكلية."
+            }
+          },
+          {
+            "label": {
+              "en": "Correlation Is Not Causation",
+              "ar": "الارتباط لا يثبت السببية"
+            },
+            "value": {
+              "en": "Even r = 0.95 on a scatterplot proves linear association only, never causal direction.",
+              "ar": "حتى الارتباط القوي على مخطط الانتشار يثبت الترابط الخطي فقط ولا يثبت علاقة السبب والنتيجة."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Scatterplot Residual & Slope Estimation",
+          "ar": "مثال محلول ٥.١ — حساب الميل والباقي في مخطط الانتشار"
+        },
+        "problem": {
+          "en": "A scatterplot fits \\(\\hat{y} = 3.2x + 18\\) relating study hours \\(x\\) to score \\(y\\). An actual student at \\(x = 15\\) scores \\(y = 61\\). Find the residual and percent deviation from prediction.",
+          "ar": "يصف خط الاتجاه \\(\\hat{y} = 3.2x + 18\\) العلاقة بين ساعات المذاكرة والدرجة، وحقق طالب عند \\(x = 15\\) درجة فعلية \\(y = 61\\). احسب الباقي ونسبة الانحراف عن المتوقع."
+        },
+        "solution": {
+          "en": "Predicted \\(\\hat{y}(15) = 3.2(15) + 18 = 48 + 18 = 66\\). Residual \\(= y - \\hat{y} = 61 - 66 = \\mathbf{-5}\\). Percent deviation \\(= \\frac{-5}{66} \\approx \\mathbf{-7.6\\%}\\) (below trend).",
+          "ar": "القيمة المتوقعة \\(3.2(15)+18=66\\)، فالباقي \\(61-66=\\mathbf{-5}\\) أي انحراف <strong>\\(-7.6\\%\\)</strong> أسفل خط الاتجاه."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Dual-Group Box Plot Comparison",
+          "ar": "مثال محلول ٥.٢ — مقارنة مخططين صندوقيين"
+        },
+        "problem": {
+          "en": "Box Plot A shows (min 20, Q1 34, med 46, Q3 58, max 72); Box Plot B shows (min 15, Q1 38, med 50, Q3 56, max 85). Identify which group has the larger Range and which has the larger IQR.",
+          "ar": "المخطط الصندوقي أ: (٢٠، ٣٤، ٤٦، ٥٨، ٧٢) والمخطط ب: (١٥، ٣٨، ٥٠، ٥٦، ٨٥). أيهما أكبر مدىً كلياً وأيهما أكبر مدىً ربيعياً IQR؟"
+        },
+        "solution": {
+          "en": "Range A = \\(72 - 20 = 52\\) vs Range B = \\(85 - 15 = 70\\) (<strong>B has larger Range</strong>). IQR A = \\(58 - 34 = 24\\) vs IQR B = \\(56 - 38 = 18\\) (<strong>A has larger IQR</strong>).",
+          "ar": "المدى الكلي للمجموعة ب هو ٧٠ مقابل ٥٢ للأولى (<strong>ب أكبر مدىً</strong>)، أما المدى الربيعي للأولى فـ ٢٤ مقابل ١٨ للثانية (<strong>أ أكبر مدىً ربيعياً</strong>)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Histogram Upper-Tail Percentage",
+          "ar": "مثال محلول ٥.٣ — نسبة الفئات العليا في المدرج التكراري"
+        },
+        "problem": {
+          "en": "A latency histogram reports counts across 5 bins: 0–10 ms (12), 10–20 ms (28), 20–30 ms (35), 30–40 ms (15), 40–50 ms (10). What percent of requests took at least 30 ms?",
+          "ar": "مدرج تكراري لزمن الاستجابة (مللي ثانية): ٠–١٠ (١٢)، ١٠–٢٠ (٢٨)، ٢٠–٣٠ (٣٥)، ٣٠–٤٠ (١٥)، ٤٠–٥٠ (١٠). ما النسبة المئوية للطلبات التي استغرقت ٣٠ مللي ثانية فأكثر؟"
+        },
+        "solution": {
+          "en": "Total requests \\(N = 12 + 28 + 35 + 15 + 10 = 100\\). Requests \\(\\ge 30\\) ms = \\(15 + 10 = 25\\), giving \\(25 / 100 = \\mathbf{25\\%}\\).",
+          "ar": "إجمالي الطلبات ١٠٠، وعدد الطلبات من ٣٠ مللي ثانية فأكثر هو \\(15 + 10 = 25\\) بنسبة <strong>٢٥٪</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Multi-Line Crossover & Rate Differential",
+          "ar": "مثال محلول ٥.٤ — نقطة التقاطع وفرق معدل النمو"
+        },
+        "problem": {
+          "en": "On a multi-line chart from 2022 to 2025, Stream A grows linearly from 40 to 70 while Stream B grows from 55 to 67. Compute the ratio of A’s absolute growth rate to B’s growth rate.",
+          "ar": "في رسم خطي بين ٢٠٢٢ و٢٠٢٥ نما المسار أ من ٤٠ إلى ٧٠ بينما نما المسار ب من ٥٥ إلى ٦٧. ما نسبة معدل نمو المسار أ إلى معدل نمو ب؟"
+        },
+        "solution": {
+          "en": "Stream A gained \\(70 - 40 = 30\\) over 3 years (10/yr); Stream B gained \\(67 - 55 = 12\\) over 3 years (4/yr). Growth ratio \\(= 10 / 4 = \\mathbf{2.5}\\) (or \\(5:2\\)).",
+          "ar": "زاد المسار أ بمقدار ٣٠ خلال ٣ سنوات (١٠/سنة) وزاد المسار ب بمقدار ١٢ (٤/سنة)، فتكون النسبة \\(10/4 = \\mathbf{2.5}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Pie Chart Angle & Revenue Conversion",
+          "ar": "مثال محلول ٥.٥ — تحويل نسب وزوايا القطاعات الدائرية"
+        },
+        "problem": {
+          "en": "In a pie chart representing \\$240M in annual budget, R&D occupies a \\(108^\\circ\\) central sector and Operations occupies 35%. How many millions separates Operations from R&D?",
+          "ar": "في قطاع دائري يمثل ميزانية ٢٤٠ مليون دولار، يشغل البحث والتطوير زاوية \\(108^\\circ\\) والعمليات ٣٥٪. كم مليوناً يفرق بين ميزانية العمليات والبحث والتطوير؟"
+        },
+        "solution": {
+          "en": "R&D share \\(= 108/360 = 30\\%\\) (\\(0.30 \\times 240 = \\$72\\text{M}\\)). Operations \\(= 0.35 \\times 240 = \\$84\\text{M}\\). Difference \\(= 84 - 72 = \\mathbf{\\$12\\text{M}}\\).",
+          "ar": "نسبة البحث والتطوير \\(108/360 = 30\\%\\) (٧٢ مليوناً) والعمليات ٣٥٪ (٨٤ مليوناً)؛ الفرق <strong>١٢ مليون دولار</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: A trend line has equation \\(\\hat{y} = 4x - 10\\). If an observation lies at \\((8, 17)\\), compute its residual.",
+          "ar": "تمرين ٥.١: معادلة خط الاتجاه \\(\\hat{y} = 4x - 10\\)، وتقع نقطة مرصودة عند \\((8, 17)\\). احسب باقيها العمودي."
+        },
+        "solution": {
+          "en": "Predicted \\(\\hat{y}(8) = 32 - 10 = 22\\). Residual \\(= 17 - 22 = \\mathbf{-5}\\).",
+          "ar": "القيمة المتوقعة \\(32 - 10 = 22\\)، والباقي \\(17 - 22 = \\mathbf{-5}\\)."
+        },
+        "hints": [
+          {
+            "en": "Plug x = 8 into ŷ = 4x - 10.",
+            "ar": "عوّض x = 8 في معادلة الخط."
+          },
+          {
+            "en": "Subtract predicted ŷ from observed y = 17.",
+            "ar": "اطرح المتوقع من الفعلي."
+          },
+          {
+            "en": "Keep the negative sign.",
+            "ar": "أبقِ الإشارة السالبة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: A box plot shows Min = 14, Q1 = 22, Median = 35, Q3 = 48, Max = 76. Calculate the ratio of Range to IQR.",
+          "ar": "تمرين ٥.٢: في مخطط صندوقي القيم هي: الصغرى ١٤، الربيع الأول ٢٢، الوسيط ٣٥، الربيع الثالث ٤٨، العظمى ٧٦. ما نسبة المدى الكلي إلى المدى الربيعي؟"
+        },
+        "solution": {
+          "en": "Range \\(= 76 - 14 = 62\\). IQR \\(= 48 - 22 = 26\\). Ratio \\(= 62 / 26 = \\frac{31}{13} \\approx \\mathbf{2.38}\\).",
+          "ar": "المدى الكلي \\(76 - 14 = 62\\) والمدى الربيعي \\(48 - 22 = 26\\)، والنسبة \\(62/26 = \\mathbf{31/13}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute Range = Max - Min.",
+            "ar": "احسب المدى الكلي."
+          },
+          {
+            "en": "Compute IQR = Q3 - Q1.",
+            "ar": "احسب المدى الربيعي."
+          },
+          {
+            "en": "Divide Range by IQR.",
+            "ar": "اقسم المدى الكلي على الربيعي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: A histogram has 5 consecutive bins with frequencies 4, 9, 15, 13, 9. Which bin contains the 75th percentile (Q3)?",
+          "ar": "تمرين ٥.٣: مدرج تكراري من ٥ فئات متتالية بتكرارات ٤، ٩، ١٥، ١٣، ٩. أي فئة تحوي المئين الخامس والسبعين \\(Q_3\\)؟"
+        },
+        "solution": {
+          "en": "Total \\(N = 50\\). \\(75\\%\\) of 50 = rank 37.5. Cumulative frequencies: Bin 1 (4), Bin 2 (13), Bin 3 (28), Bin 4 (41). Rank 37.5 falls inside <strong>Bin 4</strong>.",
+          "ar": "الإجمالي ٥٠، و٧٥٪ من ٥٠ هي الرتبة ٣٧٫٥، وبالتكرار التراكمي (٤، ١٣، ٢٨، ٤١) تقع في <strong>الفئة الرابعة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sum all 5 frequencies to get N = 50.",
+            "ar": "اجمع التكرارات لإيجاد N = 50."
+          },
+          {
+            "en": "Find 0.75 × 50 = 37.5.",
+            "ar": "اضرب ٥٠ في ٠٫٧٥."
+          },
+          {
+            "en": "Compute cumulative counts across bins.",
+            "ar": "احسب التكرار المتجمع الصاعد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: A bar chart displays revenues of 45, 54, and 72 (in \\$M) for Years 1, 2, and 3. Find the Year 1-to-2 percent increase vs Year 2-to-3 percent increase.",
+          "ar": "تمرين ٥.٤: مخطط أعمدة يعرض إيرادات ٤٥ و٥٤ و٧٢ مليوناً للسنوات ١ و٢ و٣. قارن نسبة النمو من السنة ١ إلى ٢ مقابل من ٢ إلى ٣."
+        },
+        "solution": {
+          "en": "Y1->Y2: \\((54-45)/45 = 9/45 = \\mathbf{20\\%}\\). Y2->Y3: \\((72-54)/54 = 18/54 = \\mathbf{33.3\\%}\\). Year 2-to-3 grew faster by 13.3 percentage points.",
+          "ar": "النمو الأول \\(9/45 = 20\\%\\) والنمو الثاني \\(18/54 = 33.3\\%\\)؛ إذن الفترة الثانية أعلى نمواً بفارق ١٣٫٣ نقطة مئوية."
+        },
+        "hints": [
+          {
+            "en": "Compute (54 - 45) / 45.",
+            "ar": "احسب نسبة التغير الأولى على الأساس ٤٥."
+          },
+          {
+            "en": "Compute (72 - 54) / 54.",
+            "ar": "احسب نسبة التغير الثانية على الأساس ٥٤."
+          },
+          {
+            "en": "Compare 20% against 33.3%.",
+            "ar": "قارن النسبتين المئويتين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: A stacked bar for Quarter Q3 reaches total height 140 units, with Segment A spanning 0–55, Segment B spanning 55–98, and Segment C spanning 98–140. What percent of Q3 is Segment B?",
+          "ar": "تمرين ٥.٥: عمود متكدس للربع الثالث بارتفاع كلي ١٤٠، تمتد فيه الشريحة أ من ٠–٥٥، والشريحة ب من ٥٥–٩٨، والشريحة ج من ٩٨–١٤٠. ما النسبة المئوية للشريحة ب؟"
+        },
+        "solution": {
+          "en": "Segment B height \\(= 98 - 55 = 43\\) units. Share \\(= \\frac{43}{140} \\approx \\mathbf{30.7\\%}\\).",
+          "ar": "قيمة الشريحة ب تساوي \\(98 - 55 = 43\\)، ونسبتها \\(43/140 \\approx \\mathbf{30.7\\%}\\)."
+        },
+        "hints": [
+          {
+            "en": "Subtract bottom boundary 55 from top boundary 98.",
+            "ar": "اطرح ٥٥ من ٩٨ لاستخراج طول الشريحة ب."
+          },
+          {
+            "en": "Divide 43 by total bar height 140.",
+            "ar": "اقسم ٤٣ على الارتفاع الكلي ١٤٠."
+          },
+          {
+            "en": "Convert decimal to percent.",
+            "ar": "حوّل الكسر إلى نسبة مئوية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: A trend line passes through \\((10, 40)\\) and \\((30, 90)\\). Predict \\(\\hat{y}\\) at \\(x = 22\\).",
+          "ar": "تمرين ٥.٦: يمر خط اتجاه بالنقطتين \\((10, 40)\\) و\\((30, 90)\\). توقّع قيمة \\(\\hat{y}\\) عند \\(x = 22\\)."
+        },
+        "solution": {
+          "en": "Slope \\(m = \\frac{90 - 40}{30 - 10} = \\frac{50}{20} = 2.5\\). From \\((10, 40)\\), advancing \\(22 - 10 = 12\\) adds \\(12 \\times 2.5 = 30\\), yielding \\(40 + 30 = \\mathbf{70}\\).",
+          "ar": "الميل \\(50/20 = 2.5\\)، وبالانتقال ١٢ وحدة من ١٠ إلى ٢٢ نضيف \\(12 \\times 2.5 = 30\\) إلى ٤٠ لينتج <strong>٧٠</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find slope (90 - 40) / (30 - 10).",
+            "ar": "احسب الميل من النقطتين."
+          },
+          {
+            "en": "Multiply slope 2.5 by Δx = 12.",
+            "ar": "اضرب الميل في فرق الإحداثي الأفقي ١٢."
+          },
+          {
+            "en": "Add to y(10) = 40.",
+            "ar": "أضف الناتج إلى ٤٠."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Two-Part Analysis — Coupled Trade-Offs",
+            "chapterId": "gmatdi-two-part",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Table Analysis — Sortable Analytics",
+            "chapterId": "gmatdi-table-analysis",
+            "trackId": "gmatdi"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Graphics Interpretation"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "id": "gmatdi-ds-word-stats",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Data Sufficiency — Percentages, Rates, Overlapping Sets & Statistics",
+    "ar": "كفاية البيانات — النسب المئوية والمعدلات والمجموعات المتداخلة والإحصاء"
+  },
+  "railLabel": {
+    "en": "3. DS: Word & Stats",
+    "ar": "٣. كفاية البيانات: المسائل والإحصاء"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Sufficiency · Word & Stats",
+    "weightBadge": "~12% of DI · Calc Allowed",
+    "topics": [
+      "Ratio vs Absolute Count",
+      "Two-Set Venn Grids",
+      "Weighted Mean Leverage",
+      "Mean, Median & SD Sensitivity"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Pure Ratios vs. Absolute Totals:</strong> Whenever a Data Sufficiency question asks for a <em>fraction, percent, ratio, or weighted average</em> across groups (e.g., \"What percent of total revenue came from Europe?\"), you need ONLY relative proportions—NOT raw headcounts or dollar totals! Conversely, asking for an exact dollar profit or headcount requires at least one absolute anchor combined with the ratio.</p>",
+          "ar": "<p><strong>النسبة المجردة مقابل القيمة المطلقة:</strong> إذا سأل سؤال كفاية البيانات عن <em>نسبة مئوية أو كسر أو متوسط موزون</em>، فالنسب وحدها تكفي دون الحاجة لأعداد فعلية أو مبالغ مطلقة. أما إذا طلب مقداراً عددياً فعلياً فيلزم معرفة نسبة وقيمة مرجعية واحدة على الأقل.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Inclusion-Exclusion & 2x2 Matrix Equation",
+          "ar": "● معادلة التضمين والاستثناء في المجموعات المتداخلة"
+        },
+        "body": {
+          "en": "<p>For two sets \\(A\\) and \\(B\\) inside universe \\(U\\): \\(|U| = |A| + |B| - |A \\cap B| + |\\text{Neither}|\\). In percentage form, \\(100\\% = \\%A + \\%B - \\%(A\\cap B) + \\%\\text{Neither}\\).</p>",
+          "ar": "<p>لأي مجموعتين \\(A\\) و\\(B\\) في فضاء كلي \\(U\\): الإجمالي يساوي مجموع المجموعتين مطروحاً منه التقاطع ومضافاً إليه العناصر خارج المجموعتين.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "venn",
+          "title": "Overlapping Skills: SQL (55%) vs. Python (50%)",
+          "setA": "SQL (55%)",
+          "setB": "Python (50%)",
+          "textA": "55 - x",
+          "textB": "50 - x",
+          "both": "x",
+          "neither": "Neither"
+        },
+        "caption": {
+          "en": "Once Neither = 5% is supplied, 100% = 55% + 50% - x + 5% isolates intersection x = 10% uniquely.",
+          "ar": "بمجرد معرفة نسبة «لا شيء» (٥٪)، تحدد معادلة التضمين والاستثناء نسبة التقاطع \\(x = 10\\%\\) وحيدة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>2×2 Contingency Grids &amp; Venn Diagrams:</strong> Two-set overlapping problems (such as SQL vs. Python skills or Domestic vs. Export shipments) sit cleanly in a 3×3 row/column total matrix with 9 cells and 4 degrees of freedom. Any statement fixing one independent interior cell or marginal complement while avoiding linear redundancy completes the needed unknown—use the grid before writing long sentences.</p>",
+          "ar": "<p><strong>الجداول التكرارية الثنائية ومخططات فن:</strong> تُحل مسائل المجموعتين المتداخلتين بوضوح داخل جدول \\(3\\times 3\\) يشمل المجاميع الحدية، حيث يكشف ملء الخانات فوراً عن عدد المجاهيل المتبقية دون ارتباك لفظي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Weighted Mean Seesaw Sufficiency Theorem",
+          "ar": "📐 نظرية كفاية المتوسط الموزون بطريقة الميزان"
+        },
+        "body": {
+          "en": "<p>Given two distinct sub-group means \\(\\mu_1 \\lt \\mu_2\\), the combined mean \\(\\mu_{\\text{all}}\\) is uniquely determined by the <strong>ratio</strong> \\(n_1 : n_2\\) alone, AND conversely knowing \\(\\mu_1, \\mu_2, \\mu_{\\text{all}}\\) uniquely forces \\(n_1 : n_2 = (\\mu_2 - \\mu_{\\text{all}}) : (\\mu_{\\text{all}} - \\mu_1)\\).</p>",
+          "ar": "<p>تتحدد قيمة المتوسط الموزون لمجموعتين بمجرد معرفة نسبة عدديهما \\(n_1:n_2\\)، والعكس صحيح: معرفة المتوسطين والمتوسط الكلي تحدد النسبة بين حجمي المجموعتين فوراً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Two-Set Venn Overlap & Weighted Ratio Simulator",
+          "ar": "⊙ مستكشف · تداخل المجموعات والنسب الموزونة في كفاية البيانات"
+        },
+        "canvasId": "gmatdiDsWordCanvas",
+        "ariaLabel": {
+          "en": "Interactive Venn overlap and weighted ratio sufficiency simulator",
+          "ar": "مستكشف تفاعلي لتداخل المجموعات وحساب التقاطع"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiDsWordDataBtn",
+          "panelId": "gmatdiDsWordDataPanel",
+          "descId": "gmatdiDsWordDataDesc",
+          "rowsId": "gmatdiDsWordDataRows",
+          "caption": {
+            "en": "Two-set percentage breakdown and remaining intersection degree of freedom",
+            "ar": "جدول توزيع النسب المئوية للمجموعتين وحساب التقاطع"
+          },
+          "columns": [
+            {
+              "en": "Set Component",
+              "ar": "المكوّن"
+            },
+            {
+              "en": "Percentage (%)",
+              "ar": "النسبة المئوية"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiDsWordA",
+            "label": {
+              "en": "Set A Share <b>\\(A =\\)</b>",
+              "ar": "نسبة المجموعة أ <b>\\(A =\\)</b>"
+            },
+            "min": 30,
+            "max": 80,
+            "value": 55,
+            "step": 5,
+            "valueDisplayId": "gmatdiDsWordAV",
+            "valueDisplay": "55%",
+            "ariaLabel": {
+              "en": "Percentage in Set A",
+              "ar": "نسبة المجموعة أ"
+            }
+          },
+          {
+            "id": "gmatdiDsWordNone",
+            "label": {
+              "en": "Neither Share <b>\\(N =\\)</b>",
+              "ar": "نسبة لا شيء <b>\\(N =\\)</b>"
+            },
+            "min": 0,
+            "max": 25,
+            "value": 5,
+            "step": 5,
+            "valueDisplayId": "gmatdiDsWordNoneV",
+            "valueDisplay": "5%",
+            "ariaLabel": {
+              "en": "Percentage in neither set",
+              "ar": "النسبة خارج المجموعتين"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiDsWordBoth",
+            "label": {
+              "en": "Both (A ∩ B)",
+              "ar": "التقاطع المشترك"
+            },
+            "colorClass": "indigo",
+            "value": "10%"
+          },
+          {
+            "id": "gmatdiDsWordOnlyA",
+            "label": {
+              "en": "Only A",
+              "ar": "أ فقط"
+            },
+            "colorClass": "amber",
+            "value": "45%"
+          },
+          {
+            "id": "gmatdiDsWordVerd",
+            "label": {
+              "en": "Feasibility Check",
+              "ar": "حالة الكفاية"
+            },
+            "value": "Unique Overlap"
+          }
+        ],
+        "note": {
+          "en": "With Set B = 50% fixed, knowing Set A and Neither locks the intersection (A + B + Neither - 100%) uniquely.",
+          "ar": "مع ثبات المجموعة ب عند ٥٠٪، يحدد معرفتنا للمجموعة أ ونسبة الخارجين التقاطع المشترك بقيمة وحيدة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "boxplot",
+          "title": "Sample Quartile Spread: Min=12, Q1=20, Med=28, Q3=36, Max=52",
+          "xLabel": "Observed Score Scale",
+          "boxes": [
+            {
+              "label": "Cohort A",
+              "min": 12,
+              "q1": 20,
+              "med": 28,
+              "q3": 36,
+              "max": 52
+            }
+          ]
+        },
+        "caption": {
+          "en": "Boxplots isolate median and IQR = Q3 - Q1 = 16, yet hide individual point clustering needed for exact mean or standard deviation.",
+          "ar": "يوضح المخطط الصندوقي الوسيط والمدى الربيعي لكنه يخفي توزيع النقاط الفردية اللازم لحساب الانحراف المعياري بدقة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Descriptive Statistics &amp; Standard Deviation DS:</strong> Because standard deviation (SD) measures average spread around the mean, knowing a set’s minimum, maximum, and count does NOT fix SD—yet adding or subtracting any constant \\(c\\) to every value leaves SD unchanged, and knowing every element equals the mean forces \\(\\text{SD} = 0\\). For median DS questions, check whether unknown additions sit strictly above, below, or inside the middle rank.</p>",
+          "ar": "<p><strong>كفاية البيانات في الإحصاء الوصفي والانحراف المعياري:</strong> لا يكفي معرفة المدى وعدد القيم لتحديد الانحراف المعياري بدقة، لكن إضافة ثابت لجميع القيم يبقي الانحراف المعياري ثابتاً تماماً. أما في الوسيط فيعتمد الحسم على موضع العناصر الجديدة بالنسبة للرتبة الوسطى.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Zero-Out Variance & Extreme-Value Probes",
+          "ar": "💡 اختبار التباين الصفري والحالات الطرفية"
+        },
+        "body": {
+          "en": "<p>To test whether a statement restricts standard deviation below a threshold \\(T\\), first test the tightest possible cluster (all values equal -> \\(\\text{SD} = 0\\)) and then push extreme points to the allowed boundary (half at min, half at max -> \\(\\text{SD} = \\text{Range}/2\\)).</p>",
+          "ar": "<p>لاختبار كفاية عبارة حول الانحراف المعياري، افحص أولاً الحالة الأكثر تركزاً (تساوي القيم \\(\\text{SD}=0\\)) ثم الحالة الأكثر تباعداً (تكديس القيم على الحدين الأدنى والأقصى).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Confusing Sample Count Independence in Ratio DS",
+          "ar": "⚠️ فخ اشتراط معرفة العدد الكلي في أسئلة النسبة"
+        },
+        "body": {
+          "en": "<p>Students frequently mark Statement (1) insufficient when \"Total employees = unknown\" even though the prompt asks \"What <em>fraction</em> of employees hold CPA licenses?\". Cancel total \\(N\\) out of both numerator and denominator first.</p>",
+          "ar": "<p>يقع كثيرون في فخ اعتبار المعطيات غير كافية لعدم ذكر العدد الإجمالي، مع أن السؤال يطلب <em>كسر</em> أو <em>نسبة مئوية</em>؛ اختصر العدد الكلي من البسط والمقام أولاً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Median Resistance to Outlier Shifts",
+          "ar": "◆ إثبات ثبات الوسيط عند تغير القيم الطرفية"
+        },
+        "body": {
+          "en": "<p>In a sorted dataset \\(x_1 \\le x_2 \\le \\dots \\le x_7\\), the median depends solely on \\(x_4\\). Increasing \\(x_7\\) or decreasing \\(x_1\\) changes the mean \\(\\frac{1}{7}\\sum x_i\\) directly while leaving \\(x_4\\) completely invariant.</p>",
+          "ar": "<p>في مجموعة مرتبة من ٧ قيم يعتمد الوسيط على القيمة الرابعة فقط؛ لذلك فإن تعديل القيمة الصغرى أو العظمى يغيّر الوسط الحسابي ويترك الوسيط ثابتاً تماماً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Statistics & Word-Problem DS — Required Parameters Checklist",
+          "ar": "قائمة المعطيات اللازمة لحسم أسئلة الإحصاء والمسائل اللفظية في كفاية البيانات"
+        },
+        "columns": [
+          {
+            "en": "Target Quantity",
+            "ar": "المطلوب في السؤال"
+          },
+          {
+            "en": "Minimum Information Needed",
+            "ar": "الحد الأدنى للمعطيات"
+          },
+          {
+            "en": "Sufficient Without Raw N?",
+            "ar": "هل يكفي بدون العدد الكلي؟"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Percentage Share (%)",
+              "ar": "النسبة المئوية لفئة"
+            },
+            {
+              "en": "Ratio \\(A:B\\) or fractional split",
+              "ar": "نسبة الأجزاء أو تقسيم الكسور"
+            },
+            {
+              "en": "Yes (totals cancel)",
+              "ar": "نعم (يُختصر الإجمالي)"
+            }
+          ],
+          [
+            {
+              "en": "Combined Group Mean",
+              "ar": "المتوسط الحسابي الموزون"
+            },
+            {
+              "en": "Both means + group ratio \\(n_1:n_2\\)",
+              "ar": "المتوسطان مع نسبة الحجمين"
+            },
+            {
+              "en": "Yes (weights scale)",
+              "ar": "نعم (تُختصر الأوزان)"
+            }
+          ],
+          [
+            {
+              "en": "Standard Deviation (SD)",
+              "ar": "الانحراف المعياري"
+            },
+            {
+              "en": "All values (or exact deviations)",
+              "ar": "جميع القيم أو الفروق عن الوسط"
+            },
+            {
+              "en": "No (spread matters)",
+              "ar": "لا (يعتمد على تشتت كل قيمة)"
+            }
+          ],
+          [
+            {
+              "en": "Exact Count or Profit ($)",
+              "ar": "العدد الفعلي أو الربح"
+            },
+            {
+              "en": "Ratio + at least 1 absolute anchor",
+              "ar": "النسبة مع قيمة فعلية مرجعية واحدة"
+            },
+            {
+              "en": "No (needs scale anchor)",
+              "ar": "لا (يلزم مرجع عددي)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "DS Word & Statistics — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "Ratio Sufficiency on % Questions",
+              "ar": "كفاية النسب في أسئلة المئوية"
+            },
+            "value": {
+              "en": "Questions asking for percents or fractions do NOT require knowing absolute population size.",
+              "ar": "لا تحتاج أسئلة النسب المئوية والكسور إلى معرفة العدد الكلي للأفراد؛ تكفي النسب البينية فقط."
+            }
+          },
+          {
+            "label": {
+              "en": "Venn Four-Region Equation",
+              "ar": "معادلة مناطق مخطط فن الأربع"
+            },
+            "value": {
+              "en": "Total = Only A + Only B + Both + Neither; fixing any 3 independent equations solves the 4th.",
+              "ar": "المناطق الأربع تكوّن الكل؛ ومعرفة ثلاث قيود مستقلة تكفي لاستخراج أي منطقة مجهولة."
+            }
+          },
+          {
+            "label": {
+              "en": "Combined Work Additivity",
+              "ar": "جمع معدلات العمل في DS"
+            },
+            "value": {
+              "en": "Work rates add (1/t₁ + 1/t₂ = 1/T); knowing only T and t₁ uniquely determines t₂.",
+              "ar": "معدلات الإنجاز تُجمع مقلوبات؛ ومعرفة الزمن الكلي وزمن أحد العاملين تكفي لتحديد زمن الآخر."
+            }
+          },
+          {
+            "label": {
+              "en": "Outlier Invariance of Median",
+              "ar": "ثبات الوسيط تجاه القيم المتطرفة"
+            },
+            "value": {
+              "en": "Raising the largest element or lowering the smallest element never changes a dataset median.",
+              "ar": "رفع القيمة العظمى أو خفض الصغرى لا يغيّر وسيط البيانات المرتبة إطلاقاً."
+            }
+          },
+          {
+            "label": {
+              "en": "SD Maximum Spread Bound",
+              "ar": "الحد الأقصى للانحراف المعياري"
+            },
+            "value": {
+              "en": "SD = 0 iff all values equal the mean; range alone cannot pinpoint SD without distribution shape.",
+              "ar": "ينعدم الانحراف المعياري فقط عند تساوي جميع القيم، ولا يحدد المدى وحده قيمة الانحراف بدقة."
+            }
+          },
+          {
+            "label": {
+              "en": "Harmonic Average Speed Trap",
+              "ar": "فخ متوسط السرعتين"
+            },
+            "value": {
+              "en": "Equal-distance round trip speed 2v₁v₂/(v₁+v₂) depends ONLY on v₁ and v₂, not on distance d.",
+              "ar": "متوسط السرعة لذهاب وإياب متساويي المسافة يعتمد على السرعتين فقط لا على طول المسافة."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 — Pure Ratio Sufficiency in Firm Headcount",
+          "ar": "مثال محلول ٣.١ — كفاية النسبة دون معرفة عدد الموظفين"
+        },
+        "problem": {
+          "en": "At Firm K, what percent of all analysts hold CFA credentials?<br>(1) Among analysts without CFA credentials, the ratio of domestic to international analysts is 3:2.<br>(2) The ratio of analysts holding CFA credentials to those without CFA credentials is 1:4.",
+          "ar": "ما النسبة المئوية للمحللين الحاملين لشهادة CFA في الشركة؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) Among analysts without CFA credentials, the ratio of domestic to international analysts is 3:2.<br>(2) The ratio of analysts holding CFA credentials to those without CFA credentials is 1:4.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) splits only non-CFA analysts internally (insufficient). Stmt (2) fixes the CFA share directly as \\(\\frac{1}{1+4} = 20\\%\\) regardless of headcount! Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "العبارة (١) تقسم غير الحاصلين على الشهادة داخلياً فقط، أما العبارة (٢) فتحدد نسبة الحاملين للشهادة بـ \\(1/5 = 20\\%\\) مباشرة؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 — Two-Way Matrix Missing Cell",
+          "ar": "مثال محلول ٣.٢ — استكمال الخلية المجهولة في جدول ثنائي"
+        },
+        "problem": {
+          "en": "Of 200 surveyed buyers, 120 bought Laptop A and 95 bought Tablet B. How many bought NEITHER device?<br>(1) 45 buyers bought BOTH devices.<br>(2) 75 buyers bought Laptop A ONLY.",
+          "ar": "من بين ٢٠٠ متسوق، اشترى ١٢٠ حاسوباً و٩٥ لوحياً. كم متسوقاً لم يشترِ أياً منهما؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 45 buyers bought BOTH devices.<br>(2) 75 buyers bought Laptop A ONLY.</div>"
+        },
+        "solution": {
+          "en": "From Stmt (1): \\(\\text{Neither} = 200 - (120 + 95 - 45) = 30\\) (sufficient!). From Stmt (2): \\(\\text{Both} = 120 - 75 = 45\\), which again gives \\(\\text{Neither} = 30\\) (sufficient!). Answer: <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "كل من العبارتين تحدد التقاطع بـ ٤٥ متسوقاً ومن ثم تجعل عدد غير المشترين مساوياً ٣٠؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 — Combined Mean & Weight Ratio",
+          "ar": "مثال محلول ٣.٣ — المتوسط الموزون والنسبة العددية"
+        },
+        "problem": {
+          "en": "Class A averages 74 on a finance exam and Class B averages 86. Is the combined average of Classes A and B greater than 80?<br>(1) Class B has more students than Class A.<br>(2) Combined total students equal 55.",
+          "ar": "متوسط الشعبة أ هو ٧٤ والشعبة ب هو ٨٦. هل المتوسط الكلي للشعبتين معاً أكبر من ٨٠؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) Class B has more students than Class A.<br>(2) Combined total students equal 55.</div>"
+        },
+        "solution": {
+          "en": "Midpoint between 74 and 86 is 80. Combined average exceeds 80 iff \\(n_B \\gt n_A\\). Stmt (1) directly states \\(n_B \\gt n_A\\) (Always Yes!). Stmt (2) permits \\((n_A, n_B) = (30, 25)\\) or \\((25, 30)\\). Answer: <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "نقطة المنتصف بين ٧٤ و٨٦ هي ٨٠، فيزيد المتوسط الكلي عن ٨٠ إذا وفقط إذا زاد عدد طلاب الشعبة ب عن أ، وهو ما تنص عليه العبارة (١)؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 — Standard Deviation Under Constant Shift",
+          "ar": "مثال محلول ٣.٤ — الانحراف المعياري تحت الإزاحة الثابتة"
+        },
+        "problem": {
+          "en": "Set \\(S\\) has 10 numbers with standard deviation \\(\\sigma_S\\), and Set \\(T\\) is formed from \\(S\\) by adding a constant \\(k\\) to every element and appending one extra number \\(m\\). Is \\(\\sigma_T = \\sigma_S\\)?<br>(1) \\(k = 50\\)<br>(2) \\(m\\) equals the mean of Set \\(S\\) plus \\(k\\), and \\(\\sigma_S \\gt 0\\).",
+          "ar": "تضم المجموعة \\(S\\) عشرة أعداد بانحراف \\(\\sigma_S\\)، وتكوّنت \\(T\\) بإضافة الثابت \\(k\\) لكل عنصر ثم إضافة العنصر \\(m\\). هل \\(\\sigma_T = \\sigma_S\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) k = 50<br>(2) m equals the mean of Set S plus k, and sigma_S &gt; 0.</div>"
+        },
+        "solution": {
+          "en": "Adding \\(k\\) preserves variance \\(\\sum (x_i - \\bar{x})^2 / n\\), while adding an element equal to the new mean adds \\(0\\) to the numerator sum of squares yet increases denominator from 10 to 11, strictly <em>shrinking</em> SD whenever \\(\\sigma_S \\gt 0\\)! Thus Stmt (2) forces \\(\\sigma_T \\lt \\sigma_S\\) (Always No!). Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "إضافة ثابت تبقي التشتت كما هو، أما إضافة قيمة تساوي المتوسط الجديد مع \\(\\sigma_S \\gt 0\\) فتزيد المقام من ١٠ إلى ١١ مع بقاء البسط ثابتاً مما يقلل الانحراف المعياري دائماً (الإجابة دائماً لا)؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.5 — Independent Work Rate Solving",
+          "ar": "مثال محلول ٣.٥ — كفاية البيانات في معدل العمل المشترك"
+        },
+        "problem": {
+          "en": "Working alone at constant rates, Machine X takes \\(x\\) hours and Machine Y takes \\(y\\) hours to print 1,000 invoices. How long do X and Y take working together?<br>(1) \\(x + y = 12\\)<br>(2) \\(\\frac{1}{x} + \\frac{1}{y} = \\frac{3}{8}\\)",
+          "ar": "تنجز الآلة X الطلبية في \\(x\\) ساعة وتنجزها الآلة Y في \\(y\\) ساعة. كم ساعة تستغرقان معاً؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x + y = 12<br>(2) 1/x + 1/y = 3/8</div>"
+        },
+        "solution": {
+          "en": "Combined time is \\(T = \\frac{1}{1/x + 1/y}\\). Stmt (1) permits \\((6, 6) \\implies T=3\\) vs \\((2, 10) \\implies T=5/3\\) (insufficient). Stmt (2) directly provides the combined rate \\(3/8\\), giving \\(T = 8/3\\) hours uniquely! Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "الزمن المشترك هو مقلوب مجموع المعدلين \\(1/x + 1/y\\)، وهو معطى مباشرة في العبارة (٢) فيكون الزمن \\(8/3\\) ساعة؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.1: What is the median of the 5 numbers \\(\\{8, 12, 19, 25, z\\}\\)?<br>(1) \\(z \\gt 25\\)<br>(2) \\(z = 30\\)",
+          "ar": "تمرين ٣.١: ما وسيط الأعداد الخمسة \\(\\{8, 12, 19, 25, z\\}\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) z &gt; 25<br>(2) z = 30</div>"
+        },
+        "solution": {
+          "en": "Under Stmt (1), \\(z \\gt 25\\) places \\(z\\) at rank 5, locking sorted rank 3 uniquely at 19 (sufficient!). Under Stmt (2), \\(z = 30\\) also locks rank 3 at 19 (sufficient!). Answer: <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "كل من العبارتين تضع المتغير \\(z\\) أكبر من ٢٥ فيظل الوسيط في الترتيب الثالث مساوياً ١٩ دائماً؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sort the four known numbers: 8, 12, 19, 25.",
+            "ar": "رتّب الأعداد الأربعة المعلومة تصاعدياً."
+          },
+          {
+            "en": "Find the 3rd value when z > 25.",
+            "ar": "حدّد القيمة الثالثة إذا كان z أكبر من ٢٥."
+          },
+          {
+            "en": "Check if both statements fix the 3rd rank.",
+            "ar": "تحقق من كفاية كل عبارة على حدة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.2: A car drives from City P to City Q at 50 mph and returns along the same route. What is the average speed for the entire round trip?<br>(1) The return trip speed is 75 mph.<br>(2) The one-way distance is 150 miles.",
+          "ar": "تمرين ٣.٢: سارت سيارة ذهاباً بسرعة ٥٠ ميلاً/ساعة وعادت على الطريق نفسه. ما متوسط السرعة للرحلة كاملة؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) The return trip speed is 75 mph.<br>(2) The one-way distance is 150 miles.</div>"
+        },
+        "solution": {
+          "en": "Round-trip harmonic mean is \\(\\frac{2(50)(v_2)}{50 + v_2}\\), independent of distance! Stmt (1) yields \\(\\frac{2(50)(75)}{125} = 60\\) mph uniquely. Stmt (2) gives no return speed. Answer: <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "السرعة المتوسطة لرحلتي ذهاب وإياب متساويتين تعتمد على السرعتين فقط؛ العبارة (١) تعطي ٦٠ ميلاً/ساعة مباشرة؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Write harmonic mean formula 2v₁v₂ / (v₁ + v₂).",
+            "ar": "اكتب قانون المتوسط التوافقي للسرعتين."
+          },
+          {
+            "en": "Notice distance d cancels out completely.",
+            "ar": "لاحظ اختصار المسافة من البسط والمقام."
+          },
+          {
+            "en": "Confirm Statement (2) lacks return speed.",
+            "ar": "تأكد أن العبارة الثانية تفتقد سرعة العودة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.3: In a warehouse, 40% of items are insured and 35% are fragile. What percent of items are NEITHER insured nor fragile?<br>(1) 15% of items are both insured and fragile.<br>(2) 25% of items are insured but not fragile.",
+          "ar": "تمرين ٣.٣: في مستودع، ٤٠٪ من الأصناف مؤمَّن و٣٥٪ قابل للكسر. ما نسبة الأصناف غير المؤمنة وغير القابلة للكسر؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 15% of items are both insured and fragile.<br>(2) 25% of items are insured but not fragile.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) gives Both = 15%, so \\(\\text{Neither} = 100 - (40 + 35 - 15) = 40\\%\\). Stmt (2) gives Only Insured = 25%, implying Both = \\(40 - 25 = 15\\%\\), again giving Neither = 40%. Answer: <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "كل من العبارتين تحدد نسبة التقاطع بـ ١٥٪، فينتج أن نسبة «لا شيء» ٤٠٪؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Use Total = Insured + Fragile - Both + Neither.",
+            "ar": "طبّق قانون المجموعتين المتداخلتين."
+          },
+          {
+            "en": "Translate \"insured but not fragile\" = Only Insured.",
+            "ar": "فسّر «مؤمن وغير قابل للكسر» بـ المؤمن فقط."
+          },
+          {
+            "en": "Verify both statements recover Both = 15%.",
+            "ar": "تحقق أن العبارتين تعيدان قيمة التقاطع ١٥٪."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.4: What is the dollar profit on selling a laptop?<br>(1) The profit margin was 25% of cost.<br>(2) The selling price was \\$1,000.",
+          "ar": "تمرين ٣.٤: ما قيمة الربح بالدولار عند بيع حاسوب محمول؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) The profit margin was 25% of cost.<br>(2) The selling price was $1,000.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) gives only ratio \\(P = 0.25 C\\) (insufficient for dollars). Stmt (2) gives \\(C + P = 1000\\) (insufficient). Together, \\(1.25 C = 1000 \\implies C = 800, P = \\$200\\) uniquely! Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "النسبة وحدها لا تعطي ربحاً بالدولار، وسعر البيع وحده لا يحدد التكلفة؛ وبجمعهما يكون الربح ٢٠٠ دولار؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Distinguish % markup over cost from dollar profit.",
+            "ar": "فرّق بين النسبة المئوية للربح ومقداره الفعلي."
+          },
+          {
+            "en": "Check sufficiency of each statement alone.",
+            "ar": "افحص كل عبارة بمفردها."
+          },
+          {
+            "en": "Solve 1.25C = 1000 together.",
+            "ar": "حل المعادلة المشتركة لإيجاد الربح."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.5: Five numbers have an arithmetic mean of 40. Is the range of the 5 numbers greater than 20?<br>(1) The smallest number is 24.<br>(2) The largest number is 46.",
+          "ar": "تمرين ٣.٥: متوسط خمسة أعداد هو ٤٠. هل مدى هذه الأعداد أكبر من ٢٠؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) The smallest number is 24.<br>(2) The largest number is 46.</div>"
+        },
+        "solution": {
+          "en": "Sum = 200. Stmt (1) lets remaining 4 average 44 -> could be \\(\\{24, 44, 44, 44, 44\\}\\) (range 20 -> No) or \\(\\{24, 24, 24, 24, 104\\}\\) (range 80 -> Yes). Stmt (2) gives max 46, and since mean is 40, min \\(\\le 40\\),Wait: could min be \\(\\{16, 46, 46, 46, 46\\}\\) (sum 200, range 30 -> Yes) vs \\(\\{34, 34, 40, 46, 46\\}\\) (sum 200, range 12 -> No). Together: min = 24, max = 46 -> range = \\(46 - 24 = 22 \\gt 20\\) (Always Yes!). Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "كل عبارة وحدها تتيح مدى أصغر أو أكبر من ٢٠، بينما جمعهما يثبت المدى \\(46 - 24 = 22 \\gt 20\\) دائماً؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Remember Range = Max - Min.",
+            "ar": "المدى يساوي القيمة العظمى ناقص الصغرى."
+          },
+          {
+            "en": "Construct valid 5-number sets summing to 200 for (1) and (2) alone.",
+            "ar": "كوّن مجموعتين مجموعهما ٢٠٠ لاختبار كل عبارة وحدها."
+          },
+          {
+            "en": "Combine Min = 24 and Max = 46.",
+            "ar": "اطرح ٢٤ من ٤٦ عند الدمج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.6: If all entries in Dataset D are increased by 12%, by what factor does the standard deviation of D change?<br>(1) Dataset D originally had mean 50 and standard deviation 8.<br>(2) Dataset D has 15 positive elements.",
+          "ar": "تمرين ٣.٦: إذا زيدت جميع قيم مجموعة البيانات D بنسبة ١٢٪، فبأي عامل يتغير الانحراف المعياري للمجموعة؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) Dataset D originally had mean 50 and standard deviation 8.<br>(2) Dataset D has 15 positive elements.</div>"
+        },
+        "solution": {
+          "en": "Wait—notice the stem itself says every entry is multiplied by \\(1.12\\), so SD ALWAYS scales by factor \\(1.12\\) regardless! Since the stem already determines the factor (1.12), BOTH statements are true extra facts: <strong>EACH statement ALONE is sufficient</strong> (actually the stem alone already settles the factor \\(1.12\\), just like scaling rule \\(\\sigma_{cX} = |c|\\sigma_X\\)).",
+          "ar": "الزيادة النسبية بمقدار ١٢٪ تعني ضرب جميع القيم في ١٫١٢، مما يضرب الانحراف المعياري دائماً في العامل نفسه ١٫١٢ من معطى السؤال نفسه؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Recall scaling property SD(kX) = |k|·SD(X).",
+            "ar": "تذكر خاصية الضرب في ثابت للانحراف المعياري."
+          },
+          {
+            "en": "Check whether factor 1.12 depends on mean or sample size.",
+            "ar": "تحقق مما إذا كان عامل التغير يعتمد على الوسط أو حجم العينة."
+          },
+          {
+            "en": "Recognize when the stem already determines the ratio.",
+            "ar": "انتبه عندما يحدد رأس السؤال العامل مباشرة."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Table Analysis — Sortable Analytics",
+            "chapterId": "gmatdi-table-analysis",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Counting, Probability & Stats (QR)",
+            "chapterId": "gmat-counting-probability-stats",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "DS — Word Problems & Statistics"
+    ],
+    "enabled": true
+  }
+}

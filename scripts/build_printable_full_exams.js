@@ -469,7 +469,8 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       </div>`, 'en');
   }
 
-  if (trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio') {
+  if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)) {
+    const _baseSci = trackId.endsWith('phys') ? 'tahphys' : (trackId.endsWith('chem') ? 'tahchem' : 'tahbio');
     const CARDS = {
       tahphys: {
         arTitle: '📘 ملخص قوانين الفيزياء التحصيلي (SAAT Physics Reference)',
@@ -519,11 +520,25 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
           '<strong>4. Physiology & Ecology:</strong> Cerebellum balance, Medulla breathing, Nephron filter, Insulin, 10% trophic energy pyramid.',
         ],
       },
-    }[trackId];
+    }[_baseSci];
+    const hdrEn = trackId === 'est2phys' ? '📘 EST II Physics Reference & Constants Sheet (Calculator Permitted)'
+      : trackId === 'est2chem' ? '📘 EST II Chemistry Reference & Periodic Table Highlights (Calc & PT)'
+      : trackId === 'est2bio' ? '📘 EST II Biology Core Reference Sheet (No Calculator)'
+      : trackId === 'act2phys' ? '📘 ACT® 2 Physics Formula & Lab Constants Reference (Calculator Permitted)'
+      : trackId === 'act2chem' ? '📘 ACT® 2 Chemistry Reference & Periodic Table Highlights (Calc & PT)'
+      : trackId === 'act2bio' ? '📘 ACT® 2 Biology Core Concepts & Reference Sheet (No Calculator)'
+      : CARDS.enTitle;
+    const hdrAr = trackId === 'est2phys' ? '📘 ملخص قوانين وثوابت فيزياء EST II (الحاسبة العلمية متاحة)'
+      : trackId === 'est2chem' ? '📘 مرجع كيمياء EST II والجدول الدوري (الحاسبة والجدول متاحان)'
+      : trackId === 'est2bio' ? '📘 ملخص مفاهيم أحياء EST II (بدون آلة حاسبة)'
+      : trackId === 'act2phys' ? '📘 مرجع قوانين وثوابت فيزياء ACT® 2 (الحاسبة متاحة)'
+      : trackId === 'act2chem' ? '📘 مرجع كيمياء ACT® 2 والجدول الدوري (الحاسبة والجدول متاحان)'
+      : trackId === 'act2bio' ? '📘 ملخص مفاهيم أحياء ACT® 2 (بدون آلة حاسبة)'
+      : CARDS.arTitle;
     const items = langMode === 'ar' ? CARDS.ar : CARDS.en;
     return formatMarkdownAndMath(`
       <div class="fep-ref-sheet qiyas-formula-sheet" dir="${langMode === 'ar' ? 'rtl' : 'ltr'}">
-        <div class="fep-ref-title">${langMode === 'ar' ? CARDS.arTitle : CARDS.enTitle}</div>
+        <div class="fep-ref-title">${langMode === 'ar' ? hdrAr : hdrEn}</div>
         <div class="fep-ref-grid">${items.map(c => `<div class="fep-ref-card">${c}</div>`).join('')}</div>
       </div>`, langMode === 'ar' ? 'ar' : 'en');
   }
@@ -998,7 +1013,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2051,10 +2066,10 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw'].includes(trackId)
+        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)
         ? [
-          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر أقسام زمنية موقوتة (${spec.totalTime})، بدون آلة حاسبة وبنظام الخيارات الأربعة.`,
-          'التزم بحدود النصوص والأدلة الكمية والقواعد الإنجليزية المعيارية الدقيقة دون استدعاء فرضيات خارجية.',
+          `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
+          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.')}`,
           'لا توجد درجات سالبة للإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
@@ -2572,7 +2587,7 @@ const EXAM_CATALOG = [
     ]
   },
 
-  // ── GMAT Focus Edition (20 Full Exams: 21 QR + 20 DI) ──
+  // ── GMAT Focus Edition: QR (20 Exams · 21 Q · 45m), DI (10+10 · 20 Q · 45m), VR (10+10 · 23 Q · 45m) ──
   {
     trackId: 'gmat',
     papers: [
@@ -2580,9 +2595,25 @@ const EXAM_CATALOG = [
         specKey: 'gmat',
         slug: 'gmat-focus',
         count: 20,
-        unitTitle: 'Official Full Practice Exams — GMAT™ Focus Edition Quantitative & Data Insights (21 QR + 20 DI · 90 Minutes)',
-        shortTitle: 'GMAT™ Focus (QR + DI) — Full Practice Exam'
+        unitTitle: 'Official Full Practice Exams — GMAT™ Focus Edition Quantitative Reasoning (21 Problem Solving Qs · 45 min · No Calculator)',
+        shortTitle: 'GMAT™ Focus Quantitative Reasoning — Full Practice Exam'
       }
+    ]
+  },
+  {
+    trackId: 'gmatdi',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'gmatdi', slug: 'gmatdi-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — GMAT™ Focus Data Insights (20 Questions · 45 min · On-Screen Calc)', shortTitle: 'GMAT™ Focus Data Insights — Full Exam' },
+      { specKey: 'gmatdi', slug: 'gmatdi-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — GMAT™ Focus تحليل البيانات (٢٠ سؤالاً · ٤٥ دقيقة · بالحاسبة)', shortTitle: 'اختبار GMAT تحليل البيانات — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'gmatvr',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'gmatvr', slug: 'gmatvr-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — GMAT™ Focus Verbal Reasoning (23 CR & RC Qs · 45 min · No Calculator)', shortTitle: 'GMAT™ Focus Verbal Reasoning — Full Exam' },
+      { specKey: 'gmatvr', slug: 'gmatvr-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — GMAT™ Focus الاستدلال اللفظي (٢٣ سؤالاً · ٤٥ دقيقة · بدون حاسبة)', shortTitle: 'اختبار GMAT الاستدلال اللفظي — الاختبار الكامل' }
     ]
   },
 
@@ -2883,6 +2914,58 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── EST II Subject Sciences: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
+  {
+    trackId: 'est2phys',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'est2phys', slug: 'est2phys-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — EST II Physics (60 MCQs · 60 min · Scientific Calc · 200–800)', shortTitle: 'EST II Physics — Full Practice Exam' },
+      { specKey: 'est2phys', slug: 'est2phys-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — EST II الفيزياء (٦٠ سؤالاً · ٦٠ دقيقة · حاسبة علمية)', shortTitle: 'اختبار EST II الفيزياء — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'est2chem',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'est2chem', slug: 'est2chem-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — EST II Chemistry (60 MCQs · 60 min · Calc & Periodic Table · 200–800)', shortTitle: 'EST II Chemistry — Full Practice Exam' },
+      { specKey: 'est2chem', slug: 'est2chem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — EST II الكيمياء (٦٠ سؤالاً · ٦٠ دقيقة · حاسبة وجدول دوري)', shortTitle: 'اختبار EST II الكيمياء — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'est2bio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'est2bio', slug: 'est2bio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — EST II Biology (60 MCQs · 60 min · No Calculator · 200–800)', shortTitle: 'EST II Biology — Full Practice Exam' },
+      { specKey: 'est2bio', slug: 'est2bio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — EST II الأحياء (٦٠ سؤالاً · ٦٠ دقيقة · بدون حاسبة)', shortTitle: 'اختبار EST II الأحياء — الاختبار الكامل' }
+    ]
+  },
+
+  // ── ACT® International Subject Sciences: Physics, Chemistry & Biology (10 EN + 10 AR = 20 Full 76-Q Exams each) ──
+  {
+    trackId: 'act2phys',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'act2phys', slug: 'act2phys-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — ACT 2 Physics (Two 45-min Sessions · 76 MCQs · Calc · 1–36)', shortTitle: 'ACT 2 Physics — Full Practice Exam' },
+      { specKey: 'act2phys', slug: 'act2phys-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — ACT 2 الفيزياء (جلستان × ٤٥ د · ٧٦ سؤالاً · بالحاسبة)', shortTitle: 'اختبار ACT 2 الفيزياء — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'act2chem',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'act2chem', slug: 'act2chem-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — ACT 2 Chemistry (Two 45-min Sessions · 76 MCQs · Calc & PT · 1–36)', shortTitle: 'ACT 2 Chemistry — Full Practice Exam' },
+      { specKey: 'act2chem', slug: 'act2chem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — ACT 2 الكيمياء (جلستان × ٤٥ د · ٧٦ سؤالاً · حاسبة وجدول دوري)', shortTitle: 'اختبار ACT 2 الكيمياء — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'act2bio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'act2bio', slug: 'act2bio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — ACT 2 Biology (Two 45-min Sessions · 76 MCQs · No Calculator · 1–36)', shortTitle: 'ACT 2 Biology — Full Practice Exam' },
+      { specKey: 'act2bio', slug: 'act2bio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — ACT 2 الأحياء (جلستان × ٤٥ د · ٧٦ سؤالاً · بدون حاسبة)', shortTitle: 'اختبار ACT 2 الأحياء — الاختبار الكامل' }
+    ]
+  },
+
   // ── IB Mathematics SL & MYP (Every Paper — 10 Full Exams per paper) ──
   {
     trackId: 'ibsl',
@@ -3043,7 +3126,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

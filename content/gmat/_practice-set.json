@@ -1,7 +1,7 @@
 {
-  "heading": "GMAT™ Focus 50-Problem Practice Set",
-  "icon": "📊",
-  "introText": "Fifty unique GMAT™ Focus Edition Quantitative Reasoning & Data Insights problems spanning Number Properties, Percents & Rates, Algebra, Functions, Combinatorics, Data Sufficiency, Table & Graphics Analysis, and Two-Part Analysis.",
+  "heading": "GMAT™ Focus Quantitative Reasoning 50-Problem Practice Set",
+  "icon": "📐",
+  "introText": "Fifty unique GMAT™ Focus Edition Quantitative Reasoning problems (strictly No Calculator) spanning Number Properties, Percents & Rates, Linear & Quadratic Algebra, Exponents & Radicals, Inequalities & Absolute Value, Coordinate Functions & Sequences, Word Problems & Venn Sets, and Counting & Probability.",
   "items": [
     {
       "number": 1,
@@ -169,42 +169,43 @@
       "number": 6,
       "difficulty": "Intermediate",
       "question": {
-        "en": "From the scatterplot trendline \\(\\hat{y} = 3x + 20\\) shown above, compute the vertical residual for the observation at \\(x = 15\\).",
-        "ar": "من شكل الانتشار وخط الاتجاه \\(\\hat{y} = 3x + 20\\)، احسب الباقي العمودي عند \\(x = 15\\)."
+        "en": "The linear supply graph \\(y = 2x + 15\\) meets the demand line \\(y = -x + 45\\) at the equilibrium point shown above. What is the \\(y\\)-coordinate of equilibrium?",
+        "ar": "يتقاطع مستقيما العرض \\(y = 2x + 15\\) والطلب \\(y = -x + 45\\) عند نقطة التوازن أعلاه. ما الإحداثي الصادي لنقطة التوازن؟"
       },
       "solution": {
-        "en": "<p>Evaluate the line at \\(x = 15\\): \\(\\hat{y} = 3(15) + 20 = 65\\). Subtract predicted from observed \\((15, 59)\\): \\(\\text{Residual} = 59 - 65 = -6\\), sitting 6 units below trend. <strong>Final Answer: \\(-6\\)</strong></p>",
-        "ar": "<p>القيمة المتوقعة \\(\\hat{y} = 65\\)، والباقي يساوي \\(59 - 65 = -6\\). <strong>الإجابة النهائية: \\(-6\\)</strong></p>"
+        "en": "<p>Equate \\(2x + 15 = -x + 45 \\implies 3x = 30 \\implies x = 10\\). Substitute back into either equation: \\(y = 2(10) + 15 = 35\\). <strong>Final Answer: \\(35\\)</strong></p>",
+        "ar": "<p>بمساواة المعادلتين نجد \\(3x = 30 \\implies x = 10\\)، وبالتعويض نحصل على \\(y = 35\\). <strong>الإجابة النهائية: \\(35\\)</strong></p>"
       },
       "fig": {
-        "type": "scatter",
-        "title": "Training Hours vs Output Index",
-        "xlabel": "Hours (x)",
-        "ylabel": "Output (y)",
-        "points": [
+        "type": "fn",
+        "title": "Supply vs Demand Linear Intersection",
+        "xrange": [
+          0,
+          20
+        ],
+        "yrange": [
+          0,
+          60
+        ],
+        "fns": [
           {
-            "x": 5,
-            "y": 36
+            "fn": "2*x + 15",
+            "color": "var(--fig-indigo)",
+            "label": "y = 2x + 15"
           },
           {
-            "x": 10,
-            "y": 52
-          },
-          {
-            "x": 15,
-            "y": 59
-          },
-          {
-            "x": 20,
-            "y": 81
+            "fn": "-x + 45",
+            "color": "var(--fig-teal)",
+            "label": "y = -x + 45"
           }
         ],
-        "line": {
-          "m": 3,
-          "b": 20,
-          "color": "var(--fig-amber)",
-          "label": "y = 3x + 20"
-        }
+        "points": [
+          {
+            "x": 10,
+            "y": 35,
+            "label": "Equilibrium"
+          }
+        ]
       }
     },
     {
@@ -290,40 +291,35 @@
       "number": 9,
       "difficulty": "Intermediate",
       "question": {
-        "en": "From the regional branch revenue breakdown above, what is the company-wide weighted average profit margin (%) across all three offices?",
-        "ar": "من جدول الإيرادات الإقليمي أعلاه، ما متوسط هامش الربح الموزون على مستوى الشركة؟"
+        "en": "From the cross-tabulation table above showing 100 analysts split by Level and Track, if one Quantitative analyst is picked at random, what fraction are Senior?",
+        "ar": "من الجدول أعلاه لـ ١٠٠ محلل، إذا اختير محلل كمي عشوائياً، فما الكسر الذي يمثل المحللين الأقدم؟"
       },
       "solution": {
-        "en": "<p>Total revenue \\(= 25 + 45 + 30 = \\$100\\text{M}\\). Weighted profit \\(= 25(0.24) + 45(0.16) + 30(0.20) = 6.0 + 7.2 + 6.0 = \\$19.2\\text{M}\\). Overall margin \\(= \\frac{19.2}{100} = 19.2\\%\\). <strong>Final Answer: \\(19.2\\%\\)</strong></p>",
-        "ar": "<p>إجمالي الإيراد ١٠٠ مليون وإجمالي الربح \\(6.0 + 7.2 + 6.0 = 19.2\\) مليون، فيكون الهامش الموزون \\(19.2\\%\\). <strong>الإجابة النهائية: \\(19.2\\%\\)</strong></p>"
+        "en": "<p>Column Total for Quantitative is \\(28 + 12 = 40\\) analysts. Of those 40 Quantitative analysts, \\(28\\) are Senior, giving \\(\\frac{28}{40} = \\frac{7}{10}\\) (70%). <strong>Final Answer: \\(\\frac{7}{10}\\)</strong></p>",
+        "ar": "<p>إجمالي الكمي ٤٠ محللاً منهم ٢٨ أقدم؛ النسبة \\(\\frac{28}{40} = \\frac{7}{10}\\). <strong>الإجابة النهائية: \\(\\frac{7}{10}\\)</strong></p>"
       },
       "fig": {
         "type": "two_way_table",
-        "corner": "Office",
+        "corner": "Level",
         "rows": [
-          "North",
-          "Central",
-          "West"
+          "Senior",
+          "Associate"
         ],
         "cols": [
-          "Revenue ($M)",
-          "Margin"
+          "Quantitative",
+          "Strategy"
         ],
         "data": [
           [
-            "25",
-            "24%"
+            "28",
+            "22"
           ],
           [
-            "45",
-            "16%"
-          ],
-          [
-            "30",
-            "20%"
+            "12",
+            "38"
           ]
         ],
-        "caption": "Regional Office Revenue & Margin"
+        "caption": "Analyst Staffing & Specialization Table"
       }
     },
     {
@@ -598,35 +594,40 @@
       "number": 17,
       "difficulty": "Intermediate",
       "question": {
-        "en": "Refer to the software vendor cost table above. At what exact license count \\(Q\\) do Vendor Alpha and Vendor Beta produce equal annual expense?",
-        "ar": "من جدول تكلفة الموردين أعلاه، عند أي عدد من الرخص \\(Q\\) تتساوى التكلفة السنوية للخطتين؟"
+        "en": "From the regional branch revenue table above totaling \\$100M, what is the aggregate company operating profit in millions of dollars?",
+        "ar": "من جدول الإيرادات الإقليمية أعلاه بإجمالي ١٠٠ مليون دولار، ما إجمالي الربح التشغيلي للشركة بالمليون دولار؟"
       },
       "solution": {
-        "en": "<p>Equate total costs: \\(1500 + 25Q = 900 + 40Q\\). Subtract \\(900\\) and \\(25Q\\) from both sides: \\(600 = 15Q \\implies Q = 40\\) licenses. Above 40 licenses, Alpha saves \\$15/license. <strong>Final Answer: \\(40\\)</strong></p>",
-        "ar": "<p>بمساواة التكلفة: \\(1500 + 25Q = 900 + 40Q \\implies 15Q = 600 \\implies Q = 40\\). <strong>الإجابة النهائية: \\(40\\)</strong></p>"
+        "en": "<p>Multiply each branch revenue by its margin: North \\(40(0.25) = 10\\), Central \\(35(0.20) = 7\\), South \\(25(0.16) = 4\\). Summing yields \\(10 + 7 + 4 = \\$21\\text{M}\\). <strong>Final Answer: \\(\\$21\\text{M}\\)</strong></p>",
+        "ar": "<p>أرباح الفروع تساوي \\(10 + 7 + 4 = 21\\) مليون دولار. <strong>الإجابة النهائية: \\(\\$21\\text{M}\\)</strong></p>"
       },
       "fig": {
         "type": "two_way_table",
-        "corner": "Vendor",
+        "corner": "Branch",
         "rows": [
-          "Alpha",
-          "Beta"
+          "North",
+          "Central",
+          "South"
         ],
         "cols": [
-          "Setup ($)",
-          "Per License ($/yr)"
+          "Revenue ($M)",
+          "Margin"
         ],
         "data": [
           [
-            "1500",
-            "25"
+            "40",
+            "25%"
           ],
           [
-            "900",
-            "40"
+            "35",
+            "20%"
+          ],
+          [
+            "25",
+            "16%"
           ]
         ],
-        "caption": "Enterprise Software Vendor Schedule"
+        "caption": "Branch Revenue & Profit Margin Breakdown"
       }
     },
     {
@@ -918,108 +919,108 @@
       "number": 37,
       "difficulty": "Intermediate",
       "question": {
-        "en": "Let \\(r\\) and \\(s\\) be the roots of \\(x^2 - 7x + 10 = 0\\). Without factoring for roots individually, find \\(\\frac{1}{r} + \\frac{1}{s}\\).",
-        "ar": "ليكن \\(r\\) و\\(s\\) جذري المعادلة \\(x^2 - 7x + 10 = 0\\). أوجد قيمة \\(\\frac{1}{r} + \\frac{1}{s}\\)."
+        "en": "Without a calculator, compute \\(\\frac{3^{12} + 3^{11}}{4 \\cdot 3^9}\\).",
+        "ar": "بدون حاسبة، احسب قيمة \\(\\frac{3^{12} + 3^{11}}{4 \\cdot 3^9}\\)."
       },
       "solution": {
-        "en": "<p>Combine fraction: \\(\\frac{r + s}{rs}\\). By Vieta’s formulas, sum \\(r + s = 7\\) and product \\(rs = 10\\), giving \\(\\frac{7}{10}\\) (0.7). <strong>Final Answer: \\(\\frac{7}{10}\\)</strong></p>",
-        "ar": "<p>نوحّد المقامات لنحصل على \\(\\frac{r+s}{rs}\\). من فييتا المجموع ٧ والضرب ١٠، فيكون الناتج \\(\\frac{7}{10}\\). <strong>الإجابة النهائية: \\(\\frac{7}{10}\\)</strong></p>"
+        "en": "<p>Extract smallest power \\(3^{11}\\) in the numerator: \\(3^{11}(3 + 1) = 4 \\cdot 3^{11}\\). Canceling \\(4\\) and subtracting exponents yields \\(3^{11 - 9} = 3^2 = 9\\). <strong>Final Answer: \\(9\\)</strong></p>",
+        "ar": "<p>بإخراج \\(3^{11}\\) عاملاً مشتركاً واختصار ٤ ينتج \\(3^2 = 9\\). <strong>الإجابة النهائية: \\(9\\)</strong></p>"
       }
     },
     {
       "number": 38,
       "difficulty": "Challenge",
       "question": {
-        "en": "For what value of constant \\(k\\) does the system \\(4x - 6y = 14\\) and \\(kx + 9y = 20\\) have NO solution in the coordinate plane?",
-        "ar": "لأي قيمة للثابت \\(k\\) لا يوجد حل لنظام المعادلتين \\(4x - 6y = 14\\) و\\(kx + 9y = 20\\)؟"
+        "en": "If \\(81^{k - 1} = 27^{k + 2}\\), what is the exact value of \\(k\\)?",
+        "ar": "إذا كان \\(81^{k - 1} = 27^{k + 2}\\)، فما قيمة \\(k\\)؟"
       },
       "solution": {
-        "en": "<p>Parallel lines require matching \\(x, y\\) coefficient ratios: \\(\\frac{k}{4} = \\frac{9}{-6} = -\\frac{3}{2}\\). Multiplying gives \\(k = -6\\), while \\(20 / 14 \\neq -3/2\\) prevents coincidence. <strong>Final Answer: \\(-6\\)</strong></p>",
-        "ar": "<p>يتوازى المستقيمان عندما \\(\\frac{k}{4} = \\frac{9}{-6} = -\\frac{3}{2}\\)، أي \\(k = -6\\) مع اختلاف نسبة الحدود الثابتة. <strong>الإجابة النهائية: \\(-6\\)</strong></p>"
+        "en": "<p>Rewrite both sides in prime base 3: \\(3^{4(k-1)} = 3^{3(k+2)}\\). Setting exponents equal gives \\(4k - 4 = 3k + 6 \\implies k = 10\\). <strong>Final Answer: \\(10\\)</strong></p>",
+        "ar": "<p>بتوحيد الأساس على ٣ نجد \\(4k - 4 = 3k + 6 \\implies k = 10\\). <strong>الإجابة النهائية: \\(10\\)</strong></p>"
       }
     },
     {
       "number": 39,
-      "difficulty": "Foundational",
+      "difficulty": "Intermediate",
       "question": {
-        "en": "Evaluate \\(\\left(\\sqrt{11 + 2\\sqrt{30}} - \\sqrt{11 - 2\\sqrt{30}}\\right)^2\\).",
-        "ar": "احسب قيمة المقدار \\(\\left(\\sqrt{11 + 2\\sqrt{30}} - \\sqrt{11 - 2\\sqrt{30}}\\right)^2\\)."
+        "en": "How many positive integers \\(x\\) satisfy the inequality \\(|2x - 7| \\lt 5\\)?",
+        "ar": "كم عدداً صحيحاً موجباً يحقق المتباينة \\(|2x - 7| \\lt 5\\)؟"
       },
       "solution": {
-        "en": "<p>Apply \\((\\sqrt{A} - \\sqrt{B})^2 = A + B - 2\\sqrt{AB}\\): \\((11 + 2\\sqrt{30}) + (11 - 2\\sqrt{30}) - 2\\sqrt{121 - 120} = 22 - 2(1) = 20\\). <strong>Final Answer: \\(20\\)</strong></p>",
-        "ar": "<p>بتربيع الفرق نجد \\(22 - 2\\sqrt{121 - 120} = 22 - 2 = 20\\). <strong>الإجابة النهائية: \\(20\\)</strong></p>"
+        "en": "<p>Expand \\(-5 \\lt 2x - 7 \\lt 5\\), add 7 to obtain \\(2 \\lt 2x \\lt 12\\), and divide by 2: \\(1 \\lt x \\lt 6\\). Qualifying positive integers are \\(\\{2, 3, 4, 5\\}\\), a total of 4 integers. <strong>Final Answer: \\(4\\)</strong></p>",
+        "ar": "<p>بفك المتباينة نحصل على \\(1 \\lt x \\lt 6\\)، والأعداد الصحيحة الموجبة هي \\(\\{2, 3, 4, 5\\}\\) وعددها ٤. <strong>الإجابة النهائية: \\(4\\)</strong></p>"
       }
     },
     {
       "number": 40,
-      "difficulty": "Intermediate",
+      "difficulty": "Challenge",
       "question": {
-        "en": "If \\(f(x) = 3x - 2\\) and \\(g(x) = x^2 + 4\\), compute \\(g(f(3)) - f(g(3))\\).",
-        "ar": "إذا كانت \\(f(x) = 3x - 2\\) و\\(g(x) = x^2 + 4\\)، فأوجد قيمة \\(g(f(3)) - f(g(3))\\)."
+        "en": "Find the sum of all real roots of the absolute-value equation \\(|x - 3| = 2|x - 9|\\).",
+        "ar": "ما مجموع الحلول الحقيقية للمعادلة \\(|x - 3| = 2|x - 9|\\)؟"
       },
       "solution": {
-        "en": "<p>First evaluate \\(f(3) = 7 \\implies g(7) = 49 + 4 = 53\\). Next \\(g(3) = 13 \\implies f(13) = 39 - 2 = 37\\). Subtracting yields \\(53 - 37 = 16\\). <strong>Final Answer: \\(16\\)</strong></p>",
-        "ar": "<p>نجد \\(g(f(3)) = g(7) = 53\\) و\\(f(g(3)) = f(13) = 37\\)، فالفرق يساوي ١٦. <strong>الإجابة النهائية: \\(16\\)</strong></p>"
+        "en": "<p>Same-sign branch: \\(x - 3 = 2x - 18 \\implies x = 15\\). Opposite-sign branch: \\(x - 3 = -2x + 18 \\implies 3x = 21 \\implies x = 7\\). Summing gives \\(15 + 7 = 22\\). <strong>Final Answer: \\(22\\)</strong></p>",
+        "ar": "<p>الحلان هما ١٥ و٧، ومجموعهما يساوي \\(15 + 7 = 22\\). <strong>الإجابة النهائية: \\(22\\)</strong></p>"
       }
     },
     {
       "number": 41,
       "difficulty": "Intermediate",
       "question": {
-        "en": "Find the sum of all multiples of 3 from 15 to 90 inclusive.",
-        "ar": "احسب مجموع جميع مضاعفات العدد ٣ المحصورة بين ١٥ و٩٠ شاملة الطرفين."
+        "en": "Without a calculator, rationalize the denominator and simplify \\(\\frac{12}{\\sqrt{7} - 2}\\).",
+        "ar": "أنطق المقام وبسّط المقدار \\(\\frac{12}{\\sqrt{7} - 2}\\) لأبسط صورة."
       },
       "solution": {
-        "en": "<p>Count terms: \\(\\frac{90 - 15}{3} + 1 = 25 + 1 = 26\\). Average term: \\(\\frac{15 + 90}{2} = 52.5\\). Sum \\(= 26 \\times 52.5 = 1,365\\). <strong>Final Answer: \\(1,365\\)</strong></p>",
-        "ar": "<p>عدد المضاعفات ٢٦ ومتوسطها ٥٢٫٥، فيكون المجموع \\(26 \\times 52.5 = 1,365\\). <strong>الإجابة النهائية: \\(1,365\\)</strong></p>"
+        "en": "<p>Multiply top and bottom by the conjugate \\(\\sqrt{7} + 2\\): denominator becomes \\(7 - 4 = 3\\). Dividing \\(12 / 3 = 4\\) produces \\(4(\\sqrt{7} + 2) = 4\\sqrt{7} + 8\\). <strong>Final Answer: \\(4\\sqrt{7} + 8\\)</strong></p>",
+        "ar": "<p>بالضرب في المرافق يصبح المقام \\(7 - 4 = 3\\)، وبالاختصار ينتج \\(4\\sqrt{7} + 8\\). <strong>الإجابة النهائية: \\(4\\sqrt{7} + 8\\)</strong></p>"
       }
     },
     {
       "number": 42,
-      "difficulty": "Challenge",
+      "difficulty": "Intermediate",
       "question": {
-        "en": "Compute the telescoping sum \\(\\sum_{k=1}^{99} \\left(\\frac{1}{\\sqrt{k} + \\sqrt{k+1}}\\right)\\).",
-        "ar": "احسب المجموع \\(\\sum_{k=1}^{99} \\left(\\frac{1}{\\sqrt{k} + \\sqrt{k+1}}\\right)\\)."
+        "en": "In an executive cohort of 120 delegates, 75 speak Spanish, 65 speak French, and 15 speak neither. How many delegates speak BOTH languages?",
+        "ar": "من بين ١٢٠ مشاركاً يتحدث ٧٥ الإسبانية و٦٥ الفرنسية و١٥ لا يتحدثان أياً منهما. كم مشاركاً يتحدث اللغتين معاً؟"
       },
       "solution": {
-        "en": "<p>Rationalize each fraction by its conjugate \\(\\sqrt{k+1} - \\sqrt{k}\\): every term becomes \\(\\sqrt{k+1} - \\sqrt{k}\\). Summing from 1 to 99 cancels interior roots, leaving \\(\\sqrt{100} - \\sqrt{1} = 10 - 1 = 9\\). <strong>Final Answer: \\(9\\)</strong></p>",
-        "ar": "<p>بإنطاق المقام يتحول كل حد إلى \\(\\sqrt{k+1} - \\sqrt{k}\\)، وتُختصر الحدود الوسطى ليبقى \\(\\sqrt{100} - 1 = 9\\). <strong>الإجابة النهائية: \\(9\\)</strong></p>"
+        "en": "<p>By two-set inclusion-exclusion, Total \\(= |S| + |F| - |S \\cap F| + \\text{Neither}\\), so \\(|S \\cap F| = 75 + 65 + 15 - 120 = 155 - 120 = 35\\) bilingual delegates. <strong>Final Answer: \\(35\\)</strong></p>",
+        "ar": "<p>بتطبيق قاعدة التضمين والاستبعاد لمجموعتين: المجموع الكلي يساوي \\(|S| + |F| - |S \\cap F| + \\text{Neither}\\)، ومنه \\(|S \\cap F| = 75 + 65 + 15 - 120 = 35\\) مشاركاً ثنائي اللغة. <strong>الإجابة النهائية: \\(35\\)</strong></p>"
       }
     },
     {
       "number": 43,
-      "difficulty": "Intermediate",
+      "difficulty": "Challenge",
       "question": {
-        "en": "In how many distinct ways can 6 analysts sit at a circular roundtable if two senior partners refuse to sit next to each other?",
-        "ar": "بكم طريقة يمكن لـ ٦ محللين الجلوس حول طاولة دائرية بشرط عدم تجاور شريكين رئيسيين؟"
+        "en": "An analyst spends \\(1/4\\) of an initial bonus on books and then \\(2/5\\) of the REMAINDER on software, leaving \\$540 unspent. What was the total initial bonus?",
+        "ar": "أنفق محلل ربع مكافأته ثم خمسيْ المتبقي، فتبقى لديه ٥٤٠ دولاراً. كم كانت المكافأة الأصلية؟"
       },
       "solution": {
-        "en": "<p>Total circular seats = \\(5! = 120\\). Arrangements where the pair sits together (super-block of 2 among 5 items around circle) = \\(4! \\times 2! = 48\\). Subtracting gives \\(120 - 48 = 72\\) valid seatings. <strong>Final Answer: \\(72\\)</strong></p>",
-        "ar": "<p>الإجمالي الدائري \\(5! = 120\\) نطرح منه حالات التجاور \\(4! \\times 2! = 48\\) فيتبقى ٧٢ ترتيباً. <strong>الإجابة النهائية: \\(72\\)</strong></p>"
+        "en": "<p>Multiply surviving fractions sequentially: \\(\\frac{3}{4} \\times \\frac{3}{5} = \\frac{9}{20}\\) remains. Setting \\(\\frac{9}{20}B = 540\\) gives \\(B = 540 \\times \\frac{20}{9} = 60 \\times 20 = \\$1,200\\). <strong>Final Answer: \\(\\$1,200\\)</strong></p>",
+        "ar": "<p>الكسر المتبقي \\(\\frac{9}{20}B = 540\\)، ومنها قيمة المكافأة الكلية \\(60 \\times 20 = \\$1,200\\). <strong>الإجابة النهائية: \\(\\$1,200\\)</strong></p>"
       }
     },
     {
       "number": 44,
       "difficulty": "Intermediate",
       "question": {
-        "en": "A drawer holds 4 red pens and 6 blue pens. Two pens are drawn sequentially without replacement. What is the probability that both are the same color?",
-        "ar": "يحتوي درج على ٤ أقلام حمراء و٦ زرقاء. سُحب قلمان على التوالي دون إرجاع. ما احتمال أن يكونا من نفس اللون؟"
+        "en": "Evaluate \\(16^{3/2} - 27^{2/3} + 8^{-1/3}\\) as an exact simplified fraction.",
+        "ar": "احسب قيمة \\(16^{3/2} - 27^{2/3} + 8^{-1/3}\\) في صورة كسر مبسط."
       },
       "solution": {
-        "en": "<p>Sum both matching cases: \\(P(\\text{RR}) = \\frac{4}{10}\\cdot\\frac{3}{9} = \\frac{12}{90}\\), and \\(P(\\text{BB}) = \\frac{6}{10}\\cdot\\frac{5}{9} = \\frac{30}{90}\\). Adding gives \\(\\frac{42}{90} = \\frac{7}{15}\\). <strong>Final Answer: \\(\\frac{7}{15}\\)</strong></p>",
-        "ar": "<p>نجمع احتمال اللونين الأحمرين \\(\\frac{12}{90}\\) والأزرقين \\(\\frac{30}{90}\\) لنحصل على \\(\\frac{42}{90} = \\frac{7}{15}\\). <strong>الإجابة النهائية: \\(\\frac{7}{15}\\)</strong></p>"
+        "en": "<p>Take roots before powers: \\(16^{3/2} = 4^3 = 64\\), \\(27^{2/3} = 3^2 = 9\\), and \\(8^{-1/3} = \\frac{1}{2}\\). Combine: \\(64 - 9 + \\frac{1}{2} = 55\\frac{1}{2} = \\frac{111}{2}\\). <strong>Final Answer: \\(\\frac{111}{2}\\)</strong></p>",
+        "ar": "<p>نحسب كل حد: \\(64 - 9 + \\frac{1}{2} = \\frac{111}{2}\\). <strong>الإجابة النهائية: \\(\\frac{111}{2}\\)</strong></p>"
       }
     },
     {
       "number": 45,
-      "difficulty": "Foundational",
+      "difficulty": "Challenge",
       "question": {
-        "en": "After 5 quizzes averaging 84, a student takes a 6th quiz and drops the overall mean to 81. What score did the student earn on the 6th quiz?",
-        "ar": "بعد ٥ اختبارات بمتوسط ٨٤، أدى طالب اختباراً سادساً فانخفض المتوسط إلى ٨١. ما درجته في الاختبار السادس؟"
+        "en": "If \\(-5 \\le p \\le 2\\) and \\(-3 \\le q \\le 4\\), what is the greatest possible value of \\(10 - pq\\)?",
+        "ar": "إذا كان \\(-5 \\le p \\le 2\\) و\\(-3 \\le q \\le 4\\)، فما أكبر قيمة ممكنة للمقدار \\(10 - pq\\)؟"
       },
       "solution": {
-        "en": "<p>Subtract the 5-quiz total from the 6-quiz total: \\(6(81) - 5(84) = 486 - 420 = 66\\). Alternatively, losing 3 points across 5 old scores pulls down the 6th score by 15 below 81: \\(81 - 15 = 66\\). <strong>Final Answer: \\(66\\)</strong></p>",
-        "ar": "<p>المجموع الجديد ٤٨٦ ناقص القديم ٤٢٠ يساوي ٦٦. <strong>الإجابة النهائية: \\(66\\)</strong></p>"
+        "en": "<p>To maximize \\(10 - pq\\), minimize the product \\(pq\\). Testing four corners yields \\((-5)(4) = -20\\), \\((-5)(-3) = 15\\), \\((2)(-3) = -6\\), and \\((2)(4) = 8\\). Minimum \\(pq = -20\\), so max \\(10 - (-20) = 30\\). <strong>Final Answer: \\(30\\)</strong></p>",
+        "ar": "<p>لتعظيم \\(10 - pq\\) نصغّر \\(pq\\) باختبار الأطراف؛ أصغر حاصل ضرب هو \\(-5 \\times 4 = -20\\)، فيكون المقدار الأعظم <strong>٣٠</strong>.</p>"
       }
     },
     {
@@ -1062,12 +1063,12 @@
       "number": 49,
       "difficulty": "Intermediate",
       "question": {
-        "en": "[Data Sufficiency] At a boutique hotel, what percent of all rooms are suites? Statement (1): Exactly 40 rooms are suites. Statement (2): The ratio of suites to standard rooms is \\(2:3\\).",
-        "ar": "[كفاية البيانات] في فندق، ما النسبة المئوية للأجنحة من إجمالي الغرف؟ (١) عدد الأجنحة ٤٠. (٢) نسبة الأجنحة إلى الغرف العادية هي \\(2:3\\)."
+        "en": "Noah is 24 years older than Liam. Eight years from now, Noah will be 3 times as old as Liam. How old is Noah today?",
+        "ar": "يكبر نوح شقيقه بمقدار ٢٤ عاماً، وبعد ٨ أعوام سيصبح عمره ثلاثة أمثال عمر شقيقه. ما عمر نوح الآن؟"
       },
       "solution": {
-        "en": "<p>Stmt (1) lacks total rooms (Insufficient). Stmt (2) gives suites share \\(= \\frac{2}{2 + 3} = 40\\%\\) immediately without needing room counts! <strong>Final Answer: Statement (2) ALONE</strong></p>",
-        "ar": "<p>العبارة (٢) تحدد النسبة المئوية للأجنحة مباشرة \\(\\frac{2}{5} = 40\\%\\) دون الحاجة للعدد الإجمالي؛ إذن (٢) وحدها كافية. <strong>الإجابة النهائية: العبارة (٢) وحدها</strong></p>"
+        "en": "<p>Eight years from now, Noah minus Liam still equals 24, so \\(3L - L = 24 \\implies L_{\\text{fut}} = 12\\) and Noah then is \\(36\\). Subtract 8 years to return to today: Noah is \\(36 - 8 = 28\\). <strong>Final Answer: \\(28\\)</strong></p>",
+        "ar": "<p>الفارق ٢٤ يظل ثابتاً، وبعد ٨ أعوام يكون عمر الأخ ١٢ ونوح ٣٦؛ فاليوم عمر نوح \\(36 - 8 = 28\\) عاماً. <strong>الإجابة النهائية: \\(28\\)</strong></p>"
       }
     },
     {

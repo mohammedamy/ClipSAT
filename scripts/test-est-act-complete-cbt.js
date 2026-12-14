@@ -26,10 +26,18 @@ const EXPECTED = {
   est: { prep: 225, exams: 760 },
   est2: { prep: 225, exams: 800 },
   est2l2: { prep: 200, exams: 800 },
+  est2phys: { prep: 200, exams: 800 },
+  est2chem: { prep: 200, exams: 800 },
+  est2bio: { prep: 200, exams: 800 },
   act: { prep: 225, exams: 800 },
   act2: { prep: 225, exams: 800 },
   act2l2: { prep: 200, exams: 800 },
-  gmat: { prep: 225, exams: 820 }
+  act2phys: { prep: 200, exams: 760 },
+  act2chem: { prep: 200, exams: 760 },
+  act2bio: { prep: 200, exams: 760 },
+  gmat: { prep: 225, exams: 420 },
+  gmatdi: { prep: 200, exams: 400 },
+  gmatvr: { prep: 200, exams: 460 }
 };
 
 console.log('Verifying Complete 12-Book EST & ACT CBT & Download Integration...');

@@ -1,0 +1,641 @@
+{
+  "id": "gmat-exponents-roots",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Exponents, Radicals, Prime Powers & Algebraic Factoring",
+    "ar": "الأسس والجذور وتحليل القوى والمقادير الجبرية"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📐",
+    "category": "Quantitative Reasoning · Exponents & Radicals",
+    "weightBadge": "~14% of QR · No Calc",
+    "topics": [
+      "Common-Base Alignment",
+      "Smallest-Power Factoring",
+      "Rationalizing Conjugate Denominators",
+      "Nested Surds & Difference of Squares"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Prime-Base Alignment &amp; Factoring Sums:</strong> Without an on-screen calculator in GMAT Quantitative Reasoning, multi-term powers such as \\(3^{12} + 3^{13} + 3^{14}\\) or \\(8^x \\cdot 4^{y} = 2^{k}\\) test structural factoring rather than raw computation. Convert every composite base (4, 8, 9, 25, 27) to its shared prime building blocks (2, 3, 5) and extract the smallest power as a greatest common factor.</p>",
+          "ar": "<p><strong>توحيد الأساسات الأولية وإخراج العامل المشترك:</strong> لعدم توفر حاسبة في قسم الاستدلال الكمي، تعتمد مسائل مثل \\(3^{12} + 3^{13} + 3^{14}\\) على تحويل الأساسات المركبة إلى أعداد أولية مشتركة وإخراج أصغر أس عاملاً مشتركاً لتبسيط الكسور فوراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Principal Square Root Rule",
+          "ar": "● قاعدة الجذر التربيعي الأساسي"
+        },
+        "body": {
+          "en": "<p>By GMAT convention, \\(\\sqrt{N}\\) for \\(N \\ge 0\\) stands strictly for the non-negative root: \\(\\sqrt{x^2} = |x|\\).</p>",
+          "ar": "<p>وفق اصطلاح الاختبار، يدل الجذر \\(\\sqrt{N}\\) دائماً على القيمة غير السالبة، وبذلك فإن \\(\\sqrt{x^2} = |x|\\).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Exponential Sum Factoring: 2ⁿ(1 + 2 + 4 + 8) = 15·2ⁿ",
+          "xlabel": "Lowest Extracted Term Exponent n",
+          "ylabel": "Remaining Odd Multiple",
+          "bars": [
+            {
+              "label": "2ⁿ",
+              "value": 1
+            },
+            {
+              "label": "2ⁿ⁺¹",
+              "value": 2
+            },
+            {
+              "label": "2ⁿ⁺²",
+              "value": 4
+            },
+            {
+              "label": "2ⁿ⁺³",
+              "value": 8,
+              "highlight": true
+            }
+          ]
+        },
+        "caption": {
+          "en": "Factoring out the smallest exponential term \\(2^n\\) immediately converts sums like \\(2^n + 2^{n+1} + 2^{n+2} + 2^{n+3}\\) into a compact product \\(15 \\cdot 2^n\\) without calculator expansion.",
+          "ar": "إخراج أصغر أس \\(2^n\\) عاملاً مشتركاً يحوّل المجموع إلى حاصل ضرب بسيط \\(15 \\cdot 2^n\\) دون توسيع القوى الكبيرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Fractional &amp; Negative Exponents:</strong> For positive \\(x\\), \\(x^{-n} = \\frac{1}{x^n}\\) converts negative powers to reciprocals, while \\(x^{p/q} = (\\sqrt[q]{x})^p\\) applies the \\(q\\)-th root FIRST to keep numbers tiny before raising to exponent \\(p\\). Thus \\(32^{3/5} = (\\sqrt[5]{32})^3 = 2^3 = 8\\) finishes mentally in two seconds.</p>",
+          "ar": "<p><strong>الأسس السالبة والكسرية:</strong> الأس السالب يقلب الكسر، أما الأس الكسري \\(x^{p/q}\\) فنحسب له الجذر من الرتبة \\(q\\) أولاً لتصغير العدد ثم نرفع الناتج للأس \\(p\\)، مثل \\(32^{3/5} = 2^3 = 8\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Conjugate Telescoping",
+          "ar": "📐 الاختصار التلسكوبي بالمرافق"
+        },
+        "body": {
+          "en": "<p>\\(\\frac{1}{\\sqrt{k+1}+\\sqrt{k}} = \\sqrt{k+1} - \\sqrt{k}\\), causing consecutive denominators spaced by 1 to telescope neatly.</p>",
+          "ar": "<p>بإنطاق \\(\\frac{1}{\\sqrt{k+1}+\\sqrt{k}}\\) بالمرافق يتحول إلى \\(\\sqrt{k+1}-\\sqrt{k}\\) مما يختصر الحدود المتجاورة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Exponential Common-Base & Prime Factor Reduction",
+          "ar": "⊙ مستكشف · توحيد الأساسات واختصار مجموع القوى"
+        },
+        "canvasId": "gmatExpCanvas",
+        "ariaLabel": {
+          "en": "Exponential Factoring and Base Reduction Explorer",
+          "ar": "مستكشف الأسس وتوحيد الأساسات"
+        },
+        "dataPanel": {
+          "btnId": "gmatExpDataBtn",
+          "panelId": "gmatExpDataPanel",
+          "descId": "gmatExpDataDesc",
+          "rowsId": "gmatExpDataRows",
+          "caption": {
+            "en": "Factored form for bⁿ + bⁿ⁺¹ + bⁿ⁺²",
+            "ar": "الشكل المحلّل لمجموع القوى المتتالية"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Result",
+              "ar": "النتيجة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatExpBase",
+            "label": {
+              "en": "Prime Base <b>\\(b =\\)</b>",
+              "ar": "الأساس الأولي <b>\\(b =\\)</b>"
+            },
+            "min": 2,
+            "max": 5,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "gmatExpBaseV",
+            "valueDisplay": "3",
+            "ariaLabel": {
+              "en": "Prime base b",
+              "ar": "الأساس الأولي"
+            }
+          },
+          {
+            "id": "gmatExpPow",
+            "label": {
+              "en": "Min Power <b>\\(n =\\)</b>",
+              "ar": "أصغر أس <b>\\(n =\\)</b>"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "gmatExpPowV",
+            "valueDisplay": "3",
+            "ariaLabel": {
+              "en": "Exponent n",
+              "ar": "الأس n"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatExpMult",
+            "label": {
+              "en": "Factor Multiplier",
+              "ar": "معامل القوس"
+            },
+            "colorClass": "indigo",
+            "value": "13"
+          },
+          {
+            "id": "gmatExpVal",
+            "label": {
+              "en": "Exact Product",
+              "ar": "القيمة الكلية"
+            },
+            "colorClass": "amber",
+            "value": "351"
+          }
+        ],
+        "note": {
+          "en": "Notice \\(b^n(1 + b + b^2)\\) isolates the small odd multiplier cleanly so divisibility checks succeed mentally in seconds.",
+          "ar": "إخراج أصغر أس يحصر بقية المجموع في قوس صغير يسهل اختصاره أو فحص قابليته للقسمة ذهنياً."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Principal Square Root Growth vs. Reciprocal Power",
+          "xrange": [
+            0,
+            9
+          ],
+          "yrange": [
+            0,
+            4
+          ],
+          "fns": [
+            {
+              "fn": "Math.sqrt(x)",
+              "color": "var(--fig-indigo)",
+              "label": "y = √x"
+            },
+            {
+              "fn": "x/3",
+              "color": "var(--fig-teal)",
+              "label": "y = x/3"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "(0, 0)"
+            },
+            {
+              "x": 9,
+              "y": 3,
+              "label": "(9, 3)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "By convention on GMAT Quantitative Reasoning, \\(\\sqrt{x}\\) denotes ONLY the non-negative principal root, meaning \\(\\sqrt{9} = 3\\) (never \\(\\pm 3\\)), whereas \\(x^2 = 9\\) has two solutions \\(\\pm 3\\).",
+          "ar": "في اختبار GMAT يرمز الجذر التربيعي \\(\\sqrt{x}\\) للجذر الموجب فقط؛ إذن \\(\\sqrt{9} = 3\\)، بينما للمعادلة \\(x^2 = 9\\) حلان هما \\(\\pm 3\\)."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Root First in Fractional Powers",
+          "ar": "💡 الجذر قبل الرفع للأس الكسري"
+        },
+        "body": {
+          "en": "<p>Evaluate \\(64^{5/6}\\) by taking \\(\\sqrt[6]{64} = 2\\) first, then \\(2^5 = 32\\)—never expand \\(64^5\\) first.</p>",
+          "ar": "<p>احسب الجذر أولاً في الأسس الكسرية لتبقى الأعداد صغيرة ومناسبة للحساب الذهني.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Radical Conjugates &amp; Scientific Notation:</strong> Rationalize denominator sums \\(\\sqrt{a} + \\sqrt{b}\\) by multiplying numerator and denominator by the conjugate \\(\\sqrt{a} - \\sqrt{b}\\). For powers of ten, align \\(10^k\\) terms separately from decimal coefficients, cancelling common factors before adjusting decimal places.</p>",
+          "ar": "<p><strong>مرافق الجذور والصيغة العلمية:</strong> تخلّص من الجذور في المقام بالضرب في المرافق للاستفادة من متطابقة الفرق بين مربعين، وافصل قوى العشرة عند قسمة أو ضرب الأعداد بالصيغة العلمية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Never Distribute Exponents Across Addition",
+          "ar": "⚠️ لا توزّع الأس أو الجذر على الجمع"
+        },
+        "body": {
+          "en": "<p>\\((a + b)^2 \\neq a^2 + b^2\\) and \\(\\sqrt{a^2 + b^2} \\neq a + b\\) for non-zero \\(a, b\\). Factor or evaluate under the radical first.</p>",
+          "ar": "<p>الأسس والجذور لا تتوزع على عمليات الجمع أو الطرح؛ احسب أو حلّل ما تحت الجذر أولاً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Negative Exponents Reverse Fraction Ratios",
+          "ar": "◆ الأس السالب يقلب البسط والمقام"
+        },
+        "body": {
+          "en": "<p>For non-zero \\(a, b\\), \\(\\left(\\frac{a}{b}\\right)^{-k} = \\left(\\frac{b}{a}\\right)^k\\), allowing instant cleanup of compound reciprocal expressions.</p>",
+          "ar": "<p>عند رفع كسر إلى أس سالب نقلب الكسر ونحوّل الأس إلى موجب مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Essential Exponent, Radical & Special Factoring Rules",
+          "ar": "قوانين الأسس والجذور والتحليل المختصر الأساسية"
+        },
+        "columns": [
+          {
+            "en": "Identity / Rule",
+            "ar": "القاعدة"
+          },
+          {
+            "en": "Exact Symbolic Form",
+            "ar": "الصيغة الرمزية"
+          },
+          {
+            "en": "No-Calculator Strategy",
+            "ar": "استراتيجية الحل الذهني"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Smallest-Power Extraction",
+              "ar": "إخراج أصغر أس"
+            },
+            {
+              "en": "\\(a^m + a^{m+k} = a^m(1 + a^k)\\)",
+              "ar": "\\(a^m + a^{m+k} = a^m(1 + a^k)\\)"
+            },
+            {
+              "en": "Shrinks large exponential sums into cancelable prime products",
+              "ar": "يحول جمع القوى إلى ضرب قابل للاختصار المباشر"
+            }
+          ],
+          [
+            {
+              "en": "Conjugate Rationalization",
+              "ar": "إنطاق المقام بالمرافق"
+            },
+            {
+              "en": "\\(\\frac{1}{\\sqrt{a}+\\sqrt{b}} = \\frac{\\sqrt{a}-\\sqrt{b}}{a-b}\\)",
+              "ar": "\\(\\frac{1}{\\sqrt{a}+\\sqrt{b}} = \\frac{\\sqrt{a}-\\sqrt{b}}{a-b}\\)"
+            },
+            {
+              "en": "Clears radicals from denominators via difference of squares",
+              "ar": "يزيل الجذور من المقام باستخدام الفرق بين مربعين"
+            }
+          ],
+          [
+            {
+              "en": "Principal Even Root",
+              "ar": "الجذر الزوجي الأساسي"
+            },
+            {
+              "en": "\\(\\sqrt{x^2} = |x|\\)",
+              "ar": "\\(\\sqrt{x^2} = |x|\\)"
+            },
+            {
+              "en": "Always retain absolute value brackets when variable sign is unknown",
+              "ar": "احتفظ بالقيمة المطلقة دوماً عند أخذ الجذر التربيعي لمتغير مجهول الإشارة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 — Extracting Minimum Power",
+          "ar": "مثال محلول ٤.١ — إخراج أصغر أس عاملاً مشتركاً"
+        },
+        "problem": {
+          "en": "Simplify \\(\\frac{5^{14} + 5^{15} + 5^{16}}{31}\\).",
+          "ar": "بسّط المقدار \\(\\frac{5^{14} + 5^{15} + 5^{16}}{31}\\)."
+        },
+        "solution": {
+          "en": "Factor out \\(5^{14}\\): \\(5^{14}(1 + 5 + 25) = 5^{14} \\cdot 31\\). Canceling \\(31\\) yields <strong>\\(5^{14}\\)</strong>.",
+          "ar": "بإخراج \\(5^{14}\\) عاملاً مشتركاً ينتج \\(5^{14}(31)\\)، وبقسمة المقام ٣١ يتبقى <strong>\\(5^{14}\\)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 — Nested Difference of Squares",
+          "ar": "مثال محلول ٤.٢ — الفرق بين مربعين تحت الجذر"
+        },
+        "problem": {
+          "en": "Calculate \\(\\sqrt{65^2 - 39^2}\\) without a calculator.",
+          "ar": "احسب \\(\\sqrt{65^2 - 39^2}\\) بدون آلة حاسبة."
+        },
+        "solution": {
+          "en": "Factor inside the radical: \\(\\sqrt{(65 - 39)(65 + 39)} = \\sqrt{26 \\times 104} = \\sqrt{26 \\times (26 \\times 4)} = 26 \\times 2 = \\mathbf{52}\\).",
+          "ar": "بالتحليل \\((65-39)(65+39) = 26 \\times 104 = 26^2 \\times 4\\)، وبأخذ الجذر التربيعي ينتج <strong>٥٢</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 — Rationalizing Radical Fractions",
+          "ar": "مثال محلول ٤.٣ — إنطاق المقام بالمرافق"
+        },
+        "problem": {
+          "en": "Evaluate \\(\\frac{14}{3 + \\sqrt{2}}\\) in rationalized form.",
+          "ar": "اكتب \\(\\frac{14}{3 + \\sqrt{2}}\\) مع مقام خالٍ من الجذور."
+        },
+        "solution": {
+          "en": "Multiply numerator and denominator by \\(3 - \\sqrt{2}\\): \\(\\frac{14(3 - \\sqrt{2})}{9 - 2} = \\frac{14(3 - \\sqrt{2})}{7} = 2(3 - \\sqrt{2}) = \\mathbf{6 - 2\\sqrt{2}}\\).",
+          "ar": "نضرب بسطاً ومقاماً في المرافق \\(3 - \\sqrt{2}\\) ليصبح المقام \\(9 - 2 = 7\\)، وبالاختصار ينتج <strong>\\(6 - 2\\sqrt{2}\\)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 — Composite Base Equation",
+          "ar": "مثال محلول ٤.٤ — معادلة أسية بتوحيد الأساس"
+        },
+        "problem": {
+          "en": "If \\(16^{n - 1} = 8^{n + 2}\\), solve for \\(n\\).",
+          "ar": "إذا كان \\(16^{n - 1} = 8^{n + 2}\\)، فأوجد قيمة \\(n\\)."
+        },
+        "solution": {
+          "en": "Convert both sides to base 2: \\(2^{4(n-1)} = 2^{3(n+2)} \\implies 4n - 4 = 3n + 6 \\implies n = \\mathbf{10}\\).",
+          "ar": "نحوّل الطرفين للأساس ٢: \\(4n - 4 = 3n + 6 \\implies n = \\mathbf{10}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.5 — Fractional Exponential Sum",
+          "ar": "مثال محلول ٤.٥ — الأسس الكسرية السريعة"
+        },
+        "problem": {
+          "en": "Evaluate \\(27^{4/3} + 16^{3/4} - 125^{1/3}\\).",
+          "ar": "احسب \\(27^{4/3} + 16^{3/4} - 125^{1/3}\\)."
+        },
+        "solution": {
+          "en": "Compute roots first: \\(3^4 + 2^3 - 5 = 81 + 8 - 5 = \\mathbf{84}\\).",
+          "ar": "نحسب الجذور أولاً: \\(3^4 + 2^3 - 5 = 81 + 8 - 5 = \\mathbf{84}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Simplify \\(\\frac{2^{11} + 2^{10}}{3 \\cdot 2^8}\\).",
+          "ar": "بسّط المقدار \\(\\frac{2^{11} + 2^{10}}{3 \\cdot 2^8}\\)."
+        },
+        "solution": {
+          "en": "Factor \\(2^{10}(2 + 1) = 3 \\cdot 2^{10}\\); dividing by \\(3 \\cdot 2^8\\) gives \\(2^2 = \\mathbf{4}\\).",
+          "ar": "بإخراج \\(2^{10}\\) ينتج \\(3 \\cdot 2^{10}\\)، وعند القسمة يتبقى \\(2^2 = \\mathbf{4}\\)."
+        },
+        "hints": [
+          {
+            "en": "Factor 2¹⁰ from numerator.",
+            "ar": "أخرج ٢¹⁰ عاملاً مشتركاً من البسط."
+          },
+          {
+            "en": "Notice 2 + 1 cancels the 3 in the denominator.",
+            "ar": "اختصر ٣ من البسط والمقام."
+          },
+          {
+            "en": "Subtract exponents 10 - 8.",
+            "ar": "اطرح الأسس ١٠ − ٨."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(x > 0\\) and \\(x^{-2} = 16\\), find \\(x\\).",
+          "ar": "إذا كان \\(x > 0\\) و\\(x^{-2} = 16\\)، فما قيمة \\(x\\)؟"
+        },
+        "solution": {
+          "en": "Rewrite \\(\\frac{1}{x^2} = 16 \\implies x^2 = \\frac{1}{16}\\). Because \\(x > 0\\), \\(x = \\mathbf{\\frac{1}{4}}\\).",
+          "ar": "نقلب الطرفين فنجد \\(x^2 = \\frac{1}{16}\\)، وبما أن \\(x > 0\\) فإن \\(x = \\mathbf{\\frac{1}{4}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert x⁻² to 1/x².",
+            "ar": "حوّل الأس السالب إلى كسر مقلوب."
+          },
+          {
+            "en": "Take reciprocals of both sides.",
+            "ar": "اقلب طرفي المعادلة."
+          },
+          {
+            "en": "Apply the positive condition x > 0.",
+            "ar": "اختر الجذر الموجب فقط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Evaluate \\(\\sqrt{98} - \\sqrt{18}\\).",
+          "ar": "بسّط \\(\\sqrt{98} - \\sqrt{18}\\)."
+        },
+        "solution": {
+          "en": "Simplify surds: \\(7\\sqrt{2} - 3\\sqrt{2} = \\mathbf{4\\sqrt{2}}\\).",
+          "ar": "بتبسيط الجذرين إلى \\(7\\sqrt{2} - 3\\sqrt{2}\\) ينتج <strong>\\(4\\sqrt{2}\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Factor largest square out of 98 (49 × 2).",
+            "ar": "أخرج أكبر مربع كامل من ٩٨ وهو ٤٩."
+          },
+          {
+            "en": "Factor largest square out of 18 (9 × 2).",
+            "ar": "أخرج المربع ٩ من ١٨."
+          },
+          {
+            "en": "Subtract like radicals.",
+            "ar": "اطرح المعاملات للجذر نفسه."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which is larger: \\(2^{45}\\) or \\(3^{30}\\)?",
+          "ar": "أيهما أكبر: \\(2^{45}\\) أم \\(3^{30}\\)؟"
+        },
+        "solution": {
+          "en": "Rewrite both with outer exponent 15: \\((2^3)^{15} = 8^{15}\\) vs \\((3^2)^{15} = 9^{15}\\). Hence <strong>\\(3^{30}\\)</strong> is larger.",
+          "ar": "نوحد الأس على ١٥: \\(8^{15}\\) مقابل \\(9^{15}\\)؛ إذن <strong>\\(3^{30}\\)</strong> هو الأكبر."
+        },
+        "hints": [
+          {
+            "en": "Find gcd(45, 30) = 15.",
+            "ar": "أوجد القاسم المشترك الأكبر للأسين (١٥)."
+          },
+          {
+            "en": "Express each number as a base raised to 15.",
+            "ar": "اكتب كل مقدار بصيغة أساس مرفوع للأس ١٥."
+          },
+          {
+            "en": "Compare bases 8 and 9.",
+            "ar": "قارن الأساسين ٨ و٩."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Simplify \\(\\frac{\\sqrt{10^2 - 6^2}}{2^{-2}}\\).",
+          "ar": "احسب قيمة \\(\\frac{\\sqrt{10^2 - 6^2}}{2^{-2}}\\)."
+        },
+        "solution": {
+          "en": "Numerator \\(= \\sqrt{100 - 36} = 8\\); denominator \\(= 1/4\\). Quotient \\(= 8 \\times 4 = \\mathbf{32}\\).",
+          "ar": "البسط يساوي ٨ والمقام ربع، وبالقسمة ينتج <strong>٣٢</strong>."
+        },
+        "hints": [
+          {
+            "en": "Evaluate 100 - 36 under the square root.",
+            "ar": "احسب ١٠٠ − ٣٦ تحت الجذر."
+          },
+          {
+            "en": "Rewrite division by 2⁻² as multiplication by 2².",
+            "ar": "حوّل القسمة على ٢⁻² إلى ضرب في ٤."
+          },
+          {
+            "en": "Multiply 8 × 4.",
+            "ar": "اضرب ٨ × ٤."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(x^2 - y^2 = 55\\) with positive integers \\(x > y\\) and \\(x - y = 5\\), compute \\(x\\).",
+          "ar": "إذا كان \\(x^2 - y^2 = 55\\) و\\(x - y = 5\\)، فأوجد \\(x\\)."
+        },
+        "solution": {
+          "en": "Factor \\((x - y)(x + y) = 55 \\implies x + y = 11\\). Adding to \\(x - y = 5\\) gives \\(2x = 16 \\implies x = \\mathbf{8}\\).",
+          "ar": "بالتحليل \\(x + y = 11\\)، وبجمعه مع \\(x - y = 5\\) ينتج \\(x = \\mathbf{8}\\)."
+        },
+        "hints": [
+          {
+            "en": "Factor x² - y² into (x - y)(x + y).",
+            "ar": "حلّل الفرق بين مربعين."
+          },
+          {
+            "en": "Divide 55 by 5 for x + y.",
+            "ar": "اقسم ٥٥ على ٥ لإيجاد المجموع."
+          },
+          {
+            "en": "Average x + y and x - y.",
+            "ar": "اجمع المعادلتين واقسم على ٢."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas & Strategy Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Smallest-Power Factor",
+              "ar": "إخراج أصغر أس"
+            },
+            "value": {
+              "en": "a^m + a^{m+1} + a^{m+2} = a^m(1 + a + a²) converts sums into clean products.",
+              "ar": "اسحب أصغر أس عاملاً مشتركاً لتبسيط جمع القوى فوراً."
+            }
+          },
+          {
+            "label": {
+              "en": "Fractional Powers",
+              "ar": "الأسس الكسرية"
+            },
+            "value": {
+              "en": "a^{p/q} = (q-th root of a)^p: extract root first to shrink integers.",
+              "ar": "احسب الجذر قُبيل الرفع للأس لتصغير الأعداد ذهنياً."
+            }
+          },
+          {
+            "label": {
+              "en": "Conjugate Cleaning",
+              "ar": "الإنطاق بالمرافق"
+            },
+            "value": {
+              "en": "Multiply top/bottom by √a ∓ √b to erase radicals from the denominator.",
+              "ar": "اضرب بسطاً ومقاماً في المرافق لحذف الجذور من المقام."
+            }
+          },
+          {
+            "label": {
+              "en": "Principal Root Symbol",
+              "ar": "الجذر الأساسي"
+            },
+            "value": {
+              "en": "√(x²) = |x| (always non-negative), unlike equation x² = 9 which allows ±3.",
+              "ar": "الجذر التربيعي يعطي القيمة الموجبة دائماً و√(x²) = |x|."
+            }
+          },
+          {
+            "label": {
+              "en": "Power Size Ordering",
+              "ar": "ترتيب قوى الكسور"
+            },
+            "value": {
+              "en": "For 0 < x < 1: x³ < x² < x < √x < 1 < 1/x (higher power shrinks value!).",
+              "ar": "للكسور الموجبة دون الواحد تصغر القيمة بارتفاع الأس وتكبر بالجذر."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Linear & Quadratic Algebra",
+            "chapterId": "gmat-algebra-equations",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Inequalities & Absolute Value",
+            "chapterId": "gmat-inequalities-abs",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Exponents, Radicals & Factoring"
+    ],
+    "enabled": true
+  }
+}

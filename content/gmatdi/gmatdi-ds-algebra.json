@@ -1,0 +1,686 @@
+{
+  "id": "gmatdi-ds-algebra",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Data Sufficiency — Equations, Systems, Quadratics & Functions",
+    "ar": "كفاية البيانات — المعادلات والأنظمة والتربيعية والدوال"
+  },
+  "railLabel": {
+    "en": "1. DS: Algebra & Functions",
+    "ar": "١. كفاية البيانات: الجبر والدوال"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Sufficiency · Algebra",
+    "weightBadge": "~12% of DI · Calc Allowed",
+    "topics": [
+      "AD/BCE Decision Grid",
+      "2x2 Linear Dependence",
+      "Quadratic Two-Root Traps",
+      "Value vs Yes/No Sufficiency"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Value vs. Yes/No Data Sufficiency Logic:</strong> Every Data Sufficiency (DS) prompt tests whether Statement (1) and Statement (2) uniquely pin down a <em>Value</em> question or force a consistent <em>Yes</em> or <em>No</em> on a Yes/No question. Using the <strong>AD/BCE grid</strong> eliminates half the choices instantaneously: if Statement (1) alone suffices, cross out B, C, and E immediately; if Statement (1) alone fails, cross out A and D immediately.</p>",
+          "ar": "<p><strong>منطق كفاية البيانات في أسئلة القيمة مقابل أسئلة نعم/لا:</strong> يقيس كل سؤال كفاية بيانات مدى قدرة العبارة (١) والعبارة (٢) على تحديد قيمة <em>وحيدة</em> أو إجابة ثابتة دائماً بـ <em>نعم</em> أو <em>لا</em>. وتُصفّي مصفوفة <strong>AD/BCE</strong> الخيارات فوراً: إذا كفت العبارة (١) وحدها يُستبعد B و C و E، وإذا لم تكفِ يُستبعد A و D مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● AD/BCE Elimination Protocol & Sufficiency Rules",
+          "ar": "● بروتوكول AD/BCE وقواعد الكفاية المنطقية"
+        },
+        "body": {
+          "en": "<p>In Data Sufficiency, a statement is <strong>sufficient</strong> for a Value question iff it permits <strong>exactly one</strong> numerical answer; for a Yes/No question, iff every permissible input yields strictly <strong>Always Yes</strong> OR strictly <strong>Always No</strong>. Getting \"No\" consistently is 100% sufficient!</p>",
+          "ar": "<p>تكون العبارة كافية في سؤال القيمة إذا حصرت الناتج في <strong>قيمة وحيدة فقط</strong>، وفي سؤال نعم/لا إذا أدت جميع القيم الممكنة إما إلى <strong>نعم دائماً</strong> أو إلى <strong>لا دائماً</strong>؛ فالجواب الدائم بـ «لا» كافٍ تماماً.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Independent vs. Dependent Linear System Slopes",
+          "xrange": [
+            -2,
+            6
+          ],
+          "yrange": [
+            -2,
+            8
+          ],
+          "fns": [
+            {
+              "fn": "6 - x",
+              "color": "var(--fig-indigo)",
+              "label": "Stmt (1): x + y = 6"
+            },
+            {
+              "fn": "2*x - 3",
+              "color": "var(--fig-amber)",
+              "label": "Stmt (2): 2x - y = 3"
+            }
+          ],
+          "points": [
+            {
+              "x": 3,
+              "y": 3,
+              "label": "Unique (3, 3)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Graphing two non-parallel linear functions shows they intersect at a single point (3, 3), illustrating BOTH statements TOGETHER sufficient (C) when neither alone suffices.",
+          "ar": "يتقاطع المستقيمان غير المتوازيين في نقطة وحيدة، مما يوضح حالة كفاية العبارتين معاً عند اختلاف الميل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Algebraic Equivalence &amp; Hidden Linear Dependence:</strong> Never assume two equations in two unknowns automatically yield a unique solution—or conversely, that one equation with two unknowns is always insufficient! A second equation such as \\(6x + 9y = 24\\) is simply a scalar multiple of \\(2x + 3y = 8\\) (infinitely many solutions), whereas \\(3x + 2y = 14\\) combined with \\(x = 2\\) or asking for the ratio \\(x/y\\) in \\(5x - 3y = 0\\) uniquely answers a target expression.</p>",
+          "ar": "<p><strong>التكافؤ الجبري والارتباط الخطي الخفي:</strong> لا تفترض آلياً أن معادلتين في مجهولين تكفيان دائماً، ولا أن معادلة واحدة لا تكفي! فقد تكون المعادلة الثانية مضاعفاً للأولى كـ \\(6x+9y=24\\) مقارنة بـ \\(2x+3y=8\\) فلا تضيف معلومة، بينما قد يحدد السؤال قيمة مقدار مركب أو نسبة كـ \\(x/y\\) من معادلة واحدة متجانسة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 2x2 Linear Rank & C-Trap Theorem",
+          "ar": "📐 نظرية رتبة النظام الخطي وفخ الخيار C"
+        },
+        "body": {
+          "en": "<p>Given \\(a_1 x + b_1 y = c_1\\) and \\(a_2 x + b_2 y = c_2\\), the pair uniquely determines \\((x, y)\\) iff the determinant \\(a_1 b_2 - a_2 b_1 \\neq 0\\). Furthermore, when a single equation simplifies directly to the target combination (e.g., \\(4x - 2y = 10 \\implies 2x - y = 5\\)), avoid the classic <strong>C-Trap</strong> of combining both statements needlessly.</p>",
+          "ar": "<p>يتحدد الزوج \\((x, y)\\) وحيداً إذا وفقط إذا كان المحدد \\(a_1 b_2 - a_2 b_1 \\neq 0\\). وإذا اختُزلت إحدى المعادلتين مباشرة إلى المقدار المطلوب، فاحذر فخ دمج العبارتين معاً بلا حاجة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Linear System Determinant & DS Sufficiency Tester",
+          "ar": "⊙ مستكشف · محدّد النظام الخطي وكفاية البيانات الجبرية"
+        },
+        "canvasId": "gmatdiDsAlgCanvas",
+        "ariaLabel": {
+          "en": "Interactive 2x2 linear Data Sufficiency rank and intersection simulator",
+          "ar": "مستكشف تفاعلي لرتبة النظام الخطي وكفاية المعادلتين"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiDsAlgDataBtn",
+          "panelId": "gmatdiDsAlgDataPanel",
+          "descId": "gmatdiDsAlgDataDesc",
+          "rowsId": "gmatdiDsAlgDataRows",
+          "caption": {
+            "en": "System coefficients, determinant, and DS sufficiency verdict",
+            "ar": "جدول معاملات المعادلتين والمحدد وحكم الكفاية"
+          },
+          "columns": [
+            {
+              "en": "System Property",
+              "ar": "خاصية النظام"
+            },
+            {
+              "en": "Live Status",
+              "ar": "الحالة الآنية"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiDsAlgA2",
+            "label": {
+              "en": "Stmt (2) Slope <b>\\(a_2 =\\)</b>",
+              "ar": "معامل العبارة (٢) <b>\\(a_2 =\\)</b>"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "gmatdiDsAlgA2V",
+            "valueDisplay": "4",
+            "ariaLabel": {
+              "en": "Coefficient of x in Statement 2",
+              "ar": "معامل المتغير في العبارة الثانية"
+            }
+          },
+          {
+            "id": "gmatdiDsAlgC2",
+            "label": {
+              "en": "Stmt (2) RHS <b>\\(c_2 =\\)</b>",
+              "ar": "الطرف الثابت <b>\\(c_2 =\\)</b>"
+            },
+            "min": 6,
+            "max": 24,
+            "value": 16,
+            "step": 2,
+            "valueDisplayId": "gmatdiDsAlgC2V",
+            "valueDisplay": "16",
+            "ariaLabel": {
+              "en": "Right-hand side constant",
+              "ar": "الثابت في الطرف الأيمن"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiDsAlgDet",
+            "label": {
+              "en": "Determinant",
+              "ar": "قيمة المحدد"
+            },
+            "colorClass": "indigo",
+            "value": "2"
+          },
+          {
+            "id": "gmatdiDsAlgSol",
+            "label": {
+              "en": "Solution State",
+              "ar": "حالة الحل"
+            },
+            "colorClass": "amber",
+            "value": "Unique (x, y)"
+          },
+          {
+            "id": "gmatdiDsAlgVerd",
+            "label": {
+              "en": "DS Verdict",
+              "ar": "حكم الكفاية"
+            },
+            "value": "BOTH Sufficient"
+          }
+        ],
+        "note": {
+          "en": "With Statement (1) fixed as 2x + 3y = 12 and Statement (2) as a₂x + 6y = c₂, watch a₂ = 4 collapse the determinant to 0 (parallel or identical lines -> Insufficient!).",
+          "ar": "عند ثبات العبارة (١) كـ 2x+3y=12، لاحظ كيف يؤدي جعل معامل x في الثانية مساوياً ٤ إلى انعدام المحدد فتصبح العبارتان معاً غير كافيتين."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Two-Root Ambiguity on f(x) = x^2 - 4x + 5 = 5",
+          "xrange": [
+            -1,
+            5
+          ],
+          "yrange": [
+            0,
+            9
+          ],
+          "fns": [
+            {
+              "fn": "x*x - 4*x + 5",
+              "color": "var(--fig-teal)",
+              "label": "f(x) = x² - 4x + 5"
+            }
+          ],
+          "hlines": [
+            {
+              "y": 5,
+              "color": "var(--fig-amber)",
+              "dash": "4,4",
+              "label": "f(x) = 5"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 5,
+              "label": "x = 0"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "label": "x = 4"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Knowing f(x) = 5 leaves two valid candidates (x = 0 and x = 4); a separate statement restricting x > 1 breaks the tie.",
+          "ar": "معرفة قيمة دالة تربيعية تترك جذرين محتملين (٠ و ٤)، لذا يلزم شرط إضافي لحصر قيمة وحيدة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Quadratic &amp; Functional Multiplicity Traps:</strong> Quadratics such as \\(x^2 - 7x + 12 = 0\\) produce <em>two</em> solutions unless restricted by domain constraints (e.g., \\(x \\gt 3\\) or integer parity), and even-degree functions \\(f(x) = x^2 + k\\) fail to fix \\(x\\) uniquely from \\(f(x) = 13\\) because \\(x = \\pm\\sqrt{13 - k}\\). On DS function prompts, check whether the rule is strictly monotonic (1-to-1) or symmetric.</p>",
+          "ar": "<p><strong>فخاخ تعدد الجذور في المعادلات التربيعية والدوال:</strong> تعطي المعادلة التربيعية \\(x^2 - 7x + 12 = 0\\) قيمتين ما لم يُقيّد المجال بشرط مثل \\(x \\gt 3\\)، كما أن الدوال الزوجية مثل \\(f(x)=x^2+k\\) تعطي قيمتين متعاكستين بالإشارة عند معرفة \\(f(x)\\). تحقّق دائماً من أحادية الدالة قبل الجزم بالكفاية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Simplify the Question Stem Before Reading (1) and (2)",
+          "ar": "💡 بسّط صيغة السؤال قبل فحص العبارتين (١) و(٢)"
+        },
+        "body": {
+          "en": "<p>Before reading Statement (1), rewrite complex stems! For example, \"Is \\(\\frac{x^2 - y^2}{x - y} = 10\\) (given \\(x \\neq y\\))?\" simplifies immediately to \"Is \\(x + y = 10\\)?\", making Statement sufficiency visible at a glance.</p>",
+          "ar": "<p>قبل قراءة العبارة (١)، اختصر العبارة الجبرية في رأس السؤال إلى أبسط صورة مكافئة؛ فذلك يكشف كفاية كل عبارة بنظرة واحدة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Statement (2) Carryover Contamination",
+          "ar": "⚠️ فخ تسرّب معطيات العبارة (١) عند فحص العبارة (٢)"
+        },
+        "body": {
+          "en": "<p>The #1 algebraic DS error is remembering \\(x = 4\\) from Statement (1) while evaluating Statement (2) alone. Physically cover Statement (1) when testing Statement (2), and reset all scratchpad assumptions.</p>",
+          "ar": "<p>أكثر الأخطاء شيوعاً في كفاية البيانات هو استصحاب معطى العبارة (١) دون وعي عند اختبار العبارة (٢) منفردة؛ افصل العبارتين تماماً ولا تجمعهما إلا بعد فشل كل منهما منفردة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: When One Equation Determines One Expression",
+          "ar": "◆ إثبات متى تحدد معادلة واحدة قيمة مقدار ثنائي المتغير"
+        },
+        "body": {
+          "en": "<p>If the stem asks for \\(6a + 4b\\) and Statement (1) gives \\(9a + 6b = 21\\), dividing by \\(1.5\\) yields \\(6a + 4b = 14\\) uniquely—even though \\(a\\) and \\(b\\) remain individually undetermined across infinitely many real pairs \\((a, b)\\).</p>",
+          "ar": "<p>إذا طلب السؤال قيمة \\(6a+4b\\) وأعطت العبارة (١) المعادلة \\(9a+6b=21\\)، فإن القسمة على \\(1.5\\) تحدد المطلوب بقيمة وحيدة هي ١٤ رغم بقاء \\(a\\) و\\(b\\) غير محددين منفردين.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Algebraic Data Sufficiency Trap & Resolution Reference",
+          "ar": "مرجع مصائد كفاية البيانات في الجبر والدوال وطريقة الحسم"
+        },
+        "columns": [
+          {
+            "en": "Algebraic Trap",
+            "ar": "الفخ الجبري"
+          },
+          {
+            "en": "Why Insufficient",
+            "ar": "سبب عدم الكفاية"
+          },
+          {
+            "en": "Sufficiency Fix",
+            "ar": "الشرط الحاسم للكفاية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Proportional 2nd Equation",
+              "ar": "معادلة ثانية مكافئة"
+            },
+            {
+              "en": "\\(k(ax+by)=kc\\) adds 0 new constraints",
+              "ar": "تُضاعف المعادلة الأولى دون قيد جديد"
+            },
+            {
+              "en": "Verify \\(a_1 b_2 \\neq a_2 b_1\\)",
+              "ar": "تأكد أن المحدد لا يساوي صفراً"
+            }
+          ],
+          [
+            {
+              "en": "Unconstrained Quadratic",
+              "ar": "تربيعية بدون قيد"
+            },
+            {
+              "en": "Two distinct real roots \\(r_1 \\neq r_2\\)",
+              "ar": "تُنتج جذرين مختلفين"
+            },
+            {
+              "en": "Positive domain, integer root, or \\(\\Delta = 0\\)",
+              "ar": "شرط الإشارة الموجبة أو انعدام المميز"
+            }
+          ],
+          [
+            {
+              "en": "Target Ratio Request",
+              "ar": "طلب نسبة مثل x/y"
+            },
+            {
+              "en": "Individual x, y vary freely",
+              "ar": "تتغير القيم الفردية لكن النسبة ثابتة"
+            },
+            {
+              "en": "Homogeneous equation \\(ax=by\\) suffices alone",
+              "ar": "تكفي معادلة متجانسة بمفردها"
+            }
+          ],
+          [
+            {
+              "en": "Even-Power Function",
+              "ar": "دالة ذات أس زوجي"
+            },
+            {
+              "en": "\\(f(-x)=f(x)\\) gives two inputs",
+              "ar": "تتطابق صورة العدد ومعكوسه"
+            },
+            {
+              "en": "Restrict domain to \\(x \\ge 0\\) or \\(x \\lt 0\\)",
+              "ar": "تقييد المجال بنصف محور واحد"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "DS Algebra & Functions — Key Takeaways",
+        "items": [
+          {
+            "label": {
+              "en": "Value Sufficiency Criterion",
+              "ar": "معيار كفاية سؤال القيمة"
+            },
+            "value": {
+              "en": "A statement is sufficient iff it isolates exactly ONE numerical value (zero ambiguity).",
+              "ar": "تكون العبارة كافية إذا حُصرت الإجابة في قيمة عددية وحيدة دون أي احتمال ثانٍ."
+            }
+          },
+          {
+            "label": {
+              "en": "Yes/No Consistency Rule",
+              "ar": "قاعدة الثبات في نعم/لا"
+            },
+            "value": {
+              "en": "Consistent Always-Yes OR consistent Always-No are both 100% sufficient; mixed Yes/No fails.",
+              "ar": "النتيجة الدائمة بنعم أو الدائمة بلا كلتاهما كافية تماماً، بينما التذبذب بينهما يعني عدم الكفاية."
+            }
+          },
+          {
+            "label": {
+              "en": "Linear Equivalence Check",
+              "ar": "اختبار الارتباط الخطي"
+            },
+            "value": {
+              "en": "2x + 3y = 10 and 6x + 9y = 30 form 1 line, leaving infinitely many (x, y) pairs.",
+              "ar": "المعادلتان المتناسبتان تمثلان مستقيماً واحداً ولا تكفيان لتحديد قيمة كل متغير منفرداً."
+            }
+          },
+          {
+            "label": {
+              "en": "Target Expression Shortcut",
+              "ar": "اختصار المقدار المركب"
+            },
+            "value": {
+              "en": "Always simplify the target (e.g., x² - y²) before testing individual variables x and y.",
+              "ar": "حلّل المقدار المطلوب قبل البحث عن قيم x و y الفردية فقد تكفي معادلة واحدة لحسابه."
+            }
+          },
+          {
+            "label": {
+              "en": "Zero-Product Branching",
+              "ar": "التفرع عند حاصل الضرب الصفري"
+            },
+            "value": {
+              "en": "From x(x - 5) = 0, never cancel x unless x != 0 is explicitly stated in the stem.",
+              "ar": "لا تقسم على المتغير x في معادلة قبل التأكد من أنه لا يساوي صفراً في معطيات المسألة."
+            }
+          },
+          {
+            "label": {
+              "en": "Statement Isolation Habit",
+              "ar": "عزل العبارتين ذهنياً"
+            },
+            "value": {
+              "en": "Reset every constraint from Statement (1) before testing Statement (2) independently.",
+              "ar": "أعد تصفير جميع معطيات العبارة (١) تماماً قبل اختبار العبارة (٢) بمفردها."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 — Harmonic Target Expression via Symmetric Forms",
+          "ar": "مثال محلول ١.١ — إيجاد قيمة عبارة كسرية متناظرة"
+        },
+        "problem": {
+          "en": "If \\(u\\) and \\(v\\) are nonzero numbers, what is the exact value of \\(\\frac{1}{u} + \\frac{1}{v}\\)?<br>(1) \\(u + v = 18\\)<br>(2) \\(uv = 6\\)",
+          "ar": "إذا كان \\(u, v\\) عددين غير صفريين، فما قيمة \\(\\frac{1}{u} + \\frac{1}{v}\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) u + v = 18<br>(2) uv = 6</div>"
+        },
+        "solution": {
+          "en": "Combine the fraction first: \\(\\frac{1}{u} + \\frac{1}{v} = \\frac{u + v}{uv}\\). Statement (1) leaves the denominator \\(uv\\) open (insufficient); Statement (2) leaves the numerator \\(u + v\\) open (insufficient). Together, the ratio equals \\(18 / 6 = 3\\) uniquely! Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "بتوحيد المقام تصبح العبارة \\(\\frac{u+v}{uv}\\)؛ فكل عبارة وحدها تترك البسط أو المقام مجهولاً، وبدمجهما ينتج \\(18/6 = 3\\)؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 — Quadratic Domain Filter",
+          "ar": "مثال محلول ١.٢ — قيد المجال في المعادلة التربيعية"
+        },
+        "problem": {
+          "en": "If \\(x\\) is a real number, what is the value of \\(x\\)?<br>(1) \\(x^2 - 5x - 14 = 0\\)<br>(2) \\(x \\gt 0\\)",
+          "ar": "إذا كان \\(x\\) عدداً حقيقياً، فما قيمة \\(x\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x^2 - 5x - 14 = 0<br>(2) x &gt; 0</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) factors to \\((x - 7)(x + 2) = 0 \\implies x \\in \\{-2, 7\\}\\) (2 values -> insufficient). Stmt (2) gives an infinite interval (insufficient). Together, \\(x \\gt 0\\) selects \\(x = 7\\) uniquely. Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "العبارة (١) تعطي الجذرين \\(-2\\) و\\(7\\)، والعبارة (٢) وحدها غير محدودة، وبدمجهما ينحصر الحل في \\(x = 7\\)؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 — Consistent \"No\" in Yes/No Function DS",
+          "ar": "مثال محلول ١.٣ — الكفاية عبر الإجابة الدائمة بلا"
+        },
+        "problem": {
+          "en": "If \\(f(x) = x^2 + 4x + 9\\) for real \\(x\\), is \\(f(x) \\lt 5\\)?<br>(1) \\(x \\gt -10\\)<br>(2) \\(x \\lt 10\\)",
+          "ar": "لتكن الدالة \\(f(x) = x^2 + 4x + 9\\)، هل \\(f(x) \\lt 5\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x &gt; -10<br>(2) x &lt; 10</div>"
+        },
+        "solution": {
+          "en": "Complete the square in the stem BEFORE reading statements: \\(f(x) = (x + 2)^2 + 5 \\ge 5\\) for ALL real \\(x\\). Thus the answer is ALWAYS NO regardless of (1) or (2)—actually wait: if the stem alone already forces ALWAYS NO, each statement is trivially true on its domain, so <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "بإكمال المربع تصبح الدالة \\(f(x) = (x+2)^2 + 5 \\ge 5\\) دائماً لكل عدد حقيقي، فتكون الإجابة دائماً <strong>لا</strong> تحت كل من العبارتين؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 — Non-Linear System Two-Intersection Trap",
+          "ar": "مثال محلول ١.٤ — فخ تقاطع المستقيم مع الدائرة أو القطع"
+        },
+        "problem": {
+          "en": "If \\(x\\) and \\(y\\) are integers, what is \\(x + y\\)?<br>(1) \\(x^2 + y^2 = 25\\)<br>(2) \\(xy = 12\\)",
+          "ar": "إذا كان \\(x\\) و\\(y\\) عددين صحيحين، فما قيمة \\(x + y\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x^2 + y^2 = 25<br>(2) xy = 12</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) allows \\((3, 4), (-3, -4), (0, 5)\\) (insufficient). Stmt (2) allows \\((1, 12)\\) and \\((3, 4)\\) (insufficient). Together, \\((x + y)^2 = 25 + 24 = 49 \\implies x + y = \\pm 7\\)—both \\((3, 4)\\) and \\((-3, -4)\\) satisfy (1) and (2) while giving different sums \\(+7\\) vs \\(-7\\)! Answer: <strong>NEITHER sufficient (Statements together NOT sufficient)</strong>.",
+          "ar": "حتى عند الجمع بين العبارتين ينتج \\((x+y)^2 = 49\\) فيحتمل المجموع \\(+7\\) أو \\(-7\\)؛ إذن <strong>العبارتان معاً غير كافيتين</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.5 — Simplifying Fraction Target First",
+          "ar": "مثال محلول ١.٥ — تبسيط النسبة في رأس السؤال"
+        },
+        "problem": {
+          "en": "If \\(a \\neq b\\), what is the value of \\(\\frac{a^2 - b^2}{a - b}\\)?<br>(1) \\(a + b = 14\\)<br>(2) \\(a - b = 4\\)",
+          "ar": "إذا كان \\(a \\neq b\\)، فما قيمة \\(\\frac{a^2 - b^2}{a - b}\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) a + b = 14<br>(2) a - b = 4</div>"
+        },
+        "solution": {
+          "en": "Since \\(a \\neq b\\), simplify \\(\\frac{(a-b)(a+b)}{a-b} = a + b\\). Statement (1) directly gives 14 (sufficient); Statement (2) fixes only \\(a - b\\) (insufficient). Answer: <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "باختصار \\(a-b\\) يؤول المطلوب إلى \\(a+b\\) فقط، وهو معطى مباشرة في العبارة (١)؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.1: If \\(r \\gt 0\\) and \\(s \\gt 0\\), what is the ratio \\(r/s\\)?<br>(1) \\(r^2 - 9s^2 = 0\\)<br>(2) \\(r + s = 20\\)",
+          "ar": "تمرين ١.١: إذا كان \\(r \\gt 0\\) و\\(s \\gt 0\\)، فما قيمة النسبة \\(r/s\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) r^2 - 9s^2 = 0<br>(2) r + s = 20</div>"
+        },
+        "solution": {
+          "en": "Factor Stmt (1): \\((r - 3s)(r + 3s) = 0\\). Since \\(r, s \\gt 0\\), \\(r + 3s \\neq 0\\), forcing \\(r = 3s\\) and \\(r/s = 3\\) uniquely! Stmt (2) fixes only sum \\(r + s = 20\\), allowing any positive ratio. Therefore <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "بتحليل العبارة (١) ولأن العددين موجبان يكون \\(r = 3s\\) ومن ثم \\(r/s = 3\\) بقيمة وحيدة، بينما لا تحدد العبارة (٢) النسبة؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Factor r² - 9s² as a difference of squares.",
+            "ar": "حلّل العبارة الأولى كفرق بين مربعين."
+          },
+          {
+            "en": "Apply r > 0 and s > 0 to eliminate r = -3s.",
+            "ar": "استفد من إيجابية المتغيرين لحسم الإشارة."
+          },
+          {
+            "en": "Verify whether r + s = 20 fixes r/s.",
+            "ar": "تأكد من عدم كفاية المجموع وحده لتحديد النسبة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.2: What is the y-intercept of line \\(L\\)?<br>(1) Line \\(L\\) passes through \\((4, 7)\\).<br>(2) Line \\(L\\) is parallel to \\(y = 2x - 5\\).",
+          "ar": "تمرين ١.٢: ما المقطع الصادي للمستقيم \\(L\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) Line L passes through (4, 7).<br>(2) Line L is parallel to y = 2x - 5.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) fixes one point only (infinitely many slopes/intercepts). Stmt (2) fixes slope \\(m = 2\\) only (parallel family). Combined: \\(7 = 2(4) + b \\implies b = -1\\) uniquely. Therefore <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "العبارة (١) تحدد نقطة فقط، والثانية تحدد الميل فقط؛ وبجمعهما تتحدد معادلة المستقيم ومقطعه الصادي \\(-1\\)؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Check how many lines pass through a single point.",
+            "ar": "هل يكفي مرور المستقيم بنقطة واحدة لتحديد مقطعه؟"
+          },
+          {
+            "en": "Extract slope m = 2 from parallel line.",
+            "ar": "استخرج الميل من شرط التوازي."
+          },
+          {
+            "en": "Substitute (4, 7) and m = 2 into y = mx + b.",
+            "ar": "عوّض النقطة والميل معاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.3: If \\(f(x) = mx + k\\), what is \\(f(3)\\)?<br>(1) \\(f(1) = 7\\) and \\(f(2) = 11\\)<br>(2) \\(m = 4\\)",
+          "ar": "تمرين ١.٣: إذا كانت \\(f(x) = mx + k\\)، فما قيمة \\(f(3)\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) f(1) = 7 and f(2) = 11<br>(2) m = 4</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) provides two distinct points on a line, giving \\(m = 11 - 7 = 4\\) and \\(k = 3\\), so \\(f(3) = 15\\) uniquely. Stmt (2) leaves \\(k\\) unknown. Thus <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "العبارة (١) تعطي نقطتين على المستقيم فتحددان الميل والحد الثابت وتعينان \\(f(3) = 15\\)؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Notice two points uniquely define a linear function.",
+            "ar": "تذكّر أن نقطتين تحددان المستقيم تماماً."
+          },
+          {
+            "en": "Verify whether m = 4 alone determines f(3).",
+            "ar": "تحقق مما إذا كان الميل وحده يحدد القيمة عند ٣."
+          },
+          {
+            "en": "Eliminate B, C, E once (1) suffices.",
+            "ar": "استبعد B و C و E فور كفاية (١)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.4: Does the quadratic \\(x^2 + bx + 16 = 0\\) have two distinct real roots?<br>(1) \\(b = 10\\)<br>(2) \\(b \\gt 8\\)",
+          "ar": "تمرين ١.٤: هل للمعادلة التربيعية \\(x^2 + bx + 16 = 0\\) جذران حقيقيان مختلفان؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) b = 10<br>(2) b &gt; 8</div>"
+        },
+        "solution": {
+          "en": "Two distinct real roots exist iff \\(\\Delta = b^2 - 64 \\gt 0\\), i.e., \\(|b| \\gt 8\\). Stmt (1) gives \\(b = 10 \\implies |b| \\gt 8\\) (Always Yes). Stmt (2) gives \\(b \\gt 8 \\implies |b| \\gt 8\\) (Always Yes). Thus <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "شرط الجذرين الحقيقيين المختلفين أن يكون المميز موجباً أي \\(|b| \\gt 8\\)، وكلتا العبارتين (١) و(٢) تحققان ذلك؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Write discriminant condition b² - 4(1)(16) > 0.",
+            "ar": "اكتب شرط المميز الموجب."
+          },
+          {
+            "en": "Simplify b² > 64.",
+            "ar": "بسّط المتباينة إلى |b| > 8."
+          },
+          {
+            "en": "Check both statements against b > 8.",
+            "ar": "اختبر تحقق الشرط في كلتا العبارتين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.5: If \\(xy \\neq 0\\), what is \\(x\\)?<br>(1) \\(4x + 6y = 24\\)<br>(2) \\(2x + 3y = 12\\)",
+          "ar": "تمرين ١.٥: إذا كان \\(xy \\neq 0\\)، فما قيمة \\(x\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 4x + 6y = 24<br>(2) 2x + 3y = 12</div>"
+        },
+        "solution": {
+          "en": "Notice \\(4x + 6y = 24\\) is simply twice \\(2x + 3y = 12\\). Both statements express the identical line, leaving infinitely many pairs \\((x, y)\\) such as \\((3, 2)\\) and \\((1.5, 3)\\). Answer: <strong>Statements (1) and (2) TOGETHER are NOT sufficient</strong>.",
+          "ar": "المعادلة الأولى هي ضعف الثانية تماماً، فكلتاهما تمثلان المستقيم نفسه ولا تتحدد قيمة \\(x\\)؛ إذن <strong>العبارتان معاً غير كافيتين</strong>."
+        },
+        "hints": [
+          {
+            "en": "Divide Statement (1) by 2.",
+            "ar": "اقسم العبارة الأولى على ٢."
+          },
+          {
+            "en": "Compare the resulting equation to Statement (2).",
+            "ar": "قارن المعادلة الناتجة بالعبارة الثانية."
+          },
+          {
+            "en": "Check if two distinct points satisfy both.",
+            "ar": "تحقق من وجود أكثر من حل."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 1.6: What is the value of \\(r\\)?<br>(1) \\(|r - 3| = 5\\)<br>(2) \\(r \\lt 0\\)",
+          "ar": "تمرين ١.٦: ما قيمة \\(r\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) |r - 3| = 5<br>(2) r &lt; 0</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) yields \\(r = 8\\) or \\(r = -2\\) (insufficient). Stmt (2) allows any negative number (insufficient). Together, \\(r \\lt 0\\) uniquely selects \\(r = -2\\). Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "العبارة (١) تعطي ٨ أو \\(-2\\)، ومع قيد \\(r \\lt 0\\) ينحصر الحل في \\(-2\\)؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Solve |r - 3| = 5 into two branches.",
+            "ar": "حل معادلة القيمة المطلقة إلى قيمتين."
+          },
+          {
+            "en": "Verify r < 0 alone is insufficient.",
+            "ar": "تأكد أن الشرط الثاني وحده غير كافٍ."
+          },
+          {
+            "en": "Intersect the two sets.",
+            "ar": "قاطع المجموعتين معاً."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "DS — Number Properties & Inequalities",
+            "chapterId": "gmatdi-ds-number-ineq",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Linear & Quadratic Algebra (QR)",
+            "chapterId": "gmat-algebra-equations",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "DS — Algebra & Functions"
+    ],
+    "enabled": true
+  }
+}

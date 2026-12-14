@@ -1,0 +1,685 @@
+{
+  "id": "gmatdi-multi-source",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Multi-Source Reasoning — Dual-Tab Policy Synthesis, Break-Even & Discrepancy Checks",
+    "ar": "الاستدلال متعدد المصادر — دمج السياسات عبر التبويبات وكشف التعارضات ونقاط التعادل"
+  },
+  "railLabel": {
+    "en": "7. Multi-Source Reasoning",
+    "ar": "٧. الاستدلال متعدد المصادر"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Insights · Multi-Source Reasoning",
+    "weightBadge": "~12% of DI · Calc Allowed",
+    "topics": [
+      "Multi-Tab Mapping",
+      "Exception & Override Clauses",
+      "Cross-Tab Quantitative Audits",
+      "Discrepancy Resolution"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Anatomy of Multi-Source Reasoning (MSR) Clusters:</strong> An MSR case anchors 2 or 3 independent question prompts to a shared set of 2–3 clickable tabs (e.g., <em>Tab 1: Policy Memo</em>, <em>Tab 2: Pricing Schedule</em>, <em>Tab 3: Audit Exception Email</em>). Unlike Reading Comprehension, you do NOT need to memorize every cell or clause on first pass: build a 20-second <strong>mental tab map</strong> noting where rules, exceptions, and numbers reside, then cross-examine only the relevant tabs per question.</p>",
+          "ar": "<p><strong>بنية مجموعات الاستدلال متعدد المصادر (MSR):</strong> تربط المجموعة الواحدة سؤالين أو ثلاثة أسئلة بـ ٢–٣ تبويبات (مذكرة سياسات، جدول أسعار، وبريد استثناءات). لا تحفظ كل رقم في القراءة الأولى؛ بل اصنع في ٢٠ ثانية <strong>خريطة تبويبات</strong> تحدد مكان القواعد والاستثناءات والجداول، ثم ارجع للتبويب المختص عند كل سؤال.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● The 20-Second Tab-Indexing Map",
+          "ar": "● خريطة فهرسة التبويبات في ٢٠ ثانية"
+        },
+        "body": {
+          "en": "<p>Before reading Question 1, scan every tab once to note three tags: <strong>Rules/Thresholds</strong> (usually Tab 1), <strong>Base Data/Tables</strong> (Tab 2), and <strong>Amendments/Exceptions</strong> (Tab 3). Never start calculating from Tab 2 before checking Tab 3 for price or threshold overrides.</p>",
+          "ar": "<p>قبل قراءة السؤال الأول، افهرس التبويبات سريعاً لتحديد موقع: <strong>القواعد والحدود</strong>، <strong>البيانات والجداول</strong>، و<strong>التعديلات والاستثناءات</strong>. ولا تحسب من جدول الأسعار قبل التحقق من وجود استثناء في البريد الملحق.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "grouped_bar",
+          "title": "MSR Audit: Pre-Override vs. Post-Override SLA Penalties ($)",
+          "categories": [
+            "Outage A (25m)",
+            "Outage B (45m, Maint)",
+            "Outage C (70m)",
+            "Outage D (40m)"
+          ],
+          "series": [
+            {
+              "name": "Base Table Fee ($)",
+              "values": [
+                0,
+                250,
+                500,
+                250
+              ]
+            },
+            {
+              "name": "Net After Tab-2 Exemption ($)",
+              "values": [
+                0,
+                0,
+                500,
+                250
+              ]
+            }
+          ]
+        },
+        "caption": {
+          "en": "Cross-referencing Tab 1 (base penalty schedule) with Tab 2 (scheduled maintenance exemption on Outage B) lowers total net penalty from $1,000 to $750.",
+          "ar": "دمج جدول الغرامات مع استثناء الصيانة المجدولة للانقطاع ب يخفض الغرامة الصافية المستحقة من ١٠٠٠ إلى ٧٥٠ دولاراً."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Exception Clauses, Overrides &amp; Threshold Discrepancies:</strong> GMAC writers deliberately plant critical eligibility overrides—such as <em>\"unless scheduled maintenance was logged 48 hours prior\"</em> or <em>\"volume rebates apply only after the first 100 seats\"</em>—in a secondary email tab that modifies a primary rule or rate table. Failing to merge the exception tab with the quantitative table turns an easy calculation into a trap answer.</p>",
+          "ar": "<p><strong>بنود الاستثناء والتعديلات المتبادلة بين التبويبات:</strong> يضع واضعو الاختبار شروطاً معدِّلة مثل <em>«يُعفى التوقف المجدول المبلَّغ عنه قبل ٤٨ ساعة»</em> أو <em>«يسري الخصم على الشريحة فوق ١٠٠ وحدة فقط»</em> في تبويب ثانوي يعدّل أرقام الجدول الأول؛ وإغفال هذا التعديل يوقع في إجابات مضللة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Piecewise Tiered Rebate & Exemption Theorem",
+          "ar": "📐 نظرية الشرائح المتدرجة والإعفاءات في المصادر المتعددة"
+        },
+        "body": {
+          "en": "<p>When an MSR discount specifies <em>\"15% off units exceeding 200\"</em> (marginal tier) versus <em>\"15% off the entire order once volume \\(\\ge 200\\)\"</em> (retroactive tier), compute carefully: marginal discount yields \\(200p + (Q - 200)(0.85p)\\), whereas retroactive discount yields \\(0.85Qp\\). Always verify which phrasing appears in the memo tab.</p>",
+          "ar": "<p>ميّز بدقة بين الخصم الحدي (على الوحدات الزائدة فوق ٢٠٠ فقط) والخصم الرجعي (على كامل الفاتورة عند بلوغ ٢٠٠)، لأن الخلط بين الصياغتين يغير الفاتورة الإجمالية تغييراً كبيراً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Multi-Source Policy Override & Tiered Cost Simulator",
+          "ar": "⊙ مستكشف · دمج خصم السياسات وتجاوز الشرائح في المصادر المتعددة"
+        },
+        "canvasId": "gmatdiMsrCanvas",
+        "ariaLabel": {
+          "en": "Interactive Multi-Source Reasoning tiered discount and tab override simulator",
+          "ar": "مستكشف تفاعلي لدمج القواعد عبر التبويبات وتطبيق الشرائح الحدية والرجعية"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiMsrDataBtn",
+          "panelId": "gmatdiMsrDataPanel",
+          "descId": "gmatdiMsrDataDesc",
+          "rowsId": "gmatdiMsrDataRows",
+          "caption": {
+            "en": "Order volume, tab override toggle effect, base cost, and net invoice",
+            "ar": "جدول حجم الطلب وتأثير تعديل التبويب والتكلفة الأساسية والصافية"
+          },
+          "columns": [
+            {
+              "en": "MSR Invoice Metric",
+              "ar": "مقياس الفاتورة"
+            },
+            {
+              "en": "Computed Figure",
+              "ar": "القيمة الناتجة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiMsrVol",
+            "label": {
+              "en": "Order Volume <b>\\(Q =\\)</b>",
+              "ar": "حجم الطلب <b>\\(Q =\\)</b>"
+            },
+            "min": 100,
+            "max": 300,
+            "value": 220,
+            "step": 20,
+            "valueDisplayId": "gmatdiMsrVolV",
+            "valueDisplay": "220",
+            "ariaLabel": {
+              "en": "Order volume in units",
+              "ar": "عدد الوحدات المطلوبة"
+            }
+          },
+          {
+            "id": "gmatdiMsrDisc",
+            "label": {
+              "en": "Tab-2 Discount <b>\\(d =\\)</b>",
+              "ar": "خصم التبويب الثاني <b>\\(d =\\)</b>"
+            },
+            "min": 0,
+            "max": 25,
+            "value": 15,
+            "step": 5,
+            "valueDisplayId": "gmatdiMsrDiscV",
+            "valueDisplay": "15%",
+            "ariaLabel": {
+              "en": "Discount percent above threshold 200",
+              "ar": "نسبة الخصم فوق عتبة ٢٠٠"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiMsrBase",
+            "label": {
+              "en": "Base Invoice ($20/u)",
+              "ar": "الفاتورة الأساسية"
+            },
+            "colorClass": "indigo",
+            "value": "$4,400"
+          },
+          {
+            "id": "gmatdiMsrMarg",
+            "label": {
+              "en": "Marginal Tier Net",
+              "ar": "صافي الشريحة الحدية"
+            },
+            "colorClass": "amber",
+            "value": "$4,340"
+          },
+          {
+            "id": "gmatdiMsrRetro",
+            "label": {
+              "en": "Retroactive Net",
+              "ar": "صافي الخصم الشامل"
+            },
+            "value": "$3,740"
+          }
+        ],
+        "note": {
+          "en": "Contrast Marginal Tier (discount only on units > 200) vs Retroactive Discount (discount on all Q units once Q >= 200)—a classic MSR memo discrepancy.",
+          "ar": "قارن الخصم الحدي (على الوحدات فوق ٢٠٠ فقط) بالخصم الشامل على الفاتورة كلها بمجرد بلوغ ٢٠٠، وهو أحد أشهر فروق الصياغة في المصادر المتعددة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "multi_line",
+          "title": "Two-Vendor MSR Total Cost Before vs. After 20% Fixed-Fee Cut",
+          "categories": [
+            "20 units",
+            "40 units",
+            "60 units",
+            "80 units"
+          ],
+          "series": [
+            {
+              "name": "Plan A Old ($)",
+              "values": [
+                600,
+                700,
+                800,
+                900
+              ]
+            },
+            {
+              "name": "Plan A Revised ($)",
+              "values": [
+                500,
+                600,
+                700,
+                800
+              ]
+            },
+            {
+              "name": "Plan B ($)",
+              "values": [
+                420,
+                620,
+                820,
+                1020
+              ]
+            }
+          ]
+        },
+        "caption": {
+          "en": "Applying Tab 1’s 20% fixed-fee discount drops Plan A’s break-even crossing against Plan B from 55 units down to 35 units.",
+          "ar": "تطبيق خصم ٢٠٪ على الرسم الثابت في التبويب الأول يحرك نقطة التعادل مع الخطة ب من ٥٥ وحدة إلى ٣٥ وحدة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Three-Statement Yes/No &amp; Numerical Synthesis Prompts:</strong> Each MSR cluster usually pairs one qualitative inference/discrepancy question with one or two multi-statement Yes/No or quantitative synthesis questions. Verify every conditional branch step by step across tabs, watch for tier boundaries (\\(\\lt\\) vs \\(\\le\\)), and confirm whether quoted figures are per-unit, per-month, or annual.</p>",
+          "ar": "<p><strong>دمج الاستدلال النوعي والحسابي في أسئلة MSR:</strong> تضم كل مجموعة مزيجاً من أسئلة كشف التناقض النصي وأسئلة نعم/لا الثلاثية والحسابات المدمجة. تحقق من الحدود الصارمة للشرائح ومن وحدة الزمن والقياس قبل تثبيت الناتج النهائي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Cross-Tab Scratchpad Ledger Format",
+          "ar": "💡 تنظيم المسودة الجدولية لدمج التبويبات"
+        },
+        "body": {
+          "en": "<p>Draw a 3-column scratchpad ledger when answering MSR invoice or SLA penalty questions: <em>Event / Order</em> | <em>Base Rule (Tab 1/2)</em> | <em>Override Check (Tab 3)</em>. Checking the override column before summing avoids missing exempt items.</p>",
+          "ar": "<p>نظّم مسودتك في ثلاثة أعمدة: الحدث/الطلب | القاعدة الأساسية | فحص الاستثناء، لضمان عدم احتساب بنود معفاة أو إغفال تعديل طارئ.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Unverified Assumption of Unstated Tab Consistency",
+          "ar": "⚠️ فخ افتراض التطابق بين التبويبات دون تحقق"
+        },
+        "body": {
+          "en": "<p>MSR tabs frequently contradict or qualify each other—an engineering report may claim \"output rose across all lines\" while Tab 2’s data table shows Line C declined by 4%. Always treat numerical tables as higher authority than optimistic executive summaries when evaluating discrepancy prompts.</p>",
+          "ar": "<p>كثيراً ما تكشف جداول البيانات استثناءً أو تراجعاً جزئياً يناقض عبارة متفائلة في مذكرة تنفيذية؛ اعتمد دائماً الأرقام الفعلية في الجدول عند أسئلة كشف التناقض.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Break-Even Switch Across Modified Policy Tabs",
+          "ar": "◆ إثبات تغير نقطة التعادل بعد تعديل أحد التبويبات"
+        },
+        "body": {
+          "en": "<p>If Tab 1 cuts a plan’s fixed fee by 20% (from \\(F\\) to \\(0.8F\\)) while Tab 2 holds unit rates constant, the break-even threshold against a competitor shifts strictly downward in exact proportion to \\(\\Delta F / (v_2 - v_1)\\).</p>",
+          "ar": "<p>عندما يخفض التبويب الأول الرسم الثابت بنسبة ٢٠٪ مع ثبات الأسعار المتغيرة في الجدول، تنخفض نقطة التعادل طردياً مع فارق التكلفة الثابتة الجديد.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Multi-Source Reasoning — Cross-Tab Synthesis Audit Matrix",
+          "ar": "مصفوفة التدقيق والربط بين التبويبات في أسئلة الاستدلال متعدد المصادر"
+        },
+        "columns": [
+          {
+            "en": "Question Task",
+            "ar": "مهمة السؤال"
+          },
+          {
+            "en": "Tabs Required",
+            "ar": "التبويبات المطلوبة"
+          },
+          {
+            "en": "Critical Pitfall to Avoid",
+            "ar": "الفخ الواجب تجنبه"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "SLA / Penalty Audit",
+              "ar": "تدقيق الغرامات والخدمة"
+            },
+            {
+              "en": "Policy Rules + Incident Log + Exemptions",
+              "ar": "لائحة الغرامات + سجل الحوادث + الإعفاءات"
+            },
+            {
+              "en": "Charging fees on pre-approved maintenance",
+              "ar": "فرض غرامات على الصيانة المجدولة المعفاة"
+            }
+          ],
+          [
+            {
+              "en": "Revised Break-Even",
+              "ar": "نقطة التعادل المعدلة"
+            },
+            {
+              "en": "Amendment Memo + Pricing Schedule",
+              "ar": "مذكرة التعديل + جدول الأسعار"
+            },
+            {
+              "en": "Calculating break-even with outdated fixed fee",
+              "ar": "استخدام الرسم الثابت القديم قبل الخصم"
+            }
+          ],
+          [
+            {
+              "en": "Statement Discrepancy",
+              "ar": "كشف التعارض بين المصادر"
+            },
+            {
+              "en": "Executive Summary + Quantitative Table",
+              "ar": "الملخص النصي + جدول الأرقام"
+            },
+            {
+              "en": "Missing one counter-row contradicting \"all/always\"",
+              "ar": "إغفال صف واحد يكسر تعميم المذكرة النصية"
+            }
+          ],
+          [
+            {
+              "en": "Eligibility Qualification",
+              "ar": "استيفاء شروط الأهلية"
+            },
+            {
+              "en": "Criteria Tab + Applicant Profile Table",
+              "ar": "شروط التأهل + جدول بيانات المتقدمين"
+            },
+            {
+              "en": "Confusing AND (all) vs OR (at least one)",
+              "ar": "الخلط بين اشتراط جميع البنود أو أحدها فقط"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Multi-Source Reasoning — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "20-Second Tab Indexing",
+              "ar": "فهرسة التبويبات في ٢٠ ثانية"
+            },
+            "value": {
+              "en": "Map what each tab holds (Rules vs Numbers vs Exceptions) before solving Question 1.",
+              "ar": "ارسم خريطة سريعة لمحتوى كل تبويب (قواعد، أرقام، استثناءات) قبل البدء بحل أي سؤال."
+            }
+          },
+          {
+            "label": {
+              "en": "Exception Tab Override Priority",
+              "ar": "أولوية تبويب الاستثناء والتعديل"
+            },
+            "value": {
+              "en": "Always check secondary email or footnote tabs for discounts, exemptions, or cutoffs before summing.",
+              "ar": "افحص دائماً تبويبات البريد والتنبيهات الفرعية بحثاً عن إعفاءات أو تعديلات قبل أي جمع."
+            }
+          },
+          {
+            "label": {
+              "en": "Marginal vs Retroactive Tier",
+              "ar": "الخصم الحدي مقابل الخصم الشامل"
+            },
+            "value": {
+              "en": "Verify whether a discount applies only to units ABOVE the cutoff or to the ENTIRE order.",
+              "ar": "تحقق من صياغة الشرط: هل يطبق الخصم على الوحدات الزائدة فقط أم على كامل الطلبية؟"
+            }
+          },
+          {
+            "label": {
+              "en": "Numbers Override Prose Claims",
+              "ar": "أولوية الأرقام على التعميمات النصية"
+            },
+            "value": {
+              "en": "When a memo claims uniform growth across all units, check every table row for single exceptions.",
+              "ar": "عند ادعاء المذكرة نمواً شاملاً لكل الفروع، افحص كل صف في الجدول بحثاً عن استثناء واحد."
+            }
+          },
+          {
+            "label": {
+              "en": "AND vs OR Qualification Gate",
+              "ar": "بوابة الشروط المقترنة والبديلة"
+            },
+            "value": {
+              "en": "Track whether eligibility demands ALL listed conditions (AND) or ANY two of three (OR).",
+              "ar": "تحقق مما إذا كانت الأهلية تتطلب استيفاء جميع الشروط معاً أم توفر عدد محدد منها."
+            }
+          },
+          {
+            "label": {
+              "en": "Independent Yes/No Verification",
+              "ar": "التحقق المستقل لعبارات نعم/لا"
+            },
+            "value": {
+              "en": "Treat each of the 3 Yes/No prompts as a separate cross-tab query with zero partial credit.",
+              "ar": "تعامل مع كل عبارة نعم/لا كتحقق مستقل تماماً عبر التبويبات لضمان صحة الثلاث معاً."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 — SLA Penalty with Maintenance Exemption",
+          "ar": "مثال محلول ٧.١ — حساب غرامة انقطاع الخدمة مع الإعفاء"
+        },
+        "problem": {
+          "en": "[Tab 1 — SLA Policy]: Unscheduled outages lasting 31–60 min incur \\$300; those over 60 min incur \\$650; scheduled maintenance is exempt. [Tab 2 — Incident Log]: May 4 (42 min, unscheduled), May 11 (75 min, scheduled maintenance), May 19 (68 min, unscheduled), May 26 (25 min, unscheduled). Compute May total SLA penalties.",
+          "ar": "[التبويب ١ — السياسة]: التوقف غير المجدول بين ٣١–٦٠ دقيقة غرامته ٣٠٠ دولار وفوق ٦٠ دقيقة ٦٥٠ دولاراً، وتُعفى الصيانة المجدولة. [التبويب ٢ — السجل]: ٤ مايو (٤٢ دقيقة غير مجدول)، ١١ مايو (٧٥ دقيقة صيانة مجدولة)، ١٩ مايو (٦٨ دقيقة غير مجدول)، ٢٦ مايو (٢٥ دقيقة غير مجدول). احسب إجمالي غرامات مايو."
+        },
+        "solution": {
+          "en": "Evaluate row by row: May 4 -> \\$300; May 11 -> \\$0 (exempt scheduled maintenance!); May 19 -> \\$650; May 26 -> \\$0 (under 31 min). Total penalty = \\(300 + 650 = \\mathbf{\\$950}\\).",
+          "ar": "صفاً بصف: ٤ مايو (٣٠٠)، ١١ مايو (صفر للإعفاء)، ١٩ مايو (٦٥٠)، ٢٦ مايو (صفر لأنها أقل من ٣١ دقيقة)؛ المجموع <strong>٩٥٠ دولاراً</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 — Updated Fixed-Fee Break-Even Across Two Tabs",
+          "ar": "مثال محلول ٧.٢ — نقطة التعادل بعد تعديل الرسم الثابت"
+        },
+        "problem": {
+          "en": "[Tab 1 — Memo]: Effective next quarter, Tier A cuts its monthly base fee by 25% while keeping unit fees fixed. [Tab 2 — Rate Table]: Tier A current base = \\$800, unit = \\$10; Tier B base = \\$300, unit = \\$16. At how many monthly units will revised Tier A tie Tier B?",
+          "ar": "[التبويب ١]: تخفض الفئة أ رسمها الثابت بنسبة ٢٥٪ مع ثبات سعر الوحدة. [التبويب ٢]: الفئة أ حالياً (ثابت ٨٠٠ + ١٠ للوحدة)، الفئة ب (ثابت ٣٠٠ + ١٦ للوحدة). عند كم وحدة تتعادل الخطتان بعد التعديل؟"
+        },
+        "solution": {
+          "en": "Revised Tier A fixed fee \\(= 0.75 \\times 800 = \\$600\\). Solving \\(600 + 10q = 300 + 16q \\implies 300 = 6q \\implies \\mathbf{q = 50\\text{ units}}\\).",
+          "ar": "الرسم الثابت المعدل للفئة أ \\(0.75 \\times 800 = 600\\) دولاراً؛ بحل \\(600+10q = 300+16q\\) تنتج نقطة التعادل <strong>٥٠ وحدة</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 — Marginal Tier Discount Verification",
+          "ar": "مثال محلول ٧.٣ — حساب فاتورة الشريحة الحدية فوق العتبة"
+        },
+        "problem": {
+          "en": "[Tab 1 — Terms]: Units cost \\$40 each for the first 100 units; any units beyond 100 receive a 20% discount. [Tab 2 — Requisition]: Department requests 145 units. Compute total invoice.",
+          "ar": "[التبويب ١]: سعر الوحدة ٤٠ دولاراً لأول ١٠٠ وحدة، وتحصل الوحدات الزائدة فوق ١٠٠ على خصم ٢٠٪. [التبويب ٢]: طُلب ١٤٥ وحدة. احسب إجمالي الفاتورة."
+        },
+        "solution": {
+          "en": "First 100 units: \\(100 \\times 40 = \\$4,000\\). Excess 45 units at discounted price \\(40 \\times 0.80 = \\$32\\): \\(45 \\times 32 = \\$1,440\\). Total invoice = \\(4000 + 1440 = \\mathbf{\\$5,440}\\).",
+          "ar": "أول ١٠٠ وحدة بـ ٤٠٠٠ دولار، والـ ٤٥ وحدة الزائدة بسعر ٣٢ دولاراً = ١٤٤٠ دولاراً؛ الإجمالي <strong>٥٬٤٤٠ دولاراً</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 — Multi-Tab Discrepancy Detection",
+          "ar": "مثال محلول ٧.٤ — كشف التعارض بين المذكرة والبيانات"
+        },
+        "problem": {
+          "en": "[Tab 1 — Director Note]: \"Every regional hub met our 90% on-time target and trimmed unit costs below \\$15.\" [Tab 2 — Metrics Table]: North (94%, \\$13.50), Central (91%, \\$14.80), South (89%, \\$14.20), West (92%, \\$15.40). How many hubs satisfy BOTH director claims?",
+          "ar": "[التبويب ١ — مذكرة المدير]: حقق كل مركز هدف ٩٠٪ التزاماً وخفّض التكلفة دون ١٥ دولاراً. [التبويب ٢ — الجدول]: الشمال (٩٤٪، ١٣٫٥٠)، الوسط (٩١٪، ١٤٫٨٠)، الجنوب (٨٩٪، ١٤٫٢٠)، الغرب (٩٢٪، ١٥٫٤٠). كم مركزاً حقق الشرطين معاً؟"
+        },
+        "solution": {
+          "en": "South fails the 90% on-time target (89% < 90%); West fails the under-\\$15 cost cap (\\$15.40 > \\$15). Only <strong>2 hubs (North and Central)</strong> satisfy both claims.",
+          "ar": "الجنوب أخفق في شرط ٩٠٪ (٨٩٪) والغرب تجاوز سقف ١٥ دولاراً (١٥٫٤٠)، إذن حقق الشرطين <strong>مركزان فقط (الشمال والوسط)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.5 — Two-Criteria Eligibility Matrix Audit",
+          "ar": "مثال محلول ٧.٥ — تدقيق أهلية الترقية عبر جدول ومعيارين"
+        },
+        "problem": {
+          "en": "[Tab 1 — Policy]: Grants require BOTH Impact Score \\(\\ge 85\\) AND Budget Share \\(\\le 30\\%\\), OR an Emergency Waiver from Tab 2. [Tab 2 — Applications]: P1 (88, 28%, No Waiver), P2 (82, 24%, Waiver Granted), P3 (91, 34%, No Waiver), P4 (85, 30%, No Waiver). Which projects qualify?",
+          "ar": "[التبويب ١]: تُمنح المنحة عند تحقق معامل الأثر \\(\\ge 85\\) وحصة الميزانية \\(\\le 30\\%\\) معاً، أو وجود استثناء طارئ من التبويب ٢. [التبويب ٢]: P1 (٨٨، ٢٨٪، بلا استثناء)، P2 (٨٢، ٢٤٪، باستثناء)، P3 (٩١، ٣٤٪، بلا استثناء)، P4 (٨٥، ٣٠٪، بلا استثناء). أي المشاريع تتأهل؟"
+        },
+        "solution": {
+          "en": "P1 meets both thresholds; P2 qualifies via Tab 2 Emergency Waiver; P3 fails Budget Share (34% > 30%) with no waiver; P4 meets exact boundary thresholds (85 and 30%). Thus <strong>P1, P2, and P4</strong> qualify (3 projects).",
+          "ar": "يتأهل P1 و P4 باستيفاء الحدين الصريحين (بما في ذلك المساواة)، ويتأهل P2 بالاستثناء الطارئ، ويُستبعد P3؛ إذن تتأهل <strong>٣ مشاريع (P1 و P2 و P4)</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.1: Tab 1 sets a \\$200 rush surcharge unless order lead time is at least 5 business days. Tab 2 logs 3 orders with lead times of 3, 5, and 6 business days. What total rush surcharges apply?",
+          "ar": "تمرين ٧.١: يفرض التبويب ١ رسم استعجال ٢٠٠ دولار ما لم تكن مدة التوريد ٥ أيام عمل على الأقل. سجل التبويب ٢ ثلاثة طلبات بمدد ٣ و٥ و٦ أيام. ما إجمالي رسوم الاستعجال؟"
+        },
+        "solution": {
+          "en": "Orders with 5 and 6 days meet \"at least 5 days\" (exempt). Only the 3-day order incurs the surcharge -> total = <strong>\\$200</strong>.",
+          "ar": "الطلبان بـ ٥ و٦ أيام يستوفيان شرط ٥ أيام على الأقل، بينما ينطبق الرسم على طلب الـ ٣ أيام فقط بإجمالي <strong>٢٠٠ دولار</strong>."
+        },
+        "hints": [
+          {
+            "en": "Read \"at least 5 business days\" carefully (includes 5).",
+            "ar": "لاحظ أن «٥ أيام على الأقل» يشمل ٥ أيام."
+          },
+          {
+            "en": "Check which of {3, 5, 6} falls below 5.",
+            "ar": "حدّد أي القيم تقل عن ٥."
+          },
+          {
+            "en": "Count how many surcharges apply.",
+            "ar": "احسب عدد الطلبات الخاضعة للرسم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.2: Tab 1 offers 12% off orders of \\(\\ge 150\\) units across the ENTIRE order. Tab 2 prices units at \\$25. Compare the cost of buying 145 units vs 150 units.",
+          "ar": "تمرين ٧.٢: يمنح التبويب ١ خصماً ١٢٪ على كامل الفاتورة للطلبات من ١٥٠ وحدة فأكثر، وسعر الوحدة ٢٥ دولاراً في التبويب ٢. قارن تكلفة شراء ١٤٥ وحدة مقابل ١٥٠ وحدة."
+        },
+        "solution": {
+          "en": "145 units (no discount): \\(145 \\times 25 = \\$3,625\\). 150 units (12% off): \\(150 \\times 25 \\times 0.88 = 150 \\times 22 = \\mathbf{\\$3,300}\\). Buying 150 costs \\$325 LESS!",
+          "ar": "تكلفة ١٤٥ وحدة ٣٬٦٢٥ دولاراً دون خصم، بينما ١٥٠ وحدة بالخصم الشامل ١٢٪ تكلف ٣٬٣٠٠ دولاراً أي أرخص بمقدار <strong>٣٢٥ دولاراً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Multiply 145 × 25 with no discount.",
+            "ar": "احسب تكلفة ١٤٥ وحدة دون خصم."
+          },
+          {
+            "en": "Apply 0.88 multiplier to 150 × 25.",
+            "ar": "اضرب ١٥٠ × ٢٥ في ٠٫٨٨."
+          },
+          {
+            "en": "Subtract the two totals.",
+            "ar": "اطرح التكلفة الأقل من الأعلى."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.3: Tab 1 states Vendor X’s annual maintenance equals 15% of hardware purchase price. Tab 2 lists Purchase = \\$12,000, and Tab 3 notes a 10% loyalty rebate on Year-1 maintenance only. Compute Year-1 net maintenance.",
+          "ar": "تمرين ٧.٣: ينص التبويب ١ على أن الصيانة السنوية ١٥٪ من سعر شراء الأجهزة. السعر ١٢٬٠٠٠ دولار في التبويب ٢، ويمنح التبويب ٣ خصم ولاء ١٠٪ على صيانة السنة الأولى فقط. احسب صافي صيانة السنة الأولى."
+        },
+        "solution": {
+          "en": "Base maintenance \\(= 0.15 \\times 12{,}000 = \\$1,800\\). Applying Tab 3’s 10% rebate leaves \\(1800 \\times 0.90 = \\mathbf{\\$1,620}\\).",
+          "ar": "الصيانة الأساسية \\(15\\% \\times 12000 = 1800\\) دولار، وبعد خصم ١٠٪ يصبح الصافي <strong>١٬٦٢٠ دولاراً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute 15% of $12,000.",
+            "ar": "احسب ١٥٪ من ١٢٬٠٠٠."
+          },
+          {
+            "en": "Multiply base maintenance by 0.90 for the 10% rebate.",
+            "ar": "اضرب في ٠٫٩٠ لتطبيق خصم الولاء ١٠٪."
+          },
+          {
+            "en": "Check arithmetic: 1800 - 180.",
+            "ar": "اطرح ١٨٠ من ١٨٠٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.4: Tab 1 (Memo) claims \"Customer complaints fell every month in Q2.\" Tab 2 (Table) records Apr = 42, May = 42, Jun = 31. Is the memo strictly supported?",
+          "ar": "تمرين ٧.٤: تدّعي المذكرة أن شكاوى العملاء انخفضت في كل شهر من الربع الثاني، بينما يسجل الجدول: أبريل ٤٢، مايو ٤٢، يونيو ٣١. هل تدعم البيانات ادعاء المذكرة؟"
+        },
+        "solution": {
+          "en": "No! From April to May, complaints remained flat (42 to 42), failing \"fell every month\" strictly. Answer: <strong>Not Supported (No)</strong>.",
+          "ar": "لا؛ بين أبريل ومايو ظلت الشكاوى ثابتة عند ٤٢ دون انخفاض، فلا يتحقق التناقص في كل شهر؛ إذن العبارة <strong>غير مدعومة (لا)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Check April -> May change (42 -> 42).",
+            "ar": "افحص التغير بين أبريل ومايو."
+          },
+          {
+            "en": "Contrast \"did not rise\" against \"fell every month\".",
+            "ar": "ميّز بين الثبات والانخفاض الفعلي."
+          },
+          {
+            "en": "Reject unsupported strict phrasing.",
+            "ar": "ارفض الادعاء غير المدعوم حرفياً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.5: Tab 1 sets Courier Fee = \\$18 + \\$1.50/kg; Tab 2 notes parcels over 20 kg incur an additional flat \\$10 heavy-handling fee. Compute total fee for a 24 kg parcel.",
+          "ar": "تمرين ٧.٥: تعرفة الشحن ١٨ دولاراً + ١٫٥٠/كجم في التبويب ١، ويضيف التبويب ٢ رسماً ثابتاً قدره ١٠ دولارات للطرود فوق ٢٠ كجم. احسب التكلفة الكلية لطرد وزنه ٢٤ كجم."
+        },
+        "solution": {
+          "en": "Base fee \\(= 18 + 1.50(24) = 18 + 36 = \\$54\\). Adding Tab 2’s \\$10 heavy-handling fee gives \\(54 + 10 = \\mathbf{\\$64}\\).",
+          "ar": "التكلفة الأساسية \\(18 + 1.5(24) = 54\\) دولاراً، وبإضافة رسم الـ ١٠ دولارات للوزن الزائد يصبح الإجمالي <strong>٦٤ دولاراً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute 18 + 1.5(24).",
+            "ar": "احسب التكلفة الأساسية."
+          },
+          {
+            "en": "Verify 24 kg > 20 kg triggers Tab 2 fee.",
+            "ar": "تأكد من انطباق شرط الوزن فوق ٢٠ كجم."
+          },
+          {
+            "en": "Add $10 flat fee.",
+            "ar": "أضف ١٠ دولارات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 7.6: Tab 1 states a bonus pool pays \\$400 per completed milestone, capped at \\$2,000. Tab 2 shows Team K completed 6 milestones, while Team M completed 4. Find the difference in bonus payout between Team K and Team M.",
+          "ar": "تمرين ٧.٦: يمنح التبويب ١ مكافأة ٤٠٠ دولار لكل معلم منجز بسقف أقصى ٢٬٠٠٠ دولار. أنجز الفريق K ٦ معالم والفريق M ٤ معالم. ما الفرق بين مكافأتيهما؟"
+        },
+        "solution": {
+          "en": "Team K hits the \\$2,000 cap (6 × 400 = 2,400 capped at \\$2,000). Team M earns \\(4 \\times 400 = \\$1,600\\). Difference = \\(2000 - 1600 = \\mathbf{\\$400}\\).",
+          "ar": "يبلغ الفريق K السقف الأقصى ٢٠٠٠ دولار، بينما ينال الفريق M ١٦٠٠ دولار، فالفرق بينهما <strong>٤٠٠ دولار</strong> فقط وليس ٨٠٠."
+        },
+        "hints": [
+          {
+            "en": "Compute uncapped amounts: 2,400 vs 1,600.",
+            "ar": "احسب المبلغين قبل تطبيق السقف."
+          },
+          {
+            "en": "Apply the $2,000 ceiling to Team K.",
+            "ar": "طبق سقف الـ ٢٠٠٠ دولار على الفريق الأول."
+          },
+          {
+            "en": "Subtract 1,600 from 2,000.",
+            "ar": "اطرح ١٦٠٠ من ٢٠٠٠."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "DI Structure & Calculator Strategy",
+            "chapterId": "gmatdi-about",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Table Analysis — Sortable Analytics",
+            "chapterId": "gmatdi-table-analysis",
+            "trackId": "gmatdi"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Multi-Source Reasoning"
+    ],
+    "enabled": true
+  }
+}

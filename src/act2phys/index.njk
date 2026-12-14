@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: act2phys
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/act2phys/"
+enAltPath: "/act2phys/"
+arAltPath: "/ar/act2phys/"
+title: "ACT Subject Test — Physics (ACT 2 Physics) · ClipSAT"
+description: "Official ACT, Inc. International Subject Test — Physics preparation: 76 MCQs (Two 45-min Sessions: 38 + 38 · 90 min total), Approved Calculator Permitted, 1–36 scale, 8 experimental chapters, 1,280 SymPy & SHA-256 verified items."
+keywords: "ACT Subject Test Physics, ACT 2 Physics, ACT International Subject Tests, اختبار ACT 2 الفيزياء, فيزياء ACT 2, ClipSAT"
+---
+{% set trackData = migratedContent.act2phys %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'act2phys-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '⚛️' %}
+{% set testGeneratorId = 'act2phys-testgen' %}
+{% set downloadsId = 'act2phys-downloads' %}
+<main id="view-act2phys" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'act2phys-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'act2phys-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

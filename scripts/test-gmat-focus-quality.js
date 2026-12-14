@@ -99,14 +99,14 @@ assertCleanCopy(psItems, 'practice-set');
 assertCleanCopy(chapterPPs, 'chapter-pp');
 ok(`Curriculum depth (9 ch, ${totalCallouts} callouts, ${totalWE} WEs, ${chapterPPs.length} PPs) & 50-item PS (${psFigs} figs): 0 repeats across all 104 items`);
 
-// 2. Canonical Question Bank (bank-data/gmat.json)
+// 2. Canonical Question Banks: Pure Quantitative Reasoning (`gmat`), Data Insights (`gmatdi`), Verbal Reasoning (`gmatvr`)
 const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data/gmat.json'), 'utf8'));
-assert.strictEqual(bank.schemaVersion, 2, 'GMAT bank must use schemaVersion 2');
-assert.strictEqual(bank.pool.length, 1360, `Expected 1360 GMAT bank items, got ${bank.pool.length}`);
+assert.strictEqual(bank.schemaVersion, 2, 'GMAT QR bank must use schemaVersion 2');
+assert.strictEqual(bank.pool.length, 1440, `Expected 1440 GMAT QR bank items, got ${bank.pool.length}`);
 const nocalcCount = bank.pool.filter((q) => q.calc === false).length;
 const calcCount = bank.pool.filter((q) => q.calc === true).length;
-assert.strictEqual(nocalcCount, 865, `Expected 865 No-Calc items, got ${nocalcCount}`);
-assert.strictEqual(calcCount, 495, `Expected 495 Calc DI items, got ${calcCount}`);
+assert.strictEqual(nocalcCount, 1440, `Expected 1440 No-Calc QR items, got ${nocalcCount}`);
+assert.strictEqual(calcCount, 0, `Expected 0 Calc items in pure GMAT QR, got ${calcCount}`);
 
 const ansDist = [0, 0, 0, 0];
 const skelCounts = new Map();
@@ -120,10 +120,30 @@ const expectedPerIdx = bank.pool.length / 4;
 const chi2 = ansDist.reduce((s, c) => s + ((c - expectedPerIdx) ** 2) / expectedPerIdx, 0);
 assert(chi2 < 4.0, `Answer distribution chi2=${chi2.toFixed(2)} >= 4.0`);
 const maxSkel = Math.max(...skelCounts.values());
-assert.strictEqual(maxSkel, 1, `Expected number-masked maxSkeleton === 1 across bank, got ${maxSkel}`);
+assert.strictEqual(maxSkel, 1, `Expected number-masked maxSkeleton === 1 across gmat.json, got ${maxSkel}`);
 assert.strictEqual(Red.findRepeats(bank.pool).length, 0, 'bank-data/gmat.json must have 0 ClipSATRedundancy repeats');
 assertCleanCopy(bank.pool, 'bank-data/gmat.json');
-ok(`bank-data/gmat.json: 1,360 verified items (${nocalcCount} QR + ${calcCount} DI), chi2=${chi2.toFixed(2)}, maxSkeleton=1, 0 repeats`);
+ok(`bank-data/gmat.json (pure QR): 1,440 verified No-Calc items, chi2=${chi2.toFixed(2)}, maxSkeleton=1, 0 repeats`);
+
+const bankDi = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data/gmatdi.json'), 'utf8'));
+const bankVr = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data/gmatvr.json'), 'utf8'));
+assert.strictEqual(bankDi.pool.length, 1280, `Expected 1280 GMAT DI items, got ${bankDi.pool.length}`);
+assert.strictEqual(bankVr.pool.length, 1280, `Expected 1280 GMAT VR items, got ${bankVr.pool.length}`);
+assert(bankDi.pool.every((q) => q.calc === true), 'All GMAT DI items must have calc=true');
+assert(bankVr.pool.every((q) => q.calc === false), 'All GMAT VR items must have calc=false');
+assert.strictEqual(Red.findRepeats(bankDi.pool).length, 0, 'bank-data/gmatdi.json must have 0 repeats');
+assert.strictEqual(Red.findRepeats(bankVr.pool).length, 0, 'bank-data/gmatvr.json must have 0 repeats');
+for (const [subTr, subExpCh] of [['gmatdi', 8], ['gmatvr', 8]]) {
+  const m2 = JSON.parse(fs.readFileSync(path.join(ROOT, `content/${subTr}/_meta.json`), 'utf8'));
+  assert.strictEqual(m2.chapterOrder.length, subExpCh, `Expected ${subExpCh} chapters in ${subTr}`);
+  const ps2 = JSON.parse(fs.readFileSync(path.join(ROOT, `content/${subTr}/_practice-set.json`), 'utf8'));
+  assert.strictEqual((ps2.items || []).length, 50, `${subTr}/_practice-set.json expected 50 items`);
+  const dl2 = path.join(ROOT, 'public/downloads', subTr);
+  const mf2 = JSON.parse(fs.readFileSync(path.join(dl2, 'manifest.json'), 'utf8'));
+  assert(mf2.filter((m) => !m.isFullExam).length >= subExpCh, `${subTr}: expected >= ${subExpCh} worksheet PDFs`);
+  assert(mf2.filter((m) => m.isFullExam).length >= 20, `${subTr}: expected >= 20 full exams`);
+}
+ok('GMAT DI (1,280 Calc items) & GMAT VR (1,280 No-Calc items) curricula, PDFs, and 20 full exams verified');
 
 // 3. Worksheets & 18 Branded Worksheet PDFs
 const wsDir = path.join(ROOT, 'tools/worksheet_gen/topics/gmat');
@@ -187,9 +207,9 @@ function loadCbtPackItems(packId, expectedCount) {
 }
 
 const prepItems = loadCbtPackItems('prep', 225);
-const examItems = loadCbtPackItems('exams', 820);
+const examItems = loadCbtPackItems('exams', 420);
 assert.strictEqual(Red.findRepeats(prepItems).length, 0, 'CBT Prep pack (225 Qs) must have 0 repeats');
-assert.strictEqual(Red.findRepeats(examItems).length, 0, 'CBT 20-Exams pack (820 Qs) must have 0 repeats');
+assert.strictEqual(Red.findRepeats(examItems).length, 0, 'CBT 20-Exams pack (420 Qs) must have 0 repeats');
 assertCleanCopy(prepItems, 'CBT prep');
 assertCleanCopy(examItems, 'CBT exams');
 
@@ -256,35 +276,42 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'src/scripts/modules/02c-figu
 const renderFig = figWin._renderFig;
 assert(typeof renderFig === 'function', '02c-figures.js must expose _renderFig');
 
-const sampleBox = bank.pool.find((q) => q.figure && q.figure.type === 'boxplot');
+const sampleBox = bankDi.pool.find((q) => q.figure && q.figure.type === 'boxplot');
 const boxHtml = renderFig(sampleBox.figure);
 const b0 = sampleBox.figure.boxes[0];
 assert(boxHtml.includes(String(b0.q1)) && boxHtml.includes(String(b0.med)) && boxHtml.includes(String(b0.q3)),
-  `GMAT boxplot must render actual boxes[0] stats (${b0.q1}/${b0.med}/${b0.q3})`);
+  `GMAT DI boxplot must render actual boxes[0] stats (${b0.q1}/${b0.med}/${b0.q3})`);
 
-const sampleHist = bank.pool.find((q) => q.figure && q.figure.type === 'histogram');
+const sampleHist = bankDi.pool.find((q) => q.figure && q.figure.type === 'histogram');
 const histHtml = renderFig(sampleHist.figure);
 for (const bin of sampleHist.figure.bins) {
   assert(histHtml.includes(String(bin.label)) && histHtml.includes(String(bin.count)),
-    `GMAT histogram must render actual bin ${bin.label}:${bin.count}`);
+    `GMAT DI histogram must render actual bin ${bin.label}:${bin.count}`);
 }
 
-const sampleScat = bank.pool.find((q) => q.figure && q.figure.type === 'scatter' && q.figure.line);
+const sampleScat = bankDi.pool.find((q) => q.figure && q.figure.type === 'scatter' && q.figure.line);
 const scatHtml = renderFig(sampleScat.figure);
-assert(scatHtml.includes('stroke-dasharray="6 3"') && scatHtml.includes('($K)'),
-  'GMAT scatter must render explicit trendline and preserve literal $ inside ($K)');
+assert(
+  scatHtml.includes('stroke-dasharray="6 3"') &&
+  scatHtml.includes(sampleScat.figure.title) &&
+  scatHtml.includes(sampleScat.figure.xlabel) &&
+  scatHtml.includes(sampleScat.figure.ylabel),
+  'GMAT DI scatter must render explicit trendline and actual title/axis labels'
+);
 
-const sampleTbl = bank.pool.find((q) => q.figure && q.figure.type === 'two_way_table');
+const sampleTbl = bankDi.pool.find((q) => q.figure && q.figure.type === 'two_way_table');
 const tblHtml = renderFig(sampleTbl.figure);
 assert(
   tblHtml.includes('class="mfig-table"') &&
   tblHtml.includes(sampleTbl.figure.corner) &&
   tblHtml.includes(sampleTbl.figure.rows[0]) &&
   tblHtml.includes(sampleTbl.figure.cols[0]),
-  'GMAT two_way_table must render corner, row, and column headers'
+  'GMAT DI two_way_table must render corner, row, and column headers'
 );
-const fullExam1Html = fs.readFileSync(path.join(dlDir, 'full-exam-gmat-focus-01-exam.html'), 'utf8');
-assert(fullExam1Html.includes('class="mfig-table"'), 'Printable GMAT Full Exam 1 must render two_way_table using class="mfig-table" (not single-col stub)');
+const gmatDiExamFiles = Array.from({ length: 10 }, (_, i) =>
+  fs.readFileSync(path.join(ROOT, `public/downloads/gmatdi/full-exam-gmatdi-full-exam-${String(i + 1).padStart(2, '0')}-exam.html`), 'utf8')
+);
+assert(gmatDiExamFiles.some((html) => html.includes('class="mfig-table"')), 'Printable GMAT DI Full Exams must render two_way_table using class="mfig-table"');
 
 // Mock exam config & scaling guard
 const mockWin = {
@@ -292,7 +319,7 @@ const mockWin = {
   CSFormatBilingual: (s) => s,
   _renderFig: renderFig,
   renderMathFigure: renderFig,
-  fullExamBank: { gmat: { pool: bank.pool } }
+  fullExamBank: { gmat: { pool: bank.pool }, gmatdi: { pool: bankDi.pool }, gmatvr: { pool: bankVr.pool } }
 };
 const mockSb = {
   window: mockWin,
@@ -319,25 +346,37 @@ const mockSb = {
 };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'src/scripts/modules/17-mock-exam-mode.js'), 'utf8'), mockSb);
 const gmatPaper0 = mockWin.CSMockExamConfig.PAPERS.gmat[0];
-const drawnPaper0 = mockWin.CSMockExamConfig.drawPaperPool(bank.pool, gmatPaper0, null);
-assert.strictEqual(drawnPaper0.length, 41, `Official GMAT CBT must draw 41 items, got ${drawnPaper0.length}`);
-assert.strictEqual(drawnPaper0.filter((q) => q.calc === false).length, 21, 'Official GMAT CBT Section 1 must have 21 No-Calc items');
-assert.strictEqual(drawnPaper0.filter((q) => q.calc === true).length, 20, 'Official GMAT CBT Section 2 must have 20 Calc DI items');
-assert(drawnPaper0.some((q) => q.figure), 'Official GMAT CBT must include figure/chart/table items in Section 2 DI');
+const drawnQr = mockWin.CSMockExamConfig.drawPaperPool(bank.pool, gmatPaper0, null);
+assert.strictEqual(drawnQr.length, 21, `Official GMAT QR CBT must draw 21 items, got ${drawnQr.length}`);
+assert.strictEqual(drawnQr.filter((q) => q.calc === false).length, 21, 'Official GMAT QR CBT must have 21 No-Calc items');
+
+const drawnDi = mockWin.CSMockExamConfig.drawPaperPool(bankDi.pool, mockWin.CSMockExamConfig.PAPERS.gmatdi[0], null);
+assert.strictEqual(drawnDi.length, 20, `Official GMAT DI CBT must draw 20 items, got ${drawnDi.length}`);
+assert.strictEqual(drawnDi.filter((q) => q.calc === true).length, 20, 'Official GMAT DI CBT must allow On-Screen Calculator');
+assert(drawnDi.some((q) => q.figure), 'Official GMAT DI CBT must include figure/chart/table items');
+
+const drawnVr = mockWin.CSMockExamConfig.drawPaperPool(bankVr.pool, mockWin.CSMockExamConfig.PAPERS.gmatvr[0], null);
+assert.strictEqual(drawnVr.length, 23, `Official GMAT VR CBT must draw 23 items, got ${drawnVr.length}`);
+assert.strictEqual(drawnVr.filter((q) => q.calc === false).length, 23, 'Official GMAT VR CBT must have 23 No-Calc items');
 
 const diagSz = mockWin.CSSatAdaptive.scaleCrop({ w: 623, h: 467 }, 'diagram');
 assert(diagSz.w <= 460 && diagSz.h <= 310, `Diagram crop scaling out of bounds: ${JSON.stringify(diagSz)}`);
 
-// Verify GMAT CBT pack inline tables use cs-cbt-tbl class & no inline width:100%
+const diCbtDir = path.join(ROOT, 'public/downloads/gmatdi/bank-packs/cbt');
+const diIdx = JSON.parse(fs.readFileSync(path.join(diCbtDir, 'exams-index.json'), 'utf8'));
+const diShards = Math.ceil(diIdx.total / (diIdx.shardSize || 50));
 let checkedCbtTbls = 0;
-for (const it of prepItems.concat(examItems)) {
-  if (/<table/i.test(it.text || '')) {
-    assert(it.text.includes('class="cs-cbt-tbl"'), 'CBT inline table must use class="cs-cbt-tbl"');
-    assert(!it.text.includes('width:100%'), 'CBT inline table must not hardcode width:100%');
-    checkedCbtTbls++;
+for (let s = 0; s < diShards; s++) {
+  const sh = JSON.parse(fs.readFileSync(path.join(diCbtDir, `exams-${s < 10 ? '0' + s : s}.json`), 'utf8'));
+  for (const it of Object.values(sh.items || {})) {
+    if (/<table/i.test(it.text || '')) {
+      assert(it.text.includes('class="cs-cbt-tbl"'), 'CBT inline table must use class="cs-cbt-tbl"');
+      assert(!it.text.includes('width:100%'), 'CBT inline table must not hardcode width:100%');
+      checkedCbtTbls++;
+    }
   }
 }
-assert(checkedCbtTbls >= 40, `Expected >= 40 GMAT CBT inline tables, checked ${checkedCbtTbls}`);
-ok(`GMAT CBT figures, tables, 2-section simulator (${drawnPaper0.length} Qs) & responsive diagram scaling verified`);
+assert(checkedCbtTbls >= 20, `Expected >= 20 GMAT DI CBT inline tables, checked ${checkedCbtTbls}`);
+ok(`GMAT Focus QR (21 Qs No-Calc), DI (20 Qs Calc + tables/figs), VR (23 Qs No-Calc) CBT simulators verified`);
 
 console.log(`\n✅ All ${passed} GMAT Focus quality & zero-redundancy checks passed.`);

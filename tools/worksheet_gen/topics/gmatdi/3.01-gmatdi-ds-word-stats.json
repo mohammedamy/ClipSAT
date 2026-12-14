@@ -1,0 +1,613 @@
+{
+  "track": "gmatdi",
+  "num": "3.01",
+  "slug": "gmatdi-ds-word-stats",
+  "title": "Data Sufficiency — Percentages, Rates, Overlapping Sets & Statistics",
+  "sub": "GMAT™ Focus Edition · Data Insights · 20 Qs · 45 min · On-Screen Calculator Permitted",
+  "lang": "en",
+  "subtitle": "ClipSAT GMAT™ Focus Data Insights • Unit 3.01 • 30 Problems + Worked Solutions",
+  "sections": [
+    {
+      "heading": "Part I — Foundational Fluency (1–10)",
+      "questions": [
+        {
+          "qtype": "MCQ",
+          "q": "In Helios Manufacturing's Data Insights regional throughput log brief, the Venn diagram tracks staff skills where 55% hold SQL and 50% hold Python. What percent hold both credentials?\n(1) Exactly 5% of staff hold neither SQL nor Python.\n(2) Total workforce in the division equals 200 employees.",
+          "choices": [
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient."
+          ],
+          "correct": 3,
+          "answer": "Percentage overlap uses inclusion-exclusion on 100%: \\(55 + 50 + 5 - 100 = 10\\%\\). Headcount in (2) is irrelevant.",
+          "explanation": "Percentage overlap uses inclusion-exclusion on 100%: \\(55 + 50 + 5 - 100 = 10\\%\\). Headcount in (2) is irrelevant.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "venn",
+            "title": "Meridian: SQL vs Python",
+            "setA": "SQL (55%)",
+            "setB": "Python (50%)",
+            "textA": "?",
+            "textB": "?",
+            "both": "?"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Given the corporate earnings review specifications at Summit Pharma, determine the median across the four charted bars (14, 20, 28, 37) plus one extra reading \\(m\\).\n(1) Additional observation satisfies \\(m \\ge 15\\).\n(2) \\(m \\ge 37\\)",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 2,
+          "answer": "Statement (1) permits \\(m\\) to fall between 20 and 28, changing the median. Statement (2) forces \\(m\\) into the top 2 slots, fixing the 3rd (median) entry at 28.",
+          "explanation": "Statement (1) permits \\(m\\) to fall between 20 and 28, changing the median. Statement (2) forces \\(m\\) into the top 2 slots, fixing the 3rd (median) entry at 28.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "bars",
+            "title": "Summit 4-Bar Log (14-37)",
+            "xlabel": "Quarter",
+            "ylabel": "Shipments (000s)",
+            "bars": [
+              {
+                "label": "Q1",
+                "value": 14
+              },
+              {
+                "label": "Q2",
+                "value": 20
+              },
+              {
+                "label": "Q3",
+                "value": 28
+              },
+              {
+                "label": "Q4",
+                "value": 37
+              }
+            ]
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "While auditing Vanguard Freight's pricing elasticity check metrics, evaluate: From the shipment table, determine the Q1 Domestic count \\(x\\).\n(1) Row 1 sum satisfies \\(x + y = 64\\).\n(2) Proportion of \\(x\\) to \\(y\\) equals \\(3\\) to \\(5\\).",
+          "choices": [
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 0,
+          "answer": "Statement (1) gives sum 64; Statement (2) gives ratio \\(3:5\\). Together \\(x = 64 \\cdot \\frac{3}{8} = 24\\).",
+          "explanation": "Statement (1) gives sum 64; Statement (2) gives ratio \\(3:5\\). Together \\(x = 64 \\cdot \\frac{3}{8} = 24\\).",
+          "difficulty": "easy",
+          "figure": {
+            "type": "two_way_table",
+            "corner": "Quarter",
+            "rows": [
+              "Q1",
+              "Q2"
+            ],
+            "cols": [
+              "Domestic",
+              "Export"
+            ],
+            "data": [
+              [
+                "x",
+                "y"
+              ],
+              [
+                "16",
+                "22"
+              ]
+            ],
+            "caption": "Vanguard Freight Channel Shipment Table"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Suppose Sterling Freightlines runs a cloud utilization audit screen. Based on the certification table, what proportion of South Division personnel hold certification?\n(1) Every 3 Certified workers in South Division match 3 Uncertified workers.\n(2) Grand total staffing across the table stands at 90.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 1,
+          "answer": "Statement (1) gives \\(\\frac{u}{u+w} = \\frac{3}{6}\\) immediately. Statement (2) fixes only \\(u+w\\), not the split.",
+          "explanation": "Statement (1) gives \\(\\frac{u}{u+w} = \\frac{3}{6}\\) immediately. Statement (2) fixes only \\(u+w\\), not the split.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "two_way_table",
+            "corner": "Region",
+            "rows": [
+              "North Division",
+              "South Division"
+            ],
+            "cols": [
+              "Certified",
+              "Uncertified"
+            ],
+            "data": [
+              [
+                "18",
+                "12"
+              ],
+              [
+                "u",
+                "w"
+              ]
+            ],
+            "caption": "Sterling Freightlines Certification Table"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Assessing the facts provided for Delta BioLabs' regional throughput log: Find the exact dollar amount awarded to Operations from the three-team grant.\n(1) Research and Marketing split funds in the ratio \\(3:5\\).\n(2) Marketing to Operations funding proportion is \\(5\\) to \\(6\\).",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 3,
+          "answer": "Combining both ratios determines the full ratio \\(3:5:6\\) and percentages, but without any dollar total or difference, dollar amounts remain unscaled.",
+          "explanation": "Combining both ratios determines the full ratio \\(3:5:6\\) and percentages, but without any dollar total or difference, dollar amounts remain unscaled.",
+          "difficulty": "easy"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "To complete a corporate earnings review check for Veritas Telecom, for the 130 staff shown in the Venn diagram, how many belong to the union of Cloud and Security?\n(1) Count outside both circles in the diagram is 17.\n(2) Cloud enrolls 70 staff, and 43 belong exclusively to Security.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 3,
+          "answer": "(1) subtracts neither: \\(130 - 17 = 113\\). (2) adds set A and B-only: \\(70 + 43 = 113\\). Each alone suffices.",
+          "explanation": "(1) subtracts neither: \\(130 - 17 = 113\\). (2) adds set A and B-only: \\(70 + 43 = 113\\). Each alone suffices.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "venn",
+            "title": "Harbor Cohort (Cloud/Security)",
+            "setA": "Cloud",
+            "setB": "Security",
+            "textA": "?",
+            "textB": "?",
+            "both": "?"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Consider a quarterly capacity audit dataset compiled by Monarch Hospitality. The bar chart shows four recorded readings (16, 22, 30, 39). If a fifth reading \\(m\\) is appended, what is the median of all five readings?\n(1) \\(m \\gt 16\\)\n(2) \\(m \\ge 39\\)",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Statement (1) permits \\(m\\) to fall between 22 and 30, changing the median. Statement (2) forces \\(m\\) into the top 2 slots, fixing the 3rd (median) entry at 30.",
+          "explanation": "Statement (1) permits \\(m\\) to fall between 22 and 30, changing the median. Statement (2) forces \\(m\\) into the top 2 slots, fixing the 3rd (median) entry at 30.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "bars",
+            "title": "Canyon 4-Bar Log (16-39)",
+            "xlabel": "Month",
+            "ylabel": "Orders (000s)",
+            "bars": [
+              {
+                "label": "Jan",
+                "value": 16
+              },
+              {
+                "label": "Feb",
+                "value": 22
+              },
+              {
+                "label": "Mar",
+                "value": 30
+              },
+              {
+                "label": "Apr",
+                "value": 39
+              }
+            ]
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "In Pacific MedTech's Data Insights portfolio allocation screen brief, in the two-way table, Q1 Domestic and Export shipments are \\(x\\) and \\(y\\). What is the exact value of \\(x\\)?\n(1) Sum of Q1 Domestic and Export entries is 36.\n(2) The ratio of \\(x\\) to \\(y\\) is \\(2:4\\).",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Statement (1) gives sum 36; Statement (2) gives ratio \\(2:4\\). Together \\(x = 36 \\cdot \\frac{2}{6} = 12\\).",
+          "explanation": "Statement (1) gives sum 36; Statement (2) gives ratio \\(2:4\\). Together \\(x = 36 \\cdot \\frac{2}{6} = 12\\).",
+          "difficulty": "easy",
+          "figure": {
+            "type": "two_way_table",
+            "corner": "Quarter",
+            "rows": [
+              "Q1",
+              "Q2"
+            ],
+            "cols": [
+              "Domestic",
+              "Export"
+            ],
+            "data": [
+              [
+                "x",
+                "y"
+              ],
+              [
+                "14",
+                "19"
+              ]
+            ],
+            "caption": "Pacific MedTech Channel Shipment Table"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "While auditing Horizon Airlines' clinical cohort screening metrics, evaluate: In the Venn diagram, 60% of staff know CFA and 55% know CPA. What percentage know both?\n(1) The proportion outside both sets in the diagram is 10%.\n(2) Survey sample size totals 240 workers.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 0,
+          "answer": "Percentage overlap uses inclusion-exclusion on 100%: \\(60 + 55 + 10 - 100 = 25\\%\\). Headcount in (2) is irrelevant.",
+          "explanation": "Percentage overlap uses inclusion-exclusion on 100%: \\(60 + 55 + 10 - 100 = 25\\%\\). Headcount in (2) is irrelevant.",
+          "difficulty": "easy",
+          "figure": {
+            "type": "venn",
+            "title": "Stratos: CFA vs CPA",
+            "setA": "CFA (60%)",
+            "setB": "CPA (55%)",
+            "textA": "?",
+            "textB": "?",
+            "both": "?"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Given the supply-network modeling specifications at Canyon Logistics, did the absolute dollar price gain of Product A exceed that of Product B?\n(1) Relative markups equaled 20% on A and 10% on B.\n(2) Initial price of Product B exceeded the initial price of Product A.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 2,
+          "answer": "Product A has the higher % rate (20% > 10%), but Product B has the higher base price. Depending on actual prices, either dollar hike can dominate.",
+          "explanation": "Product A has the higher % rate (20% > 10%), but Product B has the higher base price. Depending on actual prices, either dollar hike can dominate.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "heading": "Part II — Intermediate Analysis (11–20)",
+      "questions": [
+        {
+          "qtype": "MCQ",
+          "q": "Under Kestrel Consulting's Data Insights supply-network modeling rules, determine Printer P total hours to complete 600 catalogs.\n(1) Hourly capacity stands at 50 catalogs.\n(2) In 5 hours, Printer P completes 250 catalogs.",
+          "choices": [
+            "EACH statement ALONE is sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+          ],
+          "correct": 0,
+          "answer": "Both (1) and (2) fix hourly rate \\(50\\text{ catalogs/hr}\\), giving 12 hours independently.",
+          "explanation": "Both (1) and (2) fix hourly rate \\(50\\text{ catalogs/hr}\\), giving 12 hours independently.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "From Summit Pharma's Data Insights treasury liquidity review dossier, answer: Find the overall average speed (in km/h) for a round trip between two hubs along the same road.\n(1) On the first leg, the courier traveled at 55 km/h.\n(2) On the return leg, the courier maintained 75 km/h.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+          ],
+          "correct": 3,
+          "answer": "Round-trip harmonic mean \\(\\frac{2 v_1 v_2}{v_1 + v_2}\\) requires both leg speeds and cancels distance.",
+          "explanation": "Round-trip harmonic mean \\(\\frac{2 v_1 v_2}{v_1 + v_2}\\) requires both leg speeds and cancels distance.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Checking sufficiency inside Pacific MedTech's pricing elasticity check workbook: How many hours do Machines A and B take working together to finish one entire batch?\n(1) Solo completion time for Machine A equals 11 hours.\n(2) Together they produce \\(\\frac{1}{4}\\) of one full batch every 4 hours.",
+          "choices": [
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Statement (1) omits Machine B. Statement (2) scales linearly: completing \\(1/4\\) in 4 hr means 1 full job takes \\(16\\) hr.",
+          "explanation": "Statement (1) omits Machine B. Statement (2) scales linearly: completing \\(1/4\\) in 4 hr means 1 full job takes \\(16\\) hr.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Suppose Argon Chemicals runs a corporate earnings review screen. Find the percentage concentration of solute X in a mixture containing only solute X and water.\n(1) The proportion of solute X to water is \\(5:7\\).\n(2) The blend measures 70 liters altogether.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Percent concentration depends solely on ratio: Statement (1) yields \\(\\frac{5}{12} \\times 100\\%\\); total volume in (2) gives no concentration.",
+          "explanation": "Percent concentration depends solely on ratio: Statement (1) yields \\(\\frac{5}{12} \\times 100\\%\\); total volume in (2) gives no concentration.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "From Northstar Ventures' Data Insights quarterly capacity audit dossier, answer: Of all capital invested across Equities and Bonds only, what percent is held in Equities?\n(1) Equities hold 6 times as much capital as Bonds.\n(2) Ratio of Equities to Bonds matches \\$150 to \\$25.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Both statements fix the exact ratio \\(6:1\\), giving Equity share \\(\\frac{6}{7} \\times 100\\%\\) independently.",
+          "explanation": "Both statements fix the exact ratio \\(6:1\\), giving Equity share \\(\\frac{6}{7} \\times 100\\%\\) independently.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Given the pricing elasticity check specifications at Granite Peak Advisory, what single number equals the median of 4 unequal positive integers?\n(1) The mean of the dataset stands at 16.\n(2) Max minus min across the 4 integers is 8.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 3,
+          "answer": "Let \\(c = 6\\): both \\({6+c, 9+c, 11+c, 14+c}\\) (median 16) and \\({7+c, 8+c, 10+c, 15+c}\\) (median 15) have mean 16 and range 8.",
+          "explanation": "Let \\(c = 6\\): both \\({6+c, 9+c, 11+c, 14+c}\\) (median 16) and \\({7+c, 8+c, 10+c, 15+c}\\) (median 15) have mean 16 and range 8.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "In Delta BioLabs' Data Insights freight tariff calibration brief, an appliance bought at wholesale cost \\(C\\) is marked up and then discounted. What is the dollar profit earned per unit?\n(1) Each unit costs the retailer \\$140.\n(2) Marked price is 125% of cost, then reduced by 20%.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 1,
+          "answer": "(1) omits percent margin; (2) omits dollar base. Combined: \\(\\text{Profit} = 140 \\cdot [1.25 \\cdot 0.80 - 1]\\) is unique.",
+          "explanation": "(1) omits percent margin; (2) omits dollar base. Combined: \\(\\text{Profit} = 140 \\cdot [1.25 \\cdot 0.80 - 1]\\) is unique.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "To complete a supply-network modeling check for Pinnacle Audit, determine the Equity allocation percentage in a two-asset portfolio of Equities and Bonds.\n(1) Capital in Equities equals \\(7\\) times capital in Bonds.\n(2) Allocation maintains \\$210 Equities per \\$30 Bonds.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 2,
+          "answer": "Both statements fix the exact ratio \\(7:1\\), giving Equity share \\(\\frac{7}{8} \\times 100\\%\\) independently.",
+          "explanation": "Both statements fix the exact ratio \\(7:1\\), giving Equity share \\(\\frac{7}{8} \\times 100\\%\\) independently.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "While auditing Atlas Logistics' corporate earnings review metrics, evaluate: A retailer marks up wholesale cost \\(C\\) and applies one clearance discount. Find the unit profit in dollars.\n(1) Original acquisition cost is \\$160.\n(2) Pricing applies a +35% markup followed by a -10% markdown.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+          ],
+          "correct": 3,
+          "answer": "(1) omits percent margin; (2) omits dollar base. Combined: \\(\\text{Profit} = 160 \\cdot [1.35 \\cdot 0.90 - 1]\\) is unique.",
+          "explanation": "(1) omits percent margin; (2) omits dollar base. Combined: \\(\\text{Profit} = 160 \\cdot [1.35 \\cdot 0.90 - 1]\\) is unique.",
+          "difficulty": "medium"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Assessing the facts provided for NovaGrid Utilities' freight tariff calibration: Drawing two items sequentially without replacement from a red-and-blue lot, what is P(both red)?\n(1) Every 3 red chips correspond to 5 blue chips.\n(2) The bin holds exactly 32 chips altogether.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+          ],
+          "correct": 3,
+          "answer": "Without replacement, \\(\\frac{R(R-1)}{N(N-1)}\\) depends on actual counts, not ratio alone. Together \\(R = 12\\) and \\(N = 32\\) fix the probability.",
+          "explanation": "Without replacement, \\(\\frac{R(R-1)}{N(N-1)}\\) depends on actual counts, not ratio alone. Together \\(R = 12\\) and \\(N = 32\\) fix the probability.",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "heading": "Part III — Advanced Exam Mastery (21–30)",
+      "questions": [
+        {
+          "qtype": "MCQ",
+          "q": "Checking sufficiency inside Stratos Aerospace's supply-network modeling workbook: Find the exact average of a sequence of 7 consecutive integers.\n(1) First integer in the run is 25.\n(2) Final integer in the run is 31.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Any single endpoint fixes all 7 consecutive integers, giving mean \\(28\\) independently.",
+          "explanation": "Any single endpoint fixes all 7 consecutive integers, giving mean \\(28\\) independently.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Consider a treasury liquidity review dataset compiled by Atlas Logistics. Operating at a constant hourly rate, how many hours does Printer P take to produce 900 catalogs?\n(1) Production rate equals 75 catalogs each hour.\n(2) Over 6 hours at steady rate, output reaches 450 catalogs.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+          ],
+          "correct": 2,
+          "answer": "Both (1) and (2) fix hourly rate \\(75\\text{ catalogs/hr}\\), giving 12 hours independently.",
+          "explanation": "Both (1) and (2) fix hourly rate \\(75\\text{ catalogs/hr}\\), giving 12 hours independently.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Within Beacon Finance's treasury liquidity review model, determine sufficiency to answer: Last quarter both Product A and Product B increased in price. Did Product A increase by more dollars than Product B?\n(1) Product A rose 45% while Product B rose 20%.\n(2) Prior to the increase, Product B had a higher price than Product A.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 2,
+          "answer": "Product A has the higher % rate (45% > 20%), but Product B has the higher base price. Depending on actual prices, either dollar hike can dominate.",
+          "explanation": "Product A has the higher % rate (45% > 20%), but Product B has the higher base price. Depending on actual prices, either dollar hike can dominate.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Consider a freight tariff calibration dataset compiled by Orion Cloud Services. An equity index rose by \\(p\\%\\) in Year 1 and fell by \\(q\\%\\) in Year 2. What was the net percentage change over the two years?\n(1) Initial price stood at \\$550.\n(2) Growth rate equals 30% and decline rate equals 20%.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient."
+          ],
+          "correct": 1,
+          "answer": "Net percentage change \\((1 + p/100)(1 - q/100) - 1\\) cancels the initial base; only Statement (2) fixes both rates.",
+          "explanation": "Net percentage change \\((1 + p/100)(1 - q/100) - 1\\) cancels the initial base; only Statement (2) fixes both rates.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Assessing the facts provided for Sapphire Partners' portfolio allocation screen: If each measurement in dataset S shifts upward by +19 to yield T, what is the standard deviation of T?\n(1) The standard deviation of dataset S is 7.\n(2) Mean reading of S stands at 85.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 2,
+          "answer": "Adding a constant +19 shifts all points uniformly without changing spread, so \\(\\text{SD}(T) = \\text{SD}(S) = 7\\).",
+          "explanation": "Adding a constant +19 shifts all points uniformly without changing spread, so \\(\\text{SD}(T) = \\text{SD}(S) = 7\\).",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "While auditing Crestview Capital's cloud utilization audit metrics, evaluate: Group X has arithmetic mean 84 and Group Y has mean 99. Find the headcount ratio of X to Y.\n(1) There are 225 total members across both teams.\n(2) Pooling both cohorts yields an exact mean of 94.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient."
+          ],
+          "correct": 3,
+          "answer": "Total headcount in (1) gives no split. Statement (2) fixes the seesaw ratio \\(( 99 - 94 ) : ( 94 - 84 )\\) uniquely.",
+          "explanation": "Total headcount in (1) gives no split. Statement (2) fixes the seesaw ratio \\(( 99 - 94 ) : ( 94 - 84 )\\) uniquely.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "To complete a clinical cohort screening check for Stratos Aerospace, determine total hours required when Machines A and B operate concurrently on the task.\n(1) Alone, Machine A needs 13 hours for the job.\n(2) Combined output over 3 hours equals \\(\\frac{1}{6}\\) of the job.",
+          "choices": [
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 2,
+          "answer": "Statement (1) omits Machine B. Statement (2) scales linearly: completing \\(1/6\\) in 3 hr means 1 full job takes \\(18\\) hr.",
+          "explanation": "Statement (1) omits Machine B. Statement (2) scales linearly: completing \\(1/6\\) in 3 hr means 1 full job takes \\(18\\) hr.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "Given the pricing elasticity check specifications at Atlas Logistics, consulting the table, find the exact share of South Division employees classified as Certified.\n(1) Unknown counts satisfy \\(\\frac{u}{w} = \\frac{3}{3}\\).\n(2) Total employees across both divisions in the table equal 150.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient."
+          ],
+          "correct": 3,
+          "answer": "Statement (1) gives \\(\\frac{u}{u+w} = \\frac{3}{6}\\) immediately. Statement (2) fixes only \\(u+w\\), not the split.",
+          "explanation": "Statement (1) gives \\(\\frac{u}{u+w} = \\frac{3}{6}\\) immediately. Statement (2) fixes only \\(u+w\\), not the split.",
+          "difficulty": "hard",
+          "figure": {
+            "type": "two_way_table",
+            "corner": "Region",
+            "rows": [
+              "North Division",
+              "South Division"
+            ],
+            "cols": [
+              "Certified",
+              "Uncertified"
+            ],
+            "data": [
+              [
+                "30",
+                "18"
+              ],
+              [
+                "u",
+                "w"
+              ]
+            ],
+            "caption": "Atlas Logistics Certification Table"
+          }
+        },
+        {
+          "qtype": "MCQ",
+          "q": "In Argon Chemicals' Data Insights treasury liquidity review brief, senior analysts average 82 points and junior analysts average 97 points. What is the ratio of senior to junior analysts?\n(1) Overall headcount stands at 210.\n(2) The pooled arithmetic mean across both groups together is 87.",
+          "choices": [
+            "Statement (1) ALONE is sufficient, but Statement (2) alone is not sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 2,
+          "answer": "Total headcount in (1) gives no split. Statement (2) fixes the seesaw ratio \\(( 97 - 87 ) : ( 87 - 82 )\\) uniquely.",
+          "explanation": "Total headcount in (1) gives no split. Statement (2) fixes the seesaw ratio \\(( 97 - 87 ) : ( 87 - 82 )\\) uniquely.",
+          "difficulty": "hard"
+        },
+        {
+          "qtype": "MCQ",
+          "q": "From Meridian Analytics' Data Insights portfolio allocation screen dossier, answer: Determine the arithmetic mean across 7 consecutive whole numbers.\n(1) The smallest of the 7 integers is 28.\n(2) Final integer in the run is 34.",
+          "choices": [
+            "Statement (2) ALONE is sufficient, but Statement (1) alone is not sufficient.",
+            "EACH statement ALONE is sufficient.",
+            "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.",
+            "Statements (1) and (2) TOGETHER are NOT sufficient."
+          ],
+          "correct": 1,
+          "answer": "Any single endpoint fixes all 7 consecutive integers, giving mean \\(31\\) independently.",
+          "explanation": "Any single endpoint fixes all 7 consecutive integers, giving mean \\(31\\) independently.",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  ]
+}

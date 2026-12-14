@@ -1,6 +1,6 @@
 {
   "id": "gmat-counting-probability-stats",
-  "chapterNumber": "5",
+  "chapterNumber": "8",
   "title": {
     "en": "Combinatorics, Probability, Overlapping Sets & Statistics",
     "ar": "التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي"
@@ -9,7 +9,7 @@
     "variant": "category",
     "className": "sat-tag",
     "badgeClassName": "sat-wt",
-    "emoji": "📊",
+    "emoji": "📐",
     "category": "Quantitative Reasoning · Combinatorics & Stats",
     "weightBadge": "~16% of QR · No Calc",
     "topics": [
@@ -37,7 +37,7 @@
         },
         "body": {
           "en": "<p>Two sets: \\(\\text{Total} = |A| + |B| - |A\\cap B| + \\text{Neither}\\). Probability complement: \\(P(\\text{at least one}) = 1 - P(\\text{none})\\).</p>",
-          "ar": "<p>في المجموعتين المتداخلتين: الإجمالي يساوي الأول + الثاني − المشترك + لا شيء، وفي الاحتمالات احتمال واحد على الأقل يساوي \\(1 - P(\\text{لا شيء})\\).</p>"
+          "ar": "<p>في المجموعتين المتداخلتين: الإجمالي يساوي الأول + الثاني − المشترك + لا شيء، وفي الاحتمالات احتمال واحد على الأقل يساوي \\(1 - P(\\text{none})\\).</p>"
         }
       },
       {
@@ -556,17 +556,73 @@
         ]
       },
       {
+        "kind": "cards",
+        "heading": "Key Formulas & Strategy Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Permutation vs Combination",
+              "ar": "التباديل مقابل التوافيق"
+            },
+            "value": {
+              "en": "Order matters: P(n,r) = n!/(n-r)!; order ignored: C(n,r) = n!/[r!(n-r)!].",
+              "ar": "الترتيب مهم في التباديل ومُهمل في التوافيق."
+            }
+          },
+          {
+            "label": {
+              "en": "Complement At-Least-One",
+              "ar": "احتمال واحد على الأقل"
+            },
+            "value": {
+              "en": "P(at least one) = 1 - P(none) avoids summing multiple disjoint cases.",
+              "ar": "احتمال حدوث واحد على الأقل يساوي ١ ناقص احتمال عدم وقوع أي شيء."
+            }
+          },
+          {
+            "label": {
+              "en": "Repeated Letters & Circle",
+              "ar": "التكرار والدائرة"
+            },
+            "value": {
+              "en": "Indistinguishable swaps divide k!; circular seats with n items give (n - 1)!.",
+              "ar": "نقسم على مضروب التكرار، والترتيب الدائري لـ n عنصراً يساوي (n-1)!."
+            }
+          },
+          {
+            "label": {
+              "en": "Linear Rescaling on Spread",
+              "ar": "التحويل الخطي للتشتت"
+            },
+            "value": {
+              "en": "Adding +c leaves SD/IQR invariant; scaling by k multiplies SD and IQR by |k|.",
+              "ar": "الجمع يترك الانحراف ثابتاً والضرب في k يضرب الانحراف في |k|."
+            }
+          },
+          {
+            "label": {
+              "en": "Bayes 1,000-Grid Setup",
+              "ar": "جدول ١٬٠٠٠ لبايز"
+            },
+            "value": {
+              "en": "Convert % trees onto 1,000 concrete items to divide target share over row.",
+              "ar": "حوّل النسب الشرطية إلى ١٬٠٠٠ عنصر افتراضي لتبسيط احتمال بايز."
+            }
+          }
+        ]
+      },
+      {
         "kind": "seeAlso",
         "links": [
           {
-            "label": "Table Analysis & Graphics Interpretation",
-            "chapterId": "gmat-table-graphics-di",
+            "label": "Word Problems, Venn Sets & Systems",
+            "chapterId": "gmat-word-problems-sets",
             "trackId": "gmat"
           },
           {
-            "label": "Data Sufficiency Logic",
-            "chapterId": "gmat-data-sufficiency",
-            "trackId": "gmat"
+            "label": "GMAT™ Focus Data Insights (DI)",
+            "chapterId": "gmatdi-about",
+            "trackId": "gmatdi"
           }
         ]
       }

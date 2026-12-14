@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: gmatvr
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/gmatvr/"
+enAltPath: "/gmatvr/"
+arAltPath: "/ar/gmatvr/"
+title: "GMAT™ Focus — Verbal Reasoning Syllabus · ClipSAT"
+description: "Complete GMAC Verbal Reasoning prep (CR & RC only, Sentence Correction retired): 8 bilingual units, 50 practice items, and 1,280 verified items."
+keywords: "GMAT Focus,Verbal Reasoning,Critical Reasoning,Reading Comprehension,Boldface,Negation Test"
+---
+{% set trackData = migratedContent.gmatvr %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'gmatvr-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '📘' %}
+{% set testGeneratorId = 'gmatvr-testgen' %}
+{% set downloadsId = 'gmatvr-downloads' %}
+<main id="view-gmatvr" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'gmatvr-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'gmatvr-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

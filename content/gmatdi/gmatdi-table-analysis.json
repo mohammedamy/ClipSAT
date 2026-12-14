@@ -1,0 +1,721 @@
+{
+  "id": "gmatdi-table-analysis",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Table Analysis — Sortable Multi-Column Tables, Weighted Averages & Conditionals",
+    "ar": "تحليل الجداول — الجداول القابلة للفرز والمتوسطات الموزونة والشروط المركبة"
+  },
+  "railLabel": {
+    "en": "4. Table Analysis",
+    "ar": "٤. تحليل الجداول"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Insights · Table Analysis",
+    "weightBadge": "~14% of DI · Calc Allowed",
+    "topics": [
+      "Dynamic Column Sorting",
+      "Median vs Mean Traps",
+      "Weighted Share vs Unweighted",
+      "Conditional Row Filtering"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>How Table Analysis (TA) Works on GMAT™ Focus:</strong> Table Analysis presents a spreadsheet-like table (typically 8–15 rows and 4–6 columns) with a clickable <strong>Sort By</strong> dropdown, paired with three dichotomous statements (<em>Yes/No</em>, <em>True/False</em>, or <em>Supported/Not Supported</em>). Because all three statements must be right for credit, treat each statement as an independent verification gate rather than rushing through a composite hunch.</p>",
+          "ar": "<p><strong>آلية عمل تحليل الجداول (TA) في GMAT™ Focus:</strong> يعرض السؤال جدول بيانات يشبه الجداول الإلكترونية (من ٨ إلى ١٥ صفاً و٤ إلى ٦ أعمدة) مزوداً بقائمة <strong>فرز حسب العمود</strong>، ويطلب التحقق من ثلاث عبارات مستقلة (<em>نعم/لا</em> أو <em>صحيح/غير صحيح</em>). ونظراً لاشتراط صحة العبارات الثلاث معاً لنيل الدرجة، تعامل مع كل عبارة كاختبار مستقل دون تسرع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Median Rank & Conditional Subset Protocol",
+          "ar": "● قاعدة رتبة الوسيط وبروتوكول تصفية المجموعات الفرعية"
+        },
+        "body": {
+          "en": "<p>For \\(N\\) sorted rows, the median sits at position \\(\\frac{N + 1}{2}\\) if \\(N\\) is odd, and equals the average of positions \\(\\frac{N}{2}\\) and \\(\\frac{N}{2} + 1\\) if \\(N\\) is even. On conditional subset prompts, count qualifying rows \\(k\\) carefully before locating rank \\(\\frac{k+1}{2}\\).</p>",
+          "ar": "<p>لجدول من \\(N\\) صفاً مرتباً، يقع الوسيط في الرتبة \\(\\frac{N+1}{2}\\) إذا كان العدد فردياً، أو متوسط الرتبتين الوسطيين إذا كان زوجياً. وعند وجود شرط تصفية احصِر عدد الصفوف المطابقة \\(k\\) أولاً قبل تحديد موقع الوسيط.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "grouped_bar",
+          "title": "Regional Share vs. Unweighted vs. Weighted Margin (%)",
+          "categories": [
+            "Region North",
+            "Region South",
+            "Unweighted Mean",
+            "Weighted True"
+          ],
+          "series": [
+            {
+              "name": "Margin (%)",
+              "values": [
+                24,
+                12,
+                18,
+                14
+              ]
+            },
+            {
+              "name": "Volume Share (%)",
+              "values": [
+                17,
+                83,
+                50,
+                100
+              ]
+            }
+          ]
+        },
+        "caption": {
+          "en": "Because Region South carries 83% of total volume at 12% margin, the true weighted margin (14%) sits far below the unweighted midpoint (18%).",
+          "ar": "بما أن المنطقة الجنوبية تمثل ٨٣٪ من الحجم بهامش ١٢٪، فإن الهامش الموزون الحقيقي (١٤٪) ينخفض كثيراً عن المتوسط الحسابي البسيط (١٨٪)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Sorting for Medians, Ranks &amp; Extremes in Two Seconds:</strong> Sorting the target column puts the minimum at row 1, maximum at row \\(N\\), and median directly at rank \\(\\frac{N+1}{2}\\) (or midpoint of \\(\\frac{N}{2}\\) and \\(\\frac{N}{2}+1\\) for even \\(N\\)) without touching the calculator. When a statement tests a <em>conditional subset</em> (e.g., \"Among firms with Revenue \\(\\ge \\$50\\text{M}\\), the median margin exceeds 12%\"), sort first by the filter column (Revenue) to isolate qualifying rows, or mentally mark qualifying rows after sorting by Margin.</p>",
+          "ar": "<p><strong>استخدام الفرز لاستخراج الوسيط والترتيب فوراً:</strong> عند فرز العمود المطلوب تظهر القيمة الصغرى في الصف الأول والعظمى في الأخير والوسيط مباشرة في المنتصف دون استخدام الآلة الحاسبة. وإذا قُيدت العبارة بمجموعة فرعية مشروطة، افرز أولاً حسب عمود الشرط أو حدّد الصفوف المطابقة بعد الفرز حسب المقياس المستهدف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Simpson & Weighted-Aggregate Bounds Theorem",
+          "ar": "📐 نظرية حدود المتوسط الموزون وتأثير الأوزان"
+        },
+        "body": {
+          "en": "<p>The true aggregate rate \\(\\frac{\\sum w_i r_i}{\\sum w_i}\\) always lies strictly between \\(\\min(r_i)\\) and \\(\\max(r_i)\\), pulled closer to the rate carrying the largest weight \\(w_i\\). Use this bound to settle \"Does the overall average exceed 18%?\" visually when large-volume rows all sit on one side of 18%.</p>",
+          "ar": "<p>يقع المعدل الكلي الموزون دائماً بين أصغر وأكبر نسبة فردية منجذباً نحو الصفوف ذات الحجم الأكبر؛ ويكفي هذا التقدير لحسم عبارات المقارنة مثل «هل يتجاوز الإجمالي ١٨٪؟» دون حساب تفصيلي عندما تتجمع الأحجام الكبيرة في جهة واحدة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Table Weighted Aggregate & Median Drift Simulator",
+          "ar": "⊙ مستكشف · مقارنة المتوسط الموزون والوسيط في تحليل الجداول"
+        },
+        "canvasId": "gmatdiTableCanvas",
+        "ariaLabel": {
+          "en": "Interactive Table Analysis weighted average and outlier median simulator",
+          "ar": "مستكشف تفاعلي لأثر الأوزان والقيم الشاذة في الجداول"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiTableDataBtn",
+          "panelId": "gmatdiTableDataPanel",
+          "descId": "gmatdiTableDataDesc",
+          "rowsId": "gmatdiTableDataRows",
+          "caption": {
+            "en": "Group volume weights, unweighted average, weighted true rate, and median gap",
+            "ar": "بيانات الأوزان ومقارنة المتوسط البسيط والموزون والوسيط"
+          },
+          "columns": [
+            {
+              "en": "Table Metric",
+              "ar": "مقياس الجدول"
+            },
+            {
+              "en": "Computed Result",
+              "ar": "النتيجة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiTblWeight",
+            "label": {
+              "en": "High-Margin Unit Share <b>\\(w_1 =\\)</b>",
+              "ar": "وزن الفئة الأعلى هامشاً <b>\\(w_1 =\\)</b>"
+            },
+            "min": 10,
+            "max": 90,
+            "value": 20,
+            "step": 10,
+            "valueDisplayId": "gmatdiTblWeightV",
+            "valueDisplay": "20%",
+            "ariaLabel": {
+              "en": "Weight share of the 25% margin group",
+              "ar": "نسبة حجم المجموعة الأولى"
+            }
+          },
+          {
+            "id": "gmatdiTblOut",
+            "label": {
+              "en": "Outlier Row Value <b>\\(x_{\\max} =\\)</b>",
+              "ar": "القيمة الطرفية العليا <b>\\(x_{\\max} =\\)</b>"
+            },
+            "min": 25,
+            "max": 75,
+            "value": 45,
+            "step": 5,
+            "valueDisplayId": "gmatdiTblOutV",
+            "valueDisplay": "45%",
+            "ariaLabel": {
+              "en": "Maximum row percentage in table",
+              "ar": "أعلى قيمة في الجدول"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiTblTrue",
+            "label": {
+              "en": "Weighted Aggregate",
+              "ar": "المتوسط الموزون الحقيقي"
+            },
+            "colorClass": "indigo",
+            "value": "13.0%"
+          },
+          {
+            "id": "gmatdiTblNaive",
+            "label": {
+              "en": "Unweighted Mean (Trap)",
+              "ar": "المتوسط البسيط (فخ)"
+            },
+            "colorClass": "amber",
+            "value": "17.5%"
+          },
+          {
+            "id": "gmatdiTblMed",
+            "label": {
+              "en": "Sorted Row Median",
+              "ar": "وسيط الصفوف المرتبة"
+            },
+            "value": "16.0%"
+          }
+        ],
+        "note": {
+          "en": "Contrast the Weighted Aggregate against the naive Unweighted Mean: as w₁ diverges from 50%, unweighted averaging systematically misstates overall table performance.",
+          "ar": "قارن المتوسط الموزون بالمتوسط البسيط المضلّل؛ كلما ابتعدت نسبة الوزن عن ٥٠٪ ازداد خطأ المتوسط غير الموزون."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Sorted Median Locator Across 7 Plant Defect Rates (%)",
+          "xlabel": "Sorted Rank (Lowest -> Highest)",
+          "ylabel": "Defect Rate (%)",
+          "bars": [
+            {
+              "label": "R1 (1.2%)",
+              "value": 1.2
+            },
+            {
+              "label": "R2 (1.8%)",
+              "value": 1.8
+            },
+            {
+              "label": "R3 (2.1%)",
+              "value": 2.1
+            },
+            {
+              "label": "R4 Med (2.6%)",
+              "value": 2.6,
+              "highlight": true
+            },
+            {
+              "label": "R5 (3.4%)",
+              "value": 3.4
+            },
+            {
+              "label": "R6 (4.0%)",
+              "value": 4
+            },
+            {
+              "label": "R7 (5.8%)",
+              "value": 5.8
+            }
+          ]
+        },
+        "caption": {
+          "en": "Sorting isolates rank 4 of 7 (2.6%) immediately; note how the R7 outlier (5.8%) raises the mean to 2.99% above the median.",
+          "ar": "الفرز يكشف الوسيط في الترتيب الرابع من سبعة (٢٫٦٪) مباشرة، بينما ترفع القيمة المتطرفة الأخيرة المتوسط فوق الوسيط."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Unweighted Row Average vs. True Weighted Ratio Trap:</strong> The single deadliest Table Analysis distractor replaces a ratio-of-totals with a simple unweighted column mean. If Region A achieved 20% defect rate on 100 units and Region B achieved 10% defect rate on 900 units, the true enterprise defect rate is \\(\\frac{20 + 90}{1000} = 11\\%\\)—NOT the unweighted mean \\(15\\%\\)! Whenever a column contains percentages, rates, or averages, check row weights (volume, revenue, headcount) before computing any aggregate.</p>",
+          "ar": "<p><strong>فخ المتوسط البسيط مقابل المتوسط الموزون:</strong> أخطر فخ في تحليل الجداول هو جمع نسب مئوية أو معدلات عبر الصفوف ثم قسمتها على عدد الصفوف بدلاً من وزن كل صف بحجمه أو إيراده الفعلي. فإذا كانت نسبة العيوب ٢٠٪ في ١٠٠ وحدة و١٠٪ في ٩٠٠ وحدة، فالنسبة الكلية هي ١١٪ وليست ١٥٪.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Reverse-Order Statement Triage",
+          "ar": "💡 ترتيب التحقق الذكي من العبارات الثلاث"
+        },
+        "body": {
+          "en": "<p>Scan the 3 Yes/No statements before sorting: tackle quick threshold/median/max statements first (1 sort + visual scan = 20 s), and save heavy weighted-mean or multi-condition statements for last—using estimation before opening the calculator.</p>",
+          "ar": "<p>اقرأ العبارات الثلاث قبل الفرز: ابدأ بالعبارات السريعة التي تقيس الوسيط أو القيمة القصوى بفرز واحد خلال ٢٠ ثانية، وأخّر حسابات المتوسط الموزون المعقدة مستعيناً بالتقدير قبل الحاسبة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Units, Percent-Sign & \"Per-1,000\" Column Scale Traps",
+          "ar": "⚠️ فخ اختلاف الوحدات ومقاييس الأعمدة داخل الجدول"
+        },
+        "body": {
+          "en": "<p>GMAT tables routinely label one column <em>Revenue ($M)</em>, the next <em>Headcount (000s)</em>, and another <em>Margin (%)</em>. Computing Revenue per Employee without scaling \\(10^6 / 10^3\\) produces a 1,000× error; always read column headers in full before dividing.</p>",
+          "ar": "<p>كثيراً ما تجمع الجداول أعمدة بمقاييس مختلفة كالإيرادات بالملايين وعدد الموظفين بالآلاف والهامش بالنسبة المئوية؛ اقرأ رؤوس الأعمدة والوحدات بدقة قبل أي عملية قسمة لتفادي أخطاء المعاملات العشرية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Why Unweighted Percentage Averages Fail",
+          "ar": "◆ برهان خطأ أخذ المتوسط البسيط للنسب المئوية"
+        },
+        "body": {
+          "en": "<p>Let Group 1 have rate \\(r_1 = a_1/b_1\\) and Group 2 have rate \\(r_2 = a_2/b_2\\). The combined rate is \\(\\frac{a_1 + a_2}{b_1 + b_2} = \\frac{b_1}{b_1+b_2}r_1 + \\frac{b_2}{b_1+b_2}r_2\\), which equals \\(\\frac{r_1 + r_2}{2}\\) iff \\(b_1 = b_2\\) (identical denominators).</p>",
+          "ar": "<p>المعدل المجمّع لنسبتين يساوي متوسطهما البسيط فقط عند تساوي المقامين \\(b_1 = b_2\\)، وفيما عدا ذلك يميل المعدل الكلي نحو المجموعة صاحبة المقام الأكبر وفق نسبة الأوزان.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Sample Multi-Column Table Analysis Reference Dataset (7 Fulfillment Hubs)",
+          "ar": "نموذج جدول بيانات متعدد الأعمدة (٧ مراكز توزيع) للتدريب على الفرز والتصفية"
+        },
+        "columns": [
+          {
+            "en": "Hub",
+            "ar": "المركز"
+          },
+          {
+            "en": "Orders (000s)",
+            "ar": "الطلبات (بالألف)"
+          },
+          {
+            "en": "On-Time (%)",
+            "ar": "التسليم بالموعد (%)"
+          },
+          {
+            "en": "Unit Cost ($)",
+            "ar": "تكلفة الوحدة ($)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "North",
+              "ar": "الشمال"
+            },
+            {
+              "en": "40",
+              "ar": "٤٠"
+            },
+            {
+              "en": "92%",
+              "ar": "٩٢٪"
+            },
+            {
+              "en": "14.00",
+              "ar": "١٤٫٠٠"
+            }
+          ],
+          [
+            {
+              "en": "West",
+              "ar": "الغرب"
+            },
+            {
+              "en": "25",
+              "ar": "٢٥"
+            },
+            {
+              "en": "88%",
+              "ar": "٨٨٪"
+            },
+            {
+              "en": "16.50",
+              "ar": "١٦٫٥٠"
+            }
+          ],
+          [
+            {
+              "en": "Central",
+              "ar": "الوسط"
+            },
+            {
+              "en": "50",
+              "ar": "٥٠"
+            },
+            {
+              "en": "95%",
+              "ar": "٩٥٪"
+            },
+            {
+              "en": "12.20",
+              "ar": "١٢٫٢٠"
+            }
+          ],
+          [
+            {
+              "en": "South",
+              "ar": "الجنوب"
+            },
+            {
+              "en": "15",
+              "ar": "١٥"
+            },
+            {
+              "en": "80%",
+              "ar": "٨٠٪"
+            },
+            {
+              "en": "18.00",
+              "ar": "١٨٫٠٠"
+            }
+          ],
+          [
+            {
+              "en": "East",
+              "ar": "الشرق"
+            },
+            {
+              "en": "30",
+              "ar": "٣٠"
+            },
+            {
+              "en": "90%",
+              "ar": "٩٠٪"
+            },
+            {
+              "en": "15.00",
+              "ar": "١٥٫٠٠"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Table Analysis — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "Sort-First Median Extraction",
+              "ar": "استخراج الوسيط بالفرز الفوري"
+            },
+            "value": {
+              "en": "Sort the target column ascending; median sits at row (N + 1)/2 for odd N or mean of middle two.",
+              "ar": "افرز العمود المستهدف تصاعدياً ليظهر الوسيط مباشرة في الصف الأوسط دون حساب يدوي."
+            }
+          },
+          {
+            "label": {
+              "en": "Weighted vs Unweighted Trap",
+              "ar": "فخ المتوسط الموزون مقابل البسيط"
+            },
+            "value": {
+              "en": "Never average a percentage column directly unless every row shares the exact same denominator.",
+              "ar": "لا تجمع أعمدة النسب المئوية وتقسم على عدد الصفوف إلا إذا تساوت أحجام المقامات في جميع الصفوف."
+            }
+          },
+          {
+            "label": {
+              "en": "Three-Gate All-or-Nothing Rule",
+              "ar": "قاعدة صحة العبارات الثلاث معاً"
+            },
+            "value": {
+              "en": "TA awards zero credit for 2 of 3 correct; verify every Yes/No prompt independently.",
+              "ar": "يتطلب سؤال تحليل الجدول صحة العبارات الثلاث جميعها؛ فلا تتهاون في أي عبارة منفردة."
+            }
+          },
+          {
+            "label": {
+              "en": "Conditional Row Filtering",
+              "ar": "تصفية الصفوف المشروطة"
+            },
+            "value": {
+              "en": "Filter qualifying rows by the stem condition BEFORE counting ranks for median or range.",
+              "ar": "استبعد الصفوف غير المطابقة للشرط المذكور قبل حساب الوسيط أو المدى أو المجموع الفرعي."
+            }
+          },
+          {
+            "label": {
+              "en": "Unit Scale Verification",
+              "ar": "مراجعة وحدات الأعمدة"
+            },
+            "value": {
+              "en": "Check whether column values are reported in thousands (000s), millions ($M), or percentages.",
+              "ar": "تأكد من قراءة رأس العمود (بالألف أو بالمليون أو نسبة مئوية) قبل إجراء أي قسمة أو مقارنة."
+            }
+          },
+          {
+            "label": {
+              "en": "Correlation Direction via Sort",
+              "ar": "كشف الارتباط الطردي والعكسي بالفرز"
+            },
+            "value": {
+              "en": "Sort by Column X ascending and scan Column Y visually to spot monotonic alignment or exceptions.",
+              "ar": "افرز حسب العمود الأول وراقب تزايد أو تناقص العمود الثاني لاكتشاف الارتباط أو الاستثناءات فوراً."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 — Conditional Median Inside Sorted Subset",
+          "ar": "مثال محلول ٤.١ — الوسيط لمجموعة فرعية مشروطة"
+        },
+        "problem": {
+          "en": "Using the 5-hub reference table above (Orders: 40, 25, 50, 15, 30; On-Time: 92%, 88%, 95%, 80%, 90%), find the median On-Time % among hubs handling <strong>at least 30,000 orders</strong>.",
+          "ar": "من جدول مراكز التوزيع (الطلبات بالألف: ٤٠، ٢٥، ٥٠، ١٥، ٣٠؛ والالتزام بالمواعيد: ٩٢٪، ٨٨٪، ٩٥٪، ٨٠٪، ٩٠٪)، أوجد وسيط نسبة الالتزام للمراكز التي تعالج <strong>٣٠ ألف طلب فأكثر</strong>."
+        },
+        "solution": {
+          "en": "Qualifying hubs (\\(\\ge 30\\)): East (30k, 90%), North (40k, 92%), Central (50k, 95%). Three values sorted: \\(90\\%, \\mathbf{92\\%}, 95\\%\\). Median = <strong>92%</strong>.",
+          "ar": "المراكز المطابقة للشرط (٣٠ فأكثر) هي الشرق (٩٠٪) والشمال (٩٢٪) والوسط (٩٥٪)؛ فالوسيط بين الثلاثة هو <strong>٩٢٪</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 — Weighted vs. Unweighted Unit Cost",
+          "ar": "مثال محلول ٤.٢ — مقارنة التكلفة الموزونة بالمتوسط البسيط"
+        },
+        "problem": {
+          "en": "A shipping log records Hub A (100 crates at \\$12/crate) and Hub B (300 crates at \\$20/crate). Determine whether the true mean cost per crate exceeds the unweighted hub average (\\$16).",
+          "ar": "شحن المركز أ ١٠٠ صندوق بتكلفة ١٢ دولاراً للصندوق، والمركز ب ٣٠٠ صندوق بتكلفة ٢٠ دولاراً للصندوق. هل يتجاوز المتوسط الموزون الفعلي للتكلفة المتوسط البسيط (١٦ دولاراً)؟"
+        },
+        "solution": {
+          "en": "Total cost \\(= 100(12) + 300(20) = 1200 + 6000 = \\$7,200\\) across 400 crates, giving <strong>\\$18.00/crate</strong> (Yes, exceeds \\$16 because Hub B carries 75% of total volume).",
+          "ar": "إجمالي التكلفة ٧٢٠٠ دولار على ٤٠٠ صندوق، أي <strong>١٨ دولاراً للصندوق</strong> وهو أعلى من المتوسط البسيط (١٦ دولاراً) لثقل وزن المركز ب."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 — Multi-Column Threshold Filtering",
+          "ar": "مثال محلول ٤.٣ — التصفية بشرطين متزامنين"
+        },
+        "problem": {
+          "en": "In a vendor table of 6 suppliers, only those with Lead Time \\(\\le 5\\) days AND Defect Rate \\(\\lt 2.0\\%\\) earn Tier-1 status. Supplier data (Lead, Defect, Spend): S1 (4d, 1.5%, \\$40K), S2 (6d, 1.1%, \\$90K), S3 (3d, 2.4%, \\$50K), S4 (5d, 1.8%, \\$70K), S5 (2d, 0.9%, \\$30K), S6 (5d, 2.0%, \\$60K). Find total Tier-1 spend.",
+          "ar": "يُمنح المورد تصنيف الفئة الأولى إذا كان زمن التوريد \\(\\le 5\\) أيام ونسبة العيوب أقل تماماً من \\(2.0\\%\\). القيم (الأيام، العيوب، الإنفاق بالألف): (٤، ١٫٥٪، ٤٠)، (٦، ١٫١٪، ٩٠)، (٣، ٢٫٤٪، ٥٠)، (٥، ١٫٨٪، ٧٠)، (٢، ٠٫٩٪، ٣٠)، (٥، ٢٫٠٪، ٦٠). احسب إجمالي الإنفاق للفئة الأولى."
+        },
+        "solution": {
+          "en": "Check strict inequality \\(\\lt 2.0\\%\\): S6 fails at exact 2.0%; S2 fails Lead Time (6 > 5); S3 fails Defect (2.4%). Qualifying Tier-1 suppliers: S1 (\\$40K), S4 (\\$70K), S5 (\\$30K) -> sum = <strong>\\$140K</strong>.",
+          "ar": "بتطبيق الشرطين بدقة (أقل تماماً من ٢٫٠٪) يُستبعد S6 لتساويه، وتنطبق الشروط على S1 و S4 و S5 بمجموع <strong>١٤٠ ألف دولار</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 — Percent Contribution Ratio from Raw Table",
+          "ar": "مثال محلول ٤.٤ — نسبة المساهمة من إجمالي العمود"
+        },
+        "problem": {
+          "en": "Four departments report Q4 Revenue (\\$M): Cloud = 48, Advisory = 22, Hardware = 30, Licensing = 20. True or False: Cloud alone accounts for exactly 40% of total Q4 revenue.",
+          "ar": "إيرادات أربعة أقسام بالمليون دولار: السحابة ٤٨، الاستشارات ٢٢، الأجهزة ٣٠، التراخيص ٢٠. صحيح أم خطأ: يمثل قسم السحابة وحده ٤٠٪ بالضبط من إجمالي الإيرادات؟"
+        },
+        "solution": {
+          "en": "Total revenue \\(= 48 + 22 + 30 + 20 = 120\\text{M}\\). Cloud share \\(= \\frac{48}{120} = \\frac{2}{5} = \\mathbf{40\\%}\\). Verdict: <strong>True (Yes)</strong>.",
+          "ar": "الإجمالي \\(48 + 22 + 30 + 20 = 120\\) مليوناً، وحصة السحابة \\(48/120 = 40\\%\\) تماماً؛ إذن العبارة <strong>صحيحة (نعم)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.5 — Monotonic Rank Correlation Audit",
+          "ar": "مثال محلول ٤.٥ — فحص الارتباط الترتيبي عبر الجدول"
+        },
+        "problem": {
+          "en": "Sorted ascending by Ad Spend (\\$K): Campaign A (10, ROI 18%), B (20, ROI 22%), C (30, ROI 19%), D (40, ROI 27%). Is it true that every increase in Ad Spend corresponds to a strictly higher ROI?",
+          "ar": "بعد الترتيب تصاعدياً حسب الإنفاق الإعلاني: الحملة أ (١٠، عائد ١٨٪)، ب (٢٠، عائد ٢٢٪)، ج (٣٠، عائد ١٩٪)، د (٤٠، عائد ٢٧٪). هل يرتفع العائد باستمرار مع كل زيادة في الإنفاق؟"
+        },
+        "solution": {
+          "en": "No! Moving from B (\\$20K, 22%) to C (\\$30K, 19%) increases Ad Spend yet <em>lowers</em> ROI by 3 percentage points. One counterexample immediately refutes a universal \"every\" claim: <strong>False (No)</strong>.",
+          "ar": "لا؛ بالانتقال من ب إلى ج ارتفع الإنفاق بينما انخفض العائد من ٢٢٪ إلى ١٩٪، ومثال مضاد واحد يكفي لدحض التعميم؛ إذن <strong>خطأ (لا)</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.1: Six branch stores record monthly profits (\\$K) of 18, 24, 31, 29, 45, and 27. Find the median monthly profit after sorting.",
+          "ar": "تمرين ٤.١: حققت ٦ فروع أرباحاً شهرية بآلاف الدولارات قدرها ١٨، ٢٤، ٣١، ٢٩، ٤٥، ٢٧. ما قيمة الربح الوسيط بعد الفرز؟"
+        },
+        "solution": {
+          "en": "Sorted ascending: \\(18, 24, 27, 29, 31, 45\\). The average of the 3rd and 4th ranks is \\(\\frac{27 + 29}{2} = \\mathbf{\\$28\\text{K}}\\).",
+          "ar": "بعد الترتيب: ١٨، ٢٤، ٢٧، ٢٩، ٣١، ٤٥؛ متوسط الرتبتين الوسطيين \\((27+29)/2 = \\mathbf{28}\\) ألف دولار."
+        },
+        "hints": [
+          {
+            "en": "Sort all 6 numbers from lowest to highest.",
+            "ar": "رتب الأرباح الستة تصاعدياً."
+          },
+          {
+            "en": "Locate positions 3 and 4.",
+            "ar": "حدّد القيمتين الثالثة والرابعة."
+          },
+          {
+            "en": "Average 27 and 29.",
+            "ar": "احسب متوسط ٢٧ و٢٩."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.2: In a table, Product X sold 200 units at 30% gross margin and Product Y sold 800 units at 15% gross margin (equal unit prices). Compute overall gross margin.",
+          "ar": "تمرين ٤.٢: باع المنتج X ٢٠٠ وحدة بهامش ٣٠٪ وباع المنتج Y ٨٠٠ وحدة بهامش ١٥٪ (بنفس سعر الوحدة). احسب هامش الربح الإجمالي الموزون."
+        },
+        "solution": {
+          "en": "Weighted margin \\(= \\frac{200(30\\%) + 800(15\\%)}{1000} = \\frac{60 + 120}{1000} = \\mathbf{18\\%}\\) (note unweighted average 22.5% would be wrong).",
+          "ar": "الهامش الموزون \\(\\frac{200(30\\%)+800(15\\%)}{1000} = \\mathbf{18\\%}\\) وليس ٢٢٫٥٪."
+        },
+        "hints": [
+          {
+            "en": "Compute weight shares: 20% for X and 80% for Y.",
+            "ar": "احسب الأوزان: ٢٠٪ للمنتج الأول و٨٠٪ للثاني."
+          },
+          {
+            "en": "Weight 30% by 0.2 and 15% by 0.8.",
+            "ar": "اضرب كل هامش في وزنه النسبي."
+          },
+          {
+            "en": "Sum 6% + 12%.",
+            "ar": "اجمع ٦٪ + ١٢٪."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.3: A regional table lists Population (000s) = 250 and Parks = 15 for District M. Express parks per 100,000 residents.",
+          "ar": "تمرين ٤.٣: يسجل جدول إقليمي للمنطقة M عدد السكان (بالألف) = ٢٥٠ وعدد الحدائق = ١٥. احسب عدد الحدائق لكل ١٠٠ ألف نسمة."
+        },
+        "solution": {
+          "en": "Population = 250,000 = \\(2.5 \\times 100{,}000\\). Dividing \\(15 / 2.5 = \\mathbf{6\\text{ parks per 100,000 residents}}\\).",
+          "ar": "عدد السكان ٢٥٠ ألفاً أي ٢٫٥ ضعف المائة ألف، وبقسمة ١٥ على ٢٫٥ ينتج <strong>٦ حدائق لكل ١٠٠ ألف نسمة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Convert 250 (000s) to actual residents: 250,000.",
+            "ar": "حوّل ٢٥٠ ألفاً إلى مقياس ١٠٠ ألف (٢٫٥)."
+          },
+          {
+            "en": "Divide 15 parks by 2.5.",
+            "ar": "اقسم ١٥ حديقة على ٢٫٥."
+          },
+          {
+            "en": "Verify 6 × 2.5 = 15.",
+            "ar": "تحقق بضرب ٦ × ٢٫٥."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.4: Four quarterly divisions posted Revenue (\\$M) and Profit (\\$M): D1 (80, 12), D2 (50, 10), D3 (120, 18), D4 (40, 8). Which division has the highest profit margin (Profit / Revenue)?",
+          "ar": "تمرين ٤.٤: سجلت أربعة أقسام الإيرادات والربح (بالمليون): D1 (٨٠، ١٢)، D2 (٥٠، ١٠)، D3 (١٢٠، ١٨)، D4 (٤٠، ٨). أي قسمين يتساويان بأعلى هامش ربح؟"
+        },
+        "solution": {
+          "en": "Margins: D1 = \\(12/80 = 15\\%\\), D2 = \\(10/50 = \\mathbf{20\\%}\\), D3 = \\(18/120 = 15\\%\\), D4 = \\(8/40 = \\mathbf{20\\%}\\). Divisions <strong>D2 and D4 tie at 20%</strong> (do not confuse highest dollar profit D3 with highest margin!).",
+          "ar": "الهوامش: D1 = ١٥٪، D2 = ٢٠٪، D3 = ١٥٪، D4 = ٢٠٪؛ إذن يتساوى <strong>القسمان D2 و D4 بأعلى هامش ربح (٢٠٪)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Compute Profit / Revenue for each division.",
+            "ar": "اقسم الربح على الإيرادات لكل قسم."
+          },
+          {
+            "en": "Do not pick D3 just for highest dollar profit ($18M).",
+            "ar": "لا تنخدع بأعلى ربح نقدي مطلق."
+          },
+          {
+            "en": "Compare 15% vs 20%.",
+            "ar": "قارن ١٥٪ مقابل ٢٠٪."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.5: A table shows 8 universities with acceptance rates 12%, 18%, 22%, 25%, 31%, 38%, 44%, 52%. True or False: Strictly more than half have acceptance rates under 28%.",
+          "ar": "تمرين ٤.٥: يعرض جدول معدلات القبول لثماني جامعات: ١٢٪، ١٨٪، ٢٢٪، ٢٥٪، ٣١٪، ٣٨٪، ٤٤٪، ٥٢٪. صحيح أم خطأ: أكثر من نصف الجامعات معدل قبولها أقل من ٢٨٪؟"
+        },
+        "solution": {
+          "en": "Count values strictly under 28%: 12%, 18%, 22%, 25% -> 4 of 8 universities = exactly 50%, NOT strictly more than half! Verdict: <strong>False (No)</strong>.",
+          "ar": "الجامعات الأقل من ٢٨٪ هي ٤ من أصل ٨ أي ٥٠٪ بالضبط، وليس أكثر من النصف تماماً؛ إذن العبارة <strong>خطأ (لا)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Count entries < 28% (4 items).",
+            "ar": "عدّ القيم الأصغر من ٢٨٪."
+          },
+          {
+            "en": "Compare 4/8 = 50% against \"strictly more than half\".",
+            "ar": "قارن النسبة ٥٠٪ بشرط «أكثر من النصف»."
+          },
+          {
+            "en": "Avoid rounding 50% up to \"more than half\".",
+            "ar": "احذر المساواة الحدية في صياغة «أكثر من»."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 4.6: Across 5 product lines, total sales equal \\$500K. If Lines 1–4 generate \\$95K, \\$115K, \\$80K, and \\$135K, what percent share belongs to Line 5?",
+          "ar": "تمرين ٤.٦: بلغت مبيعات ٥ خطوط إنتاج ٥٠٠ ألف دولار؛ وحققت الخطوط الأربعة الأولى ٩٥، ١١٥، ٨٠، ١٣٥ ألف دولار. ما النسبة المئوية لحصة الخط الخامس؟"
+        },
+        "solution": {
+          "en": "Lines 1–4 sum to \\(95 + 115 + 80 + 135 = 425\\text{K}\\). Line 5 equals \\(500 - 425 = 75\\text{K}\\), giving share \\(\\frac{75}{500} = \\mathbf{15\\%}\\).",
+          "ar": "مجموع الخطوط الأربعة ٤٢٥ ألفاً، فتكون حصة الخامس ٧٥ ألفاً من أصل ٥٠٠ أي <strong>١٥٪</strong>."
+        },
+        "hints": [
+          {
+            "en": "Sum the first four revenues.",
+            "ar": "اجمع مبيعات الخطوط الأربعة الأولى."
+          },
+          {
+            "en": "Subtract from 500K to isolate Line 5.",
+            "ar": "اطرح المجموع من ٥٠٠ ألف."
+          },
+          {
+            "en": "Divide by 500K for percentage.",
+            "ar": "اقسم الباقي على ٥٠٠ ألف."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Graphics Interpretation — Charts, Scatter & Boxplots",
+            "chapterId": "gmatdi-graphics-interp",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Multi-Source Reasoning",
+            "chapterId": "gmatdi-multi-source",
+            "trackId": "gmatdi"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Table Analysis"
+    ],
+    "enabled": true
+  }
+}

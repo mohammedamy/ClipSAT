@@ -1456,748 +1456,721 @@ D["gmat-counting-probability-stats"] = [
     "sol_ar": "٣٥ طريقة."
   }
 ];
-D["gmat-data-sufficiency"] = [
+D["gmat-exponents-roots"] = [
   {
-    "t": "qc",
-    "ti": "DS Decision: Value Uniqueness",
-    "ti_ar": "قرار كفاية البيانات: تفرد القيمة",
-    "q": "What is \\(2x + 3y\\)?\n(1) \\(4x + 6y = 22\\)\n(2) \\(x = 1\\)",
-    "q_ar": "ما قيمة \\(2x + 3y\\)؟\n(١) \\(4x + 6y = 22\\)\n(٢) \\(x = 1\\)",
-    "o": [
-      "Statement (1) ALONE is sufficient",
-      "Statement (2) ALONE is sufficient",
-      "BOTH TOGETHER are sufficient",
-      "Statements TOGETHER are NOT sufficient"
-    ],
-    "o_ar": [
-      "العبارة (١) وحدها كافية",
-      "العبارة (٢) وحدها كافية",
-      "العبارتان معاً كافيتان",
-      "العبارتان معاً غير كافيتين"
-    ],
-    "a": 0,
-    "ex": "Divide (1) by 2 to get 2x + 3y = 11 immediately (avoid the C-trap!).",
-    "ex_ar": "قسمة العبارة (١) على ٢ تعطي ٢x + ٣y = ١١ فوراً."
+    "t": "num",
+    "ti": "Smallest-Power Factoring",
+    "ti_ar": "إخراج أصغر أس عاملاً مشتركاً",
+    "q": "Simplify \\(\\frac{3^{10} + 3^{11}}{4}\\). Express the exponent of 3 in the simplified integer result \\(3^k\\).",
+    "q_ar": "بسّط \\(\\frac{3^{10} + 3^{11}}{4}\\) واكتب قيمة الأس \\(k\\) في \\(3^k\\).",
+    "a": 10,
+    "tol": 0,
+    "h": "Factor 3¹⁰(1 + 3) = 4 · 3¹⁰.",
+    "h_ar": "أخرج ٣¹⁰ عاملاً مشتركاً.",
+    "sol": "Canceling 4 leaves 3¹⁰, so k = 10.",
+    "sol_ar": "الأس يساوي ١٠."
+  },
+  {
+    "t": "num",
+    "ti": "Fractional Exponent Root-First",
+    "ti_ar": "حساب الأس الكسري بالجذر أولاً",
+    "q": "Compute \\(32^{3/5}\\) mentally without a calculator.",
+    "q_ar": "احسب \\(32^{3/5}\\) ذهنياً بدون حاسبة.",
+    "a": 8,
+    "tol": 0,
+    "h": "Take the fifth root of 32 first: 2.",
+    "h_ar": "احسب الجذر الخامس للعدد ٣٢ أولاً.",
+    "sol": "2³ = 8.",
+    "sol_ar": "٢³ = ٨."
+  },
+  {
+    "t": "num",
+    "ti": "Nested Difference of Squares Under Radical",
+    "ti_ar": "الفرق بين مربعين تحت الجذر",
+    "q": "Evaluate \\(\\sqrt{29^2 - 21^2}\\).",
+    "q_ar": "احسب \\(\\sqrt{29^2 - 21^2}\\).",
+    "a": 20,
+    "tol": 0,
+    "h": "Factor (29 - 21)(29 + 21) = 8 × 50.",
+    "h_ar": "حلل الفرق بين مربعين: ٨ × ٥٠.",
+    "sol": "sqrt(400) = 20.",
+    "sol_ar": "الجذر التربيعي لـ ٤٠٠ هو ٢٠."
+  },
+  {
+    "t": "num",
+    "ti": "Common-Base Equation Alignment",
+    "ti_ar": "معادلة أسية بتوحيد الأساس",
+    "q": "If \\(16^{x - 1} = 8^{x + 2}\\), solve for \\(x\\).",
+    "q_ar": "إذا كان \\(16^{x - 1} = 8^{x + 2}\\)، فأوجد \\(x\\).",
+    "a": 10,
+    "tol": 0,
+    "h": "Express both bases as powers of 2: 2^(4x-4) = 2^(3x+6).",
+    "h_ar": "حوّل الطرفين للأساس ٢.",
+    "sol": "4x - 4 = 3x + 6 implies x = 10.",
+    "sol_ar": "x = ١٠."
   },
   {
     "t": "qc",
-    "ti": "DS Yes/No Consistency Trap",
-    "ti_ar": "فخ نعم/لا في كفاية البيانات",
-    "q": "Is integer \\(x\\) positive?\n(1) \\(x^2 = 9\\)\n(2) \\(x^3 = -27\\)",
-    "q_ar": "هل العدد الصحيح \\(x\\) موجب؟\n(١) \\(x^2 = 9\\)\n(٢) \\(x^3 = -27\\)",
+    "ti": "Ordering Sub-Unit Exponents",
+    "ti_ar": "ترتيب قوى الكسور دون الواحد",
+    "q": "When \\(0 < x < 1\\), which expression is LARGEST?",
+    "q_ar": "عندما \\(0 < x < 1\\)، أي مقدار هو الأكبر؟",
     "o": [
-      "Statement (2) ALONE is sufficient",
-      "Statement (1) ALONE is sufficient",
-      "EACH statement ALONE is sufficient",
-      "TOGETHER NOT sufficient"
+      "\\(1/x\\)",
+      "\\(\\sqrt{x}\\)",
+      "\\(x\\)",
+      "\\(x^3\\)"
     ],
     "o_ar": [
-      "العبارة (٢) وحدها كافية",
-      "العبارة (١) وحدها كافية",
-      "كل عبارة وحدها كافية",
-      "المعطيات غير كافية"
+      "\\(1/x\\)",
+      "\\(\\sqrt{x}\\)",
+      "\\(x\\)",
+      "\\(x^3\\)"
     ],
     "a": 0,
-    "ex": "In (1), x can be +3 (Yes) or -3 (No) -> insufficient. In (2), x = -3 gives Always No -> SUFFICIENT!",
-    "ex_ar": "العبارة (٢) تثبت x = -3 أي إجابة قاطعة بـ لا، وهي كافية تماماً."
+    "ex": "For fractions like x = 1/4, 1/x = 4 > √x = 1/2 > x = 1/4 > x³ = 1/64.",
+    "ex_ar": "مقلوب الكسر الموجب دون الواحد أكبر من ١ بينما البقية أصغر من ١."
   },
   {
     "t": "tf",
-    "ti": "True/False: Data Sufficiency Logic",
-    "ti_ar": "صح أم خطأ: منطق كفاية البيانات",
+    "ti": "True/False: Exponents & Radicals",
+    "ti_ar": "صح أم خطأ: قوانين الأسس والجذور",
     "items": [
       {
-        "s": "An answer of \"Always No\" counts as Sufficient on Yes/No DS.",
-        "a": true
-      },
-      {
-        "s": "You should carry Statement (1) facts while testing Statement (2) alone.",
+        "s": "√(a² + b²) equals a + b for positive integers.",
         "a": false
       },
       {
-        "s": "Two distinct values surviving both constraints mean Insufficient (E).",
+        "s": "By GMAT convention √(x²) equals |x|.",
+        "a": true
+      },
+      {
+        "s": "(2/3)⁻² equals 9/4.",
         "a": true
       }
     ],
     "items_ar": [
       {
-        "s": "الإجابة القاطعة بـ لا دائماً تُعد كفاية تامة.",
-        "a": true
-      },
-      {
-        "s": "يجب استبقاء معطى (١) عند فحص (٢) منفردة.",
+        "s": "الجذر التربيعي يتوزع على الجمع مثل √(a² + b²) = a + b.",
         "a": false
       },
       {
-        "s": "تبقّي قيمتين مختلفتين يعني عدم الكفاية.",
+        "s": "اصطلاحاً √(x²) يساوي |x|.",
+        "a": true
+      },
+      {
+        "s": "الأس السالب يقلب الكسر لتصبح (2/3)⁻² = 9/4.",
         "a": true
       }
     ],
-    "ex": "Never blend (1) into (2) prematurely; determinism (not Yes vs No) defines sufficiency.",
-    "ex_ar": "الثبات والقطع لا نوع الإجابة هو معيار الكفاية."
+    "ex": "Radicals never distribute over sums, principal roots return |x|, and negative exponents invert ratios.",
+    "ex_ar": "الجذر لا يتوزع على الجمع والأس السالب يقلب الكسر."
   },
   {
     "t": "mt",
-    "ti": "Matching: Classic DS Outcomes",
-    "ti_ar": "مطابقة: نتائج كفاية البيانات",
+    "ti": "Matching: Radical & Exponent Shortcuts",
+    "ti_ar": "مطابقة: اختصارات الأسس والجذور",
     "p": [
       {
-        "l": "Stmt (1) gives x = 5; Stmt (2) gives x = ±5",
-        "r": "Statement (1) ALONE sufficient"
+        "l": "27^(2/3)",
+        "r": "Cube root first -> 3² = 9"
       },
       {
-        "l": "Each statement gives unique x",
-        "r": "EACH statement ALONE sufficient"
+        "l": "6/(√5 - √2)",
+        "r": "Multiply conjugate -> 2(√5 + √2)"
       },
       {
-        "l": "2 equations, 2 unknowns needed",
-        "r": "BOTH TOGETHER sufficient"
+        "l": "√(x²)",
+        "r": "Principal non-negative value |x|"
       },
       {
-        "l": "Still 2 primes remain after combining",
-        "r": "NOT sufficient even together"
+        "l": "5^n + 5^(n+1)",
+        "r": "Extract smallest power -> 6 · 5^n"
       }
     ],
     "p_ar": [
       {
-        "l": "(١) تعطي x=5 و (٢) تعطي ±5",
-        "r": "العبارة (١) وحدها كافية"
+        "l": "27^(2/3)",
+        "r": "الجذر التكعيبي أولاً ثم التربيع = ٩"
       },
       {
-        "l": "كل عبارة تحدد قيمة وحيدة",
-        "r": "كل عبارة وحدها كافية"
+        "l": "6/(√5 - √2)",
+        "r": "الضرب في المرافق يعطي ٢(√5 + √2)"
       },
       {
-        "l": "يلزم معادلتان مستقلتان لمجهولين",
-        "r": "العبارتان معاً كافيتان"
+        "l": "√(x²)",
+        "r": "القيمة غير السالبة |x|"
       },
       {
-        "l": "تبقّي أكثر من عدد أولي بعد الدمج",
-        "r": "غير كافيتين معاً"
+        "l": "5^n + 5^(n+1)",
+        "r": "إخراج أصغر أس = ٦ × ٥^n"
       }
     ]
   },
   {
     "t": "cat",
-    "ti": "Classify: Sufficient vs Insufficient Under Value DS",
-    "ti_ar": "تصنيف كفاية المعطى لسؤال قيمة",
-    "prompt": "Prompt: \"What is the exact value of integer k?\" Classify each single statement:",
-    "prompt_ar": "المطلوب: ما قيمة العدد الصحيح k؟ صنّف كل عبارة:",
+    "ti": "Classify: Rational vs Irrational Roots",
+    "ti_ar": "تصنيف الجذور: نسبي أم غير نسبي",
+    "prompt": "Determine whether each value reduces to a rational integer or stays irrational:",
+    "prompt_ar": "صنّف كل مقدار إلى نسبي أو غير نسبي:",
     "categories": [
-      "Sufficient Alone",
-      "Insufficient Alone"
+      "Rational Integer",
+      "Irrational Surd"
     ],
     "categories_ar": [
-      "كافية بمفردها",
-      "غير كافية بمفردها"
+      "عدد صحيح نسبي",
+      "جذر صم غير نسبي"
     ],
     "items": [
       {
-        "s": "k is an even prime integer",
+        "s": "√(5² - 3²)",
         "cat": 0
       },
       {
-        "s": "10 < k < 14",
+        "s": "√(18) - √(8)",
         "cat": 1
       },
       {
-        "s": "k² = 36",
-        "cat": 1
-      },
-      {
-        "s": "k + 7 = 19",
+        "s": "√(16) + √(9)",
         "cat": 0
+      },
+      {
+        "s": "3√5 + √5",
+        "cat": 1
       }
     ],
     "items_ar": [
       {
-        "s": "k عدد أولي زوجي",
+        "s": "√(5² - 3²)",
         "cat": 0
       },
       {
-        "s": "10 < k < 14",
+        "s": "√(18) - √(8)",
         "cat": 1
       },
       {
-        "s": "k² = 36",
-        "cat": 1
-      },
-      {
-        "s": "k + 7 = 19",
+        "s": "√(16) + √(9)",
         "cat": 0
+      },
+      {
+        "s": "3√5 + √5",
+        "cat": 1
       }
     ],
-    "sol": "Only statements locking k to a single integer (2 or 12) are sufficient.",
-    "sol_ar": "تكفي العبارة فقط إذا حددت قيمة وحيدة للمجهول."
-  },
-  {
-    "t": "num",
-    "ti": "DS Candidate Count Check",
-    "ti_ar": "عدد القيم الممكنة قبل الجمع",
-    "q": "If \\(p\\) is a prime satisfying \\(20 < p < 35\\), how many distinct prime integers satisfy this single inequality?",
-    "q_ar": "كم عدداً أولياً يحقق المتباينة \\(20 < p < 35\\)؟",
-    "a": 3,
-    "tol": 0,
-    "h": "List primes between 20 and 35: 23, 29, 31.",
-    "h_ar": "الأعداد الأولية في الفترة هي ٢٣، ٢٩، ٣١.",
-    "sol": "3 distinct primes (hence insufficient!).",
-    "sol_ar": "٣ أعداد أولية وبالتالي المعطى غير كافٍ."
+    "sol": "√(25-9)=4 and √16+√9=7 are rational, while √2 multiples stay irrational.",
+    "sol_ar": "المقادير المحتوية على √2 أو √5 غير نسبية."
   },
   {
     "t": "ord",
-    "ti": "Order: 12TEN Elimination Workflow",
-    "ti_ar": "ترتيب خطوات فحص كفاية البيانات",
-    "prompt": "Order the golden DS solving sequence:",
-    "prompt_ar": "رتّب التسلسل القياسي لحل سؤال كفاية البيانات:",
+    "ti": "Order: Conjugate Rationalization Steps",
+    "ti_ar": "ترتيب خطوات إنطاق المقام",
+    "prompt": "Order the steps to simplify \\(\\frac{10}{\\sqrt{7} - \\sqrt{2}}\\):",
+    "prompt_ar": "رتّب خطوات تبسيط \\(\\frac{10}{\\sqrt{7} - \\sqrt{2}}\\):",
     "items": [
-      "Rephrase question stem and classify Value vs Yes/No",
-      "Test Statement (1) completely alone",
-      "Forget Statement (1) and test Statement (2) alone",
-      "Combine (1) and (2) ONLY if both failed individually"
+      "Identify denominator conjugate √7 + √2",
+      "Multiply numerator and denominator by √7 + √2",
+      "Compute difference of squares (7 - 2) = 5 in denominator",
+      "Cancel factor 5 into 10 leaving 2(√7 + √2)"
     ],
     "items_ar": [
-      "صياغة المطلوب وتحديد نوعه (قيمة أم نعم/لا)",
-      "اختبار العبارة (١) وحدها",
-      "إهمال (١) واختبار العبارة (٢) وحدها",
-      "الدمج فقط إذا فشلت كل عبارة منفردة"
+      "تحديد المرافق √7 + √2",
+      "ضرب البسط والمقام في المرافق",
+      "تطبيق الفرق بين مربعين في المقام ٧ - ٢ = ٥",
+      "اختصار ١٠ على ٥ ليبقى ٢(√7 + √2)"
     ],
-    "sol": "Strict isolation prevents false C-trap combining.",
-    "sol_ar": "الالتزام بهذا الترتيب يمنع الوقوع في فخ الدمج المتسرع."
-  },
-  {
-    "t": "qc",
-    "ti": "Ratio vs Headcount DS",
-    "ti_ar": "النسبة المئوية مقابل العدد المطلق",
-    "q": "What percent of a firm’s staff hold CPAs?\n(1) The ratio of non-CPAs to CPAs is 4:1.\n(2) There are 120 non-CPAs.",
-    "q_ar": "ما النسبة المئوية لحملة الشهادة؟\n(١) نسبة غير الحاملين للحاملين 4:1.\n(٢) عدد غير الحاملين ١٢٠.",
-    "o": [
-      "Statement (1) ALONE is sufficient",
-      "Statement (2) ALONE is sufficient",
-      "BOTH TOGETHER are sufficient",
-      "EACH statement ALONE is sufficient"
-    ],
-    "o_ar": [
-      "العبارة (١) وحدها كافية",
-      "العبارة (٢) وحدها كافية",
-      "العبارتان معاً كافيتان",
-      "كل عبارة وحدها كافية"
-    ],
-    "a": 0,
-    "ex": "Percentage depends solely on ratio 1/(4+1) = 20%; headcount in (2) is unneeded.",
-    "ex_ar": "النسبة تحسب من النسبة الكسرية 1/5 مباشرة دون الحاجة للأعداد المطلقة."
+    "sol": "Conjugate pairing clears all square roots from the denominator immediately.",
+    "sol_ar": "الضرب في المرافق يزيل الجذر من المقام بخطوة واحدة."
   },
   {
     "t": "num",
-    "ti": "C-Trap Unique Solve",
-    "ti_ar": "فحص فخ الخيار C",
-    "q": "Suppose Statement (1) gives \\(x = 2y\\) and the prompt asks for \\(\\frac{3x + y}{x - y}\\) (given \\(x > y > 0\\)). What exact value does Statement (1) alone yield?",
-    "q_ar": "إذا أعطت العبارة (١) أن \\(x = 2y\\)، فما القيمة الوحيدة للمقدار \\(\\frac{3x + y}{x - y}\\)؟",
-    "a": 7,
+    "ti": "Trailing Exponential Quotient",
+    "ti_ar": "تبسيط الصيغة العلمية بدون حاسبة",
+    "q": "Evaluate \\(\\frac{8 \\times 10^{7}}{2 \\times 10^{4}}\\).",
+    "q_ar": "احسب قيمة \\(\\frac{8 \\times 10^{7}}{2 \\times 10^{4}}\\).",
+    "a": 4000,
     "tol": 0,
-    "h": "Substitute x = 2y and cancel y.",
-    "h_ar": "عوّض x = 2y واختصر y.",
-    "sol": "(6y + y)/(2y - y) = 7y/y = 7.",
-    "sol_ar": "الناتج ٧."
-  },
-  {
-    "t": "qc",
-    "ti": "Positive Variable Cancellation",
-    "ti_ar": "اختصار المتغيرات بشرط الإشارة",
-    "q": "Is \\(xz > yz\\)?\n(1) \\(x > y\\)\n(2) \\(z > 0\\)",
-    "q_ar": "هل \\(xz > yz\\)؟\n(١) \\(x > y\\)\n(٢) \\(z > 0\\)",
-    "o": [
-      "BOTH statements TOGETHER are sufficient",
-      "Statement (1) ALONE is sufficient",
-      "Statement (2) ALONE is sufficient",
-      "TOGETHER NOT sufficient"
-    ],
-    "o_ar": [
-      "العبارتان معاً كافيتان",
-      "العبارة (١) وحدها كافية",
-      "العبارة (٢) وحدها كافية",
-      "غير كافيتين معاً"
-    ],
-    "a": 0,
-    "ex": "Without knowing z > 0, multiplying x > y by z could keep, flip, or zero out the inequality.",
-    "ex_ar": "يلزم معرفة تفوق x على y وإشارة z الموجبة معاً."
+    "h": "Divide 8/2 and subtract powers 7 - 4.",
+    "h_ar": "اقسم ٨ على ٢ واطرح الأسس ٧ - ٤.",
+    "sol": "4 × 10³ = 4,000.",
+    "sol_ar": "٤٠٠٠."
   }
 ];
-D["gmat-table-graphics-di"] = [
+D["gmat-inequalities-abs"] = [
   {
     "t": "num",
-    "ti": "Table Column Median",
-    "ti_ar": "وسيط عمود في جدول",
-    "q": "A sorted column has values 14, 19, 23, 31, 45. What is the median?",
-    "q_ar": "عمود مرتب قيمه ١٤، ١٩، ٢٣، ٣١، ٤٥. ما الوسيط؟",
-    "a": 23,
+    "ti": "Integer Count Inside Modulus",
+    "ti_ar": "عدد الحلول الصحيحة داخل قيمة مطلقة",
+    "q": "How many integers \\(x\\) satisfy \\(|x - 4| \\le 5\\)?",
+    "q_ar": "كم عدداً صحيحاً يحقق \\(|x - 4| \\le 5\\)؟",
+    "a": 11,
     "tol": 0,
-    "h": "Pick the 3rd value out of 5.",
-    "h_ar": "اختر القيمة الثالثة من ٥ قيم.",
-    "sol": "Median = 23.",
-    "sol_ar": "الوسيط هو ٢٣."
+    "h": "Interval is [4 - 5, 4 + 5] = [-1, 9].",
+    "h_ar": "الفترة المغلقة [-1, 9].",
+    "sol": "9 - (-1) + 1 = 11 integers.",
+    "sol_ar": "١١ عدداً صحيحاً."
   },
   {
     "t": "num",
-    "ti": "Scatterplot Residual Calculation",
-    "ti_ar": "حساب باقي خط الاتجاه",
-    "q": "Trendline is \\(\\hat{y} = 2x + 10\\). If observed point is \\((15, 34)\\), compute residual \\(y - \\hat{y}\\).",
-    "q_ar": "خط الاتجاه \\(\\hat{y} = 2x + 10\\) والنقطة الفعلية (١٥، ٣٤). احسب الباقي.",
-    "a": -6,
+    "ti": "Sum of Two-Branch Modulus Roots",
+    "ti_ar": "مجموع جذور معادلة القيمة المطلقة",
+    "q": "Find the sum of solutions to \\(|x - 3| = 7\\).",
+    "q_ar": "أوجد مجموع حلول المعادلة \\(|x - 3| = 7\\).",
+    "a": 6,
     "tol": 0,
-    "h": "Compute ŷ(15) = 40, then 34 - 40.",
-    "h_ar": "المتوقعة ٤٠ ثم اطرح ٤٠ من ٣٤.",
-    "sol": "Residual = 34 - 40 = -6.",
-    "sol_ar": "الباقي -٦."
+    "h": "Two roots are centered symmetrically at x = 3.",
+    "h_ar": "الجذران متناظران حول المركز ٣.",
+    "sol": "10 + (-4) = 6 (= 2 × center).",
+    "sol_ar": "١٠ + (-٤) = ٦."
   },
   {
     "t": "num",
-    "ti": "Boxplot IQR Metric",
-    "ti_ar": "حساب المدى الربيعي من المخطط الصندوقي",
-    "q": "Given Q1 = 28, Median = 41, Q3 = 63, what is the interquartile range?",
-    "q_ar": "إذا كان الربيع الأول ٢٨ والثالث ٦٣، فما المدى الربيعي IQR؟",
-    "a": 35,
+    "ti": "Cross-Sign Interval Product Minimum",
+    "ti_ar": "أصغر حاصل ضرب لمتباينتين متداخلتي الإشارة",
+    "q": "Given \\(-5 \\le x \\le 2\\) and \\(-3 \\le y \\le 4\\), find the MINIMUM possible value of \\(xy\\).",
+    "q_ar": "إذا كان \\(-5 \\le x \\le 2\\) و\\(-3 \\le y \\le 4\\)، فما أصغر قيمة لـ \\(xy\\)؟",
+    "a": -20,
     "tol": 0,
-    "h": "IQR = Q3 - Q1.",
-    "h_ar": "المدى الربيعي يساوي Q3 - Q1.",
-    "sol": "63 - 28 = 35.",
-    "sol_ar": "٦٣ - ٢٨ = ٣٥."
+    "h": "Test the four corner products: 15, -20, -6, 8.",
+    "h_ar": "اختبر نواتج الأطراف الأربعة.",
+    "sol": "(-5)(4) = -20 is smallest.",
+    "sol_ar": "-٢٠."
+  },
+  {
+    "t": "num",
+    "ti": "Rational Inequality Integer Count",
+    "ti_ar": "عدد الحلول الصحيحة لمتباينة كسرية",
+    "q": "How many integers satisfy \\(\\frac{x - 4}{x + 2} < 0\\)?",
+    "q_ar": "كم عدداً صحيحاً يحقق \\(\\frac{x - 4}{x + 2} < 0\\)؟",
+    "a": 5,
+    "tol": 0,
+    "h": "Sign is negative strictly between -2 and 4.",
+    "h_ar": "الإشارة سالبة بين الجذرين (-2, 4).",
+    "sol": "Integers -1, 0, 1, 2, 3 -> 5 integers.",
+    "sol_ar": "٥ أعداد صحيحة."
   },
   {
     "t": "qc",
-    "ti": "Percent Change Direction",
-    "ti_ar": "اتجاه النسبة المئوية",
-    "q": "Quarterly sales drop from 80 to 60. What percent decrease occurred?",
-    "q_ar": "انخفضت المبيعات من ٨٠ إلى ٦٠. ما نسبة الانخفاض؟",
+    "ti": "Direction Flip Hazard",
+    "ti_ar": "فخ انعكاس اتجاه المتباينة",
+    "q": "If \\(-3x + 6 > 18\\), which inequality MUST hold?",
+    "q_ar": "إذا كان \\(-3x + 6 > 18\\)، فأي متباينة تتحقق؟",
     "o": [
-      "25%",
-      "20%",
-      "33.3%",
-      "15%"
+      "\\(x < -4\\)",
+      "\\(x > -4\\)",
+      "\\(x < 4\\)",
+      "\\(x > -8\\)"
     ],
     "o_ar": [
-      "٢٥٪",
-      "٢٠٪",
-      "٣٣٫٣٪",
-      "١٥٪"
+      "\\(x < -4\\)",
+      "\\(x > -4\\)",
+      "\\(x < 4\\)",
+      "\\(x > -8\\)"
     ],
     "a": 0,
-    "ex": "|60 - 80| / 80 = 20 / 80 = 25%.",
-    "ex_ar": "مقدار النقص ٢٠ على الأساس القديم ٨٠ يساوي ٢٥٪."
+    "ex": "Subtract 6 (-3x > 12), then divide by -3 and flip the sign: x < -4.",
+    "ex_ar": "القسمة على سالب ٣ تعكس إشارة المتباينة إلى أصغر من -٤."
   },
   {
     "t": "tf",
-    "ti": "DI Chart Literacy Checks",
-    "ti_ar": "صح أم خطأ: قراءة الرسوم البيانية",
+    "ti": "True/False: GMAT Inequality Traps",
+    "ti_ar": "صح أم خطأ: قواعد المتباينات",
     "items": [
       {
-        "s": "Weighted average margin depends on each division’s dollar size.",
+        "s": "If x < y, multiplying both sides by -2 gives -2x > -2y.",
         "a": true
       },
       {
-        "s": "Two series on a dual-axis chart always share the left y-axis scale.",
+        "s": "Squaring x² > y² proves x > y even for negative numbers.",
         "a": false
       },
       {
-        "s": "A positive residual lies vertically above the regression line.",
+        "s": "Dividing an inequality by an unknown variable x is unsafe if x could be negative.",
         "a": true
       }
     ],
     "items_ar": [
       {
-        "s": "متوسط الهامش الموزون يعتمد على حجم مبيعات كل قسم.",
+        "s": "ضرب متباينة في -٢ يعكس اتجاهها.",
         "a": true
       },
       {
-        "s": "في الرسم ثنائي المحور تستخدم السلسلتان محور اليسار دائماً.",
+        "s": "المتباينة x² > y² تثبت أن x > y حتى للأعداد السالبة.",
         "a": false
       },
       {
-        "s": "الباقي الموجب يقع فوق خط الانحدار.",
+        "s": "القسمة على متغير مجهول الإشارة غير آمنة في المتباينات.",
         "a": true
       }
     ],
-    "ex": "Always weight percentages by base volume and inspect right vs left axes.",
-    "ex_ar": "تأكد دائماً من الأوزان والمحاور عند مقارنة سلسلتين."
+    "ex": "x² > y² only establishes |x| > |y|, never x > y without sign info.",
+    "ex_ar": "المتباينة المربعة تحدد القيمة المطلقة فقط لا الإشارة."
   },
   {
     "t": "mt",
-    "ti": "Matching: DI Plot Strengths",
-    "ti_ar": "مطابقة: استخدامات المخططات",
+    "ti": "Matching: Modulus Forms to Regions",
+    "ti_ar": "مطابقة: صيغ القيمة المطلقة وفتراتها",
     "p": [
       {
-        "l": "Boxplot",
-        "r": "Highlights Q1, Median, Q3, IQR"
+        "l": "|x - 2| <= 5",
+        "r": "Closed segment [-3, 7]"
       },
       {
-        "l": "Scatterplot",
-        "r": "Shows correlation and linear residuals"
+        "l": "|x - 2| > 5",
+        "r": "Two open tails x < -3 or x > 7"
       },
       {
-        "l": "Sortable Table",
-        "r": "Fast median and rank-order checks"
+        "l": "|x - 2| = 5",
+        "r": "Two boundary points {-3, 7}"
       },
       {
-        "l": "Histogram",
-        "r": "Displays binned frequency distributions"
+        "l": "(x + 3)(x - 7) < 0",
+        "r": "Open interval (-3, 7)"
       }
     ],
     "p_ar": [
       {
-        "l": "المخطط الصندوقي",
-        "r": "يُظهر الربيعات والوسيط والمدى الربيعي"
+        "l": "|x - 2| <= 5",
+        "r": "الفترة المغلقة [-3, 7]"
       },
       {
-        "l": "شكل الانتشار",
-        "r": "يوضح الارتباط والبواقي الخطية"
+        "l": "|x - 2| > 5",
+        "r": "الذيلان الخارجيان"
       },
       {
-        "l": "الجدول القابل للفرز",
-        "r": "يسرّع إيجاد الوسيط والترتيب"
+        "l": "|x - 2| = 5",
+        "r": "النقطتان {-3, 7} فقط"
       },
       {
-        "l": "المدرج التكراري",
-        "r": "يعرض تكرارات الفئات المتصلة"
+        "l": "(x + 3)(x - 7) < 0",
+        "r": "الفترة المفتوحة (-3, 7)"
       }
     ]
   },
   {
     "t": "cat",
-    "ti": "Classify: Weighted vs Unweighted Pitfall",
-    "ti_ar": "تصنيف الحاجة للأوزان في الجداول",
-    "prompt": "Does finding the overall rate require weighting by base size?",
-    "prompt_ar": "هل يتطلب حساب المعدل العام الضرب في حجم القاعدة؟",
+    "ti": "Classify: Safe vs Unsafe Inequality Operations",
+    "ti_ar": "تصنيف العمليات الآمنة وغير الآمنة في المتباينات",
+    "prompt": "Assuming unknowns can take negative values unless stated positive:",
+    "prompt_ar": "بافتراض إمكانية كون المجاهيل سالبة:",
     "categories": [
-      "Must Weight by Base",
-      "Equal Denominator Already"
+      "Always Valid",
+      "May Fail / Flip Sign"
     ],
     "categories_ar": [
-      "يلزم الترجيح بالحجم",
-      "المقامات متساوية أصلاً"
+      "صحيح دائماً",
+      "قد يخطئ أو ينعكس"
     ],
     "items": [
       {
-        "s": "2 stores with unequal revenues: 10% and 30% margin",
+        "s": "Add 10 to both sides of a > b",
         "cat": 0
       },
       {
-        "s": "5 equal-size batches of 100 units each",
+        "s": "Square both sides of a < b when a might be negative",
         "cat": 1
       },
       {
-        "s": "3 regions with different headcounts and turnover %",
+        "s": "Add two inequalities pointing the same way",
         "cat": 0
       },
       {
-        "s": "4 identical 50-question modules averaged together",
+        "s": "Multiply by unknown z in x/z > 1",
         "cat": 1
       }
     ],
     "items_ar": [
       {
-        "s": "فرعان بإيرادات مختلفة وهوامش ١٠٪ و٣٠٪",
+        "s": "جمع ١٠ للطرفين",
         "cat": 0
       },
       {
-        "s": "٥ دفعات متساوية الحجم (١٠٠ وحدة لكل دفعة)",
+        "s": "تربيع الطرفين مع احتمال السالبية",
         "cat": 1
       },
       {
-        "s": "٣ مناطق بأعداد موظفين متفاوتة",
+        "s": "جمع متباينتين متحدتي الاتجاه",
         "cat": 0
       },
       {
-        "s": "٤ وحدات متساوية من ٥٠ سؤالاً",
+        "s": "الضرب في متغير z مجهول الإشارة",
         "cat": 1
       }
     ],
-    "sol": "Never take an unweighted average of percentages unless their underlying bases match.",
-    "sol_ar": "لا تحسب المتوسط البسيط للنسب إلا عند تساوي القواعد تماماً."
-  },
-  {
-    "t": "num",
-    "ti": "Weighted Margin Share",
-    "ti_ar": "حساب المتوسط الموزون بالجدول",
-    "q": "Region A ($40M revenue, 20% margin) and Region B ($60M revenue, 30% margin) yield how many total million dollars of profit?",
-    "q_ar": "المنطقة أ (٤٠ مليوناً بهامش ٢٠٪) وب (٦٠ مليوناً بهامش ٣٠٪) تحققان كم مليوناً من الربح الكلي؟",
-    "a": 26,
-    "tol": 0,
-    "h": "40(0.20) + 60(0.30).",
-    "h_ar": "٨ + ١٨ = ٢٦.",
-    "sol": "8 + 18 = $26M.",
-    "sol_ar": "٢٦ مليون دولار."
+    "sol": "Only addition/subtraction of constants and same-direction inequality addition never flip signs.",
+    "sol_ar": "جمع الثوابت وجمع المتباينات متحدة الاتجاه آمن دائماً."
   },
   {
     "t": "ord",
-    "ti": "Order: Table Analysis Attack Plan",
-    "ti_ar": "ترتيب خطوات تحليل الجداول",
-    "prompt": "Order the recommended Data Insights Table Analysis steps:",
-    "prompt_ar": "رتّب خطوات حل سؤال تحليل الجداول:",
+    "ti": "Order: Rational Inequality Sign Chart",
+    "ti_ar": "ترتيب خطوات مخطط الإشارة للمتباينة الكسرية",
+    "prompt": "Order the clean steps to solve \\(\\frac{x - 5}{x + 1} \\ge 0\\):",
+    "prompt_ar": "رتّب خطوات حل \\(\\frac{x - 5}{x + 1} \\ge 0\\):",
     "items": [
-      "Read statement question carefully first",
-      "Identify which column should be sorted",
-      "Locate median row or weighted subset totals",
-      "Verify units and base denominators with calculator"
+      "Mark numerator zero x = 5 (closed) and denominator zero x = -1 (excluded)",
+      "Partition number line into three open test regions",
+      "Test sample point in each region for overall +/- sign",
+      "Join valid intervals keeping x = 5 while excluding x = -1"
     ],
     "items_ar": [
-      "قراءة العبارة المطلوبة بدقة أولاً",
-      "تحديد العمود الواجب فرزه",
-      "تحديد صف الوسيط أو المجموع الموزون",
-      "التحقق من الوحدات بالآلة الحاسبة على الشاشة"
+      "تعيين صفر البسط ٥ (مغلق) وصفر المقام -١ (مستبعد)",
+      "تقسيم خط الأعداد إلى ثلاث فترات اختبار",
+      "فحص إشارة نقطة في كل فترة",
+      "دمج الفترات الموجبة مع إبقاء استبعاد صفر المقام"
     ],
-    "sol": "Sorting on the exact target column eliminates scanning all rows blindly.",
-    "sol_ar": "الفرز حسب العمود المطلوب يختصر وقت المسح الكلي."
+    "sol": "Sign charts avoid multiplying across denominators of unknown sign.",
+    "sol_ar": "اختبار الإشارات يغني عن الضرب في مقام متغير الإشارة."
   },
   {
     "t": "num",
-    "ti": "Histogram Percentile Bin",
-    "ti_ar": "نسبة الفئة في المدرج التكراري",
-    "q": "Four histogram bars hold counts 5, 15, 20, 10. What percent of total data lies in the top two bars (3rd + 4th)?",
-    "q_ar": "أربعة أعمدة بتكرارات ٥، ١٥، ٢٠، ١٠. ما النسبة المئوية للعمودين الأخيرين؟",
-    "a": 60,
+    "ti": "Minimum Triangle-Inequality Sum",
+    "ti_ar": "أصغر قيمة لمجموع بُعدين",
+    "q": "Find the minimum value of \\(|x - 2| + |x + 6|\\) across all real numbers \\(x\\).",
+    "q_ar": "أوجد أصغر قيمة ممكنة للمقدار \\(|x - 2| + |x + 6|\\).",
+    "a": 8,
     "tol": 0,
-    "h": "30 out of 50 observations.",
-    "h_ar": "٣٠ من أصل ٥٠.",
-    "sol": "30 / 50 = 60%.",
-    "sol_ar": "النسبة ٦٠٪."
+    "h": "Distance sum is minimized anywhere between -6 and 2.",
+    "h_ar": "تبلغ المسافة الإجمالية حدها الأدنى بين النقطتين -٦ و٢.",
+    "sol": "|2 - (-6)| = 8.",
+    "sol_ar": "٢ - (-٦) = ٨."
   }
 ];
-D["gmat-two-part-msr"] = [
+D["gmat-word-problems-sets"] = [
   {
     "t": "num",
-    "ti": "Vendor Break-Even Volume",
-    "ti_ar": "كمية التعادل بين خطتين",
-    "q": "Plan A costs $900 + $12/unit; Plan B costs $300 + $20/unit. At how many units do total costs match?",
-    "q_ar": "الخطة أ تكلف ٩٠٠ + ١٢ للوحدة، والخطة ب ٣٠٠ + ٢٠ للوحدة. عند كم وحدة تتساوى التكلفة؟",
-    "a": 75,
+    "ti": "Two-Set Overlap Count",
+    "ti_ar": "التقاطع في مجموعتين متداخلتين",
+    "q": "Of 90 analysts, 55 know Python, 48 know SQL, and 12 know neither. How many know BOTH?",
+    "q_ar": "من بين ٩٠ محللاً يجيد ٥٥ بايثون و٤٨ SQL و١٢ لا يجيدون أياً منهما. كم يجيد كليهما؟",
+    "a": 25,
     "tol": 0,
-    "h": "Divide fixed difference 600 by variable saving 8.",
-    "h_ar": "اقسم فرق الثابت ٦٠٠ على فرق المتغير ٨.",
-    "sol": "600 / 8 = 75 units.",
-    "sol_ar": "٧٥ وحدة."
+    "h": "Use Total = |A| + |B| - Both + Neither.",
+    "h_ar": "استخدم قانون الإجمالي والمجموعتين.",
+    "sol": "55 + 48 + 12 - 90 = 25.",
+    "sol_ar": "٢٥ محللاً."
   },
   {
     "t": "num",
-    "ti": "MSR Order Threshold Invoice",
-    "ti_ar": "حساب فاتورة مع شرط الحد الأدنى",
-    "q": "Discounts (20% off) apply ONLY to orders >= 100 units. Unit price is $15. What is the total invoice ($) for 80 units?",
-    "q_ar": "خصم ٢٠٪ يُمنح فقط للطلبات من ١٠٠ وحدة فأكثر، وسعر الوحدة ١٥ دولاراً. ما قيمة فاتورة ٨٠ وحدة؟",
-    "a": 1200,
+    "ti": "Two-Stage Remainder Spending",
+    "ti_ar": "إنفاق كسرين متتاليين من المتبقي",
+    "q": "A manager spends 1/4 of a budget on hardware and 1/3 of the REMAINDER on software, leaving $1,500. What was the starting budget?",
+    "q_ar": "أنفق مدير ربع الميزانية ثم ثلث المتبقي فتبقى ١٬٥٠٠ دولار. كم كانت الميزانية الأصلية؟",
+    "a": 3000,
     "tol": 0,
-    "h": "80 < 100, so full $15 unit price applies.",
-    "h_ar": "٨٠ أقل من الحد الأدنى ١٠٠، لذا لا يوجد خصم.",
-    "sol": "80 × 15 = $1,200.",
-    "sol_ar": "٨٠ × ١٥ = ١٢٠٠ دولار."
+    "h": "Remaining fraction is (3/4) × (2/3) = 1/2.",
+    "h_ar": "الكسر المتبقي يساوي ٣/٤ × ٢/٣ = ١/٢.",
+    "sol": "Half = $1,500 -> full = $3,000.",
+    "sol_ar": "٣٬٠٠٠ دولار."
   },
   {
     "t": "num",
-    "ti": "Contribution Margin Break-Even",
-    "ti_ar": "نقطة التعادل بهامش المساهمة",
-    "q": "Selling price $55/unit, variable cost $30/unit, fixed overhead $2,000. How many units break even?",
-    "q_ar": "سعر البيع ٥٥، المتغيرة ٣٠، الثابتة ٢٠٠٠. كم وحدة تحقق التعادل؟",
-    "a": 80,
+    "ti": "Ticket Tier Surplus Calculation",
+    "ti_ar": "حل نظام التذاكر ثنائي الفئة",
+    "q": "40 tickets sold for $714 across VIP ($25) and Regular ($14) tiers. How many VIP tickets sold?",
+    "q_ar": "بيعت ٤٠ تذكرة بمبلغ ٧١٤ دولاراً بين فئتي ١٤ و٢٥ دولاراً. كم تذكرة فئة ٢٥ بيعت؟",
+    "a": 14,
     "tol": 0,
-    "h": "Margin = 55 - 30 = $25/unit.",
-    "h_ar": "هامش الوحدة ٢٥ دولاراً.",
-    "sol": "2000 / 25 = 80 units.",
-    "sol_ar": "٢٠٠٠ ÷ ٢٥ = ٨٠ وحدة."
+    "h": "If all 40 were Regular ($14), total = $560. Divide $154 surplus by $11 tier gap.",
+    "h_ar": "لو كانت كلها بسعر ١٤ لكانت ٥٦٠؛ اقسم الفائض ١٥٤ على فارق السعر ١١.",
+    "sol": "154 / 11 = 14 VIP tickets (with 26 Regular tickets).",
+    "sol_ar": "١٤ تذكرة فئة عليا."
+  },
+  {
+    "t": "num",
+    "ti": "Boat Current Retrieval",
+    "ti_ar": "استخراج سرعة التيار",
+    "q": "A boat travels 60 km downstream in 2 hours and returns upstream in 3 hours. Find current speed (km/h).",
+    "q_ar": "يقطع قارب ٦٠ كم مع التيار في ساعتين ويعود ضده في ٣ ساعات. ما سرعة التيار؟",
+    "a": 5,
+    "tol": 0,
+    "h": "Down speed = 30 km/h; Up speed = 20 km/h.",
+    "h_ar": "السرعة مع التيار ٣٠ وضده ٢٠.",
+    "sol": "(30 - 20)/2 = 5 km/h.",
+    "sol_ar": "٥ كم/ساعة."
   },
   {
     "t": "qc",
-    "ti": "Coupled TPA Selection Pair",
-    "ti_ar": "اختيار الزوج في التحليل ثنائي الأجزاء",
-    "q": "Given \\(X + Y = 14\\) and \\(X^2 - Y^2 = 56\\), select the correct pair \\((X, Y)\\):",
-    "q_ar": "إذا كان \\(X + Y = 14\\) و\\(X^2 - Y^2 = 56\\)، اختر الزوج الصحيح:",
+    "ti": "Constant Age Difference",
+    "ti_ar": "ثبات فارق العمر في المستقبل",
+    "q": "Sara is 16 years older than Omar. In 4 years Sara will be twice Omar’s age. How old is Sara now?",
+    "q_ar": "تكبر سارة عمر بـ ١٦ عاماً، وبعد ٤ أعوام سيصبح عمرها ضعفه. ما عمر سارة الآن؟",
     "o": [
-      "X = 9, Y = 5",
-      "X = 8, Y = 6",
-      "X = 10, Y = 4",
-      "X = 11, Y = 3"
+      "28 years",
+      "24 years",
+      "32 years",
+      "20 years"
     ],
     "o_ar": [
-      "X = 9, Y = 5",
-      "X = 8, Y = 6",
-      "X = 10, Y = 4",
-      "X = 11, Y = 3"
+      "٢٨ عاماً",
+      "٢٤ عاماً",
+      "٣٢ عاماً",
+      "٢٠ عاماً"
     ],
     "a": 0,
-    "ex": "X - Y = 56/14 = 4, and X + Y = 14 -> X = 9, Y = 5.",
-    "ex_ar": "X - Y = 4 و X + Y = 14 يعطي X = 9, Y = 5."
+    "ex": "In 4 years gap is still 16, so Omar=16 and Sara=32 then -> 28 today.",
+    "ex_ar": "بعد ٤ أعوام عمرها ٣٢ فاليوم ٢٨ عاماً."
   },
   {
     "t": "tf",
-    "ti": "True/False: Multi-Source Reasoning",
-    "ti_ar": "صح أم خطأ: الاستدلال متعدد المصادر",
+    "ti": "True/False: Word Problem Mechanics",
+    "ti_ar": "صح أم خطأ: آليات المسائل اللفظية",
     "items": [
       {
-        "s": "Cross-tab exceptions (\"unless minimum order is met\") often flip the conclusion.",
+        "s": "The age difference between two people stays identical in every past and future year.",
         "a": true
       },
       {
-        "s": "In Two-Part Analysis, a single number can never serve as both X and Y even if allowed by constraints.",
+        "s": "Adding a boat current increases round-trip time over still water.",
+        "a": true
+      },
+      {
+        "s": "People in all three Venn sets are excluded from \"at least two\".",
         "a": false
-      },
-      {
-        "s": "Setting two cost lines equal determines the break-even volume.",
-        "a": true
       }
     ],
     "items_ar": [
       {
-        "s": "الشروط الاستثنائية عبر التبويبات قد تعكس النتيجة.",
+        "s": "فارق العمر بين شخصين ثابت عبر جميع السنوات.",
         "a": true
       },
       {
-        "s": "لا يمكن أبداً تكرار نفس القيمة في العمودين حتى لو حققت الشروط.",
+        "s": "وجود تيار نهر يطيل زمن رحلة الذهاب والإياب مقارنة بالماء الساكن.",
+        "a": true
+      },
+      {
+        "s": "المنتمون للمجموعات الثلاث مستبعدون من فئة اثنتين على الأقل.",
         "a": false
-      },
-      {
-        "s": "مساواة معادلتي التكلفة تحدد نقطة التعادل.",
-        "a": true
       }
     ],
-    "ex": "Always read every rule tab before calculating and check whether X = Y is permitted.",
-    "ex_ar": "راجع جميع التبويبات قبل الحساب وتأكد من إمكانية تساوي X و Y."
+    "ex": "\"At least two\" includes members inside all 3 sets; only \"exactly two\" excludes them.",
+    "ex_ar": "تشمل عبارة اثنتين على الأقل أصحاب الثلاث مجموعات."
   },
   {
     "t": "mt",
-    "ti": "Matching: Business Optimization Terms",
-    "ti_ar": "مطابقة: مصطلحات التحليل الاقتصادي",
+    "ti": "Matching: Standard Word Problem Models",
+    "ti_ar": "مطابقة: نماذج المسائل اللفظية",
     "p": [
       {
-        "l": "Break-Even Point",
-        "r": "Fixed Cost / (Price - Variable Cost)"
+        "l": "Inclusion-Exclusion (2 sets)",
+        "r": "A + B - Both + Neither = Total"
       },
       {
-        "l": "Total Revenue",
-        "r": "Price × Quantity Sold"
+        "l": "2×2 Contingency Matrix",
+        "r": "Locks mutually exclusive Row × Col subtotals"
       },
       {
-        "l": "Net Profit",
-        "r": "Revenue - Fixed Cost - Total Variable"
+        "l": "Stream Rates",
+        "r": "Still speed = (down + up)/2"
       },
       {
-        "l": "Sunk Cost",
-        "r": "Fixed outlay unaffected by future volume"
+        "l": "Consecutive Odd Sum",
+        "r": "Count × Middle Term"
       }
     ],
     "p_ar": [
       {
-        "l": "نقطة التعادل",
-        "r": "التكلفة الثابتة ÷ هامش المساهمة"
+        "l": "التضمين والاستثناء",
+        "r": "أ + ب - التقاطع + لا شيء = الإجمالي"
       },
       {
-        "l": "إجمالي الإيراد",
-        "r": "السعر × الكمية المباعة"
+        "l": "المصفوفة الثنائية",
+        "r": "تنظم تقاطع صفتين ثنائيتين"
       },
       {
-        "l": "صافي الربح",
-        "r": "الإيراد - الثابت - المتغير"
+        "l": "سرعة القارب والتيار",
+        "r": "السرعة الساكنة = متوسط الذهاب والإياب"
       },
       {
-        "l": "التكلفة الثابتة",
-        "r": "لا تتغير بتغير حجم الإنتاج"
+        "l": "مجموع الفردية المتتالية",
+        "r": "عدد الحدود × الحد الأوسط"
       }
     ]
   },
   {
     "t": "cat",
-    "ti": "Classify: Fixed vs Variable Cost Items",
-    "ti_ar": "تصنيف التكاليف الثابتة والمتغيرة",
-    "prompt": "Classify each cost component in a Two-Part / MSR schedule:",
-    "prompt_ar": "صنّف كل بند تكلفة:",
+    "ti": "Classify: Integer-Only vs Continuous Equations",
+    "ti_ar": "تصنيف قيود الحل في المسائل",
+    "prompt": "Which scenario enforces strictly positive integer solutions before solving?",
+    "prompt_ar": "أي حالة تفرض حلولاً صحيحة موجبة؟",
     "categories": [
-      "Fixed Setup / Overhead",
-      "Per-Unit Variable Cost"
+      "Strict Positive Integers",
+      "Continuous Reals Allowed"
     ],
     "categories_ar": [
-      "تكلفة ثابتة",
-      "تكلفة متغيرة للوحدة"
+      "أعداد صحيحة موجبة فقط",
+      "قيم متصلة حقيقية مسموحة"
     ],
     "items": [
       {
-        "s": "Annual server lease ($12,000/yr)",
+        "s": "Number of whole crates shipped in two box sizes",
         "cat": 0
       },
       {
-        "s": "Raw aluminum per widget ($4/unit)",
+        "s": "Liters of saline solution mixed to exact concentration",
         "cat": 1
       },
       {
-        "s": "Shipping postage per package ($6/order)",
-        "cat": 1
-      },
-      {
-        "s": "One-time software onboarding fee ($800)",
+        "s": "Count of delegates enrolled across 3 club committees",
         "cat": 0
+      },
+      {
+        "s": "Hours needed for two pipes running continuously",
+        "cat": 1
       }
     ],
     "items_ar": [
       {
-        "s": "إيجار سنوي ثابت للخادم",
+        "s": "عدد الصناديق الكاملة المشحونة",
         "cat": 0
       },
       {
-        "s": "تكلفة المعدن لكل وحدة",
+        "s": "لترات المحلول الملحي المخلوطة",
         "cat": 1
       },
       {
-        "s": "رسوم الشحن لكل طلب",
-        "cat": 1
-      },
-      {
-        "s": "رسوم التأسيس لمرة واحدة",
+        "s": "عدد الأعضاء المسجلين في اللجان",
         "cat": 0
+      },
+      {
+        "s": "عدد الساعات لعمل صنبورين معاً",
+        "cat": 1
       }
     ],
-    "sol": "Fixed costs stay flat regardless of units; variable costs scale linearly with units.",
-    "sol_ar": "التكاليف الثابتة مستقلة عن الكمية بينما المتغيرة تتناسب معها طردياً."
-  },
-  {
-    "t": "num",
-    "ti": "Two-Part Mixture Pair Allocation",
-    "ti_ar": "توزيع خليط ثنائي الأجزاء",
-    "q": "To blend X liters of 10% dye and Y liters of 50% dye into 40 L of 20% dye, how many liters is X?",
-    "q_ar": "لإنتاج ٤٠ لتراً بتركيز ٢٠٪ من خلط X لتراً بتركيز ١٠٪ وY لتراً بتركيز ٥٠٪، ما قيمة X؟",
-    "a": 30,
-    "tol": 0,
-    "h": "Distance from 20% is 10 vs 30 -> ratio X:Y = 3:1.",
-    "h_ar": "النسبة بين X و Y هي ٣:١.",
-    "sol": "3/4 of 40 L = 30 L.",
-    "sol_ar": "ثلاثة أرباع الـ ٤٠ يساوي ٣٠ لتراً."
+    "sol": "Counts of whole items/people filter equations cleanly using divisibility.",
+    "sol_ar": "تقييد المسألة بأعداد صحيحة موجبة يحل معادلات بمجهولين عبر قابلية القسمة."
   },
   {
     "t": "ord",
-    "ti": "Order: Solving Two-Part Linear Pairs",
-    "ti_ar": "ترتيب خطوات التحليل ثنائي الأجزاء",
-    "prompt": "Order the optimal strategy for a Two-Part quantitative problem:",
-    "prompt_ar": "رتّب خطوات حل مسألة التحليل ثنائي الأجزاء:",
+    "ti": "Order: Two-Tier Ticket Problem Without Algebra",
+    "ti_ar": "ترتيب خطوات حل التذاكر ذهنياً",
+    "prompt": "Order the mental ticket assumption trick for 30 passes costing $10/$16 totaling $372:",
+    "prompt_ar": "رتّب خطوات الحل الذهني لمسألة التذاكر:",
     "items": [
-      "Translate text/tables into two equations in X and Y",
-      "Solve for Y explicitly in terms of X",
-      "Test candidates from the shared 5-row list",
-      "Verify both columns satisfy constraints simultaneously"
+      "Assume all 30 passes cost the lower $10 price ($300 baseline)",
+      "Compute dollar surplus above baseline: 372 - 300 = $72",
+      "Find per-ticket price gap: 16 - 10 = $6",
+      "Divide surplus by gap (72 / 6 = 12 VIP passes)"
     ],
     "items_ar": [
-      "تحويل المعطيات إلى معادلتين بمتغيرين X و Y",
-      "كتابة Y بدلالة X",
-      "اختبار الخيارات من القائمة المشتركة",
-      "التحقق من استيفاء العمودين للشروط معاً"
+      "افتراض شراء جميع التذاكر بالسعر الأدنى (٣٠٠ دولار)",
+      "حساب الفائض الفعلي فوق الأساس (٧٢ دولاراً)",
+      "حساب فرق سعر التذكرة الواحدة (٦ دولارات)",
+      "قسمة الفائض على الفرق (١٢ تذكرة فئة عليا)"
     ],
-    "sol": "Reducing Y in terms of X quickly isolates the single candidate pair.",
-    "sol_ar": "كتابة Y بدلالة X يحدّد الزوج المطابق مباشرة."
+    "sol": "Assuming all lower-tier tickets isolates upper-tier count in 5 seconds.",
+    "sol_ar": "طريقة افتراض السعر الأدنى تختصر حل معادلتين."
   },
   {
     "t": "num",
-    "ti": "Profit Above Break-Even",
-    "ti_ar": "الربح فوق نقطة التعادل",
-    "q": "Unit margin is $18 and break-even volume is 50 units. What profit ($) is earned when selling 70 units?",
-    "q_ar": "هامش الوحدة ١٨ دولاراً ونقطة التعادل ٥٠ وحدة. ما الربح عند بيع ٧٠ وحدة؟",
-    "a": 360,
+    "ti": "Middle Term of Consecutive Odds",
+    "ti_ar": "إيجاد الحد الأوسط للمتتابعة الفردية",
+    "q": "Seven consecutive odd integers sum to 231. What is the greatest integer in the list?",
+    "q_ar": "مجموع ٧ أعداد فردية متتالية يساوي ٢٣١. ما أكبر عدد فيها؟",
+    "a": 39,
     "tol": 0,
-    "h": "Each unit past break-even adds $18 pure profit.",
-    "h_ar": "كل وحدة إضافية بعد التعادل تعطي ١٨ دولاراً ربحاً صافياً.",
-    "sol": "(70 - 50) × 18 = $360.",
-    "sol_ar": "٢٠ × ١٨ = ٣٦٠ دولاراً."
+    "h": "Middle (4th) integer = 231 / 7 = 33.",
+    "h_ar": "الحد الأوسط ٢٣١ ÷ ٧ = ٣٣.",
+    "sol": "Step up 3 even jumps of +2: 33 + 6 = 39.",
+    "sol_ar": "٣٣ + ٦ = ٣٩."
   }
 ];
 });

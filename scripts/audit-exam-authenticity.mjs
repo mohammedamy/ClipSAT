@@ -24,7 +24,8 @@ const { validateFigureSpec } = require('./lib/exam-diagrams');
 const ROOT = path.join(__dirname, '..');
 const TARGET_TRACKS = [
   'sat', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
-  'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2',
+  'act', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
+  'gmat', 'gmatdi', 'gmatvr',
   'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
 ];
@@ -46,7 +47,8 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', 
 
 const TABLE_TYPES = new Set(['table', 'two_way_table', 'twoWayTable', 'twowaytable']);
 const NEW_ROLLOUT_SET = new Set([
-  'act', 'act2', 'act2l2', 'est', 'est2', 'est2l2',
+  'act', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
+  'gmat', 'gmatdi', 'gmatvr',
   'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
 ]);

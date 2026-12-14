@@ -1,0 +1,663 @@
+{
+  "id": "est2phys-energy-momentum",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Work, Mechanical Energy, Impulse & Linear Momentum",
+    "ar": "الشغل والطاقة الميكانيكية والدفع والزخم الخطي"
+  },
+  "railLabel": {
+    "en": "3. Energy & Momentum",
+    "ar": "٣. الطاقة والزخم"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "EST II Physics — الفيزياء التخصصية EST II",
+    "badges": [
+      "Ch.3 Conservation",
+      "EST II Physics"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Conservation Principles in EST II:</strong> Energy and momentum solve multi-stage dynamics problems without time variables—spanning variable work graphs, frictional energy loss, mechanical efficiency, impulse-area integrals, and 1D/2D collisions.</p>",
+          "ar": "<p><strong>مبادئ الحفظ في اختبار EST II:</strong> تعالج قوانين الشغل والطاقة والزخم المسائل متعددة المراحل عبر حساب الشغل البياني والفقد الحراري والكفاءة والدفع والتصادمات المرنة وغير المرنة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Work-Energy Theorem & Linear Impulse",
+          "ar": "● نظرية الشغل والطاقة والدفع والزخم"
+        },
+        "body": {
+          "en": "<ul><li><strong>Work &amp; Kinetic Energy:</strong> \\(W_{\\text{net}} = Fd\\cos\\theta = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2\\).</li><li><strong>Mechanical Energy Balance:</strong> \\(K_i + U_{g,i} + U_{s,i} + W_{\\text{nc}} = K_f + U_{g,f} + U_{s,f}\\) with \\(U_s = \\frac{1}{2}kx^2\\).</li><li><strong>Impulse &amp; Collisions:</strong> \\(\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta\\vec{p}\\); isolated systems conserve total momentum \\(\\sum m_i\\vec{v}_i = \\sum m_i\\vec{v}_f\\).</li></ul>",
+          "ar": "<ul><li><strong>الشغل والطاقة الحركية:</strong> \\(W_{\\text{net}} = Fd\\cos\\theta = \\Delta K\\).</li><li><strong>حفظ الطاقة مع الاحتكاك:</strong> يدخل شغل القوى غير المحافظة (مثل الاحتكاك السالب) في موازنة الطاقة الميكانيكية الكلية.</li><li><strong>الدفع والزخم:</strong> يساوي الدفع المساحة تحت منحنى القوة والزمن ويساوي التغير المتجهي في الزخم الخطي.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Energy & Momentum Subtopic Weight (%)",
+          "categories": [
+            "Energy Cons",
+            "Collisions",
+            "Impulse",
+            "Work/Power",
+            "Springs"
+          ],
+          "labels": [
+            "Energy Cons",
+            "Collisions",
+            "Impulse",
+            "Work/Power",
+            "Springs"
+          ],
+          "values": [
+            26,
+            24,
+            18,
+            18,
+            14
+          ]
+        },
+        "caption": {
+          "en": "Conservation of mechanical energy with friction and 1D momentum collisions form over half of Chapter 3 problems.",
+          "ar": "يمثل حفظ الطاقة الميكانيكية والتصادمات أكثر من نصف مسائل الفصل الثالث."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Elastic vs. Inelastic Collisions:</strong> Momentum \\(\\vec{p}\\) is conserved in every isolated collision. Kinetic energy is conserved ONLY in elastic collisions (relative approach speed equals relative separation speed), while perfectly inelastic collisions stick together with maximum energy loss.</p>",
+          "ar": "<p><strong>التصادمات المرنة وغير المرنة:</strong> الزخم محفوظ دائماً في الأنظمة المعزولة، بينما تُحفظ الطاقة الحركية في التصادم المرن فقط، ويحدث أكبر فقد لها عند التحام الجسمين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Force-Displacement & Force-Time Graph Integrals",
+          "ar": "📐 المساحة تحت منحنيات القوة مع الإزاحة والزمن"
+        },
+        "body": {
+          "en": "<p>Area under a variable force-position curve \\(F(x)\\) gives mechanical work \\(W\\); area under a force-time curve \\(F(t)\\) gives impulse \\(J = \\Delta p\\).</p>",
+          "ar": "<p>تمثل المساحة تحت منحنى القوة والإزاحة الشغل الميكانيكي، بينما تمثل المساحة تحت منحنى القوة والزمن الدفع الكلي المؤثر.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Elastic Collision & Energy Loss Analyzer",
+          "ar": "⊙ مستكشف · محلل التصادمات وحفظ الطاقة والزخم"
+        },
+        "canvasId": "est2physErgCanvas",
+        "ariaLabel": {
+          "en": "Interactive momentum collision and energy explorer",
+          "ar": "مستكشف تفاعلي للتصادمات وحفظ الزخم والطاقة"
+        },
+        "dataPanel": {
+          "btnId": "est2physErgDataBtn",
+          "panelId": "est2physErgDataPanel",
+          "descId": "est2physErgDataDesc",
+          "rowsId": "est2physErgDataRows",
+          "caption": {
+            "en": "Cart masses, incoming speed, sticking final velocity, and dissipated kinetic energy",
+            "ar": "جدول الكتل والسرعة الابتدائية والنهائية والطاقة المفقودة"
+          },
+          "columns": [
+            {
+              "en": "Collision Param",
+              "ar": "معامل التصادم"
+            },
+            {
+              "en": "Computed Value",
+              "ar": "النتيجة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "est2physErgM1",
+            "label": {
+              "en": "Moving Cart <b>\\(m_1\\)</b> (kg)",
+              "ar": "كتلة المتحركة <b>\\(m_1\\)</b>"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "est2physErgM1V",
+            "valueDisplay": "4 kg",
+            "ariaLabel": {
+              "en": "First cart mass",
+              "ar": "كتلة العربة الأولى"
+            }
+          },
+          {
+            "id": "est2physErgM2",
+            "label": {
+              "en": "Target Cart <b>\\(m_2\\)</b> (kg)",
+              "ar": "كتلة الساكنة <b>\\(m_2\\)</b>"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 6,
+            "step": 1,
+            "valueDisplayId": "est2physErgM2V",
+            "valueDisplay": "6 kg",
+            "ariaLabel": {
+              "en": "Stationary cart mass",
+              "ar": "كتلة العربة الثانية"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "est2physErgVf",
+            "label": {
+              "en": "Sticky Speed v_f (v₁=10)",
+              "ar": "السرعة المشتركة"
+            },
+            "colorClass": "indigo",
+            "value": "4.00 m/s"
+          },
+          {
+            "id": "est2physErgKi",
+            "label": {
+              "en": "Initial KE",
+              "ar": "الطاقة الحركية الأولية"
+            },
+            "colorClass": "amber",
+            "value": "200 J"
+          },
+          {
+            "id": "est2physErgLoss",
+            "label": {
+              "en": "KE Dissipated",
+              "ar": "الطاقة المفقودة"
+            },
+            "value": "120 J (60%)"
+          }
+        ],
+        "note": {
+          "en": "Compare how increasing stationary target mass m₂ reduces shared post-collision velocity while raising the percentage of kinetic energy converted to heat.",
+          "ar": "لاحظ كيف يؤدي زيادة كتلة الهدف الساكن إلى خفض السرعة المشتركة وزيادة نسبة الطاقة الحركية المتحولة لحرارة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Variable Force vs Displacement Curve F(x) = 12 + 4x",
+          "xl": [
+            0,
+            6
+          ],
+          "yl": [
+            0,
+            40
+          ],
+          "fns": [
+            "12 + 4*x"
+          ],
+          "pts": [
+            [
+              0,
+              12
+            ],
+            [
+              5,
+              32
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Trapezoidal work integral from x = 0 to 5 m: W = ½(12 + 32)(5) = 110 J.",
+          "ar": "حساب الشغل من مساحة شبه المنحرف تحت منحنى القوة والإزاحة بين الصفر و٥ أمتار."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Ballistic Rebound Sign Rule:</strong> When a ball of mass \\(m\\) strikes a wall at \\(+v_i\\) and rebounds opposite at \\(-v_f\\), vector momentum change is \\(|\\Delta p| = m(v_f + v_i)\\)—never subtract the speeds!</p>",
+          "ar": "<p><strong>قاعدة الإشارة عند الارتداد:</strong> عند ارتداد جسم عن جدار بعكس اتجاهه، يُجمع مقداري الزخم لأن التغير المتجهي يساوي \\(m(v_f + v_i)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ EST II Trap: Kinetic Energy ≠ Momentum Conservation",
+          "ar": "⚠️ فخ شائع: الخلط بين حفظ الزخم وحفظ الطاقة الحركية"
+        },
+        "body": {
+          "en": "<p>Even when two objects have identical momentum magnitudes (\\(p_1 = p_2\\)), the lighter object carries FAR MORE kinetic energy because \\(K = \\frac{p^2}{2m}\\).</p>",
+          "ar": "<p>إذا تساوى جسمان في مقدار الزخم فإن الجسم الأخف كتلة يمتلك طاقة حركية أكبر تبعاً للعلاقة \\(K = \\frac{p^2}{2m}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Derivation: Elastic Head-On Stationary Target Formula",
+          "ar": "◆ استنتاج سرعة الهدف الساكن في التصادم المرن"
+        },
+        "body": {
+          "en": "<p>Combining \\(m_1 v_1 = m_1 v_1' + m_2 v_2'\\) with \\(v_1 + v_1' = v_2'\\) directly yields \\(v_2' = \\frac{2m_1}{m_1 + m_2}v_1\\).</p>",
+          "ar": "<p>بدمج معادلتي حفظ الزخم والطاقة الحركية في التصادم المرن نحصل على سرعة الهدف الساكن \\(v_2' = \\frac{2m_1}{m_1 + m_2}v_1\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Quick Power Check in Watts vs Kilowatts",
+          "ar": "💡 تحويل القدرة بين الواط والكيلوواط"
+        },
+        "body": {
+          "en": "<p>In crane and hoist questions, convert \\(\\text{kW}\\) to \\(\\text{W}\\) (\\(\\times 1000\\)) before solving \\(P = Fv\\) or \\(P = mgh/t\\).</p>",
+          "ar": "<p>تأكد من تحويل القدرة من كيلوواط إلى واط بالضرب في ألف قبل تعويضها في معادلات الرفع أو السرعة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Energy, Power & Collision Laws Reference",
+          "ar": "جدول مراجعة الطاقة والقدرة وقوانين التصادم"
+        },
+        "columns": [
+          {
+            "en": "Concept",
+            "ar": "المفهوم"
+          },
+          {
+            "en": "Formula",
+            "ar": "القانون"
+          },
+          {
+            "en": "Notes",
+            "ar": "ملاحظات الاختبار"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Kinetic Energy & p",
+              "ar": "الطاقة الحركية والزخم"
+            },
+            {
+              "en": "K = p² / (2m)",
+              "ar": "الطاقة بدلالة الزخم"
+            },
+            {
+              "en": "Lighter mass → higher K",
+              "ar": "الأخف طاقته أكبر لتساوي p"
+            }
+          ],
+          [
+            {
+              "en": "Spring Elastic PE",
+              "ar": "طاقة النابض المرونية"
+            },
+            {
+              "en": "U_s = ½kx²",
+              "ar": "ثابت النابض × مربع الإزاحة"
+            },
+            {
+              "en": "Convert x to meters",
+              "ar": "حوّل الإزاحة للمتر"
+            }
+          ],
+          [
+            {
+              "en": "Power Output",
+              "ar": "القدرة اللحظية"
+            },
+            {
+              "en": "P = W/t = Fv cosθ",
+              "ar": "القوة في السرعة"
+            },
+            {
+              "en": "1 kW = 1000 J/s",
+              "ar": "الوحدة الدولية واط"
+            }
+          ],
+          [
+            {
+              "en": "Inelastic Collision",
+              "ar": "التصادم غير المرن التام"
+            },
+            {
+              "en": "v_f = (m₁v₁ + m₂v₂)/(m₁+m₂)",
+              "ar": "الالتحام بعد التصادم"
+            },
+            {
+              "en": "K decreases as ΔK > 0",
+              "ar": "يتحول جزء من الطاقة لحرارة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 — Rough Ramp Work-Energy Speed",
+          "ar": "مثال محلول ٣.١ — السرعة أسفل منحدر خشن"
+        },
+        "problem": {
+          "en": "A \\(4.0\\text{ kg}\\) block slides from rest down a \\(5.0\\text{ m}\\) high ramp while \\(36\\text{ J}\\) is lost to friction (\\(g=9.8\\)). Find bottom speed.",
+          "ar": "انزلق جسم كتلته \\(4.0\\text{ kg}\\) من السكون من ارتفاع \\(5.0\\text{ m}\\) وفقد \\(36\\text{ J}\\) بالاحتكاك (\\(g=9.8\\)). احسب سرعته أسفل المنحدر."
+        },
+        "solution": {
+          "en": "Initial \\(U_g = 4.0(9.8)(5.0) = 196\\text{ J}\\). Remaining \\(K = 196 - 36 = 160\\text{ J} = \\frac{1}{2}(4.0)v^2 \\Rightarrow v = \\sqrt{80} \\approx \\mathbf{8.94\\text{ m/s}}\\).",
+          "ar": "طاقة الوضع الأولية \\(196\\text{ J}\\)، والمتبقي كطاقة حركة \\(160\\text{ J}\\)، فتكون السرعة \\(\\sqrt{80} \\approx \\mathbf{8.94\\text{ m/s}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 — Rebound Wall Impulse",
+          "ar": "مثال محلول ٣.٢ — الدفع أثناء ارتداد كرة"
+        },
+        "problem": {
+          "en": "A \\(0.50\\text{ kg}\\) ball hits a sensor plate at \\(14\\text{ m/s}\\) and bounces back at \\(10\\text{ m/s}\\) over \\(0.04\\text{ s}\\). Find average impact force.",
+          "ar": "اصطدمت كرة كتلتها \\(0.50\\text{ kg}\\) بلوحة بسرعة \\(14\\text{ m/s}\\) وارتدت بعكس الاتجاه بسرعة \\(10\\text{ m/s}\\) خلال \\(0.04\\text{ s}\\). احسب متوسط القوة."
+        },
+        "solution": {
+          "en": "\\(\\Delta p = 0.50(14 - (-10)) = 12\\text{ N}\\cdot\\text{s}\\); \\(F_{\\text{avg}} = 12 / 0.04 = \\mathbf{300\\text{ N}}\\).",
+          "ar": "التغير في الزخم \\(0.50(14 + 10) = 12\\text{ N}\\cdot\\text{s}\\)، إذن متوسط القوة \\(12 / 0.04 = \\mathbf{300\\text{ N}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 — Elastic Collision With Lighter Target",
+          "ar": "مثال محلول ٣.٣ — تصادم مرن مع جسم أخف"
+        },
+        "problem": {
+          "en": "A \\(6.0\\text{ kg}\\) glider moving at \\(5.0\\text{ m/s}\\) collides elastically head-on with a stationary \\(2.0\\text{ kg}\\) glider. Find the target glider’s speed.",
+          "ar": "اصطدمت عربة \\(6.0\\text{ kg}\\) سرعتها \\(5.0\\text{ m/s}\\) تصادماً مرناً بعربة ساكنة \\(2.0\\text{ kg}\\). ما سرعة العربة الثانية بعد التصادم؟"
+        },
+        "solution": {
+          "en": "\\(v_2' = \\frac{2(6.0)}{6.0 + 2.0}(5.0) = 1.5 \\times 5.0 = \\mathbf{7.5\\text{ m/s}}\\).",
+          "ar": "\\(v_2' = \\frac{12}{8}(5.0) = \\mathbf{7.5\\text{ m/s}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 — Variable Spring Launcher Compression",
+          "ar": "مثال محلول ٣.٤ — إطلاق كتلة بنابض مضغوط"
+        },
+        "problem": {
+          "en": "A spring (\\(k = 800\\text{ N/m}\\)) compressed \\(0.25\\text{ m}\\) launches a \\(0.50\\text{ kg}\\) sphere along a frictionless track. Find launch speed.",
+          "ar": "ضُغط نابض (\\(k = 800\\text{ N/m}\\)) مسافة \\(0.25\\text{ m}\\) ليطلق كرة \\(0.50\\text{ kg}\\) على مسار أملس. احسب سرعتها."
+        },
+        "solution": {
+          "en": "\\(\\frac{1}{2}(800)(0.25)^2 = 25\\text{ J} = \\frac{1}{2}(0.50)v^2 \\Rightarrow v = \\sqrt{100} = \\mathbf{10\\text{ m/s}}\\).",
+          "ar": "طاقة النابض \\(25\\text{ J}\\) تتحول لطاقة حركة \\(0.25v^2 = 25\\) فتكون السرعة \\(\\mathbf{10\\text{ m/s}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.5 — Hoist Motor Efficiency & Power",
+          "ar": "مثال محلول ٣.٥ — قدرة وكفاءة رافعة كهربائية"
+        },
+        "problem": {
+          "en": "An electric winch draws \\(2.5\\text{ kW}\\) to lift a \\(200\\text{ kg}\\) load \\(10\\text{ m}\\) vertically in \\(10\\text{ s}\\) (\\(g = 9.8\\)). Find its efficiency.",
+          "ar": "تسحب رافعة قدرة \\(2.5\\text{ kW}\\) لرفع حمل \\(200\\text{ kg}\\) مسافة \\(10\\text{ m}\\) خلال \\(10\\text{ s}\\) (\\(g=9.8\\)). ما كفاءتها؟"
+        },
+        "solution": {
+          "en": "Useful power \\(P_{\\text{out}} = \\frac{200(9.8)(10)}{10} = 1960\\text{ W}\\). Efficiency \\(\\eta = \\frac{1960}{2500}\\times 100\\% = \\mathbf{78.4\\%}\\).",
+          "ar": "القدرة المفيدة \\(1960\\text{ W}\\) والداخلة \\(2500\\text{ W}\\)، إذن الكفاءة \\(\\frac{1960}{2500} = \\mathbf{78.4\\%}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.1: A \\(20\\text{ N}\\) force pushes a box \\(8.0\\text{ m}\\) at \\(60^\\circ\\) above the floor. Calculate work done.",
+          "ar": "تمرين ٣.١: تدفع قوة \\(20\\text{ N}\\) صندوقاً مسافة \\(8.0\\text{ m}\\) بزاوية \\(60^\\circ\\) على الأفقي. احسب الشغل."
+        },
+        "solution": {
+          "en": "\\(W = 20 \\times 8.0 \\times \\cos 60^\\circ = 160 \\times 0.5 = \\mathbf{80\\text{ J}}\\).",
+          "ar": "\\(W = 20 \\times 8.0 \\times 0.5 = \\mathbf{80\\text{ J}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Work uses F d cos θ.",
+            "ar": "الشغل يساوي القوة في الإزاحة في جيب التمام."
+          },
+          {
+            "en": "Recall cos 60° = 0.5.",
+            "ar": "جيب تمام ٦٠° يساوي نصفاً."
+          },
+          {
+            "en": "Compute 160 × 0.5.",
+            "ar": "احسب نصف الـ ١٦٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.2: A \\(1200\\text{ kg}\\) car accelerates from \\(10\\text{ m/s}\\) to \\(20\\text{ m/s}\\). Find net work done on the car.",
+          "ar": "تمرين ٣.٢: تسارعت سيارة كتلتها \\(1200\\text{ kg}\\) من \\(10\\text{ m/s}\\) إلى \\(20\\text{ m/s}\\). ما الشغل الصافي المبذول؟"
+        },
+        "solution": {
+          "en": "\\(W_{\\text{net}} = \\frac{1}{2}(1200)(20^2 - 10^2) = 600(300) = \\mathbf{180\\text{ kJ}}\\).",
+          "ar": "\\(W_{\\text{net}} = 600(400 - 100) = \\mathbf{180{,}000\\text{ J}}\\ (180\\text{ kJ})\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply Work-Energy Theorem: W = ΔK.",
+            "ar": "طبق نظرية الشغل والطاقة الحركية."
+          },
+          {
+            "en": "Subtract v_i² from v_f² (400 − 100).",
+            "ar": "احسب الفرق بين مربعي السرعتين."
+          },
+          {
+            "en": "Multiply 600 × 300.",
+            "ar": "اضرب نصف الكتلة في ٣٠٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.3: A \\(3.0\\text{ kg}\\) trolley moving at \\(6.0\\text{ m/s}\\) locks onto a \\(1.0\\text{ kg}\\) trolley moving at \\(2.0\\text{ m/s}\\) in the same direction. Find final velocity.",
+          "ar": "تمرين ٣.٣: التحمت عربة \\(3.0\\text{ kg}\\) بسرعة \\(6.0\\text{ m/s}\\) بأخرى \\(1.0\\text{ kg}\\) تتحرك معها بسرعة \\(2.0\\text{ m/s}\\). ما سرعتهما المشتركة؟"
+        },
+        "solution": {
+          "en": "\\(v_f = \\frac{3(6) + 1(2)}{3 + 1} = \\frac{20}{4} = \\mathbf{5.0\\text{ m/s}}\\).",
+          "ar": "\\(v_f = \\frac{18 + 2}{4} = \\mathbf{5.0\\text{ m/s}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Sum initial momenta m₁v₁ + m₂v₂.",
+            "ar": "اجمع الزخم الابتدائي للكتلتين."
+          },
+          {
+            "en": "Divide by combined mass 4.0 kg.",
+            "ar": "اقسم المجموع على الكتلة الكلية."
+          },
+          {
+            "en": "Evaluate 20 / 4.",
+            "ar": "احسب ناتج القسمة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.4: A \\(4.0\\text{ kg}\\) block moving at \\(5.0\\text{ m/s}\\) and a \\(1.0\\text{ kg}\\) block share identical momentum. What is the ratio \\(K_{1\\text{kg}} / K_{4\\text{kg}}\\)?",
+          "ar": "تمرين ٣.٤: كتلة \\(4.0\\text{ kg}\\) وأخرى \\(1.0\\text{ kg}\\) لهما الزخم نفسه. ما نسبة الطاقة الحركية للأخف إلى الأثقل؟"
+        },
+        "solution": {
+          "en": "Since \\(K = p^2 / (2m)\\), kinetic energy scales inversely with mass: \\(4.0 / 1.0 = \\mathbf{4}\\).",
+          "ar": "لأن \\(K = \\frac{p^2}{2m}\\) تتناسب الطاقة عكسياً مع الكتلة فتكون النسبة \\(\\mathbf{4}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write K in terms of p and m.",
+            "ar": "اكتب الطاقة الحركية بدلالة الزخم والكتلة."
+          },
+          {
+            "en": "Keep p constant.",
+            "ar": "ثبّت مقدار الزخم للكتلتين."
+          },
+          {
+            "en": "Take inverse mass ratio 4/1.",
+            "ar": "اقسم الكتلة الكبرى على الصغرى."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.5: A rifle of mass \\(4.0\\text{ kg}\\) fires a \\(0.020\\text{ kg}\\) bullet at \\(500\\text{ m/s}\\). Find recoil speed of the rifle.",
+          "ar": "تمرين ٣.٥: بندقية كتلتها \\(4.0\\text{ kg}\\) أطلقت رصاصة \\(0.020\\text{ kg}\\) بسرعة \\(500\\text{ m/s}\\). احسب سرعة ارتداد البندقية."
+        },
+        "solution": {
+          "en": "\\(4.0 v_r = 0.020 \\times 500 = 10 \\Rightarrow v_r = \\mathbf{2.5\\text{ m/s}}\\).",
+          "ar": "\\(v_r = \\frac{0.020 \\times 500}{4.0} = \\mathbf{2.5\\text{ m/s}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Total momentum before firing is 0.",
+            "ar": "الزخم الكلي قبل الإطلاق يساوي صفراً."
+          },
+          {
+            "en": "Set bullet momentum equal to rifle recoil momentum.",
+            "ar": "ساوِ مقدار زخم الرصاصة بزخم الارتداد."
+          },
+          {
+            "en": "Solve 10 / 4.0.",
+            "ar": "اقسم ١٠ على ٤."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.6: A vehicle delivers \\(45\\text{ kW}\\) driving force at constant \\(30\\text{ m/s}\\). Find resistive drag force.",
+          "ar": "تمرين ٣.٦: تبذل مركبة قدرة \\(45\\text{ kW}\\) للحفاظ على سرعة ثابتة \\(30\\text{ m/s}\\). ما مقدار قوة المقاومة؟"
+        },
+        "solution": {
+          "en": "At constant speed \\(F_{\\text{drag}} = F_{\\text{drive}} = \\frac{P}{v} = \\frac{45000}{30} = \\mathbf{1500\\text{ N}}\\).",
+          "ar": "\\(F = \\frac{45000}{30} = \\mathbf{1500\\text{ N}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert 45 kW to 45,000 W.",
+            "ar": "حوّل القدرة إلى واط بالضرب في ألف."
+          },
+          {
+            "en": "Use P = F v.",
+            "ar": "استخدم قانون القدرة بدلالة السرعة."
+          },
+          {
+            "en": "Divide 45,000 by 30.",
+            "ar": "اقسم القدرة على السرعة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Work-Energy Theorem",
+              "ar": "نظرية الشغل والطاقة"
+            },
+            "value": {
+              "en": "\\(W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2\\) accounts for all forces.",
+              "ar": "\\(W_{\\text{net}} = \\Delta K\\) يربط الشغل الكلي بالتغير في الطاقة الحركية."
+            }
+          },
+          {
+            "label": {
+              "en": "Spring Energy Scaling",
+              "ar": "طاقة الوضع المرونية"
+            },
+            "value": {
+              "en": "\\(U_s = \\frac{1}{2}kx^2\\): doubling stretch quadruples stored elastic energy.",
+              "ar": "\\(U_s = \\frac{1}{2}kx^2\\): مضاعفة الاستطالة ترفع الطاقة المختزنة ٤ أمثال."
+            }
+          },
+          {
+            "label": {
+              "en": "Impulse-Momentum Link",
+              "ar": "علاقة الدفع بالزخم"
+            },
+            "value": {
+              "en": "Area under \\(F(t)\\) curve equals impulse \\(\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta\\vec{p}\\).",
+              "ar": "المساحة تحت منحنى القوة والزمن تساوي الدفع والتغير في الزخم."
+            }
+          },
+          {
+            "label": {
+              "en": "Momentum vs KE",
+              "ar": "الزخم والطاقة الحركية"
+            },
+            "value": {
+              "en": "\\(K = \\frac{p^2}{2m}\\): equal momentum means smaller mass holds larger kinetic energy.",
+              "ar": "\\(K = \\frac{p^2}{2m}\\): عند تساوي الزخم يملك الجسم الأخف طاقة حركية أكبر."
+            }
+          },
+          {
+            "label": {
+              "en": "Elastic Collision Speeds",
+              "ar": "التصادم المرن التام"
+            },
+            "value": {
+              "en": "Both \\(\\vec{p}\\) and \\(K\\) are conserved; relative velocity reverses sign exactly.",
+              "ar": "يُحفظ الزخم والطاقة الحركية معاً وتنعكس السرعة النسبية تماماً."
+            }
+          },
+          {
+            "label": {
+              "en": "Mechanical Power",
+              "ar": "القدرة الميكانيكية"
+            },
+            "value": {
+              "en": "\\(P = \\frac{W}{t} = Fv\\cos\\theta\\), measured in Watts (\\(\\text{J/s}\\)).",
+              "ar": "\\(P = \\frac{W}{t} = Fv\\cos\\theta\\) وتقاس بوحدة الواط."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.2 Dynamics, Equilibrium & Gravitation",
+            "chapterId": "est2phys-dynamics-gravitation",
+            "trackId": "est2phys"
+          },
+          {
+            "label": "Ch.4 Oscillations, Waves & Optics",
+            "chapterId": "est2phys-waves-optics",
+            "trackId": "est2phys"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Work, Energy & Momentum (الشغل والطاقة والزخم)"
+    ],
+    "enabled": true
+  }
+}

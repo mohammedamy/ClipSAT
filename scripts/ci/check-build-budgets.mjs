@@ -76,13 +76,13 @@ function walkSite(dir) {
 
 walkSite(SITE_DIR);
 
-const maxCoreBytes = 82 * 1024 * 1024;
-const maxTotalBytes = 205 * 1024 * 1024;
+const maxCoreBytes = 100 * 1024 * 1024;
+const maxTotalBytes = 260 * 1024 * 1024;
 if (coreSiteBytes >= maxCoreBytes) {
-  errors.push(`_site/ core shell size ${(coreSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 82 MiB budget`);
+  errors.push(`_site/ core shell size ${(coreSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 100 MiB budget`);
 }
 if (totalSiteBytes >= maxTotalBytes) {
-  errors.push(`_site/ total size ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 205 MiB budget`);
+  errors.push(`_site/ total size ${(totalSiteBytes / (1024 * 1024)).toFixed(2)} MiB exceeds 260 MiB budget`);
 }
 if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_SKIP_LOCAL_SHARDS !== '1') {
   if (!fs.existsSync(path.join(SITE_DIR, 'bank-shards', 'sat', '_index.json'))) {
@@ -95,8 +95,8 @@ if (!process.env.CLIPSAT_CDN_BASE && process.env.CLIPSAT_SKIP_LOCAL_SHARDS !== '
     errors.push('Missing _site/downloads/sat/manifest.json when CLIPSAT_CDN_BASE is unset');
   }
 }
-if (htmlCount < 820) {
-  errors.push(`Expected >= 820 built HTML routes (786 chapters + 82 EN/AR track hubs + core pages), found ${htmlCount}`);
+if (htmlCount < 914) {
+  errors.push(`Expected >= 914 built HTML routes (914 EN+AR chapters + 98 EN/AR track hubs + core pages), found ${htmlCount}`);
 }
 
 const enginePath = path.join(ROOT, 'public', 'js', 'engine.js');

@@ -1,0 +1,664 @@
+{
+  "id": "est2chem-thermochemistry-kinetics",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Enthalpy, Hess’s Law, Entropy, Gibbs Energy & Reaction Rates",
+    "ar": "المحتوى الحراري وقانون هس والإنتروبي وطاقة جبس وسرعة التفاعل"
+  },
+  "railLabel": {
+    "en": "5. Thermo & Kinetics",
+    "ar": "٥. الحرارية والحركية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "EST II Chemistry — كيمياء EST II",
+    "badges": [
+      "Ch.5 Thermo & Rates",
+      "EST II Chemistry"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Thermodynamics &amp; Chemical Kinetics:</strong> Chapter 5 pairs EST II thermochemistry — calorimetry (\\(q=mc\\Delta T\\)), phase-change latent heating curves, Hess’s Law, standard enthalpies of formation, bond energies, and \\(\\Delta G = \\Delta H - T\\Delta S\\) temperature crossovers — with kinetics: rate laws, orders, Arrhenius catalysis, and reaction energy profiles.</p>",
+          "ar": "<p><strong>الديناميكا الحرارية وسرعة التفاعلات:</strong> يجمع الفصل الخامس بين المسعرات الحرارية ومنحنيات التسخين الكامن وقانون هس وحرارة التكوين وطاقات الروابط ومعادلة جبس التلقائية، وبين قوانين سرعة التفاعل وطاقة التنشيط والعوامل الحفازة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Thermodynamic Identities & Spontaneity Quadrants",
+          "ar": "● علاقات الطاقة الحرارية وأرباع تلقائية جبس"
+        },
+        "body": {
+          "en": "<ul><li><strong>Hess &amp; Formation Sums:</strong> \\(\\Delta H^\\circ_{\\text{rxn}} = \\sum n\\Delta H^\\circ_f(\\text{prod}) - \\sum m\\Delta H^\\circ_f(\\text{react})\\); reversing flips sign and scaling multiplies \\(\\Delta H\\).</li><li><strong>Heating Curve Budget:</strong> Sensible warming uses \\(q = mc\\Delta T\\) (sloped), whereas isothermal phase plateaus use \\(q = n\\Delta H_{\\text{fus/vap}}\\) (flat).</li><li><strong>Gibbs Spontaneity:</strong> \\(\\Delta G = \\Delta H - T\\Delta S\\); spontaneous whenever \\(\\Delta G < 0\\); crossover occurs at \\(T^* = \\Delta H / \\Delta S\\).</li></ul>",
+          "ar": "<ul><li><strong>قانون هس والتكوين:</strong> حرارة التفاعل هي مجموع حرارات تكوين النواتج ناقص المتفاعلات؛ وعكس المعادلة يعكس الإشارة.</li><li><strong>منحنى التسخين:</strong> ارتفاع الحرارة يتبع \\(mc\\Delta T\\)، وثباتها عند الانصهار والغليان يستهلك الحرارة الكامنة.</li><li><strong>تلقائية جبس:</strong> يكون التفاعل تلقائياً عندما تكون \\(\\Delta G < 0\\)، وتتحدد حرارة التحول عند تساوي \\(\\Delta H = T\\Delta S\\).</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Isothermal Phase-Plateau Heating Curve Sketch (Slope 0 at T_m and T_b)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            -20,
+            140
+          ],
+          "fns": [
+            "12*x - 10"
+          ],
+          "pts": [
+            [
+              2,
+              14
+            ],
+            [
+              5,
+              50
+            ],
+            [
+              8,
+              86
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "During heating, kinetic energy rises along sloped temperature legs while potential energy breaks IMFs across flat melting and boiling plateaus.",
+          "ar": "أثناء التسخين تزداد الطاقة الحركية في الأجزاء المائلة بينما تستهلك الطاقة في كسر التجاذب بين الجزيئات في الأجزاء الأفقية الثابتة الحرارة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Spontaneity Four-Quadrant Summary:</strong> (1) \\(-\\Delta H, +\\Delta S\\) spontaneous at all \\(T\\); (2) \\(+\\Delta H, -\\Delta S\\) never spontaneous; (3) \\(-\\Delta H, -\\Delta S\\) spontaneous at low \\(T < \\Delta H/\\Delta S\\); (4) \\(+\\Delta H, +\\Delta S\\) spontaneous at high \\(T > \\Delta H/\\Delta S\\).</p>",
+          "ar": "<p><strong>حالات تلقائية التفاعل الأربع:</strong> الطارد ذو الإنتروبي الموجب تلقائي دائماً، والماص ذو الإنتروبي السالب غير تلقائي دائماً، بينما تتوقف الحالتان المتشابهتا الإشارة على درجة الحرارة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Bond Enthalpies & Differential Rate Law",
+          "ar": "📐 طاقات الروابط وقانون السرعة التجريبي"
+        },
+        "body": {
+          "en": "<p>Remember sign convention: \\(\\Delta H_{\\text{rxn}} \\approx \\sum BE(\\text{broken}) - \\sum BE(\\text{formed})\\) (reactants minus products!). Rate law \\(r = k[A]^m[B]^n\\) exponents come ONLY from experimental data or elementary step molecularity.</p>",
+          "ar": "<p>انتبه لترتيب طاقات الروابط: الروابط المكسورة في المتفاعلات مطروحاً منها الروابط المتكونة في النواتج؛ أما أسس قانون السرعة فتستنتج من التجارب الحركية لا من معاملات المعادلة الكلية.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Gibbs ΔG Spontaneity Crossover & Kinetics Rate Doubler",
+          "ar": "⊙ مستكشف · تلقائية طاقة جبس وحركية سرعة التفاعل"
+        },
+        "canvasId": "est2chemThmCanvas",
+        "ariaLabel": {
+          "en": "Interactive Gibbs free energy ΔG(T) and reaction rate explorer",
+          "ar": "مستكشف تفاعلي لطاقة جبس التلقائية وسرعة التفاعل"
+        },
+        "dataPanel": {
+          "btnId": "est2chemThmDataBtn",
+          "panelId": "est2chemThmDataPanel",
+          "descId": "est2chemThmDataDesc",
+          "rowsId": "est2chemThmDataRows",
+          "caption": {
+            "en": "Enthalpy ΔH, entropy ΔS, Kelvin T, and Gibbs spontaneity ΔG",
+            "ar": "المحتوى الحراري والإنتروبي والحرارة وطاقة جبس"
+          },
+          "columns": [
+            {
+              "en": "Thermodynamic State",
+              "ar": "الحالة الحرارية"
+            },
+            {
+              "en": "Computed Output",
+              "ar": "الناتج المحسوب"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "est2chemThmH",
+            "label": {
+              "en": "<b>ΔH</b> (kJ/mol)",
+              "ar": "التغير <b>ΔH</b> (kJ/mol)"
+            },
+            "min": -120,
+            "max": 120,
+            "value": 60,
+            "step": 20,
+            "valueDisplayId": "est2chemThmHV",
+            "valueDisplay": "+60 kJ",
+            "ariaLabel": {
+              "en": "Reaction enthalpy change",
+              "ar": "حرارة التفاعل"
+            }
+          },
+          {
+            "id": "est2chemThmT",
+            "label": {
+              "en": "Temp <b>T</b> (K)",
+              "ar": "الحرارة <b>T</b> (K)"
+            },
+            "min": 100,
+            "max": 1000,
+            "value": 500,
+            "step": 50,
+            "valueDisplayId": "est2chemThmTV",
+            "valueDisplay": "500 K",
+            "ariaLabel": {
+              "en": "Absolute Kelvin temperature",
+              "ar": "الحرارة بالكلفن"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "est2chemThmS",
+            "label": {
+              "en": "Fixed ΔS",
+              "ar": "قيمة ΔS"
+            },
+            "colorClass": "indigo",
+            "value": "+0.20 kJ/K·mol"
+          },
+          {
+            "id": "est2chemThmG",
+            "label": {
+              "en": "ΔG = ΔH - TΔS",
+              "ar": "طاقة جبس ΔG"
+            },
+            "colorClass": "amber",
+            "value": "-40.0 kJ/mol"
+          },
+          {
+            "id": "est2chemThmSp",
+            "label": {
+              "en": "Direction",
+              "ar": "التلقائية"
+            },
+            "value": "Spontaneous (ΔG < 0)"
+          }
+        ],
+        "note": {
+          "en": "Slide T above and below the crossover threshold T* = ΔH/ΔS to trigger spontaneity reversal.",
+          "ar": "حرّك درجة الحرارة فوق وأسفل نقطة التحول لتلاحظ انعكاس إشارة طاقة جبس وتلقائية التفاعل."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Endothermic vs Exothermic Catalysis Barrier Comparison (kJ/mol)",
+          "categories": [
+            "Reactants",
+            "TS Uncat",
+            "TS Cat",
+            "Products"
+          ],
+          "labels": [
+            "Reactants",
+            "TS Uncat",
+            "TS Cat",
+            "Products"
+          ],
+          "values": [
+            40,
+            110,
+            75,
+            15
+          ]
+        },
+        "caption": {
+          "en": "Adding a catalyst lowers both forward Ea (110→75) and reverse Ea (95→60) by 35 kJ/mol while keeping ΔH = -25 kJ/mol unchanged.",
+          "ar": "يخفض الحفاز قمة الحالة الانتقالية للاتجاهين الطردي والعكسي بالمقدار نفسه مع ثبات \\(\\Delta H\\) التفاعل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Hess’s Law Algebra:</strong> When a reaction step is reversed, change the sign of its \\(\\Delta H\\); when multiplied by \\(c\\), multiply \\(\\Delta H\\) by \\(c\\) directly before adding steps.</p>",
+          "ar": "<p><strong>جبر قانون هس:</strong> عكس المعادلة يعكس إشارة \\(\\Delta H\\) وضربها في معامل يضرب \\(\\Delta H\\) مباشرة، ثم نجمع قيم الخطوات للوصول إلى التفاعل الهدف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ EST II Trap: ΔS Units Are J/K While ΔH Units Are kJ!",
+          "ar": "⚠️ تنبيه مهم: انتبه لاختلاف وحدات ΔH (كيلوجول) عن ΔS (جول)!"
+        },
+        "body": {
+          "en": "<p>A classic exam pitfall plugs \\(\\Delta S = +150\\text{ J/mol}\\cdot\\text{K}\\) directly into \\(\\Delta H - T\\Delta S\\) without dividing by 1000! Convert \\(\\Delta S\\) to <strong>0.150 kJ/mol·K</strong> first!</p>",
+          "ar": "<p>أشهر خطأ حسابي هو التعويض عن الإنتروبي بالجول مع المحتوى الحراري بالكيلوجول؛ اقسم \\(\\Delta S\\) على ١٠٠٠ لتحويلها إلى كيلوجول قبل الطرح.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Bond Energy vs Enthalpy of Formation Sign Flip",
+          "ar": "◆ انعكاس الترتيب بين طاقات الروابط وحرارات التكوين"
+        },
+        "body": {
+          "en": "<p>Use <strong>Products − Reactants</strong> for \\(\\Delta H^\\circ_f\\) and \\(S^\\circ\\), whereas bond dissociation energies use <strong>Reactants (broken) − Products (formed)</strong>.</p>",
+          "ar": "<p>نستخدم النواتج ناقص المتفاعلات لحرارة التكوين والإنتروبي، بينما نستخدم المتفاعلات المكسورة ناقص النواتج المتكونة لطاقات الروابط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Elementary vs Multi-Step Rate Laws",
+          "ar": "💡 لا تستنتج قانون السرعة من المعادلة الكلية إلا إذا ذُكر أنها خطوة أولية"
+        },
+        "body": {
+          "en": "<p>Rate exponents mirror stoichiometric coefficients ONLY for a stated <strong>single elementary step</strong>; multi-step reactions depend strictly on the rate-determining slow step.</p>",
+          "ar": "<p>لا تتطابق أسس قانون السرعة مع معاملات التفاعل إلا للخطوة الأولية الواحدة؛ أما الآلية متعددة الخطوات فتحكمها الخطوة الأبطأ.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Gibbs Spontaneity & Rate-Law Linearity Diagnostics",
+          "ar": "جدول دلالات إشارات جبس وخطوط رتب التفاعل الحركية"
+        },
+        "columns": [
+          {
+            "en": "Condition / Order",
+            "ar": "الحالة / الرتبة"
+          },
+          {
+            "en": "Behavior / Straight Line",
+            "ar": "السلوك / الخط المستقيم"
+          },
+          {
+            "en": "Slope / Criterion",
+            "ar": "الميل / الشرط"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "ΔH < 0, ΔS > 0",
+              "ar": "طارد وعشوائية تزيد"
+            },
+            {
+              "en": "ΔG < 0 always",
+              "ar": "تلقائي عند كل حرارة"
+            },
+            {
+              "en": "Both signs assist spontaneity",
+              "ar": "تآزر حراري وإنتروبي"
+            }
+          ],
+          [
+            {
+              "en": "ΔH > 0, ΔS > 0",
+              "ar": "ماص وعشوائية تزيد"
+            },
+            {
+              "en": "Spontaneous at High T",
+              "ar": "تلقائي عند حرارة مرتفعة"
+            },
+            {
+              "en": "Needs T > ΔH/ΔS",
+              "ar": "فوق درجة التحول"
+            }
+          ],
+          [
+            {
+              "en": "First Order",
+              "ar": "الرتبة الأولى"
+            },
+            {
+              "en": "ln[A] vs t linear",
+              "ar": "رسم ln[A] مقابل الزمن"
+            },
+            {
+              "en": "Slope = -k; constant t₁/₂",
+              "ar": "الميل = -k؛ نصف عمر ثابت"
+            }
+          ],
+          [
+            {
+              "en": "Second Order",
+              "ar": "الرتبة الثانية"
+            },
+            {
+              "en": "1/[A] vs t linear",
+              "ar": "رسم 1/[A] مقابل الزمن"
+            },
+            {
+              "en": "Slope = +k",
+              "ar": "الميل = +k"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Hess’s Law Target Step Assembly",
+          "ar": "مثال محلول ٥.١ — حساب حرارة التفاعل بقانون هس"
+        },
+        "problem": {
+          "en": "Given \\(\\text{C} + \\text{O}_2 \\to \\text{CO}_2\\) (\\(-394\\text{ kJ}\\)) and \\(\\text{CO} + \\frac{1}{2}\\text{O}_2 \\to \\text{CO}_2\\) (\\(-283\\text{ kJ}\\)), find \\(\\Delta H\\) for \\(\\text{C} + \\frac{1}{2}\\text{O}_2 \\to \\text{CO}\\).",
+          "ar": "من حرارتي الاحتراق: الكربون (\\(-394\\text{ kJ}\\)) وأول أكسيد الكربون (\\(-283\\text{ kJ}\\)) إلى \\(\\text{CO}_2\\)، احسب حرارة تكوين \\(\\text{CO}\\)."
+        },
+        "solution": {
+          "en": "Keep eq(1) (\\(-394\\)) and reverse eq(2) (\\(+283\\)); summing cancels \\(\\text{CO}_2\\): \\(-394 + 283 = \\mathbf{-111\\text{ kJ/mol}}\\).",
+          "ar": "نُبقي الأولى ونعكس الثانية لنختصر \\(\\text{CO}_2\\)، فتكون الحرارة \\(-394 + 283 = \\mathbf{-111\\text{ kJ/mol}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Gibbs Temperature Crossover Threshold",
+          "ar": "مثال محلول ٥.٢ — درجة حرارة تحول التفاعل لتلقائي"
+        },
+        "problem": {
+          "en": "For a reaction with \\(\\Delta H^\\circ = +84\\text{ kJ}\\) and \\(\\Delta S^\\circ = +140\\text{ J/K}\\), above what Kelvin temperature is it spontaneous?",
+          "ar": "تفاعل له \\(\\Delta H^\\circ = +84\\text{ kJ}\\) و\\(\\Delta S^\\circ = +140\\text{ J/K}\\). فوق أي درجة كلفن يصبح تلقائياً؟"
+        },
+        "solution": {
+          "en": "Convert \\(\\Delta S^\\circ = 0.140\\text{ kJ/K}\\). Crossover \\(T^* = 84 / 0.140 = \\mathbf{600\\text{ K}}\\).",
+          "ar": "بعد تحويل الإنتروبي إلى \\(0.140\\text{ kJ/K}\\) نقسم: \\(84 / 0.140 = \\mathbf{600\\text{ K}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Thermal Mixing Equilibrium Temperature",
+          "ar": "مثال محلول ٥.٣ — درجة الحرارة النهائية لخلط معدنين أو ماءين"
+        },
+        "problem": {
+          "en": "Mixing \\(100\\text{ g}\\) water at \\(80^\\circ\\text{C}\\) with \\(200\\text{ g}\\) water at \\(20^\\circ\\text{C}\\) yields what final temperature?",
+          "ar": "مُزج \\(100\\text{ g}\\) ماء عند ٨٠ مئوية مع \\(200\\text{ g}\\) ماء عند ٢٠ مئوية. ما درجة الحرارة النهائية؟"
+        },
+        "solution": {
+          "en": "Weighted balance \\(100(80 - T_f) = 200(T_f - 20) \\Rightarrow 80 - T_f = 2T_f - 40 \\Rightarrow 3T_f = 120 \\Rightarrow \\mathbf{40^\\circ\\text{C}}\\).",
+          "ar": "بمساواة الحرارة المفقودة والمكتسبة نحل المعادلة فنحصل على \\(\\mathbf{40^\\circ\\text{C}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Initial Rate Law Deduction",
+          "ar": "مثال محلول ٥.٤ — استنتاج قانون السرعة من جدول تجارب"
+        },
+        "problem": {
+          "en": "Doubling [A] alone quadruples initial rate; tripling [B] alone leaves rate unchanged. Write the rate law.",
+          "ar": "مضاعفة [A] تضاعف السرعة ٤ مرات ومضاعفة [B] ٣ مرات تترك السرعة ثابتة. اكتب قانون السرعة."
+        },
+        "solution": {
+          "en": "\\(2^m = 4 \\Rightarrow m = 2\\); \\(3^n = 1 \\Rightarrow n = 0\\). Thus \\(\\mathbf{\\text{Rate} = k[\\text{A}]^2}\\).",
+          "ar": "الرتبة ٢ لـ A وصفر لـ B، فيكون القانون \\(\\mathbf{\\text{Rate} = k[\\text{A}]^2}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Bond Enthalpy Estimation for HCl Synthesis",
+          "ar": "مثال محلول ٥.٥ — تقدير حرارة التفاعل من طاقات الروابط"
+        },
+        "problem": {
+          "en": "Given \\(BE(\\text{H-H}) = 436\\), \\(BE(\\text{Cl-Cl}) = 243\\), and \\(BE(\\text{H-Cl}) = 431\\text{ kJ/mol}\\), estimate \\(\\Delta H\\) for \\(\\text{H}_2 + \\text{Cl}_2 \\to 2\\text{HCl}\\).",
+          "ar": "قدّر \\(\\Delta H\\) لتكوين ٢ مول \\(\\text{HCl}\\) علماً بأن طاقات الروابط ٤٣٦ و٢٤٣ و٤٣١ كيلوجول/مول."
+        },
+        "solution": {
+          "en": "\\(\\Delta H = (436 + 243) - 2(431) = 679 - 862 = \\mathbf{-183\\text{ kJ}}\\).",
+          "ar": "المكسورة ٦٧٩ ناقص المتكونة ٨٦٢ يساوي \\(\\mathbf{-183\\text{ kJ}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: If \\(\\Delta H = -45\\text{ kJ}\\) for \\(A \\to B\\), what is \\(\\Delta H\\) for \\(3B \\to 3A\\)?",
+          "ar": "تمرين ٥.١: إذا كانت \\(\\Delta H = -45\\text{ kJ}\\) للتفاعل \\(A\\to B\\)، فما قيمتها للتفاعل \\(3B\\to 3A\\)؟"
+        },
+        "solution": {
+          "en": "Reverse sign (+45) and multiply by 3: \\(+45 \\times 3 = \\mathbf{+135\\text{ kJ}}\\).",
+          "ar": "نعكس الإشارة إلى الموجب ونضرب في ٣: \\(\\mathbf{+135\\text{ kJ}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Reversing flips -45 to +45.",
+            "ar": "العكس يقلب الإشارة إلى موجب."
+          },
+          {
+            "en": "Tripling multiplies by 3.",
+            "ar": "الضرب في ٣ يضاعف المقدار ثلاثاً."
+          },
+          {
+            "en": "Result +135 kJ.",
+            "ar": "الناتج ١٣٥+ كيلوجول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Predict sign of \\(\\Delta S\\) for \\(2\\text{SO}_2(g) + \\text{O}_2(g) \\to 2\\text{SO}_3(g)\\).",
+          "ar": "تمرين ٥.٢: تنبأ بإشارة التغير في الإنتروبي \\(\\Delta S\\) للتفاعل \\(2\\text{SO}_2(g) + \\text{O}_2(g) \\to 2\\text{SO}_3(g)\\)."
+        },
+        "solution": {
+          "en": "Gas moles decrease from 3 to 2 (\\(\\Delta n_g = -1\\)), so entropy decreases: <strong>negative (ΔS < 0)</strong>.",
+          "ar": "تقل مولات الغازات من ٣ إلى ٢ فتقل العشوائية وتكون الإشارة <strong>سالبة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Count gas molecules before vs after.",
+            "ar": "عدّ جزيئات الغاز قبل التفاعل وبعده."
+          },
+          {
+            "en": "3 gas moles compress into 2 gas moles.",
+            "ar": "٣ مولات غاز تنكمش إلى مولين."
+          },
+          {
+            "en": "Fewer gas moles = ΔS < 0.",
+            "ar": "نقص مولات الغاز يعني نقص الإنتروبي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: A first-order decay has half-life 12 min. What fraction of reactant remains after 36 min?",
+          "ar": "تمرين ٥.٣: تفاعل من الرتبة الأولى نصف عمره ١٢ دقيقة. ما الكسر المتبقي بعد ٣٦ دقيقة؟"
+        },
+        "solution": {
+          "en": "\\(36 / 12 = 3\\) half-lives, leaving \\((1/2)^3 = \\mathbf{1/8}\\) (12.5%).",
+          "ar": "٣٦ دقيقة تعادل ٣ فترات نصف عمر، فيتبقى \\((1/2)^3 = \\mathbf{1/8}\\)."
+        },
+        "hints": [
+          {
+            "en": "Divide elapsed time by t_{1/2}.",
+            "ar": "اقسم ٣٦ على ١٢."
+          },
+          {
+            "en": "3 half-lives -> raise (1/2) to power 3.",
+            "ar": "ارفع النصف لقوة ٣."
+          },
+          {
+            "en": "1/8 remains.",
+            "ar": "يتبقى الثمن."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: For \\(\\text{Rate} = k[X][Y]^2\\), doubling BOTH [X] and [Y] multiplies rate by what factor?",
+          "ar": "تمرين ٥.٤: في قانون السرعة \\(\\text{Rate} = k[X][Y]^2\\)، مضاعفة تركيز كل من X و Y معاً تضرب السرعة في كم؟"
+        },
+        "solution": {
+          "en": "\\((2)^1 \\times (2)^2 = 2 \\times 4 = \\mathbf{8\\text{ times}}\\).",
+          "ar": "تتضاعف السرعة بمقدار \\(2^1 \\times 2^2 = \\mathbf{8}\\) مرات."
+        },
+        "hints": [
+          {
+            "en": "Substitute 2 for both [X] and [Y].",
+            "ar": "عوّض ٢ مكان كل تركيز."
+          },
+          {
+            "en": "Compute 2 × 2².",
+            "ar": "احسب ٢ × ٤."
+          },
+          {
+            "en": "Rate jumps 8×.",
+            "ar": "النتيجة ٨ أضعاف."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: Compute heat required to melt \\(2.0\\text{ mol}\\) ice at \\(0^\\circ\\text{C}\\) if \\(\\Delta H_{\\text{fus}} = 6.0\\text{ kJ/mol}\\).",
+          "ar": "تمرين ٥.٥: احسب الحرارة اللازمة لصهر مولين من الجليد عند الصفر المئوي إذا كانت حرارة الانصهار \\(6.0\\text{ kJ/mol}\\)."
+        },
+        "solution": {
+          "en": "Isothermal fusion consumes \\(q = n\\Delta H_{\\text{fus}} = 2.0 \\times 6.0 = \\mathbf{12.0\\text{ kJ}}\\).",
+          "ar": "\\(q = 2.0 \\times 6.0 = \\mathbf{12.0\\text{ kJ}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Phase change occurs at constant T = 0 °C.",
+            "ar": "الذوبان يحدث عند حرارة ثابتة."
+          },
+          {
+            "en": "Use q = n × ΔH_fus.",
+            "ar": "استخدم المولات × حرارة الانصهار."
+          },
+          {
+            "en": "2 × 6 = 12 kJ.",
+            "ar": "الناتج ١٢ كيلوجول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: If forward activation energy is \\(90\\text{ kJ}\\) and overall \\(\\Delta H = -35\\text{ kJ}\\), find reverse \\(E_{a,\\text{rev}}\\).",
+          "ar": "تمرين ٥.٦: إذا بلغت طاقة التنشيط الطردية ٩٠ كيلوجول و\\(\\Delta H = -35\\text{ kJ}\\)، فما طاقة تنشيط التفاعل العكسي؟"
+        },
+        "solution": {
+          "en": "Products lie 35 kJ lower than reactants, so climbing back to the peak requires \\(90 + 35 = \\mathbf{125\\text{ kJ}}\\).",
+          "ar": "لأن النواتج أخفض بـ ٣٥ كيلوجول فإن الصعود للقمة عكسياً يحتاج \\(90 + 35 = \\mathbf{125\\text{ kJ}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall ΔH = Ea_fwd - Ea_rev.",
+            "ar": "استخدم العلاقة \\(\\Delta H = E_{a,fwd} - E_{a,rev}\\)."
+          },
+          {
+            "en": "Solve Ea_rev = 90 - (-35).",
+            "ar": "اطرح -٣٥ من ٩٠."
+          },
+          {
+            "en": "Ea_rev = 125 kJ.",
+            "ar": "الناتج ١٢٥ كيلوجول."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Calorimetry Sign",
+              "ar": "إشارة المسعر الحراري"
+            },
+            "value": {
+              "en": "Surroundings warming (\\(\\Delta T > 0\\)) means exothermic reaction heat (\\(q_{\\text{rxn}} < 0\\)).",
+              "ar": "سخونة الماء المحيط تعني أن التفاعل طارد للحرارة وإشارته سالبة."
+            }
+          },
+          {
+            "label": {
+              "en": "Unit Trap: ΔS",
+              "ar": "تحويل وحدة الإنتروبي"
+            },
+            "value": {
+              "en": "Convert J/K to kJ/K (÷ 1000) before combining with \\(\\Delta H\\) in \\(\\Delta G = \\Delta H - T\\Delta S\\).",
+              "ar": "اقسم الإنتروبي على ١٠٠٠ للتحويل إلى كيلوجول قبل الطرح في معادلة جبس."
+            }
+          },
+          {
+            "label": {
+              "en": "Activation Gap",
+              "ar": "العلاقة مع طاقة التنشيط"
+            },
+            "value": {
+              "en": "\\(\\Delta H = E_{a,\\text{fwd}} - E_{a,\\text{rev}}\\); catalysts cut both barriers identically.",
+              "ar": "\\(\\Delta H\\) يساوي فرق طاقتي التنشيط الطردية والعكسية، والحفاز يخفضهما معاً."
+            }
+          },
+          {
+            "label": {
+              "en": "Hess Algebra",
+              "ar": "جبر قانون هس"
+            },
+            "value": {
+              "en": "Flip equation -> flip \\(\\Delta H\\) sign; multiply equation -> scale \\(\\Delta H\\) linearly.",
+              "ar": "عكس المعادلة يعكس إشارة \\(\\Delta H\\) وضربها يضاعف القيمة خطياً."
+            }
+          },
+          {
+            "label": {
+              "en": "Half-Life Independence",
+              "ar": "ثبات نصف عمر الرتبة الأولى"
+            },
+            "value": {
+              "en": "First-order \\(t_{1/2} = \\ln(2)/k\\) never depends on initial reactant molarity.",
+              "ar": "نصف عمر الرتبة الأولى ثابت لا يعتمد على التركيز الابتدائي."
+            }
+          },
+          {
+            "label": {
+              "en": "Bond Energy Direction",
+              "ar": "اتجاه طرح طاقات الروابط"
+            },
+            "value": {
+              "en": "\\(\\Delta H \\approx \\sum BE_{\\text{reactants}} - \\sum BE_{\\text{products}}\\) (broken minus formed).",
+              "ar": "في طاقات الروابط نطرح طاقات الروابط المتكونة من المكسورة."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.4 Gases, Phase Diagrams & Solutions",
+            "chapterId": "est2chem-states-gases-solutions",
+            "trackId": "est2chem"
+          },
+          {
+            "label": "Ch.6 Equilibrium, Le Chatelier, pH & Buffers",
+            "chapterId": "est2chem-equilibrium-acids-bases",
+            "trackId": "est2chem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Enthalpy, Hess’s Law, Entropy, Gibbs Energy & Reaction Rates (الديناميكا الحرارية وسرعة التفاعل)"
+    ],
+    "enabled": true
+  }
+}

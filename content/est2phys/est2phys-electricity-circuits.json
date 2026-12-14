@@ -1,0 +1,663 @@
+{
+  "id": "est2phys-electricity-circuits",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Electrostatics, Gauss Concepts, Capacitance & DC Circuits",
+    "ar": "الكهرباء الساكنة ومفاهيم جاوس والمكثفات ودوائر التيار المستمر"
+  },
+  "railLabel": {
+    "en": "5. Electricity & DC",
+    "ar": "٥. الكهرباء والدوائر"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "EST II Physics — الفيزياء التخصصية EST II",
+    "badges": [
+      "Ch.5 Circuits",
+      "EST II Physics"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Fields, Capacitors &amp; DC Networks:</strong> Covers Coulomb’s law, conceptual Gauss flux symmetry, electric potential work, parallel-plate dielectrics, series-parallel capacitance, Ohm’s law, internal battery resistance, and multi-loop DC circuits.</p>",
+          "ar": "<p><strong>الكهرباء والمكثفات والدوائر:</strong> يتناول قانون كولوم، ومفهوم تدفق جاوس، والجهد الكهربائي، وسعة المكثفات بوجود العوازل، وقانون أوم، والمقاومة الداخلية للبطارية، وتحليل شبكات التوالي والتوازي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Coulomb Field, Capacitance & Ohm’s Law",
+          "ar": "● المجال الكهربائي والمكثفات وقانون أوم"
+        },
+        "body": {
+          "en": "<ul><li><strong>Electrostatics:</strong> \\(F = k\\frac{|q_1 q_2|}{r^2}\\), \\(E = \\frac{F}{q} = k\\frac{Q}{r^2}\\), uniform field \\(\\Delta V = E d\\), work \\(W = q\\Delta V\\).</li><li><strong>Capacitors:</strong> \\(Q = C\\Delta V\\), \\(C = \\kappa\\varepsilon_0\\frac{A}{d}\\), stored energy \\(U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}\\).</li><li><strong>DC Circuits:</strong> \\(V = IR\\), \\(R = \\rho\\frac{L}{A}\\), terminal voltage \\(V_t = \\mathcal{E} - Ir\\), power \\(P = IV = I^2R = \\frac{V^2}{R}\\).</li></ul>",
+          "ar": "<ul><li><strong>الكهرباء الساكنة:</strong> \\(F = k\\frac{|q_1 q_2|}{r^2}\\) والمجال المنتظم \\(\\Delta V = Ed\\) والشغل الكهربائي \\(W = q\\Delta V\\).</li><li><strong>المكثفات:</strong> \\(C = \\kappa\\varepsilon_0\\frac{A}{d}\\) والطاقة المختزنة \\(U = \\frac{1}{2}CV^2\\).</li><li><strong>دوائر التيار المستمر:</strong> قانون أوم \\(V = IR\\) والجهد الطرفي للبطارية \\(\\mathcal{E} - Ir\\) والقدرة الكهربائية.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "EST II Electricity & Circuits Topic Share (%)",
+          "categories": [
+            "DC Networks",
+            "Coulomb/E",
+            "Capacitors",
+            "Power/kWh",
+            "Gauss/Pot"
+          ],
+          "labels": [
+            "DC Networks",
+            "Coulomb/E",
+            "Capacitors",
+            "Power/kWh",
+            "Gauss/Pot"
+          ],
+          "values": [
+            30,
+            22,
+            20,
+            16,
+            12
+          ]
+        },
+        "caption": {
+          "en": "Mixed series-parallel DC resistor problems and capacitor combinations form half of Chapter 5 assessment.",
+          "ar": "تشكل دوائر المقاومات المختلطة والمكثفات نصف أسئلة الفصل الخامس في اختبار EST II."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Resistors vs. Capacitors Combination Rules:</strong> Notice the duality! Resistors add directly in series (\\(R_s = \\sum R_i\\)) and reciprocally in parallel (\\(\\frac{1}{R_p} = \\sum\\frac{1}{R_i}\\)), whereas capacitors add directly in parallel (\\(C_p = \\sum C_i\\)) and reciprocally in series (\\(\\frac{1}{C_s} = \\sum\\frac{1}{C_i}\\)).</p>",
+          "ar": "<p><strong>التقابل بين المقاومات والمكثفات:</strong> في التوالي تُجمع المقاومات مباشرة وتُجمع مقلوبات سعة المكثفات، أما في التوازي فتُجمع سعات المكثفات مباشرة وتُجمع مقلوبات المقاومات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Dielectric Insertion: Battery Connected vs. Disconnected",
+          "ar": "📐 إدخال العازل في مكثف متصل أو مفصول عن البطارية"
+        },
+        "body": {
+          "en": "<p>If a dielectric (\\(\\kappa > 1\\)) slides in while connected to a battery, \\(V\\) stays fixed so \\(Q = \\kappa Q_0\\) and \\(U = \\kappa U_0\\) increase. If disconnected first, \\(Q\\) stays fixed so \\(V = V_0/\\kappa\\) and \\(U = U_0/\\kappa\\) decrease!</p>",
+          "ar": "<p>عند بقاء البطارية متصلة يثبت الجهد وتزداد الشحنة والطاقة بمقدار ثابت العزل \\(\\kappa\\)، أما عند فصل البطارية قبل إدخال العازل فتثبت الشحنة وينخفض الجهد والطاقة بنسبة \\(1/\\kappa\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Parallel-Series DC Circuit & Terminal Voltage",
+          "ar": "⊙ مستكشف · دوائر التوازي والتوالي والجهد الطرفي"
+        },
+        "canvasId": "est2physElecCanvas",
+        "ariaLabel": {
+          "en": "Interactive DC circuit resistance and power explorer",
+          "ar": "مستكشف تفاعلي للمقاومة المكافئة والقدرة الكهربائية"
+        },
+        "dataPanel": {
+          "btnId": "est2physElecDataBtn",
+          "panelId": "est2physElecDataPanel",
+          "descId": "est2physElecDataDesc",
+          "rowsId": "est2physElecDataRows",
+          "caption": {
+            "en": "Battery EMF, branch resistance, total current, and dissipated power",
+            "ar": "جدول القوة الدافعة والمقاومة المكافئة والتيار والقدرة"
+          },
+          "columns": [
+            {
+              "en": "Circuit Metric",
+              "ar": "الكمية الكهربائية"
+            },
+            {
+              "en": "Measured Output",
+              "ar": "القراءة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "est2physElecE",
+            "label": {
+              "en": "EMF <b>\\(\\mathcal{E}\\)</b> (V)",
+              "ar": "القوة الدافعة <b>\\(\\mathcal{E}\\)</b>"
+            },
+            "min": 6,
+            "max": 36,
+            "value": 24,
+            "step": 6,
+            "valueDisplayId": "est2physElecEV",
+            "valueDisplay": "24 V",
+            "ariaLabel": {
+              "en": "Battery electromotive force",
+              "ar": "القوة الدافعة الكهربائية"
+            }
+          },
+          {
+            "id": "est2physElecR2",
+            "label": {
+              "en": "Branch <b>\\(R_2\\)</b> (\\(\\Omega\\))",
+              "ar": "مقاومة الفرع <b>\\(R_2\\)</b>"
+            },
+            "min": 4,
+            "max": 24,
+            "value": 12,
+            "step": 4,
+            "valueDisplayId": "est2physElecR2V",
+            "valueDisplay": "12 Ω",
+            "ariaLabel": {
+              "en": "Parallel branch resistor R2",
+              "ar": "مقاومة الفرع الموازي"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "est2physElecReq",
+            "label": {
+              "en": "Parallel R_eq (R₁=6Ω)",
+              "ar": "المقاومة المكافئة"
+            },
+            "colorClass": "indigo",
+            "value": "4.00 Ω"
+          },
+          {
+            "id": "est2physElecI",
+            "label": {
+              "en": "Total Current I",
+              "ar": "شدة التيار الكلي"
+            },
+            "colorClass": "amber",
+            "value": "6.00 A"
+          },
+          {
+            "id": "est2physElecP",
+            "label": {
+              "en": "Total Power IV",
+              "ar": "القدرة الكلية"
+            },
+            "value": "144 W"
+          }
+        ],
+        "note": {
+          "en": "Adjust parallel branch resistor R₂ alongside fixed R₁ = 6 Ω: adding parallel branches always lowers equivalent resistance and raises total current!",
+          "ar": "أضف مقاومة فرعية واضبط قيمتها لتلاحظ أن التوصيل على التوازي يخفض المقاومة المكافئة دائماً ويرفع التيار الكلي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Battery Terminal Voltage vs Current V(I) = 12 - 0.5x",
+          "xl": [
+            0,
+            12
+          ],
+          "yl": [
+            0,
+            14
+          ],
+          "fns": [
+            "12 - 0.5*x"
+          ],
+          "pts": [
+            [
+              0,
+              12
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Terminal voltage curve V = E − Ir: y-intercept 12 V equals open-circuit EMF while slope magnitude 0.5 Ω equals internal resistance r.",
+          "ar": "منحنى الجهد الطرفي للبطارية: المقطع الرأسي يعطي القوة الدافعة، ومقدار الميل يساوي المقاومة الداخلية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Gauss’s Law Concept:</strong> Net electric flux through any closed surface depends purely on enclosed charge \\(\\Phi_E = Q_{\\text{enc}}/\\varepsilon_0\\)—never on surface size or external charges. Inside any isolated conductor in equilibrium, \\(\\vec{E} = 0\\).</p>",
+          "ar": "<p><strong>مفهوم تدفق جاوس:</strong> يعتمد التدفق الكهربائي الصافي عبر أي سطح مغلق على الشحنة المحصورة بداخله فقط، وينعدم المجال الكهربائي داخل الموصلات المشحونة في حالة الاتزان الساكن.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ EST II Trap: Wire Stretching Multiplies Resistance by L²",
+          "ar": "⚠️ فخ شائع: سحب السلك لمضاعفة طوله يضاعف مقاومته ٤ مرات"
+        },
+        "body": {
+          "en": "<p>When a cylindrical wire of fixed volume is stretched to \\(n\\) times its original length, cross-sectional area simultaneously shrinks to \\(A/n\\), multiplying resistance \\(R = \\rho L/A\\) by \\(n^2\\)!</p>",
+          "ar": "<p>عند شدّ سلك مع الحفاظ على حجمه ثابتاً ليصبح طوله \\(n\\) ضعفاً، تنكمش مساحة مقطعه إلى \\(1/n\\)، فتتضاعف مقاومته بمقدار \\(n^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Derivation: Two-Resistor Parallel Product-Over-Sum Shortcut",
+          "ar": "◆ قاعدة الضرب على الجمع لمقاومتين على التوازي"
+        },
+        "body": {
+          "en": "<p>Simplifying \\(\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2} = \\frac{R_1 + R_2}{R_1 R_2}\\) gives \\(R_{\\text{eq}} = \\frac{R_1 R_2}{R_1 + R_2}\\), always strictly smaller than the smaller resistor.</p>",
+          "ar": "<p>تحسب المكافئة لمقاومتين على التوازي بسرعة عبر \\(\\frac{R_1 R_2}{R_1 + R_2}\\) وتكون دائماً أصغر من أصغر مقاومة في الفرع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Potential vs Field Vectors Immediately",
+          "ar": "💡 تمييز الجهد القياسي عن المجال المتجه"
+        },
+        "body": {
+          "en": "<p>Electric field \\(\\vec{E}\\) is a vector (can cancel between equal like charges at the midpoint), whereas electric potential \\(V\\) is a scalar (two positive charges add up to \\(2V\\), never zero!).</p>",
+          "ar": "<p>المجال الكهربائي كمية متجهة تنعدم في المنتصف بين شحنتين موجبتين متساويتين، بينما الجهد الكهربائي كمية قياسية تُجمع جبرياً ولا تنعدم هناك.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Electrostatics, Capacitors & DC Circuits Summary",
+          "ar": "جدول مراجعة الكهرباء والمكثفات والدوائر"
+        },
+        "columns": [
+          {
+            "en": "Element",
+            "ar": "العنصر"
+          },
+          {
+            "en": "Series Rule",
+            "ar": "في التوالي"
+          },
+          {
+            "en": "Parallel Rule",
+            "ar": "في التوازي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Resistors (R)",
+              "ar": "المقاومات"
+            },
+            {
+              "en": "R_eq = R₁ + R₂ (I equal)",
+              "ar": "تُجمع مباشرة (نفس التيار)"
+            },
+            {
+              "en": "1/R_eq = 1/R₁ + 1/R₂ (V equal)",
+              "ar": "تُجمع المقلوبات (نفس الجهد)"
+            }
+          ],
+          [
+            {
+              "en": "Capacitors (C)",
+              "ar": "المكثفات"
+            },
+            {
+              "en": "1/C_eq = 1/C₁ + 1/C₂ (Q equal)",
+              "ar": "تُجمع المقلوبات (نفس الشحنة)"
+            },
+            {
+              "en": "C_eq = C₁ + C₂ (V equal)",
+              "ar": "تُجمع مباشرة (نفس الجهد)"
+            }
+          ],
+          [
+            {
+              "en": "Power (P)",
+              "ar": "القدرة المستهلكة"
+            },
+            {
+              "en": "P = I²R (larger R heats more)",
+              "ar": "الأكبر مقاومة تسحب قدرة أعلى"
+            },
+            {
+              "en": "P = V²/R (smaller R heats more)",
+              "ar": "الأصغر مقاومة تسحب قدرة أعلى"
+            }
+          ],
+          [
+            {
+              "en": "Meters",
+              "ar": "أجهزة القياس"
+            },
+            {
+              "en": "Ammeter (very low R)",
+              "ar": "الأميتر بمقاومة صغيرة جداً"
+            },
+            {
+              "en": "Voltmeter (very high R)",
+              "ar": "الفولتميتر بمقاومة ضخمة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Stretched Copper Conductor Resistance",
+          "ar": "مثال محلول ٥.١ — مقاومة سلك بعد سحبه"
+        },
+        "problem": {
+          "en": "A copper wire of resistance \\(4.5\\text{ }\\Omega\\) is drawn uniformly to triple its original length at constant volume. Find its new resistance.",
+          "ar": "سلك نحاسي مقاومته \\(4.5\\text{ }\\Omega\\) سُحب بانتظام ليصبح طوله \\(3\\) أمثال ما كان عليه مع ثبات الحجم. احسب مقاومته الجديدة."
+        },
+        "solution": {
+          "en": "Length scales by \\(3\\) while area scales by \\(1/3\\), multiplying resistance by \\(3^2 = 9\\): \\(R' = 9 \\times 4.5 = \\mathbf{40.5\\text{ }\\Omega}\\).",
+          "ar": "يتضاعف الطول ٣ مرات وتقل المساحة للثلث، فتتضاعف المقاومة \\(9\\) مرات لتصبح \\(9 \\times 4.5 = \\mathbf{40.5\\text{ }\\Omega}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Capacitor Charge & Dielectric Energy",
+          "ar": "مثال محلول ٥.٢ — شحنة وطاقة مكثف بعازل"
+        },
+        "problem": {
+          "en": "A \\(12\\text{ }\\mu\\text{F}\\) capacitor is charged across \\(50\\text{ V}\\), then disconnected and filled with dielectric \\(\\kappa = 2.5\\). Find new stored energy.",
+          "ar": "شُحن مكثف \\(12\\text{ }\\mu\\text{F}\\) بجهد \\(50\\text{ V}\\) ثم فُصل وأُدخل عازل ثابته \\(\\kappa = 2.5\\). احسب الطاقة المختزنة الجديدة."
+        },
+        "solution": {
+          "en": "Initial energy \\(U_0 = \\frac{1}{2}(12\\times 10^{-6})(50^2) = 0.015\\text{ J}\\). Isolated dielectric lowers energy by \\(\\kappa\\): \\(U = 0.015 / 2.5 = \\mathbf{6.0\\text{ mJ}}\\).",
+          "ar": "الطاقة الأولية \\(15\\text{ mJ}\\)، وبسبب فصل البطارية تنخفض الطاقة بالقسمة على \\(2.5\\) لتصبح \\(\\mathbf{6.0\\text{ mJ}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Mixed Series-Parallel Network",
+          "ar": "مثال محلول ٥.٣ — شبكة مقاومات توالٍ وتوازٍ"
+        },
+        "problem": {
+          "en": "A \\(12\\text{ }\\Omega\\) and \\(6.0\\text{ }\\Omega\\) parallel pair sits in series with a \\(4.0\\text{ }\\Omega\\) resistor across \\(24\\text{ V}\\). Find battery current.",
+          "ar": "وُصلت مقاومتان \\(12\\text{ }\\Omega\\) و\\(6.0\\text{ }\\Omega\\) على التوازي، ثم وُصلتا على التوالي مع مقاومة \\(4.0\\text{ }\\Omega\\) ببطارية \\(24\\text{ V}\\). احسب التيار الكلي."
+        },
+        "solution": {
+          "en": "Parallel pair \\(R_p = \\frac{12\\times 6}{12+6} = 4.0\\text{ }\\Omega\\). Total \\(R_{\\text{eq}} = 4.0 + 4.0 = 8.0\\text{ }\\Omega\\). Current \\(I = 24 / 8.0 = \\mathbf{3.0\\text{ A}}\\).",
+          "ar": "مكافئة التوازي \\(4.0\\text{ }\\Omega\\)، والمقاومة الكلية \\(8.0\\text{ }\\Omega\\)، إذن التيار الكلي \\(24 / 8 = \\mathbf{3.0\\text{ A}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Battery Internal Resistance Terminal Drop",
+          "ar": "مثال محلول ٥.٤ — المقاومة الداخلية للبطارية"
+        },
+        "problem": {
+          "en": "A \\(12.0\\text{ V}\\) battery with internal resistance \\(0.50\\text{ }\\Omega\\) feeds a \\(5.5\\text{ }\\Omega\\) load. Compute terminal voltage.",
+          "ar": "بطارية قوتها الدافعة \\(12.0\\text{ V}\\) ومقاومتها الداخلية \\(0.50\\text{ }\\Omega\\) تغذي حملاً مقاومته \\(5.5\\text{ }\\Omega\\). احسب جهدها الطرفي."
+        },
+        "solution": {
+          "en": "Circuit current \\(I = \\frac{12.0}{5.5 + 0.50} = 2.0\\text{ A}\\). Terminal voltage \\(V_t = 12.0 - 2.0(0.50) = \\mathbf{11.0\\text{ V}}\\).",
+          "ar": "شدة التيار \\(12 / 6 = 2.0\\text{ A}\\)، إذن الجهد الطرفي \\(12.0 - 2.0(0.50) = \\mathbf{11.0\\text{ V}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Collinear Electrostatic Potential Addition",
+          "ar": "مثال محلول ٥.٥ — الجهد الكهربائي المحصل"
+        },
+        "problem": {
+          "en": "Charges \\(+4.0\\text{ }\\mu\\text{C}\\) and \\(-2.0\\text{ }\\mu\\text{C}\\) sit \\(3.0\\text{ m}\\) apart. Find electric potential at the midpoint (\\(k = 9\\times 10^9\\)).",
+          "ar": "شحنتان \\(+4.0\\text{ }\\mu\\text{C}\\) و\\(-2.0\\text{ }\\mu\\text{C}\\) بينهما \\(3.0\\text{ m}\\). احسب الجهد الكهربائي عند المنتصف."
+        },
+        "solution": {
+          "en": "Each charge is \\(r = 1.5\\text{ m}\\) away. Scalar sum \\(V = 9\\times 10^9 \\frac{(4.0 - 2.0)\\times 10^{-6}}{1.5} = \\mathbf{1.2\\times 10^4\\text{ V}}\\).",
+          "ar": "بعد كل شحنة \\(1.5\\text{ m}\\)، وبجمع الجهدين جبرياً نحصل على \\(\\mathbf{12{,}000\\text{ V}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: Two spheres carry charges \\(+10\\text{ }\\mu\\text{C}\\) and \\(-4\\text{ }\\mu\\text{C}\\). They touch briefly and separate. Find each sphere’s final charge.",
+          "ar": "تمرين ٥.١: كرتان موصلتان متماثلتان شحنتاهما \\(+10\\text{ }\\mu\\text{C}\\) و\\(-4\\text{ }\\mu\\text{C}\\) تلامستا ثم انفصلتا. ما شحنة كل منهما؟"
+        },
+        "solution": {
+          "en": "Total charge \\(+10 - 4 = +6\\text{ }\\mu\\text{C}\\) splits equally: \\(\\mathbf{+3.0\\text{ }\\mu\\text{C}}\\) each.",
+          "ar": "مجموع الشحنة \\(+6\\text{ }\\mu\\text{C}\\) ينقسم بالتساوي ليصبح \\(\\mathbf{+3.0\\text{ }\\mu\\text{C}}\\) لكل كرة."
+        },
+        "hints": [
+          {
+            "en": "Sum the initial charges algebraically.",
+            "ar": "اجمع الشحنتين مع مراعاة الإشارة."
+          },
+          {
+            "en": "Identical conducting spheres share charge equally.",
+            "ar": "الكرتان المتماثلتان تتقاسمان الشحنة بالتساوي."
+          },
+          {
+            "en": "Divide +6 by 2.",
+            "ar": "اقسم المجموع على ٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Parallel plates separated by \\(0.020\\text{ m}\\) carry \\(400\\text{ V}\\). Calculate uniform field magnitude.",
+          "ar": "تمرين ٥.٢: لوحان متوازيان البعد بينهما \\(0.020\\text{ m}\\) وفرق الجهد \\(400\\text{ V}\\). احسب شدة المجال المنتظم."
+        },
+        "solution": {
+          "en": "\\(E = \\Delta V / d = 400 / 0.020 = \\mathbf{20{,}000\\text{ V/m}}\\).",
+          "ar": "\\(E = 400 / 0.020 = \\mathbf{20{,}000\\text{ V/m}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use uniform field relation E = ΔV / d.",
+            "ar": "المجال المنتظم يساوي الجهد مقسوماً على المسافة."
+          },
+          {
+            "en": "Verify distance is already in meters.",
+            "ar": "المسافة معطاة بالمتر جاهزة."
+          },
+          {
+            "en": "Divide 400 by 0.020.",
+            "ar": "اقسم ٤٠٠ على ٠٫٠٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: Three \\(6.0\\text{ }\\mu\\text{F}\\) capacitors are connected in series. Find equivalent capacitance.",
+          "ar": "تمرين ٥.٣: وُصلت ثلاثة مكثفات متماثلة سعة كل منها \\(6.0\\text{ }\\mu\\text{F}\\) على التوالي. احسب السعة المكافئة."
+        },
+        "solution": {
+          "en": "For \\(n\\) identical series capacitors, \\(C_{\\text{eq}} = C/n = 6.0 / 3 = \\mathbf{2.0\\text{ }\\mu\\text{F}}\\).",
+          "ar": "في التوالي تُقسم السعة المتماثلة على العدد: \\(6.0 / 3 = \\mathbf{2.0\\text{ }\\mu\\text{F}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Series capacitors combine reciprocally.",
+            "ar": "سعة التوالي تنقص مقارنة بسعة المكثف الواحد."
+          },
+          {
+            "en": "Use 1/C_eq = 3 / 6.0.",
+            "ar": "اجمع ٣ أمثال المقلوب ١/٦."
+          },
+          {
+            "en": "Invert to obtain 2.0 μF.",
+            "ar": "اقلب الناتج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: A \\(240\\text{ V}\\) electric oven draws \\(12.5\\text{ A}\\) for \\(2.0\\text{ hours}\\). How much energy is consumed in \\(\\text{kWh}\\)?",
+          "ar": "تمرين ٥.٤: فرن كهربائي يعمل على \\(240\\text{ V}\\) ويسحب \\(12.5\\text{ A}\\) لمدة ساعتين. احسب الطاقة المستهلكة بوحدة \\(\\text{kWh}\\)."
+        },
+        "solution": {
+          "en": "Power \\(P = 240 \\times 12.5 = 3000\\text{ W} = 3.0\\text{ kW}\\); energy \\(E = 3.0 \\times 2.0 = \\mathbf{6.0\\text{ kWh}}\\).",
+          "ar": "القدرة \\(3.0\\text{ kW}\\)، فتكون الطاقة \\(3.0 \\times 2.0 = \\mathbf{6.0\\text{ kWh}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute watts via P = IV.",
+            "ar": "احسب القدرة بالواط من ضرب الجهد في التيار."
+          },
+          {
+            "en": "Divide by 1000 to convert to kW.",
+            "ar": "اقسم على ألف للتحويل إلى كيلوواط."
+          },
+          {
+            "en": "Multiply kW by hours.",
+            "ar": "اضرب القدرة بالكيلوواط في الساعات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: A closed Gaussian sphere encloses \\(+5.0\\text{ }\\mu\\text{C}\\) and \\(-2.0\\text{ }\\mu\\text{C}\\). Does electric flux double if sphere radius doubles?",
+          "ar": "تمرين ٥.٥: سطح جاوس كروي يحيط بشحنتين \\(+5.0\\text{ }\\mu\\text{C}\\) و\\(-2.0\\text{ }\\mu\\text{C}\\). هل يتضاعف التدفق عند مضاعفة نصف القطر؟"
+        },
+        "solution": {
+          "en": "<strong>No</strong>; by Gauss’s Law \\(\\Phi_E = Q_{\\text{enc}}/\\varepsilon_0\\) depends strictly on enclosed net charge (\\(+3.0\\text{ }\\mu\\text{C}\\)), so flux stays <strong>unchanged</strong>.",
+          "ar": "<strong>لا</strong>؛ يبقى التدفق ثابتاً لأنه يعتمد على صافي الشحنة المحصورة فقط وفق قانون جاوس."
+        },
+        "hints": [
+          {
+            "en": "Recall Gauss’s law flux formula.",
+            "ar": "تذكر صيغة قانون جاوس للتدفق الكهربائي."
+          },
+          {
+            "en": "Does radius appear in Q_enc / ε₀?",
+            "ar": "هل يظهر نصف القطر في معادلة التدفق؟"
+          },
+          {
+            "en": "Conclude flux remains constant.",
+            "ar": "استنتج ثبات التدفق الكلي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: Two resistors \\(10\\text{ }\\Omega\\) and \\(30\\text{ }\\Omega\\) are connected in parallel across \\(15\\text{ V}\\). Find total current.",
+          "ar": "تمرين ٥.٦: مقاومتان \\(10\\text{ }\\Omega\\) و\\(30\\text{ }\\Omega\\) على التوازي ببطارية \\(15\\text{ V}\\). احسب شدة التيار الكلي."
+        },
+        "solution": {
+          "en": "Branch currents: \\(15/10 = 1.5\\text{ A}\\) and \\(15/30 = 0.5\\text{ A}\\), summing to \\(1.5 + 0.5 = \\mathbf{2.0\\text{ A}}\\).",
+          "ar": "تيار الفرعين \\(1.5\\text{ A}\\) و\\(0.5\\text{ A}\\) ومجموعهما \\(\\mathbf{2.0\\text{ A}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Parallel branches share full 15 V voltage.",
+            "ar": "الجهد متساوٍ على فرعي التوازي."
+          },
+          {
+            "en": "Divide 15 V by each resistance.",
+            "ar": "احسب تيار كل فرع بقانون أوم."
+          },
+          {
+            "en": "Sum both branch currents.",
+            "ar": "اجمع تياري الفرعين."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Coulomb Force Scaling",
+              "ar": "قوة كولوم الكهربائية"
+            },
+            "value": {
+              "en": "\\(F = k\\frac{|q_1 q_2|}{r^2}\\): doubling distance quarters electrostatic force.",
+              "ar": "\\(F = k\\frac{|q_1 q_2|}{r^2}\\): مضاعفة المسافة تقلل القوة إلى الربع."
+            }
+          },
+          {
+            "label": {
+              "en": "Conductor Equilibrium",
+              "ar": "اتزان الموصل المشحون"
+            },
+            "value": {
+              "en": "Inside any hollow or solid conductor in equilibrium, \\(\\vec{E} = 0\\) and potential is constant.",
+              "ar": "ينعدم المجال الكهربائي داخل الموصل المتزن ويتساوى الجهد عبر سطحه."
+            }
+          },
+          {
+            "label": {
+              "en": "Capacitor Dielectric",
+              "ar": "العازل داخل المكثف"
+            },
+            "value": {
+              "en": "\\(C = \\kappa C_0\\): dielectric always raises capacitance; isolated \\(V\\) drops to \\(V_0/\\kappa\\).",
+              "ar": "يرفع العازل السعة دائماً، وإذا كان المكثف مفصولاً ينخفض جهده إلى \\(V_0/\\kappa\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Stretched Wire Law",
+              "ar": "قانون سحب الموصل"
+            },
+            "value": {
+              "en": "Stretching wire to \\(nL\\) at constant volume yields \\(R' = n^2 R\\).",
+              "ar": "سحب السلك ليصبح طوله \\(nL\\) بثبات الحجم يضاعف المقاومة \\(n^2\\) مرة."
+            }
+          },
+          {
+            "label": {
+              "en": "Internal Resistance",
+              "ar": "المقاومة الداخلية"
+            },
+            "value": {
+              "en": "Closed-circuit terminal voltage is \\(V_t = \\mathcal{E} - Ir\\) (equals \\(\\mathcal{E}\\) at open circuit).",
+              "ar": "الجهد الطرفي \\(\\mathcal{E} - Ir\\) ويساوي القوة الدافعة عند فتح الدائرة."
+            }
+          },
+          {
+            "label": {
+              "en": "Parallel Power Rule",
+              "ar": "القدرة في التوازي"
+            },
+            "value": {
+              "en": "Across constant \\(V\\), \\(P = V^2/R\\), so the smaller resistance dissipates MORE power.",
+              "ar": "عند ثبات الجهد في التوازي تستهلك المقاومة الأصغر قدرة أكبر وفق \\(V^2/R\\)."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.5 Electrostatics & DC",
+            "chapterId": "est2phys-electricity-circuits",
+            "trackId": "est2phys"
+          },
+          {
+            "label": "Ch.6 Magnetism, Induction & AC",
+            "chapterId": "est2phys-magnetism-induction",
+            "trackId": "est2phys"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Electrostatics, Capacitance & DC Circuits (الكهرباء والمكثفات والدوائر)"
+    ],
+    "enabled": true
+  }
+}

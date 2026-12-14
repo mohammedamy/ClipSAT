@@ -37,7 +37,11 @@
     'alevel-p1': 'A-Level Pure 1 (P1 · WMA11)', 'alevel-p2': 'A-Level Pure 2 (P2 · WMA12)',
     'alevel-p3': 'A-Level Pure 3 & 4 (P3 · WMA13/14)', 'alevel-m': 'A-Level Mechanics (M · M1/M2)',
     'alevel-s1': 'A-Level Statistics 1 (S1 · WST01)', 'alevel-s2': 'A-Level Statistics 2 (S2 · WST02)',
-    gmat: 'GMAT™ Focus Math & Data Insights',
+    gmat: 'GMAT™ Focus Quantitative Reasoning',
+    gmatdi: 'GMAT™ Focus Data Insights',
+    gmatvr: 'GMAT™ Focus Verbal Reasoning',
+    est2phys: 'EST II Physics', est2chem: 'EST II Chemistry', est2bio: 'EST II Biology',
+    act2phys: 'ACT 2 Physics', act2chem: 'ACT 2 Chemistry', act2bio: 'ACT 2 Biology',
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     aslevel: 'AS Level Mathematics (A.S.)', calculus: 'Calculus',
@@ -65,7 +69,11 @@
     'alevel-p1': 'البحتة 1 (P1 · WMA11)', 'alevel-p2': 'البحتة 2 (P2 · WMA12)',
     'alevel-p3': 'البحتة 3 و 4 (P3 · WMA13/14)', 'alevel-m': 'الميكانيكا (M · WME01/02)',
     'alevel-s1': 'الإحصاء 1 (S1 · WST01)', 'alevel-s2': 'الإحصاء 2 (S2 · WST02)',
-    gmat: 'جيمات (GMAT™ Focus) — الكمي ورؤى البيانات',
+    gmat: 'جيمات (GMAT™ Focus) — الاستدلال الكمي',
+    gmatdi: 'جيمات (GMAT™ Focus) — تحليل البيانات',
+    gmatvr: 'جيمات (GMAT™ Focus) — الاستدلال اللفظي',
+    est2phys: 'EST II الفيزياء التخصصي', est2chem: 'EST II الكيمياء التخصصي', est2bio: 'EST II الأحياء التخصصي',
+    act2phys: 'ACT 2 الفيزياء التخصصي', act2chem: 'ACT 2 الكيمياء التخصصي', act2bio: 'ACT 2 الأحياء التخصصي',
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
     aslevel: 'الرياضيات المستوى التكميلي A.S.', calculus: 'حساب التفاضل والتكامل',
@@ -228,8 +236,39 @@
       { domain: /func|trig|polar|conic|limit/i, title: 'ACT Subject Test 2 — Advanced Functions, Polar & Limits', titleAr: 'الدوال المتقدمة والإحداثيات القطبية والنهايات', url: '/act2l2/', ix: 'Polar & Limit Explorer' }
     ],
     gmat: [
-      { domain: /number|ratio|percent|rate|algebra|func|seq|prob|stat|comb/i, title: 'GMAT™ Focus — Quantitative Reasoning Foundations', titleAr: 'جيمات — أسس الاستدلال الكمي', url: '/gmat/', ix: 'GMAT Quantitative Explorer' },
-      { domain: /suffic|table|graph|two-part|multi-source|insight/i, title: 'GMAT™ Focus — Data Sufficiency & Data Insights', titleAr: 'جيمات — كفاية المعطيات ورؤى البيانات', url: '/gmat/', ix: 'GMAT Data Insights Explorer' }
+      { domain: /number|ratio|percent|rate|algebra|exponent|ineq|func|seq|word|prob|stat|comb/i, title: 'GMAT™ Focus — Quantitative Reasoning (No Calculator)', titleAr: 'جيمات — الاستدلال الكمي (بدون حاسبة)', url: '/gmat/', ix: 'GMAT Quantitative Explorer' }
+    ],
+    gmatdi: [
+      { domain: /ds|suffic|algebra|number|word|stat/i, title: 'GMAT™ Focus DI — Data Sufficiency', titleAr: 'جيمات تحليل البيانات — كفاية المعطيات', url: '/gmatdi/', ix: 'DS Determinant & Filter Lab' },
+      { domain: /table|graph|two-part|multi-source/i, title: 'GMAT™ Focus DI — Tables, Graphics, Two-Part & MSR', titleAr: 'جيمات تحليل البيانات — الجداول والرسوم والتحليل الثنائي', url: '/gmatdi/', ix: 'Data Insights Simulator' }
+    ],
+    gmatvr: [
+      { domain: /cr|boldface|assum|streng|weak|paradox|flaw/i, title: 'GMAT™ Focus VR — Critical Reasoning Arguments', titleAr: 'جيمات اللفظي — التفكير النقدي والافتراضات', url: '/gmatvr/', ix: 'CR Negation & Causal Lab' },
+      { domain: /rc|main|infer|evid|science|business/i, title: 'GMAT™ Focus VR — Reading Comprehension Passages', titleAr: 'جيمات اللفظي — استيعاب المقروء والأدلة', url: '/gmatvr/', ix: 'RC Scope & Inference Lab' }
+    ],
+    est2phys: [
+      { domain: /kinemat|dynam|energy|moment|thermal|fluid/i, title: 'EST II Physics — Mechanics & Thermal Physics', titleAr: 'EST II الفيزياء — الميكانيكا والحرارة', url: '/est2phys/', ix: 'Projectile & Carnot Lab' },
+      { domain: /wave|optic|elect|magnet|modern|nuclear/i, title: 'EST II Physics — Waves, EM & Quantum', titleAr: 'EST II الفيزياء — الموجات والكهرباء والحديثة', url: '/est2phys/', ix: 'Optics & Photoelectric Lab' }
+    ],
+    est2chem: [
+      { domain: /atom|bond|stoich|gas|solution|thermo|kin/i, title: 'EST II Chemistry — Structure, Stoichiometry & Energetics', titleAr: 'EST II الكيمياء — الذرة والروابط والمول والغازات', url: '/est2chem/', ix: 'VSEPR & Kinetics Explorer' },
+      { domain: /equil|acid|redox|electro|organic/i, title: 'EST II Chemistry — Equilibrium, pH, Redox & Organic', titleAr: 'EST II الكيمياء — الاتزان والأحماض والأكسدة والعضوية', url: '/est2chem/', ix: 'Titration & Cell Explorer' }
+    ],
+    est2bio: [
+      { domain: /cell|biochem|energ|enz|genet|dna|biotech/i, title: 'EST II Biology — Cell Energetics, Genetics & Biotech', titleAr: 'EST II الأحياء — الخلية والوراثة والتقانة', url: '/est2bio/', ix: 'Water Potential & PCR Lab' },
+      { domain: /evol|physiol|plant|ecol|behav/i, title: 'EST II Biology — Evolution, Physiology, Botany & Ecology', titleAr: 'EST II الأحياء — التطور والوظائف والنبات والبيئة', url: '/est2bio/', ix: 'Hardy-Weinberg & Logistic Lab' }
+    ],
+    act2phys: [
+      { domain: /kinemat|force|rotat|osc|wave|optic/i, title: 'ACT 2 Physics — Session 1: Mechanics, SHM & Optics', titleAr: 'ACT 2 الفيزياء — الجلسة ١: الميكانيكا والموجات', url: '/act2phys/', ix: 'SHM & Malus Lab' },
+      { domain: /elect|magnet|thermo|quant|atom/i, title: 'ACT 2 Physics — Session 2: EM, Heat & Nuclear', titleAr: 'ACT 2 الفيزياء — الجلسة ٢: الكهرومغناطيسية والنووية', url: '/act2phys/', ix: 'RC & Cyclotron Lab' }
+    ],
+    act2chem: [
+      { domain: /matter|atom|bond|stoich|gas|solution/i, title: 'ACT 2 Chemistry — Session 1: Matter, Bonding & Gases', titleAr: 'ACT 2 الكيمياء — الجلسة ١: المادة والروابط والغازات', url: '/act2chem/', ix: 'Gas & Dilution Lab' },
+      { domain: /energ|equil|acid|redox|organic|lab/i, title: 'ACT 2 Chemistry — Session 2: Kinetics, Equilibrium & Redox', titleAr: 'ACT 2 الكيمياء — الجلسة ٢: الحركية والاتزان والأكسدة', url: '/act2chem/', ix: 'pH & Faraday Explorer' }
+    ],
+    act2bio: [
+      { domain: /biochem|respir|photo|mendel|gene|dna/i, title: 'ACT 2 Biology — Session 1: Biochemistry, Energetics & Genetics', titleAr: 'ACT 2 الأحياء — الجلسة ١: الكيمياء الحيوية والوراثة', url: '/act2bio/', ix: 'Enzyme & Gel Explorer' },
+      { domain: /select|tax|hom|system|botany|eco/i, title: 'ACT 2 Biology — Session 2: Evolution, Systems, Botany & Ecology', titleAr: 'ACT 2 الأحياء — الجلسة ٢: التطور والوظائف والبيئة', url: '/act2bio/', ix: 'MAP & Rule of 70 Lab' }
     ],
     est: [
       { domain: /linear|algebra|system|ineq/i, title: 'EST I — Heart of Algebra & Linear Systems', titleAr: 'الجبر والمعادلات الخطية (EST I)', url: '/est/', ix: 'Linear Explorer' },
@@ -754,20 +793,21 @@
   }
 
   function getProjectedScore(trackId, pct) {
-    if (trackId === 'sat' || trackId === 'satrw' || trackId === 'est' || trackId === 'estlw' || trackId === 'est2' || trackId === 'est2l2') {
+    if (trackId === 'sat' || trackId === 'satrw' || trackId === 'est' || trackId === 'estlw' || trackId === 'est2' || trackId === 'est2l2' || trackId === 'est2phys' || trackId === 'est2chem' || trackId === 'est2bio') {
       var s = 420 + Math.round((pct / 100) * 380);
       var low = Math.max(400, s - 30);
       var high = Math.min(800, s + 30);
-      var tag200 = trackId === 'satrw' ? ' (SAT R&W)' : (trackId === 'estlw' ? ' (EST Literacy)' : (trackId === 'sat' ? ' (SAT Math)' : ' (EST Math)'));
+      var tag200 = trackId === 'satrw' ? ' (SAT R&W)' : (trackId === 'estlw' ? ' (EST Literacy)' : (trackId === 'sat' ? ' (SAT Math)' : (trackId === 'est2phys' ? ' (EST II Physics)' : (trackId === 'est2chem' ? ' (EST II Chemistry)' : (trackId === 'est2bio' ? ' (EST II Biology)' : ' (EST Scale)')))));
       return low + '–' + high + tag200;
     }
-    if (trackId === 'act' || trackId === 'acter' || trackId === 'act2' || trackId === 'act2l2') {
+    if (trackId === 'act' || trackId === 'acter' || trackId === 'act2' || trackId === 'act2l2' || trackId === 'act2phys' || trackId === 'act2chem' || trackId === 'act2bio') {
       var actScore = Math.min(36, Math.max(14, Math.round(14 + (pct / 100) * 22)));
-      return actScore + ' / 36 (' + (trackId === 'acter' ? 'ACT E&R Scale' : 'ACT Scale') + ')';
+      return actScore + ' / 36 (' + (trackId === 'acter' ? 'ACT E&R Scale' : (trackId === 'act2phys' ? 'ACT Physics' : (trackId === 'act2chem' ? 'ACT Chemistry' : (trackId === 'act2bio' ? 'ACT Biology' : 'ACT Scale')))) + ')';
     }
-    if (trackId === 'gmat') {
-      var gmatScore = Math.min(805, Math.max(205, Math.round((205 + (pct / 100) * 600) / 10) * 10 + 5));
-      return gmatScore + ' / 805 (GMAT Focus Scale)';
+    if (trackId === 'gmat' || trackId === 'gmatdi' || trackId === 'gmatvr') {
+      var secScale = Math.min(90, Math.max(60, Math.round(60 + (pct / 100) * 30)));
+      var secLbl = trackId === 'gmatdi' ? 'GMAT DI' : (trackId === 'gmatvr' ? 'GMAT VR' : 'GMAT QR');
+      return secScale + ' / 90 (' + secLbl + ' Scale)';
     }
     if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat' || trackId === 'pgatv' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);

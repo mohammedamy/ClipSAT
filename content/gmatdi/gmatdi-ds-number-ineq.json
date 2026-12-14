@@ -1,0 +1,665 @@
+{
+  "id": "gmatdi-ds-number-ineq",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Data Sufficiency — Number Properties, Divisibility, Remainders & Inequalities",
+    "ar": "كفاية البيانات — خصائص الأعداد وقابلية القسمة والبواقي والمتباينات"
+  },
+  "railLabel": {
+    "en": "2. DS: Number Props & Ineq",
+    "ar": "٢. كفاية البيانات: الأعداد والمتباينات"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Sufficiency · Number & Inequalities",
+    "weightBadge": "~12% of DI · Calc Allowed",
+    "topics": [
+      "Integer Constraints",
+      "Parity & Prime Factorization",
+      "Modulo Remainders",
+      "Sign-Flipping Inequalities"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Explicit Integer Constraints Change Everything:</strong> Always scan the Data Sufficiency stem for the words <em>\"positive integer\"</em>, <em>\"non-negative integer\"</em>, or <em>\"real number\"</em>. Without an integer constraint, \\(3 \\lt x \\lt 5\\) admits infinitely many decimals; <em>with</em> an integer constraint, \\(x = 4\\) is forced immediately. Likewise, never assume \\(x\\) is positive unless stated—fractions in \\((0, 1)\\) and negative numbers invert exponent and inequality intuition.</p>",
+          "ar": "<p><strong>أهمية شروط الأعداد الصحيحة والموجبة:</strong> افحص رأس السؤال دائماً بحثاً عن قيود مثل <em>«عدد صحيح موجب»</em> أو <em>«عدد حقيقي»</em>. فالمتباينة \\(3 \\lt x \\lt 5\\) لا تحدد عدداً حقيقياً واحداً، لكنها تحصر العدد الصحيح في \\(x=4\\) مباشرة. وتذكّر اختبار الأعداد السالبة والكسور الموجبة بين صفر وواحد دائماً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Prime Factor & Divisor Parity Criteria",
+          "ar": "● معيار التحليل الأولي وعدد القواسم"
+        },
+        "body": {
+          "en": "<p>An integer \\(n \\gt 1\\) has an <strong>odd</strong> number of positive divisors iff \\(n\\) is a perfect square, and exactly <strong>3 divisors</strong> iff \\(n = p^2\\) for a prime \\(p\\). Meanwhile, \\(k\\) consecutive integers always contain at least one multiple of \\(k\\) (and their product divides by \\(k!\\)).</p>",
+          "ar": "<p>يمتلك العدد الصحيح عدداً فردياً من القواسم إذا وفقط إذا كان مربعاً كاملاً، ويمتلك ٣ قواسم بالضبط فقط إذا كان مربع عدد أولي. كما يقبل حاصل ضرب \\(k\\) أعداد صحيحة متتالية القسمة دائماً على \\(k!\\).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "numberline",
+          "min": -2,
+          "max": 3,
+          "shade": [
+            [
+              0,
+              1
+            ]
+          ],
+          "points": [
+            {
+              "x": 0,
+              "label": "0 (open)",
+              "open": true
+            },
+            {
+              "x": 1,
+              "label": "1 (open)",
+              "open": true
+            }
+          ]
+        },
+        "caption": {
+          "en": "Number line interval 0 < x < 1 where x > x² > x³ holds—a decisive region frequently tested in Inequality Data Sufficiency.",
+          "ar": "تمثيل الفترة المفتوحة بين ٠ و١ على خط الأعداد حيث تنعكس قوى الأعداد فتصبح \\(x \\gt x^2 \\gt x^3\\)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Divisibility, LCM &amp; Remainder Congruences:</strong> Integer divisibility conditions combine multiplicatively via \\(\\operatorname{lcm}\\), not naive multiplication: knowing \\(n\\) is divisible by both 4 and 6 proves divisibility by \\(\\operatorname{lcm}(4, 6) = 12\\), NOT 24! In remainder DS questions, list the first 3–4 integers matching Statement (1) (e.g., \\(n = 6k + 2\\)) and test whether their remainders modulo another divisor stay constant.</p>",
+          "ar": "<p><strong>قابلية القسمة والمضاعف المشترك والبواقي:</strong> تجتمع شروط قابلية القسمة عبر المضاعف المشترك الأصغر لا الضرب المباشر؛ فقابلية القسمة على ٤ و٦ معاً تضمن القسمة على ١٢ فقط لا ٢٤. وفي مسائل البواقي اكتب أول ٤ أعداد تحقق العبارة (١) واختبر ثبات الباقي على المقسوم عليه المطلوب.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Chinese Remainder / Congruence Combining Rule",
+          "ar": "📐 قاعدة دمج التطابقات في مسائل البواقي"
+        },
+        "body": {
+          "en": "<p>If \\(n \\equiv r_1 \\pmod{a}\\) and \\(n \\equiv r_2 \\pmod{b}\\) where \\(\\gcd(a, b) = 1\\), then the statements combine to fix a <strong>unique</strong> remainder modulo \\(ab\\). When testing a divisor \\(d\\) that divides \\(a\\), Statement (1) alone already determines \\(n \\bmod d\\) via \\(r_1 \\bmod d\\).</p>",
+          "ar": "<p>إذا عُرف باقي القسمة على عددين أوليين نسبياً \\(a\\) و\\(b\\)، فإن العبارتين معاً تحددان الباقي وحيداً على حاصل ضربهما \\(ab\\). وإذا كان القاسم المطلوب يقسم \\(a\\)، فإن العبارة (١) وحدها تحدده مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Modular Remainder & Inequality Sufficiency Filter",
+          "ar": "⊙ مستكشف · فلتر التطابقات والأعداد الصحيحة في كفاية البيانات"
+        },
+        "canvasId": "gmatdiDsNumCanvas",
+        "ariaLabel": {
+          "en": "Interactive integer congruence and prime constraint DS intersection explorer",
+          "ar": "مستكشف تفاعلي لتقاطع شروط البواقي والأعداد الأولية"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiDsNumDataBtn",
+          "panelId": "gmatdiDsNumDataPanel",
+          "descId": "gmatdiDsNumDataDesc",
+          "rowsId": "gmatdiDsNumDataRows",
+          "caption": {
+            "en": "Filtered candidate integers satisfying Statements (1) and (2)",
+            "ar": "الأعداد الصحيحة المحققة للعبارتين وحكم الكفاية"
+          },
+          "columns": [
+            {
+              "en": "Filter State",
+              "ar": "حالة الفحص"
+            },
+            {
+              "en": "Candidate Output",
+              "ar": "المخرجات"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiDsNumMod",
+            "label": {
+              "en": "Stmt (1) Limit <b>\\(n \\le\\)</b>",
+              "ar": "سقف العبارة (١) <b>\\(n \\le\\)</b>"
+            },
+            "min": 4,
+            "max": 15,
+            "value": 10,
+            "step": 1,
+            "valueDisplayId": "gmatdiDsNumModV",
+            "valueDisplay": "10",
+            "ariaLabel": {
+              "en": "Upper integer bound in Statement 1",
+              "ar": "الحد الأعلى للعدد الصحيح"
+            }
+          },
+          {
+            "id": "gmatdiDsNumMin",
+            "label": {
+              "en": "Stmt (2) Floor <b>\\(n \\ge\\)</b>",
+              "ar": "قاع العبارة (٢) <b>\\(n \\ge\\)</b>"
+            },
+            "min": 2,
+            "max": 11,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "gmatdiDsNumMinV",
+            "valueDisplay": "5",
+            "ariaLabel": {
+              "en": "Lower integer bound in Statement 2",
+              "ar": "الحد الأدنى للعدد الصحيح"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiDsNumCount",
+            "label": {
+              "en": "Valid Primes Count",
+              "ar": "عدد الأوليات المتبقية"
+            },
+            "colorClass": "indigo",
+            "value": "2 primes"
+          },
+          {
+            "id": "gmatdiDsNumSet",
+            "label": {
+              "en": "Solution Set",
+              "ar": "مجموعة القيم"
+            },
+            "colorClass": "amber",
+            "value": "{5, 7}"
+          },
+          {
+            "id": "gmatdiDsNumVerd",
+            "label": {
+              "en": "DS Verdict",
+              "ar": "حكم الكفاية"
+            },
+            "value": "Insufficient (2+)"
+          }
+        ],
+        "note": {
+          "en": "When the stem states \"n is prime\", drag the bounds until exactly ONE prime survives in the intersection—showing exact C sufficiency.",
+          "ar": "عند اشتراط كون العدد أولياً، حرّك الحدود حتى يتبقى عدد أولي واحد فقط في التقاطع لترى حالة كفاية العبارتين معاً."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Candidate Count Matching n ≡ 3 (mod 6) Below 30",
+          "xlabel": "Divisor Check",
+          "ylabel": "Valid Remainders mod 12",
+          "bars": [
+            {
+              "label": "n = 3 (rem 3)",
+              "value": 3
+            },
+            {
+              "label": "n = 9 (rem 9)",
+              "value": 9,
+              "highlight": true
+            },
+            {
+              "label": "n = 15 (rem 3)",
+              "value": 3
+            },
+            {
+              "label": "n = 21 (rem 9)",
+              "value": 9,
+              "highlight": true
+            }
+          ]
+        },
+        "caption": {
+          "en": "Knowing n mod 6 = 3 allows two remainders (3 and 9) modulo 12—only a second independent congruence resolves the ambiguity.",
+          "ar": "معرفة الباقي على ٦ لا تكفي لتحديد الباقي على ١٢ بسبب وجود احتمالين (٣ أو ٩) إلا بشرط مستقل إضافي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Inequalities, Absolute Values &amp; Sign Testing:</strong> In DS inequality stems such as \"Is \\(xy \\gt 0\\)?\" or \"Is \\(x \\gt x^2\\)?\", rewrite expressions around 0 and 1: \\(x \\gt x^2 \\iff x(1 - x) \\gt 0 \\iff 0 \\lt x \\lt 1\\). Never divide or multiply an inequality by a variable whose sign can flip, and systematically test the <strong>ZONEF</strong> sample set (Zero, One, Negative integer, Extreme fraction, Fraction in (0,1)).</p>",
+          "ar": "<p><strong>المتباينات والقيمة المطلقة وفحص الإشارة:</strong> أعد صياغة متباينات المقارنة حول الصفر والواحد، مثل تحويل \\(x \\gt x^2\\) إلى الفترة \\(0 \\lt x \\lt 1\\). ولا تضرب متباينة في متغير مجهول الإشارة، واختبر دوماً الأعداد الموجبة والسالبة والكسور المحصورة بين ٠ و١ والصفر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 ZONEF Test Bank for Inequality DS",
+          "ar": "💡 قائمة القيم الخمس الحاسمة لاختبار المتباينات"
+        },
+        "body": {
+          "en": "<p>Whenever an inequality DS fails quick algebra, test 5 boundary archetypes: <strong>Z</strong>ero (\\(0\\)), <strong>O</strong>ne (\\(1\\)), <strong>N</strong>egatives (\\(-2\\)), <strong>E</strong>xtreme positives (\\(5\\)), and proper <strong>F</strong>ractions (\\(1/2\\) and \\(-1/2\\)). Finding one Yes and one No proves Insufficiency in 15 seconds.</p>",
+          "ar": "<p>عند فحص أي متباينة في كفاية البيانات، اختبر القيم المرجعية الخمس: الصفر، الواحد، عدد سالب صحيح، عدد موجب كبير، وكسور موجبة وسالبة بين \\(-1\\) و\\(+1\\) لكشف عدم الكفاية خلال ثوانٍ.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Canceling Unknown-Sign Variables & Dropping Zero",
+          "ar": "⚠️ فخ شطب متغير مجهول الإشارة أو نسيان الصفر"
+        },
+        "body": {
+          "en": "<p>From \\(x^2 y \\gt 0\\), you only know \\(y \\gt 0\\) and \\(x \\neq 0\\)—the sign of \\(x\\) can STILL be positive OR negative! Similarly, \"even integer\" includes <strong>0 and negative even integers</strong> (e.g., \\(-4, -2, 0, 2, 4\\)).</p>",
+          "ar": "<p>من المتباينة \\(x^2 y \\gt 0\\) نستنتج فقط أن \\(y \\gt 0\\) و\\(x \\neq 0\\)، بينما تظل إشارة \\(x\\) حرة بين الموجب والسالب. وتذكّر دائماً أن الصفر والأعداد الزوجية السالبة أعداد زوجية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Why Fractional Inequalities Flip Under Squares",
+          "ar": "◆ إثبات انعكاس المقارنة في الكسور بين صفر وواحد"
+        },
+        "body": {
+          "en": "<p>For \\(0 \\lt x \\lt 1\\), subtracting \\(x^2\\) from \\(x\\) gives \\(x - x^2 = x(1 - x)\\). Because both factors \\(x \\gt 0\\) and \\(1 - x \\gt 0\\) are strictly positive, \\(x \\gt x^2\\) holds exclusively on \\((0, 1)\\) and reverses outside \\([0, 1]\\).</p>",
+          "ar": "<p>لأي عدد في الفترة المفتوحة \\((0, 1)\\) يكون كلا العاملين \\(x\\) و\\((1-x)\\) موجباً، ومن ثم يكون حاصل ضربهما \\(x - x^2\\) موجباً أي \\(x \\gt x^2\\)، بينما ينعكس الترتيب خارج الفترة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Number Properties & Inequality DS — Fast Decision Rules",
+          "ar": "دليل الحسم السريع لأسئلة خصائص الأعداد والمتباينات في كفاية البيانات"
+        },
+        "columns": [
+          {
+            "en": "Stem Question",
+            "ar": "صيغة السؤال"
+          },
+          {
+            "en": "Crucial Constraint",
+            "ar": "القيد الحاسم"
+          },
+          {
+            "en": "Common Trap",
+            "ar": "الفخ المتكرر"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Is integer n divisible by 12?",
+              "ar": "هل يقبل الصحيح n القسمة على ١٢؟"
+            },
+            {
+              "en": "Requires both \\(2^2\\) and \\(3^1\\) factors",
+              "ar": "يتطلب توفر \\(2^2\\) و\\(3^1\\)"
+            },
+            {
+              "en": "Assuming 4 & 6 implies divisible by 24",
+              "ar": "الظن بأن القسمة على ٤ و٦ تعني القسمة على ٢٤"
+            }
+          ],
+          [
+            {
+              "en": "Is \\(x \\gt y\\)?",
+              "ar": "هل \\(x \\gt y\\)؟"
+            },
+            {
+              "en": "Sign of difference \\(x - y \\gt 0\\)",
+              "ar": "تحديد إشارة الفرق \\(x - y\\)"
+            },
+            {
+              "en": "Squaring both sides without knowing signs",
+              "ar": "تربيع الطرفين مع احتمال القيم السالبة"
+            }
+          ],
+          [
+            {
+              "en": "Is \\(k\\) even?",
+              "ar": "هل العدد k زوجي؟"
+            },
+            {
+              "en": "Integer parity of \\(k\\) (not just \\(2k\\))",
+              "ar": "التأكد أن k عدد صحيح قبل الحكم"
+            },
+            {
+              "en": "Forgetting \\(2k\\) is even even when \\(k = 1.5\\)",
+              "ar": "نسيان أن ضعف الكسر مثل ٣/٢ يعطي عدداً فردياً"
+            }
+          ],
+          [
+            {
+              "en": "What is \\(n \\bmod 6\\)?",
+              "ar": "ما باقي قسمة n على ٦؟"
+            },
+            {
+              "en": "Both mod 2 and mod 3 fixed",
+              "ar": "تحديد الباقي على ٢ وعلى ٣ معاً"
+            },
+            {
+              "en": "Assuming remainder can be negative",
+              "ar": "افتراض بقاء باقٍ سالب للأعداد السالبة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "DS Number & Inequalities — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "Divisibility via LCM Rule",
+              "ar": "قابلية القسمة بالمضاعف المشترك"
+            },
+            "value": {
+              "en": "If n is divisible by a and b, n is guaranteed divisible by lcm(a, b)—NOT necessarily a * b.",
+              "ar": "قابلية القسمة على عددين تعني القابلية على مضاعفهما المشترك الأصغر لا على حاصل ضربهما دائماً."
+            }
+          },
+          {
+            "label": {
+              "en": "Even-Power Sign Blindness",
+              "ar": "إخفاء الإشارة في الأس الزوجي"
+            },
+            "value": {
+              "en": "Knowing x² > 9 or x²y > 0 hides the sign of x; x can still be positive or negative.",
+              "ar": "الأس الزوجي يخفي إشارة المتغير؛ فمن المتباينة x²y > 0 نعلم أن y موجب فقط لا x."
+            }
+          },
+          {
+            "label": {
+              "en": "Fractional Power Inversion",
+              "ar": "انعكاس الأسس للكسور الموجبة"
+            },
+            "value": {
+              "en": "On the interval 0 < x < 1, powers shrink (x³ < x² < x < sqrt(x)); outside [0, 1], signs flip.",
+              "ar": "بين ٠ و١ تنكمش القوى كلما كبر الأس ويزداد الجذر التربيعي، بخلاف الأعداد الأكبر من ١."
+            }
+          },
+          {
+            "label": {
+              "en": "Zero & Negative Parity",
+              "ar": "زوجية الصفر والأعداد السالبة"
+            },
+            "value": {
+              "en": "0 is an even integer; negative integers like -2 and -4 are even, while 1 is NOT prime.",
+              "ar": "الصفر عدد زوجي والأعداد الزوجية تشمل السالبة، بينما العدد ١ ليس أولياً ولا مركباً."
+            }
+          },
+          {
+            "label": {
+              "en": "Squaring Inequalities Danger",
+              "ar": "خطر تربيع المتباينات"
+            },
+            "value": {
+              "en": "Never square a > b unless both sides are confirmed non-negative; e.g., -2 > -5 gives 4 < 25.",
+              "ar": "لا تربع طرفي متباينة قبل التأكد من أن كلا الطرفين غير سالب حتى لا ينعكس الاتجاه."
+            }
+          },
+          {
+            "label": {
+              "en": "Odd Divisor Count Criterion",
+              "ar": "معيار عدد القواسم الفردي"
+            },
+            "value": {
+              "en": "A positive integer has an odd number of positive divisors if and only if it is a perfect square.",
+              "ar": "يمتلك العدد الصحيح عدداً فردياً من القواسم الموجبة إذا وفقط إذا كان مربعاً كاملاً."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 — Divisibility LCM vs. Product",
+          "ar": "مثال محلول ٢.١ — قابلية القسمة بالمضاعف المشترك الأصغر"
+        },
+        "problem": {
+          "en": "If \\(n\\) is a positive integer, is \\(n\\) divisible by 24?<br>(1) \\(n\\) is divisible by 4.<br>(2) \\(n\\) is divisible by 6.",
+          "ar": "إذا كان \\(n\\) عدداً صحيحاً موجباً، هل يقبل \\(n\\) القسمة على ٢٤؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) n is divisible by 4.<br>(2) n is divisible by 6.</div>"
+        },
+        "solution": {
+          "en": "Together, \\(n\\) is divisible by \\(\\operatorname{lcm}(4, 6) = 12\\). Test \\(n = 12\\) (No, not div by 24) vs \\(n = 24\\) (Yes). Answer: <strong>Statements (1) and (2) TOGETHER are NOT sufficient</strong>.",
+          "ar": "الجمع يضمن قابلية القسمة على \\(\\operatorname{lcm}(4,6)=12\\) فقط؛ فالعدد ١٢ يحقق الشرطين ولا يقسم على ٢٤ بينما ٢٤ يقسم؛ إذن <strong>العبارتان معاً غير كافيتين</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 — Sign-Masked Variable Division",
+          "ar": "مثال محلول ٢.٢ — فخ الإشارة المخفية بالأس الزوجي"
+        },
+        "problem": {
+          "en": "If \\(abc \\neq 0\\), is \\(\\frac{a}{c} \\gt 0\\)?<br>(1) \\(ab^2 c \\gt 0\\)<br>(2) \\(a + c \\gt 0\\)",
+          "ar": "إذا كان \\(abc \\neq 0\\)، هل \\(\\frac{a}{c} \\gt 0\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) ab^2 c &gt; 0<br>(2) a + c &gt; 0</div>"
+        },
+        "solution": {
+          "en": "Since \\(b^2 \\gt 0\\), Stmt (1) reduces directly to \\(ac \\gt 0\\), meaning \\(a\\) and \\(c\\) share the exact same sign—so \\(a/c \\gt 0\\) is ALWAYS YES! Stmt (2) fails for \\((5, -1)\\) vs \\((5, 1)\\). Answer: <strong>Statement (1) ALONE is sufficient</strong>.",
+          "ar": "بما أن \\(b^2 \\gt 0\\)، فإن العبارة (١) تعني أن \\(ac \\gt 0\\) أي أن للعددين الإشارة نفسها، فتكون \\(a/c \\gt 0\\) دائماً بنعم؛ إذن <strong>العبارة (١) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 — Trailing Zeros & Prime-Power Exponent Sufficiency",
+          "ar": "مثال محلول ٢.٣ — الأصفار الطرفية وأس العامل الأولي في المضروب"
+        },
+        "problem": {
+          "en": "For positive integer \\(k\\), how many trailing zeros appear at the right end of \\(k!\\)?<br>(1) \\(5^3\\) is the highest power of 5 dividing \\(k!\\).<br>(2) \\(15 \\le k \\le 19\\)",
+          "ar": "للعدد الصحيح الموجب \\(k\\)، كم صفراً طرفياً يظهر في نهاية المضروب \\(k!\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 5^3 is the highest power of 5 dividing k!.<br>(2) 15 &le; k &le; 19</div>"
+        },
+        "solution": {
+          "en": "Since factors of 2 always outnumber factors of 5 inside \\(k!\\), trailing zeros equal the exact exponent of 5. Statement (1) fixes that exponent directly at 3 (sufficient!). Statement (2) restricts \\(k \\in \\{15, 16, 17, 18, 19\\}\\), each contributing \\(\\lfloor k/5 \\rfloor = 3\\) factors of 5, ALSO forcing 3 trailing zeros uniquely (sufficient!). Answer: <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "عدد الأصفار الطرفية يساوي أس العدد ٥ في تحليل المضروب؛ تحدد العبارة (١) الأس بـ ٣ مباشرة، وتحصر العبارة (٢) قيم \\(k\\) بين ١٥ و١٩ فتمنح كل منها ٣ أصفار أيضاً؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 — Sub-Unit Interval Test \\(x \\gt x^2\\)",
+          "ar": "مثال محلول ٢.٤ — مقارنة القوة الكسرية \\(x \\gt x^2\\)"
+        },
+        "problem": {
+          "en": "Is \\(x \\gt x^2\\)?<br>(1) \\(x \\gt 0\\)<br>(2) \\(x \\lt 1\\)",
+          "ar": "هل \\(x \\gt x^2\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x &gt; 0<br>(2) x &lt; 1</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) allows \\(x = 0.5\\) (Yes) and \\(x = 2\\) (No). Stmt (2) allows \\(x = 0.5\\) (Yes) and \\(x = -2\\) (No, since \\(-2 \\lt 4\\)). Together, \\(0 \\lt x \\lt 1\\) forces \\(x \\gt x^2\\) ALWAYS YES! Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "كل عبارة بمفردها تسمح بقيم تحقق وأخرى تنفي، لكن الجمع يحصر \\(0 \\lt x \\lt 1\\) حيث تتحقق المتباينة دائماً؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.5 — Integer vs. Non-Integer Parity Trap",
+          "ar": "مثال محلول ٢.٥ — فخ افتراض أن المتغير عدد صحيح"
+        },
+        "problem": {
+          "en": "Is \\(k\\) an even integer?<br>(1) \\(2k\\) is an even integer.<br>(2) \\(k/2\\) is an integer.",
+          "ar": "هل \\(k\\) عدد زوجي صحيح؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 2k is an even integer.<br>(2) k/2 is an integer.</div>"
+        },
+        "solution": {
+          "en": "From Stmt (1), \\(2k = 2\\) allows \\(k = 1\\) (odd! insufficient). From Stmt (2), \\(k/2 = m \\in \\mathbb{Z} \\implies k = 2m\\), which forces \\(k\\) to be an even integer ALWAYS YES! Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "من العبارة (١) قد تكون \\(2k=2\\) فتنتج \\(k=1\\) فردياً، أما العبارة (٢) فتفرض \\(k=2m\\) أي عدداً زوجياً صحيحاً دائماً؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.1: If \\(x\\) is a positive integer, is \\(x\\) prime?<br>(1) \\(x\\) has exactly two positive divisors.<br>(2) \\(1 \\lt x \\lt 4\\)",
+          "ar": "تمرين ٢.١: إذا كان \\(x\\) عدداً صحيحاً موجباً، فهل \\(x\\) أولي؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) x has exactly two positive divisors.<br>(2) 1 &lt; x &lt; 4</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) is the exact definition of a prime number (Always Yes). Stmt (2) allows only integers 2 and 3, BOTH of which are prime (Always Yes). Answer: <strong>EACH statement ALONE is sufficient</strong>.",
+          "ar": "العبارة (١) هي تعريف العدد الأولي، والعبارة (٢) تحصر الصحيح في ٢ و٣ وكلاهما أولي؛ إذن <strong>كل عبارة وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Recall definition of prime (exactly 2 divisors).",
+            "ar": "استحضر تعريف العدد الأولي."
+          },
+          {
+            "en": "List integers strictly between 1 and 4.",
+            "ar": "اكتب الأعداد الصحيحة المحصورة بين ١ و٤."
+          },
+          {
+            "en": "Check primality of both 2 and 3.",
+            "ar": "افحص أولية كل من ٢ و٣."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.2: What is the remainder when integer \\(n\\) is divided by 10?<br>(1) \\(n\\) is a multiple of 5.<br>(2) \\(n\\) is even.",
+          "ar": "تمرين ٢.٢: ما باقي قسمة العدد الصحيح \\(n\\) على ١٠؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) n is a multiple of 5.<br>(2) n is even.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) gives units digits 0 or 5 (two remainders: 0 or 5). Stmt (2) gives 0, 2, 4, 6, 8. Together, \\(n\\) divides by \\(\\operatorname{lcm}(5, 2) = 10\\), so remainder is uniquely 0. Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "اجتماع المضاعفة للـ ٥ والزوجية يفرض قابلية القسمة على ١٠ ليكون الباقي صفراً وحيداً؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Test multiples of 5 like 5 and 10.",
+            "ar": "اختبر مضاعفات ٥ مثل ٥ و١٠."
+          },
+          {
+            "en": "Check remainders of even numbers mod 10.",
+            "ar": "افحص آحاد الأعداد الزوجية."
+          },
+          {
+            "en": "Combine using lcm(5, 2) = 10.",
+            "ar": "اجمع الشرطين عبر المضاعف المشترك الأصغر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.3: Is \\(a \\gt b\\)?<br>(1) \\(a^2 \\gt b^2\\)<br>(2) \\(a^3 \\gt b^3\\)",
+          "ar": "تمرين ٢.٣: هل \\(a \\gt b\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) a^2 &gt; b^2<br>(2) a^3 &gt; b^3</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) fails for \\((-5, 2)\\) vs \\((5, 2)\\). Stmt (2) uses the strictly increasing cubic function \\(x^3\\), so \\(a^3 \\gt b^3 \\iff a \\gt b\\) ALWAYS YES! Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "التربيع لا يحفظ الترتيب مع الإشارات السالبة، أما الدالة التكعيبية فمتزايدة تماماً وتحفظ الترتيب؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Test negative values in a² > b².",
+            "ar": "اختبر قيماً سالبة في العبارة الأولى."
+          },
+          {
+            "en": "Recall whether f(x) = x³ is monotonic across all reals.",
+            "ar": "تحقق من اطراد الدالة التكعيبية على جميع الأعداد الحقيقية."
+          },
+          {
+            "en": "Select Statement (2) ALONE.",
+            "ar": "اختر العبارة (٢) وحدها كافية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.4: If \\(p\\) and \\(q\\) are integers, is \\(p + q\\) odd?<br>(1) \\(pq\\) is even.<br>(2) \\(p - q\\) is odd.",
+          "ar": "تمرين ٢.٤: إذا كان \\(p\\) و\\(q\\) عددين صحيحين، فهل \\(p + q\\) فردي؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) pq is even.<br>(2) p - q is odd.</div>"
+        },
+        "solution": {
+          "en": "Stmt (1) allows (even, even) -> sum even, or (even, odd) -> sum odd (insufficient). Stmt (2) requires opposite parity, so \\(p + q = (p - q) + 2q\\) is ALWAYS odd! Answer: <strong>Statement (2) ALONE is sufficient</strong>.",
+          "ar": "الفرق الفردي يفرض اختلاف الزوجية والفردية بين العددين مما يجعل مجموعهما فردياً دائماً؛ إذن <strong>العبارة (٢) وحدها كافية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Test (2, 4) vs (2, 3) in Statement (1).",
+            "ar": "جرّب (٢، ٤) و(٢، ٣) في العبارة الأولى."
+          },
+          {
+            "en": "Note p + q and p - q always share identical parity.",
+            "ar": "تذكر أن (p+q) و(p-q) لهما نفس الزوجية دائماً."
+          },
+          {
+            "en": "Confirm Statement (2) forces p + q odd.",
+            "ar": "أكد أن (٢) وحدها حاسمة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.5: Is \\(|x - 4| \\lt 2\\)?<br>(1) \\(1 \\lt x \\lt 5\\)<br>(2) \\(3 \\lt x \\lt 7\\)",
+          "ar": "تمرين ٢.٥: هل \\(|x - 4| \\lt 2\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) 1 &lt; x &lt; 5<br>(2) 3 &lt; x &lt; 7</div>"
+        },
+        "solution": {
+          "en": "Target means \\(2 \\lt x \\lt 6\\). Stmt (1) allows \\(x = 1.5\\) (No) and \\(x = 4\\) (Yes). Stmt (2) allows \\(x = 6.5\\) (No) and \\(x = 4\\) (Yes). Combined: \\(3 \\lt x \\lt 5\\), which lies strictly inside \\((2, 6)\\) (Always Yes!). Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "المطلوب يعني \\(2 \\lt x \\lt 6\\)؛ وتقاطع العبارتين يعطي \\(3 \\lt x \\lt 5\\) وهي فترة تقع كاملة داخل المطلوب؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Rewrite |x - 4| < 2 as 2 < x < 6.",
+            "ar": "أعد كتابة القيمة المطلقة كفترة مفتوحة."
+          },
+          {
+            "en": "Test boundary regions outside (2, 6) in each statement.",
+            "ar": "اختبر قيماً خارج الفترة في كل عبارة وحدها."
+          },
+          {
+            "en": "Intersect (1, 5) and (3, 7).",
+            "ar": "أوجد تقاطع الفترتين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 2.6: What is the positive integer \\(k\\)?<br>(1) \\(k\\) has exactly 3 positive divisors and \\(k \\lt 20\\).<br>(2) \\(k\\) is odd.",
+          "ar": "تمرين ٢.٦: ما قيمة الصحيح الموجب \\(k\\)؟ <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">(1) k has exactly 3 positive divisors and k &lt; 20.<br>(2) k is odd.</div>"
+        },
+        "solution": {
+          "en": "Exactly 3 divisors means \\(k = p^2\\) for prime \\(p\\). Under 20, only \\(2^2 = 4\\) and \\(3^2 = 9\\) qualify (Stmt 1 alone insufficient). Combining Stmt (2) (odd) isolates \\(k = 9\\) uniquely! Answer: <strong>BOTH statements TOGETHER are sufficient</strong>.",
+          "ar": "العدد الذي له ٣ قواسم بالضبط هو مربع عدد أولي، وأقل من ٢٠ لدينا ٤ و٩، وشرط الفردية يعزل \\(k=9\\)؛ إذن <strong>العبارتان معاً كافيتان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Identify numbers under 20 with exactly 3 divisors (4 and 9).",
+            "ar": "حدّد الأعداد أقل من ٢٠ ذات ٣ قواسم."
+          },
+          {
+            "en": "Check why neither statement suffices alone.",
+            "ar": "تحقق من عدم كفاية كل عبارة منفردة."
+          },
+          {
+            "en": "Use oddness to isolate 9.",
+            "ar": "استخدم شرط الفردية لتحديد ٩."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "DS — Word Problems & Statistics",
+            "chapterId": "gmatdi-ds-word-stats",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Number Properties (QR)",
+            "chapterId": "gmat-number-properties",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "DS — Number Properties & Inequalities"
+    ],
+    "enabled": true
+  }
+}

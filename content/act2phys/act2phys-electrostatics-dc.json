@@ -1,0 +1,663 @@
+{
+  "id": "act2phys-electrostatics-dc",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Coulomb Fields, Electric Potential & Series-Parallel Resistor Networks",
+    "ar": "مجالات كولوم والجهد الكهربائي وشبكات المقاومات والمكثفات"
+  },
+  "railLabel": {
+    "en": "5. Electrostatics & DC",
+    "ar": "٥. المجالات ودوائر المقاومات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "ACT 2 Physics — فيزياء ACT الدولية",
+    "badges": [
+      "Ch.5 Circuits & Fields",
+      "ACT 2 Physics"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Fields, Potentials &amp; Circuit Labs:</strong> Features collinear Coulomb null points, equipotential work maps, RC charging time constants, Wheatstone bridge balancing, internal resistance linear regressions, and mixed resistor/capacitor labs.</p>",
+          "ar": "<p><strong>المجالات والدوائر المخبرية:</strong> يركز على نقطة انعدام المجال الكهربائي، وخرائط تساوي الجهد، وثابت زمن المكثف والمقاومة RC، وقنطرة ويتستون المتزنة، واستخلاص المقاومة الداخلية بيانياً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Null-Field Points, RC Time Constant & Wheatstone Bridge",
+          "ar": "● نقطة انعدام المجال ودوائر RC وقنطرة ويتستون"
+        },
+        "body": {
+          "en": "<ul><li><strong>Point-Charge Potential &amp; Field:</strong> Vector field \\(\\vec{E} = kQ/r^2\\) vs scalar potential \\(V = kQ/r\\); work \\(W_{A\\to B} = q(V_B - V_A)\\).</li><li><strong>RC Time Constant:</strong> \\(\\tau = RC\\); charging to \\(63.2\\%\\) or discharging to \\(36.8\\%\\) takes \\(1\\tau\\).</li><li><strong>Balanced Wheatstone Bridge:</strong> Zero galvanometer bridge current occurs when \\(\\frac{R_1}{R_2} = \\frac{R_3}{R_4}\\).</li></ul>",
+          "ar": "<ul><li><strong>الجهد والمجال الساكن:</strong> الجهد كمية قياسية تُجمع جبرياً والمجال كمية متجهة، والشغل الكهربائي \\(q\\Delta V\\).</li><li><strong>ثابت الزمن \\(RC\\):</strong> يساوي حاصل ضرب المقاومة في السعة ويحدد سرعة شحن وتفريغ المكثف.</li><li><strong>قنطرة ويتستون:</strong> ينعدم تيار الجلفانومتر في الوسط عند تساوي نسبتي المقاومات المتقابلتين.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "ACT 2 Electrostatics & DC Lab Weight (%)",
+          "categories": [
+            "DC Networks",
+            "RC / Cap",
+            "Potentials",
+            "Coulomb",
+            "V-I Plots"
+          ],
+          "labels": [
+            "DC Networks",
+            "RC / Cap",
+            "Potentials",
+            "Coulomb",
+            "V-I Plots"
+          ],
+          "values": [
+            30,
+            20,
+            20,
+            16,
+            14
+          ]
+        },
+        "caption": {
+          "en": "Series-parallel resistor labs, RC charging/discharging, and potential graphs dominate Chapter 5.",
+          "ar": "تهيمن شبكات المقاومات ودوائر المكثف والمقاومة وخرائط الجهد على أسئلة الفصل الخامس."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>RC Switch Transients:</strong> At \\(t = 0\\) right when a switch closes onto an uncharged capacitor, the capacitor behaves momentarily like a <strong>short wire</strong> (\\(\\Delta V_C = 0\\)). At steady state (\\(t \\gg RC\\)), it behaves like an <strong>open break</strong> (\\(I_C = 0\\)).</p>",
+          "ar": "<p><strong>سلوك المكثف لحظة الغلق وعند الاستقرار:</strong> لحظة غلق المفتاح ومكثفك فارغ يمر تيار أعظم وكأنه سلك موصل، وبعد تمام الشحن يتوقف تيار فرعه وكأنه مفتاح مفتوح.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Null Point Between Two Like vs. Opposite Charges",
+          "ar": "📐 موقع نقطة التعادل بين شحنتين متماثلتين أو مختلفتين"
+        },
+        "body": {
+          "en": "<p>Between two <strong>like</strong> charges, zero electric field sits <em>between</em> them closer to the smaller magnitude charge. Between two <strong>opposite</strong> charges, zero field sits <em>outside</em> the pair on the side of the smaller magnitude charge.</p>",
+          "ar": "<p>بين شحنتين متشابهتين في النوع تقع نقطة انعدام المجال بينهما وأقرب للأصغر مقداراً، وبين شحنتين مختلفتين تقع خارجهما وبجوار الأصغر مقداراً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · RC Capacitor Charging & Resistor Ladder Lab",
+          "ar": "⊙ مستكشف · مختبر شحن المكثف وثابت الزمن RC"
+        },
+        "canvasId": "act2physDcCanvas",
+        "ariaLabel": {
+          "en": "Interactive RC circuit charging explorer",
+          "ar": "مستكشف تفاعلي لدائرة شحن المكثف وثابت الزمن"
+        },
+        "dataPanel": {
+          "btnId": "act2physDcDataBtn",
+          "panelId": "act2physDcDataPanel",
+          "descId": "act2physDcDataDesc",
+          "rowsId": "act2physDcDataRows",
+          "caption": {
+            "en": "Series resistance, capacitance, time constant τ, and charging current",
+            "ar": "جدول المقاومة والسعة وثابت الزمن وتيار الشحن الابتدائي"
+          },
+          "columns": [
+            {
+              "en": "RC Parameter",
+              "ar": "معامل الدائرة"
+            },
+            {
+              "en": "Lab Value",
+              "ar": "القراءة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "act2physDcR",
+            "label": {
+              "en": "Resistor <b>\\(R\\)</b> (k\\(\\Omega\\))",
+              "ar": "المقاومة <b>\\(R\\)</b> (كيلوأوم)"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "act2physDcRV",
+            "valueDisplay": "4 kΩ",
+            "ariaLabel": {
+              "en": "Charging resistor in kiloohms",
+              "ar": "مقاومة الشحن بالكيلوأوم"
+            }
+          },
+          {
+            "id": "act2physDcC",
+            "label": {
+              "en": "Capacitor <b>\\(C\\)</b> (\\(\\mu\\text{F}\\))",
+              "ar": "السعة <b>\\(C\\)</b> (ميكروفاراد)"
+            },
+            "min": 50,
+            "max": 500,
+            "value": 250,
+            "step": 50,
+            "valueDisplayId": "act2physDcCV",
+            "valueDisplay": "250 μF",
+            "ariaLabel": {
+              "en": "Capacitance in microfarads",
+              "ar": "سعة المكثف بالميكروفاراد"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "act2physDcTau",
+            "label": {
+              "en": "Time Constant τ = RC",
+              "ar": "ثابت الزمن"
+            },
+            "colorClass": "indigo",
+            "value": "1.00 s"
+          },
+          {
+            "id": "act2physDcI0",
+            "label": {
+              "en": "Initial I₀ (12 V)",
+              "ar": "تيار البداية"
+            },
+            "colorClass": "amber",
+            "value": "3.00 mA"
+          },
+          {
+            "id": "act2physDcV1",
+            "label": {
+              "en": "Voltage at t = τ",
+              "ar": "الجهد بعد ثابت زمن واحد"
+            },
+            "value": "7.58 V (63.2%)"
+          }
+        ],
+        "note": {
+          "en": "Increase either R or C to slow exponential capacitor charging proportionally via τ = R × C.",
+          "ar": "ارفع المقاومة أو السعة لتلاحظ تضاعف ثابت الزمن وتباطؤ وصول المكثف إلى شحنته الكاملة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Ohmic Resistor Lab Curve I(V) = 0.25V (Amps vs Volts)",
+          "xl": [
+            0,
+            16
+          ],
+          "yl": [
+            0,
+            5
+          ],
+          "fns": [
+            "0.25*x"
+          ],
+          "pts": [
+            [
+              4,
+              1
+            ],
+            [
+              12,
+              3
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Current-vs-voltage line I(V) = 0.25 V: slope 0.25 A/V gives conductance 1/R, meaning R = 4.0 Ω.",
+          "ar": "منحنى التيار والجهد الخطي؛ مقلوب الميل يساوي قيمة المقاومة الأومية الثابتة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Battery V vs. I Linear Fit:</strong> Recording terminal voltage \\(V_t\\) against load current \\(I\\) fits \\(V_t = \\mathcal{E} - r I\\); the vertical intercept directly reads battery EMF while negative slope magnitude equals internal resistance \\(r\\).</p>",
+          "ar": "<p><strong>التمثيل الخطي للجهد الطرفي والتيار:</strong> يقطع الخط المستقيم المحور الرأسي عند القوة الدافعة للبطارية، ويساوي مقدار ميله السالب قيمة المقاومة الداخلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ ACT 2 Trap: Brightness When a Parallel Bulb Burns Out",
+          "ar": "⚠️ فخ شائع: سطوع المصابيح عند احتراق أحد فروع التوازي"
+        },
+        "body": {
+          "en": "<p>In a pure parallel circuit fed by an ideal battery, unscrewing one bulb leaves voltage across remaining parallel bulbs unchanged—their brightness stays constant while total battery current drops!</p>",
+          "ar": "<p>عند تعطل مصباح في دائرة توازي ببطارية مثالية يثبت سطوع المصابيح الأخرى لأن جهدها لم يتغير، بينما يقل التيار الكلي المسحوب من المصدر فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Derivation: Power Comparison in Series vs. Parallel Bulbs",
+          "ar": "◆ مقارنة سطوع المصابيح في التوصيل على التوالي والتوازي"
+        },
+        "body": {
+          "en": "<p>In series (same \\(I\\)), \\(P = I^2 R\\) makes the larger-resistance bulb brighter; in parallel (same \\(V\\)), \\(P = V^2/R\\) makes the smaller-resistance bulb brighter.</p>",
+          "ar": "<p>على التوالي يتوهج المصباح ذو المقاومة الأكبر أكثر، وعلى التوازي يتوهج ذو المقاومة الأصغر أكثر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Non-Ohmic Filament Curves",
+          "ar": "💡 تمييز الموصلات غير الأومية"
+        },
+        "body": {
+          "en": "<p>An incandescent bulb filament heats up as voltage rises, increasing resistance and curving its \\(I\\text{-}V\\) plot downward below a straight line.</p>",
+          "ar": "<p>سخونة فتيل المصباح ترفع مقاومته مع ارتفاع الجهد، فينحني منحنى التيار والجهد ولا يظل مستقيماً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "ACT 2 Electrostatics, RC & Bridge Circuits Reference",
+          "ar": "ملخص المجالات الساكنة ودوائر RC والقنطرة"
+        },
+        "columns": [
+          {
+            "en": "Circuit / Concept",
+            "ar": "الدائرة / المفهوم"
+          },
+          {
+            "en": "Governing Rule",
+            "ar": "القاعدة الحاكمة"
+          },
+          {
+            "en": "Limiting Behavior",
+            "ar": "السلوك الحدي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "RC Charging",
+              "ar": "شحن المكثف"
+            },
+            {
+              "en": "τ = R C (seconds)",
+              "ar": "ثابت الزمن"
+            },
+            {
+              "en": "t=0: short ; t→∞: open",
+              "ar": "بداية: سلك ، نهاية: مفتوح"
+            }
+          ],
+          [
+            {
+              "en": "Wheatstone Bridge",
+              "ar": "قنطرة ويتستون"
+            },
+            {
+              "en": "R₁ / R₂ = R₃ / R₄",
+              "ar": "توازن القنطرة"
+            },
+            {
+              "en": "Middle branch I = 0",
+              "ar": "تيار الفرع الأوسط صفر"
+            }
+          ],
+          [
+            {
+              "en": "Null Field Point",
+              "ar": "نقطة انعدام المجال"
+            },
+            {
+              "en": "k|q₁|/r₁² = k|q₂|/r₂²",
+              "ar": "تساوي شدتي المجال"
+            },
+            {
+              "en": "Closer to smaller |q|",
+              "ar": "أقرب للشحنة الأصغر"
+            }
+          ],
+          [
+            {
+              "en": "Equipotential Work",
+              "ar": "شغل سطوح تساوي الجهد"
+            },
+            {
+              "en": "W = q(V_B − V_A)",
+              "ar": "الشغل من فرق الجهد"
+            },
+            {
+              "en": "Zero along equipotential",
+              "ar": "صفر على السطح نفسه"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Collinear Zero-Field Null Point",
+          "ar": "مثال محلول ٥.١ — تحديد نقطة انعدام المجال الكهربائي"
+        },
+        "problem": {
+          "en": "Point charges \\(+9.0\\text{ }\\mu\\text{C}\\) at \\(x = 0\\) and \\(+1.0\\text{ }\\mu\\text{C}\\) at \\(x = 4.0\\text{ m}\\) sit on the x-axis. Where is net electric field zero?",
+          "ar": "تقع شحنتان \\(+9.0\\text{ }\\mu\\text{C}\\) عند الصفر و\\(+1.0\\text{ }\\mu\\text{C}\\) عند \\(4.0\\text{ m}\\). أين ينعدم المجال الكهربائي؟"
+        },
+        "solution": {
+          "en": "Between like charges: \\(\\frac{9}{x^2} = \\frac{1}{(4 - x)^2} \\Rightarrow \\frac{3}{x} = \\frac{1}{4 - x} \\Rightarrow 12 - 3x = x \\Rightarrow x = \\mathbf{3.0\\text{ m}}\\).",
+          "ar": "بين الشحنتين وبجوار الصغرى: \\(3/x = 1/(4-x)\\) فتنتج النقطة عند \\(x = \\mathbf{3.0\\text{ m}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Balanced Wheatstone Bridge Unknown",
+          "ar": "مثال محلول ٥.٢ — قنطرة ويتستون المتزنة"
+        },
+        "problem": {
+          "en": "A Wheatstone bridge achieves zero center galvanometer deflection with \\(R_1 = 12\\text{ }\\Omega\\), \\(R_2 = 18\\text{ }\\Omega\\), and \\(R_3 = 20\\text{ }\\Omega\\). Find \\(R_4\\).",
+          "ar": "اتزنت قنطرة ويتستون بانعدام تيار الجلفانومتر عند \\(R_1=12\\text{ }\\Omega\\) و\\(R_2=18\\text{ }\\Omega\\) و\\(R_3=20\\text{ }\\Omega\\). احسب \\(R_4\\)."
+        },
+        "solution": {
+          "en": "Bridge balance \\(\\frac{R_1}{R_2} = \\frac{R_3}{R_4} \\Rightarrow \\frac{12}{18} = \\frac{20}{R_4} \\Rightarrow R_4 = \\mathbf{30\\text{ }\\Omega}\\).",
+          "ar": "من شرط الاتزان \\(12/18 = 20/R_4\\) نجد \\(R_4 = \\mathbf{30\\text{ }\\Omega}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — RC Time Constant & Initial Charging Current",
+          "ar": "مثال محلول ٥.٣ — ثابت الزمن وتيار الشحن اللحظي"
+        },
+        "problem": {
+          "en": "A \\(24\\text{ V}\\) battery charges a \\(50\\text{ }\\mu\\text{F}\\) capacitor through a \\(40\\text{ k}\\Omega\\) resistor. Find time constant \\(\\tau\\) and initial current.",
+          "ar": "تشحن بطارية \\(24\\text{ V}\\) مكثفاً \\(50\\text{ }\\mu\\text{F}\\) عبر مقاومة \\(40\\text{ k}\\Omega\\). احسب ثابت الزمن والتيار الابتدائي."
+        },
+        "solution": {
+          "en": "\\(\\tau = (40\\times 10^3)(50\\times 10^{-6}) = \\mathbf{2.0\\text{ s}}\\). At \\(t = 0\\), uncharged capacitor acts as short wire, giving \\(I_0 = \\frac{24}{40{,}000} = \\mathbf{0.60\\text{ mA}}\\).",
+          "ar": "ثابت الزمن \\(40{,}000 \\times 50\\times 10^{-6} = \\mathbf{2.0\\text{ s}}\\) وتيار البداية \\(\\mathbf{0.60\\text{ mA}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Capacitor Charge Sharing Redistribution",
+          "ar": "مثال محلول ٥.٤ — إعادة توزيع الشحنة بين مكثفين"
+        },
+        "problem": {
+          "en": "A \\(4.0\\text{ }\\mu\\text{F}\\) capacitor charged to \\(30\\text{ V}\\) is disconnected and wired in parallel to an uncharged \\(2.0\\text{ }\\mu\\text{F}\\) capacitor. Find shared final voltage.",
+          "ar": "شُحن مكثف \\(4.0\\text{ }\\mu\\text{F}\\) إلى \\(30\\text{ V}\\) ثم فُصل ووُصل على التوازي بمكثف غير مشحون \\(2.0\\text{ }\\mu\\text{F}\\). احسب الجهد المشترك."
+        },
+        "solution": {
+          "en": "Total charge \\(Q = 4.0(30) = 120\\text{ }\\mu\\text{C}\\) distributes across parallel sum \\(C_{\\text{tot}} = 6.0\\text{ }\\mu\\text{F}\\): \\(V_f = \\frac{120}{6.0} = \\mathbf{20\\text{ V}}\\).",
+          "ar": "الشحنة الكلية \\(120\\text{ }\\mu\\text{C}\\) تتوزع على السعة الموازية \\(6.0\\text{ }\\mu\\text{F}\\) فيكون الجهد \\(\\mathbf{20\\text{ V}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Series-Parallel Bulb Power Comparison",
+          "ar": "مثال محلول ٥.٥ — مقارنة قدرة مصباحين على التوالي"
+        },
+        "problem": {
+          "en": "A \\(10\\text{ }\\Omega\\) bulb and a \\(20\\text{ }\\Omega\\) bulb are wired in series across \\(60\\text{ V}\\). Find power dissipated by the \\(20\\text{ }\\Omega\\) bulb.",
+          "ar": "وُصل مصباحان \\(10\\text{ }\\Omega\\) و\\(20\\text{ }\\Omega\\) على التوالي بمصدر \\(60\\text{ V}\\). احسب قدرة المصباح ذي المقاومة \\(20\\text{ }\\Omega\\)."
+        },
+        "solution": {
+          "en": "Series current \\(I = 60 / (10 + 20) = 2.0\\text{ A}\\). Power in the \\(20\\text{ }\\Omega\\) lamp equals \\(P = I^2 R = 2.0^2(20) = \\mathbf{80\\text{ W}}\\).",
+          "ar": "تيار التوالي \\(2.0\\text{ A}\\)، فتكون قدرة المصباح الأكبر \\(2^2 \\times 20 = \\mathbf{80\\text{ W}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: Equipotential surfaces sit at \\(+50\\text{ V}\\) and \\(-10\\text{ V}\\). How much work moves a \\(+2.0\\text{ mC}\\) charge from \\(+50\\text{ V}\\) to \\(-10\\text{ V}\\)?",
+          "ar": "تمرين ٥.١: سطوح تساوي جهد عند \\(+50\\text{ V}\\) و\\(-10\\text{ V}\\). ما الشغل المبذول لنقل شحنة \\(+2.0\\text{ mC}\\) من \\(+50\\) إلى \\(-10\\text{ V}\\)؟"
+        },
+        "solution": {
+          "en": "Field does positive work: \\(W_{\\text{field}} = q(V_i - V_f) = (2.0\\times 10^{-3})(50 - (-10)) = \\mathbf{0.12\\text{ J}}\\) (or \\(-0.12\\text{ J}\\) by external agent).",
+          "ar": "الشغل الكهربائي يساوي \\(2.0\\times 10^{-3} \\times 60 = \\mathbf{0.12\\text{ J}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute potential drop ΔV = 60 V.",
+            "ar": "احسب فرق الجهد بين السطحين."
+          },
+          {
+            "en": "Convert 2.0 mC to 0.002 C.",
+            "ar": "حوّل الميلي كولوم إلى كولوم."
+          },
+          {
+            "en": "Multiply charge by 60 V.",
+            "ar": "اضرب الشحنة في فرق الجهد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Two charges exert \\(24\\text{ N}\\) repulsive force. One charge triples and distance doubles. Find the new force.",
+          "ar": "تمرين ٥.٢: شحنتان تتنافران بقوة \\(24\\text{ N}\\). إذا تضاعفت إحدى الشحنتين ٣ مرات وتضاعفت المسافة مرتين، ما القوة الجديدة؟"
+        },
+        "solution": {
+          "en": "\\(F' = 24 \\times \\frac{3}{2^2} = 24 \\times 0.75 = \\mathbf{18\\text{ N}}\\).",
+          "ar": "\\(F' = 24 \\times \\frac{3}{4} = \\mathbf{18\\text{ N}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Coulomb’s law scales as q₁ q₂ / r².",
+            "ar": "يتناسب قانون كولوم طردياً مع الشحنة وعكسياً مع مربع المسافة."
+          },
+          {
+            "en": "Multiply numerator by 3 and denominator by 2².",
+            "ar": "اضرب في ٣ واقسم على ٤."
+          },
+          {
+            "en": "Evaluate 24 × 3 / 4.",
+            "ar": "احسب الناتج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: Three resistors (\\(8.0\\text{ }\\Omega\\), \\(12\\text{ }\\Omega\\), \\(24\\text{ }\\Omega\\)) sit in parallel. Calculate equivalent resistance.",
+          "ar": "تمرين ٥.٣: وُصلت ثلاث مقاومات \\(8.0\\text{ }\\Omega\\) و\\(12\\text{ }\\Omega\\) و\\(24\\text{ }\\Omega\\) على التوازي. احسب المقاومة المكافئة."
+        },
+        "solution": {
+          "en": "\\(\\frac{1}{R_{\\text{eq}}} = \\frac{3 + 2 + 1}{24} = \\frac{6}{24} \\Rightarrow R_{\\text{eq}} = \\mathbf{4.0\\text{ }\\Omega}\\).",
+          "ar": "\\(1/R_{\\text{eq}} = 6/24\\)، فتكون المقاومة المكافئة \\(\\mathbf{4.0\\text{ }\\Omega}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use common denominator 24.",
+            "ar": "وحّد المقامات على ٢٤."
+          },
+          {
+            "en": "Sum reciprocals 3/24 + 2/24 + 1/24.",
+            "ar": "اجمع المقلوبات."
+          },
+          {
+            "en": "Invert 6/24.",
+            "ar": "اقلب الكسر الناتج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: Two resistors of \\(6.0\\text{ }\\Omega\\) and \\(12\\text{ }\\Omega\\) connect in parallel across a source; the \\(12\\text{ }\\Omega\\) branch carries \\(2.5\\text{ A}\\). Find total current.",
+          "ar": "تمرين ٥.٤: مقاومتان \\(6.0\\text{ }\\Omega\\) و\\(12\\text{ }\\Omega\\) على التوازي؛ يمر في \\(12\\text{ }\\Omega\\) تيار \\(2.5\\text{ A}\\). ما التيار الكلي؟"
+        },
+        "solution": {
+          "en": "Branch voltage \\(V = 2.5 \\times 12 = 30\\text{ V}\\); current in \\(6.0\\text{ }\\Omega\\) is \\(30 / 6.0 = 5.0\\text{ A}\\); total \\(2.5 + 5.0 = \\mathbf{7.5\\text{ A}}\\).",
+          "ar": "الجهد المشترك \\(30\\text{ V}\\)، فيكون تيار الفرع الآخر \\(5.0\\text{ A}\\) والمجموع \\(\\mathbf{7.5\\text{ A}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find common parallel voltage V = I R.",
+            "ar": "احسب جهد التوازي المشترك أولاً."
+          },
+          {
+            "en": "Find second branch current 30 / 6.0.",
+            "ar": "اقسم الجهد على المقاومة الثانية."
+          },
+          {
+            "en": "Sum branch currents.",
+            "ar": "اجمع تياري الفرعين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: An aluminum wire has resistance \\(8.0\\text{ }\\Omega\\). What is the resistance of a second aluminum wire twice as long with twice the diameter?",
+          "ar": "تمرين ٥.٥: سلك ألومنيوم مقاومته \\(8.0\\text{ }\\Omega\\). ما مقاومة سلك آخر من المادة نفسها ضعف طوله وضعف قطره؟"
+        },
+        "solution": {
+          "en": "Doubling diameter quadruples area (\\(4A\\)), while doubling length gives \\(R' = 8.0 \\times \\frac{2}{4} = \\mathbf{4.0\\text{ }\\Omega}\\).",
+          "ar": "مضاعفة القطر تربع المساحة (×٤) ومضاعفة الطول (×٢)، فتصبح المقاومة \\(8.0 \\times 2/4 = \\mathbf{4.0\\text{ }\\Omega}\\)."
+        },
+        "hints": [
+          {
+            "en": "Area scales with diameter squared (2² = 4).",
+            "ar": "المساحة تتضاعف ٤ مرات بمضاعفة القطر."
+          },
+          {
+            "en": "Apply R = ρ L / A.",
+            "ar": "استخدم قانون مقاومة الموصل."
+          },
+          {
+            "en": "Multiply 8.0 by 2/4.",
+            "ar": "اضرب المقاومة في ٢/٤."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: Why should a student wire an ammeter in series rather than parallel across a battery?",
+          "ar": "تمرين ٥.٦: لماذا يُوصل الأميتر على التوالي في الدائرة بدلاً من التوازي مع البطارية؟"
+        },
+        "solution": {
+          "en": "An ammeter has near-zero internal resistance; wiring it in parallel creates a <strong>short circuit</strong> drawing destructive surge current directly across the source.",
+          "ar": "لأن مقاومة الأميتر الداخلية ضئيلة جداً؛ فتوصيله على التوازي يسبب <strong>دائرة قصر</strong> ويمرر تياراً عالياً يتلفه."
+        },
+        "hints": [
+          {
+            "en": "Consider internal resistance of an ammeter.",
+            "ar": "تذكّر مقدار المقاومة الداخلية للأميتر."
+          },
+          {
+            "en": "What happens when V sits across near-zero R?",
+            "ar": "ماذا يحدث للتيار عندما تؤول المقاومة للصفر؟"
+          },
+          {
+            "en": "Identify short-circuit surge.",
+            "ar": "اذكر خطر دائرة القصر."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Scalar Potential vs E",
+              "ar": "الجهد القياسي والمجال"
+            },
+            "value": {
+              "en": "\\(V = \\sum kq/r\\) adds algebraically; \\(\\vec{E}\\) adds as 2D/1D vectors.",
+              "ar": "الجهد يُجمع جبرياً بدون اتجاه، أما المجال فيُجمع كمتجهات."
+            }
+          },
+          {
+            "label": {
+              "en": "RC Steady Limits",
+              "ar": "حالات مكثف RC"
+            },
+            "value": {
+              "en": "Uncharged at \\(t=0\\) acts like short wire; fully charged at steady state blocks DC current.",
+              "ar": "عند البدء يمرر التيار كسلك، وعند الامتلاء يوقف تيار فرعه تماماً."
+            }
+          },
+          {
+            "label": {
+              "en": "Balanced Bridge",
+              "ar": "شرط اتزان القنطرة"
+            },
+            "value": {
+              "en": "When \\(R_1 R_4 = R_2 R_3\\), no current crosses the central bridge branch.",
+              "ar": "يتوقف التيار في الجسر الأوسط عند تساوي حاصل ضرب المقاومات المتقابلة."
+            }
+          },
+          {
+            "label": {
+              "en": "Capacitor Sharing",
+              "ar": "توصيل المكثفات المشحونة"
+            },
+            "value": {
+              "en": "Conserve total charge \\(Q_{\\text{tot}}\\) and divide by parallel sum \\(C_1 + C_2\\) for final \\(V\\).",
+              "ar": "اجمع الشحنتين واقسم على مجموع السعتين لإيجاد الجهد المشترك."
+            }
+          },
+          {
+            "label": {
+              "en": "Diameter vs Resistance",
+              "ar": "أثر القطر على المقاومة"
+            },
+            "value": {
+              "en": "\\(R = \\frac{\\rho L}{\\pi r^2}\\): doubling wire radius or diameter quarters resistance.",
+              "ar": "مضاعفة قطر السلك تخفض مقاومته إلى الربع لتناسبها عكسياً مع مربع نصف القطر."
+            }
+          },
+          {
+            "label": {
+              "en": "Series vs Parallel Lamps",
+              "ar": "سطوع المصابيح"
+            },
+            "value": {
+              "en": "Same battery: parallel lamps shine brighter and stay lit independently if one fails.",
+              "ar": "على التوازي يزداد السطوع وتعمل المصابيح باستقلال تام عن بعضها."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.5 Electrostatics & DC",
+            "chapterId": "act2phys-electrostatics-dc",
+            "trackId": "act2phys"
+          },
+          {
+            "label": "Ch.6 Electromagnetism & Induction",
+            "chapterId": "act2phys-electromagnetism",
+            "trackId": "act2phys"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Electrostatic Potential & DC Networks (الجهد الساكن ودوائر المقاومات)"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GMAT™ Focus Data Insights (On-Screen Calculator) — مفتاح الإجابة والحلول النموذجية #8 | ClipSAT</title>
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <style>
+@page { margin: 18mm 16mm 20mm 16mm; }
+@page :first { margin-top: 15mm; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0; background: #f1f5f9;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0f172a; font-size: 10.5pt; line-height: 1.58;
+}
+body[dir="rtl"] {
+  direction: rtl; text-align: right;
+  font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+}
+/* Prevent splitting inline equations across lines */
+.katex {
+  white-space: nowrap !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-size: 1.03em;
+}
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  margin: 8pt 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.page-shell {
+  max-width: 210mm; margin: 20px auto 40px; background: #fff;
+  padding: 18mm 16mm 20mm; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  border-radius: 6px; position: relative;
+}
+@media print {
+  body { background: #fff; }
+  .page-shell { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .no-print { display: none !important; }
+}
+/* Floating Action Bar */
+.print-toolbar {
+  position: sticky; top: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #0f172a; color: #fff; padding: 10px 20px;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.print-toolbar .pt-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.print-toolbar .pt-brand img { height: 26px; width: auto; border-radius: 4px; background: #fff; padding: 2px; }
+.print-toolbar .pt-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pt-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 5px; font-weight: 700; font-size: 12.5px;
+  text-decoration: none; cursor: pointer; border: none; transition: opacity 0.15s;
+}
+.pt-btn:hover { opacity: 0.92; }
+.pt-btn-primary { background: #f59e0b; color: #0f172a; }
+.pt-btn-secondary { background: #334155; color: #fff; border: 1px solid #475569; }
+.pt-btn-cbt { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: 1px solid #3b82f6; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35); }
+.pt-btn-cbt.active { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #22c55e; }
+
+/* Running Brand Header */
+#print-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 10pt;
+  border-bottom: 2pt solid #1a1a2e; padding-bottom: 6pt; margin-bottom: 14pt;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 8.5pt; color: #1a1a2e;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+#print-brand .pb-left { display: flex; align-items: center; gap: 8pt; }
+.pb-logo-img { height: 22pt; width: auto; object-fit: contain; }
+.pb-badge {
+  background: #1a1a2e; color: #fff; padding: 2pt 8pt; border-radius: 3pt;
+  font-weight: 700; font-size: 7.5pt; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pb-badge-ak { background: #15803d; color: #fff; }
+
+/* Cover Page */
+.fep-cover-page { page-break-after: always; margin-bottom: 22pt; }
+.fep-official-bar {
+  background: #1a1a2e !important; color: #fff !important;
+  padding: 5pt 14pt; font-family: sans-serif; font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10pt;
+  display: flex; justify-content: space-between; align-items: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-header {
+  border: 2pt solid #0f172a; margin-bottom: 16pt; background: #fafcff;
+  overflow: hidden; page-break-inside: avoid; border-radius: 3pt;
+}
+.fep-logo-wrap { text-align: center; padding: 12pt 0 4pt; }
+.fep-logo-img { max-width: 64pt; max-height: 44pt; object-fit: contain; }
+.fep-top-bar {
+  background: #1a1a2e !important; color: #fff !important;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8pt 16pt; margin-bottom: 12pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-exam-logo { font-family: Georgia, serif; font-size: 10pt; font-weight: 900; letter-spacing: 0.06em; color: #fff !important; text-transform: uppercase; }
+.fep-badge {
+  font-family: sans-serif; font-size: 7pt; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; background: #B8801F !important; color: #fff !important;
+  padding: 2.5pt 10pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-title { font-size: 16.5pt; font-weight: 700; color: #0f172a; margin: 0 16pt 4pt; text-align: center; }
+.fep-subtitle { font-family: sans-serif; font-size: 9pt; font-weight: 600; color: #475569; text-align: center; margin: 0 16pt 10pt; }
+.fep-total-bar {
+  display: flex; justify-content: space-around; gap: 14pt; padding: 8pt 16pt;
+  background: #f1f5f9; border-top: 1.5pt solid #cbd5e1; border-bottom: 1.5pt solid #cbd5e1;
+  margin: 8pt 0 0; font-family: sans-serif; font-size: 8pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-total-item { display: flex; flex-direction: column; align-items: center; gap: 2pt; }
+.fep-total-val { font-size: 11pt; font-weight: 800; color: #0f172a; }
+.fep-total-lbl { font-size: 6.8pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+.fep-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 18pt; padding: 12pt 16pt; }
+.fep-meta-cell { display: flex; align-items: center; gap: 8pt; font-size: 8.5pt; }
+.fep-mlabel { font-weight: 700; white-space: nowrap; font-family: sans-serif; font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; min-width: 78pt; }
+.fep-mline { flex: 1; border-bottom: 1pt solid #64748b; height: 14pt; }
+.fep-mval { flex: 1; font-family: sans-serif; color: #0f172a; font-weight: 600; }
+.fep-score-cell { border: 1.5pt solid #0f172a; padding: 4pt 8pt; background: #fff; }
+.fep-score-box-big { font-family: sans-serif; font-size: 10.5pt; font-weight: 800; color: #0f172a; margin-left: auto; }
+.fep-instr-box {
+  margin: 0 16pt 14pt; background: #eef2fb !important; border-left: 4pt solid #3b4fc8;
+  padding: 9pt 12pt; font-size: 8.5pt; border-radius: 0 3pt 3pt 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-instr-box { border-left: none; border-right: 4pt solid #3b4fc8; border-radius: 3pt 0 0 3pt; }
+.fep-instr-box strong { display: block; margin-bottom: 4pt; font-family: sans-serif; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.05em; color: #1e3a8a !important; }
+.fep-instr-list { margin: 0; padding-left: 16pt; line-height: 1.6; color: #1e293b; }
+body[dir="rtl"] .fep-instr-list { padding-left: 0; padding-right: 16pt; }
+
+/* Reference / Formula Sheet */
+.fep-ref-sheet {
+  margin: 14pt 0 20pt; padding: 12pt 14pt; border: 1.5pt solid #94a3b8;
+  border-radius: 4pt; background: #f8fafc; font-family: sans-serif;
+  page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-ref-title {
+  font-weight: 800; font-size: 9pt; color: #0f172a; margin-bottom: 8pt;
+  padding-bottom: 5pt; border-bottom: 1pt solid #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.fep-ref-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195pt, 1fr));
+  gap: 8pt; font-size: 8pt; line-height: 1.55; color: #1e293b;
+}
+.fep-ref-card { background: #fff; padding: 8pt 10pt; border: 1pt solid #e2e8f0; border-radius: 3pt; }
+
+/* Scantron Bubble Sheet */
+.fep-anssheet {
+  border: 1.5pt solid #94a3b8; padding: 12pt 16pt; margin-bottom: 22pt;
+  background: #fff; page-break-after: always; border-radius: 3pt;
+}
+.fep-anssheet-title {
+  font-family: sans-serif; font-size: 8pt; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.07em; color: #1e293b; margin-bottom: 8pt; padding-bottom: 5pt; border-bottom: 1pt solid #cbd5e1;
+}
+.fep-bubbles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(125pt, 1fr)); gap: 6pt 14pt;
+}
+.fep-bubble-row { display: flex; align-items: center; gap: 5pt; font-size: 8pt; font-family: sans-serif; break-inside: avoid; }
+.fep-bnum { width: 20pt; text-align: right; font-weight: 700; color: #475569; flex-shrink: 0; }
+.fep-bubble {
+  width: 17pt; height: 17pt; border-radius: 50%; border: 1.3pt solid #0f172a !important;
+  display: flex; align-items: center; justify-content: center; font-size: 7pt; font-weight: 700;
+  flex-shrink: 0; background: #fff !important;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* Sections & Parts */
+.fep-section { margin-bottom: 24pt; page-break-before: always; }
+.fep-section-head {
+  display: flex; align-items: center; gap: 10pt;
+  background: #1a1a2e !important; color: #fff !important;
+  padding: 7pt 14pt; margin-bottom: 6pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-sec-label { font-family: sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+.fep-sec-title { flex: 1; font-family: sans-serif; font-size: 9.5pt; font-weight: 700; }
+.fep-sec-time { font-family: sans-serif; font-size: 7.5pt; background: rgba(255,255,255,0.18) !important; padding: 2pt 8pt; border-radius: 2pt; white-space: nowrap; }
+.fep-sec-note {
+  font-family: sans-serif; font-size: 8pt; color: #334155; background: #fff8ee !important;
+  border-left: 3pt solid #B8801F; padding: 5pt 10pt; margin-bottom: 10pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-sec-note { border-left: none; border-right: 3pt solid #B8801F; }
+.fep-part-head {
+  display: flex; align-items: center; gap: 10pt; background: #2d3a6b !important; color: #fff !important;
+  padding: 6pt 12pt; margin: 12pt 0 8pt; border-radius: 2pt;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-part-label { font-family: sans-serif; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.fep-part-info { font-family: sans-serif; font-size: 7.5pt; opacity: 0.9; flex: 1; }
+.fep-calc-badge { font-family: sans-serif; font-size: 6.5pt; padding: 2pt 7pt; border-radius: 2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fep-calc-no { background: #dc2626 !important; color: #fff !important; }
+.fep-calc-yes { background: #15803d !important; color: #fff !important; }
+
+/* Question Items */
+.fep-item {
+  margin-bottom: 16pt; padding-bottom: 14pt; border-bottom: 1pt dashed #cbd5e1;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.fep-item:last-child { border-bottom: none; }
+.fep-item-head { display: flex; align-items: center; gap: 7pt; margin-bottom: 6pt; flex-wrap: wrap; }
+.fep-inum {
+  min-width: 22pt; height: 22pt; padding: 0 5pt; border-radius: 11pt;
+  background: #1a1a2e !important; color: #fff !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: sans-serif; font-weight: 700; font-size: 8pt; flex-shrink: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-domain-tag {
+  font-family: sans-serif; font-size: 6.8pt; color: #475569; background: #f1f5f9;
+  border: 1pt solid #e2e8f0; padding: 1.5pt 6pt; border-radius: 2pt;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.fep-diff-tag {
+  font-family: sans-serif; font-size: 6.5pt; font-weight: 700;
+  padding: 1.5pt 6pt; border-radius: 2pt; text-transform: uppercase; letter-spacing: 0.04em;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-diff-easy { background: #dcfce7; color: #166534; border: 1pt solid #bbf7d0; }
+.fep-diff-medium { background: #fef3c7; color: #92400e; border: 1pt solid #fde68a; }
+.fep-diff-hard { background: #fee2e2; color: #991b1b; border: 1pt solid #fecaca; }
+.fep-marks-tag {
+  margin-left: auto; font-family: sans-serif; font-weight: 700; font-size: 7.8pt;
+  color: #1e293b; background: #e2e8f0; padding: 1.5pt 7pt; border-radius: 2pt;
+}
+body[dir="rtl"] .fep-marks-tag { margin-left: 0; margin-right: auto; }
+.fep-figure {
+  margin: 6pt 0 8pt 26pt; text-align: center;
+  page-break-inside: avoid; break-inside: avoid;
+}
+body[dir="rtl"] .fep-figure { margin: 6pt 26pt 8pt 0; }
+.fep-figure svg.mfig-svg, .fep-figure > svg {
+  width: auto !important; max-width: 260pt !important; max-height: 190pt !important;
+  height: auto !important; display: block !important; margin: 0 auto !important;
+  direction: ltr !important; unicode-bidi: isolate;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fep-figure mjx-container svg {
+  display: inline-block !important; width: auto !important;
+  max-width: none !important; max-height: none !important; margin: 0 !important;
+}
+.fep-qbody { margin-left: 26pt; margin-bottom: 9pt; font-size: 10pt; line-height: 1.65; }
+body[dir="rtl"] .fep-qbody { margin-left: 0; margin-right: 26pt; }
+.fep-choices { margin-left: 26pt; display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 14pt; }
+body[dir="rtl"] .fep-choices { margin-left: 0; margin-right: 26pt; }
+.fep-choice { display: flex; align-items: baseline; gap: 6pt; font-size: 9.5pt; padding: 3.5pt 7pt; border: 1pt solid #e2e8f0; border-radius: 3pt; background: #fafcff; transition: all 0.15s; }
+.fep-choice-correct { border: 1.5pt solid #15803d !important; background: #f0fdf4 !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fep-choice-wrong { border: 1.5pt solid #dc2626 !important; background: #fef2f2 !important; }
+.fep-cletter { font-weight: 700; font-family: sans-serif; min-width: 15pt; flex-shrink: 0; color: #1a1a2e; }
+.fep-ctext { flex: 1; }
+
+/* Qiyas Two-Column Quantitative Comparison Card */
+.qiyas-qc-box {
+  display: grid; grid-template-columns: 1fr 1fr; border: 1.5pt solid #475569;
+  border-radius: 4pt; overflow: hidden; margin: 8pt 0 6pt; background: #f8fafc;
+  text-align: center; font-family: sans-serif; page-break-inside: avoid;
+}
+.qiyas-qc-col:first-child { border-right: 1.5pt solid #94a3b8; }
+body[dir="rtl"] .qiyas-qc-col:first-child { border-right: none; border-left: 1.5pt solid #94a3b8; }
+.qiyas-qc-hdr { background: #e2e8f0 !important; padding: 4pt 8pt; font-weight: 700; font-size: 8pt; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.qiyas-qc-val { padding: 9pt 10pt; font-weight: 700; font-size: 9.5pt; color: #0f172a; }
+
+/* Written Working Space */
+.fep-work-space {
+  margin: 8pt 0 0 26pt; border: 1.2pt solid #94a3b8; border-radius: 3pt;
+  padding: 8pt 12pt; background: #fcfdff; page-break-inside: avoid;
+}
+body[dir="rtl"] .fep-work-space { margin: 8pt 26pt 0 0; }
+.fep-ws-label { font-family: sans-serif; font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4pt; }
+.fep-ws-line { border-bottom: 1pt dotted #cbd5e1; height: 22pt; }
+.fep-ws-ans { display: flex; align-items: center; justify-content: flex-end; gap: 8pt; margin-top: 8pt; font-family: sans-serif; font-size: 8.5pt; font-weight: 700; }
+.fep-ws-ans-line { width: 140pt; border-bottom: 1.5pt solid #0f172a; height: 14pt; }
+
+/* Answer Key Solution Box */
+.fep-sol-box {
+  margin: 8pt 0 0 26pt; padding: 9pt 12pt; border-left: 3.5pt solid #15803d;
+  background: #f0fdf4 !important; border-radius: 0 4pt 4pt 0; font-size: 9.2pt; line-height: 1.62;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body[dir="rtl"] .fep-sol-box { margin: 8pt 26pt 0 0; border-left: none; border-right: 3.5pt solid #15803d; border-radius: 4pt 0 0 4pt; }
+.fep-sol-hdr { font-family: sans-serif; font-weight: 800; font-size: 8.2pt; color: #166534; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4pt; }
+
+/* Answer Key Quick Grid */
+.ak-summary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(115pt, 1fr));
+  gap: 5pt 8pt; margin: 10pt 0 18pt; font-family: sans-serif; font-size: 8pt;
+}
+.ak-summary-cell {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4pt 8pt; border: 1pt solid #cbd5e1; border-radius: 3pt; background: #f8fafc;
+}
+.ak-snum { font-weight: 700; color: #334155; }
+.ak-sans { font-weight: 800; color: #15803d; }
+
+/* Tables */
+table.exam-table { border-collapse: collapse; margin: 8pt auto; font-family: sans-serif; font-size: 8.5pt; }
+table.exam-table th, table.exam-table td { border: 1pt solid #64748b; padding: 4pt 8pt; text-align: center; }
+table.exam-table th { background: #e2e8f0 !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Footer */
+.fep-footer {
+  margin-top: 24pt; padding-top: 8pt; border-top: 1pt solid #cbd5e1;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: sans-serif; font-size: 7.5pt; color: #64748b;
+}
+
+/* Interactive In-Page CBT Simulator Bar & Controls */
+#cbt-live-dock {
+  display: none; position: sticky; top: 48px; z-index: 990;
+  background: #1e293b; color: #fff; padding: 10px 20px;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px;
+  border-bottom: 2px solid #3b82f6; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+}
+body.cbt-interactive-active #cbt-live-dock { display: block; }
+body.cbt-interactive-active .fep-cover-page,
+body.cbt-interactive-active .fep-anssheet { display: none; }
+body.cbt-interactive-active .fep-choice {
+  cursor: pointer; border-width: 1.5pt; padding: 6pt 10pt;
+}
+body.cbt-interactive-active .fep-choice:hover {
+  border-color: #3b82f6; background: #eff6ff;
+}
+body.cbt-interactive-active .fep-choice.cbt-selected {
+  border-color: #2563eb !important; background: #dbeafe !important; font-weight: 700;
+}
+.cbt-dock-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cbt-timer-pill {
+  background: #0f172a; border: 1px solid #475569; padding: 5px 12px;
+  border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 800; font-size: 14px; color: #38bdf8;
+}
+.cbt-nav-strip {
+  display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid #334155; max-height: 76px; overflow-y: auto;
+}
+.cbt-qpill {
+  min-width: 28px; height: 26px; padding: 0 6px; border-radius: 5px;
+  background: #334155; color: #e2e8f0; border: 1px solid #475569;
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cbt-qpill.answered { background: #2563eb; border-color: #60a5fa; color: #fff; }
+.cbt-qpill.graded-ok { background: #16a34a; border-color: #4ade80; color: #fff; }
+.cbt-qpill.graded-bad { background: #dc2626; border-color: #f87171; color: #fff; }
+.cbt-inline-input-wrap {
+  display: none; margin: 8pt 0 0 26pt; padding: 10pt 12pt;
+  background: #eff6ff; border: 1.5pt solid #93c5fd; border-radius: 4pt;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+body[dir="rtl"] .cbt-inline-input-wrap { margin: 8pt 26pt 0 0; }
+body.cbt-interactive-active .cbt-inline-input-wrap { display: block; }
+body.cbt-interactive-active .fep-work-space { display: none; }
+.cbt-spr-input {
+  padding: 7px 12px; font-size: 14px; font-weight: 700; border: 2px solid #2563eb;
+  border-radius: 5px; width: 220px; font-family: ui-monospace, monospace;
+}
+.cbt-work-textarea {
+  width: 100%; min-height: 70px; padding: 8px 10px; border: 1px solid #cbd5e1;
+  border-radius: 5px; font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 8px;
+}
+.cbt-score-banner {
+  display: none; margin: 12px 0; padding: 14px 18px; border-radius: 6px;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+  font-family: system-ui, sans-serif;
+}
+</style>
+</head>
+<body dir="rtl">
+  <div class="print-toolbar no-print" dir="ltr">
+    <div class="pt-brand">
+      <img src="/clipsat-mark.png" alt="ClipSAT Logo">
+      <span>ClipSAT Official Printable Exam Suite &middot; GMAT™ Focus Data Insights (On-Screen Calculator) (Exam #8)</span>
+    </div>
+    <div class="pt-actions">
+      <a class="pt-btn pt-btn-cbt" href="full-exam-gmatdi-ar-full-exam-08-exam.html?cbt=1">💻 حل هذا الاختبار في المحاكي (CBT)</a>
+      <a class="pt-btn pt-btn-secondary" href="full-exam-gmatdi-ar-full-exam-08-exam.html">📄 عرض ورقة الاختبار</a>
+      <button type="button" class="pt-btn pt-btn-primary" onclick="window.print()">🖨️ طباعة / حفظ كملف PDF</button>
+    </div>
+  </div>
+  
+  <div class="page-shell">
+    <div id="print-brand">
+      <span class="pb-left">
+        <img class="pb-logo-img" src="/clipsat-mark.png" alt="ClipSAT Logo">
+        <span><strong>ClipSAT</strong> &middot; GMAC</span>
+      </span>
+      <span class="pb-badge pb-badge-ak">مفتاح الإجابة والحلول النموذجية</span>
+    </div>
+<div class="fep-header" style="margin-bottom:14pt">
+      <div class="fep-logo-wrap"><img src="/clipsat-mark.png" class="fep-logo-img" alt="ClipSAT Logo"></div>
+      <div class="fep-top-bar" style="background:#14532d!important">
+        <span class="fep-exam-logo">GMAT™ Focus DI</span>
+        <span class="fep-badge" style="background:#16a34a!important">مفتاح الإجابة والحلول النموذجية</span>
+      </div>
+      <h1 class="fep-title">GMAT™ Focus Data Insights (On-Screen Calculator)</h1>
+      <div class="fep-subtitle">نموذج الإجابة التفصيلي للاختبار الكامل رقم 8</div>
+    </div>
+    <div class="fep-ref-sheet" style="page-break-inside:auto">
+      <div class="fep-ref-title">جدول مفتاح الإجابات السريع (Quick Grading Summary)</div>
+      <div class="ak-summary-grid"><div class="ak-summary-cell"><span class="ak-snum">Q1</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q2</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q3</span><span class="ak-sans">ب</span></div><div class="ak-summary-cell"><span class="ak-snum">Q4</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q5</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q6</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q7</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q8</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q9</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q10</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q11</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q12</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q13</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q14</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q15</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q16</span><span class="ak-sans">أ</span></div><div class="ak-summary-cell"><span class="ak-snum">Q17</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q18</span><span class="ak-sans">د</span></div><div class="ak-summary-cell"><span class="ak-snum">Q19</span><span class="ak-sans">ج</span></div><div class="ak-summary-cell"><span class="ak-snum">Q20</span><span class="ak-sans">د</span></div></div></div><div class="fep-section" style="page-break-before:auto">
+      <div class="fep-section-head">
+        <span class="fep-sec-label">القسم 1</span>
+        <span class="fep-sec-title">Data Insights · DS, Tables, Graphics, TPA &amp; MSR (20 Q · Calc)</span>
+        <span class="fep-sec-time">&#9201; 45 min</span>
+      </div><div class="fep-sec-note">20 questions · 45 minutes · On-screen calculator permitted.</div><div class="fep-part-head">
+          <span class="fep-part-label">Data Insights</span>
+          <span class="fep-part-info">20 أسئلة &middot; &#9201; 45 min</span>
+          <span class="fep-calc-badge fep-calc-yes">مسموح بالآلة الحاسبة</span>
+        </div><div class="fep-sec-note">On-screen calculator allowed.</div><div id="fep-q-1" data-qnum="1" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">1</span>
+            <span class="fep-domain-tag">DS — Number Properties &amp; Inequalities</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">للعدد الحقيقي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>، هل <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u \gt 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>5</mn></msup><mo>&gt;</mo><mn>243</mn></mrow><annotation encoding="application/x-tex">u^5 \gt 243</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8532em;vertical-align:-0.0391em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">243</span></span></span></span><br>(٢) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(u - 3)^3 \gt 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></div><div class="fep-choices"><div class="fep-choice " data-qnum="1" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="1" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها. ✓</span>
+            </div><div class="fep-choice " data-qnum="1" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div><div class="fep-choice " data-qnum="1" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(1, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div></div><div id="fep-sol-1" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — كل من العبارتين منفردة كافية بمفردها.</div>
+          <div class="fep-sol-body">الأس الفردي يحفظ الترتيب الحقيقي بدقة، لذا تثبت كل عبارة بمفردها أن <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u \gt 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>.</div>
+        </div></div><div id="fep-q-2" data-qnum="2" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">2</span>
+            <span class="fep-domain-tag">DS — Word Problems &amp; Statistics</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">يتكون مزيج من المذاب X والماء فقط. ما النسبة المئوية للمذاب X في المزيج؟<br>(١) نسبة المذاب إلى الماء هي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>:</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2:4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>.<br>(٢) الحجم الكلي للمزيج 40 لتراً.</div><div class="fep-choices"><div class="fep-choice " data-qnum="2" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice " data-qnum="2" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="2" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية. ✓</span>
+            </div><div class="fep-choice " data-qnum="2" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(2, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div></div><div id="fep-sol-2" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</div>
+          <div class="fep-sol-body">تركيز المزيج يعتمد على النسبة فقط في (١) دون الحاجة للحجم الإجمالي.</div>
+        </div></div><div id="fep-q-3" data-qnum="3" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">3</span>
+            <span class="fep-domain-tag">Graphics Interpretation</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><span style="display:block;width:fit-content;margin:0 auto;max-width:460px"><svg direction="ltr" role="img" aria-label="Histogram with 4 frequency bins: Orion Duration Bins (7/14/13/6)" viewBox="0 0 320 210" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:sans-serif;background:var(--fig-bg, var(--paper, #fbfcfe));border-radius:6px;border:1px solid var(--fig-border, var(--line, #dde4f0))" width="320" height="210" preserveAspectRatio="xMidYMid meet" tabindex="0"><title>Histogram with 4 frequency bins: Orion Duration Bins (7/14/13/6)</title><text x="160.0" y="16.0" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="3.2" stroke-linejoin="round">Orion Duration Bins (7/14/13/6)</text><line x1="38" y1="176.0" x2="302" y2="176.0" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.8"/><text x="32.0" y="179.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">0</text><line x1="38" y1="134.9" x2="302" y2="134.9" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.8"/><text x="32.0" y="137.9" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">5</text><line x1="38" y1="93.8" x2="302" y2="93.8" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.8"/><text x="32.0" y="96.8" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">10</text><line x1="38" y1="52.7" x2="302" y2="52.7" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.8"/><text x="32.0" y="55.7" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">15</text><rect x="38.0" y="118.4" width="66.0" height="57.6" fill="var(--fig-indigo-fill2, rgba(43,91,168,0.16))" stroke="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" stroke-width="1.4" class="mfig-inspect-bar" data-inspect="Bin: 0-10 | Frequency: 7"><title>Bin: 0-10 | Frequency: 7</title></rect><text x="71.0" y="114.4" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">7</text><text x="71.0" y="189.0" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">0-10</text><rect x="104.0" y="60.9" width="66.0" height="115.1" fill="var(--fig-indigo-fill2, rgba(43,91,168,0.16))" stroke="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" stroke-width="1.4" class="mfig-inspect-bar" data-inspect="Bin: 10-20 | Frequency: 14"><title>Bin: 10-20 | Frequency: 14</title></rect><text x="137.0" y="56.9" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">14</text><text x="137.0" y="189.0" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">10-20</text><rect x="170.0" y="69.1" width="66.0" height="106.9" fill="var(--fig-indigo-fill2, rgba(43,91,168,0.16))" stroke="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" stroke-width="1.4" class="mfig-inspect-bar" data-inspect="Bin: 20-30 | Frequency: 13"><title>Bin: 20-30 | Frequency: 13</title></rect><text x="203.0" y="65.1" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">13</text><text x="203.0" y="189.0" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">20-30</text><rect x="236.0" y="126.7" width="66.0" height="49.3" fill="var(--fig-indigo-fill2, rgba(43,91,168,0.16))" stroke="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" stroke-width="1.4" class="mfig-inspect-bar" data-inspect="Bin: 30-40 | Frequency: 6"><title>Bin: 30-40 | Frequency: 6</title></rect><text x="269.0" y="122.7" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">6</text><text x="269.0" y="189.0" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">30-40</text><line x1="38" y1="176" x2="302" y2="176" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="38" y1="28" x2="38" y2="176" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/></svg></span></div><div class="fep-qbody">يصنف المدرج التكراري لدى ريد وود لأشباه الموصلات ٤٠ قراءة ضمن الفئات (0-10، 10-20، 20-30، 30-40). ما المتوسط التقديري باستخدام مراكز الفئات (٥، ١٥، ٢٥، ٣٥)؟</div><div class="fep-choices"><div class="fep-choice " data-qnum="3" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">20</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="3" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>39</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{39}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">39</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="3" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn></mrow><annotation encoding="application/x-tex">13</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">13</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="3" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(3, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn></mrow><annotation encoding="application/x-tex">19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">19</span></span></span></span></span>
+            </div></div><div id="fep-sol-3" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ب) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>39</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{39}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">39</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+          <div class="fep-sol-body">مجموع حواصل ضرب مراكز الفئات في التكرارات 780، وبقسمته على ٤٠ ينتج <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>39</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{39}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">39</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</div>
+        </div></div><div id="fep-q-4" data-qnum="4" data-qtype="mcq" data-marks="1" data-diff="easy" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">4</span>
+            <span class="fep-domain-tag">Multi-Source Reasoning</span>
+            <span class="fep-diff-tag fep-diff-easy">أساسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">[المصدر أ — إشعار الامتثال] غرامة التأخير بعد 14 يوماً هي 200 دولاراً لليوم ما لم يوجد إعفاء.<br>[المصدر ب — السجل] أنهى دلتا بايولابز المعالجة في 19 يوماً ولم يحصل على أي إعفاء. ما الغرامة المستحقة بالدولار؟</div><div class="fep-choices"><div class="fep-choice " data-qnum="4" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1200</mn></mrow><annotation encoding="application/x-tex">1200</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1200</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="4" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3800</mn></mrow><annotation encoding="application/x-tex">3800</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3800</span></span></span></span></span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="4" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn></mrow><annotation encoding="application/x-tex">1000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1000</span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="4" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(4, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>800</mn></mrow><annotation encoding="application/x-tex">800</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">800</span></span></span></span></span>
+            </div></div><div id="fep-sol-4" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn></mrow><annotation encoding="application/x-tex">1000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1000</span></span></span></span></div>
+          <div class="fep-sol-body">أيام التأخير 5 والغرامة تساوي 1,000 دولاراً.</div>
+        </div></div><div id="fep-q-5" data-qnum="5" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">5</span>
+            <span class="fep-domain-tag">DS — Number Properties &amp; Inequalities</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">للعدد الحقيقي غير الصفري <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>، هل <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p^2 \lt p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p \lt 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span><br>(٢) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p \gt -3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">3</span></span></span></span></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="5" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين. ✓</span>
+            </div><div class="fep-choice " data-qnum="5" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="5" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها.</span>
+            </div><div class="fep-choice " data-qnum="5" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(5, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div></div><div id="fep-sol-5" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — العبارتان (١) و(٢) معاً غير كافيتين.</div>
+          <div class="fep-sol-body">تسمح الفترة بكل من 0.5 (نعم) و-0.5 (لا)، فالمعطيات غير كافية.</div>
+        </div></div><div id="fep-q-6" data-qnum="6" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">6</span>
+            <span class="fep-domain-tag">DI Format, Calculator &amp; Scoring</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><span style="display:block;width:fit-content;margin:0 auto;max-width:460px"><svg direction="ltr" role="img" aria-label="Scatter plot: Sapphire Pace vs Score; x: Review Time (min); y: DI Scaled Score" viewBox="0 0 296 245" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" width="296" height="245" preserveAspectRatio="xMidYMid meet" tabindex="0"><title>Scatter plot: Sapphire Pace vs Score; x: Review Time (min); y: DI Scaled Score</title><rect width="296" height="245" fill="var(--fig-bg, var(--paper, #fbfcfe))" rx="8"/><text x="148.0" y="14.0" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="3.2" stroke-linejoin="round">Sapphire Pace vs Score</text><g class="mfig-lattice-minor" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.7"><line x1="87.40" y1="22" x2="87.40" y2="210.50"/><line x1="112.40" y1="22" x2="112.40" y2="210.50"/><line x1="137.40" y1="22" x2="137.40" y2="210.50"/><line x1="162.40" y1="22" x2="162.40" y2="210.50"/><line x1="187.40" y1="22" x2="187.40" y2="210.50"/><line x1="212.40" y1="22" x2="212.40" y2="210.50"/><line x1="237.40" y1="22" x2="237.40" y2="210.50"/><line x1="70" y1="193.75" x2="249.80" y2="193.75"/><line x1="70" y1="168.75" x2="249.80" y2="168.75"/><line x1="70" y1="143.75" x2="249.80" y2="143.75"/><line x1="70" y1="118.75" x2="249.80" y2="118.75"/><line x1="70" y1="93.75" x2="249.80" y2="93.75"/><line x1="70" y1="68.75" x2="249.80" y2="68.75"/><line x1="70" y1="43.75" x2="249.80" y2="43.75"/></g><rect x="70" y="22" width="179.80" height="188.50" fill="none" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.8"/><text x="87.4" y="222.5" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">15</text><text x="137.4" y="222.5" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">25</text><text x="187.4" y="222.5" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">35</text><text x="237.4" y="222.5" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">45</text><text x="65.0" y="196.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">55</text><text x="65.0" y="171.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">60</text><text x="65.0" y="146.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">65</text><text x="65.0" y="121.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">70</text><text x="65.0" y="96.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">75</text><text x="65.0" y="71.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">80</text><text x="65.0" y="46.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">85</text><line x1="70" y1="22" x2="70" y2="210.5" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="70" y1="210.5" x2="249.8" y2="210.5" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><text x="159.9" y="240.4" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Review Time (min)</text><text x="11" y="116.24999999999999" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" transform="rotate(-90,11,116.24999999999999)" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">DI Scaled Score</text><line x1="76.1" y1="200.1" x2="243.7" y2="32.4" stroke="var(--fig-amber)" stroke-width="1.8" stroke-dasharray="6 3"/><text x="239.7" y="34.0" font-size="11.6" font-weight="600" fill="var(--fig-amber-text, var(--amber-text, #8A6017))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Trend x+41</text><circle cx="87.4" cy="183.7" r="4.5" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" fill-opacity="0.85" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="1.2" class="mfig-inspect-pt" data-inspect="(15, 57)" data-x="15" data-y="57"><title>(15, 57)</title></circle><circle cx="112.4" cy="173.7" r="4.5" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" fill-opacity="0.85" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="1.2" class="mfig-inspect-pt" data-inspect="(20, 59)" data-x="20" data-y="59"><title>(20, 59)</title></circle><circle cx="182.4" cy="118.7" r="4.5" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" fill-opacity="0.85" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="1.2" class="mfig-inspect-pt" data-inspect="(34, 70)" data-x="34" data-y="70"><title>(34, 70)</title></circle><circle cx="212.4" cy="53.7" r="4.5" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" fill-opacity="0.85" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="1.2" class="mfig-inspect-pt" data-inspect="(40, 83)" data-x="40" data-y="83"><title>(40, 83)</title></circle><circle cx="232.4" cy="48.7" r="4.5" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" fill-opacity="0.85" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="1.2" class="mfig-inspect-pt" data-inspect="(44, 84)" data-x="44" data-y="84"><title>(44, 84)</title></circle></svg></span></div><div class="fep-qbody">في مخطط الانتشار لدى كانيون للخدمات اللوجستية بمعادلة اتجاه <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>x</mi><mo>+</mo><mn>41</mn></mrow><annotation encoding="application/x-tex">\hat{y} = x + 41</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">41</span></span></span></span>، ما قيمة الباقي العمودي (الفعلي ناقص المتوقع) عند <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>34</mn></mrow><annotation encoding="application/x-tex">x = 34</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">34</span></span></span></span> إذا كانت النتيجة الفعلية 70؟</div><div class="fep-choices"><div class="fep-choice " data-qnum="6" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">8</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="6" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="6" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">5</span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="6" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(6, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span>
+            </div></div><div id="fep-sol-6" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">5</span></span></span></span></div>
+          <div class="fep-sol-body">الدرجة المتوقعة 75، والباقي العمودي هو 70 − 75 = -5.</div>
+        </div></div><div id="fep-q-7" data-qnum="7" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">7</span>
+            <span class="fep-domain-tag">Graphics Interpretation</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><svg direction="ltr" class="mfig-svg" shape-rendering="geometricPrecision" role="img" aria-label="Bar chart: Atlas Quarterly Dispatch Volume Mix (40/36/39/52) with categories: Q1 (40), Q2 (36), Q3 (39), Q4 (52)" width="280" height="210" viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);background:var(--fig-bg, var(--paper, #fbfcfe));border-radius:8px;border:1px solid var(--fig-border, var(--line, #dde4f0));box-shadow:0 1px 3px rgba(0,0,0,0.04)" preserveAspectRatio="xMidYMid meet" tabindex="0"><title>Bar chart: Atlas Quarterly Dispatch Volume Mix (40/36/39/52) with categories: Q1 (40), Q2 (36), Q3 (39), Q4 (52)</title><line x1="38" y1="30" x2="38" y2="172" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="38" y1="172" x2="270" y2="172" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><line x1="35" y1="172.0" x2="270" y2="172.0" stroke="var(--fig-ink, var(--ink, #0E1726))" stroke-width="1.5"/><text x="32.0" y="175.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">0</text><line x1="35" y1="136.5" x2="270" y2="136.5" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="139.5" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">13</text><line x1="35" y1="101.0" x2="270" y2="101.0" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="104.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">26</text><line x1="35" y1="65.5" x2="270" y2="65.5" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="68.5" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">39</text><line x1="35" y1="30.0" x2="270" y2="30.0" stroke="var(--fig-grid, var(--grid, #c9d4e8))" stroke-width="0.5"/><text x="32.0" y="33.0" font-size="10.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="end" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">52</text><rect x="45.0" y="62.8" width="44.1" height="109.2" fill="var(--fig-indigo-2, var(--indigo-2, #2B5BA8))" rx="2" opacity="0.92"/><text x="67.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Q1</text><text x="67.0" y="58.8" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">40</text><rect x="103.0" y="73.7" width="44.1" height="98.3" fill="var(--fig-amber, var(--amber-2, #C8902A))" rx="2" opacity="0.92"/><text x="125.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Q2</text><text x="125.0" y="69.7" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">36</text><rect x="161.0" y="65.5" width="44.1" height="106.5" fill="var(--fig-teal, var(--teal, #0e9f8f))" rx="2" opacity="0.92"/><text x="183.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Q3</text><text x="183.0" y="61.5" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">39</text><rect x="219.0" y="30.0" width="44.1" height="142.0" fill="var(--fig-purple, #8B5CF6)" rx="2" opacity="0.92"/><text x="241.0" y="184.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Q4</text><text x="241.0" y="28.0" font-size="11.6" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">52</text><text x="12" y="105" font-size="11.6" fill="var(--fig-muted, var(--muted, #5a6577))" text-anchor="middle" transform="rotate(-90 12,105)" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-linejoin="round" stroke-width="3.2">Shipments (000s)</text><text x="140.0" y="12.2" font-size="11.6" font-weight="bold" fill="var(--fig-ink, var(--ink, #0E1726))" text-anchor="middle" paint-order="stroke fill" stroke="var(--fig-bg, var(--paper, #fbfcfe))" stroke-width="3.2" stroke-linejoin="round" textLength="262" lengthAdjust="spacingAndGlyphs">Atlas Quarterly Dispatch Volume Mix (40/36/39/52)</text></svg></div><div class="fep-qbody">يوضح المخطط البياني لدى كريستفيو كابيتال القيم 40 و36 و39 و52. ما النسبة المبسطة للقيمة الأخيرة (52) إلى مجموع القيم الثلاث الأولى؟</div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="7" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>52</mn><mn>115</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{52}{115}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">115</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">52</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="7" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>13</mn><mn>29</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{13}{29}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">29</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="7" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>51</mn><mn>115</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{51}{115}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">115</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">51</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="7" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(7, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>53</mn><mn>115</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{53}{115}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">115</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">53</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+            </div></div><div id="fep-sol-7" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>52</mn><mn>115</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{52}{115}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">115</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">52</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+          <div class="fep-sol-body">مجموع الأعمدة الثلاثة الأولى 115، وتبسيط الكسر يعطي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>52</mn><mn>115</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{52}{115}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">115</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">52</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</div>
+        </div></div><div id="fep-q-8" data-qnum="8" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">8</span>
+            <span class="fep-domain-tag">DS — Algebra &amp; Functions</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">للدالة الخطية <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span>، ما قيمة <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>11</mn><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(11) - f(2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">11</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span></span></span></span>؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">f(4) - f(1) = 18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">4</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span><br>(٢) المستقيم <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> عمودي على <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">x + 6y = 14</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">6</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span>.</div><div class="fep-choices"><div class="fep-choice " data-qnum="8" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="8" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="8" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها. ✓</span>
+            </div><div class="fep-choice " data-qnum="8" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(8, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div></div><div id="fep-sol-8" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — كل من العبارتين منفردة كافية بمفردها.</div>
+          <div class="fep-sol-body">كل من (١) و(٢) بمفردها تحدد الميل 6 ومن ثم قيمة الفرق المطلوب.</div>
+        </div></div><div id="fep-q-9" data-qnum="9" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">9</span>
+            <span class="fep-domain-tag">DS — Number Properties &amp; Inequalities</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">إذا كان <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> عدداً صحيحاً موجباً، فما باقي قسمته على ١٢؟<br>(١) باقي قسمته على ٦ هو 4.<br>(٢) باقي قسمته على ٣ هو 1.</div><div class="fep-choices"><div class="fep-choice " data-qnum="9" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="9" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="9" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين. ✓</span>
+            </div><div class="fep-choice " data-qnum="9" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(9, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div></div><div id="fep-sol-9" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — العبارتان (١) و(٢) معاً غير كافيتين.</div>
+          <div class="fep-sol-body">العبارة (٢) مكررة ضمنياً من (١)، ويحققها العددان 4 و10 ببواقي مختلفة عند القسمة على ١٢.</div>
+        </div></div><div id="fep-q-10" data-qnum="10" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">10</span>
+            <span class="fep-domain-tag">Two-Part Analysis</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">تقطع مركبة 420 كم خلال 8 ساعات لدى نورث ستار فنتشرز: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> ساعة على الطريق السريع بسرعة 90 كم/س و<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span></span></span></span> ساعة داخل المدينة بسرعة 40 كم/س. اختر <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X, Y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span>.</div><div class="fep-choices"><div class="fep-choice " data-qnum="10" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">X = 3,\; Y = 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="10" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">X = 1,\; Y = 7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="10" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>6</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">X = 6,\; Y = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="10" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(10, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">X = 2,\; Y = 6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span> ✓</span>
+            </div></div><div id="fep-sol-10" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">X = 2,\; Y = 6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></div>
+          <div class="fep-sol-body">بالتعويض في معادلة المسافة الكلية نحصل على <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">X = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> و <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">Y = 6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>.</div>
+        </div></div><div id="fep-q-11" data-qnum="11" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">11</span>
+            <span class="fep-domain-tag">DS — Word Problems &amp; Statistics</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">سارت شاحنة من المركز A إلى B وعادت على المسار نفسه. ما متوسط السرعة للرحلة ذهاباً وإياباً؟<br>(١) سرعة الذهاب 55 كم/س.<br>(٢) سرعة العودة 75 كم/س.</div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="11" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة. ✓</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها.</span>
+            </div><div class="fep-choice " data-qnum="11" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(11, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div></div><div id="fep-sol-11" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</div>
+          <div class="fep-sol-body">المتوسط التوافقي للسرعة لا يعتمد على المسافة لكنه يتطلب سرعتي الذهاب والإياب معاً.</div>
+        </div></div><div id="fep-q-12" data-qnum="12" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">12</span>
+            <span class="fep-domain-tag">Two-Part Analysis</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">لتحضير 25 كجم بتركيز 35% لدى ستراتوس للطيران، نخلط <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> كجم بتركيز 20% مع <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span></span></span></span> كجم بتركيز 45%. اختر <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X, Y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span>.</div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="12" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>10</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">X = 10,\; Y = 15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="12" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>15</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">X = 15,\; Y = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">15</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="12" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>5</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">X = 5,\; Y = 20</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="12" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(12, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>11</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">X = 11,\; Y = 14</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span></span>
+            </div></div><div id="fep-sol-12" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>10</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">X = 10,\; Y = 15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span></div>
+          <div class="fep-sol-body">بتوزيع 25 كجم بالنسبة العكسية <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>:</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2:3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> ينتج <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">X = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> و <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">Y = 15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span>.</div>
+        </div></div><div id="fep-q-13" data-qnum="13" data-qtype="mcq" data-marks="1" data-diff="medium" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">13</span>
+            <span class="fep-domain-tag">DI Format, Calculator &amp; Scoring</span>
+            <span class="fep-diff-tag fep-diff-medium">قياسي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">ضمن الدليل الإرشادي لاختبار GMAT Focus لقسم تحليل البيانات لدى ألدر للبرمجيات، ما الإجراء الإلزامي قبل الانتقال من سؤال إلى التالي في الحل الأول؟</div><div class="fep-choices"><div class="fep-choice " data-qnum="13" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">تركه فارغاً والعودة لاحقاً</span>
+            </div><div class="fep-choice " data-qnum="13" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">مسح ذاكرة الآلة الحاسبة</span>
+            </div><div class="fep-choice " data-qnum="13" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">تثبيت التعديلات الثلاثة أولاً</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="13" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(13, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">تحديد إجابة قبل الضغط على التالي ✓</span>
+            </div></div><div id="fep-sol-13" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — تحديد إجابة قبل الضغط على التالي</div>
+          <div class="fep-sol-body">يتطلب النظام اختيار إجابة للمتابعة، ولا يسمح بتخطي السؤال فارغاً.</div>
+        </div></div><div id="fep-q-14" data-qnum="14" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">14</span>
+            <span class="fep-domain-tag">DS — Word Problems &amp; Statistics</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">تعمل طابعة بمعدل ثابت لإنتاج 840 كتيباً لدى دلتا بايولابز. كم ساعة تستغرق؟<br>(١) تنتج 70 كتيباً في الساعة.<br>(٢) تنتج 350 كتيباً في 5 ساعات.</div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="14" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها. ✓</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="14" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(14, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div></div><div id="fep-sol-14" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — كل من العبارتين منفردة كافية بمفردها.</div>
+          <div class="fep-sol-body">كل من (١) و(٢) بمفردها تحدد معدل الإنتاج (70 في الساعة) ومن ثم الزمن المطلوب.</div>
+        </div></div><div id="fep-q-15" data-qnum="15" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">15</span>
+            <span class="fep-domain-tag">DS — Algebra &amp; Functions</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">إذا كان <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> و<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> عددين حقيقيين غير صفريين، فما قيمة <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mi>t</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2251em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mo>+</mo><mn>11</mn><mi>t</mi></mrow><mi>t</mi></mfrac><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">\frac{d + 11t}{t} = 21</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2251em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mbin mtight">+</span><span class="mord mtight">11</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">21</span></span></span></span><br>(٢) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>d</mi><mo>=</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">5d = 50t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">5</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span><span class="mord mathnormal">t</span></span></span></span></div><div class="fep-choices"><div class="fep-choice " data-qnum="15" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice " data-qnum="15" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="15" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها. ✓</span>
+            </div><div class="fep-choice " data-qnum="15" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(15, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div></div><div id="fep-sol-15" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — كل من العبارتين منفردة كافية بمفردها.</div>
+          <div class="fep-sol-body">كل من (١) و(٢) بمفردها تثبت أن النسبة تساوي 10 بدقة.</div>
+        </div></div><div id="fep-q-16" data-qnum="16" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">16</span>
+            <span class="fep-domain-tag">DS — Number Properties &amp; Inequalities</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">على خط الأعداد، هل العدد الحقيقي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> أقرب إلى 16 منه إلى 22؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi><mo>&lt;</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">2w \lt 38</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">38</span></span></span></span><br>(٢) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&lt;</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">w \lt 16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span></div><div class="fep-choices"><div class="fep-choice fep-choice-correct" data-qnum="16" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها. ✓</span>
+            </div><div class="fep-choice " data-qnum="16" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين.</span>
+            </div><div class="fep-choice " data-qnum="16" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="16" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(16, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</span>
+            </div></div><div id="fep-sol-16" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (أ) — كل من العبارتين منفردة كافية بمفردها.</div>
+          <div class="fep-sol-body">نقطة المنتصف هي 19، وكل من (١) و(٢) بمفردها تفرض أن <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> أصغر منها.</div>
+        </div></div><div id="fep-q-17" data-qnum="17" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">17</span>
+            <span class="fep-domain-tag">DS — Word Problems &amp; Statistics</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-figure"><div class="exam-table-wrap"><table class="mfig-table" role="table" aria-label="Two-way frequency table" style="margin:8px auto;border-collapse:collapse;font-size:13.5px;font-family:sans-serif;color:var(--fig-ink, var(--ink, #0E1726));background:var(--fig-bg, var(--paper, #fbfcfe));border:1px solid var(--fig-border, var(--line, #dde4f0));border-radius:6px;overflow:hidden"><caption>Cobalt Robotics Certification Table</caption><thead><tr style="background:var(--fig-indigo-soft, var(--indigo-soft, rgba(30,58,110,0.08)))"><th style="padding:6px 12px;border:1px solid var(--fig-border, var(--line, #dde4f0))">Region</th><th style="padding:6px 12px;border:1px solid var(--fig-border, var(--line, #dde4f0))">Certified</th><th style="padding:6px 12px;border:1px solid var(--fig-border, var(--line, #dde4f0))">Uncertified</th></tr></thead><tbody><tr><th style="padding:6px 12px;border:1px solid var(--fig-border, var(--line, #dde4f0));background:var(--fig-indigo-soft, var(--indigo-soft, rgba(30,58,110,0.08)))">North Division</th><td style="padding:6px 12px;text-align:center;border:1px solid var(--fig-border, var(--line, #dde4f0));">32</td><td style="padding:6px 12px;text-align:center;border:1px solid var(--fig-border, var(--line, #dde4f0));">19</td></tr><tr><th style="padding:6px 12px;border:1px solid var(--fig-border, var(--line, #dde4f0));background:var(--fig-indigo-soft, var(--indigo-soft, rgba(30,58,110,0.08)))">South Division</th><td style="padding:6px 12px;text-align:center;border:1px solid var(--fig-border, var(--line, #dde4f0));">u</td><td style="padding:6px 12px;text-align:center;border:1px solid var(--fig-border, var(--line, #dde4f0));">w</td></tr></tbody></table></div></div><div class="fep-qbody">يوضح جدول الشهادات لدى كوبالت للروبوتات أعداد القسم الشمالي ومجهولَي القسم الجنوبي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> و<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span>. ما الكسر الذي يمثل المعتمدين في القسم الجنوبي؟<br>(١) نسبة <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>:</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u:w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> هي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>:</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4:4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>.<br>(٢) الإجمالي الكلي للجدول 160 موظفاً.</div><div class="fep-choices"><div class="fep-choice " data-qnum="17" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice " data-qnum="17" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها.</span>
+            </div><div class="fep-choice " data-qnum="17" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="17" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(17, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية. ✓</span>
+            </div></div><div id="fep-sol-17" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — العبارة (١) وحدها كافية، لكن العبارة (٢) وحدها غير كافية.</div>
+          <div class="fep-sol-body">النسبة في (١) تحدد الكسر <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>4</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{4}{8}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> مباشرة دون الحاجة لإجمالي القسم.</div>
+        </div></div><div id="fep-q-18" data-qnum="18" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">18</span>
+            <span class="fep-domain-tag">DS — Number Properties &amp; Inequalities</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">إذا كان <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> عدداً صحيحاً موجباً، فما قيمة <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span>؟<br>(١) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> أحد عوامل العدد 39.<br>(٢) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> عدد أولي.</div><div class="fep-choices"><div class="fep-choice " data-qnum="18" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">العبارتان معاً كافيتان، لكن لا تكفي أي منهما منفردة.</span>
+            </div><div class="fep-choice " data-qnum="18" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">العبارة (٢) وحدها كافية، لكن العبارة (١) وحدها غير كافية.</span>
+            </div><div class="fep-choice " data-qnum="18" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">كل من العبارتين منفردة كافية بمفردها.</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="18" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(18, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">العبارتان (١) و(٢) معاً غير كافيتين. ✓</span>
+            </div></div><div id="fep-sol-18" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — العبارتان (١) و(٢) معاً غير كافيتين.</div>
+          <div class="fep-sol-body">حتى بعد الدمج يظل كل من 3 و13 حلاً ممكناً، فالمعطيات غير كافية.</div>
+        </div></div><div id="fep-q-19" data-qnum="19" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">19</span>
+            <span class="fep-domain-tag">Two-Part Analysis</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">سلعة سعرها الأصلي 1,600 دولاراً لدى كريستفيو كابيتال تحصل على خصم 10% ليصبح السعر <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span>، ثم تضاف ضريبة 5% ليصبح السعر النهائي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span></span></span></span>. اختر <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X, Y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span>.</div><div class="fep-choices"><div class="fep-choice " data-qnum="19" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1460</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>1532</mn></mrow><annotation encoding="application/x-tex">X = 1460,\; Y = 1532</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1460</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1532</span></span></span></span></span>
+            </div><div class="fep-choice " data-qnum="19" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1420</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>1492</mn></mrow><annotation encoding="application/x-tex">X = 1420,\; Y = 1492</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1420</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1492</span></span></span></span></span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="19" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1440</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>1512</mn></mrow><annotation encoding="application/x-tex">X = 1440,\; Y = 1512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1440</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1512</span></span></span></span> ✓</span>
+            </div><div class="fep-choice " data-qnum="19" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(19, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1512</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>1440</mn></mrow><annotation encoding="application/x-tex">X = 1512,\; Y = 1440</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1512</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1440</span></span></span></span></span>
+            </div></div><div id="fep-sol-19" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (ج) — <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1440</mn><mo separator="true">,</mo><mtext>  </mtext><mi>Y</mi><mo>=</mo><mn>1512</mn></mrow><annotation encoding="application/x-tex">X = 1440,\; Y = 1512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1440</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1512</span></span></span></span></div>
+          <div class="fep-sol-body">السعر بعد الخصم <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1440</mn></mrow><annotation encoding="application/x-tex">X = 1440</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1440</span></span></span></span>، وبعد إضافة الضريبة يصبح <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>1512</mn></mrow><annotation encoding="application/x-tex">Y = 1512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1512</span></span></span></span>.</div>
+        </div></div><div id="fep-q-20" data-qnum="20" data-qtype="mcq" data-marks="1" data-diff="hard" class="fep-item fep-mcq">
+          <div class="fep-item-head">
+            <span class="fep-inum">20</span>
+            <span class="fep-domain-tag">Multi-Source Reasoning</span>
+            <span class="fep-diff-tag fep-diff-hard">متقدم / تحدي</span>
+            <span class="fep-marks-tag">[1 درجة]</span>
+          </div><div class="fep-qbody">[المصدر أ — بيان صحفي] أشاد كوبالت للروبوتات بتصدر المنطقة الشمالية في كل المؤشرات.<br>[المصدر ب — التدقيق الداخلي] سجلت الشمالية نمواً 32% وفقداً 4% مقابل نمو 37% وفقد 8% للجنوبية. أي استنتاج دقيق؟</div><div class="fep-choices"><div class="fep-choice " data-qnum="20" data-choice-idx="0" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 0)">
+              <span class="fep-cletter">أ.</span>
+              <span class="fep-ctext">سجلت المنطقة الجنوبية فقداً أقل من الشمالية</span>
+            </div><div class="fep-choice " data-qnum="20" data-choice-idx="1" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 1)">
+              <span class="fep-cletter">ب.</span>
+              <span class="fep-ctext">تفوقت المنطقة الشمالية على الجنوبية في النمو وخفض الفقد معاً</span>
+            </div><div class="fep-choice " data-qnum="20" data-choice-idx="2" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 2)">
+              <span class="fep-cletter">ج.</span>
+              <span class="fep-ctext">تطابقت المنطقتان في النمو ومعدل الفقد</span>
+            </div><div class="fep-choice fep-choice-correct" data-qnum="20" data-choice-idx="3" onclick="window.selectCBTChoice && window.selectCBTChoice(20, 3)">
+              <span class="fep-cletter">د.</span>
+              <span class="fep-ctext">حققت المنطقة الشمالية معدلاً أقل للفقد، بينما حققت الجنوبية نمواً أعلى في الوحدات ✓</span>
+            </div></div><div id="fep-sol-20" class="fep-sol-box " style="">
+          <div class="fep-sol-hdr">الإجابة الصحيحة: (د) — حققت المنطقة الشمالية معدلاً أقل للفقد، بينما حققت الجنوبية نمواً أعلى في الوحدات</div>
+          <div class="fep-sol-body">تظهر بيانات التدقيق أن الجنوبية أعلى نمواً (37% مقابل 32%) بينما الشمالية أقل فقداً (4% مقابل 8%).</div>
+        </div></div></div><div class="fep-footer">
+      <span>&copy; ClipSAT &middot; Official Printable Examination Series (GMAT™ Focus Data Insights (On-Screen Calculator) — #8)</span>
+      <span>clipsat.org</span>
+    </div>
+  </div>
+  <script id="clipsat-cbt-payload" type="application/json">{"trackId":"gmatdi","paperTitle":"GMAT™ Focus Data Insights (On-Screen Calculator)","examNumber":8,"totalExams":10,"lang":"ar","dir":"rtl","org":"GMAC","totalTime":"45 min","durationMinutes":45,"totalMarks":20,"letters":["أ","ب","ج","د"],"examFilename":"full-exam-gmatdi-ar-full-exam-08-exam.html","akFilename":"full-exam-gmatdi-ar-full-exam-08-answerkey.html","questions":[{"qNum":1,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"easy","marks":1,"domain":"DS — Number Properties & Inequalities","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":2,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"easy","marks":1,"domain":"DS — Word Problems & Statistics","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":3,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"easy","marks":1,"domain":"Graphics Interpretation","answer":1,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":4,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"easy","marks":1,"domain":"Multi-Source Reasoning","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":5,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DS — Number Properties & Inequalities","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":6,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DI Format, Calculator & Scoring","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":7,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"Graphics Interpretation","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":8,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DS — Algebra & Functions","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":9,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DS — Number Properties & Inequalities","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":10,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"Two-Part Analysis","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":11,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DS — Word Problems & Statistics","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":12,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"Two-Part Analysis","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":13,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"medium","marks":1,"domain":"DI Format, Calculator & Scoring","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":14,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"DS — Word Problems & Statistics","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":15,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"DS — Algebra & Functions","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":16,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"DS — Number Properties & Inequalities","answer":0,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":17,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"DS — Word Problems & Statistics","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":18,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"DS — Number Properties & Inequalities","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":19,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"Two-Part Analysis","answer":2,"finalAnswerText":"","cbtChoicesHtml":[]},{"qNum":20,"secIdx":0,"partIdx":0,"sectionTitle":"Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)","partLabel":"Data Insights","calc":true,"type":"mcq","difficulty":"hard","marks":1,"domain":"Multi-Source Reasoning","answer":3,"finalAnswerText":"","cbtChoicesHtml":[]}]}</script>
+  
+</body>
+</html>

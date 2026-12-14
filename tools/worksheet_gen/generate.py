@@ -253,6 +253,7 @@ def _normalize_mathtext(tex):
     tex = re.sub(r"\\frac\s*(\{[^{}]+\})\s*\{\s*\}", r"\\frac\1{\\mathrm{B}}", tex)
     tex = re.sub(r"\\text\{([^}]*)\}", lambda m: r"\mathrm{" + m.group(1).replace('"', "").replace(":", "").strip().replace(" ", r"\ ") + "}", tex)
     tex = re.sub(r"\\operatorname\*?\{([^}]*)\}", lambda m: r"\mathrm{" + m.group(1).strip().replace(" ", r"\ ") + "}", tex)
+    tex = re.sub(r"(?<!\\)%", r"\\%", tex)
     return tex
 
 
@@ -1047,7 +1048,7 @@ def _py_expr(expr):
     s = re.sub(r"\blog\(\s*([^,()]+)\s*,\s*([^,()]+)\s*\)", r"(log(\1)/log(\2))", s)
     s = s.replace("^", "**")
     s = re.sub(r"\bln\s*\(", "log(", s)
-    s = re.sub(r"(\d)([a-zA-Z(])", r"\1*\2", s)
+    s = re.sub(r"(?<![a-zA-Z0-9_])(\d+)([a-zA-Z(])", r"\1*\2", s)
     return s
 
 
@@ -1423,8 +1424,10 @@ def render_figure(raw_spec):
                 ymin, ymax = spec.get("ymin", -5), spec.get("ymax", 5)
                 x = np.linspace(xmin, xmax, 600)
                 eval_env = {"x": x, "np": np, "sin": np.sin, "cos": np.cos,
-                            "tan": np.tan, "exp": np.exp, "log": np.log,
+                            "tan": np.tan, "exp": np.exp, "log": np.log, "ln": np.log,
+                            "log10": np.log10, "log2": np.log2, "cbrt": np.cbrt, "hypot": np.hypot,
                             "sqrt": np.sqrt, "abs": np.abs, "pow": np.power,
+                            "max": np.maximum, "min": np.minimum, "floor": np.floor, "ceil": np.ceil,
                             "pi": np.pi, "e": np.e,
                             "a": 1.0, "b": 1.0, "c": 1.0, "C": 5.0, "k": 1.0, "m": 1.0}
                 if spec.get("setup"):

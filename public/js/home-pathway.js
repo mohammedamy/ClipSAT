@@ -61,6 +61,12 @@ var PATHWAYS = {
       { id: 'acter', code: 'ACT-ER', name: 'ACT English & Reading', nameAr: 'ACT — الإنجليزية والقراءة', tag: 'Enhanced E&R', tagAr: 'عربي + إنجليزي' },
       { id: 'est', code: 'EST-1', name: 'EST I Math', nameAr: 'رياضيات EST I (مصر)', tag: 'Egypt Diploma', tagAr: 'دبلومة مصر' },
       { id: 'estlw', code: 'EST-RW', name: 'EST I Literacy (R&W)', nameAr: 'EST I — القراءة والكتابة', tag: 'Egypt Literacy', tagAr: 'عربي + إنجليزي' },
+      { id: 'est2phys', code: 'EST-PHY', name: 'EST II Physics', nameAr: 'EST II — الفيزياء', tag: 'Subject Test (Calc)', tagAr: 'اختبار المواد' },
+      { id: 'est2chem', code: 'EST-CHM', name: 'EST II Chemistry', nameAr: 'EST II — الكيمياء', tag: 'Calc + Periodic Table', tagAr: 'اختبار المواد' },
+      { id: 'est2bio', code: 'EST-BIO', name: 'EST II Biology', nameAr: 'EST II — الأحياء', tag: 'No-Calc Subject Test', tagAr: 'اختبار المواد' },
+      { id: 'act2phys', code: 'ACT-PHY', name: 'ACT 2 Physics', nameAr: 'ACT 2 — الفيزياء', tag: 'Two 45m Sessions', tagAr: 'ACT الدولي' },
+      { id: 'act2chem', code: 'ACT-CHM', name: 'ACT 2 Chemistry', nameAr: 'ACT 2 — الكيمياء', tag: 'Calc + Periodic Table', tagAr: 'ACT الدولي' },
+      { id: 'act2bio', code: 'ACT-BIO', name: 'ACT 2 Biology', nameAr: 'ACT 2 — الأحياء', tag: 'Two 45m · No Calc', tagAr: 'ACT الدولي' },
       { id: 'apab', code: 'AP-AB', name: 'AP Calculus AB', nameAr: 'التفاضل والتكامل AP Calc AB', tag: 'College Board', tagAr: 'منهج دولي' },
       { id: 'apbc', code: 'AP-BC', name: 'AP Calculus BC', nameAr: 'التفاضل والتكامل AP Calc BC', tag: 'College Board', tagAr: 'منهج دولي' },
       { id: 'apstats', code: 'AP-STAT', name: 'AP Statistics', nameAr: 'الإحصاء AP Statistics', tag: 'College Board', tagAr: 'منهج دولي' }
@@ -270,7 +276,15 @@ var TRACK_DESCRIPTORS = {
   'ib-hl-p3': { code: 'HL-P3', icon: '🧩', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
   pgat: { code: 'PGAT', icon: '🎓', name: 'Post-Graduate Qudrat (قدرات الجامعيين)', desc: 'Qiyas graduate exam: Quantitative Comparisons, Logic & Syllogisms, Sequences & 3D Nets' },
   gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
-  gmat: { code: 'GMAT', icon: '💼', name: 'GMAT™ Focus Edition', desc: 'Quantitative Reasoning (No-Calc) & Data Insights (205–805 scale)' },
+  gmat: { code: 'GMAT-QR', icon: '💼', name: 'GMAT™ Focus Quantitative Reasoning', desc: '21 Problem Solving Qs · 45 min · Strictly No Calculator (60–90 Scale)' },
+  gmatdi: { code: 'GMAT-DI', icon: '📊', name: 'GMAT™ Focus Data Insights', desc: '20 Qs (DS, Table, Graphics, Two-Part, MSR) · 45 min · Calculator' },
+  gmatvr: { code: 'GMAT-VR', icon: '📖', name: 'GMAT™ Focus Verbal Reasoning', desc: '23 Critical Reasoning & Reading Qs · 45 min · No Sentence Correction' },
+  est2phys: { code: 'EST-PHY', icon: '⚡', name: 'EST II Physics', desc: '60 Qs · 60 min · 200–800 Scale · Scientific Calculator' },
+  est2chem: { code: 'EST-CHM', icon: '🧪', name: 'EST II Chemistry', desc: '60 Qs · 60 min · 200–800 Scale · Calc & Periodic Table' },
+  est2bio: { code: 'EST-BIO', icon: '🧬', name: 'EST II Biology', desc: '60 Qs · 60 min · 200–800 Scale · No Calculator' },
+  act2phys: { code: 'ACT-PHY', icon: '⚡', name: 'ACT 2 Physics', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calculator' },
+  act2chem: { code: 'ACT-CHM', icon: '🧪', name: 'ACT 2 Chemistry', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calc & Periodic Table' },
+  act2bio: { code: 'ACT-BIO', icon: '🧬', name: 'ACT 2 Biology', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · No Calculator' },
   olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
 };
 

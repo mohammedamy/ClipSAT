@@ -1,0 +1,672 @@
+{
+  "id": "gmatdi-two-part",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Two-Part Analysis — Coupled Trade-Offs, Allocation & Combined Rate Optimization",
+    "ar": "التحليل ثنائي الأجزاء — المقايضات المترابطة والتوزيع وتحسين المعدلات المشتركة"
+  },
+  "railLabel": {
+    "en": "6. Two-Part Analysis",
+    "ar": "٦. التحليل ثنائي الأجزاء"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📈",
+    "category": "Data Insights · Two-Part Analysis",
+    "weightBadge": "~12% of DI · Calc Allowed",
+    "topics": [
+      "Coupled Equations in Lists",
+      "Fixed vs Variable Break-Even",
+      "Mixture & Ratio Selection",
+      "Non-Quantitative Verbal Logic TPA"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Architecture of Two-Part Analysis (TPA):</strong> Two-Part Analysis presents a brief quantitative or logical scenario followed by a table with <strong>two selection columns</strong> (e.g., <em>Quantity X</em> and <em>Quantity Y</em>, or <em>Strengthens</em> and <em>Weakens</em>) sharing 5–6 common candidate rows. Both columns must be selected correctly with zero partial credit. In quantitative TPA, the two targets are almost always coupled by a single algebraic equation, inequality trade-off, or shared candidate constraint.</p>",
+          "ar": "<p><strong>بنية التحليل ثنائي الأجزاء (TPA):</strong> يعرض السؤال سيناريو كمياً أو منطقياً مقتضباً متبوعاً بجدول ذي <strong>عمودين للاختيار</strong> يشتركان في ٥ إلى ٦ خيارات مرشحة، ويشترط النجاح اختيار العمودين معاً بدقة. في المسائل الكمية يرتبط العمودان عادةً بمعادلة واحدة أو متباينة مقايضة تقصر الحلول المقبولة على زوج واحد فقط داخل القائمة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Coupled Candidate Constraint & Elimination Rule",
+          "ar": "● قاعدة القيد الثنائي وتصفية القائمة المحدودة"
+        },
+        "body": {
+          "en": "<p>When an equation \\(f(X, Y) = 0\\) admits infinitely many real pairs, the finite 5-row TPA candidate list serves as the missing discrete boundary condition—typically leaving <strong>only one ordered pair</strong> \\((X, Y)\\) where both numbers belong to the candidate set.</p>",
+          "ar": "<p>عندما تقبل المعادلة \\(f(X, Y)=0\\) حلولاً لا نهائية نظرياً، تعمل قائمة الخيارات الخمس كشرط حصري يبقي <strong>زوجاً مرتباً وحيداً</strong> ينتمي كلا عنصريه إلى القائمة.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Two-Part Break-Even: Plan A (400 + 8x) vs Plan B (220 + 14x)",
+          "xrange": [
+            0,
+            50
+          ],
+          "yrange": [
+            200,
+            900
+          ],
+          "fns": [
+            {
+              "fn": "400 + 8*x",
+              "color": "var(--fig-indigo)",
+              "label": "Plan A: 400 + 8x"
+            },
+            {
+              "fn": "220 + 14*x",
+              "color": "var(--fig-amber)",
+              "label": "Plan B: 220 + 14x"
+            }
+          ],
+          "points": [
+            {
+              "x": 30,
+              "y": 640,
+              "label": "Break-Even (30, $640)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Coupled TPA selection identifies both the break-even quantity (X = 30 orders) and total cost (Y = $640) at the line intersection.",
+          "ar": "يمثّل تقاطع المستقيمين نقطة التعادل (٣٠ طلباً) والتكلفة المتساوية (٦٤٠ دولاراً) المطلوبتين في عمودي التحليل الثنائي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Solving Coupled Equations Over Discrete Candidate Lists:</strong> Rather than guessing pairs blindly across \\(5 \\times 5 = 25\\) combinations, isolate one variable in terms of the other (e.g., \\(Y = 1.4 X - 8\\) or \\(X \\cdot Y = 240\\)) and plug each of the 5 candidate \\(X\\) values cleanly into the expression, checking whether the resulting \\(Y\\) appears in the table! Using divisibility or parity (such as \\(X + Y = 25\\) forcing opposite parity) often eliminates 3 of 5 pairs instantaneously.</p>",
+          "ar": "<p><strong>حل المعادلات المرتبطة على القوائم المتقطعة:</strong> بدلاً من تجريب ٢٥ زوجاً عشوائياً، اكتب أحد المتغيرين بدلالة الآخر مثل \\(Y = 1.4X - 8\\)، ثم اختبر قيم القائمة الخمس للمتغير \\(X\\) لترى أيها ينتج قيمة \\(Y\\) موجودة فعلاً في القائمة ذاتها، واستثمر شروط قابلية القسمة لتسريع الفحص.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Linear Trade-Off & Break-Even Intersection Theorem",
+          "ar": "📐 نظرية التقاطع الخطي ونقطة التعادل في التحليل الثنائي"
+        },
+        "body": {
+          "en": "<p>Comparing Plan A (fixed \\(F_A\\), variable \\(v_A\\)) against Plan B (fixed \\(F_B\\), variable \\(v_B\\)), exact cost parity occurs at volume \\(q^* = \\frac{F_A - F_B}{v_B - v_A}\\). When TPA requires selecting both the break-even volume and the resulting total cost, solve \\(q^*\\) first and verify \\(F_A + v_A q^*\\) sits inside the candidate column.</p>",
+          "ar": "<p>عند مقارنة خطتين بتكلفة ثابتة ومتغيرة، تقع نقطة التعادل عند الحجم \\(q^* = \\frac{F_A - F_B}{v_B - v_A}\\). ابدأ بحساب \\(q^*\\) ثم عوّضه لإيجاد التكلفة المشتركة والتحقق من وجود القيمتين في الجدول.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Two-Part Break-Even & Candidate Pair Optimizer",
+          "ar": "⊙ مستكشف · نقطة التعادل واختيار الزوج الأمثل في التحليل الثنائي"
+        },
+        "canvasId": "gmatdiTpaCanvas",
+        "ariaLabel": {
+          "en": "Interactive Two-Part Analysis break-even and linear constraint solver",
+          "ar": "مستكشف تفاعلي لنقطة التعادل وحل أزواج التحليل ثنائي الأجزاء"
+        },
+        "dataPanel": {
+          "btnId": "gmatdiTpaDataBtn",
+          "panelId": "gmatdiTpaDataPanel",
+          "descId": "gmatdiTpaDataDesc",
+          "rowsId": "gmatdiTpaDataRows",
+          "caption": {
+            "en": "Fixed cost gap, unit saving, break-even quantity X, and joint cost Y",
+            "ar": "فارق التكلفة الثابتة وتوفير الوحدة وكمية التعادل وتكلفتها"
+          },
+          "columns": [
+            {
+              "en": "TPA Parameter",
+              "ar": "معامل المقايضة"
+            },
+            {
+              "en": "Computed Pair",
+              "ar": "الزوج المحسوب"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatdiTpaFixed",
+            "label": {
+              "en": "Fixed Cost Gap <b>\\(\\Delta F =\\)</b>",
+              "ar": "فارق التكلفة الثابتة <b>\\(\\Delta F =\\)</b>"
+            },
+            "min": 120,
+            "max": 600,
+            "value": 300,
+            "step": 60,
+            "valueDisplayId": "gmatdiTpaFixedV",
+            "valueDisplay": "$300",
+            "ariaLabel": {
+              "en": "Fixed cost difference between plans",
+              "ar": "فرق التكلفة الثابتة"
+            }
+          },
+          {
+            "id": "gmatdiTpaDelta",
+            "label": {
+              "en": "Unit Margin Gap <b>\\(\\Delta v =\\)</b>",
+              "ar": "فارق تكلفة الوحدة <b>\\(\\Delta v =\\)</b>"
+            },
+            "min": 2,
+            "max": 12,
+            "value": 6,
+            "step": 2,
+            "valueDisplayId": "gmatdiTpaDeltaV",
+            "valueDisplay": "$6",
+            "ariaLabel": {
+              "en": "Per-unit variable cost difference",
+              "ar": "فرق التكلفة المتغيرة للوحدة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatdiTpaBeQ",
+            "label": {
+              "en": "Break-Even Units X",
+              "ar": "حجم التعادل X"
+            },
+            "colorClass": "indigo",
+            "value": "50 units"
+          },
+          {
+            "id": "gmatdiTpaBeCost",
+            "label": {
+              "en": "Equal Cost Y (Base 200+14x)",
+              "ar": "التكلفة المشتركة Y"
+            },
+            "colorClass": "amber",
+            "value": "$900"
+          },
+          {
+            "id": "gmatdiTpaCheck",
+            "label": {
+              "en": "Net Save @ 80 units",
+              "ar": "الصافي عند ٨٠ وحدة"
+            },
+            "value": "+$180"
+          }
+        ],
+        "note": {
+          "en": "Notice how break-even quantity X = ΔF / Δv directly links the two output columns (X = units, Y = cost) without guesswork.",
+          "ar": "لاحظ كيف يربط قانون نقطة التعادل عمودي الجدول معاً مباشرة لحساب الحجم والتكلفة دون تجريب عشوائي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Candidate List Pruning on 3X + 5Y = 140 (Integer Candidates)",
+          "xlabel": "Candidate X",
+          "ylabel": "Implied Y Value",
+          "bars": [
+            {
+              "label": "X=10 (Y=22)",
+              "value": 22
+            },
+            {
+              "label": "X=15 (Y=19)",
+              "value": 19
+            },
+            {
+              "label": "X=20 (Y=16)",
+              "value": 16,
+              "highlight": true
+            },
+            {
+              "label": "X=25 (Y=13)",
+              "value": 13
+            }
+          ]
+        },
+        "caption": {
+          "en": "Sweeping X through multiples of 5 outputs exact partner values Y = 28 - 0.6X; only the pair where both appear in the table survives.",
+          "ar": "اختبار مضاعفات ٥ للمتغير X ينتج قيم Y المقابلة مباشرة، ويفوز الزوج الوحيد الموجود بكامله في القائمة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Allocation, Mixtures, Break-Even &amp; Logical TPA:</strong> Business TPA problems heavily favor blend allocations (\\(w_1 c_1 + w_2 c_2 = c_{\\text{target}}\\)), dual-vendor break-even pricing (\\(F_1 + c_1 q = F_2 + c_2 q\\)), and combined project scheduling. Verbal/logical TPA items use the same two-column table to pair a statement that <em>must be true</em> with one that <em>cannot be true</em>, or to satisfy a conditional logic rule (\\(P \\implies Q\\)).</p>",
+          "ar": "<p><strong>التخصيص ونقاط التعادل والأنواع المنطقية في TPA:</strong> تركز أسئلة الأعمال على توزيع الخلطات، ونقاط التعادل بين خطتي تسعير، وتخصيص ساعات العمل المشترك. أما الأسئلة المنطقية فتطلب اختيار عبارة واجبة الصدق وأخرى ممتنعة الصدق أو مطابقة شروط سببية مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Express Y = g(X) and Sweep the 5 Candidates Once",
+          "ar": "💡 حوّل العلاقة إلى دالة في X وامسح القائمة في دورة واحدة"
+        },
+        "body": {
+          "en": "<p>Rewrite \\(3X + 5Y = 140\\) as \\(Y = 28 - 0.6X\\). Immediately only multiples of 5 for \\(X\\) keep \\(Y\\) an integer—testing at most two candidates instead of 25 combinations.</p>",
+          "ar": "<p>أعد كتابة \\(3X + 5Y = 140\\) على الصورة \\(Y = 28 - 0.6X\\)؛ فذلك يقصي مباشرة كل قيم \\(X\\) غير المضاعفة للـ ٥ ويختصر الفحص إلى قيمتين فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Swapping Column X and Column Y Assignments",
+          "ar": "⚠️ فخ عكس عمودي X و Y عند تثبيت الإجابة"
+        },
+        "body": {
+          "en": "<p>Symmetric equations like \\(X + Y = 20\\) or \\(X^2 + Y^2 = 169\\) yield two solutions \\((5, 12)\\) and \\((12, 5)\\) until you check the inequality or role constraint (e.g., \"where Plan X is faster than Plan Y\"). Always double-check which column owns which variable before clicking Submit.</p>",
+          "ar": "<p>المعادلات المتناظرة قد تنتج زوجين متعاكسين؛ اقرأ القيد الترتيبي مثل أيهما أكبر أو أسرع بدقة قبل تعيين الخانة للعمود الأول مقابل العمود الثاني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Proof: Weighted Seesaw Ratio in Two-Part Blends",
+          "ar": "◆ برهان توزيع المكونات في مسائل الخلط ثنائية الأجزاء"
+        },
+        "body": {
+          "en": "<p>Mixing \\(X\\) units at value \\(a\\) and \\(Y\\) units at value \\(b\\) (\\(a \\lt T \\lt b\\)) to yield total \\(M = X + Y\\) at target \\(T\\) requires \\(aX + bY = T(X + Y) \\implies (T - a)X = (b - T)Y \\implies X:Y = (b - T):(T - a)\\).</p>",
+          "ar": "<p>للحصول على خليط بحجم كلي \\(M = X+Y\\) وتركيز مستهدف \\(T\\) من تركيزين \\(a\\) و\\(b\\)، تتوازن الكميتان بنسبة عكسية لبعد كل منهما عن الهدف.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Two-Part Analysis — Problem Archetypes & Rapid Solving Methods",
+          "ar": "أبرز أنماط أسئلة التحليل ثنائي الأجزاء وطريقة الحل السريعة"
+        },
+        "columns": [
+          {
+            "en": "TPA Archetype",
+            "ar": "نمط السؤال"
+          },
+          {
+            "en": "Coupling Equation",
+            "ar": "معادلة الربط"
+          },
+          {
+            "en": "Pruning Shortcut",
+            "ar": "اختصار التصفية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Break-Even Pricing",
+              "ar": "تسعير نقطة التعادل"
+            },
+            {
+              "en": "\\(F_1 + v_1 X = F_2 + v_2 X = Y\\)",
+              "ar": "\\(F_1 + v_1 X = F_2 + v_2 X = Y\\)"
+            },
+            {
+              "en": "Solve \\(X = \\Delta F / \\Delta v\\) then plug in for \\(Y\\)",
+              "ar": "أوجد X ثم عوّض لاستخراج Y"
+            }
+          ],
+          [
+            {
+              "en": "Mixture Blending",
+              "ar": "الخلط والنسب"
+            },
+            {
+              "en": "\\(X + Y = M,\\; c_1 X + c_2 Y = T \\cdot M\\)",
+              "ar": "\\(X + Y = M,\\; c_1 X + c_2 Y = T \\cdot M\\)"
+            },
+            {
+              "en": "Use seesaw ratio \\(X:Y = (c_2-T):(T-c_1)\\)",
+              "ar": "طبّق نسبة الأرجوحة العكسية"
+            }
+          ],
+          [
+            {
+              "en": "Diophantine Candidate Fit",
+              "ar": "معادلات الأعداد المتقطعة"
+            },
+            {
+              "en": "\\(aX + bY = c\\) or \\(X^2 - Y^2 = K\\)",
+              "ar": "\\(aX + bY = c\\) أو \\(X^2 - Y^2 = K\\)"
+            },
+            {
+              "en": "Factor or filter via modular divisibility",
+              "ar": "حلّل أو صفِّ بقابلية القسمة"
+            }
+          ],
+          [
+            {
+              "en": "Conditional Logic Pair",
+              "ar": "أزواج الاستدلال المنطقي"
+            },
+            {
+              "en": "Rule \\(A \\implies B\\); select Must-Be vs Cannot-Be",
+              "ar": "قاعدة شرطية: يجب تحققه مقابل يمتنع"
+            },
+            {
+              "en": "Test contrapositive \\(\\neg B \\implies \\neg A\\)",
+              "ar": "اختبر عكس النقيض للمعطيات"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Two-Part Analysis — Flashcards",
+        "items": [
+          {
+            "label": {
+              "en": "Functional Elimination Sweep",
+              "ar": "المسح الدالي لقائمة الخيارات"
+            },
+            "value": {
+              "en": "Isolate Y = f(X) and evaluate across the 5–6 list items until Y lands inside the list.",
+              "ar": "اكتب أحد العمودين بدلالة الآخر وامسح قيم القائمة الخمس مرة واحدة حتى تجد شريكه فيها."
+            }
+          },
+          {
+            "label": {
+              "en": "Break-Even Ratio Shortcut",
+              "ar": "اختصار حجم التعادل"
+            },
+            "value": {
+              "en": "At break-even, Quantity = (Difference in Fixed Costs) / (Difference in Variable Rates).",
+              "ar": "عند التعادل تقسم فارق التكلفة الثابتة على فارق التكلفة المتغيرة للوحدة الواحدة."
+            }
+          },
+          {
+            "label": {
+              "en": "Modular Candidate Filtering",
+              "ar": "التصفية بقابلية القسمة"
+            },
+            "value": {
+              "en": "On aX + bY = c, check modulo a or b to discard impossible rows in 5 seconds.",
+              "ar": "استخدم باقي القسمة على معاملات المعادلة لاستبعاد الصفوف المستحيلة خلال ثوانٍ."
+            }
+          },
+          {
+            "label": {
+              "en": "Column Orientation Guard",
+              "ar": "حارس ترتيب العمودين"
+            },
+            "value": {
+              "en": "Verify inequality order (e.g. X > Y or Faster vs Slower) before assigning the pair.",
+              "ar": "تحقق دوماً من اتجاه الشرط (أيهما الأكبر أو الأسرع) قبل تثبيت العمود الأول مقابل الثاني."
+            }
+          },
+          {
+            "label": {
+              "en": "Difference of Squares TPA",
+              "ar": "الفرق بين مربعين في TPA"
+            },
+            "value": {
+              "en": "Rewrite X² - Y² = K as (X + Y)(X - Y) = K to pair sum and difference candidates quickly.",
+              "ar": "حلّل الفرق بين مربعين إلى مجموع الحدين في فرقهما لفرز القيم المرشحة فوراً."
+            }
+          },
+          {
+            "label": {
+              "en": "Logic Contrapositive Equivalence",
+              "ar": "تكافؤ عكس النقيض المنطقي"
+            },
+            "value": {
+              "en": "In verbal/logic TPA, \"If P then Q\" is logically identical to \"If not Q then not P\".",
+              "ar": "في الأسئلة المنطقية تكافئ العبارة الشرطية عكس نقيضها دائماً بينما لا تكافئ عكسها."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 — Coupled Mixture Allocation Pair",
+          "ar": "مثال محلول ٦.١ — توزيع خليط ثنائي الأجزاء"
+        },
+        "problem": {
+          "en": "A lab blends \\(X\\) liters of 15% acid with \\(Y\\) liters of 40% acid to produce 50 liters of 25% acid. From candidate list \\(\\{15, 20, 25, 30, 35\\}\\), select \\((X, Y)\\).",
+          "ar": "يخلط مختبر \\(X\\) لتراً بتركيز ١٥٪ مع \\(Y\\) لتراً بتركيز ٤٠٪ لإنتاج ٥٠ لتراً بتركيز ٢٥٪. من القائمة \\(\\{15, 20, 25, 30, 35\\}\\)، اختر \\((X, Y)\\)."
+        },
+        "solution": {
+          "en": "Distances from target 25%: 15% is 10 away, 40% is 15 away, so seesaw ratio \\(X : Y = 15 : 10 = 3 : 2\\). Splitting 50 liters in ratio \\(3:2\\) gives <strong>\\(X = 30\\) L</strong> and <strong>\\(Y = 20\\) L</strong>.",
+          "ar": "المسافة من ٢٥٪ هي ١٠ و١٥، فتكون نسبة الأرجوحة \\(X:Y = 15:10 = 3:2\\)؛ وبتوزيع ٥٠ لتراً ينتج <strong>\\(X = 30\\) و\\(Y = 20\\)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 — Break-Even Volume & Total Cost Pair",
+          "ar": "مثال محلول ٦.٢ — نقطة التعادل والتكلفة الإجمالية"
+        },
+        "problem": {
+          "en": "Vendor Alpha charges \\$450/mo + \\$12/shipment; Vendor Beta charges \\$210/mo + \\$20/shipment. From \\(\\{25, 30, 45, 720, 810, 960\\}\\), select Break-Even Shipments \\(X\\) and Equal Monthly Cost \\(Y\\).",
+          "ar": "تفرض الخطة أ ٤٥٠ دولاراً + ١٢ للطلب، والخطة ب ٢١٠ دولارات + ٢٠ للطلب. من القائمة \\(\\{25, 30, 45, 720, 810, 960\\}\\)، اختر عدد الطلبات \\(X\\) والتكلفة المتساوية \\(Y\\)."
+        },
+        "solution": {
+          "en": "\\(X = \\frac{450 - 210}{20 - 12} = \\frac{240}{8} = \\mathbf{30}\\) shipments. At \\(X = 30\\), cost \\(Y = 450 + 12(30) = 450 + 360 = \\mathbf{\\$810}\\).",
+          "ar": "نقطة التعادل \\(X = 240/8 = \\mathbf{30}\\) طلباً، والتكلفة عندها \\(Y = 450 + 360 = \\mathbf{810}\\) دولاراً."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 — Coupled Linear System with Candidate Filter",
+          "ar": "مثال محلول ٦.٣ — نظام خطي مترابط عبر القائمة المرشحة"
+        },
+        "problem": {
+          "en": "In a capacity planner, \\(4X + 7Y = 179\\) where \\(X\\) and \\(Y\\) must both be drawn from \\(\\{12, 15, 17, 19, 24\\}\\). Select \\((X, Y)\\).",
+          "ar": "في نموذج تخطيط السعة، تحقّق المعادلة \\(4X + 7Y = 179\\) بحيث ينتمي كل من \\(X\\) و\\(Y\\) إلى \\(\\{12, 15, 17, 19, 24\\}\\). اختر \\((X, Y)\\)."
+        },
+        "solution": {
+          "en": "Observe parity/mod-4: \\(179 \\equiv 3 \\pmod 4\\), and \\(7Y \\equiv 3Y \\pmod 4\\), so \\(Y\\) must be \\(\\equiv 1 \\pmod 4\\)! Among \\(\\{12, 15, 17, 19, 24\\}\\), only \\(Y = 17\\) gives \\(17 \\equiv 1 \\pmod 4\\). Check: \\(7(17) = 119 \\implies 4X = 60 \\implies \\mathbf{X = 15}\\). Pair: <strong>\\((15, 17)\\)</strong>.",
+          "ar": "بفحص الباقي على ٤ يلزم أن يعطي \\(7Y\\) باقياً ٣ أي \\(Y \\equiv 1 \\pmod 4\\)، وهو ما يتحقق فقط عند \\(Y = 17\\)، وبالتعويض ينتج <strong>\\(X = 15\\)</strong>؛ إذن الزوج <strong>(١٥، ١٧)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 — Combined Work & Speed Difference",
+          "ar": "مثال محلول ٦.٤ — فرق السرعتين مع تساوي الناتج"
+        },
+        "problem": {
+          "en": "Two pumps fill a 360-gallon tank. Pump 1 delivers \\(R_1\\) gal/min and Pump 2 delivers \\(R_2 = R_1 + 6\\) gal/min; together they fill the tank in 12 minutes. Select \\((R_1, R_2)\\) from \\(\\{10, 12, 14, 18, 20\\}\\).",
+          "ar": "تملأ مضختان خزاناً سعته ٣٦٠ جالوناً في ١٢ دقيقة، حيث معدل الثانية \\(R_2 = R_1 + 6\\). اختر \\((R_1, R_2)\\) من \\(\\{10, 12, 14, 18, 20\\}\\)."
+        },
+        "solution": {
+          "en": "Combined rate \\(= 360 / 12 = 30\\) gal/min. Since \\(R_1 + (R_1 + 6) = 30\\), we obtain \\(2R_1 = 24 \\implies \\mathbf{R_1 = 12},\\; \\mathbf{R_2 = 18}\\).",
+          "ar": "المعدل المشترك \\(360/12 = 30\\) جالوناً/دقيقة، وبحل \\(2R_1 + 6 = 30\\) ينتج <strong>\\(R_1 = 12\\) و\\(R_2 = 18\\)</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.5 — Non-Quantitative Conditional Logic TPA",
+          "ar": "مثال محلول ٦.٥ — التحليل ثنائي الأجزاء في المنطق الشرطي"
+        },
+        "problem": {
+          "en": "Rule: \"Every project that uses Cloud Hosting must pass Audit; no project without Encryption passes Audit.\" Suppose Project Z passed Audit and another Project W did NOT pass Audit. Select one fact that <strong>Must Be True of Z</strong> and one that <strong>Must Be True of W</strong>.",
+          "ar": "قاعدة: كل مشروع يستخدم الاستضافة السحابية يجتاز التدقيق، ولا يجتاز التدقيق أي مشروع دون تشفير. إذا اجتاز المشروع Z التدقيق ولم يجتزه المشروع W، اختر ما يلزم منطقياً لكل منهما. <div class=\"cs-en-quote\" dir=\"ltr\" lang=\"en\">Candidates: Uses Cloud Hosting | Uses Encryption | Does NOT use Cloud Hosting | Lacks Encryption</div>"
+        },
+        "solution": {
+          "en": "Since Project Z passed Audit and no project without Encryption passes, Z <strong>Must Use Encryption</strong> (contrapositive of \"no unencrypted passes\"). Since Project W did NOT pass Audit, by contrapositive of \"Cloud -> Audit\", W <strong>Does NOT use Cloud Hosting</strong>.",
+          "ar": "بما أن Z اجتاز التدقيق ولا اجتياز دون تشفير، فيلزم أن <strong>Z يستخدم التشفير</strong>؛ وبما أن W لم يجتز التدقيق فبعكس النقيض للشرط الأول يلزم أن <strong>W لا يستخدم الاستضافة السحابية</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.1: Candidate integers are \\(\\{6, 8, 10, 14, 18\\}\\). Select \\((X, Y)\\) satisfying \\(X + Y = 22\\) and \\(X \\cdot Y = 112\\) with \\(X \\lt Y\\).",
+          "ar": "تمرين ٦.١: من القائمة \\(\\{6, 8, 10, 14, 18\\}\\) اختر \\((X, Y)\\) بحيث \\(X+Y=22\\) و\\(XY=112\\) مع \\(X \\lt Y\\)."
+        },
+        "solution": {
+          "en": "Pairs summing to 22: \\((8, 14)\\). Check product: \\(8 \\times 14 = 112\\). Enforcing \\(X \\lt Y\\) yields <strong>\\(X = 8, Y = 14\\)</strong>.",
+          "ar": "الزوج الوحيد مجموعه ٢٢ وحاصل ضربه ١١٢ مع \\(X \\lt Y\\) هو <strong>\\(X = 8, Y = 14\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find pairs in {6, 8, 10, 14, 18} summing to 22.",
+            "ar": "أوجد الأزواج التي مجموعها ٢٢."
+          },
+          {
+            "en": "Multiply 8 × 14 to verify 112.",
+            "ar": "تحقق من حاصل الضرب ١١٢."
+          },
+          {
+            "en": "Assign smaller value to X.",
+            "ar": "عيّن القيمة الأصغر للمتغير X."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.2: Plan 1 costs \\$500 + \\$9/item and Plan 2 costs \\$260 + \\$15/item. From \\(\\{35, 40, 45, 780, 860, 920\\}\\), find break-even quantity \\(X\\) and tied cost \\(Y\\).",
+          "ar": "تمرين ٦.٢: الخطة ١ تكلف ٥٠٠ + ٩ لكل قطعة، والخطة ٢ تكلف ٢٦٠ + ١٥ لكل قطعة. اختر كمية التعادل \\(X\\) والتكلفة المشتركة \\(Y\\) من \\(\\{35, 40, 45, 780, 860, 920\\}\\)."
+        },
+        "solution": {
+          "en": "\\(X = (500 - 260)/(15 - 9) = 240 / 6 = \\mathbf{40}\\). Cost \\(Y = 500 + 9(40) = \\mathbf{\\$860}\\).",
+          "ar": "كمية التعادل \\(X = 240/6 = \\mathbf{40}\\) قطعة، والتكلفة المشتركة \\(Y = 500 + 360 = \\mathbf{860}\\) دولاراً."
+        },
+        "hints": [
+          {
+            "en": "Compute fixed cost difference 500 - 260.",
+            "ar": "اطرح التكلفة الثابتة ٢٦٠ من ٥٠٠."
+          },
+          {
+            "en": "Divide by variable margin difference 15 - 9.",
+            "ar": "اقسم على فرق المتغير ٦."
+          },
+          {
+            "en": "Evaluate 500 + 9(40).",
+            "ar": "احسب التكلفة الكلية عند ٤٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.3: A portfolio allocates \\(A\\) percent to Bonds (4% return) and \\(B\\) percent to Equities (10% return), with \\(A + B = 100\\) and blended return 7.6%. Choose \\((A, B)\\) from \\(\\{30, 40, 50, 60, 70\\}\\).",
+          "ar": "تمرين ٦.٣: محفظة توزع \\(A\\%\\) للسندات بعائد ٤٪ و\\(B\\%\\) للأسهم بعائد ١٠٪ ليصبح العائد الكلي ٧٫٦٪. اختر \\((A, B)\\) من \\(\\{30, 40, 50, 60, 70\\}\\)."
+        },
+        "solution": {
+          "en": "Seesaw distances from 7.6%: Bonds are 3.6 away, Equities are 2.4 away -> \\(A : B = 2.4 : 3.6 = 2 : 3\\). Splitting 100 gives <strong>\\(A = 40, B = 60\\)</strong>.",
+          "ar": "نسبة الأرجوحة \\(2.4 : 3.6 = 2 : 3\\)، ومن الإجمالي ١٠٠ ينتج <strong>\\(A = 40, B = 60\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Use A + B = 100.",
+            "ar": "استفد من أن المجموع ١٠٠."
+          },
+          {
+            "en": "Compute distances |7.6 - 4| and |10 - 7.6|.",
+            "ar": "احسب البعدين عن ٧٫٦٪."
+          },
+          {
+            "en": "Allocate in inverse ratio 2:3.",
+            "ar": "وزّع النسبة المئوية بنسبة ٢:٣."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.4: From candidates \\(\\{5, 9, 11, 13, 16\\}\\), pick \\((X, Y)\\) such that \\(X^2 - Y^2 = 88\\).",
+          "ar": "تمرين ٦.٤: من القائمة \\(\\{5, 9, 11, 13, 16\\}\\) اختر \\((X, Y)\\) بحيث \\(X^2 - Y^2 = 88\\)."
+        },
+        "solution": {
+          "en": "Factor \\((X + Y)(X - Y) = 88\\). Testing candidate sums/differences gives \\(X = 13, Y = 9\\): \\(13^2 - 9^2 = 169 - 81 = \\mathbf{88}\\).",
+          "ar": "بالتحليل \\((13+9)(13-9) = 22 \\times 4 = 88\\)، إذن الزوج الصحيح <strong>\\(X = 13, Y = 9\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Factor X² - Y² = (X + Y)(X - Y).",
+            "ar": "حلل الفرق بين مربعين."
+          },
+          {
+            "en": "Observe 22 × 4 = 88.",
+            "ar": "ابحث عن عاملين حاصل ضربهما ٨٨."
+          },
+          {
+            "en": "Verify 13² - 9² = 169 - 81.",
+            "ar": "تأكد بحساب ١٦٩ ناقص ٨١."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.5: A contractor produces \\(X\\) units at \\$18/unit revenue and \\$11/unit cost with \\$490 fixed overhead. Select break-even units \\(X\\) and profit \\(Y\\) at \\(X + 25\\) units from \\(\\{55, 70, 85, 140, 175, 210\\}\\).",
+          "ar": "تمرين ٦.٥: مصنع يبيع الوحدة بـ ١٨ دولاراً بتكلفة متغيرة ١١ دولاراً وتكلفة ثابتة ٤٩٠ دولاراً. اختر حجم التعادل \\(X\\) والربح \\(Y\\) عند إنتاج \\(X+25\\) وحدة من \\(\\{55, 70, 85, 140, 175, 210\\}\\)."
+        },
+        "solution": {
+          "en": "Unit margin \\(= 18 - 11 = \\$7\\). Break-even \\(X = 490 / 7 = \\mathbf{70}\\) units. Beyond break-even, 25 extra units generate profit \\(Y = 25 \\times 7 = \\mathbf{\\$175}\\).",
+          "ar": "هامش الوحدة ٧ دولارات، فنقطة التعادل \\(490/7 = \\mathbf{70}\\) وحدة، والربح عند ٢٥ وحدة إضافية \\(25 \\times 7 = \\mathbf{175}\\) دولاراً."
+        },
+        "hints": [
+          {
+            "en": "Find contribution margin 18 - 11 = $7/unit.",
+            "ar": "اطرح ١١ من ١٨ لإيجاد هامش الوحدة."
+          },
+          {
+            "en": "Divide 490 by 7 for X.",
+            "ar": "اقسم ٤٩٠ على ٧ لإيجاد X."
+          },
+          {
+            "en": "Multiply 25 extra units by $7.",
+            "ar": "اضرب ٢٥ وحدة إضافية في ٧."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.6: Two printers print 60 pages/min (Printer P) and \\(Q\\) pages/min together to finish 1,200 pages in 8 minutes. Select \\(Q\\) and the time \\(T\\) for Printer Q alone to print 1,200 pages from \\(\\{12, 13.3, 15, 75, 90\\}\\).",
+          "ar": "تمرين ٦.٦: تطبع الطابعة P بمعدل ٦٠ صفحة/دقيقة ومع الطابعة Q تنجزان ١٢٠٠ صفحة في ٨ دقائق. اختر معدل Q وزمن إنجازها ١٢٠٠ صفحة منفردة من \\(\\{12, 13.3, 15, 75, 90\\}\\)."
+        },
+        "solution": {
+          "en": "Combined rate \\(= 1200 / 8 = 150\\) pages/min, so \\(Q = 150 - 60 = \\mathbf{90}\\) pages/min. Alone time \\(T = 1200 / 90 = \\frac{40}{3} \\approx \\mathbf{13.3\\text{ min}}\\).",
+          "ar": "المعدل المشترك ١٥٠ صفحة/دقيقة، فيكون معدل \\(Q = 150 - 60 = \\mathbf{90}\\)، وزمنها وحدها \\(1200/90 \\approx \\mathbf{13.3}\\) دقيقة."
+        },
+        "hints": [
+          {
+            "en": "Compute combined rate 1200 / 8.",
+            "ar": "اقسم ١٢٠٠ على ٨ لإيجاد المعدل المشترك."
+          },
+          {
+            "en": "Subtract 60 to isolate Q.",
+            "ar": "اطرح ٦٠ لإيجاد معدل الطابعة الثانية."
+          },
+          {
+            "en": "Divide 1200 by Q for standalone time.",
+            "ar": "اقسم ١٢٠٠ على معدل Q."
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Multi-Source Reasoning — Dual-Tab Synthesis",
+            "chapterId": "gmatdi-multi-source",
+            "trackId": "gmatdi"
+          },
+          {
+            "label": "Two-Part & MSR Overview (GMAT)",
+            "chapterId": "gmat-two-part-msr",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Two-Part Analysis"
+    ],
+    "enabled": true
+  }
+}

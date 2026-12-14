@@ -15,15 +15,31 @@ from verify_bank_sympy import compute_educator_hash, verify_item  # noqa: E402
 from latex_sympy import expressions_equal, latex_to_sympy  # noqa: E402
 
 DOMAINS = {
-    'gmat-about': 'GMAT Focus Strategy & Format',
+    'gmat-about': 'GMAT QR Strategy & Scoring',
     'gmat-number-properties': 'Arithmetic & Number Properties',
     'gmat-percents-ratios-rates': 'Percents, Ratios & Rates',
-    'gmat-algebra-equations': 'Algebra, Exponents & Inequalities',
+    'gmat-algebra-equations': 'Linear & Quadratic Algebra',
+    'gmat-exponents-roots': 'Exponents, Radicals & Factoring',
+    'gmat-inequalities-abs': 'Inequalities & Absolute Value',
     'gmat-functions-sequences': 'Functions, Coordinate Plane & Sequences',
+    'gmat-word-problems-sets': 'Word Problems, Rates & Sets',
     'gmat-counting-probability-stats': 'Counting, Probability & Statistics',
-    'gmat-data-sufficiency': 'Data Sufficiency',
-    'gmat-table-graphics-di': 'Table & Graphics Interpretation',
-    'gmat-two-part-msr': 'Two-Part & Multi-Source Reasoning',
+    'gmatdi-about': 'DI Format, Calculator & Scoring',
+    'gmatdi-ds-algebra': 'DS — Algebra & Functions',
+    'gmatdi-ds-number-ineq': 'DS — Number Properties & Inequalities',
+    'gmatdi-ds-word-stats': 'DS — Word Problems & Statistics',
+    'gmatdi-table-analysis': 'Table Analysis',
+    'gmatdi-graphics-interp': 'Graphics Interpretation',
+    'gmatdi-two-part': 'Two-Part Analysis',
+    'gmatdi-multi-source': 'Multi-Source Reasoning',
+    'gmatvr-about': 'Verbal Format & Argument Anatomy',
+    'gmatvr-cr-structure-boldface': 'CR — Structure & Boldface',
+    'gmatvr-cr-assumptions': 'CR — Assumptions',
+    'gmatvr-cr-strengthen-weaken': 'CR — Strengthen, Weaken & Evaluate',
+    'gmatvr-cr-paradox-flaws': 'CR — Paradox, Flaws & Inference',
+    'gmatvr-rc-main-purpose': 'RC — Main Idea & Structure',
+    'gmatvr-rc-inference-detail': 'RC — Inference & Evidence',
+    'gmatvr-rc-business-science': 'RC — Business, Science & Data Claims',
 }
 
 ORGS = [
@@ -241,9 +257,10 @@ def _fig_sig(q: dict) -> str | None:
         fns = ';'.join(str(fn.get('fn') if isinstance(fn, dict) else fn) for fn in (f.get('fns') or []))
         pts = ';'.join(f"{p.get('x')},{p.get('y')}" for p in (f.get('points') or []))
         return f'fn:{fns}:{pts}'
-    if t in ('bar', 'bar_chart'):
-        if f.get('data'):
-            return 'bar:' + ','.join(f"{d.get('label')}:{d.get('val') if d.get('val') is not None else d.get('value')}" for d in f['data'])
+    if t in ('bar', 'bars', 'bar_chart'):
+        items_b = f.get('data') or f.get('bars')
+        if items_b:
+            return 'bar:' + ','.join(f"{d.get('label')}:{d.get('val') if d.get('val') is not None else d.get('value')}" for d in items_b)
         return 'bar:' + ','.join(f.get('labels') or []) + ':' + ','.join(str(v) for v in (f.get('values') or []))
     if t == 'scatter':
         pts = f.get('pts') or f.get('points') or []
@@ -441,13 +458,15 @@ def make_item(
     hints_ar: list[str],
     sympy_cert: str | None = None,
     figure: dict | None = None,
+    track_prefix: str = 'gmat',
+    figure_ar: dict | None = None,
 ) -> dict:
     assert 0 <= answer < 4
     assert len(choices) == 4 and len(set(choices)) == 4, f'Duplicate choices at #{idx}: {choices}'
     assert len(hints) == 3 and len(hints_ar) == 3
 
     item = {
-        'id': f'gmat-{idx:04d}',
+        'id': f'{track_prefix}-{idx:04d}',
         'type': 'mcq',
         'domain': DOMAINS[topic_id],
         'topic_id': topic_id,
@@ -455,7 +474,7 @@ def make_item(
         'difficulty': difficulty,
         'calc': bool(calc),
         'irt': irt_for(difficulty, idx),
-        'educational_aim': f'Build GMAT Focus Edition mastery in {DOMAINS[topic_id]} with rigorous quantitative and data reasoning.',
+        'educational_aim': f'Build GMAT Focus Edition mastery in {DOMAINS[topic_id]} with rigorous exam reasoning.',
         'exam_archetype': f'GMAT Focus — {DOMAINS[topic_id]}',
         'text': text_en,
         'text_ar': text_ar,
@@ -469,6 +488,8 @@ def make_item(
     }
     if figure is not None:
         item['figure'] = figure
+        if figure_ar is not None:
+            item['figure_ar'] = figure_ar
 
     use_sympy = False
     if sympy_cert:

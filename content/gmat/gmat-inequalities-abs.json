@@ -1,0 +1,657 @@
+{
+  "id": "gmat-inequalities-abs",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Inequalities, Absolute Value & Quadratic Sign Charts",
+    "ar": "المتباينات والقيمة المطلقة ومخططات الإشارة التربيعية"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📐",
+    "category": "Quantitative Reasoning · Inequalities & Moduli",
+    "weightBadge": "~12% of QR · No Calc",
+    "topics": [
+      "Absolute Value Distance Geometry",
+      "Sign-Flip Variable Pitfalls",
+      "Polynomial Critical Points",
+      "Squaring Inequality Safe Zones"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Distance Interpretation of Absolute Value:</strong> Viewing \\(|x - c| \\le r\\) as \"the distance between \\(x\\) and \\(c\\) on the number line is at most \\(r\\)\" unfolds the inequality instantaneously into \\(c - r \\le x \\le c + r\\). When solving symmetric two-modulus equations \\(|x - a| = |x - b|\\), the unique solution is simply the midpoint \\(x = \\frac{a + b}{2}\\).</p>",
+          "ar": "<p><strong>التفسير الهندسي للقيمة المطلقة كمسافة:</strong> قراءة \\(|x - c| \\le r\\) بأنها المسافة عن المركز \\(c\\) تحوّل المتباينة فوراً إلى \\(c - r \\le x \\le c + r\\)، وحل المعادلة \\(|x - a| = |x - b|\\) هو نقطة المنتصف \\(\\frac{a+b}{2}\\) مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Double-Ended Modulus Unfolding",
+          "ar": "● فك متباينة القيمة المطلقة"
+        },
+        "body": {
+          "en": "<p>For \\(r \\gt 0\\), \\(|u| \\lt r \\iff -r \\lt u \\lt r\\) (AND), whereas \\(|u| \\gt r \\iff u \\lt -r\\) OR \\(u \\gt r\\) (split outside tails).</p>",
+          "ar": "<p>تُفك \\(|u| \\lt r\\) كفترة محصورة واحدة، بينما تنقسم \\(|u| \\gt r\\) إلى ذيلين خارجيين.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "numberline",
+          "title": "Split Solution Region: |x - 2| ≥ 4",
+          "min": -5,
+          "max": 9,
+          "intervals": [
+            {
+              "from": -5,
+              "to": -2,
+              "openStart": false,
+              "openEnd": false,
+              "color": "var(--fig-indigo)"
+            },
+            {
+              "from": 6,
+              "to": 9,
+              "openStart": false,
+              "openEnd": false,
+              "color": "var(--fig-indigo)"
+            }
+          ],
+          "points": [
+            {
+              "val": -2,
+              "label": "-2"
+            },
+            {
+              "val": 2,
+              "label": "center 2"
+            },
+            {
+              "val": 6,
+              "label": "6"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Interpreting \\(|x - c| \\ge r\\) geometrically as distance from center \\(c = 2\\) immediately splits the line at \\(2 - 4 = -2\\) and \\(2 + 4 = 6\\) without tedious case bashing.",
+          "ar": "التفسير الهندسي للقيمة المطلقة كمسافة عن المركز ٢ يحدد الحدين \\(-2\\) و\\(6\\) فوراً دون خطوات جبرية طويلة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Adding Inequalities Safely &amp; Finding Min/Max Bounds:</strong> You may add two inequalities ONLY when they point in the exact same direction. To find extremes of \\(x - y\\) given \\(a \\le x \\le b\\) and \\(c \\le y \\le d\\), multiply the second inequality by \\(-1\\) (which reverses its bounds to \\(-d \\le -y \\le -c\\)) BEFORE adding cleanly to get \\(a - d \\le x - y \\le b - c\\).</p>",
+          "ar": "<p><strong>الجمع الآمن للمتباينات وتحديد المدى:</strong> تُجمع المتباينات عندما تتحد في الاتجاه فقط؛ ولإيجاد أكبر أو أصغر قيمة للفرق \\(x - y\\)، اعكس متباينة \\(y\\) بالضرب في سالب واحد أولاً ثم اجمع الحدود المتوافقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Product-Sign Equivalence",
+          "ar": "📐 تكافؤ إشارة الضرب والقسمة"
+        },
+        "body": {
+          "en": "<p>For any real numbers with \\(B \\neq 0\\), \\(\\frac{A}{B} \\gt 0 \\iff A \\cdot B \\gt 0\\), turning rational sign checks into factored polynomial intervals instantly.</p>",
+          "ar": "<p>إشارة الكسر \\(A/B\\) تطابق تماماً إشارة حاصل الضرب \\(A \\cdot B\\) مع استثناء أصفار المقام.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Absolute-Value Distance & Integer Lattice Interval",
+          "ar": "⊙ مستكشف · فترة القيمة المطلقة وعدد الحلول الصحيحة"
+        },
+        "canvasId": "gmatIneqCanvas",
+        "ariaLabel": {
+          "en": "Absolute Value Inequality Interval Explorer",
+          "ar": "مستكشف متباينات القيمة المطلقة"
+        },
+        "dataPanel": {
+          "btnId": "gmatIneqDataBtn",
+          "panelId": "gmatIneqDataPanel",
+          "descId": "gmatIneqDataDesc",
+          "rowsId": "gmatIneqDataRows",
+          "caption": {
+            "en": "Boundary endpoints and enclosed integer values",
+            "ar": "طرفا الفترة وعدد الأعداد الصحيحة المحصورة"
+          },
+          "columns": [
+            {
+              "en": "Metric",
+              "ar": "المقياس"
+            },
+            {
+              "en": "Computed Value",
+              "ar": "القيمة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatIneqC",
+            "label": {
+              "en": "Center <b>\\(c =\\)</b>",
+              "ar": "المركز <b>\\(c =\\)</b>"
+            },
+            "min": -4,
+            "max": 6,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "gmatIneqCV",
+            "valueDisplay": "1",
+            "ariaLabel": {
+              "en": "Interval center c",
+              "ar": "مركز الفترة"
+            }
+          },
+          {
+            "id": "gmatIneqR",
+            "label": {
+              "en": "Radius <b>\\(r =\\)</b>",
+              "ar": "نصف القطر <b>\\(r =\\)</b>"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "gmatIneqRV",
+            "valueDisplay": "3",
+            "ariaLabel": {
+              "en": "Interval radius r",
+              "ar": "نصف القطر"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatIneqInt",
+            "label": {
+              "en": "Interval [c-r, c+r]",
+              "ar": "الفترة المغلقة"
+            },
+            "colorClass": "indigo",
+            "value": "[-2, 4]"
+          },
+          {
+            "id": "gmatIneqCnt",
+            "label": {
+              "en": "Closed Ints / Open Ints",
+              "ar": "الأعداد الصحيحة"
+            },
+            "colorClass": "amber",
+            "value": "7 / 5"
+          }
+        ],
+        "note": {
+          "en": "Remember: \\(|x - c| \\le r\\) encloses \\(2r + 1\\) integers (including endpoints), while strict \\(|x - c| \\lt r\\) encloses \\(2r - 1\\).",
+          "ar": "تضم الفترة المغلقة ذات نصف القطر الصحيح \\(2r+1\\) عدداً صحيحاً، بينما تضم المفتوحة \\(2r-1\\) فقط."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "title": "Two-Branch V-Graph Equality: y = |x - 3| vs. y = 4",
+          "xrange": [
+            -3,
+            9
+          ],
+          "yrange": [
+            -1,
+            7
+          ],
+          "fns": [
+            {
+              "fn": "Math.abs(x - 3)",
+              "color": "var(--fig-indigo)",
+              "label": "y = |x - 3|"
+            },
+            {
+              "fn": "4",
+              "color": "var(--fig-amber)",
+              "label": "y = 4"
+            }
+          ],
+          "points": [
+            {
+              "x": -1,
+              "y": 4,
+              "label": "(-1, 4)"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "label": "Vertex (3, 0)"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "label": "(7, 4)"
+            }
+          ]
+        },
+        "caption": {
+          "en": "The symmetric V-curve \\(y = |x - 3|\\) intersects horizontal threshold \\(y = 4\\) at exact mirror points \\(-1\\) and \\(7\\), whose midpoint is vertex \\(x = 3\\).",
+          "ar": "منحنى القيمة المطلقة المتناظر يقطع الخط الأفقي \\(y = 4\\) عند نقطتين متناظرتين حول الرأس \\(x = 3\\)."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Cross-Combination Min/Max Product Rule",
+          "ar": "💡 فحص زوايا الضرب الأربعة للحدود"
+        },
+        "body": {
+          "en": "<p>When \\(a \\le x \\le b\\) and \\(c \\le y \\le d\\) cross negative-positive boundaries, test all four corner products \\(\\{ac, ad, bc, bd\\}\\) to lock the true min and max of \\(xy\\).</p>",
+          "ar": "<p>عند اختلاف إشارات فترتي \\(x\\) و\\(y\\)، اختبر نواتج ضرب الأطراف الأربعة لتحديد القيمتين الصغرى والعظمى بدقة.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Rational &amp; Higher-Order Factor Sign Charts:</strong> Never multiply a rational inequality \\(\\frac{x - 3}{x + 2} > 0\\) across by the denominator! Collect all terms on the left side, mark every numerator root and denominator zero on a number line, and test sign alternation across regions (remembering even powers like \\((x - 1)^2\\) touch zero without flipping sign).</p>",
+          "ar": "<p><strong>مخططات الإشارة للمتباينات الكسرية والتربيعية:</strong> لا تضرب طرفي متباينة كسرية في المقام أبداً؛ اجمع الحدود في طرف واحد وعين أصفار البسط والمقام على خط الأعداد واختبر الإشارة لكل فترة مع الانتباه للأسس الزوجية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Subtracting Inequalities Backwards",
+          "ar": "⚠️ فخ طرح المتباينات مباشرة"
+        },
+        "body": {
+          "en": "<p>Never subtract two inequalities directly; negate and reverse one first, or pair max-first-minus-min-second for the upper bound.</p>",
+          "ar": "<p>لا تطرح متباينتين مباشرة؛ لإيجاد أعلى قيمة للفرق اطرح أصغر قيمة للثاني من أكبر قيمة للأول.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Even-Power Sign Preservation",
+          "ar": "◆ الأس الزوجي يحفظ الإشارة في الفترات"
+        },
+        "body": {
+          "en": "<p>Because \\((x - k)^2 \\ge 0\\) everywhere, factors with even multiplicity never invert the expression sign across \\(x = k\\)—check strictly whether \\(x = k\\) violates \\(\\gt 0\\) or qualifies for \\(\\ge 0\\).</p>",
+          "ar": "<p>العامل المرفوع لأس زوجي موجب دائماً ولا يعكس الإشارة عند المرور بجذره، مع فحص المساواة فقط عند الصفر.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "GMAT Inequality Operations: Safe vs. Trap Transformations",
+          "ar": "العمليات الآمنة والفخاخ الشائعة في المتباينات"
+        },
+        "columns": [
+          {
+            "en": "Operation",
+            "ar": "العملية"
+          },
+          {
+            "en": "Validity Rule",
+            "ar": "شرط الصحة"
+          },
+          {
+            "en": "Counterexample if Violated",
+            "ar": "مثال مضاد عند المخالفة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Add Same Constant",
+              "ar": "جمع ثابت للطرفين"
+            },
+            {
+              "en": "Always safe; preserves sign direction",
+              "ar": "صحيح دائماً ولا يغير اتجاه المتباينة"
+            },
+            {
+              "en": "N/A (unconditionally valid)",
+              "ar": "صحيح دون استثناء"
+            }
+          ],
+          [
+            {
+              "en": "Multiply by Variable x",
+              "ar": "الضرب في متغير"
+            },
+            {
+              "en": "Flips when x < 0; breaks if sign of x is mixed",
+              "ar": "ينقلب الاتجاه إذا كان المتغير سالباً"
+            },
+            {
+              "en": "If 4/x > 2, x = -1 makes 4 > -2? Wait 4/-1 = -4 < 2!",
+              "ar": "لحل المتباينات الكسرية انقل للطرف الآخر ووحد المقام"
+            }
+          ],
+          [
+            {
+              "en": "Square Both Sides",
+              "ar": "تربيع الطرفين"
+            },
+            {
+              "en": "Safe ONLY when both sides are guaranteed non-negative",
+              "ar": "آمن فقط إذا ضمنت أن الطرفين غير سالبين"
+            },
+            {
+              "en": "-5 < 2 squares cleanly to 25 > 4 (reversed!)",
+              "ar": "-5 < 2 تنقلب عند التربيع إلى 25 > 4"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Max/Min of Cross-Signed Differences & Products",
+          "ar": "مثال محلول ٥.١ — المدى الأعظم لحاصل الضرب عبر إشارات مختلفة"
+        },
+        "problem": {
+          "en": "If \\(-4 \\le x \\le 3\\) and \\(-2 \\le y \\le 5\\), find the minimum and maximum possible values of \\(xy\\).",
+          "ar": "إذا كان \\(-4 \\le x \\le 3\\) و\\(-2 \\le y \\le 5\\)، فما أصغر وأكبر قيمة ممكنة لـ \\(xy\\)؟"
+        },
+        "solution": {
+          "en": "Test all four boundary combinations: \\((-4)(-2) = 8\\), \\((-4)(5) = -20\\), \\((3)(-2) = -6\\), \\((3)(5) = 15\\). Minimum is <strong>\\(-20\\)</strong> and maximum is <strong>\\(15\\)</strong>.",
+          "ar": "نختبر حواصل ضرب الأطراف الأربعة: ٨، -٢٠، -٦، ١٥؛ أصغر قيمة <strong>-٢٠</strong> وأكبرها <strong>١٥</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Two-Branch Linear Modulus Equation",
+          "ar": "مثال محلول ٥.٢ — معادلة ذات قيمتين مطلقتين"
+        },
+        "problem": {
+          "en": "Find the sum of all real solutions to \\(|x - 4| = 2|x + 2|\\).",
+          "ar": "أوجد مجموع الحلول الحقيقية للمعادلة \\(|x - 4| = 2|x + 2|\\)."
+        },
+        "solution": {
+          "en": "Same sign branch: \\(x - 4 = 2x + 4 \\implies x = -8\\). Opposite sign branch: \\(x - 4 = -2x - 4 \\implies 3x = 0 \\implies x = 0\\). Sum: \\(-8 + 0 = \\mathbf{-8}\\).",
+          "ar": "الحل الأول \\(x = -8\\) والثاني \\(x = 0\\)، ومجموعهما <strong>-٨</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Rational Inequality Integers",
+          "ar": "مثال محلول ٥.٣ — حل متباينة كسرية بدون ضرب المقام"
+        },
+        "problem": {
+          "en": "How many integers \\(x\\) satisfy \\(\\frac{x - 5}{x + 2} \\le 0\\)?",
+          "ar": "كم عدداً صحيحاً يحقق المتباينة \\(\\frac{x - 5}{x + 2} \\le 0\\)؟"
+        },
+        "solution": {
+          "en": "Critical roots are \\(x = -2\\) (excluded!) and \\(x = 5\\) (included). Testing signs gives \\(-2 \\lt x \\le 5\\). Integers \\(\\{-1, 0, 1, 2, 3, 4, 5\\}\\) total <strong>7</strong>.",
+          "ar": "نستثني صفر المقام \\(x=-2\\) وندرج \\(x=5\\) فتصبح الفترة \\((-2, 5]\\)، وعدد الأعداد الصحيحة فيها <strong>٧</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Triangle Inequality on Line Segments",
+          "ar": "مثال محلول ٥.٤ — متباينة المثلث في القيمة المطلقة"
+        },
+        "problem": {
+          "en": "Find the minimum possible value of \\(|x - 3| + |x + 7|\\).",
+          "ar": "ما أصغر قيمة ممكنة للمقدار \\(|x - 3| + |x + 7|\\)؟"
+        },
+        "solution": {
+          "en": "Sum of distances from \\(x\\) to \\(-7\\) and \\(3\\) is minimized anywhere on the segment \\([-7, 3]\\) and equals the segment length: \\(3 - (-7) = \\mathbf{10}\\).",
+          "ar": "مجموع المسافتين عن النقطتين يبلغ حدّه الأدنى بينهما ويساوي المسافة الفاصلة بينهما: \\(3 - (-7) = \\mathbf{10}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Even-Multiplicity Polynomial Check",
+          "ar": "مثال محلول ٥.٥ — متباينة كثيرة حدود بعامل مكرر"
+        },
+        "problem": {
+          "en": "For what integer values of \\(x\\) is \\((x - 1)^2(x - 4)(x + 2) < 0\\)?",
+          "ar": "ما الأعداد الصحيحة التي تحقق المتباينة \\((x - 1)^2(x - 4)(x + 2) < 0\\)؟"
+        },
+        "solution": {
+          "en": "The square factor \\((x - 1)^2\\) is strictly positive everywhere except \\(x = 1\\) (where product = 0, failing \\(\\lt 0\\)). Remaining factor product \\((x - 4)(x + 2) \\lt 0\\) on \\(-2 \\lt x \\lt 4\\). Removing \\(x = 1\\) leaves \\(\\{-1, 0, 2, 3\\}\\) — <strong>4 integers</strong>.",
+          "ar": "المربع غير سالب دائماً ما عدا الصفر عند \\(x=1\\)؛ الفترة المفتوحة \\((-2, 4)\\) تضم خمسة أعداد صحيحة نطرح منها \\(x=1\\) فتتبقى <strong>٤ أعداد</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How many integers satisfy \\(|2x - 1| \\le 7\\)?",
+          "ar": "كم عدداً صحيحاً يحقق المتباينة \\(|2x - 1| \\le 7\\)؟"
+        },
+        "solution": {
+          "en": "Unfold \\(-7 \\le 2x - 1 \\le 7 \\implies -6 \\le 2x \\le 8 \\implies -3 \\le x \\le 4\\). Count: \\(4 - (-3) + 1 = \\mathbf{8}\\).",
+          "ar": "بفك المتباينة نجد \\(-3 \\le x \\le 4\\)، وعدد الأعداد الصحيحة <strong>٨</strong>."
+        },
+        "hints": [
+          {
+            "en": "Split |2x - 1| <= 7 into -7 <= 2x - 1 <= 7.",
+            "ar": "فك القيمة المطلقة إلى متباينة مزدوجة."
+          },
+          {
+            "en": "Add 1 and divide by 2.",
+            "ar": "أضف ١ واقسم على ٢."
+          },
+          {
+            "en": "Count integers from -3 to 4 inclusive.",
+            "ar": "عدّ الأعداد من -٣ إلى ٤ شاملة الطرفين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(3 < a < 8\\) and \\(2 < b < 6\\), what is the largest integer possible for \\(a - b\\)?",
+          "ar": "إذا كان \\(3 < a < 8\\) و\\(2 < b < 6\\)، فما أكبر عدد صحيح لـ \\(a - b\\)؟"
+        },
+        "solution": {
+          "en": "Strict upper bound of \\(a - b\\) is \\(8 - 2 = 6\\); since strict inequality \\(a - b < 6\\), largest integer is <strong>5</strong>.",
+          "ar": "الحد الأعلى للفرق هو \\(8 - 2 = 6\\) (فترة مفتوحة)، فأكبر عدد صحيح أقل من ٦ هو <strong>٥</strong>."
+        },
+        "hints": [
+          {
+            "en": "Find strict upper bound of a (8) minus lower bound of b (2).",
+            "ar": "اطرح الحد الأدنى للعدد b من الحد الأعلى للعدد a."
+          },
+          {
+            "en": "Check strict < inequality excludes 6.",
+            "ar": "تذكر أن المتباينة المفتوحة تستبعد ٦."
+          },
+          {
+            "en": "Select nearest integer below 6.",
+            "ar": "اختر أكبر صحيح دون ٦."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Solve for all integers \\(n\\) such that \\(n^2 < 3n\\).",
+          "ar": "ما الأعداد الصحيحة التي تحقق \\(n^2 < 3n\\)؟"
+        },
+        "solution": {
+          "en": "Factor \\(n(n - 3) < 0 \\implies 0 < n < 3\\). Integers are <strong>1 and 2</strong>.",
+          "ar": "بتحليل \\(n(n-3) < 0\\) تقع الحلول بين ٠ و٣: الأعداد <strong>١ و٢</strong>."
+        },
+        "hints": [
+          {
+            "en": "Move 3n left: n² - 3n < 0.",
+            "ar": "انقل ٣n للطرف الأيسر."
+          },
+          {
+            "en": "Do NOT divide by n directly.",
+            "ar": "لا تقسم على المتغير n."
+          },
+          {
+            "en": "Check integers inside (0, 3).",
+            "ar": "اختبر الأعداد الصحيحة بين ٠ و٣."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "For which real values is \\(\\sqrt{(x - 5)^2} = 5 - x\\)?",
+          "ar": "متى تتحقق المساواة \\(\\sqrt{(x - 5)^2} = 5 - x\\)؟"
+        },
+        "solution": {
+          "en": "Since \\(|x - 5| = 5 - x\\) iff \\(x - 5 \\le 0\\), it holds for all <strong>\\(x \\le 5\\)</strong>.",
+          "ar": "تتحقق المساواة فقط عندما يكون ما داخل القيمة المطلقة سالباً أو صفراً أي <strong>\\(x \\le 5\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Replace sqrt((x-5)²) with |x - 5|.",
+            "ar": "حوّل الجذر التربيعي للمربع إلى قيمة مطلقة."
+          },
+          {
+            "en": "Recall |u| = -u whenever u <= 0.",
+            "ar": "المطلقة تعكس الإشارة عندما تكون غير موجبة."
+          },
+          {
+            "en": "Solve x - 5 <= 0.",
+            "ar": "احسب شرط x − 5 <= 0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(x > 0\\) and \\(x + \\frac{1}{x} \\ge 2\\) holds identically, when does equality hold?",
+          "ar": "إذا كان \\(x > 0\\)، فمتى يتحقق التساوي في \\(x + \\frac{1}{x} \\ge 2\\)؟"
+        },
+        "solution": {
+          "en": "Rewrite \\((x - 1)^2 / x = 0\\), which requires uniquely <strong>\\(x = 1\\)</strong>.",
+          "ar": "بجمع الفرق \\((x-1)^2/x = 0\\) يحدث التساوي عند <strong>\\(x = 1\\)</strong> فقط."
+        },
+        "hints": [
+          {
+            "en": "Subtract 2 from both sides and combine over x.",
+            "ar": "اطرح ٢ ووحّد المقام على x."
+          },
+          {
+            "en": "Recognize numerator (x - 1)².",
+            "ar": "تعرّف على المربع الكامل في البسط."
+          },
+          {
+            "en": "Find where (x - 1)² equals zero.",
+            "ar": "حدد قيمة x التي تجعل البسط صفراً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How many integers lie in the solution to \\(1 < |x| < 5\\)?",
+          "ar": "كم عدداً صحيحاً يحقق \\(1 < |x| < 5\\)؟"
+        },
+        "solution": {
+          "en": "Both negative and positive tails qualify: \\(\\{-4,-3,-2\\}\\) and \\(\\{2,3,4\\}\\), totaling <strong>6 integers</strong>.",
+          "ar": "الحلول الصحيحة الموجبة والسالبة هي \\(\\{\\pm 2, \\pm 3, \\pm 4\\}\\) وعددها <strong>٦</strong>."
+        },
+        "hints": [
+          {
+            "en": "Remember negative integers whose magnitude lies between 1 and 5.",
+            "ar": "تذكر الأعداد السالبة بجانب الموجبة."
+          },
+          {
+            "en": "Exclude -1, 0, 1 and -5, 5.",
+            "ar": "استثنِ -1, 0, 1 وكذلك 5 و -5."
+          },
+          {
+            "en": "Count across both symmetric intervals.",
+            "ar": "عدّ القيم في الفترتين."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas & Strategy Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Modulus Distance Map",
+              "ar": "القيمة المطلقة كمسافة"
+            },
+            "value": {
+              "en": "|x - c| <= r means x is within r units of center c: [c - r, c + r].",
+              "ar": "المتباينة |x - c| <= r تعني بعد x عن المركز c لا يتجاوز r."
+            }
+          },
+          {
+            "label": {
+              "en": "Negate Variable Hazard",
+              "ar": "خطر الضرب في مجهول"
+            },
+            "value": {
+              "en": "Never cross-multiply an inequality by an unknown x; collect zero on one side.",
+              "ar": "لا تضرب متباينة في مجهول؛ انقل الحدود لطرف واحد وحلّل الإشارة."
+            }
+          },
+          {
+            "label": {
+              "en": "Interval Subtraction Rule",
+              "ar": "طرح فترات المتباينات"
+            },
+            "value": {
+              "en": "Max(x - y) = max(x) - min(y); min(x - y) = min(x) - max(y).",
+              "ar": "أكبر فرق هو أكبر قيمة للأول مطروحاً منها أصغر قيمة للثاني."
+            }
+          },
+          {
+            "label": {
+              "en": "Four-Corner Product",
+              "ar": "ضرب أطراف الفترتين"
+            },
+            "value": {
+              "en": "Check all 4 endpoints {ac, ad, bc, bd} whenever intervals cross zero.",
+              "ar": "عند تداخل الإشارات اختبر حواصل ضرب الأطراف الأربعة لتحديد المدى."
+            }
+          },
+          {
+            "label": {
+              "en": "Even-Power Critical Touch",
+              "ar": "الأس الزوجي على خط الأعداد"
+            },
+            "value": {
+              "en": "Squared factors (x - k)² stay >= 0 without flipping sign across x = k.",
+              "ar": "العوامل المربعة لا تعكس الإشارة حول جذرها عند اختبار الفترات."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Exponents, Radicals & Factoring",
+            "chapterId": "gmat-exponents-roots",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Functions, Coordinate Lines & Sequences",
+            "chapterId": "gmat-functions-sequences",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Inequalities & Absolute Value"
+    ],
+    "enabled": true
+  }
+}

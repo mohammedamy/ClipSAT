@@ -32,11 +32,11 @@
 {% set ib = testGenerator.variant == 'ib' %}
 <section class="chapter{% if isSyllabusHub %} ch-active{% endif %} testgen" id="{{ sectionId }}">
   {% if testGenerator.introText %}<p>{{ bl.text(testGenerator.introText) }}</p>{% endif %}
-  {% if trackId in ['qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','satrw','acter','estlw'] %}
+  {% if trackId in ['qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','satrw','acter','estlw','gmatdi','gmatvr','est2phys','est2chem','est2bio','act2phys','act2chem','act2bio'] %}
   <div class="cs-exam-lang-ctrl" style="margin:12px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
     <span style="font-size:.85rem;font-weight:600;color:var(--text-2,#475569)">Exam Language / لغة الاختبار:</span>
     <div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">
-      {% set _vm = (trackId in ['qudratv','pgatv','satrw','acter','estlw']) %}
+      {% set _vm = (trackId in ['qudratv','pgatv','satrw','acter','estlw','gmatvr']) %}
       <button type="button" class="cs-lt-btn{% if _vm and pageLocale == 'ar' %} active{% endif %}" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">🇸🇦 عربي فقط</button>
       <button type="button" class="cs-lt-btn{% if _vm and pageLocale != 'ar' %} active{% endif %}" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">🇬🇧 English (GAT/SAAT)</button>
       {% if not _vm %}<button type="button" class="cs-lt-btn active" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">🌐 ثنائي اللغة</button>{% endif %}
@@ -201,10 +201,60 @@
       <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
     </select>
     {% elif trackId == 'gmat' %}
-    <select id="tg-gmat-cbt-select" class="tg-cbt-paper" aria-label="Select GMAT Focus CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
-      <option value="0">{{ bl.text({"en": "GMAT™ Focus Quant & DI — Full CBT (21 QR + 20 DI · 90 min)", "ar": "GMAT™ Focus الكامل — 21 كمي + 20 تحليل بيانات (90 د)"}) }}</option>
+    <select id="tg-gmat-cbt-select" class="tg-cbt-paper" aria-label="Select GMAT Quantitative Reasoning CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "GMAT™ Focus QR — Official CBT (21 Problem Solving Qs · 45 min · No Calc)", "ar": "GMAT™ Focus الاستدلال الكمي — محاكاة رسمية (21 سؤالاً · 45 د · بدون حاسبة)"}) }}</option>
       <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
-      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (820 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (820 سؤالًا)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (420 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (420 سؤالًا)"}) }}</option>
+    </select>
+    {% elif trackId == 'gmatdi' %}
+    <select id="tg-gmatdi-cbt-select" class="tg-cbt-paper" aria-label="Select GMAT Data Insights CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "GMAT™ Focus Data Insights — Official CBT (20 Qs · 45 min · Calculator)", "ar": "GMAT™ Focus تحليل البيانات — محاكاة رسمية (20 سؤالاً · 45 د · بالحاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (400 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (400 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'gmatvr' %}
+    <select id="tg-gmatvr-cbt-select" class="tg-cbt-paper" aria-label="Select GMAT Verbal Reasoning CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "GMAT™ Focus Verbal — Official CBT (23 CR/RC Qs · 45 min · No Calc)", "ar": "GMAT™ Focus الاستدلال اللفظي — محاكاة رسمية (23 سؤالاً · 45 د · بدون حاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (460 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (460 سؤالًا)"}) }}</option>
+    </select>
+    {% elif trackId == 'est2phys' %}
+    <select id="tg-est2phys-cbt-select" class="tg-cbt-paper" aria-label="Select EST II Physics CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST II Physics — Full CBT (60 Qs · 60 min · Scientific Calc)", "ar": "EST II الفيزياء — محاكاة كاملة (60 سؤالًا · 60 د · حاسبة علمية)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'est2chem' %}
+    <select id="tg-est2chem-cbt-select" class="tg-cbt-paper" aria-label="Select EST II Chemistry CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST II Chemistry — Standard CBT (60 Qs · 60 min · Calc & Periodic Table)", "ar": "EST II الكيمياء — محاكاة رسمية (60 سؤالًا · 60 د · الحاسبة والجدول الدوري)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "EST II Chemistry — Extended Benchmark (85 Qs · 60 min)", "ar": "EST II الكيمياء — الوضع الموسّع (85 سؤالًا · 60 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'est2bio' %}
+    <select id="tg-est2bio-cbt-select" class="tg-cbt-paper" aria-label="Select EST II Biology CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "EST II Biology — Standard CBT (60 Qs · 60 min · No Calculator)", "ar": "EST II الأحياء — محاكاة رسمية (60 سؤالًا · 60 د · بدون حاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "EST II Biology — Extended Benchmark (80 Qs · 60 min)", "ar": "EST II الأحياء — الوضع الموسّع (80 سؤالًا · 60 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'act2phys' %}
+    <select id="tg-act2phys-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Physics CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT 2 Physics — Two-Session CBT (38 + 38 = 76 Qs · 90 min · Calculator)", "ar": "ACT 2 الفيزياء — محاكاة الجلستين (76 سؤالًا · 90 د · بالحاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Sessions CBT — Model Papers 1–20 (760 Qs)", "ar": "20 نموذج جلسة CBT — النماذج 1–20 (760 سؤالًا)"}) }}</option>
+    </select>
+    {% elif trackId == 'act2chem' %}
+    <select id="tg-act2chem-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Chemistry CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT 2 Chemistry — Two-Session CBT (76 Qs · 90 min · Calc & Periodic Table)", "ar": "ACT 2 الكيمياء — محاكاة الجلستين (76 سؤالًا · 90 د · الجدول الدوري)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Sessions CBT — Model Papers 1–20 (760 Qs)", "ar": "20 نموذج جلسة CBT — النماذج 1–20 (760 سؤالًا)"}) }}</option>
+    </select>
+    {% elif trackId == 'act2bio' %}
+    <select id="tg-act2bio-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Biology CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "ACT 2 Biology — Two-Session CBT (76 Qs · 90 min · No Calculator)", "ar": "ACT 2 الأحياء — محاكاة الجلستين (76 سؤالًا · 90 د · بدون حاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "20 Practice Sessions CBT — Model Papers 1–20 (760 Qs)", "ar": "20 نموذج جلسة CBT — النماذج 1–20 (760 سؤالًا)"}) }}</option>
     </select>
     {% endif %}
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>

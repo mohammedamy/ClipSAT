@@ -1,0 +1,664 @@
+{
+  "id": "est2chem-stoichiometry-moles",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Mole Calculations, Empirical Formulas, Limiting Reactants & Yield",
+    "ar": "حسابات المول والصيغ الأولية والمادة المحددة والمردود المئوي"
+  },
+  "railLabel": {
+    "en": "3. Stoichiometry & Moles",
+    "ar": "٣. المول والتفاعلات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "EST II Chemistry — كيمياء EST II",
+    "badges": [
+      "Ch.3 Stoichiometry",
+      "EST II Chemistry"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Quantitative Chemical Accounting:</strong> EST II stoichiometry evaluates Avogadro particle scaling, multi-step gravimetric conversions, empirical/molecular formula determination from combustion or mass percents, hydrated salt water ratios, limiting-reactant excess leftover tracking, and percent yield calculations.</p>",
+          "ar": "<p><strong>المحاسبة الكيميائية الكمية:</strong> يركز الفصل الثالث في EST II على عدد أفوجادرو وتحويلات الكتلة والمول واستنتاج الصيغ الأولية والجزيئية من النسب الكتلية ومن احتراق الهيدروكربونات وحساب المادة المحددة والفائض المتبقي والمردود المئوي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Central Stoichiometry Bridge & Yield Equations",
+          "ar": "● جسر المولات ومعادلات النقاء والمردود"
+        },
+        "body": {
+          "en": "<ul><li><strong>Mole Interconversions:</strong> \\(n = \\frac{m}{M} = \\frac{N}{6.02\\times 10^{23}} = C_{\\text{M}}\\cdot V_{\\text{L}}\\); compare substances strictly via balanced mole coefficients.</li><li><strong>Hydrate Formula Deduction:</strong> Heat hydrate to constant dry anhydrous mass; water loss mass divided by 18.02 g/mol yields hydration number \\(x = \\frac{n_{\\text{H}_2\\text{O}}}{n_{\\text{anhydrous}}}\\).</li><li><strong>Yield &amp; Excess Tracker:</strong> Limiting reactant gives smallest \\(n_{\\text{avail}} / \\text{coeff}\\); remaining excess equals \\(n_{\\text{init}} - n_{\\text{consumed}}\\).</li></ul>",
+          "ar": "<ul><li><strong>التحويلات المولية:</strong> \\(n = m/M = N/N_A = M\\cdot V\\) ولا تُقارن المواد إلا بعد التحويل إلى مولات.</li><li><strong>صيغة الملح المتهدرت:</strong> كتلة الماء المفقود بالتسخين مقسومة على ١٨ تعطينا مولات الماء المرافقة لكل مول من الملح الجاف.</li><li><strong>المردود المئوي:</strong> النسبة المئوية للمردود الفعلي إلى المردود النظري المحسوب من المادة المحددة.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "pie",
+          "title": "EST II Stoichiometry Question Distribution",
+          "slices": [
+            {
+              "label": "Limiting & Yield",
+              "value": 35
+            },
+            {
+              "label": "Empirical / Hydrate",
+              "value": 25
+            },
+            {
+              "label": "Mole-Mass-Gas",
+              "value": 25
+            },
+            {
+              "label": "Balancing / Net Ionic",
+              "value": 15
+            }
+          ]
+        },
+        "caption": {
+          "en": "Limiting-reactant calculations and empirical formula deduction account for 60% of EST II stoichiometry marks.",
+          "ar": "تشكل حسابات المادة المحددة واستنتاج الصيغ الكيميائية نحو ٦٠٪ من أسئلة الحسابات الكيميائية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Decimal Mole Ratios to Whole Integers:</strong> After dividing element moles by the smallest mole entry, recognize classic fractional tails before rounding: \\(\\cdot 50 \\times 2\\), \\(\\cdot 33 / \\cdot 67 \\times 3\\), \\(\\cdot 25 / \\cdot 75 \\times 4\\), and \\(\\cdot 20 / \\cdot 40 \\times 5\\).</p>",
+          "ar": "<p><strong>تحويل النسب الكسرية إلى أعداد صحيحة:</strong> عند ظهور كسور مثل ٠٫٥ اضرب في ٢، وعند ٠٫٣٣ أو ٠٫٦٧ اضرب في ٣، وعند ٠٫٢٥ أو ٠٫٧٥ اضرب في ٤ لضبط الصيغة الأولية بأعداد صحيحة دقيقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Combustion CₓHᵧO_z Oxygen Conservation Rule",
+          "ar": "📐 قاعدة تتبع الأكسجين في تحليل الاحتراق الكامل"
+        },
+        "body": {
+          "en": "<p>Because excess \\(\\text{O}_2\\) gas supplies most product oxygen, compute \\(m_{\\text{C}}\\) from \\(\\text{CO}_2\\) and \\(m_{\\text{H}}\\) from \\(\\text{H}_2\\text{O}\\) first, then find sample oxygen by subtraction: \\(m_{\\text{O}} = m_{\\text{sample}} - (m_{\\text{C}} + m_{\\text{H}})\\).</p>",
+          "ar": "<p>لأن الأكسجين الجوي فائض أثناء الاحتراق، يُحسب الكربون من \\(\\text{CO}_2\\) والهيدروجين من \\(\\text{H}_2\\text{O}\\) أولاً، ثم نطرح مجموع كتلتيهما من كتلة العينة الكلية لاستخراج كتلة أكسجين العينة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Limiting Reactant, Theoretical Yield & Excess Leftover",
+          "ar": "⊙ مستكشف · المادة المحددة والمردود النظري والفائض المتبقي"
+        },
+        "canvasId": "est2chemStoichCanvas",
+        "ariaLabel": {
+          "en": "Interactive limiting reactant stoichiometry bench",
+          "ar": "مستكشف تفاعلي لحساب المادة المحددة والمردود الفائض"
+        },
+        "dataPanel": {
+          "btnId": "est2chemStoichDataBtn",
+          "panelId": "est2chemStoichDataPanel",
+          "descId": "est2chemStoichDataDesc",
+          "rowsId": "est2chemStoichDataRows",
+          "caption": {
+            "en": "Molar reactants for Fe₂O₃ + 3 CO -> 2 Fe + 3 CO₂",
+            "ar": "حسابات اختزال أكسيد الحديد بأول أكسيد الكربون"
+          },
+          "columns": [
+            {
+              "en": "Stoichiometric Output",
+              "ar": "المخرج الكيميائي"
+            },
+            {
+              "en": "Molar Result",
+              "ar": "القيمة المولية"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "est2chemStoichA",
+            "label": {
+              "en": "Moles of <b>\\(\\text{Fe}_2\\text{O}_3\\)</b>",
+              "ar": "مولات <b>\\(\\text{Fe}_2\\text{O}_3\\)</b>"
+            },
+            "min": 1,
+            "max": 8,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "est2chemStoichAV",
+            "valueDisplay": "3 mol",
+            "ariaLabel": {
+              "en": "Initial iron(III) oxide",
+              "ar": "مولات أكسيد الحديد"
+            }
+          },
+          {
+            "id": "est2chemStoichB",
+            "label": {
+              "en": "Moles of <b>\\(\\text{CO}\\)</b>",
+              "ar": "مولات <b>\\(\\text{CO}\\)</b>"
+            },
+            "min": 1,
+            "max": 18,
+            "value": 7,
+            "step": 1,
+            "valueDisplayId": "est2chemStoichBV",
+            "valueDisplay": "7 mol",
+            "ariaLabel": {
+              "en": "Initial carbon monoxide",
+              "ar": "مولات أول أكسيد الكربون"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "est2chemStoichLim",
+            "label": {
+              "en": "Limiting Reagent",
+              "ar": "المادة المحددة"
+            },
+            "colorClass": "indigo",
+            "value": "CO (ratio 7/3 < 3)"
+          },
+          {
+            "id": "est2chemStoichProd",
+            "label": {
+              "en": "Theoretical Fe",
+              "ar": "الحديد الناتج"
+            },
+            "colorClass": "amber",
+            "value": "4.67 mol Fe"
+          },
+          {
+            "id": "est2chemStoichRem",
+            "label": {
+              "en": "Excess Leftover",
+              "ar": "الفائض المتبقي"
+            },
+            "value": "0.67 mol Fe₂O₃"
+          }
+        ],
+        "note": {
+          "en": "Compare quotients n(Fe₂O₃)/1 vs n(CO)/3; the smaller normalized mole quotient sets maximum iron yield.",
+          "ar": "اقسم مولات كل متفاعل على معامله في المعادلة الموزونة لتحديد المادة التي تنفد أولاً وكمية المتبقي من الفائض."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Yield Curve: Actual Mass Produced vs Theoretical Limit (80% Yield)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            10
+          ],
+          "fns": [
+            "0.8*x"
+          ],
+          "pts": [
+            [
+              2,
+              1.6
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              10,
+              8
+            ]
+          ],
+          "square": true
+        },
+        "caption": {
+          "en": "With fixed 80% reaction efficiency, actual isolated product scales proportionally along slope 0.80 below the ideal theoretical line.",
+          "ar": "عند كفاءة تفاعل ٨٠٪ يتناسب الناتج الفعلي خطياً بميل ٠٫٨٠ أسفل منحنى الناتج النظري المثالي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Net Ionic Equations &amp; Solubility Rules:</strong> Always dissociate strong soluble electrolytes (all Group 1, \\(\\text{NH}_4^+\\), \\(\\text{NO}_3^-\\), \\(\\text{ClO}_4^-\\), \\(\\text{CH}_3\\text{COO}^-\\) salts) while keeping precipitates, weak acids, pure liquids (\\(\\text{H}_2\\text{O}\\)), and gases intact.</p>",
+          "ar": "<p><strong>المعادلة الأيونية الصافية:</strong> تفكك الأملاح الذائبة والإلكتروليتات القوية إلى أيونات وتُشطب الأيونات المتفرجة، بينما تبقى الرواسب والأحماض الضعيفة والغازات والماء بصورتها الجزيئية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ EST II Trap: Mistaking Hydrate Water Mass for Pure Salt",
+          "ar": "⚠️ تنبيه مهم: إهمال ماء التبلور في حساب الكتلة المولية"
+        },
+        "body": {
+          "en": "<p>When weighing solid \\(\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}\\), you MUST include \\(5\\times 18.02 = 90.1\\text{ g/mol}\\) inside the total molar mass (\\(\\approx 249.7\\text{ g/mol}\\)) before computing dissolved \\(\\text{Cu}^{2+}\\) moles!</p>",
+          "ar": "<p>عند وزن بلورات كبريتات النحاس المائية لا بد من جمع كتلة خمس جزيئات ماء التبلور ضمن الكتلة المولية الكلية قبل قسمة الكتلة لإيجاد المولات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Empirical Step-Up Check",
+          "ar": "◆ التحقق من الصيغة الأولية بمقارنة الكتلة المولية"
+        },
+        "body": {
+          "en": "<p>Divide experimental molar mass (from gas density or mass spectrometry peak) by empirical formula mass; round that ratio to the nearest integer multiplier \\(n\\).</p>",
+          "ar": "<p>اقسم الكتلة المولية الحقيقية على كتلة الصيغة الأولية للحصول على معامل المضاعفة الصحيح \\(n\\) الذي يضرب في كل ذرات الصيغة الأولية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Atom Balance on Both Sides",
+          "ar": "💡 راجع حفظ الكتلة كتحقق سريع"
+        },
+        "body": {
+          "en": "<p>In any balanced chemical equation, total grams consumed MUST match total grams produced (Lavoisier)—an instant sanity check on complex multi-step stoichiometry problems.</p>",
+          "ar": "<p>مجموع كتل المواد المستهلكة بالجرام يساوي دائماً مجموع كتل المواد الناتجة في أي تفاعل موزون، وهي أداة تحقق فورية من صحة الحسابات.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Molar Masses & Hydrate Stoichiometry Anchors",
+          "ar": "أشهر الكتل المولية والمركبات المرجعية في حسابات المول"
+        },
+        "columns": [
+          {
+            "en": "Compound",
+            "ar": "المركب"
+          },
+          {
+            "en": "Formula Weight (g/mol)",
+            "ar": "الكتلة المولية"
+          },
+          {
+            "en": "Common Context",
+            "ar": "الاستخدام المخبري"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "CaCO₃",
+              "ar": "كربونات الكالسيوم"
+            },
+            {
+              "en": "100.09",
+              "ar": "١٠٠٫٠٩"
+            },
+            {
+              "en": "Limestone / antacid acid neutralization",
+              "ar": "معايرة الحجر الجيري مع الأحماض"
+            }
+          ],
+          [
+            {
+              "en": "BaSO₄",
+              "ar": "كبريتات الباريوم"
+            },
+            {
+              "en": "233.39",
+              "ar": "٢٣٣٫٣٩"
+            },
+            {
+              "en": "Quantitative sulfate precipitation",
+              "ar": "ترسيب أيونات الكبريتات وزناً"
+            }
+          ],
+          [
+            {
+              "en": "CuSO₄·5H₂O",
+              "ar": "كبريتات النحاس المائية"
+            },
+            {
+              "en": "249.68",
+              "ar": "٢٤٩٫٦٨"
+            },
+            {
+              "en": "Hydrate water loss thermal assay",
+              "ar": "حساب ماء التبلور بالتسخين"
+            }
+          ],
+          [
+            {
+              "en": "C₆H₁₂O₆",
+              "ar": "الجلوكوز"
+            },
+            {
+              "en": "180.16",
+              "ar": "١٨٠٫١٦"
+            },
+            {
+              "en": "Empirical CH₂O × 6 molecular step-up",
+              "ar": "تحويل الصيغة الأولية CH₂O إلى جزيئية"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 — Empirical Formula of Hydrocarbon from Mass %",
+          "ar": "مثال محلول ٣.١ — الصيغة الأولية من النسب الكتلية"
+        },
+        "problem": {
+          "en": "A compound contains \\(80.0\\%\\) C and \\(20.0\\%\\) H by mass, with molar mass \\(30.0\\text{ g/mol}\\). Find its molecular formula.",
+          "ar": "يتكون مركب من \\(80\\%\\) كربون و\\(20\\%\\) هيدروجين وكتلته المولية \\(30\\text{ g/mol}\\). أوجد صيغته الجزيئية."
+        },
+        "solution": {
+          "en": "In 100 g: \\(n_{\\text{C}} = 80/12 = 6.67\\), \\(n_{\\text{H}} = 20/1 = 20\\). Ratio \\(20/6.67 = 3\\) gives empirical \\(\\text{CH}_3\\) (mass 15). Multiplier \\(30/15 = 2 \\Rightarrow \\mathbf{\\text{C}_2\\text{H}_6}\\).",
+          "ar": "في ١٠٠ جم: مولات الكربون ٦٫٦٧ ومولات الهيدروجين ٢٠ بنسبة ١:٣ أي الأولية \\(\\text{CH}_3\\) بكتلة ١٥، ومعامل التكرار ٣٠÷١٥ = ٢ فتكون الجزيئية \\(\\mathbf{\\text{C}_2\\text{H}_6}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 — Limiting Reactant & Leftover Excess",
+          "ar": "مثال محلول ٣.٢ — حساب المادة المحددة والفائض المتبقي"
+        },
+        "problem": {
+          "en": "React \\(5.4\\text{ g Al}\\) (27 g/mol) with \\(16.0\\text{ g O}_2\\) (32 g/mol) via \\(4\\text{Al} + 3\\text{O}_2 \\to 2\\text{Al}_2\\text{O}_3\\). Find leftover mass of excess reagent.",
+          "ar": "يتفاعل \\(5.4\\text{ g Al}\\) مع \\(16.0\\text{ g O}_2\\) لتكوين \\(\\text{Al}_2\\text{O}_3\\). احسب الكتلة المتبقية من المادة الفائضة."
+        },
+        "solution": {
+          "en": "\\(n_{\\text{Al}} = 0.20\\) (quotient 0.05); \\(n_{\\text{O}_2} = 0.50\\) (quotient 0.167). Al limits! Consumed \\(\\text{O}_2 = 0.20 \\times \\frac{3}{4} = 0.15\\text{ mol}\\), leaving \\(0.35\\text{ mol} \\times 32 = \\mathbf{11.2\\text{ g O}_2}\\).",
+          "ar": "مولات الألمنيوم ٠٫٢٠ (الأصغر نسبة فيكون محدداً) ويستهلك ٠٫١٥ مول أكسجين، فيتبقى ٠٫٣٥ مول أي \\(\\mathbf{11.2\\text{ g}}\\) أكسجين."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 — Hydrate Formula from Heating Data",
+          "ar": "مثال محلول ٣.٣ — إيجاد عدد جزيئات ماء التبلور"
+        },
+        "problem": {
+          "en": "Heating \\(2.44\\text{ g}\\) of \\(\\text{BaCl}_2\\cdot x\\text{H}_2\\text{O}\\) leaves \\(2.08\\text{ g}\\) dry \\(\\text{BaCl}_2\\) (208 g/mol). Find \\(x\\).",
+          "ar": "بتسخين \\(2.44\\text{ g}\\) من كلوريد الباريوم المتهدرت تبقى \\(2.08\\text{ g}\\) من الملح الجاف (\\(208\\text{ g/mol}\\)). أوجد قيمة \\(x\\)."
+        },
+        "solution": {
+          "en": "Water lost \\(= 2.44 - 2.08 = 0.36\\text{ g} = 0.02\\text{ mol H}_2\\text{O}\\). Anhydrous \\(\\text{BaCl}_2 = 2.08/208 = 0.01\\text{ mol}\\). Thus \\(x = 0.02/0.01 = \\mathbf{2}\\).",
+          "ar": "الماء المفقود ٠٫٣٦ جم يساوي ٠٫٠٢ مول مقابل ٠٫٠١ مول ملح جاف، إذن عدد جزيئات ماء التبلور يساوي <strong>٢</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 — Percent Yield Back-Calculation",
+          "ar": "مثال محلول ٣.٤ — حساب المردود الفعلي عند معلومية الكفاءة"
+        },
+        "problem": {
+          "en": "When \\(1.5\\text{ mol}\\) salicylic acid reacts with excess acetic anhydride at \\(80\\%\\) yield, how many moles of aspirin form (1:1)?",
+          "ar": "عند تفاعل \\(1.5\\text{ mol}\\) من حمض الساليسيليك مع فائض أنهيدريد الخليك بنسبة ناتج \\(80\\%\\)، كم مولاً من الأسبرين يتكون؟"
+        },
+        "solution": {
+          "en": "Theoretical yield = \\(1.5\\text{ mol}\\). Actual yield \\(= 1.5 \\times 0.80 = \\mathbf{1.20\\text{ mol}}\\).",
+          "ar": "المردود النظري ١٫٥ مول، وبضربه في ٠٫٨٠ ينتج \\(\\mathbf{1.20\\text{ mol}}\\) عملياً."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.5 — Oxygenated Combustion Empirical Formula",
+          "ar": "مثال محلول ٣.٥ — الصيغة الأولية من احتراق مركب أكسجيني"
+        },
+        "problem": {
+          "en": "Combusting \\(3.0\\text{ g}\\) of a C-H-O ester produces \\(4.4\\text{ g CO}_2\\) and \\(1.8\\text{ g H}_2\\text{O}\\). Find empirical formula.",
+          "ar": "احتراق \\(3.0\\text{ g}\\) من مركب يحوي \\(\\text{C, H, O}\\) أعطى \\(4.4\\text{ g CO}_2\\) و\\(1.8\\text{ g H}_2\\text{O}\\). ما صيغته الأولية؟"
+        },
+        "solution": {
+          "en": "\\(n_{\\text{C}} = 4.4/44 = 0.10\\) (1.2 g C); \\(n_{\\text{H}} = 2(1.8/18) = 0.20\\) (0.2 g H). Remainder \\(m_{\\text{O}} = 3.0 - 1.4 = 1.6\\text{ g} = 0.10\\text{ mol O}\\). Ratio 0.1:0.2:0.1 = \\(\\mathbf{\\text{CH}_2\\text{O}}\\).",
+          "ar": "نحسب مولات الكربون (٠٫١٠) والهيدروجين (٠٫٢٠)، ثم بطرح كتلتيهما نجد كتلة الأكسجين ١٫٦ جم أي ٠٫١٠ مول، فالصيغة الأولية \\(\\mathbf{\\text{CH}_2\\text{O}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.1: What is the percent by mass of nitrogen in pure ammonium nitrate, \\(\\text{NH}_4\\text{NO}_3\\) (80.0 g/mol, N = 14.0)?",
+          "ar": "تمرين ٣.١: احسب النسبة المئوية الكتلية للنيتروجين في سماد نترات الأمونيوم \\(\\text{NH}_4\\text{NO}_3\\) (الكتلة المولية ٨٠، N=١٤)."
+        },
+        "solution": {
+          "en": "Two N atoms supply \\(2 \\times 14.0 = 28.0\\text{ g}\\) per 80.0 g total: \\((28.0 / 80.0) \\times 100\\% = \\mathbf{35.0\\%}\\).",
+          "ar": "يوجد ذرتا نيتروجين بكتلة ٢٨ جم في كل ٨٠ جم، فتكون النسبة \\((28/80)\\times 100 = \\mathbf{35.0\\%}\\)."
+        },
+        "hints": [
+          {
+            "en": "Count BOTH nitrogens in NH4+ and NO3-.",
+            "ar": "انتبه لوجود ذرتي نيتروجين في الصيغة."
+          },
+          {
+            "en": "Multiply 2 × 14 = 28 g N.",
+            "ar": "كتلة النيتروجين الكلية ٢٨ جم."
+          },
+          {
+            "en": "Divide 28 by 80 and multiply by 100%.",
+            "ar": "اقسم ٢٨ على ٨٠ واضرب في ١٠٠٪."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.2: How many individual oxygen ATOMS reside in \\(0.25\\text{ mol}\\) of \\(\\text{Al}_2(\\text{SO}_4)_3\\)?",
+          "ar": "تمرين ٣.٢: كم عدد ذرات الأكسجين المفردة الموجودة في \\(0.25\\text{ mol}\\) من كبريتات الألمنيوم \\(\\text{Al}_2(\\text{SO}_4)_3\\)؟"
+        },
+        "solution": {
+          "en": "Each formula unit holds \\(3 \\times 4 = 12\\) O atoms; \\(0.25 \\times 12 = 3.0\\text{ mol O atoms} = 3.0 \\times 6.02\\times 10^{23} = \\mathbf{1.806\\times 10^{24}}\\).",
+          "ar": "تحتوي وحدة الصيغة ١٢ ذرة أكسجين؛ وبضرب ٠٫٢٥ × ١٢ نحصل على ٣ مول ذرات أي \\(\\mathbf{1.806\\times 10^{24}}\\) ذرة."
+        },
+        "hints": [
+          {
+            "en": "Count O subscripts inside parentheses × outer 3.",
+            "ar": "اضرب ٤ ذرات أكسجين داخل القوس في ٣ خارجه = ١٢."
+          },
+          {
+            "en": "Multiply 12 × 0.25 mol = 3.0 mol O.",
+            "ar": "اضرب ١٢ في ربع مول."
+          },
+          {
+            "en": "Multiply 3.0 by Avogadro 6.02×10²³.",
+            "ar": "اضرب الناتج في عدد أفوجادرو."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.3: Balance \\(a\\,\\text{C}_4\\text{H}_{10} + b\\,\\text{O}_2 \\to c\\,\\text{CO}_2 + d\\,\\text{H}_2\\text{O}\\) in smallest whole numbers and find \\(b\\).",
+          "ar": "تمرين ٣.٣: زن معادلة احتراق البيوتان بأصغر أعداد صحيحة ثم أوجد معامل الأكسجين \\(b\\)."
+        },
+        "solution": {
+          "en": "\\(2\\,\\text{C}_4\\text{H}_{10} + 13\\,\\text{O}_2 \\to 8\\,\\text{CO}_2 + 10\\,\\text{H}_2\\text{O}\\), giving \\(b = \\mathbf{13}\\).",
+          "ar": "المعادلة الموزونة تتطلب مضاعفة البيوتان لتفادي الكسر، فيكون معامل الأكسجين \\(\\mathbf{13}\\)."
+        },
+        "hints": [
+          {
+            "en": "Start with 1 C4H10 -> 4 CO2 + 5 H2O (13/2 O2).",
+            "ar": "ضع معامل ١ للبيوتان أولاً فتنتج ١٣/٢ للأكسجين."
+          },
+          {
+            "en": "Double all coefficients to eliminate 13/2.",
+            "ar": "اضرب المعادلة كاملة في ٢ للتخلص من المقام."
+          },
+          {
+            "en": "Read O2 coefficient b = 13.",
+            "ar": "اقرأ معامل الأكسجين = ١٣."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.4: Theoretical yield of MgO is \\(40.0\\text{ g}\\), while actual dry mass weighed is \\(34.0\\text{ g}\\). Find percent yield.",
+          "ar": "تمرين ٣.٤: المردود النظري لأكسيد المغنيسيوم \\(40.0\\text{ g}\\) والكتلة العملية الناتجة \\(34.0\\text{ g}\\). احسب نسبة المردود."
+        },
+        "solution": {
+          "en": "\\(\\%\\text{Yield} = (34.0 / 40.0) \\times 100\\% = \\mathbf{85.0\\%}\\).",
+          "ar": "المردود المئوي يساوي \\((34/40)\\times 100 = \\mathbf{85.0\\%}\\)."
+        },
+        "hints": [
+          {
+            "en": "Actual always sits over Theoretical.",
+            "ar": "الفعلي في البسط والنظري في المقام."
+          },
+          {
+            "en": "34 / 40 simplifies to 17 / 20 = 0.85.",
+            "ar": "الكسر ٣٤÷٤٠ يساوي ٠٫٨٥."
+          },
+          {
+            "en": "Convert 0.85 to 85.0%.",
+            "ar": "حوّل إلى نسبة مئوية ٨٥٪."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.5: If \\(2\\text{ mol Na}\\) react with \\(2\\text{ mol Cl}_2\\) via \\(2\\text{Na} + \\text{Cl}_2 \\to 2\\text{NaCl}\\), which reactant remains in excess and by how many moles?",
+          "ar": "تمرين ٣.٥: إذا تفاعل \\(2\\text{ mol Na}\\) مع \\(2\\text{ mol Cl}_2\\)، ما المادة الفائضة وكم مولاً يتبقى منها؟"
+        },
+        "solution": {
+          "en": "2 mol Na consumes only 1 mol Cl₂, making Na limiting and leaving <strong>1 mol Cl₂ excess</strong>.",
+          "ar": "يستهلك الصوديوم ١ مول فقط من الكلور، فيكون الفائض <strong>١ مول من الكلور</strong>."
+        },
+        "hints": [
+          {
+            "en": "Divide moles by balanced coefficient (Na: 2/2=1; Cl2: 2/1=2).",
+            "ar": "اقسم المولات على معاملات المعادلة الموزونة."
+          },
+          {
+            "en": "Na runs out first at 1.0 mol Cl2 consumed.",
+            "ar": "ينفد الصوديوم بعد استهلاك ١ مول كلور."
+          },
+          {
+            "en": "2 - 1 = 1 mol Cl2 leftover.",
+            "ar": "يتبقى ٢ - ١ = ١ مول كلور."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 3.6: What mass of pure \\(\\text{Fe}_2\\text{O}_3\\) (160 g/mol) is required to smelt \\(55.85\\text{ g}\\) (1.00 mol) of iron?",
+          "ar": "تمرين ٣.٦: ما كتلة أكسيد الحديد الثلاثي \\(\\text{Fe}_2\\text{O}_3\\) (\\(160\\text{ g/mol}\\)) اللازمة لاستخلاص \\(1.00\\text{ mol}\\) من الحديد؟"
+        },
+        "solution": {
+          "en": "Since 1 mol \\(\\text{Fe}_2\\text{O}_3\\) supplies 2 mol Fe, producing 1.00 mol Fe needs \\(0.50\\text{ mol} \\times 160 = \\mathbf{80.0\\text{ g}}\\).",
+          "ar": "بما أن كل مول أكسيد يعطي مولَي حديد، يكفي نصف مول أكسيد أي \\(0.5 \\times 160 = \\mathbf{80.0\\text{ g}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Each Fe2O3 formula contains 2 Fe atoms.",
+            "ar": "كل جزيء أكسيد يحوي ذرتي حديد."
+          },
+          {
+            "en": "1.00 mol Fe needs 0.50 mol Fe2O3.",
+            "ar": "يلزم ٠٫٥ مول أكسيد لإنتاج ١ مول حديد."
+          },
+          {
+            "en": "0.50 × 160 = 80.0 g.",
+            "ar": "نصف في ١٦٠ يساوي ٨٠ جرام."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Limiting Quotient Test",
+              "ar": "اختبار المادة المحددة"
+            },
+            "value": {
+              "en": "Smallest ratio of (available moles / balanced coefficient) identifies the limiter.",
+              "ar": "أصغر ناتج لقسمة المولات المتاحة على المعامل الموزون يحدد المادة المحددة."
+            }
+          },
+          {
+            "label": {
+              "en": "Percent Yield",
+              "ar": "النسبة المئوية للمردود"
+            },
+            "value": {
+              "en": "\\(\\%\\text{Yield} = (\\text{Actual} / \\text{Theoretical})\\times 100\\%\\); always \\(\\le 100\\%\\) when dry/pure.",
+              "ar": "الناتج الفعلي على النظري مضروباً في ١٠٠٪ ويكون ١٠٠٪ أو أقل عند الجفاف التام."
+            }
+          },
+          {
+            "label": {
+              "en": "Combustion O-Subtraction",
+              "ar": "استخراج الأكسجين بالاحتراق"
+            },
+            "value": {
+              "en": "Determine C and H masses first from traps, then subtract from total sample mass for O.",
+              "ar": "احسب كتل الكربون والهيدروجين ثم اطرحهما من كتلة العينة لاستنتاج كتلة الأكسجين."
+            }
+          },
+          {
+            "label": {
+              "en": "Hydrate Formula",
+              "ar": "ماء التبلور"
+            },
+            "value": {
+              "en": "Anhydrous mass change upon constant heating reveals exact hydration ratio \\(x\\).",
+              "ar": "الفرق في الكتلة بعد التسخين حتى الثبات يعطي كتلة ماء التبلور."
+            }
+          },
+          {
+            "label": {
+              "en": "Decimal Multipliers",
+              "ar": "التخلص من الكسور"
+            },
+            "value": {
+              "en": "Multiply .5 by 2, .33/.67 by 3, and .25/.75 by 4 for integer empirical formulas.",
+              "ar": "اضرب أجزاء النصف في ٢ والثلث في ٣ والربع في ٤ لضبط الصيغة الأولية."
+            }
+          },
+          {
+            "label": {
+              "en": "Atom Inventory",
+              "ar": "عدّ الذرات الداخلي"
+            },
+            "value": {
+              "en": "Subscripts outside parentheses multiply every element inside when counting total atoms.",
+              "ar": "الأرقام خارج الأقواس تضرب جميع الذرات داخل القوس."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.2 Chemical Bonding & Geometry",
+            "chapterId": "est2chem-bonding-geometry",
+            "trackId": "est2chem"
+          },
+          {
+            "label": "Ch.4 Gases, Phase Diagrams & Solutions",
+            "chapterId": "est2chem-states-gases-solutions",
+            "trackId": "est2chem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Mole Calculations, Empirical Formulas, Limiting Reactants & Yield (المول والصيغ الأولية والمادة المحددة)"
+    ],
+    "enabled": true
+  }
+}

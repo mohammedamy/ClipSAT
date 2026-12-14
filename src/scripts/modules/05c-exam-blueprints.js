@@ -131,11 +131,60 @@
       topics:[
         T('Algebra II',50,'complex numbers, matrices and vectors, sequences and series, polynomial, rational, exponential and logarithmic equations and functions',['Complex Numbers','Matrices & Vectors','Sequences & Series','Advanced Functions & Equations']),
         T('Precalculus',50,'trigonometric functions, identities and equations, polar coordinates, limits, function analysis',['Trigonometry & Polar Coordinates','Limits','Advanced Functions & Equations'])]},
-    gmat:{source:'GMAC GMAT™ Focus Edition: Quantitative Reasoning (21 Problem Solving Qs · 45 min · No Calculator) + Data Insights (20 Qs · 45 min · Calc)',
+    gmat:{source:'GMAC GMAT™ Focus Edition Quantitative Reasoning (21 Problem Solving Qs · 45 min · Strictly No Calculator · 60–90 score scale)',
+      difficulty:MIX_ADVANCED, order:'mixed',
+      exclude:'Pure Quantitative Reasoning only (Problem Solving, strictly No Calculator). Data Sufficiency & Data Insights are in gmatdi; Verbal Reasoning is in gmatvr.',
+      topics:[
+        T('Arithmetic & Number Properties',20,'divisibility, remainders, primes, units digits, LCM/GCD, fractions and mental conversions',['Arithmetic & Number Properties']),
+        T('Percents, Ratios & Rates',16,'successive percents, mixtures, proportional ratios and speed/work rates',['Percents, Ratios & Rates']),
+        T('Algebra, Exponents, Roots & Inequalities',28,'linear/quadratic systems, roots, modulus inequalities, exponent identities and surd factoring',['Linear & Quadratic Algebra','Exponents, Radicals & Factoring','Inequalities & Absolute Value']),
+        T('Functions, Sequences & Word Sets',20,'coordinate geometry, symbol functions, Venn sets, overlapping work and average rates',['Functions, Coordinate Plane & Sequences','Word Problems, Rates & Sets']),
+        T('Counting, Probability & Statistics',16,'permutations, combinations, probability, mean/median sensitivity and GMAT QR pacing',['Counting, Probability & Statistics','GMAT QR Strategy & Scoring'])]},
+    gmatdi:{source:'GMAC GMAT™ Focus Edition Data Insights (20 Qs · 45 min · On-Screen Calculator Permitted · 60–90 score scale)',
       difficulty:MIX_ADVANCED, order:'mixed',
       topics:[
-        T('Quantitative Reasoning',51,'arithmetic, number properties, percents, ratios, rates, algebra, inequalities, functions, sequences, counting, probability, statistics',['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics']),
-        T('Data Insights',49,'data sufficiency, table analysis, graphics interpretation, two-part analysis, multi-source reasoning',['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'])]},
+        T('Data Sufficiency (Algebra, Number & Word/Stats)',35,'single and combined sufficiency analysis across algebra, modular parity, inequalities, sets and weighted stats',['DS — Algebra & Functions','DS — Number Properties & Inequalities','DS — Word Problems & Statistics']),
+        T('Table Analysis & Graphics Interpretation',32,'sortable tables, median/mean drift, scatter residuals, trends and conditional proportions',['Table Analysis','Graphics Interpretation','DI Format, Calculator & Scoring']),
+        T('Two-Part Analysis & Multi-Source Reasoning',33,'coupled tradeoff choices, simultaneous discrete solutions and cross-tab policy reconciliation',['Two-Part Analysis','Multi-Source Reasoning'])]},
+    gmatvr:{source:'GMAC GMAT™ Focus Edition Verbal Reasoning (23 Qs · 45 min · No Calculator · 60–90 score scale; Critical Reasoning & Reading Comprehension only)',
+      difficulty:MIX_ADVANCED, order:'mixed',
+      exclude:'Critical Reasoning and Reading Comprehension only. Sentence Correction is retired in GMAT Focus Edition.',
+      topics:[
+        T('Critical Reasoning: Structure, Boldface & Assumptions',28,'argument roles, rebuttal pivots and Negation Test necessary assumptions',['CR — Structure & Boldface','CR — Assumptions','Verbal Format & Argument Anatomy']),
+        T('Critical Reasoning: Strengthen, Weaken, Paradox & Flaws',32,'causal control confounders, alternative causes, evaluate questions, formal logic flaws and paradox reconciliation',['CR — Strengthen, Weaken & Evaluate','CR — Paradox, Flaws & Inference']),
+        T('Reading Comprehension: Purpose, Inference & Applied Passages',40,'primary purpose verbs, strict qualifier inferences, tone and business/science experimental analysis',['RC — Main Idea & Structure','RC — Inference & Evidence','RC — Business, Science & Data Claims'])]},
+    est2phys:{source:'Academic Assessment Ltd. EST II Physics (60 MCQs · 60 min · Scientific Calculator Permitted · 200–800 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Mechanics, Gravity, Energy & Momentum',38,'projectiles, Newton dynamics, friction, universal gravitation, work-energy theorem and elastic/inelastic collisions',['Kinematics, Vectors & Projectiles (الحركة والمتجهات والمقذوفات)','Dynamics, Equilibrium & Gravitation (الديناميكا والاتزان والجاذبية)','Work, Energy & Momentum (الشغل والطاقة والزخم)']),
+        T('Waves, Optics, Thermal & Fluids',28,'standing waves, Doppler, lens/mirror optics, buoyancy, ideal gas law and Carnot thermodynamics',['Waves, Acoustics & Ray Optics (الموجات والصوت والبصريات)','Fluids, Ideal Gases & Thermodynamics (الموائع والغازات والديناميكا الحرارية)']),
+        T('Electricity, Magnetism & Modern Physics',34,'Coulomb fields, DC/parallel circuits, Faraday induction, transformers, photoelectric effect and nuclear decay',['Electrostatics, Capacitance & DC Circuits (الكهرباء والمكثفات والدوائر)','Magnetism, Faraday Induction & AC (المغناطيسية والحث والتيار المتردد)','Quantum, Relativity & Nuclear Physics (الكم والنسبية والنووية)'])]},
+    est2chem:{source:'Academic Assessment Ltd. EST II Chemistry (60 MCQs · 60 min · 85-Q Extended Supported · Scientific Calculator & Periodic Table · 200–800 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Atomic Trends, Bonding & Stoichiometry',38,'orbitals, periodic radii/IE, VSEPR hybridization, IMFs, limiting reactants and yield',['Atomic Structure, Quantum Orbitals & Periodic Trends (التركيب الذري والمدارات والتدرج)','Chemical Bonding, VSEPR Shapes, Hybridization & Intermolecular Forces (الروابط وأشكال الجزيئات والتهجين)','Mole Calculations, Empirical Formulas, Limiting Reactants & Yield (المول والصيغ الأولية والمادة المحددة)']),
+        T('Gases, Solutions, Kinetics & Thermodynamics',26,'ideal gas mixtures, colligative properties, enthalpy, Hess law, Gibbs energy and rate laws',['Ideal Gas Laws, Phase Diagrams, Molarity & Colligative Properties (الغازات ومخططات الطور والمحاليل)','Enthalpy, Hess’s Law, Entropy, Gibbs Energy & Reaction Rates (الديناميكا الحرارية وسرعة التفاعل)']),
+        T('Equilibrium, Acids/pH, Redox & Organic',36,'Keq shifts, pH/pOH buffers, titrations, galvanic cells, hydrocarbons and functional isomers',['Equilibrium Constants, Le Chatelier, pH/pOH & Buffer Titrations (الاتزان والأحماض والمحاليل المنظمة)','Oxidation States, Galvanic/Electrolytic Cells & Nernst Applications (الأكسدة والاختزال والخلايا الكهروكيميائية)','Hydrocarbons, Functional Groups, Isomers, Polymers & Lab Safety (الكيمياء العضوية والبيئية والسلامة المخبرية)'])]},
+    est2bio:{source:'Academic Assessment Ltd. EST II Biology (60 MCQs · 60 min · 80-Q Extended Supported · No Calculator · 200–800 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Cell Biochemistry, Energetics & Genetics',39,'macromolecules, water potential, enzymes, ATP pathways, meiosis ratios and molecular biotech',['Cell Organelles, Biomolecules & Membrane Transport (العضيات والجزيئات الحيوية والنقل الغشائي)','Enzymes, Glycolysis, Cellular Respiration & Photosynthesis (الإنزيمات والتنفس الخلوي والبناء الضوئي)','Mitosis, Meiosis, Mendelian Ratios, Linkage & Pedigrees (الانقسام الخلوي والوراثة المندلية وسجلات النسب)','DNA Replication, Transcription, Translation, Operons & PCR/CRISPR (تضاعف المادة الوراثية والتعبير الجيني والتقانة الحيوية)']),
+        T('Evolution, Physiology, Botany & Ecology',61,'Hardy-Weinberg equilibrium, cladistics, homeostasis, nephron/immune/cardiac systems, double fertilization and logistic carrying capacity',['Natural Selection, Hardy-Weinberg Equilibrium, Phylogeny & Kingdoms (الانتخاب الطبيعي واتزان هاردي-واينبرغ والتصنيف)','Nervous, Endocrine, Circulatory, Respiratory, Renal & Immune Systems (وظائف الأعضاء البشرية والمناعة)','Plant Tissues, Xylem/Phloem Transport, Tropisms & Angiosperm Reproduction (أنسجة النبات والنقل والانتحاء والتكاثر الزهري)','Population Curves, Community Trophic Pyramids, Biomes & Animal Behavior (الديموغرافيا البيئية والأهرامات الغذائية والسلوك)'])]},
+    act2phys:{source:'ACT, Inc. ACT® International Subject Test — Physics (76 MCQs: Two 45-min Sessions of 38 Qs · Approved Calculator · 1–36 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Session 1 · Mechanics, Waves & Optics',50,'projectile motion, rotational torque/angular momentum, SHM springs, Doppler and Malus polarization',['Motion Diagrams & Projectile Analysis (مخططات الحركة وتحليل المقذوفات)','Forces, Torque & Orbital Motion (القوى والعزم والحركة المدارية)','Energy, Collisions & Harmonic Oscillations (الطاقة والتصادمات والاهتزازات)','Wave Interference, Doppler & Optics (التداخل ودوبلر والانكسار)']),
+        T('Session 2 · E&M, Thermodynamics & Quantum',50,'RC charging circuits, cyclotron magnetic radii, PV cycles, photoelectric threshold and nuclear half-lives',['Electrostatic Potential & DC Networks (الجهد الساكن ودوائر المقاومات)','Magnetic Forces, Induction & Transformers (المغناطيسية والحث والمحولات)','Buoyancy, Fluids & Heat Cycles (الطفو والموائع والدورات الحرارية)','Photoelectric, Bohr Spectra & Nuclear Decay (الكم والأطياف والنشاط الإشعاعي)'])]},
+    act2chem:{source:'ACT, Inc. ACT® International Subject Test — Chemistry (76 MCQs: Two 45-min Sessions of 38 Qs · Approved Calculator & Periodic Table · 1–36 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Session 1 · Atomic, Bonding, Stoichiometry & Gases',50,'mass spec isotopes, lattice energy, combustion analysis, Dalton/Graham laws and molar dilutions',['Matter Classification, Mass Spectrometry Isotopes & Electron Shells (تصنيف المادة ومطياف الكتلة والأغلفة الإلكترونية)','Lattice Energy, Lewis Structures, Molecular Polarity & IMF Boiling Trends (طاقة الشبكة البلورية ولويس والقطبية والغليان)','Balanced Equations, Gravimetric Combustion & Percent Purity (وزن المعادلات وتحليل الاحتراق والنقاء المئوي)','Dalton Partial Pressures, Graham Effusion, Solubility & Dilutions (دالتون وجراهام والذائبية والتخفيف)']),
+        T('Session 2 · Energetics, Equilibrium, Acids/Redox & Labs',50,'calorimetry, rate orders, Ksp common-ion, Henderson-Hasselbalch buffers, Faraday cells and titration curves',['Calorimetry, Rate Laws, Activation Energy & Catalysis (المسعرات الحرارية وقوانين السرعة والتحفيز)','Reaction Quotient Q vs K, Solubility Product Ksp & Common Ion (حاصل التفاعل وثابت الذائبية والأيون المشترك)','Weak Acid Ka/pH, Henderson-Hasselbalch, Half-Reactions & Faraday Cells (الأحماض الضعيفة وهندرسون ونصف التفاعل وفاراداي)','Functional Group Identification, Titration Lab Technique & Nuclear Chemistry (العضوية وتقنيات المعايرة والكيمياء النووية)'])]},
+    act2bio:{source:'ACT, Inc. ACT® International Subject Test — Biology (76 MCQs: Two 45-min Sessions of 38 Qs · Strictly No Calculator · 1–36 scale)',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Session 1 · Biochemistry, Respiration & Genetics',50,'dialysis osmosis, Michaelis-Menten kinetics, chi-square Mendelian ratios, gel electrophoresis and operons',['Water Chemistry, Macromolecules, Prokaryotic vs Eukaryotic Ultrastructure & Osmosis (كيمياء الماء والجزيئات الكبيرة وبنية الخلية والأسموزية)','Enzyme Kinetics, Oxidative Phosphorylation, Fermentation & Calvin Cycle (حركية الإنزيمات والفسفرة التأكسدية والتخمر وحلقة كالفن)','Chromosomal Ploidy, Dihybrid & Sex-Linked Crosses & Non-Disjunction (التعدد الصبغي والتهجين الثنائي والمرتبط بالجنس وعدم الانفصال)','Lac/Trp Operons, Epigenetics, Gel Electrophoresis & Recombinant DNA (الأوبيرونات والتنظيم الجيني والرحلان الكهربائي)']),
+        T('Session 2 · Evolution, Physiology, Botany & Ecology',50,'effective Ne drift, blood pressure MAP/spirometry, potometer transpiration, alternation of generations and rule of 70',['Speciation, Cladistics, Viral/Bacterial Cycles & Evolutionary Evidence (الانتواع والتصنيف التفرعي والدورات الفيروسية وأدلة التطور)','Homeostatic Feedback, Nephron Filtration, Action Potentials & Adaptive Immunity (الاتزان الداخلي والترشيح الكلوي وجهد الفعل والمناعة التكيفية)','Stomatal Transpiration, Alternation of Generations, Auxin/Ethylene & Pollination (النتح الثغري وتبادل الأجيال والهرمونات النباتية والتلقيح)','Logistic Carrying Capacity, Biogeochemical Cycles, Symbiosis & Innate vs Learned Behavior (النمو اللوجستي والدورات البيوجيوكيميائية والتكافل والسلوك)'])]},
     /* EST II subject tests (Academic Assessment Ltd., EST Description Document). The document gives
        Numerations and Operations 10–14% (both levels) and Algebra and Functions 32–42% (Level 1) /
        46–50% (Level 2); the remaining share is split evenly over its other listed areas until their
@@ -861,7 +910,23 @@
     'act international subject test mathematics 2':'act2l2',
     'gmat':'gmat',
     'gmat focus':'gmat',
-    'gmat™ focus quantitative & data insights':'gmat',
+    'gmat™ focus quantitative reasoning (no calculator)':'gmat',
+    'gmatdi':'gmatdi',
+    'gmat focus data insights':'gmatdi',
+    'gmatvr':'gmatvr',
+    'gmat focus verbal reasoning':'gmatvr',
+    'est2phys':'est2phys',
+    'est ii — physics':'est2phys',
+    'est2chem':'est2chem',
+    'est ii — chemistry':'est2chem',
+    'est2bio':'est2bio',
+    'est ii — biology':'est2bio',
+    'act2phys':'act2phys',
+    'act international subject test — physics':'act2phys',
+    'act2chem':'act2chem',
+    'act international subject test — chemistry':'act2chem',
+    'act2bio':'act2bio',
+    'act international subject test — biology':'act2bio',
     'apab':'apab',
     'ap calculus ab':'apab',
     'apbc':'apbc',
@@ -1014,7 +1079,12 @@
     if(/satrw|sat.*reading|sat.*writing|sat.*r&w/.test(norm)) return 'satrw';
     if(/sat/.test(norm)) return 'sat';
     if(/acter|act.*english|act.*reading/.test(norm)) return 'acter';
+    if(/act2phys|act.*phys/.test(norm)) return 'act2phys';
+    if(/act2chem|act.*chem/.test(norm)) return 'act2chem';
+    if(/act2bio|act.*bio/.test(norm)) return 'act2bio';
     if(/act\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'act2l2';
+    if(/gmatdi|gmat.*data\s*insights/.test(norm)) return 'gmatdi';
+    if(/gmatvr|gmat.*verbal/.test(norm)) return 'gmatvr';
     if(/\bgmat\b/.test(norm)) return 'gmat';
     if(/act\s*2|subject\s*test\s*1/.test(norm)) return 'act2';
     if(/\bact\b/.test(norm)) return 'act';
@@ -1023,6 +1093,9 @@
     if(/precalc|appc/.test(norm)) return 'appc';
     if(/stats|apstats/.test(norm)) return 'apstats';
     if(/estlw|est.*literacy/.test(norm)) return 'estlw';
+    if(/est2phys|est.*phys/.test(norm)) return 'est2phys';
+    if(/est2chem|est.*chem/.test(norm)) return 'est2chem';
+    if(/est2bio|est.*bio/.test(norm)) return 'est2bio';
     if(/est\s*2\s*l(?:evel)?\s*2/.test(norm)) return 'est2l2';
     if(/est\s*2|est\s*ii/.test(norm)) return 'est2';
     if(/est/.test(norm)) return 'est';

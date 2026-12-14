@@ -1,0 +1,664 @@
+{
+  "id": "act2chem-energetics-rates",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Calorimetry, Rate Laws, Activation Energy & Catalysis",
+    "ar": "المسعرات الحرارية وقوانين السرعة وطاقة التنشيط والتحفيز الكيميائي"
+  },
+  "railLabel": {
+    "en": "5. Energetics & Rates",
+    "ar": "٥. المسعرات والسرعة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "ACT 2 Chemistry — كيمياء ACT الدولية",
+    "badges": [
+      "Ch.5 Calorimetry & Rates",
+      "ACT 2 Chemistry"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Experimental Calorimetry &amp; Kinetic Mechanism Labs:</strong> ACT 2 Chemistry Chapter 5 covers coffee-cup and bomb calorimeter heat budgets (including calorimeter constant \\(C_{\\text{cal}}\\)), stoichiometric rate ratios, Method of Initial Rates tables, integrated zero/first/second-order graphical tests, Arrhenius slope \\(-E_a/R\\), potential energy diagrams, and pre-equilibrium slow-step rate law derivation.</p>",
+          "ar": "<p><strong>المسعرات المخبرية وحركية الآليات في ACT 2:</strong> يغطي الفصل الخامس حسابات مسعر كوب القهوة والمسعر القنبلي بسعته الحرارية \\(C_{\\text{cal}}\\)، ومعدلات التفاعل، وطريقة السرعات الابتدائية، والرتب التكاملية ومعادلة أرينيوس، ومنحنيات طاقة الوضع، واشتقاق قانون السرعة من آلية اتزان مسبق.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Bomb Calorimetry, Integrated Plots & Pre-Equilibrium Rules",
+          "ar": "● المسعر القنبلي وخطوط الرتب واشتقاق الآلية البطيئة"
+        },
+        "body": {
+          "en": "<ul><li><strong>Bomb Calorimeter Heat:</strong> Total absorbed thermal energy is \\(q_{\\text{cal}} = (m_{\\text{water}} c + C_{\\text{cal}})\\Delta T\\); divide \\(-q_{\\text{cal}}\\) by burned moles for \\(\\Delta H\\).</li><li><strong>Integrated Linearity:</strong> Zero-order linear in \\([A]\\) (slope \\(-k\\)); First-order linear in \\(\\ln[A]\\) (slope \\(-k\\)); Second-order linear in \\(1/[A]\\) (slope \\(+k\\)).</li><li><strong>Pre-Equilibrium Substitution:</strong> Eliminate unstable intermediates from slow-step rate law using fast reversible step equilibrium expressions (e.g. \\([\\text{I}] = K_1[\\text{A}][\\text{B}]\\)).</li></ul>",
+          "ar": "<ul><li><strong>المسعر القنبلي:</strong> تمتص الحرارة بكل من الماء وجسم المسعر معاً، وتُقسم القيمة السالبة على مولات الوقود.</li><li><strong>تحديد الرتبة بيانياً:</strong> الخط المستقيم لـ \\([A]\\) صفرية، ولـ \\(\\ln[A]\\) أولى، ولـ \\(1/[A]\\) ثانية بميل موجب.</li><li><strong>آلية الاتزان السريع المسبق:</strong> نعوّض تركيز الوسيط داخل قانون الخطوة البطيئة بدلالة ثابت اتزان الخطوة السريعة.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Reaction Coordinate Energy Barrier (Ea_fwd = 70, Ea_rev = 100, ΔH = -30 kJ)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            130
+          ],
+          "fns": [
+            "50 - 3*x + 85*exp(-((x-5)^2)/2)"
+          ],
+          "pts": [
+            [
+              0,
+              50
+            ],
+            [
+              5,
+              120
+            ],
+            [
+              10,
+              20
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Exothermic curve: products (20 kJ) end 30 kJ below reactants (50 kJ), making reverse Ea (100 kJ) larger than forward Ea (70 kJ).",
+          "ar": "في التفاعل الطارد تقع النواتج أدنى من المتفاعلات فتكون طاقة تنشيط التفاعل العكسي أكبر من الطردي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Distinguishing Catalysts vs. Intermediates in Mechanisms:</strong> In sequential elementary equations, a <strong>catalyst</strong> is consumed in an early step and regenerated intact at the end, whereas an <strong>intermediate</strong> is produced in an early step and consumed completely before the net overall equation finishes.</p>",
+          "ar": "<p><strong>التمييز بين الحفاز والوسيط في آلية التفاعل:</strong> يدخل الحفاز متفاعلاً في خطوة أولى ويخرج ناتجاً سليماً في خطوة لاحقة، بينما ينتج الوسيط أولاً ثم يستهلك كلياً فلا يظهر في المعادلة النهائية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Maxwell-Boltzmann Tail & Third Law Absolute Entropy",
+          "ar": "📐 توزيع ماكسويل-بولتزمان والقانون الثالث للثرموديناميك"
+        },
+        "body": {
+          "en": "<p>Raising temperature leaves \\(E_a\\) untouched while shifting the Maxwell-Boltzmann tail so exponentially more collisions exceed \\(E_a\\). By the Third Law, a flawless crystal at \\(0\\text{ K}\\) occupies 1 microstate (\\(S = k_B \\ln 1 = 0\\)).</p>",
+          "ar": "<p>التسخين لا يخفض حاجز التنشيط بل يرفع نسبة الجزيئات المتجاوزة له في ذيل توزيع ماكسويل؛ وعند الصفر المطلق يساوي إنتروبي البلورة النقية صفراً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Initial-Rates Order Finder & Calorimetry Heat Budget",
+          "ar": "⊙ مستكشف · تحديد رتب السرعة وميزانية المسعر القنبلي"
+        },
+        "canvasId": "act2chemRateCanvas",
+        "ariaLabel": {
+          "en": "Interactive rate-law exponent solver and bomb calorimeter calculator",
+          "ar": "مستكشف تفاعلي لقوانين السرعة والمسعر القنبلي"
+        },
+        "dataPanel": {
+          "btnId": "act2chemRateDataBtn",
+          "panelId": "act2chemRateDataPanel",
+          "descId": "act2chemRateDataDesc",
+          "rowsId": "act2chemRateDataRows",
+          "caption": {
+            "en": "Reactant concentration scaling, rate exponent k, and calorimeter C_cal heat",
+            "ar": "معاملات التراكيز وثابت المسعر والحرارة الممتصة"
+          },
+          "columns": [
+            {
+              "en": "Kinetic / Thermal Output",
+              "ar": "المخرج الحركي / الحراري"
+            },
+            {
+              "en": "Computed Result",
+              "ar": "النتيجة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "act2chemRateM",
+            "label": {
+              "en": "Order in <b>[X]</b> (m)",
+              "ar": "رتبة <b>[X]</b> (m)"
+            },
+            "min": 0,
+            "max": 2,
+            "value": 2,
+            "step": 1,
+            "valueDisplayId": "act2chemRateMV",
+            "valueDisplay": "m = 2",
+            "ariaLabel": {
+              "en": "Exponent on [X]",
+              "ar": "الأس على تركيز X"
+            }
+          },
+          {
+            "id": "act2chemRateCal",
+            "label": {
+              "en": "Bomb Constant C_cal (kJ/°C)",
+              "ar": "ثابت المسعر (kJ/°C)"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "act2chemRateCalV",
+            "valueDisplay": "3 kJ/°C",
+            "ariaLabel": {
+              "en": "Hardware heat capacity",
+              "ar": "السعة الحرارية لجسم المسعر"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "act2chemRateFactor",
+            "label": {
+              "en": "Tripling [X] Multiplier",
+              "ar": "أثر تثليث [X]"
+            },
+            "colorClass": "indigo",
+            "value": "9× faster rate"
+          },
+          {
+            "id": "act2chemRateQ",
+            "label": {
+              "en": "Total Heat (1 kg H₂O, ΔT=5°C)",
+              "ar": "الحرارة الكلية"
+            },
+            "colorClass": "amber",
+            "value": "35.0 kJ released"
+          },
+          {
+            "id": "act2chemRateUnit",
+            "label": {
+              "en": "Overall Units (if n=1)",
+              "ar": "وحدة ثابت السرعة"
+            },
+            "value": "M⁻²·s⁻¹"
+          }
+        ],
+        "note": {
+          "en": "Check how hardware C_cal = 3 kJ/°C plus 1 kg water (4 kJ/°C) gives 7 kJ/°C total calorimeter capacity.",
+          "ar": "تأمل جمع السعة الحرارية لجسم المسعر مع سعة الماء لحساب الحرارة الكلية المنطلقة بدقة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Maxwell-Boltzmann Fraction Exceeding Ea Threshold (Relative %)",
+          "categories": [
+            "280 K",
+            "310 K",
+            "340 K",
+            "370 K"
+          ],
+          "labels": [
+            "280 K",
+            "310 K",
+            "340 K",
+            "370 K"
+          ],
+          "values": [
+            2,
+            8,
+            22,
+            46
+          ]
+        },
+        "caption": {
+          "en": "Modest temperature increases trigger sharp nonlinear growth in the fraction of high-energy effective molecular collisions.",
+          "ar": "يسبب الارتفاع الطفيف في درجة الحرارة زيادة أسية سريعة في نسبة الجزيئات المتصادمة القادرة على تجاوز طاقة التنشيط."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Arrhenius Linear Analysis:</strong> Rewriting \\(k = A e^{-E_a/(RT)}\\) yields \\(\\ln k = \\left(-\\frac{E_a}{R}\\right)\\frac{1}{T} + \\ln A\\), so multiplying the measured straight-line slope by \\(-8.314\\text{ J/mol}\\cdot\\text{K}\\) directly recovers activation energy \\(E_a\\).</p>",
+          "ar": "<p><strong>تحليل رسم أرينيوس الخطي:</strong> رسم \\(\\ln k\\) مقابل \\(1/T\\) يعطي خطاً مستقيماً ميله يساوي \\(-E_a/R\\)، وبضرب الميل في \\(-8.314\\) نستخرج طاقة التنشيط مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ ACT 2 Trap: Ignoring Calorimeter Hardware C_cal in Bomb Trials!",
+          "ar": "⚠️ تنبيه مهم: إهمال السعة الحرارية لجسم المسعر القنبلي!"
+        },
+        "body": {
+          "en": "<p>In bomb calorimetry, thermal heat warms BOTH the water bath (\\(m c \\Delta T\\)) AND the metal vessel itself (\\(C_{\\text{cal}} \\Delta T\\)); dropping \\(C_{\\text{cal}}\\) underestimates combustion enthalpy significantly.</p>",
+          "ar": "<p>في المسعر القنبلي تمتص جدران المسعر جزءاً كبيراً من الحرارة، لذا لا بد من جمع \\(C_{\\text{cal}}\\Delta T\\) مع حرارة الماء.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Rate-Law Units Diagnostics for Any Overall Order n",
+          "ar": "◆ قاعدة استنتاج الرتبة الكلية من وحدة ثابت السرعة"
+        },
+        "body": {
+          "en": "<p>Rate always has units \\(\\text{M}\\cdot\\text{s}^{-1}\\), forcing rate constant \\(k\\) for overall order \\(n\\) to carry units \\(\\text{M}^{1-n}\\cdot\\text{s}^{-1}\\) (e.g., \\(\\text{s}^{-1}\\) for 1st, \\(\\text{M}^{-1}\\text{s}^{-1}\\) for 2nd, \\(\\text{M}^{-2}\\text{s}^{-1}\\) for 3rd).</p>",
+          "ar": "<p>وحدة ثابت السرعة تتبع الصيغة \\(\\text{M}^{1-n}\\cdot\\text{s}^{-1}\\) حيث \\(n\\) الرتبة الكلية؛ فالمتفاعلات الصفرية \\(\\text{M/s}\\) والأولى \\(\\text{s}^{-1}\\) والثانية \\(\\text{M}^{-1}\\text{s}^{-1}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Elementary Pre-Equilibrium Denominators",
+          "ar": "💡 أس سالب في قانون السرعة عند التثبيط"
+        },
+        "body": {
+          "en": "<p>When a fast reversible Step 1 releases a product such as \\(\\text{O}_2\\) alongside intermediate \\(\\text{O}\\), solving \\([\\text{O}] = K_1[\\text{O}_3]/[\\text{O}_2]\\) correctly places \\([\\text{O}_2]^{-1}\\) inside the slow-step rate law!</p>",
+          "ar": "<p>إذا أطلق الاتزان المسبق السريع ناتجاً مع الوسيط، يظهر تركيز ذلك الناتج في المقام (أس سالب) كمثبط للسرعة في القانون التجريبي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Integrated Rate Plots, Rate Constant Units & Calorimetry Anchors",
+          "ar": "مرجع الرسوم الخطية ووحدات ثابت السرعة والمسعرات في ACT 2"
+        },
+        "columns": [
+          {
+            "en": "Kinetic Order / Quantity",
+            "ar": "الرتبة الحركية / الكمية"
+          },
+          {
+            "en": "Linear Graph Test",
+            "ar": "الاختبار الخطي"
+          },
+          {
+            "en": "Units of k / Key Equation",
+            "ar": "وحدة k / المعادلة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Zero Order (n=0)",
+              "ar": "الرتبة الصفرية"
+            },
+            {
+              "en": "[A] vs t linear (slope -k)",
+              "ar": "رسم [A] مع الزمن (ميل سالب)"
+            },
+            {
+              "en": "M·s⁻¹; [A]t = [A]₀ - kt",
+              "ar": "M·s⁻¹؛ يتناقص خطياً"
+            }
+          ],
+          [
+            {
+              "en": "First Order (n=1)",
+              "ar": "الرتبة الأولى"
+            },
+            {
+              "en": "ln[A] vs t linear (slope -k)",
+              "ar": "رسم ln[A] مع الزمن"
+            },
+            {
+              "en": "s⁻¹; constant t₁/₂ = 0.693/k",
+              "ar": "s⁻¹؛ نصف عمر ثابت"
+            }
+          ],
+          [
+            {
+              "en": "Second Order (n=2)",
+              "ar": "الرتبة الثانية"
+            },
+            {
+              "en": "1/[A] vs t linear (slope +k)",
+              "ar": "رسم 1/[A] مع الزمن (ميل موجب)"
+            },
+            {
+              "en": "M⁻¹·s⁻¹; t₁/₂ = 1/(k[A]₀)",
+              "ar": "M⁻¹·s⁻¹؛ يعتمد على التركيز"
+            }
+          ],
+          [
+            {
+              "en": "Bomb Calorimeter",
+              "ar": "المسعر القنبلي"
+            },
+            {
+              "en": "ΔT = T_fin - T_init",
+              "ar": "ارتفاع حرارة الحوض والوعاء"
+            },
+            {
+              "en": "q = -(m·c + C_cal)ΔT",
+              "ar": "الحرارة الكلية شاملة المسعر"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 — Bomb Calorimetry Combustion Enthalpy",
+          "ar": "مثال محلول ٥.١ — حرارة الاحتراق في المسعر القنبلي"
+        },
+        "problem": {
+          "en": "Burning \\(2.0\\text{ mol}\\) fuel in a bomb calorimeter (\\(C_{\\text{cal}} = 4.0\\text{ kJ}/^\\circ\\text{C}\\)) holding \\(2.0\\text{ kg}\\) water (\\(c = 4.0\\text{ kJ/kg}\\cdot^\\circ\\text{C}\\)) raises T by \\(5.0^\\circ\\text{C}\\). Find \\(\\Delta H\\) (kJ/mol).",
+          "ar": "أحرق مولان من وقود في مسعر قنبلي (\\(C_{\\text{cal}}=4.0\\)) يحوي ٢ كجم ماء (\\(c=4.0\\)) فارتفعت الحرارة بمقدار ٥ درجات. احسب \\(\\Delta H\\) بالكيلوجول/مول."
+        },
+        "solution": {
+          "en": "Total heat \\(= (4.0 + 2.0\\times 4.0)\\times 5.0 = 12.0 \\times 5.0 = 60.0\\text{ kJ}\\). Per 2.0 mol burned, \\(\\Delta H = -60.0 / 2.0 = \\mathbf{-30.0\\text{ kJ/mol}}\\).",
+          "ar": "الحرارة الكلية الممتصة ٦٠ كيلوجول لمولين، فيكون التغير المولاري \\(\\mathbf{-30.0\\text{ kJ/mol}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 — Pre-Equilibrium Mechanism Derivation",
+          "ar": "مثال محلول ٥.٢ — اشتقاق قانون السرعة من آلية اتزان مسبق"
+        },
+        "problem": {
+          "en": "Given fast equilibrium \\(\\text{NO} + \\text{Br}_2 \\rightleftharpoons \\text{NOBr}_2\\) followed by slow \\(\\text{NOBr}_2 + \\text{NO} \\to 2\\text{NOBr}\\), find overall rate law.",
+          "ar": "من آلية التوازن السريع \\(\\text{NO}+\\text{Br}_2\\rightleftharpoons\\text{NOBr}_2\\) تليها خطوة بطيئة \\(\\text{NOBr}_2+\\text{NO}\\to 2\\text{NOBr}\\)، اشتق قانون السرعة."
+        },
+        "solution": {
+          "en": "Slow step gives \\(\\text{Rate} = k_2[\\text{NOBr}_2][\\text{NO}]\\). Substituting \\([\\text{NOBr}_2] = K_1[\\text{NO}][\\text{Br}_2]\\) yields \\(\\mathbf{\\text{Rate} = k[\\text{NO}]^2[\\text{Br}_2]}\\).",
+          "ar": "بالتعويض بتركيز الوسيط من الاتزان السريع داخل الخطوة البطيئة ينتج \\(\\mathbf{\\text{Rate} = k[\\text{NO}]^2[\\text{Br}_2]}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 — Zero-Order Surface Concentration Decay",
+          "ar": "مثال محلول ٥.٣ — استهلاك المتفاعل في الرتبة الصفرية"
+        },
+        "problem": {
+          "en": "A zero-order catalytic decomposition obeys \\(\\text{Rate} = 5.0\\text{ mM/min}\\). Starting from \\(70\\text{ mM}\\), find concentration after \\(8.0\\text{ min}\\).",
+          "ar": "تفكك صفري الرتبة سرعته الثابتة \\(5.0\\text{ mM/min}\\). بدءاً من \\(70\\text{ mM}\\)، كم يتبقى بعد ٨ دقائق؟"
+        },
+        "solution": {
+          "en": "\\([\\text{A}]_t = 70 - 5.0(8.0) = 70 - 40 = \\mathbf{30\\text{ mM}}\\).",
+          "ar": "ينخفض خطياً بمقدار ٤٠ ليتبقى \\(70 - 40 = \\mathbf{30\\text{ mM}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 — Calculating Rate Constant k from Data",
+          "ar": "مثال محلول ٥.٤ — إيجاد القيمة العددية لثابت السرعة k"
+        },
+        "problem": {
+          "en": "For \\(\\text{Rate} = k[X]^2[Y]\\), when \\([X] = 2.0\\text{ M}\\) and \\([Y] = 3.0\\text{ M}\\), rate is \\(60\\text{ M/s}\\). Calculate \\(k\\).",
+          "ar": "إذا كانت السرعة \\(60\\text{ M/s}\\) في القانون \\(\\text{Rate}=k[X]^2[Y]\\) عند \\([X]=2\\) و\\([Y]=3\\)، احسب \\(k\\)."
+        },
+        "solution": {
+          "en": "\\(k = 60 / (2.0^2 \\times 3.0) = 60 / 12 = \\mathbf{5.0\\text{ M}^{-2}\\text{s}^{-1}}\\).",
+          "ar": "بقسمة ٦٠ على (٤ × ٣) ينتج \\(k = \\mathbf{5.0\\text{ M}^{-2}\\text{s}^{-1}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.5 — Stoichiometric Rate Relation in Ammonia Oxidation",
+          "ar": "مثال محلول ٥.٥ — ربط معدلات السرعة بالمعادلة الموزونة"
+        },
+        "problem": {
+          "en": "In \\(4\\text{NH}_3 + 5\\text{O}_2 \\to 4\\text{NO} + 6\\text{H}_2\\text{O}\\), if \\(\\text{O}_2\\) is consumed at \\(10\\text{ mM/s}\\), how fast does \\(\\text{H}_2\\text{O}\\) appear?",
+          "ar": "في أكسدة الأمونيا، إذا استُهلك الأكسجين بمعدل \\(10\\text{ mM/s}\\)، فما معدل تكون بخار الماء؟"
+        },
+        "solution": {
+          "en": "\\(\\text{Rate}(\\text{H}_2\\text{O}) = \\frac{6}{5}\\times 10 = \\mathbf{12\\text{ mM/s}}\\).",
+          "ar": "بنسبة المعاملين ٦/٥ مضروبة في ١٠ ينتج \\(\\mathbf{12\\text{ mM/s}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.1: A first-order reaction drops from \\(80\\text{ mM}\\) down to \\(5.0\\text{ mM}\\) over 60 minutes. Compute its half-life.",
+          "ar": "تمرين ٥.١: هبط تركيز متفاعل من الرتبة الأولى من ٨٠ إلى ٥ خلال ٦٠ دقيقة. احسب نصف عمره."
+        },
+        "solution": {
+          "en": "\\(80 / 5 = 16 = 2^4\\) half-lives, so \\(t_{1/2} = 60 / 4 = \\mathbf{15\\text{ minutes}}\\).",
+          "ar": "تضاعف الانقسام أربع مرات (١٦ = ٢⁴)، إذن نصف العمر ٦٠ ÷ ٤ = <strong>١٥ دقيقة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Count halvings from 80 -> 40 -> 20 -> 10 -> 5.",
+            "ar": "عدّ مرات التنصيف حتى بلوغ ٥."
+          },
+          {
+            "en": "4 halvings occurred in 60 min.",
+            "ar": "أربع فترات في ٦٠ دقيقة."
+          },
+          {
+            "en": "60 / 4 = 15 min.",
+            "ar": "الناتج ١٥ دقيقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.2: Identify overall reaction order if rate constant \\(k\\) carries units \\(\\text{M}^{-1}\\text{s}^{-1}\\).",
+          "ar": "تمرين ٥.٢: ما الرتبة الكلية لتفاعل وحدة ثابت سرعته \\(\\text{M}^{-1}\\text{s}^{-1}\\)؟"
+        },
+        "solution": {
+          "en": "Using \\(\\text{M}^{1-n}\\text{s}^{-1}\\), \\(1 - n = -1 \\Rightarrow \\mathbf{n = 2}\\) (second order overall).",
+          "ar": "من القاعدة \\(1 - n = -1\\) نستنتج أن التفاعل من <strong>الرتبة الثانية</strong>."
+        },
+        "hints": [
+          {
+            "en": "Recall k units = M^(1-n) s^-1.",
+            "ar": "طبّق قانون وحدة ثابت السرعة."
+          },
+          {
+            "en": "Solve 1 - n = -1.",
+            "ar": "احسب قيمة n."
+          },
+          {
+            "en": "Order is 2.",
+            "ar": "الرتبة الثانية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.3: Why does a catalyst leave overall \\(\\Delta H_{\\text{rxn}}\\) and \\(K_{\\text{eq}}\\) strictly unchanged?",
+          "ar": "تمرين ٥.٣: لماذا لا يغير العامل الحفاز كلاً من \\(\\Delta H\\) وثابت الاتزان \\(K\\)؟"
+        },
+        "solution": {
+          "en": "A catalyst modifies only the intermediate transition-state barrier energy while initial reactant and final product energies stay completely fixed.",
+          "ar": "الحفاز يغير مسار الحالة الانتقالية فقط وتبقى طاقتا المتفاعلات والنواتج كما هما، كما يسرّع الطردي والعكسي بالتساوي."
+        },
+        "hints": [
+          {
+            "en": "Does a catalyst alter reactant or product enthalpy levels?",
+            "ar": "هل يغير الحفاز مستويات طاقة المتفاعلات أو النواتج؟"
+          },
+          {
+            "en": "Does it accelerate reverse reactions equally?",
+            "ar": "هل يسرّع التفاعل العكسي بنفس النسبة؟"
+          },
+          {
+            "en": "Both ΔH and K stay constant.",
+            "ar": "تثبت ΔH و K تماماً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.4: Compute \\(q\\) (J) absorbed by \\(125\\text{ g}\\) silicone oil (\\(c = 2.0\\text{ J/g}\\cdot^\\circ\\text{C}\\)) warmed from 25 °C to 45 °C.",
+          "ar": "تمرين ٥.٤: احسب الحرارة الممتصة عند تسخين ١٢٥ جم زيت (حرارته النوعية ٢) من ٢٥ إلى ٤٥ مئوية."
+        },
+        "solution": {
+          "en": "\\(q = 125 \\times 2.0 \\times (45 - 25) = 250 \\times 20 = \\mathbf{5{,}000\\text{ J}}\\) (5.0 kJ).",
+          "ar": "\\(q = 125 \\times 2 \\times 20 = \\mathbf{5000\\text{ J}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find ΔT = 45 - 25 = 20 °C.",
+            "ar": "فرق الحرارة ٢٠ درجة."
+          },
+          {
+            "en": "Multiply m*c*ΔT.",
+            "ar": "اضرب ١٢٥ × ٢ × ٢٠."
+          },
+          {
+            "en": "5,000 J.",
+            "ar": "٥٠٠٠ جول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.5: On a potential energy curve, reactants lie at 30 kJ, catalyzed peak at 65 kJ, uncatalyzed peak at 95 kJ. How much did the catalyst cut activation energy?",
+          "ar": "تمرين ٥.٥: كم خفض العامل الحفاز طاقة التنشيط إذا هبطت القمة من ٩٥ إلى ٦٥ كيلوجول؟"
+        },
+        "solution": {
+          "en": "Activation barrier drops by \\(95 - 65 = \\mathbf{30\\text{ kJ/mol}}\\).",
+          "ar": "انخفض الحاجز بمقدار \\(95 - 65 = \\mathbf{30\\text{ kJ/mol}}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compare catalyzed TS peak vs uncatalyzed TS peak.",
+            "ar": "اطرح قمة الحفاز من القمة الأصلية."
+          },
+          {
+            "en": "95 - 65 = 30.",
+            "ar": "٩٥ ناقص ٦٥ يساوي ٣٠."
+          },
+          {
+            "en": "30 kJ reduction.",
+            "ar": "انخفاض بمقدار ٣٠ كيلوجول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 5.6: Given Step 1 (slow): \\(A + B \\to I\\); Step 2 (fast): \\(I + A \\to P\\), state the predicted rate law.",
+          "ar": "تمرين ٥.٦: إذا كانت الخطوة الأولى بطيئة (\\(A+B\\to I\\)) والثانية سريعة (\\(I+A\\to P\\))، فما قانون السرعة؟"
+        },
+        "solution": {
+          "en": "Since Step 1 itself is rate-determining with zero fast pre-steps, <strong>Rate = k[A][B]</strong> directly.",
+          "ar": "تتحكم الخطوة الأولى البطيئة وحدها في السرعة، إذن <strong>\\(\\text{Rate} = k[A][B]\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "Slow step dictates the rate law.",
+            "ar": "الخطوة البطيئة تحدد قانون السرعة."
+          },
+          {
+            "en": "Step 1 consumes one A and one B.",
+            "ar": "الخطوة الأولى تحوي جزيئاً من A وجزيئاً من B."
+          },
+          {
+            "en": "Rate = k[A][B].",
+            "ar": "القانون k[A][B]."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Bomb Heat Sum",
+              "ar": "ميزانية المسعر القنبلي"
+            },
+            "value": {
+              "en": "Include BOTH water heat (\\(mc\\Delta T\\)) and vessel heat (\\(C_{\\text{cal}}\\Delta T\\)).",
+              "ar": "اجمع حرارة الماء مع السعة الحرارية لجسم المسعر القنبلي دائماً."
+            }
+          },
+          {
+            "label": {
+              "en": "Catalyst vs Intermediate",
+              "ar": "الحفاز مقابل الوسيط"
+            },
+            "value": {
+              "en": "Catalyst enters early and exits last; intermediate forms early and gets consumed.",
+              "ar": "الحفاز يُستهلك ثم يتجدد، والوسيط يتكون ثم يُستهلك."
+            }
+          },
+          {
+            "label": {
+              "en": "Rate Graph Diagnostics",
+              "ar": "الخط المستقيم والرتبة"
+            },
+            "value": {
+              "en": "[A] vs t (0th), ln[A] vs t (1st), and 1/[A] vs t (2nd, positive slope).",
+              "ar": "التركيز للصفرية، واللوغاريتم للأولى، والمقلوب للثانية."
+            }
+          },
+          {
+            "label": {
+              "en": "Pre-Equilibrium Substitution",
+              "ar": "استبعاد الوسيط بالاتزان"
+            },
+            "value": {
+              "en": "Substitute fast K₁ expression for intermediate concentration inside slow RDS rate law.",
+              "ar": "عوّض تركيز الوسيط من معادلة ثابت اتزان الخطوة السريعة."
+            }
+          },
+          {
+            "label": {
+              "en": "Arrhenius Slope",
+              "ar": "ميل رسم أرينيوس"
+            },
+            "value": {
+              "en": "Plotting \\(\\ln k\\) vs \\(1/T\\) yields straight line with negative slope \\(-E_a/R\\).",
+              "ar": "رسم \\(\\ln k\\) مع مقلوب الحرارة يعطي خطاً ميله \\(-E_a/R\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Third Law Zero Point",
+              "ar": "صفرية القانون الثالث"
+            },
+            "value": {
+              "en": "Pure defect-free crystal at 0 K has absolute molar entropy S = 0.",
+              "ar": "إنتروبي البلورة المثالية عند الصفر المطلق يساوي صفراً."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.4 Dalton, Graham & Solubility Curves",
+            "chapterId": "act2chem-gases-liquids-solutions",
+            "trackId": "act2chem"
+          },
+          {
+            "label": "Ch.6 Reaction Quotient, RICE & Ksp",
+            "chapterId": "act2chem-chemical-equilibrium",
+            "trackId": "act2chem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Calorimetry, Rate Laws, Activation Energy & Catalysis (المسعرات الحرارية وقوانين السرعة والتحفيز)"
+    ],
+    "enabled": true
+  }
+}

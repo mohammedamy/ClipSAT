@@ -14,15 +14,15 @@ fs.mkdirSync(TOPICS_OUT, { recursive: true });
 fs.mkdirSync(WSDATA_OUT, { recursive: true });
 
 const UNITS = [
-  { num: '0.01', slug: 'diagnostic-and-exam-strategy', topic: 'gmat-about', title: 'GMAT Focus Diagnostic & Pacing Strategy Drill', sub: '21 QR + 20 DI Format · Section Strategy & Scoring Scale' },
+  { num: '0.01', slug: 'diagnostic-and-exam-strategy', topic: 'gmat-about', title: 'GMAT Focus QR Diagnostic & Exam Pacing Drill', sub: 'Quantitative Reasoning · 21 Problem Solving · No Calculator' },
   { num: '1.01', slug: 'arithmetic-and-number-properties', topic: 'gmat-number-properties', title: 'Arithmetic, Divisibility, Remainders & Number Properties', sub: 'Quantitative Reasoning · No Calculator Permitted' },
   { num: '2.01', slug: 'percents-ratios-and-rates', topic: 'gmat-percents-ratios-rates', title: 'Percents, Ratios, Mixtures, Work & Motion Rates', sub: 'Quantitative Reasoning · No Calculator Permitted' },
-  { num: '3.01', slug: 'algebra-exponents-and-inequalities', topic: 'gmat-algebra-equations', title: 'Linear & Quadratic Equations, Exponents & Inequalities', sub: 'Quantitative Reasoning · No Calculator Permitted' },
-  { num: '4.01', slug: 'functions-coordinate-plane-and-sequences', topic: 'gmat-functions-sequences', title: 'Functions, Coordinate Lines & Sequences', sub: 'Quantitative Reasoning · No Calculator Permitted' },
-  { num: '5.01', slug: 'counting-probability-and-statistics', topic: 'gmat-counting-probability-stats', title: 'Combinatorics, Probability & Descriptive Statistics', sub: 'Quantitative Reasoning · No Calculator Permitted' },
-  { num: '6.01', slug: 'data-sufficiency', topic: 'gmat-data-sufficiency', title: 'Data Sufficiency: Logic, Value vs. Yes/No & C-Trap Mastery', sub: 'Data Insights · On-Screen Calculator Permitted' },
-  { num: '7.01', slug: 'table-and-graphics-interpretation', topic: 'gmat-table-graphics-di', title: 'Data Insights: Table Analysis & Graphics Interpretation', sub: 'Data Insights · On-Screen Calculator Permitted' },
-  { num: '8.01', slug: 'two-part-and-multi-source-reasoning', topic: 'gmat-two-part-msr', title: 'Data Insights: Two-Part Analysis & Multi-Source Reasoning', sub: 'Data Insights · On-Screen Calculator Permitted' },
+  { num: '3.01', slug: 'algebra-and-quadratic-equations', topic: 'gmat-algebra-equations', title: 'Linear & Quadratic Equations, Identities & Systems', sub: 'Quantitative Reasoning · No Calculator Permitted' },
+  { num: '4.01', slug: 'exponents-radicals-and-factoring', topic: 'gmat-exponents-roots', title: 'Exponents, Radicals, Prime Powers & Algebraic Factoring', sub: 'Quantitative Reasoning · No Calculator Permitted' },
+  { num: '5.01', slug: 'inequalities-and-absolute-value', topic: 'gmat-inequalities-abs', title: 'Inequalities, Absolute Value & Quadratic Sign Charts', sub: 'Quantitative Reasoning · No Calculator Permitted' },
+  { num: '6.01', slug: 'functions-coordinate-plane-and-sequences', topic: 'gmat-functions-sequences', title: 'Functions, Coordinate Lines & Sequences', sub: 'Quantitative Reasoning · No Calculator Permitted' },
+  { num: '7.01', slug: 'word-problems-and-overlapping-sets', topic: 'gmat-word-problems-sets', title: 'Word Problems, Venn Sets, Linear Systems & Rates', sub: 'Quantitative Reasoning · No Calculator Permitted' },
+  { num: '8.01', slug: 'counting-probability-and-statistics', topic: 'gmat-counting-probability-stats', title: 'Combinatorics, Probability & Descriptive Statistics', sub: 'Quantitative Reasoning · No Calculator Permitted' },
 ];
 
 const byTopic = {};

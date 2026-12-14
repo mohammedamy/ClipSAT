@@ -30,6 +30,8 @@ function makePp(qEn, qAr, solEn, solAr, hints) {
   };
 }
 
+const { QR_DOMAINS, EXTRA_QR_SPECS, QR_CARDS_BY_CH, QR_PS_PATCH } = require('./gmat_qr_extra_chapters');
+
 const META = {
   id: 'gmat',
   chapterOrder: [
@@ -37,26 +39,30 @@ const META = {
     'gmat-number-properties',
     'gmat-percents-ratios-rates',
     'gmat-algebra-equations',
+    'gmat-exponents-roots',
+    'gmat-inequalities-abs',
     'gmat-functions-sequences',
+    'gmat-word-problems-sets',
     'gmat-counting-probability-stats',
-    'gmat-data-sufficiency',
-    'gmat-table-graphics-di',
-    'gmat-two-part-msr',
   ],
   meta: {
     title: b(
-      'GMAT™ Focus Math & Data Insights',
-      'اختبار GMAT™ Focus — الاستدلال الكمي وتحليل البيانات'
+      'GMAT™ Focus — Quantitative Reasoning',
+      'اختبار GMAT™ Focus — الاستدلال الكمي (Quantitative Reasoning)'
     ),
     subtitle: b(
-      'Complete Quantitative Reasoning (21 Qs · 45 min · No Calculator) & Data Insights (20 Qs · 45 min · On-Screen Calculator) preparation with Data Sufficiency, Table & Graphics Analysis, Two-Part Analysis, and 20 full GMAT Focus practice exams.',
-      'إعداد شامل لقسمي الاستدلال الكمي (٢١ سؤالاً في ٤٥ دقيقة بدون حاسبة) وتحليل البيانات (٢٠ سؤالاً في ٤٥ دقيقة مع الآلة الحاسبة) بما يشمل كفاية البيانات وتحليل الجداول والرسوم والتحليل ثنائي الأجزاء و٢٠ اختبار محاكاة كاملاً.'
+      'Complete Quantitative Reasoning preparation (21 Problem Solving MCQs · 45 min · Strictly No Calculator) spanning Number Properties, Percents & Rates, Algebra, Exponents & Radicals, Inequalities, Coordinate Functions, Word Problems, Combinatorics, and 20 full QR mock exams.',
+      'إعداد شامل لقسم الاستدلال الكمي في GMAT™ Focus (٢١ سؤال حل مشكلات · ٤٥ دقيقة · بدون آلة حاسبة) يغطي خصائص الأعداد، النسب والمعدلات، الجبر، الأسس والجذور، المتباينات والقيمة المطلقة، الدوال والمتتابعات، المسائل اللفظية والمجموعات، التوافيق والاحتمالات، مع ٢٠ اختبار محاكاة كاملاً.'
     ),
     level: 'Standard',
     color: 'var(--indigo)',
-    icon: '📊',
+    icon: '📐',
     examBoard: 'GMAC (Graduate Management Admission Council)',
-    tags: ['GMAT Focus', 'Quantitative Reasoning', 'Data Insights', 'Data Sufficiency', 'MBA Admissions'],
+    tags: ['GMAT Focus', 'Quantitative Reasoning', 'Problem Solving', 'No Calculator', 'MBA Admissions'],
+    scopeNotice: b(
+      '<strong>Complete Official 3-Component GMAT™ Focus Suite:</strong> This track covers 100% of <strong>Quantitative Reasoning (21 Qs · 45 min · No Calculator)</strong>. Master the remaining two sections in <a href="/gmatdi/">GMAT™ Focus Data Insights (20 Qs · 45 min · On-Screen Calculator)</a> and <a href="/gmatvr/">GMAT™ Focus Verbal Reasoning (23 Qs · 45 min · No Calculator)</a>.',
+      '<strong>منظومة GMAT™ Focus الرسمية الكاملة (الأقسام الثلاثة):</strong> يغطي هذا المسار ١٠٠٪ من قسم <strong>الاستدلال الكمي (٢١ سؤالاً · ٤٥ دقيقة · بدون حاسبة)</strong>. أتمّ تحضيرك مع قسمي <a href="/ar/gmatdi/">تحليل البيانات (٢٠ سؤالاً · بالحاسبة)</a> و<a href="/ar/gmatvr/">الاستدلال اللفظي (٢٣ سؤالاً · بدون حاسبة)</a>.'
+    ),
     officialLinks: [
       {
         label: b('Official GMAT™ Focus Edition Portal (mba.com)', 'البوابة الرسمية لاختبار GMAT™ Focus (mba.com)'),
@@ -69,81 +75,70 @@ const META = {
         note: b('Free computer-adaptive official GMAT Focus practice tests from GMAC', 'اختبارات تكيّفية رسمية مجانية من GMAC بصيغة GMAT Focus'),
       },
       {
-        label: b('Official Quantitative Reasoning Overview', 'دليل قسم الاستدلال الكمي الرسمي'),
+        label: b('Official Quantitative Reasoning Overview (mba.com)', 'دليل قسم الاستدلال الكمي الرسمي'),
         url: 'https://www.mba.com/exams/gmat-exam/about/quantitative-reasoning',
-        note: b('21 Problem Solving questions in 45 minutes — Arithmetic & Algebra without calculator', '21 سؤال حل مشكلات في 45 دقيقة في الحساب والجبر بدون حاسبة'),
+        note: b('21 Problem Solving questions in 45 minutes — Arithmetic & Algebra without calculator', '٢١ سؤال حل مشكلات في ٤٥ دقيقة في الحساب والجبر بدون حاسبة'),
       },
       {
-        label: b('Official Data Insights Overview (DS, MSR, TA, GI, TPA)', 'دليل قسم تحليل البيانات الرسمي (DS, MSR, TA, GI, TPA)'),
+        label: b('Official Data Insights & Verbal Companion Specs', 'مواصفات قسمي تحليل البيانات والاستدلال اللفظي'),
         url: 'https://www.mba.com/exams/gmat-exam/about/data-insights',
-        note: b('20 questions in 45 minutes — on-screen calculator allowed across all 5 DI formats', '20 سؤالاً في 45 دقيقة مع إتاحة الآلة الحاسبة على الشاشة لجميع الصيغ الخمس'),
+        note: b('Separate timed 45-min DI (calc allowed) and 45-min Verbal (no calc) sections', 'قسمان منفصلان بمدة ٤٥ دقيقة لكل منهما لتحليل البيانات والاستدلال اللفظي'),
       },
     ],
     downloadsInfo: {
       introText: b(
-        'Take ClipSAT’s GMAT™ Focus Edition curriculum offline: 9 unit worksheets, 20 full 41-question GMAT Focus model exams (QR + DI), and downloadable PDF & editable Word preparation books.',
-        'احصل على منهج GMAT™ Focus الكامل دون اتصال: 9 أوراق عمل للوحدات، و20 اختباراً كاملاً (41 سؤالاً لكل اختبار في الاستدلال الكمي وتحليل البيانات)، وكتابي الإعداد والاختبارات بصيغتي PDF ومستندات Word.'
+        'Take ClipSAT’s GMAT™ Focus Quantitative Reasoning curriculum offline: 9 unit worksheets, 20 full 21-question No-Calculator QR model exams, and downloadable PDF & editable Word preparation books.',
+        'احصل على منهج GMAT™ Focus الكمي كاملاً دون اتصال: ٩ أوراق عمل للوحدات، و٢٠ اختبار محاكاة كاملاً (٢١ سؤالاً بدون حاسبة لكل نموذج)، وكتابي التأسيس والاختبارات بصيغتي PDF و Word.'
       ),
-      pdfCardTitle: b('GMAT™ Focus notes & practice worksheets', 'ملخصات وأوراق عمل GMAT™ Focus'),
+      pdfCardTitle: b('GMAT™ Focus QR notes & practice worksheets', 'ملخصات وأوراق عمل GMAT™ Focus الكمي'),
       pdfCardDescription: b(
-        'All 9 Quant & Data Insights chapters, printable worksheets with full answer keys, and 20 complete GMAT Focus exams.',
-        'جميع الفصول التسعة في الاستدلال الكمي وتحليل البيانات مع أوراق العمل ومفاتيح الإجابة و20 اختبار محاكاة كاملاً.'
+        'All 9 Quantitative Reasoning chapters, printable No-Calculator worksheets with full answer keys, and 20 complete 21-question QR exams.',
+        'جميع الفصول التسعة في الاستدلال الكمي مع أوراق العمل ومفاتيح الحل و٢٠ اختباراً كاملاً دون آلة حاسبة.'
       ),
       docxCardLabel: b('DOCX · editable', 'وورد DOCX · قابل للتعديل'),
-      docxCardTitle: b('GMAT™ Focus Preparation & 20-Exam Books', 'كتاب التأسيس وكتاب الـ 20 اختباراً — GMAT™ Focus'),
+      docxCardTitle: b('GMAT™ Focus Quant Preparation & 20-Exam Books', 'كتاب التأسيس وكتاب الـ ٢٠ اختباراً — GMAT™ Focus الكمي'),
       docxCardDescription: b(
-        'Download the complete clipSAT GMAT Focus Preparation Book and the 20 Practice Exams compendium in PDF or editable Word format.',
-        'تنزيل كتاب التأسيس الشامل وكتاب الـ 20 اختباراً نموذجياً بصيغة PDF أو مستند Word قابل للتعديل.'
+        'Download the complete ClipSAT GMAT Focus QR Preparation Book and the 20 Practice Exams compendium in PDF or editable Word format.',
+        'تنزيل كتاب التأسيس الكمي الشامل وكتاب الـ ٢٠ اختباراً نموذجياً بصيغة PDF أو مستند Word قابل للتعديل.'
       ),
       worksheetLibraryText: b(
-        '9 original ClipSAT GMAT Focus unit worksheets + 20 printable 41-question full mock exams (Section 1 QR 21 Qs + Section 2 DI 20 Qs) with step-by-step solutions.',
-        '9 أوراق عمل للوحدات مع مفاتيح الحل بالإضافة إلى 20 اختبار محاكاة كاملاً (41 سؤالاً: 21 كمي بدون حاسبة + 20 تحليل بيانات بالحاسبة) مع الحلول التفصيلية.'
+        '9 original ClipSAT GMAT Focus QR unit worksheets + 20 printable 21-question No-Calculator Quantitative Reasoning mock exams with SymPy-verified solutions.',
+        '٩ أوراق عمل للوحدات بالإضافة إلى ٢٠ اختبار محاكاة كاملاً (٢١ سؤالاً في ٤٥ دقيقة بدون حاسبة) مع الحلول التفصيلية.'
       ),
     },
     pageHeader: {
-      eyebrow: b('GRADUATE ADMISSIONS · GMAC COMPUTER-ADAPTIVE PREP', 'اختبارات القبول الجامعي والدراسات العليا · محاكاة تكيّفية GMAC'),
-      h1: b('GMAT™ Focus Math & Data Insights', 'اختبار GMAT™ Focus — الاستدلال الكمي وتحليل البيانات'),
+      eyebrow: b('GRADUATE ADMISSIONS · GMAC COMPUTER-ADAPTIVE QUANT', 'اختبارات القبول الجامعي والدراسات العليا · الاستدلال الكمي GMAC'),
+      h1: b('GMAT™ Focus — Quantitative Reasoning', 'اختبار GMAT™ Focus — الاستدلال الكمي'),
       stats: [
         { label: b('Exam Board', 'الجهة المنظمة'), value: b('GMAC (mba.com)', 'مؤسسة GMAC الرسمية') },
-        { label: b('QR + DI Format', 'الهيكل الرياضي'), value: b('21 QR + 20 DI · 90 min', '٢١ كمي + ٢٠ تحليل بيانات · ٩٠ دقيقة') },
-        { label: b('Score Scale', 'سلم الدرجات'), value: b('60–90 / section (205–805 total)', '٦٠–٩٠ للقسم (٢٠٥–٨٠٥ إجمالي)') },
-        { label: b('Chapters', 'الفصول'), value: b('9 Core Units · 1,360 Qs', '٩ وحدات أساسية · ١٬٣٦٠ سؤالاً') },
+        { label: b('Section Format', 'الهيكل الرسمي'), value: b('21 Problem Solving · 45 min · No Calc', '٢١ سؤالاً · ٤٥ دقيقة · بدون حاسبة') },
+        { label: b('Score Scale', 'سلم الدرجات'), value: b('60–90 QR (205–805 Total)', '٦٠–٩٠ للقسم (٢٠٥–٨٠٥ إجمالي)') },
+        { label: b('Verified Bank', 'بنك الأسئلة'), value: b('9 Core Units · 1,440 QR Qs', '٩ وحدات · ١٬٤٤٠ سؤالاً كمياً') },
       ],
     },
     testGenerator: {
       hasFullExam: true,
-      examTitle: 'GMAT™ Focus Quantitative & Data Insights',
+      examTitle: 'GMAT™ Focus Quantitative Reasoning (No Calculator)',
       sections: [
-        'Section 1: Quantitative Reasoning (21 Qs · 45 min · No Calculator)',
-        'Section 2: Data Insights (20 Qs · 45 min · On-Screen Calculator)',
+        'Quantitative Reasoning: Problem Solving (21 Qs · 45 min · No Calculator)',
       ],
       introText: b(
-        'Generate a randomized GMAT™ Focus Edition practice test from ClipSAT’s 1,360-item verified bank (including Data Sufficiency, Table/Graphics Interpretation, Two-Part Analysis, and Multi-Source Reasoning), or launch the official 41-question CBT simulation.',
-        'أنشئ اختبار GMAT™ Focus عشوائياً من بنك ClipSAT المحقق المكوّن من 1,360 سؤالاً (شاملاً كفاية البيانات وتحليل الجداول والرسوم والتحليل ثنائي الأجزاء)، أو افتح محاكي الاختبار الكامل المكوّن من 41 سؤالاً.'
+        'Generate a randomized GMAT™ Focus Quantitative Reasoning practice exam from ClipSAT’s 1,440-item SymPy-verified No-Calculator bank, or launch the timed 21-question CBT simulation.',
+        'أنشئ اختبار GMAT™ Focus عشوائياً في الاستدلال الكمي من بنك ClipSAT المكوّن من ١٬٤٤٠ سؤالاً محققاً دون آلة حاسبة، أو افتح محاكي الاختبار الكامل المكوّن من ٢١ سؤالاً.'
       ),
       examDescription: b(
-        'Mirrors official GMAC Focus Edition timing & calculator rules: 21 Quantitative Reasoning questions (45 min, No Calculator) followed by 20 Data Insights questions (45 min, On-Screen Calculator), scored on the 60–90 section scale.',
-        'يحاكي توقيت وقواعد GMAT Focus الرسمية: 21 سؤال استدلال كمي (45 دقيقة بدون حاسبة) يليها 20 سؤال تحليل بيانات (45 دقيقة مع الآلة الحاسبة)، مع تقدير الدرجة على مقياس 60–90.'
+        'Mirrors official GMAC Quantitative Reasoning timing & calculator rules: 21 pure Problem Solving MCQs in 45 minutes with zero calculator allowed, scored on the 60–90 scale (plus Bookmark & Review up to 3 edits).',
+        'يحاكي توقيت وقواعد الاستدلال الكمي الرسمية في GMAT Focus: ٢١ سؤال حل مشكلات في ٤٥ دقيقة بدون آلة حاسبة على مقياس ٦٠–٩٠ مع تمييز ومراجعة ٣ إجابات.'
       ),
-      examButtonLabel: b('Generate Full 41-Q GMAT Focus Exam ↻', 'توليد اختبار GMAT Focus الكامل (٤١ سؤالاً) ↻'),
-      examMinutesArg: 90,
+      examButtonLabel: b('Generate Full 21-Q QR Exam ↻', 'توليد اختبار الكمي الكامل (٢١ سؤالاً) ↻'),
+      examMinutesArg: 45,
     },
   },
 };
 
 fs.writeFileSync(path.join(OUT_DIR, '_meta.json'), JSON.stringify(META, null, 2) + '\n', 'utf8');
 
-const DOMAINS = {
-  about: 'GMAT Focus Strategy & Format',
-  num: 'Arithmetic & Number Properties',
-  pct: 'Percents, Ratios & Rates',
-  alg: 'Algebra, Exponents & Inequalities',
-  fn: 'Functions, Coordinate Plane & Sequences',
-  prob: 'Counting, Probability & Statistics',
-  ds: 'Data Sufficiency',
-  di: 'Table & Graphics Interpretation',
-  tpa: 'Two-Part & Multi-Source Reasoning',
-};
+const DOMAINS = QR_DOMAINS;
 
 const ALL_DOMAINS = Object.values(DOMAINS);
 
@@ -221,23 +216,24 @@ const CHAPTER_SPECS = [
       [b('Question Edit Rule', 'تعديل الإجابات'), b('Review & change up to 3 answers before leaving section', 'مراجعة وتعديل حتى ٣ إجابات قبل إنهاء القسم'), b('Review & change up to 3 answers before leaving section', 'مراجعة وتعديل حتى ٣ إجابات قبل إنهاء القسم')],
     ],
     syllabusMap: {
-      title: '📊 GMAT™ Focus Edition — Official Syllabus & Track Domain Map',
-      note: 'Covers 100% of Quantitative Reasoning (21 Qs · 45 min · No Calculator) and Data Insights (20 Qs · 45 min · Calculator Allowed) on the 60–90 section scale (205–805 total).',
+      title: '📐 GMAT™ Focus Edition — Official Quantitative Reasoning Domain Map',
+      note: 'Covers 100% of Quantitative Reasoning (21 Problem Solving MCQs · 45 min · Strictly No Calculator) on the 60–90 section scale (paired with /gmatdi/ and /gmatvr/).',
       rows: [
-        { topic: 'Arithmetic & Number Properties (QR)', barPercent: 22, pctText: '~22% of QR', tags: [{ text: 'gmat-number-properties', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Percents, Ratios, Mixtures & Rates (QR)', barPercent: 26, pctText: '~26% of QR', tags: [{ text: 'gmat-percents-ratios-rates', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Algebra, Exponents & Inequalities (QR)', barPercent: 22, pctText: '~22% of QR', tags: [{ text: 'gmat-algebra-equations', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Functions, Coordinate Lines & Sequences (QR)', barPercent: 14, pctText: '~14% of QR', tags: [{ text: 'gmat-functions-sequences', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Counting, Probability & Descriptive Stats (QR)', barPercent: 16, pctText: '~16% of QR', tags: [{ text: 'gmat-counting-probability-stats', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Data Sufficiency (DI)', barPercent: 30, pctText: '~30% of DI', tags: [{ text: 'gmat-data-sufficiency', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Table Analysis & Graphics Interpretation (DI)', barPercent: 35, pctText: '~35% of DI', tags: [{ text: 'gmat-table-graphics-di', className: 'sat-tag', style: 'font-size:11px' }] },
-        { topic: 'Two-Part Analysis & Multi-Source Reasoning (DI)', barPercent: 35, pctText: '~35% of DI', tags: [{ text: 'gmat-two-part-msr', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'QR Format, Pacing & Score Strategy', barPercent: 100, pctText: 'Foundation', tags: [{ text: 'gmat-about', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Arithmetic, Divisibility & Number Properties', barPercent: 18, pctText: '~18% of QR', tags: [{ text: 'gmat-number-properties', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Percents, Ratios, Mixtures & Rates', barPercent: 16, pctText: '~16% of QR', tags: [{ text: 'gmat-percents-ratios-rates', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Linear & Quadratic Equations', barPercent: 14, pctText: '~14% of QR', tags: [{ text: 'gmat-algebra-equations', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Exponents, Radicals & Factoring', barPercent: 12, pctText: '~12% of QR', tags: [{ text: 'gmat-exponents-roots', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Inequalities, Absolute Value & Signs', barPercent: 12, pctText: '~12% of QR', tags: [{ text: 'gmat-inequalities-abs', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Functions, Coordinate Lines & Sequences', barPercent: 10, pctText: '~10% of QR', tags: [{ text: 'gmat-functions-sequences', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Word Problems, Venn Sets & Systems', barPercent: 10, pctText: '~10% of QR', tags: [{ text: 'gmat-word-problems-sets', className: 'sat-tag', style: 'font-size:11px' }] },
+        { topic: 'Counting, Probability & Statistics', barPercent: 8, pctText: '~8% of QR', tags: [{ text: 'gmat-counting-probability-stats', className: 'sat-tag', style: 'font-size:11px' }] },
       ],
     },
     seeAlso: [
       { label: 'Arithmetic & Number Properties', chapterId: 'gmat-number-properties', trackId: 'gmat' },
-      { label: 'Data Sufficiency Logic', chapterId: 'gmat-data-sufficiency', trackId: 'gmat' },
-      { label: 'Digital SAT Format & Strategy', chapterId: 'sat-about', trackId: 'sat' },
+      { label: 'GMAT™ Focus Data Insights (DI)', chapterId: 'gmatdi-about', trackId: 'gmatdi' },
+      { label: 'GMAT™ Focus Verbal Reasoning (VR)', chapterId: 'gmatvr-about', trackId: 'gmatvr' },
     ],
   },
   {
@@ -308,7 +304,7 @@ const CHAPTER_SPECS = [
     ],
     seeAlso: [
       { label: 'Percents, Ratios & Rates', chapterId: 'gmat-percents-ratios-rates', trackId: 'gmat' },
-      { label: 'Data Sufficiency Logic', chapterId: 'gmat-data-sufficiency', trackId: 'gmat' },
+      { label: 'Exponents, Radicals & Factoring', chapterId: 'gmat-exponents-roots', trackId: 'gmat' },
     ],
   },
   {
@@ -379,16 +375,16 @@ const CHAPTER_SPECS = [
     ],
     seeAlso: [
       { label: 'Arithmetic & Number Properties', chapterId: 'gmat-number-properties', trackId: 'gmat' },
-      { label: 'Two-Part Analysis & Multi-Source Reasoning', chapterId: 'gmat-two-part-msr', trackId: 'gmat' },
+      { label: 'Word Problems, Venn Sets & Systems', chapterId: 'gmat-word-problems-sets', trackId: 'gmat' },
     ],
   },
   {
     id: 'gmat-algebra-equations',
     num: '3',
-    titleEn: 'Linear & Quadratic Equations, Exponents, Roots & Inequalities',
-    titleAr: 'المعادلات الخطية والتربيعية والأسس والجذور والمتباينات',
+    titleEn: 'Linear & Quadratic Equations, Identities & Systems',
+    titleAr: 'المعادلات الخطية والتربيعية والمتطابقات والأنظمة الجبرية',
     category: 'Quantitative Reasoning · Algebra',
-    weight: '~22% of QR · No Calc',
+    weight: '~14% of QR · No Calc',
     topics: ['Special Algebraic Identities', 'Vieta Sum/Product of Roots', 'Exponent & Radical Equations', 'Sign-Chart Quadratic Inequalities'],
     domainList: [DOMAINS.alg],
     fig1: {
@@ -450,14 +446,13 @@ const CHAPTER_SPECS = [
       [b('Vieta Formulas', 'صيغتا فييتا للجذور'), b('\\(r_1+r_2=-b/a,\\quad r_1 r_2=c/a\\)', '\\(r_1+r_2=-b/a,\\quad r_1 r_2=c/a\\)'), b('Allows finding r₁² + r₂² directly without factoring', 'تحسب مجموع مربعي الجذرين دون الحاجة لإيجاد كل جذر منفرداً')],
     ],
     seeAlso: [
-      { label: 'Functions, Coordinate Lines & Sequences', chapterId: 'gmat-functions-sequences', trackId: 'gmat' },
-      { label: 'Data Sufficiency Logic', chapterId: 'gmat-data-sufficiency', trackId: 'gmat' },
+      { label: 'Exponents, Radicals & Factoring', chapterId: 'gmat-exponents-roots', trackId: 'gmat' },
+      { label: 'Inequalities, Absolute Value & Signs', chapterId: 'gmat-inequalities-abs', trackId: 'gmat' },
     ],
   },
   {
     id: 'gmat-functions-sequences',
-    num: '4',
-    titleEn: 'Functions, Custom Operations, Coordinate Lines & Sequences',
+    num: '6',
     titleAr: 'الدوال والعمليات المخصصة والهندسة الإحداثية والمتتابعات',
     category: 'Quantitative Reasoning · Functions & Sequences',
     weight: '~14% of QR · No Calc',
@@ -550,7 +545,7 @@ const CHAPTER_SPECS = [
   },
   {
     id: 'gmat-counting-probability-stats',
-    num: '5',
+    num: '8',
     titleEn: 'Combinatorics, Probability, Overlapping Sets & Statistics',
     titleAr: 'التوافيق والتباديل والاحتمالات والمجموعات المتداخلة والإحصاء الوصفي',
     category: 'Quantitative Reasoning · Combinatorics & Stats',
@@ -609,8 +604,8 @@ const CHAPTER_SPECS = [
       [b('Move point toward mean', 'تقريب قيمة من المتوسط'), b('Mean unchanged', 'المتوسط ثابت'), b('Standard deviation strictly decreases', 'الانحراف المعياري ينقص بالضرورة')],
     ],
     seeAlso: [
-      { label: 'Table Analysis & Graphics Interpretation', chapterId: 'gmat-table-graphics-di', trackId: 'gmat' },
-      { label: 'Data Sufficiency Logic', chapterId: 'gmat-data-sufficiency', trackId: 'gmat' },
+      { label: 'Word Problems, Venn Sets & Systems', chapterId: 'gmat-word-problems-sets', trackId: 'gmat' },
+      { label: 'GMAT™ Focus Data Insights (DI)', chapterId: 'gmatdi-about', trackId: 'gmatdi' },
     ],
   },
   {
@@ -1199,52 +1194,111 @@ PRACTICE_BY_CH['gmat-two-part-msr'][0] = [
   [['Factor X² - Y² = (X + Y)(X - Y).', 'حلل الفرق بين مربعين.'], ['Divide 108 by 18 to find X - Y.', 'اقسم ١٠٨ على ١٨ لإيجاد X - Y.'], ['Solve the linear system for X and Y.', 'حل النظام الخطي لإيجاد X و Y.']],
 ];
 
-// Build 9 rich chapters (3 chapter-specific texts, 5 callouts, 5 WEs, 6 PPs each)
+// Build 9 rich pure-QR chapters (3 chapter-specific texts, 5 callouts, 5 WEs, 6 PPs, 5 cards each)
 const { CH_RICH, CH_EXTRA_WE, CLEAN_REPLACE_WE, CH_EXTRA_PP, PS_50 } = require('./gmat_curriculum_rich_data');
 
-for (const sp of CHAPTER_SPECS) {
-  const rich = CH_RICH[sp.id];
-  const weList = [...EXAMPLES_BY_CH[sp.id]];
-  if (CLEAN_REPLACE_WE[sp.id]) {
-    for (const [idxStr, row] of Object.entries(CLEAN_REPLACE_WE[sp.id])) {
-      weList[Number(idxStr)] = row;
+const QR_CHAPTER_SPECS = [
+  ...CHAPTER_SPECS.filter((sp) => !sp.id.startsWith('gmat-data') && !sp.id.startsWith('gmat-table') && !sp.id.startsWith('gmat-two-part')),
+  ...EXTRA_QR_SPECS,
+];
+const ORDER_MAP = new Map(META.chapterOrder.map((id, i) => [id, i]));
+QR_CHAPTER_SPECS.sort((a, z) => (ORDER_MAP.get(a.id) ?? 99) - (ORDER_MAP.get(z.id) ?? 99));
+QR_CHAPTER_SPECS[6] = {
+  ...QR_CHAPTER_SPECS[6],
+  num: '6',
+  titleEn: 'Functions, Custom Operations, Coordinate Lines & Sequences',
+};
+QR_CHAPTER_SPECS[8] = {
+  ...QR_CHAPTER_SPECS[8],
+  num: '8',
+  titleEn: 'Combinatorics, Probability, Overlapping Sets & Statistics',
+};
+
+for (const sp of QR_CHAPTER_SPECS) {
+  let blocks;
+  if (CH_RICH[sp.id]) {
+    const rich = CH_RICH[sp.id];
+    const weList = [...EXAMPLES_BY_CH[sp.id]];
+    if (CLEAN_REPLACE_WE[sp.id]) {
+      for (const [idxStr, row] of Object.entries(CLEAN_REPLACE_WE[sp.id])) {
+        weList[Number(idxStr)] = row;
+      }
     }
+    if (CH_EXTRA_WE[sp.id]) weList.push(CH_EXTRA_WE[sp.id]);
+
+    const ppList = [...PRACTICE_BY_CH[sp.id]];
+    if (CH_EXTRA_PP[sp.id]) ppList.push(CH_EXTRA_PP[sp.id]);
+
+    const [c0, c1, c2, c3, c4] = rich.callouts.map(([style, label, body]) => ({
+      kind: 'callout',
+      style,
+      label,
+      body,
+    }));
+
+    blocks = [
+      { kind: 'text', body: rich.texts[0] },
+      ...(sp.syllabusMap ? [{ kind: 'syllabusMap', ...sp.syllabusMap }] : []),
+      c0,
+      { kind: 'figure', figure: sp.fig1, caption: b(sp.fig1CapEn, sp.fig1CapAr) },
+      { kind: 'text', body: rich.texts[1] },
+      c1,
+      { kind: 'explorer', ...sp.explorer },
+      { kind: 'figure', figure: sp.fig2, caption: b(sp.fig2CapEn, sp.fig2CapAr) },
+      c2,
+      { kind: 'text', body: rich.texts[2] },
+      c3,
+      c4,
+      {
+        kind: 'table',
+        caption: b(sp.tableCaptionEn, sp.tableCaptionAr),
+        columns: sp.headers,
+        rows: sp.rows,
+      },
+      ...weList.map(([le, la, pe, pa, se, sa]) => makeWe(le, la, pe, pa, se, sa)),
+      ...ppList.map(([qe, qa, se, sa, hs]) => makePp(qe, qa, se, sa, hs)),
+      {
+        kind: 'cards',
+        heading: 'Key Formulas & Strategy Cards',
+        items: (QR_CARDS_BY_CH[sp.id] || []).map(([label, value]) => ({ label, value })),
+      },
+      { kind: 'seeAlso', links: sp.seeAlso },
+    ];
+  } else {
+    const [c0, c1, c2, c3, c4] = sp.callouts.map(([style, label, body]) => ({
+      kind: 'callout',
+      style,
+      label,
+      body,
+    }));
+    blocks = [
+      { kind: 'text', body: sp.texts[0] },
+      c0,
+      { kind: 'figure', figure: sp.fig1, caption: b(sp.fig1CapEn, sp.fig1CapAr) },
+      { kind: 'text', body: sp.texts[1] },
+      c1,
+      { kind: 'explorer', ...sp.explorer },
+      { kind: 'figure', figure: sp.fig2, caption: b(sp.fig2CapEn, sp.fig2CapAr) },
+      c2,
+      { kind: 'text', body: sp.texts[2] },
+      c3,
+      c4,
+      {
+        kind: 'table',
+        caption: b(sp.tableCaptionEn, sp.tableCaptionAr),
+        columns: sp.headers,
+        rows: sp.rows,
+      },
+      ...sp.workedExamples,
+      ...sp.practiceProblems,
+      {
+        kind: 'cards',
+        heading: 'Key Formulas & Strategy Cards',
+        items: (QR_CARDS_BY_CH[sp.id] || []).map(([label, value]) => ({ label, value })),
+      },
+      { kind: 'seeAlso', links: sp.seeAlso },
+    ];
   }
-  if (CH_EXTRA_WE[sp.id]) weList.push(CH_EXTRA_WE[sp.id]);
-
-  const ppList = [...PRACTICE_BY_CH[sp.id]];
-  if (CH_EXTRA_PP[sp.id]) ppList.push(CH_EXTRA_PP[sp.id]);
-
-  const [c0, c1, c2, c3, c4] = rich.callouts.map(([style, label, body]) => ({
-    kind: 'callout',
-    style,
-    label,
-    body,
-  }));
-
-  const blocks = [
-    { kind: 'text', body: rich.texts[0] },
-    ...(sp.syllabusMap ? [{ kind: 'syllabusMap', ...sp.syllabusMap }] : []),
-    c0,
-    { kind: 'figure', figure: sp.fig1, caption: b(sp.fig1CapEn, sp.fig1CapAr) },
-    { kind: 'text', body: rich.texts[1] },
-    c1,
-    { kind: 'explorer', ...sp.explorer },
-    { kind: 'figure', figure: sp.fig2, caption: b(sp.fig2CapEn, sp.fig2CapAr) },
-    c2,
-    { kind: 'text', body: rich.texts[2] },
-    c3,
-    c4,
-    {
-      kind: 'table',
-      caption: b(sp.tableCaptionEn, sp.tableCaptionAr),
-      columns: sp.headers,
-      rows: sp.rows,
-    },
-    ...weList.map(([le, la, pe, pa, se, sa]) => makeWe(le, la, pe, pa, se, sa)),
-    ...ppList.map(([qe, qa, se, sa, hs]) => makePp(qe, qa, se, sa, hs)),
-    { kind: 'seeAlso', links: sp.seeAlso },
-  ];
 
   const chapterObj = {
     id: sp.id,
@@ -1254,7 +1308,7 @@ for (const sp of CHAPTER_SPECS) {
       variant: 'category',
       className: 'sat-tag',
       badgeClassName: 'sat-wt',
-      emoji: '📊',
+      emoji: '📐',
       category: sp.category,
       weightBadge: sp.weight,
       topics: sp.topics,
@@ -1269,8 +1323,9 @@ for (const sp of CHAPTER_SPECS) {
   fs.writeFileSync(path.join(OUT_DIR, `${sp.id}.json`), JSON.stringify(chapterObj, null, 2) + '\n', 'utf8');
 }
 
-// Build 50-item zero-redundancy _practice-set.json (20 rich figures, >=170 char solutions, 0 repeats)
-const PS_ITEMS = PS_50.slice(0, 50).map((it, i) => ({
+// Build 50-item zero-redundancy pure-QR _practice-set.json (patching out legacy DI items)
+const PS_PATCHED = PS_50.slice(0, 50).map((it, i) => (QR_PS_PATCH[i] ? QR_PS_PATCH[i] : it));
+const PS_ITEMS = PS_PATCHED.map((it, i) => ({
   number: i + 1,
   difficulty: it.diff,
   question: b(it.q, it.qa),
@@ -1279,12 +1334,12 @@ const PS_ITEMS = PS_50.slice(0, 50).map((it, i) => ({
 }));
 
 const PRACTICE_SET = {
-  heading: 'GMAT™ Focus 50-Problem Practice Set',
-  icon: '📊',
+  heading: 'GMAT™ Focus Quantitative Reasoning 50-Problem Practice Set',
+  icon: '📐',
   introText:
-    'Fifty unique GMAT™ Focus Edition Quantitative Reasoning & Data Insights problems spanning Number Properties, Percents & Rates, Algebra, Functions, Combinatorics, Data Sufficiency, Table & Graphics Analysis, and Two-Part Analysis.',
+    'Fifty unique GMAT™ Focus Edition Quantitative Reasoning problems (strictly No Calculator) spanning Number Properties, Percents & Rates, Linear & Quadratic Algebra, Exponents & Radicals, Inequalities & Absolute Value, Coordinate Functions & Sequences, Word Problems & Venn Sets, and Counting & Probability.',
   items: PS_ITEMS,
 };
 
 fs.writeFileSync(path.join(OUT_DIR, '_practice-set.json'), JSON.stringify(PRACTICE_SET, null, 2) + '\n', 'utf8');
-console.log(`✅ Wrote content/gmat/: 9 rich chapters, _meta.json, and ${PS_ITEMS.length}-item zero-redundancy _practice-set.json`);
+console.log(`✅ Wrote content/gmat/: 9 rich QR chapters, _meta.json, and ${PS_ITEMS.length}-item pure-QR _practice-set.json`);

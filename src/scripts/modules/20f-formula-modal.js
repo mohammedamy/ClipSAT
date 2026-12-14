@@ -290,12 +290,86 @@
           body: '<b>Blank-Before-Choices:</b> Predict both semantic direction (+/-) and intensity before testing A–D.<br><b>Strict Scope Rule:</b> True outside facts are still WRONG unless anchored in the 50–120 word stimulus.<br><b>Trap Audit:</b> Discard choices with extreme absolutes (<em>always, never, proves all</em>) or swapped chart categories/units.<br><b>Cross-Text / Paired:</b> Pinpoint Text 1’s claim first, then classify Text 2 (support, qualify, or refute).'
         }
       ]
+    },
+    'gmat': {
+      title: 'GMAT™ Focus Edition Reference (Quant · Data Insights · Verbal)',
+      titleAr: 'مرجع GMAT™ Focus الرسمي (الكمي · تحليل البيانات · اللفظي)',
+      desc: 'GMAC Focus Edition section timing, No-Calculator Quant toolkit, Data Sufficiency AD/BCE rules, Multi-Source & Graphics checks, and CR/RC analytical frameworks.',
+      cards: [
+        {
+          title: 'GMAT™ Focus Official Component Timing & Rules',
+          titleAr: 'توقيت وقواعد أقسام GMAT™ Focus الثلاثة',
+          body: '<b>Quantitative Reasoning:</b> 21 Problem Solving Qs · 45 min (~2.14 min/Q) · <b>Strictly No Calculator</b>.<br><b>Data Insights:</b> 20 Qs (DS, Table Analysis, Graphics Interp, Two-Part, MSR) · 45 min (~2.25 min/Q) · <b>On-Screen Calculator Allowed</b>.<br><b>Verbal Reasoning:</b> 23 CR &amp; RC Qs (Sentence Correction retired) · 45 min (~1.96 min/Q) · <b>No Calculator</b>.<br><b>Scoring:</b> Each section 60–90; total 205–805 (ends in 5); Bookmark &amp; edit up to <b>3 answers per section</b>.'
+        },
+        {
+          title: 'Quantitative Reasoning No-Calculator Toolkit',
+          titleAr: 'أدوات الاستدلال الكمي بدون آلة حاسبة',
+          body: 'Primes &amp; Factors: \\(N = \\prod p_i^{e_i} \\implies d(N) = \\prod(e_i+1)\\); odd divisor count iff perfect square.<br>Alligation Seesaw: \\(\\frac{Q_1}{Q_2} = \\frac{|c_2 - c_{\\text{mix}}|}{|c_{\\text{mix}} - c_1|}\\); Harmonic speed \\(= \\frac{2v_1 v_2}{v_1+v_2}\\).<br>Vieta &amp; Quadratics: \\(r_1+r_2 = -b/a\\), \\(r_1 r_2 = c/a\\), \\(\\sqrt{x^2} = |x|\\).<br>Two Sets: \\(|A|+|B|-|A\\cap B|+\\text{Neither}=\\text{Total}\\); shift \\(x+c\\) leaves SD &amp; IQR invariant.'
+        },
+        {
+          title: 'Data Insights (DS, TA, GI, TPA, MSR)',
+          titleAr: 'قواعد كفاية البيانات والجداول وتحليل البيانات',
+          body: '<b>Data Sufficiency (Value vs Yes/No):</b> Value requires ONE unique number; Yes/No suffices on "Always Yes" OR "Always No". Test (1) alone before (2) alone (12TEN grid).<br><b>Weighted Totals:</b> Weight table rates by revenue/headcount (\\(\\sum w_i p_i / \\sum w_i\\)); Residual \\(= y - \\hat{y}\\).<br><b>Break-Even TPA &amp; MSR:</b> \\(Q^* = \\Delta F / \\Delta c\\); scan Tab 1 exceptions ("minimum order / waiver") before calculating.'
+        },
+        {
+          title: 'Verbal Reasoning Analytical Guide (CR & RC)',
+          titleAr: 'إطار الاستدلال النقدي واستيعاب المقروء',
+          body: '<b>Necessary vs Sufficient Assumption:</b> Apply the <b>Negation Test</b> to Necessary Assumptions; bridge Premises \\(\\to\\) Conclusion cleanly for Sufficient.<br><b>Causality &amp; Flaws:</b> Check alternative concurrent causes, reverse causality, base-rate size vs raw counts, and part-whole composition traps.<br><b>Reading Comprehension:</b> Map Paragraph 1 conflict + transition shifts; verify inference options locally without outside leaps.'
+        }
+      ]
+    },
+    'science': {
+      title: 'EST II & ACT® Science Reference (Physics · Chemistry · Periodic Table · Biology)',
+      titleAr: 'المرجع العلمي لاختبارات EST II و ACT 2 (الفيزياء · الكيمياء · الجدول الدوري · الأحياء)',
+      desc: 'Authorized physical constants, Chemistry Periodic Table mass/group reference, thermodynamic/electrochemical laws, and cellular/genetic biology formulas.',
+      cards: [
+        {
+          title: 'EST II & ACT 2 Physics Formulas & Constants',
+          titleAr: 'ثوابت وقوانين الفيزياء (EST II & ACT 2)',
+          body: 'Constants: \\(g = 9.8\\text{ m/s}^2\\), \\(c = 3.00\\times 10^8\\text{ m/s}\\), \\(h = 6.63\\times 10^{-34}\\text{ J}\\cdot\\text{s}\\), \\(e = 1.60\\times 10^{-19}\\text{ C}\\), \\(k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2\\), \\(G = 6.67\\times 10^{-11}\\text{ N}\\cdot\\text{m}^2/\\text{kg}^2\\).<br>Mechanics &amp; SHM: \\(v_f^2 = v_0^2 + 2a\\Delta x\\), \\(a_c = v^2/r\\), \\(T_s = 2\\pi\\sqrt{m/k}\\), \\(T_p = 2\\pi\\sqrt{L/g}\\).<br>Waves &amp; Optics: \\(v = f\\lambda\\), \\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\), \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\).<br>Circuits &amp; Fields: \\(V = IR\\), \\(P = IV = I^2 R\\), \\(F = qvB\\sin\\theta\\), \\(\\mathcal{E} = -N\\frac{\\Delta\\Phi_B}{\\Delta t}\\).'
+        },
+        {
+          title: 'Chemistry Periodic Table Benchmarks & Trends',
+          titleAr: 'مرجع الجدول الدوري والكتل المولية والتدرج الدوري',
+          body: '<b>Key Molar Masses (g/mol):</b> H=1.0, He=4.0, C=12.0, N=14.0, O=16.0, F=19.0, Ne=20.2, Na=23.0, Mg=24.3, Al=27.0, Si=28.1, P=31.0, S=32.1, Cl=35.5, Ar=39.9, K=39.1, Ca=40.1, Fe=55.8, Cu=63.5, Zn=65.4, Br=79.9, Ag=107.9, I=126.9.<br><b>Groups:</b> 1 Alkali (+1), 2 Alkaline Earth (+2), 17 Halogens (-1), 18 Noble Gases (inert).<br><b>Trends (Left\\(\\to\\)Right / Bottom\\(\\to\\)Top):</b> Ionization Energy &amp; Electronegativity increase; Atomic Radius increases Left &amp; Down.<br><b>VSEPR Shapes:</b> Linear 180°, Trigonal Planar 120°, Tetrahedral 109.5°, Trigonal Pyramidal ~107°, Bent ~104.5°.'
+        },
+        {
+          title: 'Chemistry Gases, Solutions, pH & Electrochemistry',
+          titleAr: 'الغازات والمحاليل والحموضة والكهروكيميائية',
+          body: 'Constants: \\(R = 0.0821\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K}) = 8.314\\text{ J}/(\\text{mol}\\cdot\\text{K})\\), \\(N_A = 6.022\\times 10^{23}\\), \\(F = 96,485\\text{ C/mol}\\).<br>Laws: \\(PV = nRT\\), \\(\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}\\), \\(M_1 V_1 = M_2 V_2\\), STP = 22.4 L/mol (273 K, 1 atm).<br>Equilibrium &amp; Acid-Base: \\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = -RT\\ln K\\), \\(\\text{pH} = -\\log[\\text{H}^+]\\), \\(\\text{pH} + \\text{pOH} = 14\\).<br>Electrochem: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\) (Anode = Oxidation, Cathode = Reduction).'
+        },
+        {
+          title: 'EST II & ACT 2 Biology Principles (No Calculator)',
+          titleAr: 'مبادئ ومعادلات الأحياء (بدون آلة حاسبة)',
+          body: '<b>Cell &amp; Bioenergetics:</b> \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\sim 30\\text{–}32\\text{ ATP}\\); Calvin Cycle fixes \\(\\text{CO}_2\\) via RuBisCO.<br><b>Molecular Genetics:</b> Semiconservative 5\'\\(\\to\\)3\' synthesis; A–T (2 H-bonds), G–C (3 H-bonds); Lac operon inducible negative control.<br><b>Evolution &amp; Genetics:</b> Hardy-Weinberg \\(p+q=1\\), \\(p^2+2pq+q^2=1\\); Dihybrid phenotypic ratio \\(9:3:3:1\\); Meiosis I halves ploidy (\\(2n\\to n\\)).<br><b>Ecology:</b> ~10% energy transfer per trophic level; Logistic growth \\(\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)\\).'
+        }
+      ]
+    },
+    'periodic': {
+      title: 'Official Periodic Table of the Elements (IUPAC Z = 1–118)',
+      titleAr: 'الجدول الدوري الرسمي للعناصر الكيميائية (الأعداد والكتل الذرية)',
+      desc: 'Standard IUPAC Periodic Table (Groups 1–18, Periods 1–7, Lanthanides & Actinides) with atomic numbers and standard atomic weights.',
+      cards: [
+        {
+          title: 'Interactive 18-Column Periodic Table (Periods 1–7)',
+          titleAr: 'الجدول الدوري الكامل (١٨ مجموعة · ٧ دورات)',
+          fullWidth: true,
+          body: '<div id="csPeriodicGridMount" class="cs-pt-wrap" data-pt="1"></div>'
+        },
+        {
+          title: 'Key Chemical Constants & Solubility Highlights',
+          titleAr: 'الثوابت الكيميائية القياسية وقواعد الذوبانية',
+          body: 'Gas Constant: \\(R = 0.0821\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K}) = 8.314\\text{ J}/(\\text{mol}\\cdot\\text{K})\\)<br>Avogadro: \\(N_A = 6.022\\times 10^{23}\\text{ mol}^{-1}\\) · Faraday: \\(F = 96,485\\text{ C/mol}\\)<br>STP Ideal Gas: \\(22.4\\text{ L/mol}\\) at \\(273.15\\text{ K}, 1.00\\text{ atm}\\) · \\(K_w = 1.0\\times 10^{-14}\\) (25°C)<br>Always soluble salts: Group 1 (\\(\\text{Li}^+, \\text{Na}^+, \\text{K}^+\\)), \\(\\text{NH}_4^+\\), \\(\\text{NO}_3^-\\), \\(\\text{CH}_3\\text{COO}^-\\).'
+        }
+      ]
     }
   };
 
   var TRACK_TO_FORMULA_TAB = {
-    sat: 'sat', satrw: 'rw', act: 'sat', acter: 'rw', act2: 'sat', act2l2: 'sat', gmat: 'sat',
+    sat: 'sat', satrw: 'rw', act: 'sat', acter: 'rw', act2: 'sat', act2l2: 'sat', gmat: 'gmat', gmatdi: 'gmat', gmatvr: 'gmat',
     est: 'sat', estlw: 'rw', est2: 'sat', est2l2: 'sat',
+    est2phys: 'science', est2chem: 'periodic', est2bio: 'science',
+    act2phys: 'science', act2chem: 'periodic', act2bio: 'science',
     algebra: 'sat', geo: 'sat', alg2: 'sat', precalc: 'sat',
     igcse: 'cambridge', edexcel: 'cambridge',
     'edexcel-4ma1-f': 'cambridge', 'edexcel-4ma1-h': 'cambridge', 'edexcel-4xma1': 'cambridge', 'edexcel-4mb1': 'cambridge',
@@ -312,6 +386,51 @@
     olympiad: 'olympiad',
     linalg: 'univ', mvc: 'univ', odes: 'univ'
   };
+
+  var PT_ELEMENTS = [
+    [1,'H','Hydrogen','1.008',1,1,'nm'],[2,'He','Helium','4.003',18,1,'ng'],
+    [3,'Li','Lithium','6.94',1,2,'am'],[4,'Be','Beryllium','9.012',2,2,'ae'],[5,'B','Boron','10.81',13,2,'mt'],[6,'C','Carbon','12.011',14,2,'nm'],[7,'N','Nitrogen','14.007',15,2,'nm'],[8,'O','Oxygen','15.999',16,2,'nm'],[9,'F','Fluorine','18.998',17,2,'hl'],[10,'Ne','Neon','20.180',18,2,'ng'],
+    [11,'Na','Sodium','22.990',1,3,'am'],[12,'Mg','Magnesium','24.305',2,3,'ae'],[13,'Al','Aluminum','26.982',13,3,'pm'],[14,'Si','Silicon','28.085',14,3,'mt'],[15,'P','Phosphorus','30.974',15,3,'nm'],[16,'S','Sulfur','32.06',16,3,'nm'],[17,'Cl','Chlorine','35.45',17,3,'hl'],[18,'Ar','Argon','39.948',18,3,'ng'],
+    [19,'K','Potassium','39.098',1,4,'am'],[20,'Ca','Calcium','40.078',2,4,'ae'],[21,'Sc','Scandium','44.956',3,4,'tm'],[22,'Ti','Titanium','47.867',4,4,'tm'],[23,'V','Vanadium','50.942',5,4,'tm'],[24,'Cr','Chromium','51.996',6,4,'tm'],[25,'Mn','Manganese','54.938',7,4,'tm'],[26,'Fe','Iron','55.845',8,4,'tm'],[27,'Co','Cobalt','58.933',9,4,'tm'],[28,'Ni','Nickel','58.693',10,4,'tm'],[29,'Cu','Copper','63.546',11,4,'tm'],[30,'Zn','Zinc','65.38',12,4,'tm'],[31,'Ga','Gallium','69.723',13,4,'pm'],[32,'Ge','Germanium','72.630',14,4,'mt'],[33,'As','Arsenic','74.922',15,4,'mt'],[34,'Se','Selenium','78.971',16,4,'nm'],[35,'Br','Bromine','79.904',17,4,'hl'],[36,'Kr','Krypton','83.798',18,4,'ng'],
+    [37,'Rb','Rubidium','85.468',1,5,'am'],[38,'Sr','Strontium','87.62',2,5,'ae'],[39,'Y','Yttrium','88.906',3,5,'tm'],[40,'Zr','Zirconium','91.224',4,5,'tm'],[41,'Nb','Niobium','92.906',5,5,'tm'],[42,'Mo','Molybdenum','95.95',6,5,'tm'],[43,'Tc','Technetium','(98)',7,5,'tm'],[44,'Ru','Ruthenium','101.07',8,5,'tm'],[45,'Rh','Rhodium','102.91',9,5,'tm'],[46,'Pd','Palladium','106.42',10,5,'tm'],[47,'Ag','Silver','107.87',11,5,'tm'],[48,'Cd','Cadmium','112.41',12,5,'tm'],[49,'In','Indium','114.82',13,5,'pm'],[50,'Sn','Tin','118.71',14,5,'pm'],[51,'Sb','Antimony','121.76',15,5,'mt'],[52,'Te','Tellurium','127.60',16,5,'mt'],[53,'I','Iodine','126.90',17,5,'hl'],[54,'Xe','Xenon','131.29',18,5,'ng'],
+    [55,'Cs','Cesium','132.91',1,6,'am'],[56,'Ba','Barium','137.33',2,6,'ae'],[71,'Lu','Lutetium','174.97',3,6,'la'],[72,'Hf','Hafnium','178.49',4,6,'tm'],[73,'Ta','Tantalum','180.95',5,6,'tm'],[74,'W','Tungsten','183.84',6,6,'tm'],[75,'Re','Rhenium','186.21',7,6,'tm'],[76,'Os','Osmium','190.23',8,6,'tm'],[77,'Ir','Iridium','192.22',9,6,'tm'],[78,'Pt','Platinum','195.08',10,6,'tm'],[79,'Au','Gold','196.97',11,6,'tm'],[80,'Hg','Mercury','200.59',12,6,'tm'],[81,'Tl','Thallium','204.38',13,6,'pm'],[82,'Pb','Lead','207.2',14,6,'pm'],[83,'Bi','Bismuth','208.98',15,6,'pm'],[84,'Po','Polonium','(209)',16,6,'mt'],[85,'At','Astatine','(210)',17,6,'hl'],[86,'Rn','Radon','(222)',18,6,'ng'],
+    [87,'Fr','Francium','(223)',1,7,'am'],[88,'Ra','Radium','(226)',2,7,'ae'],[103,'Lr','Lawrencium','(266)',3,7,'ac'],[104,'Rf','Rutherfordium','(267)',4,7,'tm'],[105,'Db','Dubnium','(268)',5,7,'tm'],[106,'Sg','Seaborgium','(269)',6,7,'tm'],[107,'Bh','Bohrium','(270)',7,7,'tm'],[108,'Hs','Hassium','(277)',8,7,'tm'],[109,'Mt','Meitnerium','(278)',9,7,'tm'],[110,'Ds','Darmstadtium','(281)',10,7,'tm'],[111,'Rg','Roentgenium','(282)',11,7,'tm'],[112,'Cn','Copernicium','(285)',12,7,'tm'],[113,'Nh','Nihonium','(286)',13,7,'pm'],[114,'Fl','Flerovium','(289)',14,7,'pm'],[115,'Mc','Moscovium','(290)',15,7,'pm'],[116,'Lv','Livermorium','(293)',16,7,'pm'],[117,'Ts','Tennessine','(294)',17,7,'hl'],[118,'Og','Oganesson','(294)',18,7,'ng'],
+    [57,'La','Lanthanum','138.91',4,8,'la'],[58,'Ce','Cerium','140.12',5,8,'la'],[59,'Pr','Praseodymium','140.91',6,8,'la'],[60,'Nd','Neodymium','144.24',7,8,'la'],[61,'Pm','Promethium','(145)',8,8,'la'],[62,'Sm','Samarium','150.36',9,8,'la'],[63,'Eu','Europium','151.96',10,8,'la'],[64,'Gd','Gadolinium','157.25',11,8,'la'],[65,'Tb','Terbium','158.93',12,8,'la'],[66,'Dy','Dysprosium','162.50',13,8,'la'],[67,'Ho','Holmium','164.93',14,8,'la'],[68,'Er','Erbium','167.26',15,8,'la'],[69,'Tm','Thulium','168.93',16,8,'la'],[70,'Yb','Ytterbium','173.05',17,8,'la'],
+    [89,'Ac','Actinium','(227)',4,9,'ac'],[90,'Th','Thorium','232.04',5,9,'ac'],[91,'Pa','Protactinium','231.04',6,9,'ac'],[92,'U','Uranium','238.03',7,9,'ac'],[93,'Np','Neptunium','(237)',8,9,'ac'],[94,'Pu','Plutonium','(244)',9,9,'ac'],[95,'Am','Americium','(243)',10,9,'ac'],[96,'Cm','Curium','(247)',11,9,'ac'],[97,'Bk','Berkelium','(247)',12,9,'ac'],[98,'Cf','Californium','(251)',13,9,'ac'],[99,'Es','Einsteinium','(252)',14,9,'ac'],[100,'Fm','Fermium','(257)',15,9,'ac'],[101,'Md','Mendelevium','(258)',16,9,'ac'],[102,'No','Nobelium','(259)',17,9,'ac']
+  ];
+  var PT_CAT_COLORS = {
+    am: ['#fef3c7','#92400e'], ae: ['#ffedd5','#9a3412'], tm: ['#e0f2fe','#075985'],
+    pm: ['#e2e8f0','#334155'], mt: ['#dcfce7','#166534'], nm: ['#dbeafe','#1e40af'],
+    hl: ['#fce7f3','#9d174d'], ng: ['#ede9fe','#5b21b6'], la: ['#ccfbf1','#115e59'], ac: ['#fee2e2','#991b1b']
+  };
+  function _buildPeriodicGridHtml() {
+    var html = '<style>.cs-pt-scroll{overflow-x:auto;direction:ltr}.cs-pt-grid{display:grid;grid-template-columns:repeat(18,minmax(36px,1fr));gap:2px;min-width:680px;font-family:system-ui,sans-serif}.cs-pt-cell{border:1px solid rgba(15,23,42,.14);border-radius:4px;padding:2px;text-align:center;line-height:1.08;font-size:9px}.cs-pt-cell b{display:block;font-size:11px;font-weight:800}.cs-pt-z{display:block;font-size:7.5px;opacity:.78;text-align:left}.cs-pt-m{display:block;font-size:7px;opacity:.8}.cs-pt-gap{grid-column:1 / -1;height:6px}.cs-pt-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:10px;direction:ltr}.cs-pt-leg{padding:2px 6px;border-radius:4px;border:1px solid rgba(15,23,42,.12);font-weight:600}</style>';
+    html += '<div class="cs-pt-scroll"><div class="cs-pt-grid">';
+    var map = {};
+    for (var i = 0; i < PT_ELEMENTS.length; i++) {
+      var e = PT_ELEMENTS[i];
+      map[e[5] + ':' + e[4]] = e;
+    }
+    for (var row = 1; row <= 9; row++) {
+      if (row === 8) html += '<div class="cs-pt-gap"></div>';
+      for (var col = 1; col <= 18; col++) {
+        var el = map[row + ':' + col];
+        if (!el) {
+          html += '<div></div>';
+          continue;
+        }
+        var pal = PT_CAT_COLORS[el[6]] || ['#f8fafc', '#0f172a'];
+        html += '<div class="cs-pt-cell" title="' + el[2] + ' (Z=' + el[0] + ', ' + el[3] + ')" style="background:' + pal[0] + ';color:' + pal[1] + '"><span class="cs-pt-z">' + el[0] + '</span><b>' + el[1] + '</b><span class="cs-pt-m">' + el[3] + '</span></div>';
+      }
+    }
+    html += '</div></div>';
+    html += '<div class="cs-pt-legend"><span class="cs-pt-leg" style="background:#fef3c7;color:#92400e">Alkali Metals (Grp 1)</span><span class="cs-pt-leg" style="background:#ffedd5;color:#9a3412">Alkaline Earth (Grp 2)</span><span class="cs-pt-leg" style="background:#e0f2fe;color:#075985">Transition Metals</span><span class="cs-pt-leg" style="background:#dcfce7;color:#166534">Metalloids</span><span class="cs-pt-leg" style="background:#dbeafe;color:#1e40af">Nonmetals</span><span class="cs-pt-leg" style="background:#fce7f3;color:#9d174d">Halogens (Grp 17)</span><span class="cs-pt-leg" style="background:#ede9fe;color:#5b21b6">Noble Gases (Grp 18)</span><span class="cs-pt-leg" style="background:#ccfbf1;color:#115e59">Lanthanides (57–71)</span><span class="cs-pt-leg" style="background:#fee2e2;color:#991b1b">Actinides (89–103)</span></div>';
+    return html;
+  }
+  function _renderPeriodicTable(mountEl) {
+    if (!mountEl) return;
+    mountEl.innerHTML = _buildPeriodicGridHtml();
+  }
 
   function _typesetFormulaMath(body){
     if(!body) return;
@@ -456,7 +575,7 @@
         + '<div class="formula-cards-grid">';
 
       cur.cards.forEach(function(c){
-        h += '<div class="formula-card">'
+        h += '<div class="formula-card"' + (c.fullWidth ? ' style="grid-column:1 / -1"' : '') + '>'
           + '<div class="formula-card-head">'
           + '<h5>' + c.title + '</h5>'
           + '<span class="formula-card-head-ar" dir="rtl">' + (c.titleAr || '') + '</span>'
@@ -467,6 +586,8 @@
       h += '</div>';
 
       body.innerHTML = h;
+      var ptMount = body.querySelector('#csPeriodicGridMount');
+      if(ptMount) _renderPeriodicTable(ptMount);
       _typesetFormulaMath(body);
     },
     printActiveTab: function(){
@@ -475,7 +596,8 @@
       var isAr = (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') || (document.documentElement && document.documentElement.dir === 'rtl');
       var title = (isAr && cur.titleAr) ? cur.titleAr : cur.title;
       var cardsHtml = cur.cards.map(function(c){
-        return '<div class="fpc-card"><div class="fpc-head"><h3>' + c.title + '</h3>' + (c.titleAr ? '<span dir="rtl">' + c.titleAr + '</span>' : '') + '</div><div class="fpc-body">' + c.body + '</div></div>';
+        var bodyHtml = String(c.body || '').indexOf('csPeriodicGridMount') >= 0 ? _buildPeriodicGridHtml() : c.body;
+        return '<div class="fpc-card"' + (c.fullWidth ? ' style="grid-column:1 / -1"' : '') + '><div class="fpc-head"><h3>' + c.title + '</h3>' + (c.titleAr ? '<span dir="rtl">' + c.titleAr + '</span>' : '') + '</div><div class="fpc-body">' + bodyHtml + '</div></div>';
       }).join('');
       var origin = (window.location && window.location.origin) || '';
       var html = '<!DOCTYPE html><html lang="' + (isAr ? 'ar' : 'en') + '" dir="' + (isAr ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8">'

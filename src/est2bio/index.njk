@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: est2bio
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/est2bio/"
+enAltPath: "/est2bio/"
+arAltPath: "/ar/est2bio/"
+title: "EST II Biology (الأحياء · EST II) · ClipSAT"
+description: "Official Academic Assessment Ltd. EST II Biology preparation: 60 MCQs (60 min; 80-Q Extended Preset supported), No Calculator, 200–800 score scale, 8 chapters, 1,280 SymPy & SHA-256 verified bilingual items."
+keywords: "EST II Biology, EST 2 Biology, Academic Assessment Ltd, الأحياء EST II, اختبار EST الأحياء, ClipSAT"
+---
+{% set trackData = migratedContent.est2bio %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'est2bio-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🧬' %}
+{% set testGeneratorId = 'est2bio-testgen' %}
+{% set downloadsId = 'est2bio-downloads' %}
+<main id="view-est2bio" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'est2bio-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'est2bio-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

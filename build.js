@@ -585,27 +585,35 @@ const combinedShellSrc = [
         },
         {
           id: 'act-exams',
-          en: 'ACT & GMAT (Math & English)',
-          ar: 'اختبارات ACT و GMAT (رياضيات وإنجليزي)',
+          en: 'ACT, ACT II & GMAT™ Focus',
+          ar: 'اختبارات ACT و ACT II و GMAT™ Focus',
           paired: true,
           tracks: [
             { id: 'act', code: 'ACT', en: 'ACT Math', ar: 'ACT — رياضيات' },
             { id: 'acter', code: 'ACT-ER', en: 'ACT English & Reading', ar: 'ACT — إنجليزي وقراءة', rw: true },
             { id: 'act2', code: 'ACT-L1', en: 'ACT II Math Level 1', ar: 'اختبار ACT II المستوى 1' },
             { id: 'act2l2', code: 'ACT-L2', en: 'ACT II Math Level 2', ar: 'اختبار ACT II المستوى 2' },
-            { id: 'gmat', code: 'GMAT', en: 'GMAT™ Focus Quant & DI', ar: 'اختبار GMAT™ Focus' }
+            { id: 'act2phys', code: 'ACT-PHY', en: 'ACT II Physics', ar: 'ACT II — الفيزياء' },
+            { id: 'act2chem', code: 'ACT-CHM', en: 'ACT II Chemistry', ar: 'ACT II — الكيمياء' },
+            { id: 'act2bio', code: 'ACT-BIO', en: 'ACT II Biology', ar: 'ACT II — الأحياء' },
+            { id: 'gmat', code: 'GMAT-QR', en: 'GMAT™ Focus Quantitative Reasoning', ar: 'GMAT™ Focus — الاستدلال الكمي' },
+            { id: 'gmatdi', code: 'GMAT-DI', en: 'GMAT™ Focus Data Insights', ar: 'GMAT™ Focus — تحليل البيانات' },
+            { id: 'gmatvr', code: 'GMAT-VR', en: 'GMAT™ Focus Verbal Reasoning', ar: 'GMAT™ Focus — الاستدلال اللفظي', rw: true }
           ]
         },
         {
           id: 'est-exams',
-          en: 'EST (Math & English)',
-          ar: 'اختبارات EST (رياضيات وإنجليزي)',
+          en: 'EST I & EST II Subject Tests',
+          ar: 'اختبارات EST I و EST II للمواد',
           paired: true,
           tracks: [
             { id: 'est', code: 'EST', en: 'EST I Math', ar: 'EST I — رياضيات' },
             { id: 'estlw', code: 'EST-RW', en: 'EST I Literacy (R&W)', ar: 'EST I — إنجليزي (قراءة وكتابة)', rw: true },
             { id: 'est2', code: 'EST-L1', en: 'EST II Math Level 1', ar: 'اختبار EST II المستوى 1' },
-            { id: 'est2l2', code: 'EST-L2', en: 'EST II Math Level 2', ar: 'اختبار EST II المستوى 2' }
+            { id: 'est2l2', code: 'EST-L2', en: 'EST II Math Level 2', ar: 'اختبار EST II المستوى 2' },
+            { id: 'est2phys', code: 'EST-PHY', en: 'EST II Physics', ar: 'EST II — الفيزياء' },
+            { id: 'est2chem', code: 'EST-CHM', en: 'EST II Chemistry', ar: 'EST II — الكيمياء' },
+            { id: 'est2bio', code: 'EST-BIO', en: 'EST II Biology', ar: 'EST II — الأحياء' }
           ]
         },
         {
@@ -1291,7 +1299,7 @@ const combinedShellSrc = [
       calculus:'calculus',algebra:'algebra',apab:'apab',apbc:'apbc',
       igcse:'igcse',alg2:'alg2',geo:'geo',qudrat:'qudrat',tahsili:'tahsili',tahphys:'tahphys',tahchem:'tahchem',tahbio:'tahbio',
       sat:'sat',satrw:'satrw',act:'act',acter:'acter',aslevel:'aslevel',a2level:'a2level',
-      est:'est',estlw:'estlw',est2:'est2',est2l2:'est2l2',act2:'act2',act2l2:'act2l2',gmat:'gmat',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
+      est:'est',estlw:'estlw',est2:'est2',est2l2:'est2l2',est2phys:'est2phys',est2chem:'est2chem',est2bio:'est2bio',act2:'act2',act2l2:'act2l2',act2phys:'act2phys',act2chem:'act2chem',act2bio:'act2bio',gmat:'gmat',gmatdi:'gmatdi',gmatvr:'gmatvr',pgat:'pgat',pgatv:'pgatv',qudratv:'qudratv',precalc:'precalc',
       appc:'appc',apstats:'apstats',ibsl:'ibsl',ibhl:'ibhl',linalg:'linalg',mvc:'mvc',odes:'odes',
       addmath:'addmath',mathai:'mathai',edexcel:'edexcel','edexcel-4ma1-f':'edexcel-4ma1-f','edexcel-4ma1-h':'edexcel-4ma1-h','edexcel-4xma1':'edexcel-4xma1','edexcel-4mb1':'edexcel-4mb1','edexcel-4pm1':'edexcel-4pm1','alevel-p1':'alevel-p1','alevel-p2':'alevel-p2','alevel-p3':'alevel-p3','alevel-m':'alevel-m','alevel-s1':'alevel-s1','alevel-s2':'alevel-s2','ib-myp':'ib-myp','ib-aa-sl':'ib-aa-sl','ib-ai-sl':'ib-ai-sl','ib-aa-hl':'ib-aa-hl','ib-ai-hl':'ib-ai-hl','ib-hl-p3':'ib-hl-p3',gaten:'gaten',olympiad:'olympiad',home:''
     };
@@ -1378,7 +1386,7 @@ const REQUIRED_SHELL_MARKERS = [
   'href="/act2/"', 'href="/act2l2/"', 'href="/precalc/"', 'href="/appc/"',
   'href="/apstats/"', 'href="/ibsl/"', 'href="/ibhl/"', 'href="/linalg/"',
   'href="/mvc/"', 'href="/odes/"', 'href="/addmath/"', 'href="/mathai/"',
-  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"', 'href="/satrw/"', 'href="/acter/"', 'href="/estlw/"',
+  'href="/edexcel/"', 'href="/pgat/"', 'href="/qudratv/"', 'href="/pgatv/"', 'href="/tahphys/"', 'href="/tahchem/"', 'href="/tahbio/"', 'href="/gaten/"', 'href="/olympiad/"', 'href="/gmat/"', 'href="/gmatdi/"', 'href="/gmatvr/"', 'href="/est2phys/"', 'href="/est2chem/"', 'href="/est2bio/"', 'href="/act2phys/"', 'href="/act2chem/"', 'href="/act2bio/"', 'href="/satrw/"', 'href="/acter/"', 'href="/estlw/"',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   const lPfxMarker = marker.startsWith('href="/') ? marker.replace('href="/', 'href="{{ _lPfx }}/') : null;

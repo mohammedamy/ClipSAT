@@ -130,7 +130,15 @@ function examSystemPrompt(examId){
     est2:{name:'EST II Mathematics Level 1',letters:'A B C D',desc:'EST II Mathematics Level 1 subject test: algebra and functions, plane, coordinate and solid geometry, trigonometry, sequences, statistics and probability. 50 multiple-choice questions in 60 minutes, calculator allowed.'},
     act2:{name:'ACT International Subject Test — Mathematics 1',letters:'A B C D',desc:'ACT International Subject Test Mathematics 1: about half Algebra II (equations, systems, polynomial, rational, exponential and logarithmic functions, counting, probability, statistics) and half precalculus (trigonometry, sequences and series, conics and coordinate geometry, limits). 50 questions in 60 minutes, calculator allowed.'},
     act2l2:{name:'ACT International Subject Test — Mathematics 2',letters:'A B C D',desc:'ACT International Subject Test Mathematics 2: about half Algebra II and half precalculus at the advanced level — complex numbers, matrices and vectors, sequences and series, advanced functions and equations, trigonometry and polar coordinates, limits. 50 multiple-choice questions in 60 minutes, calculator allowed.'},
-    gmat:{name:'GMAT™ Focus Edition Quantitative Reasoning & Data Insights',letters:'A B C D',desc:'GMAT Focus Edition: Quantitative Reasoning (21 Problem Solving questions, 45 min, no calculator) and Data Insights (20 items across Data Sufficiency, Table Analysis, Graphics Interpretation, Two-Part Analysis & Multi-Source Reasoning, 45 min, on-screen calculator). Section scores 60-90.'},
+    act2phys:{name:'ACT International Subject Test — Physics',letters:'A B C D',desc:'ACT® International Subject Test Physics: Two 45-minute sessions (38 + 38 = 76 questions, 1–36 score scale, calculator permitted). Kinematics, vectors, rotational dynamics, work & energy, waves & optics, electrostatics & DC circuits, electromagnetism, thermodynamics, and quantum/atomic physics.'},
+    act2chem:{name:'ACT International Subject Test — Chemistry',letters:'A B C D',desc:'ACT® International Subject Test Chemistry: Two 45-minute sessions (38 + 38 = 76 questions, 1–36 score scale, calculator & Periodic Table permitted). Atomic theory, bonding & IMFs, reactions & stoichiometry, gases & solutions, kinetics, equilibrium, acids/bases/redox, and organic/nuclear labs.'},
+    act2bio:{name:'ACT International Subject Test — Biology',letters:'A B C D',desc:'ACT® International Subject Test Biology: Two 45-minute sessions (38 + 38 = 76 questions, 1–36 score scale, strictly NO calculator). Biochemistry & cells, respiration & photosynthesis, Mendelian inheritance, gene expression & DNA, natural selection, organ systems & homeostasis, botany, and ecosystems.'},
+    gmat:{name:'GMAT™ Focus Edition Quantitative Reasoning',letters:'A B C D E',desc:'GMAT™ Focus Edition Quantitative Reasoning: 21 Problem Solving multiple-choice questions (A–E) in 45 minutes, strictly NO calculator permitted (Section scale 60–90). Number properties, percents & ratios, exponents & roots, linear/quadratic algebra, inequalities & absolute value, functions, word problems, and counting/probability.'},
+    gmatdi:{name:'GMAT™ Focus Edition Data Insights',letters:'A B C D E',desc:'GMAT™ Focus Edition Data Insights: 20 questions in 45 minutes with On-Screen Calculator permitted (Section scale 60–90). Data Sufficiency (Value & Yes/No with options A–E), Table Analysis, Graphics Interpretation, Two-Part Analysis, and Multi-Source Reasoning.'},
+    gmatvr:{name:'GMAT™ Focus Edition Verbal Reasoning',letters:'A B C D E',desc:'GMAT™ Focus Edition Verbal Reasoning: 23 Critical Reasoning & Reading Comprehension questions (5 options A–E, NO Sentence Correction) in 45 minutes, NO calculator permitted (Section scale 60–90). Necessary/sufficient assumptions, strengthen/weaken/evaluate, paradox/flaws, boldface structure, main idea, and business/science inference.'},
+    est2phys:{name:'EST II Physics Subject Test',letters:'A B C D',desc:'EST II Subject Test — Physics (Academic Assessment Ltd.): 60 multiple-choice questions in 60 minutes (200–800 scale, scientific calculator permitted). Mechanics, dynamics & gravitation, energy & momentum, waves & optics, electricity & circuits, magnetism & induction, thermal fluids, and modern/nuclear physics.'},
+    est2chem:{name:'EST II Chemistry Subject Test',letters:'A B C D',desc:'EST II Subject Test — Chemistry (Academic Assessment Ltd.): 60 multiple-choice questions in 60 minutes (200–800 scale, scientific calculator & Periodic Table permitted). Atomic structure & periodicity, bonding & VSEPR, stoichiometry & moles, states/gases/solutions, thermochemistry & kinetics, equilibrium & acids-bases, redox/electrochemistry, and organic chemistry.'},
+    est2bio:{name:'EST II Biology Subject Test',letters:'A B C D',desc:'EST II Subject Test — Biology (Academic Assessment Ltd.): 60 multiple-choice questions in 60 minutes (200–800 scale, strictly NO calculator). Cell biochemistry & membranes, bioenergetics & enzymes, cell division & genetics, molecular genetics & biotech, evolution & diversity, human physiology, plant systems, and ecology.'},
     est2l2:{name:'EST II Mathematics Level 2',letters:'A B C D',desc:'EST II Mathematics Level 2 subject test (Academic Assessment Ltd.): numbers and operations (complex numbers, matrices and determinants, vectors, sequences and series), algebra and functions (polynomial, rational, exponential, logarithmic, trigonometric, parametric and piecewise functions, introductory calculus, differential equations), coordinate geometry, plane and solid shapes, trigonometry, data analysis, statistics and probability. 50 multiple-choice questions in 60 minutes, calculator allowed, formula sheet provided.'},
     aslevel:{name:'Cambridge AS Level Mathematics 9709 Paper 1',letters:'A B C D',desc:'Cambridge International AS Level 9709 (2026–2027 syllabus) Paper 1 Pure Mathematics 1: quadratics, functions, coordinate geometry, circular measure, trigonometry, series, differentiation, integration. Structured questions with marks shown; no vectors, mechanics or statistics on this paper.'},
     'Cambridge AS Level — Paper 1 (Pure 1)':{name:'Cambridge AS Level 9709 Paper 1 (Pure 1)',letters:'A B C D',desc:'Cambridge International AS Level 9709 Paper 1 Pure Mathematics 1: quadratics, functions, coordinate geometry, circular measure, trigonometry, series, differentiation, integration. Structured questions with marks shown.'},
@@ -259,13 +267,14 @@ function examSystemPrompt(examId){
 /* ── Official Formula & Reference Sheets ─────────────── */
 function examRefSheet(viewId){
   var id=String(viewId||'').toLowerCase();
-  var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|geo|algebra|alg2|olympiad)/.test(id);
+  var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|gmatdi|gmatvr|geo|algebra|alg2|olympiad)/.test(id);
+  var isScience=/^(est2phys|est2chem|est2bio|act2phys|act2chem|act2bio)/.test(id);
   var isCambridge=/^(igcse|edexcel|addmath|aslevel|a2level)/.test(id);
   var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten|satrw|acter|estlw)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);
   var isAP=/^(apab|apbc|calculus|apstats|appc|precalc|mvc|linalg|odes|mathai)/.test(id);
 
-  if(!isSatEst&&!isCambridge&&!isArabic&&!isIB&&!isAP) return '';
+  if(!isSatEst&&!isScience&&!isCambridge&&!isArabic&&!isIB&&!isAP) return '';
 
   var title='Official Reference & Formula Sheet';
   var subtitle='Authorized formulas and geometric reference for this examination';
@@ -367,6 +376,31 @@ function examRefSheet(viewId){
         {title:'Circular Measure & Trigonometry',content:'Arc length \\(s = r\\theta\\) · Sector area \\(A = \\frac{1}{2}r^2\\theta\\) (\\(\\theta\\) in rad)<br>\\(\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}\\) · \\(\\sin^2\\theta + \\cos^2\\theta = 1\\)<br>\\(1 + \\tan^2\\theta = \\sec^2\\theta\\) · \\(1 + \\cot^2\\theta = \\csc^2\\theta\\)'},
         {title:'Differentiation',content:'\\(f(x) = x^n \\implies f\'(x) = nx^{n-1}\\)<br>\\(\\frac{d}{dx}(\\sin x) = \\cos x\\), \\(\\frac{d}{dx}(\\cos x) = -\\sin x\\)<br>Product: \\((uv)\' = u\'v + uv\'\\) · Quotient: \\((\\frac{u}{v})\' = \\frac{u\'v - uv\'}{v^2}\\)'},
         {title:'Integration',content:'\\(\\int x^n dx = \\frac{x^{n+1}}{n+1} + c\\) \\((n \\neq -1)\\)<br>\\(\\int \\frac{1}{x} dx = \\ln|x| + c\\)<br>\\(\\int \\cos(ax+b)dx = \\frac{1}{a}\\sin(ax+b) + c\\)'}
+      ];
+    }
+  } else if(isScience){
+    title=/phys/.test(id)?'EST II & ACT 2 Physics Constants & Equations':(/chem/.test(id)?'EST II & ACT 2 Chemistry Reference & Periodic Benchmarks':'EST II & ACT 2 Biology Reference Formulas');
+    subtitle=/chem/.test(id)?'Scientific calculator and IUPAC Periodic Table of Elements permitted':(/bio/.test(id)?'Strictly No Calculator permitted during Biology examination':'Scientific / graphing calculator permitted on Physics Subject Test');
+    if(/phys/.test(id)){
+      cards=[
+        {title:'Constants & Kinematics',content:'\\(g = 9.8\\text{ m/s}^2\\), \\(c = 3.00\\times 10^8\\text{ m/s}\\), \\(k_e = 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2\\), \\(h = 6.63\\times 10^{-34}\\text{ J}\\cdot\\text{s}\\)<br>\\(v_f = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v_f^2 = v_0^2 + 2a\\Delta x\\) · \\(a_c = \\frac{v^2}{r}\\)'},
+        {title:'Energy, Momentum & Waves',content:'\\(KE = \\frac{1}{2}mv^2\\) · \\(U_g = mgh\\) · \\(U_s = \\frac{1}{2}kx^2\\) · \\(p = mv\\) · \\(J = F\\Delta t = \\Delta p\\)<br>\\(v = f\\lambda\\) · \\(T_p = 2\\pi\\sqrt{L/g}\\) · \\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\) · \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
+        {title:'Electricity & Magnetism',content:'\\(F_e = k_e\\frac{|q_1 q_2|}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\) · \\(Q = CV\\)<br>\\(F_B = qvB\\sin\\theta\\) · \\(F_B = ILB\\sin\\theta\\) · \\(\\mathcal{E} = -N\\frac{\\Delta\\Phi_B}{\\Delta t}\\)'},
+        {title:'Thermo, Fluids & Quantum',content:'\\(Q = mc\\Delta T\\) · \\(PV = nRT\\) · \\(P = \\rho gh\\) · \\(e = 1 - \\frac{T_C}{T_H}\\)<br>\\(E_{\\text{photon}} = hf = \\frac{hc}{\\lambda}\\) · \\(K_{\\max} = hf - \\phi\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
+      ];
+    } else if(/chem/.test(id)){
+      cards=[
+        {title:'Constants & Atomic Trends',content:'\\(R = 0.0821\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K}) = 8.314\\text{ J}/(\\text{mol}\\cdot\\text{K})\\)<br>\\(N_A = 6.022\\times 10^{23}\\text{ mol}^{-1}\\) · \\(F = 96,485\\text{ C/mol}\\) · \\(1\\text{ mol gas STP} = 22.4\\text{ L}\\)'},
+        {title:'Periodic Table Molar Masses (g/mol)',content:'H=1.0, C=12.0, N=14.0, O=16.0, F=19.0, Na=23.0, Mg=24.3, Al=27.0, P=31.0, S=32.1, Cl=35.5, K=39.1, Ca=40.1, Fe=55.8, Cu=63.5, Br=79.9, Ag=107.9, I=126.9'},
+        {title:'Solutions, Kinetics & Acid-Base',content:'\\(PV = nRT\\) · \\(M_1 V_1 = M_2 V_2\\) · \\(\\Delta T_b = i K_b m\\) · \\(q = mc\\Delta T\\)<br>\\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\) · \\(\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}\\)'},
+        {title:'Equilibrium, Thermo & Electrochem',content:'\\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = -RT\\ln K\\)<br>\\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\) (Anode = Oxidation, Cathode = Reduction)'}
+      ];
+    } else {
+      cards=[
+        {title:'Cell Chemistry, Osmosis & Genetics',content:'Water potential: \\(\\Psi = \\Psi_s + \\Psi_p\\), \\(\\Psi_s = -iCRT\\)<br>Hardy-Weinberg: \\(p + q = 1\\) and \\(p^2 + 2pq + q^2 = 1\\)'},
+        {title:'Cellular Bioenergetics (No Calculator)',content:'Respiration: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\sim 30\\text{–}32\\text{ ATP}\\)<br>Light reactions produce ATP & NADPH for Calvin Cycle \\(\\text{CO}_2\\) fixation in stroma'},
+        {title:'Molecular Genetics & Inheritance',content:'DNA Synthesis: strictly \\(5\' \\to 3\'\\); A=T (2 H-bonds), G\\(\\equiv\\)C (3 H-bonds)<br>Dihybrid cross \\(\\text{AaBb}\\times\\text{AaBb}\\) ratio = \\(9:3:3:1\\); Meiosis I separates homologs (\\(2n \\to n\\))'},
+        {title:'Physiology, Plants & Ecology',content:'Bohr shift: elevated \\(\\text{CO}_2\\) / lower pH unloads \\(\\text{O}_2\\) to tissues<br>Trophic ~10% energy pass; Logistic model \\(\\frac{dN}{dt} = rN(1 - N/K)\\)'}
       ];
     }
   } else if(isSatEst){
@@ -855,7 +889,7 @@ function aiGenTest(btn){
     var letters=examLetters(viewId);
     var lvlLabel=(lvl==='all'?'all levels':lvl);
     var estTimeMin=Math.round(data.length * (/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 1.0 : (viewId==='sat'||viewId==='est' ? 1.6 : 1.5)));
-    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel'||viewId==='satrw'||viewId==='acter'||viewId==='estlw');
+    var calcAllowed=!(viewId==='qudrat'||viewId==='qudratv'||viewId==='tahsili'||viewId==='tahphys'||viewId==='tahchem'||viewId==='tahbio'||viewId==='pgat'||viewId==='pgatv'||viewId==='aslevel'||viewId==='satrw'||viewId==='acter'||viewId==='estlw'||viewId==='gmat'||viewId==='gmatvr'||viewId==='est2bio'||viewId==='act2bio');
     var spec=window.examSpecs&&window.examSpecs[viewId];
     var examTitle=(spec&&spec.title)||viewId.toUpperCase();
 
@@ -1065,6 +1099,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
     var examTitle=(spec&&spec.title)||examName;
     var examOrg=(spec&&spec.org)||(
       /qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv/.test(viewId)?'المركز الوطني للقياس (Qiyas) · Saudi Arabia':
+      /gmat/.test(viewId)?'GMAC™ Graduate Management Admission Council':
       /sat|ap/.test(viewId)?'College Board Advanced Testing Standards':
       /igcse|aslevel|a2level/.test(viewId)?'Cambridge Assessment International Education':
       /est/.test(viewId)?'Egyptian Scholastic Test (Academic Assessment Ltd.)':

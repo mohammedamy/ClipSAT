@@ -255,40 +255,117 @@ function _monoWrap(ar,en){
          parts:[{label:'',q:50,time:'60 min',calc:true,type:'mcq',note:'Calculator permitted.',letters:['A','B','C','D']}]}]},
 
     gmat:{
-      title:'GMAT™ Focus Quantitative & Data Insights',totalTime:'90 min',
+      title:'GMAT™ Focus Quantitative Reasoning (No Calculator)',totalTime:'45 min',
       bankId:'gmat',
-      logo:'GMAT™ Focus',org:'GMAC',letters:['A','B','C','D'],
-      instructions:['This assessment comprises two timed 45-minute GMAT Focus sections (41 questions total).',
-        'Section 1 — Quantitative Reasoning: 21 Problem Solving questions in 45 minutes. NO calculator permitted.',
-        'Section 2 — Data Insights: 20 questions (Data Sufficiency, Table/Graphics Interpretation, Two-Part Analysis, Multi-Source Reasoning) in 45 minutes. On-screen calculator permitted.',
+      logo:'GMAT™ Focus QR',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['Quantitative Reasoning section: 21 Problem Solving questions in 45 minutes.',
+        'Calculator strictly NOT permitted — all arithmetic is solvable cleanly by mental estimation and properties.',
         'Answer every question: unanswered items incur a heavier penalty on GMAT Focus than an educated guess.',
+        'For Data Insights and Verbal Reasoning components, launch the dedicated GMAT DI or GMAT VR simulators.',
         'Section scores run on the official 60–90 GMAC scale.'],
       sections:[
-        {title:'Section 1 — Quantitative Reasoning (No Calculator)',time:'45 min',
-         note:'21 questions · 45 minutes · Calculator NOT permitted.',
-         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics'],
-         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]},
-        {title:'Section 2 — Data Insights (Calculator Permitted)',time:'45 min',
-         note:'20 questions · 45 minutes · On-screen calculator allowed.',
-         domains:['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'],
+        {title:'Quantitative Reasoning · Problem Solving (21 Q · No Calculator)',time:'45 min',
+         note:'21 questions · 45 minutes · Strictly No Calculator.',
+         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Linear & Quadratic Algebra','Exponents, Radicals & Factoring','Inequalities & Absolute Value','Functions, Coordinate Plane & Sequences','Word Problems, Rates & Sets','Counting, Probability & Statistics','GMAT QR Strategy & Scoring'],
+         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]}]},
+
+    'GMAT™ Focus Quantitative Reasoning (No Calculator)':{
+      title:'GMAT™ Focus Quantitative Reasoning (No Calculator)',totalTime:'45 min',
+      bankId:'gmat',
+      logo:'GMAT™ Focus QR',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['21 Problem Solving questions in 45 minutes. Calculator strictly NOT permitted. 60–90 official GMAC scale.'],
+      sections:[
+        {title:'Quantitative Reasoning · Problem Solving (21 Q · No Calculator)',time:'45 min',
+         note:'21 questions · 45 minutes · Strictly No Calculator.',
+         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Linear & Quadratic Algebra','Exponents, Radicals & Factoring','Inequalities & Absolute Value','Functions, Coordinate Plane & Sequences','Word Problems, Rates & Sets','Counting, Probability & Statistics','GMAT QR Strategy & Scoring'],
+         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]}]},
+
+    gmatdi:{
+      title:'GMAT™ Focus Data Insights (On-Screen Calculator)',totalTime:'45 min',
+      bankId:'gmatdi',
+      logo:'GMAT™ Focus DI',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['Data Insights section: 20 questions in 45 minutes (Data Sufficiency, Table Analysis, Graphics Interpretation, Two-Part Analysis, Multi-Source Reasoning).',
+        'On-screen four-function calculator is permitted throughout the section.',
+        'Answer every question — bookmark & review up to 3 items after completing all 20.',
+        'Section scores run on the official 60–90 GMAC scale.'],
+      sections:[
+        {title:'Data Insights · DS, Tables, Graphics, TPA & MSR (20 Q · Calc)',time:'45 min',
+         note:'20 questions · 45 minutes · On-screen calculator permitted.',
+         domains:['DS — Algebra & Functions','DS — Number Properties & Inequalities','DS — Word Problems & Statistics','Table Analysis','Graphics Interpretation','Two-Part Analysis','Multi-Source Reasoning','DI Format, Calculator & Scoring'],
          parts:[{label:'Data Insights',q:20,time:'45 min',calc:true,type:'mcq',note:'On-screen calculator allowed.',letters:['A','B','C','D']}]}]},
 
-    'GMAT™ Focus Quantitative & Data Insights':{
-      title:'GMAT™ Focus Quantitative & Data Insights',totalTime:'90 min',
-      bankId:'gmat',
-      logo:'GMAT™ Focus',org:'GMAC',letters:['A','B','C','D'],
-      instructions:['This assessment comprises two timed 45-minute GMAT Focus sections (41 questions total).',
-        'Section 1 — Quantitative Reasoning: 21 Problem Solving questions in 45 minutes. NO calculator permitted.',
-        'Section 2 — Data Insights: 20 questions in 45 minutes. On-screen calculator permitted.'],
+    gmatvr:{
+      title:'GMAT™ Focus Verbal Reasoning (No Calculator)',totalTime:'45 min',
+      bankId:'gmatvr',
+      logo:'GMAT™ Focus VR',org:'GMAC',letters:['A','B','C','D'],
+      instructions:['Verbal Reasoning section: 23 questions in 45 minutes across Critical Reasoning and Reading Comprehension.',
+        'Sentence Correction is retired in GMAT™ Focus Edition.',
+        'No calculator permitted. Zero wrong-answer penalty; answer all 23 items.'],
       sections:[
-        {title:'Section 1 — Quantitative Reasoning (No Calculator)',time:'45 min',
-         note:'21 questions · 45 minutes · Calculator NOT permitted.',
-         domains:['Arithmetic & Number Properties','Percents, Ratios & Rates','Algebra, Exponents & Inequalities','Functions, Coordinate Plane & Sequences','Counting, Probability & Statistics'],
-         parts:[{label:'Problem Solving',q:21,time:'45 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]},
-        {title:'Section 2 — Data Insights (Calculator Permitted)',time:'45 min',
-         note:'20 questions · 45 minutes · On-screen calculator allowed.',
-         domains:['Data Sufficiency','Table & Graphics Interpretation','Two-Part & Multi-Source Reasoning'],
-         parts:[{label:'Data Insights',q:20,time:'45 min',calc:true,type:'mcq',note:'On-screen calculator allowed.',letters:['A','B','C','D']}]}]},
+        {title:'Verbal Reasoning · Critical Reasoning & Reading Comprehension (23 Q)',time:'45 min',
+         note:'23 questions · 45 minutes · Critical Reasoning & Reading Comprehension.',
+         domains:['CR — Structure & Boldface','CR — Assumptions','CR — Strengthen, Weaken & Evaluate','CR — Paradox, Flaws & Inference','RC — Main Idea & Structure','RC — Inference & Evidence','RC — Business, Science & Data Claims','Verbal Format & Argument Anatomy'],
+         parts:[{label:'Verbal Reasoning',q:23,time:'45 min',calc:false,type:'mcq',note:'No calculator.',letters:['A','B','C','D']}]}]},
+
+    est2phys:{
+      title:'EST II — Physics',totalTime:'60 min',bankId:'est2phys',
+      logo:'EST II Physics',org:'Academic Assessment Ltd.',letters:['A','B','C','D'],
+      instructions:['60 multiple-choice questions — 60 minutes (200–800 scale).','Scientific or graphing calculator permitted. No wrong-answer penalty.'],
+      sections:[{title:'EST II Physics (60 Q)',time:'60 min',note:'60 questions · 60 minutes · Scientific Calculator Permitted.',
+        domains:['Kinematics, Vectors & Projectiles (الحركة والمتجهات والمقذوفات)','Dynamics, Equilibrium & Gravitation (الديناميكا والاتزان والجاذبية)','Work, Energy & Momentum (الشغل والطاقة والزخم)','Waves, Acoustics & Ray Optics (الموجات والصوت والبصريات)','Electrostatics, Capacitance & DC Circuits (الكهرباء والمكثفات والدوائر)','Magnetism, Faraday Induction & AC (المغناطيسية والحث والتيار المتردد)','Fluids, Ideal Gases & Thermodynamics (الموائع والغازات والديناميكا الحرارية)','Quantum, Relativity & Nuclear Physics (الكم والنسبية والنووية)'],
+        parts:[{label:'',q:60,time:'60 min',calc:true,type:'mcq',note:'Scientific calculator permitted.',letters:['A','B','C','D']}]}]},
+
+    est2chem:{
+      title:'EST II — Chemistry',totalTime:'60 min',bankId:'est2chem',
+      logo:'EST II Chemistry',org:'Academic Assessment Ltd.',letters:['A','B','C','D'],
+      instructions:['60 multiple-choice questions — 60 minutes (85-Q Extended preset supported; 200–800 scale).','Scientific calculator and Periodic Table permitted. No wrong-answer penalty.'],
+      sections:[{title:'EST II Chemistry (60 Q)',time:'60 min',note:'60 questions · 60 minutes · Calculator & Periodic Table Permitted.',
+        domains:['Atomic Structure, Quantum Orbitals & Periodic Trends (التركيب الذري والمدارات والتدرج)','Chemical Bonding, VSEPR Shapes, Hybridization & Intermolecular Forces (الروابط وأشكال الجزيئات والتهجين)','Mole Calculations, Empirical Formulas, Limiting Reactants & Yield (المول والصيغ الأولية والمادة المحددة)','Ideal Gas Laws, Phase Diagrams, Molarity & Colligative Properties (الغازات ومخططات الطور والمحاليل)','Enthalpy, Hess’s Law, Entropy, Gibbs Energy & Reaction Rates (الديناميكا الحرارية وسرعة التفاعل)','Equilibrium Constants, Le Chatelier, pH/pOH & Buffer Titrations (الاتزان والأحماض والمحاليل المنظمة)','Oxidation States, Galvanic/Electrolytic Cells & Nernst Applications (الأكسدة والاختزال والخلايا الكهروكيميائية)','Hydrocarbons, Functional Groups, Isomers, Polymers & Lab Safety (الكيمياء العضوية والبيئية والسلامة المخبرية)'],
+        parts:[{label:'',q:60,time:'60 min',calc:true,type:'mcq',note:'Calculator & Periodic Table permitted.',letters:['A','B','C','D']}]}]},
+
+    est2bio:{
+      title:'EST II — Biology',totalTime:'60 min',bankId:'est2bio',
+      logo:'EST II Biology',org:'Academic Assessment Ltd.',letters:['A','B','C','D'],
+      instructions:['60 multiple-choice questions — 60 minutes (80-Q Extended preset supported; 200–800 scale).','Strictly No Calculator permitted. No wrong-answer penalty.'],
+      sections:[{title:'EST II Biology (60 Q)',time:'60 min',note:'60 questions · 60 minutes · Strictly No Calculator.',
+        domains:['Cell Organelles, Biomolecules & Membrane Transport (العضيات والجزيئات الحيوية والنقل الغشائي)','Enzymes, Glycolysis, Cellular Respiration & Photosynthesis (الإنزيمات والتنفس الخلوي والبناء الضوئي)','Mitosis, Meiosis, Mendelian Ratios, Linkage & Pedigrees (الانقسام الخلوي والوراثة المندلية وسجلات النسب)','DNA Replication, Transcription, Translation, Operons & PCR/CRISPR (تضاعف المادة الوراثية والتعبير الجيني والتقانة الحيوية)','Natural Selection, Hardy-Weinberg Equilibrium, Phylogeny & Kingdoms (الانتخاب الطبيعي واتزان هاردي-واينبرغ والتصنيف)','Nervous, Endocrine, Circulatory, Respiratory, Renal & Immune Systems (وظائف الأعضاء البشرية والمناعة)','Plant Tissues, Xylem/Phloem Transport, Tropisms & Angiosperm Reproduction (أنسجة النبات والنقل والانتحاء والتكاثر الزهري)','Population Curves, Community Trophic Pyramids, Biomes & Animal Behavior (الديموغرافيا البيئية والأهرامات الغذائية والسلوك)'],
+        parts:[{label:'',q:60,time:'60 min',calc:false,type:'mcq',note:'No calculator allowed.',letters:['A','B','C','D']}]}]},
+
+    act2phys:{
+      title:'ACT International Subject Test — Physics',totalTime:'90 min',bankId:'act2phys',
+      logo:'ACT® Physics',org:'ACT, Inc.',letters:['A','B','C','D'],
+      instructions:['76 multiple-choice questions across two 45-minute sessions (38 + 38 questions; 1–36 score scale).','Approved scientific/graphing calculator permitted throughout.'],
+      sections:[
+        {title:'Session 1 · Mechanics, Waves & Optics (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Approved Calculator.',
+          domains:['Motion Diagrams & Projectile Analysis (مخططات الحركة وتحليل المقذوفات)','Forces, Torque & Orbital Motion (القوى والعزم والحركة المدارية)','Energy, Collisions & Harmonic Oscillations (الطاقة والتصادمات والاهتزازات)','Wave Interference, Doppler & Optics (التداخل ودوبلر والانكسار)'],
+          parts:[{label:'Session 1',q:38,time:'45 min',calc:true,type:'mcq',letters:['A','B','C','D']}]},
+        {title:'Session 2 · Electromagnetism, Thermodynamics & Quantum (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Approved Calculator.',
+          domains:['Electrostatic Potential & DC Networks (الجهد الساكن ودوائر المقاومات)','Magnetic Forces, Induction & Transformers (المغناطيسية والحث والمحولات)','Buoyancy, Fluids & Heat Cycles (الطفو والموائع والدورات الحرارية)','Photoelectric, Bohr Spectra & Nuclear Decay (الكم والأطياف والنشاط الإشعاعي)'],
+          parts:[{label:'Session 2',q:38,time:'45 min',calc:true,type:'mcq',letters:['A','B','C','D']}]}]},
+
+    act2chem:{
+      title:'ACT International Subject Test — Chemistry',totalTime:'90 min',bankId:'act2chem',
+      logo:'ACT® Chemistry',org:'ACT, Inc.',letters:['A','B','C','D'],
+      instructions:['76 multiple-choice questions across two 45-minute sessions (38 + 38 questions; 1–36 score scale).','Approved calculator and Periodic Table Reference Sheet permitted.'],
+      sections:[
+        {title:'Session 1 · Atomic Structure, Bonding, Stoichiometry & Gases (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Calculator & Periodic Table.',
+          domains:['Matter Classification, Mass Spectrometry Isotopes & Electron Shells (تصنيف المادة ومطياف الكتلة والأغلفة الإلكترونية)','Lattice Energy, Lewis Structures, Molecular Polarity & IMF Boiling Trends (طاقة الشبكة البلورية ولويس والقطبية والغليان)','Balanced Equations, Gravimetric Combustion & Percent Purity (وزن المعادلات وتحليل الاحتراق والنقاء المئوي)','Dalton Partial Pressures, Graham Effusion, Solubility & Dilutions (دالتون وجراهام والذائبية والتخفيف)'],
+          parts:[{label:'Session 1',q:38,time:'45 min',calc:true,type:'mcq',letters:['A','B','C','D']}]},
+        {title:'Session 2 · Kinetics, Equilibrium, Acids/Redox & Organic Labs (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Calculator & Periodic Table.',
+          domains:['Calorimetry, Rate Laws, Activation Energy & Catalysis (المسعرات الحرارية وقوانين السرعة والتحفيز)','Reaction Quotient Q vs K, Solubility Product Ksp & Common Ion (حاصل التفاعل وثابت الذائبية والأيون المشترك)','Weak Acid Ka/pH, Henderson-Hasselbalch, Half-Reactions & Faraday Cells (الأحماض الضعيفة وهندرسون ونصف التفاعل وفاراداي)','Functional Group Identification, Titration Lab Technique & Nuclear Chemistry (العضوية وتقنيات المعايرة والكيمياء النووية)'],
+          parts:[{label:'Session 2',q:38,time:'45 min',calc:true,type:'mcq',letters:['A','B','C','D']}]}]},
+
+    act2bio:{
+      title:'ACT International Subject Test — Biology',totalTime:'90 min',bankId:'act2bio',
+      logo:'ACT® Biology',org:'ACT, Inc.',letters:['A','B','C','D'],
+      instructions:['76 multiple-choice questions across two 45-minute sessions (38 + 38 questions; 1–36 score scale).','Strictly No Calculator permitted.'],
+      sections:[
+        {title:'Session 1 · Biochemistry, Respiration & Molecular Genetics (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Strictly No Calculator.',
+          domains:['Water Chemistry, Macromolecules, Prokaryotic vs Eukaryotic Ultrastructure & Osmosis (كيمياء الماء والجزيئات الكبيرة وبنية الخلية والأسموزية)','Enzyme Kinetics, Oxidative Phosphorylation, Fermentation & Calvin Cycle (حركية الإنزيمات والفسفرة التأكسدية والتخمر وحلقة كالفن)','Chromosomal Ploidy, Dihybrid & Sex-Linked Crosses & Non-Disjunction (التعدد الصبغي والتهجين الثنائي والمرتبط بالجنس وعدم الانفصال)','Lac/Trp Operons, Epigenetics, Gel Electrophoresis & Recombinant DNA (الأوبيرونات والتنظيم الجيني والرحلان الكهربائي)'],
+          parts:[{label:'Session 1',q:38,time:'45 min',calc:false,type:'mcq',letters:['A','B','C','D']}]},
+        {title:'Session 2 · Evolution, Physiology, Botany & Ecology (38 Q)',time:'45 min',note:'38 questions · 45 minutes · Strictly No Calculator.',
+          domains:['Speciation, Cladistics, Viral/Bacterial Cycles & Evolutionary Evidence (الانتواع والتصنيف التفرعي والدورات الفيروسية وأدلة التطور)','Homeostatic Feedback, Nephron Filtration, Action Potentials & Adaptive Immunity (الاتزان الداخلي والترشيح الكلوي وجهد الفعل والمناعة التكيفية)','Stomatal Transpiration, Alternation of Generations, Auxin/Ethylene & Pollination (النتح الثغري وتبادل الأجيال والهرمونات النباتية والتلقيح)','Logistic Carrying Capacity, Biogeochemical Cycles, Symbiosis & Innate vs Learned Behavior (النمو اللوجستي والدورات البيوجيوكيميائية والتكافل والسلوك)'],
+          parts:[{label:'Session 2',q:38,time:'45 min',calc:false,type:'mcq',letters:['A','B','C','D']}]}]},
 
     'EST II — Mathematics Level 2':{
       title:'EST II — Mathematics Level 2',totalTime:'60 min',
@@ -2958,7 +3035,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}

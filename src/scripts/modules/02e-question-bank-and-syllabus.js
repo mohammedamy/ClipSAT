@@ -11,7 +11,7 @@
   var VALID_BANK_TRACKS = {
     calculus:1, algebra:1, apab:1, apbc:1, igcse:1, alg2:1, geo:1,
     qudrat:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, sat:1, act:1, aslevel:1, a2level:1,
-    sat:1, satrw:1, act:1, acter:1, aslevel:1, a2level:1, est:1, estlw:1, est2:1, est2l2:1, act2:1, act2l2:1, gmat:1,
+    sat:1, satrw:1, act:1, acter:1, aslevel:1, a2level:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2:1, act2l2:1, act2phys:1, act2chem:1, act2bio:1, gmat:1, gmatdi:1, gmatvr:1,
     appc:1, apstats:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
     addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1, satrw:1, acter:1, estlw:1
   };
@@ -426,10 +426,55 @@
       {id:'act2-trig-stat', label:'Trigonometry, Statistics & Probability', tags:['trigonometry','statistics','probability'], examWeight:25, chapterId:'act2-trig'}
     ]});
 
-    R({viewId:'gmat', name:'GMAT™ Focus Quant & DI', topics:[
-      {id:'gmat-qr-alg', label:'Number Properties, Percents & Algebra', tags:['number-properties','percents','rates','algebra','inequalities'], examWeight:35, chapterId:'gmat-number-properties'},
-      {id:'gmat-qr-fn-prob', label:'Functions, Sequences & Combinatorics', tags:['functions','sequences','combinatorics','probability','statistics'], examWeight:30, chapterId:'gmat-counting-probability-stats'},
-      {id:'gmat-di', label:'Data Sufficiency & Data Insights', tags:['data-sufficiency','table-analysis','graphics','two-part','msr'], examWeight:35, chapterId:'gmat-data-sufficiency'}
+    R({viewId:'gmat', name:'GMAT™ Focus Quantitative Reasoning', topics:[
+      {id:'gmat-arith-pct', label:'Number Properties, Percents & Exponents', tags:['number-properties','percents','exponents','radicals'], examWeight:35, chapterId:'gmat-number-properties'},
+      {id:'gmat-alg-ineq', label:'Linear & Quadratic Algebra, Inequalities & Absolute Value', tags:['algebra','inequalities','absolute-value'], examWeight:35, chapterId:'gmat-algebra-equations'},
+      {id:'gmat-word-prob', label:'Word Problems, Functions, Counting & Probability', tags:['word-problems','rates','functions','combinatorics','probability'], examWeight:30, chapterId:'gmat-word-problems-sets'}
+    ]});
+
+    R({viewId:'gmatdi', name:'GMAT™ Focus Data Insights', topics:[
+      {id:'gmatdi-ds', label:'Data Sufficiency (Algebra, Number Props & Word Problems)', tags:['data-sufficiency','algebra','number-properties','statistics'], examWeight:35, chapterId:'gmatdi-ds-algebra'},
+      {id:'gmatdi-tab-gfx', label:'Table Analysis & Graphics Interpretation', tags:['table-analysis','graphics','charts'], examWeight:35, chapterId:'gmatdi-table-analysis'},
+      {id:'gmatdi-tpa-msr', label:'Two-Part Analysis & Multi-Source Reasoning', tags:['two-part','msr','tradeoffs'], examWeight:30, chapterId:'gmatdi-two-part'}
+    ]});
+
+    R({viewId:'gmatvr', name:'GMAT™ Focus Verbal Reasoning', topics:[
+      {id:'gmatvr-cr-core', label:'Critical Reasoning: Assumptions, Strengthen, Weaken & Evaluate', tags:['assumptions','strengthen','weaken','evaluate'], examWeight:45, chapterId:'gmatvr-cr-assumptions'},
+      {id:'gmatvr-cr-logic', label:'Critical Reasoning: Structure, Boldface, Paradox & Flaws', tags:['boldface','paradox','flaws','inference'], examWeight:20, chapterId:'gmatvr-cr-paradox-flaws'},
+      {id:'gmatvr-rc', label:'Reading Comprehension: Main Idea, Inference & Evidence', tags:['reading','main-idea','inference','structure'], examWeight:35, chapterId:'gmatvr-rc-main-purpose'}
+    ]});
+
+    R({viewId:'est2phys', name:'EST II Physics', topics:[
+      {id:'est2phys-mech', label:'Mechanics, Dynamics & Energy', tags:['kinematics','dynamics','energy','momentum'], examWeight:38, chapterId:'est2phys-mechanics-kinematics'},
+      {id:'est2phys-em-wv', label:'Waves, Optics, Electricity & Magnetism', tags:['waves','optics','circuits','magnetism'], examWeight:40, chapterId:'est2phys-electricity-circuits'},
+      {id:'est2phys-th-md', label:'Thermal Fluids & Modern Physics', tags:['thermal','fluids','modern','nuclear'], examWeight:22, chapterId:'est2phys-thermal-fluids'}
+    ]});
+
+    R({viewId:'est2chem', name:'EST II Chemistry', topics:[
+      {id:'est2chem-at-st', label:'Atomic Structure, Bonding, Stoichiometry & Gases', tags:['atomic','bonding','stoichiometry','gases'], examWeight:42, chapterId:'est2chem-atomic-periodic'},
+      {id:'est2chem-eq-ac', label:'Thermochemistry, Kinetics & Acid-Base Equilibrium', tags:['thermochemistry','kinetics','equilibrium','acids'], examWeight:36, chapterId:'est2chem-equilibrium-acids-bases'},
+      {id:'est2chem-rx-og', label:'Redox, Electrochemistry & Organic Chemistry', tags:['redox','electrochemistry','organic'], examWeight:22, chapterId:'est2chem-redox-electrochemistry'}
+    ]});
+
+    R({viewId:'est2bio', name:'EST II Biology', topics:[
+      {id:'est2bio-cell-gn', label:'Cell Biochemistry, Energetics & Genetics', tags:['cells','enzymes','genetics','biotech'], examWeight:45, chapterId:'est2bio-cell-biochemistry'},
+      {id:'est2bio-ev-ph', label:'Evolution, Physiology & Plant Systems', tags:['evolution','physiology','plants'], examWeight:35, chapterId:'est2bio-human-physiology'},
+      {id:'est2bio-ecol', label:'Ecology, Population Dynamics & Behavior', tags:['ecology','populations','behavior'], examWeight:20, chapterId:'est2bio-ecology-behavior'}
+    ]});
+
+    R({viewId:'act2phys', name:'ACT 2 Physics', topics:[
+      {id:'act2phys-mech', label:'Kinematics, Rotational Forces, Work & Waves', tags:['kinematics','rotational','energy','waves','optics'], examWeight:50, chapterId:'act2phys-kinematics-vectors'},
+      {id:'act2phys-em-qm', label:'Electrostatics, Magnetism, Thermodynamics & Quantum', tags:['circuits','electromagnetism','thermodynamics','quantum'], examWeight:50, chapterId:'act2phys-electrostatics-dc'}
+    ]});
+
+    R({viewId:'act2chem', name:'ACT 2 Chemistry', topics:[
+      {id:'act2chem-mat-rx', label:'Atomic Theory, Bonding, Stoichiometry & Solutions', tags:['matter','bonding','stoichiometry','gases'], examWeight:50, chapterId:'act2chem-matter-atomic-theory'},
+      {id:'act2chem-eq-og', label:'Energetics, Equilibrium, Acid-Base Redox & Labs', tags:['kinetics','equilibrium','acids','organic','lab'], examWeight:50, chapterId:'act2chem-chemical-equilibrium'}
+    ]});
+
+    R({viewId:'act2bio', name:'ACT 2 Biology', topics:[
+      {id:'act2bio-cell-gn', label:'Biochemistry, Respiration, Inheritance & Gene Expression', tags:['biochemistry','respiration','mendelian','dna'], examWeight:50, chapterId:'act2bio-biochemistry-cells'},
+      {id:'act2bio-sys-ec', label:'Evolution, Organ Systems, Botany & Ecosystems', tags:['evolution','homeostasis','botany','ecosystems'], examWeight:50, chapterId:'act2bio-organ-systems-homeostasis'}
     ]});
 
     R({viewId:'pgat', name:'Post-Graduate Qudrat (PGAT · قدرات الجامعيين)', topics:[

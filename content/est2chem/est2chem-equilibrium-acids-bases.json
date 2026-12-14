@@ -1,0 +1,653 @@
+{
+  "id": "est2chem-equilibrium-acids-bases",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Equilibrium Constants, Le Chatelier, pH/pOH & Buffer Titrations",
+    "ar": "ثوابت الاتزان ولو شاتيليه والرقم الهيدروجيني والمحاليل المنظمة"
+  },
+  "railLabel": {
+    "en": "6. Equilibrium & Acids",
+    "ar": "٦. الاتزان والأحماض"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "EST II Chemistry — كيمياء EST II",
+    "badges": [
+      "Ch.6 Equilibrium & Acids",
+      "EST II Chemistry"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Dynamic Equilibria &amp; Aqueous Acid-Base Chemistry:</strong> EST II Chapter 6 unifies gas/heterogeneous \\(K_c, K_p, Q, K_{sp}\\), Le Chatelier stress predictions, strong/weak acid-base \\(\\text{pH}/\\text{pOH}\\), salt hydrolysis, Henderson-Hasselbalch buffers, and titration equivalence curves.</p>",
+          "ar": "<p><strong>الاتزان الكيميائي وتفاعلات الأحماض والقواعد:</strong> يجمع هذا الفصل بين ثوابت الاتزان وحاصل التفاعل ومبدأ لو شاتيليه وحساب \\(\\text{pH}\\) للأحماض والقواعد القوية والضعيفة، وتميؤ الأملاح، والمحاليل المنظمة ومنحنيات المعايرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Mass-Action Law, pH/pOH & Buffer Formulas",
+          "ar": "● قوانين ثابت الاتزان والأس الهيدروجيني والمنظم"
+        },
+        "body": {
+          "en": "<ul><li><strong>Mass Action &amp; Gases:</strong> Omit solids (s) and pure liquids (l) from \\(K\\); relate \\(K_p = K_c(RT)^{\\Delta n_g}\\); temperature alone alters \\(K\\).</li><li><strong>Water &amp; Weak Acids:</strong> At \\(25^\\circ\\text{C}\\), \\(\\text{pH} + \\text{pOH} = 14\\); weak monoprotic acid satisfies \\([\\text{H}^+] \\approx \\sqrt{K_a C}\\).</li><li><strong>Henderson-Hasselbalch:</strong> \\(\\text{pH} = \\text{p}K_a + \\log_{10}\\!\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)\\); maximum buffer capacity occurs when \\([\\text{A}^-] = [\\text{HA}]\\).</li></ul>",
+          "ar": "<ul><li><strong>قانون فعل الكتلة:</strong> تستثنى المواد الصلبة والسوائل النقية من \\(K\\)، ويتغير الثابت فقط بتغير الحرارة.</li><li><strong>تأين الماء والأحماض الضعيفة:</strong> عند ٢٥ مئوية \\(\\text{pH} + \\text{pOH} = 14\\)، وللحمض الضعيف \\([\\text{H}^+] \\approx \\sqrt{K_a C}\\).</li><li><strong>معادلة المنظم:</strong> \\(\\text{pH} = \\text{p}K_a + \\log([\\text{A}^-]/[\\text{HA}])\\)، وتبلغ سعة المنظم ذروتها عند تساوي التركيزين.</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Buffer Titration Plateau Around pKa = 4.7 (V_eq = 20 mL)",
+          "xl": [
+            1,
+            19
+          ],
+          "yl": [
+            2,
+            8
+          ],
+          "fns": [
+            "4.7 + log10(x/(20-x))"
+          ],
+          "pts": [
+            [
+              10,
+              4.7
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Around half-equivalence (10 mL), pH flattens near pKa = 4.7 where conjugate pair resists pH swing most effectively.",
+          "ar": "عند منتصف حجم التكافؤ ينبسط المنحنى حول \\(\\text{p}K_a\\) مقاومةً لتغير الرقم الهيدروجيني."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Acid-Base Salt Hydrolysis Check:</strong> Ions deriving from strong acids (\\(\\text{Cl}^-, \\text{Br}^-, \\text{I}^-, \\text{NO}_3^-, \\text{ClO}_4^-\\)) and strong bases (Group 1/2 cations) are strictly spectator-neutral. Weak conjugates hydrolyze: e.g., \\(\\text{NaF}\\) is basic (\\(\\text{F}^-\\) accepts \\(\\text{H}^+\\)) while \\(\\text{NH}_4\\text{Cl}\\) is acidic (\\(\\text{NH}_4^+\\) donates \\(\\text{H}^+\\)).</p>",
+          "ar": "<p><strong>تميؤ الأملاح:</strong> أيونات الأحماض القوية والقواعد القوية متعادلة تماماً، أما أنيون الحمض الضعيف فيجعل الملح قاعدياً وكاتيون القاعدة الضعيفة يجعله حمضياً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Stress Responses & Titration Equivalence Rules",
+          "ar": "📐 إزاحات لو شاتيليه ونقاط التكافؤ في المعايرة"
+        },
+        "body": {
+          "en": "<p>Strong acid + strong base matches equivalence at <strong>pH = 7.00</strong>; weak acid + strong base sits at <strong>pH &gt; 7</strong>; weak base + strong acid sits at <strong>pH &lt; 7</strong>.</p>",
+          "ar": "<p>نقطة تكافؤ القويين عند ٧، والحمض الضعيف مع القاعدة القوية فوق ٧، والقاعدة الضعيفة مع الحمض القوي دون ٧.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Acetate Buffer pH & Le Chatelier Stress Simulator",
+          "ar": "⊙ مستكشف · المحلول المنظم واستجابات مبدأ لو شاتيليه"
+        },
+        "canvasId": "est2chemEqCanvas",
+        "ariaLabel": {
+          "en": "Interactive Henderson-Hasselbalch and chemical shift explorer",
+          "ar": "مستكشف تفاعلي لحساب منظم الأسيتات وإزاحات الاتزان"
+        },
+        "dataPanel": {
+          "btnId": "est2chemEqDataBtn",
+          "panelId": "est2chemEqDataPanel",
+          "descId": "est2chemEqDataDesc",
+          "rowsId": "est2chemEqDataRows",
+          "caption": {
+            "en": "Conjugate ratio [A⁻]/[HA], buffer pH, and stress shift predictions",
+            "ar": "نسبة القاعدة إلى الحمض وقيمة pH واتجاه الإزاحة"
+          },
+          "columns": [
+            {
+              "en": "Equilibrium Output",
+              "ar": "نتيجة الاتزان"
+            },
+            {
+              "en": "Readout",
+              "ar": "القيمة المحسوبة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "est2chemEqBase",
+            "label": {
+              "en": "<b>[A⁻]</b> Conjugate Base (mM)",
+              "ar": "تركيز القاعدة <b>[A⁻]</b>"
+            },
+            "min": 10,
+            "max": 100,
+            "value": 50,
+            "step": 10,
+            "valueDisplayId": "est2chemEqBaseV",
+            "valueDisplay": "50 mM",
+            "ariaLabel": {
+              "en": "Conjugate base concentration",
+              "ar": "تركيز القاعدة المرافقة"
+            }
+          },
+          {
+            "id": "est2chemEqAcid",
+            "label": {
+              "en": "<b>[HA]</b> Weak Acid (mM)",
+              "ar": "تركيز الحمض <b>[HA]</b>"
+            },
+            "min": 10,
+            "max": 100,
+            "value": 50,
+            "step": 10,
+            "valueDisplayId": "est2chemEqAcidV",
+            "valueDisplay": "50 mM",
+            "ariaLabel": {
+              "en": "Weak acid concentration",
+              "ar": "تركيز الحمض الضعيف"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "est2chemEqPh",
+            "label": {
+              "en": "Buffer pH (pKa 4.74)",
+              "ar": "قيمة pH المنظم"
+            },
+            "colorClass": "indigo",
+            "value": "4.74"
+          },
+          {
+            "id": "est2chemEqRat",
+            "label": {
+              "en": "Ratio [A⁻]/[HA]",
+              "ar": "النسبة [A⁻]/[HA]"
+            },
+            "colorClass": "amber",
+            "value": "1.00"
+          },
+          {
+            "id": "est2chemEqCap",
+            "label": {
+              "en": "Regime",
+              "ar": "نطاق السعة"
+            },
+            "value": "Peak Buffer Region"
+          }
+        ],
+        "note": {
+          "en": "Observe how a 10:1 or 1:10 conjugate ratio shifts pH cleanly by ±1.00 unit around pKa.",
+          "ar": "راقب كيف تتغير قيمة \\(\\text{pH}\\) بمقدار وحدة واحدة صعوداً أو هبوطاً عند نسبة ١٠:١ حول \\(\\text{p}K_a\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Equivalence Point pH Across 0.1 M Titration Classes",
+          "categories": [
+            "Weak Base+SA",
+            "Strong+Strong",
+            "Weak Acid+SB"
+          ],
+          "labels": [
+            "Weak Base+SA",
+            "Strong+Strong",
+            "Weak Acid+SB"
+          ],
+          "values": [
+            5.1,
+            7,
+            8.8
+          ]
+        },
+        "caption": {
+          "en": "Equivalence pH dictates indicator selection: methyl orange/red (<7), bromothymol blue (~7), or phenolphthalein (>8).",
+          "ar": "يحدد موقع نقطة التكافؤ الكاشف اللوني المناسب لتفادي خطأ المعايرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Solubility Product (\\(K_{sp}\\)) &amp; Common Ions:</strong> Adding a shared ion suppresses salt dissolution dramatically via Le Chatelier while keeping \\(K_{sp}\\) unchanged at constant temperature.</p>",
+          "ar": "<p><strong>حاصل الإذابة والأيون المشترك:</strong> وجود أيون مشترك من ملح آخر يخفض الذوبانية المولارية بشدة بينما تظل قيمة الثابت \\(K_{sp}\\) ثابتة عند ثبات الحرارة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ EST II Trap: Compressing Inert Gas at Constant Volume",
+          "ar": "⚠️ تنبيه مهم: إضافة غاز خامل عند ثبات الحجم"
+        },
+        "body": {
+          "en": "<p>Pumping argon into a rigid sealed vessel raises total pressure but leaves reactant/product partial pressures unchanged, causing <strong>zero shift</strong> in equilibrium composition!</p>",
+          "ar": "<p>إضافة غاز خامل إلى وعاء ثابت الحجم ترفع الضغط الكلي دون تغيير الضغوط الجزئية للمتفاعلات فلا يحدث أي انزياح للاتزان.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Polyprotic vs Strong Acid Ionization",
+          "ar": "◆ مقارنة الأحماض القوية ومتعددة البروتونات"
+        },
+        "body": {
+          "en": "<p>For weak polyprotic acids (\\(\\text{H}_2\\text{CO}_3, \\text{H}_3\\text{PO}_4\\)), \\(K_{a1} \\gg K_{a2}\\), so pH depends virtually completely on the first dissociation step.</p>",
+          "ar": "<p>في الأحماض الضعيفة عديدة البروتون يهيمن التأين الأول تماماً على تركيز الهيدرونيوم لصغر ثوابت الخطوات التالية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Direction via Q vs K",
+          "ar": "💡 حدد اتجاه السير بمقارنة Q مع K"
+        },
+        "body": {
+          "en": "<p>Always evaluate \\(Q\\) using initial concentrations: if \\(Q < K\\) reaction shifts right; if \\(Q > K\\) reaction shifts left.</p>",
+          "ar": "<p>احسب حاصل التفاعل \\(Q\\) عند البداية: إذا كان أصغر من \\(K\\) سار التفاعل طردياً، وإذا فاقه ارتد عكسياً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Aqueous Acid-Base Constants, Indicators & Salt Regimes",
+          "ar": "جدول ثوابت الأحماض والقواعد والكواشف وطبيعة الأملاح"
+        },
+        "columns": [
+          {
+            "en": "System / Salt",
+            "ar": "النظام / الملح"
+          },
+          {
+            "en": "Key Equilibrium Feature",
+            "ar": "الميزة الاتزانية"
+          },
+          {
+            "en": "pH / Indicator Behavior",
+            "ar": "السلوك والكاشف"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "HCl + NaOH",
+              "ar": "حمض قوي + قاعدة قوية"
+            },
+            {
+              "en": "100% neutralization to H₂O",
+              "ar": "تعادل تام"
+            },
+            {
+              "en": "Eq pH = 7.0 (Bromothymol Blue)",
+              "ar": "نقطة تكافؤ ٧٫٠"
+            }
+          ],
+          [
+            {
+              "en": "CH₃COOH + NaOH",
+              "ar": "خليك ضعيف + قاعدة قوية"
+            },
+            {
+              "en": "Acetate buffer before eq",
+              "ar": "منظم قبل التكافؤ"
+            },
+            {
+              "en": "Eq pH ≈ 8.7 (Phenolphthalein)",
+              "ar": "تكافؤ قاعدي بالثيمول/فينولفثالين"
+            }
+          ],
+          [
+            {
+              "en": "NH₃ + HCl",
+              "ar": "أمونيا ضعيفة + حمض قوي"
+            },
+            {
+              "en": "NH₄⁺ acidic hydrolysis at eq",
+              "ar": "تميؤ حمضي عند التكافؤ"
+            },
+            {
+              "en": "Eq pH ≈ 5.3 (Methyl Red)",
+              "ar": "تكافؤ حمضي بالميثيل الأحمر"
+            }
+          ],
+          [
+            {
+              "en": "0.1 M Ba(OH)₂",
+              "ar": "قاعدة ثنائية قوية"
+            },
+            {
+              "en": "2 OH⁻ per unit -> 0.2 M OH⁻",
+              "ar": "ينتج ضعفي تركيز القاعدة"
+            },
+            {
+              "en": "pH ≈ 13.30",
+              "ar": "الرقم الهيدروجيني ١٣٫٣"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 — Weak Acid pH Calculation",
+          "ar": "مثال محلول ٦.١ — حساب pH لحمض ضعيف"
+        },
+        "problem": {
+          "en": "Calculate pH of \\(0.10\\text{ M}\\,\\text{HNO}_2\\) if \\(K_a = 1.0\\times 10^{-3}\\) (use approximation check or quadratic). Actually take \\(K_a = 4.0\\times 10^{-5}\\) in \\(0.10\\text{ M}\\).",
+          "ar": "احسب قيمة \\(\\text{pH}\\) لمحلول حمض ضعيف تركيزه \\(0.10\\text{ M}\\) وثابت تأينه \\(K_a = 4.0\\times 10^{-5}\\)."
+        },
+        "solution": {
+          "en": "\\([\\text{H}^+] = \\sqrt{K_a C} = \\sqrt{4.0\\times 10^{-6}} = 2.0\\times 10^{-3}\\text{ M}\\), giving \\(\\text{pH} = 3 - \\log_{10}(2) \\approx \\mathbf{2.70}\\).",
+          "ar": "تركيز الهيدروجين \\(\\sqrt{4\\times 10^{-6}} = 2\\times 10^{-3}\\text{ M}\\)، إذن \\(\\text{pH} \\approx \\mathbf{2.70}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 — Buffer Response to Added Ratio",
+          "ar": "مثال محلول ٦.٢ — حساب pH محلول منظم"
+        },
+        "problem": {
+          "en": "An acetate buffer (\\(\\text{p}K_a = 4.74\\)) holds \\(0.20\\text{ M}\\) acetic acid and \\(0.020\\text{ M}\\) sodium acetate. Find pH.",
+          "ar": "محلول منظم للأسيتات (\\(\\text{p}K_a = 4.74\\)) يحوي \\(0.20\\text{ M}\\) حمض خليك و\\(0.020\\text{ M}\\) أسيتات. احسب \\(\\text{pH}\\)."
+        },
+        "solution": {
+          "en": "\\(\\text{pH} = 4.74 + \\log_{10}(0.020/0.20) = 4.74 + (-1) = \\mathbf{3.74}\\).",
+          "ar": "نسبة القاعدة إلى الحمض هي ٠٫١ ولوغاريتمها \\(-1\\)، فيكون \\(\\text{pH} = 4.74 - 1 = \\mathbf{3.74}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 — Titration Unknown Molarity",
+          "ar": "مثال محلول ٦.٣ — إيجاد مولارية حمض ثنائي من المعايرة"
+        },
+        "problem": {
+          "en": "\\(25.0\\text{ mL}\\) of \\(\\text{H}_2\\text{SO}_4\\) requires \\(50.0\\text{ mL}\\) of \\(0.20\\text{ M KOH}\\) for full neutralization. Find \\([\\text{H}_2\\text{SO}_4]\\).",
+          "ar": "يلزم \\(50.0\\text{ mL}\\) من \\(0.20\\text{ M KOH}\\) لمعادلة \\(25.0\\text{ mL}\\) من حمض \\(\\text{H}_2\\text{SO}_4\\). احسب مولارية الحمض."
+        },
+        "solution": {
+          "en": "Each \\(\\text{H}_2\\text{SO}_4\\) neutralizes 2 KOH: \\(n_{\\text{KOH}} = 0.010\\text{ mol} \\Rightarrow n_{\\text{acid}} = 0.0050\\text{ mol}\\), so \\(M = 0.0050/0.0250 = \\mathbf{0.20\\text{ M}}\\).",
+          "ar": "نسبة الحمض للقاعدة ١:٢، فنصف \\(0.010\\text{ mol}\\) قاعدة يساوي \\(0.0050\\text{ mol}\\) حمض، وبقسمته على ٠٫٠٢٥ لتر ينتج \\(\\mathbf{0.20\\text{ M}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 — Equilibrium Constant Kp vs Kc",
+          "ar": "مثال محلول ٦.٤ — حساب Kp من Kc"
+        },
+        "problem": {
+          "en": "If \\(K_c = 2.0\\) at \\(500\\text{ K}\\) for \\(\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)\\), compute \\(K_p\\) (\\(R = 0.082\\)).",
+          "ar": "إذا كان \\(K_c = 2.0\\) عند \\(500\\text{ K}\\) لتفكك \\(\\text{PCl}_5\\) إلى غازين، احسب \\(K_p\\)."
+        },
+        "solution": {
+          "en": "\\(\\Delta n_g = 2 - 1 = +1\\); \\(K_p = 2.0 \\times (0.082 \\times 500)^1 = 2.0 \\times 41 = \\mathbf{82}\\).",
+          "ar": "فرق مولات الغاز \\(+1\\)، إذن \\(K_p = 2.0 \\times 41 = \\mathbf{82}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.5 — Common-Ion Suppression of AgI",
+          "ar": "مثال محلول ٦.٥ — أثر الأيون المشترك على ذوبانية يوديد الفضة"
+        },
+        "problem": {
+          "en": "\\(K_{sp}(\\text{AgI}) = 8.0\\times 10^{-17}\\). Find molar solubility of AgI in \\(0.20\\text{ M KI}\\).",
+          "ar": "احسب ذوبانية \\(\\text{AgI}\\) في محلول \\(0.20\\text{ M KI}\\) علماً بأن \\(K_{sp} = 8.0\\times 10^{-17}\\)."
+        },
+        "solution": {
+          "en": "Assuming \\([\\text{I}^-] \\approx 0.20\\text{ M}\\), \\([\\text{Ag}^+] = \\frac{8.0\\times 10^{-17}}{0.20} = \\mathbf{4.0\\times 10^{-16}\\text{ M}}\\).",
+          "ar": "بقسمة حاصل الإذابة على تركيز اليوديد السائد ينتج \\(\\mathbf{4.0\\times 10^{-16}\\text{ M}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.1: What is the pH of a \\(0.0050\\text{ M Ba(OH)}_2\\) aqueous solution at \\(25^\\circ\\text{C}\\)?",
+          "ar": "تمرين ٦.١: احسب قيمة \\(\\text{pH}\\) لمحلول \\(0.0050\\text{ M Ba(OH)}_2\\) عند ٢٥ مئوية."
+        },
+        "solution": {
+          "en": "Each formula gives 2 \\(\\text{OH}^-\\): \\([\\text{OH}^-] = 0.010 = 10^{-2}\\text{ M}\\), giving \\(\\text{pOH} = 2\\) and \\(\\text{pH} = \\mathbf{12.0}\\).",
+          "ar": "ينتج كل مول هيدروكسيد الباريوم أيونَي هيدروكسيد فيصبح التركيز \\(10^{-2}\\) أي \\(\\text{pOH}=2\\) ومن ثم \\(\\text{pH}=\\mathbf{12.0}\\)."
+        },
+        "hints": [
+          {
+            "en": "Multiply Ba(OH)2 molarity by 2 for [OH-].",
+            "ar": "اضرب التركيز في ٢ لوجود أيونَي هيدروكسيد."
+          },
+          {
+            "en": "pOH = -log10(0.01) = 2.",
+            "ar": "احسب pOH = ٢."
+          },
+          {
+            "en": "Subtract from 14 -> pH = 12.",
+            "ar": "اطرح من ١٤ لتحصل على ١٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.2: How does lowering temperature affect \\(K_{eq}\\) of an exothermic reaction?",
+          "ar": "تمرين ٦.٢: كيف يؤثر خفض درجة الحرارة في قيمة ثابت الاتزان \\(K_{\\text{eq}}\\) لتفاعل طارد للحرارة؟"
+        },
+        "solution": {
+          "en": "Cooling pulls an exothermic equilibrium forward toward heat release, <strong>increasing K_eq</strong>.",
+          "ar": "يدفع التبريد التفاعل الطارد للأمام فتزداد النواتج و<strong>ترتفع قيمة ثابت الاتزان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Write heat on product side.",
+            "ar": "تقع الحرارة مع النواتج في الطارد."
+          },
+          {
+            "en": "Cooling removes product heat, shifting right.",
+            "ar": "التبريد يسحب الحرارة فينزاح التفاعل يميناً."
+          },
+          {
+            "en": "Larger product numerator raises K.",
+            "ar": "ارتفاع البسط يزيد الثابت."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.3: Write the mass-action \\(K_{sp}\\) expression for solid \\(\\text{PbCl}_2\\) dissolving in water.",
+          "ar": "تمرين ٦.٣: اكتب تعبير ثابت حاصل الذوبان \\(K_{sp}\\) لملح كلوريد الرصاص \\(\\text{PbCl}_2\\)."
+        },
+        "solution": {
+          "en": "\\(K_{sp} = [\\text{Pb}^{2+}][\\text{Cl}^-]^2\\) (solid \\(\\text{PbCl}_2\\) is omitted).",
+          "ar": "\\(K_{sp} = [\\text{Pb}^{2+}][\\text{Cl}^-]^2\\) مع إهمال الملح الصلب."
+        },
+        "hints": [
+          {
+            "en": "Dissociation produces Pb^2+ + 2 Cl-.",
+            "ar": "يتفكك الملح إلى أيون رصاص وأيونَي كلوريد."
+          },
+          {
+            "en": "Raise [Cl-] to power 2.",
+            "ar": "ارفع تركيز الكلوريد للقوة ٢."
+          },
+          {
+            "en": "Omit solid denominator.",
+            "ar": "لا يظهر الصلب في المقام."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.4: Identify the conjugate acid of the hydrogen sulfide ion \\(\\text{HS}^-\\).",
+          "ar": "تمرين ٦.٤: حدد الحمض المرافق لأيون البيكبريتيد \\(\\text{HS}^-\\)."
+        },
+        "solution": {
+          "en": "Adding one \\(\\text{H}^+\\) produces hydrogen sulfide: <strong>H₂S</strong>.",
+          "ar": "بإضافة بروتون واحد \\(\\text{H}^+\\) ينتج <strong>\\(\\text{H}_2\\text{S}\\)</strong>."
+        },
+        "hints": [
+          {
+            "en": "To find conjugate ACID, add H+.",
+            "ar": "لإيجاد الحمض المرافق نضيف بروتوناً."
+          },
+          {
+            "en": "Balance charge: -1 + 1 = 0.",
+            "ar": "الشحنة تتعادل إلى صفر."
+          },
+          {
+            "en": "Result H2S.",
+            "ar": "الناتج H₂S."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.5: Calculate the dilution pH change when \\(0.10\\text{ M HCl}\\) is diluted tenfold to \\(0.010\\text{ M HCl}\\).",
+          "ar": "تمرين ٦.٥: كم يتغير الرقم الهيدروجيني عند تخفيف حمض قوي من \\(0.10\\text{ M}\\) إلى \\(0.010\\text{ M}\\)؟"
+        },
+        "solution": {
+          "en": "Initial pH = 1.0; diluted pH = 2.0, so pH <strong>increases by 1.0 unit</strong>.",
+          "ar": "يرتفع من ١ إلى ٢ أي <strong>يزداد بمقدار وحدة واحدة</strong>."
+        },
+        "hints": [
+          {
+            "en": "Convert 0.10 = 10^-1 and 0.010 = 10^-2.",
+            "ar": "اكتب التركيزين في صورة أس عشري."
+          },
+          {
+            "en": "Compute -log10 of each.",
+            "ar": "احسب اللوغاريتم السالب لكل تركيز."
+          },
+          {
+            "en": "pH shifts from 1 to 2 (+1).",
+            "ar": "يزداد بمقدار ١ نحو التعادل."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.6: Compare Q = 15 with K = 15. What macroscopic reaction occurs?",
+          "ar": "تمرين ٦.٦: إذا كان \\(Q = 15\\) و\\(K = 15\\)، أي اتجاه يسود عيانياً؟"
+        },
+        "solution": {
+          "en": "Because \\(Q = K\\), the system is <strong>already at dynamic equilibrium</strong> with zero net concentration drift.",
+          "ar": "بما أن \\(Q = K\\) فالنظام <strong>في حالة اتزان ديناميكي فعلياً</strong> دون تغير صافٍ."
+        },
+        "hints": [
+          {
+            "en": "Compare Q vs K.",
+            "ar": "قارن قيمتي Q و K."
+          },
+          {
+            "en": "Equal Q and K satisfy mass-action balance.",
+            "ar": "تساويهما يعني تحقق الاتزان."
+          },
+          {
+            "en": "Forward and reverse rates match identically.",
+            "ar": "تتساوى سرعتا الطردي والعكسي."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Omit Solids & Liquids",
+              "ar": "حذف الصلب والسائل"
+            },
+            "value": {
+              "en": "Pure solids (s) and pure liquids (l) stay constant and never enter K or Q expressions.",
+              "ar": "لا تدرج المواد الصلبة أو السوائل النقية في تعبير ثابت الاتزان."
+            }
+          },
+          {
+            "label": {
+              "en": "pH + pOH = 14",
+              "ar": "مجموع pH و pOH"
+            },
+            "value": {
+              "en": "At 25 °C, \\([\\text{H}^+][\\text{OH}^-] = 10^{-14}\\) and \\(\\text{pH} + \\text{pOH} = 14\\).",
+              "ar": "عند ٢٥ مئوية مجموع الرقمين الهيدروجيني والهيدروكسيلي يساوي ١٤."
+            }
+          },
+          {
+            "label": {
+              "en": "Half-Equivalence Trick",
+              "ar": "ميزة نصف التكافؤ"
+            },
+            "value": {
+              "en": "Halfway to equivalence, \\([\\text{HA}] = [\\text{A}^-]\\) so \\(\\text{pH} = \\text{p}K_a\\) directly.",
+              "ar": "عند منتصف المعايرة تتساوى التراكيز فيكون \\(\\text{pH} = \\text{p}K_a\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Salt Hydrolysis",
+              "ar": "تميؤ الأملاح"
+            },
+            "value": {
+              "en": "Anions of weak acids turn water basic; cations of weak bases turn water acidic.",
+              "ar": "أنيون الحمض الضعيف يرفع القاعدية وكاتيون القاعدة الضعيفة يرفع الحمضية."
+            }
+          },
+          {
+            "label": {
+              "en": "Only T Changes K",
+              "ar": "الحرارة فقط تغير K"
+            },
+            "value": {
+              "en": "Pressure, volume, catalysts, and added species shift Q, while ONLY temperature alters K.",
+              "ar": "الحفاز والضغط والتركيز لا تغير قيمة الثابت العددية، وحدها الحرارة تفعل ذلك."
+            }
+          },
+          {
+            "label": {
+              "en": "Common-Ion Effect",
+              "ar": "تأثير الأيون المشترك"
+            },
+            "value": {
+              "en": "Presence of a shared ion suppresses weak acid ionization and sparingly soluble salt dissolution.",
+              "ar": "الأيون المشترك يضعف تأين الحمض الضعيف ويقلل ذوبانية الملح الشحيح."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.5 Thermochemistry & Reaction Rates",
+            "chapterId": "est2chem-thermochemistry-kinetics",
+            "trackId": "est2chem"
+          },
+          {
+            "label": "Ch.7 Redox & Electrochemistry",
+            "chapterId": "est2chem-redox-electrochemistry",
+            "trackId": "est2chem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Equilibrium Constants, Le Chatelier, pH/pOH & Buffer Titrations (الاتزان والأحماض والمحاليل المنظمة)"
+    ],
+    "enabled": true
+  }
+}

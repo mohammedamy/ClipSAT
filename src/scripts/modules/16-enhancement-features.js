@@ -149,7 +149,7 @@
 
     function quizArea(domain) {
       /* Navigate to the chapter that covers this domain using SM */
-      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'act', 'acter', 'act2', 'act2l2', 'gmat', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
+      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'gmat', 'gmatdi', 'gmatvr', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
       for (var i = 0; i < allViews.length; i++) {
         var map = window.SM && window.SM.get(allViews[i]); if (!map) continue;
         for (var j = 0; j < map.topics.length; j++) {

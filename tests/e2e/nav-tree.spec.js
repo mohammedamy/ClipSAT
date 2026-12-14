@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.describe('Header Collapsible Curriculum Menu Tree', () => {
-  test('renders 41 tracks in 3-level tree on /sat/, auto-expands active branch, filters, and navigates', async ({ page }) => {
+  test('renders 49 tracks in 3-level tree on /sat/, auto-expands active branch, filters, and navigates', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
 
@@ -22,7 +22,7 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(panel).toBeVisible();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
 
-    // All 41 tracks (58 leaves) present when Expand All is toggled, and active branch starts open
+    // All 49 tracks (66 leaves) present when Expand All is toggled, and active branch starts open
     const examsBtn = panel.locator('[data-cat="exams"]');
     const satGrpBtn = panel.locator('[data-grp="us-exams"]');
     const intlBtn = panel.locator('[data-cat="intl"]');
@@ -31,9 +31,9 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-track="sat"]')).toHaveAttribute('aria-current', 'page');
 
-    // Expand all shows all 58 leaves; clicking Collapse restores only the active branch
+    // Expand all shows all 66 leaves; clicking Collapse restores only the active branch
     await panel.locator('.nav-tree-expall').click();
-    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(58);
+    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(66);
     await panel.locator('.nav-tree-expall').click();
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-cat="university"]')).toHaveAttribute('aria-expanded', 'false');

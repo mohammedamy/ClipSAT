@@ -1,4 +1,4 @@
-/* Canvas explorers for the gmat track (GMAT Focus Edition QR + DI).
+/* Canvas explorers for the gmat track (GMAT Focus Edition Quantitative Reasoning).
    Compiled by build.js to public/js/ex/gmat.js and loaded lazily on /gmat/ and /ar/gmat/. */
 (function(K){
   "use strict";
@@ -171,91 +171,98 @@
     if(iEl) iEl.addEventListener('input', upd);
   })();
 
-  /* 7. gmat-data-sufficiency: DS Constraint Intersection Explorer */
+  /* 7. gmat-exponents-roots: Exponential Common-Base & Prime Factor Reduction */
   (function(){
-    var canvas=document.getElementById('gmatDsCanvas'); if(!canvas) return;
-    var s1El=document.getElementById('gmatDsS1'), s2El=document.getElementById('gmatDsS2');
-    var s1=parseInt((s1El&&s1El.value)||5,10), s2=parseInt((s2El&&s2El.value)||3,10);
-    var view={xmin:0,xmax:9,ymin:0,ymax:3};
-    wireDataToggle(document.getElementById('gmatDsDataBtn'), document.getElementById('gmatDsDataPanel'));
-    function isPrime(n){ if(n<2) return false; for(var i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+    var canvas=document.getElementById('gmatExpCanvas'); if(!canvas) return;
+    var bEl=document.getElementById('gmatExpBase'), nEl=document.getElementById('gmatExpPow');
+    var base=parseInt((bEl&&bEl.value)||3,10), nMin=parseInt((nEl&&nEl.value)||3,10);
+    var view={xmin:-0.5,xmax:3.5,ymin:0,ymax:1600};
+    wireDataToggle(document.getElementById('gmatExpDataBtn'), document.getElementById('gmatExpDataPanel'));
     function draw(ctx,w,ht){
-      var P=new Plot(ctx,w,ht,view,{l:20,r:16,t:14,b:20}); P.clear(); P.grid();
-      var matches=[];
-      for(var x=1;x<=8;x++){
-        var inS1=(x<=s1), inS2=(x>=s2 && isPrime(x));
-        var both=inS1 && inS2;
-        if(both) matches.push(x);
-        P.dot(x, 1.5, both ? AMBER2 : (inS1 ? INDIGO : LINE), both ? 8 : 5);
-        P.label(x, 0.9, String(x), INK, 'center');
+      var mult=1 + base + base*base;
+      var t0=Math.pow(base, nMin), t1=t0*base, t2=t1*base, tot=t0*mult;
+      var topY=Math.max(50, Math.ceil(tot*1.12));
+      view.ymax=topY;
+      var P=new Plot(ctx,w,ht,view,{l:38,r:14,t:12,b:24}); P.clear(); P.grid();
+      var vals=[t0, t1, t2, tot];
+      var lbls=['b^n', 'b^(n+1)', 'b^(n+2)', 'Sum'];
+      for(var i=0;i<4;i++){
+        P.segment(i, 0, i, vals[i], i===3 ? AMBER2 : INDIGO, 18);
+        P.label(i, vals[i]+topY*0.03, String(vals[i]), INK, 'center');
+        P.label(i, -topY*0.04, lbls[i], MUTED, 'center');
       }
-      var verdict = matches.length===1 ? 'Together Sufficient' : (matches.length>1 ? 'Together Insufficient ('+matches.length+')' : 'Empty / Contradiction');
-      _set('gmatDsVerdict', verdict);
-      _set('gmatDsSet', '{'+matches.join(', ')+'}');
-      var d=document.getElementById('gmatDsDataDesc'), r=document.getElementById('gmatDsDataRows');
-      if(d) d.textContent='Integers <= '+s1+' intersecting primes >= '+s2+' yield {'+matches.join(', ')+'}. Verdict: '+verdict+'.';
-      if(r) renderDataRows(r, [['Stmt (1): n <=', String(s1)], ['Stmt (2): Prime >=', String(s2)], ['Valid Set', '{'+matches.join(', ')+'}'], ['Verdict', verdict]]);
+      _set('gmatExpMult', String(mult));
+      _set('gmatExpVal', String(tot));
+      var d=document.getElementById('gmatExpDataDesc'), r=document.getElementById('gmatExpDataRows');
+      if(d) d.textContent=base+'^'+nMin+'(1+'+base+'+'+base+'^2) = '+t0+' x '+mult+' = '+tot+'.';
+      if(r) renderDataRows(r, [['Base^MinPow', base+'^'+nMin+' = '+t0], ['Bracket Multiplier', String(mult)], ['Exact Sum', String(tot)]]);
     }
-    function upd(){ s1=parseInt(s1El.value,10); s2=parseInt(s2El.value,10); _set('gmatDsS1V', String(s1)); _set('gmatDsS2V', String(s2)); redrawAll(); }
+    function upd(){ base=parseInt(bEl.value,10); nMin=parseInt(nEl.value,10); _set('gmatExpBaseV', String(base)); _set('gmatExpPowV', String(nMin)); redrawAll(); }
     register(canvas, draw);
-    if(s1El) s1El.addEventListener('input', upd);
-    if(s2El) s2El.addEventListener('input', upd);
+    if(bEl) bEl.addEventListener('input', upd);
+    if(nEl) nEl.addEventListener('input', upd);
   })();
 
-  /* 8. gmat-table-graphics-di: Scatterplot Trendline & Residual Explorer */
+  /* 8. gmat-inequalities-abs: Absolute-Value Distance & Integer Lattice Interval */
   (function(){
-    var canvas=document.getElementById('gmatDiTableCanvas'); if(!canvas) return;
-    var mEl=document.getElementById('gmatDiSlope'), xEl=document.getElementById('gmatDiPt');
-    var sl=parseFloat((mEl&&mEl.value)||2.5), xP=parseFloat((xEl&&xEl.value)||30);
-    var view={xmin:0,xmax:60,ymin:0,ymax:170};
-    var pts=[[10,42],[20,65],[30,95],[40,112],[50,148]];
-    wireDataToggle(document.getElementById('gmatDiDataBtn'), document.getElementById('gmatDiDataPanel'));
+    var canvas=document.getElementById('gmatIneqCanvas'); if(!canvas) return;
+    var cEl=document.getElementById('gmatIneqC'), rEl=document.getElementById('gmatIneqR');
+    var cVal=parseInt((cEl&&cEl.value)||1,10), rVal=parseInt((rEl&&rEl.value)||3,10);
+    var view={xmin:-11,xmax:13,ymin:0,ymax:3};
+    wireDataToggle(document.getElementById('gmatIneqDataBtn'), document.getElementById('gmatIneqDataPanel'));
     function draw(ctx,w,ht){
-      var P=new Plot(ctx,w,ht,view,{l:32,r:14,t:12,b:22}); P.clear(); P.grid();
-      var yObs=95;
-      for(var i=0;i<pts.length;i++){
-        P.dot(pts[i][0], pts[i][1], pts[i][0]===xP?AMBER2:INDIGO, 5.5);
-        if(pts[i][0]===xP) yObs=pts[i][1];
+      var P=new Plot(ctx,w,ht,view,{l:24,r:14,t:12,b:22}); P.clear(); P.grid();
+      var lo=cVal-rVal, hi=cVal+rVal;
+      P.segment(-10, 1.5, 12, 1.5, LINE, 2);
+      P.segment(lo, 1.5, hi, 1.5, INDIGO, 7);
+      for(var x=lo;x<=hi;x++){
+        P.dot(x, 1.5, (x===lo||x===hi)?AMBER2:TEAL, (x===lo||x===hi)?6.5:4.5);
       }
-      P.curve(function(x){ return sl*x + 15; }, TEAL, 2.3);
-      var yHat=sl*xP + 15, res=yObs - yHat;
-      P.segment(xP, yHat, xP, yObs, ROSE, 2.2);
-      _set('gmatDiPred', yHat.toFixed(1));
-      _set('gmatDiResid', (res>=0?'+':'')+res.toFixed(1));
-      var d=document.getElementById('gmatDiDataDesc'), r=document.getElementById('gmatDiDataRows');
-      if(d) d.textContent='Trend y = '+sl+'x + 15 at x = '+xP+': observed '+yObs+', predicted '+yHat.toFixed(1)+', residual '+(res>=0?'+':'')+res.toFixed(1)+'.';
-      if(r) renderDataRows(r, [['Slope', sl.toFixed(2)], ['x Selected', String(xP)], ['Predicted', yHat.toFixed(1)], ['Residual', (res>=0?'+':'')+res.toFixed(1)]]);
+      P.dot(cVal, 1.5, ROSE, 5.5);
+      P.label(lo, 2.15, String(lo), AMBER2, 'center');
+      P.label(cVal, 0.85, 'c='+cVal, ROSE, 'center');
+      P.label(hi, 2.15, String(hi), AMBER2, 'center');
+      _set('gmatIneqInt', '['+lo+', '+hi+']');
+      _set('gmatIneqCnt', (2*rVal+1)+' / '+(2*rVal-1));
+      var d=document.getElementById('gmatIneqDataDesc'), r=document.getElementById('gmatIneqDataRows');
+      if(d) d.textContent='|x - ('+cVal+')| <= '+rVal+' spans ['+lo+', '+hi+'] enclosing '+(2*rVal+1)+' closed ('+(2*rVal-1)+' open) integers.';
+      if(r) renderDataRows(r, [['Center c', String(cVal)], ['Radius r', String(rVal)], ['Interval', '['+lo+', '+hi+']'], ['Closed / Open Ints', (2*rVal+1)+' / '+(2*rVal-1)]]);
     }
-    function upd(){ sl=parseFloat(mEl.value); xP=parseFloat(xEl.value); _set('gmatDiSlopeV', sl.toFixed(2)); _set('gmatDiPtV', String(xP)); redrawAll(); }
+    function upd(){ cVal=parseInt(cEl.value,10); rVal=parseInt(rEl.value,10); _set('gmatIneqCV', String(cVal)); _set('gmatIneqRV', String(rVal)); redrawAll(); }
     register(canvas, draw);
-    if(mEl) mEl.addEventListener('input', upd);
-    if(xEl) xEl.addEventListener('input', upd);
+    if(cEl) cEl.addEventListener('input', upd);
+    if(rEl) rEl.addEventListener('input', upd);
   })();
 
-  /* 9. gmat-two-part-msr: Break-Even Cost Curve Solver */
+  /* 9. gmat-word-problems-sets: Overlapping Matrix & Venn Balance (Total = 100) */
   (function(){
-    var canvas=document.getElementById('gmatTpaCanvas'); if(!canvas) return;
-    var fEl=document.getElementById('gmatTpaFixed'), uEl=document.getElementById('gmatTpaUnit');
-    var df=parseFloat((fEl&&fEl.value)||600), dc=parseFloat((uEl&&uEl.value)||6);
-    var view={xmin:0,xmax:220,ymin:0,ymax:5500};
-    wireDataToggle(document.getElementById('gmatTpaDataBtn'), document.getElementById('gmatTpaDataPanel'));
+    var canvas=document.getElementById('gmatSetsCanvas'); if(!canvas) return;
+    var aEl=document.getElementById('gmatSetsA'), bEl=document.getElementById('gmatSetsB'), oEl=document.getElementById('gmatSetsOut');
+    var nA=parseInt((aEl&&aEl.value)||48,10), nB=parseInt((bEl&&bEl.value)||44,10), nOut=parseInt((oEl&&oEl.value)||24,10);
+    var view={xmin:-0.5,xmax:3.5,ymin:0,ymax:85};
+    wireDataToggle(document.getElementById('gmatSetsDataBtn'), document.getElementById('gmatSetsDataPanel'));
     function draw(ctx,w,ht){
-      var P=new Plot(ctx,w,ht,view,{l:38,r:14,t:12,b:22}); P.clear(); P.grid();
-      var baseF=600, baseC=24;
-      P.curve(function(q){ return (baseF+df) + (baseC-dc)*q; }, INDIGO, 2.4);
-      P.curve(function(q){ return baseF + baseC*q; }, TEAL, 2.4);
-      var qBe=df/dc, costBe=baseF + baseC*qBe;
-      if(qBe<=220) P.dot(qBe, costBe, AMBER2, 6);
-      var gain150=dc*150 - df;
-      _set('gmatTpaBe', qBe.toFixed(0)+' units');
-      _set('gmatTpaGain', (gain150>=0?'+$':'-$')+Math.abs(Math.round(gain150)));
-      var d=document.getElementById('gmatTpaDataDesc'), r=document.getElementById('gmatTpaDataRows');
-      if(d) d.textContent='Fixed delta $'+df+' / Unit saving $'+dc+' -> break-even at '+qBe.toFixed(0)+' units.';
-      if(r) renderDataRows(r, [['Fixed Delta', '$'+df], ['Unit Saving', '$'+dc], ['Break-Even Units', qBe.toFixed(0)], ['Net @ 150', (gain150>=0?'+$':'-$')+Math.abs(Math.round(gain150))]]);
+      var P=new Plot(ctx,w,ht,view,{l:32,r:14,t:12,b:24}); P.clear(); P.grid();
+      var both=Math.max(0, Math.min(nA, nB, nA+nB+nOut-100));
+      var onlyA=Math.max(0, nA-both), onlyB=Math.max(0, nB-both), onlyOne=onlyA+onlyB;
+      var vals=[onlyA, both, onlyB, nOut];
+      var lbls=['Only A', 'Both', 'Only B', 'Neither'];
+      var cols=[INDIGO, AMBER2, TEAL, MUTED];
+      for(var i=0;i<4;i++){
+        P.segment(i, 0, i, vals[i], cols[i], 20);
+        P.label(i, vals[i]+3, String(vals[i]), INK, 'center');
+        P.label(i, -4.5, lbls[i], MUTED, 'center');
+      }
+      _set('gmatSetsBoth', String(both));
+      _set('gmatSetsOnlyOne', String(onlyOne));
+      var d=document.getElementById('gmatSetsDataDesc'), r=document.getElementById('gmatSetsDataRows');
+      if(d) d.textContent='Of 100 members: Only A='+onlyA+', Both='+both+', Only B='+onlyB+', Neither='+nOut+'.';
+      if(r) renderDataRows(r, [['Only A', String(onlyA)], ['Intersection', String(both)], ['Only B', String(onlyB)], ['Exactly One Set', String(onlyOne)], ['Neither', String(nOut)]]);
     }
-    function upd(){ df=parseFloat(fEl.value); dc=parseFloat(uEl.value); _set('gmatTpaFixedV', '$'+df); _set('gmatTpaUnitV', '$'+dc); redrawAll(); }
+    function upd(){ nA=parseInt(aEl.value,10); nB=parseInt(bEl.value,10); nOut=parseInt(oEl.value,10); _set('gmatSetsAV', String(nA)); _set('gmatSetsBV', String(nB)); _set('gmatSetsOutV', String(nOut)); redrawAll(); }
     register(canvas, draw);
-    if(fEl) fEl.addEventListener('input', upd);
-    if(uEl) uEl.addEventListener('input', upd);
+    if(aEl) aEl.addEventListener('input', upd);
+    if(bEl) bEl.addEventListener('input', upd);
+    if(oEl) oEl.addEventListener('input', upd);
   })();
 })(window.CSExplorerKit);

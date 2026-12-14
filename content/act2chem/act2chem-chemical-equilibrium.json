@@ -1,0 +1,661 @@
+{
+  "id": "act2chem-chemical-equilibrium",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Reaction Quotient Q vs K, Solubility Product Ksp & Common Ion",
+    "ar": "حاصل التفاعل وثابت حاصل الذوبان والأيون المشترك وجداول RICE"
+  },
+  "railLabel": {
+    "en": "6. Quotient, RICE & Ksp",
+    "ar": "٦. حاصل التفاعل و Ksp"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "tah-tag",
+    "badgeClassName": "tah-wt",
+    "trackLabel": "ACT 2 Chemistry — كيمياء ACT الدولية",
+    "badges": [
+      "Ch.6 Equilibrium & Ksp",
+      "ACT 2 Chemistry"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Quantitative Equilibria &amp; Precipitation Selectivity:</strong> ACT 2 Chemistry Chapter 6 focuses on comparing \\(Q\\) vs \\(K\\), reading plateau equilibrium curves, algebraic \\(K\\) coupling and inversion, solving RICE tables cleanly, deriving \\(K_{sp}\\) stoichiometric powers (\\(s^2, 4s^3, 27s^4, 108s^5\\)), common-ion suppression, and selective precipitation ordering.</p>",
+          "ar": "<p><strong>الاتزان الكيميائي الكمي وذوبانية الأملاح في ACT 2:</strong> يركز الفصل السادس على مقارنة حاصل التفاعل مع الثابت، وقراءة منحنيات بلوغ الاتزان، وجبر الثوابت، وحل جداول \\(\\text{RICE}\\)، واشتقاق صيغ حاصل الإذابة، وأثر الأيون المشترك، والترسيب الانتقائي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Quotient Shifts, Ksp Stoichiometries & Selective Precipitation",
+          "ar": "● علاقة حاصل التفاعل مع الثابت وذوبانية الأملاح"
+        },
+        "body": {
+          "en": "<ul><li><strong>Quotient Diagnostic:</strong> \\(Q < K\\) proceeds forward; \\(Q > K\\) reverses; \\(Q = K\\) sits at dynamic equilibrium.</li><li><strong>Ksp Ion Power Forms:</strong> 1:1 salt -> \\(s^2\\); 1:2 / 2:1 salt -> \\(4s^3\\); 1:3 / 3:1 salt -> \\(27s^4\\); 2:3 / 3:2 salt -> \\(108s^5\\).</li><li><strong>Selective Precipitation:</strong> Compute required anion threshold \\([\\text{X}^-]_{\\text{min}} = K_{sp}/[\\text{M}^+]\\) for each competing cation; the salt needing the SMALLER \\([\\text{X}^-]\\) precipitates first.</li></ul>",
+          "ar": "<ul><li><strong>تشخيص الاتجاه:</strong> عند \\(Q < K\\) ينشط الطردي، وعند \\(Q > K\\) ينشط العكسي، وعند تساويهما يتحقق الاتزان.</li><li><strong>معادلات حاصل الذوبان:</strong> الملح ١:١ يتبع \\(s^2\\)، و١:٢ يتبع \\(4s^3\\)، و١:٣ يتبع \\(27s^4\\)، و٢:٣ يتبع \\(108s^5\\).</li><li><strong>الترسيب الانتقائي:</strong> يترسب أولاً الملح الذي يتطلب أقل تركيز من الأنيون المرسب لبلوغ \\(K_{sp}\\).</li></ul>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Approach to Equilibrium Plateau: X(g) <-> 2 Y(g)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            8
+          ],
+          "fns": [
+            "2 + 2*exp(-0.6*x)",
+            "4*(1 - exp(-0.6*x))"
+          ],
+          "pts": [
+            [
+              10,
+              2
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "square": false
+        },
+        "caption": {
+          "en": "Once curves flatten horizontally ([X]eq = 2 M, [Y]eq = 4 M), forward and reverse rates balance, yielding Kc = 4² / 2 = 8.",
+          "ar": "عند تسطح المنحنيين أفقياً يثبت التركيزان عند الاتزان وتُحسب قيمة \\(K_c\\) من التراكيز النهائية فقط."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Why \\(K_{sp}\\) Alone Cannot Rank Mixed-Stoichiometry Salts:</strong> Never compare raw \\(K_{sp}\\) magnitudes between a 1:1 salt like \\(\\text{AgCl}\\) and a 2:1 salt like \\(\\text{Ag}_2\\text{CrO}_4\\); always solve explicitly for molar solubility \\(s\\) (cube root vs square root) before ranking aqueous solubilities.</p>",
+          "ar": "<p><strong>الاحتراز عند مقارنة الأملاح مختلفة النسب:</strong> لا يجوز مقارنة قيم \\(K_{sp}\\) مباشرة بين ملح صيغته ١:١ وملح ٢:١، بل يجب حساب الذوبانية المولارية \\(s\\) لكل منهما أولاً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Perfect-Square RICE Tables & Acid-Dissolved Salts",
+          "ar": "📐 حل جداول RICE بالمربع الكامل وإذابة الأملاح بالأحماض"
+        },
+        "body": {
+          "en": "<p>In symmetric systems like \\(\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\,\\text{HI}\\), taking the square root of \\(K_c = (2x)^2 / (C_0 - x)^2\\) solves equilibrium concentrations linearly without quadratics. Adding strong acid dissolves salts of basic anions (\\(\\text{OH}^-, \\text{F}^-, \\text{CO}_3^{2-}\\)), while halide salts of strong acids (\\(\\text{AgCl}\\)) stay insoluble in acid.</p>",
+          "ar": "<p>في التفاعلات المتماثلة يؤخذ الجذر التربيعي لطرفي معادلة جدول \\(\\text{RICE}\\) لاختصار الحل خطياً؛ كما تزيد الأحماض ذوبان الأملاح ذات الأنيونات القاعدية كالكربونات والهيدروكسيدات.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Quotient vs K Shift Analyzer & Common-Ion Suppressor",
+          "ar": "⊙ مستكشف · مقارن حاصل التفاعل وأثر الأيون المشترك على الذوبانية"
+        },
+        "canvasId": "act2chemEqCanvas",
+        "ariaLabel": {
+          "en": "Interactive Q vs K diagnostic and common-ion Ksp suppressor",
+          "ar": "مستكشف تفاعلي لاتجاه الاتزان وتأثير الأيون المشترك"
+        },
+        "dataPanel": {
+          "btnId": "act2chemEqDataBtn",
+          "panelId": "act2chemEqDataPanel",
+          "descId": "act2chemEqDataDesc",
+          "rowsId": "act2chemEqDataRows",
+          "caption": {
+            "en": "Reactant/product molarities, Q vs K shift, and common-ion solubility drop",
+            "ar": "التراكيز وحاصل التفاعل والذوبانية المتبقية مع الأيون المشترك"
+          },
+          "columns": [
+            {
+              "en": "Equilibrium Output",
+              "ar": "المخرج الاتزاني"
+            },
+            {
+              "en": "Predicted Behavior",
+              "ar": "السلوك المتوقع"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "act2chemEqC",
+            "label": {
+              "en": "Product <b>[C]</b> (M) for A+B<->2C",
+              "ar": "تركيز الناتج <b>[C]</b>"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "act2chemEqCV",
+            "valueDisplay": "4 M",
+            "ariaLabel": {
+              "en": "Instantaneous product [C] (K=4, [A]=[B]=2)",
+              "ar": "التركيز اللحظي للناتج C"
+            }
+          },
+          {
+            "id": "act2chemEqIon",
+            "label": {
+              "en": "Common Ion <b>[Cl⁻]</b> (×0.1 M)",
+              "ar": "الأيون المشترك <b>[Cl⁻]</b>"
+            },
+            "min": 1,
+            "max": 5,
+            "value": 2,
+            "step": 1,
+            "valueDisplayId": "act2chemEqIonV",
+            "valueDisplay": "0.2 M",
+            "ariaLabel": {
+              "en": "Added common chloride concentration",
+              "ar": "تركيز الأيون المشترك المضاف"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "act2chemEqQ",
+            "label": {
+              "en": "Reaction Quotient Q",
+              "ar": "حاصل التفاعل Q"
+            },
+            "colorClass": "indigo",
+            "value": "Q = 4.00 (= K)"
+          },
+          {
+            "id": "act2chemEqShift",
+            "label": {
+              "en": "Spontaneous Shift",
+              "ar": "اتجاه الإزاحة"
+            },
+            "colorClass": "amber",
+            "value": "At Equilibrium"
+          },
+          {
+            "id": "act2chemEqSol",
+            "label": {
+              "en": "Ag⁺ in NaCl (Ksp 2e-10)",
+              "ar": "ذوبانية Ag⁺"
+            },
+            "value": "1.0×10⁻⁹ M"
+          }
+        ],
+        "note": {
+          "en": "Increase [C] past 4 M to push Q > K and drive the reaction backward; raise [Cl⁻] to crush AgCl solubility further.",
+          "ar": "راقب انعكاس اتجاه التفاعل عند زيادة [C] وتضاعف قمع ذوبانية الملح عند زيادة تركيز الأيون المشترك."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Equivalence Power Coefficients A in Ksp = A · s^p",
+          "categories": [
+            "1:1 (MX)",
+            "1:2 (MX2)",
+            "1:3 (MX3)",
+            "2:3 (M2X3)"
+          ],
+          "labels": [
+            "1:1 (MX)",
+            "1:2 (MX2)",
+            "1:3 (MX3)",
+            "2:3 (M2X3)"
+          ],
+          "values": [
+            1,
+            4,
+            27,
+            108
+          ]
+        },
+        "caption": {
+          "en": "Quickly verify Ksp formula multipliers: 1 for MX, 4 for MX2/M2X, 27 for MX3/M3X, and 108 for M2X3/M3X2.",
+          "ar": "معاملات صيغة حاصل الإذابة حسب التكافؤ: ١ ثم ٤ ثم ٢٧ ثم ١٠٨ على الترتيب."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Ammonia Complexation Dissolving AgCl:</strong> Aqueous \\(\\text{NH}_3\\) dissolves solid \\(\\text{AgCl}\\) (despite HCl leaving it untouched) because forming stable diamminesilver(I), \\([\\text{Ag(NH}_3)_2]^+\\), pulls free \\([\\text{Ag}^+]\\) down below saturation.</p>",
+          "ar": "<p><strong>إذابة كلوريد الفضة بتكوين المعقدات:</strong> يذوب راسب \\(\\text{AgCl}\\) في محلول الأمونيا المركز لتكوين الأيون المعقد الذائب \\([\\text{Ag(NH}_3)_2]^+\\) الذي يستهلك أيونات الفضة الحرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ ACT 2 Trap: Ignoring Exponent on Common-Ion Species in MX₂!",
+          "ar": "⚠️ تنبيه مهم: إغفال التربيع للأيون المشترك في أملاح مثل PbCl₂!"
+        },
+        "body": {
+          "en": "<p>When finding \\(\\text{Pb}^{2+}\\) solubility in \\(0.10\\text{ M NaCl}\\), substitute \\([\\text{Cl}^-] = 0.10\\) and REMEMBER to <strong>square</strong> it inside \\(K_{sp} = [\\text{Pb}^{2+}][\\text{Cl}^-]^2\\)!</p>",
+          "ar": "<p>عند حساب ذوبانية \\(\\text{PbCl}_2\\) في محلول \\(\\text{NaCl}\\)، عوّض بتركيز الكلوريد السائد مع ضرورة <strong>تربيعه</strong> في قانون \\(K_{sp}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Complex Equilibria: Couple Multiplications & ΔG°",
+          "ar": "◆ ربط ثوابت المعادلات المجتمعة وطاقة جبس"
+        },
+        "body": {
+          "en": "<p>Adding reactions multiplies \\(K\\) values (\\(K_{\\text{net}} = K_1 \\cdot K_2\\)), whereas ΔG° values add directly; negative \\(\\Delta G^\\circ\\) guarantees \\(K > 1\\).</p>",
+          "ar": "<p>تُضرب ثوابت الاتزان عند جمع المعادلات الكيميائية، وتعني القيمة السالبة لـ \\(\\Delta G^\\circ\\) دائماً أن ثابت الاتزان أكبر من ١.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Check Δn_gas Before Comparing Kp and Kc",
+          "ar": "💡 راجع الحالة الغازية وحدها لحساب فرق المولات Δn"
+        },
+        "body": {
+          "en": "<p>Exclude solids (s) and pure liquids (l) before evaluating \\(\\Delta n_g = n_{\\text{prod,g}} - n_{\\text{react,g}}\\) in \\(K_p = K_c(RT)^{\\Delta n_g}\\).</p>",
+          "ar": "<p>احذف جميع المواد الصلبة والسائلة النقية قبل طرح عدد مولات الغازات في المتفاعلات من النواتج.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Equilibrium Criteria, Ksp Stoichiometry & Precipitation Diagnostics",
+          "ar": "مرجع مقارنات Q و K ومعاملات Ksp والترسيب الانتقائي"
+        },
+        "columns": [
+          {
+            "en": "Condition / Salt Type",
+            "ar": "الحالة / صيغة الملح"
+          },
+          {
+            "en": "Algebraic Law",
+            "ar": "العلاقة الجبرية"
+          },
+          {
+            "en": "Macroscopic Consequence",
+            "ar": "النتيجة العملية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Q < K vs Q > K",
+              "ar": "حالة Q مع K"
+            },
+            {
+              "en": "Q = [Prod]/[React]",
+              "ar": "نسبة النواتج للمتفاعلات"
+            },
+            {
+              "en": "Q < K -> forward; Q > K -> reverse",
+              "ar": "أصغر يمضي طردياً، أكبر يرتد عكسياً"
+            }
+          ],
+          [
+            {
+              "en": "Qsp > Ksp",
+              "ar": "حالة فوق الإشباع"
+            },
+            {
+              "en": "Ion product exceeds limit",
+              "ar": "تجاوز حد الإشباع"
+            },
+            {
+              "en": "Precipitate forms until Qsp = Ksp",
+              "ar": "يترسب الملح حتى يتعادل الحاصل مع الثابت"
+            }
+          ],
+          [
+            {
+              "en": "Fe(OH)₃ (1:3)",
+              "ar": "هيدروكسيد الحديد الثلاثي"
+            },
+            {
+              "en": "Ksp = (s)(3s)³ = 27s⁴",
+              "ar": "Ksp = 27s⁴"
+            },
+            {
+              "en": "Soluble in strong HNO₃ via OH⁻ + H⁺",
+              "ar": "يذوب في الأحماض باستهلاك الهيدروكسيد"
+            }
+          ],
+          [
+            {
+              "en": "Ca₃(PO₄)₂ (3:2)",
+              "ar": "فوسفات الكالسيوم"
+            },
+            {
+              "en": "Ksp = (3s)³(2s)² = 108s⁵",
+              "ar": "Ksp = 108s⁵"
+            },
+            {
+              "en": "Ultra-low Ksp bone/enamel mineral",
+              "ar": "ثابت ذوبان منخفض جداً"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 — Solving Symmetric RICE Table by Square Root",
+          "ar": "مثال محلول ٦.١ — حل جدول RICE المتماثل بالجذر التربيعي"
+        },
+        "problem": {
+          "en": "A flask initially holds \\(4.0\\text{ M H}_2\\) and \\(4.0\\text{ M I}_2\\) with zero HI at 700 K (\\(K_c = 4.0\\)). Find equilibrium [HI].",
+          "ar": "شُحن دورق بـ \\(4.0\\text{ M}\\) من كل من \\(\\text{H}_2\\) و\\(\\text{I}_2\\) للتفاعل \\(\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\,\\text{HI}\\) حيث \\(K_c = 4.0\\). أوجد [HI] عند الاتزان."
+        },
+        "solution": {
+          "en": "RICE sets \\(\\frac{(2x)^2}{(4.0-x)^2} = 4.0\\). Square root gives \\(\\frac{2x}{4.0-x} = 2.0 \\Rightarrow 2x = 8.0 - 2x \\Rightarrow x = 2.0\\text{ M}\\), so \\([\\text{HI}] = 2x = \\mathbf{4.0\\text{ M}}\\).",
+          "ar": "بأخذ الجذر التربيعي للطرفين تصبح \\(2x/(4-x)=2\\) أي \\(x = 2.0\\text{ M}\\)، ومنها \\([\\text{HI}] = \\mathbf{4.0\\text{ M}}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 — Selective Halide Precipitation Threshold",
+          "ar": "مثال محلول ٦.٢ — حساب عتبة الترسيب الانتقائي الأول"
+        },
+        "problem": {
+          "en": "A solution has \\([\\text{M}_1^+] = 0.10\\text{ M}\\) (\\(K_{sp}(\\text{M}_1\\text{X}) = 1.0\\times 10^{-11}\\)) and \\([\\text{M}_2^+] = 0.10\\text{ M}\\) (\\(K_{sp}(\\text{M}_2\\text{X}) = 5.0\\times 10^{-10}\\)). What minimum \\([\\text{X}^-]\\) initiates precipitation?",
+          "ar": "أيهما يترسب أولاً وما أقل تركيز من \\(\\text{X}^-\\) لبدء الترسيب عندما يكون \\([M_1^+]=[M_2^+]=0.10\\text{ M}\\) بثابتي \\(10^{-11}\\) و\\(5\\times 10^{-10}\\)؟"
+        },
+        "solution": {
+          "en": "M₁X needs \\(1.0\\times 10^{-11}/0.10 = 1.0\\times 10^{-10}\\text{ M}\\) while M₂X needs \\(5.0\\times 10^{-9}\\text{ M}\\). M₁X precipitates first at \\(\\mathbf{1.0\\times 10^{-10}\\text{ M}}\\).",
+          "ar": "يتطلب الملح الأول \\(\\mathbf{1.0\\times 10^{-10}\\text{ M}}\\) وهو الأصغر فيبدأ بالترسب أولاً عند هذا التركيز."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 — Deriving Ksp Stoichiometric Multiplier",
+          "ar": "مثال محلول ٦.٣ — اشتقاق معامل Ksp لأيونات ٢:٣"
+        },
+        "problem": {
+          "en": "Express \\(K_{sp}\\) of bismuth sulfide, \\(\\text{Bi}_2\\text{S}_3(s)\\), in terms of pure water molar solubility \\(s\\).",
+          "ar": "عبّر عن \\(K_{sp}\\) لكبريتيد البزموت \\(\\text{Bi}_2\\text{S}_3\\) بدلالة ذوبانيته المولارية \\(s\\)."
+        },
+        "solution": {
+          "en": "\\(\\text{Bi}_2\\text{S}_3 \\rightleftharpoons 2\\text{Bi}^{3+} + 3\\text{S}^{2-}\\) gives \\(K_{sp} = (2s)^2 (3s)^3 = 4s^2 \\cdot 27s^3 = \\mathbf{108s^5}\\).",
+          "ar": "يتفكك إلى ٢ كاتيون و٣ أنيونات، إذن \\((2s)^2 (3s)^3 = \\mathbf{108s^5}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 — Algebraic Equilibrium Reversal & Halving",
+          "ar": "مثال محلول ٦.٤ — تعديل ثابت الاتزان عند العكس والقسمة"
+        },
+        "problem": {
+          "en": "If \\(A + 2B \\rightleftharpoons 2C\\) has \\(K_c = 16\\), compute \\(K'_c\\) for \\(C \\rightleftharpoons \\frac{1}{2}A + B\\).",
+          "ar": "إذا كان \\(K_c = 16\\) للتفاعل \\(A+2B\\rightleftharpoons 2C\\)، احسب الثابت لـ \\(C\\rightleftharpoons \\frac{1}{2}A+B\\)."
+        },
+        "solution": {
+          "en": "Invert for reversal (\\(1/16\\)) and take square root for halving coefficients: \\(\\sqrt{1/16} = \\mathbf{1/4}\\) (0.25).",
+          "ar": "نعكس لنأخذ المقلوب ١/١٦ ثم نأخذ الجذر التربيعي لأن المعاملات قُسمت على ٢: \\(\\mathbf{1/4}\\)."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.5 — Common-Ion Drop in PbCl₂ Solubility",
+          "ar": "مثال محلول ٦.٥ — أثر أيون الكلوريد المشترك على ذوبانية PbCl₂"
+        },
+        "problem": {
+          "en": "\\(K_{sp}(\\text{PbCl}_2) = 1.6\\times 10^{-5}\\). Estimate dissolved \\([\\text{Pb}^{2+}]\\) in \\(0.20\\text{ M NaCl}\\).",
+          "ar": "إذا كان \\(K_{sp}(\\text{PbCl}_2) = 1.6\\times 10^{-5}\\)، احسب ذوبانية الرصاص في \\(0.20\\text{ M NaCl}\\)."
+        },
+        "solution": {
+          "en": "Substitute \\([\\text{Cl}^-] \\approx 0.20\\text{ M}\\): \\([\\text{Pb}^{2+}](0.20)^2 = 1.6\\times 10^{-5} \\Rightarrow [\\text{Pb}^{2+}] = \\frac{1.6\\times 10^{-5}}{0.040} = \\mathbf{4.0\\times 10^{-4}\\text{ M}}\\).",
+          "ar": "نعوض مع تربيع الكلوريد: \\(0.04\\) في المقام فينتج تركيز الرصاص \\(\\mathbf{4.0\\times 10^{-4}\\text{ M}}\\)."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.1: For \\(\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)\\), find \\(\\Delta n_g\\) relating \\(K_p\\) to \\(K_c\\).",
+          "ar": "تمرين ٦.١: أوجد قيمة الأس \\(\\Delta n_g\\) في علاقة \\(K_p = K_c(RT)^{\\Delta n_g}\\) لتفكك \\(\\text{CaCO}_3(s)\\)."
+        },
+        "solution": {
+          "en": "Solids drop out completely; gas moles change from 0 to 1, giving \\(\\Delta n_g = \\mathbf{+1}\\).",
+          "ar": "تهمل المواد الصلبة فيكون التغير في مولات الغاز \\(1 - 0 = \\mathbf{+1}\\)."
+        },
+        "hints": [
+          {
+            "en": "Ignore solids CaCO3(s) and CaO(s).",
+            "ar": "استبعد الصلب من الطرفين."
+          },
+          {
+            "en": "Count gas CO2(g) on right side only.",
+            "ar": "يوجد مول غاز واحد في النواتج."
+          },
+          {
+            "en": "1 - 0 = +1.",
+            "ar": "الأس +١."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.2: If \\(Q_{sp} < K_{sp}\\) right after mixing salts, does precipitate form?",
+          "ar": "تمرين ٦.٢: إذا كان حاصل الأيونات \\(Q_{sp}\\) أصغر من \\(K_{sp}\\) بعد الخلط مباشرة، هل يتكون راسب؟"
+        },
+        "solution": {
+          "en": "<strong>No precipitate forms</strong>; the solution remains unsaturated and ions stay dissolved.",
+          "ar": "<strong>لا يتكون راسب</strong> لأن المحلول لا يزال غير مشبع."
+        },
+        "hints": [
+          {
+            "en": "Compare Qsp vs Ksp.",
+            "ar": "قارن حاصل الأيونات بثابت الإذابة."
+          },
+          {
+            "en": "Precipitation requires supersaturation (Qsp > Ksp).",
+            "ar": "الترسيب يحدث فقط عندما يفوق Qsp الثابت."
+          },
+          {
+            "en": "Qsp < Ksp stays clear.",
+            "ar": "يبقى المحلول رائقاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.3: How does compressing volume at constant T affect \\(\\text{H}_2(g) + \\text{Br}_2(g) \\rightleftharpoons 2\\text{HBr}(g)\\)?",
+          "ar": "تمرين ٦.٣: كيف يؤثر ضغط الحجم عند حرارة ثابتة في اتزان \\(\\text{H}_2(g) + \\text{Br}_2(g) \\rightleftharpoons 2\\text{HBr}(g)\\)؟"
+        },
+        "solution": {
+          "en": "Gas moles equal 2 on BOTH sides (\\(\\Delta n_g = 0\\)), causing <strong>zero equilibrium shift</strong> despite higher partial pressures.",
+          "ar": "يتساوى عدد مولات الغاز في الطرفين (٢ مقابل ٢) فلا يحدث <strong>أي انزياح للاتزان</strong>."
+        },
+        "hints": [
+          {
+            "en": "Count gas moles on left vs right.",
+            "ar": "عدّ مولات الغاز في المتفاعلات والنواتج."
+          },
+          {
+            "en": "2 gas moles = 2 gas moles.",
+            "ar": "الطرفان متساويان."
+          },
+          {
+            "en": "Volume change produces zero shift when Δn_g = 0.",
+            "ar": "تغيّر الحجم لا يزيح الاتزان عند تساوي المولات الغازية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.4: Compute \\(K_c\\) for \\(X(g) \\rightleftharpoons 2Y(g)\\) if equilibrium plateau concentrations are \\([X]=3\\text{ M}\\) and \\([Y]=6\\text{ M}\\).",
+          "ar": "تمرين ٦.٤: احسب \\(K_c\\) للتفاعل \\(X\\rightleftharpoons 2Y\\) إذا استقر \\([X]=3\\text{ M}\\) و\\([Y]=6\\text{ M}\\)."
+        },
+        "solution": {
+          "en": "\\(K_c = [Y]^2 / [X] = 6^2 / 3 = 36 / 3 = \\mathbf{12}\\).",
+          "ar": "\\(K_c = 6^2 / 3 = \\mathbf{12}\\)."
+        },
+        "hints": [
+          {
+            "en": "Raise [Y] to stoichiometric power 2.",
+            "ar": "ربّع تركيز Y في البسط."
+          },
+          {
+            "en": "Divide 36 by [X] = 3.",
+            "ar": "اقسم ٣٦ على ٣."
+          },
+          {
+            "en": "Kc = 12.",
+            "ar": "الناتج ١٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.5: Which salt dissolves significantly MORE when dilute \\(\\text{HNO}_3\\) is added: \\(\\text{AgI}\\) or \\(\\text{CaCO}_3\\)?",
+          "ar": "تمرين ٦.٥: أي ملح تزداد ذوبانيته بقوة عند إضافة حمض النيتريك المخفف: \\(\\text{AgI}\\) أم \\(\\text{CaCO}_3\\)؟"
+        },
+        "solution": {
+          "en": "<strong>CaCO₃</strong>, because carbonate is a basic anion reacting with \\(\\text{H}^+\\) to form \\(\\text{CO}_2 + \\text{H}_2\\text{O}\\), whereas iodide (from strong HI) does not protonate.",
+          "ar": "<strong>كربونات الكالسيوم</strong> لأن الكربونات أنيون قاعدي يتفاعل مع الحمض، بينما اليوديد مرافق لحمض قوي فلا يتأثر."
+        },
+        "hints": [
+          {
+            "en": "Check whether the salt’s anion is basic (from a weak acid).",
+            "ar": "اختبر قاعدية الأنيون."
+          },
+          {
+            "en": "CO3^2- comes from weak H2CO3; I- comes from strong HI.",
+            "ar": "الكربونات قاعدة ضعيفة قوية التأثر، واليوديد خامل."
+          },
+          {
+            "en": "Pick CaCO3.",
+            "ar": "اختر كربونات الكالسيوم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Practice 6.6: Given \\(K_1 = 4\\) for \\(A \\rightleftharpoons B\\) and \\(K_2 = 5\\) for \\(B \\rightleftharpoons C\\), find \\(K_{\\text{net}}\\) for \\(A \\rightleftharpoons C\\).",
+          "ar": "تمرين ٦.٦: إذا كان \\(K_1=4\\) للتفاعل \\(A\\rightleftharpoons B\\) و\\(K_2=5\\) لـ \\(B\\rightleftharpoons C\\)، احسب الثابت الكلي لـ \\(A\\rightleftharpoons C\\)."
+        },
+        "solution": {
+          "en": "Adding the equations multiplies equilibrium constants: \\(K_{\\text{net}} = 4 \\times 5 = \\mathbf{20}\\).",
+          "ar": "بجمع المعادلتين نضرب الثابتين: \\(4 \\times 5 = \\mathbf{20}\\)."
+        },
+        "hints": [
+          {
+            "en": "Equations sum by canceling intermediate B.",
+            "ar": "عند جمع المعادلتين يُختصر الوسيط B."
+          },
+          {
+            "en": "Multiplying equilibrium expressions multiplies K1 and K2.",
+            "ar": "ثابت الجمع يساوي حاصل ضرب الثابتين."
+          },
+          {
+            "en": "4 × 5 = 20.",
+            "ar": "الناتج ٢٠."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Q vs K Compass",
+              "ar": "بوصلة القيمة Q مع K"
+            },
+            "value": {
+              "en": "Q < K drives forward to make products; Q > K drives reverse to reactants.",
+              "ar": "عندما يكون Q أصغر يتجه للأمام، وعندما يكون أكبر يرتد للخلف."
+            }
+          },
+          {
+            "label": {
+              "en": "Ksp Shortcut Table",
+              "ar": "جدول صيغ Ksp السريعة"
+            },
+            "value": {
+              "en": "1:1 = \\(s^2\\); 1:2 = \\(4s^3\\); 1:3 = \\(27s^4\\); 2:3 = \\(108s^5\\).",
+              "ar": "الواحد لاثنين يعطي \\(4s^3\\) والواحد لثلاثة \\(27s^4\\) والاثنان لثلاثة \\(108s^5\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Compare Solubility Properly",
+              "ar": "مقارنة الذوبانية الحقيقية"
+            },
+            "value": {
+              "en": "Convert mixed-stoichiometry Ksp values into molar solubility s before ranking.",
+              "ar": "لا تقارن Ksp مباشرة عند اختلاف الصيغة بل احسب الذوبانية المولارية أولاً."
+            }
+          },
+          {
+            "label": {
+              "en": "Acid-Soluble Salts",
+              "ar": "الأملاح الذائبة في الحمض"
+            },
+            "value": {
+              "en": "Salts of basic anions (\\(\\text{OH}^-, \\text{CO}_3^{2-}, \\text{F}^-, \\text{S}^{2-}\\)) dissolve more in acid.",
+              "ar": "أملاح الأنيونات القاعدية تزداد ذوبانيتها في الأوساط الحمضية."
+            }
+          },
+          {
+            "label": {
+              "en": "Perfect-Square RICE",
+              "ar": "جداول RICE المربعة"
+            },
+            "value": {
+              "en": "Take square root of both sides in symmetric \\(A+B\\rightleftharpoons 2C\\) equilibria.",
+              "ar": "استغل التماثل بأخذ الجذر التربيعي بدلاً من حل المعادلة التربيعية."
+            }
+          },
+          {
+            "label": {
+              "en": "Selective Order Rule",
+              "ar": "ترتيب الترسيب الانتقائي"
+            },
+            "value": {
+              "en": "Lowest required precipitant ion concentration precipitates its salt first.",
+              "ar": "يبدأ بالترسب أولاً الملح المحتاج لأقل تركيز من الأيون المرسب."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Ch.5 Calorimetry, Rates & Catalysis",
+            "chapterId": "act2chem-energetics-rates",
+            "trackId": "act2chem"
+          },
+          {
+            "label": "Ch.7 Weak Acids, Buffers & Faraday Cells",
+            "chapterId": "act2chem-acids-bases-redox",
+            "trackId": "act2chem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Reaction Quotient Q vs K, Solubility Product Ksp & Common Ion (حاصل التفاعل وثابت الذائبية والأيون المشترك)"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,638 @@
+{
+  "id": "gmat-word-problems-sets",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Word Problems, Venn Sets, Linear Systems & Digit Puzzles",
+    "ar": "المسائل اللفظية ومخططات فن وألغاز الأعمار والأسعار"
+  },
+  "chapterTag": {
+    "variant": "category",
+    "className": "sat-tag",
+    "badgeClassName": "sat-wt",
+    "emoji": "📐",
+    "category": "Quantitative Reasoning · Applied Algebra",
+    "weightBadge": "~14% of QR · No Calc",
+    "topics": [
+      "Two- & Three-Set Inclusion-Exclusion",
+      "2×2 Cross-Tabulation Matrices",
+      "Age Shift & Coin/Ticket Systems",
+      "Upstream/Downstream & Break-Even"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Two-Way Contingency Matrices &amp; Inclusion-Exclusion:</strong> When a GMAT word problem crosses two properties (e.g., Full-Time vs. Part-Time by Finance vs. Ops), draw a 2×2 table with Row/Column totals before writing equations. For three overlapping sets with counts of people belonging to \"exactly one\", \"exactly two\", or \"all three\" groups, sum counts without double-subtracting the center intersection \\(ABC\\).</p>",
+          "ar": "<p><strong>المصفوفة الثنائية وقانون التضمين والاستثناء:</strong> عند تداخل صفتين ثنائيتين يوفّر الجدول الرباعي كتابة المجاهيل ويمنع الخلط بين المجاميع الفرعية. وفي المسائل ثلاثية المجموعات فرّق بدقة بين صياغة \"مجموعتين بالضبط\" و\"مجموعتين على الأقل\".</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "● Exact-Group Counting Formula (3 Sets)",
+          "ar": "● صيغة العد لثلاث مجموعات متداخلة"
+        },
+        "body": {
+          "en": "<p>Total \\(= \\text{Only1} + \\text{Only2} + \\text{Only3} + \\text{Neither}\\), while \\(|A|+|B|+|C| = \\text{Only1} + 2(\\text{Only2}) + 3(\\text{Only3})\\).</p>",
+          "ar": "<p>مجموع الأعضاء الثلاثة يضاعف أصحاب المجموعتين مرتين وأصحاب الثلاث مجموعات ثلاث مرات.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "venn",
+          "title": "Two-Track Analytics Training Overlap (N = 100)",
+          "sets": [
+            {
+              "label": "Python Analytics",
+              "only": 32,
+              "color": "var(--fig-indigo)"
+            },
+            {
+              "label": "Financial Modeling",
+              "only": 28,
+              "color": "var(--fig-amber)"
+            }
+          ],
+          "intersection": 16,
+          "outside": 24
+        },
+        "caption": {
+          "en": "Inclusion-exclusion across two sets separates Every-Member total cleanly into four disjoint regions: Only A (32), Both (16), Only B (28), and Neither (24).",
+          "ar": "يقسم مخطط فن المجموعتين إلى أربع مناطق منفصلة تماماً: الأول فقط، المشترك، الثاني فقط، وخارج المجموعتين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Age Ratios, Mixtures &amp; Fixed Budgets:</strong> The difference between two colleagues’ ages stays constant across every past and future year; solve ratio shifts cleanly by matching gap parts rather than expanding large systems. On linear pricing/ticket bundles \\(p_1 x + p_2 y = R\\) and \\(x + y = N\\), replace the cheaper or simpler variable by \\(N - x\\) to solve in one single-line mental subtraction.</p>",
+          "ar": "<p><strong>مسائل الأعمار والتذاكر ذات الفئتين:</strong> فارق العمر بين شخصين يظل ثابتاً عبر الزمن، كما تتحول مسائل التذاكر والفئتين إلى تعويض خطي واحد بطرح الحد الأدنى مضروباً في العدد الكلي لإيجاد عدد تذاكر الفئة الأعلى فوراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "📐 Ticket/Blend Assumption Shortcut",
+          "ar": "📐 اختصار افتراض الكل بسعر واحد"
+        },
+        "body": {
+          "en": "<p>For 30 passes selling at \\$12 and \\$20 totaling \\$440: if all 30 were \\$12, revenue would be \\$360; excess \\$80 divided by \\$8 gap = <strong>10 passes at \\$20</strong>.</p>",
+          "ar": "<p>افترض جميع التذاكر بالسعر الأصغر، ثم اقسم فائض الإيراد على فرق السعرين لإيجاد عدد الفئة الأغلى فوراً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Explorer · Overlapping Matrix & Linear Word-Problem Balance",
+          "ar": "⊙ مستكشف · المصفوفة الثنائية واتزان المسائل اللفظية"
+        },
+        "canvasId": "gmatSetsCanvas",
+        "ariaLabel": {
+          "en": "Venn and Two-Way Set Matrix Explorer",
+          "ar": "مستكشف المجموعات والجداول المتقاطعة"
+        },
+        "dataPanel": {
+          "btnId": "gmatSetsDataBtn",
+          "panelId": "gmatSetsDataPanel",
+          "descId": "gmatSetsDataDesc",
+          "rowsId": "gmatSetsDataRows",
+          "caption": {
+            "en": "Disjoint partition across 100 staff members",
+            "ar": "التقسيم المنفصل لإجمالي ١٠٠ عضو"
+          },
+          "columns": [
+            {
+              "en": "Subset",
+              "ar": "المجموعة"
+            },
+            {
+              "en": "Count",
+              "ar": "العدد"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "gmatSetsA",
+            "label": {
+              "en": "Total Set A <b>\\(|A| =\\)</b>",
+              "ar": "إجمالي أ <b>\\(|A| =\\)</b>"
+            },
+            "min": 20,
+            "max": 80,
+            "value": 48,
+            "step": 2,
+            "valueDisplayId": "gmatSetsAV",
+            "valueDisplay": "48",
+            "ariaLabel": {
+              "en": "Total Set A",
+              "ar": "إجمالي أ"
+            }
+          },
+          {
+            "id": "gmatSetsB",
+            "label": {
+              "en": "Total Set B <b>\\(|B| =\\)</b>",
+              "ar": "إجمالي ب <b>\\(|B| =\\)</b>"
+            },
+            "min": 20,
+            "max": 80,
+            "value": 44,
+            "step": 2,
+            "valueDisplayId": "gmatSetsBV",
+            "valueDisplay": "44",
+            "ariaLabel": {
+              "en": "Total Set B",
+              "ar": "إجمالي ب"
+            }
+          },
+          {
+            "id": "gmatSetsOut",
+            "label": {
+              "en": "Neither <b>\\(N =\\)</b>",
+              "ar": "خارج المجموعتين <b>\\(N =\\)</b>"
+            },
+            "min": 0,
+            "max": 40,
+            "value": 24,
+            "step": 2,
+            "valueDisplayId": "gmatSetsOutV",
+            "valueDisplay": "24",
+            "ariaLabel": {
+              "en": "Neither count",
+              "ar": "عدد غير المشتركين"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "gmatSetsBoth",
+            "label": {
+              "en": "Intersection |A ∩ B|",
+              "ar": "التقاطع"
+            },
+            "colorClass": "indigo",
+            "value": "16"
+          },
+          {
+            "id": "gmatSetsOnlyOne",
+            "label": {
+              "en": "Exactly One Set",
+              "ar": "مجموعة واحدة فقط"
+            },
+            "colorClass": "amber",
+            "value": "60"
+          }
+        ],
+        "note": {
+          "en": "At fixed total 100, Intersection equals |A| + |B| + Neither - 100, and Exactly-One equals Total - Both - Neither.",
+          "ar": "بمعلومية الإجمالي ١٠٠، يساوي التقاطع مجموع المجموعتين والخارج مطروحاً منه ١٠٠."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "two_way_table",
+          "corner": "Department",
+          "rows": [
+            "Full-Time",
+            "Contract"
+          ],
+          "cols": [
+            "SQL Certified",
+            "Not Certified"
+          ],
+          "data": [
+            [
+              "42",
+              "18"
+            ],
+            [
+              "14",
+              "26"
+            ]
+          ],
+          "caption": "Cross-Tabulation Matrix: Staffing Status vs. Credential"
+        },
+        "caption": {
+          "en": "Two-way contingency matrices eliminate algebraic confusion whenever word problems split a cohort along two binary attributes simultaneously.",
+          "ar": "تحول الجداول المتقاطعة ثنائية الأبعاد المسائل النصية ذات التصنيفين إلى مصفوفة جمع مباشرة."
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "💡 Matrix Percentage Scaling (Set Total = 100)",
+          "ar": "💡 افتراض الإجمالي ١٠٠ في نسب الجداول"
+        },
+        "body": {
+          "en": "<p>When an overlapping-set question supplies ONLY percentages (\"60% speak French, 45% Spanish, 15% neither\") and asks a percentage, assume Total = 100 immediately.</p>",
+          "ar": "<p>إذا وردت جميع المعطيات كنسب مئوية وكان المطلوب نسبة، افترض الإجمالي ١٠٠ لتتحول النسب إلى أعداد صحيحة سهلة.</p>"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p><strong>Integer Diophantine Constraints &amp; Upstream/Downstream Motion:</strong> Word problems mentioning discrete crates, whole people, or intact boxes implicitly enforce <strong>non-negative integers</strong>—letting you filter \\(5x + 7y = 58\\) quickly modulo 5. For boats or planes moving with/against current \\(c\\), compute \\(b = \\frac{v_{\\text{with}} + v_{\\text{against}}}{2}\\) and \\(c = \\frac{v_{\\text{with}} - v_{\\text{against}}}{2}\\).</p>",
+          "ar": "<p><strong>قيود الأعداد الصحيحة وحركة التيار:</strong> إذا ذكرت المسألة أعداداً كاملة من الأشخاص أو الصناديق فالحل مقيد بالأعداد الصحيحة الموجبة، مما يقلص الخيارات عبر البواقي؛ وفي حركة القوارب تساوي سرعة القارب الساكنة متوسط سرعتي مع وضد التيار.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "⚠️ Mixing \"Both\" vs \"At Least Two\" in 3-Set Problems",
+          "ar": "⚠️ الخلط بين \"مجموعتين بالضبط\" و\"اثنتين على الأقل\""
+        },
+        "body": {
+          "en": "<p>Members in ALL THREE sets ALSO satisfy \"at least two\", whereas \"exactly two\" excludes them. Double-check the exact phrasing in every stem.</p>",
+          "ar": "<p>المنتمون للثلاث مجموعات يُحسبون ضمن \"اثنتين على الأقل\" لكنهم مستبعدون من \"اثنتين بالضبط\".</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "◆ Symmetric River Time Penalty",
+          "ar": "◆ زمن الرحلة في التيار أطول دائماً"
+        },
+        "body": {
+          "en": "<p>At fixed boat speed \\(b\\) in current \\(c > 0\\), round-trip time \\(\\frac{D}{b+c} + \\frac{D}{b-c} = \\frac{2Db}{b^2 - c^2} \\gt \\frac{2D}{b}\\): current ALWAYS slows down the total round trip.</p>",
+          "ar": "<p>وجود تيار يزيد الزمن الكلي للذهاب والإياب مقارنة بالماء الساكن دائماً بسبب التربيع في المقام.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "GMAT Quantitative Word Problem Translation Templates",
+          "ar": "نماذج تحويل المسائل اللفظية إلى معادلات قياسية"
+        },
+        "columns": [
+          {
+            "en": "Problem Archetype",
+            "ar": "نمط المسألة"
+          },
+          {
+            "en": "Algebraic / Matrix Setup",
+            "ar": "الصياغة السريعة"
+          },
+          {
+            "en": "Invariant / Pitfall Guard",
+            "ar": "تنبيه حاسم"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Three Overlapping Sets",
+              "ar": "ثلاث مجموعات متداخلة"
+            },
+            {
+              "en": "\\(T = A+B+C - (AB+AC+BC) + ABC + N\\)",
+              "ar": "\\(T = A+B+C - \\text{pairs} + ABC + N\\)"
+            },
+            {
+              "en": "Distinguish \"Exactly 2\" vs \"At Least 2\" sums carefully",
+              "ar": "فرّق بين \"بالضبط اثنتان\" و\"اثنتان على الأقل\""
+            }
+          ],
+          [
+            {
+              "en": "Constant Age Difference",
+              "ar": "ثبات فارق العمر"
+            },
+            {
+              "en": "\\(A(t) - B(t) = \\Delta_0\\) constant",
+              "ar": "\\(A - B = \\Delta_0\\) ثابت"
+            },
+            {
+              "en": "Add +t to BOTH ages simultaneously on future steps",
+              "ar": "أضف نفس الزمن t للطرفين عند الانتقال للمستقبل"
+            }
+          ],
+          [
+            {
+              "en": "Opposite vs Boat Current",
+              "ar": "حركة النهر والتيار"
+            },
+            {
+              "en": "\\(v_{\\text{down}} = b+c,\\; v_{\\text{up}} = b-c\\)",
+              "ar": "\\(v_{\\text{down}} = b+c,\\; v_{\\text{up}} = b-c\\)"
+            },
+            {
+              "en": "Boat speed b is exact midpoint of upstream and downstream speeds",
+              "ar": "سرعة القارب في الماء الساكن هي متوسط سرعتي الذهاب والإياب"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 — Three-Set Exact Overlap",
+          "ar": "مثال محلول ٧.١ — المجموعات الثلاثية المتداخلة"
+        },
+        "problem": {
+          "en": "Among 90 engineers, 50 code in Python, 40 in SQL, and 35 in R. If 15 use all three languages and every engineer uses at least one, how many use EXACTLY two languages?",
+          "ar": "من بين ٩٠ مهندساً يستخدم ٥٠ بايثون و٤٠ قواعد البيانات و٣٥ لغة R، ويستخدم ١٥ الثلاث لغات والجميع لغة واحدة على الأقل. كم يستخدم لغتين بالضبط؟"
+        },
+        "solution": {
+          "en": "Use \\(\\text{Sum} = T + \\text{ExactlyTwo} + 2(\\text{AllThree})\\): \\(50+40+35 = 125 = 90 + E_2 + 2(15) \\implies E_2 = 125 - 120 = \\mathbf{5}\\).",
+          "ar": "مجموع القوائم ١٢٥ يساوي \\(90 + E_2 + 2(15)\\)، ومنها عدد من يستخدمون لغتين بالضبط يساوي <strong>٥</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 — Constant Age Gap Shift",
+          "ar": "مثال محلول ٧.٢ — مسألة الأعمار وثبات الفارق"
+        },
+        "problem": {
+          "en": "Elena is 18 years older than Maya. Six years from now, Elena will be twice as old as Maya. How old is Elena today?",
+          "ar": "تكبر سارة أختها مريم بمقدار ١٨ عاماً، وبعد ٦ سنوات سيصبح عمر سارة ضعف عمر مريم. ما عمر سارة الآن؟"
+        },
+        "solution": {
+          "en": "Six years from now the gap is STILL 18: if Maya is \\(m\\) and Elena is \\(2m\\), then \\(2m - m = 18 \\implies\\) Maya is 18 and Elena is 36 then. Subtract 6 years: Elena today is <strong>30</strong>.",
+          "ar": "الفارق ١٨ يظل ثابتاً؛ بعد ٦ سنوات يكون عمر الأخت الصغرى ١٨ والكبرى ٣٦، فاليوم عمر سارة <strong>٣٠ عاماً</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 — Fast Ticket System Excess",
+          "ar": "مثال محلول ٧.٣ — نظام التذاكر ثنائي السعر"
+        },
+        "problem": {
+          "en": "A museum sells 65 tickets for \\$1,140 across Adult (\\$22) and Youth (\\$12) tiers. How many Adult tickets sold?",
+          "ar": "بيع ٦٥ تذكرة بقيمة ١٬١٤٠ دولاراً بين فئتي الكبار (٢٢) والشباب (١٢). كم تذكرة كبار بيعت؟"
+        },
+        "solution": {
+          "en": "If all 65 were Youth (\\$12), revenue would be \\$780. Surplus \\(\\$1,140 - \\$780 = \\$360\\) divided by \\(\\$22 - \\$12 = \\$10\\) gives <strong>36 Adult tickets</strong>.",
+          "ar": "لو بيعت كلها بسعر ١٢ لبلغت ٧٨٠؛ الفائض ٣٦٠ نقسمه على فارق السعر ١٠ فينتج <strong>٣٦ تذكرة</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 — Consecutive Even Sum Word Problem",
+          "ar": "مثال محلول ٧.٤ — الأعداد الزوجية المتتالية"
+        },
+        "problem": {
+          "en": "The sum of 5 consecutive odd integers is 175. What is the greatest integer in the list?",
+          "ar": "مجموع ٥ أعداد فردية متتالية يساوي ١٧٥. ما أكبر عدد فيها؟"
+        },
+        "solution": {
+          "en": "Middle term = \\(175 / 5 = 35\\); step up two odd steps: \\(35 + 4 = \\mathbf{39}\\).",
+          "ar": "الحد الأوسط يساوي المتوسط ٣٥، وبإضافة خطوتين زوجيتين ينتج أكبر عدد وهو <strong>٣٩</strong>."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.5 — River Speed & Current Retrieval",
+          "ar": "مثال محلول ٧.٥ — سرعة القارب في اتجاهين"
+        },
+        "problem": {
+          "en": "A launch takes 3 hours to travel 72 km downstream and 4 hours to return 72 km upstream. What is the speed of the river current in km/h?",
+          "ar": "يقطع قارب ٧٢ كم مع التيار في ٣ ساعات ويعودها ضده في ٤ ساعات. ما سرعة التيار؟"
+        },
+        "solution": {
+          "en": "Downstream speed = \\(72/3 = 24\\) km/h; upstream speed = \\(72/4 = 18\\) km/h. Current speed = \\(\\frac{24 - 18}{2} = \\mathbf{3\\text{ km/h}}\\).",
+          "ar": "السرعة مع التيار ٢٤ وضده ١٨؛ نصف الفرق بينهما يعطي سرعة التيار <strong>٣ كم/ساعة</strong>."
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a cohort of 80 managers, 52 know Excel, 44 know SQL, and 8 know neither. How many know BOTH?",
+          "ar": "من بين ٨٠ مديراً يجيد ٥٢ إكسل و٤٤ قواعد البيانات و٨ لا يجيدون أياً منهما. كم يجيد كليهما؟"
+        },
+        "solution": {
+          "en": "\\(52 + 44 + 8 - 80 = \\mathbf{24}\\) managers.",
+          "ar": "بتطبيق قانون التضمين: \\(52 + 44 + 8 - 80 = \\mathbf{24}\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply A + B + Neither - Total.",
+            "ar": "اجمع المجموعتين ومن لا يجيد أياً منهما ثم اطرح الإجمالي."
+          },
+          {
+            "en": "Compute 52 + 44 + 8.",
+            "ar": "احسب ٥٢ + ٤٤ + ٨."
+          },
+          {
+            "en": "Subtract 80.",
+            "ar": "اطرح ٨٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "After spending \\(1/3\\) of a budget on equipment and \\(1/4\\) of the REMAINDER on software, \\$1,200 stays unspent. What was the starting budget?",
+          "ar": "أنفق فريق ثلث ميزانيته ثم ربع المتبقي، فتبقى ١٬٢٠٠ دولار. كم كانت الميزانية الأصلية؟"
+        },
+        "solution": {
+          "en": "Fraction remaining = \\(\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2}\\). Since half equals \\$1,200, budget was <strong>\\$2,400</strong>.",
+          "ar": "الكسر المتبقي \\(\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2}\\)، وبما أن النصف يساوي ١٬٢٠٠ فالميزانية <strong>٢٬٤٠٠ دولار</strong>."
+        },
+        "hints": [
+          {
+            "en": "Track remaining fraction (2/3) then remaining (3/4).",
+            "ar": "تتبع الكسر المتبقي في المرحلتين."
+          },
+          {
+            "en": "Multiply 2/3 × 3/4 = 1/2.",
+            "ar": "اضرب الكسرين المتبقيين."
+          },
+          {
+            "en": "Double $1,200.",
+            "ar": "اضرب الباقي في ٢."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two trains 420 km apart start simultaneously toward each other at 80 km/h and 60 km/h. After how many hours do they meet?",
+          "ar": "انطلق قطاران المسافة بينهما ٤٢٠ كم في اتجاهين متقابلين بسرعة ٨٠ و٦٠ كم/ساعة. بعد كم ساعة يلتقيان؟"
+        },
+        "solution": {
+          "en": "Closing speed = \\(80 + 60 = 140\\) km/h; time = \\(420 / 140 = \\mathbf{3\\text{ hours}}\\).",
+          "ar": "السرعة النسبية ١٤٠ كم/ساعة؛ الزمن \\(420 \\div 140 = \\mathbf{3}\\) ساعات."
+        },
+        "hints": [
+          {
+            "en": "Add opposing speeds.",
+            "ar": "اجمع السرعتين المتقابلتين."
+          },
+          {
+            "en": "Divide total separation by closing speed.",
+            "ar": "اقسم المسافة الفاصلة على مجموع السرعتين."
+          },
+          {
+            "en": "Compute 420 / 140.",
+            "ar": "احسب ٤٢٠ ÷ ١٤٠."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A store sells bundles of 3 pens (\\$5) or single pens (\\$2). If exactly \\$29 is spent on a mix totaling the maximum possible pens, how many pens are bought?",
+          "ar": "تُباع حزمة من ٣ أقلام بـ ٥ دولارات أو قلم مفرد بـ ٢ دولار. إذا دُفع ٢٩ دولاراً لشراء أكبر عدد ممكن من الأقلام، فكم قلماً يُشترى؟"
+        },
+        "solution": {
+          "en": "Maximize bundles first (better rate \\$1.67/pen): 5 bundles = \\$25 leaves \\$4 = 2 singles (total \\(15 + 2 = \\mathbf{17\\text{ pens}}\\)).",
+          "ar": "نعظم الحزم: ٥ حزم (١٥ قلماً بـ ٢٥ دولاراً) مع قلمين مفردين بـ ٤ دولارات، بإجمالي <strong>١٧ قلماً</strong>."
+        },
+        "hints": [
+          {
+            "en": "Note 3-pack price is lower per pen (USD 1.67 < USD 2).",
+            "ar": "سعر القلم داخل الحزمة أرخص من المفرد."
+          },
+          {
+            "en": "Try largest pack multiple under 29 keeping even dollar remainder for singles.",
+            "ar": "اختر أكبر عدد حزم يترك باقياً زوجياً يقبل القسمة على ٢."
+          },
+          {
+            "en": "Count total pens.",
+            "ar": "اجمع عدد الأقلام الكلي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Six consecutive integers sum to 141. Find the smallest integer.",
+          "ar": "ستة أعداد صحيحة متتالية مجموعها ١٤١. ما أصغر عدد فيها؟"
+        },
+        "solution": {
+          "en": "Median = \\(141 / 6 = 23.5\\), sitting between 23 and 24. Stepping down 2.5 units reaches <strong>21</strong> (list 21..26).",
+          "ar": "المتوسط ٢٣٫٥ بين ٢٣ و٢٤؛ الأعداد هي ٢١ إلى ٢٦، فأصغرها <strong>٢١</strong>."
+        },
+        "hints": [
+          {
+            "en": "Divide 141 by 6 for the center half-integer 23.5.",
+            "ar": "اقسم ١٤١ على ٦ لإيجاد المركز ٢٣٫٥."
+          },
+          {
+            "en": "Pair the middle integers 23 and 24.",
+            "ar": "حدّد العددين الأوسطين ٢٣ و٢٤."
+          },
+          {
+            "en": "Step two down from 23 to smallest.",
+            "ar": "انزل خطوتين من ٢٣ نحو الأصغر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an executive matrix, 60% of 150 delegates attend Finance, and 40% of ALL 150 delegates are Female. If 30 Female delegates attend Finance, how many Male delegates do NOT attend Finance?",
+          "ar": "من بين ١٥٠ مشاركاً يحضر ٦٠٪ جلسة المالية و٤٠٪ من الجميع نساء، وتحضر ٣٠ امرأة جلسة المالية. كم رجلاً لا يحضر جلسة المالية؟"
+        },
+        "solution": {
+          "en": "Total Female = 60 (30 in Finance, 30 outside). Total in Finance = 90 (60 Male, 30 Female). Since Total Male = 90, Male outside Finance = \\(90 - 60 = \\mathbf{30}\\).",
+          "ar": "إجمالي النساء ٦٠ (٣٠ بالمالية و٣٠ خارجها)، وإجمالي الرجال ٩٠ (٦٠ بالمالية و<strong>٣٠ خارجها</strong>)."
+        },
+        "hints": [
+          {
+            "en": "Compute Total Finance (90) and Total Female (60).",
+            "ar": "احسب إجمالي المالية (٩٠) وإجمالي النساء (٦٠)."
+          },
+          {
+            "en": "Fill Male in Finance = 90 - 30 = 60.",
+            "ar": "أوجد عدد الرجال في المالية."
+          },
+          {
+            "en": "Subtract from Total Male (150 - 60 = 90).",
+            "ar": "اطرح من إجمالي الرجال ٩٠."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas & Strategy Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Two-Set Inclusion Rule",
+              "ar": "قانون المجموعتين"
+            },
+            "value": {
+              "en": "Total = |A| + |B| - |A ∩ B| + Neither; rearrange quickly to find overlap.",
+              "ar": "الإجمالي = أ + ب − التقاطع + خارج المجموعتين."
+            }
+          },
+          {
+            "label": {
+              "en": "Three-Set Exact Formula",
+              "ar": "المجموعات الثلاثية"
+            },
+            "value": {
+              "en": "|A|+|B|+|C| = Total - Neither + Exactly2 + 2·(All3).",
+              "ar": "مجموع المجموعات الثلاث يحسب التداخل الثنائي مرتين والثلاثي ثلاث مرات."
+            }
+          },
+          {
+            "label": {
+              "en": "Constant Age Difference",
+              "ar": "ثبات فارق العمر"
+            },
+            "value": {
+              "en": "Age difference A - B remains fixed regardless of past or future shifts.",
+              "ar": "الفارق العمري بين شخصين ثابت دائماً في الماضي والحاضر والمستقبل."
+            }
+          },
+          {
+            "label": {
+              "en": "Boat & Current Midpoint",
+              "ar": "القارب والتيار"
+            },
+            "value": {
+              "en": "Still-water speed b = (down + up)/2; current c = (down - up)/2.",
+              "ar": "سرعة القارب الساكنة متوسط الذهاب والإياب وسرعة التيار نصف الفرق."
+            }
+          },
+          {
+            "label": {
+              "en": "Two-Tier Bundle Shortcut",
+              "ar": "حساب التذاكر السريع"
+            },
+            "value": {
+              "en": "Assume all items at lower tier cost; divide surplus by per-item price delta.",
+              "ar": "احسب التكلفة بافتراض السعر الأدنى واقسم الفائض على فرق السعرين."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "Percents, Ratios & Rates",
+            "chapterId": "gmat-percents-ratios-rates",
+            "trackId": "gmat"
+          },
+          {
+            "label": "Counting, Probability & Statistics",
+            "chapterId": "gmat-counting-probability-stats",
+            "trackId": "gmat"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Word Problems, Rates & Sets"
+    ],
+    "enabled": true
+  }
+}

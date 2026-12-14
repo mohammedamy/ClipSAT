@@ -83,7 +83,17 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
                '2027-02-06','2027-04-17','2027-06-12'],
     act2l2:  ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
                '2027-02-06','2027-04-17','2027-06-12'],
+    act2phys:['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
+               '2027-02-06','2027-04-17','2027-06-12'],
+    act2chem:['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
+               '2027-02-06','2027-04-17','2027-06-12'],
+    act2bio: ['2026-07-11','2026-09-12','2026-10-24','2026-12-12',
+               '2027-02-06','2027-04-17','2027-06-12'],
     gmat:    ['2026-06-15','2026-07-15','2026-08-15','2026-09-15','2026-10-15','2026-11-15','2026-12-15',
+               '2027-01-15','2027-02-15','2027-03-15','2027-04-15','2027-05-15'],
+    gmatdi:  ['2026-06-15','2026-07-15','2026-08-15','2026-09-15','2026-10-15','2026-11-15','2026-12-15',
+               '2027-01-15','2027-02-15','2027-03-15','2027-04-15','2027-05-15'],
+    gmatvr:  ['2026-06-15','2026-07-15','2026-08-15','2026-09-15','2026-10-15','2026-11-15','2026-12-15',
                '2027-01-15','2027-02-15','2027-03-15','2027-04-15','2027-05-15'],
     // ── College Board: AP (May exam week — exact dates vary ±1 day each year)
     apab:    ['2027-05-03'],
@@ -104,6 +114,9 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
     estlw:   ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     est2:    ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     est2l2:  ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
+    est2phys:['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
+    est2chem:['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
+    est2bio: ['2026-08-15','2026-11-21','2027-02-20','2027-05-15','2027-08-14'],
     // ── Saudi / Qiyas: GAT Qudrat & English GAT/SAAT (approx.)
     qudrat:  ['2026-07-25','2026-10-17','2027-01-16','2027-04-17','2027-07-24'],
     qudratv: ['2026-07-25','2026-10-17','2027-01-16','2027-04-17','2027-07-24'],
@@ -130,12 +143,12 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
 
   /* Label shown beside the number */
   var LABEL = {
-    sat:'Digital SAT', satrw:'SAT Reading & Writing', act:'ACT', acter:'ACT English & Reading', act2:'ACT Subject', act2l2:'ACT Math 2', gmat:'GMAT Focus',
+    sat:'Digital SAT', satrw:'SAT Reading & Writing', act:'ACT', acter:'ACT English & Reading', act2:'ACT Subject', act2l2:'ACT Math 2', act2phys:'ACT 2 Physics', act2chem:'ACT 2 Chemistry', act2bio:'ACT 2 Biology', gmat:'GMAT Focus QR', gmatdi:'GMAT Focus DI', gmatvr:'GMAT Focus VR',
     apab:'AP Calc AB', apbc:'AP Calc BC', appc:'AP Precalc', apstats:'AP Stats',
     igcse:'Cambridge IGCSE', edexcel:'Edexcel 4MA1', addmath:'Add Math 0606',
     aslevel:'AS Level', a2level:'A2 Level',
     ibsl:'IB May/Nov', ibhl:'IB May/Nov',
-    est:'EST (approx.)', estlw:'EST Literacy (R&W)', est2:'EST II (approx.)', est2l2:'EST II L2 (approx.)',
+    est:'EST (approx.)', estlw:'EST Literacy (R&W)', est2:'EST II (approx.)', est2l2:'EST II L2 (approx.)', est2phys:'EST II Physics', est2chem:'EST II Chemistry', est2bio:'EST II Biology',
     qudrat:'Qudrat (approx.)', qudratv:'Qudrat Verbal', tahsili:'Tahsili Math', tahphys:'SAAT Physics', tahchem:'SAAT Chemistry', tahbio:'SAAT Biology', pgat:'PGAT CBT (Continuous)', pgatv:'PGAT Verbal CBT', gaten:'GAT/SAAT (approx.)',
     olympiad:'NSMO / KAUST / AMC',
     algebra:'Semester Final', geo:'Semester Final', alg2:'Semester Final',

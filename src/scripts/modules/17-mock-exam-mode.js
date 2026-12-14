@@ -535,7 +535,9 @@
 
   var MENA_BILINGUAL_TRACKS = {
     qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
-    sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1, igcse: 1, gmat: 1
+    sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1,
+    est2phys: 1, est2chem: 1, est2bio: 1, act2phys: 1, act2chem: 1, act2bio: 1,
+    igcse: 1, gmat: 1, gmatdi: 1, gmatvr: 1
   };
 
   function _resolveBankTrack(viewId) {
@@ -693,6 +695,23 @@
       { name: 'EST II L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'est2l2', bookPackId: 'prep' },
       { name: 'EST II L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2l2', bookPackId: 'exams' }
     ],
+    est2phys: [
+      { name: 'EST II Subject Test — Physics (60 Qs · 60 min · Scientific Calc)', minutes: 60, qCount: 60, calc: true, domains: ['Mechanics', 'Dynamics', 'Energy', 'Waves', 'Electricity', 'Magnetism', 'Thermal', 'Modern'] },
+      { name: 'EST II Physics Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'est2phys', bookPackId: 'prep' },
+      { name: 'EST II Physics Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2phys', bookPackId: 'exams' }
+    ],
+    est2chem: [
+      { name: 'EST II Subject Test — Chemistry (60 Qs · 60 min · Calc & Periodic Table)', minutes: 60, qCount: 60, calc: true, domains: ['Atomic', 'Bonding', 'Stoichiometry', 'States', 'Thermochemistry', 'Equilibrium', 'Redox', 'Organic'] },
+      { name: 'EST II Chemistry — Extended 85-Q Benchmark (60 min · Calc & Periodic Table)', minutes: 60, qCount: 85, calc: true, domains: ['Atomic', 'Bonding', 'Stoichiometry', 'States', 'Thermochemistry', 'Equilibrium', 'Redox', 'Organic'] },
+      { name: 'EST II Chemistry Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'est2chem', bookPackId: 'prep' },
+      { name: 'EST II Chemistry Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'est2chem', bookPackId: 'exams' }
+    ],
+    est2bio: [
+      { name: 'EST II Subject Test — Biology (60 Qs · 60 min · No Calculator)', minutes: 60, qCount: 60, calc: false, domains: ['Cell', 'Energetics', 'Division', 'Molecular', 'Evolution', 'Physiology', 'Plant', 'Ecology'] },
+      { name: 'EST II Biology — Extended 80-Q Benchmark (60 min · No Calculator)', minutes: 60, qCount: 80, calc: false, domains: ['Cell', 'Energetics', 'Division', 'Molecular', 'Evolution', 'Physiology', 'Plant', 'Ecology'] },
+      { name: 'EST II Biology Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: false, bookTrack: 'est2bio', bookPackId: 'prep' },
+      { name: 'EST II Biology Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: false, bookTrack: 'est2bio', bookPackId: 'exams' }
+    ],
     apab: [
       { name: 'AP® Calculus AB — Section I Part A (Non-Calculator)', minutes: 60, qCount: 28, calc: false, typeFilter: 'mcq', domains: ['limits', 'derivatives', 'integrals', 'applications'] },
       { name: 'AP® Calculus AB — Section I Part B (Graphing Calculator)', minutes: 40, qCount: 14, calc: true, typeFilter: 'mcq', domains: ['derivatives', 'integrals', 'applications'] },
@@ -789,20 +808,86 @@
       { name: 'ACT 2 Math L2 Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2l2', bookPackId: 'prep' },
       { name: 'ACT 2 Math L2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act2l2', bookPackId: 'exams' }
     ],
-    gmat: [
+    act2phys: [
       {
-        name: 'GMAT™ Focus Edition — Quantitative & Data Insights CBT (41 Qs)',
+        name: 'ACT® International Subject Test — Physics CBT (76 Qs · Two 45-min Sessions)',
         minutes: 90,
-        qCount: 41,
-        calc: 'mixed',
-        domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting', 'Data Sufficiency', 'Table & Graphics', 'Two-Part'],
+        qCount: 76,
+        calc: true,
+        domains: ['Kinematics', 'Forces', 'Work', 'Waves', 'Electrostatics', 'Electromagnetism', 'Thermodynamics', 'Quantum'],
         subSections: [
-          { sectionTitle: 'Section 1 — Quantitative Reasoning (No Calculator)', qCount: 21, calc: false, diffProfile: 'advanced_hl_a2', domains: ['Number Properties', 'Percents', 'Algebra', 'Functions', 'Counting'] },
-          { sectionTitle: 'Section 2 — Data Insights (Calculator Permitted)', qCount: 20, calc: true, diffProfile: 'advanced_hl_a2', domains: ['Data Sufficiency', 'Table & Graphics', 'Two-Part'] }
+          { sectionTitle: 'Session 1 — Mechanics, Waves & Optics (38 Qs · 45 min · Calculator)', qCount: 38, calc: true, domains: ['Kinematics', 'Forces', 'Work', 'Waves'] },
+          { sectionTitle: 'Session 2 — E&M, Thermodynamics & Quantum (38 Qs · 45 min · Calculator)', qCount: 38, calc: true, domains: ['Electrostatics', 'Electromagnetism', 'Thermodynamics', 'Quantum'] }
         ]
       },
-      { name: 'GMAT™ Focus Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'gmat', bookPackId: 'prep' },
-      { name: 'GMAT™ Focus Book 2 — 20 Timed Practice Exams (820 Qs)', minutes: 0, qCount: 820, calc: false, bookTrack: 'gmat', bookPackId: 'exams' }
+      { name: 'ACT 2 Physics Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2phys', bookPackId: 'prep' },
+      { name: 'ACT 2 Physics Book 2 — 20 Timed Session Papers (760 Qs)', minutes: 0, qCount: 760, calc: true, bookTrack: 'act2phys', bookPackId: 'exams' }
+    ],
+    act2chem: [
+      {
+        name: 'ACT® International Subject Test — Chemistry CBT (76 Qs · Two 45-min Sessions)',
+        minutes: 90,
+        qCount: 76,
+        calc: true,
+        domains: ['Matter', 'Bonding', 'Reactions', 'Gases', 'Energetics', 'Equilibrium', 'Acids', 'Organic'],
+        subSections: [
+          { sectionTitle: 'Session 1 — Atomic Theory, Bonding, Stoichiometry & Gases (38 Qs · 45 min)', qCount: 38, calc: true, domains: ['Matter', 'Bonding', 'Reactions', 'Gases'] },
+          { sectionTitle: 'Session 2 — Kinetics, Equilibrium, Acids-Redox & Lab (38 Qs · 45 min)', qCount: 38, calc: true, domains: ['Energetics', 'Equilibrium', 'Acids', 'Organic'] }
+        ]
+      },
+      { name: 'ACT 2 Chemistry Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'act2chem', bookPackId: 'prep' },
+      { name: 'ACT 2 Chemistry Book 2 — 20 Timed Session Papers (760 Qs)', minutes: 0, qCount: 760, calc: true, bookTrack: 'act2chem', bookPackId: 'exams' }
+    ],
+    act2bio: [
+      {
+        name: 'ACT® International Subject Test — Biology CBT (76 Qs · Two 45-min Sessions · No Calc)',
+        minutes: 90,
+        qCount: 76,
+        calc: false,
+        domains: ['Biochemistry', 'Respiration', 'Mendelian', 'Gene', 'Natural', 'Organ', 'Botany', 'Ecosystems'],
+        subSections: [
+          { sectionTitle: 'Session 1 — Biochemistry, Energetics, Inheritance & DNA (38 Qs · 45 min)', qCount: 38, calc: false, domains: ['Biochemistry', 'Respiration', 'Mendelian', 'Gene'] },
+          { sectionTitle: 'Session 2 — Evolution, Physiology, Botany & Ecology (38 Qs · 45 min)', qCount: 38, calc: false, domains: ['Natural', 'Organ', 'Botany', 'Ecosystems'] }
+        ]
+      },
+      { name: 'ACT 2 Biology Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: false, bookTrack: 'act2bio', bookPackId: 'prep' },
+      { name: 'ACT 2 Biology Book 2 — 20 Timed Session Papers (760 Qs)', minutes: 0, qCount: 760, calc: false, bookTrack: 'act2bio', bookPackId: 'exams' }
+    ],
+    gmat: [
+      {
+        name: 'GMAT™ Focus Edition — Quantitative Reasoning CBT (21 Problem Solving Qs · 45 min · No Calc)',
+        minutes: 45,
+        qCount: 21,
+        calc: false,
+        diffProfile: 'advanced_hl_a2',
+        domains: ['Arithmetic', 'Percents', 'Linear', 'Exponents', 'Inequalities', 'Functions', 'Word Problems', 'Counting', 'GMAT QR Strategy']
+      },
+      { name: 'GMAT™ Focus QR Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'gmat', bookPackId: 'prep' },
+      { name: 'GMAT™ Focus QR Book 2 — 20 Timed Exams (420 Qs)', minutes: 0, qCount: 420, calc: false, bookTrack: 'gmat', bookPackId: 'exams' }
+    ],
+    gmatdi: [
+      {
+        name: 'GMAT™ Focus Edition — Data Insights CBT (20 Qs · 45 min · On-Screen Calculator)',
+        minutes: 45,
+        qCount: 20,
+        calc: true,
+        diffProfile: 'advanced_hl_a2',
+        domains: ['DS — Number', 'DS — Algebra', 'DS — Word', 'Table Analysis', 'Graphics', 'Two-Part', 'Multi-Source']
+      },
+      { name: 'GMAT™ Focus DI Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'gmatdi', bookPackId: 'prep' },
+      { name: 'GMAT™ Focus DI Book 2 — 20 Timed Exams (400 Qs)', minutes: 0, qCount: 400, calc: true, bookTrack: 'gmatdi', bookPackId: 'exams' }
+    ],
+    gmatvr: [
+      {
+        name: 'GMAT™ Focus Edition — Verbal Reasoning CBT (23 CR & RC Qs · 45 min · No Calc)',
+        minutes: 45,
+        qCount: 23,
+        calc: false,
+        diffProfile: 'advanced_hl_a2',
+        domains: ['CR — Assumptions', 'CR — Strengthen', 'CR — Structure', 'CR — Paradox', 'RC — Main Idea', 'RC — Inference', 'RC — Business']
+      },
+      { name: 'GMAT™ Focus VR Book 1 — Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: false, bookTrack: 'gmatvr', bookPackId: 'prep' },
+      { name: 'GMAT™ Focus VR Book 2 — 20 Timed Exams (460 Qs)', minutes: 0, qCount: 460, calc: false, bookTrack: 'gmatvr', bookPackId: 'exams' }
     ],
     addmath: [
       { name: 'Cambridge IGCSE® 0606 — Paper 1 (Non-Calculator · 80 Marks)', minutes: 120, qCount: 11, calc: false, diffProfile: 'advanced_hl_a2', domains: ['functions', 'quadratic', 'polynomial', 'logarithm', 'trigonometry', 'differentiation', 'integration'] },
@@ -1925,6 +2010,9 @@
       + (calcBtnHtml || '')
       + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="Highlight selected question text">🖍️ Highlight</button>'
       + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="Clear highlights">Clear</button>'
+      + ((_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
+        ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="IUPAC Periodic Table of Elements">🧪 Periodic Table</button>'
+        : '')
       + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="Reference Formulas">📐 Formulas</button>'
       + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="Open Scratchpad (Alt+S)">✏️ Scratchpad</button>')
       + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">🏳️ Flag</button>'
@@ -2920,14 +3008,102 @@
       ]
     },
     gmat: {
-      label: 'GMAT™ Focus Math & Data Insights',
-      bilingual: false,
+      label: 'GMAT™ Focus Quantitative Reasoning',
+      bilingual: true,
       calc: false,
-      timedQs: 41,
-      timedMin: 90,
+      timedQs: 21,
+      timedMin: 45,
       packs: [
         ['prep', 'Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
-        ['exams', '20 Practice Exams (820 Qs)', '20 نموذج اختبار (820 س)']
+        ['exams', '20 Practice Exams (420 Qs)', '20 نموذج اختبار (420 س)']
+      ]
+    },
+    gmatdi: {
+      label: 'GMAT™ Focus Data Insights',
+      bilingual: true,
+      calc: true,
+      timedQs: 20,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (400 Qs)', '20 نموذج اختبار (400 س)']
+      ]
+    },
+    gmatvr: {
+      label: 'GMAT™ Focus Verbal Reasoning',
+      bilingual: true,
+      calc: false,
+      timedQs: 23,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (460 Qs)', '20 نموذج اختبار (460 س)']
+      ]
+    },
+    est2phys: {
+      label: 'EST II Subject Test — Physics',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    est2chem: {
+      label: 'EST II Subject Test — Chemistry',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    est2bio: {
+      label: 'EST II Subject Test — Biology',
+      bilingual: true,
+      calc: false,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    act2phys: {
+      label: 'ACT 2 Subject Test — Physics',
+      bilingual: true,
+      calc: true,
+      timedQs: 38,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Session Papers (760 Qs)', '20 نموذج اختبار (760 س)']
+      ]
+    },
+    act2chem: {
+      label: 'ACT 2 Subject Test — Chemistry',
+      bilingual: true,
+      calc: true,
+      timedQs: 38,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Session Papers (760 Qs)', '20 نموذج اختبار (760 س)']
+      ]
+    },
+    act2bio: {
+      label: 'ACT 2 Subject Test — Biology',
+      bilingual: true,
+      calc: false,
+      timedQs: 38,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Session Papers (760 Qs)', '20 نموذج اختبار (760 س)']
       ]
     },
     satrw: {
@@ -3854,28 +4030,47 @@
   function _getScaledScoreEstimate(trackId, correct, total) {
     var p = total > 0 ? (correct / total) : 0;
     var baseTrack = _resolveBankTrack(trackId);
-    if (baseTrack === 'sat' || baseTrack === 'satrw' || baseTrack === 'estlw') {
+    if (baseTrack === 'sat' || baseTrack === 'satrw' || baseTrack === 'est' || baseTrack === 'estlw' || baseTrack === 'est2' || baseTrack === 'est2l2' || baseTrack === 'est2phys' || baseTrack === 'est2chem' || baseTrack === 'est2bio') {
       var satScore = 200 + Math.round(p * 600);
       if (p >= 0.95) satScore = 800;
       else if (p >= 0.88) satScore = 740 + Math.round((p - 0.88) * 800);
       else if (p >= 0.75) satScore = 650 + Math.round((p - 0.75) * 690);
       else if (p >= 0.50) satScore = 500 + Math.round((p - 0.50) * 600);
-      var lbl200 = baseTrack === 'satrw' ? 'Projected SAT R&W Score' : (baseTrack === 'estlw' ? 'Projected EST Literacy Score' : 'Projected SAT Math Score');
+      var lbl200 = {
+        satrw: 'Projected SAT R&W Score',
+        estlw: 'Projected EST Literacy Score',
+        est: 'Projected EST I Math Score',
+        est2: 'Projected EST II Math L1 Score',
+        est2l2: 'Projected EST II Math L2 Score',
+        est2phys: 'Projected EST II Physics Score',
+        est2chem: 'Projected EST II Chemistry Score',
+        est2bio: 'Projected EST II Biology Score'
+      }[baseTrack] || 'Projected SAT Math Score';
       return { label: lbl200, value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
     }
     if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'tahphys' || baseTrack === 'tahchem' || baseTrack === 'tahbio' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
       var qScore = Math.round(50 + p * 50);
       return { label: 'Estimated Qiyas Scale Score', value: qScore + ' / 100', badge: qScore >= 90 ? 'ممتاز (Top 5%)' : 'جيد جداً' };
     }
-    if (baseTrack === 'act' || baseTrack === 'acter') {
+    if (baseTrack === 'act' || baseTrack === 'acter' || baseTrack === 'act2' || baseTrack === 'act2l2' || baseTrack === 'act2phys' || baseTrack === 'act2chem' || baseTrack === 'act2bio') {
       var actScore = Math.max(1, Math.min(36, Math.round(p * 36)));
-      return { label: baseTrack === 'acter' ? 'Projected ACT English/Reading Score' : 'Projected ACT Math Score', value: actScore + ' / 36', badge: actScore >= 30 ? 'Elite' : 'Standard' };
+      var lblAct = {
+        acter: 'Projected ACT English/Reading Score',
+        act2: 'Projected ACT 2 Math L1 Score',
+        act2l2: 'Projected ACT 2 Math L2 Score',
+        act2phys: 'Projected ACT 2 Physics Score',
+        act2chem: 'Projected ACT 2 Chemistry Score',
+        act2bio: 'Projected ACT 2 Biology Score'
+      }[baseTrack] || 'Projected ACT Math Score';
+      return { label: lblAct, value: actScore + ' / 36', badge: actScore >= 30 ? 'Elite' : 'Standard' };
     }
-    if (baseTrack === 'gmat') {
+    if (baseTrack === 'gmat' || baseTrack === 'gmatdi' || baseTrack === 'gmatvr') {
       var gmatTotal = Math.max(205, Math.min(805, Math.round((205 + p * 600) / 10) * 10 + 5));
       gmatTotal = Math.max(205, Math.min(805, gmatTotal));
       var gmatSec = Math.max(60, Math.min(90, Math.round(60 + p * 30)));
-      return { label: 'Projected GMAT™ Focus Scale', value: gmatTotal + ' / 805 (Q/DI ' + gmatSec + ')', badge: gmatTotal >= 685 ? 'Elite' : (gmatTotal >= 605 ? 'Competitive' : 'Developing') };
+      var secCode = baseTrack === 'gmatdi' ? 'DI' : (baseTrack === 'gmatvr' ? 'V' : 'Q');
+      var gmatLbl = baseTrack === 'gmatdi' ? 'Projected GMAT™ DI Scale' : (baseTrack === 'gmatvr' ? 'Projected GMAT™ Verbal Scale' : 'Projected GMAT™ Quant Scale');
+      return { label: gmatLbl, value: secCode + ' ' + gmatSec + ' / 90 (Total ' + gmatTotal + ')', badge: gmatSec >= 84 ? 'Elite' : (gmatSec >= 78 ? 'Competitive' : 'Developing') };
     }
     if (baseTrack === 'aslevel' || baseTrack === 'a2level') {
       var alG = p >= 0.88 ? 'Grade A* (90–100 PUM)' : p >= 0.78 ? 'Grade A (80–89 PUM)' : p >= 0.68 ? 'Grade B (70–79 PUM)' : p >= 0.58 ? 'Grade C (60–69 PUM)' : p >= 0.48 ? 'Grade D (50–59 PUM)' : p >= 0.38 ? 'Grade E (40–49 PUM)' : 'Ungraded (U)';
