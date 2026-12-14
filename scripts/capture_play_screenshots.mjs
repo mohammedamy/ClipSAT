@@ -228,19 +228,19 @@ const LOCALES = ['en-US', 'ar'];
 
 const ALT_TEXTS = {
   'en-US': {
-    '01-home-catalog.png': 'ClipSAT offline math home catalog showing 38 tracks from Digital SAT and AP Calculus to IGCSE and IB.',
+    '01-home-catalog.png': 'ClipSAT offline catalog with 49 tracks across SAT, ACT, EST II Sciences, GMAT Focus, Saudi Qiyas, AP, IGCSE, and IB.',
     '02-live-explorer.png': 'Interactive square-lattice calculus derivative explorer with live curve plot, tangent controls, and KaTeX formulas.',
     '03-timed-cbt-exam.png': 'Timed Digital SAT CBT simulator running offline with countdown timer, clean KaTeX stem, and option selection.',
-    '04-active-recall-flashcards.png': 'SM-2 spaced-repetition math flashcard showing solved theorem review buttons and 14-day study streak XP.',
+    '04-sciences-and-gmat-tracks.png': 'EST II & ACT II Physics, Chemistry, Biology, and GMAT Focus tracks organized in a fast offline native grid.',
     '05-formulas-and-glossary.png': 'Bilingual English and Arabic mathematics glossary modal with domain filter tabs and crisp formulas.',
     '06-tools-and-progress.png': 'Offline mistake review queue with Quiz Me On Mistakes action, scientific calculator, and progress stats.',
     '06-tools-and-progress-tv.png': 'ClipSAT on Google TV showing mistake review queue with Quiz Me On Mistakes highlighted by D-pad focus ring.',
   },
   ar: {
-    '01-home-catalog.png': 'فهرس ClipSAT العربي يعمل دون إنترنت مع مسارات القدرات والتحصيلي وقدرات الجامعيين والرياضيات.',
+    '01-home-catalog.png': 'فهرس ClipSAT العربي دون إنترنت يضم 49 مساراً: القدرات والتحصيلي وعلوم EST/ACT وGMAT وSAT.',
     '02-live-explorer.png': 'مستكشف تفاعلي برسوم هندسية عربية وإحداثيات شبكية وحسابات رياضية فورية دون اتصال بالإنترنت.',
     '03-timed-cbt-exam.png': 'محاكي اختبار محوسب للقدرات بمؤقت تنازلي وتنسيق عربي كامل من اليمين لليسار ومعادلات واضحة.',
-    '04-active-recall-flashcards.png': 'بطاقات استذكار SM-2 باللغة العربية تعرض الحل وسلسلة المواظبة اليومية ونقاط التقدم.',
+    '04-sciences-and-gmat-tracks.png': 'مسارات الفيزياء والكيمياء والأحياء لاختبارات EST 2 وACT 2 ومسارات GMAT Focus منظمة في شبكة سريعة دون إنترنت.',
     '05-formulas-and-glossary.png': 'القاموس الرياضي ثنائي اللغة يعرض المصطلحات باللغتين العربية والإنجليزية مع فلاتر المجالات.',
     '06-tools-and-progress.png': 'سجل الأخطاء الذكي والآلة الحاسبة العلمية ولوحة التقدم الدراسية باللغة العربية دون إنترنت.',
     '06-tools-and-progress-tv.png': 'شاشة سجل الأخطاء على Google TV مع تحديد زر اختبرني في أخطائي بإطار التركيز المضيء.',
@@ -451,9 +451,9 @@ async function main() {
         await page.goto(homeUrl, { waitUntil: 'domcontentloaded' });
         await page.waitForTimeout(450);
         await page.evaluate((tv) => {
-          window.scrollTo(0, tv ? 380 : 0);
+          window.scrollTo(0, 0);
           if (tv && window.CSTvNav) {
-            window.CSTvNav.focusElement('.track-card, .hero-cta, .card');
+            window.CSTvNav.focusElement('.cs-ah-cat-card, .track-card, .hero-cta, .card');
           }
         }, ff.isTv);
         await settleVisuals(page);
@@ -462,6 +462,31 @@ async function main() {
         const s1Png = await convertPngToRgb24AndValidate(s1Raw, converterPage, ff.expectedW, ff.expectedH);
         fs.writeFileSync(path.join(outDir, '01-home-catalog.png'), s1Png);
         summary.push(`${locale}/${ff.id}/01-home-catalog.png`);
+
+        // 4. 04-sciences-and-gmat-tracks.png (captured from home Stage 2 US/Regional 19-track grid)
+        await page.locator('button.cs-ah-cat-card[data-cat="us"]').click();
+        await page.waitForSelector('#cs-ah-sub:not([hidden]) .cs-ah-track-card', { timeout: 8000 });
+        await page.evaluate((tv) => {
+          const list = document.getElementById('cs-ah-sub-list');
+          const sub = document.getElementById('cs-ah-sub');
+          [list, sub, document.scrollingElement].forEach((el) => {
+            if (el && el.scrollHeight > el.clientHeight) {
+              el.scrollTop = el.scrollHeight;
+            }
+          });
+          if (tv && window.CSTvNav) {
+            window.CSTvNav.focusElement('.cs-ah-track-card[href*="/est2phys/"], .cs-ah-track-card');
+          } else {
+            document.querySelectorAll('.tv-focused').forEach((n) => n.classList.remove('tv-focused'));
+            if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          }
+        }, ff.isTv);
+        await settleVisuals(page);
+        await assertCleanDomState(page, ff.isTv);
+        const s4Raw = await page.screenshot({ type: 'png', animations: 'disabled' });
+        const s4Png = await convertPngToRgb24AndValidate(s4Raw, converterPage, ff.expectedW, ff.expectedH);
+        fs.writeFileSync(path.join(outDir, '04-sciences-and-gmat-tracks.png'), s4Png);
+        summary.push(`${locale}/${ff.id}/04-sciences-and-gmat-tracks.png`);
 
         // 2. 02-live-explorer.png
         await page.goto(explorerUrl, { waitUntil: 'domcontentloaded' });
@@ -517,33 +542,6 @@ async function main() {
           if (ov) ov.classList.remove('show');
           const ex = document.getElementById('cs-cbt-exit-confirm');
           if (ex) ex.classList.remove('show');
-        });
-
-        // 4. 04-active-recall-flashcards.png
-        await page.evaluate((ar) => {
-          window.CSGamify && window.CSGamify.openFlashcards(ar ? 'qudrat' : 'calculus');
-        }, isAr);
-        await page.waitForTimeout(550);
-        await page.evaluate((tv) => {
-          if (window.CSGamify && typeof window.CSGamify.flipCard === 'function') {
-            window.CSGamify.flipCard();
-          } else {
-            const card = document.querySelector('#active-flashcard');
-            if (card) card.click();
-          }
-          if (tv && window.CSTvNav) {
-            window.CSTvNav.focusElement('#fc-btn-master, .fc-rate-btn');
-          }
-        }, ff.isTv);
-        await settleVisuals(page);
-        await assertCleanDomState(page, ff.isTv);
-        const s4Raw = await page.screenshot({ type: 'png', animations: 'disabled' });
-        const s4Png = await convertPngToRgb24AndValidate(s4Raw, converterPage, ff.expectedW, ff.expectedH);
-        fs.writeFileSync(path.join(outDir, '04-active-recall-flashcards.png'), s4Png);
-        summary.push(`${locale}/${ff.id}/04-active-recall-flashcards.png`);
-
-        await page.evaluate(() => {
-          window.CSGamify && window.CSGamify.closeFlashcards && window.CSGamify.closeFlashcards();
         });
 
         // 5. 05-formulas-and-glossary.png
@@ -612,7 +610,7 @@ async function main() {
           '01-home-catalog.png',
           '02-live-explorer.png',
           '03-timed-cbt-exam.png',
-          '04-active-recall-flashcards.png',
+          '04-sciences-and-gmat-tracks.png',
           '05-formulas-and-glossary.png',
           '06-tools-and-progress.png',
         ]) {
