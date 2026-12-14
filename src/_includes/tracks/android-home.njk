@@ -6,8 +6,8 @@
     <div class="cs-ah-grid">
       <button type="button" class="cs-ah-cat-card cs-ah-c-us" data-cat="us">
         <span class="cs-ah-cat-icon" aria-hidden="true">🎯</span>
-        <span class="cs-ah-cat-title">{{ 'SAT و ACT و EST' if _isAr else 'SAT · ACT · EST' }}</span>
-        <span class="cs-ah-cat-badge">{{ '١١ مساراً' if _isAr else '11 Tracks' }}</span>
+        <span class="cs-ah-cat-title">{{ 'SAT و ACT و EST و GMAT' if _isAr else 'SAT · ACT · EST · GMAT' }}</span>
+        <span class="cs-ah-cat-badge">{{ '١٩ مساراً' if _isAr else '19 Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-saudi" data-cat="saudi">
@@ -73,7 +73,7 @@
   var pfx = {{ (_pfx) | dump | safe }};
   var DATA = {
     us: {
-      title: isAr ? 'SAT و ACT و EST (رياضيات وإنجليزي)' : 'SAT · ACT · EST (Math & English)',
+      title: isAr ? 'SAT و ACT و EST و GMAT (رياضيات وعلوم وإنجليزي)' : 'SAT · ACT · EST · GMAT (Math, Sciences & English)',
       accent: 'cs-ah-c-us',
       items: [
         { slug: 'sat',    en: 'SAT Math',              ar: 'SAT رياضيات',          accent: 'cs-ah-c-us' },
