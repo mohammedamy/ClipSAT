@@ -291,79 +291,174 @@ async function renderCanvas(page, width, height, mode, shape = 'rounded') {
         ctx.restore();
       } else {
         // Feature Graphic (1024x500) or TV Banner (320x180 / 1280x720)
+        // Rich deep-space navy gradient with subtle cyan/indigo depth
         const g = ctx.createLinearGradient(0, 0, width, height);
-        g.addColorStop(0, '#0B1220');
-        g.addColorStop(0.5, '#132445');
-        g.addColorStop(1, '#1E3A6E');
+        g.addColorStop(0, '#070E1C');
+        g.addColorStop(0.52, '#0F1E3A');
+        g.addColorStop(1, '#1A3668');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
-        drawLattice(0, 0, width, height, Math.max(24, Math.round(height / 8)), 'rgba(96, 165, 250, 0.14)');
+        drawLattice(0, 0, width, height, Math.max(24, Math.round(height / 8)), 'rgba(96, 165, 250, 0.11)');
 
-        // Glowing ambient radial accent on the right side
-        const rg = ctx.createRadialGradient(width * 0.80, height * 0.50, height * 0.05, width * 0.80, height * 0.50, height * 0.65);
-        rg.addColorStop(0, 'rgba(245, 158, 11, 0.26)');
+        const isCompact = width <= 360;
+
+        // Ambient radial glows (blue-cyan left accent + warm amber right emblem glow)
+        const lg = ctx.createRadialGradient(width * 0.15, height * 0.25, height * 0.04, width * 0.15, height * 0.25, height * 0.75);
+        lg.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+        lg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(0, 0, width, height);
+
+        const emblemCx = isCompact ? width * 0.22 : width * 0.815;
+        const emblemCy = height * 0.50;
+        const cardSize = isCompact
+          ? Math.min(height * 0.66, width * 0.36)
+          : Math.min(height * 0.62, width * 0.27);
+        const emblemSize = cardSize * 0.86;
+        const cardLeft = emblemCx - cardSize / 2;
+        const cardTop = emblemCy - cardSize / 2;
+
+        const rg = ctx.createRadialGradient(emblemCx, emblemCy, cardSize * 0.12, emblemCx, emblemCy, cardSize * 1.15);
+        rg.addColorStop(0, 'rgba(245, 158, 11, 0.30)');
+        rg.addColorStop(0.55, 'rgba(59, 130, 246, 0.14)');
         rg.addColorStop(1, 'rgba(245, 158, 11, 0)');
         ctx.fillStyle = rg;
         ctx.fillRect(0, 0, width, height);
 
-        const isCompact = width <= 360;
-        const emblemSize = isCompact ? height * 0.62 : height * 0.56;
-        const emblemCx = isCompact ? width * 0.22 : width * 0.78;
-        const emblemCy = height * 0.50;
-
-        // Emblem card container
+        // Decorative subtle coordinate wave in background (stays behind cards & text)
         ctx.save();
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-        ctx.strokeStyle = 'rgba(147, 197, 253, 0.38)';
-        ctx.lineWidth = Math.max(1.5, height * 0.005);
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.08)';
+        ctx.lineWidth = Math.max(1.5, height * 0.004);
         ctx.beginPath();
-        ctx.roundRect(
-          emblemCx - emblemSize * 0.56,
-          emblemCy - emblemSize * 0.56,
-          emblemSize * 1.12,
-          emblemSize * 1.12,
-          emblemSize * 0.22
-        );
+        for (let x = 0; x <= width; x += 8) {
+          const y = height * 0.86 - Math.sin((x / width) * Math.PI * 2.2) * (height * 0.06);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Emblem card container with crisp glassmorphic elevation
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+        ctx.shadowBlur = Math.max(12, height * 0.045);
+        ctx.shadowOffsetY = Math.max(4, height * 0.015);
+        const cardGrad = ctx.createLinearGradient(cardLeft, cardTop, cardLeft + cardSize, cardTop + cardSize);
+        cardGrad.addColorStop(0, 'rgba(22, 42, 82, 0.92)');
+        cardGrad.addColorStop(1, 'rgba(11, 22, 46, 0.95)');
+        ctx.fillStyle = cardGrad;
+        ctx.beginPath();
+        ctx.roundRect(cardLeft, cardTop, cardSize, cardSize, cardSize * 0.22);
         ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.42)';
+        ctx.lineWidth = Math.max(1.5, height * 0.004);
+        ctx.beginPath();
+        ctx.roundRect(cardLeft, cardTop, cardSize, cardSize, cardSize * 0.22);
         ctx.stroke();
         ctx.restore();
         drawMathEmblem(emblemCx, emblemCy, emblemSize);
 
-        // Typography
+        // Helper to fit text strictly inside maxWidth so it NEVER overlaps the emblem card
+        function fitFontPx(weight, desiredPx, text, maxW, minPx) {
+          let px = desiredPx;
+          while (px > minPx) {
+            ctx.font = `${weight} ${Math.round(px)}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+            if (ctx.measureText(text).width <= maxW) break;
+            px -= 1;
+          }
+          return Math.round(px);
+        }
+
+        // Typography — strictly constrained inside TV safe area & left of emblem card
         ctx.save();
-        const textX = isCompact ? width * 0.43 : width * 0.075;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
 
-        const titlePx = Math.round(height * (isCompact ? 0.22 : 0.165));
-        ctx.font = `800 ${titlePx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText('ClipSAT', textX, height * (isCompact ? 0.42 : 0.36));
+        if (isCompact) {
+          const textX = width * 0.45;
+          const maxTextW = width * 0.50;
+          const titlePx = fitFontPx(800, height * 0.23, 'ClipSAT', maxTextW, 18);
+          ctx.font = `800 ${titlePx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('ClipSAT', textX, height * 0.36);
 
-        const subPx = Math.round(height * (isCompact ? 0.088 : 0.062));
-        ctx.font = `600 ${subPx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = '#CBD5E1';
-        ctx.fillText(
-          isCompact ? 'Offline Math & CBT' : 'Bilingual Interactive Mathematics & CBT Simulator',
-          textX,
-          height * (isCompact ? 0.63 : 0.54)
-        );
+          const subText = '49 Tracks · Offline';
+          const subPx = fitFontPx(600, height * 0.095, subText, maxTextW, 11);
+          ctx.font = `600 ${subPx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillText(subText, textX, height * 0.57);
 
-        if (!isCompact) {
-          const pillY = height * 0.70;
-          const pillH = height * 0.115;
+          const tagText = 'ENGLISH & عربي';
+          const tagPx = fitFontPx(700, height * 0.072, tagText, maxTextW, 9);
+          ctx.font = `700 ${tagPx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#FCD34D';
+          ctx.fillText(tagText, textX, height * 0.74);
+        } else {
+          const textX = width * 0.07;
+          const safeGap = width * 0.045;
+          const maxTextW = Math.max(200, cardLeft - textX - safeGap);
+
+          // Eyebrow pill (49 tracks · 73,900+ verified questions)
+          const eyebrowText = '49 TRACKS  •  73,900+ VERIFIED QUESTIONS';
+          const eyebrowPx = fitFontPx(700, height * 0.032, eyebrowText, maxTextW - height * 0.06, 12);
+          ctx.font = `700 ${eyebrowPx}px system-ui, -apple-system, sans-serif`;
+          const ew = Math.min(maxTextW, ctx.measureText(eyebrowText).width + height * 0.065);
+          const eh = height * 0.074;
+          const ey = height * 0.21;
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = Math.max(1.2, height * 0.0025);
+          ctx.beginPath();
+          ctx.roundRect(textX, ey - eh / 2, ew, eh, eh / 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#7DD3FC';
+          ctx.fillText(eyebrowText, textX + height * 0.032, ey + 0.5);
+
+          // Main brand title
+          const titlePx = fitFontPx(800, height * 0.175, 'ClipSAT', maxTextW, 44);
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+          ctx.shadowBlur = Math.max(8, height * 0.02);
+          ctx.font = `800 ${titlePx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('ClipSAT', textX, height * 0.385);
+          ctx.restore();
+
+          // Primary subtitle
+          const subText = 'Math, Sciences & CBT Exam Simulator';
+          const subPx = fitFontPx(600, height * 0.056, subText, maxTextW, 18);
+          ctx.font = `600 ${subPx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillText(subText, textX, height * 0.545);
+
+          // Curriculum tracks line
+          const tracksText = 'SAT · ACT · EST II · GMAT Focus · Qiyas · AP · IGCSE · IB';
+          const tracksPx = fitFontPx(600, height * 0.036, tracksText, maxTextW, 13);
+          ctx.font = `600 ${tracksPx}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#93C5FD';
+          ctx.fillText(tracksText, textX, height * 0.635);
+
+          // Gold feature pill badge (strictly fits within maxTextW)
+          const pillY = height * 0.775;
+          const pillH = height * 0.105;
           const badgeText = '100% OFFLINE  •  ENGLISH & عربي  •  FREE FOREVER';
-          ctx.font = `700 ${Math.round(height * 0.04)}px system-ui, -apple-system, sans-serif`;
-          const tw = ctx.measureText(badgeText).width + height * 0.10;
-          ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+          const badgePad = height * 0.045;
+          const badgePx = fitFontPx(700, height * 0.036, badgeText, maxTextW - badgePad * 2, 13);
+          ctx.font = `700 ${badgePx}px system-ui, -apple-system, sans-serif`;
+          const tw = Math.min(maxTextW, ctx.measureText(badgeText).width + badgePad * 2);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
           ctx.strokeStyle = '#F59E0B';
-          ctx.lineWidth = Math.max(1.5, height * 0.004);
+          ctx.lineWidth = Math.max(1.5, height * 0.0035);
           ctx.beginPath();
           ctx.roundRect(textX, pillY - pillH / 2, tw, pillH, pillH / 2);
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#FCD34D';
-          ctx.fillText(badgeText, textX + height * 0.05, pillY + 1);
+          ctx.fillText(badgeText, textX + badgePad, pillY + 1);
         }
         ctx.restore();
       }
