@@ -363,20 +363,20 @@ if (!/android\.permission\.INTERNET"\s+tools:node="remove"/.test(androidManifest
 const gradle = readText(path.join(ROOT, 'android', 'app', 'build.gradle.kts'));
 const deviceUx = readText(path.join(ROOT, 'src', 'scripts', 'standalone', 'device-ux.js'));
 const guide = readText(path.join(ROOT, 'PLAY_CONSOLE_PUBLISH_GUIDE.md'));
-if (!/versionCode\s*=\s*16/.test(gradle) || !/versionName\s*=\s*"4\.6\.5"/.test(gradle)) {
+if (!/versionCode\s*=\s*17/.test(gradle) || !/versionName\s*=\s*"4\.6\.6"/.test(gradle)) {
   andErrs++;
-  fail('android/app/build.gradle.kts not bumped to versionCode = 16 / versionName = "4.6.5"');
+  fail('android/app/build.gradle.kts not bumped to versionCode = 17 / versionName = "4.6.6"');
 }
-if (!deviceUx.includes('v4.6.5')) {
+if (!deviceUx.includes('v4.6.6')) {
   andErrs++;
-  fail('src/scripts/standalone/device-ux.js does not match v4.6.5');
+  fail('src/scripts/standalone/device-ux.js does not match v4.6.6');
 }
-if (!guide.includes('`4.6.5` / `16`')) {
+if (!guide.includes('`4.6.6` / `17`')) {
   andErrs++;
-  fail('PLAY_CONSOLE_PUBLISH_GUIDE.md does not match 4.6.5 / 16');
+  fail('PLAY_CONSOLE_PUBLISH_GUIDE.md does not match 4.6.6 / 17');
 }
 if (andErrs === 0) {
-  pass('Android offline permissions & version 16 / 4.6.5 lockstep verified');
+  pass('Android offline permissions & version 17 / 4.6.6 lockstep verified');
 }
 
 if (failures.length > 0) {
