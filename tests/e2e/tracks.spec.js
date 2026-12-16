@@ -589,9 +589,17 @@ test.describe('site-wide: MCQ answer sheet', () => {
     }
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate(() => window.tgPrint(document.getElementById('e2ePrintBtn')));
+    await page.waitForSelector('#cs-ps-overlay #cs-ps-iframe', { timeout: 15000 });
+    await page.frameLocator('#cs-ps-iframe').locator('.fep-bubbles').first().waitFor({ state: 'visible', timeout: 10000 });
+    const studioFrame = await (await page.locator('#cs-ps-iframe').elementHandle()).contentFrame();
+    expect(studioFrame).not.toBeNull();
+    expect(await overlaps(studioFrame), 'answer sheet overlaps in CSPrintStudio preview').toEqual([]);
+    await page.locator('#cs-ps-close').click();
+
     const [printWin] = await Promise.all([
       page.waitForEvent('popup'),
-      page.evaluate(() => window.tgPrint(document.getElementById('e2ePrintBtn'))),
+      page.evaluate(() => window.tgPrint(document.getElementById('e2ePrintBtn'), { directPopup: true })),
     ]);
     await printWin.waitForLoadState('load');
     await printWin.emulateMedia({ media: 'print' });
@@ -1070,10 +1078,10 @@ test.describe('site-wide: print stylesheet, dark-mode print reset, and RTL figur
       { timeout: 10000 }
     );
 
-    // 1. Verify printCQ renders balanced diagrams (neither full-viewport giant nor tiny sphere)
-    const printPopupPromise = page.waitForEvent('popup');
+    // 1. Verify printCQ opens CSPrintStudio live preview AND directPopup fallback with balanced diagrams
     await page.evaluate(() => {
       const wrap = document.createElement('div');
+      wrap.id = 'e2e-cq-wrap';
       wrap.className = 'cq-paper';
       const triSvg = window._renderFig({
         type: 'triangle',
@@ -1097,6 +1105,23 @@ test.describe('site-wide: print stylesheet, dark-mode print reset, and RTL figur
         + '<div class="cq-opt"><span class="cq-ct">972</span></div></div>';
       document.body.appendChild(wrap);
       window.printCQ(wrap.querySelector('.cq-print-btn'));
+    });
+    await page.waitForSelector('#cs-ps-overlay #cs-ps-iframe', { timeout: 15000 });
+    const studioFig = page.frameLocator('#cs-ps-iframe').locator('.ps-fig svg').first();
+    await studioFig.waitFor({ state: 'visible', timeout: 10000 });
+    const studioSvgBox = await studioFig.boundingBox();
+    expect(studioSvgBox).not.toBeNull();
+    expect(studioSvgBox.width).toBeGreaterThanOrEqual(200);
+    expect(studioSvgBox.width).toBeLessThanOrEqual(360);
+    expect(studioSvgBox.height).toBeLessThanOrEqual(265);
+    const studioSphereBox = await page.frameLocator('#cs-ps-iframe').locator('.ps-fig').nth(1).locator('svg circle').first().boundingBox();
+    expect(studioSphereBox).not.toBeNull();
+    expect(studioSphereBox.width).toBeGreaterThanOrEqual(110);
+    await page.locator('#cs-ps-close').click();
+
+    const printPopupPromise = page.waitForEvent('popup');
+    await page.evaluate(() => {
+      window.printCQ(document.querySelector('#e2e-cq-wrap .cq-print-btn'), { directPopup: true });
     });
     const printPopup = await printPopupPromise;
     await printPopup.waitForLoadState('domcontentloaded');
@@ -1128,5 +1153,89 @@ test.describe('site-wide: print stylesheet, dark-mode print reset, and RTL figur
     expect(dlAttr).toMatch(/\.pdf$/);
     expect(pdfPopupErrors, pdfPopupErrors.join('\n')).toEqual([]);
     await pdfPopup.close();
+  });
+
+  test('Teacher Studio replaces per-row Form buttons, gates quiz toolbar to Teacher Mode, and cycles all 4 workspace tabs cleanly', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/sat/', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.worksheet-library .wl-link.studio', { timeout: 10000 });
+    expect(await page.locator('.worksheet-library .wl-link.studio').count()).toBeGreaterThan(0);
+    expect(await page.locator('.worksheet-library .wl-link.gform').count()).toBe(0);
+
+    // Student mode must NOT show .cs-gform-toolbar on generated quizzes
+    await page.evaluate(() => {
+      const host = document.createElement('div');
+      host.id = 'e2e-quiz-host';
+      document.body.appendChild(host);
+      document.dispatchEvent(new CustomEvent('clipsat:quiz-ready', {
+        detail: {
+          outEl: host,
+          title: 'Student Quiz Cleanliness',
+          trackId: 'sat',
+          source: 'chapter',
+          questions: [{ text: 'What is 1+1?', choices: ['1', '2', '3', '4'], correctIndex: 1 }]
+        }
+      }));
+    });
+    expect(await page.locator('.cs-gform-toolbar').count()).toBe(0);
+
+    // Activating Teacher Mode reveals .cs-gform-toolbar on new quizzes and launches the 4-tab Teacher Studio
+    await page.locator('#navMoreBtn').click();
+    await page.locator('#teacherModeBtn').click();
+    await expect(page.locator('body.teacher-mode')).toHaveCount(1);
+    await page.evaluate(() => {
+      const host = document.getElementById('e2e-quiz-host');
+      document.dispatchEvent(new CustomEvent('clipsat:quiz-ready', {
+        detail: {
+          outEl: host,
+          title: 'Teacher Quiz Toolbar',
+          trackId: 'sat',
+          source: 'chapter',
+          questions: [{ text: 'What is 2+2?', choices: ['2', '3', '4', '5'], correctIndex: 2 }]
+        }
+      }));
+    });
+    await expect(page.locator('.cs-gform-toolbar')).toBeVisible();
+
+    await page.locator('.cs-teacher-print-bar button', { hasText: 'Teacher Studio' }).click();
+    await page.waitForSelector('#cs-studio-overlay', { timeout: 10000 });
+    for (const tab of ['build', 'assign', 'gradebook', 'export']) {
+      await expect(page.locator(`#cs-studio-overlay .cs-ts-tab[data-tab="${tab}"]`)).toBeVisible();
+      await page.locator(`#cs-studio-overlay .cs-ts-tab[data-tab="${tab}"]`).click();
+    }
+    await page.locator('#cs-studio-close').click();
+    await expect(page.locator('#cs-studio-overlay')).toHaveCount(0);
+    expect(errors, errors.join('\n')).toHaveLength(0);
+  });
+});
+
+test.describe('site-wide: CSGraphStudio calculator & dock UX', () => {
+  test('/calculator/ mounts interactive CSGraphStudio without Desmos key, applies regression presets, and floating dock toggles cleanly', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.setViewportSize({ width: 1280, height: 820 });
+    await page.goto('/calculator/', { waitUntil: 'networkidle' });
+
+    await page.waitForSelector('#calc-container .cs-gs-root', { timeout: 10000 });
+    await expect(page.locator('#calc-container .cs-gs-canvas')).toBeVisible();
+    expect(await page.locator('#calc-container .cs-gs-row').count()).toBeGreaterThanOrEqual(2);
+    expect(await page.locator('#calc-container .cs-gs-kpill').count()).toBeGreaterThan(0);
+
+    // Apply Linear Regression preset directly onto CSGraphStudio (desktop presets open by default)
+    await page.locator('.calc-preset-apply').first().click();
+    await expect(page.locator('#calc-container .cs-gs-row')).not.toHaveCount(0);
+
+    // Verify Workspace Card on 3D tab replaces crippled embed iframe
+    await page.locator('.calc-mode-btn[data-mode="threeD"]').click();
+    await expect(page.locator('#calc-container .cs-mode-card')).toBeVisible();
+
+    // Launch floating calculator on /sat/ and test side-dock toggle
+    await page.goto('/sat/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => window.openFloatingCalc && window.openFloatingCalc());
+    await page.waitForSelector('#cs-floating-calc:not([hidden]) .cs-gs-root', { timeout: 10000 });
+    await page.locator('#cs-fcalc-dock-btn').click();
+    await expect(page.locator('body.cs-fcalc-docked')).toHaveCount(1);
+    expect(errors, errors.join('\n')).toEqual([]);
   });
 });

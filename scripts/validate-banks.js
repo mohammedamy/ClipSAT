@@ -27,6 +27,7 @@ const CONTENT_DIR = path.join(ROOT, 'content');
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
 const strictChapters = args.includes('--strict-chapters') || process.env.CLIPSAT_STRICT_50E50M50H === '1';
+const strictTopics = args.includes('--strict-topics') || process.env.CLIPSAT_STRICT_TOPICS === '1';
 const only = args.filter((a) => !a.startsWith('--'));
 
 function loadTrackChapterDomains(trackSlug) {
@@ -460,6 +461,18 @@ function main() {
             warnKinds['chapter below 50E/50M/50H quota (pass --strict-chapters to fail)'] =
               (warnKinds['chapter below 50E/50M/50H quota (pass --strict-chapters to fail)'] || 0) + 1;
             if (verbose) console.log(`  ⚠ ${f}: ${msg}`);
+          }
+        }
+        if (strictTopics && trackSlug !== 'sat') {
+          let tEasy = 0, tMed = 0, tHard = 0;
+          for (const q of pool) {
+            if (q.topic_id !== ch.slug) continue;
+            if (q.difficulty === 'easy') tEasy++;
+            else if (q.difficulty === 'medium') tMed++;
+            else if (q.difficulty === 'hard') tHard++;
+          }
+          if (tEasy < 50 || tMed < 50 || tHard < 50) {
+            pushBankErr(`topic_id "${ch.slug}" below 50E/50M/50H strict shard quota (found ${tEasy}E/${tMed}M/${tHard}H)`);
           }
         }
       }

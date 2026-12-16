@@ -12,17 +12,25 @@
       as an earlier one. The assembler rewrites those slots with the rest of the paper
       listed as "do not repeat". */
 (function(){
+  function _fnv1a(str){
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
   function plain(q){
-    var t=typeof q==='string'?q:((q&&(q.text||q.q))||'');
+    var t=typeof q==='string'?q:((q&&(q.text||q.q||q.text_ar))||'');
     return String(t).replace(/<[^>]*>/g,' ').replace(/\\[()\[\]]/g,' ').replace(/\\(?:left|right|displaystyle|,|;|!|quad)/g,' ')
       .replace(/\\([a-zA-Z]+)/g,' $1 ').replace(/[{}$]/g,' ').toLowerCase();
   }
   /* exact text, numbers kept */
-  function exactKey(q){ return plain(q).replace(/[^a-z0-9.+\-*/=<>^%]+/g,' ').replace(/\s+/g,' ').trim(); }
+  function exactKey(q){ return plain(q).replace(/[^a-z0-9\u0600-\u06ff.+\-*/=<>^%]+/g,' ').replace(/\s+/g,' ').trim(); }
   /* numbers → #, single-letter names → v: the question's template */
   function templateTokens(q){
-    return plain(q).replace(/\d+(?:[.,]\d+)?/g,' # ').replace(/\b[a-z]\b/g,' v ').replace(/[+\-]/g,' ± ')
-      .replace(/([±*/=<>^%()])/g,' $1 ').replace(/[^a-z#v±*/=<>^%()]+/g,' ').trim().split(/\s+/).filter(Boolean);
+    return plain(q).replace(/\d+(?:[.,]\d+)?/g,' # ').replace(/[\u0660-\u0669]+/g,' # ').replace(/\b[a-z]\b/g,' v ').replace(/[+\-]/g,' ± ')
+      .replace(/([±*/=<>^%()])/g,' $1 ').replace(/[^a-z\u0600-\u06ff#v±*/=<>^%()]+/g,' ').trim().split(/\s+/).filter(Boolean);
   }
   function pairs(tokens){ var s={}; for(var i=0;i+1<tokens.length;i++) s[tokens[i]+' '+tokens[i+1]]=1; return s; }
   function jaccard(a,b){
@@ -34,9 +42,10 @@
   function figSig(q){
     var f = q && (q.figure || q.fig || q.table);
     if(!f) return null;
-    if(typeof f === 'string') return f.slice(0, 80);
+    if(typeof f === 'string') return 'svg:' + _fnv1a(f);
     try {
       var t = f.type || (f.headers ? 'table' : (f.solid ? 'geometry_3d' : 'fig'));
+      if(t === 'svg' && typeof f.svg === 'string') return 'svg:' + _fnv1a(f.svg);
       if(t === 'table') return 'tbl:' + (f.headers||[]).join(',') + ':' + JSON.stringify((f.rows||f.data||[]).slice(0,3));
       if(t === 'two_way_table') return 'twt:' + (f.rows||[]).join(',') + ':' + (f.cols||[]).join(',') + ':' + JSON.stringify(f.data||[]);
       if(t === 'fn' || t === 'axes') return 'fn:' + (f.fns||[]).map(function(fn){return fn.fn||fn;}).join(';') + ':' + (f.points||[]).map(function(p){return p.x+','+p.y;}).join(';');
@@ -60,7 +69,7 @@
       if(t === 'circle_chords_similarity') return 'circchord:' + JSON.stringify(f.sides||{}) + ':' + JSON.stringify(f.labels||{});
       if(t === 'overlapping_triangles' || t === 'inverted_similar') return 'ovltri:' + JSON.stringify(f.sides||{}) + ':' + JSON.stringify(f.labels||{});
       if(t === 'similar') return 'sim:' + (f.ratio||'') + ':' + JSON.stringify(f.left||{}) + ':' + JSON.stringify(f.right||{});
-      return JSON.stringify(f).slice(0, 100);
+      return 'fig:' + _fnv1a(JSON.stringify(f));
     } catch(e){ return null; }
   }
   function sig(q){

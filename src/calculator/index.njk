@@ -217,6 +217,51 @@ isRtl: false
     return document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark');
   }
 
+  function _ensureCalcPageCss() {
+    if (document.getElementById('cs-calc-studio-css')) return;
+    var st = document.createElement('style');
+    st.id = 'cs-calc-studio-css';
+    st.textContent = [
+      '#calc-container:has(.cs-gs-root){height:min(80dvh,760px);min-height:480px}',
+      '@media (max-width:767px){ #calc-container:has(.cs-gs-root){height:min(78dvh,640px);min-height:440px} }',
+      '.cs-mode-card{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(20px,4vw,36px);gap:14px;background:var(--panel);color:var(--ink);overflow-y:auto;box-sizing:border-box}',
+      '.cs-mode-card h3{margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-.01em}',
+      '.cs-mode-card p{margin:0;max-width:560px;font-size:.92rem;line-height:1.55;color:var(--muted)}',
+      '.cs-mode-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}',
+      '.cs-mode-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid var(--border);background:var(--paper-2,#f8fafc);color:var(--ink)}',
+      '.cs-mode-btn.is-primary{background:var(--indigo,#1e3a8a);border-color:var(--indigo,#1e3a8a);color:#fff}',
+      '.cs-mode-samples{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px;margin-top:6px}',
+      '.cs-mode-chip{padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--paper-2,#f8fafc);color:var(--ink);font-family:var(--mono,monospace);font-size:.8rem;cursor:pointer}',
+      '.cs-studio-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;font-size:.76rem;background:var(--paper-2,#f1f5f9);color:var(--ink);border-bottom:1px solid var(--border,#cbd5e1);flex-wrap:wrap}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function _loadFloatingCalc() {
+    if (window.CSGraphStudio && typeof window.CSGraphStudio.create === 'function') {
+      return Promise.resolve(window.CSGraphStudio);
+    }
+    if (typeof window._ensureFloatingCalc === 'function') {
+      return window._ensureFloatingCalc().then(function () { return window.CSGraphStudio; });
+    }
+    if (_loadFloatingCalc._p) return _loadFloatingCalc._p;
+    _loadFloatingCalc._p = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = '/js/floating-calc.js?v=20261216a';
+      s.async = true;
+      s.onload = function () {
+        if (window.CSGraphStudio && typeof window.CSGraphStudio.create === 'function') {
+          resolve(window.CSGraphStudio);
+        } else {
+          reject(new Error('CSGraphStudio unavailable'));
+        }
+      };
+      s.onerror = function () { reject(new Error('Failed to load floating-calc.js')); };
+      document.head.appendChild(s);
+    });
+    return _loadFloatingCalc._p;
+  }
+
   function destroyApiInstance() {
     if (apiInstance && typeof apiInstance.destroy === 'function') {
       try { apiInstance.destroy(); } catch (e) {}
@@ -224,7 +269,173 @@ isRtl: false
     apiInstance = null;
   }
 
-  function mountIframe(modeKey) {
+  function mountWorkspaceCard(modeKey) {
+    _ensureCalcPageCss();
+    destroyApiInstance();
+    container.innerHTML = '';
+    var ar = isAr();
+    var is3d = modeKey === 'threeD';
+    var samples = is3d
+      ? ['z = x^2 - y^2', 'x^2 + y^2 + z^2 = 9', '3x + 2y + 4z = 12', '(1+2t, 2-t, 3+t)']
+      : ['Polygon((0,0), (4,0), (2,3))', 'Circle((0,0), 3)', 'Segment((0,0), (4,3))'];
+    var card = document.createElement('div');
+    card.className = 'cs-mode-card';
+    var heading = document.createElement('h3');
+    heading.textContent = is3d
+      ? (ar ? 'استوديو الهندسة الفراغية 3D' : '3D Solid & Vector Workspace')
+      : (ar ? 'استوديو الإنشاءات الهندسية' : 'Interactive Geometry Workspace');
+    var desc = document.createElement('p');
+    {% if siteConfig and siteConfig.standaloneAndroid %}
+    desc.textContent = ar
+      ? 'الرسوم الثلاثية الأبعاد التفاعلية مضمّنة مباشرة داخل فصول الهندسة الفراغية، أو يمكنك استخدام استوديو الرسم البياني المحلي 2D الآن.'
+      : 'Interactive 3D models are built directly into your Geometry & Solid chapters, or switch to the offline 2D Graph Studio below.';
+    {% else %}
+    desc.textContent = is3d
+      ? (ar ? 'يقيد تضمين Desmos 3D قائمة المعادلات للعرض فقط. افتح Desmos 3D الكامل في تبويب جديد أو استخدم استوديو الرسم المدمج 2D لتحليل المنحنيات ونقاط التقاطع فوراً.' : 'External Desmos 3D embeds hide the equation list as view-only. Open full Desmos 3D in a new tab with one click, copy any 3D equation below, or use our built-in 2D Graph Studio.')
+      : (ar ? 'يقيد تضمين Desmos الهندسي أدوات الإنشاء للعرض فقط. افتح Desmos Geometry الكامل أو استخدم استوديو الرسم المدمج فوراً.' : 'External Desmos Geometry embeds hide interactive construction tools. Open full Desmos Geometry in a new tab or use our built-in Graph Studio.');
+    {% endif %}
+    card.appendChild(heading);
+    card.appendChild(desc);
+
+    var actions = document.createElement('div');
+    actions.className = 'cs-mode-actions';
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
+    if (EXTERNAL_LINKS[modeKey]) {
+      var extA = document.createElement('a');
+      extA.className = 'cs-mode-btn is-primary';
+      extA.href = EXTERNAL_LINKS[modeKey];
+      extA.target = '_blank';
+      extA.rel = 'noopener';
+      extA.textContent = is3d
+        ? (ar ? 'فتح Desmos 3D الكامل ↗' : 'Open Full Desmos 3D ↗')
+        : (ar ? 'فتح Desmos Geometry الكامل ↗' : 'Open Full Desmos Geometry ↗');
+      actions.appendChild(extA);
+    }
+    {% endif %}
+    var swBtn = document.createElement('button');
+    swBtn.type = 'button';
+    swBtn.className = 'cs-mode-btn' + ({% if siteConfig and siteConfig.standaloneAndroid %}true{% else %}false{% endif %} ? ' is-primary' : '');
+    swBtn.textContent = ar ? 'فتح استوديو الرسم المدمج 2D' : 'Open Built-in 2D Graph Studio';
+    swBtn.addEventListener('click', function () { selectMode('graphing'); });
+    actions.appendChild(swBtn);
+
+    {% if not (siteConfig and siteConfig.standaloneAndroid) %}
+    var embBtn = document.createElement('button');
+    embBtn.type = 'button';
+    embBtn.className = 'cs-mode-btn';
+    embBtn.textContent = ar ? 'تحميل إطار المعاينة' : 'Load Embedded Viewer';
+    embBtn.addEventListener('click', function () { mountIframe(modeKey, true); });
+    actions.appendChild(embBtn);
+    {% endif %}
+    card.appendChild(actions);
+
+    var sampleBox = document.createElement('div');
+    sampleBox.className = 'cs-mode-samples';
+    samples.forEach(function (expr) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'cs-mode-chip';
+      c.dir = 'ltr';
+      c.textContent = expr;
+      c.title = ar ? 'انقر للنسخ' : 'Click to copy equation';
+      c.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(expr).then(function () {
+            showToast((ar ? 'تم نسخ: ' : 'Copied: ') + expr);
+          }, function () {});
+        }
+      });
+      sampleBox.appendChild(c);
+    });
+    card.appendChild(sampleBox);
+    container.appendChild(card);
+
+    if (externalLink) {
+      if (EXTERNAL_LINKS[modeKey]) {
+        externalLink.href = EXTERNAL_LINKS[modeKey];
+        externalLink.hidden = false;
+      } else {
+        externalLink.hidden = true;
+      }
+    }
+  }
+
+  function mountInteractiveStudio(modeKey, token, savedState) {
+    _ensureCalcPageCss();
+    if (window.STANDALONE_ANDROID && modeKey === 'scientific' && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function') {
+      destroyApiInstance();
+      container.innerHTML = '';
+      window.CSOfflineCalc.mountInto(container, 'scientific');
+      if (externalLink) externalLink.hidden = true;
+      return;
+    }
+    if (!window.CSGraphStudio || typeof window.CSGraphStudio.create !== 'function') {
+      destroyApiInstance();
+      container.innerHTML = '<div class="calc-loading">' +
+        ((window.i18n && window.i18n.t) ? window.i18n.t('calc.loading') : 'Loading Interactive Graph Studio…') +
+        '</div>';
+      _loadFloatingCalc().then(function () {
+        if (token === mountToken) mountInteractiveStudio(modeKey, token, savedState);
+      }).catch(function () {
+        if (token !== mountToken) return;
+        if (window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function') {
+          container.innerHTML = '';
+          window.CSOfflineCalc.mountInto(container, modeKey === 'scientific' ? 'scientific' : 'graphing');
+        } else {
+          mountIframe(modeKey, true);
+        }
+      });
+      return;
+    }
+    if (token !== mountToken) return;
+    destroyApiInstance();
+    container.innerHTML = '';
+    var dark = isDark();
+    var ar = isAr();
+    var mountEl = container;
+    if (modeKey === 'exam') {
+      var banner = document.createElement('div');
+      banner.className = 'cs-studio-banner';
+      banner.innerHTML = '<span><strong>' + (ar ? 'وضع الاختبار المحلي' : 'Exam Graphing Mode') + ':</strong> ' +
+        (ar ? 'يعمل محلياً بالكامل مع نقاط التقاطع والقيم العظمى والجداول دون الحاجة لمفتاح Desmos.' : 'Self-contained offline graphing with roots, extrema, intersections & regression tables.') + '</span>';
+      container.appendChild(banner);
+      mountEl = document.createElement('div');
+      mountEl.style.cssText = 'flex:1;min-height:420px;height:calc(100% - 34px);width:100%';
+      container.appendChild(mountEl);
+    }
+    apiInstance = window.CSGraphStudio.create(mountEl, {
+      invertedColors: dark,
+      examMode: modeKey === 'exam',
+      blank: modeKey === 'scientific'
+    });
+    apiInstance._mode = modeKey;
+    apiInstance._dark = dark;
+    if (savedState && typeof apiInstance.setState === 'function') {
+      try { apiInstance.setState(savedState); } catch (e) {}
+    } else if (modeKey === 'scientific') {
+      apiInstance.setExpressions([
+        { id: 'sci_1', latex: '12 + 3^2' },
+        { id: 'sci_2', latex: 'nCr(10, 3)' },
+        { id: 'sci_3', latex: 'sqrt(144) + log(100)' }
+      ]);
+      var kBtn = mountEl.querySelector('[data-gs="keypad"]');
+      if (kBtn && !mountEl.querySelector('.cs-gs-keypad')) kBtn.click();
+    }
+    if (externalLink) {
+      if (EXTERNAL_LINKS[modeKey]) {
+        externalLink.href = EXTERNAL_LINKS[modeKey];
+        externalLink.hidden = false;
+      } else {
+        externalLink.hidden = true;
+      }
+    }
+  }
+
+  function mountIframe(modeKey, forceEmbed) {
+    if (!forceEmbed && (modeKey === 'threeD' || modeKey === 'geometry')) {
+      mountWorkspaceCard(modeKey);
+      return;
+    }
     destroyApiInstance();
     container.innerHTML = '';
     if (window.STANDALONE_ANDROID && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function') {
@@ -252,19 +463,20 @@ isRtl: false
 
   function mountApiCalculator(modeKey, token, savedState) {
     {% if siteConfig and siteConfig.standaloneAndroid %}
-    mountIframe(modeKey);
+    if (modeKey === 'threeD' || modeKey === 'geometry') {
+      mountWorkspaceCard(modeKey);
+      return;
+    }
+    mountInteractiveStudio(modeKey, token, savedState);
     return;
     {% else %}
     var hasApiKey = !!(typeof window.CLIPSAT_DESMOS_API_KEY === 'string' && window.CLIPSAT_DESMOS_API_KEY.trim());
     if (!hasApiKey && (!window.Desmos || typeof window.Desmos.GraphingCalculator !== 'function')) {
-      mountIframe(modeKey);
-      if (modeKey === 'exam') {
-        var note = document.createElement('div');
-        note.className = 'calc-exam-preview-note';
-        note.style.cssText = 'padding:8px 14px;font-size:.82rem;background:var(--paper-2,#f1f5f9);color:var(--ink,#0e1726);border-bottom:1px solid var(--line,#cbd5e1);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap';
-        note.innerHTML = '<strong>' + (isAr() ? 'وضع المعاينة (غير مقيّد):' : 'Preview Mode (Unrestricted):') + '</strong> <span>' + (isAr() ? 'يُعرض الإصدار الكامل من Desmos حاليًا؛ يتطلب القفل الرسمي للاختبارات مفتاح Desmos التجاري.' : 'Showing standard Desmos embed. Restricted SAT/AP Exam Lock activates when a commercial Desmos API key is configured.') + '</span>';
-        container.insertBefore(note, container.firstChild);
+      if (modeKey === 'threeD' || modeKey === 'geometry') {
+        mountWorkspaceCard(modeKey);
+        return;
       }
+      mountInteractiveStudio(modeKey, token, savedState);
       return;
     }
     if (!window.Desmos || typeof window.Desmos.GraphingCalculator !== 'function') {
@@ -1164,18 +1376,21 @@ isRtl: false
       descEn: 'Bivariate data table with line of best fit, slope, correlation coefficient r, and residual plotting.',
       descAr: 'جدول بيانات ثنائي المتغير مع خط أفضل مطابقة، ومعامل الارتباط، والميل، وتمثيل البواقي.',
       latex: 'y_1 \\sim m x_1 + b,\\quad r^2,\\quad e_1 = y_1 - (m x_1 + b)',
+      table: { id: 'stat_tbl', type: 'table', columns: [{ latex: 'x_1', values: ['1', '2', '3', '4', '5'] }, { latex: 'y_1', values: ['2.1', '4.0', '5.9', '8.2', '9.9'] }] },
       expressions: ['y_1 \\sim m x_1 + b', 'e_1 = y_1 - (m x_1 + b)'] },
     { id: 'stat_quadratic_regression', category: 'stats_regression', mode: 'graphing',
       titleEn: 'Quadratic Parabolic Modeling (y ~ ax² + bx + c)', titleAr: 'الانحدار التربيعي ونمذجة المنحنيات (ص ~ أ س² + ب س + جـ)',
       descEn: 'Model projectile trajectory, revenue maximization, and non-linear bivariate trends.',
       descAr: 'نمذجة مسار المقذوفات وتعظيم الأرباح والعلاقات غير الخطية بنموذج تربيعي.',
       latex: 'y_1 \\sim a x_1^2 + b x_1 + c',
+      table: { id: 'stat_tbl', type: 'table', columns: [{ latex: 'x_1', values: ['0', '1', '2', '3', '4'] }, { latex: 'y_1', values: ['1', '4.1', '9.2', '15.8', '25.1'] }] },
       expressions: ['y_1 \\sim a x_1^2 + b x_1 + c'] },
     { id: 'stat_exponential_regression', category: 'stats_regression', mode: 'graphing',
       titleEn: 'Exponential Growth & Decay (y ~ a · b^x)', titleAr: 'الانحدار الأسي للنمو والاضمحلال (ص ~ أ · ب^س)',
       descEn: 'Fit exponential model for compound interest, population biology, and radioactive half-life.',
       descAr: 'ملاءمة نموذج أسي لحساب الفائدة المركبة والنمو السكاني ونصف العمر الإشعاعي.',
       latex: 'y_1 \\sim a \\cdot b^{x_1}',
+      table: { id: 'stat_tbl', type: 'table', columns: [{ latex: 'x_1', values: ['0', '1', '2', '3', '4'] }, { latex: 'y_1', values: ['2', '4.1', '8.0', '16.2', '31.8'] }] },
       expressions: ['y_1 \\sim a \\cdot b^{x_1}'] },
     { id: 'stat_list_summary_boxplot', category: 'stats_regression', mode: 'graphing',
       titleEn: '1-Variable Summary Statistics & Boxplot', titleAr: 'الإحصاء الوصفي لمتغير واحد والرسم الصندوقي',
@@ -1246,22 +1461,32 @@ isRtl: false
 
   function applyPreset(preset) {
     selectMode(preset.mode);
+    var tries = 0;
     function inject() {
       if (apiInstance && typeof apiInstance.setExpression === 'function') {
         try {
           apiInstance.setBlank();
+          if (preset.table) apiInstance.setExpression(preset.table);
           preset.expressions.forEach(function (expr, idx) {
             apiInstance.setExpression({ id: 'p_' + idx, latex: expr });
           });
+          if (container && container.scrollIntoView && (window.innerWidth || 0) < 1024) {
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
           showToast((isAr() ? 'تم تطبيق النموذج على الآلة الحاسبة!' : 'Preset applied directly to calculator!') + ' (' + preset.expressions.length + ' ' + (isAr() ? 'معادلات' : 'equations') + ')');
           return;
         } catch (err) {
           console.warn('Failed to set expressions on Desmos instance:', err);
         }
       }
+      if (preset.mode !== 'threeD' && preset.mode !== 'geometry' && tries < 25) {
+        tries += 1;
+        setTimeout(inject, 60);
+        return;
+      }
       copyPreset(preset);
     }
-    setTimeout(inject, 80);
+    setTimeout(inject, 60);
   }
 
   function renderCats() {
@@ -1386,6 +1611,9 @@ isRtl: false
     }
     renderCats();
     renderList();
+    if ((window.innerWidth || 0) >= 1024 && !presetsOpen && presetsPanel && presetsToggle) {
+      openPresets();
+    }
   }
   initPresetsUI();
 })();

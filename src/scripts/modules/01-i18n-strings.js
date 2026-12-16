@@ -40,15 +40,18 @@ window.SEARCH_CHAPTER_INDEX = window.SEARCH_CHAPTER_INDEX || [];
    a user-triggered handler that only runs long after the whole script (incl.
    the i18n setup below) has finished its initial top-to-bottom execution. */
 function _ttAr(track){
-  var loc = 'en';
-  try { loc = localStorage.getItem('clipsat_locale') || 'en'; } catch(e) {}
-  /* Optional track override — CSAssign.generate() lets a teacher pick ANY
-     course from a dropdown regardless of which page they opened it from, so
-     the generated document's language must follow the CHOSEN course, not
-     necessarily window.CLIPSAT_TRACK (the current page). Every other call
-     site omits this and gets the current-page default. */
-  var trk = track || window.CLIPSAT_TRACK || '';
-  return loc === 'ar' && (trk === 'qudrat' || trk === 'qudratv' || trk === 'tahsili' || trk === 'tahphys' || trk === 'tahchem' || trk === 'tahbio' || trk === 'pgat' || trk === 'pgatv' || trk === 'satrw' || trk === 'acter' || trk === 'estlw');
+  var loc = '';
+  try {
+    if (typeof window !== 'undefined') {
+      if (window.CLIPSAT_LOCALE) loc = String(window.CLIPSAT_LOCALE);
+      else if (window.i18n && typeof window.i18n.getLocale === 'function') loc = String(window.i18n.getLocale() || '');
+    }
+    if (!loc && typeof document !== 'undefined' && document.documentElement) {
+      if (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') loc = 'ar';
+    }
+    if (!loc && typeof localStorage !== 'undefined') loc = localStorage.getItem('clipsat_locale') || 'en';
+  } catch(e) {}
+  return loc === 'ar';
 }
 function _ttDir(track){ return _ttAr(track) ? 'rtl' : 'ltr'; }
 var _TT_STR = {

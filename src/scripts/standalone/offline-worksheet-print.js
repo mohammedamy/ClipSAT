@@ -598,6 +598,11 @@
     evalSafe: _evalMathSafe,
     mountInto: function (container, mode) {
       if (!container) return;
+      var isGraphMode = mode !== 'scientific' && mode !== 'fourFunction';
+      if (isGraphMode && typeof window.CSGraphStudio !== 'undefined' && typeof window.CSGraphStudio.create === 'function') {
+        var darkMode = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark');
+        return window.CSGraphStudio.create(container, { invertedColors: darkMode, blank: false });
+      }
       var ar = _isAr();
       var degMode = true;
       var fracMode = false;
@@ -605,7 +610,6 @@
       var spanX = 12;
       var ansVal = 0;
       var history = [];
-      var isGraphMode = mode !== 'scientific' && mode !== 'fourFunction';
       var initialExpr = isGraphMode ? '0.5*x^2 - 2' : '12 + 3^2';
 
       var fnStrip = isGraphMode

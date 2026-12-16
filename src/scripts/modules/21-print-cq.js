@@ -54,15 +54,12 @@
   }
 
   /* ═══ QUIZ PRINT ══════════════════════════════════════════════════ */
-  window.printCQ = function (btn) {
-    var paper = btn.closest('.cq-paper');
+  window.printCQ = function (btn, opts) {
+    opts = opts || {};
+    var paper = btn && btn.closest ? btn.closest('.cq-paper') : null;
     if (!paper) return;
 
-    /* ── meta info ── */
-    var _logoUrl = (document.getElementById('site-logo-img') || { src: '' }).src;
-    var logoTag = _logoUrl
-      ? '<img class="ph-logo-img" src="' + _logoUrl + '" alt="ClipSAT">'
-      : '<div class="ph-logo">C</div>';
+    var items = paper.querySelectorAll('.cq-item');
     var courseLabel = _getCourseLabel();
     var chapterEl = btn.closest('.chapter') || btn.closest('section');
     var chapterName = '';
@@ -70,12 +67,50 @@
       var h2 = chapterEl.querySelector('.chead h1, .chead h2');
       if (h2) chapterName = h2.textContent.trim();
     }
+
+    /* On Web, route through Live Split-Pane Print Preview Studio when teacher-mode is available */
+    if (!opts.directPopup && !window.STANDALONE_ANDROID && typeof window._ensureTeacherMode === 'function') {
+      var structuredQs = Array.prototype.map.call(items, function (item) {
+        var stemEl = item.querySelector('.cq-qt');
+        var figEl = item.querySelector('.cq-figure');
+        var solEl = item.querySelector('.cq-sol-box');
+        var optEls = item.querySelectorAll('.cq-opt .cq-ct');
+        var ansAttr = item.getAttribute('data-ans');
+        return {
+          text: stemEl ? stemEl.innerHTML : '',
+          choices: Array.prototype.map.call(optEls, function (o) { return o.innerHTML; }),
+          answer: (ansAttr != null && ansAttr !== '') ? parseInt(ansAttr, 10) : null,
+          sol: solEl ? solEl.innerHTML.replace(/^<strong>[^<]*<\/strong>\s*/i, '') : '',
+          figureHtml: figEl ? figEl.innerHTML : null
+        };
+      });
+      window._ensureTeacherMode().then(function () {
+        if (window.CSPrintStudio && typeof window.CSPrintStudio.openQuestionSet === 'function') {
+          window.CSPrintStudio.openQuestionSet({
+            trackId: window.CLIPSAT_TRACK || 'sat',
+            title: courseLabel + (chapterName ? ' — ' + chapterName : ''),
+            subtitle: structuredQs.length + ' Questions',
+            questions: structuredQs
+          });
+        } else {
+          window.printCQ(btn, { directPopup: true });
+        }
+      }).catch(function () {
+        window.printCQ(btn, { directPopup: true });
+      });
+      return;
+    }
+
+    /* ── meta info ── */
+    var _logoUrl = (document.getElementById('site-logo-img') || { src: '' }).src;
+    var logoTag = _logoUrl
+      ? '<img class="ph-logo-img" src="' + _logoUrl + '" alt="ClipSAT">'
+      : '<div class="ph-logo">C</div>';
     var metaEl = paper.querySelector('.cq-meta');
     var metaTxt = metaEl ? metaEl.textContent.trim() : '';
     var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     /* ── gather questions ── */
-    var items = paper.querySelectorAll('.cq-item');
     var LTR = ['A', 'B', 'C', 'D', 'E'];
 
     var qHTML = '';

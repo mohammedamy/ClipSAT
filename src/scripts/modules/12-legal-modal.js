@@ -7,8 +7,8 @@
   var _safeSlug = function(s){ return String(s || '').replace(/[^a-zA-Z0-9._/-]/g, ''); };
 
   var WL_I18N = {
-    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'💻 Solve in CBT', none:'No worksheets or exams match "', wsLbl:'worksheets', exLbl:'full exams', loadFail:'Worksheet library failed to load.', retry:'↻ Retry'},
-    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'💻 حل في المحاكي (CBT)', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "', wsLbl:'أوراق عمل', exLbl:'اختبارات كاملة', loadFail:'تعذّر تحميل مكتبة أوراق العمل والاختبارات.', retry:'↻ إعادة المحاولة'}
+    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'💻 Solve in CBT', studio:'✨ Customize / Assign', none:'No worksheets or exams match "', wsLbl:'worksheets', exLbl:'full exams', loadFail:'Worksheet library failed to load.', retry:'↻ Retry'},
+    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'💻 حل في المحاكي (CBT)', studio:'✨ تخصيص / واجب', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "', wsLbl:'أوراق عمل', exLbl:'اختبارات كاملة', loadFail:'تعذّر تحميل مكتبة أوراق العمل والاختبارات.', retry:'↻ إعادة المحاولة'}
   };
 
   function renderLibrary(el, trackId, data){
@@ -77,13 +77,13 @@
             : (isExam
               ? '<button type="button" class="wl-link cbt" data-track="' + _esc(safeTrack) + '" data-ws="' + _esc(safeWs) + '" data-title="' + _esc(d.title) + '" data-lang="' + safeLang + '" onclick="window.openDownloadExamCBT&amp;&amp;window.openDownloadExamCBT(this.dataset.track,this.dataset.ws,this.dataset.title,this.dataset.lang)">' + _esc(t.cbt) + '</button>'
               : '');
-          var gformBtn = (isExam || window.STANDALONE_ANDROID) ? '' : '<button type="button" class="wl-link gform" data-track="' + _esc(safeTrack) + '" data-num="' + _esc(d.num) + '" data-lang="' + safeLang + '" data-title="' + _esc(d.title) + '" data-ws="' + _esc(safeWs) + '" onclick="window.ClipSATWorksheetForm&amp;&amp;window.ClipSATWorksheetForm(this.dataset.track,this.dataset.num,this.dataset.lang,this.dataset.title,this.dataset.ws)" style="' + (window.ClipSATGoogle&&window.ClipSATGoogle.configured?'':'display:none') + '">📝 Form</button>';
+          var studioBtn = window.STANDALONE_ANDROID ? '' : '<button type="button" class="wl-link studio" data-track="' + _esc(safeTrack) + '" data-num="' + _esc(d.num) + '" data-lang="' + safeLang + '" data-title="' + _esc(d.title) + '" data-ws="' + _esc(safeWs) + '" onclick="var d=this.dataset;(window._ensureTeacherMode?window._ensureTeacherMode():Promise.resolve()).then(function(){window.CSTeacherStudio&&window.CSTeacherStudio.openWorksheetRemix(d.track,d.num,d.lang,d.title,d.ws)})">' + _esc(t.studio) + '</button>';
           var wsOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + wsLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           var akOpenClick = ' data-dl-title="' + _esc(d.title + ' — ' + akLabel) + '" onclick="return window._openDownloadInBrowser(event,this.href,this.dataset.dlTitle)"';
           html += '<div class="wl-row' + (isExam ? ' wl-row-exam' : '') + '"><span class="wl-num">' + _esc(d.num) + '</span><span class="wl-title">' + _esc(d.title) + '</span>'
             + '<span class="wl-links">' + cbtBtn + '<a class="wl-link ws" href="' + _esc(base + safeWs) + '" target="_blank" rel="noopener nofollow"' + wsOpenClick + '>' + _esc(wsLabel) + '</a>'
             + '<a class="wl-link ak" href="' + _esc(base + safeAk) + '" target="_blank" rel="noopener nofollow"' + akOpenClick + '>' + _esc(akLabel) + '</a>'
-            + gformBtn + '</span></div>';
+            + studioBtn + '</span></div>';
         });
         html += '</div>';
       });
@@ -126,11 +126,9 @@
     var m = String(rawUrl || '').match(/\/downloads\/([^?#]+)$/i);
     var rel = m ? m[1] : '';
     var rawGh = rel ? ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + rel) : rawUrl;
-    var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
     var urls = (rawUrl.indexOf('raw.githubusercontent.com') !== -1 || rawGh === rawUrl)
       ? [rawUrl]
-      : (isProdNoCdn ? [rawGh, rawUrl] : [rawUrl, rawGh]);
+      : [rawUrl, rawGh];
     function fetchFirst(idx){
       return fetch(urls[idx]).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);
@@ -191,11 +189,15 @@
             return '<a' + pre + dlDirUrl + fileHref + post + addTop + '>';
           })
           .replace(/<head([^>]*)>/i, '<head$1><base href="' + dlDirUrl + '">');
+        var ownerUrl = (win && !win.closed && win.URL && win.URL.createObjectURL) ? win.URL : URL;
         var blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
-        var blobUrl = URL.createObjectURL(blob);
-        if(win && !win.closed) win.location.replace(blobUrl);
-        else window.open(blobUrl, '_blank');
-        setTimeout(function(){ try { URL.revokeObjectURL(blobUrl); } catch(_){} }, 120000);
+        var blobUrl = ownerUrl.createObjectURL(blob);
+        if(win && !win.closed){
+          win.location.replace(blobUrl);
+          try{ win.addEventListener('pagehide', function(){ try{ ownerUrl.revokeObjectURL(blobUrl); }catch(_){} }); }catch(_){}
+        } else {
+          window.open(blobUrl, '_blank');
+        }
       });
     }).catch(function(){
       if(win && !win.closed) win.location.href = rawGh;

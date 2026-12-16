@@ -32,20 +32,24 @@
     var frqCount = questions.filter(function (q) { return q.type === 'frq' || q.type === 'spr'; }).length;
     var note = '';
     if (frqCount > 0) {
-      note = '<span class="cs-gform-note">Includes ' + frqCount + ' free-response / short-answer question' + (frqCount === 1 ? '' : 's') + ' with full math diagrams &amp; answer key feedback.</span>';
+      note = '<span class="cs-gform-note">Includes ' + frqCount + ' free-response / short-answer question' + (frqCount === 1 ? '' : 's') + '.</span>';
     }
     return '<div class="cs-gform-toolbar" data-quiz-id="' + quizId + '">'
-      + '<button type="button" class="btn cs-gform-btn" onclick="window.ClipSATQuizUI.openCreateForm(this)">📝 Create Google Form</button>'
+      + '<button type="button" class="btn primary cs-studio-launch-btn" onclick="window.ClipSATQuizUI.openInStudio(this)">👩‍🏫 Teacher Studio (Print / Assign / Export)</button>'
+      + '<button type="button" class="btn ghost cs-gform-btn" onclick="window.ClipSATQuizUI.openCreateForm(this)">📝 Google Form</button>'
       + note
       + '</div>';
   }
 
   function handleQuizReady(e) {
-    if (!configured()) return;
     var d = e.detail || {};
     if (!d.outEl || !d.questions || !d.questions.length) return;
     var quizId = 'q' + (++_quizSeq);
     _quizzes[quizId] = { title: d.title || 'ClipSAT Quiz', trackId: d.trackId, source: d.source, questions: d.questions };
+
+    /* Only show toolbar when Teacher Mode is explicitly active — keeps student quizzes clean & clutter-free */
+    var isTeacher = typeof document !== 'undefined' && document.body && document.body.classList.contains('teacher-mode');
+    if (!isTeacher) return;
 
     var existing = d.outEl.nextElementSibling;
     if (existing && existing.classList && existing.classList.contains('cs-gform-toolbar')) {
@@ -244,6 +248,30 @@
   }
 
   window.ClipSATQuizUI = {
+    beginCreateFlow: beginCreateFlow,
+    openInStudio: function (btn) {
+      var wrap = btn.closest('.cs-gform-toolbar');
+      var quizId = wrap && wrap.getAttribute('data-quiz-id');
+      var quiz = quizId && _quizzes[quizId];
+      if (!quiz) return;
+      (window._ensureTeacherMode ? window._ensureTeacherMode() : Promise.resolve()).then(function () {
+        if (window.CSTeacherStudio) {
+          window.CSTeacherStudio.openWithQuestions(quiz.questions.map(function (q) {
+            return {
+              text: q.text,
+              choices: q.choices || [],
+              answer: q.correctIndex,
+              ans: q.ans,
+              sol: q.sol,
+              type: q.type,
+              figure: q.figure,
+              figureHtml: q.figureHtml,
+              _trackId: quiz.trackId
+            };
+          }), { trackId: quiz.trackId, title: quiz.title, tab: 'build' });
+        }
+      });
+    },
     openCreateForm: function (btn) {
       var wrap = btn.closest('.cs-gform-toolbar');
       var quizId = wrap && wrap.getAttribute('data-quiz-id');
@@ -291,11 +319,10 @@
       var padIdx = String(examIdx).padStart(2, '0');
       var examFile = worksheetFile || (trackId + '-full-exam-' + padIdx + (lang === 'ar' ? '-ar' : '') + '-exam.html');
       var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-      var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
       var localExamUrl = cdnPrefix + '/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
       var rawExamUrl = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
-      var primaryUrl = isProdNoCdn ? rawExamUrl : localExamUrl;
-      var fallbackUrl = isProdNoCdn ? localExamUrl : rawExamUrl;
+      var primaryUrl = localExamUrl;
+      var fallbackUrl = rawExamUrl;
       fetch(primaryUrl).then(function (r) {
         if (!r.ok) return fetch(fallbackUrl);
         return r;
@@ -344,7 +371,7 @@
             questions.push({
               text: qBodyEl ? qBodyEl.innerHTML : ('Question ' + (idx + 1)),
               choices: isMcq ? Array.prototype.slice.call(choiceEls).map(function (el) { return el.innerHTML; }) : [],
-              correctIndex: isMcq ? 0 : null,
+              correctIndex: null,
               type: isMcq ? 'mcq' : 'frq',
               points: 1,
               ans: '',

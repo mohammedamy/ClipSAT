@@ -1280,12 +1280,28 @@
           }
         }, { rootMargin: '500px 0px' });
         for (var j = 0; j < figSlots.length; j++) figObs.observe(figSlots[j]);
-        window.addEventListener('beforeprint', function() {
-          window.CSHydrateAllFigures(document);
-        });
       } else {
         window.CSHydrateAllFigures(document);
       }
+    }
+    if (!window.__csPrintLifecycleBound) {
+      window.__csPrintLifecycleBound = true;
+      window.addEventListener('beforeprint', function() {
+        if (typeof window.CSHydrateAllFigures === 'function') window.CSHydrateAllFigures(document);
+        var detailsSel = 'details.we-solution-reveal,details.cs-chapter-frq-solution,details.cs-chapter-frq-rubric,.callout.warn details';
+        document.querySelectorAll(detailsSel).forEach(function(d) {
+          if (!d.hasAttribute('open')) {
+            d.setAttribute('data-cs-print-opened', '1');
+            d.setAttribute('open', '');
+          }
+        });
+      });
+      window.addEventListener('afterprint', function() {
+        document.querySelectorAll('details[data-cs-print-opened="1"]').forEach(function(d) {
+          d.removeAttribute('open');
+          d.removeAttribute('data-cs-print-opened');
+        });
+      });
     }
   }
   if (document.readyState === 'loading') {

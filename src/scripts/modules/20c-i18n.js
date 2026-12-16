@@ -310,13 +310,14 @@
        loaded the first time Arabic is needed rather than with every page (ADR 0040).
        Until it arrives t() falls back to English. */
     var _pending = {};
+    if(window.__CS_AR_STRINGS) _strings.ar = window.__CS_AR_STRINGS;
     function _addStrings(loc, dict){ _strings[loc] = dict; }
     function _ensureStrings(loc){
       if(_strings[loc]) return Promise.resolve();
       if(_pending[loc]) return _pending[loc];
       _pending[loc] = new Promise(function(resolve){
         var s = document.createElement('script');
-        s.src = '/js/i18n-' + loc + '.js';
+        s.src = '/js/i18n-' + loc + '.js?v=20261214a';
         s.onload = function(){ resolve(); };
         s.onerror = function(){ _pending[loc] = null; resolve(); }; // stay in English text; a later toggle retries
         document.head.appendChild(s);

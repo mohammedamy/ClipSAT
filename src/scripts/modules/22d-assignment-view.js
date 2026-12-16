@@ -66,12 +66,19 @@ function render(){
     var qs=specs.map(function(sp){ return (mapsByTrack[sp.track] && mapsByTrack[sp.track][sp.key]) || null; }).filter(Boolean);
     var missing=specs.length-qs.length;
     if(!qs.length){ box.innerHTML='<p class="cq-msg">'+_tt('avNone')+'</p>'; return; }
+    var customTitle=_parseUrlParam('title');
+    var minsParam=parseInt(_parseUrlParam('mins')||'0',10)||0;
+    var examMode=(_parseUrlParam('sol')==='end');
+    var shufParam=(_parseUrlParam('shuf')==='1');
+    if(shufParam && qs.length>1){
+      for(var si=qs.length-1;si>0;si--){var sj=Math.floor(Math.random()*(si+1));var stmp=qs[si];qs[si]=qs[sj];qs[sj]=stmp;}
+    }
     var figs=[], nMcq=0;
-    var h='<div class="cq-paper"><div class="cq-head"><span>'+_tt('avTitle')+'</span><span class="cq-meta">'+qs.length+' · '+_tt('questionsWord')+'</span></div>'
-      +'<p class="cq-msg">'+_tt('avIntro')+'</p>';
-    if(missing) h+='<p class="cq-msg cs-assign-missing">'+missing+' '+_tt('avMissing')+'</p>';
     var _loc = window.CSItemLocale;
     var _isAr = Boolean((_loc && _loc.isAr()) || (typeof _ttAr === 'function' && _ttAr(viewId)));
+    var h='<div class="cq-paper'+(examMode?' cs-av-exam-mode':'')+'"><div class="cq-head"><span>'+(customTitle?attr(customTitle):_tt('avTitle'))+'</span><span class="cq-meta">'+qs.length+' · '+_tt('questionsWord')+(minsParam?' · <span id="cs-av-timer">'+minsParam+':00</span>':'')+'</span></div>'
+      +'<p class="cq-msg">'+(examMode?(_isAr?'وضع الاختبار: اختر إجاباتك ثم اضغط «تسليم الواجب» لإظهار الدرجة والحلول.':'Exam Mode: select your answers, then click Submit Assignment to view your score and solutions.'):_tt('avIntro'))+'</p>';
+    if(missing) h+='<p class="cq-msg cs-assign-missing">'+missing+' '+_tt('avMissing')+'</p>';
     var _LTR = _isAr ? ['أ', 'ب', 'ج', 'د', 'هـ', 'و'] : LTR;
     qs.forEach(function(q,i){
       var choices=(_loc?_loc.choices(q):null)||q.choices||[], sol=(_loc?_loc.sol(q):'')||q.sol||q.explanation||'';
@@ -104,21 +111,68 @@ function render(){
       if(mcq){
         h+='<ul class="cq-opts" role="radiogroup" aria-label="Question '+(i+1)+' choices">'+choices.map(function(c,ci){
           var s=typeof window.CSAutoMath==='function'?window.CSAutoMath(c):String(c||'');
-          return '<li><button type="button" class="cq-opt" role="radio" aria-checked="false" tabindex="'+(ci===0?'0':'-1')+'" onclick="cqPick(this)" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+attr(c)+'"><span class="cq-lt">'+_LTR[ci]+'.</span><span class="cq-ct">'+M(s)+'</span></button></li>';
+          return '<li><button type="button" class="cq-opt" role="radio" aria-checked="false" data-ci="'+ci+'" tabindex="'+(ci===0?'0':'-1')+'" onclick="'+(examMode?'this.closest(\'.cq-opts\').querySelectorAll(\'.cq-opt\').forEach(function(b){b.classList.remove(\'cs-av-picked\');b.setAttribute(\'aria-checked\',\'false\');b.style.borderColor=\'\';b.style.background=\'\'});this.classList.add(\'cs-av-picked\');this.setAttribute(\'aria-checked\',\'true\');this.style.borderColor=\'#4f46e5\';this.style.background=\'#eef2ff\'':'cqPick(this)')+'" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+attr(c)+'"><span class="cq-lt">'+_LTR[ci]+'.</span><span class="cq-ct">'+M(s)+'</span></button></li>';
         }).join('')+'</ul>';
-      } else if(sol){
+      } else if(sol && !examMode){
         h+='<button type="button" class="cq-print-btn" onclick="var s=this.nextElementSibling;s.style.display=\'block\';this.remove()">'+_tt('avShowSol')+'</button>';
       }
       if(sol) h+='<div class="cq-sol-box" style="display:none"><strong>'+(_isAr?'الحل:':'Solution:')+'</strong> '+M(sol)+'</div>';
       h+='</div>';
     });
-    if(nMcq) h+='<div class="cq-score-bar">'+_tt('avAnswered')+' <strong class="cq-ans-v">0</strong> / '+nMcq
+    if(nMcq) h+='<div class="cq-score-bar" style="'+(examMode?'display:none':'')+'">'+_tt('avAnswered')+' <strong class="cq-ans-v">0</strong> / '+nMcq
       +' &nbsp;|&nbsp; '+_tt('avScore')+' <strong class="cq-sv">0</strong> / '+nMcq+'</div>';
+    if(examMode && nMcq) h+='<div style="text-align:center;margin:14px 0"><button type="button" id="cs-av-submit-btn" class="btn primary">'+(_isAr?'تسليم الواجب وإظهار الدرجة':'Submit Assignment & View Score')+'</button></div>';
     h+='<p class="cq-msg">'+_tt('avDone')+'</p></div>';
     box.innerHTML=h;
 
     var paper=box.querySelector('.cq-paper');
-    if(paper && nMcq > 0){
+    function gradeExamMode(){
+      if(!paper || paper.dataset.graded==='1') return;
+      paper.dataset.graded='1';
+      var answered=0, score=0;
+      paper.querySelectorAll('.cq-item[data-ans]').forEach(function(item){
+        var ans=parseInt(item.getAttribute('data-ans'),10);
+        var picked=item.querySelector('.cq-opt.cs-av-picked');
+        item.classList.add('cq-done');
+        var opts=item.querySelectorAll('.cq-opt');
+        opts.forEach(function(b){ b.disabled=true; b.style.background=''; b.style.borderColor=''; });
+        if(opts[ans]) opts[ans].classList.add('cq-correct');
+        if(picked){
+          answered++;
+          var ci=parseInt(picked.getAttribute('data-ci'),10);
+          if(ci===ans) score++;
+          else picked.classList.add('cq-wrong');
+        }
+        var sb=item.querySelector('.cq-sol-box');
+        if(sb) sb.style.display='block';
+      });
+      var bar=paper.querySelector('.cq-score-bar');
+      if(bar){
+        bar.style.display='';
+        var av=bar.querySelector('.cq-ans-v'); if(av) av.textContent=String(answered);
+        var sv=bar.querySelector('.cq-sv'); if(sv) sv.textContent=String(score);
+      }
+      var sBtn=paper.querySelector('#cs-av-submit-btn');
+      if(sBtn) sBtn.remove();
+      _showCompletionCert(paper, nMcq, viewId);
+    }
+    if(examMode){
+      var sBtnEl=paper && paper.querySelector('#cs-av-submit-btn');
+      if(sBtnEl) sBtnEl.addEventListener('click', gradeExamMode);
+      if(minsParam > 0){
+        var rem=minsParam*60;
+        var tIv=setInterval(function(){
+          if(!document.body.contains(paper)){ clearInterval(tIv); return; }
+          rem--;
+          var tEl=document.getElementById('cs-av-timer');
+          if(tEl){
+            var m=Math.floor(Math.max(0,rem)/60), sc=Math.max(0,rem)%60;
+            tEl.textContent=m+':'+(sc<10?'0':'')+sc;
+          }
+          if(rem<=0){ clearInterval(tIv); gradeExamMode(); }
+        }, 1000);
+      }
+    } else if(paper && nMcq > 0){
       paper.addEventListener('click', function(e){
         var opt = e.target.closest('.cq-opt');
         if(!opt) return;

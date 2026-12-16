@@ -203,7 +203,10 @@ test('public/bank-shards/ contains topic shards and _index.json for all 49 track
   assert(fs.existsSync(shardsRoot), 'public/bank-shards directory missing');
   const tracks = fs.readdirSync(shardsRoot).filter(d => fs.statSync(path.join(shardsRoot, d)).isDirectory());
   assert.strictEqual(tracks.length, 49, `Expected 49 sharded tracks, found ${tracks.length}`);
+  const qbSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/02e-question-bank-and-syllabus.js'), 'utf8');
+  const validTracksBlock = (qbSrc.match(/VALID_BANK_TRACKS\s*=\s*\{([\s\S]*?)\}/) || [])[1] || '';
   for (const tr of tracks) {
+    assert(new RegExp('\\b' + tr + '\\s*:\\s*1\\b').test(validTracksBlock), `VALID_BANK_TRACKS missing ${tr}`);
     const idxFile = path.join(shardsRoot, tr, '_index.json');
     assert(fs.existsSync(idxFile), `Missing _index.json for ${tr}`);
     const idx = JSON.parse(fs.readFileSync(idxFile, 'utf8'));
@@ -213,7 +216,122 @@ test('public/bank-shards/ contains topic shards and _index.json for all 49 track
   }
 });
 
-console.log(`\n── Student & Teacher Upgrades Summary: ${passed} passed, ${failed} failed ──`);
-if (failed > 0) process.exit(1);
-console.log('✅ All Student & Teacher pedagogical upgrade unit tests passed!');
-process.exit(0);
+test('window.CSGradebook.parseSubmissions supports all new track tokens (SATRW, QUDRATV, TAHPHYS, GMAT, EST2BIO)', () => {
+  const newTracks = ['SATRW', 'QUDRATV', 'TAHPHYS', 'GMAT', 'EST2BIO'];
+  for (const tr of newTracks) {
+    const roster = mockWindow.CSGradebook.generateSampleRoster(tr);
+    const parsed = mockWindow.CSGradebook.parseSubmissions(roster);
+    assert.strictEqual(parsed.length, 12, `Expected 12 sample rows for ${tr}`);
+    assert(parsed.every((e) => e.valid && e.track === tr), `Sample roster failed track validation for ${tr}`);
+  }
+  const verifiedInput = newTracks.map((tr, i) => (
+    `Student ${i + 1} | ${tr} | 9/10 | CS-VERIFIED-12345678-1234-1234-1234-12345678901${i}-0123456789ABCDEF | Missed: Q4`
+  )).join('\n');
+  const parsedVerified = mockWindow.CSGradebook.parseSubmissions(verifiedInput);
+  assert.strictEqual(parsedVerified.length, newTracks.length, 'All 5 server-verified lines should parse');
+  newTracks.forEach((tr, i) => {
+    assert.strictEqual(parsedVerified[i].valid, true, `Verified row ${tr} should be valid`);
+    assert.strictEqual(parsedVerified[i].track, tr, `Expected track ${tr}, got ${parsedVerified[i].track}`);
+    assert.deepStrictEqual(parsedVerified[i].missed, [4], `Expected missed [4] for ${tr}`);
+  });
+});
+
+test('src/styles/main.css has balanced braces and master @media print rules for .no-print and .ix-section', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'src/styles/main.css'), 'utf8');
+  let depth = 0;
+  let inComment = false;
+  let quote = '';
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    const next = css[i + 1];
+    if (inComment) {
+      if (c === '*' && next === '/') { inComment = false; i++; }
+      continue;
+    }
+    if (quote) {
+      if (c === '\\') { i++; continue; }
+      if (c === quote) quote = '';
+      continue;
+    }
+    if (c === '/' && next === '*') { inComment = true; i++; continue; }
+    if (c === '"' || c === "'") { quote = c; continue; }
+    if (c === '{') depth++;
+    else if (c === '}') {
+      depth--;
+      assert(depth >= 0, `Negative CSS brace depth at index ${i}`);
+    }
+  }
+  assert.strictEqual(depth, 0, `Unclosed CSS braces in src/styles/main.css: depth=${depth}`);
+  const printMatches = css.match(/@media\s+print\b[\s\S]*?\n\}/g) || [];
+  assert(printMatches.length >= 1, 'Expected at least one top-level @media print block');
+  assert(/@media\s+print\s*\{[\s\S]*?\.no-print\b/.test(css), '@media print must include .no-print rule');
+  assert(/@media\s+print\s*\{[\s\S]*?\.ix-section\b/.test(css), '@media print must include .ix-section rule');
+});
+
+const studioCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/22e-teacher-studio.js'), 'utf8');
+const capturedFrame = {
+  srcdoc: '',
+  onload: null,
+  contentWindow: { focus: () => {}, print: () => {} },
+  contentDocument: { body: { scrollHeight: 1000 }, fonts: { ready: Promise.resolve() } }
+};
+const pageEstPill = { textContent: '' };
+const makeStubEl = () => ({
+  style: {},
+  classList: { add: () => {}, remove: () => {}, toggle: () => false },
+  setAttribute: () => {},
+  appendChild: () => {},
+  addEventListener: () => {},
+  remove: () => {},
+  querySelector: () => makeStubEl(),
+  querySelectorAll: () => []
+});
+mockWindow.document.createElement = makeStubEl;
+mockWindow.document.getElementById = (id) => (
+  id === 'cs-ps-iframe' ? capturedFrame : (id === 'cs-ps-page-est' ? pageEstPill : null)
+);
+mockWindow.document.removeEventListener = () => {};
+mockWindow.location = { origin: 'https://clipsat.org', pathname: '/' };
+const noopFetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ tracks: [] }) });
+
+new Function('window', 'document', 'localStorage', 'location', 'fetch', 'alert', studioCode)(
+  mockWindow, mockWindow.document, mockWindow.localStorage, mockWindow.location, noopFetch, () => {}
+);
+
+test('22e-teacher-studio.js exposes complete CSPrintStudio & CSTeacherStudio APIs', () => {
+  assert(mockWindow.CSPrintStudio, 'window.CSPrintStudio not exposed');
+  for (const fn of ['open', 'openChapterHandout', 'openLessonPlan', 'openQuestionSet', 'openExamPaper', 'openFormulaPacket', 'openHtmlDocument']) {
+    assert.strictEqual(typeof mockWindow.CSPrintStudio[fn], 'function', `Missing CSPrintStudio.${fn}`);
+  }
+  assert(mockWindow.CSTeacherStudio, 'window.CSTeacherStudio not exposed');
+  for (const fn of ['open', 'openWithQuestions', 'openWorksheetRemix']) {
+    assert.strictEqual(typeof mockWindow.CSTeacherStudio[fn], 'function', `Missing CSTeacherStudio.${fn}`);
+  }
+});
+
+(async () => {
+  try {
+    mockWindow.CSPrintStudio.openQuestionSet({
+      trackId: 'satrw',
+      title: 'SATRW Custom Packet',
+      questions: [
+        { id: 'srw-1', text: 'Which choice completes the text?', choices: ['A1', 'B2', 'C3', 'D4'], answer: 1, sol: 'Option B fits.' }
+      ]
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    test('CSPrintStudio generates clean preview HTML hiding .sr-only/.katex-mathml and .no-print', () => {
+      assert(capturedFrame.srcdoc.length > 200, 'Expected non-empty preview iframe srcdoc');
+      assert(capturedFrame.srcdoc.includes('.sr-only,.katex-mathml'), 'Preview CSS must hide .sr-only,.katex-mathml');
+      assert(capturedFrame.srcdoc.includes('.no-print'), 'Preview CSS must hide .no-print elements');
+      assert(capturedFrame.srcdoc.includes('SATRW Custom Packet'), 'Preview HTML must render document title');
+    });
+  } catch (err) {
+    console.error('  ✗ CSPrintStudio async preview rendering check: ' + err.message);
+    failed++;
+  }
+  console.log(`\n── Student & Teacher Upgrades Summary: ${passed} passed, ${failed} failed ──`);
+  if (failed > 0) process.exit(1);
+  console.log('✅ All Student & Teacher pedagogical upgrade unit tests passed!');
+  process.exit(0);
+})();

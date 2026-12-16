@@ -13,9 +13,9 @@
     return h.toString(36);
   };
   function open(){
-    if(!/[?&]assign=[0-9a-z.]+/.test(location.search)) return;
+    if(!/[?&]assign=[0-9a-zA-Z_.:-]+/.test(location.search)) return;
     var s=document.createElement('script');
-    s.src='/js/assignment-view.js?v=20261126b';
+    s.src='/js/assignment-view.js?v=20261215a';
     document.head.appendChild(s);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',open); else open();

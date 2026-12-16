@@ -227,7 +227,7 @@ window.CSAssign = {
         var logoTag = _logoUrl ? '<img class="hdr-logo-img" src="' + _logoUrl + '" alt="ClipSAT">' : '';
         var _origin = (window.location && window.location.origin) || '';
         var css = ':root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}'
-          + '@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding-left:24pt}'
+          + '@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding-left:24pt}.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.katex{direction:ltr!important;unicode-bidi:isolate}'
           + '.hdr{border-bottom:2.5pt solid #1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:8pt 0 10pt;margin-bottom:18pt}'
           + '.hdr-brand{display:flex;align-items:center;gap:9pt}'
           + '.hdr-logo-img{height:34pt;width:auto;object-fit:contain;flex-shrink:0}'
@@ -407,7 +407,7 @@ window.CSAssign = {
         + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
         + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
         + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
-        + '<style>@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0}'
+        + '<style>@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0}.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.katex{direction:ltr!important;unicode-bidi:isolate}'
         + '.hdr{border-bottom:2.5pt solid #1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:8pt 0 10pt;margin-bottom:18pt}'
         + '.hdr-brand{display:flex;align-items:center;gap:9pt}'
         + '.hdr-logo-img{height:34pt;width:auto;object-fit:contain;flex-shrink:0}'
@@ -511,7 +511,7 @@ window.CSAssign = {
           var scoreM = /(\d+)\s*\/\s*(\d+)/.exec(trimmed);
           var sc = scoreM ? parseInt(scoreM[1], 10) : 0;
           var tot = scoreM ? parseInt(scoreM[2], 10) : 0;
-          var trM = /\b(SAT|ACT2L2|ACT2|ACT|EST2L2|EST2|EST|QUDRAT|TAHSILI|GATEN|APAB|APBC|APPC|APSTATS|IGCSE|EDEXCEL|ADDMATH|ASLEVEL|A2LEVEL|IBSL|IBHL|OLYMPIAD|ALGEBRA|ALG2|GEO|PRECALC|CALCULUS|MVC|LINALG|ODES|MATHAI)\b/i.exec(trimmed);
+          var trM = /\b(SATRW|SAT|ACTER|ACT2L2|ACT2PHYS|ACT2CHEM|ACT2BIO|ACT2|ACT|ESTLW|EST2L2|EST2PHYS|EST2CHEM|EST2BIO|EST2|EST|GMATDI|GMATVR|GMAT|QUDRATV|QUDRAT|TAHPHYS|TAHCHEM|TAHBIO|TAHSILI|PGATV|PGAT|GATEN|APAB|APBC|APPC|APSTATS|IGCSE|EDEXCEL|ADDMATH|ASLEVEL|A2LEVEL|IBSL|IBHL|OLYMPIAD|ALGEBRA|ALG2|GEO|PRECALC|CALCULUS|MVC|LINALG|ODES|MATHAI)\b/i.exec(trimmed);
           v = {
             valid: true,
             serverVerified: true,
@@ -975,7 +975,7 @@ window.CSAssign = {
         + '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">'
         + '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>'
         + '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>'
-        + '<style>:root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding:0 16pt}.hdr{border-bottom:2pt solid #1a1a2e;display:flex;justify-content:space-between;padding:8pt 0;margin-bottom:14pt}table{width:100%;border-collapse:collapse;font-size:10pt}th{background:#1a1a2e;color:#fff;padding:6px;text-align:left}.exam-table,.fep-figure table{width:auto!important;max-width:100%;margin:8pt auto!important}.exam-table th,.exam-table td,.fep-figure table th,.fep-figure table td{border:1pt solid #94a3b8;padding:4px 8px;text-align:center}.fep-figure svg.mfig-svg,.fep-figure > svg{width:auto!important;max-width:260pt!important;max-height:190pt!important;height:auto!important;display:block!important;margin:0 auto!important;direction:ltr!important;unicode-bidi:isolate}.fep-figure mjx-container svg{display:inline-block!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important}body[dir="rtl"]{direction:rtl;text-align:right}body[dir="rtl"] th{text-align:right}body[dir="rtl"] .katex,body[dir="rtl"] svg{direction:ltr!important;unicode-bidi:isolate}@media print{.no-print{display:none!important}}</style>'
+        + '<style>:root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}@page{margin:20mm 18mm 24mm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;background:#fff;margin:0;padding:0 16pt}.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.hdr{border-bottom:2pt solid #1a1a2e;display:flex;justify-content:space-between;padding:8pt 0;margin-bottom:14pt}table{width:100%;border-collapse:collapse;font-size:10pt}th{background:#1a1a2e;color:#fff;padding:6px;text-align:left}.exam-table,.fep-figure table{width:auto!important;max-width:100%;margin:8pt auto!important}.exam-table th,.exam-table td,.fep-figure table th,.fep-figure table td{border:1pt solid #94a3b8;padding:4px 8px;text-align:center}.fep-figure svg.mfig-svg,.fep-figure > svg{width:auto!important;max-width:260pt!important;max-height:190pt!important;height:auto!important;display:block!important;margin:0 auto!important;direction:ltr!important;unicode-bidi:isolate}.fep-figure mjx-container svg{display:inline-block!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important}body[dir="rtl"]{direction:rtl;text-align:right}body[dir="rtl"] th{text-align:right}body[dir="rtl"] .katex,body[dir="rtl"] svg{direction:ltr!important;unicode-bidi:isolate}@media print{.no-print{display:none!important}}</style>'
         + '</head><body dir="' + _dir + '">'
         + '<div class="hdr"><div><strong style="font-size:15pt">' + (_ar ? 'ورقة عمل مخصصة — ClipSAT' : 'ClipSAT Custom Worksheet') + '</strong><div style="font-size:9pt;color:#566173">' + _cart.length + ' ' + (_ar ? 'سؤال مختار' : 'Selected Questions') + '</div></div><div style="font-size:9pt;color:#566173">' + today + '</div></div>'
         + qHtml
@@ -1287,7 +1287,9 @@ window.CSAssign = {
     printCart: printCart,
     exportDocx: exportDocx,
     copyAssignmentLink: copyAssignmentLink,
-    showQR: showAssignmentQR
+    showQR: showAssignmentQR,
+    getQrSvg: _qrSvg,
+    buildAssignmentUrl: _buildAssignmentUrl
   };
 })();
 

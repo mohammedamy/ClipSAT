@@ -106,7 +106,8 @@
   })();
 
   /* ── Print Exam / Practice Paper (window.tgPrint) ── */
-  window.tgPrint = function (btn) {
+  window.tgPrint = function (btn, opts) {
+    opts = opts || {};
     var sec = btn.closest('section.chapter') || btn.closest('section') || btn.closest('.testgen');
     var box = sec || btn.closest('.testgen');
     var out = null;
@@ -118,15 +119,31 @@
     }
     if (!out || !out.innerHTML.trim()) { alert('Generate a test or exam first, then print.'); return; }
 
-    var _logoUrl = (document.getElementById('site-logo-img') || { src: '' }).src;
-    var brandLogoTag = _logoUrl ? '<img class="pb-logo-img" src="' + _logoUrl + '" alt="ClipSAT">' : '';
-    var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     var _trkPrint = window.CLIPSAT_TRACK || '';
     var _examLang = document.body.classList.contains('cs-lang-ar') ? 'ar'
       : (document.body.classList.contains('cs-lang-en') ? 'en' : 'both');
     if (_examLang === 'both' && (_trkPrint === 'qudratv' || _trkPrint === 'pgatv' || _trkPrint === 'satrw' || _trkPrint === 'acter' || _trkPrint === 'estlw')) {
       _examLang = (document.documentElement && (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl')) ? 'ar' : 'en';
     }
+    var _titleEl = out.querySelector('.fep-title,.fep-exam-logo');
+    var examTitle = _titleEl ? _titleEl.textContent.trim() : 'ClipSAT Practice Exam';
+
+    if (!opts.directPopup && !window.STANDALONE_ANDROID && typeof window._ensureTeacherMode === 'function') {
+      window._ensureTeacherMode().then(function () {
+        if (window.CSPrintStudio && typeof window.CSPrintStudio.openExamPaper === 'function') {
+          window.CSPrintStudio.openExamPaper(out, { examLang: _examLang, trackId: _trkPrint, title: examTitle });
+        } else {
+          window.tgPrint(btn, { directPopup: true });
+        }
+      }).catch(function () {
+        window.tgPrint(btn, { directPopup: true });
+      });
+      return;
+    }
+
+    var _logoUrl = (document.getElementById('site-logo-img') || { src: '' }).src;
+    var brandLogoTag = _logoUrl ? '<img class="pb-logo-img" src="' + _logoUrl + '" alt="ClipSAT">' : '';
+    var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     var _clone = out.cloneNode(true);
     _clone.querySelectorAll('.fep-lang-bar').forEach(function (el) { el.remove(); });
     if (_examLang === 'ar') {

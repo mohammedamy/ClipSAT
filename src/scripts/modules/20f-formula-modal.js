@@ -593,9 +593,20 @@
       if(ptMount) _renderPeriodicTable(ptMount);
       _typesetFormulaMath(body);
     },
-    printActiveTab: function(){
+    printActiveTab: function(opts){
+      opts = opts || {};
       var cur = FORMULA_DATA[CSFormula.activeTab] || FORMULA_DATA.sat;
       if(!cur) return;
+      if(!opts.directPopup && !window.STANDALONE_ANDROID && typeof window._ensureTeacherMode === 'function'){
+        window._ensureTeacherMode().then(function(){
+          if(window.CSPrintStudio && typeof window.CSPrintStudio.openFormulaPacket === 'function'){
+            window.CSPrintStudio.openFormulaPacket(CSFormula.activeTab, FORMULA_DATA);
+          } else {
+            CSFormula.printActiveTab({ directPopup: true });
+          }
+        }).catch(function(){ CSFormula.printActiveTab({ directPopup: true }); });
+        return;
+      }
       var isAr = (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') || (document.documentElement && document.documentElement.dir === 'rtl');
       var title = (isAr && cur.titleAr) ? cur.titleAr : cur.title;
       var cardsHtml = cur.cards.map(function(c){
@@ -607,12 +618,14 @@
         + '<title>ClipSAT Reference Sheet — ' + title + '</title>'
         + '<link rel="stylesheet" href="' + origin + '/vendor/katex/katex.min.css">'
         + '<script defer src="' + origin + '/vendor/katex/katex.min.js"><\/script>'
-        + '<script defer src="' + origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false});setTimeout(function(){window.print()},260)"><\/script>'
-        + '<style>@page{margin:14mm}body{font-family:Georgia,system-ui,sans-serif;color:#0f172a;background:#fff;margin:0;padding:12px}h1{font-size:16pt;margin:0 0 4px;color:#132746}p.sub{margin:0 0 12px;color:#475569;font-size:9.5pt}.hdr{border-bottom:2px solid #132746;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}.brand{font-weight:800;color:#B8801F;font-size:10pt}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fpc-card{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;break-inside:avoid}.fpc-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:6px;font-weight:700;font-size:10pt;color:#132746}.fpc-head h3{margin:0;font-size:10pt}.fpc-body{font-size:9pt;line-height:1.5}.fpc-body .katex{direction:ltr;unicode-bidi:isolate}@media print{.noprint{display:none}}@media(max-width:640px){.grid{grid-template-columns:1fr}}</style>'
+        + '<script defer src="' + origin + '/vendor/katex/contrib/auto-render.min.js"><\/script>'
+        + '<style>@page{margin:14mm}body{font-family:Georgia,system-ui,sans-serif;color:#0f172a;background:#fff;margin:0;padding:12px}.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}h1{font-size:16pt;margin:0 0 4px;color:#132746}p.sub{margin:0 0 12px;color:#475569;font-size:9.5pt}.hdr{border-bottom:2px solid #132746;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}.brand{font-weight:800;color:#B8801F;font-size:10pt}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fpc-card{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;break-inside:avoid}.fpc-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:6px;font-weight:700;font-size:10pt;color:#132746}.fpc-head h3{margin:0;font-size:10pt}.fpc-body{font-size:9pt;line-height:1.5}.fpc-body .katex{direction:ltr;unicode-bidi:isolate}@media print{.noprint,.no-print{display:none!important}}@media(max-width:640px){.grid{grid-template-columns:1fr}}</style>'
         + '</head><body><div class="hdr"><div><h1>' + title + '</h1><p class="sub">' + cur.desc + '</p></div><span class="brand">ClipSAT · Mr. Mohamed Abdallah</span></div>'
-        + '<div class="grid">' + cardsHtml + '</div></body></html>';
+        + '<div class="grid">' + cardsHtml + '</div>'
+        + '<script>(function(){var f=false;function p(){if(f)return;f=true;try{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false});}catch(e){}var r=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();r.then(function(){setTimeout(function(){try{window.print();}catch(_){}},120);});}window.addEventListener("load",function(){setTimeout(p,200);});})();<\/script>'
+        + '</body></html>';
       if(window.ClipSATNative && typeof window.ClipSATNative.printHtmlDocument === 'function'){
-        window.ClipSATNative.printHtmlDocument('ClipSAT Reference Sheet — ' + title, html);
+        window.ClipSATNative.printHtmlDocument('ClipSAT Reference Sheet — ' + title, html.replace(/<script>\(function\(\)\{[\s\S]*?<\/script>/g, ''));
         return;
       }
       var blobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));

@@ -66,6 +66,7 @@ function _csTxt(el){
           + '<span>' + _tt('tmTeacherMode') + '</span>'
           + ' <button type="button" class="tm-drawer-toggle" onclick="var b=document.getElementById(\'tm-toolbar\');if(b)b.classList.toggle(\'tm-drawer-open\')">⋯ ' + (_ttAr() ? 'الأدوات' : 'Tools') + '</button>'
           + ' <div class="tm-actions-drawer">'
+          + ' <button style="background:#0f766e" onclick="window.CSTeacherStudio&&window.CSTeacherStudio.open()">🎛 ' + (_ttAr() ? 'استوديو المعلم' : 'Teacher Studio') + '</button>'
           + ' <button onclick="window.TeacherMode.printLessonPlan()">' + _tt('tmLessonPlan') + '</button>'
           + ' <button onclick="window.TeacherMode.exportPDF()">' + _tt('tmPrintChapterPdf') + '</button>'
           + ' <button onclick="window.TeacherMode.exportWord()">' + _tt('tmQuizWordExport') + '</button>'
@@ -348,9 +349,14 @@ function _csTxt(el){
     }
 
     /* ══ LESSON PLAN PRINTER ═══════════════════════════════════════════ */
-    function printLessonPlan() {
+    function printLessonPlan(opts) {
+      opts = opts || {};
       var view = document.querySelector('.view.active');
       if (!view) { alert(_tt('navigateFirst')); return; }
+      if (!opts.directPopup && !window.STANDALONE_ANDROID && window.CSPrintStudio && typeof window.CSPrintStudio.openLessonPlan === 'function') {
+        window.CSPrintStudio.openLessonPlan(view, opts);
+        return;
+      }
       var _dir = _ttDir();
 
       var subjEl = view.querySelector('.subject-head h1');
@@ -384,16 +390,20 @@ function _csTxt(el){
           var defHtml = _bp ? _bp.innerHTML : (rawDef.replace(/<span[^>]*class="lab"[^>]*>[\s\S]*?<\/span>/i, '').trim());
           defs.push({ term: _csTxt(l).trim(), def: defHtml });
         });
-        chapter.querySelectorAll('.example').forEach(function (ex, i) {
-          var t = ex.querySelector('.et,.ex-title,.lab');
-          /* Use data-raw (pre-typeset LaTeX source) so MathJax in popup can re-render */
-          var rawHtml = ex.getAttribute('data-raw') || ex.innerHTML;
+        chapter.querySelectorAll('.we-card, .example').forEach(function (ex, i) {
+          var t = ex.querySelector('.ft,.et,.ex-title,.lab');
+          /* Clone & strip dead UI buttons/hidden spans while preserving KaTeX & figures */
+          var cl = ex.cloneNode(true);
+          cl.querySelectorAll('[hidden],.no-print,.we-actions,.btn,.btn-twin-prob,.btn-ex-graph,.btn-intuition-ar,.cs-flag-btn,.cs-voice-btn').forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+          cl.querySelectorAll('details').forEach(function (d) { d.setAttribute('open', ''); });
+          var rawHtml = cl.innerHTML;
           examples.push({ n: i + 1, title: t ? _csTxt(t).trim() : _tt('exampleWord') + ' ' + (i + 1), html: rawHtml });
         });
         var ps = chapter.querySelectorAll('.problem'); for (var pi = 0; pi < Math.min(3, ps.length); pi++) {
-          /* Use .pq data-raw (pre-typeset LaTeX) so MathJax re-renders in popup */
-          var _pq = ps[pi].querySelector('.pq');
-          probs.push(_pq ? (_pq.getAttribute('data-raw') || _pq.innerHTML) : (ps[pi].getAttribute('data-raw') || ps[pi].innerHTML));
+          var _pq = ps[pi].querySelector('.pq, .problem-q');
+          var _pClone = (_pq || ps[pi]).cloneNode(true);
+          _pClone.querySelectorAll('[hidden],.no-print,.problem-actions,.ps-item-actions,.sol-btn,.btn,.problem-hints,.solution').forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+          probs.push(_pClone.innerHTML);
         }
       }
       if (!objectives.length) objectives.push(_tt('understandKeyConcepts') + subject);
@@ -401,9 +411,11 @@ function _csTxt(el){
       var css=':root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}'
         +'@page{margin:20mm 18mm 24mm 18mm}'
         +'*{box-sizing:border-box}'
+        +'.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}'
+        +'.no-print,.we-actions,.problem-actions,.ps-item-actions,.sol-btn,.copy-eq-btn,.btn-intuition-ar,.btn-twin-prob,.btn-ex-graph,.cs-flag-btn,.cs-voice-btn{display:none!important}'
         +'svg{max-width:100%;height:auto;direction:ltr!important;unicode-bidi:isolate}'
         +'svg.mfig-svg,.mfig > svg,.lesson-figure > svg,.lesson-figure-svg > svg,.lp-example > svg,.lp-qbody > svg{width:auto!important;max-width:255pt!important;max-height:185pt!important;height:auto!important;display:block!important;margin:6pt auto!important;direction:ltr!important;unicode-bidi:isolate}'
-        +'body{margin:0;padding:0 0 0 24pt;font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.55;color:#111;background:#fff}'
+        +'body{margin:0;padding:0 16pt;font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.55;color:#111;background:#fff}'
         +'.lp-header{display:flex;align-items:center;justify-content:space-between;gap:8pt;border-bottom:2.5pt solid #1a1a2e;padding:6pt 0 6pt;margin-bottom:14pt;width:100%;box-sizing:border-box;overflow:hidden}'
         +'.lp-brand{display:flex;align-items:center;gap:7pt;flex-shrink:0;min-width:0}'
         +'.lp-logo{width:32pt;height:32pt;border-radius:6pt;background:#1a1a2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15pt;font-weight:700;font-family:Georgia,serif;flex-shrink:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
@@ -656,6 +668,7 @@ function _csTxt(el){
       isActive: function () { return _active; }
     };
   }());
+  window.CSTeacher = window.CSTeacher || window.TeacherMode;
 
 
   /* ===================== i18n — EN / AR ===================== */

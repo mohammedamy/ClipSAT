@@ -112,6 +112,7 @@
       <span class="cs-tpb-sub">{{ bl.text({"en": "Instant chapter packets, editable Word handouts, lesson plans, custom exams & formula sheets:", "ar": "تصدير فوري لملازم الفصول، ملفات وورد قابلة للتعديل، خطط الدروس، الاختبارات المخصصة وأوراق القوانين:"}) }}</span>
     </div>
     <div class="cs-tpb-actions">
+      <button type="button" class="btn primary" style="background:#0f766e;border-color:#0f766e" onclick="(window._ensureTeacherMode?window._ensureTeacherMode():Promise.resolve()).then(function(){window.CSTeacherStudio&&window.CSTeacherStudio.open({trackId:'{{ trackId }}'})})">{{ bl.text({"en": "🎛 Teacher Studio", "ar": "🎛 استوديو المعلم"}) }}</button>
       <button type="button" class="btn primary" onclick="window._ensureCSExport().then(function(){window.CSExport.printActiveChapter()}).catch(function(){window.print()})">{{ bl.text({"en": "🖨 Print Chapter PDF", "ar": "🖨 طباعة الفصل PDF"}) }}</button>
       <button type="button" class="btn amber" onclick="var b=this;window._ensureCSExport().then(function(){window.CSExport.downloadChapterDocx(b)})">{{ bl.text({"en": "📝 Word (.docx)", "ar": "📝 ملف وورد (.docx)"}) }}</button>
       <button type="button" class="btn ghost" onclick="(window._ensureTeacherMode?window._ensureTeacherMode():Promise.resolve()).then(function(){if(window.CSTeacher&&window.CSTeacher.printLessonPlan)window.CSTeacher.printLessonPlan()})">{{ bl.text({"en": "📋 Lesson Plan PDF", "ar": "📋 خطة الدرس PDF"}) }}</button>

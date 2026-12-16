@@ -45,15 +45,24 @@ assert(fcContent.includes('_toggleMaximize'), 'Floating calc must implement _tog
 assert(fcContent.includes('setFloatingCalcLocked'), 'Floating calc must export setFloatingCalcLocked');
 assert(fcContent.includes('isFloatingCalcLocked'), 'Floating calc must export isFloatingCalcLocked');
 assert(fcContent.includes('_showCalcLockedToast'), 'Floating calc must display non-calculator toast notification');
-console.log('  ✓ 20g-floating-calc.js includes Desmos API, maximize, drag shield, regression presets, and strict exam lock API');
+assert(fcContent.includes('CSGraphStudio'), 'Floating calc must include CSGraphStudio zero-eval engine');
+assert(fcContent.includes('cs-fcalc-dock-btn'), 'Floating calc must include side-dock toggle button');
+assert(njkContent.includes('mountInteractiveStudio'), 'src/calculator/index.njk must mount CSGraphStudio when Desmos key is unset');
+assert(siteCalcContent.includes('mountInteractiveStudio'), '_site/calculator/index.html must include CSGraphStudio fallback');
+console.log('  ✓ 20g-floating-calc.js includes CSGraphStudio, Desmos API, dock/maximize, drag shield, regression presets, and exam lock API');
 
-// 4. Test Calculator Lock Execution in Simulated Environment
-const simulatedWindow = {};
+// 4. Test Calculator Lock & CSGraphStudio Parser Execution in Simulated Environment
+const simulatedWindow = {
+  Math, Number, String, Array, Object, Promise, Set, RegExp, isFinite, isNaN, parseFloat, parseInt,
+  localStorage: { getItem: () => null, setItem: () => {} }
+};
 const mockDoc = {
   getElementById: () => null,
+  querySelector: () => null,
+  querySelectorAll: () => [],
   addEventListener: () => {},
-  documentElement: { lang: 'en' },
-  createElement: () => ({ style: {}, appendChild: () => {}, addEventListener: () => {} }),
+  documentElement: { lang: 'en', getAttribute: () => null },
+  createElement: () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {} }),
   body: { appendChild: () => {} }
 };
 const fnCalc = new Function('window', 'document', fcContent);
@@ -64,7 +73,11 @@ simulatedWindow.setFloatingCalcLocked(true, 'Paper 2 (Non-Calculator)');
 assert.strictEqual(simulatedWindow.isFloatingCalcLocked(), true, 'Calculator must be locked when setFloatingCalcLocked(true)');
 simulatedWindow.setFloatingCalcLocked(false);
 assert.strictEqual(simulatedWindow.isFloatingCalcLocked(), false, 'Calculator must be unlocked when setFloatingCalcLocked(false)');
-console.log('  ✓ Functional test: setFloatingCalcLocked accurately toggles exam lock state');
+assert(simulatedWindow.CSGraphStudio && typeof simulatedWindow.CSGraphStudio.create === 'function', 'CSGraphStudio.create must be exported');
+const cleaned = simulatedWindow.CSGraphStudio._cleanExpr('\\frac{x^2}{2} - 2');
+const compiled = simulatedWindow.CSGraphStudio._compile(cleaned.expr);
+assert.strictEqual(compiled.fn({ vars: { x: 4 }, funcs: {}, lists: {}, deg: false }), 6, 'CSGraphStudio AST evaluator must compute f(4) = 6 without eval()');
+console.log('  ✓ Functional test: setFloatingCalcLocked & CSGraphStudio AST evaluator verified');
 
 // 5. Verify public/js/engine.js stub + deferred public/js/floating-calc.js bundle
 const enginePath = path.join(__dirname, '..', 'public', 'js', 'engine.js');
@@ -75,6 +88,8 @@ assert(engineContent.includes('setFloatingCalcExpression'), 'engine.js must cont
 const floatingBundlePath = path.join(__dirname, '..', 'public', 'js', 'floating-calc.js');
 const floatingBundleContent = fs.readFileSync(floatingBundlePath, 'utf8');
 assert(floatingBundleContent.includes('cs-fcalc-max-btn'), 'floating-calc.js must contain floating calculator maximize button');
+assert(floatingBundleContent.includes('cs-fcalc-dock-btn'), 'floating-calc.js must contain floating calculator side-dock button');
+assert(floatingBundleContent.includes('CSGraphStudio'), 'floating-calc.js must contain CSGraphStudio engine');
 assert(floatingBundleContent.includes('cs-fcalc-presets-bar'), 'floating-calc.js must contain presets bar');
 assert(floatingBundleContent.includes('setFloatingCalcExpression'), 'floating-calc.js must contain setFloatingCalcExpression');
 console.log('  ✓ public/js/engine.js loader stub + public/js/floating-calc.js bundle verified');
