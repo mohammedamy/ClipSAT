@@ -84,7 +84,7 @@ const WAVE6_PRIORITY_BANKS = new Set(['olympiad.json', 'act.json', 'act2.json', 
         const lbl = q.figure.fns[0].label || '';
         const title = q.figure.title || '';
         if (/^Parabola y = \S/.test(title) && title !== 'Parabola y = f(x)') explicitEqLabels++;
-        else if (lbl.startsWith('y = ') && lbl !== 'y = f(x)' && /^The graph of \\\(f\(x\)|^(?:If|Suppose)/.test(q.text || '') && /x\^2/.test(lbl)) {
+        else if (lbl.startsWith('y = ') && lbl !== 'y = f(x)' && /(?:The graph of \\\(f\(x\)|(?:^|[:.,]\s+)(?:If|Suppose)\b)/.test(q.text || '') && /x\^2/.test(lbl)) {
           explicitEqLabels++;
         }
         if (lbl === 'y = f(x)') genericKeepCount++;
