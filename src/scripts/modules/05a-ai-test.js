@@ -941,7 +941,7 @@ function aiGenTest(btn){
         else if(window._renderFig) _fHtml = window._renderFig(_aiFig);
       }
       var _aiAns = (q.type==='frq'||q.isSPR) ? (q.numericAnswer!=null?String(q.numericAnswer):(q.answerExpr!=null?String(q.answerExpr):(q.ans!=null?String(q.ans):(q.answer!=null?String(q.answer):'')))) : '';
-      _csCaptureQ.push({text:q.text||q.q||q.question||'',choices:(q.type!=='frq'&&q.choices)?q.choices.slice():[],correctIndex:q.type!=='frq'?q.answer:null,type:q.type==='frq'?(q.isSPR?'spr':'frq'):'mcq',points:Number(q.marks||q.mark)||1,ans:_aiAns,sol:q.sol||q.exp||'',figure:_aiFig||null,figureHtml:_fHtml||null});
+      _csCaptureQ.push({text:q.text||q.q||q.question||'',choices:(q.type!=='frq'&&q.choices)?q.choices.slice():[],correctIndex:q.type!=='frq'?q.answer:null,answer:q.type!=='frq'?q.answer:undefined,type:q.type==='frq'?(q.isSPR?'spr':'frq'):'mcq',isSPR:Boolean(q.isSPR),points:Number(q.marks||q.mark)||1,marks:Number(q.marks||q.mark)||1,domain:q.domain||q.topic||'',difficulty:q.difficulty||'',sprAnswer:_aiAns||undefined,ans:_aiAns,sol:q.sol||q.exp||'',figure:_aiFig||null,figureHtml:_fHtml||null});
     });
     // Sync show/hide answers button
     var ans=box.querySelector('.tg-ans');
@@ -1085,7 +1085,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
         else if(window._renderFig) _fHtml = window._renderFig(_aiFig);
       }
       var _aiAns2 = (q.type==='frq'||q.isSPR) ? (q.numericAnswer!=null?String(q.numericAnswer):(q.answerExpr!=null?String(q.answerExpr):(q.ans!=null?String(q.ans):(q.answer!=null?String(q.answer):'')))) : '';
-      return {text:q.text||q.q||q.question||'',choices:(q.type!=='frq'&&q.choices)?q.choices.slice():[],correctIndex:q.type!=='frq'?q.answer:null,type:q.type==='frq'?(q.isSPR?'spr':'frq'):'mcq',points:Number(q.marks||q.mark)||1,ans:_aiAns2,sol:q.sol||q.exp||'',figure:_aiFig||null,figureHtml:_fHtml||null};
+      return {text:q.text||q.q||q.question||'',choices:(q.type!=='frq'&&q.choices)?q.choices.slice():[],correctIndex:q.type!=='frq'?q.answer:null,answer:q.type!=='frq'?q.answer:undefined,type:q.type==='frq'?(q.isSPR?'spr':'frq'):'mcq',isSPR:Boolean(q.isSPR),points:Number(q.marks||q.mark)||1,marks:Number(q.marks||q.mark)||1,domain:q.domain||q.topic||'',difficulty:q.difficulty||'',sprAnswer:_aiAns2||undefined,ans:_aiAns2,sol:q.sol||q.exp||'',figure:_aiFig||null,figureHtml:_fHtml||null};
     });
 
     var totalMCQ=0, totalFRQ=0;
@@ -1351,7 +1351,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
     out.innerHTML=html;
     if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([out]).catch(function(){});
     out.scrollIntoView({behavior:'smooth',block:'start'});
-    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-ai',title:examName,trackId:viewId,questions:_csCaptureQ,outEl:out}}));
+    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-ai',title:examName,trackId:viewId,minutes:totalTimeStr,questions:_csCaptureQ,outEl:out}}));
   }).catch(function(err){
     out.innerHTML='<p style="color:#dc2626">Error: '+esc(err.message)+'<br><button class="btn ghost" onclick="window.openCloudAuthModal&&window.openCloudAuthModal()" style="margin-top:10px">☁️ Sign In / Account</button></p>';
   });

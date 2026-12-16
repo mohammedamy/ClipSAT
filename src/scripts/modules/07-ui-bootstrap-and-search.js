@@ -40,6 +40,7 @@ document.addEventListener('click',function(e){
   var btn = document.getElementById('dmToggle');
   function applyDark(on){
     document.body.classList.toggle('dark', on);
+    document.documentElement.setAttribute('data-theme', on ? 'dark' : 'light');
     if(btn){
       btn.textContent = on ? '☀️' : '🌙';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');

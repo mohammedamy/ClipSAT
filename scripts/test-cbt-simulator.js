@@ -183,6 +183,26 @@ it('CBT Simulator enforces HTML-only KaTeX output without duplicate MathML trees
   assert.ok(/\/vendor\/katex\/katex\.min\.css\?v=/.test(headNjk), 'head.njk must cache-bust /vendor/katex/katex.min.css?v=');
 });
 
+it('Supports openCustomCBT across all quiz/exam generators and Android zero-scroll full-screen CBT', () => {
+  assert.ok(cbtContent.includes('window.openCustomCBT'), '17-mock-exam-mode.js must expose window.openCustomCBT');
+  assert.ok(cbtContent.includes('_fitAndroidCBTQuestion'), '17-mock-exam-mode.js must define _fitAndroidCBTQuestion');
+  assert.ok(cbtContent.includes('_setAndroidCBTMode'), '17-mock-exam-mode.js must define _setAndroidCBTMode');
+  assert.ok(cbtContent.includes('cbt-choices-grid-2x2'), '17-mock-exam-mode.js must support adaptive 2x2 short-choice grid');
+  assert.ok(cbtContent.includes('cbt-split-fig'), '17-mock-exam-mode.js must support landscape/tablet split-figure layout');
+
+  const loaderSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '17b-mock-exam-loader.js'), 'utf8');
+  assert.ok(loaderSrc.includes("_forward('openCustomCBT')"), '17b-mock-exam-loader.js must forward openCustomCBT');
+
+  const bridgeSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'modules', '18-chapter-quiz-timer-options.js'), 'utf8');
+  assert.ok(bridgeSrc.includes('_injectCBTLaunchButton') && bridgeSrc.includes('clipsat:quiz-ready'), '18-chapter-quiz-timer-options.js must inject CBT launch buttons on clipsat:quiz-ready');
+
+  const devCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'standalone-devices.css'), 'utf8');
+  assert.ok(devCss.includes('#mock-exam-overlay.cbt-active-q #mock-exam-body') && devCss.includes('overflow: hidden !important'), 'standalone-devices.css must lock active Android CBT body against scrolling');
+
+  const ktBridge = fs.readFileSync(path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'java', 'org', 'clipsat', 'app', 'ClipSATJsBridge.kt'), 'utf8');
+  assert.ok(ktBridge.includes('fun setImmersiveMode(enabled: Boolean)'), 'ClipSATJsBridge.kt must expose setImmersiveMode');
+});
+
 console.log(`\n── CBT Simulator Tests Summary: ${passed} passed, ${failed} failed ──`);
 if (failed > 0) process.exit(1);
 console.log('✅ All CBT Simulator unit tests passed successfully!\n');

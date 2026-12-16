@@ -1165,7 +1165,31 @@ window.launchPracticeQuiz=function(mistake){
       }
       /* Google Forms/Classroom capture — see public/js/quiz-capture-ui.js */
       var _isCqMcq = Array.isArray(rawChoices) && rawChoices.length > 0 && q.type !== 'frq' && q.type !== 'spr';
-      _csCaptureQ.push({text:rawStem,choices:_isCqMcq?rawChoices.slice():[],correctIndex:_isCqMcq?ans:null,type:_isCqMcq?'mcq':(q.type==='spr'?'spr':'frq'),points:Number(q.marks)||1,ans:!_isCqMcq?(q.sprAnswer!=null?String(q.sprAnswer):(q.finalAnswer!=null?String(q.finalAnswer):(q.ans!=null?String(q.ans):(q.answer!=null?String(q.answer):'')))):'' ,sol:rawSol,figure:_f||null,figureHtml:_fHtml||null});
+      _csCaptureQ.push({
+        id: q.id || '',
+        text: rawStem,
+        text_ar: q.text_ar || '',
+        choices: _isCqMcq ? rawChoices.slice() : [],
+        choices_ar: (_isCqMcq && Array.isArray(q.choices_ar)) ? q.choices_ar.slice() : undefined,
+        correctIndex: _isCqMcq ? ans : null,
+        answer: _isCqMcq ? ans : q.answer,
+        type: _isCqMcq ? 'mcq' : (q.type === 'spr' ? 'spr' : 'frq'),
+        points: Number(q.marks) || 1,
+        marks: Number(q.marks) || 1,
+        domain: q.domain || q.topic || '',
+        difficulty: q.difficulty || '',
+        calc: typeof q.calc === 'boolean' ? q.calc : undefined,
+        sprAnswer: q.sprAnswer != null ? String(q.sprAnswer) : undefined,
+        ans: !_isCqMcq ? (q.sprAnswer != null ? String(q.sprAnswer) : (q.finalAnswer != null ? String(q.finalAnswer) : (q.ans != null ? String(q.ans) : (q.answer != null ? String(q.answer) : '')))) : '',
+        sol: rawSol,
+        sol_ar: q.sol_ar || '',
+        figure:_f||null,figureHtml:_fHtml||null,
+        figure_ar: q.figure_ar || null,
+        qc_col_a: q.qc_col_a,
+        qc_col_b: q.qc_col_b,
+        qc_col_a_ar: q.qc_col_a_ar,
+        qc_col_b_ar: q.qc_col_b_ar
+      });
       var _qDom=(q.domain||q.topic||'').replace(/"/g,'&quot;');
       var _qId=(q.id||(viewId||'tr')+'-cq-'+(i+1)).replace(/"/g,'&quot;');
       var _choicesJson='';
@@ -1236,7 +1260,9 @@ window.launchPracticeQuiz=function(mistake){
     };
     _typesetOut();
     setTimeout(_typesetOut, 500);
-    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genChapterQuiz',title:(chTitle||'Chapter Quiz'),trackId:viewId,questions:_csCaptureQ,outEl:out}}));
+    var _cqTimerSel = wrap && wrap.querySelector('.cq-timer-sel');
+    var _cqTimerMins = _cqTimerSel ? Math.round((parseInt(_cqTimerSel.value, 10) || 0) / 60) : 0;
+    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genChapterQuiz',title:(chTitle||'Chapter Quiz'),trackId:viewId,minutes:_cqTimerMins,lang:_isArLocale?'ar':'en',questions:_csCaptureQ,outEl:out}}));
     }
 
     if(window.fullExamBank && window.fullExamBank[viewId]){

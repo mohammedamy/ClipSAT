@@ -16,23 +16,23 @@
     var cs = getComputedStyle(document.body);
     var dark = document.body && document.body.classList && document.body.classList.contains('dark');
     function v(name, fallback){ var x = cs.getPropertyValue(name); return x && x.trim() ? x.trim() : fallback; }
-    INK    = v('--ink', dark ? '#E2E8F0' : '#0E1726');
-    INDIGO = v('--indigo', dark ? '#7DA4E8' : '#1E3A6E');
-    INDIGO2= v('--indigo-2', dark ? '#60A5FA' : '#2B5BA8');
-    AMBER  = v('--amber-text', v('--amber', dark ? '#FBBF24' : '#B8801F'));
-    AMBER2 = v('--amber-2', dark ? '#F59E0B' : '#C8902A');
-    LINE   = v('--line', dark ? '#334155' : '#D6DCE6');
-    GRID   = v('--grid', dark ? '#1E293B' : '#E9EDF3');
-    MUTED  = v('--muted', dark ? '#94A3B8' : '#566173');
-    PAPER  = v('--paper', dark ? '#0F172A' : '#FFFFFF');
+    INK    = v('--fig-ink', v('--ink', dark ? '#F1F5F9' : '#0F172A'));
+    INDIGO = v('--fig-indigo', v('--indigo', dark ? '#60A5FA' : '#1D4ED8'));
+    INDIGO2= v('--fig-indigo-2', v('--indigo-2', dark ? '#38BDF8' : '#2563EB'));
+    AMBER  = v('--fig-amber-text', v('--amber-text', dark ? '#FCD34D' : '#B45309'));
+    AMBER2 = v('--fig-amber', v('--amber-2', dark ? '#FBBF24' : '#F59E0B'));
+    LINE   = v('--fig-border', v('--line', dark ? '#334155' : '#CBD5E1'));
+    GRID   = v('--fig-grid', v('--grid', dark ? '#1E293B' : '#E2E8F0'));
+    MUTED  = v('--fig-muted', v('--muted', dark ? '#94A3B8' : '#475569'));
+    PAPER  = v('--fig-bg', v('--paper', dark ? '#0F172A' : '#FFFFFF'));
     WHITE  = PAPER;
-    AXIS   = v('--faint', dark ? '#64748B' : '#AEB8C7');
+    AXIS   = v('--faint', dark ? '#64748B' : '#94A3B8');
     TEAL   = v('--fig-teal', dark ? '#2DD4BF' : '#0D9488');
     ROSE   = v('--fig-rose', dark ? '#FB7185' : '#E11D48');
     GREEN  = v('--fig-green', dark ? '#34D399' : '#059669');
     RED    = v('--fig-red', dark ? '#F87171' : '#DC2626');
     PURPLE = v('--fig-purple', dark ? '#C084FC' : '#7C3AED');
-    SLATE  = v('--muted', dark ? '#94A3B8' : '#64748B');
+    SLATE  = v('--fig-muted', v('--muted', dark ? '#94A3B8' : '#64748B'));
   }
   function isArLocale(){
     return (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') ||

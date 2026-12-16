@@ -271,6 +271,12 @@
     var po = document.getElementById('progress-overlay');
     if (po && (po.classList.contains('open') || po.classList.contains('show')) && window.closeProgress) { window.closeProgress(); _syncNativeBackIntercept(); return true; }
 
+    var cbtMore = document.getElementById('cbt-more-menu');
+    if (cbtMore && cbtMore.classList.contains('show')) { cbtMore.classList.remove('show'); return true; }
+
+    var cbtPal = document.getElementById('cbt-palette-modal');
+    if (cbtPal && cbtPal.classList.contains('show') && window.closeCBTPalette) { window.closeCBTPalette(); return true; }
+
     var mockOv = document.getElementById('mock-exam-overlay');
     if (mockOv && mockOv.classList.contains('show')) {
       return _autosaveAndPromptCbtExit();

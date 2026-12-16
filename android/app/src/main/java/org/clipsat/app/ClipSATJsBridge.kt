@@ -22,7 +22,8 @@ import org.json.JSONObject
 class ClipSATJsBridge(
     private val activity: Activity,
     private val webView: WebView,
-    private val onCanInterceptBackChanged: (Boolean) -> Unit
+    private val onCanInterceptBackChanged: (Boolean) -> Unit,
+    private val onImmersiveModeChanged: (Boolean) -> Unit = {}
 ) {
     private var printWebView: WebView? = null
     @Volatile
@@ -162,6 +163,16 @@ class ClipSATJsBridge(
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
                 runCatching { onCanInterceptBackChanged(enabled) }
+            }
+        }
+    }
+
+    @JavascriptInterface
+    fun setImmersiveMode(enabled: Boolean) {
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching { onImmersiveModeChanged(enabled) }
             }
         }
     }

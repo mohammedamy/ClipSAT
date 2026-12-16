@@ -22,7 +22,9 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -30,6 +32,7 @@ class MainActivity : ComponentActivity() {
     private var webView: WebView? = null
     private var jsBridge: ClipSATJsBridge? = null
     private var isTvDevice: Boolean = false
+    private var isImmersiveMode: Boolean = false
     private var lastInsetsJs: String = ""
 
     private val backCallback = object : OnBackPressedCallback(true) {
@@ -89,9 +92,16 @@ class MainActivity : ComponentActivity() {
             webView = created
             setContentView(created)
 
-            val bridge = ClipSATJsBridge(this, created) { enabled ->
-                backCallback.isEnabled = enabled
-            }
+            val bridge = ClipSATJsBridge(
+                activity = this,
+                webView = created,
+                onCanInterceptBackChanged = { enabled ->
+                    backCallback.isEnabled = enabled
+                },
+                onImmersiveModeChanged = { enabled ->
+                    applyImmersiveMode(enabled)
+                }
+            )
             jsBridge = bridge
             val profile = bridge.computeDeviceProfile()
             isTvDevice = profile.isTv
@@ -118,6 +128,15 @@ class MainActivity : ComponentActivity() {
                     displayZoomControls = false
                 }
                 runCatching { mediaPlaybackRequiresUserGesture = true }
+                // Prevent Android OS algorithmic darkening from inverting CSS light/dark surfaces into white-on-white hints/solutions
+                runCatching {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        isAlgorithmicDarkeningAllowed = false
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        @Suppress("DEPRECATION")
+                        forceDark = WebSettings.FORCE_DARK_OFF
+                    }
+                }
             }
 
             if (isTvDevice) {
@@ -264,9 +283,34 @@ class MainActivity : ComponentActivity() {
         return super.onKeyDown(keyCode, event)
     }
 
+    fun applyImmersiveMode(enabled: Boolean) {
+        isImmersiveMode = enabled
+        val wv = webView ?: return
+        runCatching {
+            val controller = WindowCompat.getInsetsController(window, wv)
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (enabled) {
+                controller.hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                controller.show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && isImmersiveMode) {
+            applyImmersiveMode(true)
+        }
+    }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         jsBridge?.refreshDeviceProfile()
+        if (isImmersiveMode) {
+            applyImmersiveMode(true)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

@@ -38,6 +38,7 @@
   }
 
   _forward('openMockExam');
+  _forward('openCustomCBT');
   _forward('openDownloadExamCBT');
   _forward('openSatBankCBT');
   _forward('openQudratBankCBT');

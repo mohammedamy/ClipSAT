@@ -168,14 +168,25 @@
   function startMistakeQuiz(){
     var pool=mistakeQuizPool(15);
     if(!pool.length){ alert('No mistakes to review yet!'); return; }
+    var _loc = window.CSItemLocale;
+    var _isArMq = Boolean(_loc && _loc.isAr());
+    if (window.STANDALONE_ANDROID && typeof window.openCustomCBT === 'function') {
+      window.openCustomCBT({
+        title: _isArMq ? ('مراجعة الأخطاء — ' + pool.length + ' أسئلة') : ('Mistake Review — ' + pool.length + ' Questions'),
+        trackId: window.CLIPSAT_TRACK || 'sat',
+        questions: pool,
+        practice: true,
+        source: 'mistake-quiz'
+      });
+      return;
+    }
     /* Render quiz in a standalone overlay */
     var existing=document.getElementById('mistake-quiz-overlay');
     if(existing) existing.remove();
     var ov=document.createElement('div');
     ov.id='mistake-quiz-overlay';
     ov.style.cssText='position:fixed;inset:0;background:#0009;z-index:9999;overflow:auto;padding:24px;display:flex;align-items:flex-start;justify-content:center;';
-    var _loc = window.CSItemLocale;
-    var letters=(_loc && _loc.isAr())?['أ','ب','ج','د','هـ']:['A','B','C','D','E'];
+    var letters=_isArMq?['أ','ب','ج','د','هـ']:['A','B','C','D','E'];
     var html=pool.map(function(q,qi){
       q=window._shuffleQ?window._shuffleQ(q):q; /* randomize correct-answer position */
       var qId=q.id||('mq-'+qi);
@@ -196,11 +207,29 @@
         +'</div>';
     }).join('');
     ov.innerHTML='<div style="background:var(--panel,#fff);border-radius:16px;padding:24px;max-width:720px;width:100%;box-shadow:0 8px 40px #0003">'
-      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">'
-      +'<h3 style="margin:0">🔁 Mistake Review — '+pool.length+' questions</h3>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">'
+      +'<h3 style="margin:0">🔁 '+(_isArMq?('مراجعة الأخطاء — '+pool.length+' أسئلة'):('Mistake Review — '+pool.length+' questions'))+'</h3>'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<button type="button" id="mq-open-cbt-btn" class="cs-open-cbt-btn">💻 '+(_isArMq?'حل في محاكي CBT':'Open in CBT Mode')+'</button>'
       +'<button onclick="document.getElementById(\'mistake-quiz-overlay\').remove()" aria-label="Close" style="font-size:20px;background:none;border:none;cursor:pointer">✕</button>'
+      +'</div>'
       +'</div>'+html+'</div>';
     document.body.appendChild(ov);
+    var cbtBtn = ov.querySelector('#mq-open-cbt-btn');
+    if (cbtBtn) {
+      cbtBtn.addEventListener('click', function () {
+        ov.remove();
+        if (typeof window.openCustomCBT === 'function') {
+          window.openCustomCBT({
+            title: _isArMq ? ('مراجعة الأخطاء — ' + pool.length + ' أسئلة') : ('Mistake Review — ' + pool.length + ' Questions'),
+            trackId: window.CLIPSAT_TRACK || 'sat',
+            questions: pool,
+            practice: true,
+            source: 'mistake-quiz'
+          });
+        }
+      });
+    }
     if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([ov]).catch(function(){});
   }
 
@@ -601,7 +630,7 @@
         + '<span style="font-size:.72rem;padding:2px 7px;border-radius:99px;background:#e0e7ff;color:#3730a3;font-weight:700">' + _esc(diff) + '</span>'
         + '</div>'
         + '<div style="display:flex;gap:6px;align-items:center">'
-        + '<button type="button" onclick="window.CSTwinProblem.showHint(\'' + uid + '\')" id="' + uid + '-hint-btn" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:6px;padding:3px 9px;font-size:.76rem;font-weight:700;cursor:pointer">💡 ' + (ar ? 'تلميح (0/3)' : 'Hint (0/3)') + '</button>'
+        + '<button type="button" class="cs-twin-hint-btn" onclick="window.CSTwinProblem.showHint(\'' + uid + '\')" id="' + uid + '-hint-btn">💡 ' + (ar ? 'تلميح (0/3)' : 'Hint (0/3)') + '</button>'
         + '<button type="button" onclick="window.CSTwinProblem.next(\'' + uid + '\')" style="background:var(--panel,#fff);color:var(--ink,#0f172a);border:1px solid var(--border,#cbd5e1);border-radius:6px;padding:3px 9px;font-size:.76rem;font-weight:600;cursor:pointer">↻ ' + (ar ? 'مسألة أخرى' : 'Another') + '</button>'
         + '<button type="button" onclick="window.CSTwinProblem.close(\'' + uid + '\')" aria-label="Close" style="background:none;border:none;font-size:1rem;cursor:pointer;color:var(--muted,#64748b);padding:0 4px">✕</button>'
         + '</div></div>'
@@ -609,7 +638,7 @@
         + figHtml
         + inputHtml
         + '<div id="' + uid + '-hints" style="margin-top:8px;display:none"></div>'
-        + '<div id="' + uid + '-sol" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel,#fff);border-left:3px solid #16a34a;font-size:.86rem;display:none"></div>'
+        + '<div id="' + uid + '-sol" class="cs-twin-sol" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel,#fff);color:var(--ink,#0f172a);border-inline-start:3px solid #16a34a;font-size:.86rem;display:none"></div>'
         + '</div>';
 
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([cardEl]).catch(function () { });
@@ -673,7 +702,7 @@
       hBox.style.display = 'block';
       var tier = st.hintIdx + 1;
       var item = document.createElement('div');
-      item.style.cssText = 'padding:6px 10px;margin-top:4px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:.82rem;color:#92400e';
+      item.className = 'cs-twin-hint-item';
       item.innerHTML = '<strong>' + (ar ? 'تلميح ' : 'Hint ') + tier + ':</strong> ' + _fmtMath(st.hints[st.hintIdx]);
       hBox.appendChild(item);
       st.hintIdx++;

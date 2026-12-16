@@ -851,7 +851,7 @@ window.CSAssign = {
       var _loc = window.CSItemLocale;
       if (listEl) {
         if (!_searchResults.length) {
-          listEl.innerHTML = '<div style="padding:16px;text-align:center;color:#64748b;font-size:12.5px">'
+          listEl.innerHTML = '<div class="cs-cc-empty">'
             + (ar ? 'لا توجد أسئلة مطابقة للفلتر.' : 'No matching questions found.')
             + '</div>';
         } else {
@@ -861,13 +861,13 @@ window.CSAssign = {
             var diff = q.difficulty || q.diff || 'Medium';
             var dom = q.domain || q.topic_id || '';
             var previewTxt = (_loc ? _loc.text(q) : '') || q.text || q.q || '';
-            return '<div style="padding:8px 10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:' + (inCart ? '#f0fdf4' : '#fff') + '">'
-              + '<div style="font-size:12.5px;line-height:1.45;flex:1">'
-              + '<div style="margin-bottom:3px"><span style="font-size:10.5px;font-weight:700;background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:4px">' + esc(diff) + '</span> '
-              + '<span style="font-size:10.5px;color:#64748b">' + esc(dom) + '</span></div>'
-              + '<div>' + _safeExcerpt(String(previewTxt), 140) + '</div>'
+            return '<div class="cs-cc-item' + (inCart ? ' is-added' : '') + '">'
+              + '<div class="cs-cc-item-body">'
+              + '<div class="cs-cc-item-meta"><span class="cs-cc-diff-badge">' + esc(diff) + '</span> '
+              + '<span class="cs-cc-dom-txt">' + esc(dom) + '</span></div>'
+              + '<div class="cs-cc-qtxt">' + _safeExcerpt(String(previewTxt), 140) + '</div>'
               + '</div>'
-              + '<button type="button" onclick="window.CSCustomCart.toggleResultIndex(' + idx + ')" style="padding:5px 10px;border-radius:6px;border:1px solid ' + (inCart ? '#16a34a' : '#4f46e5') + ';background:' + (inCart ? '#16a34a' : '#eef2ff') + ';color:' + (inCart ? '#fff' : '#4f46e5') + ';font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap">'
+              + '<button type="button" class="cs-cc-add-btn' + (inCart ? ' is-added' : '') + '" onclick="window.CSCustomCart.toggleResultIndex(' + idx + ')">'
               + (inCart ? '✓ ' + (ar ? 'في السلة' : 'Added') : '＋ ' + (ar ? 'إضافة' : 'Add'))
               + '</button>'
               + '</div>';
@@ -877,18 +877,20 @@ window.CSAssign = {
 
       if (cartEl) {
         if (!_cart.length) {
-          cartEl.innerHTML = '<div style="padding:16px;text-align:center;color:#64748b;font-size:12.5px">'
+          cartEl.innerHTML = '<div class="cs-cc-empty">'
             + (ar ? 'لم تتم إضافة أسئلة بعد. اختر من القائمة لإضافتها إلى ورقة العمل.' : 'Cart is empty. Click "+ Add" on questions from any track or topic to build your custom worksheet.')
             + '</div>';
         } else {
           cartEl.innerHTML = _cart.map(function (q, idx) {
             var cartTxt = (_loc ? _loc.text(q) : '') || q.text || q.q || '';
-            return '<div style="padding:7px 9px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px">'
-              + '<div style="flex:1;min-width:0"><strong>#' + (idx + 1) + ' [' + esc((q._trackId || '').toUpperCase()) + ']</strong> ' + _safeExcerpt(String(cartTxt), 90) + '</div>'
-              + '<div style="display:flex;gap:3px;flex-shrink:0">'
-              + '<button type="button" onclick="window.CSCustomCart.moveItem(' + idx + ',-1)" title="Move up" style="border:1px solid #cbd5e1;background:#fff;border-radius:4px;padding:2px 6px;cursor:pointer">↑</button>'
-              + '<button type="button" onclick="window.CSCustomCart.moveItem(' + idx + ',1)" title="Move down" style="border:1px solid #cbd5e1;background:#fff;border-radius:4px;padding:2px 6px;cursor:pointer">↓</button>'
-              + '<button type="button" onclick="window.CSCustomCart.removeAt(' + idx + ')" title="Remove" style="border:1px solid #fecaca;background:#fee2e2;color:#991b1b;border-radius:4px;padding:2px 6px;cursor:pointer">✕</button>'
+            var isFirst = idx === 0;
+            var isLast = idx === _cart.length - 1;
+            return '<div class="cs-cc-cart-row">'
+              + '<div class="cs-cc-cart-txt"><strong>#' + (idx + 1) + ' [' + esc((q._trackId || '').toUpperCase()) + ']</strong> ' + _safeExcerpt(String(cartTxt), 90) + '</div>'
+              + '<div class="cs-cc-row-actions">'
+              + '<button type="button" class="cs-cc-arrow-btn" data-mv="-1" onclick="window.CSCustomCart.moveItem(' + idx + ',-1)" title="' + (ar ? 'نقل للأعلى' : 'Move up') + '" aria-label="' + (ar ? 'نقل السؤال للأعلى' : 'Move question up') + '"' + (isFirst ? ' disabled' : '') + '>↑</button>'
+              + '<button type="button" class="cs-cc-arrow-btn" data-mv="1" onclick="window.CSCustomCart.moveItem(' + idx + ',1)" title="' + (ar ? 'نقل للأسفل' : 'Move down') + '" aria-label="' + (ar ? 'نقل السؤال للأسفل' : 'Move question down') + '"' + (isLast ? ' disabled' : '') + '>↓</button>'
+              + '<button type="button" class="cs-cc-rm-btn" onclick="window.CSCustomCart.removeAt(' + idx + ')" title="' + (ar ? 'حذف' : 'Remove') + '" aria-label="' + (ar ? 'حذف السؤال' : 'Remove question') + '">✕</button>'
               + '</div></div>';
           }).join('');
         }
@@ -1242,30 +1244,30 @@ window.CSAssign = {
 
     var ov = document.createElement('div');
     ov.id = 'cs-custom-cart-modal';
-    ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:10005;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
-    ov.innerHTML = '<div dir="' + dir + '" style="background:#fff;color:#0f172a;border-radius:14px;padding:22px 24px;max-width:860px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.35);font-family:Calibri,Arial,sans-serif">'
-      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
-      + '<div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#4f46e5">' + (ar ? 'تخصيص أوراق العمل والاختبارات' : 'Teacher Custom Assessment Builder') + '</span>'
-      + '<h2 style="margin:2px 0 0;font-size:18px;color:#1a1a2e">🧰 ' + (ar ? 'مصمم أوراق العمل المخصصة (اختر الأسئلة بنفسك)' : 'Custom Worksheet & Assignment Cart Builder') + '</h2></div>'
-      + '<button type="button" onclick="document.getElementById(\'cs-custom-cart-modal\').remove()" aria-label="Close" style="background:none;border:none;font-size:20px;cursor:pointer;color:#64748b">✕</button>'
+    ov.className = 'cs-cc-overlay';
+    ov.innerHTML = '<div dir="' + dir + '" class="cs-cc-card">'
+      + '<div class="cs-cc-head">'
+      + '<div><span class="cs-cc-eyebrow">' + (ar ? 'تخصيص أوراق العمل والاختبارات' : 'Teacher Custom Assessment Builder') + '</span>'
+      + '<h2 class="cs-cc-title">🧰 ' + (ar ? 'مصمم أوراق العمل المخصصة (اختر الأسئلة بنفسك)' : 'Custom Worksheet & Assignment Cart Builder') + '</h2></div>'
+      + '<button type="button" class="cs-cc-close" onclick="document.getElementById(\'cs-custom-cart-modal\').remove()" aria-label="Close">✕</button>'
       + '</div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr 120px 1fr;gap:8px;margin-bottom:12px">'
-      + '<select id="cc-track" onchange="window.CSCustomCart.switchTrack(this.value)" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px">' + courseOpts + '</select>'
-      + '<select id="cc-domain" onchange="window.CSCustomCart.refresh()" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px"><option value="all">All Topics</option></select>'
-      + '<select id="cc-diff" onchange="window.CSCustomCart.refresh()" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px"><option value="all">' + (ar ? 'كل المستويات' : 'All Levels') + '</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>'
-      + '<input type="search" id="cc-search" oninput="window.CSCustomCart.refresh()" placeholder="' + (ar ? 'ابحث في نص السؤال...' : 'Search question text...') + '" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px">'
+      + '<div class="cs-cc-filters">'
+      + '<select id="cc-track" class="cs-cc-input" onchange="window.CSCustomCart.switchTrack(this.value)">' + courseOpts + '</select>'
+      + '<select id="cc-domain" class="cs-cc-input" onchange="window.CSCustomCart.refresh()"><option value="all">All Topics</option></select>'
+      + '<select id="cc-diff" class="cs-cc-input" onchange="window.CSCustomCart.refresh()"><option value="all">' + (ar ? 'كل المستويات' : 'All Levels') + '</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>'
+      + '<input type="search" id="cc-search" class="cs-cc-input" oninput="window.CSCustomCart.refresh()" placeholder="' + (ar ? 'ابحث في نص السؤال...' : 'Search question text...') + '">'
       + '</div>'
-      + '<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:14px">'
-      + '<div><div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:4px">📚 ' + (ar ? 'بنك الأسئلة المتاح:' : 'Question Bank Browser:') + '</div>'
-      + '<div id="cc-bank-list" style="height:260px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff"></div></div>'
-      + '<div><div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;display:flex;justify-content:space-between"><span>🛒 ' + (ar ? 'سلة ورقة العمل المخصصة:' : 'Selected Worksheet Cart:') + ' (<span id="cc-cart-count">' + _cart.length + '</span>)</span><button type="button" onclick="window.CSCustomCart.clear()" style="background:none;border:none;color:#dc2626;font-size:11px;cursor:pointer;font-weight:700">' + (ar ? 'إفراغ السلة' : 'Clear All') + '</button></div>'
-      + '<div id="cc-cart-list" style="height:260px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc"></div></div>'
+      + '<div class="cs-cc-split">'
+      + '<div><div class="cs-cc-col-label">📚 ' + (ar ? 'بنك الأسئلة المتاح:' : 'Question Bank Browser:') + '</div>'
+      + '<div id="cc-bank-list" class="cs-cc-list"></div></div>'
+      + '<div><div class="cs-cc-col-label cs-cc-col-label-between"><span>🛒 ' + (ar ? 'سلة ورقة العمل المخصصة:' : 'Selected Worksheet Cart:') + ' (<span id="cc-cart-count">' + _cart.length + '</span>)</span><button type="button" class="cs-cc-clear-btn" onclick="window.CSCustomCart.clear()">' + (ar ? 'إفراغ السلة' : 'Clear All') + '</button></div>'
+      + '<div id="cc-cart-list" class="cs-cc-cart"></div></div>'
       + '</div>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<div class="cs-cc-footer">'
       + '<button type="button" onclick="window.CSCustomCart.printCart(false)" style="padding:8px 14px;background:#1a1a2e;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer">🖨️ ' + (ar ? 'طباعة ورقة العمل (PDF)' : 'Print Worksheet (PDF)') + '</button>'
       + '<button type="button" onclick="window.CSCustomCart.printCart(true)" style="padding:8px 14px;background:#166534;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer">🔑 ' + (ar ? 'طباعة مع مفتاح الإجابة' : 'Print with Answer Key') + '</button>'
       + '<button type="button" onclick="window.CSCustomCart.exportDocx()" style="padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer">📝 ' + (ar ? 'تصدير Word (.docx)' : 'Export Word (.docx)') + '</button>'
-      + '<button type="button" onclick="window.CSCustomCart.copyAssignmentLink()" style="padding:8px 14px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:auto">🔗 ' + (ar ? 'نسخ رابط الواجب للطلاب' : 'Copy Student Assignment Link') + '</button>'
+      + '<button type="button" onclick="window.CSCustomCart.copyAssignmentLink()" style="padding:8px 14px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;margin-inline-start:auto">🔗 ' + (ar ? 'نسخ رابط الواجب للطلاب' : 'Copy Student Assignment Link') + '</button>'
       + '<button type="button" onclick="window.CSCustomCart.showQR()" style="padding:8px 12px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer" title="' + (ar ? 'رمز QR للطلاب' : 'Student QR Code') + '">📱 QR</button>'
       + '</div>'
       + '</div>';

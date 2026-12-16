@@ -102,6 +102,7 @@
       '      <h3 id="cs-ows-title">Worksheet</h3>',
       '    </div>',
       '    <div class="cs-offline-ws-actions">',
+      '      <button type="button" id="cs-ows-cbt-btn" class="btn primary cs-open-cbt-btn">💻 CBT</button>',
       '      <button type="button" id="cs-ows-toggle-key" class="btn ghost">👁 Show Answer Key</button>',
       '      <button type="button" id="cs-ows-print-btn" class="btn primary">🖨 Print / Save PDF</button>',
       '      <button type="button" id="cs-ows-close-btn" class="cs-ows-close" aria-label="Close">✕</button>',
@@ -239,12 +240,41 @@
     var titleEl = ov.querySelector('#cs-ows-title');
     var badgeEl = ov.querySelector('#cs-ows-badge');
     var bodyEl = ov.querySelector('#cs-ows-body');
+    var cbtBtn = ov.querySelector('#cs-ows-cbt-btn');
     var toggleBtn = ov.querySelector('#cs-ows-toggle-key');
     var printBtn = ov.querySelector('#cs-ows-print-btn');
 
     var docTitle = titleOverride || data.title || 'ClipSAT Worksheet';
     titleEl.textContent = docTitle;
     badgeEl.textContent = isAr ? 'ورقة عمل بدون إنترنت' : '100% OFFLINE PACKET';
+
+    var wsItems = [];
+    if (Array.isArray(data.questions) && data.questions.length) {
+      wsItems = data.questions;
+    } else {
+      (Array.isArray(data.sections) ? data.sections : []).forEach(function (sec) {
+        var list = sec.items || sec.problems || sec.questions || [];
+        list.forEach(function (it) { wsItems.push(Object.assign({}, it, { sectionTitle: sec.title || '' })); });
+      });
+    }
+    if (!wsItems.length && Array.isArray(data.pool)) wsItems = data.pool.slice(0, 30);
+    if (cbtBtn) {
+      cbtBtn.textContent = isAr ? '💻 حل في CBT' : '💻 Practice in CBT';
+      cbtBtn.style.display = wsItems.length ? '' : 'none';
+      cbtBtn.onclick = function () {
+        window.closeOfflineWorksheet();
+        if (typeof window.openCustomCBT === 'function') {
+          window.openCustomCBT({
+            title: docTitle,
+            trackId: data.track || window.CLIPSAT_TRACK || 'sat',
+            questions: wsItems.slice(0, 40),
+            lang: data.lang || (isAr ? 'ar' : 'en'),
+            practice: true,
+            source: 'offline-worksheet'
+          });
+        }
+      };
+    }
 
     function redraw() {
       toggleBtn.textContent = showKey

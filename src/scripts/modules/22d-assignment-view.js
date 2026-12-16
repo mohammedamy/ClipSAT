@@ -76,7 +76,7 @@ function render(){
     var figs=[], nMcq=0;
     var _loc = window.CSItemLocale;
     var _isAr = Boolean((_loc && _loc.isAr()) || (typeof _ttAr === 'function' && _ttAr(viewId)));
-    var h='<div class="cq-paper'+(examMode?' cs-av-exam-mode':'')+'"><div class="cq-head"><span>'+(customTitle?attr(customTitle):_tt('avTitle'))+'</span><span class="cq-meta">'+qs.length+' · '+_tt('questionsWord')+(minsParam?' · <span id="cs-av-timer">'+minsParam+':00</span>':'')+'</span></div>'
+    var h='<div class="cq-paper'+(examMode?' cs-av-exam-mode':'')+'"><div class="cq-head"><span>'+(customTitle?attr(customTitle):_tt('avTitle'))+'</span><span class="cq-meta">'+qs.length+' · '+_tt('questionsWord')+(minsParam?' · <span id="cs-av-timer">'+minsParam+':00</span>':'')+'</span><button type="button" id="cs-av-cbt-btn" class="cs-open-cbt-btn no-print">💻 '+(_isAr?'حل في محاكي CBT':'Take in CBT Mode')+'</button></div>'
       +'<p class="cq-msg">'+(examMode?(_isAr?'وضع الاختبار: اختر إجاباتك ثم اضغط «تسليم الواجب» لإظهار الدرجة والحلول.':'Exam Mode: select your answers, then click Submit Assignment to view your score and solutions.'):_tt('avIntro'))+'</p>';
     if(missing) h+='<p class="cq-msg cs-assign-missing">'+missing+' '+_tt('avMissing')+'</p>';
     var _LTR = _isAr ? ['أ', 'ب', 'ج', 'د', 'هـ', 'و'] : LTR;
@@ -124,6 +124,22 @@ function render(){
     if(examMode && nMcq) h+='<div style="text-align:center;margin:14px 0"><button type="button" id="cs-av-submit-btn" class="btn primary">'+(_isAr?'تسليم الواجب وإظهار الدرجة':'Submit Assignment & View Score')+'</button></div>';
     h+='<p class="cq-msg">'+_tt('avDone')+'</p></div>';
     box.innerHTML=h;
+    var avCbtBtn = box.querySelector('#cs-av-cbt-btn');
+    if (avCbtBtn) {
+      avCbtBtn.addEventListener('click', function () {
+        if (typeof window.openCustomCBT === 'function') {
+          window.openCustomCBT({
+            title: customTitle || _tt('avTitle'),
+            trackId: viewId || 'sat',
+            questions: qs,
+            minutes: minsParam || 0,
+            practice: !examMode,
+            lang: _isAr ? 'ar' : 'en',
+            source: 'assignment'
+          });
+        }
+      });
+    }
 
     var paper=box.querySelector('.cq-paper');
     function gradeExamMode(){

@@ -332,8 +332,8 @@ function _genTestOriginal(btn, optTrackId){
             + '<div class="problem-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px">'
             + '  <div style="display:flex;align-items:center;gap:6px"><span class="pn">'+(idx+1)+'</span>'
             + '  <span class="lvl '+qDiff+'">'+qDiff.charAt(0).toUpperCase()+qDiff.slice(1)+'</span>'
-            + (isIBTrack?'<span style="font-weight:700;font-size:.82rem;color:#1e293b">[Maximum mark: '+qMarks+']</span>':'')
-            + (isIBTrack&&q.paper?'<span style="font-size:.74rem;background:#eef2ff;color:#312e81;padding:2px 7px;border-radius:4px;border:1px solid #c7d2fe">'+esc(q.paper)+(q.ibSection?' · '+esc(q.ibSection):'')+'</span>':'')
+            + (isIBTrack?'<span style="font-weight:700;font-size:.82rem;color:var(--ink,#1e293b)">[Maximum mark: '+qMarks+']</span>':'')
+            + (isIBTrack&&q.paper?'<span class="cs-ib-paper-pill" style="font-size:.74rem;padding:2px 7px;border-radius:4px">'+esc(q.paper)+(q.ibSection?' · '+esc(q.ibSection):'')+'</span>':'')
             + '  </div>'
             + '  <span class="p-domain" style="font-size:.76rem;color:var(--muted,#64748b);background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px">'+esc(q.domain||q.topic||'Mathematics')+'</span>'
             + '</div>'
@@ -344,7 +344,7 @@ function _genTestOriginal(btn, optTrackId){
             + '</div>'
             + hintHtml
             + '<button type="button" class="sol-toggle" onclick="this.parentElement.classList.toggle(\'open\')"><span class="tw">▸</span> '+(isIBTrack?'Show Official IB Markscheme':(_useAr?'إظهار الحل':'Show solution'))+'</button>'
-            + '<div class="sol"><div class="sol-inner" style="padding:10px 14px;background:var(--paper-2,#f8fafc);border-radius:6px;border-left:3px solid var(--indigo,#1e3e70);margin-top:8px;white-space:pre-line"><strong>'+(isIBTrack?'Official IB Markscheme ['+qMarks+' marks]':(_useAr?'الإجابة':'Answer'))+ansLabel+':</strong><br>'+(_isVerbal ? _autoMath(solText) : _fmtBi(_autoMath(solText)))+'</div></div>'
+            + '<div class="sol"><div class="sol-inner" style="padding:10px 14px;background:var(--paper-2,#f8fafc);color:var(--ink,#0f172a);border-radius:6px;border-inline-start:3px solid var(--indigo,#1e3e70);margin-top:8px;white-space:pre-line"><strong>'+(isIBTrack?'Official IB Markscheme ['+qMarks+' marks]':(_useAr?'الإجابة':'Answer'))+ansLabel+':</strong><br>'+(_isVerbal ? _autoMath(solText) : _fmtBi(_autoMath(solText)))+'</div></div>'
             + '</div>';
 
           out.insertAdjacentHTML('beforeend', probHtml);
@@ -352,22 +352,38 @@ function _genTestOriginal(btn, optTrackId){
           var _tgAns = !isMCQ ? (_qCanonicalAns || (q.answer != null ? String(q.answer) : '')) : '';
           var _capFig = (_useAr && q.figure_ar) ? q.figure_ar : null;
           _csCaptureQ.push({
+            id: q.id || '',
             text: qText,
+            text_ar: q.text_ar || '',
             choices: isMCQ && q.choices ? qChoices.slice() : [],
+            choices_ar: (isMCQ && Array.isArray(q.choices_ar)) ? q.choices_ar.slice() : undefined,
             correctIndex: isMCQ && q.answer!=null ? q.answer : null,
+            answer: isMCQ && q.answer!=null ? q.answer : q.answer,
             type: isMCQ ? 'mcq' : (q.type === 'spr' ? 'spr' : 'frq'),
             points: qMarks,
+            marks: qMarks,
+            domain: q.domain || q.topic || '',
+            difficulty: qDiff || '',
+            calc: typeof q.calc === 'boolean' ? q.calc : undefined,
+            sprAnswer: q.sprAnswer != null ? String(q.sprAnswer) : undefined,
             ans: _tgAns,
             sol: solText,
+            sol_ar: q.sol_ar || '',
             figure: _capFig || (q.figure || q.fig || null),
-            figureHtml: _fHtml || null
+            figure_ar: q.figure_ar || null,
+            figureHtml: _fHtml || null,
+            parts: Array.isArray(q.parts) ? q.parts : undefined,
+            qc_col_a: q.qc_col_a,
+            qc_col_b: q.qc_col_b,
+            qc_col_a_ar: q.qc_col_a_ar,
+            qc_col_b_ar: q.qc_col_b_ar
           });
         });
 
         var ans=box.querySelector('.tg-ans');if(ans){ans.setAttribute('data-state','hidden');ans.textContent=_useAr?'إظهار جميع الإجابات':'Show all answers';}
         if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([out]).catch(function(){});
         out.scrollIntoView({behavior:'smooth',block:'nearest'});
-        if(pick.length) document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genTest-bank',title:'Generated test ('+trackId.toUpperCase()+')',trackId:trackId,questions:_csCaptureQ,outEl:out}}));
+        if(pick.length) document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genTest-bank',title:'Generated test ('+trackId.toUpperCase()+')',trackId:trackId,lang:_useAr?'ar':'en',questions:_csCaptureQ,outEl:out}}));
         return;
       }
     }

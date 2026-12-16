@@ -163,8 +163,11 @@ function showPracticeQuiz(ov, questions, origMistake){
           }, 'pq-' + current)
         : '';
       ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:24px 28px;max-width:580px;width:90%;margin:auto;position:relative" dir="' + (_isArUI ? 'rtl' : 'ltr') + '">'
-      + '<button onclick="document.getElementById(\'pq-overlay\').remove()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:4px" title="Close">&times;</button>'
-      + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">'
+      + '<div style="position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:6px">'
+      + '<button type="button" id="pq-open-cbt-btn" class="cs-open-cbt-btn" style="padding:4px 10px;font-size:.74rem">💻 ' + (_isArUI ? 'CBT' : 'CBT Mode') + '</button>'
+      + '<button onclick="document.getElementById(\'pq-overlay\').remove()" style="background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:4px" title="Close">&times;</button>'
+      + '</div>'
+      + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-inline-end:110px">'
       + '<span style="font-size:.78rem;color:var(--muted)">'+(_isArUI ? ('تدريب سريع &mdash; السؤال '+(current+1)+' من '+total) : ('Practice Quiz &mdash; Question '+(current+1)+' of '+total))+'</span>'
       + '<div style="flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden">'
       + '<div style="height:100%;width:'+pct+'%;background:var(--indigo)"></div></div>'
@@ -186,6 +189,36 @@ function showPracticeQuiz(ov, questions, origMistake){
       + pqHintHtml
       + '<div id="pq-feedback" style="min-height:24px"></div>'
       + '</div>';
+    var pqCbtBtn = ov.querySelector('#pq-open-cbt-btn');
+    if (pqCbtBtn) {
+      pqCbtBtn.addEventListener('click', function () {
+        var cbtQs = questions.map(function (it) {
+          var ansLetter = String(it.answer || '').trim().charAt(0).toUpperCase();
+          var ansIdx = Math.max(0, ['A', 'B', 'C', 'D', 'E'].indexOf(ansLetter));
+          return {
+            text: it.q || it.text || '',
+            text_ar: it.text_ar || '',
+            choices: Array.isArray(it.choices) ? it.choices.slice() : [],
+            choices_ar: Array.isArray(it.choices_ar) ? it.choices_ar.slice() : undefined,
+            answer: ansIdx,
+            sol: it.sol || it.explanation || '',
+            sol_ar: it.sol_ar || '',
+            domain: (origMistake && (origMistake.domain || origMistake.src)) || 'Practice'
+          };
+        });
+        ov.remove();
+        if (typeof window.openCustomCBT === 'function') {
+          window.openCustomCBT({
+            title: _isArUI ? 'تدريب سريع (CBT)' : 'Practice Quiz (CBT)',
+            trackId: window.CLIPSAT_TRACK || 'sat',
+            questions: cbtQs,
+            practice: true,
+            lang: _isArUI ? 'ar' : 'en',
+            source: 'ai-practice-quiz'
+          });
+        }
+      });
+    }
     /* Run MathJax twice: 80ms for DOM settle, 700ms safety net for slow init */
     (function(el){
       function _t(){ try{ if(window.MathJax){ if(typeof MathJax.typesetPromise==='function') MathJax.typesetPromise([el]).catch(function(){}); else if(typeof MathJax.typeset==='function') MathJax.typeset([el]); else setTimeout(_t,400); } else { setTimeout(_t,400); } }catch(e){} }
@@ -208,8 +241,8 @@ function showPracticeQuiz(ov, questions, origMistake){
       if(!btn) return;
       btn.onclick = null;
       btn.style.cursor = 'default';
-      if(l === correct) btn.style.background = '#dcfce7', btn.style.borderColor = '#16a34a';
-      else if(l === letter && !isRight) btn.style.background = '#fee2e2', btn.style.borderColor = '#dc2626';
+      if(l === correct) btn.classList.add('pq-opt-correct');
+      else if(l === letter && !isRight) btn.classList.add('pq-opt-wrong');
     });
 
     var _loc = window.CSItemLocale;

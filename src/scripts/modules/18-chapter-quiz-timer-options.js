@@ -156,6 +156,107 @@
   }
   window.ensureQuizAtEndOfLessons = ensureQuizAtEndOfLessons;
 
+  /* ── Universal CBT Bridge for ALL Generated Quizzes & Exams ── */
+  window.__csCBTQuizRegistry = window.__csCBTQuizRegistry || [];
+
+  function _parseQuizMinutes(raw) {
+    if (typeof raw === 'number' && isFinite(raw) && raw > 0) return Math.round(raw);
+    if (typeof raw !== 'string') return 0;
+    var hrM = raw.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hour)/i);
+    var minM = raw.match(/(\d+)\s*(?:m|min)/i);
+    var total = 0;
+    if (hrM) total += Math.round(parseFloat(hrM[1]) * 60);
+    if (minM) total += parseInt(minM[1], 10);
+    if (!total) {
+      var bare = parseInt(raw, 10);
+      if (isFinite(bare) && bare > 0 && bare <= 300) total = bare;
+    }
+    return total;
+  }
+
+  window.csLaunchRegisteredCBT = function (regId) {
+    var cfg = window.__csCBTQuizRegistry && window.__csCBTQuizRegistry[regId];
+    if (!cfg || !Array.isArray(cfg.questions) || !cfg.questions.length) return;
+    if (typeof window.openCustomCBT === 'function') {
+      window.openCustomCBT(cfg);
+    } else if (typeof window._ensureMockExam === 'function') {
+      window._ensureMockExam().then(function () {
+        if (typeof window.openCustomCBT === 'function') window.openCustomCBT(cfg);
+      });
+    }
+  };
+
+  function _injectCBTLaunchButton(detail) {
+    if (!detail || !detail.outEl || !Array.isArray(detail.questions) || !detail.questions.length) return;
+    var outEl = detail.outEl;
+    var ar = _isArTm();
+    var mins = _parseQuizMinutes(detail.minutes);
+    var isFullExam = /genFullExam/i.test(String(detail.source || ''));
+    if (!mins && detail.source === 'genChapterQuiz') {
+      var wrap = outEl.closest && outEl.closest('.ch-quiz-wrap');
+      var sel = wrap && wrap.querySelector('.cq-timer-sel');
+      var secs = sel ? parseInt(sel.value, 10) : 0;
+      if (secs > 0) mins = Math.max(1, Math.round(secs / 60));
+    }
+    var regId = window.__csCBTQuizRegistry.length;
+    window.__csCBTQuizRegistry.push({
+      title: detail.title || (ar ? 'اختبار مولّد' : 'Generated Quiz'),
+      trackId: detail.trackId || window.CLIPSAT_TRACK || 'sat',
+      questions: detail.questions,
+      minutes: mins,
+      practice: detail.practice != null ? Boolean(detail.practice) : (!isFullExam && mins <= 0),
+      lang: detail.lang || '',
+      source: detail.source || 'generated'
+    });
+
+    outEl.querySelectorAll('.cs-open-cbt-btn').forEach(function (oldBtn) { oldBtn.remove(); });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cs-open-cbt-btn no-print';
+    btn.setAttribute('data-cbt-reg', String(regId));
+    btn.title = ar ? 'افتح هذا الاختبار في محاكي الاختبار المحوسب CBT' : 'Take this generated quiz/exam in the interactive CBT Simulator';
+    btn.innerHTML = '💻 ' + (ar ? 'حل في محاكي CBT' : (isFullExam ? 'Take Exam in CBT Mode' : 'Open in CBT Mode'));
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      window.csLaunchRegisteredCBT(regId);
+    });
+
+    var cqHead = outEl.querySelector('.cq-head');
+    if (cqHead) {
+      var cqBtnGroup = cqHead.querySelector('div');
+      if (cqBtnGroup) cqBtnGroup.insertBefore(btn, cqBtnGroup.firstChild);
+      else cqHead.appendChild(btn);
+      return;
+    }
+    var tgHead = outEl.querySelector('.tg-head');
+    if (tgHead) {
+      tgHead.appendChild(btn);
+      return;
+    }
+    var fepActions = outEl.querySelector('.fep-actions-bar');
+    if (fepActions) {
+      fepActions.insertBefore(btn, fepActions.firstChild);
+      return;
+    }
+    var fepPaper = outEl.querySelector('.full-exam-paper');
+    if (fepPaper) {
+      var bar = document.createElement('div');
+      bar.className = 'fep-actions-bar cs-cbt-inject-bar no-print';
+      bar.appendChild(btn);
+      fepPaper.insertBefore(bar, fepPaper.firstChild);
+      return;
+    }
+    var fallbackBar = document.createElement('div');
+    fallbackBar.className = 'cs-cbt-inject-bar no-print';
+    fallbackBar.appendChild(btn);
+    outEl.insertBefore(fallbackBar, outEl.firstChild);
+  }
+
+  document.addEventListener('clipsat:quiz-ready', function (ev) {
+    if (ev && ev.detail) _injectCBTLaunchButton(ev.detail);
+  });
+
   /* Run on load + after every showView and goChapter (navigation) */
   function init() {
     ensureQuizAtEndOfLessons();

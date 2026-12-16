@@ -201,28 +201,35 @@
   --indigo: #132746;
   --indigo-2: #1E3E70;
   --indigo-soft: rgba(19, 39, 70, .06);
+  color-scheme: light;
   --amber: #9E6515;
   --amber-2: #B8781B;
+  --amber-bg: #FFFBEB;
   --amber-soft: rgba(158, 101, 21, .10);
   --amber-text: #8A550C;
   /* WCAG AA-compliant amber for reading text (5.6:1 on #FAF7F2) */
   --ok: #19633E;
   --teal: #0C7A6F;
-  --fig-bg: var(--paper);
-  --fig-border: var(--line);
-  --fig-ink: var(--ink);
-  --fig-muted: var(--muted);
-  --fig-grid: var(--grid);
-  --fig-indigo: var(--indigo);
-  --fig-indigo-2: var(--indigo-2);
-  --fig-indigo-soft: var(--indigo-soft);
-  --fig-indigo-fill2: rgba(30, 62, 112, .14);
-  --fig-amber: var(--amber-2);
-  --fig-amber-text: var(--amber-text);
-  --fig-amber-soft: var(--amber-soft);
-  --fig-teal: var(--teal);
+  --fig-bg: #FFFFFF;
+  --fig-bg-soft: #F8FAFC;
+  --fig-border: #CBD5E1;
+  --fig-ink: #0F172A;
+  --fig-muted: #475569;
+  --fig-grid: #DBE4F0;
+  --fig-indigo: #1D4ED8;
+  --fig-indigo-2: #2563EB;
+  --fig-indigo-soft: rgba(37, 99, 235, .10);
+  --fig-indigo-fill2: rgba(37, 99, 235, .17);
+  --fig-amber: #F59E0B;
+  --fig-amber-text: #B45309;
+  --fig-amber-soft: rgba(245, 158, 11, .16);
+  --fig-teal: #0D9488;
+  --fig-teal-soft: rgba(13, 148, 136, .14);
   --fig-purple: #7C3AED;
-  --fig-rose: #D94656;
+  --fig-rose: #E11D48;
+  --fig-cyan: #0284C7;
+  --fig-green: #059669;
+  --fig-red: #DC2626;
   --serif-display: 'Newsreader', 'Palatino Linotype', Palatino, Georgia, serif;
   --serif-body: 'Newsreader', Georgia, 'Iowan Old Style', serif;
   --sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -320,6 +327,7 @@ body.dark {
   --indigo-soft: rgba(96, 165, 250, .15);
   --amber: #FBBF24;
   --amber-2: #FDE68A;
+  --amber-bg: rgba(245, 158, 11, .16);
   --amber-text: #FBBF24;
   --amber-50: rgba(245, 158, 11, .14);
   --amber-soft: rgba(251, 191, 36, .15);
@@ -333,21 +341,24 @@ body.dark {
   --cd-green: #86EFAC;
   --emerald: #6ee7b7;
   --crimson: #fca5a5;
-  --fig-bg: var(--paper);
-  --fig-border: var(--line);
-  --fig-ink: var(--ink);
-  --fig-muted: var(--muted);
-  --fig-grid: var(--grid);
-  --fig-indigo: var(--indigo);
-  --fig-indigo-2: var(--indigo-2);
-  --fig-indigo-soft: var(--indigo-soft);
-  --fig-indigo-fill2: rgba(96, 165, 250, .22);
-  --fig-amber: var(--amber);
-  --fig-amber-text: var(--amber-text);
-  --fig-amber-soft: var(--amber-soft);
+  --fig-bg: #0F172A;
+  --fig-bg-soft: #1E293B;
+  --fig-border: #334155;
+  --fig-ink: #F1F5F9;
+  --fig-muted: #94A3B8;
+  --fig-grid: #1E293B;
+  --fig-indigo: #60A5FA;
+  --fig-indigo-2: #38BDF8;
+  --fig-indigo-soft: rgba(56, 189, 248, .14);
+  --fig-indigo-fill2: rgba(96, 165, 250, .24);
+  --fig-amber: #FBBF24;
+  --fig-amber-text: #FCD34D;
+  --fig-amber-soft: rgba(251, 191, 36, .18);
   --fig-teal: #2DD4BF;
+  --fig-teal-soft: rgba(45, 212, 191, .16);
   --fig-purple: #C084FC;
   --fig-rose: #FB7185;
+  --fig-cyan: #38BDF8;
   --fig-green: #34D399;
   --fig-red: #F87171;
   --elev-1: 0 1px 3px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .05);
@@ -3470,7 +3481,8 @@ body.dark .ex-challenge-card.is-solved {
   display: none;
   padding: 4px 18px 18px;
   border-top: 1px solid var(--paper-2);
-  background: #FCFDFF
+  background: var(--surface-2, #f8fafc);
+  color: var(--ink, #0f172a);
 }
 
 .problem.open .solution {
@@ -7521,7 +7533,8 @@ body.dark .ai-status.err {
 /* Figure container — background matches the figure SVG's own baked-in
      FIG_BG (#fbfcfe) so the wrapper reads as one seamless card in both
      themes, instead of the old generic #fafafa gray. */
-.mfig{margin:14px auto;width:fit-content;position:relative;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--fig-bg,var(--paper,#fbfcfe));box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.mfig{margin:14px auto;width:fit-content;position:relative;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--fig-border,var(--line));background:var(--fig-bg,#ffffff);box-shadow:0 2px 10px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04)}
+svg.mfig-svg{border-radius:10px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
 
 .mfig:has(table),
 .mfig:has(.mfig-table),
@@ -27523,6 +27536,1014 @@ body.dark .faq-item {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Universal "Open in CBT Mode" launch button across all quiz/exam generators ── */
+.cs-open-cbt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+.cs-open-cbt-btn:hover,
+.cs-open-cbt-btn:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.34);
+}
+.cs-open-cbt-btn:active {
+  transform: translateY(0);
+}
+.cs-cbt-inject-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cq-head .cs-open-cbt-btn,
+.tg-head .cs-open-cbt-btn {
+  padding: 5px 11px;
+  font-size: 0.78rem;
+}
+body.dark .cs-open-cbt-btn {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.32);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Custom Teacher Tool — High-Contrast Question Arrangement Arrows (Day & Night)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.cs-ps-swap,
+.cs-ps-mini-btn,
+.cs-ts-move-btn,
+.cs-cc-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1.5px solid #94a3b8;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.cs-ps-mini-btn:hover:not(:disabled),
+.cs-ts-move-btn:hover:not(:disabled),
+.cs-cc-arrow-btn:hover:not(:disabled) {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.cs-ps-mini-btn:focus-visible,
+.cs-ts-move-btn:focus-visible,
+.cs-cc-arrow-btn:focus-visible {
+  outline: 2.5px solid #2563eb;
+  outline-offset: 2px;
+}
+.cs-ps-mini-btn:disabled,
+.cs-ts-move-btn:disabled,
+.cs-cc-arrow-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.cs-ps-mini-btn.danger,
+.cs-cc-rm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1.5px solid #fca5a5;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cs-ps-mini-btn.danger:hover,
+.cs-cc-rm-btn:hover {
+  background: #fecaca;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+body.dark .cs-ps-swap,
+body.dark .cs-ps-mini-btn,
+body.dark .cs-ts-move-btn,
+body.dark .cs-cc-arrow-btn {
+  background: #1e293b;
+  border-color: #64748b;
+  color: #f8fafc;
+}
+body.dark .cs-ps-mini-btn:hover:not(:disabled),
+body.dark .cs-ts-move-btn:hover:not(:disabled),
+body.dark .cs-cc-arrow-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #93c5fd;
+  color: #ffffff;
+}
+body.dark .cs-ps-mini-btn.danger,
+body.dark .cs-cc-rm-btn {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+  color: #fecaca;
+}
+body.dark .cs-ps-mini-btn.danger:hover,
+body.dark .cs-cc-rm-btn:hover {
+  background: rgba(239, 68, 68, 0.38);
+  color: #ffffff;
+}
+body.hc .cs-ps-mini-btn,
+body.hc .cs-ts-move-btn,
+body.hc .cs-cc-arrow-btn {
+  border-width: 2px;
+  border-color: #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+}
+body.dark.hc .cs-ps-mini-btn,
+body.dark.hc .cs-ts-move-btn,
+body.dark.hc .cs-cc-arrow-btn {
+  border-width: 2px;
+  border-color: #f8fafc;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Custom Assessment Cart Modal (#cs-custom-cart-modal) — Full Day & Night Theme */
+.cs-cc-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 10005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.cs-cc-card {
+  background: var(--panel, #ffffff);
+  color: var(--ink, #0f172a);
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 14px;
+  padding: 22px 24px;
+  max-width: 860px;
+  width: 100%;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  font-family: var(--sans, system-ui, sans-serif);
+}
+.cs-cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cs-cc-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--indigo, #4f46e5);
+}
+.cs-cc-title {
+  margin: 2px 0 0;
+  font-size: 18px;
+  color: var(--ink, #1a1a2e);
+}
+.cs-cc-close {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--muted, #64748b);
+  padding: 2px 7px;
+}
+.cs-cc-close:hover {
+  color: var(--ink, #0f172a);
+  background: var(--paper-2, #f1f5f9);
+}
+.cs-cc-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 120px 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cs-cc-input {
+  padding: 7px 9px;
+  border: 1.5px solid var(--line, #cbd5e1);
+  border-radius: 8px;
+  font-size: 12.5px;
+  background: var(--paper, #ffffff);
+  color: var(--ink, #0f172a);
+}
+.cs-cc-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cs-cc-col-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink, #334155);
+  margin-bottom: 4px;
+}
+.cs-cc-col-label-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cs-cc-clear-btn {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 11.5px;
+  cursor: pointer;
+  font-weight: 700;
+}
+body.dark .cs-cc-clear-btn {
+  color: #fca5a5;
+}
+.cs-cc-list,
+.cs-cc-cart {
+  height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 8px;
+  background: var(--paper, #ffffff);
+  color: var(--ink, #0f172a);
+}
+.cs-cc-cart {
+  background: var(--paper-2, #f8fafc);
+}
+.cs-cc-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted, #64748b);
+  font-size: 12.5px;
+}
+.cs-cc-item {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--paper, #ffffff);
+  color: var(--ink, #0f172a);
+}
+.cs-cc-item.is-added {
+  background: #f0fdf4;
+}
+body.dark .cs-cc-item.is-added {
+  background: rgba(22, 163, 74, 0.16);
+}
+.cs-cc-item-body {
+  font-size: 12.5px;
+  line-height: 1.45;
+  flex: 1;
+  min-width: 0;
+}
+.cs-cc-item-meta {
+  margin-bottom: 3px;
+}
+.cs-cc-diff-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+body.dark .cs-cc-diff-badge {
+  background: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+}
+.cs-cc-dom-txt {
+  font-size: 10.5px;
+  color: var(--muted, #64748b);
+}
+.cs-cc-add-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #4f46e5;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-cc-add-btn.is-added {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #ffffff;
+}
+body.dark .cs-cc-add-btn:not(.is-added) {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.22);
+  color: #e0e7ff;
+}
+.cs-cc-cart-row {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink, #0f172a);
+}
+.cs-cc-cart-txt {
+  flex: 1;
+  min-width: 0;
+}
+.cs-cc-row-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  align-items: center;
+}
+.cs-cc-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cs-ts-heat-cell {
+  padding: 5px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--line, #cbd5e1);
+  color: #0f172a;
+}
+.cs-ts-heat-cell.is-low { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+.cs-ts-heat-cell.is-mid { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.cs-ts-heat-cell.is-high { background: #dcfce7; border-color: #86efac; color: #14532d; }
+body.dark .cs-ts-heat-cell.is-low { background: rgba(239, 68, 68, 0.22); border-color: #f87171; color: #fecaca; }
+body.dark .cs-ts-heat-cell.is-mid { background: rgba(245, 158, 11, 0.22); border-color: #fbbf24; color: #fde68a; }
+body.dark .cs-ts-heat-cell.is-high { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #bbf7d0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Universal Hints, Solutions & Feedback Contrast Guard (Day · Night · HC)
+   Eliminates white-on-white or low-contrast text everywhere on Web & App
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Chapter Practice-Problem Show Solution Button (.sol-btn) */
+.sol-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line, #cbd5e1);
+  background: var(--paper-2, #f1f5f9);
+  color: var(--indigo, #132746);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sol-btn:hover {
+  background: var(--indigo-soft, rgba(19, 39, 70, 0.08));
+  border-color: var(--indigo-2, #1e3e70);
+  color: var(--indigo, #132746);
+}
+.sol-btn:focus-visible {
+  outline: 2.5px solid var(--indigo, #1e3e70);
+  outline-offset: 2px;
+}
+body.dark .sol-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #93c5fd;
+}
+body.dark .sol-btn:hover {
+  background: #273449;
+  border-color: #60a5fa;
+  color: #dbeafe;
+}
+body.hc .sol-btn {
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+}
+body.dark.hc .sol-btn {
+  border: 2px solid #f8fafc;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* 2. Chapter & Worked-Example Solutions (.solution, .problem-sol, .we-solution-*) */
+.solution,
+.problem-sol,
+.we-solution-body,
+.sol-inner {
+  background: var(--surface-2, #f8fafc);
+  color: var(--ink, #0f172a);
+}
+.solution :where(p, div, span, li, strong, em, code),
+.problem-sol :where(p, div, span, li, strong, em, code),
+.we-solution-body :where(p, div, span, li, strong, em, code),
+.sol-inner :where(p, div, span, li, strong, em, code) {
+  color: inherit;
+}
+.solution .katex,
+.problem-sol .katex,
+.we-solution-body .katex,
+.sol-inner .katex,
+.cq-sol-box .katex,
+.cs-hint-tier .katex,
+.hint-tier .katex,
+.mock-res-feedback .katex,
+.fep-sol-block .katex,
+.mdeck-sol-box .katex,
+.cs-diag-sol-card .katex {
+  color: inherit;
+}
+body.dark .solution,
+body.dark .problem-sol,
+body.dark .we-solution-reveal > .solution,
+body.dark .we-solution-body,
+body.dark .sol-inner {
+  background: #162033;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+body.dark .we-solution-reveal > summary {
+  background: #1e293b;
+  color: #93c5fd;
+  border: 1px solid #334155;
+}
+body.dark .we-final-answer {
+  background: rgba(16, 185, 129, 0.16);
+  color: #d1fae5;
+  border-color: #34d399;
+}
+body.hc .solution,
+body.hc .problem-sol,
+body.hc .we-solution-body,
+body.hc .sol-inner {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #0f172a;
+}
+body.dark.hc .solution,
+body.dark.hc .problem-sol,
+body.dark.hc .we-solution-body,
+body.dark.hc .sol-inner {
+  background: #0b1120;
+  color: #ffffff;
+  border: 2px solid #f8fafc;
+}
+
+/* 3. Progressive Hints & Chapter Hint Disclosures (.cs-hint-*, .hint-tier*) */
+.hint-tier {
+  background: #fffbeb;
+  border: 1.5px dashed #d97706;
+  color: #1e293b;
+}
+.hint-tier-sum {
+  color: #92400e;
+}
+.hint-tier .cs-hint-body {
+  color: #1e293b;
+}
+.cs-hint-btn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #d97706;
+}
+.cs-hint-tier {
+  background: #fffbeb;
+  color: #1e293b;
+  border-inline-start-color: #d97706;
+}
+.cs-hint-tier-lbl {
+  color: #92400e;
+}
+.cs-hint-tier .cs-hint-body {
+  color: #1e293b;
+}
+body.dark .hint-tier,
+body.dark .cs-hint-tier {
+  background: #231d12;
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+body.dark .hint-tier-sum,
+body.dark .cs-hint-tier-lbl {
+  color: #fcd34d;
+}
+body.dark .hint-tier .cs-hint-body,
+body.dark .cs-hint-tier .cs-hint-body {
+  color: #fef3c7;
+}
+body.dark .cs-hint-btn {
+  background: #2a2112;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+body.dark .cs-hint-btn:hover {
+  background: #3a2d16;
+  color: #ffffff;
+}
+body.hc .hint-tier,
+body.hc .cs-hint-tier,
+body.hc .cs-hint-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #92400e;
+}
+body.hc .hint-tier-sum,
+body.hc .cs-hint-tier-lbl,
+body.hc .cs-hint-body {
+  color: #000000;
+}
+body.dark.hc .hint-tier,
+body.dark.hc .cs-hint-tier,
+body.dark.hc .cs-hint-btn {
+  background: #0b1120;
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+}
+body.dark.hc .hint-tier-sum,
+body.dark.hc .cs-hint-tier-lbl,
+body.dark.hc .cs-hint-body {
+  color: #ffffff;
+}
+
+/* 4. Chapter Quiz, Full Exam Paper & FRQ Solutions (.cq-sol-box, .fep-sol-block, .cs-chapter-frq-*) */
+.cq-sol-box {
+  background: #f8fafc;
+  color: #0f172a;
+}
+body.dark .cq-sol-box {
+  background: #162033;
+  color: #f1f5f9;
+  border-inline-start-color: #fbbf24;
+}
+body.hc .cq-sol-box {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #0f172a;
+}
+body.dark.hc .cq-sol-box {
+  background: #0b1120;
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+}
+
+.fep-sol-block {
+  background: #f0fdf4;
+  color: #0f172a;
+  border-inline-start: 4px solid #16a34a;
+}
+body.dark .fep-sol-block {
+  background: #11261e;
+  color: #ecfdf5;
+  border-inline-start-color: #34d399;
+}
+body.hc .fep-sol-block {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #14532d;
+}
+body.dark.hc .fep-sol-block {
+  background: #0b1120;
+  color: #ffffff;
+  border: 2px solid #4ade80;
+}
+
+.cs-chapter-frq-sol-body,
+.cs-chapter-frq-scheme {
+  color: var(--ink, #0f172a);
+}
+body.dark .cs-chapter-frq-sol-body,
+body.dark .cs-chapter-frq-scheme {
+  color: #f1f5f9;
+}
+
+.cs-ib-paper-pill {
+  background: #eef2ff;
+  color: #312e81;
+  border: 1px solid #c7d2fe;
+}
+body.dark .cs-ib-paper-pill {
+  background: rgba(99, 102, 241, 0.24);
+  color: #e0e7ff;
+  border-color: #818cf8;
+}
+
+/* 5. CBT & Mock Exam Feedback, Graded Choices, SPR Inputs, Review Alerts */
+.mock-res-feedback {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.mock-res-feedback.is-ok {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #14532d;
+}
+.mock-res-feedback.is-bad {
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  color: #7f1d1d;
+}
+.mock-res-feedback.is-info {
+  background: #eef2ff;
+  border: 1.5px solid #93c5fd;
+  color: #1e3a8a;
+}
+.mock-res-feedback.is-warn {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #78350f;
+}
+.mock-res-head {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+.mock-res-expl {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.2);
+  padding-top: 8px;
+  color: #0f172a;
+}
+.mock-res-expl-card {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.2);
+  background: #ffffff;
+  color: #0f172a;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.mock-res-expl-title {
+  font-weight: 700;
+  color: inherit;
+  margin-bottom: 6px;
+}
+body.dark .mock-res-feedback.is-ok {
+  background: #10281e;
+  border-color: #34d399;
+  color: #d1fae5;
+}
+body.dark .mock-res-feedback.is-bad {
+  background: #2b1318;
+  border-color: #f87171;
+  color: #fee2e2;
+}
+body.dark .mock-res-feedback.is-info {
+  background: #132240;
+  border-color: #60a5fa;
+  color: #dbeafe;
+}
+body.dark .mock-res-feedback.is-warn {
+  background: #281f0f;
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+body.dark .mock-res-expl {
+  border-top-color: rgba(248, 250, 252, 0.22);
+  color: #f8fafc;
+}
+body.dark .mock-res-expl-card {
+  border-top-color: rgba(248, 250, 252, 0.22);
+  background: #141b29;
+  color: #f8fafc;
+}
+body.hc .mock-res-feedback {
+  background: #ffffff;
+  color: #000000;
+  border-width: 2px;
+}
+body.hc .mock-res-expl,
+body.hc .mock-res-expl-card {
+  background: #ffffff;
+  color: #000000;
+}
+body.dark.hc .mock-res-feedback {
+  background: #0b1120;
+  color: #ffffff;
+  border-width: 2px;
+}
+body.dark.hc .mock-res-expl,
+body.dark.hc .mock-res-expl-card {
+  background: #0b1120;
+  color: #ffffff;
+}
+
+.mock-choice-row.cbt-choice-correct {
+  background: #f0fdf4 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+  font-weight: 700;
+}
+.mock-choice-row.cbt-choice-wrong {
+  background: #fef2f2 !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+}
+body.dark .mock-choice-row.cbt-choice-correct {
+  background: #112b20 !important;
+  border-color: #34d399 !important;
+  color: #d1fae5 !important;
+}
+body.dark .mock-choice-row.cbt-choice-wrong {
+  background: #2d1419 !important;
+  border-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+.mock-spr-input.cbt-spr-ok {
+  border-color: #16a34a !important;
+  background: #f0fdf4 !important;
+  color: #14532d !important;
+}
+.mock-spr-input.cbt-spr-bad {
+  border-color: #dc2626 !important;
+  background: #fef2f2 !important;
+  color: #7f1d1d !important;
+}
+.mock-spr-input.cbt-spr-info {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  color: #1e3a8a !important;
+}
+body.dark .mock-spr-input.cbt-spr-ok {
+  border-color: #34d399 !important;
+  background: #112b20 !important;
+  color: #ecfdf5 !important;
+}
+body.dark .mock-spr-input.cbt-spr-bad {
+  border-color: #f87171 !important;
+  background: #2d1419 !important;
+  color: #fee2e2 !important;
+}
+body.dark .mock-spr-input.cbt-spr-info {
+  border-color: #60a5fa !important;
+  background: #132240 !important;
+  color: #dbeafe !important;
+}
+.cbt-footer-check-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  background: #eef2ff;
+  color: #1e3a8a;
+  border-color: #93c5fd;
+}
+body.dark .cbt-footer-check-btn {
+  background: #172554;
+  color: #bfdbfe;
+  border-color: #60a5fa;
+}
+.cbt-pal-swatch-unans {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--paper, #ffffff);
+  border: 1.5px solid var(--line, #cbd5e1);
+  display: inline-block;
+}
+.cbt-status-badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.cbt-status-badge.is-ok { background: #dcfce7; color: #14532d; }
+.cbt-status-badge.is-warn { background: #fef3c7; color: #92400e; }
+.cbt-status-badge.is-flag { background: #fef2f2; color: #991b1b; }
+body.dark .cbt-status-badge.is-ok { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+body.dark .cbt-status-badge.is-warn { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+body.dark .cbt-status-badge.is-flag { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+
+.cbt-review-alert {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.cbt-review-alert.is-ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+.cbt-review-alert.is-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+body.dark .cbt-review-alert.is-ok { background: #10281e; border-color: #34d399; color: #d1fae5; }
+body.dark .cbt-review-alert.is-warn { background: #281f0f; border-color: #fbbf24; color: #fef3c7; }
+
+/* 6. Interactive Activities, Practice Quiz, Mistake Deck, Twin Problems & Diagnostics */
+body.dark .ix-sb-res.ok {
+  background: #10281e;
+  color: #bbf7d0;
+  border-color: #34d399;
+}
+body.dark .ix-sb-res.no {
+  background: #2b1318;
+  color: #fecaca;
+  border-color: #f87171;
+}
+body.dark .ix-num-hint,
+body.dark .ix-gp-hint {
+  background: #231d12;
+  color: #fef3c7;
+  border-color: #f59e0b;
+}
+body.dark .ix-num-sol,
+body.dark .ix-cat-sol,
+body.dark .ix-gp-sol,
+body.dark .ix-se-sol {
+  color: #f1f5f9;
+}
+body.dark .ix-num-inp.ok {
+  background: #10281e;
+  color: #ecfdf5;
+  border-color: #34d399;
+}
+body.dark .ix-num-inp.bad {
+  background: #2b1318;
+  color: #fee2e2;
+  border-color: #f87171;
+}
+body.dark .cs-diag-sol-card {
+  background: #141b29;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+body.dark .cs-diag-sol-expl {
+  background: #1a2438;
+  color: #e2e8f0;
+}
+body.dark .cs-diag-sol-badge.correct,
+body.dark .text-correct {
+  color: #86efac;
+}
+body.dark .cs-diag-sol-badge.incorrect,
+body.dark .text-incorrect {
+  color: #fca5a5;
+}
+
+.pq-opt-correct,
+.mdeck-opt.is-correct {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+.pq-opt-wrong,
+.mdeck-opt.is-wrong {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+}
+body.dark .pq-opt-correct,
+body.dark .mdeck-opt.is-correct {
+  background: #112b20 !important;
+  border-color: #34d399 !important;
+  color: #d1fae5 !important;
+}
+body.dark .pq-opt-wrong,
+body.dark .mdeck-opt.is-wrong {
+  background: #2d1419 !important;
+  border-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+
+.mdeck-card-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #e0e7ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.mdeck-box-badge {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+}
+.mdeck-box-badge.is-ok { background: #dcfce7; color: #14532d; }
+.mdeck-box-badge.is-bad { background: #fee2e2; color: #991b1b; }
+.mdeck-prev-err {
+  font-size: 0.76rem;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+.mdeck-verdict {
+  padding: 10px 14px;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+.mdeck-verdict.is-ok { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+.mdeck-verdict.is-bad { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+body.dark .mdeck-card-badge { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; }
+body.dark .mdeck-box-badge { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+body.dark .mdeck-box-badge.is-ok { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+body.dark .mdeck-box-badge.is-bad { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+body.dark .mdeck-prev-err { background: #2b1318; border-color: #f87171; color: #fecaca; }
+body.dark .mdeck-verdict.is-ok { background: #10281e; border-color: #34d399; color: #d1fae5; }
+body.dark .mdeck-verdict.is-bad { background: #2b1318; border-color: #f87171; color: #fee2e2; }
+body.dark .mdeck-sol-box { background: #162033 !important; color: #f1f5f9 !important; }
+
+.cs-twin-hint-btn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cs-twin-hint-item {
+  padding: 7px 11px;
+  margin-top: 5px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  color: #78350f;
+}
+body.dark .cs-twin-hint-btn {
+  background: #2a2112;
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+body.dark .cs-twin-hint-item {
+  background: #231d12;
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+body.dark .cs-twin-sol {
+  background: #162033 !important;
+  color: #f1f5f9 !important;
+}
+
+/* 7. Formula Reference Booklets & Qiyas Quantitative Comparison Cards in Dark Mode */
+body.dark .fep-ref-sheet {
+  background: #141b29 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.dark .fep-ref-sheet > summary {
+  color: #e2e8f0 !important;
+}
+body.dark .fep-ref-sheet > div {
+  color: #e2e8f0 !important;
+}
+body.dark .fep-ref-sheet > div > div {
+  background: #1b2538 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.dark .qiyas-qc-box {
+  background: #141b29 !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+body.dark .qiyas-qc-box > div > div:first-child {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+body.dark .qiyas-qc-box [dir="rtl"],
+body.dark .qiyas-qc-box [dir="ltr"] {
+  color: #f1f5f9 !important;
+}
+
 
 
 

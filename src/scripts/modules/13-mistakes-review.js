@@ -183,12 +183,12 @@ window.launchAdaptiveMistakeDeck = function(opts){
     ov.innerHTML = '<div class="m-deck-card" style="background:var(--panel,#fff);border-radius:16px;padding:24px 26px;max-width:600px;width:94%;margin:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
       + '<button onclick="window._closeMqReview&&window._closeMqReview()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted)" title="Close">&times;</button>'
       + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
-      + '  <span style="font-size:.76rem;font-weight:800;color:var(--indigo,#1e3a6e);background:#e0e7ff;padding:3px 10px;border-radius:999px">' + (isArDeck ? ('بطاقة ' + (idx + 1) + ' من ' + stack.length) : ('Card ' + (idx + 1) + ' of ' + stack.length)) + '</span>'
-      + '  <span id="mdeck-box-badge" style="font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#b45309">' + (isArDeck ? ('صندوق لايتنر ' + box + '/4') : ('Leitner Box ' + box + '/4')) + '</span>'
+      + '  <span class="mdeck-card-badge">' + (isArDeck ? ('بطاقة ' + (idx + 1) + ' من ' + stack.length) : ('Card ' + (idx + 1) + ' of ' + stack.length)) + '</span>'
+      + '  <span id="mdeck-box-badge" class="mdeck-box-badge">' + (isArDeck ? ('صندوق لايتنر ' + box + '/4') : ('Leitner Box ' + box + '/4')) + '</span>'
       + (m.domain ? '<span style="font-size:.74rem;color:var(--muted)">&middot; ' + escHtml(m.domain) + '</span>' : '')
       + '</div>'
       + '<div style="font-size:.98rem;line-height:1.65;margin:0 0 14px;color:var(--ink,#0f172a);font-weight:500">' + _wm(m.q || (isArDeck ? '(نص السؤال)' : '(Question text)')) + '</div>'
-      + '<div style="font-size:.76rem;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:6px 10px;margin-bottom:12px">'
+      + '<div class="mdeck-prev-err">'
       + '  ⚠️ ' + (isArDeck ? ('إجابة خاطئة سابقة (اخترت: <strong>' + _wm(m.wrong || '؟') + '</strong>) — أعد الحل أدناه:') : ('Previously missed (you picked: <strong>' + _wm(m.wrong || '?') + '</strong>) — Re-solve below:'))
       + '</div>'
       + '<div id="mdeck-choices" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">'
@@ -203,7 +203,7 @@ window.launchAdaptiveMistakeDeck = function(opts){
       + hintHtml
       + '<div id="mdeck-after" style="display:none;margin-top:12px">'
       + '  <div id="mdeck-verdict" style="padding:10px 14px;border-radius:9px;margin-bottom:10px;font-size:.88rem"></div>'
-      + (m.sol ? '<div class="mdeck-sol-box" style="padding:10px 14px;border-radius:8px;background:var(--paper-2,#f8fafc);border-inline-start:3.5px solid var(--indigo,#1e3a6e);font-size:.85rem;line-height:1.55;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>' + (isArDeck ? 'الحل النموذجي:' : 'Worked Solution:') + '</strong>' + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to worked solution"><span>🔊</span></button>') + '</div><div>' + _wm(m.sol) + '</div></div>' : '')
+      + (m.sol ? '<div class="mdeck-sol-box" style="padding:10px 14px;border-radius:8px;background:var(--paper-2,#f8fafc);color:var(--ink,#0f172a);border-inline-start:3.5px solid var(--indigo,#1e3a6e);font-size:.85rem;line-height:1.55;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>' + (isArDeck ? 'الحل النموذجي:' : 'Worked Solution:') + '</strong>' + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to worked solution"><span>🔊</span></button>') + '</div><div>' + _wm(m.sol) + '</div></div>' : '')
       + '  <div style="display:flex;gap:8px;flex-wrap:wrap">'
       + '    <button type="button" onclick="window._mdeckNext()" style="flex:1;padding:10px 16px;background:var(--indigo,#1e3a6e);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700">' + (idx + 1 < stack.length ? (isArDeck ? 'البطاقة التالية ←' : 'Next Card &rarr;') : (isArDeck ? 'إنهاء الجلسة ✓' : 'Finish Session ✓')) + '</button>'
       + (window.STANDALONE_ANDROID ? '' : '    <button type="button" onclick="window.mqStillUnsure()" style="padding:10px 14px;background:var(--paper-2,#f1f5f9);color:var(--ink);border:1px solid var(--line,#cbd5e1);border-radius:8px;cursor:pointer;font-weight:600">' + (isArDeck ? '🔄 5 أسئلة مشابهة بالذكاء الاصطناعي' : '🔄 5 Similar AI Questions') + '</button>')
@@ -226,11 +226,9 @@ window.launchAdaptiveMistakeDeck = function(opts){
         btnEl.onclick = null;
         btnEl.style.cursor = 'default';
         if(bi === deckQ.ansIdx){
-          btnEl.style.background = '#dcfce7';
-          btnEl.style.borderColor = '#16a34a';
+          btnEl.classList.add('is-correct');
         } else if(bi === chosenIdx && !isRight){
-          btnEl.style.background = '#fee2e2';
-          btnEl.style.borderColor = '#dc2626';
+          btnEl.classList.add('is-wrong');
         }
       });
 
@@ -249,23 +247,18 @@ window.launchAdaptiveMistakeDeck = function(opts){
       var badgeEl = document.getElementById('mdeck-box-badge');
       if(badgeEl){
         badgeEl.textContent = (isArDeck ? ('صندوق لايتنر ' + newBox + '/4') : ('Leitner Box ' + newBox + '/4'));
-        badgeEl.style.background = isRight ? '#dcfce7' : '#fee2e2';
-        badgeEl.style.color = isRight ? '#15803d' : '#b91c1c';
+        badgeEl.classList.remove('is-ok', 'is-bad');
+        badgeEl.classList.add(isRight ? 'is-ok' : 'is-bad');
       }
 
       var verdictEl = document.getElementById('mdeck-verdict');
       if(verdictEl){
+        verdictEl.className = 'mdeck-verdict ' + (isRight ? 'is-ok' : 'is-bad');
         if(isRight){
-          verdictEl.style.background = '#f0fdf4';
-          verdictEl.style.border = '1px solid #bbf7d0';
-          verdictEl.style.color = '#14532d';
           verdictEl.innerHTML = isArDeck
             ? ('<strong>✓ إجابة صحيحة!</strong> ' + (hintsUsed > 0 ? ('تم الحل بـ ' + hintsUsed + ' تلميح — مجدول للمراجعة في الصندوق ' + newBox + '.') : ('تمت الترقية إلى <strong>صندوق لايتنر ' + newBox + '</strong>!')))
             : ('<strong>✓ Correct!</strong> ' + (hintsUsed > 0 ? ('Solved with ' + hintsUsed + ' hint' + (hintsUsed > 1 ? 's' : '') + ' — scheduled for verification review in Box ' + newBox + '.') : ('Promoted to <strong>Leitner Box ' + newBox + '</strong>!')));
         } else {
-          verdictEl.style.background = '#fef2f2';
-          verdictEl.style.border = '1px solid #fecaca';
-          verdictEl.style.color = '#7f1d1d';
           verdictEl.innerHTML = isArDeck
             ? ('<strong>✗ ليست دقيقة.</strong> الإجابة الصحيحة: <strong>' + _wm(m.right) + '</strong>. أُبقيت في <strong>الصندوق 1</strong> للتثبيت الفوري.')
             : ('<strong>✗ Not quite.</strong> Correct answer: <strong>' + _wm(m.right) + '</strong>. Kept in <strong>Box 1</strong> for immediate reinforcement.');

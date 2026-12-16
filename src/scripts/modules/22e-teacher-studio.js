@@ -1512,14 +1512,16 @@
       if (cartEl) {
         cartEl.innerHTML = _questions.length ? _questions.map(function (q, idx) {
           var txt = (window.CSItemLocale ? window.CSItemLocale.text(q) : '') || q.text || q.q || '';
+          var isFirst = idx === 0;
+          var isLast = idx === _questions.length - 1;
           return '<div class="cs-ts-qitem">'
             + '<div style="flex:1;min-width:0"><strong>#' + (idx + 1) + '</strong> ' + renderMathHtml(String(txt).slice(0, 110)) + '</div>'
-            + '<div style="display:flex;gap:3px;flex-shrink:0">'
-            + '<button type="button" class="cs-ps-mini-btn" data-mv="-1" data-i="' + idx + '">↑</button>'
-            + '<button type="button" class="cs-ps-mini-btn" data-mv="1" data-i="' + idx + '">↓</button>'
-            + '<button type="button" class="cs-ps-mini-btn danger" data-rm="' + idx + '">✕</button>'
+            + '<div style="display:flex;gap:4px;flex-shrink:0">'
+            + '<button type="button" class="cs-ps-mini-btn cs-ts-move-btn" data-mv="-1" data-i="' + idx + '" title="' + (ar ? 'نقل للأعلى' : 'Move up') + '" aria-label="' + (ar ? 'نقل السؤال للأعلى' : 'Move question up') + '"' + (isFirst ? ' disabled' : '') + '>↑</button>'
+            + '<button type="button" class="cs-ps-mini-btn cs-ts-move-btn" data-mv="1" data-i="' + idx + '" title="' + (ar ? 'نقل للأسفل' : 'Move down') + '" aria-label="' + (ar ? 'نقل السؤال للأسفل' : 'Move question down') + '"' + (isLast ? ' disabled' : '') + '>↓</button>'
+            + '<button type="button" class="cs-ps-mini-btn danger" data-rm="' + idx + '" title="' + (ar ? 'حذف' : 'Remove') + '" aria-label="' + (ar ? 'حذف السؤال' : 'Remove question') + '">✕</button>'
             + '</div></div>';
-        }).join('') : '<div style="padding:18px;text-align:center;color:#64748b">' + (ar ? 'اختر أسئلة أو استخدم التعبئة التلقائية.' : 'Add questions from the bank or click Auto-Fill.') + '</div>';
+        }).join('') : '<div style="padding:18px;text-align:center;color:var(--muted,#64748b)">' + (ar ? 'اختر أسئلة أو استخدم التعبئة التلقائية.' : 'Add questions from the bank or click Auto-Fill.') + '</div>';
         cartEl.querySelectorAll('[data-mv]').forEach(function (b) {
           b.addEventListener('click', function () {
             var i = parseInt(b.getAttribute('data-i'), 10), d = parseInt(b.getAttribute('data-mv'), 10);
@@ -1650,7 +1652,7 @@
           for (var q = 1; q <= st.maxQ; q++) {
             var m = st.itemMissCounts[q] || 0;
             var rate = Math.round((1 - m / st.totalStudents) * 100);
-            heat += '<div style="padding:5px;border-radius:6px;text-align:center;border:1px solid #cbd5e1;background:' + (rate < 50 ? '#fee2e2' : rate < 75 ? '#fef3c7' : '#dcfce7') + '"><strong>Q' + q + '</strong><div style="font-size:11px">' + rate + '% ✓</div></div>';
+            heat += '<div class="cs-ts-heat-cell ' + (rate < 50 ? 'is-low' : rate < 75 ? 'is-mid' : 'is-high') + '"><strong>Q' + q + '</strong><div style="font-size:11px">' + rate + '% ✓</div></div>';
           }
           outBox.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;text-align:center">'
             + '<div class="cs-ts-stat"><strong>' + st.totalStudents + '</strong><span>' + (ar ? 'الطلاب' : 'Students') + '</span></div>'

@@ -17,27 +17,68 @@
   /* declared on window (not a local var) so both this closure and the private
      renderMathFigure/renderGeom2D/renderGeom3D/etc. closure elsewhere in this
      script can see the same palette without needing a second declaration. */
-  window.FIG_INDIGO = 'var(--fig-indigo, var(--indigo, #1E3A6E))';
-  window.FIG_INDIGO2 = 'var(--fig-indigo-2, var(--indigo-2, #2B5BA8))';
-  window.FIG_INDIGO_FILL = 'var(--fig-indigo-soft, var(--indigo-soft, rgba(30,58,110,0.08)))';
-  window.FIG_INDIGO_FILL2 = 'var(--fig-indigo-fill2, rgba(43,91,168,0.16))';
-  window.FIG_AMBER = 'var(--fig-amber, var(--amber-2, #C8902A))';
-  window.FIG_AMBER_TEXT = 'var(--fig-amber-text, var(--amber-text, #8A6017))';
-  window.FIG_AMBER_FILL = 'var(--fig-amber-soft, var(--amber-soft, rgba(200,144,42,0.16)))';
-  window.FIG_TEAL = 'var(--fig-teal, var(--teal, #0e9f8f))';
+  window.FIG_INDIGO = 'var(--fig-indigo, var(--indigo, #1D4ED8))';
+  window.FIG_INDIGO2 = 'var(--fig-indigo-2, var(--indigo-2, #2563EB))';
+  window.FIG_INDIGO_FILL = 'var(--fig-indigo-soft, var(--indigo-soft, rgba(37,99,235,0.10)))';
+  window.FIG_INDIGO_FILL2 = 'var(--fig-indigo-fill2, rgba(37,99,235,0.17))';
+  window.FIG_AMBER = 'var(--fig-amber, var(--amber-2, #F59E0B))';
+  window.FIG_AMBER_TEXT = 'var(--fig-amber-text, var(--amber-text, #B45309))';
+  window.FIG_AMBER_FILL = 'var(--fig-amber-soft, var(--amber-soft, rgba(245,158,11,0.16)))';
+  window.FIG_TEAL = 'var(--fig-teal, var(--teal, #0D9488))';
+  window.FIG_TEAL_FILL = 'var(--fig-teal-soft, rgba(13,148,136,0.14))';
   window.FIG_GREEN = 'var(--fig-green, #059669)';
-  window.FIG_RED = 'var(--fig-red, #dc2626)';
-  window.FIG_INK = 'var(--fig-ink, var(--ink, #0E1726))';
-  window.FIG_MUTED = 'var(--fig-muted, var(--muted, #5a6577))';
-  window.FIG_GRID = 'var(--fig-grid, var(--grid, #c9d4e8))';
-  window.FIG_BORDER = 'var(--fig-border, var(--line, #dde4f0))';
-  window.FIG_BG = 'var(--fig-bg, var(--paper, #fbfcfe))';
-  window.FIG_SERIES = [window.FIG_INDIGO2, window.FIG_AMBER, window.FIG_TEAL, 'var(--fig-purple, #8B5CF6)', 'var(--fig-rose, #DB5C6B)'];
+  window.FIG_RED = 'var(--fig-red, #DC2626)';
+  window.FIG_INK = 'var(--fig-ink, var(--ink, #0F172A))';
+  window.FIG_MUTED = 'var(--fig-muted, var(--muted, #475569))';
+  window.FIG_GRID = 'var(--fig-grid, var(--grid, #DBE4F0))';
+  window.FIG_BORDER = 'var(--fig-border, var(--line, #CBD5E1))';
+  window.FIG_BG = 'var(--fig-bg, var(--paper, #FFFFFF))';
+  window.FIG_SERIES = [
+    window.FIG_INDIGO2,
+    window.FIG_AMBER,
+    window.FIG_TEAL,
+    'var(--fig-purple, #7C3AED)',
+    'var(--fig-rose, #E11D48)',
+    'var(--fig-cyan, #0284C7)'
+  ];
   var FIG_INDIGO = window.FIG_INDIGO, FIG_INDIGO2 = window.FIG_INDIGO2, FIG_INDIGO_FILL = window.FIG_INDIGO_FILL,
     FIG_INDIGO_FILL2 = window.FIG_INDIGO_FILL2, FIG_AMBER = window.FIG_AMBER, FIG_AMBER_TEXT = window.FIG_AMBER_TEXT,
-    FIG_AMBER_FILL = window.FIG_AMBER_FILL, FIG_TEAL = window.FIG_TEAL, FIG_GREEN = window.FIG_GREEN, FIG_RED = window.FIG_RED, FIG_INK = window.FIG_INK,
+    FIG_AMBER_FILL = window.FIG_AMBER_FILL, FIG_TEAL = window.FIG_TEAL, FIG_TEAL_FILL = window.FIG_TEAL_FILL,
+    FIG_GREEN = window.FIG_GREEN, FIG_RED = window.FIG_RED, FIG_INK = window.FIG_INK,
     FIG_MUTED = window.FIG_MUTED, FIG_GRID = window.FIG_GRID, FIG_BORDER = window.FIG_BORDER, FIG_BG = window.FIG_BG,
     FIG_SERIES = window.FIG_SERIES;
+
+  function _svgBadgeText(x, y, text, opts) {
+    opts = opts || {};
+    var txt = String(text == null ? '' : text);
+    if (!txt) return '';
+    var fs = opts.fs || 9.5;
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || FIG_INK;
+    var stroke = opts.stroke || FIG_BORDER;
+    var bg = opts.bg || FIG_BG;
+    var padX = opts.padX != null ? opts.padX : 4.5;
+    var padY = opts.padY != null ? opts.padY : 2.2;
+    var w = Math.max(14, txt.length * fs * 0.60 + padX * 2);
+    var h = fs + padY * 2;
+    var rx = anchor === 'middle' ? (x - w / 2) : (anchor === 'end' ? (x - w) : x);
+    var tx = anchor === 'middle' ? x : (anchor === 'end' ? (x - padX) : (x + padX));
+    if (opts.minX != null && rx < opts.minX) {
+      var shiftL = opts.minX - rx;
+      rx += shiftL; tx += shiftL;
+    }
+    if (opts.maxX != null && rx + w > opts.maxX) {
+      var shiftR = (rx + w) - opts.maxX;
+      rx -= shiftR; tx -= shiftR;
+    }
+    var ry = y - h / 2;
+    if (opts.minY != null && ry < opts.minY) { ry = opts.minY; y = ry + h / 2; }
+    if (opts.maxY != null && ry + h > opts.maxY) { ry = opts.maxY - h; y = ry + h / 2; }
+    var out = '<rect x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + bg + '" fill-opacity="0.95" stroke="' + stroke + '" stroke-width="0.95"/>';
+    out += '<text data-fig-badge="1" x="' + tx.toFixed(1) + '" y="' + (y + fs * 0.34).toFixed(1) + '" font-size="' + fs + '" font-weight="' + (opts.weight || '700') + '" fill="' + fill + '" text-anchor="' + anchor + '">' + esc(txt) + '</text>';
+    return out;
+  }
+  window._svgBadgeText = _svgBadgeText;
 
   var _SUPERS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', '/': 'ᐟ', 'a': 'ᵃ', 'b': 'ᵇ', 'c': 'ᶜ', 'd': 'ᵈ', 'e': 'ᵉ', 'f': 'ᶠ', 'g': 'ᵍ', 'h': 'ʰ', 'i': 'ⁱ', 'j': 'ʲ', 'k': 'ᵏ', 'l': 'ˡ', 'm': 'ᵐ', 'n': 'ⁿ', 'o': 'ᵒ', 'p': 'ᵖ', 'r': 'ʳ', 's': 'ˢ', 't': 'ᵗ', 'u': 'ᵘ', 'v': 'ᵛ', 'w': 'ʷ', 'x': 'ˣ', 'y': 'ʸ', 'z': 'ᶻ' };
   var _SUBS = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '⁶', '7': '⁷', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ' };
@@ -154,27 +195,33 @@
     if (!title) return '';
     var clean = _stripFigDebugSuffix(String(title).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim());
     if (!clean || _GENERIC_FIG_TITLE_RE.test(clean)) return '';
-    while (clean.length > 46 && clean.indexOf(' — ') !== -1) {
+    while (clean.length > 42 && clean.indexOf(' — ') !== -1) {
       clean = clean.slice(clean.indexOf(' — ') + 3).trim();
     }
-    var mFs = Math.max(11.4, maxFs || 12.2);
-    var availW = W - 18;
-    var estW = clean.length * mFs * 0.54;
-    if (estW > availW * 1.18) {
-      var maxChars = Math.max(18, Math.floor(availW / (11.2 * 0.54)) - 1);
-      clean = clean.slice(0, maxChars).trim() + '…';
+    var mFs = Math.max(9.6, Math.min(11.8, maxFs || 11.2));
+    var minFs = 8.6;
+    var availW = Math.max(120, W - 20);
+    var charFactor = 0.60;
+    var fs = Math.min(mFs, availW / Math.max(1, clean.length * charFactor));
+    if (fs < minFs) {
+      fs = minFs;
+      var maxChars = Math.max(16, Math.floor(availW / (minFs * charFactor)) - 1);
+      if (clean.length > maxChars) {
+        clean = clean.slice(0, maxChars).replace(/[\s,;:–—-]+$/, '').trim() + '…';
+      }
     }
-    var fs = Math.max(11.2, Math.min(mFs, availW / (clean.length * 0.54)));
-    var fitAttr = (clean.length * fs * 0.54 > availW) ? (' textLength="' + Math.round(availW) + '" lengthAdjust="spacingAndGlyphs"') : '';
-    return '<text x="' + (W / 2) + '" y="' + (y || 16) + '" font-size="' + fs.toFixed(1) + '" font-weight="bold" fill="' + (fill || FIG_INK) + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3.2" stroke-linejoin="round"' + fitAttr + '>' + esc(clean) + '</text>';
+    var estW = clean.length * fs * charFactor;
+    var fitAttr = (estW > availW) ? (' textLength="' + Math.round(availW) + '" lengthAdjust="spacingAndGlyphs"') : '';
+    var ty = Math.max(13, y || 15);
+    return '<text x="' + (W / 2) + '" y="' + ty + '" font-size="' + fs.toFixed(1) + '" font-weight="700" fill="' + (fill || FIG_INK) + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3.2" stroke-linejoin="round"' + fitAttr + '>' + esc(clean) + '</text>';
   }
   window._svgTitle = _svgTitle;
 
   function _clampLabelX(x, text, fs, anchor, minX, maxX) {
     var clean = String(text || '').replace(/&amp;/g, '&');
-    var estW = clean.length * (fs || 9.5) * 0.55;
-    var lo = minX != null ? minX : 6;
-    var hi = maxX != null ? maxX : 314;
+    var estW = clean.length * (fs || 9.5) * 0.60;
+    var lo = minX != null ? minX : 8;
+    var hi = maxX != null ? maxX : 312;
     if (anchor === 'middle') {
       return Math.max(lo + estW / 2, Math.min(hi - estW / 2, x));
     } else if (anchor === 'end') {
@@ -886,8 +933,13 @@
       fig.xrange = fig.xrange || [abDomain[0] - 1, abDomain[1] + 1];
       fig.shade = [{ fn: fig.fns[0], fn2: fig.fns[1], x1: abDomain[0], x2: abDomain[1] }];
     } else if (t === 'triangle') {
+      if (!fig.vertices && Array.isArray(fig.coords) && fig.coords.length >= 3) fig.vertices = fig.coords.slice();
+      if (!fig.labels && Array.isArray(fig.verts) && fig.verts.length >= 3) fig.labels = fig.verts.slice();
       if (!fig.sides && Array.isArray(fig.side_labels)) fig.sides = fig.side_labels.slice();
       if (fig.right === undefined && fig.right_angle_at != null) fig.right = fig.right_angle_at;
+      if (fig.right === undefined && fig.right_angle != null && typeof fig.right_angle === 'number') fig.right = fig.right_angle;
+      if (fig.rightAt === undefined && typeof fig.rightAngleAt === 'string') fig.rightAt = fig.rightAngleAt;
+      if (fig.rightAt === undefined && typeof fig.rightAngle === 'string') fig.rightAt = fig.rightAngle;
       if (!fig.angles && Array.isArray(fig.angle_marks) && fig.angle_marks.length) {
         var angArr = ['', '', ''];
         fig.angle_marks.forEach(function (am) {
@@ -1043,6 +1095,7 @@
     var mult = norm < 1.35 ? 1 : (norm < 2.25 ? 2 : (norm < 3.6 ? 2.5 : (norm < 7.2 ? 5 : 10)));
     return Math.round(mult * mag * 1e9) / 1e9;
   }
+  window._niceLatticeStep = _niceLatticeStep;
 
   function _computeSvgSquareLattice(xl, yl, maxPlotW, maxPlotH, opts) {
     var x0 = (xl && isFinite(+xl[0])) ? +xl[0] : -5;
@@ -1163,9 +1216,12 @@
       if (isCoordGraph) {
         coordXl = fig.xrange || fig.xRange || fig.xlim || fig.xLim || (fig.xmin != null && fig.xmax != null ? [fig.xmin, fig.xmax] : [-5, 5]);
         coordYl = fig.yrange || fig.yRange || fig.ylim || fig.yLim || (fig.ymin != null && fig.ymax != null ? [fig.ymin, fig.ymax] : [-5, 5]);
-        var basePadL0 = 42, basePadR0 = 26;
+        var rawMaxYAbs = Math.max(Math.abs(coordYl[0] || 0), Math.abs(coordYl[1] || 0));
+        var estYTxtLen = String(Math.round(rawMaxYAbs * 10) / 10).length + (coordYl[0] < 0 ? 1 : 0);
+        var basePadL0 = Math.max(42, Math.min(62, estYTxtLen * 5.6 + 18));
+        var basePadR0 = Math.max(28, String(fig.xlabel || 'x').length * 5.8 + 18);
         coordPadT = fig.title ? 34 : 22;
-        coordPadB = 28;
+        coordPadB = 30;
         var capPlotW = +fig.w > 120 ? Math.max(180, +fig.w - basePadL0 - basePadR0) : 276;
         var capPlotH = +fig.h > 120 ? Math.max(150, +fig.h - coordPadT - coordPadB) : 236;
         coordLat = _computeSvgSquareLattice(coordXl, coordYl, capPlotW, capPlotH, { xStep: fig.xStep, yStep: fig.yStep });
@@ -1346,48 +1402,70 @@
         s += '<line x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + padT.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.25" marker-end="url(#arr2)"/>';
         s += '<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M1,1 L5,3 L1,5 Z" fill="' + FIG_INK + '"/></marker><marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="2" orient="auto"><path d="M1,5 L3,1 L5,5 Z" fill="' + FIG_INK + '"/></marker></defs>';
         /* 4. Tick labels */
+        var xAxisLbl = String(fig.xlabel || 'x');
+        var yAxisLbl = String(fig.ylabel || 'y');
+        var xLblX = _clampLabelX(xRight + 7, xAxisLbl, 10.5, 'start', padL + 10, W - 5);
+        var xLblY = Math.max(padT + 10, Math.min(plotH - 6, oy + 4));
+        var yLblX = _clampLabelX(ox + 6, yAxisLbl, 10.5, 'start', 6, W - 6);
+        var yLblY = Math.max(fig.title ? 28 : 13, padT - 5);
         var seedBoxes = [
-          { x1: xRight + 2, x2: xRight + 18, y1: oy - 8, y2: oy + 6 },
-          { x1: ox + 2, x2: ox + 16, y1: padT - 16, y2: padT - 2 }
+          { x1: xLblX - 3, x2: xLblX + xAxisLbl.length * 6.5 + 3, y1: xLblY - 11, y2: xLblY + 4 },
+          { x1: yLblX - 3, x2: yLblX + yAxisLbl.length * 6.5 + 3, y1: yLblY - 11, y2: yLblY + 4 }
         ];
-        if (fig.title) seedBoxes.push({ x1: 8, x2: W - 8, y1: 2, y2: 22 });
-        s += '<g font-size="8.5" font-weight="500" fill="' + FIG_MUTED + '" text-anchor="middle">';
+        if (fig.title) seedBoxes.push({ x1: 8, x2: W - 8, y1: 2, y2: 24 });
+        var xTickY = (oy + 14 > plotH - 4) ? (oy - 6) : (oy + 13);
+        s += '<g font-size="8.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">';
         var lastTickPxX = -1e9;
         for (var ktx = Math.ceil(xl[0] / stepX - 1e-9); ktx <= Math.floor(xl[1] / stepX + 1e-9); ktx++) {
           var tx = Math.round(ktx * stepX * 1e6) / 1e6;
           if (Math.abs(tx) < 1e-9) continue;
           var tpx = padL + (tx - xl[0]) * sx;
-          if (tpx < padL + 6 || tpx > xRight - 6 || (tpx - lastTickPxX) < 22) continue;
-          s += '<line x1="' + tpx.toFixed(1) + '" y1="' + (oy - 3).toFixed(1) + '" x2="' + tpx.toFixed(1) + '" y2="' + (oy + 3).toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.75"/>';
-          var skipTx = cleanPts.some(function (cp) { return cp.label && Math.abs(cp.x - tx) < stepX * 0.08 && Math.abs(cp.y) < stepY * 0.08; });
-          if (!skipTx) {
-            var txStr = String(tx);
-            var txW = txStr.length * 5.2 + 4;
-            seedBoxes.push({ x1: tpx - txW / 2, x2: tpx + txW / 2, y1: oy + 2, y2: oy + 16 });
-            s += '<text x="' + tpx.toFixed(1) + '" y="' + (oy + 13).toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5" stroke-linejoin="round">' + esc(txStr) + '</text>';
+          var txStr = String(tx);
+          var txHalfW = txStr.length * 2.9 + 3;
+          if (tpx - txHalfW < padL + 2 || tpx + txHalfW > xRight - 10 || Math.abs(tpx - ox) < txHalfW + 8 || (tpx - lastTickPxX) < Math.max(22, txHalfW * 2 + 6)) continue;
+          s += '<line x1="' + tpx.toFixed(1) + '" y1="' + (oy - 3).toFixed(1) + '" x2="' + tpx.toFixed(1) + '" y2="' + (oy + 3).toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.8"/>';
+          var txBox = { x1: tpx - txHalfW, x2: tpx + txHalfW, y1: xTickY - 9, y2: xTickY + 2 };
+          var hitsXDot = cleanPts.some(function (cp) {
+            var cpx = padL + (cp.x - xl[0]) * sx, cpy = padT + (yl[1] - cp.y) * sy;
+            return cpx >= txBox.x1 - 7 && cpx <= txBox.x2 + 7 && cpy >= txBox.y1 - 7 && cpy <= txBox.y2 + 7;
+          });
+          var hitsXSeed = seedBoxes.some(function (sb) {
+            return Math.min(txBox.x2, sb.x2) > Math.max(txBox.x1, sb.x1) - 2 && Math.min(txBox.y2, sb.y2) > Math.max(txBox.y1, sb.y1) - 1;
+          });
+          if (!hitsXDot && !hitsXSeed) {
+            seedBoxes.push(txBox);
+            s += '<text x="' + tpx.toFixed(1) + '" y="' + xTickY.toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(txStr) + '</text>';
             lastTickPxX = tpx;
           }
         }
-        s += '</g><g font-size="8.5" font-weight="500" fill="' + FIG_MUTED + '" text-anchor="end">';
+        s += '</g><g font-size="8.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="end">';
         var lastTickPyY = 1e9;
         for (var kty = Math.ceil(yl[0] / stepY - 1e-9); kty <= Math.floor(yl[1] / stepY + 1e-9); kty++) {
           var ty = Math.round(kty * stepY * 1e6) / 1e6;
           if (Math.abs(ty) < 1e-9) continue;
           var tpy = padT + (yl[1] - ty) * sy;
-          if (tpy < padT + 6 || tpy > yBot - 6 || Math.abs(lastTickPyY - tpy) < 16) continue;
-          s += '<line x1="' + (ox - 3).toFixed(1) + '" y1="' + tpy.toFixed(1) + '" x2="' + (ox + 3).toFixed(1) + '" y2="' + tpy.toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.75"/>';
-          var skipTy = cleanPts.some(function (cp) { return cp.label && Math.abs(cp.y - ty) < stepY * 0.08 && Math.abs(cp.x) < stepX * 0.08; });
-          if (!skipTy) {
-            var tyStr = String(ty);
-            var tyW = tyStr.length * 5.2 + 5;
-            seedBoxes.push({ x1: ox - 5 - tyW, x2: ox - 2, y1: tpy - 5, y2: tpy + 5 });
-            s += '<text x="' + (ox - 5).toFixed(1) + '" y="' + (tpy + 3).toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5" stroke-linejoin="round">' + esc(tyStr) + '</text>';
+          if (tpy < padT + 9 || tpy > yBot - 8 || Math.abs(tpy - oy) < 13 || Math.abs(lastTickPyY - tpy) < 17) continue;
+          s += '<line x1="' + (ox - 3).toFixed(1) + '" y1="' + tpy.toFixed(1) + '" x2="' + (ox + 3).toFixed(1) + '" y2="' + tpy.toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.8"/>';
+          var tyStr = String(ty);
+          var tyW = tyStr.length * 5.6 + 5;
+          var tyAnchorX = Math.max(tyW + 4, ox - 5);
+          var tyBox = { x1: tyAnchorX - tyW, x2: tyAnchorX + 1, y1: tpy - 6, y2: tpy + 5 };
+          var hitsYDot = cleanPts.some(function (cp) {
+            var cpx = padL + (cp.x - xl[0]) * sx, cpy = padT + (yl[1] - cp.y) * sy;
+            return cpx >= tyBox.x1 - 7 && cpx <= tyBox.x2 + 7 && cpy >= tyBox.y1 - 7 && cpy <= tyBox.y2 + 7;
+          });
+          var hitsYSeed = seedBoxes.some(function (sb) {
+            return Math.min(tyBox.x2, sb.x2) > Math.max(tyBox.x1, sb.x1) - 2 && Math.min(tyBox.y2, sb.y2) > Math.max(tyBox.y1, sb.y1) - 1;
+          });
+          if (!hitsYDot && !hitsYSeed) {
+            seedBoxes.push(tyBox);
+            s += '<text x="' + tyAnchorX.toFixed(1) + '" y="' + (tpy + 3).toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(tyStr) + '</text>';
             lastTickPyY = tpy;
           }
         }
         s += '</g>';
-        s += '<text x="' + (xRight + 8).toFixed(1) + '" y="' + (oy + 4).toFixed(1) + '" font-size="11" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2">' + esc(fig.xlabel || 'x') + '</text>';
-        s += '<text x="' + (ox + 6).toFixed(1) + '" y="' + (padT - 6) + '" font-size="11" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2">' + esc(fig.ylabel || 'y') + '</text>';
+        s += '<text x="' + xLblX.toFixed(1) + '" y="' + xLblY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(xAxisLbl) + '</text>';
+        s += '<text x="' + yLblX.toFixed(1) + '" y="' + yLblY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(yAxisLbl) + '</text>';
         /* 5. Reference lines & asymptotes (lines drawn before curves/labels) */
         if (fig.asymptoteX != null) {
           var axPx = padL + (fig.asymptoteX - xl[0]) * sx;
@@ -1561,22 +1639,47 @@
       }
       /* ── triangle ── */
       else if (fig.type === 'triangle') {
-        var verts = fig.vertices;
+        var verts = fig.vertices || fig.coords;
         if ((!Array.isArray(verts) || verts.length < 3) && Array.isArray(fig.A) && Array.isArray(fig.B) && Array.isArray(fig.C)) {
           verts = [fig.A, fig.B, fig.C];
         }
         var hasNamedC90 = (fig.angleC === '90°' || fig.angleC === '90');
-        var triLabels = Array.isArray(fig.labels) ? fig.labels.slice() : ((fig.labels && typeof fig.labels === 'object' && (fig.labels.A || fig.labels.B || fig.labels.C)) ? [fig.labels.A || 'A', fig.labels.B || 'B', fig.labels.C || 'C'] : (hasNamedC90 ? ['C', 'A', 'B'] : ['B', 'C', 'A']));
-        var triSides = Array.isArray(fig.sides) ? fig.sides.slice() : ((fig.sides && typeof fig.sides === 'object') ? [fig.sides.c || fig.sides.ab, fig.sides.a || fig.sides.bc, fig.sides.b || fig.sides.ac] : ((fig.labels && typeof fig.labels === 'object' && !Array.isArray(fig.labels)) ? [fig.labels.bc || fig.b, fig.labels.ac || fig.c, fig.labels.ab || fig.a] : (fig.labelA || fig.labelB || fig.labelC || fig.a || fig.b || fig.c ? [fig.labelB || fig.b, fig.labelC || fig.c, fig.labelA || fig.a] : [])));
+        var triLabels = Array.isArray(fig.labels) ? fig.labels.slice()
+          : (Array.isArray(fig.verts) ? fig.verts.slice()
+            : ((fig.labels && typeof fig.labels === 'object' && (fig.labels.A || fig.labels.B || fig.labels.C))
+              ? [fig.labels.A || 'A', fig.labels.B || 'B', fig.labels.C || 'C']
+              : (hasNamedC90 ? ['C', 'A', 'B'] : ['B', 'C', 'A'])));
+        var triSides;
+        if (Array.isArray(fig.sides)) {
+          triSides = fig.sides.slice();
+        } else if (fig.sides && typeof fig.sides === 'object') {
+          triSides = ['', '', ''];
+          for (var esi = 0; esi < 3; esi++) {
+            var eaL = String(triLabels[esi] || '').replace(/[^a-zA-Z]/g, '').toLowerCase();
+            var ebL = String(triLabels[(esi + 1) % 3] || '').replace(/[^a-zA-Z]/g, '').toLowerCase();
+            var oppL = String(triLabels[(esi + 2) % 3] || '').replace(/[^a-zA-Z]/g, '').toLowerCase();
+            triSides[esi] = fig.sides[eaL + ebL] || fig.sides[ebL + eaL] || fig.sides[oppL] || '';
+          }
+          if (!triSides[0] && !triSides[1] && !triSides[2]) {
+            triSides = [fig.sides.c || fig.sides.ab, fig.sides.a || fig.sides.bc, fig.sides.b || fig.sides.ac];
+          }
+        } else if (fig.labels && typeof fig.labels === 'object' && !Array.isArray(fig.labels)) {
+          triSides = [fig.labels.bc || fig.b, fig.labels.ac || fig.c, fig.labels.ab || fig.a];
+        } else if (fig.labelA || fig.labelB || fig.labelC || fig.a || fig.b || fig.c) {
+          triSides = [fig.labelB || fig.b, fig.labelC || fig.c, fig.labelA || fig.a];
+        } else {
+          triSides = [];
+        }
         var triRight = fig.right;
         if (triRight === undefined && fig.rightAngle !== undefined && typeof fig.rightAngle === 'number') triRight = fig.rightAngle;
         if (triRight === undefined && hasNamedC90) triRight = 0;
-        if (triRight === undefined && fig.rightAt !== undefined) {
-          var rIdxByLbl = triLabels.indexOf(fig.rightAt);
+        var rightNameStr = fig.rightAt || fig.rightAngleAt || (typeof fig.rightAngle === 'string' ? fig.rightAngle : undefined);
+        if (triRight === undefined && rightNameStr !== undefined) {
+          var rIdxByLbl = triLabels.indexOf(rightNameStr);
           if (rIdxByLbl >= 0) triRight = rIdxByLbl;
-          else if (fig.rightAt === 'A') triRight = 0;
-          else if (fig.rightAt === 'B') triRight = 1;
-          else if (fig.rightAt === 'C') triRight = 2;
+          else if (rightNameStr === 'A') triRight = 0;
+          else if (rightNameStr === 'B') triRight = 1;
+          else if (rightNameStr === 'C') triRight = 2;
         }
         if (!Array.isArray(verts) || verts.length < 3) {
           var sNum0 = parseFloat(String(triSides[0] || '').replace(/[^0-9.]/g, '')) || 0;
@@ -1620,7 +1723,7 @@
             }
           }
         }
-        var pad3 = 32;
+        var pad3 = 36;
         /* if an exterior-angle construction is requested, its extension point(s)
            must be included in the bbox BEFORE scaling, or the auxiliary ray gets
            clipped off canvas. Computed in DATA space, same as the vertices. */
@@ -1640,24 +1743,20 @@
         var minx2 = Math.min.apply(null, bboxPts.map(function (p) { return p[0]; })), maxx2 = Math.max.apply(null, bboxPts.map(function (p) { return p[0]; }));
         var miny2 = Math.min.apply(null, bboxPts.map(function (p) { return p[1]; })), maxy2 = Math.max.apply(null, bboxPts.map(function (p) { return p[1]; }));
         var sc3 = Math.min((W - 2 * pad3) / (maxx2 - minx2 || 1), (H - 2 * pad3) / (maxy2 - miny2 || 1));
-        var toS = function (v) { return [(v[0] - minx2) * sc3 + pad3, H - (v[1] - miny2) * sc3 - pad3]; };
+        var spanW3 = (maxx2 - minx2) * sc3, spanH3 = (maxy2 - miny2) * sc3;
+        var offX3 = (W - spanW3) / 2, offY3 = (H - spanH3) / 2;
+        var toS = function (v) { return [(v[0] - minx2) * sc3 + offX3, H - ((v[1] - miny2) * sc3 + offY3)]; };
         var p0 = toS(verts[0]), p1 = toS(verts[1]), p2 = toS(verts[2]);
-        var pts3 = [p0, p1, p2].map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
-        s += '<polygon points="' + pts3 + '" fill="' + FIG_INDIGO_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
-        /* exterior-angle construction: a dashed auxiliary ray plus the resulting
-           exterior angle, marked and labelled. 'side' extends an existing side
-           past a vertex (classic exterior-angle-theorem figure); 'parallel'
-           draws a line through a vertex parallel to the OPPOSITE side (always
-           horizontal here, since every triangle in this schema has its base
-           v0-v1 laid horizontal by construction) — the alternate-interior-angle
-           proof of the same theorem. */
+        var pts3 = [p0, p1, p2].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+        s += '<defs><linearGradient id="triFillG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + FIG_INDIGO2 + '" stop-opacity="0.16"/><stop offset="100%" stop-color="' + FIG_TEAL + '" stop-opacity="0.10"/></linearGradient></defs>';
+        s += '<polygon points="' + pts3 + '" fill="url(#triFillG)" stroke="' + FIG_INDIGO + '" stroke-width="2.2" stroke-linejoin="round"/>';
+        /* exterior-angle construction */
         if (fig.ext_angle) {
           var eaP = [p0, p1, p2];
           if (fig.ext_angle.mode === 'side') {
             var atP = eaP[fig.ext_angle.at], throughOther = eaP[fig.ext_angle.at === 2 ? (fig.ext_angle.from === 0 ? 1 : 0) : (fig.ext_angle.at === 0 ? 1 : 2)];
             var extScreen = toS(extDataPts[0]);
-            s += '<line x1="' + atP[0].toFixed(1) + '" y1="' + atP[1].toFixed(1) + '" x2="' + extScreen[0].toFixed(1) + '" y2="' + extScreen[1].toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="5,3"/>';
-            /* exterior-angle arc: between the extension ray and the side NOT used to extend */
+            s += '<line x1="' + atP[0].toFixed(1) + '" y1="' + atP[1].toFixed(1) + '" x2="' + extScreen[0].toFixed(1) + '" y2="' + extScreen[1].toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.5" stroke-dasharray="5,3"/>';
             var thirdIdx = 3 - fig.ext_angle.at - fig.ext_angle.from;
             var thirdP = eaP[thirdIdx];
             var vA = [extScreen[0] - atP[0], extScreen[1] - atP[1]], vB = [thirdP[0] - atP[0], thirdP[1] - atP[1]];
@@ -1666,55 +1765,39 @@
             var arR = 16, sA = atP[0] + arR * Math.cos(angA), sY = atP[1] + arR * Math.sin(angA);
             var eA = atP[0] + arR * Math.cos(angB), eY = atP[1] + arR * Math.sin(angB);
             var crossD = vA[0] / lA * vB[1] / lB - vA[1] / lA * vB[0] / lB, sweepD = crossD > 0 ? 1 : 0;
-            s += '<path d="M' + sA.toFixed(1) + ',' + sY.toFixed(1) + ' A' + arR + ',' + arR + ' 0 0,' + sweepD + ' ' + eA.toFixed(1) + ',' + eY.toFixed(1) + '" fill="none" stroke="' + FIG_AMBER + '" stroke-width="1.3"/>';
+            s += '<path d="M' + atP[0].toFixed(1) + ',' + atP[1].toFixed(1) + ' L' + sA.toFixed(1) + ',' + sY.toFixed(1) + ' A' + arR + ',' + arR + ' 0 0,' + sweepD + ' ' + eA.toFixed(1) + ',' + eY.toFixed(1) + ' Z" fill="' + FIG_AMBER_FILL + '"/>';
+            s += '<path d="M' + sA.toFixed(1) + ',' + sY.toFixed(1) + ' A' + arR + ',' + arR + ' 0 0,' + sweepD + ' ' + eA.toFixed(1) + ',' + eY.toFixed(1) + '" fill="none" stroke="' + FIG_AMBER + '" stroke-width="1.6"/>';
             var diffD = angB - angA; while (diffD > Math.PI) diffD -= 2 * Math.PI; while (diffD < -Math.PI) diffD += 2 * Math.PI;
             var midD = angA + (crossD > 0 ? 1 : -1) * Math.abs(diffD) / 2;
-            s += '<text x="' + (atP[0] + (arR + 11) * Math.cos(midD)).toFixed(1) + '" y="' + (atP[1] + (arR + 11) * Math.sin(midD) + 3).toFixed(1) + '" font-size="9" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle">' + (fig.ext_angle.label || '?') + '</text>';
+            s += '<text x="' + _clampLabelX(atP[0] + (arR + 13) * Math.cos(midD), String(fig.ext_angle.label || '?'), 9.5, 'middle', 8, W - 8).toFixed(1) + '" y="' + Math.max(13, Math.min(H - 6, atP[1] + (arR + 13) * Math.sin(midD) + 3)).toFixed(1) + '" font-size="9.5" font-weight="700" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(fig.ext_angle.label || '?') + '</text>';
           } else if (fig.ext_angle.mode === 'parallel') {
             var e1 = toS(extDataPts[0]), e2 = toS(extDataPts[1]);
-            s += '<line x1="' + e1[0].toFixed(1) + '" y1="' + e1[1].toFixed(1) + '" x2="' + e2[0].toFixed(1) + '" y2="' + e2[1].toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="5,3"/>';
+            s += '<line x1="' + e1[0].toFixed(1) + '" y1="' + e1[1].toFixed(1) + '" x2="' + e2[0].toFixed(1) + '" y2="' + e2[1].toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.5" stroke-dasharray="5,3"/>';
             var atPp = eaP[fig.ext_angle.at];
-            s += '<text x="' + atPp[0].toFixed(1) + '" y="' + (atPp[1] - 10).toFixed(1) + '" font-size="9" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle">' + (fig.ext_angle.label || '?') + '</text>';
+            s += '<text x="' + atPp[0].toFixed(1) + '" y="' + (atPp[1] - 11).toFixed(1) + '" font-size="9.5" font-weight="700" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(fig.ext_angle.label || '?') + '</text>';
           }
         }
-        /* right angle */
+        /* right angle square with crisp colored corner accent */
         if (triRight !== undefined) {
           var ri = triRight, rv = [p0, p1, p2][ri], others = [[p0, p1, p2][(ri + 1) % 3], [p0, p1, p2][(ri + 2) % 3]];
           var v1 = [others[0][0] - rv[0], others[0][1] - rv[1]], v2 = [others[1][0] - rv[0], others[1][1] - rv[1]];
           var l1 = Math.sqrt(v1[0] * v1[0] + v1[1] * v1[1]) || 1, l2 = Math.sqrt(v2[0] * v2[0] + v2[1] * v2[1]) || 1;
-          var u1 = [v1[0] / l1 * 10, v1[1] / l1 * 10], u2 = [v2[0] / l2 * 10, v2[1] / l2 * 10];
-          s += '<polyline points="' + (rv[0] + u1[0]).toFixed(1) + ',' + (rv[1] + u1[1]).toFixed(1) + ' ' + (rv[0] + u1[0] + u2[0]).toFixed(1) + ',' + (rv[1] + u1[1] + u2[1]).toFixed(1) + ' ' + (rv[0] + u2[0]).toFixed(1) + ',' + (rv[1] + u2[1]).toFixed(1) + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="1.5"/>';
+          var sqSz = Math.min(12, Math.max(8, Math.min(l1, l2) * 0.22));
+          var u1 = [v1[0] / l1 * sqSz, v1[1] / l1 * sqSz], u2 = [v2[0] / l2 * sqSz, v2[1] / l2 * sqSz];
+          var rq1 = (rv[0] + u1[0]).toFixed(1) + ',' + (rv[1] + u1[1]).toFixed(1);
+          var rq2 = (rv[0] + u1[0] + u2[0]).toFixed(1) + ',' + (rv[1] + u1[1] + u2[1]).toFixed(1);
+          var rq3 = (rv[0] + u2[0]).toFixed(1) + ',' + (rv[1] + u2[1]).toFixed(1);
+          s += '<polygon points="' + rv[0].toFixed(1) + ',' + rv[1].toFixed(1) + ' ' + rq1 + ' ' + rq2 + ' ' + rq3 + '" fill="' + FIG_TEAL_FILL + '" stroke="none"/>';
+          s += '<polyline points="' + rq1 + ' ' + rq2 + ' ' + rq3 + '" fill="none" stroke="' + FIG_TEAL + '" stroke-width="1.7" stroke-linejoin="round"/>';
         }
-        /* equal-side tick marks (optional list of side indices, mirrors the geometry_2d schema) */
+        /* equal-side tick marks */
         (fig.equal_sides || []).forEach(function (si) {
           var pts9 = [p0, p1, p2], a9 = pts9[si % 3], b9 = pts9[(si + 1) % 3];
           var mx9 = (a9[0] + b9[0]) / 2, my9 = (a9[1] + b9[1]) / 2;
           var ang9 = Math.atan2(b9[1] - a9[1], b9[0] - a9[0]), perp9 = ang9 + Math.PI / 2, t9 = 5;
-          s += '<line x1="' + (mx9 + Math.cos(perp9) * t9).toFixed(1) + '" y1="' + (my9 + Math.sin(perp9) * t9).toFixed(1) + '" x2="' + (mx9 - Math.cos(perp9) * t9).toFixed(1) + '" y2="' + (my9 - Math.sin(perp9) * t9).toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.4"/>';
+          s += '<line x1="' + (mx9 + Math.cos(perp9) * t9).toFixed(1) + '" y1="' + (my9 + Math.sin(perp9) * t9).toFixed(1) + '" x2="' + (mx9 - Math.cos(perp9) * t9).toFixed(1) + '" y2="' + (my9 - Math.sin(perp9) * t9).toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.6"/>';
         });
-        /* vertex labels */
-        var cx3 = (p0[0] + p1[0] + p2[0]) / 3, cy3 = (p0[1] + p1[1] + p2[1]) / 3;
-        (triLabels || []).forEach(function (lbl, i) {
-          if (!lbl) return;
-          var pt = [p0, p1, p2][i], dx = pt[0] - cx3, dy = pt[1] - cy3, len = Math.sqrt(dx * dx + dy * dy) || 1;
-          var vx = _clampLabelX(pt[0] + dx / len * 15, String(lbl), 11.5, 'middle', 8, W - 8);
-          var vy = Math.max(14, Math.min(H - 6, pt[1] + dy / len * 15 + 4));
-          s += '<text x="' + vx.toFixed(1) + '" y="' + vy.toFixed(1) + '" font-size="11.5" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(lbl) + '</text>';
-        });
-        /* side labels */
-        (triSides || []).forEach(function (side, i) {
-          if (!side) return;
-          var pts4 = [p0, p1, p2], a = pts4[i], b = pts4[(i + 1) % 3];
-          var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-          var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
-          var nx = -dy / len * 14, ny = dx / len * 14;
-          if ((mx + nx - cx3) * nx + (my + ny - cy3) * ny < 0) { nx = -nx; ny = -ny; }
-          var fmtS = _formatMathLabel(side);
-          var sxL = _clampLabelX(mx + nx, fmtS, 10, 'middle', 8, W - 8);
-          var syL = Math.max(14, Math.min(H - 6, my + ny + 3));
-          s += '<text x="' + sxL.toFixed(1) + '" y="' + syL.toFixed(1) + '" font-size="10" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(fmtS) + '</text>';
-        });
-        /* angle arcs with labels */
+        /* angle arcs with colored translucent wedges & collision-safe labels */
         var placedTriAngs = [];
         (triAngles || []).forEach(function (ang, i) {
           if (!ang) return;
@@ -1724,24 +1807,56 @@
           var l1 = Math.sqrt(v1[0] * v1[0] + v1[1] * v1[1]) || 1, l2 = Math.sqrt(v2[0] * v2[0] + v2[1] * v2[1]) || 1;
           var minSide = Math.min(l1, l2);
           var a1 = Math.atan2(v1[1], v1[0]), a2 = Math.atan2(v2[1], v2[0]);
-          var ar = Math.min(14, Math.max(7, minSide * 0.26));
+          var ar = Math.min(16, Math.max(9, minSide * 0.25));
           var sx2 = (rv2[0] + ar * Math.cos(a1)).toFixed(1), sy2 = (rv2[1] + ar * Math.sin(a1)).toFixed(1);
           var ex2 = (rv2[0] + ar * Math.cos(a2)).toFixed(1), ey2 = (rv2[1] + ar * Math.sin(a2)).toFixed(1);
           var cross = v1[0] / l1 * v2[1] / l2 - v1[1] / l1 * v2[0] / l2;
           var sweep = cross > 0 ? 1 : 0;
-          s += '<path d="M' + sx2 + ',' + sy2 + ' A' + ar.toFixed(1) + ',' + ar.toFixed(1) + ' 0 0,' + sweep + ' ' + ex2 + ',' + ey2 + '" fill="none" stroke="' + FIG_AMBER + '" stroke-width="1.3"/>';
+          s += '<path d="M' + rv2[0].toFixed(1) + ',' + rv2[1].toFixed(1) + ' L' + sx2 + ',' + sy2 + ' A' + ar.toFixed(1) + ',' + ar.toFixed(1) + ' 0 0,' + sweep + ' ' + ex2 + ',' + ey2 + ' Z" fill="' + FIG_AMBER_FILL + '"/>';
+          s += '<path d="M' + sx2 + ',' + sy2 + ' A' + ar.toFixed(1) + ',' + ar.toFixed(1) + ' 0 0,' + sweep + ' ' + ex2 + ',' + ey2 + '" fill="none" stroke="' + FIG_AMBER + '" stroke-width="1.6"/>';
           var diff = a2 - a1; while (diff > Math.PI) diff -= 2 * Math.PI; while (diff < -Math.PI) diff += 2 * Math.PI;
-          var midA = a1 + (cross > 0 ? 1 : -1) * Math.abs(diff) / 2;
-          var lblDist = Math.min(ar + 9, Math.max(11, minSide * 0.4));
-          var lxNum = rv2[0] + lblDist * Math.cos(midA), lyNum = rv2[1] + lblDist * Math.sin(midA) + 3;
+          var halfAng = Math.abs(diff) / 2;
+          var midA = a1 + (cross > 0 ? 1 : -1) * halfAng;
+          var fmtAng = _formatMathLabel(ang);
+          var needDist = Math.max(ar + 11, (fmtAng.length * 3.1 + 5) / Math.max(0.28, Math.sin(halfAng)));
+          var lblDist = Math.min(minSide * 0.56, needDist);
+          var lxNum = _clampLabelX(rv2[0] + lblDist * Math.cos(midA), fmtAng, 9.2, 'middle', 10, W - 10);
+          var lyNum = Math.max(13, Math.min(H - 6, rv2[1] + lblDist * Math.sin(midA) + 3));
           placedTriAngs.forEach(function (prev) {
-            if (Math.abs(lxNum - prev[0]) < 18 && Math.abs(lyNum - prev[1]) < 11) {
-              lyNum += (lyNum < prev[1] ? -9 : 9);
-              lxNum += (lxNum < prev[0] ? -6 : 6);
+            if (Math.abs(lxNum - prev[0]) < 22 && Math.abs(lyNum - prev[1]) < 12) {
+              lyNum += (lyNum < prev[1] ? -10 : 10);
             }
           });
           placedTriAngs.push([lxNum, lyNum]);
-          s += '<text x="' + lxNum.toFixed(1) + '" y="' + lyNum.toFixed(1) + '" font-size="9" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5" stroke-linejoin="round">' + _formatMathLabel(ang) + '</text>';
+          s += '<text x="' + lxNum.toFixed(1) + '" y="' + lyNum.toFixed(1) + '" font-size="9.2" font-weight="700" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(fmtAng) + '</text>';
+        });
+        /* vertex dots & labels */
+        var cx3 = (p0[0] + p1[0] + p2[0]) / 3, cy3 = (p0[1] + p1[1] + p2[1]) / 3;
+        [p0, p1, p2].forEach(function (pt) {
+          s += '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="3.2" fill="' + FIG_INDIGO + '" stroke="' + FIG_BG + '" stroke-width="1.2"/>';
+        });
+        (triLabels || []).forEach(function (lbl, i) {
+          if (!lbl) return;
+          var pt = [p0, p1, p2][i], dx = pt[0] - cx3, dy = pt[1] - cy3, len = Math.sqrt(dx * dx + dy * dy) || 1;
+          var vx = _clampLabelX(pt[0] + dx / len * 16, String(lbl), 11.5, 'middle', 10, W - 10);
+          var vy = Math.max(14, Math.min(H - 6, pt[1] + dy / len * 16 + 4));
+          s += '<text x="' + vx.toFixed(1) + '" y="' + vy.toFixed(1) + '" font-size="11.5" font-weight="800" fill="' + FIG_INK + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3.2" stroke-linejoin="round">' + esc(lbl) + '</text>';
+        });
+        /* side labels pushed cleanly outward perpendicular to each edge */
+        (triSides || []).forEach(function (side, i) {
+          if (!side) return;
+          var pts4 = [p0, p1, p2], a = pts4[i], b = pts4[(i + 1) % 3];
+          var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+          var fmtS = _formatMathLabel(side);
+          var isAsk = /^[?x]$/.test(fmtS.trim());
+          var edgeOff = Math.abs(dy / len) > 0.4 ? Math.max(15, 11 + Math.min(10, fmtS.length * 1.4)) : 15;
+          var nx = -dy / len * edgeOff, ny = dx / len * edgeOff;
+          if ((mx + nx - cx3) * nx + (my + ny - cy3) * ny < 0) { nx = -nx; ny = -ny; }
+          var sxL = _clampLabelX(mx + nx, fmtS, 10.2, 'middle', 10, W - 10);
+          var syL = Math.max(14, Math.min(H - 7, my + ny + 3.5));
+          var sColor = isAsk ? FIG_RED : FIG_AMBER_TEXT;
+          s += '<text x="' + sxL.toFixed(1) + '" y="' + syL.toFixed(1) + '" font-size="10.2" font-weight="700" fill="' + sColor + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3.4" stroke-linejoin="round">' + esc(fmtS) + '</text>';
         });
         /* a segment DE parallel to the base, D on side v0-v1 and E on v0-v2 —
            drawn at a FIXED schematic parameter (not the real AD/AB ratio,
@@ -2142,7 +2257,11 @@
         var drawSideC = function (p1, p2, lbl) {
           if (!lbl) return;
           var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
-          s += '<text x="' + mx.toFixed(1) + '" y="' + (my + 3).toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_AMBER_TEXT + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + _formatMathLabel(lbl) + '</text>';
+          var dxC = p2[0] - p1[0], dyC = p2[1] - p1[1], lC = Math.hypot(dxC, dyC) || 1;
+          var nxC = -dyC / lC * 12, nyC = dxC / lC * 12;
+          var lxC = _clampLabelX(mx + nxC, _formatMathLabel(lbl), 10, 'middle', 10, W - 10);
+          var lyC = Math.max(14, Math.min(H - 8, my + nyC));
+          s += _svgBadgeText(lxC, lyC, _formatMathLabel(lbl), { fs: 10, fill: FIG_AMBER_TEXT, stroke: FIG_AMBER, padX: 3.5, padY: 1.5 });
         };
         drawSideC(PC, AC, sdsC.pa);
         drawSideC(PC, BC, sdsC.pb);
@@ -2368,13 +2487,36 @@
             lbs = { 2: extracted[0], 6: extracted[1], 3: extracted[2], 7: extracted[3] };
           }
         }
+        var trVecPairs = { UL: [L, U], UR: [U, R], LR: [R, D], LL: [D, L] };
         Object.keys(lbs).forEach(function (k) {
           var sl = slot[k]; if (!sl || !lbs[k]) return;
-          var dv = dirs[sl[0]], base = sl[1], rad = fig.lrad || 26;
+          var dv = dirs[sl[0]], base = sl[1];
+          var pair = trVecPairs[sl[0]];
+          var dotP = Math.max(-0.98, Math.min(0.98, pair[0][0] * pair[1][0] + pair[0][1] * pair[1][1]));
+          var halfA = Math.acos(dotP) / 2;
           var hot = (fig.highlight || []).indexOf(+k) >= 0;
           var fmtA = _formatMathLabel(lbs[k]);
-          var axL = _clampLabelX(base[0] + dv[0] * rad, fmtA, 10, 'middle', 8, W - 8);
-          s += '<text x="' + axL.toFixed(1) + '" y="' + (base[1] + dv[1] * rad).toFixed(1) + '" font-size="10" fill="' + (hot ? FIG_AMBER_TEXT : FIG_INK) + '" text-anchor="middle" dominant-baseline="middle" font-weight="' + (hot ? '700' : '400') + '">' + esc(fmtA) + '</text>';
+          var estW = fmtA.length * 5.6 + 8;
+          var rad = Math.max(fig.lrad || 26, Math.min(54, (estW * 0.42 + 10) / Math.max(0.32, Math.sin(halfA))));
+          var pushX = (sl[0] === 'UR' || sl[0] === 'LR') ? Math.max(0, estW * 0.32 - 8) : -Math.max(0, estW * 0.32 - 8);
+          var rawAx = base[0] + dv[0] * rad + pushX;
+          var rawAy = base[1] + dv[1] * Math.min(rad, 30);
+          if (Math.abs(rawAy - yA) < 13) rawAy = (sl[0][0] === 'U' ? yA - 16 : yA + 16);
+          if (Math.abs(rawAy - yB) < 13) rawAy = (sl[0][0] === 'U' ? yB - 16 : yB + 16);
+          var a1Tr = Math.atan2(pair[0][1], pair[0][0]), a2Tr = Math.atan2(pair[1][1], pair[1][0]);
+          var arTr = 14;
+          var crTr = pair[0][0] * pair[1][1] - pair[0][1] * pair[1][0], swTr = crTr > 0 ? 1 : 0;
+          s += '<path d="M' + base[0].toFixed(1) + ',' + base[1].toFixed(1) + ' L' + (base[0] + arTr * Math.cos(a1Tr)).toFixed(1) + ',' + (base[1] + arTr * Math.sin(a1Tr)).toFixed(1) + ' A' + arTr + ',' + arTr + ' 0 0,' + swTr + ' ' + (base[0] + arTr * Math.cos(a2Tr)).toFixed(1) + ',' + (base[1] + arTr * Math.sin(a2Tr)).toFixed(1) + ' Z" fill="' + (hot ? FIG_AMBER_FILL : FIG_INDIGO_FILL) + '"/>';
+          s += '<path d="M' + (base[0] + arTr * Math.cos(a1Tr)).toFixed(1) + ',' + (base[1] + arTr * Math.sin(a1Tr)).toFixed(1) + ' A' + arTr + ',' + arTr + ' 0 0,' + swTr + ' ' + (base[0] + arTr * Math.cos(a2Tr)).toFixed(1) + ',' + (base[1] + arTr * Math.sin(a2Tr)).toFixed(1) + '" fill="none" stroke="' + (hot ? FIG_AMBER : FIG_INDIGO2) + '" stroke-width="1.5"/>';
+          s += _svgBadgeText(rawAx, Math.max(24, Math.min(H - 12, rawAy)), fmtA, {
+            fs: 9.5,
+            fill: hot ? FIG_AMBER_TEXT : FIG_INK,
+            stroke: hot ? FIG_AMBER : FIG_BORDER,
+            minX: 8,
+            maxX: W - 8,
+            padX: 4,
+            padY: 1.8
+          });
         });
         s += '</svg>';
         return s;
@@ -2529,11 +2671,46 @@
         var maxv = vals.length ? Math.max.apply(null, vals) : 1;
         if (!isFinite(maxv) || maxv <= 0) maxv = 1;
         var dataLen = Math.max(1, data.length);
-        var padL = 38, padB = 38, padT = fig.title ? 30 : 16, padR = 10, bw = (W - padL - padR) / dataLen, barMaxH = H - padT - padB;
-        var anyLongLbl = data.some(function (d, i) {
-          var dl = (typeof d === 'object' && d && d.label != null) ? String(d.label) : ((Array.isArray(fig.labels) && fig.labels[i] != null) ? String(fig.labels[i]) : '');
-          return dl.length * 4.8 > bw * 0.92;
+        var barLabels = data.map(function (d, i) {
+          return String((typeof d === 'object' && d && d.label != null) ? d.label : ((Array.isArray(fig.labels) && fig.labels[i] != null) ? fig.labels[i] : (Array.isArray(fig.categories) && fig.categories[i] != null ? fig.categories[i] : '')));
         });
+        var maxLblLen = barLabels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+        var useHorizBars = dataLen >= 3 && dataLen <= 8 && maxLblLen >= 16 && (maxLblLen * 5.2 > ((W - 56) / dataLen) * 1.45);
+        if (useHorizBars) {
+          var hPadT = fig.title ? 30 : 14, hPadB = fig.xlabel ? 26 : 16, hPadR = 36;
+          var hPadL = Math.min(Math.round(W * 0.44), Math.max(76, Math.round(maxLblLen * 5.1 + 14)));
+          var hPlotW = Math.max(80, W - hPadL - hPadR);
+          var rowH = Math.max(18, (H - hPadT - hPadB) / dataLen);
+          var barH = Math.min(20, rowH * 0.62);
+          s += '<line x1="' + hPadL + '" y1="' + hPadT + '" x2="' + hPadL + '" y2="' + (H - hPadB) + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
+          for (var xs = 1; xs <= 4; xs++) {
+            var xv = maxv * xs / 4, xp = hPadL + (xv / maxv) * hPlotW;
+            s += '<line x1="' + xp.toFixed(1) + '" y1="' + hPadT + '" x2="' + xp.toFixed(1) + '" y2="' + (H - hPadB) + '" stroke="' + FIG_GRID + '" stroke-width="0.7" stroke-dasharray="3,2"/>';
+            s += '<text x="' + xp.toFixed(1) + '" y="' + (H - hPadB + 11).toFixed(1) + '" font-size="8" fill="' + FIG_MUTED + '" text-anchor="middle">' + Math.round(xv) + '</text>';
+          }
+          data.forEach(function (d, i) {
+            var rawV = typeof d === 'number' ? d : (d && (d.val != null ? d.val : d.value) != null ? (d.val != null ? d.val : d.value) : 0);
+            var dVal = isFinite(+rawV) ? +rawV : (d && isFinite(+d.plotVal) ? +d.plotVal : maxv * 0.55);
+            var dLbl = barLabels[i];
+            var maxChH = Math.max(10, Math.floor((hPadL - 12) / 5.2));
+            var dispLbl = dLbl.length > maxChH ? (dLbl.slice(0, maxChH - 1).trim() + '…') : dLbl;
+            var cyR = hPadT + (i + 0.5) * rowH;
+            var barW = Math.max(2, (dVal / maxv) * hPlotW);
+            var isHiBar = Boolean(d && d.highlight);
+            var barCol = (d && d.color) || (isHiBar ? FIG_AMBER : FIG_SERIES[i % FIG_SERIES.length]);
+            s += '<rect x="' + hPadL + '" y="' + (cyR - barH / 2).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" fill="' + barCol + '" rx="4" opacity="' + (isHiBar ? '0.98' : '0.90') + '"/>';
+            s += '<text data-fig-badge="1" x="' + (hPadL - 6) + '" y="' + (cyR + 3).toFixed(1) + '" font-size="8.4" font-weight="600" fill="' + FIG_INK + '" text-anchor="end">' + esc(dispLbl) + '</text>';
+            s += '<text data-fig-badge="1" x="' + Math.min(W - 4, hPadL + barW + 5).toFixed(1) + '" y="' + (cyR + 3).toFixed(1) + '" font-size="8.6" font-weight="700" fill="' + FIG_INK + '" text-anchor="start">' + esc(rawV) + '</text>';
+          });
+          if (fig.title) s += _svgTitle(fig.title, W, 15, 10, FIG_INK);
+        } else {
+        var maxYTxtW = String(Math.round(maxv)).length * 5.4;
+        var padL = Math.max(40, Math.ceil(maxYTxtW + (fig.ylabel ? 26 : 12)));
+        var anyLongLbl = barLabels.some(function (dl) {
+          return dl.length * 5.0 > ((W - padL - 12) / dataLen) * 0.90;
+        });
+        var padB = anyLongLbl ? 44 : 34;
+        var padT = fig.title ? 36 : 22, padR = 12, bw = (W - padL - padR) / dataLen, barMaxH = Math.max(40, H - padT - padB);
         /* y-axis */
         s += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
         s += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
@@ -2541,24 +2718,30 @@
         var ySteps = 4;
         for (var ys = 0; ys <= ySteps; ys++) {
           var yv = maxv * ys / ySteps, yp = H - padB - (yv / maxv * barMaxH);
-          s += '<line x1="' + (padL - 3) + '" y1="' + yp.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yp.toFixed(1) + '" stroke="' + (ys === 0 ? FIG_INK : FIG_GRID) + '" stroke-width="' + (ys === 0 ? '1.5' : '0.5') + '"/>';
-          s += '<text x="' + (padL - 6) + '" y="' + (yp + 3).toFixed(1) + '" font-size="8" fill="' + FIG_MUTED + '" text-anchor="end">' + Math.round(yv) + '</text>';
+          s += '<line x1="' + (padL - 3) + '" y1="' + yp.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yp.toFixed(1) + '" stroke="' + (ys === 0 ? FIG_INK : FIG_GRID) + '" stroke-width="' + (ys === 0 ? '1.5' : '0.7') + '"/>';
+          s += '<text x="' + (padL - 6) + '" y="' + (yp + 3).toFixed(1) + '" font-size="8.2" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="end">' + Math.round(yv) + '</text>';
         }
         data.forEach(function (d, i) {
           var rawV = typeof d === 'number' ? d : (d && (d.val != null ? d.val : d.value) != null ? (d.val != null ? d.val : d.value) : 0);
           var dVal = isFinite(+rawV) ? +rawV : (d && isFinite(+d.plotVal) ? +d.plotVal : maxv * 0.55);
-          var dLbl = String((typeof d === 'object' && d && d.label != null) ? d.label : ((Array.isArray(fig.labels) && fig.labels[i] != null) ? fig.labels[i] : (Array.isArray(fig.categories) && fig.categories[i] != null ? fig.categories[i] : '')));
-          var bh = (dVal / maxv) * barMaxH, bx = padL + i * bw + bw * 0.12, by = H - padB - bh;
-          s += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + (bw * 0.76).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (d && d.color || FIG_SERIES[i % FIG_SERIES.length]) + '" rx="2" opacity="0.92"/>';
-          var catFs = Math.max(7, Math.min(8.8, (bw * 1.45) / Math.max(1, dLbl.length * 0.56)));
-          var catY = (H - padB + 12) + (anyLongLbl && (i % 2 === 1) ? 10 : 0);
-          var catX = _clampLabelX(padL + (i + 0.5) * bw, dLbl, catFs, 'middle', 6, W - 6);
-          s += '<text x="' + catX.toFixed(1) + '" y="' + catY.toFixed(1) + '" font-size="' + catFs.toFixed(1) + '" fill="' + FIG_INK + '" text-anchor="middle">' + esc(dLbl) + '</text>';
-          var valY = Math.max(padT - 2, by - 4);
-          s += '<text x="' + (bx + (bw * 0.38)).toFixed(1) + '" y="' + valY.toFixed(1) + '" font-size="8" fill="' + FIG_INK + '" text-anchor="middle">' + esc(rawV) + '</text>';
+          var dLbl = barLabels[i];
+          var bh = (dVal / maxv) * barMaxH, bx = padL + i * bw + bw * 0.14, by = H - padB - bh;
+          var isHiBar = Boolean(d && d.highlight);
+          var barCol = (d && d.color) || (isHiBar ? FIG_AMBER : FIG_SERIES[i % FIG_SERIES.length]);
+          s += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + (bw * 0.72).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + barCol + '" rx="4" opacity="' + (isHiBar ? '0.98' : '0.90') + '"' + (isHiBar ? ' stroke="' + FIG_INK + '" stroke-width="1.2"' : '') + '/>';
+          var catFs = Math.max(7.2, Math.min(8.8, (bw * (anyLongLbl ? 1.55 : 1.05)) / Math.max(1, dLbl.length * 0.58)));
+          var catY = (H - padB + 14) + (anyLongLbl && (i % 2 === 1) ? 11 : 0);
+          var catX = _clampLabelX(padL + (i + 0.5) * bw, dLbl, catFs, 'middle', padL + 2, W - 6);
+          s += '<text x="' + catX.toFixed(1) + '" y="' + Math.min(H - 4, catY).toFixed(1) + '" font-size="' + catFs.toFixed(1) + '" font-weight="600" fill="' + FIG_INK + '" text-anchor="middle">' + esc(dLbl) + '</text>';
+          var valY = Math.max(padT - 5, by - 4);
+          s += '<text x="' + (bx + (bw * 0.36)).toFixed(1) + '" y="' + valY.toFixed(1) + '" font-size="8.4" font-weight="700" fill="' + FIG_INK + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.6">' + esc(rawV) + '</text>';
         });
-        if (fig.ylabel) s += '<text x="12" y="' + (H / 2) + '" font-size="9" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90 12,' + (H / 2) + ')">' + esc(fig.ylabel) + '</text>';
+        if (fig.ylabel) {
+          var ylFs = Math.max(7.6, Math.min(9, (barMaxH * 0.95) / Math.max(1, String(fig.ylabel).length * 0.58)));
+          s += '<text x="11" y="' + (padT + barMaxH / 2).toFixed(1) + '" font-size="' + ylFs.toFixed(1) + '" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90 11,' + (padT + barMaxH / 2).toFixed(1) + ')">' + esc(fig.ylabel) + '</text>';
+        }
         if (fig.title) s += _svgTitle(fig.title, W, 14, 10, FIG_INK);
+        }
       }
       /* ── a grid of dots (marbles/objects in a bag) — `groups` are drawn in
          order so the FIRST `groups[0].n` dots are colored group 0, etc.; this
@@ -2826,27 +3009,30 @@
 (function () {
   'use strict';
 
-  var FIG_INDIGO = window.FIG_INDIGO || 'var(--fig-indigo, var(--indigo, #1E3A6E))',
-    FIG_INDIGO2 = window.FIG_INDIGO2 || 'var(--fig-indigo-2, var(--indigo-2, #2B5BA8))',
-    FIG_INDIGO_FILL = window.FIG_INDIGO_FILL || 'var(--fig-indigo-soft, var(--indigo-soft, rgba(30,58,110,0.08)))',
-    FIG_INDIGO_FILL2 = window.FIG_INDIGO_FILL2 || 'var(--fig-indigo-fill2, rgba(43,91,168,0.16))',
-    FIG_AMBER = window.FIG_AMBER || 'var(--fig-amber, var(--amber-2, #C8902A))',
-    FIG_AMBER_TEXT = window.FIG_AMBER_TEXT || 'var(--fig-amber-text, var(--amber-text, #8A6017))',
-    FIG_AMBER_FILL = window.FIG_AMBER_FILL || 'var(--fig-amber-soft, var(--amber-soft, rgba(200,144,42,0.16)))',
-    FIG_TEAL = window.FIG_TEAL || 'var(--fig-teal, var(--teal, #0e9f8f))',
-    FIG_INK = window.FIG_INK || 'var(--fig-ink, var(--ink, #0E1726))',
-    FIG_MUTED = window.FIG_MUTED || 'var(--fig-muted, var(--muted, #5a6577))',
-    FIG_GRID = window.FIG_GRID || 'var(--fig-grid, var(--grid, #c9d4e8))',
-    FIG_BORDER = window.FIG_BORDER || 'var(--fig-border, var(--line, #dde4f0))',
-    FIG_BG = window.FIG_BG || 'var(--fig-bg, var(--paper, #fbfcfe))',
-    FIG_SERIES = window.FIG_SERIES || [FIG_INDIGO2, FIG_AMBER, FIG_TEAL, 'var(--fig-purple, #8B5CF6)', 'var(--fig-rose, #DB5C6B)'];
+  var FIG_INDIGO = window.FIG_INDIGO || 'var(--fig-indigo, var(--indigo, #1D4ED8))',
+    FIG_INDIGO2 = window.FIG_INDIGO2 || 'var(--fig-indigo-2, var(--indigo-2, #2563EB))',
+    FIG_INDIGO_FILL = window.FIG_INDIGO_FILL || 'var(--fig-indigo-soft, rgba(37,99,235,0.11))',
+    FIG_INDIGO_FILL2 = window.FIG_INDIGO_FILL2 || 'var(--fig-indigo-fill2, rgba(37,99,235,0.20))',
+    FIG_AMBER = window.FIG_AMBER || 'var(--fig-amber, var(--amber-2, #F59E0B))',
+    FIG_AMBER_TEXT = window.FIG_AMBER_TEXT || 'var(--fig-amber-text, var(--amber-text, #B45309))',
+    FIG_AMBER_FILL = window.FIG_AMBER_FILL || 'var(--fig-amber-soft, rgba(245,158,11,0.18))',
+    FIG_TEAL = window.FIG_TEAL || 'var(--fig-teal, var(--teal, #0D9488))',
+    FIG_TEAL_FILL = window.FIG_TEAL_FILL || 'var(--fig-teal-soft, rgba(13,148,136,0.16))',
+    FIG_INK = window.FIG_INK || 'var(--fig-ink, var(--ink, #0F172A))',
+    FIG_MUTED = window.FIG_MUTED || 'var(--fig-muted, var(--muted, #475569))',
+    FIG_GRID = window.FIG_GRID || 'var(--fig-grid, var(--grid, #CBD5E1))',
+    FIG_BORDER = window.FIG_BORDER || 'var(--fig-border, var(--line, #CBD5E1))',
+    FIG_BG = window.FIG_BG || 'var(--fig-bg, var(--paper, #FFFFFF))',
+    FIG_SERIES = window.FIG_SERIES || [FIG_INDIGO2, FIG_AMBER, FIG_TEAL, 'var(--fig-purple, #7C3AED)', 'var(--fig-rose, #E11D48)', 'var(--fig-cyan, #0284C7)'];
 
   var esc = window._figEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var _svgTitle = window._svgTitle;
+  var _svgBadgeText = window._svgBadgeText;
   var _clampLabelX = window._clampLabelX;
   var _figA11yLabel = window._figA11yLabel;
   var _solvePointLabels = window._solvePointLabels;
   var _computeSvgSquareLattice = window._computeSvgSquareLattice;
+  var _niceLatticeStep = window._niceLatticeStep;
 
   /* ── SVG Figure Renderer ────────────────────────────────────────── */
   function evalFn(expr, x) {
@@ -3087,18 +3273,23 @@
         pts.push(xx.toFixed(1) + ',' + yy.toFixed(1));
       }
       if (pts.length > 1) {
-        html += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="2.1" stroke-linejoin="round"' + (cv.dash ? ' stroke-dasharray="' + cv.dash + '"' : '') + '/>';
+        html += '<polyline points="' + pts.join(' ') + '" fill="' + col + '" fill-opacity="0.10" stroke="' + col + '" stroke-width="2.3" stroke-linejoin="round"' + (cv.dash ? ' stroke-dasharray="' + cv.dash + '"' : '') + '/>';
       }
     });
     if (Array.isArray(s.pts)) {
       s.pts.forEach(function (pt) {
         var rr = +pt.r, th = +pt.theta;
         var px = cx + (rr / rMax) * R * Math.cos(th), py = cy - (rr / rMax) * R * Math.sin(th);
-        html += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.6" fill="' + FIG_AMBER + '"/>';
-        if (pt.label) html += '<text x="' + (px + 6).toFixed(1) + '" y="' + (py - 4).toFixed(1) + '" font-size="9" font-weight="600" fill="' + FIG_INK + '">' + esc(pt.label) + '</text>';
+        html += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.8" fill="' + FIG_AMBER + '" stroke="' + FIG_BG + '" stroke-width="1.2"/>';
+        if (pt.label) {
+          var pAnc = px > W * 0.7 ? 'end' : 'start';
+          var plx = _clampLabelX(px + (pAnc === 'end' ? -7 : 7), String(pt.label), 9, pAnc, 8, W - 8);
+          var ply = Math.max(14, Math.min(H - 18, py - 5));
+          html += '<text x="' + plx.toFixed(1) + '" y="' + ply.toFixed(1) + '" font-size="9" font-weight="700" fill="' + FIG_INK + '" text-anchor="' + pAnc + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(pt.label) + '</text>';
+        }
       });
     }
-    if (s.caption) html += '<text x="' + (W / 2) + '" y="' + (H - 5) + '" font-size="9" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.caption) + '</text>';
+    if (s.caption) html += _svgTitle(s.caption, W, H - 5, 9.2, FIG_MUTED);
     html += '</svg>';
     return html;
   }
@@ -3457,47 +3648,47 @@
       return { cx: x0, top: top, bot: top + hp, rx: rx, ry: ry };
     }
     function arc(f, y, sweep) { return 'M' + (f.cx - f.rx).toFixed(1) + ',' + y.toFixed(1) + ' A' + f.rx.toFixed(1) + ' ' + f.ry.toFixed(1) + ' 0 0 ' + sweep + ' ' + (f.cx + f.rx).toFixed(1) + ',' + y.toFixed(1); }
-    function lbl(x, y, t, anchor) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="12" fill="' + FIG_INDIGO + '" text-anchor="' + (anchor || 'middle') + '" dominant-baseline="middle" font-weight="600">' + esc(t) + '</text>'; }
+    function lbl(x, y, t, anchor) { return '<text x="' + _clampLabelX(x, String(t), 11, anchor || 'middle', 8, W - 8).toFixed(1) + '" y="' + Math.max(16, Math.min(H - 8, y)).toFixed(1) + '" font-size="11" fill="' + FIG_INDIGO + '" text-anchor="' + (anchor || 'middle') + '" dominant-baseline="middle" font-weight="700" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(t) + '</text>'; }
     function dimLine(x, y1, y2, t) {
-      return '<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.3"/>' +
-        '<line x1="' + (x - 4).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (x + 4).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.3"/>' +
-        '<line x1="' + (x - 4).toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + (x + 4).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.3"/>' +
+      return '<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.4"/>' +
+        '<line x1="' + (x - 4).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (x + 4).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.4"/>' +
+        '<line x1="' + (x - 4).toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + (x + 4).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.4"/>' +
         (t ? lbl(x + 8, (y1 + y2) / 2, t, 'start') : '');
     }
     function radiusLine(f, y, t, above) {
-      return '<circle cx="' + f.cx.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2" fill="' + FIG_INDIGO + '"/>' +
-        '<line x1="' + f.cx.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.4" stroke-dasharray="4 2"/>' +
-        (t ? lbl(f.cx + f.rx / 2, above ? (f.ry >= 16 ? y - 7 : y - f.ry - 8) : (y + f.ry + 12), t) : '');
+      return '<circle cx="' + f.cx.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.4" fill="' + FIG_AMBER + '"/>' +
+        '<line x1="' + f.cx.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + FIG_AMBER + '" stroke-width="1.6" stroke-dasharray="4 2"/>' +
+        (t ? lbl(f.cx + f.rx / 2, above ? (f.ry >= 16 ? y - 8 : y - f.ry - 9) : (y + f.ry + 12), t) : '');
     }
     var L3 = s.labels || {};
 
     if (solid === 'cylinder') {
       var cr = +s.radius || lw / 2, ch = +s.height || ht, f = upright(cr, ch);
       svg += '<path d="M' + (f.cx - f.rx).toFixed(1) + ',' + f.top.toFixed(1) + ' L' + (f.cx - f.rx).toFixed(1) + ',' + f.bot.toFixed(1) + ' ' + arc(f, f.bot, 0).replace(/^M[^A]*/, '') + ' L' + (f.cx + f.rx).toFixed(1) + ',' + f.top.toFixed(1) + ' Z" fill="' + FACE_SIDE + '" stroke="none"/>';
-      svg += '<path d="' + arc(f, f.bot, 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.2" stroke-dasharray="4 3"/>';
-      svg += '<path d="' + arc(f, f.bot, 0) + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      svg += '<line x1="' + (f.cx - f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx - f.rx).toFixed(1) + '" y2="' + f.bot.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      svg += '<line x1="' + (f.cx + f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + f.bot.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      svg += '<ellipse cx="' + f.cx.toFixed(1) + '" cy="' + f.top.toFixed(1) + '" rx="' + f.rx.toFixed(1) + '" ry="' + f.ry.toFixed(1) + '" fill="' + FIG_INDIGO_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
+      svg += '<path d="' + arc(f, f.bot, 1) + '" fill="none" stroke="' + FIG_MUTED + '" stroke-width="1.2" stroke-dasharray="4 3"/>';
+      svg += '<path d="' + arc(f, f.bot, 0) + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      svg += '<line x1="' + (f.cx - f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx - f.rx).toFixed(1) + '" y2="' + f.bot.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      svg += '<line x1="' + (f.cx + f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + f.bot.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      svg += '<ellipse cx="' + f.cx.toFixed(1) + '" cy="' + f.top.toFixed(1) + '" rx="' + f.rx.toFixed(1) + '" ry="' + f.ry.toFixed(1) + '" fill="' + FIG_INDIGO_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
       if (L3.r) svg += radiusLine(f, f.top, L3.r, true);
-      else if (L3.d) svg += '<line x1="' + (f.cx - f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + f.top.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.4" stroke-dasharray="4 2"/>' + lbl(f.cx, f.top - f.ry - 8, L3.d);
+      else if (L3.d) svg += '<line x1="' + (f.cx - f.rx).toFixed(1) + '" y1="' + f.top.toFixed(1) + '" x2="' + (f.cx + f.rx).toFixed(1) + '" y2="' + f.top.toFixed(1) + '" stroke="' + FIG_AMBER + '" stroke-width="1.6" stroke-dasharray="4 2"/>' + lbl(f.cx, f.top - f.ry - 9, L3.d);
       if (L3.h) svg += dimLine(f.cx + f.rx + 14, f.top, f.bot, L3.h);
     }
 
     if (solid === 'cone') {
       var kr = +s.radius || lw / 2, kh = +s.height || ht, g = upright(kr, kh);
       svg += '<path d="M' + (g.cx - g.rx).toFixed(1) + ',' + g.bot.toFixed(1) + ' L' + g.cx.toFixed(1) + ',' + g.top.toFixed(1) + ' L' + (g.cx + g.rx).toFixed(1) + ',' + g.bot.toFixed(1) + ' A' + g.rx.toFixed(1) + ' ' + g.ry.toFixed(1) + ' 0 0 1 ' + (g.cx - g.rx).toFixed(1) + ',' + g.bot.toFixed(1) + ' Z" fill="' + FACE_FRONT + '" stroke="none"/>';
-      svg += '<path d="' + arc(g, g.bot, 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.2" stroke-dasharray="4 3"/>';
-      svg += '<path d="' + arc(g, g.bot, 0) + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      svg += '<line x1="' + (g.cx - g.rx).toFixed(1) + '" y1="' + g.bot.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.top.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      svg += '<line x1="' + (g.cx + g.rx).toFixed(1) + '" y1="' + g.bot.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.top.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
-      if (L3.r) svg += radiusLine(g, g.bot, '', false) + lbl(g.cx + g.rx + 8, g.bot, L3.r, 'start');
+      svg += '<path d="' + arc(g, g.bot, 1) + '" fill="none" stroke="' + FIG_MUTED + '" stroke-width="1.2" stroke-dasharray="4 3"/>';
+      svg += '<path d="' + arc(g, g.bot, 0) + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      svg += '<line x1="' + (g.cx - g.rx).toFixed(1) + '" y1="' + g.bot.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.top.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      svg += '<line x1="' + (g.cx + g.rx).toFixed(1) + '" y1="' + g.bot.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.top.toFixed(1) + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      if (L3.r) svg += radiusLine(g, g.bot, '', false) + lbl(g.cx + g.rx + 10, g.bot, L3.r, 'start');
       if (L3.h) {
-        svg += '<line x1="' + g.cx.toFixed(1) + '" y1="' + g.top.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.bot.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2" stroke-dasharray="4 2"/>';
-        svg += '<polyline points="' + g.cx.toFixed(1) + ',' + (g.bot - 7).toFixed(1) + ' ' + (g.cx - 7).toFixed(1) + ',' + (g.bot - 7).toFixed(1) + ' ' + (g.cx - 7).toFixed(1) + ',' + g.bot.toFixed(1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1"/>';
-        svg += lbl(g.cx - 8, (g.top + g.bot) / 2, L3.h, 'end');
+        svg += '<line x1="' + g.cx.toFixed(1) + '" y1="' + g.top.toFixed(1) + '" x2="' + g.cx.toFixed(1) + '" y2="' + g.bot.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.4" stroke-dasharray="4 2"/>';
+        svg += '<polyline points="' + g.cx.toFixed(1) + ',' + (g.bot - 7).toFixed(1) + ' ' + (g.cx - 7).toFixed(1) + ',' + (g.bot - 7).toFixed(1) + ' ' + (g.cx - 7).toFixed(1) + ',' + g.bot.toFixed(1) + '" fill="none" stroke="' + FIG_TEAL + '" stroke-width="1.2"/>';
+        svg += _svgBadgeText(g.cx - g.rx - 14, (g.top + g.bot) / 2, L3.h, { fs: 10.2, anchor: 'end', fill: FIG_TEAL, stroke: FIG_TEAL, minX: 8, maxX: W - 8 });
       }
-      if (L3.l) svg += lbl(g.cx + g.rx / 2 + 10, (g.top + g.bot) / 2, L3.l, 'start');
+      if (L3.l) svg += _svgBadgeText(g.cx + g.rx * 0.65 + 14, (g.top + g.bot) / 2, L3.l, { fs: 10.2, anchor: 'start', fill: FIG_AMBER_TEXT, stroke: FIG_AMBER, minX: 8, maxX: W - 8 });
     }
 
     if (solid === 'square_pyramid' || solid === 'pyramid' || solid === 'rectangular_pyramid' || solid === 'tetrahedron') {
@@ -3604,10 +3795,12 @@
   function renderBarChart(s) {
     var bars = s.bars || [];
     if (!bars.length) return '';
-    var W = 320, H = 210, ml = 44, mr = 14, mt = 24, mb = 38;
-    var pw = W - ml - mr, ph = H - mt - mb;
     var maxVal = Math.max.apply(null, bars.map(function (b) { return b.val || 0; })) || 1;
     var yScale = Math.ceil(maxVal / 5) * 5; // round up to nice number
+    var maxTickW = String(Math.round(yScale)).length * 5.8 + 8;
+    var ml = Math.max(44, Math.ceil((s.ylabel ? 24 : 10) + maxTickW));
+    var W = Math.max(320, ml + 260), H = 220, mr = 14, mt = s.title ? 32 : 24, mb = s.xlabel ? 42 : 34;
+    var pw = W - ml - mr, ph = H - mt - mb;
     var bw = Math.min(40, (pw / bars.length) * 0.65);
     var gap = (pw - bw * bars.length) / (bars.length + 1);
     var colors = FIG_SERIES;
@@ -3620,30 +3813,30 @@
     // Y axis grid
     for (var g = 0; g <= 5; g++) {
       var gv = yScale * g / 5, gy = mt + ph - (gv / yScale) * ph;
-      svg += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (ml + pw) + '" y2="' + gy.toFixed(1) + '" stroke="' + FIG_GRID + '" stroke-width="0.8"/>';
-      svg += '<text x="' + (ml - 5) + '" y="' + (gy + 3.5) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="end">' + Math.round(gv) + '</text>';
+      svg += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (ml + pw) + '" y2="' + gy.toFixed(1) + '" stroke="' + FIG_GRID + '" stroke-width="0.8" stroke-dasharray="' + (g === 0 ? '' : '3,2') + '"/>';
+      svg += '<text x="' + (ml - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" font-size="9" fill="' + FIG_MUTED + '" text-anchor="end">' + Math.round(gv) + '</text>';
     }
     // Axes
     svg += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
     svg += '<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (ml + pw) + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
     // Axis labels
-    if (s.ylabel) svg += '<text x="12" y="' + (mt + ph / 2) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90,12,' + (mt + ph / 2) + ')">' + esc(s.ylabel) + '</text>';
-    if (s.xlabel) svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 4) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
+    if (s.ylabel) svg += '<text x="12" y="' + (mt + ph / 2).toFixed(1) + '" font-size="9.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90,12,' + (mt + ph / 2).toFixed(1) + ')">' + esc(s.ylabel) + '</text>';
+    if (s.xlabel) svg += '<text x="' + (ml + pw / 2).toFixed(1) + '" y="' + (H - 5) + '" font-size="9.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
     // Bars
     var slotW = bw + gap;
     bars.forEach(function (b, i) {
       var bx = ml + gap + i * (bw + gap);
       var bh = (b.val / yScale) * ph;
       var by = mt + ph - bh;
-      var col = colors[i % colors.length];
-      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + col + '" rx="3"/>';
+      var col = b.color || colors[i % colors.length];
+      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + col + '" fill-opacity="0.88" stroke="' + col + '" stroke-width="1" rx="4"/>';
       // Value label on top
-      svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + Math.max(mt + 8, by - 4).toFixed(1) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="middle" font-weight="600">' + b.val + '</text>';
+      svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + Math.max(mt + 9, by - 4).toFixed(1) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="middle" font-weight="700">' + b.val + '</text>';
       // Category label
       var lbl = String(b.label || '');
-      var cfs = lbl.length * 5.2 > slotW ? Math.max(7.2, Math.floor((slotW / Math.max(1, lbl.length * 0.56)) * 10) / 10) : 9;
-      var cyOff = (lbl.length * cfs * 0.56 > slotW && bars.length > 4 && i % 2 === 1) ? 22 : 13;
-      var cxLbl = _clampLabelX(bx + bw / 2, lbl, cfs, 'middle', 6, W - 6);
+      var cfs = lbl.length * 5.2 > slotW ? Math.max(7.4, Math.floor((slotW / Math.max(1, lbl.length * 0.58)) * 10) / 10) : 9;
+      var cyOff = (lbl.length * cfs * 0.58 > slotW && bars.length > 4 && i % 2 === 1) ? 23 : 13;
+      var cxLbl = _clampLabelX(bx + bw / 2, lbl, cfs, 'middle', ml + 2, W - 6);
       svg += '<text x="' + cxLbl.toFixed(1) + '" y="' + (mt + ph + cyOff) + '" font-size="' + cfs + '" fill="' + FIG_INK + '" text-anchor="middle">' + esc(lbl) + '</text>';
     });
     svg += '</svg>';
@@ -3785,19 +3978,29 @@
       var x2 = cx4 + r6 * Math.cos(ang + sweep), y2 = cy4 + r6 * Math.sin(ang + sweep);
       var large = sweep > Math.PI ? 1 : 0;
       var col = sl.color || colors[si % colors.length];
-      svg += '<path d="M' + cx4 + ',' + cy4 + ' L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r6 + ',' + r6 + ' 0 ' + large + ',1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + col + '" stroke="' + FIG_BG + '" stroke-width="1.5"/>';
+      svg += '<path d="M' + cx4 + ',' + cy4 + ' L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r6 + ',' + r6 + ' 0 ' + large + ',1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + col + '" stroke="' + FIG_BG + '" stroke-width="1.8"/>';
+      var pctIn = Math.round(sVal / total * 100);
+      if (pctIn >= 12) {
+        var midAng = ang + sweep / 2;
+        svg += '<text x="' + (cx4 + r6 * 0.60 * Math.cos(midAng)).toFixed(1) + '" y="' + (cy4 + r6 * 0.60 * Math.sin(midAng) + 3.2).toFixed(1) + '" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">' + pctIn + '%</text>';
+      }
       ang += sweep;
     });
-    // Legend (right side)
-    var legX = 152, legY = Math.max(24, cy4 - slices.length * 9);
+    // Legend (right side, strictly bounded inside W)
+    var legX = 150, legY = Math.max(26, cy4 - slices.length * 9.5);
     slices.forEach(function (sl, si) {
       var sVal = +(sl.val != null ? sl.val : sl.value) || 0;
       var col = sl.color || colors[si % colors.length];
       var pct = Math.round(sVal / total * 100);
       var legTxt = String(sl.label || '') + (String(sl.label || '').indexOf('%') >= 0 ? '' : (' (' + pct + '%)'));
-      var legFs = Math.max(7.2, Math.min(9.5, (W - legX - 20) / Math.max(1, legTxt.length * 0.56)));
-      svg += '<rect x="' + legX + '" y="' + (legY + si * 19) + '" width="11" height="11" fill="' + col + '" rx="2"/>';
-      svg += '<text x="' + (legX + 15) + '" y="' + (legY + si * 19 + 9.5) + '" font-size="' + legFs.toFixed(1) + '" fill="' + FIG_INK + '">' + esc(legTxt) + '</text>';
+      var availLegW = W - legX - 22;
+      var legFs = Math.max(7.2, Math.min(9.2, availLegW / Math.max(1, legTxt.length * 0.60)));
+      if (legTxt.length * legFs * 0.60 > availLegW) {
+        var maxLegC = Math.max(12, Math.floor(availLegW / (legFs * 0.60)) - 1);
+        legTxt = legTxt.slice(0, maxLegC).trim() + '…';
+      }
+      svg += '<rect x="' + legX + '" y="' + (legY + si * 19) + '" width="10" height="10" fill="' + col + '" rx="3"/>';
+      svg += '<text x="' + (legX + 14) + '" y="' + (legY + si * 19 + 8.8) + '" font-size="' + legFs.toFixed(1) + '" font-weight="600" fill="' + FIG_INK + '">' + esc(legTxt) + '</text>';
     });
     svg += '</svg>';
     return svg;
@@ -4050,12 +4253,12 @@
     }
     var yMax = Math.ceil(maxF * 1.25) || 10;
 
-    var ml = 38, mr = 18, mt = s.title ? 28 : 16, mb = 34;
+    var ml = Math.max(40, String(yMax).length * 6 + 14), mr = 18, mt = s.title ? 30 : 18, mb = s.xlabel ? 42 : 34;
     var pw = W - ml - mr, ph = H - mt - mb;
     var bw = pw / freqs.length;
 
     var a11y = _figA11yLabel(s);
-    var svg = '<svg direction="ltr" role="img" aria-label="' + esc(a11y) + '" viewBox="0 0 ' + W + ' ' + H + '" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:sans-serif;background:' + FIG_BG + ';border-radius:6px;border:1px solid ' + FIG_BORDER + '">';
+    var svg = '<svg direction="ltr" role="img" aria-label="' + esc(a11y) + '" viewBox="0 0 ' + W + ' ' + H + '" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:sans-serif;background:' + FIG_BG + ';border-radius:8px;border:1px solid ' + FIG_BORDER + '">';
     svg += '<title>' + esc(a11y) + '</title>';
 
     if (s.title) {
@@ -4066,11 +4269,12 @@
     var yStep = Math.max(1, Math.round(yMax / 4));
     for (var yv = 0; yv <= yMax; yv += yStep) {
       var ypos = mt + ph - (yv / yMax) * ph;
-      svg += '<line x1="' + ml + '" y1="' + ypos.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + ypos.toFixed(1) + '" stroke="' + FIG_GRID + '" stroke-width="0.8"/>';
-      svg += '<text x="' + (ml - 6) + '" y="' + (ypos + 3) + '" font-size="8.5" fill="' + FIG_MUTED + '" text-anchor="end">' + yv + '</text>';
+      svg += '<line x1="' + ml + '" y1="' + ypos.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + ypos.toFixed(1) + '" stroke="' + FIG_GRID + '" stroke-width="0.8" stroke-dasharray="' + (yv === 0 ? '' : '3,2') + '"/>';
+      svg += '<text x="' + (ml - 6) + '" y="' + (ypos + 3).toFixed(1) + '" font-size="8.5" fill="' + FIG_MUTED + '" text-anchor="end">' + yv + '</text>';
     }
 
     // Contiguous Bars
+    var needStagger = bins.some(function (bl) { return String(bl).length * 5.2 > bw - 2; });
     freqs.forEach(function (f, i) {
       var rawLbl = rawFreqs[i];
       var bh = (f / yMax) * ph;
@@ -4078,12 +4282,17 @@
       var by = mt + ph - bh;
       var bLabel = (bins[i] !== undefined ? String(bins[i]) : ('' + (i + 1)));
       var info = 'Bin: ' + bLabel + ' | Frequency: ' + rawLbl;
-      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + FIG_INDIGO_FILL2 + '" stroke="' + FIG_INDIGO2 + '" stroke-width="1.4" class="mfig-inspect-bar" data-inspect="' + esc(info) + '"><title>' + esc(info) + '</title></rect>';
+      var isUnknown = isNaN(+rawLbl);
+      var barFill = isUnknown ? FIG_AMBER_FILL : FIG_INDIGO_FILL2;
+      var barStroke = isUnknown ? FIG_AMBER : FIG_INDIGO2;
+      svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + barFill + '" stroke="' + barStroke + '" stroke-width="1.5" class="mfig-inspect-bar" data-inspect="' + esc(info) + '"><title>' + esc(info) + '</title></rect>';
       if (f > 0) {
-        svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + Math.max(mt + 8, by - 4).toFixed(1) + '" font-size="8.5" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">' + esc(rawLbl) + '</text>';
+        svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + Math.max(mt + 9, by - 4).toFixed(1) + '" font-size="9" font-weight="700" fill="' + (isUnknown ? FIG_AMBER_TEXT : FIG_INK) + '" text-anchor="middle">' + esc(rawLbl) + '</text>';
       }
-      var hfs = bLabel.length * 4.8 > bw ? Math.max(7, Math.floor((bw / Math.max(1, bLabel.length * 0.56)) * 10) / 10) : 8;
-      svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (mt + ph + 13).toFixed(1) + '" font-size="' + hfs + '" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(bLabel) + '</text>';
+      var hfs = bLabel.length * 4.9 > (bw - 2) ? Math.max(7.2, Math.floor(((bw - 2) / Math.max(1, bLabel.length * 0.56)) * 10) / 10) : 8.2;
+      var hyOff = (needStagger && i % 2 === 1) ? 23 : 13;
+      var hcx = _clampLabelX(bx + bw / 2, bLabel, hfs, 'middle', ml + 2, W - 4);
+      svg += '<text x="' + hcx.toFixed(1) + '" y="' + (mt + ph + hyOff).toFixed(1) + '" font-size="' + hfs + '" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(bLabel) + '</text>';
     });
 
     // Axes lines
@@ -4112,12 +4321,13 @@
     var span = (maxK - minK) || 1;
     var pad = Math.max(1, Math.round(span * 0.1));
     var axMin = minK - pad, axMax = maxK + pad;
-    var ml = 30, mr = 30, mt = s.title ? 26 : 14, mb = 32;
+    var dpXLabel = s.xlabel || s.xLabel;
+    var ml = 30, mr = 30, mt = s.title ? 26 : 14, mb = dpXLabel ? 44 : 28;
     var pw = W - ml - mr;
     function sx(k) { return ml + ((k - axMin) / (axMax - axMin)) * pw; }
 
     var a11y = _figA11yLabel(s);
-    var svg = '<svg direction="ltr" role="img" aria-label="' + esc(a11y) + '" viewBox="0 0 ' + W + ' ' + H + '" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:sans-serif;background:' + FIG_BG + ';border-radius:6px;border:1px solid ' + FIG_BORDER + '">';
+    var svg = '<svg direction="ltr" role="img" aria-label="' + esc(a11y) + '" viewBox="0 0 ' + W + ' ' + H + '" class="mfig-svg" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:sans-serif;background:' + FIG_BG + ';border-radius:8px;border:1px solid ' + FIG_BORDER + '">';
     svg += '<title>' + esc(a11y) + '</title>';
 
     if (s.title) {
@@ -4127,24 +4337,39 @@
     var ay = H - mb + 4;
     svg += '<line x1="' + ml + '" y1="' + ay + '" x2="' + (W - mr) + '" y2="' + ay + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
 
-    for (var v = axMin; v <= axMax; v++) {
+    var dpSpan = Math.max(1, axMax - axMin);
+    var dpStep = Math.max(1, Math.round(_niceLatticeStep(dpSpan, Math.max(4, Math.floor(pw / 28)))));
+    var lastDpTickX = -1e9;
+    var firstTick = Math.ceil(axMin / dpStep) * dpStep;
+    for (var v = firstTick; v <= axMax; v += dpStep) {
       var vx = sx(v);
-      svg += '<line x1="' + vx.toFixed(1) + '" y1="' + ay + '" x2="' + vx.toFixed(1) + '" y2="' + (ay + 4) + '" stroke="' + FIG_INK + '" stroke-width="1"/>';
-      svg += '<text x="' + vx.toFixed(1) + '" y="' + (ay + 14) + '" font-size="8.5" fill="' + FIG_MUTED + '" text-anchor="middle">' + v + '</text>';
+      var vStr = String(v);
+      var minGap = Math.max(20, vStr.length * 6.2 + 8);
+      svg += '<line x1="' + vx.toFixed(1) + '" y1="' + ay + '" x2="' + vx.toFixed(1) + '" y2="' + (ay + 4.5) + '" stroke="' + FIG_INK + '" stroke-width="1.1"/>';
+      if (vx - lastDpTickX >= minGap) {
+        svg += '<text x="' + vx.toFixed(1) + '" y="' + (ay + 15) + '" font-size="8.6" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">' + vStr + '</text>';
+        lastDpTickX = vx;
+      }
     }
 
-    // Dots
-    keys.forEach(function (k) {
+    // Dots (dynamically scaled so tall stacks never clip the top/title)
+    var maxCnt = 1;
+    keys.forEach(function (k) { if ((counts[k] || 0) > maxCnt) maxCnt = counts[k]; });
+    var availDotH = Math.max(24, ay - mt - 10);
+    var dotStep = Math.min(12, availDotH / Math.max(1, maxCnt));
+    var dotR = Math.max(2.6, Math.min(4.6, dotStep * 0.40));
+    keys.forEach(function (k, ki) {
       var kx = sx(k);
       var cnt = counts[k] || 0;
+      var dCol = FIG_SERIES[ki % FIG_SERIES.length];
       for (var dot = 0; dot < cnt; dot++) {
-        var dy = ay - 8 - (dot * 12);
-        svg += '<circle cx="' + kx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="4.5" fill="' + FIG_INDIGO2 + '" stroke="' + FIG_BG + '" stroke-width="1"/>';
+        var dy = ay - dotR - 4 - (dot * dotStep);
+        svg += '<circle cx="' + kx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="' + dotR.toFixed(1) + '" fill="' + dCol + '" stroke="' + FIG_BG + '" stroke-width="1.1"/>';
       }
     });
 
-    if (s.xlabel) {
-      svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 2) + '" font-size="8.5" fill="' + FIG_INK + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
+    if (dpXLabel) {
+      svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 4) + '" font-size="8.8" font-weight="600" fill="' + FIG_INK + '" text-anchor="middle">' + esc(dpXLabel) + '</text>';
     }
     svg += '</svg>';
     return svg;
@@ -4284,25 +4509,33 @@
 
     // Midline
     var mY = sy(midline);
-    svg += '<line x1="' + ml + '" y1="' + mY.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + mY.toFixed(1) + '" stroke="' + FIG_AMBER + '" stroke-width="1.4" stroke-dasharray="4,3"/>';
-    var midLbl = 'y=' + rawMid;
-    var midX = _clampLabelX(W - mr - 2, midLbl, 8.5, 'end', ml, W - 4);
-    svg += '<text x="' + midX.toFixed(1) + '" y="' + (mY - 4).toFixed(1) + '" font-size="8.5" font-weight="600" fill="' + FIG_AMBER_TEXT + '" text-anchor="end" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5">' + esc(midLbl) + '</text>';
+    svg += '<line x1="' + ml + '" y1="' + mY.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + mY.toFixed(1) + '" stroke="' + FIG_AMBER + '" stroke-width="1.5" stroke-dasharray="5,3"/>';
 
-    // Curve points
-    var pts = [], steps = 160;
+    // Curve points + soft translucent envelope fill relative to midline
+    var pts = [], areaPts = [], steps = 160;
     for (var i = 0; i <= steps; i++) {
       var x = xmin + (i / steps) * (xmax - xmin);
       var y = midline + amp * (fnType === 'cos' ? Math.cos(2 * Math.PI * x / period) : Math.sin(2 * Math.PI * x / period));
-      pts.push(sx(x).toFixed(1) + ',' + sy(y).toFixed(1));
+      var pStr = sx(x).toFixed(1) + ',' + sy(y).toFixed(1);
+      pts.push(pStr);
+      areaPts.push(pStr);
     }
-    svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + FIG_INDIGO2 + '" stroke-width="2.4" stroke-linejoin="round"/>';
+    areaPts.push(sx(xmax).toFixed(1) + ',' + mY.toFixed(1));
+    areaPts.push(sx(xmin).toFixed(1) + ',' + mY.toFixed(1));
+    svg += '<polygon points="' + areaPts.join(' ') + '" fill="' + FIG_INDIGO_FILL + '" stroke="none"/>';
+    svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + FIG_INDIGO2 + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
 
-    // Amplitude indicator
+    // Midline badge tucked cleanly into right margin
+    var midLbl = 'y=' + rawMid;
+    svg += _svgBadgeText(W - mr - 2, mY - 11, midLbl, { fs: 8.5, anchor: 'end', fill: FIG_AMBER_TEXT, stroke: FIG_AMBER, minX: ml + 4, maxX: W - 4, minY: mt + 2, maxY: mt + ph - 2 });
+
+    // Amplitude indicator with end-caps & crisp teal pill badge positioned cleanly clear of curve
     var peakX = fnType === 'cos' ? 0 : period / 4;
     var pX = sx(peakX), pY = sy(midline + amp);
-    svg += '<line x1="' + pX.toFixed(1) + '" y1="' + mY.toFixed(1) + '" x2="' + pX.toFixed(1) + '" y2="' + pY.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.6"/>';
-    svg += '<text x="' + (pX + 5).toFixed(1) + '" y="' + ((mY + pY) / 2 + 3).toFixed(1) + '" font-size="8.5" font-weight="bold" fill="' + FIG_TEAL + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5">A=' + esc(rawAmp) + '</text>';
+    svg += '<line x1="' + pX.toFixed(1) + '" y1="' + mY.toFixed(1) + '" x2="' + pX.toFixed(1) + '" y2="' + pY.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.8"/>';
+    svg += '<line x1="' + (pX - 3.5).toFixed(1) + '" y1="' + pY.toFixed(1) + '" x2="' + (pX + 3.5).toFixed(1) + '" y2="' + pY.toFixed(1) + '" stroke="' + FIG_TEAL + '" stroke-width="1.5"/>';
+    svg += '<circle cx="' + pX.toFixed(1) + '" cy="' + pY.toFixed(1) + '" r="3.4" fill="' + FIG_TEAL + '" stroke="' + FIG_BG + '" stroke-width="1.2"/>';
+    svg += _svgBadgeText(pX, pY - 12, 'A=' + rawAmp, { fs: 8.5, anchor: 'middle', fill: FIG_TEAL, stroke: FIG_TEAL, minX: ml + 4, maxX: W - mr - 4, minY: mt + 1, maxY: mY - 8 });
 
     // Period indicator
     var p1X = sx(0), p2X = sx(period);
@@ -5169,6 +5402,13 @@ function renderTwoWayTable(s){
     svg += '<line x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + topPad + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
 
     var tgBoxes = [];
+    if (s.title) {
+      tgBoxes.push({ x1: 4, x2: W - 4, y1: 0, y2: topPad + 2 });
+    }
+    allV.forEach(function (v) {
+      var vx0 = sx(v[0]), vy0 = sy(v[1]);
+      tgBoxes.push({ x1: vx0 - 5, x2: vx0 + 5, y1: vy0 - 5, y2: vy0 + 5 });
+    });
     function tgOverlaps(cx, cy, w, h) {
       var x1 = cx - w / 2 - 1.5, x2 = cx + w / 2 + 1.5, y1 = cy - h * 0.8 - 1, y2 = cy + h * 0.2 + 1;
       for (var k = 0; k < tgBoxes.length; k++) {
@@ -5185,22 +5425,22 @@ function renderTwoWayTable(s){
     for (var tx = Math.ceil(xmin / xStep) * xStep; tx <= xmax; tx += xStep) {
       if (tx === 0) continue;
       var txX = sx(tx), txY = oy + 11;
-      if (Math.abs(txX - ox) < 14) continue;
+      if (Math.abs(txX - ox) < 14 || txX < pad + 6 || txX > xRight - 6) continue;
       var nearVert = allV.some(function (v) { return Math.hypot(sx(v[0]) - txX, sy(v[1]) - (txY - 3)) < 16; });
-      if (nearVert) continue;
-      var tw = String(tx).length * 6 + 4;
-      tgRecord(txX, txY, tw, 12);
+      var tw = String(tx).length * 7.6 + 9;
+      if (nearVert || tgOverlaps(txX, txY, tw, 14)) continue;
+      tgRecord(txX, txY, tw, 14);
       svg += '<text x="' + txX.toFixed(1) + '" y="' + txY.toFixed(1) + '">' + tx + '</text>';
     }
     svg += '</g><g font-size="8" fill="' + FIG_MUTED + '" text-anchor="end">';
     for (var ty = Math.ceil(ymin / yStep) * yStep; ty <= ymax; ty += yStep) {
       if (ty === 0) continue;
       var tyX = ox - 4, tyY = sy(ty) + 3;
-      if (Math.abs(sy(ty) - oy) < 14) continue;
-      var twY = String(ty).length * 6 + 4;
+      if (Math.abs(sy(ty) - oy) < 14 || tyY < topPad + 12 || tyY > yBot - 4) continue;
+      var twY = String(ty).length * 7.6 + 9;
       var nearVertY = allV.some(function (v) { return Math.hypot(sx(v[0]) - (tyX - twY / 2), sy(v[1]) - (tyY - 3)) < 16; });
-      if (nearVertY || tgOverlaps(tyX - twY / 2, tyY, twY, 12)) continue;
-      tgRecord(tyX - twY / 2, tyY, twY, 12);
+      if (nearVertY || tgOverlaps(tyX - twY / 2, tyY, twY, 14)) continue;
+      tgRecord(tyX - twY / 2, tyY, twY, 14);
       svg += '<text x="' + tyX.toFixed(1) + '" y="' + tyY.toFixed(1) + '">' + ty + '</text>';
     }
     svg += '</g>';
@@ -5229,7 +5469,7 @@ function renderTwoWayTable(s){
     function placeTgVertLabel(vx, vy, cx0, cy0, lbl) {
       var dx = vx - cx0, dy = vy - cy0, dl = Math.hypot(dx, dy);
       var baseAng = dl > 0.5 ? Math.atan2(dy, dx) : -Math.PI * 0.75;
-      var lw = Math.max(11, String(lbl).length * 6.4), lh = 11.5;
+      var lw = Math.max(14, String(lbl).length * 7.5 + 4), lh = 13.5;
       var cands = [0, 0.42, -0.42, 0.84, -0.84, 1.26, -1.26, 1.68, -1.68, 2.1, -2.1, 2.52, -2.52, 2.9, -2.9, Math.PI];
       var radii = [12, 19, 27, 35];
       for (var ri = 0; ri < radii.length; ri++) {
@@ -5507,7 +5747,7 @@ function renderTwoWayTable(s){
 
   /* ── IB Argand Diagram (Complex Plane, Loci & Roots of Unity) ────────── */
   function renderArgand(s) {
-    var ml0 = 42, mr0 = 26, mt = s.title ? 34 : 24, mb = 30;
+    var ml0 = 42, mr0 = 34, mt = s.title ? 34 : 24, mb = 30;
     var xmin = s.xmin != null ? s.xmin : (s.xlim ? s.xlim[0] : -4);
     var xmax = s.xmax != null ? s.xmax : (s.xlim ? s.xlim[1] : 4);
     var ymin = s.ymin != null ? s.ymin : (s.ylim ? s.ylim[0] : -4);
@@ -5577,7 +5817,8 @@ function renderTwoWayTable(s){
     argPtScreen.forEach(function (ps) {
       argPlaced.push({ x1: ps.px - 6, x2: ps.px + 6, y1: ps.py - 6, y2: ps.py + 6 });
     });
-    argPlaced.push(argMakeBox(ml + pw + 10, oy + 4, 'Re', 10, 'start'));
+    var reLblX = _clampLabelX(ml + pw + 10, 'Re', 10, 'start', 6, W - 4);
+    argPlaced.push(argMakeBox(reLblX, oy + 4, 'Re', 10, 'start'));
     argPlaced.push(argMakeBox(ox + 6, mt + 9, 'Im', 10, 'start'));
     argPlaced.push(argMakeBox(ox - 8, oy + 12, 'O', 9, 'start'));
 
@@ -5639,7 +5880,7 @@ function renderTwoWayTable(s){
     svg += '<polygon points="' + (ml + pw + 8) + ',' + oy.toFixed(1) + ' ' + (ml + pw + 2) + ',' + (oy - 3).toFixed(1) + ' ' + (ml + pw + 2) + ',' + (oy + 3).toFixed(1) + '" fill="' + FIG_INK + '"/>';
     svg += '<line x1="' + ox.toFixed(1) + '" y1="' + (mt + ph + 4) + '" x2="' + ox.toFixed(1) + '" y2="' + (mt - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
     svg += '<polygon points="' + ox.toFixed(1) + ',' + (mt - 6) + ' ' + (ox - 3).toFixed(1) + ',' + mt + ' ' + (ox + 3).toFixed(1) + ',' + mt + '" fill="' + FIG_INK + '"/>';
-    svg += '<text x="' + (ml + pw + 10) + '" y="' + (oy + 4).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '">Re</text>';
+    svg += '<text x="' + reLblX.toFixed(1) + '" y="' + (oy + 4).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '">Re</text>';
     svg += '<text x="' + (ox + 6).toFixed(1) + '" y="' + (mt + 9).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '">Im</text>';
     svg += '<text x="' + (ox - 8).toFixed(1) + '" y="' + (oy + 12).toFixed(1) + '" font-size="9" fill="' + FIG_MUTED + '">O</text>';
 
@@ -5813,14 +6054,21 @@ function renderTwoWayTable(s){
       }
     });
 
-    // Nodes
+    // Nodes (widen into crisp rounded capsule pill when label has > 2 chars so text never spills outside circle)
     nodes.forEach(function (n) {
-      var id = n.label || n.id || '';
+      var id = String(n.label || n.id || '');
       var isHi = !!n.highlight;
       var fillCol = isHi ? FIG_AMBER_FILL : FIG_INDIGO_FILL2;
       var strokeCol = isHi ? FIG_AMBER : FIG_INDIGO;
-      svg += '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="15" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="2" data-inspect="Vertex ' + esc(id) + '"/>';
-      svg += '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + 4).toFixed(1) + '" font-size="11" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">' + esc(id) + '</text>';
+      if (id.length > 2) {
+        var pillW = Math.max(32, id.length * 6.4 + 14);
+        svg += '<rect x="' + (n.x - pillW / 2).toFixed(1) + '" y="' + (n.y - 13).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="26" rx="13" fill="' + FIG_BG + '" stroke="' + strokeCol + '" stroke-width="2" data-inspect="Vertex ' + esc(id) + '"/>';
+        svg += '<rect x="' + (n.x - pillW / 2).toFixed(1) + '" y="' + (n.y - 13).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="26" rx="13" fill="' + fillCol + '" stroke="none"/>';
+        svg += '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + 3.6).toFixed(1) + '" font-size="9.6" font-weight="700" fill="' + FIG_INK + '" text-anchor="middle">' + esc(id) + '</text>';
+      } else {
+        svg += '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="15" fill="' + (isHi ? FIG_AMBER_FILL : FIG_BG) + '" stroke="' + strokeCol + '" stroke-width="2" data-inspect="Vertex ' + esc(id) + '"/>';
+        svg += '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="' + FIG_INK + '" text-anchor="middle">' + esc(id) + '</text>';
+      }
     });
 
     if (s.title) {
@@ -5908,8 +6156,8 @@ function renderTwoWayTable(s){
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rOut) + '" y2="' + cy + '" stroke="' + FIG_INDIGO + '" stroke-width="1.6"/>';
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - rIn) + '" stroke="' + FIG_TEAL + '" stroke-width="1.6"/>';
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + FIG_INK + '"/>';
-      svg += '<text x="' + (cx + rOut / 2 + 8) + '" y="' + (cy + 13) + '" font-size="9.5" font-weight="bold" fill="' + FIG_INDIGO + '">' + esc(s.rOutLabel || ('R = ' + sideVal)) + '</text>';
-      svg += '<text x="' + (cx - 18) + '" y="' + (cy - rIn / 2) + '" font-size="9.5" font-weight="bold" fill="' + FIG_TEAL + '">' + esc(s.rInLabel || ('r = ' + rVal)) + '</text>';
+      svg += '<text x="' + (cx + rOut / 2 + 8) + '" y="' + (cy + 14) + '" font-size="9.5" font-weight="bold" fill="' + FIG_INDIGO + '" text-anchor="middle" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(s.rOutLabel || ('R = ' + sideVal)) + '</text>';
+      svg += '<text x="' + (cx - 8) + '" y="' + (cy - rIn / 2 + 3) + '" font-size="9.5" font-weight="bold" fill="' + FIG_TEAL + '" text-anchor="end" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(s.rInLabel || ('r = ' + rVal)) + '</text>';
     }
 
     if (s.title) {
@@ -6020,8 +6268,12 @@ function renderTwoWayTable(s){
         svg += '<text x="' + (sx(h + p) + 8).toFixed(1) + '" y="' + (sy(k) - 6).toFixed(1) + '" font-size="9" font-weight="bold" fill="' + FIG_AMBER_TEXT + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5">F(' + (h + p) + ', ' + k + ')</text>';
       }
       svg += '<path d="' + pStr + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="2.2"/>';
-      svg += '<circle cx="' + sx(h).toFixed(1) + '" cy="' + sy(k).toFixed(1) + '" r="3.5" fill="' + FIG_INDIGO + '"/>';
-      svg += '<text x="' + (sx(h) - 8).toFixed(1) + '" y="' + (sy(k) + 14).toFixed(1) + '" font-size="9" font-weight="bold" fill="' + FIG_INDIGO + '" text-anchor="end" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="2.5">V(' + h + ', ' + k + ')</text>';
+      svg += '<circle cx="' + sx(h).toFixed(1) + '" cy="' + sy(k).toFixed(1) + '" r="3.8" fill="' + FIG_INDIGO + '" stroke="' + FIG_BG + '" stroke-width="1.2"/>';
+      var vLblTxt = 'V(' + h + ', ' + k + ')';
+      var vOffY = isVert ? (p > 0 ? 17 : -15) : 16;
+      var vOffX = isVert ? 0 : (p > 0 ? -12 : 12);
+      var vAnc = isVert ? 'middle' : (p > 0 ? 'end' : 'start');
+      svg += _svgBadgeText(sx(h) + vOffX, sy(k) + vOffY, vLblTxt, { fs: 8.8, anchor: vAnc, fill: FIG_INDIGO, stroke: FIG_INDIGO, minX: 8, maxX: W - 8, minY: mt + 2, maxY: H - 8 });
     }
 
     if (s.title) {
@@ -6296,15 +6548,17 @@ function renderTwoWayTable(s){
       var domBase = dbM ? dbM[1].toLowerCase() : '';
       var isWhite = /\bfill="\s*(?:#fff\b|#ffffff\b|white|#f8fafc)/i.test(attrs);
       var isMuted = /\bfig-muted|--muted/i.test(attrs);
+      var isBadge = /\bdata-fig-badge="1"/i.test(attrs);
+      var isRotated = /\btransform\s*=\s*"[^"]*rotate\(/i.test(attrs);
       var hasColorFill = /\bfill="/i.test(attrs) && !isMuted;
-      var isNumTick = /^[-−+]?\d+(?:\.\d+)?(?:°|%|π)?$/.test(plain) || /^[-−]?\d*π(?:\/\d+)?$/.test(plain);
+      var isNumTick = /^[-−+]?\d+(?:\.\d+)?(?:°|%|π|i)?$/.test(plain) || /^[-−]?\d*π(?:\/\d+)?$/.test(plain);
       var hasTspan = /<tspan\b/i.test(inner);
-      var canMove = !/\btransform\s*=/i.test(attrs) && isFinite(xVal) && isFinite(yVal) && !/<tspan[^>]*\bx\s*=/i.test(inner);
+      var canMove = !/\btransform\s*=/i.test(attrs) && !isBadge && isFinite(xVal) && isFinite(yVal) && !/<tspan[^>]*\bx\s*=/i.test(inner);
       tokens.push({
         start: tm.index, end: tm.index + tm[0].length,
         attrs: attrs, inner: inner, plain: plain,
         x: xVal, y: yVal, fs: fsVal, anchor: anchor, domBase: domBase,
-        isWhite: isWhite, isMuted: isMuted, hasColorFill: hasColorFill, isNumTick: isNumTick,
+        isWhite: isWhite, isMuted: isMuted, isBadge: isBadge, isRotated: isRotated, hasColorFill: hasColorFill, isNumTick: isNumTick,
         hasTspan: hasTspan, canMove: canMove, remove: false, isAxisTick: false
       });
     }
@@ -6325,17 +6579,34 @@ function renderTwoWayTable(s){
           tk.plain = cleaned.replace(/<[^>]*>/g, '').trim();
         }
       }
+      if (tk.isBadge) return; // Pill badges already carry exact geometry & contrast
       if (!tk.fs && tk.isNumTick) {
         tk.isAxisTick = true; // inherited from tick <g>
       } else if (tk.isNumTick && !tk.hasColorFill && (tk.isMuted || (isFinite(tk.y) && tk.y >= vbY + vbH - 24))) {
         tk.isAxisTick = true;
       } else if (tk.isNumTick && !tk.hasColorFill && tk.anchor === 'end' && isFinite(tk.x) && tk.x <= vbX + 56) {
         tk.isAxisTick = true;
-      } else if ((tk.plain === 'x' || tk.plain === 'y') && tk.fs <= 12) {
+      } else if ((tk.plain === 'x' || tk.plain === 'y' || tk.plain === 'Re' || tk.plain === 'Im') && tk.fs <= 12) {
         tk.isAxisTick = true;
       }
       var targetMin = tk.isAxisTick ? minTickFs : minLblFs;
       var nextFs = Math.max(tk.fs || 0, targetMin);
+      // Never inflate a label wider than the SVG viewBox!
+      var fitFactor = /[\u0600-\u06FF]/.test(tk.plain) ? 0.58 : 0.60;
+      var availSpan = tk.isRotated ? Math.max(80, vbH - 20) : Math.max(80, vbW - 14);
+      var maxFitFs = availSpan / Math.max(1, tk.plain.length * fitFactor);
+      if (nextFs > maxFitFs) {
+        nextFs = Math.max(8.4, Math.min(nextFs, maxFitFs));
+        // If centered title/caption still exceeds viewBox width at min readable size, cleanly truncate
+        if (!tk.hasTspan && !tk.isRotated && tk.plain.length * nextFs * fitFactor > availSpan) {
+          var maxCh = Math.max(12, Math.floor(availSpan / (nextFs * fitFactor)) - 1);
+          if (tk.plain.length > maxCh) {
+            var trunc = tk.plain.slice(0, maxCh).replace(/[\s,;:–—-]+$/, '').trim() + '…';
+            tk.plain = trunc;
+            tk.inner = trunc.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          }
+        }
+      }
       tk.fs = nextFs;
       if (/\bfont-size="/i.test(tk.attrs)) {
         tk.attrs = tk.attrs.replace(/\bfont-size="[\d.]+"/i, 'font-size="' + nextFs.toFixed(1) + '"');
@@ -6353,7 +6624,7 @@ function renderTwoWayTable(s){
     });
 
     function mkBox(tx, ty, tk) {
-      var factor = /[\u0600-\u06FF]/.test(tk.plain) ? 0.56 : 0.55;
+      var factor = /[\u0600-\u06FF]/.test(tk.plain) ? 0.58 : 0.60;
       var w = Math.max(tk.fs * 0.72, tk.plain.length * tk.fs * factor);
       var h = tk.fs * 1.1;
       var x0 = tk.anchor === 'middle' ? (tx - w / 2) : (tk.anchor === 'end' ? (tx - w) : tx);
@@ -6363,11 +6634,13 @@ function renderTwoWayTable(s){
     }
     function clampXY(tx, ty, tk) {
       var b = mkBox(tx, ty, tk);
-      var padX = 2.5, padY = 2.0;
+      var padX = 3.0, padY = 2.0;
       var nx = tx, ny = ty;
       if (b.w < vbW - 2 * padX) {
         if (b.x0 < vbX + padX) nx += (vbX + padX - b.x0);
         else if (b.x1 > vbX + vbW - padX) nx -= (b.x1 - (vbX + vbW - padX));
+      } else {
+        nx = vbX + vbW / 2;
       }
       if (b.y0 < vbY + padY) ny += (vbY + padY - b.y0);
       else if (b.y1 > vbY + vbH - padY) ny -= (b.y1 - (vbY + vbH - padY));
@@ -6381,17 +6654,37 @@ function renderTwoWayTable(s){
     }
 
     var placedBoxes = [];
-    // Phase 1: Aligned axis ticks (clamp only; keep axis colinearity)
+    // Phase 0: Record fixed badge labels & rotated axis titles as obstacles so other text clears them
+    tokens.forEach(function (tk) {
+      if (tk.remove) return;
+      if (tk.isBadge && isFinite(tk.x) && isFinite(tk.y)) {
+        var bb = mkBox(tk.x, tk.y, tk);
+        placedBoxes.push({ x0: bb.x0 - 4, y0: bb.y0 - 2, x1: bb.x1 + 4, y1: bb.y1 + 2, w: bb.w + 8, h: bb.h + 4 });
+      } else if (tk.isRotated && isFinite(tk.x) && isFinite(tk.y)) {
+        var rLen = Math.max(tk.fs, tk.plain.length * tk.fs * 0.58);
+        var rThick = tk.fs * 1.15;
+        placedBoxes.push({ x0: tk.x - rThick * 0.7, y0: tk.y - rLen * 0.5, x1: tk.x + rThick * 0.45, y1: tk.y + rLen * 0.5, w: rThick, h: rLen });
+      }
+    });
+
+    // Phase 1: Aligned axis ticks (clamp only; shrink or drop redundant colliding numeric ticks)
     tokens.forEach(function (tk) {
       if (tk.remove || !tk.canMove || !tk.isAxisTick) return;
       var cl = clampXY(tk.x, tk.y, tk);
       tk.x = cl[0]; tk.y = cl[1];
       var b = mkBox(tk.x, tk.y, tk);
       var hitTick = placedBoxes.some(function (pb) { return overlapArea(b, pb, 0.5) > 0; });
-      if (hitTick && tk.fs > 10.2) {
-        tk.fs = Math.max(9.8, Math.round((9.8 / sc) * 10) / 10);
+      if (hitTick && tk.fs > 9.4) {
+        tk.fs = Math.max(9.0, Math.round((9.2 / sc) * 10) / 10);
         tk.attrs = tk.attrs.replace(/\bfont-size="[\d.]+"/i, 'font-size="' + tk.fs.toFixed(1) + '"');
+        cl = clampXY(tk.x, tk.y, tk);
+        tk.x = cl[0]; tk.y = cl[1];
         b = mkBox(tk.x, tk.y, tk);
+        hitTick = placedBoxes.some(function (pb) { return overlapArea(b, pb, 0.4) > 0; });
+      }
+      if (hitTick && tk.isNumTick && tk.plain !== '0') {
+        tk.remove = true;
+        return;
       }
       placedBoxes.push(b);
     });
@@ -6408,7 +6701,8 @@ function renderTwoWayTable(s){
     var offsets = [
       [0, 0], [0, -9], [0, 9], [9, -7], [-9, -7], [9, 7], [-9, 7],
       [12, 0], [-12, 0], [0, -16], [0, 16], [15, -12], [-15, -12],
-      [15, 12], [-15, 12], [0, -23], [0, 23], [22, -16], [-22, -16]
+      [15, 12], [-15, 12], [0, -23], [0, 23], [22, -16], [-22, -16],
+      [0, -30], [0, 30], [28, 0], [-28, 0], [24, 18], [-24, 18]
     ];
     tokens.forEach(function (tk) {
       if (tk.remove || !tk.canMove || tk.isAxisTick || tk.isWhite) return;

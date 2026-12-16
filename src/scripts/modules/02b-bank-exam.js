@@ -2915,7 +2915,32 @@ function _monoWrap(ar,en){
           ak.push({n:qNum,type:q.type,domain:q.domain,answer:isMCQ?globalLetters[q.answer]:(q.answer!=null?String(q.answer):'FRQ'),sol:q.sol||''});
           var _fHtml=renderQFig(q);
           var _ansDisp0=isMCQ?globalLetters[q.answer]:(q.sprAnswer!=null?String(q.sprAnswer):(q.finalAnswer!=null?String(q.finalAnswer):(q.ans!=null?String(q.ans):(q.answer!=null?String(q.answer):''))));
-          _csCaptureQ.push({text:q.text||q.q||'',choices:isMCQ?(q.choices||[]).slice():[],correctIndex:isMCQ?q.answer:null,type:isMCQ?'mcq':(q.type==='spr'?'spr':'frq'),points:Number(q.marks)||1,ans:_ansDisp0,sol:q.sol||q.exp||'',figure:q.figure||q.fig||null,figureHtml:_fHtml||null});
+          _csCaptureQ.push({
+            id: q.id || '',
+            text: q.text || q.q || '',
+            text_ar: q.text_ar || '',
+            choices: isMCQ ? (q.choices || []).slice() : [],
+            choices_ar: (isMCQ && Array.isArray(q.choices_ar)) ? q.choices_ar.slice() : undefined,
+            correctIndex: isMCQ ? q.answer : null,
+            answer: isMCQ ? q.answer : q.answer,
+            type: isMCQ ? 'mcq' : (q.type === 'spr' ? 'spr' : 'frq'),
+            points: Number(q.marks) || 1,
+            marks: Number(q.marks) || 1,
+            domain: q.domain || q.topic || '',
+            difficulty: q.difficulty || '',
+            calc: typeof q.calc === 'boolean' ? q.calc : undefined,
+            sectionTitle: secTitle || '',
+            sprAnswer: q.sprAnswer != null ? String(q.sprAnswer) : undefined,
+            ans: _ansDisp0,
+            sol: q.sol || q.exp || '',
+            sol_ar: q.sol_ar || '',
+            figure:q.figure||q.fig||null,figureHtml:_fHtml||null,
+            figure_ar: q.figure_ar || null,
+            qc_col_a: q.qc_col_a,
+            qc_col_b: q.qc_col_b,
+            qc_col_a_ar: q.qc_col_a_ar,
+            qc_col_b_ar: q.qc_col_b_ar
+          });
           h+='<div class="fep-item '+(q.type==='frq'?'fep-frq':'fep-mcq')+'" data-q-id="'+esc(q.id||'')+'" data-topic-id="'+esc(q.topic_id||'')+'" data-track="'+esc(viewId)+'">';
           h+='<div class="fep-item-head"><span class="fep-inum">'+qNum+'</span><span class="fep-domain-tag">'+esc(q.domain)+'</span></div>';
           if(_fHtml)h+='<div class="fep-figure">'+_fHtml+'</div>';
@@ -2943,7 +2968,7 @@ function _monoWrap(ar,en){
       if(!outF){console.warn('genFullExam: no .tg-out found for',viewId);return;}
       outF.innerHTML=h;
       _mjRun(outF);
-      document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-static',title:examName,trackId:viewId,questions:_csCaptureQ,outEl:outF}}));
+      document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-static',title:examName,trackId:viewId,minutes:(spec&&spec.totalTime)||Math.round(_csCaptureQ.length*1.5),questions:_csCaptureQ,outEl:outF}}));
       return;
     }
 
@@ -3166,7 +3191,34 @@ function _monoWrap(ar,en){
           var _capSol = _vMono ? (_vLang === 'ar' ? (q.sol_ar || q.sol || q.exp || '') : (q.sol || q.exp || '')) : (q.sol || q.exp || '');
           var _capFig = _vMono ? ((_vLang === 'ar' && q.figure_ar) ? q.figure_ar : null) : null;
           var _capFigHtml = _vMono ? renderQFig(q, _vLang) : _fHtml;
-          _csCaptureQ.push({text:_capText,choices:_capChoices,correctIndex:isMCQ?q.answer:null,type:capType,points:qMarks,ans:ansDisplay,sol:_capSol,figure:_capFig||(q.figure||q.fig||null),figureHtml:_capFigHtml||null});
+          _csCaptureQ.push({
+            id: q.id || '',
+            text: _capText,
+            text_ar: q.text_ar || '',
+            choices: _capChoices,
+            choices_ar: (isMCQ && Array.isArray(q.choices_ar)) ? q.choices_ar.slice() : undefined,
+            correctIndex: isMCQ ? q.answer : null,
+            answer: isMCQ ? q.answer : q.answer,
+            type: capType,
+            points: qMarks,
+            marks: qMarks,
+            domain: q.domain || q.topic || '',
+            difficulty: q.difficulty || '',
+            calc: typeof q.calc === 'boolean' ? q.calc : undefined,
+            sectionTitle: (sec && sec.title) || '',
+            partLabel: (part && part.label) || '',
+            parts: Array.isArray(q.parts) ? q.parts : undefined,
+            sprAnswer: q.sprAnswer != null ? String(q.sprAnswer) : undefined,
+            ans: ansDisplay,
+            sol: _capSol,
+            sol_ar: q.sol_ar || '',
+            figure:_capFig||(q.figure||q.fig||null),figureHtml:_capFigHtml||null,
+            figure_ar: q.figure_ar || null,
+            qc_col_a: q.qc_col_a,
+            qc_col_b: q.qc_col_b,
+            qc_col_a_ar: q.qc_col_a_ar,
+            qc_col_b_ar: q.qc_col_b_ar
+          });
 
           h+='<div class="fep-item '+(isFree?'fep-frq fep-frq-full':'fep-mcq')+(isIBExam?' ib-question-card':'')+'" data-q-id="'+esc(q.id||'')+'" data-topic-id="'+esc(q.topic_id||'')+'" data-track="'+esc(viewId)+'">';
           h+='<div class="fep-item-head"><span class="fep-inum">'+qNum+'.</span>';
@@ -3258,7 +3310,7 @@ function _monoWrap(ar,en){
     if(!out){console.warn('genFullExam: no output container found for',viewId);return;}
     out.innerHTML=h;
     _mjRun(out);
-    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-static',title:spec.title||examName,trackId:viewId,questions:_csCaptureQ,outEl:out}}));
+    document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genFullExam-static',title:spec.title||examName,trackId:viewId,minutes:spec.totalTime||Math.round(_csCaptureQ.length*1.5),lang:(spec&&spec.defaultLang)||'',questions:_csCaptureQ,outEl:out}}));
   };
 
   /* =====================================================================
