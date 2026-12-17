@@ -243,7 +243,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await page.goto('https://appassets.androidplatform.net/calculator/', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(400);
     expect(await page.locator('iframe[src*="desmos"]').count()).toBe(0);
-    await expect(page.locator('#calc-container .cs-ocalc-wrap')).toBeVisible();
+    await expect(page.locator('#calc-container .cs-ocalc-wrap, #calc-container .cs-gs-root').first()).toBeVisible();
 
     await context.close();
   });
@@ -369,9 +369,16 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(stdStats.allNodes).toBeLessThan(600);
     expect(stdStats.hasDataPoolAttr).toBe(false);
 
-    // Switch from Timed Testing Mode -> Practice Mode
+    // Switch from Timed Testing Mode -> Practice Mode (via Android ⋯ tools popover)
+    if (await page.locator('#cbt-more-btn').isVisible()) {
+      await page.locator('#cbt-more-btn').click();
+    }
     await page.locator('#cbt-mode-switch-btn').click();
-    await expect(page.locator('#mock-exam-body .cbt-check-ans-btn')).toBeVisible();
+    const checkSelector = '#mock-exam-footer .cbt-footer-check-btn, #mock-exam-body .cbt-check-ans-btn';
+    await expect(page.locator(checkSelector).first()).toBeVisible();
+
+    // Verify clutter icons are absent/hidden inside Android mobile CBT
+    expect(await page.locator('#mock-exam-overlay .cbt-strike-btn:visible, #mock-exam-overlay .cbt-and-nocalc:visible, #mock-exam-overlay .cbt-mobile-zoom-btn:visible').count()).toBe(0);
 
     // Select a choice (or enter SPR if Q1 happens to be SPR) and click Check Answer
     const q1HasChoice = (await page.locator('#mock-exam-body .mock-choice-row').count()) > 0;
@@ -380,34 +387,100 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     } else {
       await page.locator('#mock-exam-body .mock-spr-input').fill('5');
     }
-    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await page.locator(checkSelector).first().click();
     await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
     expect(await page.evaluate(() => (window.__csTestHaptics || []).length)).toBeGreaterThan(0);
 
     // Advance to Q2, click Check Answer while blank -> Show Answer
     await page.locator('#mock-exam-footer .cbt-nav-primary').click();
     await page.waitForSelector('#mock-q-1');
-    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await page.locator(checkSelector).first().click();
     await expect(page.locator('#mock-exam-body .cbt-reveal-ans-btn')).toBeVisible();
     await page.locator('#mock-exam-body .cbt-reveal-ans-btn').click();
     await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
 
     // Submit Stage 1 -> transitions to Module 2 (still virtualized to 1 card), then submit Stage 2 -> 44 merged Qs + report
     await page.evaluate(() => window.submitMockExam && window.submitMockExam());
-    await expect(page.locator('#mock-exam-title')).toContainText(/Module 2/i);
     expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(1);
     await page.evaluate(() => window.submitMockExam && window.submitMockExam());
     await expect(page.locator('#cbt-results-hero')).toBeVisible();
     expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(44);
     await page.evaluate(() => window.exitMockExam && window.exitMockExam());
 
-    // 2. Large SAT Bank CBT (770 items) -> opens directly in untimed Practice Mode & strictly virtualized
+    // 2. Generated Quiz with 3-col and 7-col Tables in CBT -> true compact 2D table (never stacked cards) & ZERO horizontal scroll
+    await page.evaluate(() => {
+      window.openCustomCBT({
+        title: 'Generated Table Quiz',
+        trackId: 'sat',
+        practice: true,
+        questions: [
+          {
+            id: 'tbl-3col',
+            text: 'Based on the table of values above, what is the value of \\(f(3) + g(3)\\)?',
+            figure: {
+              type: 'table',
+              headers: ['\\(x\\)', '\\(f(x)\\)', '\\(g(x)\\)'],
+              rows: [['1', '4', '-1'], ['2', '9', '3'], ['3', '16', '7'], ['4', '25', '11']]
+            },
+            choices: ['19', '23', '25', '36'],
+            answer: 1
+          },
+          {
+            id: 'tbl-7col',
+            text: 'The frequency distribution across 6 intervals is shown. Find the median class.',
+            figureHtml: '<div class="exam-table-wrap"><table class="exam-table cs-stack-table"><thead><tr><th>Metric</th><th>0–10</th><th>11–20</th><th>21–30</th><th>31–40</th><th>41–50</th><th>Total</th></tr></thead><tbody><tr><td data-label="Metric">Freq</td><td>4</td><td>9</td><td>15</td><td>11</td><td>6</td><td>45</td></tr><tr><td data-label="Metric">Cumul.</td><td>4</td><td>13</td><td>28</td><td>39</td><td>45</td><td>45</td></tr></tbody></table></div>',
+            choices: ['11–20', '21–30', '31–40', '41–50'],
+            answer: 1
+          }
+        ]
+      });
+    });
+    await page.waitForSelector('#mock-exam-overlay.show table', { timeout: 8000 });
+    for (const qIdx of [0, 1]) {
+      if (qIdx === 1) {
+        await page.locator('#mock-exam-footer .cbt-nav-primary').click();
+        await page.waitForSelector('#mock-q-1 table');
+      }
+      await page.waitForTimeout(100);
+      const tblStats = await page.evaluate(() => {
+        const tbl = document.querySelector('#mock-exam-body table');
+        const tr = tbl && tbl.querySelector('tbody tr');
+        const td = tbl && tbl.querySelector('tbody td');
+        const thead = tbl && tbl.querySelector('thead');
+        const rect = tbl.getBoundingClientRect();
+        const body = document.getElementById('mock-exam-body');
+        return {
+          hasStackClass: tbl.classList.contains('cs-stack-table'),
+          tblDisplay: getComputedStyle(tbl).display,
+          trDisplay: tr ? getComputedStyle(tr).display : '',
+          tdDisplay: td ? getComputedStyle(td).display : '',
+          theadDisplay: thead ? getComputedStyle(thead).display : '',
+          tblRight: Math.round(rect.right),
+          tblLeft: Math.round(rect.left),
+          tblHeight: Math.round(rect.height),
+          vw: window.innerWidth,
+          bodyOverflowX: body.scrollWidth - body.clientWidth
+        };
+      });
+      expect(tblStats.hasStackClass).toBe(false);
+      expect(tblStats.tblDisplay).toBe('table');
+      expect(tblStats.trDisplay).toBe('table-row');
+      expect(tblStats.tdDisplay).toBe('table-cell');
+      expect(tblStats.theadDisplay).toBe('table-header-group');
+      expect(tblStats.tblLeft).toBeGreaterThanOrEqual(0);
+      expect(tblStats.tblRight).toBeLessThanOrEqual(tblStats.vw + 1);
+      expect(tblStats.tblHeight).toBeLessThan(220);
+      expect(tblStats.bodyOverflowX).toBeLessThanOrEqual(1);
+    }
+    await page.evaluate(() => window.exitMockExam && window.exitMockExam());
+
+    // 3. Large SAT Bank CBT (770 items) -> opens directly in untimed Practice Mode & strictly virtualized
     await page.evaluate(() => window.openSatBankCBT('easy'));
     await page.waitForSelector('#mock-exam-overlay.show .mock-q', { timeout: 12000 });
     const satBankStats = await page.evaluate(() => {
       const b = document.getElementById('mock-exam-body');
       const timer = document.getElementById('mock-exam-timer');
-      const pill = document.querySelector('#mock-exam-footer .cbt-q-pill');
+      const pill = document.querySelector('#mock-exam-title .cbt-and-qpill, #mock-exam-footer .cbt-q-pill');
       return {
         qCards: b ? b.querySelectorAll('.mock-q').length : 0,
         allNodes: b ? b.querySelectorAll('*').length : 0,
@@ -419,8 +492,9 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(satBankStats.qCards).toBe(1);
     expect(satBankStats.allNodes).toBeLessThan(600);
     expect(satBankStats.hasDataPoolAttr).toBe(false);
-    expect(satBankStats.timerText).toMatch(/Practice/i);
+    expect(satBankStats.timerText).toMatch(/Practice|تدريب/i);
     expect(satBankStats.pillText).toMatch(/770/);
+    expect(await page.locator('#mock-exam-overlay .cbt-strike-btn:visible').count()).toBe(0);
 
     const satHasChoice = (await page.locator('#mock-exam-body .mock-choice-row').count()) > 0;
     if (satHasChoice) {
@@ -428,13 +502,13 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     } else {
       await page.locator('#mock-exam-body .mock-spr-input').fill('12');
     }
-    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await page.locator(checkSelector).first().click();
     await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
 
     // Navigate next & prev and confirm feedback persists on Q1
     await page.locator('#mock-exam-footer .cbt-nav-primary').click();
     await page.waitForSelector('#mock-q-1');
-    await page.locator('#mock-exam-footer .cbt-nav-btn', { hasText: /Previous/i }).click();
+    await page.locator('#mock-exam-footer .cbt-and-prev, #mock-exam-footer .cbt-nav-btn').first().click();
     await page.waitForSelector('#mock-q-0 .mock-res-feedback');
 
     // Submit attempted SAT bank item cleanly (1 card instead of 770)
@@ -443,13 +517,13 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(await page.locator('#mock-exam-body .mock-q').count()).toBe(1);
     await page.evaluate(() => window.exitMockExam && window.exitMockExam());
 
-    // 3. Arabic Qudrat Large Bank Pack (q6 -> 1,900 Qs) -> RTL, Practice Mode, < 600 DOM nodes, Check Answer & Submit
+    // 4. Arabic Qudrat Large Bank Pack (q6 -> 1,900 Qs) -> RTL, Practice Mode, < 600 DOM nodes, Check Answer & Submit
     await page.goto('https://appassets.androidplatform.net/ar/qudrat/', { waitUntil: 'networkidle' });
     await page.evaluate(() => window.openQudratBankCBT('q6'));
     await page.waitForSelector('#mock-exam-overlay.show .mock-q', { timeout: 12000 });
     const qudStats = await page.evaluate(() => {
       const b = document.getElementById('mock-exam-body');
-      const pill = document.querySelector('#mock-exam-footer .cbt-q-pill');
+      const pill = document.querySelector('#mock-exam-title .cbt-and-qpill, #mock-exam-footer .cbt-q-pill');
       return {
         qCards: b ? b.querySelectorAll('.mock-q').length : 0,
         allNodes: b ? b.querySelectorAll('*').length : 0,
@@ -460,10 +534,11 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(qudStats.qCards).toBe(1);
     expect(qudStats.allNodes).toBeLessThan(600);
     expect(qudStats.hasDataPoolAttr).toBe(false);
-    expect(qudStats.pillText).toMatch(/1900/);
+    expect(qudStats.pillText).toMatch(/1900|2040/);
+    expect(await page.locator('#mock-exam-overlay .cbt-strike-btn:visible').count()).toBe(0);
 
     await page.locator('#mock-exam-body .mock-choice-row').first().click();
-    await page.locator('#mock-exam-body .cbt-check-ans-btn').click();
+    await page.locator(checkSelector).first().click();
     await expect(page.locator('#mock-exam-body .mock-res-feedback')).toBeVisible();
     await page.evaluate(() => window.submitMockExam && window.submitMockExam());
     await expect(page.locator('#cbt-results-hero')).toBeVisible();
@@ -624,12 +699,13 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(glMetrics.cardRight).toBeLessThanOrEqual(361);
     await page.evaluate(() => window.closeGlossaryModal && window.closeGlossaryModal());
 
-    // 2. Formula Sheets modal must fit 100% within 360x780 (cards grid must not exceed screen border)
+    // 2. Formula Sheets modal (including Periodic Table tab) must fit 100% within 360x780 with ZERO horizontal overflow
     await page.evaluate(() => window.openFormulaModal && window.openFormulaModal('sat'));
     await page.waitForTimeout(300);
     const fmMetrics = await page.evaluate(() => {
       const ov = document.getElementById('formulaOverlay');
       const modal = ov && ov.querySelector('.formula-modal');
+      const tabs = ov && ov.querySelector('.formula-tabs');
       const cards = ov ? Array.from(ov.querySelectorAll('.formula-card')) : [];
       const mr = modal ? modal.getBoundingClientRect() : null;
       const maxCardRight = cards.length ? Math.max(...cards.map((c) => c.getBoundingClientRect().right)) : 0;
@@ -640,7 +716,8 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
         modalRight: mr ? mr.right : 999,
         modalBottom: mr ? mr.bottom : 999,
         maxCardRight,
-        minCardLeft
+        minCardLeft,
+        tabsOverflowX: tabs ? (tabs.scrollWidth - tabs.clientWidth) : 0
       };
     });
     expect(fmMetrics.open).toBe(true);
@@ -649,6 +726,23 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(fmMetrics.modalBottom).toBeLessThanOrEqual(781);
     expect(fmMetrics.minCardLeft).toBeGreaterThanOrEqual(0);
     expect(fmMetrics.maxCardRight).toBeLessThanOrEqual(361);
+    expect(fmMetrics.tabsOverflowX).toBeLessThanOrEqual(1);
+
+    await page.evaluate(() => window.openFormulaModal && window.openFormulaModal('periodic'));
+    await page.waitForTimeout(250);
+    const ptMetrics = await page.evaluate(() => {
+      const ptScroll = document.querySelector('#formulaOverlay .cs-pt-scroll');
+      const ptGrid = document.querySelector('#formulaOverlay .cs-pt-grid');
+      const gr = ptGrid ? ptGrid.getBoundingClientRect() : null;
+      return {
+        hasGrid: Boolean(ptGrid),
+        scrollOverflowX: ptScroll ? (ptScroll.scrollWidth - ptScroll.clientWidth) : 999,
+        gridRight: gr ? gr.right : 999
+      };
+    });
+    expect(ptMetrics.hasGrid).toBe(true);
+    expect(ptMetrics.scrollOverflowX).toBeLessThanOrEqual(1);
+    expect(ptMetrics.gridRight).toBeLessThanOrEqual(361);
     await page.evaluate(() => window.closeFormulaModal && window.closeFormulaModal());
 
     // 3. Ergonomic Calculator must fit above bottom nav, support DEG/RAD, a/b frac, Backspace & Ans

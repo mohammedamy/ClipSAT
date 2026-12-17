@@ -1015,27 +1015,43 @@
       .catch(function () { return null; });
   }
 
+  function _cleanCapturedFigureHtml(rawHtml) {
+    if (!rawHtml || typeof rawHtml !== 'string') return rawHtml || '';
+    return rawHtml
+      .replace(/\bcs-stack-table\b/g, '')
+      .replace(/\sdata-label="[^"]*"/g, '');
+  }
+
+  function _fmtTableCell(val) {
+    var s = val != null ? String(val) : '';
+    var auto = typeof window.CSAutoMath === 'function' ? window.CSAutoMath(s) : s;
+    return typeof _fmtBi === 'function' ? _fmtBi(auto) : auto;
+  }
+
   function _renderQFig(q, activeLang) {
     var f = (window.CSItemLocale && typeof window.CSItemLocale.figure === 'function')
       ? window.CSItemLocale.figure(q, activeLang)
       : ((activeLang === 'ar' && q.figure_ar) ? q.figure_ar : (q.figure || q.fig || q.table));
-    if (!f && q.figureHtml) return q.figureHtml;
+    if (!f && q.figureHtml) return _cleanCapturedFigureHtml(q.figureHtml);
     if (!f) return '';
-    if (typeof f === 'string') return f;
+    if (typeof f === 'string') return _cleanCapturedFigureHtml(f);
     if ((f.type === 'table' || Array.isArray(f.headers) || Array.isArray(f.rows)) && !(Array.isArray(f.data) || Array.isArray(f.values) || Array.isArray(f.cells) || f.type === 'two_way_table' || f.type === 'twoWayTable' || (Array.isArray(f.rows) && f.rows[0] && typeof f.rows[0] === 'object' && !Array.isArray(f.rows[0])))) {
+      var capRaw = (activeLang === 'ar' && (f.caption_ar || f.title_ar)) ? (f.caption_ar || f.title_ar) : (f.caption || f.title || '');
+      var capHtml = capRaw ? ('<div class="cs-cbt-tbl-cap">' + _fmtTableCell(capRaw) + '</div>') : '';
       var hdrs = (Array.isArray(f.headers) ? f.headers : []).map(function (th) {
-        return '<th>' + (typeof window._autoMath === 'function' ? window._autoMath(th != null ? String(th) : '') : th) + '</th>';
+        return '<th>' + _fmtTableCell(th) + '</th>';
       }).join('');
       var rawRows = Array.isArray(f.rows) ? f.rows : (Array.isArray(f.data) ? f.data : []);
       var rws = rawRows.map(function (r) {
         return '<tr>' + (Array.isArray(r) ? r.map(function (c) {
-          return '<td>' + (typeof window._autoMath === 'function' ? window._autoMath(c != null ? String(c) : '') : c) + '</td>';
-        }).join('') : '<td>' + String(r) + '</td>') + '</tr>';
+          return '<td>' + _fmtTableCell(c) + '</td>';
+        }).join('') : '<td>' + _fmtTableCell(r) + '</td>') + '</tr>';
       }).join('');
-      return '<div class="table-wrap"><table class="exam-table">' + (hdrs ? '<thead><tr>' + hdrs + '</tr></thead>' : '') + '<tbody>' + rws + '</tbody></table></div>';
+      var tblCls = 'exam-table cs-cbt-tbl' + (f.orientation === 'horizontal' ? ' exam-table-horiz' : '');
+      return '<div class="exam-table-wrap cs-cbt-tbl-wrap">' + capHtml + '<table class="' + tblCls + '">' + (hdrs ? '<thead><tr>' + hdrs + '</tr></thead>' : '') + '<tbody>' + rws + '</tbody></table></div>';
     }
-    if (window._renderFig) return window._renderFig(f);
-    if (window.renderMathFigure) return window.renderMathFigure(f);
+    if (window._renderFig) return _cleanCapturedFigureHtml(window._renderFig(f));
+    if (window.renderMathFigure) return _cleanCapturedFigureHtml(window.renderMathFigure(f));
     return '';
   }
 
@@ -1295,7 +1311,11 @@
     if (figSvg) { figSvg.style.maxHeight = ''; figSvg.style.maxWidth = ''; }
     if (figImg) { figImg.style.maxHeight = ''; figImg.style.maxWidth = ''; }
     card.querySelectorAll('.katex-display, table').forEach(function (el) {
+      if (el.tagName === 'TABLE') {
+        el.classList.remove('cs-stack-table', 'cs-tbl-compact', 'cs-tbl-tight');
+      }
       el.style.fontSize = '';
+      el.style.zoom = '';
       el.style.transform = '';
       el.style.transformOrigin = '';
     });
@@ -1323,7 +1343,7 @@
       }
     }
 
-    // Side-by-side layout on landscape phones, tablets, and TV when a diagram is present
+    // Side-by-side layout on landscape phones, tablets, and TV when a diagram or table is present
     var useSplit = Boolean(figWrap) && availW >= 580 && availW > availH * 1.12;
     if (useSplit) {
       card.classList.add('cbt-split-fig');
@@ -1336,20 +1356,29 @@
       if (figImg) figImg.style.maxHeight = initFigH + 'px';
     }
 
-    // Enforce zero horizontal overflow on wide display math or tables
+    // Enforce zero horizontal overflow on wide display math or 2D tables
+    if (typeof window.CSFitWideMath === 'function') window.CSFitWideMath(card);
+    if (typeof window.CSFitTables === 'function') window.CSFitTables(card);
     var innerW = Math.max(200, (useSplit ? Math.floor(availW * 0.54) : availW) - 24);
     card.querySelectorAll('.katex-display, table').forEach(function (el) {
-      if (el.scrollWidth > innerW + 2) {
-        var ratio = Math.max(0.68, (innerW - 4) / el.scrollWidth);
-        el.style.fontSize = Math.round(ratio * 100) + '%';
+      var hostW = el.parentElement ? el.parentElement.clientWidth : innerW;
+      var limW = Math.max(120, Math.min(hostW || innerW, innerW));
+      var curW = Math.max(el.scrollWidth || 0, el.offsetWidth || 0);
+      if (curW > limW + 1) {
+        var z1 = Math.max(0.45, ((limW - 2) / curW) * 0.98);
+        el.style.zoom = z1.toFixed(3);
       }
     });
 
-    // Progressive vertical fit so standard questions fit 100% on one screen with zero scrolling
+    // Progressive vertical fit so standard questions + tables fit 100% on one screen with zero scrolling
     function overflowsY() {
       return body.scrollHeight > body.clientHeight + 2;
     }
 
+    var cbtTables = card.querySelectorAll('table');
+    if (overflowsY() && cbtTables.length) {
+      cbtTables.forEach(function (t) { t.classList.add('cs-tbl-compact'); });
+    }
     if (overflowsY() && figWrap && !useSplit) {
       var figSteps = [0.30, 0.25, 0.21];
       for (var fi = 0; fi < figSteps.length && overflowsY(); fi++) {
@@ -1361,6 +1390,9 @@
 
     for (var tier = 1; tier <= 3 && overflowsY(); tier++) {
       card.setAttribute('data-cbt-fit', String(tier));
+      if (tier === 2 && cbtTables.length) {
+        cbtTables.forEach(function (t) { t.classList.add('cs-tbl-tight'); });
+      }
       if (tier === 2 && figWrap && !useSplit) {
         var compactH = Math.max(82, Math.floor(availH * 0.19));
         if (figSvg) figSvg.style.maxHeight = compactH + 'px';
@@ -1368,12 +1400,23 @@
       }
     }
 
-    // Re-check horizontal width after density shifts
+    if (overflowsY() && cbtTables.length && !useSplit) {
+      cbtTables.forEach(function (t) {
+        var curZ = parseFloat(t.style.zoom) || 1;
+        if (curZ > 0.84) t.style.zoom = '0.84';
+      });
+    }
+
+    // Final horizontal width lock after density shifts
+    if (typeof window.CSFitWideMath === 'function') window.CSFitWideMath(card);
+    if (typeof window.CSFitTables === 'function') window.CSFitTables(card);
     card.querySelectorAll('.katex-display, table').forEach(function (el) {
       var hostW = el.parentElement ? el.parentElement.clientWidth : innerW;
-      if (hostW > 80 && el.scrollWidth > hostW + 2) {
-        var r2 = Math.max(0.64, (hostW - 4) / el.scrollWidth);
-        el.style.fontSize = Math.round(r2 * 100) + '%';
+      var curW = Math.max(el.scrollWidth || 0, el.offsetWidth || 0);
+      if (hostW > 80 && curW > hostW + 1) {
+        var curZoom = parseFloat(el.style.zoom) || 1;
+        var nextZoom = Math.max(0.42, curZoom * ((hostW - 2) / curW) * 0.98);
+        el.style.zoom = nextZoom.toFixed(3);
       }
     });
 
@@ -1540,13 +1583,10 @@
     var titleEl = document.getElementById('mock-exam-title');
     if (titleEl && _paper) {
       if (isAndroid) {
-        var ansCnt = 0;
-        for (var ai = 0; ai < _pool.length; ai++) { if (_isQuestionAnswered(ai)) ansCnt++; }
-        var calcTag = (effCalc === false) ? ' <span class="cbt-and-nocalc">🚫</span>' : '';
         titleEl.innerHTML = '<button type="button" class="cbt-and-qpill" onclick="window.toggleCBTPalette()" aria-label="Question navigator">'
           + '<span>' + (_curIdx + 1) + '/' + _pool.length + '</span>'
           + '<span class="cbt-and-qpill-sub">▾</span>'
-          + '</button>' + calcTag;
+          + '</button>';
       } else if (typeof effCalc === 'boolean' && !_isSubmitted) {
         var calcBadge = effCalc
           ? '<span style="background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600;white-space:nowrap;flex-shrink:0">🖩 Calc</span>'
@@ -2236,10 +2276,11 @@
   function _buildCBTToolsHtml(prefixHtml, calcBtnHtml){
     var ar = _cbtIsAr();
     if (window.STANDALONE_ANDROID) {
+      var isMob = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'));
       var ptItem = (_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
         ? '<button type="button" class="cbt-more-item" id="cbt-pt-btn" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal(\'periodic\')">' + (ar ? '🧪 الجدول الدوري' : '🧪 Periodic Table') + '</button>'
         : '';
-      var calcItem = calcBtnHtml
+      var calcItem = (calcBtnHtml && !isMob)
         ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleFloatingCalc&&window.toggleFloatingCalc()">' + (ar ? '🧮 الآلة الحاسبة' : '🧮 Calculator') + '</button>'
         : '';
       return '<button type="button" class="cbt-flag-btn cbt-and-icon-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()" aria-label="' + (ar ? 'تمييز السؤال' : 'Flag question') + '">🏳️</button>'
@@ -2588,24 +2629,27 @@
     var currentAns = _answers[i];
     var isTesting = _isTestingMode();
     var isChecked = Boolean(!isTesting && !_isSubmitted && _satBankState && _satBankState.fullChecked && _satBankState.fullChecked[q.origIdx]);
+    var isAndClean = Boolean(window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt');
     var stemSz = asset && asset.stem ? _cbtScaleCrop(asset.stem, 'stem') : null;
-    var stemZoomBtn = (asset && asset.stem && asset.stem.w >= 360)
+    var stemZoomBtn = (!isAndClean && asset && asset.stem && asset.stem.w >= 360)
       ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">🔍 Tap stem to zoom</button>'
       : '';
     var stemHtml = asset && asset.stem
       ? (stemZoomBtn + '<img class="cs-cbt-crop-img" src="' + asset.stem.src + '" width="' + stemSz.w + '" height="' + stemSz.h + '" style="width:' + stemSz.w + 'px;max-width:100%;height:auto" onclick="if(window.innerWidth<=680&&window.cbtToggleMobileCropZoom)window.cbtToggleMobileCropZoom(this)" alt="SAT Question ' + (i + 1) + '">')
       : '<div style="padding:20px;color:var(--muted)">Loading question…</div>';
 
-    var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="ltr">'
-      + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
-      + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-      + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">Question ' + (i + 1) + ' of ' + _pool.length + '</span>'
-      + '    <span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + (q.skill ? ' · ' + q.skill : '') + '</span>'
-      + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
-      + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">#' + (q.origIdx + 1) + ' (' + q.id + ')</span>'
-      + '  </div>'
-      + '</div>'
-      + '<div class="mq-text" style="margin-bottom:14px">' + stemHtml + '</div>';
+    var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="ltr">';
+    if (!isAndClean) {
+      h += '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
+        + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
+        + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">Question ' + (i + 1) + ' of ' + _pool.length + '</span>'
+        + '    <span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + (q.skill ? ' · ' + q.skill : '') + '</span>'
+        + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
+        + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">#' + (q.origIdx + 1) + ' (' + q.id + ')</span>'
+        + '  </div>'
+        + '</div>';
+    }
+    h += '<div class="mq-text" style="margin-bottom:14px">' + stemHtml + '</div>';
 
     if (q.type === 'spr') {
       h += '<div class="mock-spr-wrap" style="margin:12px 0">'
@@ -2633,15 +2677,15 @@
           + '<span style="font-weight:800;font-size:1rem;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
           + '<span class="mock-choice-text" style="flex:1"><img class="cs-cbt-choice-img" src="' + chObj.src + '" width="' + chSz.w + '" height="' + chSz.h + '" style="width:' + chSz.w + 'px;max-width:100%;height:auto" alt="Choice ' + letLabel + '"></span>'
           + '</label>'
-          + '<button type="button" class="cbt-strike-btn" title="Cross out / eliminate option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>'
+          + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out / eliminate option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
           + '</div>';
       });
       h += '</div>';
     }
 
-    if (!isTesting && !_isSubmitted) {
+    if (!isTesting && !_isSubmitted && (!isAndClean || (_unansweredCheckWarnIdx === i && !isChecked))) {
       h += '<div class="cbt-practice-actions">'
-        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>';
+        + (isAndClean ? '' : '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>');
       if (_unansweredCheckWarnIdx === i && !isChecked) {
         h += '<span style="font-size:.84rem;color:#b45309;font-weight:600">Select or enter an answer first, or</span>'
           + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">👁️ Show Answer</button>';
@@ -2989,6 +3033,7 @@
             + '</div>';
         }
       }
+      _scheduleAndroidCBTFit();
       return false;
     }
     _unansweredCheckWarnIdx = -1;
@@ -2998,6 +3043,7 @@
       _syncFullStateFromActive();
       _saveSatBankProgress();
       _renderSatBankActiveQuestion();
+      _scheduleAndroidCBTFit();
       return true;
     }
     if (_paper && _paper.isBookBank && _bookBankState) {
@@ -3006,10 +3052,12 @@
       _syncBookFullStateFromActive();
       _saveBookBankProgress();
       _renderBookBankActiveQuestion();
+      _scheduleAndroidCBTFit();
       return true;
     }
     _checkedItems[_curIdx] = true;
     _renderStandardCheckFeedback(_curIdx, !answered);
+    _scheduleAndroidCBTFit();
     return true;
   };
 
@@ -3627,8 +3675,9 @@
     // Diagram Block (PNG inside clean themed card + tap-to-zoom + Arabic legend)
     var figHtml = '';
     if (itemData.fig && itemData.fig.src) {
+      var isAndCleanBook = Boolean(window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt');
       var figSz = _cbtScaleCrop(itemData.fig, 'diagram');
-      var figZoomBtn = (itemData.fig.w >= 300)
+      var figZoomBtn = (!isAndCleanBook && itemData.fig.w >= 300)
         ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">' + (isArOnly ? '🔍 تكبير الشكل' : '🔍 Tap diagram to zoom') + '</button>'
         : '';
       var legendHtml = (itemData.fig.legend_ar && (lang === 'ar' || lang === 'both'))
@@ -3683,15 +3732,16 @@
         + '<span style="font-weight:800;font-size:1rem;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
         + '<span class="mock-choice-text" style="flex:1;font-size:.98rem">' + chDisp + '</span>'
         + '</label>'
-        + '<button type="button" class="cbt-strike-btn" title="Cross out option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>'
+        + ((window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt') ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
         + '</div>';
     });
     choicesHtml += '</div>';
 
+    var isAndBookClean = Boolean(window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt');
     var actionsHtml = '';
-    if (!isTesting && !_isSubmitted) {
+    if (!isTesting && !_isSubmitted && (!isAndBookClean || (_unansweredCheckWarnIdx === i && !isChecked))) {
       actionsHtml += '<div class="cbt-practice-actions" style="margin-top:12px">'
-        + '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArOnly ? '✓ تحقّق من الإجابة' : '✓ Check Answer') + '</button>';
+        + (isAndBookClean ? '' : '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArOnly ? '✓ تحقّق من الإجابة' : '✓ Check Answer') + '</button>');
       if (_unansweredCheckWarnIdx === i && !isChecked) {
         actionsHtml += '<span style="font-size:.84rem;color:#b45309;font-weight:600">' + (isArOnly ? 'اختر إجابة أولاً أو' : 'Select an option first, or') + '</span>'
           + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">' + (isArOnly ? '👁️ إظهار الحل' : '👁️ Show Solution') + '</button>';
@@ -3723,15 +3773,15 @@
     }
 
     return '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + dirAttr + '">'
-      + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
-      + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-      + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
-      + (chLbl ? ('<span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + _bookEsc(chLbl) + '</span>') : '')
-      + (secLbl ? ('<span style="font-size:.72rem;background:#eef2ff;color:#1e40af;padding:2px 8px;border-radius:4px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
-      + (itemData.isQC ? '<span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#fef3c7;color:#92400e">QC · مقارنة</span>' : '')
-      + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
-      + '  </div>'
-      + '</div>'
+      + (isAndBookClean ? '' : ('<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
+        + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
+        + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
+        + (chLbl ? ('<span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + _bookEsc(chLbl) + '</span>') : '')
+        + (secLbl ? ('<span style="font-size:.72rem;background:#eef2ff;color:#1e40af;padding:2px 8px;border-radius:4px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
+        + (itemData.isQC ? '<span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#fef3c7;color:#92400e">QC · مقارنة</span>' : '')
+        + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
+        + '  </div>'
+        + '</div>'))
       + '<div class="mq-text" style="margin-bottom:12px">' + stemHtml + '</div>'
       + ruleHtml
       + figHtml
@@ -4211,7 +4261,7 @@
             ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
             : '';
 
-          var printLinkHtml = '<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>';
+          var printLinkHtml = window.STANDALONE_ANDROID ? '' : ('<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>');
 
           toolsDiv.innerHTML = _buildCBTToolsHtml(printLinkHtml, calcBtnHtml);
         }

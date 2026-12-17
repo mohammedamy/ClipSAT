@@ -61,8 +61,28 @@
     }
   }
 
+  var NO_STACK_TABLE_ANCESTOR = '#mock-exam-overlay, .mock-q, .mock-q-figure, .mq-fig, .cs-cbt-tbl-wrap, .testgen, .tg-out, .ch-quiz-wrap, .cq-out, .cq-item, .cq-figure, .cq-qt, #pq-overlay, .full-exam-paper, .fep-item, .fep-figure, .fep-qbody, #cs-diag-overlay, .cs-diag-card, .cs-diag-figure, .cs-offline-ws-overlay, .cs-ows-item, .problem, .practice-set, .mfig, .ex-data-panel, .ix-box';
+
+  function _isStandaloneApp() {
+    return Boolean(window.STANDALONE_ANDROID || (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('standalone-android')));
+  }
+
+  function _shouldKeep2DTable(tbl) {
+    if (!tbl) return false;
+    if (tbl.classList.contains('exam-table-horiz') || tbl.classList.contains('mfig-table') || tbl.classList.contains('cs-cbt-tbl') || tbl.classList.contains('ex-data-table')) {
+      return true;
+    }
+    if (tbl.closest && tbl.closest(NO_STACK_TABLE_ANCESTOR)) return true;
+    return false;
+  }
+
   function _ensureScrollWrapA11y(wrap) {
     if (!wrap || !wrap.setAttribute) return;
+    if (_isStandaloneApp() || (wrap.closest && wrap.closest('#mock-exam-overlay'))) {
+      if (wrap.getAttribute('role') === 'region') wrap.removeAttribute('role');
+      if (wrap.hasAttribute('tabindex')) wrap.removeAttribute('tabindex');
+      return;
+    }
     if (wrap.scrollWidth > wrap.clientWidth + 2) {
       if (!wrap.hasAttribute('tabindex')) wrap.setAttribute('tabindex', '0');
       if (!wrap.hasAttribute('role')) wrap.setAttribute('role', 'region');
@@ -91,13 +111,57 @@
     _ensureScrollWrapA11y(wrap);
   }
 
+  /* ── Fit 2D Mathematical & CBT Tables to 100% Width With Zero Horizontal Scroll ── */
+  function _fitTablesZeroOverflow(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var isApp = _isStandaloneApp();
+    var tables = scope.querySelectorAll('table');
+    for (var i = 0; i < tables.length; i++) {
+      var tbl = tables[i];
+      if (!tbl || tbl.classList.contains('cs-stack-table')) continue;
+      if (tbl.closest && tbl.closest('[hidden], #cbt-palette-modal, .calc-presets-list')) continue;
+      var inCbt = Boolean(tbl.closest && tbl.closest('#mock-exam-overlay'));
+      var inQuizSurface = inCbt || _shouldKeep2DTable(tbl);
+      if (!isApp && !inQuizSurface) continue;
+
+      tbl.style.zoom = '';
+      tbl.style.fontSize = '';
+      tbl.classList.remove('cs-tbl-compact', 'cs-tbl-tight');
+
+      var host = tbl.parentElement;
+      if (host && (isApp || inCbt)) {
+        host.style.overflowX = 'hidden';
+        host.style.maxWidth = '100%';
+      }
+      var availW = (host ? host.clientWidth : 0) - 2;
+      if (availW <= 40) continue;
+
+      var needW = Math.max(tbl.scrollWidth || 0, tbl.offsetWidth || 0);
+      if (needW > availW + 1) {
+        tbl.classList.add('cs-tbl-compact');
+        needW = Math.max(tbl.scrollWidth || 0, tbl.offsetWidth || 0);
+      }
+      if (needW > availW + 1) {
+        tbl.classList.add('cs-tbl-tight');
+        needW = Math.max(tbl.scrollWidth || 0, tbl.offsetWidth || 0);
+      }
+      if (needW > availW + 1) {
+        var z = Math.max(0.42, ((availW - 2) / needW) * 0.98);
+        tbl.style.zoom = z.toFixed(3);
+      }
+    }
+  }
+
   function _enhanceTables(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var tables = scope.querySelectorAll('table');
     for (var i = 0; i < tables.length; i++) {
       var tbl = tables[i];
       if (!tbl || (tbl.closest && tbl.closest('#cbt-palette-modal, .calc-presets-list'))) continue;
-      if (tbl.classList.contains('exam-table-horiz') || _hasComplexSpans(tbl)) {
+      if (_shouldKeep2DTable(tbl) || _hasComplexSpans(tbl)) {
+        if (tbl.classList.contains('cs-stack-table')) {
+          tbl.classList.remove('cs-stack-table');
+        }
         _wrapOverflowSafeTable(tbl);
         continue;
       }
@@ -143,6 +207,7 @@
         }
       }
     }
+    _fitTablesZeroOverflow(scope);
   }
 
   /* ── Fit Wide KaTeX Equations Without Horizontal Scrollbars ── */
@@ -175,8 +240,8 @@
       }
     }
 
-    var boxSel = '.lesson-figure-caption, .cs-hint-body, td, label.chk, .callout, .solution, .problem-q, .pq, .qt, .ix-box, .cs-chapter-frq-stem, .cs-chapter-frq-part-prompt, .cs-chapter-frq-sol-body, .cs-chapter-frq-scheme, .we-card, .card';
-    var inlineSel = '.lesson-figure-caption .katex, .cs-hint-body .katex, td .katex, label.chk .katex, .callout .katex, .solution .katex, .problem-q .katex, .pq .katex, .qt .katex, .ix-box .katex, .cs-chapter-frq-stem .katex, .cs-chapter-frq-part-prompt .katex, .cs-chapter-frq-sol-body .katex, .cs-chapter-frq-scheme .katex, .we-card .katex, .card .katex';
+    var boxSel = '.lesson-figure-caption, .cs-hint-body, td, th, label.chk, .mock-choice-text, .mq-text, .mock-qc-box, .callout, .solution, .problem-q, .pq, .qt, .ix-box, .cs-chapter-frq-stem, .cs-chapter-frq-part-prompt, .cs-chapter-frq-sol-body, .cs-chapter-frq-scheme, .we-card, .card';
+    var inlineSel = '.lesson-figure-caption .katex, .cs-hint-body .katex, td .katex, th .katex, label.chk .katex, .mock-choice-text .katex, .mq-text .katex, .mock-qc-box .katex, .callout .katex, .solution .katex, .problem-q .katex, .pq .katex, .qt .katex, .ix-box .katex, .cs-chapter-frq-stem .katex, .cs-chapter-frq-part-prompt .katex, .cs-chapter-frq-sol-body .katex, .cs-chapter-frq-scheme .katex, .we-card .katex, .card .katex';
     var inlines = scope.querySelectorAll(inlineSel);
     for (var j = 0; j < inlines.length; j++) {
       var k = inlines[j];
@@ -649,8 +714,9 @@
               var n = m.addedNodes[j];
               if (n.nodeType === 1) {
                 if (n.tagName === 'TABLE' || n.tagName === 'TR' ||
-                    (n.querySelector && n.querySelector('table')) ||
-                    (n.closest && n.closest('table, #exam-countdown-bar, #daily-goal-bar, #weak-recs'))) {
+                    (n.classList && (n.classList.contains('katex') || n.classList.contains('katex-display'))) ||
+                    (n.querySelector && n.querySelector('table, .katex-display, .katex')) ||
+                    (n.closest && n.closest('table, #mock-exam-overlay, #formulaOverlay, #glossaryOverlay, #exam-countdown-bar, #daily-goal-bar, #weak-recs'))) {
                   _scheduleTableEnhance();
                   return;
                 }
@@ -664,6 +730,8 @@
   }
 
   window.CSEnhanceTables = _enhanceTables;
+  window.CSFitTables = _fitTablesZeroOverflow;
+  window.CSFitWideMath = _fitWideMath;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', _initResponsiveUx);

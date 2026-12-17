@@ -70,6 +70,22 @@ html.standalone-android #cs-study-banners-fold,
 html.standalone-android #cs-study-chrome-mount,
 html.standalone-android #csReadingProgress,
 html.standalone-android #cs-tablet-split-companion,
+html.standalone-android #fsb-toggle,
+html.standalone-android #fc-toggle-btn,
+html.standalone-android #formula-fab,
+html.standalone-android .formula-fab,
+html.standalone-android .wb-fab,
+html.standalone-android #chatFab,
+html.standalone-android .chat-fab,
+html.standalone-android .copy-eq-btn,
+html.standalone-android .btn-intuition-ar,
+html.standalone-android .cbt-strike-btn,
+html.standalone-android .cbt-and-nocalc,
+html.standalone-android .cbt-mobile-zoom-btn,
+html.standalone-android .cs-flag-btn,
+html.standalone-android .cs-flag-bar,
+html.standalone-android .cs-flag-queue-pill,
+html.standalone-android .cs-voice-btn,
 html.device-mobile #fsb-toggle,
 html.device-mobile #fc-toggle-btn,
 html.device-mobile #fsToggle,
@@ -1124,44 +1140,89 @@ html.standalone-android main[data-chapter-route="1"] .chapter {
 
 html.standalone-android .katex-display {
   max-width: 100% !important;
-  overflow-x: auto !important;
+  overflow-x: hidden !important;
   overflow-y: hidden !important;
-  -webkit-overflow-scrolling: touch;
   font-size: 0.94em;
 }
 
 html.standalone-android .exam-table-wrap,
-html.standalone-android .table-wrap {
+html.standalone-android .table-wrap,
+html.standalone-android .cs-cbt-tbl-wrap,
+html.standalone-android .mq-fig,
+html.standalone-android .ex-data-panel {
   max-width: 100% !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch;
+  width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
 }
 
 html.standalone-android .exam-table-wrap:has(> table.cs-stack-table) {
-  overflow-x: visible !important;
+  overflow-x: hidden !important;
 }
 
 html.standalone-android table {
   max-width: 100% !important;
-  width: 100% !important;
-  table-layout: fixed;
+  min-width: 0 !important;
+  width: 100%;
+  table-layout: auto;
   word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 html.standalone-android .exam-table-wrap > table.mfig-table,
 html.standalone-android .exam-table-wrap > table.exam-table:not(.cs-stack-table),
-html.standalone-android .table-wrap > table.exam-table:not(.cs-stack-table) {
+html.standalone-android .table-wrap > table.exam-table:not(.cs-stack-table),
+html.standalone-android .cs-cbt-tbl-wrap > table.cs-cbt-tbl {
   table-layout: auto !important;
-  max-width: none !important;
-  width: max-content !important;
-  min-width: 100% !important;
+  max-width: 100% !important;
+  width: auto !important;
+  min-width: min(100%, 220px) !important;
+  margin-inline: auto !important;
+}
+
+html.standalone-android table:not(.cs-stack-table) th,
+html.standalone-android table:not(.cs-stack-table) td {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+html.standalone-android table.cs-tbl-compact {
+  font-size: 0.78rem !important;
+  line-height: 1.25 !important;
+}
+html.standalone-android table.cs-tbl-compact th,
+html.standalone-android table.cs-tbl-compact td {
+  padding: 4px 5px !important;
+}
+html.standalone-android table.cs-tbl-tight {
+  font-size: 0.72rem !important;
+  line-height: 1.2 !important;
+}
+html.standalone-android table.cs-tbl-tight th,
+html.standalone-android table.cs-tbl-tight td {
+  padding: 2.5px 3.5px !important;
 }
 
 html.standalone-android .ch-quiz-controls,
 html.standalone-android .ex-controls,
 html.standalone-android .ix-tabs,
-html.standalone-android .cs-pill-row {
+html.standalone-android .cs-pill-row,
+html.standalone-android .cs-ocalc-presets,
+html.standalone-android .cs-gs-kpts,
+html.standalone-android #cs-fcalc-presets-bar,
+html.standalone-android .wl-links,
+html.standalone-android .fep-lang-bar,
+html.standalone-android .cs-offline-ws-actions {
   flex-wrap: wrap !important;
+  overflow-x: hidden !important;
+}
+
+html.standalone-android pre,
+html.standalone-android code {
+  max-width: 100% !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
   overflow-x: hidden !important;
 }
 
@@ -1304,10 +1365,14 @@ html.standalone-android.device-tv .cs-ah-sub-grid.cs-ah-sub-paired {
   gap: 16px;
 }
 
-/* Remove calculator UI triggers from Android mobile app interface */
+/* Remove calculator & redundant small icon triggers from Android mobile app interface */
+html.standalone-android.device-mobile .btn-ex-graph,
+html.standalone-android.device-mobile .cq-tool-btn,
 html.standalone-android.device-mobile .cq-tool-btn[onclick*="toggleFloatingCalc"],
 html.standalone-android.device-mobile .cs-diag-nav-btn[onclick*="toggleFloatingCalc"],
+html.standalone-android.device-mobile .cs-diag-nav-btn[onclick*="openFormulaModal"],
 html.standalone-android.device-mobile #mock-exam-header .hdr-btn[onclick*="toggleFloatingCalc"],
+html.standalone-android.device-mobile .cbt-more-item[onclick*="toggleFloatingCalc"],
 html.standalone-android.device-mobile [data-tool="calc"],
 html.standalone-android.device-mobile a[href$="/calculator/"] {
   display: none !important;
@@ -1415,10 +1480,10 @@ html.standalone-android .formula-tabs-wrap {
 
 html.standalone-android .glossary-filters,
 html.standalone-android .formula-tabs {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  gap: 5px;
   padding-bottom: 2px;
   max-width: 100%;
 }
@@ -1427,7 +1492,9 @@ html.standalone-android .glossary-filter-pill,
 html.standalone-android .formula-tab-pill {
   white-space: nowrap;
   flex-shrink: 0;
-  min-height: 38px;
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
 }
 
 html.standalone-android .glossary-body,
@@ -1462,25 +1529,52 @@ html.standalone-android #calc-container {
   min-height: min(70dvh, 520px);
 }
 
-/* Periodic Table & Science Reference responsiveness across Phone, Tablet & Google TV */
+/* Periodic Table & Science Reference: 100% screen fit, ZERO horizontal scroll across Phone, Tablet & Google TV */
 html.standalone-android .cs-pt-scroll {
-  max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  padding-bottom: 6px;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  padding-bottom: 4px;
 }
 
-html.device-mobile .cs-pt-grid {
-  min-width: 640px;
+html.standalone-android .cs-pt-grid {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: repeat(18, minmax(0, 1fr)) !important;
 }
 
-html.device-tablet .cs-pt-grid {
-  min-width: 720px;
+html.standalone-android.device-mobile .cs-pt-grid {
+  gap: 1px !important;
 }
 
-html.device-tv .cs-pt-grid {
-  min-width: 820px;
-  gap: 3px;
+html.standalone-android.device-mobile .cs-pt-cell {
+  padding: 1.5px 0.5px !important;
+  font-size: 6.5px !important;
+  border-radius: 2px !important;
+  overflow: hidden;
+}
+
+html.standalone-android.device-mobile .cs-pt-cell b {
+  font-size: 8.2px !important;
+  line-height: 1.05 !important;
+}
+
+html.standalone-android.device-mobile .cs-pt-z {
+  font-size: 5.5px !important;
+  text-align: center !important;
+}
+
+html.standalone-android.device-mobile .cs-pt-m {
+  display: none !important;
+}
+
+html.standalone-android.device-tablet .cs-pt-grid {
+  gap: 2px !important;
+}
+
+html.standalone-android.device-tv .cs-pt-grid {
+  gap: 3px !important;
 }
 
 html.device-tv .cs-pt-cell {
@@ -1760,7 +1854,132 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q.cbt-split-fig .m
   height: 100% !important;
 }
 
-/* Crisp diagram framing inside Android CBT */
+/* Crisp diagram & compact 2D table framing inside Android CBT (never stack into vertical cards, zero horizontal scroll) */
+html.standalone-android #mock-exam-overlay .exam-table-wrap,
+html.standalone-android #mock-exam-overlay .table-wrap,
+html.standalone-android #mock-exam-overlay .cs-cbt-tbl-wrap,
+html.standalone-android #mock-exam-overlay .mq-fig {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin: 2px auto 4px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+html.standalone-android #mock-exam-overlay table,
+html.standalone-android #mock-exam-overlay table.exam-table,
+html.standalone-android #mock-exam-overlay table.mfig-table,
+html.standalone-android #mock-exam-overlay table.cs-cbt-tbl,
+html.standalone-android #mock-exam-overlay table.cs-stack-table {
+  display: table !important;
+  width: auto !important;
+  min-width: min(100%, 220px) !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  border: 1px solid var(--border, #cbd5e1) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  font-size: 0.84rem !important;
+  line-height: 1.28 !important;
+  background: var(--panel, #ffffff) !important;
+  color: var(--ink, #0f172a) !important;
+}
+html.standalone-android #mock-exam-overlay table > thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+html.standalone-android #mock-exam-overlay table > tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+html.standalone-android #mock-exam-overlay table tr {
+  display: table-row !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html.standalone-android #mock-exam-overlay table th,
+html.standalone-android #mock-exam-overlay table td {
+  display: table-cell !important;
+  padding: 5px 8px !important;
+  border: 1px solid var(--border, #cbd5e1) !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+}
+html.standalone-android #mock-exam-overlay table td::before {
+  content: none !important;
+  display: none !important;
+}
+html.standalone-android #mock-exam-overlay table th {
+  background: #1e3a6e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+html.standalone-android #mock-exam-overlay table tbody tr:nth-child(even) td {
+  background: var(--paper-2, #f8fafc) !important;
+}
+html.standalone-android body.dark #mock-exam-overlay table,
+html.standalone-android body.dark #mock-exam-overlay table.exam-table,
+html.standalone-android body.dark #mock-exam-overlay table.mfig-table,
+html.standalone-android body.dark #mock-exam-overlay table.cs-cbt-tbl {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+html.standalone-android body.dark #mock-exam-overlay table th {
+  background: #1e3a8a !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+html.standalone-android body.dark #mock-exam-overlay table td {
+  border-color: #334155 !important;
+}
+html.standalone-android body.dark #mock-exam-overlay table tbody tr:nth-child(even) td {
+  background: #172033 !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] table {
+  font-size: 0.79rem !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] table th,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] table td {
+  padding: 4px 6px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] table {
+  font-size: 0.75rem !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] table th,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] table td {
+  padding: 3px 5px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] table {
+  font-size: 0.72rem !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] table th,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] table td {
+  padding: 2.5px 4px !important;
+}
+
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure {
   margin: 0 auto 2px !important;
   padding: 4px !important;
@@ -1959,6 +2178,9 @@ html.standalone-android .cbt-and-footer-nav .cbt-nav-btn {
   justify-content: center;
 }
 html.standalone-android .cbt-and-footer-nav .cbt-and-check {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   background: #eff6ff !important;
   color: #1d4ed8 !important;
   border-color: #93c5fd !important;
