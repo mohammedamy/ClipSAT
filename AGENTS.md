@@ -65,7 +65,7 @@ npm run item:add     # Shortcut for `node scripts/studio-cli.js add-item`
 - **Bilingual AST Parity:** Protect all `\(...\)`, `\[...\]`, and HTML tags as immutable `__MATH_k__` tokens when authoring or translating `.ar` strings (`scripts/quality_engine/ast_arabic_translator.py`). Keep Arabic prose outside KaTeX `\text{...}`.
 - **Build & Performance Budgets:** `_site/ < 70 MiB`, individual HTML `< 95 KB` & `< 3,500` DOM nodes, `public/js/engine.js < 350,000` bytes, and `src/scripts/modules/02-core-app.js < 350` lines.
 - **Documentation Sync:** After adding a track, chapter, or bank item, run `npm run docs:sync`; CI Gate 1 (`scripts/ci/validate-schema-v2.mjs`) fails closed if `README.md`, `AGENTS.md`, or `docs/ARCHITECTURE.md` drift from `content/*/_meta.json`.
-- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 19` / `4.6.8`, so the next Android release must be set to `versionCode = 20` / `4.6.9`).
+- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 20` / `4.6.9`, so the next Android release must be set to `versionCode = 21` / `4.7.0`).
 
 ## Where to Look Next
 
