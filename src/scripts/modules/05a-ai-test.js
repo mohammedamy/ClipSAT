@@ -1336,7 +1336,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
     });
 
     // Answer key & Solutions
-    html+='<div class="fep-key-section"><div style="font-weight:700;font-size:1rem;color:#1e3a6e;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="this.nextElementSibling.classList.toggle(\'open\')">Official Worked Solutions &amp; Marking Scheme <span>▸</span></div>';
+    html+='<div class="fep-key-section"><div style="font-weight:700;font-size:1rem;color:var(--indigo,#1e3a6e);padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="this.nextElementSibling.classList.toggle(\'open\')">Official Worked Solutions &amp; Marking Scheme <span>▸</span></div>';
     html+='<div style="display:none" class="fep-key-grid open">';
     qs.forEach(function(q,qi2){
       var _lSol=(window.CSItemLocale&&window.CSItemLocale.isAr())?window.CSItemLocale.sol(q):(q.sol||'');

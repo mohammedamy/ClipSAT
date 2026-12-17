@@ -345,14 +345,14 @@ function _showCompletionCert(paper, total, trackId){
     '<div style="font-size:1.15rem;font-weight:800;color:var(--indigo,#4f46e5);margin-bottom:8px">',
       (isRTL?'الدرجة النهائية: ':'Final Score: ') + '<span class="cs-cert-score">' + score + ' / ' + total + '</span> (' + pct + '%)',
     '</div>',
-    '<div id="cs-cert-badge" style="font-size:.76rem;color:var(--muted,#64748b);margin-bottom:6px">' + (isRTL?'وضع عدم الاتصال — سجّل الدخول لإصدار شهادة HMAC موثقة من الخادم':'Offline code — sign in to issue an unforgeable server HMAC certificate') + '</div>',
-    '<div style="margin:4px auto 14px;display:inline-block;background:var(--subtle,#f1f5f9);padding:6px 12px;border-radius:6px;font-family:var(--mono,monospace);font-size:.85rem;color:var(--ink,#1e293b);border:1px dashed var(--border,#cbd5e1);word-break:break-all">',
+    '<div id="cs-cert-badge" class="cs-cert-badge">' + (isRTL?'وضع عدم الاتصال — سجّل الدخول لإصدار شهادة HMAC موثقة من الخادم':'Offline code — sign in to issue an unforgeable server HMAC certificate') + '</div>',
+    '<div class="cs-cert-code-box">',
       (isRTL?'رمز التحقق: ':'Verification Code: ') + '<strong id="cs-cert-code-text">' + activeCode + '</strong>',
     '</div>',
-    '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">',
-      '<button type="button" id="cs-cert-copy" class="btn btn-primary" style="padding:6px 14px;font-size:.82rem;font-weight:600;cursor:pointer">📋 ' + (isRTL?'نسخ الرمز للمعلم':'Copy Code for Teacher') + '</button>',
-      '<a id="cs-cert-wa" href="' + buildWaHref(activeCode) + '" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:6px 14px;font-size:.82rem;font-weight:600;background:#25D366;color:#fff;border-color:#25D366;text-decoration:none;display:inline-flex;align-items:center;gap:4px">💬 WhatsApp</a>',
-      '<button type="button" onclick="window.print()" class="btn btn-secondary" style="padding:6px 14px;font-size:.82rem;font-weight:600;cursor:pointer">📄 ' + (isRTL?'طباعة النتيجة':'Print PDF') + '</button>',
+    '<div class="cs-cert-actions">',
+      '<button type="button" id="cs-cert-copy" class="btn primary cs-cert-btn-copy">📋 ' + (isRTL?'نسخ الرمز للمعلم':'Copy Code for Teacher') + '</button>',
+      '<a id="cs-cert-wa" href="' + buildWaHref(activeCode) + '" target="_blank" rel="noopener" class="btn cs-cert-btn-wa">💬 WhatsApp</a>',
+      '<button type="button" id="cs-cert-print" onclick="window.print()" class="btn ghost cs-cert-btn-print">📄 ' + (isRTL?'طباعة النتيجة':'Print PDF') + '</button>',
     '</div>'
   ].join('');
 
@@ -397,8 +397,7 @@ function _showCompletionCert(paper, total, trackId){
       var waEl = cert.querySelector('#cs-cert-wa');
       if(codeEl) codeEl.textContent = activeCode;
       if(badgeEl){
-        badgeEl.style.color = '#15803d';
-        badgeEl.style.fontWeight = '700';
+        badgeEl.classList.add('is-verified');
         badgeEl.textContent = isRTL ? '🔐 شهادة HMAC موثقة رقميًا من خادم ClipSAT' : '🔐 Server-Verified HMAC Certificate (tamper-proof)';
       }
       if(waEl) waEl.setAttribute('href', buildWaHref(activeCode));

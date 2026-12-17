@@ -3223,8 +3223,8 @@ function _monoWrap(ar,en){
           h+='<div class="fep-item '+(isFree?'fep-frq fep-frq-full':'fep-mcq')+(isIBExam?' ib-question-card':'')+'" data-q-id="'+esc(q.id||'')+'" data-topic-id="'+esc(q.topic_id||'')+'" data-track="'+esc(viewId)+'">';
           h+='<div class="fep-item-head"><span class="fep-inum">'+qNum+'.</span>';
           if(isIBExam){
-            h+='<span class="fep-ib-maxmark" style="font-weight:700;color:#1e293b;font-size:.86rem;margin-right:auto">[Maximum mark: '+qMarks+']</span>';
-            if(q.paper || part.ibPaper) h+='<span class="fep-domain-tag" style="background:#eef2ff;color:#312e81;border:1px solid #c7d2fe">'+esc(q.paper || ((spec.ibCourse||'AA')+' '+(part.ibPaper||'P1')))+'</span>';
+            h+='<span class="fep-ib-maxmark" style="font-weight:700;color:var(--ink,#1e293b);font-size:.86rem;margin-right:auto">[Maximum mark: '+qMarks+']</span>';
+            if(q.paper || part.ibPaper) h+='<span class="fep-domain-tag cs-ib-paper-pill">'+esc(q.paper || ((spec.ibCourse||'AA')+' '+(part.ibPaper||'P1')))+'</span>';
             h+='<span class="fep-domain-tag">'+esc(q.domain||q.topic||'IB Mathematics')+'</span>';
             h+='<span class="fep-type-tag frq-tag">'+(part.ibSection || q.ibSection || 'Written FRQ')+'</span>';
           } else {

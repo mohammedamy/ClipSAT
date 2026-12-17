@@ -258,6 +258,17 @@
   --surface: var(--panel);
   --surface-1: var(--panel);
   --surface-2: var(--paper-2);
+  --surface-3: #e2e8f0;
+  --subtle: #f1f5f9;
+  --card: #ffffff;
+  --brand: #1E3E70;
+  --indigo-400: #4f46e5;
+  --indigo-600: #1E3E70;
+  --indigo-light: #3b82f6;
+  --ink-soft: #475569;
+  --text-muted: #475569;
+  --paper-rgb: 250, 247, 242;
+  --red: #dc2626;
   --border: var(--line);
   --border-strong: #C4B9A7;
   --text-1: var(--ink);
@@ -301,6 +312,17 @@ body.dark {
   --surface: #141B29;
   --surface-1: #141B29;
   --surface-2: #192132;
+  --surface-3: #243045;
+  --subtle: #1e293b;
+  --card: #141B29;
+  --brand: #60a5fa;
+  --indigo-400: #60a5fa;
+  --indigo-600: #93c5fd;
+  --indigo-light: #93c5fd;
+  --ink-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --paper-rgb: 11, 14, 20;
+  --red: #f87171;
   --border: #1C2436;
   --border-strong: #2A3650;
   --line: #1E273A;
@@ -28560,6 +28582,239 @@ body.dark .qiyas-qc-box > div > div:first-child {
 body.dark .qiyas-qc-box [dir="rtl"],
 body.dark .qiyas-qc-box [dir="ltr"] {
   color: #f1f5f9 !important;
+}
+
+/* 8. Assignment Completion Certificate, Verification Code & Action Buttons (Day · Night · HC) */
+.cs-cert-badge {
+  font-size: 0.8rem;
+  color: var(--muted, #475569);
+  margin-bottom: 10px;
+}
+.cs-cert-badge.is-verified {
+  color: #15803d;
+  font-weight: 700;
+}
+body.dark .cs-cert-badge {
+  color: #cbd5e1;
+}
+body.dark .cs-cert-badge.is-verified {
+  color: #86efac;
+}
+.cs-cert-code-box {
+  margin: 4px auto 16px;
+  display: inline-block;
+  background: var(--subtle, #f1f5f9);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: var(--mono, monospace);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink, #0f172a);
+  border: 1.5px dashed var(--border-strong, #94a3b8);
+  word-break: break-all;
+}
+.cs-cert-code-box strong {
+  color: var(--indigo, #132746);
+  font-weight: 800;
+}
+body.dark .cs-cert-code-box {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #60a5fa;
+}
+body.dark .cs-cert-code-box strong {
+  color: #93c5fd;
+}
+body.hc .cs-cert-code-box {
+  background: #ffffff;
+  color: #000000;
+  border: 2px dashed #0f172a;
+}
+body.dark.hc .cs-cert-code-box {
+  background: #0b1120;
+  color: #ffffff;
+  border: 2px dashed #f8fafc;
+}
+.cs-cert-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cs-cert-btn-copy,
+.btn.btn-primary {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1.5px solid #1d4ed8;
+  border-radius: 10px;
+}
+.cs-cert-btn-copy:hover,
+.btn.btn-primary:hover {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+body.dark .cs-cert-btn-copy,
+body.dark .btn.btn-primary {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+body.dark .cs-cert-btn-copy:hover,
+body.dark .btn.btn-primary:hover {
+  background: #3b82f6;
+  color: #ffffff;
+}
+.cs-cert-btn-wa {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: #15803d;
+  color: #ffffff;
+  border: 1.5px solid #15803d;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cs-cert-btn-wa:hover {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}
+body.dark .cs-cert-btn-wa {
+  background: #15803d;
+  border-color: #4ade80;
+  color: #ffffff;
+}
+body.dark .cs-cert-btn-wa:hover {
+  background: #16a34a;
+  color: #ffffff;
+}
+.cs-cert-btn-print,
+.btn.btn-secondary {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: var(--paper-2, #f1f5f9);
+  color: var(--ink, #0f172a);
+  border: 1.5px solid var(--border-strong, #94a3b8);
+  border-radius: 10px;
+}
+.cs-cert-btn-print:hover,
+.btn.btn-secondary:hover {
+  background: var(--surface-3, #e2e8f0);
+  color: var(--ink, #0f172a);
+}
+body.dark .cs-cert-btn-print,
+body.dark .btn.btn-secondary {
+  background: #1e293b;
+  border-color: #64748b;
+  color: #f8fafc;
+}
+body.dark .cs-cert-btn-print:hover,
+body.dark .btn.btn-secondary:hover {
+  background: #334155;
+  border-color: #94a3b8;
+  color: #ffffff;
+}
+
+/* 9. Remaining Dark-Mode Contrast Guards (AI Quiz choices, Floating Calc, Error Flags, Modals) */
+body.dark .aiq-choice:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
+  color: #f8fafc;
+}
+body.dark .aiq-choice.selected {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: #818cf8;
+  color: #ffffff;
+}
+body.dark .mistake-clear-btn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border-color: #f87171;
+}
+.cloud-auth-google {
+  color: #0f172a;
+}
+body.dark .cloud-auth-google {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+body.dark .cloud-auth-google:hover {
+  background: #334155;
+  color: #ffffff;
+}
+body.dark #cs-fcalc-presets-bar .cs-fcalc-preset-btn {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+body.dark #cs-fcalc-presets-bar .cs-fcalc-preset-btn[data-preset="clear"] {
+  border-color: #f87171 !important;
+  color: #fecaca !important;
+}
+body.dark #cs-fcalc-body,
+body.dark #cs-fcalc-stats {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+body.dark #cs-fcalc-stats > div {
+  background: #141b29 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.dark #cs-fcalc-stats label {
+  color: #cbd5e1 !important;
+}
+body.dark #cs-fcalc-stats input {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+body.dark #cs-sc-result {
+  background: #172554 !important;
+  border-color: #60a5fa !important;
+  color: #dbeafe !important;
+}
+body.dark #cs-sc-result span {
+  color: #93c5fd !important;
+}
+body.dark .fep-work-space.ib-seca-box {
+  background: #141b29 !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+body.dark .fep-work-space.ib-seca-box .fep-ws-label,
+body.dark .fep-work-space.ib-seca-box div {
+  color: #cbd5e1 !important;
+}
+body.dark #cs-assign-modal > div,
+body.dark #cs-gradebook-modal > div {
+  background: #141b29 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155;
+}
+body.dark #cs-assign-modal h2,
+body.dark #cs-gradebook-modal h2 {
+  color: #f8fafc !important;
+}
+body.dark #cs-assign-modal label,
+body.dark #cs-gradebook-modal p {
+  color: #cbd5e1 !important;
+}
+body.dark #cs-assign-modal select,
+body.dark #cs-assign-modal input,
+body.dark #cs-gradebook-modal textarea {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
 }
 
 

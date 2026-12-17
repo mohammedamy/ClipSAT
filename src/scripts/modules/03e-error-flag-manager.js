@@ -755,7 +755,7 @@
         + '<div style="font-size:.79rem;line-height:1.45">'
         + '<div><strong>[' + _esc(f.track.toUpperCase()) + ' · ' + _esc(f.sourceType) + ']</strong> <code>' + _esc(f.itemId) + '</code> — <span style="color:#b91c1c;font-weight:700">' + _esc(f.category) + '</span></div>'
         + '<div style="color:var(--muted,#475569);margin-top:3px">' + _esc((f.prompt || '').slice(0, 140)) + '</div>'
-        + (f.note ? ('<div style="color:#0f172a;margin-top:2px"><em>Note:</em> ' + _esc(f.note) + '</div>') : '')
+        + (f.note ? ('<div style="color:var(--ink,#0f172a);margin-top:2px"><em>Note:</em> ' + _esc(f.note) + '</div>') : '')
         + '</div>'
         + '<button type="button" class="cs-flag-cancel" data-clear-id="' + _esc(f.flagId) + '" style="white-space:nowrap">✓ Clear</button>'
         + '</div>';
