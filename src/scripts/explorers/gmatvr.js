@@ -354,4 +354,4 @@
     if (eEl) eEl.addEventListener('input', upd);
     if (sEl) sEl.addEventListener('input', upd);
   })();
-})(window.ClipSATCanvas);
+})(window.CSExplorerKit);

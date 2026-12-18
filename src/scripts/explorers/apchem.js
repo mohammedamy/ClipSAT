@@ -387,4 +387,4 @@
     register(canvas, draw);
     bind(hEl, upd); bind(sEl, upd); bind(tEl, upd);
   })();
-})(window.ClipExplorers);
+})(window.CSExplorerKit);

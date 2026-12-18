@@ -2686,3 +2686,44 @@ html.standalone-android body.dark.hc .cs-hint-tier {
   color: #ffffff !important;
 }
 
+
+/* ── TV: fit every card on one screen (columns/row height set by tv-dpad-nav.js _fitTvGrids) ── */
+html.device-tv .cs-ah-sub-grid.tv-fit .cs-ah-track-card,
+html.device-tv .cs-android-ch-list.tv-fit .cs-android-ch-row {
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html.device-tv .tv-fit-compact .cs-ah-track-card { padding: 6px 16px; border-radius: 14px; }
+html.device-tv .tv-fit-compact .cs-ah-track-name { font-size: 1.05rem; line-height: 1.15; }
+html.device-tv .tv-fit-compact .cs-android-ch-row { padding: 6px 12px; border-radius: 14px; gap: 10px; }
+html.device-tv .tv-fit-compact .cs-android-ch-num { min-width: 34px; height: 34px; font-size: 0.95rem; }
+html.device-tv .tv-fit-compact .cs-android-ch-title { font-size: 1rem; line-height: 1.15; }
+html.device-tv .tv-fit-tight .cs-ah-track-name { font-size: 0.92rem; }
+html.device-tv .tv-fit-tight .cs-android-ch-title { font-size: 0.88rem; }
+html.device-tv .tv-fit-tight .cs-android-ch-num { min-width: 28px; height: 28px; font-size: 0.82rem; }
+html.device-tv .cs-android-ch-list.tv-fit { overflow: visible; }
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .subject-head { padding-top: 0; padding-bottom: 0; margin-bottom: 6px; }
+html.standalone-android.device-tv .cs-android-track-h1 { margin: 0 !important; }
+html.standalone-android.device-tv main[data-syllabus-hub="1"] { padding-top: 0; padding-bottom: 0; }
+
+/* TV toolbar must never be clipped on 960px-wide (1080p @2x) screens */
+@media (max-width: 1280px) {
+  html.device-tv .cs-tv-top-tools { gap: 5px; margin-inline-start: 8px; }
+  html.device-tv .cs-tv-tool-pill { min-height: 36px; padding: 4px 9px; gap: 4px; font-size: 0.8rem; }
+}
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .cs-ah-back-btn,
+html.standalone-android.device-tv .cs-ah-stage .cs-ah-back-btn { min-height: 40px; padding: 4px 16px; font-size: 1rem; }
+html.standalone-android.device-tv .cs-android-track-h1 { font-size: 1.45rem !important; }
+html.standalone-android.device-tv .cs-ah-sub-title { font-size: 1.45rem; }
+html.device-tv .tv-fit-tight .cs-android-ch-row { padding: 3px 10px; gap: 8px; }
+html.device-tv .tv-fit-tight .cs-ah-track-card { padding: 3px 12px; }
+html.device-tv .tv-fit .cs-android-ch-title,
+html.device-tv .tv-fit .cs-ah-track-name { overflow-wrap: normal; word-break: normal; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .wrap,
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .content,
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .cs-syllabus-hub { padding-top: 2px; padding-bottom: 0; margin-top: 0; }
+html.standalone-android.device-tv body[class*="track-"]:not(.track-home) { padding-bottom: 0; }
+html.device-tv .tv-fit-tight .cs-android-ch-title { font-size: 0.8rem; line-height: 1.1; }

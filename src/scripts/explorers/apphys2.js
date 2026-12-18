@@ -293,4 +293,4 @@
     register(canvas, draw);
     bind(lEl, upd); bind(nEl, upd);
   })();
-})(window.ClipExplorers);
+})(window.CSExplorerKit);

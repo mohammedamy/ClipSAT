@@ -295,4 +295,4 @@
     register(canvas, draw);
     bind(lEl, upd); bind(cEl, upd);
   })();
-})(window.ClipExplorers);
+})(window.CSExplorerKit);

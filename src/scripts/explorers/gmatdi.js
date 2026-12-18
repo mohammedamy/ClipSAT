@@ -373,4 +373,4 @@
     if (volEl) volEl.addEventListener('input', upd);
     if (discEl) discEl.addEventListener('input', upd);
   })();
-})(window.ClipSATCanvas);
+})(window.CSExplorerKit);

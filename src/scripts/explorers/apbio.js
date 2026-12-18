@@ -288,4 +288,4 @@
     register(canvas, draw);
     bind(rEl, upd); bind(kEl, upd); bind(nEl, upd);
   })();
-})(window.ClipExplorers);
+})(window.CSExplorerKit);

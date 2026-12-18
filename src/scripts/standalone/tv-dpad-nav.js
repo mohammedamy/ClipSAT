@@ -904,6 +904,71 @@
     return false;
   };
 
+
+  /* ── TV fit-to-screen grids: pick columns/row height so every card is visible without scrolling ── */
+  var _fitQueued = false;
+  var FIT_PLANS = [[2, 76], [3, 64], [3, 52], [4, 52], [4, 44], [5, 44]];
+  function _fitOneTvGrid(grid) {
+    if (!grid || grid.hidden || grid.closest('[hidden]')) return;
+    var kids = Array.prototype.filter.call(grid.children, function (c) { return !c.hidden && c.offsetParent !== null || (!c.hidden && c.getClientRects().length); });
+    var n = kids.length;
+    if (!n) return;
+    var top = grid.getBoundingClientRect().top + (window.pageYOffset || 0);
+    if (grid.dataset.tvFitTop && Math.abs(parseFloat(grid.dataset.tvFitTop) - top) < 1.5 && grid.dataset.tvFitN === String(n) && grid.dataset.tvFitVh === String(window.innerHeight) + 'x' + window.innerWidth) return;
+    var gap = 12;
+    var avail = window.innerHeight - top - (grid.classList.contains('cs-ah-sub-grid') ? 12 : 0) - Math.max(34, window.innerHeight * 0.045);
+    var plan = FIT_PLANS[FIT_PLANS.length - 1], rowH = 0;
+    for (var i = 0; i < FIT_PLANS.length; i++) {
+      var cols = FIT_PLANS[i][0], rows = Math.ceil(n / cols);
+      var h = (avail - (rows - 1) * gap) / rows;
+      plan = FIT_PLANS[i]; rowH = h;
+      if (h >= FIT_PLANS[i][1]) break;
+    }
+    rowH = Math.max(34, Math.min(rowH, 110));
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(' + plan[0] + ', minmax(0, 1fr))';
+    grid.style.gridAutoRows = rowH + 'px';
+    grid.style.gridTemplateRows = '';
+    grid.style.gap = gap + 'px';
+    grid.style.overflow = 'visible';
+    grid.style.alignContent = 'start';
+    grid.classList.toggle('tv-fit-compact', rowH < 66);
+    grid.classList.toggle('tv-fit-tight', rowH < 50);
+    grid.classList.add('tv-fit');
+    grid.dataset.tvFitTop = String(top);
+    grid.dataset.tvFitN = String(n);
+    grid.dataset.tvFitVh = String(window.innerHeight) + 'x' + window.innerWidth;
+  }
+  function _fitTvGrids() {
+    _fitQueued = false;
+    if (!_isTvMode()) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.cs-ah-sub-grid, .cs-android-ch-list'), _fitOneTvGrid);
+  }
+  function _queueFitTvGrids() {
+    if (_fitQueued) return;
+    _fitQueued = true;
+    window.requestAnimationFrame(_fitTvGrids);
+  }
+  function _initTvFit() {
+    if (!_isTvMode()) return;
+    _queueFitTvGrids();
+    window.addEventListener('resize', function () {
+      document.querySelectorAll('.tv-fit').forEach(function (g) { delete g.dataset.tvFitTop; });
+      _queueFitTvGrids();
+    });
+    if (window.MutationObserver) {
+      new MutationObserver(_queueFitTvGrids).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    }
+    setTimeout(_queueFitTvGrids, 400);
+    setTimeout(_queueFitTvGrids, 1200);
+  }
+
+  function _focusPreferredContent() {
+    var pref = document.querySelector('.cs-android-ch-row, .cs-ah-sub-grid:not([hidden]) .cs-ah-track-card, .cs-ah-grid .cs-ah-cat-card');
+    if (pref && _isVisibleFocusable(pref)) { _setFocus(pref, { noScroll: true }); return true; }
+    return false;
+  }
+
   function _initTvDpad() {
     if (!window.STANDALONE_ANDROID) return;
     _syncNativeBackIntercept();
@@ -963,8 +1028,10 @@
         _updateTvLessonProgress();
       });
 
+      _initTvFit();
       setTimeout(function () {
         _updateTvLessonProgress();
+        if (_focusPreferredContent()) return;
         var scope = _getActiveScopeRoot();
         var bounds = _getHostViewportBounds(_getScrollHost(scope));
         var cands = _getFocusableCandidates(scope, false);

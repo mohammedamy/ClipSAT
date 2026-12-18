@@ -295,4 +295,4 @@
     if (lEl) lEl.addEventListener('input', upd);
     if (pEl) pEl.addEventListener('input', upd);
   })();
-})(window.ClipSATCanvas);
+})(window.CSExplorerKit);
