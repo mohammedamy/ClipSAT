@@ -1,0 +1,642 @@
+{
+  "id": "apphys2-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Experimental Design, Linearization & AP Lab FRQs",
+    "ar": "التصميم التجريبي والتحويل الخطي والأسئلة المقالية"
+  },
+  "railLabel": {
+    "en": "8. AP Lab & FRQ",
+    "ar": "8. المختبر والأسئلة المقالية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "AP Science Practices",
+      "FRQ Mastery",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Dedicated to the 4 unified College Board AP Physics 2 Section II FRQ archetypes (Mathematical Routines, Translation Between Representations, Experimental Design & Analysis, and Qualitative/Quantitative Translation), mastering graph linearization, slope uncertainty, and systematic error.</p>",
+          "ar": "<p>مخصص لأصناف الأسئلة المقالية الأربعة الموحدة في AP Physics 2، مع إتقان التصميم التجريبي والتحويل الخطي للبيانات وحساب عدم اليقين وتحديد الأخطاء المنهجية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Graph Linearization & Best-Fit Line Rules",
+          "ar": "تعريف · التحويل الخطي وقواعد خط التوفيق الأفضل"
+        },
+        "body": {
+          "en": "Rewrite nonlinear physics laws in slope-intercept form \\(y = mx + b\\) so the target constant appears cleanly in slope \\(m\\). Compute slope ONLY from two widely spaced points ON the drawn best-fit line—NEVER from raw scattered data points!",
+          "ar": "أعد كتابة القانون بصيغة \\(y = mx + b\\) لاستخراج الثابت من الميل، واحسب الميل دائماً من نقطتين متباعدتين على خط التوفيق وليس من نقاط البيانات الخام."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Linearized Snell Plot: sin(θ1) vs sin(θ2) (Slope = n2 = 1.50)",
+          "xl": [
+            0,
+            0.7
+          ],
+          "yl": [
+            0,
+            1
+          ],
+          "fns": [
+            {
+              "expr": "1.5*x",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              0.1,
+              0.16
+            ],
+            [
+              0.25,
+              0.37
+            ],
+            [
+              0.4,
+              0.61
+            ],
+            [
+              0.55,
+              0.82
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Plotting sin(θ1) against sin(θ2) transforms Snell’s Law into a straight line through the origin with slope n2/n1.",
+          "ar": "رسم sin(θ1) مقابل sin(θ2) يحول قانون سنل إلى خط مستقيم ميله n2/n1."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Every AP Experimental Design FRQ earns full marks by specifying: (1) quantity measured & instrument (e.g., ammeter, vernier caliper, protractor), (2) control variables held constant, (3) multiple trials to reduce random uncertainty, and (4) exact linearized axes + algebraic mapping from slope to target constant.</p>",
+          "ar": "<p>لتحقيق الدرجة الكاملة في سؤال التصميم التجريبي حدد: الأداة والكمية المقاسة، المتغيرات المثبّتة، تكرار المحاولات لتقليل الخطأ العشوائي، ومحاور الرسم الخطي وعلاقة الميل بالثابت.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Random vs Systematic Uncertainty",
+          "ar": "عدم اليقين العشوائي مقابل الخطأ المنهجي"
+        },
+        "body": {
+          "en": "<p>Multiple trials + averaging reduce RANDOM scatter (precision), whereas calibration zero-offset or parasitic wire resistance produces a SYSTEMATIC shift (accuracy) that averaging cannot eliminate.</p>",
+          "ar": "<p>يقلل التكرار والمتوسط الأخطاء العشوائية، بينما يسبب خطأ المعايرة أو مقاومة الأسلاك انحيازاً منهجياً لا يزول بالتكرار.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive AP Physics Linearization & Slope Lab",
+          "ar": "مختبر التحويل الخطي وحساب الميل التفاعلي"
+        },
+        "canvasId": "apphys2U8Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Physics experimental linearization and percent error lab",
+          "ar": "مختبر تفاعلي للتحويل الخطي للبيانات وحساب نسبة الخطأ"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U8DataBtn",
+          "panelId": "apphys2U8DataPanel",
+          "descId": "apphys2U8DataDesc",
+          "rowsId": "apphys2U8DataRows",
+          "caption": {
+            "en": "Target law, linearized y-axis, x-axis, best-fit slope, and extracted physical constant",
+            "ar": "القانون الفيزيائي والمحاور الخطية وميل الخط والثابت المستخرج"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U8Law",
+            "label": {
+              "en": "Lab Law (1=Snell, 2=Lens, 3=Photoel)",
+              "ar": "تجربة (1-3)"
+            },
+            "min": 1,
+            "max": 3,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apphys2U8LawVal",
+            "valueDisplay": "1: Snell Law",
+            "ariaLabel": {
+              "en": "Lab Law (1=Snell, 2=Lens, 3=Photoel)",
+              "ar": "تجربة (1-3)"
+            }
+          },
+          {
+            "id": "apphys2U8Noise",
+            "label": {
+              "en": "Random Scatter (%)",
+              "ar": "التشتت العشوائي (%)"
+            },
+            "min": 0,
+            "max": 10,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "apphys2U8NoiseVal",
+            "valueDisplay": "3%",
+            "ariaLabel": {
+              "en": "Random Scatter (%)",
+              "ar": "التشتت العشوائي (%)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U8Axes",
+            "label": {
+              "en": "Linear Axes",
+              "ar": "المحاور الخطية"
+            },
+            "value": "sin(θ1) vs sin(θ2)"
+          },
+          {
+            "id": "apphys2U8Slope",
+            "label": {
+              "en": "Best-Fit Slope",
+              "ar": "ميل الخط الأفضل"
+            },
+            "value": "1.50"
+          },
+          {
+            "id": "apphys2U8Const",
+            "label": {
+              "en": "Extracted Constant",
+              "ar": "الثابت المستخرج"
+            },
+            "value": "n_glass = 1.50"
+          }
+        ],
+        "note": {
+          "en": "Practice mapping all major AP Physics 2 laws onto straight lines so Experimental Design FRQs become automatic 10/10 scores.",
+          "ar": "تدرّب على تحويل كل قوانين فيزياء AP 2 إلى خطوط مستقيمة لضمان العلامة الكاملة في سؤال التصميم التجريبي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Physics 2 Law",
+            "Plot y vs x",
+            "Slope Meaning",
+            "Intercept Meaning"
+          ],
+          "rows": [
+            [
+              "V = ε - I r",
+              "V vs I",
+              "-r (internal R)",
+              "ε (battery EMF)"
+            ],
+            [
+              "1/si = -1/so + 1/f",
+              "1/si vs 1/so",
+              "-1",
+              "1/f"
+            ],
+            [
+              "Kmax = hf - φ",
+              "Kmax vs f",
+              "h (Planck)",
+              "-φ (work function)"
+            ],
+            [
+              "Δy = (λL)/d",
+              "Δy vs L",
+              "λ / d",
+              "0"
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Master linearization table covering the four highest-frequency AP Physics 2 experimental FRQ graphs.",
+          "ar": "جدول التحويل الخطي لأكثر أربع تجارب تكراراً في الأسئلة المقالية لفيزياء AP 2."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In Qualitative/Quantitative Translation (QQT) FRQs, verify your algebraic equation matches extreme limits (e.g., as \\(R \\to \\infty\\) or \\(d \\to 0\\)) and confirm functional dependence agrees with your written physical explanation.</p>",
+          "ar": "<p>في أسئلة التوافق الكمي والنوعي تحقق من تطابق معادلتك الجبرية عند الحدود القصوى مع تفسيرك الفيزيائي اللفظي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Never Say \"Human Error\"",
+          "ar": "خطأ شائع · لا تكتب أبداً «خطأ بشري» في تحليل التجربة"
+        },
+        "body": {
+          "en": "<p>AP Physics rubrics award ZERO points for blaming \"human error.\" Always specify a concrete physical mechanism (e.g., non-negligible ammeter resistance, ambient room light, or heat loss through insulation).</p>",
+          "ar": "<p>لا تُمنح أي درجة لعبارة «خطأ بشري»؛ حدد دائماً سبباً فيزيائياً ملموساً مثل مقاومة الأسلاك أو فقد الحرارة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Percent Error vs Percent Difference",
+          "ar": "النسبة المئوية للخطأ مقابل النسبة المئوية للفرق"
+        },
+        "body": {
+          "en": "<p>Use \\(\\%\\text{Error} = \\frac{|\\text{Exp} - \\text{Accepted}|}{\\text{Accepted}}\\times 100\\%\\) when an accepted literature constant exists (like \\(h\\) or \\(n_{\\text{water}}\\)).</p>",
+          "ar": "<p>تُحسب نسبة الخطأ بطرح القيمة المقبولة من التجريبية مقسومة على المقبولة مضروبة في 100%.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Check Units & Limiting Cases on Every Symbolic FRQ",
+          "ar": "استراتيجية · فحص الوحدات والحدود القصوى في كل اشتقاق رمزي"
+        },
+        "body": {
+          "en": "<p>After deriving a symbolic formula like \\(I = BLv/(R + r)\\), test dimensions (\\(\\text{T}\\cdot\\text{m}\\cdot\\text{m/s}/\\Omega = \\text{A}\\)) and check \\(v = 0 \\Rightarrow I = 0\\).</p>",
+          "ar": "<p>تحقق دائماً من اتساق الوحدات والحدود القصوى مثل انعدام التيار عند توقف الحركة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "The 4 Unified AP Physics Section II FRQ Archetypes",
+          "ar": "أصناف الأسئلة المقالية الأربعة الموحدة في AP Physics"
+        },
+        "columns": [
+          {
+            "en": "FRQ Type",
+            "ar": "نوع السؤال"
+          },
+          {
+            "en": "Time / Marks",
+            "ar": "الوقت / الدرجة"
+          },
+          {
+            "en": "Core Skill Tested",
+            "ar": "المهارة المختبرة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "1. Mathematical Routines (MR)",
+              "ar": "الإجراءات الرياضية"
+            },
+            {
+              "en": "~20–25 min · 10 pts",
+              "ar": "10 درجات"
+            },
+            {
+              "en": "Multi-step symbolic & numeric derivation",
+              "ar": "اشتقاق رمزي وعددي"
+            }
+          ],
+          [
+            {
+              "en": "2. Translation Between Representations (TBR)",
+              "ar": "الترجمة بين التمثيلات"
+            },
+            {
+              "en": "~25–30 min · 12 pts",
+              "ar": "12 درجة"
+            },
+            {
+              "en": "Linking diagrams, graphs, equations & prose",
+              "ar": "ربط الرسوم والمعادلات والشرح"
+            }
+          ],
+          [
+            {
+              "en": "3. Experimental Design & Analysis (LAB)",
+              "ar": "التصميم التجريبي"
+            },
+            {
+              "en": "~25–30 min · 10 pts",
+              "ar": "10 درجات"
+            },
+            {
+              "en": "Procedure, controls, linearization & error",
+              "ar": "الإجراءات والتحويل الخطي والخطأ"
+            }
+          ],
+          [
+            {
+              "en": "4. Qualitative/Quantitative Translation (QQT)",
+              "ar": "الترجمة النوعية والكمية"
+            },
+            {
+              "en": "~20–25 min · 8 pts",
+              "ar": "8 درجات"
+            },
+            {
+              "en": "Limiting-case reasoning & paragraph argument",
+              "ar": "الاستدلال الحدّي والفقرة التحليلية"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · Linearizing Resistivity Data",
+          "ar": "مثال محلول 8.1 · التحويل الخطي لبيانات المقاومية"
+        },
+        "problem": {
+          "en": "<p>A student measures resistance \\(R\\) of wires of equal length \\(L = 2.0\\,\\text{m}\\) and varying cross-sectional area \\(A\\). What should be plotted to get a straight line whose slope yields \\(\\rho\\)?</p>",
+          "ar": "<p>قاس طالب مقاومة أسلاك بطول ثابت 2.0 m ومساحات مقطع مختلفة. ماذا يرسم للحصول على خط مستقيم لاستخراج المقاومية؟</p>"
+        },
+        "solution": {
+          "en": "<p>Plot \\(R\\) on the y-axis vs \\(1/A\\) on the x-axis. Since \\(R = (\\rho L)(1/A)\\), slope \\(m = \\rho L\\), so \\(\\rho = \\text{slope} / L\\).</p>",
+          "ar": "<p>نرسم R مقابل \\(1/A\\) فيكون الميل \\(\\rho L\\) ومنه \\(\\rho = \\text{slope}/L\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Extracting Internal Resistance From Line",
+          "ar": "مثال محلول 8.2 · استخراج المقاومة الداخلية من الخط"
+        },
+        "problem": {
+          "en": "<p>A best-fit line of battery terminal voltage \\(V\\) vs \\(I\\) passes through (0.5 A, 8.5 V) and (2.5 A, 6.5 V). Find \\(r\\) and \\(\\mathcal{E}\\).</p>",
+          "ar": "<p>يمر خط التوفيق بين V و I بالنقطتين (0.5, 8.5) و(2.5, 6.5). أوجد r وε.</p>"
+        },
+        "solution": {
+          "en": "<p>Slope \\(= (6.5 - 8.5)/(2.5 - 0.5) = -1.0\\,\\Omega \\Rightarrow r = 1.0\\,\\Omega\\); \\(\\mathcal{E} = 8.5 + 1.0(0.5) = 9.0\\,\\text{V}\\).</p>",
+          "ar": "<p>الميل \\(-1.0\\,\\Omega\\) لذا \\(r = 1.0\\,\\Omega\\) و\\(\\mathcal{E} = 9.0\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Systematic Error From Unzeroed Caliper",
+          "ar": "مثال محلول 8.3 · خطأ منهجي من ميكرومتر غير مصفّر"
+        },
+        "problem": {
+          "en": "<p>If an optical bench meterstick has its zero shifted by +2 cm (reading 2 cm too large for \\(s_o\\) and \\(s_i\\)), how does calculated \\(f\\) shift?</p>",
+          "ar": "<p>إذا قرأت مسطرة البصريات زيادة ثابتة 2 cm في بعدي الجسم والصورة فكيف يتأثر البعد البؤري المحسوب؟</p>"
+        },
+        "solution": {
+          "en": "<p>Overestimating both \\(s_o\\) and \\(s_i\\) makes \\(1/s_o + 1/s_i\\) smaller, systematically OVERESTIMATING focal length \\(f\\).</p>",
+          "ar": "<p>تضخيم البعدين يقلل مجموع مقلوبيهما فيعطي بعداً بؤرياً محسوباً أكبر من الحقيقي.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · Linearizing RC Discharge",
+          "ar": "مثال محلول 8.4 · التحويل الخطي لتفريغ مكثف RC"
+        },
+        "problem": {
+          "en": "<p>How do you linearize exponential capacitor discharge \\(V(t) = V_0 e^{-t/(RC)}\\) to extract capacitance \\(C\\)?</p>",
+          "ar": "<p>كيف تحوّل تفريغ المكثف الأسي إلى خط مستقيم لاستخراج السعة C؟</p>"
+        },
+        "solution": {
+          "en": "<p>Take natural log: \\(\\ln V = -\\frac{1}{RC}t + \\ln V_0\\). Plot \\(\\ln V\\) vs \\(t\\); then \\(C = -1/(R \\cdot \\text{slope})\\).</p>",
+          "ar": "<p>نرسم \\(\\ln V\\) مقابل الزمن t فيكون الميل \\(-1/(RC)\\) ومنه نحسب السعة C.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What axes linearize Coulomb’s Law \\(F = kq^2/r^2\\) to determine \\(q\\)?",
+          "ar": "ما المحاور التي تحول قانون كولوم إلى خط مستقيم لإيجاد الشحنة q؟"
+        },
+        "solution": {
+          "en": "Plot \\(F\\) vs \\(1/r^2\\); the slope equals \\(kq^2\\), so \\(q = \\sqrt{\\text{slope}/k}\\).",
+          "ar": "نرسم F مقابل \\(1/r^2\\) فيكون الميل \\(kq^2\\) ومنه نحسب q."
+        },
+        "hints": [
+          {
+            "en": "Identify inverse-square variable 1/r^2.",
+            "ar": "حدد المتغير 1/r^2."
+          },
+          {
+            "en": "Match slope = kq^2.",
+            "ar": "الميل يساوي kq^2."
+          },
+          {
+            "en": "Solve q = sqrt(slope/k).",
+            "ar": "احسب q."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a photoelectric lab, what physical constant equals the slope of \\(K_{\\max}\\) vs \\(f\\)?",
+          "ar": "في مختبر الظاهرة الكهروضوئية ما الثابت الذي يساوي ميل \\(K_{\\max}\\) مقابل التردد؟"
+        },
+        "solution": {
+          "en": "Planck’s constant \\(h = 6.63\\times 10^{-34}\\,\\text{J}\\cdot\\text{s} = 4.14\\times 10^{-15}\\,\\text{eV}\\cdot\\text{s}\\).",
+          "ar": "ثابت بلانك h."
+        },
+        "hints": [
+          {
+            "en": "Write Kmax = hf - φ.",
+            "ar": "اكتب المعادلة."
+          },
+          {
+            "en": "Compare with y = mx + b.",
+            "ar": "قارن مع y=mx+b."
+          },
+          {
+            "en": "Slope m = h.",
+            "ar": "الميل هو h."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why must multiple trials be averaged for each independent-variable setting?",
+          "ar": "لماذا يجب تكرار القياسات وحساب المتوسط لكل قيمة للمتغير المستقل؟"
+        },
+        "solution": {
+          "en": "Averaging multiple independent trials reduces the impact of random measurement fluctuations and improves precision.",
+          "ar": "لتقليل تأثير التقلبات العشوائية وتحسين دقة القياس."
+        },
+        "hints": [
+          {
+            "en": "Distinguish random vs systematic.",
+            "ar": "ميّز العشوائي عن المنهجي."
+          },
+          {
+            "en": "Averaging shrinks random spread.",
+            "ar": "المتوسط يقلل التشتت العشوائي."
+          },
+          {
+            "en": "Improves precision.",
+            "ar": "يرفع الدقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A student measures \\(n_{\\text{water}} = 1.29\\) vs accepted \\(1.33\\). Compute percent error.",
+          "ar": "قاس طالب معامل انكسار الماء 1.29 مقابل المقبول 1.33. احسب نسبة الخطأ."
+        },
+        "solution": {
+          "en": "\\(|1.29 - 1.33|/1.33 \\times 100\\% = 3.0\\%\\).",
+          "ar": "نسبة الخطأ 3.0%."
+        },
+        "hints": [
+          {
+            "en": "Find |1.29 - 1.33| = 0.04.",
+            "ar": "احسب الفرق 0.04."
+          },
+          {
+            "en": "Divide by 1.33.",
+            "ar": "اقسم على 1.33."
+          },
+          {
+            "en": "Multiply by 100% -> 3.0%.",
+            "ar": "الناتج 3.0%."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is a voltmeter connected in parallel rather than series when measuring bulb voltage?",
+          "ar": "لماذا يوصل الفولتميتر على التوازي وليس على التوالي لقياس جهد مصباح؟"
+        },
+        "solution": {
+          "en": "Elements in parallel share identical potential difference, and the voltmeter’s huge resistance draws negligible current so it does not disturb the circuit.",
+          "ar": "لأن العناصر المتوازية تشترك في فرق الجهد ولأن مقاومته الهائلة لا تسحب تياراً يذكر."
+        },
+        "hints": [
+          {
+            "en": "Parallel = same ΔV.",
+            "ar": "التوازي يعطي نفس فرق الجهد."
+          },
+          {
+            "en": "High R avoids loading circuit.",
+            "ar": "المقاومة العالية تمنع سحب تيار."
+          },
+          {
+            "en": "Leaves bulb current intact.",
+            "ar": "لا تؤثر في الدائرة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Best-Fit Slope Rule",
+              "ar": "قاعدة ميل الخط الأفضل"
+            },
+            "value": {
+              "en": "Pick 2 distant points ON the line, NOT raw data points",
+              "ar": "اختر نقطتين متباعدتين على الخط وليس البيانات الخام"
+            }
+          },
+          {
+            "label": {
+              "en": "Ohmic Terminal Plot",
+              "ar": "رسم الجهد الطرفي"
+            },
+            "value": {
+              "en": "V vs I → slope = -r, y-intercept = ε",
+              "ar": "الميل -r والمقطع الصادي ε"
+            }
+          },
+          {
+            "label": {
+              "en": "Lens Linearization",
+              "ar": "التحويل الخطي للعدسة"
+            },
+            "value": {
+              "en": "1/si vs 1/so → intercept = 1/f",
+              "ar": "المقطع يساوي 1/f"
+            }
+          },
+          {
+            "label": {
+              "en": "Photoelectric Plot",
+              "ar": "رسم الظاهرة الكهروضوئية"
+            },
+            "value": {
+              "en": "eV_stop vs f → slope = h, y-int = -φ",
+              "ar": "الميل ثابت بلانك h والمقطع -φ"
+            }
+          },
+          {
+            "label": {
+              "en": "B-Field Linearization",
+              "ar": "التحويل الخطي لمجال السلك"
+            },
+            "value": {
+              "en": "B vs 1/r → slope = μ0 I / (2π)",
+              "ar": "الميل μ0 I / (2π)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Thermodynamics (U9)",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "7. Modern Physics (U15)",
+            "chapterId": "apphys2-u7",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8 · Experimental Design and AP Lab Synthesis"
+    ],
+    "enabled": true
+  }
+}

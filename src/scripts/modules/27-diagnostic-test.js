@@ -44,6 +44,8 @@
     act2phys: 'ACT 2 Physics', act2chem: 'ACT 2 Chemistry', act2bio: 'ACT 2 Biology',
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
+    apchem: 'AP Chemistry', apbio: 'AP Biology', apphys1: 'AP Physics 1', apphys2: 'AP Physics 2',
+    apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism',
     aslevel: 'AS Level Mathematics (A.S.)', calculus: 'Calculus',
     edexcel: 'Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1)',
     'edexcel-4ma1-f': 'Edexcel 4MA1 Foundation', 'edexcel-4ma1-h': 'Edexcel 4MA1 Higher',
@@ -76,6 +78,8 @@
     act2phys: 'ACT 2 الفيزياء التخصصي', act2chem: 'ACT 2 الكيمياء التخصصي', act2bio: 'ACT 2 الأحياء التخصصي',
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
+    apchem: 'الكيمياء المتقدمة AP Chemistry', apbio: 'الأحياء المتقدمة AP Biology', apphys1: 'الفيزياء AP Physics 1',
+    apphys2: 'الفيزياء AP Physics 2', apphyscm: 'فيزياء AP C: الميكانيكا', apphyscem: 'فيزياء AP C: الكهرباء والمغناطيسية',
     aslevel: 'الرياضيات المستوى التكميلي A.S.', calculus: 'حساب التفاضل والتكامل',
     edexcel: 'رياضيات إدكسل الدولية IGCSE (4MA1 · 4XMA1 · 4MB1)',
     'edexcel-4ma1-f': 'إدكسل 4MA1 التأسيسي', 'edexcel-4ma1-h': 'إدكسل 4MA1 المتقدم',
@@ -297,6 +301,30 @@
     apstats: [
       { domain: /explor|data|sampl|exper|prob|dist/i, title: 'AP Statistics — Exploring Data, Sampling & Probability', titleAr: 'استكشاف البيانات والمعاينة والاحتمالات', url: '/apstats/', ix: 'Distribution Explorer' },
       { domain: /infer|conf|hypoth|chi|regress/i, title: 'AP Statistics — Statistical Inference & Regression', titleAr: 'الاستدلال الإحصائي واختبارات الفرضيات', url: '/apstats/', ix: 'Inference Explorer' }
+    ],
+    apchem: [
+      { domain: /atom|bond|imf|gas|stoich|react/i, title: 'AP Chemistry — Atomic PES, Bonding, IMFs & Reactions', titleAr: 'البنية الذرية والروابط والتفاعلات (AP Chem)', url: '/apchem/', ix: 'PES & VSEPR Labs' },
+      { domain: /kinet|thermo|equil|acid|base|electro/i, title: 'AP Chemistry — Kinetics, Equilibrium, Buffers & Electrochem', titleAr: 'الحركية والاتزان والأحماض والكهروكيمياء (AP Chem)', url: '/apchem/', ix: 'Titration & Gibbs Labs' }
+    ],
+    apbio: [
+      { domain: /chem|cell|energ|signal|cycle/i, title: 'AP Biology — Biochemistry, Water Potential & Energetics', titleAr: 'الكيمياء الحيوية والخلية والطاقة (AP Bio)', url: '/apbio/', ix: 'Osmosis & Enzyme Labs' },
+      { domain: /hered|gene|select|evol|ecol/i, title: 'AP Biology — Heredity, Gene Regulation, Evolution & Ecology', titleAr: 'الوراثة والتعبير الجيني والتطور والبيئة (AP Bio)', url: '/apbio/', ix: 'Hardy-Weinberg & Logistic Labs' }
+    ],
+    apphys1: [
+      { domain: /kinem|force|dynam|work|energ|moment/i, title: 'AP Physics 1 — Kinematics, Dynamics, Energy & Momentum', titleAr: 'الحركة والقوى والطاقة والزخم (AP Phys 1)', url: '/apphys1/', ix: 'Mechanics & Collision Labs' },
+      { domain: /torq|rot|oscil|shm|fluid/i, title: 'AP Physics 1 — Rotation, SHM & Unit 8 Fluids', titleAr: 'الدوران والتذبذبات ووحدة الموائع (AP Phys 1)', url: '/apphys1/', ix: 'Torque & Venturi Labs' }
+    ],
+    apphys2: [
+      { domain: /thermo|electr|circuit|mag|induct/i, title: 'AP Physics 2 — Thermodynamics, Electrostatics, Circuits & Induction', titleAr: 'الحرارة والكهرباء والدوائر والحث (AP Phys 2)', url: '/apphys2/', ix: 'PV & RC Circuit Labs' },
+      { domain: /opt|wave|modern|quant|exp|lab/i, title: 'AP Physics 2 — Optics, Waves, Modern Physics & Linearization', titleAr: 'البصريات والموجات والفيزياء الحديثة (AP Phys 2)', url: '/apphys2/', ix: 'Double-Slit & Photoelectric Labs' }
+    ],
+    apphyscm: [
+      { domain: /kinem|force|drag|work|poten|moment/i, title: 'AP Physics C: Mech — Calculus Kinematics, Drag ODEs & Potential Wells', titleAr: 'الحركة التفاضلية ومعادلات المقاومة وبئر الجهد (AP C Mech)', url: '/apphyscm/', ix: 'Calculus Drag & Well Labs' },
+      { domain: /torq|rot|roll|oscil|grav|orbit/i, title: 'AP Physics C: Mech — Integral Inertia, Rolling, Pendulums & Orbits', titleAr: 'تكامل القصور والدوران والبندول والمدارات (AP C Mech)', url: '/apphyscm/', ix: 'Inertia & Orbital Labs' }
+    ],
+    apphyscem: [
+      { domain: /charge|gauss|poten|conduct|capac|diel/i, title: 'AP Physics C: E&M — Continuous Charge, Gauss, Conductors & Dielectrics', titleAr: 'غاوس والموصلات والعوازل (AP C E&M)', url: '/apphyscem/', ix: 'Gauss & Dielectric Labs' },
+      { domain: /circuit|rc|mag|biot|amper|farad|rl|lc|maxwell/i, title: 'AP Physics C: E&M — RC/RL/LC ODEs, Ampère, Faraday & Maxwell', titleAr: 'معادلات RC/RL/LC وأمبير وفاراداي وماكسويل (AP C E&M)', url: '/apphyscem/', ix: 'Ampère & LC Tank Labs' }
     ],
     ibsl: [
       { domain: /number|alg|func|trig/i, title: 'IB Math SL — Number, Functions & Trigonometry', titleAr: 'الأعداد والدوال وحساب المثلثات (IB SL)', url: '/ibsl/', ix: 'Functions & Trig Explorer' },
@@ -834,7 +862,7 @@
       var g = Math.min(7, Math.max(2, Math.round(1 + (pct / 100) * 6)));
       return 'Grade ' + g + ' of 7';
     }
-    if (trackId === 'apab' || trackId === 'apbc' || trackId === 'appc' || trackId === 'apstats') {
+    if (trackId === 'apab' || trackId === 'apbc' || trackId === 'appc' || trackId === 'apstats' || trackId === 'apchem' || trackId === 'apbio' || trackId === 'apphys1' || trackId === 'apphys2' || trackId === 'apphyscm' || trackId === 'apphyscem') {
       var ap = pct >= 80 ? 5 : (pct >= 65 ? 4 : (pct >= 50 ? 3 : (pct >= 35 ? 2 : 1)));
       return 'Score ' + ap + ' on AP';
     }

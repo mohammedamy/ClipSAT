@@ -1,0 +1,735 @@
+{
+  "id": "apphys2-u1",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Thermodynamics & PV Cycles",
+    "ar": "الديناميكا الحرارية ودورات الضغط والحجم"
+  },
+  "railLabel": {
+    "en": "1. Thermodynamics (U9)",
+    "ar": "1. الديناميكا الحرارية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 9",
+      "15–18%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 9 explores kinetic theory of monatomic ideal gases, thermal conduction, the First Law of Thermodynamics (\\(\\Delta U = Q + W\\) with AP Physics 2 sign convention \\(W = -P\\Delta V\\)), PV cyclic engines, and entropy.</p>",
+          "ar": "<p>تستكشف الوحدة التاسعة النظرية الحركية للغازات المثالية والتوصيل الحراري والقانون الأول للديناميكا الحرارية ومخططات PV والإنتروبي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · First Law (AP Sign Convention) & Internal Energy",
+          "ar": "تعريف · القانون الأول للديناميكا الحرارية والطاقة الداخلية"
+        },
+        "body": {
+          "en": "For a monatomic ideal gas, \\(U = \\frac{3}{2}nRT = \\frac{3}{2}PV\\). AP Physics 2 defines work done ON the gas as \\(W = -P\\Delta V\\) (compression is +W, expansion is -W), so \\(\\Delta U = Q + W\\).",
+          "ar": "للغاز المثالي أحادي الذرة \\(U = \\frac{3}{2}nRT\\)، ويُعرّف الشغل المبذول على الغاز بـ \\(W = -P\\Delta V\\) بحيث \\(\\Delta U = Q + W\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Isothermal Expansion P = 12/V vs Isobaric Path",
+          "xl": [
+            1,
+            6
+          ],
+          "yl": [
+            0,
+            14
+          ],
+          "fns": [
+            {
+              "expr": "12/x",
+              "color": "#7c3aed"
+            },
+            {
+              "expr": "6",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Area beneath a PV curve equals magnitude of work |W|; a clockwise closed cycle outputs net work (heat engine).",
+          "ar": "تساوي المساحة تحت منحنى PV مقدار الشغل، والدورة المغلقة مع عقارب الساعة تُنتج شغلاً صافياً (محرك حراري)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Four canonical processes: Isobaric (\\(\\Delta P=0, W=-P\\Delta V\\)), Isochoric (\\(\\Delta V=0, W=0, \\Delta U=Q\\)), Isothermal (\\(\\Delta T=0, \\Delta U=0, Q=-W\\)), Adiabatic (\\(Q=0, \\Delta U=W\\), steeper than isotherm).</p>",
+          "ar": "<p>العمليات الأربع: أيزوبارية (ثابت الضغط)، أيزوكورية (ثابت الحجم، الشغل صفر)، أيزوثيرمية (ثابت الحرارة، \\(\\Delta U=0\\))، وأدياباتية (\\(Q=0\\)).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Thermal Conduction & Second Law (Entropy)",
+          "ar": "التوصيل الحراري والقانون الثاني (الإنتروبي)"
+        },
+        "body": {
+          "en": "<p>Conductive heat transfer rate is \\(\\frac{Q}{\\Delta t} = \\frac{kA\\Delta T}{L}\\). By the Second Law, total entropy of an isolated system never decreases, and heat flows spontaneously from hot to cold.</p>",
+          "ar": "<p>معدل التوصيل الحراري \\(Q/\\Delta t = kA\\Delta T/L\\)، ولا ينقص إنتروبي النظام المعزول أبداً حسب القانون الثاني.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive PV Diagram & Ideal Gas Engine Lab",
+          "ar": "مختبر مخطط PV والمحرك الحراري التفاعلي"
+        },
+        "canvasId": "apphys2U1Canvas",
+        "ariaLabel": {
+          "en": "Interactive thermodynamic PV process work heat and internal energy calculator",
+          "ar": "محاكي تفاعلي لعمليات الغاز المثالي على مخطط الضغط والحجم"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U1DataBtn",
+          "panelId": "apphys2U1DataPanel",
+          "descId": "apphys2U1DataDesc",
+          "rowsId": "apphys2U1DataRows",
+          "caption": {
+            "en": "Isobaric pressure P, volume change ΔV, work W, ΔU, and heat Q",
+            "ar": "الضغط وتغير الحجم والشغل والطاقة الداخلية والحرارة Q"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U1P",
+            "label": {
+              "en": "Pressure P (kPa)",
+              "ar": "الضغط P (kPa)"
+            },
+            "min": 50,
+            "max": 300,
+            "value": 150,
+            "step": 25,
+            "valueDisplayId": "apphys2U1PVal",
+            "valueDisplay": "150 kPa",
+            "ariaLabel": {
+              "en": "Pressure P (kPa)",
+              "ar": "الضغط P (kPa)"
+            }
+          },
+          {
+            "id": "apphys2U1DV",
+            "label": {
+              "en": "ΔV (L, +exp/-comp)",
+              "ar": "تغير الحجم ΔV (L)"
+            },
+            "min": -4,
+            "max": 4,
+            "value": 2,
+            "step": 1,
+            "valueDisplayId": "apphys2U1DVVal",
+            "valueDisplay": "+2 L",
+            "ariaLabel": {
+              "en": "ΔV (L, +exp/-comp)",
+              "ar": "تغير الحجم ΔV (L)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U1W",
+            "label": {
+              "en": "Work ON Gas W",
+              "ar": "الشغل على الغاز W"
+            },
+            "value": "-300 J"
+          },
+          {
+            "id": "apphys2U1DU",
+            "label": {
+              "en": "ΔU = (3/2)PΔV",
+              "ar": "تغير الطاقة الداخلية"
+            },
+            "value": "+450 J"
+          },
+          {
+            "id": "apphys2U1Q",
+            "label": {
+              "en": "Heat Absorbed Q",
+              "ar": "الحرارة الممتصة Q"
+            },
+            "value": "+750 J"
+          }
+        ],
+        "note": {
+          "en": "For monatomic isobaric expansion, Q = (5/2)PΔV: 60% raises internal energy U and 40% performs expansion work!",
+          "ar": "في التمدد الأيزوباري لغاز أحادي الذرة تذهب 60% من الحرارة للطاقة الداخلية و40% للشغل!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Energy Flow in Monatomic Isobaric Expansion (PΔV = 100 J)",
+          "bars": [
+            {
+              "label": "Heat In Q",
+              "value": 250
+            },
+            {
+              "label": "ΔU (+150)",
+              "value": 150
+            },
+            {
+              "label": "|W_by| (100)",
+              "value": 100
+            }
+          ]
+        },
+        "caption": {
+          "en": "Isobaric expansion requires Q = ΔU + PΔV = 2.5 PΔV for a monatomic ideal gas.",
+          "ar": "يتطلب التمدد الأيزوباري حرارة قدرها 2.5 PΔV للغاز المثالي أحادي الذرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In a complete closed cycle returning to its initial state (\\(P_i, V_i, T_i\\)), net \\(\\Delta U_{\\text{cycle}} = 0\\), so net heat absorbed equals net work done BY the gas (enclosed PV loop area).</p>",
+          "ar": "<p>في الدورة المغلقة الكاملة يكون التغير الصافي في الطاقة الداخلية صفراً، وتساوي الحرارة الصافية مساحة الحلقة المغلقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Work ON Gas vs Work BY Gas Sign Flip",
+          "ar": "خطأ شائع · إشارة الشغل على الغاز مقابل الشغل المبذول من الغاز"
+        },
+        "body": {
+          "en": "<p>Always read whether the question asks for work done ON the gas (\\(W_{\\text{on}} = -P\\Delta V\\)) or work done BY the gas (\\(W_{\\text{by}} = +P\\Delta V\\))! In AP Physics 2 equations sheet, \\(\\Delta U = Q + W\\) uses \\(W_{\\text{on}}\\).</p>",
+          "ar": "<p>تحقق دائماً من صياغة السؤال: الشغل «على» الغاز سالب في التمدد، أما الشغل «بواسطة» الغاز فموجب في التمدد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Why Adiabatic Compression Heats a Gas Without Heat Input",
+          "ar": "لماذا يسخن الغاز بالانضغاط الأدياباتي دون إضافة حرارة"
+        },
+        "body": {
+          "en": "<p>With \\(Q = 0\\) and compression \\(\\Delta V < 0\\), positive work \\(W = -P\\Delta V > 0\\) is done ON the gas, forcing \\(\\Delta U = W > 0\\) and raising gas temperature \\(T\\).</p>",
+          "ar": "<p>مع \\(Q=0\\) والانضغاط يكون الشغل المبذول على الغاز موجباً مما يرفع الطاقة الداخلية ودرجة الحرارة مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Instant Temperature Comparison on PV Plots",
+          "ar": "استراتيجية · مقارنة درجات الحرارة على مخطط PV"
+        },
+        "body": {
+          "en": "<p>Since \\(T \\propto PV\\), any state farther up-and-right from the origin (larger product \\(PV\\)) is at a HIGHER temperature!</p>",
+          "ar": "<p>بما أن \\(T \\propto PV\\) فالنقطة ذات حاصل الضرب الأكبر \\(PV\\) تمتلك درجة حرارة أعلى دائماً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Four Thermodynamic Processes Matrix",
+          "ar": "مصفوفة العمليات الحرارية الأربع"
+        },
+        "columns": [
+          {
+            "en": "Process",
+            "ar": "العملية"
+          },
+          {
+            "en": "Held Constant",
+            "ar": "الثابت"
+          },
+          {
+            "en": "Key Zero",
+            "ar": "القيمة الصفرية"
+          },
+          {
+            "en": "First Law Result",
+            "ar": "نتيجة القانون الأول"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Isobaric",
+              "ar": "أيزوبارية"
+            },
+            {
+              "en": "Pressure P",
+              "ar": "الضغط"
+            },
+            {
+              "en": "ΔP = 0",
+              "ar": "ΔP = 0"
+            },
+            {
+              "en": "W = -PΔV, ΔU = Q + W",
+              "ar": "W = -PΔV"
+            }
+          ],
+          [
+            {
+              "en": "Isochoric",
+              "ar": "أيزوكورية"
+            },
+            {
+              "en": "Volume V",
+              "ar": "الحجم"
+            },
+            {
+              "en": "W = 0",
+              "ar": "W = 0"
+            },
+            {
+              "en": "ΔU = Q",
+              "ar": "ΔU = Q"
+            }
+          ],
+          [
+            {
+              "en": "Isothermal",
+              "ar": "أيزوثيرمية"
+            },
+            {
+              "en": "Temp T",
+              "ar": "الحرارة"
+            },
+            {
+              "en": "ΔU = 0",
+              "ar": "ΔU = 0"
+            },
+            {
+              "en": "Q = -W",
+              "ar": "Q = -W"
+            }
+          ],
+          [
+            {
+              "en": "Adiabatic",
+              "ar": "أدياباتية"
+            },
+            {
+              "en": "No heat",
+              "ar": "لا حرارة"
+            },
+            {
+              "en": "Q = 0",
+              "ar": "Q = 0"
+            },
+            {
+              "en": "ΔU = W",
+              "ar": "ΔU = W"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 · Isobaric Gas Expansion",
+          "ar": "مثال محلول 1.1 · تمدد غازي أيزوباري"
+        },
+        "problem": {
+          "en": "<p>A monatomic gas expands isobarically at \\(200\\,\\text{kPa}\\) from \\(0.010\\,\\text{m}^3\\) to \\(0.025\\,\\text{m}^3\\). Find \\(W_{\\text{on}}\\), \\(\\Delta U\\), and \\(Q\\).</p>",
+          "ar": "<p>تمدد غاز أحادي الذرة عند ضغط ثابت 200 kPa من 0.010 إلى 0.025 m³. أوجد الشغل وΔU والحرارة Q.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(W_{\\text{on}} = -(200{,}000)(0.015) = -3000\\,\\text{J}\\); \\(\\Delta U = 1.5(3000) = +4500\\,\\text{J}\\); \\(Q = \\Delta U - W_{\\text{on}} = +7500\\,\\text{J}\\).</p>",
+          "ar": "<p>الشغل على الغاز -3000 J و\\(\\Delta U = +4500\\,\\text{J}\\) والحرارة الممتصة +7500 J.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 · Rectangular PV Cycle Work",
+          "ar": "مثال محلول 1.2 · شغل دورة PV مستطيلة"
+        },
+        "problem": {
+          "en": "<p>A clockwise rectangular PV cycle spans \\(P = 100\\) to \\(300\\,\\text{kPa}\\) and \\(V = 0.01\\) to \\(0.04\\,\\text{m}^3\\). Find net heat input per cycle.</p>",
+          "ar": "<p>دورة مستطيلة مع عقارب الساعة بين 100 و300 kPa وحجم 0.01 إلى 0.04 m³. أوجد صافي الحرارة.</p>"
+        },
+        "solution": {
+          "en": "<p>Net \\(\\Delta U = 0\\), so \\(Q_{\\text{net}} = W_{\\text{by}} = (200{,}000)(0.03) = 6000\\,\\text{J}\\).</p>",
+          "ar": "<p>تساوي الحرارة الصافية مساحة المستطيل \\(200000 \\times 0.03 = 6000\\,\\text{J}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 · Conduction Rod Scaling",
+          "ar": "مثال محلول 1.3 · معدل التوصيل الحراري لقضيب"
+        },
+        "problem": {
+          "en": "<p>Doubling a metal rod’s radius and halving its length changes thermal conduction rate by what factor?</p>",
+          "ar": "<p>مضاعفة نصف قطر قضيب وتنصيف طوله يغير معدل التوصيل الحراري بأي عامل؟</p>"
+        },
+        "solution": {
+          "en": "<p>Area \\(A\\propto r^2\\) quadruples (4×) and dividing by \\(L/2\\) doubles (2×) → \\(8\\times\\) heat flow rate.</p>",
+          "ar": "<p>تتضاعف المساحة 4 مرات وتنصيف الطول يضاعف النسبة مرتين فيصبح المعدل 8 أضعاف.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 · Carnot Efficiency Ceiling",
+          "ar": "مثال محلول 1.4 · أقصى كفاءة لمحرك كارنو"
+        },
+        "problem": {
+          "en": "<p>A heat engine operates between 600 K and 300 K. What is its maximum theoretical efficiency?</p>",
+          "ar": "<p>محرك حراري يعمل بين 600 K و300 K. ما أقصى كفاءة نظرية له؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(e_{\\max} = 1 - 300/600 = 0.50 = 50\\%\\).</p>",
+          "ar": "<p>\\(e_{\\max} = 1 - 300/600 = 50\\%\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "During an isochoric heating process, 400 J of heat enters a gas. Find \\(\\Delta U\\) and \\(W\\).",
+          "ar": "في تسخين ثابت الحجم دخلت 400 J للغاز. أوجد \\(\\Delta U\\) و\\(W\\)."
+        },
+        "solution": {
+          "en": "Since \\(\\Delta V = 0\\), \\(W = 0\\) and \\(\\Delta U = Q = +400\\,\\text{J}\\).",
+          "ar": "الشغل صفر و\\(\\Delta U = +400\\,\\text{J}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall isochoric means ΔV = 0.",
+            "ar": "ثابت الحجم يعني ΔV = 0."
+          },
+          {
+            "en": "Therefore W = 0.",
+            "ar": "إذن الشغل صفر."
+          },
+          {
+            "en": "ΔU = Q = +400 J.",
+            "ar": "الناتج +400 J."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an isothermal compression, 500 J of work is done ON a gas. Find heat \\(Q\\).",
+          "ar": "في انضغاط ثابت الحرارة بُذل شغل 500 J على الغاز. أوجد الحرارة Q."
+        },
+        "solution": {
+          "en": "\\(\\Delta U = 0 \\Rightarrow Q = -W = -500\\,\\text{J}\\) (500 J leaves the gas as heat).",
+          "ar": "\\(Q = -500\\,\\text{J}\\) أي تنطلق 500 J من الغاز."
+        },
+        "hints": [
+          {
+            "en": "Isothermal -> ΔU = 0.",
+            "ar": "ثابت الحرارة يعني ΔU = 0."
+          },
+          {
+            "en": "0 = Q + 500.",
+            "ar": "0 = Q + 500."
+          },
+          {
+            "en": "Solve Q = -500 J.",
+            "ar": "Q = -500 J."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does \\(v_{\\text{rms}}\\) change if Kelvin temperature of an ideal gas quadruples?",
+          "ar": "كيف تتغير السرعة الجذرية للغاز إذا تضاعفت درجة الحرارة المطلقة 4 مرات؟"
+        },
+        "solution": {
+          "en": "Since \\(v_{\\text{rms}} \\propto \\sqrt{T}\\), rms speed doubles.",
+          "ar": "تتضاعف السرعة الجذرية مرتين لأن \\(v_{\\text{rms}} \\propto \\sqrt{T}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write v_rms ∝ sqrt(T).",
+            "ar": "تذكر التناسب مع جذر T."
+          },
+          {
+            "en": "Take sqrt(4) = 2.",
+            "ar": "جذر 4 يساوي 2."
+          },
+          {
+            "en": "Speed doubles.",
+            "ar": "تتضاعف السرعة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why can a real heat engine never reach 100% thermal efficiency?",
+          "ar": "لماذا لا يبلغ أي محرك حراري كفاءة 100%؟"
+        },
+        "solution": {
+          "en": "By the Second Law of Thermodynamics, some heat must always be expelled to a cold reservoir (\\(T_C > 0\\,\\text{K}\\)) to prevent net entropy decrease.",
+          "ar": "وفق القانون الثاني يجب طرد جزء من الحرارة لمستودع بارد ولا يمكن بلوغ الصفر المطلق."
+        },
+        "hints": [
+          {
+            "en": "Cite 2nd Law / Carnot limit.",
+            "ar": "استشهد بالقانون الثاني."
+          },
+          {
+            "en": "Note Tc cannot be 0 K.",
+            "ar": "لاحظ استحالة Tc = 0 K."
+          },
+          {
+            "en": "Conclude e < 100%.",
+            "ar": "الكفاءة دائماً أقل من 100%."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which curve is steeper on a PV diagram: an adiabat or an isotherm passing through the same point?",
+          "ar": "أيهما أشد انحداراً على مخطط PV: المنحنى الأدياباتي أم الأيزوثيرمي؟"
+        },
+        "solution": {
+          "en": "The adiabat is steeper because adiabatic expansion cools the gas (\\(T\\) drops), making pressure fall faster than isothermal \\(P \\propto 1/V\\).",
+          "ar": "الأدياباتي أشد انحداراً لأن التمدد الأدياباتي يبرّد الغاز فينخفض الضغط أسرع."
+        },
+        "hints": [
+          {
+            "en": "Compare T during adiabatic vs isothermal expansion.",
+            "ar": "قارن تغير T في العمليتين."
+          },
+          {
+            "en": "Cooling lowers P faster.",
+            "ar": "التبريد يخفض الضغط أسرع."
+          },
+          {
+            "en": "Adiabat is steeper.",
+            "ar": "الأدياباتي أشد انحداراً."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📊 Revised 2025–2026 College Board AP Physics 2 CED Blueprint (Units 9–15 + Lab Synthesis)",
+        "rows": [
+          {
+            "topic": "Ch. 1 · CED Unit 9 — Kinetic Theory, Ideal Gas, First Law, PV Diagrams & Entropy",
+            "barPercent": 53,
+            "pctText": "15–18%",
+            "tags": [
+              {
+                "text": "Ch. 1 · CED Unit 9",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 2 · CED Unit 10 — Coulomb Law, Electric Field, Potential & Equipotentials",
+            "barPercent": 53,
+            "pctText": "15–18%",
+            "tags": [
+              {
+                "text": "Ch. 2 · CED Unit 10",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 3 · CED Unit 11 — Ohm Law, Resistivity, Kirchhoff Rules & RC Circuits",
+            "barPercent": 53,
+            "pctText": "15–18%",
+            "tags": [
+              {
+                "text": "Ch. 3 · CED Unit 11",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 4 · CED Unit 12 — Magnetic Force, B-Fields, Faraday/Lenz Law & Motional EMF",
+            "barPercent": 43,
+            "pctText": "12–15%",
+            "tags": [
+              {
+                "text": "Ch. 4 · CED Unit 12",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 5 · CED Unit 13 — Reflection, Snell Refraction, TIR, Mirrors & Thin Lenses",
+            "barPercent": 43,
+            "pctText": "12–15%",
+            "tags": [
+              {
+                "text": "Ch. 5 · CED Unit 13",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 6 · CED Unit 14 — Waves, Sound, Doppler, Double-Slit Interference & Thin Films",
+            "barPercent": 43,
+            "pctText": "12–15%",
+            "tags": [
+              {
+                "text": "Ch. 6 · CED Unit 14",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 7 · CED Unit 15 — Photoelectric Effect, de Broglie, Atomic Spectra & Nuclear Decay",
+            "barPercent": 43,
+            "pctText": "12–15%",
+            "tags": [
+              {
+                "text": "Ch. 7 · CED Unit 15",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 8 · AP Lab FRQ — Experimental Design, Graph Linearization, Uncertainty & QQT",
+            "barPercent": 28,
+            "pctText": "Integrated",
+            "tags": [
+              {
+                "text": "Ch. 8 · AP Lab FRQ",
+                "className": "ap-tag"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "First Law (AP)",
+              "ar": "القانون الأول"
+            },
+            "value": {
+              "en": "\\(\\Delta U = Q + W\\), \\(W = -P\\Delta V\\)",
+              "ar": "\\(\\Delta U = Q + W\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Monatomic U",
+              "ar": "الطاقة الداخلية"
+            },
+            "value": {
+              "en": "\\(U = \\frac{3}{2}nRT = \\frac{3}{2}PV\\)",
+              "ar": "\\(U = \\frac{3}{2}nRT\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Thermal Conduction",
+              "ar": "التوصيل الحراري"
+            },
+            "value": {
+              "en": "\\(Q/\\Delta t = kA\\Delta T/L\\)",
+              "ar": "\\(Q/\\Delta t = kA\\Delta T/L\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Carnot Max Eff.",
+              "ar": "كفاءة كارنو القصوى"
+            },
+            "value": {
+              "en": "\\(e_{\\max} = 1 - T_C/T_H\\) (Kelvin!)",
+              "ar": "\\(e_{\\max} = 1 - T_C/T_H\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "RMS Gas Speed",
+              "ar": "السرعة الجذرية"
+            },
+            "value": {
+              "en": "\\(v_{\\text{rms}} = \\sqrt{3k_B T / m}\\)",
+              "ar": "\\(v_{\\text{rms}} = \\sqrt{3k_B T / m}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2. Electrostatics (U10)",
+            "chapterId": "apphys2-u2",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "8. AP Lab & FRQ",
+            "chapterId": "apphys2-u8",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 9 · Thermodynamics"
+    ],
+    "enabled": true
+  }
+}

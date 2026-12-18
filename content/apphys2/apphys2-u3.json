@@ -1,0 +1,593 @@
+{
+  "id": "apphys2-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Electric Circuits & RC Transients",
+    "ar": "الدوائر الكهربائية ودوائر الشحن والتفريغ RC"
+  },
+  "railLabel": {
+    "en": "3. Circuits & RC (U11)",
+    "ar": "3. الدوائر و RC"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 11",
+      "15–18%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 11 covers resistivity \\(R = \\rho L/A\\), Ohm’s Law, power dissipation, internal battery resistance (\\(\\Delta V = \\mathcal{E} - Ir\\)), Kirchhoff’s Junction & Loop Rules, ammeter/voltmeter placement, and qualitative/quantitative RC charging and discharging.</p>",
+          "ar": "<p>تغطي الوحدة الحادية عشرة المقاومية وقانون أوم والقدرة والمقاومة الداخلية للبطارية وقانوني كيرشوف وتوصيل الأميتر والفولتميتر ودوائر الشحن والتفريغ RC.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Kirchhoff’s Rules & RC Time Constant",
+          "ar": "تعريف · قانونا كيرشوف وثابت الزمن لدائرة RC"
+        },
+        "body": {
+          "en": "Junction Rule (conservation of charge): \\(\\sum I_{\\text{in}} = \\sum I_{\\text{out}}\\). Loop Rule (conservation of energy): \\(\\sum \\Delta V = 0\\). RC time constant \\(\\tau = RC\\): charging \\(V_C(t) = \\mathcal{E}(1 - e^{-t/\\tau})\\), discharging \\(V_C(t) = V_0 e^{-t/\\tau}\\).",
+          "ar": "قاعدة الوصلة تحفظ الشحنة، وقاعدة الحلقة تحفظ الطاقة، وثابت الزمن \\(\\tau = RC\\) يحدد وتيرة الشحن والتفريغ الأسّي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "RC Charging Capacitor Voltage Vc(t) & Current I(t) (τ=2 s)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            13
+          ],
+          "fns": [
+            {
+              "expr": "12*(1 - Math.exp(-x/2))",
+              "color": "#7c3aed"
+            },
+            {
+              "expr": "12*Math.exp(-x/2)",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              7.58
+            ],
+            [
+              2,
+              4.41
+            ]
+          ]
+        },
+        "caption": {
+          "en": "At t = τ = RC, a charging capacitor reaches 63.2% of ε while current decays to 36.8% of I_0.",
+          "ar": "عند t = τ يبلغ جهد المكثف المشحون 63.2% بينما يهبط التيار إلى 36.8%."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Capacitor limit shortcuts on AP exams: at \\(t = 0^+\\), an UNCHARGED capacitor behaves as a ZERO-resistance closed wire (short circuit); as \\(t \\to \\infty\\) (steady state), a fully charged capacitor behaves as an INFINITE-resistance open switch!</p>",
+          "ar": "<p>عند لحظة إغلاق المفتاح \\(t=0^+\\) يتصرف المكثف الفارغ كسلك مغلق (مقاومة صفر)، وفي الحالة المستقرة \\(t\\to\\infty\\) يتصرف كمفتاح مفتوح!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Terminal Voltage & Brightness Ranking",
+          "ar": "الجهد الطرفي للبطارية وترتيب سطوع المصابيح"
+        },
+        "body": {
+          "en": "<p>A real battery with EMF \\(\\mathcal{E}\\) and internal resistance \\(r\\) has terminal voltage \\(\\Delta V_{\\text{term}} = \\mathcal{E} - Ir\\) (slope of \\(V\\)-vs-\\(I\\) graph is \\(-r\\), y-intercept is \\(\\mathcal{E}\\)). Bulb brightness tracks power \\(P = I^2 R = V^2/R\\).</p>",
+          "ar": "<p>الجهد الطرفي لبطارية حقيقية \\(\\mathcal{E} - Ir\\)، وسطوع المصباح يتناسب مع قدرته الكهربائية \\(I^2R = V^2/R\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive RC Charging & Kirchhoff Circuit Lab",
+          "ar": "مختبر دائرة RC وكيرشوف التفاعلي"
+        },
+        "canvasId": "apphys2U3Canvas",
+        "ariaLabel": {
+          "en": "Interactive RC circuit time constant charging voltage and current decay simulator",
+          "ar": "محاكي تفاعلي لثابت الزمن RC وشحن المكثف وتناقص التيار"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U3DataBtn",
+          "panelId": "apphys2U3DataPanel",
+          "descId": "apphys2U3DataDesc",
+          "rowsId": "apphys2U3DataRows",
+          "caption": {
+            "en": "Resistance R, capacitance C, EMF ε, time constant τ, initial current I0, and V(τ)",
+            "ar": "المقاومة والسعة والقوة الدافعة وثابت الزمن والتيار الابتدائي والجهد عند τ"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U3R",
+            "label": {
+              "en": "Resistance R (kΩ)",
+              "ar": "المقاومة R (kΩ)"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apphys2U3RVal",
+            "valueDisplay": "4 kΩ",
+            "ariaLabel": {
+              "en": "Resistance R (kΩ)",
+              "ar": "المقاومة R (kΩ)"
+            }
+          },
+          {
+            "id": "apphys2U3C",
+            "label": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            },
+            "min": 100,
+            "max": 1000,
+            "value": 500,
+            "step": 100,
+            "valueDisplayId": "apphys2U3CVal",
+            "valueDisplay": "500 μF",
+            "ariaLabel": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U3Tau",
+            "label": {
+              "en": "Time Constant τ",
+              "ar": "ثابت الزمن τ"
+            },
+            "value": "2.00 s"
+          },
+          {
+            "id": "apphys2U3I0",
+            "label": {
+              "en": "Initial I0 (12 V)",
+              "ar": "التيار الابتدائي"
+            },
+            "value": "3.00 mA"
+          },
+          {
+            "id": "apphys2U3Vtau",
+            "label": {
+              "en": "V_C at t = τ",
+              "ar": "الجهد عند t=τ"
+            },
+            "value": "7.58 V"
+          }
+        ],
+        "note": {
+          "en": "Remember: resistors add in series (R1+R2), whereas capacitors add in PARALLEL (C1+C2)!",
+          "ar": "تذكر: المقاومات تُجمع على التوالي بينما السعات تُجمع على التوازي!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Equivalent Resistance of Two 6 Ω Resistors",
+          "bars": [
+            {
+              "label": "Series (12 Ω)",
+              "value": 12
+            },
+            {
+              "label": "Single (6 Ω)",
+              "value": 6
+            },
+            {
+              "label": "Parallel (3 Ω)",
+              "value": 3
+            }
+          ]
+        },
+        "caption": {
+          "en": "Adding a parallel branch ALWAYS lowers total circuit resistance and increases total current drawn from an ideal battery.",
+          "ar": "إضافة فرع على التوازي تخفض المقاومة المكافئة دائماً وتزيد التيار الكلي من البطارية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Ideal ammeters have ZERO resistance and connect in SERIES; ideal voltmeters have INFINITE resistance and connect in PARALLEL across the measured element.</p>",
+          "ar": "<p>الأميتر المثالي مقاومته صفر ويوصل على التوالي، والفولتميتر المثالي مقاومته لانهائية ويوصل على التوازي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Confusing Series/Parallel Rules for Capacitors vs Resistors",
+          "ar": "خطأ شائع · الخلط بين قواعد التوالي والتوازي للمكثفات والمقاومات"
+        },
+        "body": {
+          "en": "<p>Capacitors follow the OPPOSITE algebra of resistors: parallel capacitors add directly (\\(C_{\\text{eq}} = C_1 + C_2\\)), while series capacitors share equal charge and add reciprocally (\\(1/C_{\\text{eq}} = 1/C_1 + 1/C_2\\)).</p>",
+          "ar": "<p>المكثفات عكس المقاومات تماماً: التوازي يجمع السعات مباشرة والتوالي يجمع المقلوب.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Why Adding Parallel Bulbs Keeps Each Ideal-Battery Bulb Same Brightness",
+          "ar": "لماذا لا يتغير سطوع المصابيح الموصلة على التوازي ببطارية مثالية"
+        },
+        "body": {
+          "en": "<p>Each parallel branch connects directly across constant EMF \\(\\mathcal{E}\\), so \\(P = \\mathcal{E}^2/R\\) is unchanged for existing bulbs while battery current rises.</p>",
+          "ar": "<p>كل فرع موازٍ يتصل مباشرة بجهد البطارية الثابت فتبقى قدرته ثابتة ويزداد تيار البطارية الكلي فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Real Battery Voltage Sag",
+          "ar": "استراتيجية · هبوط جهد البطارية الحقيقية"
+        },
+        "body": {
+          "en": "<p>With NON-zero internal resistance \\(r\\), adding a parallel branch raises \\(I_{\\text{tot}}\\), which increases internal drop \\(Ir\\) and slightly DIMS existing parallel bulbs!</p>",
+          "ar": "<p>مع وجود مقاومة داخلية r يؤدي ارتفاع التيار الكلي لهبوط الجهد الطرفي فينخفض سطوع المصابيح الموازية قليلاً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Series vs Parallel Summary",
+          "ar": "ملخص التوالي والتوازي"
+        },
+        "columns": [
+          {
+            "en": "Component",
+            "ar": "العنصر"
+          },
+          {
+            "en": "Series Rule",
+            "ar": "قاعدة التوالي"
+          },
+          {
+            "en": "Parallel Rule",
+            "ar": "قاعدة التوازي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Resistors",
+              "ar": "المقاومات"
+            },
+            {
+              "en": "R_eq = R1 + R2 (same I)",
+              "ar": "تُجمع المقاومات (نفس I)"
+            },
+            {
+              "en": "1/R_eq = 1/R1 + 1/R2 (same V)",
+              "ar": "تُجمع المقلوبات (نفس V)"
+            }
+          ],
+          [
+            {
+              "en": "Capacitors",
+              "ar": "المكثفات"
+            },
+            {
+              "en": "1/C_eq = 1/C1 + 1/C2 (same Q)",
+              "ar": "تُجمع المقلوبات (نفس Q)"
+            },
+            {
+              "en": "C_eq = C1 + C2 (same V)",
+              "ar": "تُجمع السعات (نفس V)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · Series-Parallel Network Current",
+          "ar": "مثال محلول 3.1 · تيار شبكة توالٍ وتوازٍ"
+        },
+        "problem": {
+          "en": "<p>A 12 V battery feeds a 4 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω resistors. Find battery current.</p>",
+          "ar": "<p>بطارية 12 V تغذي مقاومة 4 Ω على التوالي مع توازٍ لـ 6 Ω و3 Ω. أوجد تيار البطارية.</p>"
+        },
+        "solution": {
+          "en": "<p>Parallel pair: \\((6\\times 3)/(6+3) = 2\\,\\Omega\\). Total \\(R_{\\text{eq}} = 4 + 2 = 6\\,\\Omega \\Rightarrow I = 12/6 = 2.0\\,\\text{A}\\).</p>",
+          "ar": "<p>مقاومة التوازي 2 Ω والكلية 6 Ω فالتيار 2.0 A.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Internal Resistance Graph",
+          "ar": "مثال محلول 3.2 · المقاومة الداخلية من الرسم البياني"
+        },
+        "problem": {
+          "en": "<p>A battery reads 9.0 V open-circuit and 7.8 V when delivering 2.0 A. Find EMF and internal resistance.</p>",
+          "ar": "<p>بطارية تقرأ 9.0 V مفتوحة و7.8 V عند تيار 2.0 A. أوجد القوة الدافعة والمقاومة الداخلية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\mathcal{E} = 9.0\\,\\text{V}\\); \\(r = (9.0 - 7.8)/2.0 = 0.60\\,\\Omega\\).</p>",
+          "ar": "<p>\\(\\mathcal{E} = 9.0\\,\\text{V}\\) و\\(r = 1.2/2.0 = 0.60\\,\\Omega\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · RC Steady-State Voltage",
+          "ar": "مثال محلول 3.3 · جهد المكثف في الحالة المستقرة"
+        },
+        "problem": {
+          "en": "<p>In a 12 V circuit, R1 = 4 Ω is in series with R2 = 8 Ω, and a 5 μF capacitor sits in parallel with R2. Find steady-state charge on C.</p>",
+          "ar": "<p>في دائرة 12 V تتوالى 4 Ω مع 8 Ω والمكثف 5 μF موازٍ لـ 8 Ω. أوجد شحنة المكثف المستقرة.</p>"
+        },
+        "solution": {
+          "en": "<p>At steady state C draws zero current, so \\(I = 12/12 = 1.0\\,\\text{A}\\), \\(V_C = V_{R2} = 8.0\\,\\text{V}\\), and \\(Q = 5(8) = 40\\,\\mu\\text{C}\\).</p>",
+          "ar": "<p>جهد المكثف يساوي جهد المقاومة 8 Ω أي 8.0 V فالشحنة 40 μC.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Wire Stretch Resistivity",
+          "ar": "مثال محلول 3.4 · مقاومة سلك ممدود"
+        },
+        "problem": {
+          "en": "<p>A cylindrical wire of resistance 5 Ω is stretched uniformly to double its length (constant volume). Find new resistance.</p>",
+          "ar": "<p>مُدَّ سلك مقاومته 5 Ω بانتظام لضعف طوله بثبات الحجم. أوجد مقاومته الجديدة.</p>"
+        },
+        "solution": {
+          "en": "<p>Doubling \\(L\\) halves cross-sectional area \\(A\\), so \\(R = \\rho(2L)/(A/2) = 4R_0 = 20\\,\\Omega\\).</p>",
+          "ar": "<p>مضاعفة الطول وتنصيف المساحة تضاعف المقاومة 4 مرات لتصبح 20 Ω.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find equivalent capacitance of 6 μF and 3 μF capacitors connected in series.",
+          "ar": "أوجد السعة المكافئة لمكثفين 6 μF و3 μF على التوالي."
+        },
+        "solution": {
+          "en": "\\(C_{\\text{eq}} = (6\\times 3)/(6+3) = 2.0\\,\\mu\\text{F}\\).",
+          "ar": "\\(C_{\\text{eq}} = 2.0\\,\\mu\\text{F}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use reciprocal sum for series C.",
+            "ar": "اجمع المقلوبات لتوالي المكثفات."
+          },
+          {
+            "en": "(6×3)/(6+3).",
+            "ar": "(6×3)/(6+3)."
+          },
+          {
+            "en": "Result 2.0 μF.",
+            "ar": "الناتج 2.0 μF."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate the RC time constant of a \\(20\\,\\text{k}\\Omega\\) resistor and \\(50\\,\\mu\\text{F}\\) capacitor.",
+          "ar": "احسب ثابت الزمن لمقاومة 20 kΩ ومكثف 50 μF."
+        },
+        "solution": {
+          "en": "\\(\\tau = (2.0\\times 10^4)(5.0\\times 10^{-5}) = 1.0\\,\\text{s}\\).",
+          "ar": "\\(\\tau = 1.0\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert kΩ to Ω and μF to F.",
+            "ar": "حوّل الوحدات."
+          },
+          {
+            "en": "Multiply R * C.",
+            "ar": "اضرب R × C."
+          },
+          {
+            "en": "Result 1.0 s.",
+            "ar": "الناتج 1.0 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which Kirchhoff rule expresses conservation of electric charge?",
+          "ar": "أي قانون لكيرشوف يعبر عن حفظ الشحنة الكهربائية؟"
+        },
+        "solution": {
+          "en": "Kirchhoff’s Junction (Node) Rule: total current entering any junction equals total current leaving it.",
+          "ar": "قاعدة الوصلة (العقدة) تعبر عن حفظ الشحنة."
+        },
+        "hints": [
+          {
+            "en": "Contrast Junction vs Loop.",
+            "ar": "قارن الوصلة والحلقة."
+          },
+          {
+            "en": "Charge -> Junction.",
+            "ar": "الشحنة للوصلة."
+          },
+          {
+            "en": "Energy -> Loop.",
+            "ar": "الطاقة للحلقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 100 W bulb operates at 120 V. Find its operating resistance.",
+          "ar": "مصباح قدرته 100 W يعمل على 120 V. أوجد مقاومته."
+        },
+        "solution": {
+          "en": "\\(R = V^2/P = 14{,}400/100 = 144\\,\\Omega\\).",
+          "ar": "\\(R = 120^2/100 = 144\\,\\Omega\\)."
+        },
+        "hints": [
+          {
+            "en": "Use P = V^2 / R.",
+            "ar": "استخدم P = V^2/R."
+          },
+          {
+            "en": "Solve R = 14400 / 100.",
+            "ar": "اقسم 14400 على 100."
+          },
+          {
+            "en": "Result 144 Ω.",
+            "ar": "الناتج 144 Ω."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What happens to a circuit if an ideal voltmeter is accidentally wired in series with a bulb?",
+          "ar": "ماذا يحدث إذا وُصّل فولتميتر مثالي بالخطأ على التوالي مع مصباح؟"
+        },
+        "solution": {
+          "en": "Because an ideal voltmeter has infinite resistance, current drops to zero and the bulb goes completely dark.",
+          "ar": "مقاومة الفولتميتر المثالي لانهائية فينقطع التيار وينطفئ المصباح تماماً."
+        },
+        "hints": [
+          {
+            "en": "Recall voltmeter R → ∞.",
+            "ar": "تذكر أن مقاومة الفولتميتر لانهائية."
+          },
+          {
+            "en": "Series R_tot → ∞.",
+            "ar": "المقاومة الكلية تصبح لانهائية."
+          },
+          {
+            "en": "Current becomes 0.",
+            "ar": "ينعدم التيار."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Resistivity",
+              "ar": "المقاومية الكهربائية"
+            },
+            "value": {
+              "en": "\\(R = \\rho L / A\\)",
+              "ar": "\\(R = \\rho L / A\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Electric Power",
+              "ar": "القدرة الكهربائية"
+            },
+            "value": {
+              "en": "\\(P = IV = I^2 R = V^2/R\\)",
+              "ar": "\\(P = IV = I^2R = V^2/R\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Terminal Voltage",
+              "ar": "الجهد الطرفي"
+            },
+            "value": {
+              "en": "\\(\\Delta V = \\mathcal{E} - Ir\\)",
+              "ar": "\\(\\Delta V = \\mathcal{E} - Ir\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "RC Time Constant",
+              "ar": "ثابت الزمن RC"
+            },
+            "value": {
+              "en": "\\(\\tau = RC\\) (seconds)",
+              "ar": "\\(\\tau = RC\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Capacitor Limits",
+              "ar": "حدود المكثف"
+            },
+            "value": {
+              "en": "\\(t=0^+\\): wire; \\(t\\to\\infty\\): open switch",
+              "ar": "عند t=0 سلك، وعند الاستقرار مفتاح مفتوح"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Magnetism & Faraday (U12)",
+            "chapterId": "apphys2-u4",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "2. Electrostatics (U10)",
+            "chapterId": "apphys2-u2",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 11 · Electric Circuits"
+    ],
+    "enabled": true
+  }
+}

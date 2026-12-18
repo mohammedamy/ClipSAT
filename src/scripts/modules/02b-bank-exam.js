@@ -101,6 +101,66 @@ function _monoWrap(ar,en){
          note:'4 questions, 10 points each. 50% of the exam score. Clearly communicate your statistical reasoning.',
          parts:[{label:'',q:4,time:'90 min',calc:true,type:'frq',note:'About 22 minutes per question.'}]}]},
 
+    apchem:{
+      title:'AP® Chemistry',totalTime:'3 hr 15 min',
+      logo:'AP® Chemistry',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Section I: 60 multiple-choice questions (90 min, 50% of score). Scientific or graphing calculator permitted.',
+        'Section II: 7 free-response questions (3 long + 4 short, 105 min, 50% of score).',
+        'AP Chemistry Periodic Table and Equations & Constants Sheet are authorized throughout.'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 30 min',note:'60 questions. 50% of score.',parts:[{label:'',q:60,time:'90 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 45 min',note:'7 structured FRQs (3 long, 4 short). 50% of score.',parts:[{label:'',q:7,time:'105 min',calc:true,type:'frq',note:''}]}]},
+
+    apbio:{
+      title:'AP® Biology',totalTime:'3 hr',
+      logo:'AP® Biology',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Section I: 60 multiple-choice questions (90 min, 50% of score).',
+        'Section II: 6 free-response questions (2 long + 4 short, 90 min, 50% of score).',
+        'AP Biology Equations & Formulas Sheet and 4-function/scientific/graphing calculator permitted.'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 30 min',note:'60 questions. 50% of score.',parts:[{label:'',q:60,time:'90 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 30 min',note:'6 structured FRQs (2 long, 4 short). 50% of score.',parts:[{label:'',q:6,time:'90 min',calc:true,type:'frq',note:''}]}]},
+
+    apphys1:{
+      title:'AP® Physics 1 (Algebra-Based)',totalTime:'3 hr',
+      logo:'AP® Physics 1',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Revised 2025–2026 CED (8 units including Unit 8 Fluids).',
+        'Section I: 40 single-select multiple-choice questions (80 min, 50% of score).',
+        'Section II: 4 free-response questions (Mathematical Routines, Translation Between Representations, Experimental Design, Qualitative/Quantitative Translation — 100 min, 50% of score).'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 20 min',note:'40 questions. 50% of score.',parts:[{label:'',q:40,time:'80 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 40 min',note:'4 FRQs (MR, TBR, LAB, QQT). 50% of score.',parts:[{label:'',q:4,time:'100 min',calc:true,type:'frq',note:''}]}]},
+
+    apphys2:{
+      title:'AP® Physics 2 (Algebra-Based)',totalTime:'3 hr',
+      logo:'AP® Physics 2',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Revised 2025–2026 CED (Units 9–15 + Experimental Linearization).',
+        'Section I: 40 single-select multiple-choice questions (80 min, 50% of score).',
+        'Section II: 4 free-response questions (MR, TBR, LAB, QQT — 100 min, 50% of score).'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 20 min',note:'40 questions. 50% of score.',parts:[{label:'',q:40,time:'80 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 40 min',note:'4 FRQs (MR, TBR, LAB, QQT). 50% of score.',parts:[{label:'',q:4,time:'100 min',calc:true,type:'frq',note:''}]}]},
+
+    apphyscm:{
+      title:'AP® Physics C: Mechanics',totalTime:'3 hr',
+      logo:'AP® Physics C: Mechanics',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Revised 2025–2026 Calculus-Based CED.',
+        'Section I: 40 single-select multiple-choice questions (80 min, 50% of score).',
+        'Section II: 4 calculus-based free-response questions (MR, TBR, LAB, QQT — 100 min, 50% of score).'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 20 min',note:'40 questions. 50% of score.',parts:[{label:'',q:40,time:'80 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 40 min',note:'4 FRQs (MR, TBR, LAB, QQT). 50% of score.',parts:[{label:'',q:4,time:'100 min',calc:true,type:'frq',note:''}]}]},
+
+    apphyscem:{
+      title:'AP® Physics C: Electricity and Magnetism',totalTime:'3 hr',
+      logo:'AP® Physics C: E&M',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Revised 2025–2026 Calculus-Based CED.',
+        'Section I: 40 single-select multiple-choice questions (80 min, 50% of score).',
+        'Section II: 4 calculus-based free-response questions (MR, TBR, LAB, QQT — 100 min, 50% of score).'],
+      sections:[
+        {title:'Section I — Multiple Choice',time:'1 hr 20 min',note:'40 questions. 50% of score.',parts:[{label:'',q:40,time:'80 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section II — Free Response',time:'1 hr 40 min',note:'4 FRQs (MR, TBR, LAB, QQT). 50% of score.',parts:[{label:'',q:4,time:'100 min',calc:true,type:'frq',note:''}]}]},
+
     /* Digital SAT: 22 questions per module, about 75% multiple choice and 25% student-produced
        response (the real test mixes them; ClipSAT groups them within each module). */
     sat:{
@@ -3060,7 +3120,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}

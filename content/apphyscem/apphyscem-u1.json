@@ -1,0 +1,703 @@
+{
+  "id": "apphyscem-u1",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Electric Charges, Fields & Continuous Coulomb Integrals",
+    "ar": "الشحنات والمجالات الكهربائية وتكاملات كولوم المتصلة"
+  },
+  "railLabel": {
+    "en": "1. Coulomb Integrals",
+    "ar": "1. تكاملات كولوم"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 8A",
+      "8–12%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Continuous electrostatics computes electric fields of finite rods, circular arcs, rings, and disks by integrating vector field elements \\(d\\vec{E} = k\\,\\frac{dq}{r^2}\\hat{r}\\) with symmetry cancellation.</p>",
+          "ar": "<p>تحسب الكهروستاتيكا المتصلة المجالات الكهربائية للقضبان والأقواس والحلقات والأقراص عبر تكامل عناصر المجال المتجه مع استغلال التماثل.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Continuous Charge Density & Vector Field Integral",
+          "ar": "تعريف · كثافات الشحنة المتصلة وتكامل المجال الكهربائي"
+        },
+        "body": {
+          "en": "Express charge elements via \\(dq = \\lambda\\,dx\\) (1D), \\(dq = \\sigma\\,dA\\) (2D), or \\(dq = \\rho\\,dV\\) (3D), then integrate vector components \\(\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0}\\int \\frac{dq}{r^2}\\hat{r}\\).",
+          "ar": "نعبّر عن عنصر الشحنة بالكثافة الخطية أو السطحية أو الحجمية ثم نكامل مركبات المجال المتجه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Axial Ring Field E(x)/(kQ/R²) = x/(x²+1)^(3/2)",
+          "xl": [
+            0,
+            4.5
+          ],
+          "yl": [
+            0,
+            0.45
+          ],
+          "fns": [
+            {
+              "expr": "x/((x^2+1)^1.5)",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0.71,
+              0.385
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Axial field of a uniformly charged ring of radius R peaks sharply at x = R/√2 ≈ 0.707R.",
+          "ar": "يبلغ المجال المحوري لحلقة مشحونة بانتظام ذروته عند x = R/√2."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For a uniformly charged ring of radius \\(R\\) and charge \\(Q\\), radial components cancel by rotational symmetry, leaving \\(E_x = \\frac{kQx}{(x^2+R^2)^{3/2}}\\). Integrating concentric rings yields the charged disk field \\(E = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{x^2+R^2}}\\right)\\).</p>",
+          "ar": "<p>لحلقة مشحونة تتلاشى المركبات الشعاعية بالتماثل ويبقى المجال المحوري \\(kQx/(x^2+R^2)^{3/2}\\), وبتكامل حلقات متحدة المركز نحصل على مجال القرص.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Asymptotic Point-Charge & Infinite-Sheet Limits",
+          "ar": "حدا الشحنة النقطية والصفيحة اللانهائية"
+        },
+        "body": {
+          "en": "<p>Far from any finite charge distribution (\\(x \\gg R\\) or \\(d \\gg L\\)), \\(E \\to kQ/r^2\\); close to a wide charged disk (\\(x \\ll R\\)), \\(E \\to \\sigma/(2\\varepsilon_0)\\).</p>",
+          "ar": "<p>بعيداً عن أي توزيع محدود يؤول المجال إلى \\(kQ/r^2\\)، وقريباً من قرص واسع يؤول إلى \\(\\sigma/(2\\varepsilon_0)\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Continuous Rod & Ring Field Integrator",
+          "ar": "مكامل مجال القضيب والحلقة المتصل التفاعلي"
+        },
+        "canvasId": "apphyscemU1Canvas",
+        "ariaLabel": {
+          "en": "Interactive finite rod axial electric field vs point charge approximation explorer",
+          "ar": "مستكشف تفاعلي للمجال الكهربائي لقضيب مشحون مقابل الشحنة النقطية"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU1DataBtn",
+          "panelId": "apphyscemU1DataPanel",
+          "descId": "apphyscemU1DataDesc",
+          "rowsId": "apphyscemU1DataRows",
+          "caption": {
+            "en": "Rod length L, distance d from near end, exact E_rod vs point-charge E_pt",
+            "ar": "طول القضيب والمسافة والمجال الدقيق مقابل تقريب الشحنة النقطية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU1L",
+            "label": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L"
+            },
+            "min": 1,
+            "max": 8,
+            "value": 4,
+            "step": 0.5,
+            "valueDisplayId": "apphyscemU1LVal",
+            "valueDisplay": "4.0 m",
+            "ariaLabel": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L"
+            }
+          },
+          {
+            "id": "apphyscemU1D",
+            "label": {
+              "en": "Near Distance d (m)",
+              "ar": "البعد d (m)"
+            },
+            "min": 0.5,
+            "max": 6,
+            "value": 2,
+            "step": 0.25,
+            "valueDisplayId": "apphyscemU1DVal",
+            "valueDisplay": "2.00 m",
+            "ariaLabel": {
+              "en": "Near Distance d (m)",
+              "ar": "البعد d (m)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU1E",
+            "label": {
+              "en": "Exact Rod E / (kQ)",
+              "ar": "مجال القضيب الدقيق"
+            },
+            "value": "0.083 m⁻²"
+          },
+          {
+            "id": "apphyscemU1Pt",
+            "label": {
+              "en": "Center Point E / (kQ)",
+              "ar": "تقريب الشحنة النقطية"
+            },
+            "value": "0.063 m⁻²"
+          },
+          {
+            "id": "apphyscemU1Ratio",
+            "label": {
+              "en": "Ratio E_rod / E_pt",
+              "ar": "نسبة الدقيق للتقريب"
+            },
+            "value": "1.33"
+          }
+        ],
+        "note": {
+          "en": "As d >> L, d(d+L) approaches (d+L/2)² and the finite rod merges smoothly with a point charge.",
+          "ar": "عندما يكون d >> L يتطابق مجال القضيب المحدود تدريجياً مع الشحنة النقطية في مركزه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Charged Disk Axial Field E(x)/(σ/2ε₀) = 1 - x/√(x²+1)",
+          "xl": [
+            0,
+            4
+          ],
+          "yl": [
+            0,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "1 - x/sqrt(x^2+1)",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.293
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Disk axial field smoothly decays from σ/(2ε₀) at x = 0 toward inverse-square behavior for x >> R.",
+          "ar": "يتناقص مجال القرص تدريجياً من σ/(2ε₀) نحو التربيع العكسي عند المسافات البعيدة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>An electric dipole of moment \\(\\vec{p} = q\\vec{s}\\) experiences torque \\(\\vec{\\tau} = \\vec{p}\\times\\vec{E}\\) and potential energy \\(U = -\\vec{p}\\cdot\\vec{E}\\) in a uniform field, while producing a \\(1/r^3\\) field far away.</p>",
+          "ar": "<p>يتعرض ثنائي القطب لعزم \\(\\vec{p}\\times\\vec{E}\\) وطاقة وضع \\(-\\vec{p}\\cdot\\vec{E}\\) وينتج مجالاً يتناقص وفق \\(1/r^3\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Integrating Scalar Magnitudes Without Projection",
+          "ar": "خطأ شائع · تكامل المقادير القياسية دون إسقاط المتجهات"
+        },
+        "body": {
+          "en": "<p>For a semicircular arc of radius \\(R\\), you must multiply \\(dE = k\\lambda d\\theta/R\\) by \\(\\cos\\theta\\) before integrating over \\([-\\pi/2, \\pi/2]\\); omitting \\(\\cos\\theta\\) gives \\(\\pi k\\lambda/R\\) instead of the true \\(2k\\lambda/R\\).</p>",
+          "ar": "<p>في القوس نصف الدائري يجب الضرب في \\(\\cos\\theta\\) قبل التكامل وإلا نتجت قيمة مضخمة خاطئة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Derivation · Finite Rod Along Its Own Axis",
+          "ar": "برهان · مجال قضيب منتظم على امتداد محوره"
+        },
+        "body": {
+          "en": "<p>Place a rod of length \\(L\\) on \\([0, L]\\) and evaluate at \\(x = -d\\): \\(E = k\\lambda\\int_0^L \\frac{dx}{(d+x)^2} = k\\lambda\\left[\\frac{1}{d} - \\frac{1}{d+L}\\right] = \\frac{k(\\lambda L)}{d(d+L)} = \\frac{kQ}{d(d+L)}\\).</p>",
+          "ar": "<p>بتكامل \\(dx/(d+x)^2\\) من 0 إلى L نحصل مباشرة على \\(E = kQ/[d(d+L)]\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Always Verify the Far-Field Limit",
+          "ar": "استراتيجية · التحقق من الحد البعيد دوماً"
+        },
+        "body": {
+          "en": "<p>Whenever you derive \\(E(x)\\) on an AP Physics C FRQ, test \\(x \\gg L\\) or \\(x \\gg R\\): if your expression does not simplify to \\(kQ/x^2\\), re-check your integration limits or power of \\(r\\).</p>",
+          "ar": "<p>اختبر نتيجتك التكاملية عند المسافات البعيدة؛ يجب أن تؤول دائماً إلى \\(kQ/x^2\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Canonical Continuous Electrostatics Fields",
+          "ar": "المجالات القياسية لتوزيعات الشحنة المتصلة"
+        },
+        "columns": [
+          {
+            "en": "Distribution",
+            "ar": "التوزيع"
+          },
+          {
+            "en": "Exact Field",
+            "ar": "المجال الدقيق"
+          },
+          {
+            "en": "Special Limit",
+            "ar": "الحد المميز"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Finite rod on axis",
+              "ar": "قضيب على محوره"
+            },
+            {
+              "en": "kQ / [d(d+L)]",
+              "ar": "kQ / [d(d+L)]"
+            },
+            {
+              "en": "d >> L -> kQ/d²",
+              "ar": "شحنة نقطية"
+            }
+          ],
+          [
+            {
+              "en": "Charged ring on axis",
+              "ar": "حلقة مشحونة"
+            },
+            {
+              "en": "kQx / (x²+R²)^(3/2)",
+              "ar": "kQx / (x²+R²)^(3/2)"
+            },
+            {
+              "en": "Max at x = R/√2",
+              "ar": "ذروة عند R/√2"
+            }
+          ],
+          [
+            {
+              "en": "Semicircular arc center",
+              "ar": "مركز قوس نصف دائري"
+            },
+            {
+              "en": "2kλ / R",
+              "ar": "2kλ / R"
+            },
+            {
+              "en": "Full ring -> 0",
+              "ar": "حلقة كاملة صفر"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 · Non-Uniform Rod Charge",
+          "ar": "مثال محلول 1.1 · شحنة قضيب غير منتظم"
+        },
+        "problem": {
+          "en": "<p>A rod on \\(0 \\le x \\le 2\\,\\text{m}\\) has linear charge density \\(\\lambda(x) = 3x^2\\,\\mu\\text{C/m}\\). Find its total charge \\(Q\\).</p>",
+          "ar": "<p>قضيب على \\([0,2]\\) كثافته \\(\\lambda(x) = 3x^2\\,\\mu\\text{C/m}\\). أوجد \\(Q\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(Q = \\int_0^2 3x^2\\,dx = [x^3]_0^2 = 8.0\\,\\mu\\text{C}\\).</p>",
+          "ar": "<p>\\(Q = [x^3]_0^2 = 8.0\\,\\mu\\text{C}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 · Finite Rod Axial Field",
+          "ar": "مثال محلول 1.2 · المجال المحوري لقضيب محدود"
+        },
+        "problem": {
+          "en": "<p>A uniform rod of charge \\(Q = 6\\,\\text{nC}\\) and length \\(L = 2\\,\\text{m}\\) sits on \\([0, 2]\\). Find \\(E\\) at \\(x = 3\\,\\text{m}\\) (\\(d = 1\\,\\text{m}\\)).</p>",
+          "ar": "<p>قضيب منتظم شحنته 6 nC وطوله 2 m. أوجد المجال على بعد 1 m من طرفه.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = \\frac{kQ}{d(d+L)} = \\frac{(9\\times 10^9)(6\\times 10^{-9})}{1(3)} = 18.0\\,\\text{N/C}\\).</p>",
+          "ar": "<p>\\(E = 54/3 = 18.0\\,\\text{N/C}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 · Ring Peak Position",
+          "ar": "مثال محلول 1.3 · موقع ذروة مجال الحلقة"
+        },
+        "problem": {
+          "en": "<p>Set \\(dE/dx = 0\\) for \\(E(x) = kQx(x^2+R^2)^{-3/2}\\) to prove maximum axial field occurs at \\(x = R/\\sqrt{2}\\).</p>",
+          "ar": "<p>أثبت أن ذروة المجال المحوري للحلقة تقع عند \\(x = R/\\sqrt{2}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\((x^2+R^2)^{-3/2} - 3x^2(x^2+R^2)^{-5/2} = 0 \\Rightarrow R^2 - 2x^2 = 0 \\Rightarrow x = R/\\sqrt{2}\\).</p>",
+          "ar": "<p>بتصفير المشتقة ينتج \\(R^2 = 2x^2\\) ومنه \\(x = R/\\sqrt{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 · Semicircular Arc Center",
+          "ar": "مثال محلول 1.4 · المجال في مركز قوس نصف دائري"
+        },
+        "problem": {
+          "en": "<p>Find the electric field magnitude at the center of a semicircular arc of radius \\(R\\) carrying uniform density \\(+\\lambda\\).</p>",
+          "ar": "<p>أوجد المجال في مركز قوس نصف دائري نصف قطره R وكثافته الخطية \\(+\\lambda\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = \\int_{-\\pi/2}^{\\pi/2} \\frac{k(\\lambda R\\,d\\theta)}{R^2}\\cos\\theta = \\frac{k\\lambda}{R}[\\sin\\theta]_{-\\pi/2}^{\\pi/2} = \\frac{2k\\lambda}{R}\\).</p>",
+          "ar": "<p>\\(E = \\frac{2k\\lambda}{R}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A rod on \\([0, 3]\\,\\text{m}\\) has \\(\\lambda(x) = 4x\\,\\text{nC/m}\\). Find total charge \\(Q\\).",
+          "ar": "قضيب على \\([0, 3]\\) كثافته \\(\\lambda(x) = 4x\\,\\text{nC/m}\\). أوجد \\(Q\\)."
+        },
+        "solution": {
+          "en": "\\(Q = \\int_0^3 4x\\,dx = [2x^2]_0^3 = 18\\,\\text{nC}\\).",
+          "ar": "\\(Q = 2(9) = 18\\,\\text{nC}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write Q = ∫ λ(x) dx.",
+            "ar": "اكتب Q = ∫ λ(x) dx."
+          },
+          {
+            "en": "Antiderivative of 4x is 2x².",
+            "ar": "تكامل 4x هو 2x²."
+          },
+          {
+            "en": "Evaluate at x = 3 -> 18 nC.",
+            "ar": "عوّض x = 3 لتحصل على 18 nC."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A uniformly charged ring of radius \\(R = 4\\,\\text{cm}\\) reaches maximum axial field at what distance \\(x\\)?",
+          "ar": "حلقة نصف قطرها 4 cm، عند أي بعد x يبلغ مجالها المحوري ذروته؟"
+        },
+        "solution": {
+          "en": "\\(x = R/\\sqrt{2} = 4/\\sqrt{2} = 2\\sqrt{2} \\approx 2.83\\,\\text{cm}\\).",
+          "ar": "\\(x = 2\\sqrt{2} \\approx 2.83\\,\\text{cm}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use x = R/√2.",
+            "ar": "استخدم x = R/√2."
+          },
+          {
+            "en": "Compute 4/√2.",
+            "ar": "احسب 4/√2."
+          },
+          {
+            "en": "2.83 cm.",
+            "ar": "2.83 سم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "As \\(x \\to 0^+\\), what value does the axial electric field of a uniformly charged disk of density \\(\\sigma\\) approach?",
+          "ar": "إلى أي قيمة يؤول المجال المحوري لقرص كثافته \\(\\sigma\\) عند \\(x \\to 0^+\\)؟"
+        },
+        "solution": {
+          "en": "\\(E \\to \\sigma/(2\\varepsilon_0)\\) (infinite non-conducting sheet limit).",
+          "ar": "\\(E \\to \\sigma/(2\\varepsilon_0)\\)."
+        },
+        "hints": [
+          {
+            "en": "Use disk formula (σ/2ε₀)(1 - x/√(x²+R²)).",
+            "ar": "عوض في صيغة القرص."
+          },
+          {
+            "en": "Set x = 0.",
+            "ar": "اجعل x = 0."
+          },
+          {
+            "en": "Result: σ/(2ε₀).",
+            "ar": "الناتج σ/(2ε₀)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Far from an electric dipole (\\(r \\gg s\\)), if distance \\(r\\) doubles, by what factor does \\(E\\) change?",
+          "ar": "بعيداً عن ثنائي قطب، إذا تضاعف البعد r فكيف يتغير المجال E؟"
+        },
+        "solution": {
+          "en": "Dipole field scales as \\(1/r^3\\), so doubling \\(r\\) cuts \\(E\\) by a factor of \\(1/8\\).",
+          "ar": "ينخفض المجال إلى الثُمن (1/8) لأن \\(E \\propto 1/r^3\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall dipole field scaling 1/r³.",
+            "ar": "تذكر التناسب 1/r³."
+          },
+          {
+            "en": "Compute 1/2³.",
+            "ar": "احسب 1/2³."
+          },
+          {
+            "en": "1/8.",
+            "ar": "1/8."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the net electric field at the exact center of a full uniformly charged ring?",
+          "ar": "ما المجال الكهربائي المحصل في مركز حلقة كاملة مشحونة بانتظام؟"
+        },
+        "solution": {
+          "en": "\\(E = 0\\) because every charge element \\(dq\\) is canceled by an identical diametrically opposite element.",
+          "ar": "صفر بسبب إلغاء كل عنصر شحنة للعنصر المقابل له قطرياً."
+        },
+        "hints": [
+          {
+            "en": "Pair opposite elements dq.",
+            "ar": "زاوج العناصر المتقابلة قطرياً."
+          },
+          {
+            "en": "Their dE vectors cancel.",
+            "ar": "تتلاشى متجهات المجال المتعاكسة."
+          },
+          {
+            "en": "Net E = 0.",
+            "ar": "المجال المحصل صفر."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📊 Revised 2025–2026 College Board AP Physics C: E&M CED Blueprint",
+        "rows": [
+          {
+            "topic": "Ch. 1 · CED Unit 8A — Coulomb Superposition & Continuous Charge Integrals ∫k dq/r²",
+            "barPercent": 32,
+            "pctText": "8–12%",
+            "tags": [
+              {
+                "text": "Ch. 1 · CED Unit 8A",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 2 · CED Unit 8B — Electric Flux ∮E·dA = Q_enc/ε₀ & Spherical/Cylindrical/Planar Symmetry",
+            "barPercent": 38,
+            "pctText": "10–14%",
+            "tags": [
+              {
+                "text": "Ch. 2 · CED Unit 8B",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 3 · CED Unit 9 — Electric Potential V = -∫E·dr, Gradient E = -dV/dr & Energy",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 3 · CED Unit 9",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 4 · CED Unit 10 — Electrostatic Equilibrium, Cylindrical/Spherical Capacitors & Dielectrics",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 4 · CED Unit 10",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 5 · CED Unit 11 — Current Density J, Kirchhoff Loops & RC Transient ODEs",
+            "barPercent": 64,
+            "pctText": "15–25%",
+            "tags": [
+              {
+                "text": "Ch. 5 · CED Unit 11",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 6 · CED Unit 12 — Lorentz Force, Biot-Savart dB & Ampère's Law ∮B·dl = μ₀I_enc",
+            "barPercent": 56,
+            "pctText": "15–20%",
+            "tags": [
+              {
+                "text": "Ch. 6 · CED Unit 12",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 7 · CED Unit 13A — Faraday/Lenz ∮E·dl = -dΦ_B/dt, Motional EMF & RL ODEs",
+            "barPercent": 48,
+            "pctText": "12–18%",
+            "tags": [
+              {
+                "text": "Ch. 7 · CED Unit 13A",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 8 · CED Unit 13B — LC Harmonic Oscillations, Mutual Inductance & Displacement Current",
+            "barPercent": 32,
+            "pctText": "8–12%",
+            "tags": [
+              {
+                "text": "Ch. 8 · CED Unit 13B",
+                "className": "ap-tag"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Continuous Field Integral",
+              "ar": "تكامل المجال المتصل"
+            },
+            "value": {
+              "en": "\\(\\vec{E} = k\\int \\frac{dq}{r^2}\\hat{r}\\)",
+              "ar": "\\(\\vec{E} = k\\int \\frac{dq}{r^2}\\hat{r}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Finite Rod on Axis",
+              "ar": "قضيب محدود على محوره"
+            },
+            "value": {
+              "en": "\\(E = \\frac{kQ}{d(d+L)}\\)",
+              "ar": "\\(E = \\frac{kQ}{d(d+L)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Ring Maximum Field",
+              "ar": "ذروة مجال الحلقة"
+            },
+            "value": {
+              "en": "\\(x_{\\max} = R/\\sqrt{2}\\)",
+              "ar": "\\(x_{\\max} = R/\\sqrt{2}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Charged Disk Field",
+              "ar": "مجال القرص المشحون"
+            },
+            "value": {
+              "en": "\\(E = \\frac{\\sigma}{2\\varepsilon_0}(1 - x/\\sqrt{x^2+R^2})\\)",
+              "ar": "\\(E = \\frac{\\sigma}{2\\varepsilon_0}(1 - x/\\sqrt{x^2+R^2})\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Dipole Torque & U",
+              "ar": "عزم وطاقة ثنائي القطب"
+            },
+            "value": {
+              "en": "\\(\\vec{\\tau}=\\vec{p}\\times\\vec{E},\\; U=-\\vec{p}\\cdot\\vec{E}\\)",
+              "ar": "\\(\\vec{\\tau}=\\vec{p}\\times\\vec{E},\\; U=-\\vec{p}\\cdot\\vec{E}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2. Gauss's Law",
+            "chapterId": "apphyscem-u2",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "8. LC & Maxwell's Eqns",
+            "chapterId": "apphyscem-u8",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8A · Continuous Electrostatics"
+    ],
+    "enabled": true
+  }
+}

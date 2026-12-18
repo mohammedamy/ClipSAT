@@ -1,0 +1,617 @@
+{
+  "id": "apphyscem-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Faraday's Law, Lenz's Law & RL Differential Circuits",
+    "ar": "قانونا فاراداي ولنز ودوائر RL التفاضلية"
+  },
+  "railLabel": {
+    "en": "7. Faraday & RL ODEs",
+    "ar": "7. فاراداي ودوائر RL"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 13A",
+      "12–18%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Time-varying magnetic flux induces non-conservative electric fields, motional EMF braking ODEs, self-inductance \\(L\\), and exponential RL circuit transients.</p>",
+          "ar": "<p>يولّد التغير الزمني للتدفق المغناطيسي مجالات كهربائية غير محافظة ومعادلات كبح حركي وحثاً ذاتياً ودوائر RL أسية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Faraday's Integral Law & RL Energization ODE",
+          "ar": "تعريف · صيغة فاراداي التكاملية ومعادلة دائرة RL التفاضلية"
+        },
+        "body": {
+          "en": "\\(\\mathcal{E} = \\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt}\\). For a series RL circuit, \\(\\mathcal{E} - IR - L\\frac{dI}{dt} = 0\\) yields \\(I(t) = \\frac{\\mathcal{E}}{R}(1 - e^{-Rt/L})\\) with \\(\\tau = L/R\\).",
+          "ar": "تساوي القوة الدافعة سالب مشتقة التدفق، وتحل معادلة دائرة RL أسياً بالثابت الزمني \\(\\tau = L/R\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "RL Energization Transients: I(t)/I_max & V_L(t)/ℰ vs t/τ",
+          "xl": [
+            0,
+            5
+          ],
+          "yl": [
+            0,
+            1.15
+          ],
+          "fns": [
+            {
+              "expr": "1 - exp(-x)",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "exp(-x)",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              0.632
+            ],
+            [
+              1,
+              0.368
+            ]
+          ]
+        },
+        "caption": {
+          "en": "RL current rises as 1 - e^(-t/τ) while inductor back-EMF V_L = L dI/dt decays exponentially to zero.",
+          "ar": "ينمو تيار RL وفق 1 - e^(-t/τ) ويتلاشى جهد المحث نحو الصفر في الحالة المستقرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Inside a long solenoid of radius \\(R\\) with changing field \\(dB/dt\\), Faraday's Law on a circular path gives induced electric field \\(E = \\frac{r}{2}\\left|\\frac{dB}{dt}\\right|\\) for \\(r < R\\) and \\(E = \\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right|\\) for \\(r > R\\).</p>",
+          "ar": "<p>المجال الكهربائي المستحث حول ملف لولبي يساوي \\((r/2)|dB/dt|\\) داخله و\\((R^2/2r)|dB/dt|\\) خارجه.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Motional Braking ODE & Magnetic Field Energy Density",
+          "ar": "معادلة الكبح الحركي وكثافة الطاقة المغناطيسية"
+        },
+        "body": {
+          "en": "<p>A sliding bar of mass \\(m\\) and length \\(\\ell\\) on rails of resistance \\(R\\) satisfies \\(m\\frac{dv}{dt} = -\\frac{B^2\\ell^2}{R}v\\), decaying with \\(\\tau = \\frac{mR}{B^2\\ell^2}\\). Inductors store \\(U_L = \\frac{1}{2}LI^2\\) at density \\(u_B = B^2/(2\\mu_0)\\).</p>",
+          "ar": "<p>تتناقص سرعة القضيب المنزلق أسياً نتيجة الكبح المغناطيسي، وتُختزن الطاقة المغناطيسية بكثافة \\(B^2/(2\\mu_0)\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive RL Differential Circuit & Magnetic Energy Lab",
+          "ar": "مختبر دائرة RL التفاضلية والطاقة المغناطيسية"
+        },
+        "canvasId": "apphyscemU7Canvas",
+        "ariaLabel": {
+          "en": "Interactive RL circuit inductance resistance time constant and stored energy explorer",
+          "ar": "مستكشف تفاعلي لدائرة RL والثابت الزمني L/R والطاقة المغناطيسية"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU7DataBtn",
+          "panelId": "apphyscemU7DataPanel",
+          "descId": "apphyscemU7DataDesc",
+          "rowsId": "apphyscemU7DataRows",
+          "caption": {
+            "en": "Inductance L (H), resistance R (Ω), time constant τ=L/R, steady I_max, and stored energy U_L",
+            "ar": "الحث والمقاومة والثابت الزمني والتيار المستقر والطاقة المختزنة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU7L",
+            "label": {
+              "en": "Inductance L (H)",
+              "ar": "الحث L (H)"
+            },
+            "min": 0.5,
+            "max": 10,
+            "value": 4,
+            "step": 0.5,
+            "valueDisplayId": "apphyscemU7LVal",
+            "valueDisplay": "4.0 H",
+            "ariaLabel": {
+              "en": "Inductance L (H)",
+              "ar": "الحث L (H)"
+            }
+          },
+          {
+            "id": "apphyscemU7R",
+            "label": {
+              "en": "Resistance R (Ω)",
+              "ar": "المقاومة R (Ω)"
+            },
+            "min": 2,
+            "max": 20,
+            "value": 8,
+            "step": 2,
+            "valueDisplayId": "apphyscemU7RVal",
+            "valueDisplay": "8 Ω",
+            "ariaLabel": {
+              "en": "Resistance R (Ω)",
+              "ar": "المقاومة R (Ω)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU7Tau",
+            "label": {
+              "en": "Time Constant τ = L/R",
+              "ar": "الثابت الزمني L/R"
+            },
+            "value": "0.50 s"
+          },
+          {
+            "id": "apphyscemU7Imax",
+            "label": {
+              "en": "Steady I_max (24 V)",
+              "ar": "التيار المستقر"
+            },
+            "value": "3.00 A"
+          },
+          {
+            "id": "apphyscemU7UL",
+            "label": {
+              "en": "Stored Energy ½LI²",
+              "ar": "الطاقة المختزنة"
+            },
+            "value": "18.0 J"
+          }
+        ],
+        "note": {
+          "en": "Unlike RC circuits, INCREASING R in an RL circuit DECREASES τ = L/R, making the transient settle faster!",
+          "ar": "على عكس دوائر RC فإن زيادة المقاومة في دائرة RL تقلل الثابت الزمني L/R وتسرّع الاستقرار!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Induced Curly Electric Field E_ind(r)/E(R) Around Solenoid",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.2
+          ],
+          "fns": [
+            {
+              "expr": "x<1 ? x : 1/x",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Induced electric field exists even outside the solenoid where B = 0 because magnetic flux inside the loop is changing.",
+          "ar": "يوجد مجال كهربائي مستحث خارج الملف اللولبي رغم انعدام B هناك لأن التدفق المحصور يتغير."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Integrating \\(I = \\frac{1}{R}\\left|\\frac{d\\Phi_B}{dt}\\right|\\) over time proves total induced charge \\(|\\Delta q| = \\frac{|\\Delta\\Phi_B|}{R}\\) depends solely on net flux change and resistance, never on how fast the flux changed.</p>",
+          "ar": "<p>تكامل التيار المستحث يثبت أن الشحنة الكلية \\(|\\Delta q| = |\\Delta\\Phi_B|/R\\) لا تعتمد على سرعة التغير.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Inverting the RL Time Constant",
+          "ar": "خطأ شائع · قلب صيغة الثابت الزمني لدائرة RL"
+        },
+        "body": {
+          "en": "<p>Check units: \\([L/R] = (\\text{V}\\cdot\\text{s/A})/(\\text{V/A}) = \\text{s}\\). Never write \\(\\tau = LR\\) or \\(R/L\\)!</p>",
+          "ar": "<p>تحقق بالوحدات: \\(L/R\\) تعطي ثانية؛ لا تكتب أبداً \\(LR\\) أو \\(R/L\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Solenoid Self-Inductance L = μ₀n²Aℓ",
+          "ar": "برهان · اشتقاق الحث الذاتي لملف لولبي"
+        },
+        "body": {
+          "en": "<p>Total flux linkage across \\(N = n\\ell\\) turns is \\(N\\Phi_B = (n\\ell)(\\mu_0 n I A) = \\mu_0 n^2 A \\ell I\\). Dividing by \\(I\\) yields \\(L = \\mu_0 n^2 A \\ell\\).</p>",
+          "ar": "<p>بقسمة التدفق الكلي \\(N\\Phi_B\\) على التيار \\(I\\) ينتج \\(L = \\mu_0 n^2 A \\ell\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Inductor Instantaneous Continuity of Current",
+          "ar": "استراتيجية · استمرارية التيار اللحظية عبر المحث"
+        },
+        "body": {
+          "en": "<p>Because \\(V_L = L\\,dI/dt\\) cannot be infinite, current through an inductor NEVER jumps instantaneously when a switch flips: \\(I_L(0^+) = I_L(0^-)\\)!</p>",
+          "ar": "<p>تيار المحث لا يقفز لحظياً أبداً عند تبديل المفتاح: \\(I_L(0^+) = I_L(0^-)\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Induction & RL Circuit Summary",
+          "ar": "ملخص الحث الكهرومغناطيسي ودوائر RL"
+        },
+        "columns": [
+          {
+            "en": "Concept",
+            "ar": "المفهوم"
+          },
+          {
+            "en": "Formula",
+            "ar": "الصيغة"
+          },
+          {
+            "en": "Key Fact",
+            "ar": "حقيقة مفتاحية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Solenoid Inductance",
+              "ar": "الحث الذاتي للولبي"
+            },
+            {
+              "en": "L = μ₀ n² A ℓ",
+              "ar": "L = μ₀ n² A ℓ"
+            },
+            {
+              "en": "Scales as N²",
+              "ar": "يتناسب مع N²"
+            }
+          ],
+          [
+            {
+              "en": "Induced E (r < R)",
+              "ar": "المجال المستحث"
+            },
+            {
+              "en": "(r/2)|dB/dt|",
+              "ar": "(r/2)|dB/dt|"
+            },
+            {
+              "en": "Non-conservative",
+              "ar": "غير محافظ"
+            }
+          ],
+          [
+            {
+              "en": "RL Time Constant",
+              "ar": "الثابت الزمني RL"
+            },
+            {
+              "en": "τ = L / R",
+              "ar": "τ = L / R"
+            },
+            {
+              "en": "Larger R -> smaller τ",
+              "ar": "المقاومة الأكبر تسرّع"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · Induced E Inside Solenoid",
+          "ar": "مثال محلول 7.1 · المجال الكهربائي المستحث"
+        },
+        "problem": {
+          "en": "<p>Inside a solenoid of radius \\(0.20\\,\\text{m}\\), \\(dB/dt = 4\\,\\text{T/s}\\). Find induced \\(E\\) at \\(r = 0.10\\,\\text{m}\\).</p>",
+          "ar": "<p>داخل ملف لولبي \\(dB/dt = 4\\,\\text{T/s}\\). أوجد E عند r = 0.10 m.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = \\frac{r}{2}\\frac{dB}{dt} = \\frac{0.10}{2}(4) = 0.20\\,\\text{V/m}\\).</p>",
+          "ar": "<p>\\(E = 0.20\\,\\text{V/m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Sliding Bar Terminal Velocity",
+          "ar": "مثال محلول 7.2 · السرعة الحدية لقضيب ساقط"
+        },
+        "problem": {
+          "en": "<p>A bar (mass \\(m\\), length \\(\\ell\\), resistance \\(R\\)) falls vertically on rails in horizontal \\(B\\). Find \\(v_t\\).</p>",
+          "ar": "<p>قضيب يسقط رأسياً على سكة في مجال B. أوجد سرعته الحدية.</p>"
+        },
+        "solution": {
+          "en": "<p>Setting magnetic drag \\(B^2\\ell^2 v_t/R = mg\\) gives \\(v_t = \\frac{mgR}{B^2\\ell^2}\\).</p>",
+          "ar": "<p>\\(v_t = \\frac{mgR}{B^2\\ell^2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · Flux Through Loop Near Wire",
+          "ar": "مثال محلول 7.3 · التدفق عبر حلقة قرب سلك"
+        },
+        "problem": {
+          "en": "<p>A rectangular loop of height \\(h\\) spans \\(r = a\\) to \\(r = 3a\\) beside wire current \\(I\\). Find \\(\\Phi_B\\).</p>",
+          "ar": "<p>حلقة ارتفاعها h تمتد من a إلى 3a قرب سلك تياره I. أوجد التدفق.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\Phi_B = \\int_a^{3a} \\frac{\\mu_0 I}{2\\pi r}h\\,dr = \\frac{\\mu_0 I h}{2\\pi}\\ln 3\\).</p>",
+          "ar": "<p>\\(\\Phi_B = \\frac{\\mu_0 Ih}{2\\pi}\\ln 3\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · RL Initial dI/dt & Steady I",
+          "ar": "مثال محلول 7.4 · معدل التغير الابتدائي في RL"
+        },
+        "problem": {
+          "en": "<p>A \\(24\\,\\text{V}\\) battery connects to \\(R = 6\\,\\Omega\\) and \\(L = 3\\,\\text{H}\\). Find \\(dI/dt(0^+)\\) and \\(I_\\infty\\).</p>",
+          "ar": "<p>بطارية 24 V مع R=6 Ω و L=3 H. أوجد \\(dI/dt(0^+)\\) و\\(I_\\infty\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(dI/dt(0^+) = \\mathcal{E}/L = 8.0\\,\\text{A/s}\\); \\(I_\\infty = \\mathcal{E}/R = 4.0\\,\\text{A}\\).</p>",
+          "ar": "<p>\\(dI/dt(0^+) = 8.0\\,\\text{A/s}\\) و\\(I_\\infty = 4.0\\,\\text{A}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(\\tau\\) for an RL circuit with \\(L = 6\\,\\text{H}\\) and \\(R = 12\\,\\Omega\\).",
+          "ar": "أوجد الثابت الزمني لـ L=6 H و R=12 Ω."
+        },
+        "solution": {
+          "en": "\\(\\tau = L/R = 6/12 = 0.50\\,\\text{s}\\).",
+          "ar": "\\(\\tau = 0.50\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use τ = L/R.",
+            "ar": "استخدم L/R."
+          },
+          {
+            "en": "6/12.",
+            "ar": "6/12."
+          },
+          {
+            "en": "0.50 s.",
+            "ar": "0.50 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An inductor \\(L = 4\\,\\text{H}\\) carries \\(3\\,\\text{A}\\). Find stored magnetic energy.",
+          "ar": "محث 4 H يحمل 3 A. أوجد طاقته المختزنة."
+        },
+        "solution": {
+          "en": "\\(U_L = \\frac{1}{2}(4)(3^2) = 18\\,\\text{J}\\).",
+          "ar": "\\(U_L = 18\\,\\text{J}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use ½LI².",
+            "ar": "استخدم ½LI²."
+          },
+          {
+            "en": "0.5 × 4 × 9.",
+            "ar": "0.5 × 4 × 9."
+          },
+          {
+            "en": "18 J.",
+            "ar": "18 J."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Doubling solenoid turns \\(N\\) at fixed \\(\\ell\\) and \\(A\\) changes \\(L\\) by what factor?",
+          "ar": "مضاعفة عدد لفات اللولبي مع ثبات طوله ومساحته تغير L بأي معامل؟"
+        },
+        "solution": {
+          "en": "Quadruples (\\(4L\\)) since \\(L \\propto N^2\\).",
+          "ar": "يتضاعف 4 مرات (4L)."
+        },
+        "hints": [
+          {
+            "en": "L = μ₀N²A/ℓ.",
+            "ar": "L يتناسب مع N²."
+          },
+          {
+            "en": "2² = 4.",
+            "ar": "2² = 4."
+          },
+          {
+            "en": "4L.",
+            "ar": "4L."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Flux through a loop is \\(\\Phi_B(t) = 3t^2 - 4t\\,\\text{Wb}\\). Find \\(|\\mathcal{E}|\\) at \\(t = 2\\,\\text{s}\\).",
+          "ar": "التدفق \\(3t^2 - 4t\\). أوجد مقدار القوة الدافعة عند t=2 s."
+        },
+        "solution": {
+          "en": "\\(|d\\Phi/dt| = |6(2) - 4| = 8.0\\,\\text{V}\\).",
+          "ar": "\\(|\\mathcal{E}| = 8.0\\,\\text{V}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate -> 6t - 4.",
+            "ar": "اشتق 6t-4."
+          },
+          {
+            "en": "Substitute t = 2.",
+            "ar": "عوض t=2."
+          },
+          {
+            "en": "8 V.",
+            "ar": "8 V."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In steady state, what is the voltage drop across an ideal inductor in a DC circuit?",
+          "ar": "في الحالة المستقرة ما فرق الجهد عبر محث مثالي بدائرة DC؟"
+        },
+        "solution": {
+          "en": "\\(0\\,\\text{V}\\) since \\(dI/dt = 0\\).",
+          "ar": "صفر لأن dI/dt = 0."
+        },
+        "hints": [
+          {
+            "en": "V_L = L dI/dt.",
+            "ar": "V_L = L dI/dt."
+          },
+          {
+            "en": "Steady state: dI/dt = 0.",
+            "ar": "في الاستقرار dI/dt = 0."
+          },
+          {
+            "en": "0 V.",
+            "ar": "صفر."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Faraday Integral Law",
+              "ar": "قانون فاراداي التكاملي"
+            },
+            "value": {
+              "en": "\\(\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_B/dt\\)",
+              "ar": "\\(\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_B/dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "RL Time Constant",
+              "ar": "الثابت الزمني RL"
+            },
+            "value": {
+              "en": "\\(\\tau = L/R\\)",
+              "ar": "\\(\\tau = L/R\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Inductor Energy",
+              "ar": "طاقة المحث"
+            },
+            "value": {
+              "en": "\\(U_L = \\frac{1}{2}LI^2\\)",
+              "ar": "\\(U_L = \\frac{1}{2}LI^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Magnetic Energy Density",
+              "ar": "كثافة الطاقة المغناطيسية"
+            },
+            "value": {
+              "en": "\\(u_B = B^2/(2\\mu_0)\\)",
+              "ar": "\\(u_B = B^2/(2\\mu_0)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Total Induced Charge",
+              "ar": "الشحنة المستحثة الكلية"
+            },
+            "value": {
+              "en": "\\(|\\Delta q| = |\\Delta\\Phi_B|/R\\)",
+              "ar": "\\(|\\Delta q| = |\\Delta\\Phi_B|/R\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. LC & Maxwell's Eqns",
+            "chapterId": "apphyscem-u8",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "6. Biot-Savart & Ampère",
+            "chapterId": "apphyscem-u6",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 13A · Electromagnetic Induction & RL"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,607 @@
+{
+  "id": "apphyscm-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Moment of Inertia Integrals & Rotational Dynamics",
+    "ar": "تكاملات عزم القصور الذاتي والديناميكا الدورانية"
+  },
+  "railLabel": {
+    "en": "5. Inertia ∫ & Torque",
+    "ar": "5. تكامل القصور والعزم"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 5",
+      "10–15%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 5 derives moments of inertia from first principles via \\(I = \\int r^2\\,dm\\) (uniform & non-uniform rods, rings, solid disks), applies the vector cross product \\(\\vec{\\tau} = \\vec{r}\\times\\vec{F}\\), parallel-axis shifts, and coupled rotational-translational Newton equations.</p>",
+          "ar": "<p>تشتق الوحدة الخامسة عزوم القصور الذاتي بالتكامل \\(I = \\int r^2\\,dm\\) للقضبان والأقراص غير المنتظمة وتطبّق الضرب الاتجاهي للعزم ومبرهنة المحور الموازي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Continuous Rotational Inertia & Vector Torque",
+          "ar": "تعريف · تكامل عزم القصور الذاتي والعزم المتجه"
+        },
+        "body": {
+          "en": "\\(I = \\int r^2\\,dm\\) where \\(r\\) is perpendicular distance from the rotation axis. Parallel-axis theorem: \\(I = I_{\\text{cm}} + Md^2\\). Vector torque: \\(\\vec{\\tau} = \\vec{r}\\times\\vec{F}\\).",
+          "ar": "عزم القصور المتصل \\(I = \\int r^2\\,dm\\) ومبرهنة المحور الموازي \\(I = I_{\\text{cm}} + Md^2\\) والعزم المتجه \\(\\vec{\\tau} = \\vec{r}\\times\\vec{F}\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Parallel-Axis Parabola I(d) = (1/12)ML² + Md² (M=1, L=2)",
+          "xl": [
+            -1.2,
+            1.2
+          ],
+          "yl": [
+            0,
+            1.8
+          ],
+          "fns": [
+            {
+              "expr": "0.333 + x*x",
+              "color": "#ea580c"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              0.333
+            ],
+            [
+              1,
+              1.333
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Moment of inertia is ALWAYS minimized about an axis through the center of mass (d = 0) and grows parabolically as Md².",
+          "ar": "يبلغ عزم القصور الذاتي قيمته الصغرى دائماً حول محور يمر بمركز الكتلة ويزداد تربيعياً مع d²."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>To integrate a solid uniform disk of radius \\(R\\) and areal density \\(\\sigma = M/(\\pi R^2)\\), slice into concentric thin rings of area \\(dA = 2\\pi r\\,dr\\): \\(I = \\int_0^R r^2 (\\sigma\\cdot 2\\pi r\\,dr) = \\frac{1}{2}MR^2\\).</p>",
+          "ar": "<p>لتكامل قرص مصمت نقسّمه لحلقات متحدة المركز مساحتها \\(2\\pi r\\,dr\\) فينتج \\(\\frac{1}{2}MR^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Non-Uniform Rod Inertia About End vs Center of Mass",
+          "ar": "عزم قصور قضيب غير منتظم حول الطرف مقابل مركز الكتلة"
+        },
+        "body": {
+          "en": "<p>First compute \\(I_{\\text{end}} = \\int_0^L x^2\\lambda(x)\\,dx\\) and \\(x_{\\text{cm}}\\), then shift BACK to the center of mass by subtracting \\(I_{\\text{cm}} = I_{\\text{end}} - M x_{\\text{cm}}^2\\)!</p>",
+          "ar": "<p>احسب أولاً عزم القصور حول الطرف بالتكامل ثم اطرح \\(M x_{\\text{cm}}^2\\) للوصول إلى عزم القصور حول مركز الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Inertia Integral ∫r² dm & Parallel-Axis Lab",
+          "ar": "مختبر تكامل عزم القصور والمحور الموازي"
+        },
+        "canvasId": "apphyscmU5Canvas",
+        "ariaLabel": {
+          "en": "Interactive moment of inertia integral and parallel axis shift simulator",
+          "ar": "محاكي تفاعلي لتكامل عزم القصور الذاتي وإزاحة المحور الموازي"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU5DataBtn",
+          "panelId": "apphyscmU5DataPanel",
+          "descId": "apphyscmU5DataDesc",
+          "rowsId": "apphyscmU5DataRows",
+          "caption": {
+            "en": "Density power n, shift distance d/L, I_end/(ML²), and I_cm/(ML²)",
+            "ar": "أس الكثافة ومسافة الإزاحة وعزم القصور حول الطرف والمركز"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU5N",
+            "label": {
+              "en": "Rod Density n (λ∝xⁿ)",
+              "ar": "أس الكثافة n"
+            },
+            "min": 0,
+            "max": 3,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "apphyscmU5NVal",
+            "valueDisplay": "n = 0 (Uniform)",
+            "ariaLabel": {
+              "en": "Rod Density n (λ∝xⁿ)",
+              "ar": "أس الكثافة n"
+            }
+          },
+          {
+            "id": "apphyscmU5D",
+            "label": {
+              "en": "Axis Position x0 / L",
+              "ar": "موضع المحور x0/L"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 0.5,
+            "step": 0.1,
+            "valueDisplayId": "apphyscmU5DVal",
+            "valueDisplay": "0.50 L",
+            "ariaLabel": {
+              "en": "Axis Position x0 / L",
+              "ar": "موضع المحور x0/L"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU5Iend",
+            "label": {
+              "en": "I_end / (ML²)",
+              "ar": "I_end / ML²"
+            },
+            "value": "0.333 (1/3)"
+          },
+          {
+            "id": "apphyscmU5Icm",
+            "label": {
+              "en": "I_cm / (ML²)",
+              "ar": "I_cm / ML²"
+            },
+            "value": "0.083 (1/12)"
+          },
+          {
+            "id": "apphyscmU5Icur",
+            "label": {
+              "en": "I(x0) / (ML²)",
+              "ar": "I(x0) / ML²"
+            },
+            "value": "0.083"
+          }
+        ],
+        "note": {
+          "en": "Verify I_end = ((n+1)/(n+3)) ML² for λ(x) = c xⁿ: n=0 gives 1/3 ML², n=1 gives 1/2 ML²!",
+          "ar": "تحقق من الصيغة التكاملية \\(I_{\\text{end}} = \\frac{n+1}{n+3}ML^2\\) حيث n=0 تعطي 1/3 و n=1 تعطي 1/2!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Rod I_end / (ML²) by Linear Density Power n",
+          "bars": [
+            {
+              "label": "Uniform (0.33)",
+              "value": 0.333
+            },
+            {
+              "label": "λ∝x (0.50)",
+              "value": 0.5
+            },
+            {
+              "label": "λ∝x² (0.60)",
+              "value": 0.6
+            },
+            {
+              "label": "Point at L (1.0)",
+              "value": 1
+            }
+          ]
+        },
+        "caption": {
+          "en": "Concentrating more mass near x = L pushes I_end steadily from (1/3)ML² toward the point-mass limit ML².",
+          "ar": "تركيز الكتلة نحو الطرف x=L يرفع عزم القصور من ثلث ML² باتجاه حد الكتلة النقطية ML²."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A falling uniform rod hinged at one end experiences instantaneous initial angular acceleration \\(\\alpha = \\frac{Mg(L/2)}{(1/3)ML^2} = \\frac{3g}{2L}\\), making the free tip accelerate downward at \\(a_{\\text{tip}} = \\alpha L = 1.5g > g\\)!</p>",
+          "ar": "<p>طرف قضيب منتظم يسقط حول مفصل في طرفه يتسارع لأسفل بـ \\(1.5g\\) أي أسرع من السقوط الحر!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Applying Parallel-Axis Between Two Non-COM Axes Directly",
+          "ar": "خطأ شائع · تطبيق المحور الموازي مباشرة بين محورين لا يمر أيهما بمركز الكتلة"
+        },
+        "body": {
+          "en": "<p>\\(I_2 = I_1 + Md^2\\) is ONLY valid when \\(I_1\\) passes through the CENTER OF MASS! To jump between two off-center axes, always pass through \\(I_{\\text{cm}}\\) first.</p>",
+          "ar": "<p>صيغة \\(I = I_{\\text{cm}} + Md^2\\) صالحة فقط انطلاقاً من محور يمر بمركز الكتلة!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Disk Integration Proof",
+          "ar": "برهان عزم قصور القرص المصمت بالتكامل"
+        },
+        "body": {
+          "en": "<p>\\(I = \\int_0^R r^2\\left(\\frac{M}{\\pi R^2}\\cdot 2\\pi r\\,dr\\right) = \\frac{2M}{R^2}\\left[\\frac{r^4}{4}\\right]_0^R = \\frac{1}{2}MR^2\\).</p>",
+          "ar": "<p>بتكامل حلقات القرص \\(r^3 dr\\) نحصل على \\(\\frac{1}{2}MR^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Cross Product Determinant for Torque",
+          "ar": "استراتيجية · المحدد للضرب الاتجاهي للعزم"
+        },
+        "body": {
+          "en": "<p>For 2D vectors \\(\\vec{r} = (x, y)\\) and \\(\\vec{F} = (F_x, F_y)\\), \\(\\tau_z = x F_y - y F_x\\) (+ counterclockwise, - clockwise).</p>",
+          "ar": "<p>في المستوى الثنائي \\(\\tau_z = x F_y - y F_x\\) (+ عكس عقارب الساعة، - معها).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Calculus Inertia Integrals Summary",
+          "ar": "ملخص تكاملات عزم القصور الذاتي"
+        },
+        "columns": [
+          {
+            "en": "Body & Axis",
+            "ar": "الجسم والمحور"
+          },
+          {
+            "en": "Mass Element dm",
+            "ar": "عنصر الكتلة dm"
+          },
+          {
+            "en": "Result I",
+            "ar": "الناتج"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Uniform Rod (end)",
+              "ar": "قضيب منتظم (الطرف)"
+            },
+            {
+              "en": "(M/L) dx on [0, L]",
+              "ar": "(M/L) dx"
+            },
+            {
+              "en": "(1/3) ML²",
+              "ar": "(1/3) ML²"
+            }
+          ],
+          [
+            {
+              "en": "Linear Rod λ=cx (end)",
+              "ar": "قضيب خطي الكثافة"
+            },
+            {
+              "en": "cx dx on [0, L]",
+              "ar": "cx dx"
+            },
+            {
+              "en": "(1/2) ML²",
+              "ar": "(1/2) ML²"
+            }
+          ],
+          [
+            {
+              "en": "Solid Disk (center)",
+              "ar": "قرص مصمت (المركز)"
+            },
+            {
+              "en": "(2M/R²) r dr on [0, R]",
+              "ar": "حلقات متحدة المركز"
+            },
+            {
+              "en": "(1/2) MR²",
+              "ar": "(1/2) MR²"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Integrating Non-Uniform Rod Inertia",
+          "ar": "مثال محلول 5.1 · تكامل عزم قصور قضيب غير منتظم"
+        },
+        "problem": {
+          "en": "<p>A rod of length \\(L\\) has density \\(\\lambda(x) = bx\\). Derive \\(I\\) about \\(x = 0\\) in terms of total mass \\(M\\) and \\(L\\).</p>",
+          "ar": "<p>قضيب طوله L كثافته \\(\\lambda(x) = bx\\). اشتق عزم قصوره حول x=0 بدلالة M و L.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(M = \\frac{1}{2}bL^2 \\Rightarrow b = 2M/L^2\\). \\(I = \\int_0^L x^2(bx)\\,dx = \\frac{1}{4}bL^4 = \\frac{1}{2}ML^2\\).</p>",
+          "ar": "<p>بتعويض \\(b = 2M/L^2\\) في التكامل نجد \\(I = \\frac{1}{2}ML^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · Vector Torque Cross Product",
+          "ar": "مثال محلول 5.2 · حساب العزم بالضرب الاتجاهي"
+        },
+        "problem": {
+          "en": "<p>Force \\(\\vec{F} = 4\\hat{i} + 5\\hat{j}\\,\\text{N}\\) acts at \\(\\vec{r} = 2\\hat{i} - 1\\hat{j}\\,\\text{m}\\). Find \\(\\vec{\\tau}\\).</p>",
+          "ar": "<p>قوة \\(4\\hat{i}+5\\hat{j}\\) تؤثر عند \\(2\\hat{i}-\\hat{j}\\). أوجد العزم المتجه.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\tau_z = (2)(5) - (-1)(4) = 10 + 4 = +14\\,\\text{N}\\cdot\\text{m}\\,\\hat{k}\\).</p>",
+          "ar": "<p>\\(\\vec{\\tau} = +14\\hat{k}\\,\\text{N}\\cdot\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Falling Hinged Rod Bottom Speed",
+          "ar": "مثال محلول 5.3 · سرعة قضيب متأرجح عند الأسفل"
+        },
+        "problem": {
+          "en": "<p>A uniform rod of length \\(L\\) pivoted at one end is released from horizontal. Find \\(\\omega\\) when vertical.</p>",
+          "ar": "<p>أُطلق قضيب منتظم طوله L من الوضع الأفقي حول مفصل بطرفه. أوجد سرعته الزاوية عند الوضع الرأسي.</p>"
+        },
+        "solution": {
+          "en": "<p>COM drops by \\(L/2\\): \\(Mg(L/2) = \\frac{1}{2}(\\frac{1}{3}ML^2)\\omega^2 \\Rightarrow \\omega = \\sqrt{3g/L}\\).</p>",
+          "ar": "<p>من حفظ الطاقة \\(\\omega = \\sqrt{3g/L}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Hollow Annular Cylinder Inertia",
+          "ar": "مثال محلول 5.4 · عزم قصور أسطوانة مجوفة سميكة"
+        },
+        "problem": {
+          "en": "<p>Integrate a thick ring of inner radius \\(R_1\\), outer radius \\(R_2\\), and uniform mass \\(M\\).</p>",
+          "ar": "<p>كامل عزم قصور حلقة سميكة بين نصفي قطرين \\(R_1\\) و\\(R_2\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I = \\frac{2M}{R_2^2 - R_1^2}\\int_{R_1}^{R_2} r^3\\,dr = \\frac{1}{2}M(R_1^2 + R_2^2)\\).</p>",
+          "ar": "<p>\\(I = \\frac{1}{2}M(R_1^2 + R_2^2)\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate \\(I\\) of a uniform rod (\\(M = 3\\,\\text{kg}, L = 2\\,\\text{m}\\)) pivoted at its end.",
+          "ar": "احسب عزم قصور قضيب منتظم كتلته 3 kg وطوله 2 m حول طرفه."
+        },
+        "solution": {
+          "en": "\\(I = \\frac{1}{3}(3)(2^2) = 4.0\\,\\text{kg}\\cdot\\text{m}^2\\).",
+          "ar": "\\(I = (1/3)(3)(4) = 4.0\\,\\text{kg}\\cdot\\text{m}^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Use I_end = (1/3)ML^2.",
+            "ar": "استخدم (1/3)ML^2."
+          },
+          {
+            "en": "Plug M=3, L=2.",
+            "ar": "عوّض M=3 و L=2."
+          },
+          {
+            "en": "Result 4.0.",
+            "ar": "الناتج 4.0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(\\tau_z\\) for \\(\\vec{r} = 3\\hat{i}\\,\\text{m}\\) and \\(\\vec{F} = -2\\hat{j}\\,\\text{N}\\).",
+          "ar": "أوجد العزم للقوة \\(-2\\hat{j}\\) عند \\(3\\hat{i}\\)."
+        },
+        "solution": {
+          "en": "\\(\\tau_z = (3)(-2) - 0 = -6.0\\,\\text{N}\\cdot\\text{m}\\) (clockwise).",
+          "ar": "\\(\\tau_z = -6.0\\,\\text{N}\\cdot\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute x*Fy - y*Fx.",
+            "ar": "احسب xFy - yFx."
+          },
+          {
+            "en": "3 × (-2) = -6.",
+            "ar": "3 × (-2) = -6."
+          },
+          {
+            "en": "Negative = clockwise.",
+            "ar": "سالب يعني مع عقارب الساعة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A uniform sphere (\\(I_{\\text{cm}} = \\frac{2}{5}MR^2\\)) rotates about a tangent axis on its surface. Find \\(I\\).",
+          "ar": "كرة مصمتة تدور حول محور مماس لسطحها. أوجد عزم قصورها."
+        },
+        "solution": {
+          "en": "\\(I = \\frac{2}{5}MR^2 + MR^2 = \\frac{7}{5}MR^2\\).",
+          "ar": "\\(I = (7/5)MR^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Set shift d = R.",
+            "ar": "ضع d = R."
+          },
+          {
+            "en": "Add MR^2 to (2/5)MR^2.",
+            "ar": "اجمع MR^2 إلى (2/5)MR^2."
+          },
+          {
+            "en": "Result (7/5)MR^2.",
+            "ar": "الناتج (7/5)MR^2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the initial downward acceleration of the free tip of a horizontal uniform rod released from a hinge?",
+          "ar": "ما التسارع الابتدائي للطرف الحر لقضيب أفقي منتظم أُطلق حول مفصل؟"
+        },
+        "solution": {
+          "en": "\\(a_{\\text{tip}} = \\alpha L = \\frac{3}{2}g = 1.5g\\).",
+          "ar": "\\(a_{\\text{tip}} = 1.5g\\)."
+        },
+        "hints": [
+          {
+            "en": "Find α = (Mg L/2) / (ML²/3).",
+            "ar": "احسب α = 3g/(2L)."
+          },
+          {
+            "en": "Multiply by L.",
+            "ar": "اضرب في L."
+          },
+          {
+            "en": "Obtain 1.5g.",
+            "ar": "الناتج 1.5g."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A motor applies 15 N·m torque at 40 rad/s. Find mechanical power output.",
+          "ar": "يولّد محرك عزماً 15 N·m بسرعة 40 rad/s. احسب قدرته."
+        },
+        "solution": {
+          "en": "\\(P = \\tau\\omega = 15(40) = 600\\,\\text{W}\\).",
+          "ar": "\\(P = 15 \\times 40 = 600\\,\\text{W}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use P = τω.",
+            "ar": "استخدم P = τω."
+          },
+          {
+            "en": "Multiply 15 × 40.",
+            "ar": "اضرب 15 × 40."
+          },
+          {
+            "en": "Result 600 W.",
+            "ar": "الناتج 600 W."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Inertia Integral",
+              "ar": "تكامل عزم القصور"
+            },
+            "value": {
+              "en": "\\(I = \\int r^2\\,dm\\)",
+              "ar": "\\(I = \\int r^2\\,dm\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Vector Torque",
+              "ar": "العزم المتجه"
+            },
+            "value": {
+              "en": "\\(\\vec{\\tau} = \\vec{r} \\times \\vec{F}\\)",
+              "ar": "\\(\\vec{\\tau} = \\vec{r}\\times\\vec{F}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Hinged Falling Rod",
+              "ar": "تسارع طرف القضيب الساقط"
+            },
+            "value": {
+              "en": "\\(\\alpha_0 = 3g/(2L)\\), \\(a_{\\text{tip}} = 1.5g\\)",
+              "ar": "\\(\\alpha_0 = 3g/(2L)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Parallel-Axis Shift",
+              "ar": "المحور الموازي"
+            },
+            "value": {
+              "en": "\\(I = I_{\\text{cm}} + Md^2\\)",
+              "ar": "\\(I = I_{\\text{cm}} + Md^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rotational Power",
+              "ar": "القدرة الدورانية"
+            },
+            "value": {
+              "en": "\\(P = \\tau\\omega\\)",
+              "ar": "\\(P = \\tau\\omega\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Rolling & L = r×p",
+            "chapterId": "apphyscm-u6",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "4. Impulse & COM ∫",
+            "chapterId": "apphyscm-u4",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 5 · Torque and Rotational Dynamics (Calculus)"
+    ],
+    "enabled": true
+  }
+}

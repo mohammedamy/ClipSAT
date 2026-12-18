@@ -1,0 +1,601 @@
+{
+  "id": "apbio-u4",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Cell Communication & Cell Cycle",
+    "ar": "التواصل الخلوي ودورة الخلية"
+  },
+  "railLabel": {
+    "en": "4. Signaling & Cycle",
+    "ar": "4. الإشارات والانقسام"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 4",
+      "10–15%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 4 covers reception–transduction–response cascades (GPCRs, phosphorylation, cAMP second messengers), positive vs negative feedback homeostasis, mitosis, and cyclin-CDK cell cycle checkpoints.</p>",
+          "ar": "<p>تغطي الوحدة الرابعة سلاسل الاستقبال والتحويل والاستجابة (مستقبلات GPCR والفسفرة و cAMP) والتغذية الراجعة السلبية والإيجابية والانقسام المتساوي ونقاط التفتيش بمركب سايكلين-CDK.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Signal Transduction & Feedback Loops",
+          "ar": "تعريف · نقل الإشارة وحلقات التغذية الراجعة"
+        },
+        "body": {
+          "en": "Signaling proceeds in three stages: Reception (ligand binds specific receptor), Transduction (phosphorylation cascades amplify signal via kinases/cAMP), and Cellular Response. Negative feedback restores set points; positive feedback amplifies change.",
+          "ar": "يمر التواصل بثلاث مراحل: الاستقبال، التحويل والتضخيم بالفسفرة والرسل الثانوية، ثم الاستجابة. وتعيد التغذية الراجعة السلبية التوازن بينما تضخّم الإيجابية التغير."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Cyclin Concentration & MPF Activity Across Cell Cycle",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            10
+          ],
+          "fns": [
+            {
+              "expr": "1.5 + 7*((x%5)/5)",
+              "color": "#059669"
+            },
+            {
+              "expr": "x%5 > 3.8 ? 8.5 : 1.5",
+              "color": "#dc2626"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Cyclin accumulates steadily during interphase, activating CDK to form MPF at the G2/M checkpoint, then rapidly degrades to exit mitosis.",
+          "ar": "يتراكم السايكلين خلال الطور البيني لتنشيط CDK عند نقطة G2/M ثم يتحلل سريعاً لإنهاء الانقسام."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Hydrophilic peptide ligands (epinephrine, insulin) bind plasma-membrane receptors; hydrophobic steroid ligands (testosterone, estrogen) cross the bilayer to bind intracellular transcription-factor receptors.</p>",
+          "ar": "<p>ترتبط الليجندات الببتيدية المحبة للماء بمستقبلات غشائية، بينما تعبر الستيرويدات الكارهة للماء الغشاء لترتبط بمستقبلات داخلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Checkpoint Control · Proto-Oncogenes vs Tumor Suppressors",
+          "ar": "نقاط التفتيش · الجينات المسرطنة والكابحة للأورام"
+        },
+        "body": {
+          "en": "<p>G1, G2, and M checkpoints halt division if DNA is damaged or chromosomes are unattached. Gain-of-function mutations in proto-oncogenes (gas pedal) or loss-of-function in tumor suppressors like p53 (brakes) drive uncontrolled proliferation.</p>",
+          "ar": "<p>توقف نقاط G1 و G2 و M الانقسام عند تلف DNA، وتؤدي طفرات تنشيط الجينات المسرطنة أو تعطيل كابحات الأورام مثل p53 إلى تكاثر غير منضبط.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Signal Amplification & Feedback Lab",
+          "ar": "مختبر تضخيم الإشارة والتغذية الراجعة"
+        },
+        "canvasId": "apbioU4Canvas",
+        "ariaLabel": {
+          "en": "Interactive kinase cascade signal amplification and insulin-glucose feedback simulator",
+          "ar": "محاكي تفاعلي لتضخيم الإشارة بالفسفرة والتغذية الراجعة"
+        },
+        "dataPanel": {
+          "btnId": "apbioU4DataBtn",
+          "panelId": "apbioU4DataPanel",
+          "descId": "apbioU4DataDesc",
+          "rowsId": "apbioU4DataRows",
+          "caption": {
+            "en": "Cascade depth, amplification factor, and activated target proteins",
+            "ar": "عمق السلسلة ومعامل التضخيم وعدد البروتينات المنشّطة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU4Steps",
+            "label": {
+              "en": "Kinase Steps",
+              "ar": "خطوات الكيناز"
+            },
+            "min": 1,
+            "max": 5,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "apbioU4StepsVal",
+            "valueDisplay": "3 steps",
+            "ariaLabel": {
+              "en": "Kinase Steps",
+              "ar": "خطوات الكيناز"
+            }
+          },
+          {
+            "id": "apbioU4Gain",
+            "label": {
+              "en": "Gain per Step",
+              "ar": "التضخيم/خطوة"
+            },
+            "min": 2,
+            "max": 10,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "apbioU4GainVal",
+            "valueDisplay": "5×",
+            "ariaLabel": {
+              "en": "Gain per Step",
+              "ar": "التضخيم/خطوة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU4Amp",
+            "label": {
+              "en": "Total Amplification",
+              "ar": "التضخيم الكلي"
+            },
+            "value": "125×"
+          },
+          {
+            "id": "apbioU4Time",
+            "label": {
+              "en": "Response Speed",
+              "ar": "سرعة الاستجابة"
+            },
+            "value": "Seconds (Cytosolic)"
+          },
+          {
+            "id": "apbioU4Off",
+            "label": {
+              "en": "Reset Enzyme",
+              "ar": "إنزيم الإيقاف"
+            },
+            "value": "Protein Phosphatase"
+          }
+        ],
+        "note": {
+          "en": "Protein kinases ADD phosphates to relay signals; protein phosphatases REMOVE phosphates to turn the cascade off.",
+          "ar": "تضيف إنزيمات الكيناز الفوسفات لنقل الإشارة، وتزيلها إنزيمات الفوسفاتاز لإيقافها."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Duration of Mitotic Cell Cycle Phases (24 h Cell)",
+          "bars": [
+            {
+              "label": "G1 (10 h)",
+              "value": 10
+            },
+            {
+              "label": "S (8 h)",
+              "value": 8
+            },
+            {
+              "label": "G2 (4 h)",
+              "value": 4
+            },
+            {
+              "label": "M (2 h)",
+              "value": 2
+            }
+          ]
+        },
+        "caption": {
+          "en": "Cells spend ~90% of the cycle in Interphase (G1, S, G2); DNA replicates exclusively during S phase.",
+          "ar": "تقضي الخلية نحو 90% من دورتها في الطور البيني ويتضاعف DNA حصراً في طور S."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A single ligand can trigger different responses in liver cells versus heart muscle cells because each differentiated cell expresses distinct receptor subtypes or intracellular relay proteins.</p>",
+          "ar": "<p>يمكن لليجند واحد إحداث استجابات مختلفة في خلايا مختلفة تبعاً لاختلاف المستقبلات أو بروتينات التوصيل الداخلية المعبر عنها.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Confusing Negative Feedback With \"Bad\" Outcome",
+          "ar": "خطأ شائع · الخلط بين التغذية السلبية والنتيجة السيئة"
+        },
+        "body": {
+          "en": "<p>Negative feedback is BENEFICIAL homeostasis (insulin lowering high blood glucose, thermoregulation). Positive feedback amplifies a deviation (oxytocin during childbirth, fruit ripening by ethylene).</p>",
+          "ar": "<p>التغذية الراجعة السلبية مفيدة للاستتباب (مثل الأنسولين)، أما الإيجابية فتضخم التغير مثل الأوكسيتوسين عند الولادة والإيثيلين في نضج الثمار.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Mitosis Preserves Ploidy & Genetic Identity",
+          "ar": "حفظ الصيغة الصبغية في الانقسام المتساوي"
+        },
+        "body": {
+          "en": "<p>After S-phase replication creates sister chromatids joined at centromeres, mitosis aligns chromosomes on the metaphase plate and separates sister chromatids during anaphase to produce two genetically identical 2n daughter cells.</p>",
+          "ar": "<p>بعد تضاعف الكروماتيدات الشقيقة في S يفصل الطور الانفصالي الكروماتيدات الشقيقة لإنتاج خليتين متطابقتين جينياً بنفس العدد الصبغي 2n.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Signaling Disruption Questions",
+          "ar": "استراتيجية · أسئلة تعطيل مسار الإشارة"
+        },
+        "body": {
+          "en": "<p>If a toxin locks adenylyl cyclase permanently ON (e.g., cholera toxin), cAMP stays continuously high even in the absence of ligand; if a drug blocks receptor binding, all downstream steps stay OFF.</p>",
+          "ar": "<p>إذا أُغلق المستقبل تتوقف كل الخطوات اللاحقة، وإذا ثُبّت إنزيم وسطي في وضع التشغيل تستمر الاستجابة حتى بغياب الإشارة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Cell Signaling Distances",
+          "ar": "أنماط التواصل الخلوي حسب المسافة"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "ar": "النوع"
+          },
+          {
+            "en": "Mechanism",
+            "ar": "الآلية"
+          },
+          {
+            "en": "Example",
+            "ar": "مثال"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Direct Contact",
+              "ar": "اتصال مباشر"
+            },
+            {
+              "en": "Gap junctions / plasmodesmata / surface markers",
+              "ar": "وصلات فجوية وبلازموديزما"
+            },
+            {
+              "en": "Immune APC–T cell",
+              "ar": "خلايا مناعية"
+            }
+          ],
+          [
+            {
+              "en": "Paracrine / Synaptic",
+              "ar": "موضعي / مشبكي"
+            },
+            {
+              "en": "Local diffusion across narrow space",
+              "ar": "انتشار محلي قصير"
+            },
+            {
+              "en": "Neurotransmitters, growth factors",
+              "ar": "نواقل عصبية"
+            }
+          ],
+          [
+            {
+              "en": "Endocrine",
+              "ar": "غدي صماوي"
+            },
+            {
+              "en": "Hormones travel via bloodstream",
+              "ar": "هرمونات عبر مجرى الدم"
+            },
+            {
+              "en": "Insulin, epinephrine",
+              "ar": "أنسولين وأدرينالين"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 · Mutated Receptor vs Constitutive Kinase",
+          "ar": "مثال محلول 4.1 · طفرة المستقبل مقابل الكيناز الدائم"
+        },
+        "problem": {
+          "en": "<p>A cell has a permanently active intracellular kinase even without ligand. Will blocking the surface receptor stop the response?</p>",
+          "ar": "<p>خلية تحوي كينازاً داخلياً نشطاً باستمرار. هل يوقف حجب المستقبل السطحي الاستجابة؟</p>"
+        },
+        "solution": {
+          "en": "<p>No—because the mutated kinase sits downstream of the receptor and self-activates without upstream ligand input.</p>",
+          "ar": "<p>لا، لأن الكيناز الطافر يقع بعد المستقبل في السلسلة ويواصل التفعيل ذاتياً.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 · Blood Glucose Negative Feedback",
+          "ar": "مثال محلول 4.2 · التغذية الراجعة السلبية لسكر الدم"
+        },
+        "problem": {
+          "en": "<p>Explain how the pancreas restores homeostasis after a high-carbohydrate meal.</p>",
+          "ar": "<p>اشرح كيف يعيد البنكرياس الاستتباب بعد وجبة غنية بالكربوهيدرات.</p>"
+        },
+        "solution": {
+          "en": "<p>Rising blood glucose stimulates beta cells to secrete insulin, triggering liver/muscle glucose uptake and glycogen storage until blood glucose returns to set point.</p>",
+          "ar": "<p>يحفز ارتفاع السكر إفراز الأنسولين لتخزين الجلوكوز كجليكوجين حتى يعود لمستواه الطبيعي.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 · Mitotic Index Calculation",
+          "ar": "مثال محلول 4.3 · حساب مؤشر الانقسام المتساوي"
+        },
+        "problem": {
+          "en": "<p>In 200 root-tip cells, 40 are in mitosis (20 prophase, 8 metaphase, 6 anaphase, 6 telophase). Estimate the duration of metaphase in a 15-hour cycle.</p>",
+          "ar": "<p>في 200 خلية هناك 8 في الطور الاستوائي ودورة الخلية 15 ساعة. قدّر مدة الطور الاستوائي.</p>"
+        },
+        "solution": {
+          "en": "<p>Fraction in metaphase = \\(8/200 = 0.04\\) → \\(0.04 \\times 15\\,\\text{h} = 0.60\\,\\text{h} = 36\\,\\text{min}\\).</p>",
+          "ar": "<p>نسبة الطور الاستوائي 4%، وبضربها في 15 ساعة نحصل على 36 دقيقة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 · p53 Loss of Function",
+          "ar": "مثال محلول 4.4 · فقدان وظيفة الجين p53"
+        },
+        "problem": {
+          "en": "<p>Predict how a loss-of-function mutation in both alleles of tumor suppressor p53 affects the G1 checkpoint.</p>",
+          "ar": "<p>توقع أثر تعطيل أليلي الجين p53 على نقطة تفتيش G1.</p>"
+        },
+        "solution": {
+          "en": "<p>Cells with DNA damage fail to arrest at G1 or trigger apoptosis, accumulating mutations and dividing uncontrollably.</p>",
+          "ar": "<p>تفشل الخلايا المتضررة في التوقف عند G1 أو الخضوع للموت المبرمج فتتراكم الطفرات وتتكاثر بلا ضابط.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why can steroid hormones bind intracellular receptors while insulin cannot?",
+          "ar": "لماذا ترتبط الهرمونات الستيرويدية بمستقبلات داخلية بعكس الأنسولين؟"
+        },
+        "solution": {
+          "en": "Steroids are nonpolar hydrophobic lipids that diffuse across the phospholipid bilayer; insulin is a large polar peptide blocked by the hydrophobic membrane core.",
+          "ar": "الستيرويدات دهون غير قطبية تعبر الغشاء، أما الأنسولين فببتيد قطبي كبير لا يعبر اللب الدهني."
+        },
+        "hints": [
+          {
+            "en": "Compare polarity of steroid vs peptide.",
+            "ar": "قارن قطبية الستيرويد والببتيد."
+          },
+          {
+            "en": "Recall bilayer core is hydrophobic.",
+            "ar": "تذكر أن لب الغشاء كاره للماء."
+          },
+          {
+            "en": "Match receptor location.",
+            "ar": "طابق موقع المستقبل."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which checkpoint verifies that every chromosome is attached to spindle fibers before anaphase?",
+          "ar": "أي نقطة تفتيش تتحقق من ارتباط جميع الكروموسومات بخيوط المغزل قبل الانفصالي؟"
+        },
+        "solution": {
+          "en": "The M (spindle assembly) checkpoint ensures proper kinetochore attachment before sister chromatids separate.",
+          "ar": "نقطة التفتيش M (المغزل) تضمن ارتباط السنتروميرات قبل انفصال الكروماتيدات."
+        },
+        "hints": [
+          {
+            "en": "Identify mitotic stage.",
+            "ar": "حدد مرحلة الانقسام."
+          },
+          {
+            "en": "Check kinetochore tension.",
+            "ar": "تحقق من شد خيوط المغزل."
+          },
+          {
+            "en": "Name M checkpoint.",
+            "ar": "اذكر نقطة التفتيش M."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is a multi-step phosphorylation cascade advantageous over a single-step response?",
+          "ar": "ما ميزة سلسلة الفسفرة متعددة الخطوات على الاستجابة وحيدة الخطوة؟"
+        },
+        "solution": {
+          "en": "Each step amplifies one ligand signal into thousands of activated molecules and creates multiple points for fine regulation.",
+          "ar": "تضاعف كل خطوة الإشارة آلاف المرات وتوفر نقاطاً متعددة للتنظيم الدقيق."
+        },
+        "hints": [
+          {
+            "en": "Mention signal amplification.",
+            "ar": "اذكر تضخيم الإشارة."
+          },
+          {
+            "en": "Mention regulatory control points.",
+            "ar": "اذكر نقاط الضبط المتعددة."
+          },
+          {
+            "en": "Contrast with 1-to-1 binding.",
+            "ar": "قارن مع ارتباط 1 لـ 1."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Classify ethylene-driven ripening of clustered bananas as positive or negative feedback.",
+          "ar": "صنّف نضج الموز بتحفيز الإيثيلين كتغذية راجعة إيجابية أم سلبية."
+        },
+        "solution": {
+          "en": "Positive feedback: ripening fruit emits ethylene gas, which stimulates neighboring fruit to ripen faster and emit even more ethylene.",
+          "ar": "تغذية راجعة إيجابية لأن الثمار الناضجة تفرز الإيثيلين الذي يسرّع نضج الثمار المجاورة وإنتاج المزيد منه."
+        },
+        "hints": [
+          {
+            "en": "Check if change amplifies or reverses.",
+            "ar": "تحقق هل يتضخم التغير أم ينعكس."
+          },
+          {
+            "en": "Trace ethylene loop.",
+            "ar": "تتبع حلقة الإيثيلين."
+          },
+          {
+            "en": "Conclude positive feedback.",
+            "ar": "استنتج تغذية إيجابية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "During which interphase subphase does cellular DNA content double from 2C to 4C?",
+          "ar": "في أي طور فرعي من الطور البيني يتضاعف محتوى DNA من 2C إلى 4C؟"
+        },
+        "solution": {
+          "en": "During S (synthesis) phase, each chromosome replicates into two identical sister chromatids.",
+          "ar": "خلال طور التخليق S يتضاعف كل كروموسوم إلى كروماتيدين شقيقين."
+        },
+        "hints": [
+          {
+            "en": "Recall G1, S, G2 roles.",
+            "ar": "تذكر أدوار G1 و S و G2."
+          },
+          {
+            "en": "Match Synthesis to DNA replication.",
+            "ar": "اربط S بتضاعف DNA."
+          },
+          {
+            "en": "Confirm 2C -> 4C.",
+            "ar": "تحقق من تضاعف المحتوى."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Kinase vs Phosphatase",
+              "ar": "الكيناز مقابل الفوسفاتاز"
+            },
+            "value": {
+              "en": "Kinase adds PO4 (activates); Phosphatase removes PO4",
+              "ar": "الكيناز يضيف فوسفات والفوسفاتاز يزيله"
+            }
+          },
+          {
+            "label": {
+              "en": "Second Messengers",
+              "ar": "الرسل الثانوية"
+            },
+            "value": {
+              "en": "Small non-protein diffusers: cAMP, Ca2+, IP3",
+              "ar": "جزيئات صغيرة سريعة الانتشار مثل cAMP و Ca2+"
+            }
+          },
+          {
+            "label": {
+              "en": "G0 Phase",
+              "ar": "طور السكون G0"
+            },
+            "value": {
+              "en": "Non-dividing quiescent state (neurons, mature muscle)",
+              "ar": "طور عدم الانقسام مثل الخلايا العصبية"
+            }
+          },
+          {
+            "label": {
+              "en": "CDK vs Cyclin",
+              "ar": "مقارنة CDK والسايكلين"
+            },
+            "value": {
+              "en": "CDK level is constant; Cyclin concentration oscillates",
+              "ar": "مستوى CDK ثابت بينما يتذبذب السايكلين"
+            }
+          },
+          {
+            "label": {
+              "en": "Apoptosis",
+              "ar": "الموت الخلوي المبرمج"
+            },
+            "value": {
+              "en": "Controlled cell suicide eliminating damaged/webbed cells",
+              "ar": "موت خلوي منظم يزيل الخلايا التالفة"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "5. Heredity & χ²",
+            "chapterId": "apbio-u5",
+            "trackId": "apbio"
+          },
+          {
+            "label": "3. Energetics",
+            "chapterId": "apbio-u3",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 4 · Cell Communication and Cell Cycle"
+    ],
+    "enabled": true
+  }
+}

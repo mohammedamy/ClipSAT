@@ -1,0 +1,613 @@
+{
+  "id": "apphyscem-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Magnetic Fields, Biot-Savart & Ampère's Law",
+    "ar": "المجالات المغناطيسية وقانونا بيو-سافار وأمبير"
+  },
+  "railLabel": {
+    "en": "6. Biot-Savart & Ampère",
+    "ar": "6. بيو-سافار وأمبير"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 12",
+      "15–20%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Magnetostatics pairs Lorentz force dynamics with the two fundamental field laws: the differential Biot-Savart Law for arbitrary arcs/loops and Ampère's Law for high-symmetry currents.</p>",
+          "ar": "<p>تجمع المغناطيسية الساكنة ديناميكا قوة لورنتز مع قانوني بيو-سافار وأمبير لحساب المجالات المغناطيسية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Biot-Savart Law & Ampère's Law",
+          "ar": "تعريف · قانونا بيو-سافار وأمبير"
+        },
+        "body": {
+          "en": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}\\) integrates arbitrary current paths; \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}\\) extracts \\(B\\) directly for long wires, coaxial cables, ideal solenoids, and toroids.",
+          "ar": "يُكامل قانون بيو-سافار المسارات المحدودة والأقواس بينما يستخرج قانون أمبير المجال للتوزيعات المتماثلة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Uniform Cylindrical Wire B(r)/B(R): Linear Inside, 1/r Outside",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.2
+          ],
+          "fns": [
+            {
+              "expr": "x<1 ? x : 1/x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Magnetic field of a uniform solid wire rises linearly to the surface r = R, then decays as 1/r outside.",
+          "ar": "يرتفع المجال المغناطيسي لسلك سميك خطياً حتى السطح ثم يتناقص وفق 1/r خارجه."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Using Biot-Savart, a circular arc of angle \\(\\theta\\) (in radians) and radius \\(R\\) yields \\(B = \\frac{\\mu_0 I\\theta}{4\\pi R}\\). On the axis of a full loop, \\(B(x) = \\frac{\\mu_0 I R^2}{2(x^2+R^2)^{3/2}}\\).</p>",
+          "ar": "<p>بقانون بيو-سافار ينتج القوس الدائري \\(B = \\mu_0 I\\theta/(4\\pi R)\\)، وعلى محور حلقة كاملة \\(\\mu_0 IR^2/[2(x^2+R^2)^{3/2}]\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Parallel Wire Force & Ideal Solenoid/Toroid Fields",
+          "ar": "القوة بين سلكين متوازيين ومجالا الملف اللولبي والحلقي"
+        },
+        "body": {
+          "en": "<p>Parallel currents attract (antiparallel repel) with \\(F/L = \\frac{\\mu_0 I_1 I_2}{2\\pi d}\\). Inside an ideal solenoid \\(B = \\mu_0 n I\\) (uniform), while inside a toroid \\(B = \\frac{\\mu_0 N I}{2\\pi r}\\).</p>",
+          "ar": "<p>التيارات المتوازية تتجاذب بقوة \\(\\mu_0 I_1 I_2/(2\\pi d)\\)؛ ومجال اللولبي منتظم \\(\\mu_0 nI\\) أما الحلقي فيتناسب مع \\(1/r\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Ampère's Law Wire & Coaxial B(r) Lab",
+          "ar": "مختبر قانون أمبير للمجال المغناطيسي التفاعلي"
+        },
+        "canvasId": "apphyscemU6Canvas",
+        "ariaLabel": {
+          "en": "Interactive Ampere law magnetic field inside and outside cylindrical wire explorer",
+          "ar": "مستكشف تفاعلي لقانون أمبير والمجال المغناطيسي داخل السلك وخارجه"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU6DataBtn",
+          "panelId": "apphyscemU6DataPanel",
+          "descId": "apphyscemU6DataDesc",
+          "rowsId": "apphyscemU6DataRows",
+          "caption": {
+            "en": "Current I (A), probe radius r/R, enclosed current I_enc, and magnetic field B (μT)",
+            "ar": "التيار ونسبة نصف القطر والتيار المحصور والمجال المغناطيسي"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU6I",
+            "label": {
+              "en": "Current I (A)",
+              "ar": "التيار I (A)"
+            },
+            "min": 2,
+            "max": 20,
+            "value": 10,
+            "step": 2,
+            "valueDisplayId": "apphyscemU6IVal",
+            "valueDisplay": "10 A",
+            "ariaLabel": {
+              "en": "Current I (A)",
+              "ar": "التيار I (A)"
+            }
+          },
+          {
+            "id": "apphyscemU6R",
+            "label": {
+              "en": "Probe r / R",
+              "ar": "الموضع r / R"
+            },
+            "min": 0.2,
+            "max": 3,
+            "value": 1,
+            "step": 0.1,
+            "valueDisplayId": "apphyscemU6RVal",
+            "valueDisplay": "1.00 R",
+            "ariaLabel": {
+              "en": "Probe r / R",
+              "ar": "الموضع r / R"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU6Ienc",
+            "label": {
+              "en": "Enclosed I_enc (A)",
+              "ar": "التيار المحصور"
+            },
+            "value": "10.0 A"
+          },
+          {
+            "id": "apphyscemU6B",
+            "label": {
+              "en": "Field B (R=1 cm)",
+              "ar": "المجال B (μT)"
+            },
+            "value": "200 μT"
+          },
+          {
+            "id": "apphyscemU6Regime",
+            "label": {
+              "en": "Scaling Regime",
+              "ar": "نمط التناسب"
+            },
+            "value": "Peak at Surface"
+          }
+        ],
+        "note": {
+          "en": "Inside a uniform wire I_enc = I(r/R)², so B = μ₀Ir/(2πR²) peaks cleanly at r = R!",
+          "ar": "داخل سلك منتظم يتناسب التيار المحصور مع r² فيبلغ المجال المغناطيسي ذروته عند السطح r = R."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Circular Current Loop Axial B(x)/B(0) = 1/(1+x²)^(3/2)",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "1/((1+x^2)^1.5)",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.354
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Axial field of a current loop drops off as 1/x³ at large distances like a magnetic dipole μ = IA.",
+          "ar": "يتناقص المجال المحوري لحلقة تيار وفق 1/x³ بعيداً مثل ثنائي قطب مغناطيسي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A current loop of magnetic dipole moment \\(\\vec{\\mu} = N I \\vec{A}\\) experiences torque \\(\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}\\) and potential energy \\(U = -\\vec{\\mu}\\cdot\\vec{B}\\), mirroring electric dipoles exactly.</p>",
+          "ar": "<p>يتعرض ثنائي القطب المغناطيسي لعزم \\(\\vec{\\mu}\\times\\vec{B}\\) وطاقة وضع \\(-\\vec{\\mu}\\cdot\\vec{B}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Confusing Solenoid vs Toroid Interior Fields",
+          "ar": "خطأ شائع · الخلط بين مجال الملف اللولبي والملف الحلقي"
+        },
+        "body": {
+          "en": "<p>Inside an ideal long solenoid \\(B = \\mu_0 n I\\) is independent of radial position \\(r\\); inside a toroid \\(B = \\mu_0 N I/(2\\pi r)\\) is stronger near the inner radius and weaker near the outer radius.</p>",
+          "ar": "<p>مجال اللولبي منتظم لا يعتمد على r، أما مجال الحلقي فيضعف كلما زاد r.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Non-Uniform Wire J(r) = cr",
+          "ar": "برهان · قانون أمبير لسلك بكثافة تيار غير منتظمة"
+        },
+        "body": {
+          "en": "<p>\\(I_{\\text{enc}} = \\int_0^r (cr')(2\\pi r'\\,dr') = \\frac{2\\pi c r^3}{3}\\). Setting \\(B(2\\pi r) = \\mu_0 I_{\\text{enc}}\\) yields \\(B(r) = \\frac{\\mu_0 c r^2}{3}\\) for \\(r < R\\).</p>",
+          "ar": "<p>بتكامل \\(2\\pi c r'^2 dr'\\) ثم القسمة على \\(2\\pi r\\) ينتج \\(B = \\mu_0 c r^2 / 3\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Straight Segments Aimed at Point P Contribute Zero",
+          "ar": "استراتيجية · القطع المستقيمة الموجهة نحو النقطة تساهم بصفر"
+        },
+        "body": {
+          "en": "<p>In composite arc-and-wire Biot-Savart problems, any straight wire segment whose line passes through \\(P\\) has \\(d\\vec{l}\\times\\hat{r} = 0\\) — immediately cross it out and sum only the curved arcs!</p>",
+          "ar": "<p>في مسائل الأقواس والأسلاك المركبة تتلاشى مساهمة أي قطعة مستقيمة يمر امتدادها بالنقطة P.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Magnetostatic Field Formulas",
+          "ar": "صيغ المجالات المغناطيسية القياسية"
+        },
+        "columns": [
+          {
+            "en": "Source",
+            "ar": "المصدر"
+          },
+          {
+            "en": "Formula",
+            "ar": "الصيغة"
+          },
+          {
+            "en": "Law Used",
+            "ar": "القانون"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Circular arc (angle θ)",
+              "ar": "قوس دائري (زاوية θ)"
+            },
+            {
+              "en": "μ₀ I θ / (4πR)",
+              "ar": "μ₀ I θ / (4πR)"
+            },
+            {
+              "en": "Biot-Savart",
+              "ar": "بيو-سافار"
+            }
+          ],
+          [
+            {
+              "en": "Long straight wire",
+              "ar": "سلك مستقيم طويل"
+            },
+            {
+              "en": "μ₀ I / (2πr)",
+              "ar": "μ₀ I / (2πr)"
+            },
+            {
+              "en": "Ampère",
+              "ar": "أمبير"
+            }
+          ],
+          [
+            {
+              "en": "Ideal solenoid (n=N/L)",
+              "ar": "ملف لولبي مثالي"
+            },
+            {
+              "en": "μ₀ n I",
+              "ar": "μ₀ n I"
+            },
+            {
+              "en": "Ampère (rectangle)",
+              "ar": "أمبير"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Non-Uniform Wire Ampère",
+          "ar": "مثال محلول 6.1 · أمبير لسلك غير منتظم"
+        },
+        "problem": {
+          "en": "<p>A wire of radius \\(R\\) carries \\(J(r) = cr\\). Find \\(B(r)\\) for \\(r < R\\).</p>",
+          "ar": "<p>سلك كثافة تياره \\(J(r) = cr\\). أوجد B(r) داخله.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I_{\\text{enc}} = \\frac{2\\pi c r^3}{3} \\Rightarrow B(r) = \\frac{\\mu_0 c r^2}{3}\\).</p>",
+          "ar": "<p>\\(B(r) = \\frac{\\mu_0 c r^2}{3}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Quarter-Circle Arc Field",
+          "ar": "مثال محلول 6.2 · قوس ربع دائري"
+        },
+        "problem": {
+          "en": "<p>A quarter-circle arc (\\(\\theta = \\pi/2\\)) of radius \\(R\\) carries \\(I\\). Find \\(B\\) at the center.</p>",
+          "ar": "<p>قوس ربع دائري نصف قطره R وتياره I. أوجد B في المركز.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(B = \\frac{\\mu_0 I (\\pi/2)}{4\\pi R} = \\frac{\\mu_0 I}{8R}\\).</p>",
+          "ar": "<p>\\(B = \\frac{\\mu_0 I}{8R}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Velocity Selector Speed",
+          "ar": "مثال محلول 6.3 · سرعة منتقي السرعة"
+        },
+        "problem": {
+          "en": "<p>Ions travel straight through \\(E = 4\\times 10^4\\,\\text{V/m}\\) and \\(B = 0.2\\,\\text{T}\\). Find \\(v\\).</p>",
+          "ar": "<p>أيونات تعبر بلا انحراف عبر E=4×10⁴ و B=0.2 T. أوجد سرعتها.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v = E/B = 2.0\\times 10^5\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v = 2.0\\times 10^5\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Force Between Parallel Wires",
+          "ar": "مثال محلول 6.4 · قوة بين سلكين متوازيين"
+        },
+        "problem": {
+          "en": "<p>Two wires \\(0.10\\,\\text{m}\\) apart carry \\(5\\,\\text{A}\\) and \\(8\\,\\text{A}\\) in the same direction. Find \\(F/L\\).</p>",
+          "ar": "<p>سلكان بينهما 0.10 m يحملان 5 A و8 A بنفس الاتجاه. أوجد F/L.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(F/L = \\frac{(4\\pi\\times 10^{-7})(40)}{2\\pi(0.10)} = 8.0\\times 10^{-5}\\,\\text{N/m}\\) (attractive).</p>",
+          "ar": "<p>\\(F/L = 8.0\\times 10^{-5}\\,\\text{N/m}\\) تجاذباً.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is \\(B\\) at the center of a full circular loop of radius \\(R\\) carrying current \\(I\\)?",
+          "ar": "ما B في مركز حلقة دائرية كاملة نصف قطرها R وتيارها I؟"
+        },
+        "solution": {
+          "en": "\\(B = \\mu_0 I/(2R)\\).",
+          "ar": "\\(B = \\mu_0 I/(2R)\\)."
+        },
+        "hints": [
+          {
+            "en": "Use θ = 2π in arc formula.",
+            "ar": "عوض θ = 2π."
+          },
+          {
+            "en": "2π/(4π) = 1/2.",
+            "ar": "2π/4π = 1/2."
+          },
+          {
+            "en": "μ₀I/(2R).",
+            "ar": "μ₀I/(2R)."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A uniform thick wire has surface field \\(B_0\\). Find \\(B\\) at \\(r = R/4\\).",
+          "ar": "سلك سميك منتظم مجاله السطحي B₀. أوجد B عند r = R/4."
+        },
+        "solution": {
+          "en": "\\(B = B_0/4\\) because \\(B \\propto r\\) inside.",
+          "ar": "\\(B = B_0/4\\)."
+        },
+        "hints": [
+          {
+            "en": "B ∝ r inside uniform wire.",
+            "ar": "داخلياً B ∝ r."
+          },
+          {
+            "en": "Evaluate at R/4.",
+            "ar": "عوّض R/4."
+          },
+          {
+            "en": "B₀/4.",
+            "ar": "B₀/4."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is \\(B\\) outside an ideal coaxial cable carrying \\(+I\\) inside and \\(-I\\) on the outer shield?",
+          "ar": "ما قيمة B خارج كابل محوري تياره الداخلي +I والخارجي -I؟"
+        },
+        "solution": {
+          "en": "\\(B = 0\\) because \\(I_{\\text{enc}} = +I - I = 0\\).",
+          "ar": "\\(B = 0\\) لانعدام التيار المحصور."
+        },
+        "hints": [
+          {
+            "en": "Apply Ampère outside.",
+            "ar": "طبق أمبير خارجياً."
+          },
+          {
+            "en": "I_enc = +I - I = 0.",
+            "ar": "التيار المحصور صفر."
+          },
+          {
+            "en": "B = 0.",
+            "ar": "B = 0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An ideal solenoid has \\(500\\,\\text{turns/m}\\) and carries \\(4\\,\\text{A}\\). Express \\(B\\) in terms of \\(\\mu_0\\).",
+          "ar": "ملف لولبي فيه 500 لفة/م وتياره 4 A. عبّر عن B بدلالة \\(\\mu_0\\)."
+        },
+        "solution": {
+          "en": "\\(B = \\mu_0 n I = 2000\\mu_0\\,\\text{T}\\).",
+          "ar": "\\(B = 2000\\mu_0\\,\\text{T}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use B = μ₀nI.",
+            "ar": "استخدم μ₀nI."
+          },
+          {
+            "en": "500 × 4.",
+            "ar": "500 × 4."
+          },
+          {
+            "en": "2000 μ₀ T.",
+            "ar": "2000 μ₀ T."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the Biot-Savart contribution of a straight wire segment aimed directly at point \\(P\\)?",
+          "ar": "ما مساهمة قطعة سلك مستقيم يمر امتدادها بالنقطة P؟"
+        },
+        "solution": {
+          "en": "\\(0\\) because \\(d\\vec{l}\\times\\hat{r} = 0\\).",
+          "ar": "صفر لأن الضرب الاتجاهي صفر."
+        },
+        "hints": [
+          {
+            "en": "Angle θ = 0° or 180°.",
+            "ar": "الزاوية صفر أو 180."
+          },
+          {
+            "en": "sin θ = 0.",
+            "ar": "sin θ = 0."
+          },
+          {
+            "en": "dB = 0.",
+            "ar": "المساهمة صفر."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Biot-Savart Law",
+              "ar": "قانون بيو-سافار"
+            },
+            "value": {
+              "en": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}\\)",
+              "ar": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Ampère's Law",
+              "ar": "قانون أمبير"
+            },
+            "value": {
+              "en": "\\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}\\)",
+              "ar": "\\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Full Loop Center B",
+              "ar": "مركز حلقة تيار"
+            },
+            "value": {
+              "en": "\\(B = \\mu_0 I / (2R)\\)",
+              "ar": "\\(B = \\mu_0 I / (2R)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Parallel Wire Force/L",
+              "ar": "قوة سلكين متوازيين"
+            },
+            "value": {
+              "en": "\\(F/L = \\mu_0 I_1 I_2 / (2\\pi d)\\)",
+              "ar": "\\(F/L = \\mu_0 I_1 I_2 / (2\\pi d)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Magnetic Dipole Torque",
+              "ar": "عزم ثنائي القطب"
+            },
+            "value": {
+              "en": "\\(\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}\\)",
+              "ar": "\\(\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. Faraday & RL ODEs",
+            "chapterId": "apphyscem-u7",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "5. DC & RC Circuits",
+            "chapterId": "apphyscem-u5",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 12 · Magnetostatics"
+    ],
+    "enabled": true
+  }
+}

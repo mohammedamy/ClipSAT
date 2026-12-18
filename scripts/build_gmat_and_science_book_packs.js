@@ -128,6 +128,72 @@ const TRACK_CONFIGS = {
     minutesPerExam: 45,
     qPerExam: 38,
   },
+  apchem: {
+    prefix: 'AP_Chemistry',
+    brandTitle: 'AP® Chemistry',
+    prepSub: 'Complete College Board CED Preparation Textbook (9 Units · AP 1–5 Scale)',
+    prepSub2: '9 Units · PES, VSEPR, IMFs, Kinetics, Thermochemistry, Equilibrium, Buffers, Electrochem & 225 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Chemistry Practice Exams (40 Core MCQs · 60 min · Calc & Periodic Table)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique AP Chemistry Bank Questions · Full Answer Keys & Worked Solutions',
+    calcNote: 'Scientific/Graphing Calculator, Periodic Table & AP Equations Sheet permitted (College Board CED).',
+    minutesPerExam: 60,
+    qPerExam: 40,
+  },
+  apbio: {
+    prefix: 'AP_Biology',
+    brandTitle: 'AP® Biology',
+    prepSub: 'Complete College Board CED Preparation Textbook (8 Units · AP 1–5 Scale)',
+    prepSub2: '8 Units · Water Potential, Energetics, Cell Signaling, Heredity, Operons, Evolution, Ecology & 200 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Biology Practice Exams (40 Core MCQs · 60 min · Calc & Formula Sheet)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique AP Biology Bank Questions · Full Answer Keys & Statistical Solutions',
+    calcNote: 'Four-Function/Scientific/Graphing Calculator & AP Biology Formulas Sheet permitted (College Board CED).',
+    minutesPerExam: 60,
+    qPerExam: 40,
+  },
+  apphys1: {
+    prefix: 'AP_Physics_1',
+    brandTitle: 'AP® Physics 1 (Algebra-Based)',
+    prepSub: 'Complete Revised 2025–2026 College Board CED Textbook incl. Unit 8 Fluids (AP 1–5 Scale)',
+    prepSub2: '8 Units · Kinematics, Dynamics, Energy, Momentum, Torque, Rolling, SHM, Fluids & 200 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Physics 1 Practice Exams (40 MCQs · 80 min · Calc & Equation Sheet)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique AP Physics 1 Bank Questions · Full Answer Keys & Derivations',
+    calcNote: 'Graphing/Scientific Calculator & AP Physics 1 Table of Information and Equations permitted (Revised 2025–2026 CED).',
+    minutesPerExam: 80,
+    qPerExam: 40,
+  },
+  apphys2: {
+    prefix: 'AP_Physics_2',
+    brandTitle: 'AP® Physics 2 (Algebra-Based)',
+    prepSub: 'Complete Revised 2025–2026 College Board CED Textbook (Units 9–15 + Experimental Linearization)',
+    prepSub2: '8 Chapters · Thermodynamics, Electrostatics, RC Circuits, Magnetism, Optics, Modern Physics & 200 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Physics 2 Practice Exams (40 MCQs · 80 min · Calc & Equation Sheet)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique AP Physics 2 Bank Questions · Full Answer Keys & Derivations',
+    calcNote: 'Graphing/Scientific Calculator & AP Physics 2 Table of Information and Equations permitted (Revised 2025–2026 CED).',
+    minutesPerExam: 80,
+    qPerExam: 40,
+  },
+  apphyscm: {
+    prefix: 'AP_Physics_C_Mech',
+    brandTitle: 'AP® Physics C: Mechanics',
+    prepSub: 'Complete Calculus-Based Revised 2025–2026 College Board CED Textbook (AP 1–5 Scale)',
+    prepSub2: '8 Chapters · Differential Kinematics, Drag ODEs, Potential Wells, Continuous CM/I, SHM, Orbits & 200 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Physics C: Mechanics Exams (40 MCQs · 80 min · Calc & Equation Sheet)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique Calculus-Based Mechanics Questions · Full Keys & Solutions',
+    calcNote: 'Graphing/Scientific Calculator & AP Physics C: Mechanics Equation Sheet permitted (Revised 2025–2026 CED).',
+    minutesPerExam: 80,
+    qPerExam: 40,
+  },
+  apphyscem: {
+    prefix: 'AP_Physics_C_EM',
+    brandTitle: 'AP® Physics C: Electricity & Magnetism',
+    prepSub: 'Complete Calculus-Based Revised 2025–2026 College Board CED Textbook (AP 1–5 Scale)',
+    prepSub2: '8 Chapters · Charge Integrals, Gauss, Conductors, Dielectrics, RC/RL/LC ODEs, Biot-Savart, Maxwell & 200 Qs',
+    examsSub: 'Twenty Disjoint Timed AP Physics C: E&M Exams (40 MCQs · 80 min · Calc & Equation Sheet)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique Calculus-Based E&M Questions · Full Keys & Solutions',
+    calcNote: 'Graphing/Scientific Calculator & AP Physics C: E&M Equation Sheet permitted (Revised 2025–2026 CED).',
+    minutesPerExam: 80,
+    qPerExam: 40,
+  },
 };
 
 function escHtml(s) {
@@ -632,7 +698,8 @@ async function main() {
       const cfg = TRACK_CONFIGS[track];
       if (!cfg) throw new Error(`Unknown book pack track: ${track}`);
       const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', track, '_meta.json'), 'utf8'));
-      const pool = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data', `${track}.json`), 'utf8')).pool || [];
+      const rawPool = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data', `${track}.json`), 'utf8')).pool || [];
+      const pool = rawPool.filter((q) => (q.type || 'mcq') === 'mcq' && Array.isArray(q.choices) && q.choices.length >= 4);
       const wsStems = loadWsExclusions(track);
       const figMap = {};
       const { prepBook, remainingPool } = buildPrepBook(track, cfg, meta, figMap, pool, wsStems);

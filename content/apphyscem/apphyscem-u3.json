@@ -1,0 +1,617 @@
+{
+  "id": "apphyscem-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Electric Potential, Gradients & Electrostatic Energy",
+    "ar": "الجهد الكهربائي والتدرج وطاقة الوضع الكهروستاتيكية"
+  },
+  "railLabel": {
+    "en": "3. Potential & Gradients",
+    "ar": "3. الجهد والتدرج"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 9",
+      "10–15%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Electric potential \\(V\\) simplifies multi-charge and continuous electrostatics to scalar integrals while linking directly to electric fields via the negative gradient \\(\\vec{E} = -\\nabla V\\).</p>",
+          "ar": "<p>يبسّط الجهد الكهربائي المسائل المتصلة إلى تكاملات قياسية ويربطها بالمجال عبر التدرج السالب \\(\\vec{E} = -\\nabla V\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Line-Integral Potential & Partial-Derivative Gradient",
+          "ar": "تعريف · الجهد بالتكامل الخطي وتدرج المجال"
+        },
+        "body": {
+          "en": "\\(\\Delta V = V_B - V_A = -\\int_A^B \\vec{E}\\cdot d\\vec{r}\\), inversely \\(E_x = -\\frac{\\partial V}{\\partial x}\\), \\(E_y = -\\frac{\\partial V}{\\partial y}\\), \\(E_z = -\\frac{\\partial V}{\\partial z}\\), and scalar integral \\(V = k\\int \\frac{dq}{r}\\).",
+          "ar": "فرق الجهد هو سالب تكامل المجال الخطي، ومركبات المجال هي سالب المشتقات الجزئية للجهد."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Uniform Insulating Sphere Potential V(r)/(kQ/R): V(0) = 1.5 kQ/R",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.65
+          ],
+          "fns": [
+            {
+              "expr": "x<1 ? 0.5*(3 - x^2) : 1/x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1.5
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Potential of a uniform insulating sphere rises parabolically inside to 1.5 kQ/R at the center.",
+          "ar": "يرتفع جهد كرة عازلة منتظمة بشكل قطع مكافئ ليبلغ 1.5 kQ/R في المركز."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Because \\(\\vec{E}\\) is conservative, potential is path-independent and continuous across boundaries even where \\(E\\) jumps. Inside a uniform insulating sphere, integrating \\(E = kQr/R^3\\) from \\(R\\) to \\(r\\) adds \\(\\frac{kQ}{2R}(1 - r^2/R^2)\\) to the surface potential \\(kQ/R\\).</p>",
+          "ar": "<p>الجهد مستمر عند الحدود حتى عند قفزات المجال؛ وداخل كرة عازلة منتظمة يساوي \\(\\frac{kQ}{2R}(3 - r^2/R^2)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Coaxial Logarithmic Potential & Equipotential Orthogonality",
+          "ar": "الجهد اللوغاريتمي المحوري وتعامد سطوح تساوي الجهد"
+        },
+        "body": {
+          "en": "<p>For cylindrical symmetry \\(E = \\lambda/(2\\pi\\varepsilon_0 r)\\), integrating radially gives \\(V(a) - V(b) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(b/a)\\). Field lines always cross equipotential surfaces orthogonally toward lower \\(V\\).</p>",
+          "ar": "<p>للتماثل الأسطواني يعطي التكامل فرق جهد لوغاريتمياً، وتتقاطع خطوط المجال عمودياً مع سطوح تساوي الجهد نحو الجهد الأقل.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Potential V(r) & Gradient E = -dV/dr Lab",
+          "ar": "مختبر الجهد الكهربائي وتدرج المجال التفاعلي"
+        },
+        "canvasId": "apphyscemU3Canvas",
+        "ariaLabel": {
+          "en": "Interactive conducting vs insulating sphere potential and electric field explorer",
+          "ar": "مستكشف تفاعلي لمقارنة جهد ومجال الكرة الموصلة والعازلة"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU3DataBtn",
+          "panelId": "apphyscemU3DataPanel",
+          "descId": "apphyscemU3DataDesc",
+          "rowsId": "apphyscemU3DataRows",
+          "caption": {
+            "en": "Charge Q, radius R, surface potential V(R), insulating center V(0), and surface field E(R)",
+            "ar": "الشحنة ونصف القطر وجهد السطح وجهد المركز ومجال السطح"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU3Q",
+            "label": {
+              "en": "Charge Q (nC)",
+              "ar": "الشحنة Q (nC)"
+            },
+            "min": 1,
+            "max": 12,
+            "value": 6,
+            "step": 1,
+            "valueDisplayId": "apphyscemU3QVal",
+            "valueDisplay": "6 nC",
+            "ariaLabel": {
+              "en": "Charge Q (nC)",
+              "ar": "الشحنة Q (nC)"
+            }
+          },
+          {
+            "id": "apphyscemU3A",
+            "label": {
+              "en": "Radius R (m)",
+              "ar": "نصف القطر R"
+            },
+            "min": 0.5,
+            "max": 3,
+            "value": 1.5,
+            "step": 0.25,
+            "valueDisplayId": "apphyscemU3AVal",
+            "valueDisplay": "1.50 m",
+            "ariaLabel": {
+              "en": "Radius R (m)",
+              "ar": "نصف القطر R"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU3Vs",
+            "label": {
+              "en": "Surface V(R)",
+              "ar": "جهد السطح V(R)"
+            },
+            "value": "36.0 V"
+          },
+          {
+            "id": "apphyscemU3V0",
+            "label": {
+              "en": "Insulating Center V(0)",
+              "ar": "جهد مركز العازل"
+            },
+            "value": "54.0 V"
+          },
+          {
+            "id": "apphyscemU3E",
+            "label": {
+              "en": "Surface Field E(R)",
+              "ar": "مجال السطح E(R)"
+            },
+            "value": "24.0 V/m"
+          }
+        ],
+        "note": {
+          "en": "Inside a conducting sphere V stays flat at V(R), whereas inside an insulating sphere V rises 50% higher to 1.5 V(R)!",
+          "ar": "يبقى الجهد ثابتاً داخل الكرة الموصلة بينما يرتفع بمقدار 50% في مركز الكرة العازلة المنتظمة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Potential V(x)=x²-3x vs Negative Gradient E_x=3-2x",
+          "xl": [
+            -2,
+            4
+          ],
+          "yl": [
+            -5,
+            7
+          ],
+          "fns": [
+            {
+              "expr": "x^2 - 3*x",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "3 - 2*x",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              1.5,
+              -2.25
+            ],
+            [
+              1.5,
+              0
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Electric field E_x = -dV/dx crosses zero precisely at the minimum of potential V(x).",
+          "ar": "ينعدم المجال الكهربائي تماماً عند نقطة النهاية الصغرى للجهد."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Total electrostatic potential energy of a discrete collection of point charges equals \\(U = \\sum_{i<j} \\frac{k q_i q_j}{r_{ij}}\\), which equals the work done by an external agent assembling them from infinity at constant speed.</p>",
+          "ar": "<p>طاقة الوضع الكلية لمجموعة شحنات تساوي مجموع طاقات جميع الأزواج الفريدة وتعادل شغل التجميع من اللانهاية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Assuming V = 0 Inside a Charged Conductor",
+          "ar": "خطأ شائع · افتراض أن الجهد صفر داخل موصل مشحون"
+        },
+        "body": {
+          "en": "<p>\\(E = 0\\) inside a conductor implies \\(dV/dr = 0\\) (constant \\(V\\)), NOT \\(V = 0\\)! Its interior potential equals its surface potential \\(V(R)\\).</p>",
+          "ar": "<p>انعدام المجال داخل الموصل يعني ثبات الجهد لا انعدامه؛ فجهده الداخلي يساوي جهد سطحه.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Center Potential of a Uniform Insulating Sphere",
+          "ar": "برهان · جهد مركز كرة عازلة منتظمة"
+        },
+        "body": {
+          "en": "<p>\\(V(0) - V(R) = -\\int_R^0 \\frac{kQr}{R^3}\\,dr = +\\frac{kQ}{R^3}\\left[\\frac{r^2}{2}\\right]_0^R = \\frac{kQ}{2R}\\). Adding \\(V(R) = \\frac{kQ}{R}\\) gives \\(V(0) = \\frac{3kQ}{2R}\\).</p>",
+          "ar": "<p>بإضافة تكامل المجال الداخلي \\(kQ/(2R)\\) إلى جهد السطح \\(kQ/R\\) ينتج \\(3kQ/(2R)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Integrate From Infinity Inward Piece-by-Piece",
+          "ar": "استراتيجية · التكامل من اللانهاية نحو الداخل قطعة قطعة"
+        },
+        "body": {
+          "en": "<p>For concentric spherical shells, compute \\(V\\) by summing \\(kQ_i/R_i\\) from shells outside \\(r\\) plus \\(kQ_j/r\\) from shells inside \\(r\\) — fast, exact, and error-free.</p>",
+          "ar": "<p>للقشرات الكروية المتراكزة اجمع \\(kQ_i/R_i\\) للقشرات المحيطة و\\(kQ_j/r\\) للقشرات الداخلية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Electric Potential & Gradient Summary",
+          "ar": "ملخص الجهد الكهربائي وتدرج المجال"
+        },
+        "columns": [
+          {
+            "en": "System",
+            "ar": "النظام"
+          },
+          {
+            "en": "Potential V",
+            "ar": "الجهد V"
+          },
+          {
+            "en": "Field E = -dV/dr",
+            "ar": "المجال E"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Conducting sphere (r<R)",
+              "ar": "كرة موصلة داخلياً"
+            },
+            {
+              "en": "kQ / R (const)",
+              "ar": "kQ / R (ثابت)"
+            },
+            {
+              "en": "0",
+              "ar": "0"
+            }
+          ],
+          [
+            {
+              "en": "Uniform insulator (r<R)",
+              "ar": "عازل كروي منتظم"
+            },
+            {
+              "en": "(kQ/2R)(3 - r²/R²)",
+              "ar": "(kQ/2R)(3 - r²/R²)"
+            },
+            {
+              "en": "kQr / R³",
+              "ar": "kQr / R³"
+            }
+          ],
+          [
+            {
+              "en": "Charged ring on axis",
+              "ar": "حلقة على محورها"
+            },
+            {
+              "en": "kQ / √(x²+R²)",
+              "ar": "kQ / √(x²+R²)"
+            },
+            {
+              "en": "kQx / (x²+R²)^(3/2)",
+              "ar": "kQx / (x²+R²)^(3/2)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · 2D Potential Gradient",
+          "ar": "مثال محلول 3.1 · تدرج جهد ثنائي الأبعاد"
+        },
+        "problem": {
+          "en": "<p>Given \\(V(x,y) = 4x^2y - 6y\\,\\text{V}\\), find \\(\\vec{E}\\) at \\((1, 2)\\,\\text{m}\\).</p>",
+          "ar": "<p>إذا كان \\(V(x,y) = 4x^2y - 6y\\), أوجد المجال عند (1,2).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E_x = -8xy = -16\\,\\text{V/m}\\), \\(E_y = -(4x^2-6) = +2\\,\\text{V/m}\\).</p>",
+          "ar": "<p>\\(E_x = -16\\,\\text{V/m}\\) و\\(E_y = +2\\,\\text{V/m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Insulating Sphere Center V",
+          "ar": "مثال محلول 3.2 · جهد مركز كرة عازلة"
+        },
+        "problem": {
+          "en": "<p>A uniform insulating sphere has surface potential \\(V(R) = 40\\,\\text{V}\\). Find \\(V(0)\\).</p>",
+          "ar": "<p>كرة عازلة منتظمة جهد سطحها 40 V. أوجد جهد مركزها.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(V(0) = 1.5 V(R) = 60\\,\\text{V}\\).</p>",
+          "ar": "<p>\\(V(0) = 60\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · Coaxial Potential Difference",
+          "ar": "مثال محلول 3.3 · فرق الجهد بين أسطوانتين"
+        },
+        "problem": {
+          "en": "<p>A coaxial cable has \\(\\lambda/(2\\pi\\varepsilon_0) = 10\\,\\text{V}\\), \\(a = 1\\,\\text{cm}\\), \\(b = e^2\\,\\text{cm}\\). Find \\(\\Delta V\\).</p>",
+          "ar": "<p>كابل محوري نصفا قطريه 1 cm و\\(e^2\\,\\text{cm}\\). أوجد فرق الجهد.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\Delta V = 10\\ln(e^2) = 20\\,\\text{V}\\).</p>",
+          "ar": "<p>\\(\\Delta V = 20\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Ring Axial Potential",
+          "ar": "مثال محلول 3.4 · جهد حلقة مشحونة"
+        },
+        "problem": {
+          "en": "<p>A ring of charge \\(Q = 5\\,\\text{nC}\\) and radius \\(R = 3\\,\\text{m}\\) lies in the \\(yz\\)-plane. Find \\(V\\) at \\(x = 4\\,\\text{m}\\).</p>",
+          "ar": "<p>حلقة شحنتها 5 nC ونصف قطرها 3 m. أوجد الجهد عند x=4 m.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(r = \\sqrt{3^2+4^2} = 5\\,\\text{m}\\), so \\(V = \\frac{kQ}{r} = \\frac{45}{5} = 9.0\\,\\text{V}\\).</p>",
+          "ar": "<p>\\(V = 9.0\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Given \\(V(x) = 5x^3 - 10x\\,\\text{V}\\), find \\(E_x\\) at \\(x = 2\\,\\text{m}\\).",
+          "ar": "إذا كان \\(V(x) = 5x^3 - 10x\\) أوجد \\(E_x\\) عند x=2 m."
+        },
+        "solution": {
+          "en": "\\(E_x = -(15x^2 - 10) = -(60 - 10) = -50\\,\\text{V/m}\\).",
+          "ar": "\\(E_x = -50\\,\\text{V/m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate V(x) -> 15x²-10.",
+            "ar": "اشتق الجهد."
+          },
+          {
+            "en": "Negate for E_x = -dV/dx.",
+            "ar": "اضرب بسالب."
+          },
+          {
+            "en": "Substitute x = 2 -> -50 V/m.",
+            "ar": "عوض x=2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A conducting sphere has surface potential \\(100\\,\\text{V}\\). What is \\(V\\) at \\(r = R/3\\)?",
+          "ar": "كرة موصلة جهد سطحها 100 V. ما الجهد عند r = R/3؟"
+        },
+        "solution": {
+          "en": "\\(100\\,\\text{V}\\) because \\(E = 0\\) inside keeps potential uniform.",
+          "ar": "\\(100\\,\\text{V}\\) لثبات الجهد داخل الموصل."
+        },
+        "hints": [
+          {
+            "en": "Inside conductor E = 0.",
+            "ar": "داخل الموصل E = 0."
+          },
+          {
+            "en": "ΔV = -∫ E dr = 0.",
+            "ar": "فرق الجهد الداخلي صفر."
+          },
+          {
+            "en": "V stays 100 V.",
+            "ar": "يبقى 100 فولت."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(E_r = -6r\\,\\text{V/m}\\) and \\(V(0) = 10\\,\\text{V}\\), find \\(V(2)\\).",
+          "ar": "إذا كان \\(E_r = -6r\\) و\\(V(0)=10\\,\\text{V}\\) أوجد V(2)."
+        },
+        "solution": {
+          "en": "\\(V(2) = 10 - \\int_0^2 (-6r)\\,dr = 10 + 12 = 22\\,\\text{V}\\).",
+          "ar": "\\(V(2) = 22\\,\\text{V}\\)."
+        },
+        "hints": [
+          {
+            "en": "V(2)-V(0) = -∫₀² (-6r) dr.",
+            "ar": "كامل -E_r من 0 إلى 2."
+          },
+          {
+            "en": "= +[3r²]₀² = +12 V.",
+            "ar": "التكامل +12 فولت."
+          },
+          {
+            "en": "10 + 12 = 22 V.",
+            "ar": "المجموع 22 فولت."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Three equal charges \\(+q\\) sit at vertices of an equilateral triangle of side \\(a\\). Find total \\(U\\).",
+          "ar": "ثلاث شحنات +q على رؤوس مثلث متساوي الأضلاع ضلعه a. أوجد U الكلية."
+        },
+        "solution": {
+          "en": "Three distinct pairs contribute \\(3kq^2/a\\).",
+          "ar": "\\(U = 3kq^2/a\\)."
+        },
+        "hints": [
+          {
+            "en": "Count unique pairs: 3.",
+            "ar": "عدد الأزواج الفريدة 3."
+          },
+          {
+            "en": "Each pair gives kq²/a.",
+            "ar": "كل زوج kq²/a."
+          },
+          {
+            "en": "Sum = 3kq²/a.",
+            "ar": "المجموع 3kq²/a."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An electron accelerates from rest across \\(\\Delta V = +200\\,\\text{V}\\). Find kinetic energy in eV.",
+          "ar": "إلكترون يتسارع من السكون عبر 200 V. أوجد طاقته الحركية بـ eV."
+        },
+        "solution": {
+          "en": "\\(K = |q\\Delta V| = 200\\,\\text{eV}\\).",
+          "ar": "\\(K = 200\\,\\text{eV}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use K = |q ΔV|.",
+            "ar": "استخدم K = |q ΔV|."
+          },
+          {
+            "en": "1 e × 200 V.",
+            "ar": "1 e × 200 V."
+          },
+          {
+            "en": "200 eV.",
+            "ar": "200 eV."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Potential Difference",
+              "ar": "فرق الجهد الخطي"
+            },
+            "value": {
+              "en": "\\(\\Delta V = -\\int \\vec{E}\\cdot d\\vec{r}\\)",
+              "ar": "\\(\\Delta V = -\\int \\vec{E}\\cdot d\\vec{r}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Electric Field Gradient",
+              "ar": "المجال من تدرج الجهد"
+            },
+            "value": {
+              "en": "\\(E_x = -\\partial V/\\partial x\\)",
+              "ar": "\\(E_x = -\\partial V/\\partial x\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Insulating Sphere V(0)",
+              "ar": "جهد مركز كرة عازلة"
+            },
+            "value": {
+              "en": "\\(V(0) = \\frac{3}{2}\\frac{kQ}{R}\\)",
+              "ar": "\\(V(0) = \\frac{3}{2}\\frac{kQ}{R}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Coaxial Potential Drop",
+              "ar": "فرق الجهد المحوري"
+            },
+            "value": {
+              "en": "\\(\\Delta V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(b/a)\\)",
+              "ar": "\\(\\Delta V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(b/a)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Assembly Energy",
+              "ar": "طاقة تجميع شحنتين"
+            },
+            "value": {
+              "en": "\\(U = k q_1 q_2 / r\\)",
+              "ar": "\\(U = k q_1 q_2 / r\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Capacitors & Dielectrics",
+            "chapterId": "apphyscem-u4",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "2. Gauss's Law",
+            "chapterId": "apphyscem-u2",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 9 · Electric Potential"
+    ],
+    "enabled": true
+  }
+}

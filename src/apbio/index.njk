@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: apbio
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/apbio/"
+enAltPath: "/apbio/"
+arAltPath: "/ar/apbio/"
+title: "AP Biology · 8-Unit College Board CED Syllabus & Question Bank · ClipSAT"
+description: "Master AP Biology with 8 bilingual CED units, interactive biology labs, 1,344+ verified MCQs & FRQs, AP Equations Sheet, worksheets, and 20 full practice exams."
+keywords: "AP Biology, College Board CED, Water Potential, Chi-Square, Hardy-Weinberg, Operons, Ecology, AP Bio practice exams"
+---
+{% set trackData = migratedContent.apbio %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'apbio-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🧬' %}
+{% set testGeneratorId = 'apbio-testgen' %}
+{% set downloadsId = 'apbio-downloads' %}
+<main id="view-apbio" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'apbio-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'apbio-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

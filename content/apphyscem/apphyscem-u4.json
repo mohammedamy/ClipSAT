@@ -1,0 +1,618 @@
+{
+  "id": "apphyscem-u4",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Conductors, Capacitors & Dielectrics",
+    "ar": "الموصلات والمكثفات والمواد العازلة"
+  },
+  "railLabel": {
+    "en": "4. Capacitors & Dielectrics",
+    "ar": "4. المكثفات والعوازل"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 10",
+      "10–15%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Derive cylindrical and spherical capacitances from Gauss's Law and potential integrals, evaluate electric field energy density \\(u_E = \\frac{1}{2}\\kappa\\varepsilon_0 E^2\\), and contrast isolated vs battery-connected dielectric insertion.</p>",
+          "ar": "<p>اشتق سعات المكثفات الأسطوانية والكروية وتتبع كثافة الطاقة الكهربائية وقارن إدخال العازل عند العزل مقابل التوصيل بالبطارية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Geometric Capacitance & Energy Density",
+          "ar": "تعريف · السعة الهندسية وكثافة الطاقة الكهربائية"
+        },
+        "body": {
+          "en": "\\(C = Q/\\Delta V\\) depends purely on geometry and dielectric \\(\\kappa\\): \\(C_{\\text{cyl}} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}\\), \\(C_{\\text{sph}} = 4\\pi\\varepsilon_0\\frac{ab}{b-a}\\), and energy density \\(u_E = \\frac{1}{2}\\kappa\\varepsilon_0 E^2\\).",
+          "ar": "تعتمد السعة على الهندسة والعازل فقط، وتُختزن الطاقة في المجال الكهربائي بكثافة \\(\\frac{1}{2}\\kappa\\varepsilon_0 E^2\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Dielectric Insertion Energy U/U₀: Constant V (κ) vs Constant Q (1/κ)",
+          "xl": [
+            1,
+            6
+          ],
+          "yl": [
+            0,
+            6.2
+          ],
+          "fns": [
+            {
+              "expr": "x",
+              "color": "#dc2626"
+            },
+            {
+              "expr": "1/x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              0.333
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Inserting dielectric κ increases stored energy by κ when battery-connected (V fixed) but drops energy to U₀/κ when isolated (Q fixed).",
+          "ar": "إدخال العازل يضاعف الطاقة بمعامل κ عند ثبات الجهد ويقسمها على κ عند ثبات الشحنة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When two charged conducting spheres of radii \\(R_1, R_2\\) are linked by a long thin wire, charge flows until \\(V_1 = V_2 \\Rightarrow Q_1/R_1 = Q_2/R_2\\), so surface charge density \\(\\sigma = Q/(4\\pi R^2) \\propto 1/R\\) concentrates on the sharper (smaller-radius) sphere.</p>",
+          "ar": "<p>عند توصيل كرتين موصلتين بسلك طويل يتساوى الجهد فتتركز الكثافة السطحية للشحنة على الكرة الأصغر نصف قطر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Partially Filled Dielectric Decomposition Theorem",
+          "ar": "تحليل المكثفات المملوءة جزئياً بعازل"
+        },
+        "body": {
+          "en": "<p>A dielectric slab filling part of the plate area \\(A\\) (full gap \\(d\\)) acts as two capacitors in parallel; a slab filling part of the gap thickness \\(d\\) (full area \\(A\\)) acts as two capacitors in series.</p>",
+          "ar": "<p>شريحة عازل تملأ جزءاً من المساحة تتكافأ مع توازي مكثفين، بينما تملأ جزءاً من السُمك تتكافأ مع توالي مكثفين.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Dielectric Insertion Lab (Constant-Q vs Constant-V)",
+          "ar": "مختبر إدخال العازل التفاعلي (ثبات الشحنة مقابل الجهد)"
+        },
+        "canvasId": "apphyscemU4Canvas",
+        "ariaLabel": {
+          "en": "Interactive dielectric constant insertion comparing isolated Q fixed vs battery V fixed",
+          "ar": "مستكشف تفاعلي لمقارنة إدخال العازل في مكثف معزول مقابل متصل ببطارية"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU4DataBtn",
+          "panelId": "apphyscemU4DataPanel",
+          "descId": "apphyscemU4DataDesc",
+          "rowsId": "apphyscemU4DataRows",
+          "caption": {
+            "en": "Dielectric κ, connection mode, normalized C/C0, V/V0, Q/Q0, and U/U0",
+            "ar": "ثابت العزل ووضع الدائرة والنسب المعيارية للسعة والجهد والشحنة والطاقة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU4K",
+            "label": {
+              "en": "Dielectric κ",
+              "ar": "ثابت العزل κ"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 0.5,
+            "valueDisplayId": "apphyscemU4KVal",
+            "valueDisplay": "3.0",
+            "ariaLabel": {
+              "en": "Dielectric κ",
+              "ar": "ثابت العزل κ"
+            }
+          },
+          {
+            "id": "apphyscemU4Mode",
+            "label": {
+              "en": "Circuit State",
+              "ar": "حالة الدائرة"
+            },
+            "options": [
+              {
+                "value": "isolated",
+                "label": "Isolated (Q fixed)"
+              },
+              {
+                "value": "battery",
+                "label": "Battery Connected (V fixed)"
+              }
+            ],
+            "value": "isolated",
+            "ariaLabel": {
+              "en": "Circuit State",
+              "ar": "حالة الدائرة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU4C",
+            "label": {
+              "en": "Capacitance C / C₀",
+              "ar": "السعة C / C₀"
+            },
+            "value": "3.00"
+          },
+          {
+            "id": "apphyscemU4V",
+            "label": {
+              "en": "Voltage V / V₀",
+              "ar": "الجهد V / V₀"
+            },
+            "value": "0.33"
+          },
+          {
+            "id": "apphyscemU4U",
+            "label": {
+              "en": "Stored Energy U / U₀",
+              "ar": "الطاقة U / U₀"
+            },
+            "value": "0.33"
+          }
+        ],
+        "note": {
+          "en": "At constant Q, energy drops as the dielectric enters, meaning the electric fringe field actively PULLS the slab inward!",
+          "ar": "عند ثبات الشحنة تنخفض الطاقة مع دخول العازل مما يعني أن المجال يجذب شريحة العازل إلى الداخل!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Cylindrical Capacitance C/(2πε₀L) = 1/ln(b/a)",
+          "xl": [
+            1.2,
+            5
+          ],
+          "yl": [
+            0,
+            6
+          ],
+          "fns": [
+            {
+              "expr": "1/ln(x)",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              2.718,
+              1
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Cylindrical capacitance per unit length equals 2πε₀ when outer radius b = e·a.",
+          "ar": "تساوي سعة المكثف الأسطواني لوحدة الطول 2πε₀ عندما b = e·a."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Integrating \\(U = \\int \\frac{1}{2}\\varepsilon_0 E^2\\,dV\\) over the space between concentric shells reproduces \\(Q^2/(2C)\\) identically, proving electrostatic energy resides in the field volume rather than on the metal.</p>",
+          "ar": "<p>تكامل كثافة الطاقة \\(\\frac{1}{2}\\varepsilon_0 E^2\\) في الحيز بين اللوحين يطابق \\(Q^2/(2C)\\) ويثبت اختزان الطاقة في المجال.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Confusing Constant-Q vs Constant-V Dielectric Energy",
+          "ar": "خطأ شائع · الخلط في تغير الطاقة عند إدخال العازل"
+        },
+        "body": {
+          "en": "<p>Use \\(U = Q^2/(2C)\\) when isolated (\\(U\\) drops by \\(1/\\kappa\\)) and \\(U = \\frac{1}{2}CV^2\\) when connected to a battery (\\(U\\) rises by \\(\\kappa\\)).</p>",
+          "ar": "<p>استخدم \\(Q^2/(2C)\\) للمعزول و\\(\\frac{1}{2}CV^2\\) للمتصل بالبطارية حتى لا تخطئ اتجاه تغير الطاقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Cylindrical Capacitor Formula",
+          "ar": "برهان · اشتقاق سعة المكثف الأسطواني"
+        },
+        "body": {
+          "en": "<p>Gauss gives \\(E(r) = \\frac{Q}{2\\pi\\varepsilon_0 L r}\\). Integrating \\(\\Delta V = \\int_a^b E\\,dr = \\frac{Q}{2\\pi\\varepsilon_0 L}\\ln(b/a)\\) yields \\(C = Q/\\Delta V = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}\\).</p>",
+          "ar": "<p>بتكامل مجال غاوس الأسطواني من a إلى b نحصل على \\(\\Delta V\\) وبقسمة Q عليه تنتج السعة الأسطوانية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · 4-Step Universal Capacitance Derivation",
+          "ar": "استراتيجية · الخطوات الأربع لاشتقاق أي سعة"
+        },
+        "body": {
+          "en": "<p>On every capacitance FRQ: (1) assign \\(\\pm Q\\), (2) get \\(E(r)\\) via Gauss, (3) integrate \\(\\Delta V = \\int E\\,dr\\), (4) compute \\(C = Q/\\Delta V\\) and confirm \\(Q\\) cancels!</p>",
+          "ar": "<p>افترض ±Q ثم أوجد E بغاوس ثم كامل ΔV ثم اقسم Q/ΔV وتأكد من اختصار Q.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Dielectric Insertion Comparison",
+          "ar": "مقارنة أثر إدخال العازل"
+        },
+        "columns": [
+          {
+            "en": "Quantity",
+            "ar": "الكمية"
+          },
+          {
+            "en": "Isolated (Q fixed)",
+            "ar": "معزول (ثبات Q)"
+          },
+          {
+            "en": "Battery (V fixed)",
+            "ar": "بطارية (ثبات V)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Capacitance C",
+              "ar": "السعة C"
+            },
+            {
+              "en": "κ C₀",
+              "ar": "κ C₀"
+            },
+            {
+              "en": "κ C₀",
+              "ar": "κ C₀"
+            }
+          ],
+          [
+            {
+              "en": "Voltage V & Field E",
+              "ar": "الجهد والمجال"
+            },
+            {
+              "en": "V₀/κ , E₀/κ",
+              "ar": "V₀/κ , E₀/κ"
+            },
+            {
+              "en": "V₀ , E₀ (unchanged)",
+              "ar": "ثابتان"
+            }
+          ],
+          [
+            {
+              "en": "Stored Energy U",
+              "ar": "الطاقة المختزنة U"
+            },
+            {
+              "en": "U₀ / κ (decreases)",
+              "ar": "تقل إلى U₀/κ"
+            },
+            {
+              "en": "κ U₀ (increases)",
+              "ar": "تزداد إلى κ U₀"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 · Spherical Capacitor Calculation",
+          "ar": "مثال محلول 4.1 · حساب سعة مكثف كروي"
+        },
+        "problem": {
+          "en": "<p>A spherical capacitor has \\(a = 2\\,\\text{cm}\\) and \\(b = 4\\,\\text{cm}\\). Express \\(C\\) in terms of \\(4\\pi\\varepsilon_0\\).</p>",
+          "ar": "<p>مكثف كروي نصفا قطريه 2 cm و4 cm. عبّر عن سعته بدلالة \\(4\\pi\\varepsilon_0\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(C = 4\\pi\\varepsilon_0\\frac{(0.02)(0.04)}{0.04-0.02} = 0.04(4\\pi\\varepsilon_0)\\,\\text{F}\\).</p>",
+          "ar": "<p>\\(C = 0.04(4\\pi\\varepsilon_0)\\,\\text{F}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 · Two Connected Conducting Spheres",
+          "ar": "مثال محلول 4.2 · كرتان موصلتان متصلتان"
+        },
+        "problem": {
+          "en": "<p>A sphere of radius \\(R\\) carrying \\(12\\,\\mu\\text{C}\\) connects via a long wire to an uncharged sphere of radius \\(2R\\). Find final charges.</p>",
+          "ar": "<p>كرة نصف قطرها R وشحنتها 12 μC وُصلت بكرة متعادلة 2R. أوجد الشحنتين.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(Q_1/R = Q_2/(2R) \\Rightarrow Q_2 = 2Q_1\\); with \\(Q_1+Q_2=12\\), \\(Q_1 = 4\\,\\mu\\text{C}\\) and \\(Q_2 = 8\\,\\mu\\text{C}\\).</p>",
+          "ar": "<p>\\(Q_1 = 4\\,\\mu\\text{C}\\) و\\(Q_2 = 8\\,\\mu\\text{C}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 · Half-Area Parallel Dielectric",
+          "ar": "مثال محلول 4.3 · عازل يملأ نصف المساحة"
+        },
+        "problem": {
+          "en": "<p>Half the plate area of capacitor \\(C_0\\) is filled with dielectric \\(\\kappa = 5\\). Find new capacitance.</p>",
+          "ar": "<p>مُلئ نصف مساحة مكثف \\(C_0\\) بعازل \\(\\kappa = 5\\). أوجد السعة الجديدة.</p>"
+        },
+        "solution": {
+          "en": "<p>Parallel combination: \\(C = 0.5 C_0 + 0.5(5 C_0) = 3.0 C_0\\).</p>",
+          "ar": "<p>\\(C = 3.0 C_0\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 · Half-Thickness Series Dielectric",
+          "ar": "مثال محلول 4.4 · عازل يملأ نصف السُمك"
+        },
+        "problem": {
+          "en": "<p>A slab \\(\\kappa = 3\\) fills thickness \\(d/2\\) across full area of \\(C_0\\). Find new capacitance.</p>",
+          "ar": "<p>شريحة عازل \\(\\kappa = 3\\) تملأ نصف السُمك \\(d/2\\). أوجد السعة الجديدة.</p>"
+        },
+        "solution": {
+          "en": "<p>Series pair \\(C_1 = 2C_0\\) and \\(C_2 = 6C_0\\) gives \\(C = \\frac{12}{8}C_0 = 1.5 C_0\\).</p>",
+          "ar": "<p>\\(C = 1.5 C_0\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An isolated capacitor storing \\(24\\,\\text{mJ}\\) receives dielectric \\(\\kappa = 4\\). Find new energy.",
+          "ar": "مكثف معزول طاقته 24 mJ أُدخل فيه عازل κ=4. أوجد طاقته الجديدة."
+        },
+        "solution": {
+          "en": "\\(U = U_0/\\kappa = 24/4 = 6.0\\,\\text{mJ}\\).",
+          "ar": "\\(U = 6.0\\,\\text{mJ}\\)."
+        },
+        "hints": [
+          {
+            "en": "Isolated means Q is fixed.",
+            "ar": "المعزول يعني ثبات Q."
+          },
+          {
+            "en": "U = U₀/κ.",
+            "ar": "U = U₀/κ."
+          },
+          {
+            "en": "24/4 = 6 mJ.",
+            "ar": "6 ملي جول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A battery-connected capacitor storing \\(10\\,\\text{mJ}\\) receives dielectric \\(\\kappa = 3\\). Find new energy.",
+          "ar": "مكثف متصل ببطارية طاقته 10 mJ أُدخل فيه عازل κ=3. أوجد طاقته."
+        },
+        "solution": {
+          "en": "\\(U = \\kappa U_0 = 30\\,\\text{mJ}\\).",
+          "ar": "\\(U = 30\\,\\text{mJ}\\)."
+        },
+        "hints": [
+          {
+            "en": "Battery keeps V fixed.",
+            "ar": "البطارية تثبّت الجهد."
+          },
+          {
+            "en": "U = κ U₀.",
+            "ar": "تتضاعف الطاقة بـ κ."
+          },
+          {
+            "en": "30 mJ.",
+            "ar": "30 ملي جول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a cylindrical capacitor doubles its length \\(L\\) at fixed \\(a, b\\), how does \\(C\\) change?",
+          "ar": "إذا تضاعف طول مكثف أسطواني مع ثبات a و b كيف تتغير سعته؟"
+        },
+        "solution": {
+          "en": "\\(C_{\\text{cyl}} \\propto L\\), so capacitance doubles (\\(2C\\)).",
+          "ar": "تتضاعف السعة (2C)."
+        },
+        "hints": [
+          {
+            "en": "Check C = 2πε₀L/ln(b/a).",
+            "ar": "السعة طردية مع L."
+          },
+          {
+            "en": "Double L -> double C.",
+            "ar": "مضاعفة L تضاعف C."
+          },
+          {
+            "en": "2C.",
+            "ar": "2C."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two capacitors \\(6\\,\\mu\\text{F}\\) and \\(3\\,\\mu\\text{F}\\) are wired in series. Find \\(C_{\\text{eq}}\\).",
+          "ar": "مكثفان 6 μF و3 μF على التوالي. أوجد السعة المكافئة."
+        },
+        "solution": {
+          "en": "\\(C_{\\text{eq}} = (6\\times 3)/(6+3) = 2.0\\,\\mu\\text{F}\\).",
+          "ar": "\\(C_{\\text{eq}} = 2.0\\,\\mu\\text{F}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use product over sum.",
+            "ar": "حاصل الضرب على المجموع."
+          },
+          {
+            "en": "18/9 = 2.",
+            "ar": "18/9 = 2."
+          },
+          {
+            "en": "2 μF.",
+            "ar": "2 μF."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An isolated parallel-plate capacitor has its separation \\(d\\) doubled. What happens to \\(E\\) between the plates?",
+          "ar": "مكثف معزول ضوعفت المسافة d بين لوحيه. ماذا يحدث للمجال E؟"
+        },
+        "solution": {
+          "en": "\\(E = \\sigma/\\varepsilon_0\\) stays unchanged while \\(V = Ed\\) and \\(U\\) double.",
+          "ar": "يبقى المجال E ثابتاً بينما يتضاعف الجهد والطاقة."
+        },
+        "hints": [
+          {
+            "en": "Q and σ stay fixed.",
+            "ar": "Q وσ ثابتتان."
+          },
+          {
+            "en": "E = σ/ε₀ has no d.",
+            "ar": "المجال لا يعتمد على d."
+          },
+          {
+            "en": "E is unchanged.",
+            "ar": "يبقى E ثابتاً."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Cylindrical Capacitor",
+              "ar": "المكثف الأسطواني"
+            },
+            "value": {
+              "en": "\\(C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}\\)",
+              "ar": "\\(C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Spherical Capacitor",
+              "ar": "المكثف الكروي"
+            },
+            "value": {
+              "en": "\\(C = 4\\pi\\varepsilon_0\\frac{ab}{b-a}\\)",
+              "ar": "\\(C = 4\\pi\\varepsilon_0\\frac{ab}{b-a}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Isolated Sphere C",
+              "ar": "سعة كرة معزولة"
+            },
+            "value": {
+              "en": "\\(C = 4\\pi\\varepsilon_0 R\\)",
+              "ar": "\\(C = 4\\pi\\varepsilon_0 R\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Electric Energy Density",
+              "ar": "كثافة الطاقة الكهربائية"
+            },
+            "value": {
+              "en": "\\(u_E = \\frac{1}{2}\\kappa\\varepsilon_0 E^2\\)",
+              "ar": "\\(u_E = \\frac{1}{2}\\kappa\\varepsilon_0 E^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Connected Spheres Ratio",
+              "ar": "نسبة الكثافة على كرتين متصلتين"
+            },
+            "value": {
+              "en": "\\(\\sigma_1/\\sigma_2 = R_2/R_1\\)",
+              "ar": "\\(\\sigma_1/\\sigma_2 = R_2/R_1\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "5. DC & RC Circuits",
+            "chapterId": "apphyscem-u5",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "3. Potential & Gradients",
+            "chapterId": "apphyscem-u3",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 10 · Conductors & Capacitance"
+    ],
+    "enabled": true
+  }
+}

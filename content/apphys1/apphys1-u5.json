@@ -1,0 +1,620 @@
+{
+  "id": "apphys1-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Torque & Rotational Dynamics",
+    "ar": "العزم والديناميكا الدورانية والاتزان السكوني"
+  },
+  "railLabel": {
+    "en": "5. Torque & Rotation",
+    "ar": "5. العزم والدوران"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 5",
+      "10–15%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 5 maps linear kinematics and Newton’s laws onto rigid-body rotation: angular kinematics (\\(\\theta, \\omega, \\alpha\\)), torque \\(\\tau = r_{\\perp}F\\), moment of inertia \\(I = \\sum m_i r_i^2\\), parallel-axis theorem, and static equilibrium.</p>",
+          "ar": "<p>تنقل الوحدة الخامسة الكينماتيكا وقوانين نيوتن إلى دوران الأجسام الصلبة: الكينماتيكا الزاوية والعزم وعزم القصور الذاتي ومبرهنة المحور الموازي والاتزان السكوني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Torque, Rotational Inertia & Rotational 2nd Law",
+          "ar": "تعريف · العزم والقصور الدوراني وقانون نيوتن الدوراني"
+        },
+        "body": {
+          "en": "Torque is \\(\\tau = rF\\sin\\theta = r_{\\perp}F\\). Rotational inertia measures mass distribution from the axis: \\(I = \\sum m_i r_i^2\\) (parallel-axis: \\(I = I_{\\text{cm}} + Md^2\\)). Rotational dynamics: \\(\\alpha = \\frac{\\sum \\tau}{I}\\).",
+          "ar": "العزم \\(\\tau = rF\\sin\\theta\\)، وعزم القصور الذاتي \\(I = \\sum m_i r_i^2\\) ومبرهنة المحور الموازي \\(I = I_{\\text{cm}} + Md^2\\)، والتسارع الزاوي \\(\\alpha = \\sum\\tau/I\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Moment of Inertia Coefficient c in I = cMR²",
+          "bars": [
+            {
+              "label": "Solid Sphere (0.4)",
+              "value": 0.4
+            },
+            {
+              "label": "Solid Disk (0.5)",
+              "value": 0.5
+            },
+            {
+              "label": "Hollow Sphere (0.67)",
+              "value": 0.67
+            },
+            {
+              "label": "Thin Hoop (1.0)",
+              "value": 1
+            }
+          ]
+        },
+        "caption": {
+          "en": "Mass placed farther from the rotation axis increases I, making a thin hoop harder to angularly accelerate than a solid sphere of identical M and R.",
+          "ar": "توزيع الكتلة أبعد عن محور الدوران يزيد القصور الدوراني فيجعل الحلقة أصعب في التسارع الزاوي من الكرة المصمتة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Static equilibrium requires BOTH zero net force (\\(\\sum F_x = 0, \\sum F_y = 0\\)) AND zero net torque about ANY chosen pivot (\\(\\sum \\tau = 0\\)). Place your pivot on an unknown hinge force to eliminate it!</p>",
+          "ar": "<p>يتطلب الاتزان السكوني انعدام محصلة القوى وانعدام محصلة العزوم حول أي محور اختياري؛ وضع المحور عند المفصل يلغي قوى المفصل المجهولة فوراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Link Between Linear & Angular Quantities",
+          "ar": "الرابط بين الكميات الخطية والزاوية"
+        },
+        "body": {
+          "en": "<p>For a point at radius \\(r\\) on a rigid wheel (or rolling without slipping): \\(s = r\\theta\\), \\(v_t = r\\omega\\), tangential \\(a_t = r\\alpha\\), while centripetal acceleration remains \\(a_c = r\\omega^2 = v_t^2/r\\).</p>",
+          "ar": "<p>لأي نقطة على بعد r من المحور: \\(v_t = r\\omega\\) و\\(a_t = r\\alpha\\) بينما التسارع المركزي \\(a_c = r\\omega^2\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Torque & Seesaw Equilibrium Lab",
+          "ar": "مختبر العزم والاتزان الدوراني التفاعلي"
+        },
+        "canvasId": "apphys1U5Canvas",
+        "ariaLabel": {
+          "en": "Interactive lever arm torque balance and angular acceleration simulator",
+          "ar": "محاكي تفاعلي لتوازن العزوم والذراع والتسارع الزاوي"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U5DataBtn",
+          "panelId": "apphys1U5DataPanel",
+          "descId": "apphys1U5DataDesc",
+          "rowsId": "apphys1U5DataRows",
+          "caption": {
+            "en": "Applied force, lever arm radius, angle θ, net torque, and angular acceleration",
+            "ar": "القوة المؤثرة وطول الذراع والزاوية والعزم المحصل والتسارع الزاوي"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U5F",
+            "label": {
+              "en": "Force F (N)",
+              "ar": "القوة F (N)"
+            },
+            "min": 5,
+            "max": 50,
+            "value": 20,
+            "step": 5,
+            "valueDisplayId": "apphys1U5FVal",
+            "valueDisplay": "20 N",
+            "ariaLabel": {
+              "en": "Force F (N)",
+              "ar": "القوة F (N)"
+            }
+          },
+          {
+            "id": "apphys1U5R",
+            "label": {
+              "en": "Lever Arm r (m)",
+              "ar": "طول الذراع r (m)"
+            },
+            "min": 0.2,
+            "max": 2,
+            "value": 1,
+            "step": 0.2,
+            "valueDisplayId": "apphys1U5RVal",
+            "valueDisplay": "1.0 m",
+            "ariaLabel": {
+              "en": "Lever Arm r (m)",
+              "ar": "طول الذراع r (m)"
+            }
+          },
+          {
+            "id": "apphys1U5Th",
+            "label": {
+              "en": "Angle θ (°)",
+              "ar": "الزاوية θ (°)"
+            },
+            "min": 15,
+            "max": 90,
+            "value": 90,
+            "step": 15,
+            "valueDisplayId": "apphys1U5ThVal",
+            "valueDisplay": "90°",
+            "ariaLabel": {
+              "en": "Angle θ (°)",
+              "ar": "الزاوية θ (°)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U5Tau",
+            "label": {
+              "en": "Torque τ (N·m)",
+              "ar": "العزم τ"
+            },
+            "value": "20.0 N·m"
+          },
+          {
+            "id": "apphys1U5Alp",
+            "label": {
+              "en": "Angular α (I=4)",
+              "ar": "التسارع الزاوي α"
+            },
+            "value": "5.00 rad/s²"
+          },
+          {
+            "id": "apphys1U5Perp",
+            "label": {
+              "en": "Lever Arm r⊥",
+              "ar": "الذراع العمودي"
+            },
+            "value": "1.00 m"
+          }
+        ],
+        "note": {
+          "en": "Force applied directly along the radius (θ = 0° or 180°) produces ZERO torque regardless of magnitude.",
+          "ar": "القوة المارة بمحور الدوران (زاوية 0° أو 180°) تنتج عزماً يساوي صفراً مهما كبر مقدارها."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Linear Quantity",
+            "Rotational Analog",
+            "Linking Formula"
+          ],
+          "rows": [
+            [
+              "x, v, a",
+              "θ, ω, α",
+              "s=rθ, v=rω, a_t=rα"
+            ],
+            [
+              "Mass m",
+              "Inertia I",
+              "I = Σ m r²"
+            ],
+            [
+              "Force F",
+              "Torque τ",
+              "τ = r F sinθ"
+            ],
+            [
+              "F = ma",
+              "τ = Iα",
+              "a_t = r τ / I"
+            ]
+          ]
+        },
+        "caption": {
+          "en": "One-to-one dictionary between translational and rotational mechanics simplifies every AP Physics 1 derivation.",
+          "ar": "القاموس التناظري المباشر بين الحركة الخطية والدورانية يبسّط جميع اشتقاقات فيزياء AP 1."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When a hanging mass \\(m\\) unwinds a string from a massive pulley (\\(I = \\frac{1}{2}MR^2\\)), the pulley accelerates angularly so tensions on the two sides of a massive pulley are NO LONGER EQUAL.</p>",
+          "ar": "<p>عندما تكون البكرة ذات كتلة وعزم قصور ذاتي فإن الشدين على جانبيها غير متساويين لتوليد عزم محصل يدير البكرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting Center-of-Mass Gravity Torque of a Uniform Beam",
+          "ar": "خطأ شائع · نسيان عزم وزن العارضة المنتظمة عند مركز كتلتها"
+        },
+        "body": {
+          "en": "<p>A uniform beam of length \\(L\\) and mass \\(M\\) has its weight \\(Mg\\) acting at its midpoint \\(L/2\\) from either end—never omit it from torque equilibrium!</p>",
+          "ar": "<p>يؤثر وزن العارضة المنتظمة عند منتصفها \\(L/2\\) ويجب إدخال عزمه دائماً في معادلة الاتزان الدوراني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Parallel-Axis Proof · Rod Pivoted at One End",
+          "ar": "تطبيق المحور الموازي · قضيب يدور حول طرفه"
+        },
+        "body": {
+          "en": "<p>Given \\(I_{\\text{cm}} = \\frac{1}{12}ML^2\\), shifting the axis by \\(d = L/2\\) yields \\(I_{\\text{end}} = \\frac{1}{12}ML^2 + M(L/2)^2 = \\frac{1}{3}ML^2\\).</p>",
+          "ar": "<p>بإزاحة المحور مسافة \\(L/2\\) نجد \\(I_{\\text{end}} = \\frac{1}{12}ML^2 + \\frac{1}{4}ML^2 = \\frac{1}{3}ML^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Massive Pulley Trick",
+          "ar": "استراتيجية · تسارع كتلة تسحب بكرة مصمتة"
+        },
+        "body": {
+          "en": "<p>A solid disk pulley of mass \\(M\\) adds effective linear inertia \\(I/R^2 = \\frac{1}{2}M\\) to the system denominator: \\(a = \\frac{mg}{m + \\frac{1}{2}M}\\).</p>",
+          "ar": "<p>تضيف البكرة القرصية المصمتة كتلة فعالة \\(\\frac{1}{2}M\\) إلى المقام فيصبح التسارع \\(a = mg/(m + 0.5M)\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Standard Moments of Inertia (About COM)",
+          "ar": "عزوم القصور الذاتي القياسية حول مركز الكتلة"
+        },
+        "columns": [
+          {
+            "en": "Rigid Body",
+            "ar": "الجسم الصلب"
+          },
+          {
+            "en": "I_cm",
+            "ar": "عزم القصور حول المركز"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Thin Hoop / Ring",
+              "ar": "حلقة رقيقة"
+            },
+            {
+              "en": "MR²",
+              "ar": "MR²"
+            }
+          ],
+          [
+            {
+              "en": "Solid Cylinder / Disk",
+              "ar": "قرص / أسطوانة مصمتة"
+            },
+            {
+              "en": "(1/2) MR²",
+              "ar": "(1/2) MR²"
+            }
+          ],
+          [
+            {
+              "en": "Solid Sphere",
+              "ar": "كرة مصمتة"
+            },
+            {
+              "en": "(2/5) MR²",
+              "ar": "(2/5) MR²"
+            }
+          ],
+          [
+            {
+              "en": "Uniform Rod (center / end)",
+              "ar": "قضيب منتظم (المركز / الطرف)"
+            },
+            {
+              "en": "(1/12)ML² / (1/3)ML²",
+              "ar": "(1/12)ML² / (1/3)ML²"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Uniform Diving Board Equilibrium",
+          "ar": "مثال محلول 5.1 · اتزان لوح غطس منتظم"
+        },
+        "problem": {
+          "en": "<p>A uniform 4.0 m, 20 kg beam rests on a pivot at its midpoint with a 60 kg diver 1.0 m right of pivot. Where must a 30 kg counterweight sit left of pivot?</p>",
+          "ar": "<p>عارضة منتظمة مرتكزة بمنتصفها عليها غطاس 60 kg على بعد 1.0 m يمين المحور. أين نضع ثقلاً 30 kg يساراً للاتزان؟</p>"
+        },
+        "solution": {
+          "en": "<p>Weight of beam exerts 0 torque at midpoint. Balance: \\(60g(1.0) = 30g(x) \\Rightarrow x = 2.0\\,\\text{m}\\) left of pivot.</p>",
+          "ar": "<p>عزم وزن العارضة صفر عند المنتصف، وبموازنة العزوم نجد \\(x = 2.0\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · Solid Disk Pulley Unwinding",
+          "ar": "مثال محلول 5.2 · تدحرج خيط من بكرة قرصية"
+        },
+        "problem": {
+          "en": "<p>A 2 kg block hangs from a string wrapped around a solid disk pulley (\\(M = 4\\,\\text{kg}, R = 0.2\\,\\text{m}, g = 10\\)). Find block acceleration.</p>",
+          "ar": "<p>كتلة 2 kg معلقة بخيط ملفوف حول بكرة قرصية مصمتة كتلتها 4 kg. أوجد تسارع الكتلة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(a = \\frac{mg}{m + 0.5M} = \\frac{20}{2 + 2} = 5.0\\,\\text{m/s}^2\\).</p>",
+          "ar": "<p>\\(a = 20/(2+2) = 5.0\\,\\text{m/s}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Angular Braking Revolutions",
+          "ar": "مثال محلول 5.3 · عدد دورات التباطؤ الزاوي"
+        },
+        "problem": {
+          "en": "<p>A flywheel spinning at 20 rad/s brakes uniformly at \\(-4\\,\\text{rad/s}^2\\) to rest. Find angular displacement.</p>",
+          "ar": "<p>حدافة تدور بسرعة 20 rad/s تتباطأ بانتظام بمعدل \\(-4\\,\\text{rad/s}^2\\) حتى السكون. أوجد الإزاحة الزاوية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(0 = 20^2 + 2(-4)\\Delta\\theta \\Rightarrow \\Delta\\theta = 50\\,\\text{rad}\\).</p>",
+          "ar": "<p>\\(\\Delta\\theta = 400/8 = 50\\,\\text{rad}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Point-Mass Inertia Calculation",
+          "ar": "مثال محلول 5.4 · عزم القصور الذاتي لكتل نقطية"
+        },
+        "problem": {
+          "en": "<p>Two 2 kg beads sit at 0.5 m and 1.0 m along a massless rod pivoted at 0 m. Find total \\(I\\).</p>",
+          "ar": "<p>خرزتان كتلة كل منهما 2 kg عند 0.5 m و1.0 m من محور الدوران. احسب \\(I\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I = 2(0.5)^2 + 2(1.0)^2 = 0.5 + 2.0 = 2.5\\,\\text{kg}\\cdot\\text{m}^2\\).</p>",
+          "ar": "<p>\\(I = 0.5 + 2.0 = 2.5\\,\\text{kg}\\cdot\\text{m}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 30 N force pulls perpendicular to a 0.40 m wrench. Calculate torque.",
+          "ar": "قوة 30 N تسحب عمودياً على مفتاح طوله 0.40 m. احسب العزم."
+        },
+        "solution": {
+          "en": "\\(\\tau = (0.40)(30)\\sin 90^\\circ = 12.0\\,\\text{N}\\cdot\\text{m}\\).",
+          "ar": "\\(\\tau = 0.40 \\times 30 = 12.0\\,\\text{N}\\cdot\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use τ = rF sinθ.",
+            "ar": "استخدم τ = rF sinθ."
+          },
+          {
+            "en": "Sin 90° = 1.",
+            "ar": "sin 90° = 1."
+          },
+          {
+            "en": "Multiply 0.4 × 30.",
+            "ar": "الناتج 12 N·m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 24 N·m net torque acts on a wheel with \\(I = 6.0\\,\\text{kg}\\cdot\\text{m}^2\\). Find \\(\\alpha\\).",
+          "ar": "عزم محصل 24 N·m يؤثر على عجلة عزم قصورها 6.0. أوجد التسارع الزاوي."
+        },
+        "solution": {
+          "en": "\\(\\alpha = 24 / 6.0 = 4.0\\,\\text{rad/s}^2\\).",
+          "ar": "\\(\\alpha = 24/6.0 = 4.0\\,\\text{rad/s}^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Use α = τ/I.",
+            "ar": "استخدم α = τ/I."
+          },
+          {
+            "en": "Divide 24 by 6.",
+            "ar": "اقسم 24 على 6."
+          },
+          {
+            "en": "Units rad/s^2.",
+            "ar": "الوحدة rad/s^2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Using the parallel-axis theorem, find \\(I\\) of a solid disk (\\(I_{\\text{cm}} = \\frac{1}{2}MR^2\\)) pivoted at its rim.",
+          "ar": "باستخدام مبرهنة المحور الموازي أوجد عزم قصور قرص مصمت حول حافته."
+        },
+        "solution": {
+          "en": "\\(I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2\\).",
+          "ar": "\\(I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Set shift distance d = R.",
+            "ar": "ضع مسافة الإزاحة d = R."
+          },
+          {
+            "en": "Add MR^2 to (1/2)MR^2.",
+            "ar": "اجمع MR^2 إلى (1/2)MR^2."
+          },
+          {
+            "en": "Obtain (3/2)MR^2.",
+            "ar": "الناتج (3/2)MR^2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 0.5 m radius wheel spins at 10 rad/s. Find tangential speed of its rim.",
+          "ar": "عجلة نصف قطرها 0.5 m تدور بسرعة 10 rad/s. أوجد السرعة المماسية لحافتها."
+        },
+        "solution": {
+          "en": "\\(v_t = r\\omega = (0.5)(10) = 5.0\\,\\text{m/s}\\).",
+          "ar": "\\(v_t = 0.5 \\times 10 = 5.0\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use v = rω.",
+            "ar": "استخدم v = rω."
+          },
+          {
+            "en": "Multiply 0.5 × 10.",
+            "ar": "اضرب 0.5 × 10."
+          },
+          {
+            "en": "Result 5.0 m/s.",
+            "ar": "الناتج 5.0 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is a door handle mounted far from the hinges?",
+          "ar": "لماذا يُركّب مقبض الباب بعيداً عن المفصلات؟"
+        },
+        "solution": {
+          "en": "Maximizing lever arm \\(r\\) achieves the required opening torque \\(\\tau = rF\\) with the smallest applied force \\(F\\).",
+          "ar": "لتعظيم طول ذراع العزم r مما يقلل القوة اللازمة لفتح الباب."
+        },
+        "hints": [
+          {
+            "en": "Recall τ = rF.",
+            "ar": "تذكر τ = rF."
+          },
+          {
+            "en": "Larger r needs smaller F.",
+            "ar": "كلما كبر r قلت القوة F."
+          },
+          {
+            "en": "Explain torque advantage.",
+            "ar": "وضّح الفائدة الميكانيكية."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Torque",
+              "ar": "العزم"
+            },
+            "value": {
+              "en": "\\(\\tau = rF\\sin\\theta\\)",
+              "ar": "\\(\\tau = rF\\sin\\theta\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rotational 2nd Law",
+              "ar": "نيوتن الثاني الدوراني"
+            },
+            "value": {
+              "en": "\\(\\alpha = \\sum\\tau / I\\)",
+              "ar": "\\(\\alpha = \\sum\\tau / I\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Parallel-Axis Theorem",
+              "ar": "مبرهنة المحور الموازي"
+            },
+            "value": {
+              "en": "\\(I = I_{\\text{cm}} + Md^2\\)",
+              "ar": "\\(I = I_{\\text{cm}} + Md^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Static Equilibrium",
+              "ar": "الاتزان السكوني"
+            },
+            "value": {
+              "en": "\\(\\sum F = 0\\) AND \\(\\sum\\tau = 0\\)",
+              "ar": "محصلة القوى = 0 ومحصلة العزوم = 0"
+            }
+          },
+          {
+            "label": {
+              "en": "Angular Kinematics",
+              "ar": "الكينماتيكا الزاوية"
+            },
+            "value": {
+              "en": "\\(\\omega = \\omega_0 + \\alpha t\\), \\(\\Delta\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2\\)",
+              "ar": "\\(\\omega = \\omega_0 + \\alpha t\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Rolling & Ang. Mom.",
+            "chapterId": "apphys1-u6",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "4. Momentum",
+            "chapterId": "apphys1-u4",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 5 · Torque and Rotational Dynamics"
+    ],
+    "enabled": true
+  }
+}

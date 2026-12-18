@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: apphys2
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/apphys2/"
+enAltPath: "/apphys2/"
+arAltPath: "/ar/apphys2/"
+title: "AP Physics 2 (Algebra-Based) · Revised 2025–2026 CED Syllabus & Bank · ClipSAT"
+description: "Master AP Physics 2 with 8 bilingual chapters covering CED Units 9–15, interactive labs, 1,344+ verified MCQs & FRQs, equations sheet, worksheets, and 20 full exams."
+keywords: "AP Physics 2, College Board 2025 CED, Thermodynamics, Circuits, Magnetism, Optics, Modern Physics, AP Physics 2 FRQ"
+---
+{% set trackData = migratedContent.apphys2 %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'apphys2-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '⚡' %}
+{% set testGeneratorId = 'apphys2-testgen' %}
+{% set downloadsId = 'apphys2-downloads' %}
+<main id="view-apphys2" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'apphys2-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'apphys2-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

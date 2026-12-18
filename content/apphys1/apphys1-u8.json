@@ -1,0 +1,607 @@
+{
+  "id": "apphys1-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Fluids: Pressure, Buoyancy & Bernoulli",
+    "ar": "الموائع: الضغط الهيدروستاتيكي والطفو وبرنولي"
+  },
+  "railLabel": {
+    "en": "8. Fluids (2025 CED)",
+    "ar": "8. الموائع (منهج 2025)"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 8",
+      "10–15%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Newly incorporated into AP Physics 1 in the 2025–2026 College Board CED (10–15%), Unit 8 covers density, hydrostatic pressure \\(P = P_0 + \\rho gh\\), Archimedes’ buoyant force, continuity \\(A_1 v_1 = A_2 v_2\\), Bernoulli’s equation, and Torricelli efflux.</p>",
+          "ar": "<p>أُدرجت الوحدة الثامنة حديثاً في منهج AP Physics 1 المحدث 2025–2026 (10–15%)، وتغطي الكثافة والضغط الهيدروستاتيكي وقوة الطفو لأرخميدس ومعادلة الاستمرارية ومعادلة برنولي وتوريشيلي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Hydrostatics, Buoyancy & Ideal Fluid Dynamics",
+          "ar": "تعريف · الهيدروستاتيكا والطفو وديناميكا الموائع المثالية"
+        },
+        "body": {
+          "en": "Hydrostatic pressure: \\(P = P_0 + \\rho gh\\). Buoyant force: \\(F_B = \\rho_{\\text{fluid}} V_{\\text{sub}} g\\). Continuity: \\(A_1 v_1 = A_2 v_2\\). Bernoulli: \\(P_1 + \\rho gy_1 + \\frac{1}{2}\\rho v_1^2 = P_2 + \\rho gy_2 + \\frac{1}{2}\\rho v_2^2\\).",
+          "ar": "الضغط \\(P = P_0 + \\rho gh\\)، وقوة الطفو \\(F_B = \\rho_{\\text{fluid}} V_{\\text{sub}} g\\)، والاستمرارية \\(A_1v_1=A_2v_2\\)، وبرنولي لحفظ الطاقة لكل وحدة حجم."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Absolute Pressure in Water vs Depth h (P0 = 101 kPa)",
+          "xl": [
+            0,
+            20
+          ],
+          "yl": [
+            90,
+            320
+          ],
+          "fns": [
+            {
+              "expr": "101 + 9.8*x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              101
+            ],
+            [
+              10,
+              199
+            ],
+            [
+              20,
+              297
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Every 10.3 m of freshwater depth adds approximately 1 atmosphere (101 kPa) of gauge pressure, independent of container shape.",
+          "ar": "كل 10.3 m عمقاً في الماء العذب يضيف نحو ضغط جوي واحد بصرف النظر عن شكل الوعاء."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For a freely floating object, buoyant force equals weight (\\(\\rho_{\\text{fluid}} V_{\\text{sub}} g = \\rho_{\\text{obj}} V_{\\text{obj}} g\\)), so the submerged fraction equals the density ratio \\(V_{\\text{sub}}/V_{\\text{obj}} = \\rho_{\\text{obj}}/\\rho_{\\text{fluid}}\\).</p>",
+          "ar": "<p>للجسم الطافي تتعادل قوة الطفو مع الوزن، فيكون الكسر المغمور مساوياً لنسبة كثافة الجسم إلى كثافة السائل.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Bernoulli Energy Conservation & Torricelli Speed",
+          "ar": "حفظ الطاقة لبرنولي وسرعة توريشيلي"
+        },
+        "body": {
+          "en": "<p>Bernoulli’s equation is conservation of energy per unit volume. Where a horizontal pipe narrows, fluid speeds up (continuity) so static pressure DROPS. Water exiting a tank hole depth \\(h\\) below an open surface exits at \\(v = \\sqrt{2gh}\\).</p>",
+          "ar": "<p>معادلة برنولي تمثل حفظ الطاقة لكل وحدة حجم؛ وعندما يضيق الأنبوب تزداد السرعة وينخفض الضغط، وسرعة التدفق من ثقب بعمق h هي \\(\\sqrt{2gh}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Venturi Pipe & Buoyancy Lab",
+          "ar": "مختبر أنبوب فنتوري والطفو التفاعلي"
+        },
+        "canvasId": "apphys1U8Canvas",
+        "ariaLabel": {
+          "en": "Interactive Bernoulli Venturi pipe fluid speed and pressure drop simulator",
+          "ar": "محاكي تفاعلي لأنبوب فنتوري ومعادلة الاستمرارية وبرنولي"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U8DataBtn",
+          "panelId": "apphys1U8DataPanel",
+          "descId": "apphys1U8DataDesc",
+          "rowsId": "apphys1U8DataRows",
+          "caption": {
+            "en": "Pipe diameter ratio, inlet speed, throat speed, and Venturi pressure drop ΔP",
+            "ar": "نسبة قطري الأنبوب وسرعة الدخول والسرعة في الاختناق وهبوط الضغط"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U8R",
+            "label": {
+              "en": "Radius Ratio r1 / r2",
+              "ar": "نسبة نصفي القطر r1/r2"
+            },
+            "min": 1,
+            "max": 3,
+            "value": 2,
+            "step": 0.25,
+            "valueDisplayId": "apphys1U8RVal",
+            "valueDisplay": "2.0×",
+            "ariaLabel": {
+              "en": "Radius Ratio r1 / r2",
+              "ar": "نسبة نصفي القطر r1/r2"
+            }
+          },
+          {
+            "id": "apphys1U8V1",
+            "label": {
+              "en": "Inlet Speed v1 (m/s)",
+              "ar": "سرعة الدخول v1"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "apphys1U8V1Val",
+            "valueDisplay": "2.0 m/s",
+            "ariaLabel": {
+              "en": "Inlet Speed v1 (m/s)",
+              "ar": "سرعة الدخول v1"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U8V2",
+            "label": {
+              "en": "Throat Speed v2",
+              "ar": "السرعة بالاختناق v2"
+            },
+            "value": "8.0 m/s"
+          },
+          {
+            "id": "apphys1U8DP",
+            "label": {
+              "en": "Pressure Drop ΔP",
+              "ar": "هبوط الضغط ΔP"
+            },
+            "value": "30.0 kPa"
+          },
+          {
+            "id": "apphys1U8Q",
+            "label": {
+              "en": "Volume Flow Rate",
+              "ar": "معدل التدفق الحجمي"
+            },
+            "value": "Conserved A1v1"
+          }
+        ],
+        "note": {
+          "en": "Halving pipe radius quarters cross-sectional area A = πr², multiplying fluid speed by 4× and dynamic pressure by 16×!",
+          "ar": "تنصيف نصف قطر الأنبوب يخفض المساحة للربع فيضاعف السرعة 4 مرات!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Submerged Fraction (%) in Water (1000 kg/m³)",
+          "bars": [
+            {
+              "label": "Wood (600)",
+              "value": 60
+            },
+            {
+              "label": "Ice (917)",
+              "value": 92
+            },
+            {
+              "label": "Aluminum (2700)",
+              "value": 100
+            }
+          ]
+        },
+        "caption": {
+          "en": "Objects denser than water sink (100% submerged, F_B < mg); floating wood and ice displace water weight equal to their own weight.",
+          "ar": "الأجسام الأكثر كثافة من الماء تغوص كلياً بينما يزيح الجسم الطافي وزناً من الماء يساوي وزنه."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A fully submerged rock experiences the SAME buoyant force at depth 2 m as at depth 20 m (in an incompressible fluid) because buoyant force equals the pressure DIFFERENCE between bottom and top, which depends only on height of the object, not depth.</p>",
+          "ar": "<p>تتلقى صخرة مغمورة كلياً نفس قوة الطفو على عمق 2 m أو 20 m لأن الطفو يعتمد على فرق الضغط بين أسفلها وأعلاها فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Floating Object Buoyant Force Equals Weight, NOT ρ_fluid V_total g",
+          "ar": "خطأ شائع · قوة الطفو لجسم طافٍ تستخدم الحجم المغمور فقط وليس الكلي"
+        },
+        "body": {
+          "en": "<p>Always use \\(V_{\\text{sub}}\\) (volume displaced), NOT total object volume, for floating objects—and remember a scale under a beaker of water READS HIGHER by \\(F_B\\) when you suspend a submerged metal block in the water!</p>",
+          "ar": "<p>استخدم الحجم المغمور فقط في قوة الطفو، وتذكر أن الميزان تحت الكأس يزداد قراءة بمقدار قوة الطفو عند غمر كتلة معلقة في الماء.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Why Melting Floating Ice Does NOT Raise Water Level",
+          "ar": "لماذا لا يرفع ذوبان جليد طافٍ مستوى الماء"
+        },
+        "body": {
+          "en": "<p>Floating ice displaces water whose weight equals the ice’s weight; when melted, the ice becomes water of that EXACT same volume, keeping the water level unchanged.</p>",
+          "ar": "<p>يزيح الجليد الطافي حجماً من الماء يساوي وزنه، وعند ذوبانه يشغل نفس الحجم تماماً فلا يتغير منسوب الماء.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Continuity Scales With r²",
+          "ar": "استراتيجية · معادلة الاستمرارية تتناسب مع مربع نصف القطر"
+        },
+        "body": {
+          "en": "<p>Since \\(A = \\pi r^2\\), \\(v_2 = v_1 (r_1/r_2)^2 = v_1 (d_1/d_2)^2\\). Never forget to square diameter/radius ratios!</p>",
+          "ar": "<p>بما أن المساحة \\(\\pi r^2\\) لا تنسَ أبداً تربيع نسبة القطر أو نصف القطر عند حساب السرعة!</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Buoyancy Cases Summary",
+          "ar": "ملخص حالات الطفو والغوص"
+        },
+        "columns": [
+          {
+            "en": "Condition",
+            "ar": "الشرط"
+          },
+          {
+            "en": "Outcome",
+            "ar": "النتيجة"
+          },
+          {
+            "en": "Buoyant Force",
+            "ar": "قوة الطفو"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "ρ_obj < ρ_fluid",
+              "ar": "كثافة الجسم أقل"
+            },
+            {
+              "en": "Floats partially submerged",
+              "ar": "يطفو جزئياً"
+            },
+            {
+              "en": "F_B = mg (V_sub/V = ρ_obj/ρ_f)",
+              "ar": "تعادل الوزن"
+            }
+          ],
+          [
+            {
+              "en": "ρ_obj = ρ_fluid",
+              "ar": "متساويتا الكثافة"
+            },
+            {
+              "en": "Neutrally buoyant",
+              "ar": "متعادل معلق"
+            },
+            {
+              "en": "F_B = mg (100% submerged)",
+              "ar": "تعادل الوزن"
+            }
+          ],
+          [
+            {
+              "en": "ρ_obj > ρ_fluid",
+              "ar": "كثافة الجسم أكبر"
+            },
+            {
+              "en": "Sinks to bottom",
+              "ar": "يغوص للقاع"
+            },
+            {
+              "en": "F_B = ρ_f V_obj g < mg",
+              "ar": "أقل من الوزن"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · Submerged Block Apparent Weight",
+          "ar": "مثال محلول 8.1 · الوزن الظاهري لجسم مغمور"
+        },
+        "problem": {
+          "en": "<p>A 5.0 kg aluminum block (\\(V = 0.0020\\,\\text{m}^3\\)) hangs fully submerged in water (\\(\\rho = 1000, g = 10\\)). Find string tension.</p>",
+          "ar": "<p>كتلة ألومنيوم 5.0 kg وحجمها 0.0020 m³ مغمورة كلياً بالماء. أوجد شد الخيط.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(F_B = (1000)(0.0020)(10) = 20\\,\\text{N}\\); \\(T = mg - F_B = 50 - 20 = 30\\,\\text{N}\\).</p>",
+          "ar": "<p>قوة الطفو 20 N فيكون الشد الظاهري \\(50 - 20 = 30\\,\\text{N}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Venturi Pressure Drop",
+          "ar": "مثال محلول 8.2 · هبوط الضغط في أنبوب فنتوري"
+        },
+        "problem": {
+          "en": "<p>Water (\\(\\rho = 1000\\)) flows at 2.0 m/s in a horizontal pipe of radius 4 cm and enters a 2 cm radius section at pressure \\(P_1 = 150\\,\\text{kPa}\\). Find \\(v_2\\) and \\(P_2\\).</p>",
+          "ar": "<p>يتدفق الماء بسرعة 2.0 m/s في أنبوب نصف قطره 4 cm ثم يضيق إلى 2 cm عند ضغط 150 kPa. أوجد السرعة والضغط الجديدين.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v_2 = 2.0(4/2)^2 = 8.0\\,\\text{m/s}\\); \\(P_2 = 150{,}000 + 500(4 - 64) = 120{,}000\\,\\text{Pa} = 120\\,\\text{kPa}\\).</p>",
+          "ar": "<p>السرعة الجديدة 8.0 m/s والضغط ينخفض إلى 120 kPa.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Torricelli Water Stream Range",
+          "ar": "مثال محلول 8.3 · مدى تيار ماء خارج من خزان"
+        },
+        "problem": {
+          "en": "<p>A wide open water tank sits on a table; a tiny hole is 0.80 m below the water surface and 1.25 m above the floor (\\(g=10\\)). Find horizontal landing distance.</p>",
+          "ar": "<p>خزان ماء مفتوح به ثقب صغير على عمق 0.80 m تحت السطح وارتفاع 1.25 m فوق الأرض. أوجد المدى الأفقي للماء.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v = \\sqrt{2(10)(0.80)} = 4.0\\,\\text{m/s}\\); \\(t = \\sqrt{2(1.25)/10} = 0.50\\,\\text{s} \\Rightarrow x = 4.0(0.50) = 2.0\\,\\text{m}\\).</p>",
+          "ar": "<p>سرعة الخروج 4.0 m/s وزمن السقوط 0.50 s فالمدى الأفقي 2.0 m.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · Hydraulic Lift Force Multiplication",
+          "ar": "مثال محلول 8.4 · مضاعفة القوة في المكبس الهيدروليكي"
+        },
+        "problem": {
+          "en": "<p>A hydraulic press has pistons of areas \\(0.02\\,\\text{m}^2\\) and \\(0.50\\,\\text{m}^2\\). What input force lifts a 10,000 N car?</p>",
+          "ar": "<p>مكبس هيدروليكي مساحتا مكبسيه 0.02 و0.50 m². ما القوة اللازمة لرفع سيارة وزنها 10,000 N؟</p>"
+        },
+        "solution": {
+          "en": "<p>Pascal’s Principle: \\(F_1/A_1 = F_2/A_2 \\Rightarrow F_1 = 10{,}000(0.02/0.50) = 400\\,\\text{N}\\).</p>",
+          "ar": "<p>بمبدأ باسكال \\(F_1 = 10000 \\times (0.02/0.50) = 400\\,\\text{N}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate the gauge pressure at a depth of 15 m in freshwater (\\(\\rho = 1000, g = 10\\)).",
+          "ar": "احسب الضغط المقياسي على عمق 15 m في الماء العذب."
+        },
+        "solution": {
+          "en": "\\(P_{\\text{gauge}} = \\rho gh = (1000)(10)(15) = 1.5\\times 10^5\\,\\text{Pa} = 150\\,\\text{kPa}\\).",
+          "ar": "\\(P_{\\text{gauge}} = 150\\,\\text{kPa}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use P_gauge = ρgh.",
+            "ar": "استخدم ρgh."
+          },
+          {
+            "en": "Multiply 1000 × 10 × 15.",
+            "ar": "اضرب القيم."
+          },
+          {
+            "en": "Convert to 150 kPa.",
+            "ar": "الناتج 150 kPa."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A wooden raft of density \\(750\\,\\text{kg/m}^3\\) floats in freshwater. What percent of its volume is submerged?",
+          "ar": "طوف خشبي كثافته 750 يطفو في ماء عذب. ما نسبة حجمه المغمور؟"
+        },
+        "solution": {
+          "en": "\\(V_{\\text{sub}}/V = 750/1000 = 75\\%\\).",
+          "ar": "نسبة الحجم المغمور 75%."
+        },
+        "hints": [
+          {
+            "en": "Use density ratio ρ_obj/ρ_water.",
+            "ar": "اقسم كثافة الجسم على كثافة الماء."
+          },
+          {
+            "en": "Compute 750 / 1000.",
+            "ar": "احسب 750/1000."
+          },
+          {
+            "en": "Express as 75%.",
+            "ar": "الناتج 75%."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If water speed doubles inside a horizontal pipe, does static pressure increase or decrease?",
+          "ar": "إذا تضاعفت سرعة الماء داخل أنبوب أفقي فهل يزداد الضغط أم ينخفض؟"
+        },
+        "solution": {
+          "en": "Static pressure decreases according to Bernoulli’s equation (\\(P + \\frac{1}{2}\\rho v^2 = \\text{const}\\)).",
+          "ar": "ينخفض الضغط الساكن وفق معادلة برنولي."
+        },
+        "hints": [
+          {
+            "en": "Write horizontal Bernoulli.",
+            "ar": "اكتب برنولي الأفقي."
+          },
+          {
+            "en": "Higher v raises (1/2)ρv^2.",
+            "ar": "زيادة السرعة ترفع الطاقة الحركية الحجمية."
+          },
+          {
+            "en": "So P must drop.",
+            "ar": "إذن ينخفض الضغط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does the buoyant force on a floating boat change when it sails from freshwater into denser saltwater?",
+          "ar": "كيف تتغير قوة الطفو على قارب طافٍ عند انتقاله من ماء عذب إلى ماء مالح؟"
+        },
+        "solution": {
+          "en": "Buoyant force stays EQUAL to the boat’s unchanged weight (though the boat rides higher, displacing less volume of denser saltwater).",
+          "ar": "تبقى قوة الطفو ثابتة مساوية لوزن القارب بينما يقل الحجم المغمور في الماء المالح."
+        },
+        "hints": [
+          {
+            "en": "Boat floats in both waters.",
+            "ar": "القارب يطفو في الحالتين."
+          },
+          {
+            "en": "Floating -> FB = mg.",
+            "ar": "الطافي يحقق FB = mg."
+          },
+          {
+            "en": "Only V_sub decreases.",
+            "ar": "الحجم المغمور فقط يقل."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A pipe of diameter 6 cm carries water at 1.0 m/s into a 3 cm nozzle. Find exit speed.",
+          "ar": "أنبوب قطره 6 cm يحمل ماءً بسرعة 1.0 m/s إلى فوهة قطرها 3 cm. أوجد سرعة الخروج."
+        },
+        "solution": {
+          "en": "\\(v_2 = 1.0(6/3)^2 = 4.0\\,\\text{m/s}\\).",
+          "ar": "\\(v_2 = 1.0 \\times 4 = 4.0\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use A1v1 = A2v2.",
+            "ar": "استخدم الاستمرارية."
+          },
+          {
+            "en": "Square diameter ratio (6/3)^2 = 4.",
+            "ar": "ربع نسبة القطرين."
+          },
+          {
+            "en": "Result 4.0 m/s.",
+            "ar": "الناتج 4.0 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Hydrostatic Pressure",
+              "ar": "الضغط الهيدروستاتيكي"
+            },
+            "value": {
+              "en": "\\(P = P_0 + \\rho gh\\)",
+              "ar": "\\(P = P_0 + \\rho gh\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Buoyant Force",
+              "ar": "قوة الطفو لأرخميدس"
+            },
+            "value": {
+              "en": "\\(F_B = \\rho_{\\text{fluid}} V_{\\text{sub}} g\\)",
+              "ar": "\\(F_B = \\rho_f V_{\\text{sub}} g\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Continuity Equation",
+              "ar": "معادلة الاستمرارية"
+            },
+            "value": {
+              "en": "\\(A_1 v_1 = A_2 v_2\\)",
+              "ar": "\\(A_1 v_1 = A_2 v_2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Bernoulli Equation",
+              "ar": "معادلة برنولي"
+            },
+            "value": {
+              "en": "\\(P + \\rho gy + \\frac{1}{2}\\rho v^2 = \\text{const}\\)",
+              "ar": "\\(P + \\rho gy + \\frac{1}{2}\\rho v^2 = \\text{const}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Torricelli Efflux",
+              "ar": "سرعة توريشيلي"
+            },
+            "value": {
+              "en": "\\(v = \\sqrt{2gh}\\) from open tank depth \\(h\\)",
+              "ar": "\\(v = \\sqrt{2gh}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Kinematics",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "7. Oscillations",
+            "chapterId": "apphys1-u7",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8 · Fluids"
+    ],
+    "enabled": true
+  }
+}

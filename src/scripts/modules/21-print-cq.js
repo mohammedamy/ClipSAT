@@ -16,6 +16,8 @@
     tahsili: 'SAAT Tahsili Math', tahphys: 'SAAT Tahsili Physics', tahchem: 'SAAT Tahsili Chemistry', tahbio: 'SAAT Tahsili Biology',
     pgat: 'Post-Graduate Qudrat (PGAT)', pgatv: 'Post-Graduate Qudrat Verbal', gaten: 'English GAT & SAAT',
     apab: 'AP Calculus AB', apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
+    apchem: 'AP Chemistry', apbio: 'AP Biology', apphys1: 'AP Physics 1', apphys2: 'AP Physics 2',
+    apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism',
     igcse: 'Cambridge IGCSE 0580', edexcel: 'Pearson Edexcel IGCSE Math', addmath: 'Additional Mathematics (0606/4PM1)',
     aslevel: 'AS Level Mathematics', a2level: 'A2 Level Mathematics',
     ibsl: 'IB Math SL (AA/AI)', ibhl: 'IB Math HL (AA/AI)',

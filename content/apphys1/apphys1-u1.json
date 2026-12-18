@@ -1,0 +1,711 @@
+{
+  "id": "apphys1-u1",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Kinematics & Projectile Motion",
+    "ar": "الكينماتيكا وحركة المقذوفات"
+  },
+  "railLabel": {
+    "en": "1. Kinematics",
+    "ar": "1. الكينماتيكا"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 1",
+      "10–15%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 1 analyzes 1D and 2D translational motion via vector displacement, velocity/acceleration graphs, constant-acceleration kinematics equations, relative velocity, and independent horizontal/vertical projectile components.</p>",
+          "ar": "<p>تحلل الوحدة الأولى الحركة الانتقالية في بعد وبعدين عبر الإزاحة المتجهة ورسوم السرعة والتسارع ومعادلات التسارع الثابت والحركة النسبية والمقذوفات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Motion Graph Slopes & Areas",
+          "ar": "تعريف · ميول ومساحات رسوم الحركة"
+        },
+        "body": {
+          "en": "Slope of \\(x(t)\\) is velocity \\(v\\); slope of \\(v(t)\\) is acceleration \\(a\\). Signed area under \\(v(t)\\) is displacement \\(\\Delta x\\); signed area under \\(a(t)\\) is velocity change \\(\\Delta v\\).",
+          "ar": "ميل منحنى الموضع هو السرعة وميل منحنى السرعة هو التسارع؛ المساحة تحت منحنى السرعة هي الإزاحة وتحت التسارع هي التغير في السرعة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Projectile Trajectory y(x) (v0=20 m/s, θ=45°, g=10)",
+          "xl": [
+            0,
+            42
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "fns": [
+            {
+              "expr": "x - 0.025*x*x",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              20,
+              10
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        },
+        "caption": {
+          "en": "With negligible air resistance, horizontal velocity stays constant while vertical velocity undergoes uniform downward acceleration g.",
+          "ar": "مع إهمال مقاومة الهواء تبقى السرعة الأفقية ثابتة بينما تتسارع الرأسية لأسفل بانتظام."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>The three AP constant-acceleration equations apply ONLY when acceleration is constant: \\(v_x = v_{x0} + a_x t\\), \\(x = x_0 + v_{x0}t + \\frac{1}{2}a_x t^2\\), and \\(v_x^2 = v_{x0}^2 + 2a_x(x - x_0)\\).</p>",
+          "ar": "<p>تُطبّق معادلات الحركة الثلاث فقط عندما يكون التسارع ثابتاً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Projectile Independence Principle",
+          "ar": "مبدأ استقلالية مركبتي المقذوف"
+        },
+        "body": {
+          "en": "<p>A ball launched horizontally from height \\(h\\) hits level ground at the exact same instant \\(t = \\sqrt{2h/g}\\) as an identical ball dropped from rest from height \\(h\\).</p>",
+          "ar": "<p>تصل كرة مقذوفة أفقياً من ارتفاع h إلى الأرض في نفس اللحظة تماماً التي تصل فيها كرة ساقطة من السكون من نفس الارتفاع.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive 2D Projectile Motion Lab",
+          "ar": "مختبر حركة المقذوفات التفاعلي"
+        },
+        "canvasId": "apphys1U1Canvas",
+        "ariaLabel": {
+          "en": "Interactive projectile motion launch speed and angle trajectory simulator",
+          "ar": "محاكي تفاعلي لحركة المقذوفات وزاوية الإطلاق والمدى"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U1DataBtn",
+          "panelId": "apphys1U1DataPanel",
+          "descId": "apphys1U1DataDesc",
+          "rowsId": "apphys1U1DataRows",
+          "caption": {
+            "en": "Launch speed v0, angle θ, flight time, peak height, and horizontal range",
+            "ar": "سرعة الإطلاق والزاوية وزمن الطيران وأقصى ارتفاع والمدى الأفقي"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U1V",
+            "label": {
+              "en": "Launch Speed v0 (m/s)",
+              "ar": "السرعة الابتدائية (m/s)"
+            },
+            "min": 10,
+            "max": 40,
+            "value": 20,
+            "step": 2,
+            "valueDisplayId": "apphys1U1VVal",
+            "valueDisplay": "20 m/s",
+            "ariaLabel": {
+              "en": "Launch Speed v0 (m/s)",
+              "ar": "السرعة الابتدائية (m/s)"
+            }
+          },
+          {
+            "id": "apphys1U1A",
+            "label": {
+              "en": "Launch Angle θ (°)",
+              "ar": "زاوية الإطلاق (°)"
+            },
+            "min": 15,
+            "max": 75,
+            "value": 45,
+            "step": 5,
+            "valueDisplayId": "apphys1U1AVal",
+            "valueDisplay": "45°",
+            "ariaLabel": {
+              "en": "Launch Angle θ (°)",
+              "ar": "زاوية الإطلاق (°)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U1T",
+            "label": {
+              "en": "Time of Flight",
+              "ar": "زمن الطيران"
+            },
+            "value": "2.88 s"
+          },
+          {
+            "id": "apphys1U1H",
+            "label": {
+              "en": "Max Height",
+              "ar": "أقصى ارتفاع"
+            },
+            "value": "10.2 m"
+          },
+          {
+            "id": "apphys1U1R",
+            "label": {
+              "en": "Horizontal Range",
+              "ar": "المدى الأفقي"
+            },
+            "value": "40.8 m"
+          }
+        ],
+        "note": {
+          "en": "Verify that complementary angles (e.g., 30° and 60°) yield identical horizontal range on level ground.",
+          "ar": "تحقق من أن الزوايا المتتامة مثل 30° و60° تعطي نفس المدى الأفقي على أرض مستوية."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Velocity-Time Graph: Constant Acceleration + Reverse",
+          "xl": [
+            0,
+            8
+          ],
+          "yl": [
+            -6,
+            10
+          ],
+          "fns": [
+            {
+              "expr": "8 - 2*x",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              8
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              8,
+              -8
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Crossing v = 0 at t = 4 s marks the turning point; net displacement over [0, 8 s] equals zero because positive and negative areas cancel.",
+          "ar": "تقاطع السرعة مع الصفر يحدد نقطة الانعكاس، وتلغي المساحتان الموجبة والسالبة بعضهما."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Speeding up occurs whenever velocity and acceleration share the SAME sign (both + or both -); slowing down occurs whenever \\(v\\) and \\(a\\) have OPPOSITE signs.</p>",
+          "ar": "<p>تزداد السرعة العددية عندما تتفق إشارتا السرعة والتسارع، وتتناقص عندما تختلفان.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Acceleration at Projectile Apex Is NOT Zero",
+          "ar": "خطأ شائع · التسارع عند قمة المقذوف لا يساوي صفراً"
+        },
+        "body": {
+          "en": "<p>At the highest point of a projectile trajectory, \\(v_y = 0\\) instantaneously, but acceleration remains \\(a_y = -g = -9.8\\,\\text{m/s}^2\\) downward!</p>",
+          "ar": "<p>عند أعلى نقطة في مسار المقذوف تنعدم السرعة الرأسية لحظياً، لكن التسارع يبقى \\(-g\\) لأسفل طوال المسار.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Linearization of Free-Fall Data",
+          "ar": "التمثيل الخطي لبيانات السقوط الحر"
+        },
+        "body": {
+          "en": "<p>Because \\(h = \\frac{1}{2}g t^2\\), plotting height \\(h\\) versus \\(t^2\\) produces a straight line through the origin with slope \\(m = \\frac{1}{2}g\\), so experimental \\(g = 2 \\times \\text{slope}\\).</p>",
+          "ar": "<p>رسم الارتفاع h مقابل مربع الزمن \\(t^2\\) يعطي خطاً مستقيماً ميله \\(\\frac{1}{2}g\\) مما يتيح إيجاد \\(g = 2\\times\\text{slope}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Use g ≈ 10 m/s² When Permitted",
+          "ar": "استراتيجية · استخدام g = 9.8 أو 10 m/s²"
+        },
+        "body": {
+          "en": "<p>College Board accepts \\(g = 9.8\\,\\text{m/s}^2\\) or \\(10\\,\\text{m/s}^2\\) on AP Physics 1; for quick MCQ checks, \\(g = 10\\) makes mental kinematics instantaneous.</p>",
+          "ar": "<p>يسمح مجلس الكليات باستخدام 9.8 أو 10؛ واستخدام 10 يسرّع التحقق الذهني في أسئلة الاختيار من متعدد.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Kinematic Variable & Graph Translation",
+          "ar": "ترجمة متغيرات الحركة والرسوم البيانية"
+        },
+        "columns": [
+          {
+            "en": "Graph",
+            "ar": "الرسم البياني"
+          },
+          {
+            "en": "Slope Gives",
+            "ar": "الميل يعطي"
+          },
+          {
+            "en": "Area Under Curve Gives",
+            "ar": "المساحة تعطي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "x vs t",
+              "ar": "الموضع مقابل الزمن"
+            },
+            {
+              "en": "Velocity v",
+              "ar": "السرعة v"
+            },
+            {
+              "en": "Not physically meaningful",
+              "ar": "ليس لها معنى فيزيائي"
+            }
+          ],
+          [
+            {
+              "en": "v vs t",
+              "ar": "السرعة مقابل الزمن"
+            },
+            {
+              "en": "Acceleration a",
+              "ar": "التسارع a"
+            },
+            {
+              "en": "Displacement Δx",
+              "ar": "الإزاحة Δx"
+            }
+          ],
+          [
+            {
+              "en": "a vs t",
+              "ar": "التسارع مقابل الزمن"
+            },
+            {
+              "en": "Jerk",
+              "ar": "معدل تغير التسارع"
+            },
+            {
+              "en": "Change in velocity Δv",
+              "ar": "التغير في السرعة Δv"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 · Stopping Distance Scaling",
+          "ar": "مثال محلول 1.1 · تناسب مسافة التوقف"
+        },
+        "problem": {
+          "en": "<p>A car moving at speed \\(v\\) brakes to rest in distance \\(d\\) with constant deceleration. What stopping distance is required at speed \\(3v\\)?</p>",
+          "ar": "<p>تتوقف سيارة سرعتها v خلال مسافة d بتباطؤ ثابت. كم تكون مسافة التوقف عند سرعة 3v؟</p>"
+        },
+        "solution": {
+          "en": "<p>From \\(0 = v^2 - 2ad \\Rightarrow d = v^2/(2a) \\propto v^2\\). Tripling speed multiplies stopping distance by \\(3^2 = 9d\\).</p>",
+          "ar": "<p>بما أن مسافة التوقف تتناسب مع مربع السرعة فإن مضاعفة السرعة 3 مرات تضاعف المسافة 9 مرات (9d).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 · Cliff Horizontal Projectile",
+          "ar": "مثال محلول 1.2 · مقذوف أفقي من جرف"
+        },
+        "problem": {
+          "en": "<p>A stone rolls off a 45 m cliff at \\(12\\,\\text{m/s}\\) horizontally (\\(g=10\\)). Find time of flight and horizontal landing distance.</p>",
+          "ar": "<p>تدحرج حجر أفقياً بسرعة 12 m/s من جرف ارتفاعه 45 m. أوجد زمن السقوط والمدى الأفقي.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(t = \\sqrt{2(45)/10} = 3.0\\,\\text{s}\\); \\(x = v_{0x}t = 12(3.0) = 36\\,\\text{m}\\).</p>",
+          "ar": "<p>زمن السقوط 3.0 s والمدى الأفقي \\(12 \\times 3.0 = 36\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 · v-t Area Displacement",
+          "ar": "مثال محلول 1.3 · الإزاحة من مساحة v-t"
+        },
+        "problem": {
+          "en": "<p>A cart accelerates linearly from 4 m/s to 16 m/s over 5 s. Find its displacement.</p>",
+          "ar": "<p>تتسارع عربة خطياً من 4 إلى 16 m/s خلال 5 ثوانٍ. احسب إزاحتها.</p>"
+        },
+        "solution": {
+          "en": "<p>Trapezoid area: \\(\\Delta x = \\frac{1}{2}(4 + 16)(5) = 50\\,\\text{m}\\).</p>",
+          "ar": "<p>مساحة شبه المنحرف \\(\\frac{1}{2}(4+16)(5) = 50\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 · River Crossing Relative Motion",
+          "ar": "مثال محلول 1.4 · عبور النهر بالحركة النسبية"
+        },
+        "problem": {
+          "en": "<p>A boat rows north at 4.0 m/s relative to a river flowing east at 3.0 m/s across a 120 m wide river. Find crossing time and downstream drift.</p>",
+          "ar": "<p>قارب يجدف شمالاً بسرعة 4.0 m/s عبر نهر عرضه 120 m يجري شرقاً بسرعة 3.0 m/s. أوجد زمن العبور والإزاحة شرقاً.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(t = 120/4.0 = 30\\,\\text{s}\\); downstream drift \\(x = 3.0(30) = 90\\,\\text{m}\\).</p>",
+          "ar": "<p>زمن العبور 30 ثانية والإزاحة مع التيار 90 متراً.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An object dropped from rest falls for 4.0 s (\\(g=10\\)). How far does it fall?",
+          "ar": "جسم يسقط من السكون لمدة 4.0 s. ما المسافة التي يقطعها؟"
+        },
+        "solution": {
+          "en": "\\(y = \\frac{1}{2}gt^2 = \\frac{1}{2}(10)(16) = 80\\,\\text{m}\\).",
+          "ar": "\\(y = 0.5(10)(4^2) = 80\\,\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use v0 = 0.",
+            "ar": "عوّض v0 = 0."
+          },
+          {
+            "en": "Apply 0.5*g*t^2.",
+            "ar": "طبّق 0.5*g*t^2."
+          },
+          {
+            "en": "Compute 80 m.",
+            "ar": "الناتج 80 m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A ball is tossed straight up at 30 m/s (\\(g=10\\)). Find its maximum height.",
+          "ar": "قُذفت كرة رأسياً لأعلى بسرعة 30 m/s. أوجد أقصى ارتفاع."
+        },
+        "solution": {
+          "en": "\\(0 = 30^2 - 2(10)h \\Rightarrow h = 900/20 = 45\\,\\text{m}\\).",
+          "ar": "\\(h = v_0^2/(2g) = 900/20 = 45\\,\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Set v = 0 at apex.",
+            "ar": "اجعل السرعة صفراً عند القمة."
+          },
+          {
+            "en": "Use v^2 = v0^2 - 2gh.",
+            "ar": "استخدم المعادلة الخالية من الزمن."
+          },
+          {
+            "en": "Solve h = 45 m.",
+            "ar": "الناتج 45 m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a particle has \\(v = -6\\,\\text{m/s}\\) and \\(a = -2\\,\\text{m/s}^2\\), is it speeding up or slowing down?",
+          "ar": "إذا كانت \\(v = -6\\,\\text{m/s}\\) و\\(a = -2\\,\\text{m/s}^2\\) فهل يتسارع أم يتباطأ الجسم؟"
+        },
+        "solution": {
+          "en": "Speeding up (in the negative direction), because velocity and acceleration point in the same direction.",
+          "ar": "يتسارع في الاتجاه السالب لأن السرعة والتسارع لهما نفس الإشارة."
+        },
+        "hints": [
+          {
+            "en": "Compare signs of v and a.",
+            "ar": "قارن إشارتي v و a."
+          },
+          {
+            "en": "Same sign = speeding up.",
+            "ar": "نفس الإشارة يعني تزايد السرعة العددية."
+          },
+          {
+            "en": "State speeding up.",
+            "ar": "الجسم يتسارع."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "At the apex of a 60° projectile launched at 20 m/s, what is its speed?",
+          "ar": "عند قمة مقذوف أُطلق بزاوية 60° وبسرعة 20 m/s، ما سرعته؟"
+        },
+        "solution": {
+          "en": "\\(v_y = 0\\) and \\(v_x = 20\\cos 60^\\circ = 10\\,\\text{m/s}\\), so speed is \\(10\\,\\text{m/s}\\).",
+          "ar": "عند القمة تنعدم الرأسية وتبقى الأفقية \\(20\\cos 60^\\circ = 10\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Set vy = 0 at apex.",
+            "ar": "اجعل vy = 0 عند القمة."
+          },
+          {
+            "en": "Compute vx = v0 cos 60°.",
+            "ar": "احسب المركبة الأفقية."
+          },
+          {
+            "en": "Speed equals |vx| = 10 m/s.",
+            "ar": "السرعة 10 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does the time of flight of a horizontally launched ball change if launch speed doubles from the same table?",
+          "ar": "كيف يتغير زمن طيران كرة مقذوفة أفقياً من نفس الطاولة إذا ضوعفت سرعتها الأفقية؟"
+        },
+        "solution": {
+          "en": "Time of flight is UNCHANGED (\\(t = \\sqrt{2h/g}\\) depends only on height), while horizontal range doubles.",
+          "ar": "لا يتغير زمن الطيران أبداً لأنه يعتمد على الارتفاع فقط، بينما يتضاعف المدى الأفقي."
+        },
+        "hints": [
+          {
+            "en": "Separate vertical and horizontal motion.",
+            "ar": "افصل الحركة الرأسية عن الأفقية."
+          },
+          {
+            "en": "Check formula t = sqrt(2h/g).",
+            "ar": "تحقق من قانون زمن السقوط."
+          },
+          {
+            "en": "Conclude t unchanged.",
+            "ar": "استنتج ثبات الزمن."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📊 Revised 2025–2026 College Board AP Physics 1 CED Blueprint (8 Units)",
+        "rows": [
+          {
+            "topic": "Unit 1 — Kinematics, Motion Graphs, Projectiles & Relative Motion",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Unit 1",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 2 — FBDs, Newton Laws, Friction, Inclines, Circular & Gravity",
+            "barPercent": 66,
+            "pctText": "18–23%",
+            "tags": [
+              {
+                "text": "Unit 2",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 3 — Work, Energy Conservation, Springs & Mechanical Power",
+            "barPercent": 66,
+            "pctText": "18–23%",
+            "tags": [
+              {
+                "text": "Unit 3",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 4 — Linear Momentum, Impulse, Collisions & Center of Mass",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Unit 4",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 5 — Torque, Rotational Inertia, Parallel-Axis & Equilibrium",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Unit 5",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 6 — Rotational KE, Rolling Without Slipping & Angular Momentum",
+            "barPercent": 21,
+            "pctText": "5–8%",
+            "tags": [
+              {
+                "text": "Unit 6",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 7 — Simple Harmonic Motion, Mass-Spring & Pendulum Graphs",
+            "barPercent": 21,
+            "pctText": "5–8%",
+            "tags": [
+              {
+                "text": "Unit 7",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 8 — Fluids: Density, Hydrostatic Pressure, Buoyancy & Bernoulli",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Unit 8",
+                "className": "ap-tag"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Velocity Equation",
+              "ar": "معادلة السرعة"
+            },
+            "value": {
+              "en": "\\(v = v_0 + at\\)",
+              "ar": "\\(v = v_0 + at\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Position Equation",
+              "ar": "معادلة الموضع"
+            },
+            "value": {
+              "en": "\\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\)",
+              "ar": "\\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Time-Independent",
+              "ar": "المعادلة الخالية من الزمن"
+            },
+            "value": {
+              "en": "\\(v^2 = v_0^2 + 2a\\Delta x\\)",
+              "ar": "\\(v^2 = v_0^2 + 2a\\Delta x\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Horizontal Launch Range",
+              "ar": "مدى المقذوف الأفقي"
+            },
+            "value": {
+              "en": "\\(R = v_{0x}\\sqrt{2h/g}\\)",
+              "ar": "\\(R = v_{0x}\\sqrt{2h/g}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Relative Velocity",
+              "ar": "السرعة النسبية"
+            },
+            "value": {
+              "en": "\\(\\vec{v}_{AC} = \\vec{v}_{AB} + \\vec{v}_{BC}\\)",
+              "ar": "\\(\\vec{v}_{AC} = \\vec{v}_{AB} + \\vec{v}_{BC}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2. Forces & Gravity",
+            "chapterId": "apphys1-u2",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "8. Fluids (2025 CED)",
+            "chapterId": "apphys1-u8",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 1 · Kinematics"
+    ],
+    "enabled": true
+  }
+}

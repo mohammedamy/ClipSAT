@@ -1,0 +1,617 @@
+{
+  "id": "apphyscm-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Rolling Dynamics & Vector Angular Momentum",
+    "ar": "ديناميكا التدحرج والزخم الزاوي المتجه"
+  },
+  "railLabel": {
+    "en": "6. Rolling & L = r×p",
+    "ar": "6. التدحرج والزخم الزاوي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 6",
+      "10–15%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 6 solves coupled rolling-with-friction dynamics (including transition from slipping to pure rolling), computes required minimum static friction \\(\\mu_{s,\\min}\\), and applies vector angular momentum \\(\\vec{L} = \\vec{r}\\times\\vec{p}\\), \\(\\vec{\\tau} = d\\vec{L}/dt\\), and angular impulse \\(\\int \\tau\\,dt\\).</p>",
+          "ar": "<p>تحل الوحدة السادسة معادلات التدحرج مع الاحتكاك والانتقال من الانزلاق إلى التدحرج الخالص والحد الأدنى لمعامل الاحتكاك وتطبق الزخم الزاوي المتجه وتكامل الدفع الزاوي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Coupled Rolling Dynamics & Angular Impulse",
+          "ar": "تعريف · ديناميكا التدحرج المقترنة والدفع الزاوي"
+        },
+        "body": {
+          "en": "On an incline: \\(Mg\\sin\\theta - f_s = Ma\\) and \\(f_s R = (cMR^2)(a/R) \\Rightarrow a = \\frac{g\\sin\\theta}{1+c}\\) and \\(f_s = \\frac{c}{1+c}Mg\\sin\\theta\\). Vector angular momentum: \\(\\vec{L} = \\vec{r}\\times\\vec{p}\\), \\(\\Delta\\vec{L} = \\int \\vec{\\tau}\\,dt\\).",
+          "ar": "على منحدر يكون تسارع التدحرج \\(a = g\\sin\\theta/(1+c)\\) والاحتكاك السكوني \\(f_s = \\frac{c}{1+c}Mg\\sin\\theta\\)، والدفع الزاوي تكامل العزم مع الزمن."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Transition From Pure Slipping to Rolling (Bowling Ball: v(t) & Rω(t))",
+          "xl": [
+            0,
+            5
+          ],
+          "yl": [
+            0,
+            11
+          ],
+          "fns": [
+            {
+              "expr": "x<2.86 ? 10 - 1*x : 7.14",
+              "color": "#ea580c"
+            },
+            {
+              "expr": "x<2.86 ? 2.5*x : 7.14",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              2.86,
+              7.14
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Kinetic friction slows translational speed v while spinning up Rω until v = Rω = (5/7)v0 for a solid sphere, after which friction drops to zero!",
+          "ar": "يبطئ الاحتكاك الحركي السرعة الانتقالية ويسرّع الدوران حتى يتحقق v = Rω = (5/7)v0 للكرة المصمتة ثم ينعدم الاحتكاك!"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Minimum static friction coefficient to prevent slipping down an incline of angle \\(\\theta\\) is \\(\\mu_{s,\\min} = \\frac{c}{1+c}\\tan\\theta\\) (e.g., \\(\\frac{1}{3}\\tan\\theta\\) for a solid disk, \\(\\frac{2}{7}\\tan\\theta\\) for a solid sphere).</p>",
+          "ar": "<p>الحد الأدنى لمعامل الاحتكاك لمنع الانزلاق على منحدر هو \\(\\frac{c}{1+c}\\tan\\theta\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Bowling Ball Slipping-to-Rolling Conservation Shortcut",
+          "ar": "اختصار حفظ الزخم الزاوي في كرة البولينج المنزلقة"
+        },
+        "body": {
+          "en": "<p>About any fixed point on the flat floor, friction passes directly through the pivot (zero torque!), so angular momentum \\(L_{\\text{floor}} = Mv_0 R = Mv_f R + cMR^2(v_f/R)\\) is strictly conserved, instantly giving \\(v_f = \\frac{v_0}{1+c}\\)!</p>",
+          "ar": "<p>حول أي نقطة على الأرضية يمر الاحتكاك بالمحور (عزمه صفر)، فيُحفظ الزخم الزاوي وتصبح السرعة النهائية \\(v_f = v_0/(1+c)\\) فوراً!</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Rolling Incline & Slipping Threshold Lab",
+          "ar": "مختبر التدحرج على المنحدر وعتبة الانزلاق"
+        },
+        "canvasId": "apphyscmU6Canvas",
+        "ariaLabel": {
+          "en": "Interactive rolling without slipping acceleration static friction and minimum mu simulator",
+          "ar": "محاكي تفاعلي لتسارع التدحرج والاحتكاك السكوني وحد الانزلاق"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU6DataBtn",
+          "panelId": "apphyscmU6DataPanel",
+          "descId": "apphyscmU6DataDesc",
+          "rowsId": "apphyscmU6DataRows",
+          "caption": {
+            "en": "Shape factor c, incline angle θ, acceleration a, required friction f_s, and μ_min",
+            "ar": "معامل الشكل وزاوية الميل والتسارع والاحتكاك المطلوب ومعامل الاحتكاك الأدنى"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU6C",
+            "label": {
+              "en": "Shape c (0.4 sph, 0.5 disk, 1 hoop)",
+              "ar": "معامل الشكل c"
+            },
+            "min": 0.4,
+            "max": 1,
+            "value": 0.5,
+            "step": 0.1,
+            "valueDisplayId": "apphyscmU6CVal",
+            "valueDisplay": "0.50 (Disk)",
+            "ariaLabel": {
+              "en": "Shape c (0.4 sph, 0.5 disk, 1 hoop)",
+              "ar": "معامل الشكل c"
+            }
+          },
+          {
+            "id": "apphyscmU6Th",
+            "label": {
+              "en": "Incline Angle θ (°)",
+              "ar": "زاوية المنحدر (°)"
+            },
+            "min": 15,
+            "max": 60,
+            "value": 30,
+            "step": 5,
+            "valueDisplayId": "apphyscmU6ThVal",
+            "valueDisplay": "30°",
+            "ariaLabel": {
+              "en": "Incline Angle θ (°)",
+              "ar": "زاوية المنحدر (°)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU6A",
+            "label": {
+              "en": "Accel a (m/s²)",
+              "ar": "التسارع a"
+            },
+            "value": "3.27 m/s²"
+          },
+          {
+            "id": "apphyscmU6Mu",
+            "label": {
+              "en": "Min Static μ_s",
+              "ar": "أدنى معامل احتكاك"
+            },
+            "value": "0.192"
+          },
+          {
+            "id": "apphyscmU6Vf",
+            "label": {
+              "en": "Bowling v_f / v0",
+              "ar": "نسبة سرعة البولينج"
+            },
+            "value": "0.667"
+          }
+        ],
+        "note": {
+          "en": "Notice a thin hoop (c=1) needs the largest friction (0.5 tanθ) to roll without slipping and accelerates slowest at (1/2)g sinθ.",
+          "ar": "تحتاج الحلقة الرقيقة لأكبر معامل احتكاك لتتدحرج دون انزلاق وتتسارع بأبطأ معدل."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Minimum Static Friction μ_min on 45° Incline (tan45° = 1)",
+          "bars": [
+            {
+              "label": "Solid Sphere (0.29)",
+              "value": 0.286
+            },
+            {
+              "label": "Solid Disk (0.33)",
+              "value": 0.333
+            },
+            {
+              "label": "Thin Hoop (0.50)",
+              "value": 0.5
+            }
+          ]
+        },
+        "caption": {
+          "en": "Because a hoop needs more torque to spin up its larger inertia, it slips at a smaller angle than a solid sphere.",
+          "ar": "تحتاج الحلقة لعزم احتكاك أكبر فتنزلق عند زاوية أصغر من الكرة المصمتة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When pulling a yo-yo or spool string at angle \\(\\theta\\), rolling direction reverses at the critical angle \\(\\cos\\theta_c = r/R\\) where the string’s line of action passes straight through the bottom contact point!</p>",
+          "ar": "<p>يتغير اتجاه تدحرج البكرة المسحوبة بخيط عند الزاوية الحرجة \\(\\cos\\theta_c = r/R\\) عندما يمر خط الخيط بنقطة التلامس السفلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Friction on an Incline Is NOT μ_s Mg cosθ While Rolling Without Slipping",
+          "ar": "خطأ شائع · الاحتكاك أثناء التدحرج دون انزلاق لا يساوي μ_s N إلا عند عتبة الانزلاق"
+        },
+        "body": {
+          "en": "<p>Always solve for \\(f_s\\) dynamically from \\(f_s = I_{\\text{cm}}a/R^2 = \\frac{c}{1+c}Mg\\sin\\theta\\); only compare it to \\(\\mu_s Mg\\cos\\theta\\) to test whether slipping occurs!</p>",
+          "ar": "<p>احسب قوة الاحتكاك دائماً من معادلتي الديناميكا وقارنها فقط بالحد الأقصى \\(\\mu_s N\\) للتحقق من عدم الانزلاق.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Angular Impulse Theorem",
+          "ar": "مبرهنة الدفع الزاوي بالتكامل"
+        },
+        "body": {
+          "en": "<p>Integrating \\(\\tau(t) = dL/dt\\) over \\([t_1, t_2]\\) yields \\(\\Delta L = I(\\omega_2 - \\omega_1) = \\int_{t_1}^{t_2} \\tau(t)\\,dt\\).</p>",
+          "ar": "<p>تكامل العزم بالنسبة للزمن يعطي التغير في الزخم الزاوي مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Free Rod Hit Off-Center on Ice",
+          "ar": "استراتيجية · اصطدام بقضيب حر على جليد"
+        },
+        "body": {
+          "en": "<p>With no pivot, conserve BOTH linear momentum (\\(m v_0 = (m+M)v_{\\text{cm}}\\)) AND angular momentum about the NEW combined center of mass!</p>",
+          "ar": "<p>بغياب المفصل احفظ الزخم الخطي والزاوي معاً حول مركز الكتلة المشترك الجديد!</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Rolling Without Slipping Formulas (I = cMR²)",
+          "ar": "قوانين التدحرج دون انزلاق"
+        },
+        "columns": [
+          {
+            "en": "Quantity",
+            "ar": "الكمية"
+          },
+          {
+            "en": "General Formula",
+            "ar": "القانون العام"
+          },
+          {
+            "en": "Solid Disk (c=1/2)",
+            "ar": "قرص مصمت"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Incline Acceleration",
+              "ar": "التسارع على المائل"
+            },
+            {
+              "en": "g sinθ / (1 + c)",
+              "ar": "g sinθ / (1+c)"
+            },
+            {
+              "en": "(2/3) g sinθ",
+              "ar": "(2/3) g sinθ"
+            }
+          ],
+          [
+            {
+              "en": "Static Friction f_s",
+              "ar": "قوة الاحتكاك"
+            },
+            {
+              "en": "(c/(1+c)) Mg sinθ",
+              "ar": "(c/(1+c)) Mg sinθ"
+            },
+            {
+              "en": "(1/3) Mg sinθ",
+              "ar": "(1/3) Mg sinθ"
+            }
+          ],
+          [
+            {
+              "en": "Min Friction μ_min",
+              "ar": "أدنى معامل احتكاك"
+            },
+            {
+              "en": "(c/(1+c)) tanθ",
+              "ar": "(c/(1+c)) tanθ"
+            },
+            {
+              "en": "(1/3) tanθ",
+              "ar": "(1/3) tanθ"
+            }
+          ],
+          [
+            {
+              "en": "Bowling Ball Final v_f",
+              "ar": "سرعة البولينج النهائية"
+            },
+            {
+              "en": "v0 / (1 + c)",
+              "ar": "v0 / (1+c)"
+            },
+            {
+              "en": "(2/3) v0",
+              "ar": "(2/3) v0"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Bowling Ball Transition Time",
+          "ar": "مثال محلول 6.1 · زمن انتقال كرة البولينج للتدحرج الخالص"
+        },
+        "problem": {
+          "en": "<p>A solid sphere (\\(c=2/5\\)) slides at \\(v_0 = 7.0\\,\\text{m/s}\\) on a lane (\\(\\mu_k = 0.20, g = 10\\)). Find final rolling speed and slipping time.</p>",
+          "ar": "<p>تنزلق كرة بولينج مصمتة بسرعة 7.0 m/s على ممر احتكاكه 0.20. أوجد السرعة النهائية وزمن الانزلاق.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v_f = v_0 / (1 + 2/5) = (5/7)(7.0) = 5.0\\,\\text{m/s}\\). Since \\(a = -\\mu_k g = -2.0\\,\\text{m/s}^2\\), \\(t = (5.0 - 7.0)/(-2.0) = 1.0\\,\\text{s}\\).</p>",
+          "ar": "<p>السرعة النهائية 5.0 m/s وزمن الانزلاق 1.0 ثانية.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Time-Varying Torque Angular Impulse",
+          "ar": "مثال محلول 6.2 · دفع زاوي لعزم متغير زمنياً"
+        },
+        "problem": {
+          "en": "<p>A wheel (\\(I = 4\\)) at rest feels \\(\\tau(t) = 6t^2\\) from \\(t=0\\) to \\(t=2\\,\\text{s}\\). Find final \\(\\omega\\).</p>",
+          "ar": "<p>عجلة \\(I=4\\) تتعرض لعزم \\(\\tau(t) = 6t^2\\) من 0 إلى 2 s. أوجد سرعتها الزاوية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\Delta L = \\int_0^2 6t^2\\,dt = 16\\,\\text{N}\\cdot\\text{m}\\cdot\\text{s} \\Rightarrow \\omega = 16/4 = 4.0\\,\\text{rad/s}\\).</p>",
+          "ar": "<p>الدفع الزاوي 16 فتكون \\(\\omega = 4.0\\,\\text{rad/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Minimum Friction on 37° Incline",
+          "ar": "مثال محلول 6.3 · أدنى احتكاك على منحدر 37°"
+        },
+        "problem": {
+          "en": "<p>Find minimum \\(\\mu_s\\) for a solid sphere (\\(c=2/5\\)) to roll without slipping on a 37° ramp (\\(\\tan 37^\\circ = 0.75\\)).</p>",
+          "ar": "<p>أوجد أدنى معامل احتكاك سكوني لتدحرج كرة مصمتة دون انزلاق على زاوية 37°.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\mu_{\\min} = \\frac{2/5}{7/5}(0.75) = \\frac{2}{7}(0.75) = 0.214\\).</p>",
+          "ar": "<p>\\(\\mu_{\\min} = (2/7)(0.75) = 0.214\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Yo-Yo Unwinding Acceleration",
+          "ar": "مثال محلول 6.4 · تسارع هبوط اليويو"
+        },
+        "problem": {
+          "en": "<p>A uniform solid disk yo-yo (\\(c = 0.5\\)) unwinds vertically from a fixed ceiling string (\\(g = 10\\)). Find downward acceleration.</p>",
+          "ar": "<p>يويو على شكل قرص مصمت ينفك رأسياً من خيط مثبت بالسقف. أوجد تسارعه.</p>"
+        },
+        "solution": {
+          "en": "<p>Setting \\(\\theta = 90^\\circ\\) in rolling formula gives \\(a = g/(1 + 0.5) = \\frac{2}{3}g = 6.67\\,\\text{m/s}^2\\) and \\(T = \\frac{1}{3}Mg\\).</p>",
+          "ar": "<p>التسارع \\(\\frac{2}{3}g = 6.67\\,\\text{m/s}^2\\) والشد ثلث الوزن.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the acceleration of a thin hoop rolling without slipping down a 30° incline (\\(g = 10\\))?",
+          "ar": "ما تسارع حلقة رقيقة تتدحرج دون انزلاق على منحدر 30°؟"
+        },
+        "solution": {
+          "en": "\\(a = \\frac{g\\sin 30^\\circ}{1 + 1} = 5.0/2 = 2.5\\,\\text{m/s}^2\\).",
+          "ar": "\\(a = 5.0/2 = 2.5\\,\\text{m/s}^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Use c = 1 for hoop.",
+            "ar": "ضع c=1 للحلقة."
+          },
+          {
+            "en": "g sin30 = 5.",
+            "ar": "g sin30 = 5."
+          },
+          {
+            "en": "Divide by 1 + 1 = 2.",
+            "ar": "اقسم على 2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Once a bowling ball reaches pure rolling on a flat horizontal lane, what is the static friction force?",
+          "ar": "بمجرد بلوغ كرة البولينج التدحرج الخالص على أرضية أفقية، ما قوة الاحتكاك؟"
+        },
+        "solution": {
+          "en": "Zero! Constant velocity on a flat surface requires neither translational acceleration nor angular acceleration.",
+          "ar": "صفر لأن التدحرج بسرعة ثابتة أفقياً لا يتطلب أي تسارع خطي أو زاوي."
+        },
+        "hints": [
+          {
+            "en": "Check horizontal net force for const v.",
+            "ar": "التسارع الخطي صفر."
+          },
+          {
+            "en": "Check net torque for const ω.",
+            "ar": "التسارع الزاوي صفر."
+          },
+          {
+            "en": "Friction = 0.",
+            "ar": "الاحتكاك صفر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 2 kg particle at \\(\\vec{r} = (2, 3, 0)\\) has \\(\\vec{v} = (0, 4, 0)\\). Find \\(\\vec{L}\\).",
+          "ar": "جسيم 2 kg عند (2,3,0) سرعته (0,4,0). أوجد زخمه الزاوي المتجه."
+        },
+        "solution": {
+          "en": "\\(L_z = m(x v_y - y v_x) = 2(2\\cdot 4 - 0) = +16\\hat{k}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}\\).",
+          "ar": "\\(\\vec{L} = +16\\hat{k}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute p = (0, 8, 0).",
+            "ar": "احسب الزخم p."
+          },
+          {
+            "en": "Cross r × p.",
+            "ar": "احسب الضرب الاتجاهي."
+          },
+          {
+            "en": "Result +16 k.",
+            "ar": "الناتج +16 k."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which direction does static friction point when a sphere rolls UP an incline slowing down?",
+          "ar": "في أي اتجاه يشير الاحتكاك السكوني عندما تتدحرج كرة صعوداً على منحدر وهي تتباطأ؟"
+        },
+        "solution": {
+          "en": "UP the incline! To slow its counterclockwise spin (\\(\\alpha\\) clockwise), friction must exert a clockwise torque—pointing UP the ramp!",
+          "ar": "لأعلى المنحدر لتوليد عزم يبطئ دورانها مع تباطؤ صعودها!"
+        },
+        "hints": [
+          {
+            "en": "Rolling up -> ω is slowing down.",
+            "ar": "السرعة الزاوية تتناقص."
+          },
+          {
+            "en": "Torque must oppose ω.",
+            "ar": "العزم يعاكس الدوران."
+          },
+          {
+            "en": "Friction points UP the incline.",
+            "ar": "يشير الاحتكاك لأعلى المنحدر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(L(t) = 5t^2 - 3t\\), find net torque at \\(t = 2\\,\\text{s}\\).",
+          "ar": "إذا كان الزخم الزاوي \\(L(t) = 5t^2 - 3t\\) فأوجد العزم عند 2 s."
+        },
+        "solution": {
+          "en": "\\(\\tau = dL/dt = 10t - 3 \\Rightarrow \\tau(2) = 17\\,\\text{N}\\cdot\\text{m}\\).",
+          "ar": "\\(\\tau(2) = 20 - 3 = 17\\,\\text{N}\\cdot\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate L(t).",
+            "ar": "اشتق L(t)."
+          },
+          {
+            "en": "Evaluate 10(2) - 3.",
+            "ar": "عوّض t=2."
+          },
+          {
+            "en": "Result 17 N·m.",
+            "ar": "الناتج 17 N·m."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Rolling Accel",
+              "ar": "تسارع التدحرج"
+            },
+            "value": {
+              "en": "\\(a = g\\sin\\theta / (1 + c)\\)",
+              "ar": "\\(a = g\\sin\\theta/(1+c)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Slipping Threshold",
+              "ar": "عتبة الانزلاق"
+            },
+            "value": {
+              "en": "\\(\\mu_{s,\\min} = \\frac{c}{1+c}\\tan\\theta\\)",
+              "ar": "\\(\\mu_{s,\\min} = \\frac{c}{1+c}\\tan\\theta\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Bowling Ball v_f",
+              "ar": "سرعة التدحرج النهائية"
+            },
+            "value": {
+              "en": "\\(v_f = v_0 / (1 + c)\\)",
+              "ar": "\\(v_f = v_0 / (1 + c)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Angular Impulse",
+              "ar": "الدفع الزاوي"
+            },
+            "value": {
+              "en": "\\(\\Delta L = \\int \\tau(t)\\,dt\\)",
+              "ar": "\\(\\Delta L = \\int \\tau(t)\\,dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Vector L",
+              "ar": "الزخم الزاوي المتجه"
+            },
+            "value": {
+              "en": "\\(\\vec{L} = \\vec{r}\\times\\vec{p}\\)",
+              "ar": "\\(\\vec{L} = \\vec{r}\\times\\vec{p}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. SHM ODE & Pendulums",
+            "chapterId": "apphyscm-u7",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "5. Inertia ∫ & Torque",
+            "chapterId": "apphyscm-u5",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 6 · Energy and Momentum of Rotating Systems (Calculus)"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "id": "apphys1-u4",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Linear Momentum & Collisions",
+    "ar": "الزخم الخطي والدفع والتصادمات"
+  },
+  "railLabel": {
+    "en": "4. Momentum",
+    "ar": "4. الزخم الخطي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 4",
+      "10–15%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 4 treats vector momentum \\(\\vec{p} = m\\vec{v}\\), the impulse-momentum theorem (area under \\(F(t)\\)), elastic vs inelastic collisions, ballistic pendulums, explosions, and center-of-mass velocity conservation.</p>",
+          "ar": "<p>تتناول الوحدة الرابعة الزخم الخطي المتجه ومبرهنة الدفع والزخم (المساحة تحت منحنى القوة والزمن) والتصادمات المرنة وغير المرنة والبندول القذفي وحفظ سرعة مركز الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Impulse-Momentum Theorem & Conservation",
+          "ar": "تعريف · مبرهنة الدفع والزخم وحفظ الزخم"
+        },
+        "body": {
+          "en": "Impulse \\(\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta \\vec{p}\\) equals the signed area under an \\(F\\)-vs-\\(t\\) graph. When net external impulse is zero, total momentum \\(\\sum m_i \\vec{v}_i\\) and center-of-mass velocity \\(\\vec{v}_{\\text{cm}}\\) are strictly conserved.",
+          "ar": "الدفع يساوي المساحة تحت منحنى القوة والزمن ويساوي التغير في الزخم، ويُحفظ الزخم الكلي وسرعة مركز الكتلة عند انعدام الدفع الخارجي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Collision Force Pulse F(t): Area = Impulse J = Δp",
+          "xl": [
+            0,
+            6
+          ],
+          "yl": [
+            0,
+            120
+          ],
+          "fns": [
+            {
+              "expr": "x>=1 && x<=5 ? 100*(1 - Math.abs(x-3)/2) : 0",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              3,
+              100
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Triangular force pulse of peak 100 N lasting 4 ms delivers impulse J = (1/2)(0.004 s)(100 N) = 0.20 N·s.",
+          "ar": "تعطي النبضة المثلثية دفعاً يساوي نصف القاعدة في الارتفاع ويكافئ التغير في الزخم."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Momentum is conserved in ALL isolated collisions (elastic, inelastic, perfectly inelastic), whereas kinetic energy is conserved ONLY in elastic collisions (where relative speed of approach equals relative speed of separation).</p>",
+          "ar": "<p>الزخم محفوظ في جميع التصادمات المعزولة، أما الطاقة الحركية فمحفوظة فقط في التصادمات المرنة تماماً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Theorem · Center-of-Mass Motion During Internal Interactions",
+          "ar": "مبرهنة · حركة مركز الكتلة أثناء التفاعلات الداخلية"
+        },
+        "body": {
+          "en": "<p>Internal collision or explosion forces ALWAYS occur in Newton-3rd-law pairs summing to zero, so \\(\\vec{v}_{\\text{cm}} = \\frac{\\sum m_i \\vec{v}_i}{\\sum m_i}\\) remains completely unchanged before, during, and after the event.</p>",
+          "ar": "<p>القوى الداخلية متبادلة ومجموعها صفر، لذا تبقى سرعة مركز الكتلة ثابتة تماماً قبل وأثناء وبعد التصادم أو الانفجار.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive 1D Elastic & Inelastic Collision Lab",
+          "ar": "مختبر التصادمات المرنة وغير المرنة التفاعلي"
+        },
+        "canvasId": "apphys1U4Canvas",
+        "ariaLabel": {
+          "en": "Interactive 1D momentum conservation elastic and perfectly inelastic collision simulator",
+          "ar": "محاكي تفاعلي لحفظ الزخم والتصادمات المرنة وعديمة المرونة"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U4DataBtn",
+          "panelId": "apphys1U4DataPanel",
+          "descId": "apphys1U4DataDesc",
+          "rowsId": "apphys1U4DataRows",
+          "caption": {
+            "en": "Cart masses, initial velocities, restitution, final velocities, and KE retained",
+            "ar": "كتل العربات والسرعات الابتدائية والنهائية ونسبة الطاقة الحركية المحفوظة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U4M1",
+            "label": {
+              "en": "Mass m1 (kg)",
+              "ar": "الكتلة m1 (kg)"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 2,
+            "step": 1,
+            "valueDisplayId": "apphys1U4M1Val",
+            "valueDisplay": "2 kg",
+            "ariaLabel": {
+              "en": "Mass m1 (kg)",
+              "ar": "الكتلة m1 (kg)"
+            }
+          },
+          {
+            "id": "apphys1U4M2",
+            "label": {
+              "en": "Mass m2 (kg)",
+              "ar": "الكتلة m2 (kg)"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apphys1U4M2Val",
+            "valueDisplay": "4 kg",
+            "ariaLabel": {
+              "en": "Mass m2 (kg)",
+              "ar": "الكتلة m2 (kg)"
+            }
+          },
+          {
+            "id": "apphys1U4El",
+            "label": {
+              "en": "Elastic (1) / Sticky (0)",
+              "ar": "مرن (1) / ملتحم (0)"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "apphys1U4ElVal",
+            "valueDisplay": "Sticky (Inelastic)",
+            "ariaLabel": {
+              "en": "Elastic (1) / Sticky (0)",
+              "ar": "مرن (1) / ملتحم (0)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U4Vcm",
+            "label": {
+              "en": "v_cm (Conserved)",
+              "ar": "سرعة مركز الكتلة"
+            },
+            "value": "2.00 m/s"
+          },
+          {
+            "id": "apphys1U4Vf",
+            "label": {
+              "en": "Final v1 / v2",
+              "ar": "السرعتان النهائيتان"
+            },
+            "value": "2.0 / 2.0 m/s"
+          },
+          {
+            "id": "apphys1U4Ke",
+            "label": {
+              "en": "KE Retained (%)",
+              "ar": "الطاقة المحفوظة (%)"
+            },
+            "value": "33.3%"
+          }
+        ],
+        "note": {
+          "en": "Toggle elastic vs sticky to observe that total momentum and v_cm stay identical even when 67% of KE converts to heat!",
+          "ar": "بدّل بين المرن والملتحم لملاحظة ثبات الزخم وسرعة مركز الكتلة حتى عند تحول معظم الطاقة الحركية لحرارة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Bouncing Rubber Ball vs Clay Ball Impulse on Wall",
+          "bars": [
+            {
+              "label": "Clay (stops)",
+              "value": 10
+            },
+            {
+              "label": "Rubber (rebounds)",
+              "value": 18
+            }
+          ]
+        },
+        "caption": {
+          "en": "Rebounding reverses velocity direction, giving Δp = m(v_f - v_i) nearly twice as large as sticking.",
+          "ar": "ارتداد الكرة يعكس اتجاه السرعة مما يضاعف الدفع تقريباً مقارنة بالالتصاق."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Airbags and crumple zones do NOT change total impulse \\(\\Delta p\\) during a crash; they increase collision duration \\(\\Delta t\\) to dramatically reduce average impact force \\(F_{\\text{avg}} = \\Delta p / \\Delta t\\).</p>",
+          "ar": "<p>لا تغيّر الوسائد الهوائية الدفع الكلي، بل تطيل زمن التصادم \\(\\Delta t\\) لخفض متوسط قوة الصدمة بقوة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting Signs in Vector Momentum & Ballistic Pendulum Steps",
+          "ar": "خطأ شائع · نسيان الإشارات المتجهة وخلط مرحلتي البندول القذفي"
+        },
+        "body": {
+          "en": "<p>In a ballistic pendulum, NEVER equate initial bullet KE to final potential energy! Step 1 (impact) conserves ONLY momentum; Step 2 (swing up) conserves mechanical energy.</p>",
+          "ar": "<p>في البندول القذفي لا تساوِ الطاقة الحركية الابتدائية بطاقة الوضع أبداً؛ المرحلة الأولى تحفظ الزخم فقط والثانية تحفظ الطاقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Proof · Fractional KE Retained in Sticky Hit on Stationary Target",
+          "ar": "برهان · نسبة الطاقة الحركية المحفوظة عند الالتحام بهدف ساكن"
+        },
+        "body": {
+          "en": "<p>\\(v_f = \\frac{m_1}{m_1+m_2}v_0 \\Rightarrow \\frac{K_f}{K_i} = \\frac{\\frac{1}{2}(m_1+m_2)v_f^2}{\\frac{1}{2}m_1 v_0^2} = \\frac{m_1}{m_1 + m_2}\\).</p>",
+          "ar": "<p>النسبة المحفوظة من الطاقة الحركية تساوي \\(\\frac{m_1}{m_1 + m_2}\\) وتُفقد البقية كحرارة وتشوه.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Equal-Mass 1D Elastic Collision",
+          "ar": "استراتيجية · التصادم المرن لكتلتين متساويتين"
+        },
+        "body": {
+          "en": "<p>When two identical masses collide elastically in 1D, they simply SWAP velocities (moving ball stops, stationary ball moves away at \\(v_0\\)).</p>",
+          "ar": "<p>عند تصادم كتلتين متساويتين تصادماً مرناً في بعد واحد تتبادلان سرعتيهما تماماً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Collision Types Comparison",
+          "ar": "مقارنة أنواع التصادمات"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "ar": "النوع"
+          },
+          {
+            "en": "Momentum Conserved?",
+            "ar": "الزخم محفوظ؟"
+          },
+          {
+            "en": "KE Conserved?",
+            "ar": "الطاقة الحركية محفوظة؟"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Elastic",
+              "ar": "مرن تماماً"
+            },
+            {
+              "en": "Yes (isolated)",
+              "ar": "نعم"
+            },
+            {
+              "en": "Yes (Kf = Ki)",
+              "ar": "نعم"
+            }
+          ],
+          [
+            {
+              "en": "Inelastic",
+              "ar": "غير مرن"
+            },
+            {
+              "en": "Yes (isolated)",
+              "ar": "نعم"
+            },
+            {
+              "en": "No (Kf < Ki)",
+              "ar": "لا"
+            }
+          ],
+          [
+            {
+              "en": "Perfectly Inelastic (Sticky)",
+              "ar": "عديم المرونة (ملتحم)"
+            },
+            {
+              "en": "Yes (isolated)",
+              "ar": "نعم"
+            },
+            {
+              "en": "Max KE lost for given p",
+              "ar": "أقصى فقد للطاقة"
+            }
+          ],
+          [
+            {
+              "en": "Explosion / Recoil",
+              "ar": "انفجار / ارتداد"
+            },
+            {
+              "en": "Yes (isolated)",
+              "ar": "نعم"
+            },
+            {
+              "en": "No (Kf > Ki from internal E)",
+              "ar": "تزداد من طاقة داخلية"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 · Rebound Wall Impulse",
+          "ar": "مثال محلول 4.1 · دفع ارتداد كرة عن جدار"
+        },
+        "problem": {
+          "en": "<p>A 0.40 kg ball strikes a wall at \\(+15\\,\\text{m/s}\\) and rebounds at \\(-10\\,\\text{m/s}\\) in 0.020 s. Find impulse and average wall force.</p>",
+          "ar": "<p>كرة 0.40 kg تصطدم بجدار بسرعة +15 وترتد بسرعة -10 m/s خلال 0.020 s. أوجد الدفع ومتوسط القوة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(J = 0.40(-10 - 15) = -10.0\\,\\text{N}\\cdot\\text{s}\\); \\(F_{\\text{avg}} = -10.0 / 0.020 = -500\\,\\text{N}\\).</p>",
+          "ar": "<p>الدفع \\(-10.0\\,\\text{N}\\cdot\\text{s}\\) ومتوسط القوة 500 N عكس الاتجاه.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 · Ballistic Pendulum Height",
+          "ar": "مثال محلول 4.2 · ارتفاع البندول القذفي"
+        },
+        "problem": {
+          "en": "<p>A 0.020 kg dart at 100 m/s embeds in a hanging 0.98 kg block (\\(g=10\\)). Find maximum swing height.</p>",
+          "ar": "<p>سهم 0.020 kg بسرعة 100 m/s ينغرز في كتلة 0.98 kg. أوجد أقصى ارتفاع.</p>"
+        },
+        "solution": {
+          "en": "<p>Step 1: \\(v_f = (0.02\\times 100)/1.00 = 2.0\\,\\text{m/s}\\). Step 2: \\(h = v_f^2/(2g) = 4/20 = 0.20\\,\\text{m}\\).</p>",
+          "ar": "<p>سرعة الالتحام 2.0 m/s ثم من حفظ الطاقة يكون الارتفاع 0.20 m.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 · Spring Recoil Explosion",
+          "ar": "مثال محلول 4.3 · ارتداد عربتين بنابض"
+        },
+        "problem": {
+          "en": "<p>A compressed spring pushes apart a 2 kg cart and a 6 kg cart from rest. If the 2 kg cart moves at +6 m/s, find the 6 kg cart velocity.</p>",
+          "ar": "<p>يدفع نابض عربتين 2 kg و6 kg من السكون فتتحرك الأولى بسرعة +6 m/s. أوجد سرعة الثانية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(0 = 2(6) + 6v_2 \\Rightarrow v_2 = -2.0\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v_2 = -12/6 = -2.0\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 · 2D Perpendicular Collision",
+          "ar": "مثال محلول 4.4 · تصادم متعامد في بعدين"
+        },
+        "problem": {
+          "en": "<p>A 2 kg puck moving east at 4 m/s sticks to a 2 kg puck moving north at 3 m/s. Find combined speed.</p>",
+          "ar": "<p>قرصان متساويان 2 kg يتحركان شرقاً 4 m/s وشمالاً 3 m/s ويلتحمان. أوجد السرعة النهائية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(p_x = 8, p_y = 6 \\Rightarrow p_{\\text{tot}} = 10\\,\\text{kg}\\cdot\\text{m/s} \\Rightarrow v_f = 10/4 = 2.5\\,\\text{m/s}\\).</p>",
+          "ar": "<p>الزخم المحصل 10 وبقسمته على 4 kg تكون السرعة 2.5 m/s.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 3 kg cart at 4 m/s collides and sticks to a stationary 1 kg cart. Find final velocity.",
+          "ar": "تصطدم عربة 3 kg بسرعة 4 m/s بعربة ساكنة 1 kg وتلتحمان. أوجد السرعة النهائية."
+        },
+        "solution": {
+          "en": "\\(v_f = (3\\times 4)/(3+1) = 3.0\\,\\text{m/s}\\).",
+          "ar": "\\(v_f = 12/4 = 3.0\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find total momentum 12.",
+            "ar": "احسب الزخم الكلي 12."
+          },
+          {
+            "en": "Divide by total mass 4.",
+            "ar": "اقسم على الكتلة الكلية 4."
+          },
+          {
+            "en": "Result 3.0 m/s.",
+            "ar": "الناتج 3.0 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compare the impulse magnitudes on two colliding cars of mass 1000 kg and 3000 kg.",
+          "ar": "قارن مقدار الدفع على سيارتين متصادمتين كتلتاهما 1000 و3000 kg."
+        },
+        "solution": {
+          "en": "Equal in magnitude and opposite in direction by Newton’s Third Law (equal force magnitude for identical contact time \\(\\Delta t\\)).",
+          "ar": "متساويان في المقدار ومتعاكسان في الاتجاه حسب قانون نيوتن الثالث."
+        },
+        "hints": [
+          {
+            "en": "Apply Newton 3rd Law to impact force.",
+            "ar": "طبّق نيوتن الثالث على القوة."
+          },
+          {
+            "en": "Note identical Δt.",
+            "ar": "لاحظ تساوي زمن التلامس."
+          },
+          {
+            "en": "Conclude equal impulse magnitude.",
+            "ar": "استنتج تساوي مقدار الدفع."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 20 N constant force acts on a 4 kg block for 3 s. Find change in momentum.",
+          "ar": "تؤثر قوة ثابتة 20 N على كتلة 4 kg لمدة 3 s. أوجد تغير الزخم."
+        },
+        "solution": {
+          "en": "\\(\\Delta p = F\\Delta t = 20(3) = 60\\,\\text{kg}\\cdot\\text{m/s}\\).",
+          "ar": "\\(\\Delta p = 20 \\times 3 = 60\\,\\text{kg}\\cdot\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use J = F*Δt.",
+            "ar": "استخدم J = FΔt."
+          },
+          {
+            "en": "Multiply 20 × 3.",
+            "ar": "اضرب 20 × 3."
+          },
+          {
+            "en": "Mass 4 kg is unneeded for Δp.",
+            "ar": "الكتلة غير مطلوبة لـ Δp."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a recoil spring release of masses \\(m\\) and \\(3m\\), which cart gets more kinetic energy?",
+          "ar": "عند ارتداد كتلتين m و3m بنابض أيهما تحصل على طاقة حركية أكبر؟"
+        },
+        "solution": {
+          "en": "The lighter mass \\(m\\) gets 3× more kinetic energy because both share equal momentum magnitude \\(p\\) and \\(K = p^2/(2m)\\).",
+          "ar": "الكتلة الأخف m تحصل على طاقة حركية أكبر بثلاث مرات لأن \\(K = p^2/(2m)\\)."
+        },
+        "hints": [
+          {
+            "en": "Both get equal |p|.",
+            "ar": "كلاهما يكتسب نفس مقدار الزخم."
+          },
+          {
+            "en": "Apply K = p^2/(2m).",
+            "ar": "طبّق K = p^2/(2m)."
+          },
+          {
+            "en": "Smaller m -> larger K.",
+            "ar": "الأخف يأخذ طاقة أكبر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A projectile explodes mid-air into two fragments. What happens to the trajectory of its center of mass before landing?",
+          "ar": "انفجر مقذوف في الهواء إلى شظيتين. ما مصير مسار مركز كتلته؟"
+        },
+        "solution": {
+          "en": "It continues along the exact same parabolic path because the explosion forces are purely internal.",
+          "ar": "يواصل مركز الكتلة نفس المسار المكافئ تماماً لأن قوى الانفجار داخلية."
+        },
+        "hints": [
+          {
+            "en": "Identify explosion as internal force.",
+            "ar": "حدد أن الانفجار قوة داخلية."
+          },
+          {
+            "en": "Recall only external gravity acts on COM.",
+            "ar": "تذكر أن الجاذبية فقط قوة خارجية."
+          },
+          {
+            "en": "Conclude identical parabola.",
+            "ar": "يستمر في نفس المسار."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Linear Momentum",
+              "ar": "الزخم الخطي"
+            },
+            "value": {
+              "en": "\\(\\vec{p} = m\\vec{v}\\) (kg·m/s)",
+              "ar": "\\(\\vec{p} = m\\vec{v}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Impulse Theorem",
+              "ar": "مبرهنة الدفع"
+            },
+            "value": {
+              "en": "\\(\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta\\vec{p}\\)",
+              "ar": "\\(\\vec{J} = \\vec{F}\\Delta t = \\Delta\\vec{p}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Center of Mass Vel",
+              "ar": "سرعة مركز الكتلة"
+            },
+            "value": {
+              "en": "\\(v_{\\text{cm}} = (m_1 v_1 + m_2 v_2)/(m_1 + m_2)\\)",
+              "ar": "\\(v_{\\text{cm}} = \\sum mv / \\sum m\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "2D Conservation",
+              "ar": "حفظ الزخم في بعدين"
+            },
+            "value": {
+              "en": "Conserve \\(p_x\\) and \\(p_y\\) independently",
+              "ar": "يُحفظ الزخم أفقياً ورأسياً بشكل مستقل"
+            }
+          },
+          {
+            "label": {
+              "en": "KE–Momentum Link",
+              "ar": "الطاقة والزخم"
+            },
+            "value": {
+              "en": "\\(K = p^2 / (2m)\\)",
+              "ar": "\\(K = p^2 / (2m)\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "5. Torque & Rotation",
+            "chapterId": "apphys1-u5",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "3. Work & Energy",
+            "chapterId": "apphys1-u3",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 4 · Linear Momentum"
+    ],
+    "enabled": true
+  }
+}

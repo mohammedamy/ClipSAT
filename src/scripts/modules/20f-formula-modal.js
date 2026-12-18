@@ -382,6 +382,7 @@
     'ib-aa-hl': 'alevel', 'ib-ai-hl': 'alevel', 'ib-hl-p3': 'alevel',
     qudrat: 'qudrat', qudratv: 'qudrat', tahsili: 'qudrat', tahphys: 'qudrat', tahchem: 'qudrat', tahbio: 'qudrat', pgat: 'qudrat', pgatv: 'qudrat', gaten: 'qudrat',
     apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', calculus: 'ap',
+    apchem: 'periodic', apbio: 'science', apphys1: 'science', apphys2: 'science', apphyscm: 'science', apphyscem: 'science',
     mathai: 'mathai',
     olympiad: 'olympiad',
     linalg: 'univ', mvc: 'univ', odes: 'univ'

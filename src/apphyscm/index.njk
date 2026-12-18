@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: apphyscm
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/apphyscm/"
+enAltPath: "/apphyscm/"
+arAltPath: "/ar/apphyscm/"
+title: "AP Physics C: Mechanics (Calculus-Based) · 2025–2026 CED Syllabus & Bank · ClipSAT"
+description: "Master AP Physics C: Mechanics with 8 calculus-based bilingual chapters, interactive physics labs, 1,344+ verified MCQs & FRQs, equations sheet, and 20 full exams."
+keywords: "AP Physics C Mechanics, Calculus-Based Physics, College Board 2025 CED, Air Drag ODE, Moment of Inertia Integral, Physical Pendulum, Kepler Orbits"
+---
+{% set trackData = migratedContent.apphyscm %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'apphyscm-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '⚙️' %}
+{% set testGeneratorId = 'apphyscm-testgen' %}
+{% set downloadsId = 'apphyscm-downloads' %}
+<main id="view-apphyscm" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'apphyscm-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'apphyscm-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

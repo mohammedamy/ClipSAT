@@ -1,0 +1,631 @@
+{
+  "id": "apphyscm-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "SHM Differential Equations & Physical Pendulums",
+    "ar": "المعادلات التفاضلية للتذبذب والبندول الفيزيائي"
+  },
+  "railLabel": {
+    "en": "7. SHM ODE & Pendulums",
+    "ar": "7. معادلة SHM والبندول"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 7",
+      "10–15%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 7 derives simple harmonic motion from the second-order differential equation \\(\\frac{d^2x}{dt^2} = -\\omega^2 x\\), extending to physical pendulums (\\(T = 2\\pi\\sqrt{I/(Mgd)}\\)), torsional pendulums (\\(T = 2\\pi\\sqrt{I/\\kappa}\\)), and small-angle linearization.</p>",
+          "ar": "<p>تشتق الوحدة السابعة الحركة التوافقية البسيطة من المعادلة التفاضلية من الرتبة الثانية، وتمتد إلى البندول الفيزيائي والبندول الالتوائي والخطية للزوايا الصغيرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Universal SHM ODE & Pendulum Periods",
+          "ar": "تعريف · المعادلة التفاضلية للحركة التوافقية والبندول الفيزيائي"
+        },
+        "body": {
+          "en": "Any coordinate satisfying \\(\\frac{d^2q}{dt^2} = -\\omega^2 q\\) oscillates sinusoidally with period \\(T = 2\\pi/\\omega\\). Physical pendulum: \\(T = 2\\pi\\sqrt{\\frac{I}{Mgd}}\\) (\\(d\\) = pivot-to-COM distance). Torsional pendulum: \\(T = 2\\pi\\sqrt{\\frac{I}{\\kappa}}\\).",
+          "ar": "أي متغير يحقق \\(\\ddot{q} = -\\omega^2 q\\) يتذبذب توافقياً بزمن دوري \\(2\\pi/\\omega\\). للبندول الفيزيائي \\(2\\pi\\sqrt{I/(Mgd)}\\) وللالتوائي \\(2\\pi\\sqrt{I/\\kappa}\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Small-Angle Approximation: sin(θ) vs θ (rad)",
+          "xl": [
+            0,
+            1.4
+          ],
+          "yl": [
+            0,
+            1.4
+          ],
+          "fns": [
+            {
+              "expr": "x",
+              "color": "#64748b"
+            },
+            {
+              "expr": "Math.sin(x)",
+              "color": "#ea580c"
+            }
+          ],
+          "pts": [
+            [
+              0.2,
+              0.199
+            ],
+            [
+              1,
+              0.841
+            ]
+          ]
+        },
+        "caption": {
+          "en": "For small angles (θ < 0.25 rad ≈ 14°), sin(θ) ≈ θ within 1%, linearizing the nonlinear pendulum ODE into SHM.",
+          "ar": "للزوايا الصغيرة يتطابق \\(\\sin\\theta\\) مع \\(\\theta\\) بدقة تفوق 99% مما يحول معادلة البندول لمعادلة توافقية خطية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For a uniform rod of length \\(L\\) swung as a physical pendulum from one end: \\(I = \\frac{1}{3}ML^2\\) and \\(d = L/2\\), yielding \\(T = 2\\pi\\sqrt{\\frac{2L}{3g}}\\)—faster than a simple pendulum of length \\(L\\)!</p>",
+          "ar": "<p>لقضيب منتظم يتأرجح كبندول فيزيائي حول طرفه يكون \\(T = 2\\pi\\sqrt{2L/(3g)}\\) أي أسرع من بندول بسيط بنفس الطول.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Deriving ω Directly From Energy Differentiation",
+          "ar": "اشتقاق التردد الزاوي باشتقاق الطاقة الكلية"
+        },
+        "body": {
+          "en": "<p>When forces are complicated (like a rolling cylinder inside a curved track), write total energy \\(E = \\frac{1}{2}A\\dot{q}^2 + \\frac{1}{2}Bq^2 = \\text{const}\\), differentiate \\(dE/dt = 0\\) to get \\(A\\ddot{q} + Bq = 0 \\Rightarrow \\omega = \\sqrt{B/A}\\).</p>",
+          "ar": "<p>باشتقاق معادلة الطاقة الكلية الثابتة بالنسبة للزمن نحصل مباشرة على المعادلة التفاضلية للتذبذب وتردده \\(\\sqrt{B/A}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Physical Pendulum & SHM ODE Lab",
+          "ar": "مختبر البندول الفيزيائي ومعادلة SHM"
+        },
+        "canvasId": "apphyscmU7Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Physics C physical pendulum pivot position and period minimizer",
+          "ar": "محاكي تفاعلي للبندول الفيزيائي وتأثير موضع المحور على الزمن الدوري"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU7DataBtn",
+          "panelId": "apphyscmU7DataPanel",
+          "descId": "apphyscmU7DataDesc",
+          "rowsId": "apphyscmU7DataRows",
+          "caption": {
+            "en": "Rod length L, pivot offset d from COM, inertia I, and physical pendulum period T",
+            "ar": "طول القضيب وبعد المحور عن المركز وعزم القصور والزمن الدوري"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU7L",
+            "label": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L (m)"
+            },
+            "min": 0.5,
+            "max": 3,
+            "value": 1.5,
+            "step": 0.25,
+            "valueDisplayId": "apphyscmU7LVal",
+            "valueDisplay": "1.50 m",
+            "ariaLabel": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L (m)"
+            }
+          },
+          {
+            "id": "apphyscmU7D",
+            "label": {
+              "en": "COM Offset d / L",
+              "ar": "إزاحة المحور d/L"
+            },
+            "min": 0.1,
+            "max": 0.5,
+            "value": 0.5,
+            "step": 0.05,
+            "valueDisplayId": "apphyscmU7DVal",
+            "valueDisplay": "0.50 L (End)",
+            "ariaLabel": {
+              "en": "COM Offset d / L",
+              "ar": "إزاحة المحور d/L"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU7T",
+            "label": {
+              "en": "Physical Period T",
+              "ar": "الزمن الدوري T"
+            },
+            "value": "2.01 s"
+          },
+          {
+            "id": "apphyscmU7Leq",
+            "label": {
+              "en": "Equiv. Length I/(Md)",
+              "ar": "الطول المكافئ"
+            },
+            "value": "1.00 m"
+          },
+          {
+            "id": "apphyscmU7W",
+            "label": {
+              "en": "Angular Freq ω",
+              "ar": "التردد الزاوي ω"
+            },
+            "value": "3.13 rad/s"
+          }
+        ],
+        "note": {
+          "en": "Set d/L = 0.289 (L/√12): amazingly, the rod’s period reaches a MINIMUM there—both near the center (d→0) and at the end it swings slower!",
+          "ar": "عند d/L = 0.289 يبلغ الزمن الدوري أدنى قيمة ممكنة له!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Physical Pendulum Period T(d) for 1.5 m Rod (Min at d = L/√12)",
+          "xl": [
+            0.1,
+            0.8
+          ],
+          "yl": [
+            1.5,
+            4.5
+          ],
+          "fns": [
+            {
+              "expr": "2*Math.PI*Math.sqrt((1.5*1.5/12 + x*x)/(9.8*x))",
+              "color": "#ea580c"
+            }
+          ],
+          "pts": [
+            [
+              0.433,
+              1.87
+            ],
+            [
+              0.75,
+              2.01
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Optimizing T(d) via dT/dd = 0 places minimum period at d = √(I_cm/M) = L/√12.",
+          "ar": "باشتقاق الزمن الدوري بالنسبة لبعد المحور نجد أصغر زمن دوري عند \\(d = \\sqrt{I_{\\text{cm}}/M}\\)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For a solid cylinder rolling back and forth attached to a horizontal spring \\(k\\), energy \\(E = \\frac{1}{2}(1+c)M\\dot{x}^2 + \\frac{1}{2}kx^2\\) gives \\(T = 2\\pi\\sqrt{\\frac{(1+c)M}{k}}\\) (e.g., \\(2\\pi\\sqrt{3M/(2k)}\\) for a solid disk!).</p>",
+          "ar": "<p>لأسطوانة مصمتة تتدحرج متصلة بنابض أفقي يكون الزمن الدوري \\(2\\pi\\sqrt{3M/(2k)}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Using I_cm Instead of I_pivot in Physical Pendulum Formula",
+          "ar": "خطأ شائع · استخدام عزم القصور حول المركز بدل المحور في البندول الفيزيائي"
+        },
+        "body": {
+          "en": "<p>The numerator of \\(T = 2\\pi\\sqrt{I/(Mgd)}\\) MUST be the moment of inertia ABOUT THE PIVOT (\\(I_{\\text{cm}} + Md^2\\)), NEVER \\(I_{\\text{cm}}\\) alone!</p>",
+          "ar": "<p>البسط في قانون البندول الفيزيائي يجب أن يكون عزم القصور حول المفصل \\(I_{\\text{cm}} + Md^2\\) وليس حول المركز!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Physical Pendulum ODE Derivation",
+          "ar": "اشتقاق المعادلة التفاضلية للبندول الفيزيائي"
+        },
+        "body": {
+          "en": "<p>Restoring gravity torque is \\(\\tau = -Mgd\\sin\\theta = I\\frac{d^2\\theta}{dt^2}\\). Using \\(\\sin\\theta \\approx \\theta\\) gives \\(\\frac{d^2\\theta}{dt^2} = -\\frac{Mgd}{I}\\theta\\), identifying \\(\\omega = \\sqrt{\\frac{Mgd}{I}}\\).</p>",
+          "ar": "<p>بتقريب \\(\\sin\\theta \\approx \\theta\\) تتحول معادلة العزم مباشرة إلى معادلة توافقية بتردد \\(\\sqrt{Mgd/I}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Phase-Shifted General SHM Solution",
+          "ar": "استراتيجية · الحل العام بإزاحة الطور"
+        },
+        "body": {
+          "en": "<p>\\(x(t) = A\\cos(\\omega t + \\phi)\\) satisfies \\(v(t) = -\\omega A\\sin(\\omega t + \\phi)\\) and \\(a(t) = -\\omega^2 x(t)\\); match \\(x(0)\\) and \\(v(0)\\) to lock \\(A\\) and \\(\\phi\\).</p>",
+          "ar": "<p>استخدم \\(x(t) = A\\cos(\\omega t + \\phi)\\) وطابق الشرطين الابتدائيين لتحديد السعة والطور.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "AP Physics C Oscillators Cheat Sheet",
+          "ar": "ملخص الهزازات التوافقية في فيزياء AP C"
+        },
+        "columns": [
+          {
+            "en": "Oscillator",
+            "ar": "الهزاز"
+          },
+          {
+            "en": "Restoring ODE",
+            "ar": "المعادلة التفاضلية"
+          },
+          {
+            "en": "Period T",
+            "ar": "الزمن الدوري T"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Mass-Spring",
+              "ar": "كتلة ونابض"
+            },
+            {
+              "en": "m x'' = -k x",
+              "ar": "m x'' = -k x"
+            },
+            {
+              "en": "2π √(m / k)",
+              "ar": "2π √(m/k)"
+            }
+          ],
+          [
+            {
+              "en": "Physical Pendulum",
+              "ar": "بندول فيزيائي"
+            },
+            {
+              "en": "I θ'' = -Mgd θ",
+              "ar": "I θ'' = -Mgd θ"
+            },
+            {
+              "en": "2π √(I / Mgd)",
+              "ar": "2π √(I/Mgd)"
+            }
+          ],
+          [
+            {
+              "en": "Torsional Pendulum",
+              "ar": "بندول التوائي"
+            },
+            {
+              "en": "I θ'' = -κ θ",
+              "ar": "I θ'' = -κ θ"
+            },
+            {
+              "en": "2π √(I / κ)",
+              "ar": "2π √(I/κ)"
+            }
+          ],
+          [
+            {
+              "en": "Rolling Disk + Spring",
+              "ar": "قرص متدحرج ونابض"
+            },
+            {
+              "en": "(3/2)M x'' = -k x",
+              "ar": "(3/2)M x'' = -k x"
+            },
+            {
+              "en": "2π √(3M / 2k)",
+              "ar": "2π √(3M/2k)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · Hoop Swinging From Nail",
+          "ar": "مثال محلول 7.1 · حلقة تتأرجح من مسمار على حافتها"
+        },
+        "problem": {
+          "en": "<p>A thin hoop of radius \\(R\\) hangs on a frictionless nail at its rim. Find its small-angle period.</p>",
+          "ar": "<p>حلقة رقيقة نصف قطرها R معلقة من حافتها على مسمار. أوجد زمنها الدوري.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I_{\\text{rim}} = MR^2 + MR^2 = 2MR^2\\), \\(d = R \\Rightarrow T = 2\\pi\\sqrt{2MR^2/(MgR)} = 2\\pi\\sqrt{2R/g}\\).</p>",
+          "ar": "<p>\\(I = 2MR^2\\) و\\(d=R\\) فينتج \\(T = 2\\pi\\sqrt{2R/g}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Torsional Wire Constant",
+          "ar": "مثال محلول 7.2 · ثابت الالتواء لسلك بندول"
+        },
+        "problem": {
+          "en": "<p>A disk (\\(I = 0.040\\,\\text{kg}\\cdot\\text{m}^2\\)) oscillates torsionally with \\(\\omega = 10\\,\\text{rad/s}\\). Find torsion constant \\(\\kappa\\).</p>",
+          "ar": "<p>قرص \\(I=0.040\\) يتذبذب التوائياً بـ \\(\\omega = 10\\,\\text{rad/s}\\). أوجد ثابت الالتواء.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\kappa = I\\omega^2 = (0.040)(100) = 4.0\\,\\text{N}\\cdot\\text{m/rad}\\).</p>",
+          "ar": "<p>\\(\\kappa = 0.040 \\times 100 = 4.0\\,\\text{N}\\cdot\\text{m/rad}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · SHM Phase From Initial Conditions",
+          "ar": "مثال محلول 7.3 · السعة والطور من الشروط الابتدائية"
+        },
+        "problem": {
+          "en": "<p>An oscillator with \\(\\omega = 4\\,\\text{rad/s}\\) starts at \\(x(0) = 0.30\\,\\text{m}\\) with \\(v(0) = 1.60\\,\\text{m/s}\\). Find amplitude \\(A\\).</p>",
+          "ar": "<p>هزاز تردده 4 rad/s يبدأ عند 0.30 m بسرعة 1.60 m/s. أوجد السعة A.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(A = \\sqrt{x_0^2 + (v_0/\\omega)^2} = \\sqrt{0.30^2 + 0.40^2} = 0.50\\,\\text{m}\\).</p>",
+          "ar": "<p>\\(A = \\sqrt{0.09 + 0.16} = 0.50\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · Solid Disk Pivoted at Rim",
+          "ar": "مثال محلول 7.4 · قرص مصمت يتأرجح حول حافته"
+        },
+        "problem": {
+          "en": "<p>Find the equivalent simple pendulum length of a uniform solid disk of radius \\(R\\) pivoted at its rim.</p>",
+          "ar": "<p>أوجد طول البندول البسيط المكافئ لقرص مصمت نصف قطره R معلق من حافته.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I = \\frac{3}{2}MR^2, d = R \\Rightarrow L_{\\text{eq}} = I/(Md) = 1.5R\\).</p>",
+          "ar": "<p>\\(L_{\\text{eq}} = 1.5R\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An oscillator satisfies \\(\\ddot{x} + 36x = 0\\). Find its angular frequency and period.",
+          "ar": "يحقق هزاز المعادلة \\(\\ddot{x} + 36x = 0\\). أوجد التردد الزاوي والزمن الدوري."
+        },
+        "solution": {
+          "en": "\\(\\omega = \\sqrt{36} = 6\\,\\text{rad/s}\\) and \\(T = 2\\pi/6 = \\pi/3 \\approx 1.05\\,\\text{s}\\).",
+          "ar": "\\(\\omega = 6\\,\\text{rad/s}\\) و\\(T = \\pi/3\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Match ω² = 36.",
+            "ar": "طابق ω² = 36."
+          },
+          {
+            "en": "Take sqrt -> ω = 6.",
+            "ar": "ω = 6 rad/s."
+          },
+          {
+            "en": "Compute T = 2π/6.",
+            "ar": "T = π/3 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compare the period of a 1.5 m uniform rod swung from its end to a 1.5 m simple pendulum.",
+          "ar": "قارن الزمن الدوري لقضيب طوله 1.5 m معلق من طرفه ببندول بسيط طوله 1.5 m."
+        },
+        "solution": {
+          "en": "The rod has shorter period by factor \\(\\sqrt{2/3} \\approx 0.816\\) because its center of mass is closer to the pivot.",
+          "ar": "الزمن الدوري للقضيب أقصر بعامل \\(\\sqrt{2/3}\\) لقرب مركز كتلته من المحور."
+        },
+        "hints": [
+          {
+            "en": "Rod L_eq = (2/3)L.",
+            "ar": "الطول المكافئ (2/3)L."
+          },
+          {
+            "en": "Simple pendulum L_eq = L.",
+            "ar": "البسيط طوله L."
+          },
+          {
+            "en": "Ratio = sqrt(2/3).",
+            "ar": "النسبة جذر 2/3."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A solid cylinder (\\(M = 2\\,\\text{kg}\\)) rolls without slipping attached to a \\(k = 300\\,\\text{N/m}\\) spring. Find \\(\\omega\\).",
+          "ar": "أسطوانة مصمتة 2 kg تتدحرج متصلة بنابض 300 N/m. أوجد \\(\\omega\\)."
+        },
+        "solution": {
+          "en": "\\(\\omega = \\sqrt{k/(1.5M)} = \\sqrt{300/3} = 10\\,\\text{rad/s}\\).",
+          "ar": "\\(\\omega = \\sqrt{300/3} = 10\\,\\text{rad/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Effective mass is (1+0.5)M = 3 kg.",
+            "ar": "الكتلة الفعالة 1.5M = 3 kg."
+          },
+          {
+            "en": "Compute sqrt(300/3).",
+            "ar": "احسب جذر 100."
+          },
+          {
+            "en": "Result 10 rad/s.",
+            "ar": "الناتج 10 rad/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a torsional pendulum’s wire is replaced with one having 4× the torsion constant \\(\\kappa\\), how does period change?",
+          "ar": "إذا استُبدل سلك البندول الالتوائي بآخر ثابته 4 أضعاف كيف يتغير الزمن الدوري؟"
+        },
+        "solution": {
+          "en": "Since \\(T \\propto 1/\\sqrt{\\kappa}\\), the period is cut in HALF.",
+          "ar": "ينخفض الزمن الدوري إلى النصف."
+        },
+        "hints": [
+          {
+            "en": "Use T = 2π sqrt(I/κ).",
+            "ar": "استخدم قانون البندول الالتوائي."
+          },
+          {
+            "en": "Divide by sqrt(4) = 2.",
+            "ar": "اقسم على جذر 4."
+          },
+          {
+            "en": "Period halves.",
+            "ar": "ينصف الزمن الدوري."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Does a large-amplitude simple pendulum (e.g., 60°) have a slightly LONGER or SHORTER period than the small-angle formula?",
+          "ar": "هل يكون الزمن الدوري لبندول بسعة كبيرة (60°) أطول أم أقصر قليلاً من صيغة الزوايا الصغيرة؟"
+        },
+        "solution": {
+          "en": "Slightly LONGER—because \\(\\sin\\theta < \\theta\\), the true restoring torque is slightly weaker than the linear approximation.",
+          "ar": "أطول قليلاً لأن \\(\\sin\\theta < \\theta\\) فعزم الاسترجاع الفعلي أضعف قليلاً من التقريب الخطي."
+        },
+        "hints": [
+          {
+            "en": "Compare sinθ vs θ.",
+            "ar": "قارن sinθ مع θ."
+          },
+          {
+            "en": "Weaker restoring torque -> slower.",
+            "ar": "استرجاع أضعف يعني أبطأ."
+          },
+          {
+            "en": "Longer period.",
+            "ar": "زمن دوري أطول."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "SHM ODE",
+              "ar": "المعادلة التفاضلية لـ SHM"
+            },
+            "value": {
+              "en": "\\(d^2x/dt^2 = -\\omega^2 x\\)",
+              "ar": "\\(d^2x/dt^2 = -\\omega^2 x\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Physical Pendulum",
+              "ar": "البندول الفيزيائي"
+            },
+            "value": {
+              "en": "\\(T = 2\\pi\\sqrt{I_{\\text{pivot}}/(Mgd)}\\)",
+              "ar": "\\(T = 2\\pi\\sqrt{I/(Mgd)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Torsional Pendulum",
+              "ar": "البندول الالتوائي"
+            },
+            "value": {
+              "en": "\\(T = 2\\pi\\sqrt{I / \\kappa}\\)",
+              "ar": "\\(T = 2\\pi\\sqrt{I/\\kappa}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Uniform Rod Pendulum",
+              "ar": "بندول القضيب المنتظم"
+            },
+            "value": {
+              "en": "\\(T = 2\\pi\\sqrt{2L / (3g)}\\) (end pivot)",
+              "ar": "\\(T = 2\\pi\\sqrt{2L/(3g)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rolling Spring Disk",
+              "ar": "قرص متدحرج مع نابض"
+            },
+            "value": {
+              "en": "\\(T = 2\\pi\\sqrt{3M / (2k)}\\)",
+              "ar": "\\(T = 2\\pi\\sqrt{3M/(2k)}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. Orbits & Shell Thm",
+            "chapterId": "apphyscm-u8",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "6. Rolling & L = r×p",
+            "chapterId": "apphyscm-u6",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 7 · Oscillations (Calculus)"
+    ],
+    "enabled": true
+  }
+}

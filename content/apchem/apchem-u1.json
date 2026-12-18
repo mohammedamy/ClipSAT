@@ -1,0 +1,731 @@
+{
+  "id": "apchem-u1",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Atomic Structure & Properties",
+    "ar": "البنية الذرية والخواص الدورية"
+  },
+  "railLabel": {
+    "en": "1. Atomic & PES",
+    "ar": "1. الذرة و PES"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 1",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 1 builds quantitative mastery of the mole, isotope mass spectrometry, photoelectron spectroscopy (PES), electron configurations, and Coulombic explanations of periodic trends.</p>",
+          "ar": "<p>تبني الوحدة الأولى الإتقان الكمي للمول ومطيافية الكتلة للنظائر والتحليل الطيفي للإلكترونات الضوئية (PES) والتوزيع الإلكتروني والتفسيرات الكولومية للخواص الدورية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Coulombic Attraction & PES",
+          "ar": "تعريف · الجذب الكولومي والتحليل الطيفي PES"
+        },
+        "body": {
+          "en": "Core attraction scales as \\(F \\propto \\frac{q_1 q_2}{r^2}\\). In a PES spectrum, each peak position gives the binding energy of a subshell while peak height is proportional to the number of electrons in that subshell.",
+          "ar": "يتناسب الجذب الكولومي طردياً مع \\(\\frac{q_1 q_2}{r^2}\\). في طيف PES يحدد موضع كل قمة طاقة الربط للغلاف الفرعي بينما يتناسب ارتفاع القمة مع عدد الإلكترونات فيه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Oxygen PES Peak Heights (1s2 2s2 2p4)",
+          "bars": [
+            {
+              "label": "1s (52.6 MJ)",
+              "value": 2
+            },
+            {
+              "label": "2s (3.12 MJ)",
+              "value": 2
+            },
+            {
+              "label": "2p (1.31 MJ)",
+              "value": 4
+            }
+          ]
+        },
+        "caption": {
+          "en": "PES relative peak heights reveal subshell occupancy 1s² 2s² 2p⁴ for oxygen.",
+          "ar": "تُظهر ارتفاعات قمم طيف PES إشغال الأغلفة الفرعية لذرة الأكسجين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Average atomic mass weights each isotope by fractional abundance: \\(\\bar{M} = \\sum f_i m_i\\). Across a period, increasing effective nuclear charge \\(Z_{\\text{eff}}\\) contracts atomic radius and raises first ionization energy.</p>",
+          "ar": "<p>تُحسب الكتلة الذرية المتوسطة بترجيح كل نظير بوفرته الكسرية \\(\\bar{M} = \\sum f_i m_i\\). ومع ازدياد الشحنة النووية الفعالة \\(Z_{\\text{eff}}\\) عبر الدورة يقل نصف القطر وتزداد طاقة التأين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Relation · Binding Energy & Shell Shielding",
+          "ar": "علاقة محورية · طاقة الربط وحجب المستويات"
+        },
+        "body": {
+          "en": "<p>Down a group, adding principal energy shells increases average radius \\(r\\) and core shielding, lowering ionization energy despite larger nuclear charge \\(Z\\).</p>",
+          "ar": "<p>نزولاً في المجموعة تزيد مستويات الطاقة الرئيسة من متوسط البعد \\(r\\) والحجب الداخلي مما يخفض طاقة التأين رغم ازدياد الشحنة النووية \\(Z\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive PES & Ionization Simulator",
+          "ar": "محاكي طيف PES وطاقة التأين التفاعلي"
+        },
+        "canvasId": "apchemU1Canvas",
+        "ariaLabel": {
+          "en": "Interactive photoelectron spectroscopy simulator for elements Z=3 to Z=18",
+          "ar": "محاكي تفاعلي لطيف الإلكترونات الضوئية للعناصر من Z=3 إلى Z=18"
+        },
+        "dataPanel": {
+          "btnId": "apchemU1DataBtn",
+          "panelId": "apchemU1DataPanel",
+          "descId": "apchemU1DataDesc",
+          "rowsId": "apchemU1DataRows",
+          "caption": {
+            "en": "Simulated PES subshell binding energies and electron counts",
+            "ar": "طاقات الربط المحاكاة وعدد إلكترونات الأغلفة الفرعية في PES"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU1Z",
+            "label": {
+              "en": "Atomic Number Z",
+              "ar": "العدد الذري Z"
+            },
+            "min": 3,
+            "max": 18,
+            "value": 8,
+            "step": 1,
+            "valueDisplayId": "apchemU1ZVal",
+            "valueDisplay": "8 (O)",
+            "ariaLabel": {
+              "en": "Atomic Number Z",
+              "ar": "العدد الذري Z"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU1Cfg",
+            "label": {
+              "en": "Electron Config",
+              "ar": "التوزيع الإلكتروني"
+            },
+            "value": "1s² 2s² 2p⁴"
+          },
+          {
+            "id": "apchemU1IE",
+            "label": {
+              "en": "Valence BE (MJ/mol)",
+              "ar": "طاقة ربط التكافؤ"
+            },
+            "value": "1.31 MJ/mol"
+          },
+          {
+            "id": "apchemU1Core",
+            "label": {
+              "en": "1s BE (MJ/mol)",
+              "ar": "طاقة ربط 1s"
+            },
+            "value": "52.6 MJ/mol"
+          }
+        ],
+        "note": {
+          "en": "Drag Z from Lithium to Argon to watch the 1s binding energy shift sharply left as nuclear charge increases.",
+          "ar": "حرّك العدد الذري من الليثيوم إلى الأرجون لملاحظة انزياح طاقة ربط الغلاف 1s بقوة مع زيادة الشحنة النووية."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "First Ionization Energy Across Period 2 (kJ/mol)",
+          "xl": [
+            3,
+            10
+          ],
+          "yl": [
+            400,
+            2200
+          ],
+          "fns": [
+            {
+              "expr": "180*x + 220",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              3,
+              520
+            ],
+            [
+              4,
+              900
+            ],
+            [
+              5,
+              801
+            ],
+            [
+              6,
+              1086
+            ],
+            [
+              7,
+              1402
+            ],
+            [
+              8,
+              1314
+            ],
+            [
+              9,
+              1681
+            ],
+            [
+              10,
+              2081
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Period 2 first ionization energy exhibits characteristic dips at B (2p subshell) and O (2p electron pairing).",
+          "ar": "يُظهر منحنى طاقة التأين الأولى في الدورة الثانية انخفاضين مميزين عند البورون والأكسجين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Successive ionization energies exhibit a dramatic jump once all valence electrons are removed and the next electron comes from an inner core shell with smaller \\(r\\).</p>",
+          "ar": "<p>تُظهر طاقات التأين المتتالية قفزة هائلة فور نزع جميع إلكترونات التكافؤ والبدء بنزع إلكترون من غلاف داخلي أقرب للنواة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Never Just Say \"Periodic Trend\"",
+          "ar": "خطأ شائع في AP · لا تكتفِ بذكر الاتجاه الدوري"
+        },
+        "body": {
+          "en": "<p>AP readers award zero credit for writing \"because it is further right on the periodic table.\" Always cite effective nuclear charge \\(Z_{\\text{eff}}\\), principal shell \\(n\\), shielding, or electron-electron repulsion.</p>",
+          "ar": "<p>لا يمنح مصححو AP درجة لعبارة «لأنه يقع يمين الجدول». استند دائماً إلى الشحنة النووية الفعالة \\(Z_{\\text{eff}}\\) ومستوى الطاقة \\(n\\) والتنافر الإلكتروني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Reasoning · Why IE1(O) < IE1(N)",
+          "ar": "برهان · لماذا طاقة تأين الأكسجين أقل من النيتروجين"
+        },
+        "body": {
+          "en": "<p>Nitrogen has a half-filled \\(2p^3\\) subshell with three singly occupied orbitals; oxygen has \\(2p^4\\) with one paired orbital, so extra electron-electron repulsion lowers the energy needed to remove that fourth electron.</p>",
+          "ar": "<p>يمتلك النيتروجين غلافاً نصف ممتلئ \\(2p^3\\) بإلكترونات مفردة، بينما يمتلك الأكسجين زوجاً إلكترونياً في \\(2p^4\\) يولّد تنافراً إضافياً يسهل نزع الإلكترون الرابع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Empirical Formula Ratio",
+          "ar": "استراتيجية الاختبار · إيجاد الصيغة الأولية"
+        },
+        "body": {
+          "en": "<p>Assume a 100 g sample when given mass percents, convert each element to moles, divide by the smallest mole value, and scale fractions like 1.33 or 1.50 to small whole integers.</p>",
+          "ar": "<p>افترض عينة كتلتها 100 g عند إعطاء النسب المئوية الكتلية، حوّل إلى مولات، اقسم على الأصغر واضرب لتحويل الكسور إلى أعداد صحيحة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Periodic Property Drivers",
+          "ar": "محركات الخواص الدورية"
+        },
+        "columns": [
+          {
+            "en": "Property",
+            "ar": "الخاصية"
+          },
+          {
+            "en": "Across Period (L→R)",
+            "ar": "عبر الدورة"
+          },
+          {
+            "en": "Down Group (T→B)",
+            "ar": "أسفل المجموعة"
+          },
+          {
+            "en": "Coulombic Cause",
+            "ar": "التفسير الكولومي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Atomic Radius",
+              "ar": "نصف القطر الذري"
+            },
+            {
+              "en": "Decreases",
+              "ar": "يتناقص"
+            },
+            {
+              "en": "Increases",
+              "ar": "يزداد"
+            },
+            {
+              "en": "Higher Zeff vs more shells",
+              "ar": "زيادة الشحنة الفعالة مقابل زيادة الأغلفة"
+            }
+          ],
+          [
+            {
+              "en": "Ionization Energy",
+              "ar": "طاقة التأين"
+            },
+            {
+              "en": "Increases (dips at B, O)",
+              "ar": "تزداد (مع استثناءات)"
+            },
+            {
+              "en": "Decreases",
+              "ar": "تتناقص"
+            },
+            {
+              "en": "Stronger pull vs larger r",
+              "ar": "جذب أقوى مقابل بعد أكبر"
+            }
+          ],
+          [
+            {
+              "en": "Electronegativity",
+              "ar": "السالبية الكهربائية"
+            },
+            {
+              "en": "Increases to F",
+              "ar": "تزداد نحو F"
+            },
+            {
+              "en": "Decreases",
+              "ar": "تتناقص"
+            },
+            {
+              "en": "Small r + high Zeff",
+              "ar": "صغر نصف القطر وقوة الجذب"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 · Isotope Abundance",
+          "ar": "مثال محلول 1.1 · وفرة النظائر"
+        },
+        "problem": {
+          "en": "<p>Element X has isotopes \\(^{63}\\text{X}\\) (62.93 amu, 69.2%) and \\(^{65}\\text{X}\\) (64.93 amu, 30.8%). Find its average atomic mass.</p>",
+          "ar": "<p>يمتلك العنصر X نظيرين \\(^{63}\\text{X}\\) بكتلة 62.93 ووفرة 69.2% و\\(^{65}\\text{X}\\) بكتلة 64.93 ووفرة 30.8%. احسب الكتلة الذرية المتوسطة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\bar{M} = 0.692(62.93) + 0.308(64.93) = 43.55 + 20.00 = 63.55\\,\\text{amu}\\) (Copper).</p>",
+          "ar": "<p>\\(\\bar{M} = 0.692(62.93) + 0.308(64.93) = 63.55\\,\\text{amu}\\) وهو عنصر النحاس.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 · Empirical Formula",
+          "ar": "مثال محلول 1.2 · الصيغة الأولية"
+        },
+        "problem": {
+          "en": "<p>A compound contains 40.0% C, 6.71% H, and 53.29% O by mass with molar mass \\(180.16\\,\\text{g/mol}\\). Find its molecular formula.</p>",
+          "ar": "<p>مركب يحتوي 40.0% كربون و6.71% هيدروجين و53.29% أكسجين وكتلته المولية \\(180.16\\,\\text{g/mol}\\). أوجد الصيغة الجزيئية.</p>"
+        },
+        "solution": {
+          "en": "<p>Moles in 100 g: C = 3.33, H = 6.66, O = 3.33 → ratio 1:2:1 (\\(\\text{CH}_2\\text{O}\\), 30.03 g/mol). Scale by \\(180.16/30.03 = 6\\) → \\(\\text{C}_6\\text{H}_{12}\\text{O}_6\\).</p>",
+          "ar": "<p>عدد المولات في 100 g يعطي النسبة 1:2:1 أي \\(\\text{CH}_2\\text{O}\\) وبقسمة 180.16 على 30.03 نحصل على 6 فتكون الصيغة \\(\\text{C}_6\\text{H}_{12}\\text{O}_6\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 · PES Identification",
+          "ar": "مثال محلول 1.3 · تحديد عنصر من PES"
+        },
+        "problem": {
+          "en": "<p>A neutral atom shows PES peaks with relative heights 2, 2, 6, 2, 3 from highest to lowest binding energy. Identify the element.</p>",
+          "ar": "<p>يُظهر طيف PES لذرة متعادلة قمماً بارتفاعات نسبية 2، 2، 6، 2، 3 من أعلى طاقة ربط لأقلها. حدد العنصر.</p>"
+        },
+        "solution": {
+          "en": "<p>Configuration is \\(1s^2 2s^2 2p^6 3s^2 3p^3\\) (15 electrons), which is Phosphorus (P).</p>",
+          "ar": "<p>التوزيع الإلكتروني هو \\(1s^2 2s^2 2p^6 3s^2 3p^3\\) أي 15 إلكتروناً وهو الفوسفور (P).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 · Successive Ionization Jump",
+          "ar": "مثال محلول 1.4 · قفزة طاقات التأين المتتالية"
+        },
+        "problem": {
+          "en": "<p>A Period 3 element has IE values 738, 1451, and 7733 kJ/mol. Identify the element and explain the jump.</p>",
+          "ar": "<p>عنصر في الدورة الثالثة طاقات تأينه 738 و1451 و7733 kJ/mol. حدده وفسّر القفزة.</p>"
+        },
+        "solution": {
+          "en": "<p>The 5× jump between IE2 and IE3 indicates 2 valence electrons (\\(3s^2\\)) and removal of a core \\(2p\\) electron on IE3 → Magnesium (Mg).</p>",
+          "ar": "<p>القفزة الكبيرة بين التأين الثاني والثالث تدل على وجود إلكتروني تكافؤ فقط في \\(3s^2\\) وبالتالي العنصر هو المغنيسيوم (Mg).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate the number of oxygen atoms in 22.0 g of \\(\\text{CO}_2\\) (molar mass 44.01 g/mol).",
+          "ar": "احسب عدد ذرات الأكسجين في 22.0 g من \\(\\text{CO}_2\\) علماً أن الكتلة المولية 44.01 g/mol."
+        },
+        "solution": {
+          "en": "\\(n = 22.0/44.01 = 0.500\\,\\text{mol CO}_2\\). Each molecule has 2 O atoms → \\(1.00\\,\\text{mol O} = 6.02 \\times 10^{23}\\) O atoms.",
+          "ar": "\\(n = 0.500\\,\\text{mol CO}_2\\) وكل جزيء فيه ذرتا أكسجين، لذا عدد ذرات الأكسجين \\(6.02 \\times 10^{23}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert grams to moles of CO2.",
+            "ar": "حوّل الجرامات إلى مولات CO2."
+          },
+          {
+            "en": "Multiply by 2 O atoms per CO2.",
+            "ar": "اضرب في ذرتي أكسجين لكل جزيء."
+          },
+          {
+            "en": "Use Avogadro number.",
+            "ar": "استخدم ثابت أفوجادرو."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compare the radii of isoelectronic ions \\(\\text{O}^{2-}\\) and \\(\\text{Mg}^{2+}\\).",
+          "ar": "قارن بين نصفي قطري الأيونين متساويي الإلكترونات \\(\\text{O}^{2-}\\) و\\(\\text{Mg}^{2+}\\)."
+        },
+        "solution": {
+          "en": "Both have 10 electrons (\\(1s^2 2s^2 2p^6\\)), but \\(\\text{Mg}^{2+}\\) has 12 protons vs 8 in \\(\\text{O}^{2-}\\), giving stronger Coulombic pull and a smaller radius for \\(\\text{Mg}^{2+}\\).",
+          "ar": "كلاهما يمتلك 10 إلكترونات، لكن \\(\\text{Mg}^{2+}\\) يحوي 12 بروتوناً مقابل 8 في \\(\\text{O}^{2-}\\) فيكون جذب النواة أقوى ونصف قطره أصغر."
+        },
+        "hints": [
+          {
+            "en": "Count electrons in both ions.",
+            "ar": "احسب عدد الإلكترونات في الأيونين."
+          },
+          {
+            "en": "Compare nuclear proton count Z.",
+            "ar": "قارن عدد البروتونات Z في النواة."
+          },
+          {
+            "en": "Apply Coulomb attraction.",
+            "ar": "طبّق قانون الجذب الكولومي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Write the ground-state electron configuration of \\(\\text{Fe}^{2+}\\).",
+          "ar": "اكتب التوزيع الإلكتروني في الحالة المستقرة لأيون \\(\\text{Fe}^{2+}\\)."
+        },
+        "solution": {
+          "en": "Neutral Fe is \\([\\text{Ar}]4s^2 3d^6\\). Transition metals lose \\(4s\\) electrons first, giving \\([\\text{Ar}]3d^6\\).",
+          "ar": "الحديد المتعادل \\([\\text{Ar}]4s^2 3d^6\\) وتفقد الفلزات الانتقالية إلكترونات \\(4s\\) أولاً فيصبح الأيون \\([\\text{Ar}]3d^6\\)."
+        },
+        "hints": [
+          {
+            "en": "Start with neutral Fe (Z=26).",
+            "ar": "ابدأ بالحديد المتعادل Z=26."
+          },
+          {
+            "en": "Remove from highest principal shell n=4 first.",
+            "ar": "انزع من أعلى مستوى رئيسي n=4 أولاً."
+          },
+          {
+            "en": "Keep the six 3d electrons.",
+            "ar": "أبقِ إلكترونات 3d الستة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is the 1s PES binding energy of F larger than that of C?",
+          "ar": "لماذا تكون طاقة ربط الغلاف 1s في الفلور أكبر منها في الكربون؟"
+        },
+        "solution": {
+          "en": "Fluorine has \\(Z=9\\) protons while carbon has \\(Z=6\\). Greater nuclear charge attracts the inner \\(1s\\) electrons much more strongly.",
+          "ar": "يمتلك الفلور 9 بروتونات مقابل 6 للكربون، لذا تجذب نواة الفلور إلكترونات \\(1s\\) الداخلية بقوة كولومية أكبر بكثير."
+        },
+        "hints": [
+          {
+            "en": "Compare proton counts of F and C.",
+            "ar": "قارن عدد البروتونات في الفلور والكربون."
+          },
+          {
+            "en": "Recall 1s electrons are unshielded.",
+            "ar": "تذكر أن إلكترونات 1s غير محجوبة تقريباً."
+          },
+          {
+            "en": "Link nuclear charge to binding energy.",
+            "ar": "اربط الشحنة النووية بطاقة الربط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A hydrated salt \\(\\text{CuSO}_4 \\cdot x\\text{H}_2\\text{O}\\) loses 36.1% of its mass upon heating. Find \\(x\\).",
+          "ar": "يفقد ملح مائي \\(\\text{CuSO}_4 \\cdot x\\text{H}_2\\text{O}\\) ما نسبته 36.1% من كتلته بالتسخين. أوجد \\(x\\)."
+        },
+        "solution": {
+          "en": "In 100 g: 63.9 g \\(\\text{CuSO}_4\\) (0.400 mol) and 36.1 g \\(\\text{H}_2\\text{O}\\) (2.00 mol). Ratio \\(2.00/0.400 = 5\\), so \\(x = 5\\).",
+          "ar": "في 100 g يوجد 0.400 mol من الملح الجاف و2.00 mol من الماء، وبالقسمة نجد \\(x = 5\\)."
+        },
+        "hints": [
+          {
+            "en": "Assume 100 g hydrate.",
+            "ar": "افترض 100 g من الملح المائي."
+          },
+          {
+            "en": "Convert dry salt and water to moles.",
+            "ar": "حوّل الملح الجاف والماء إلى مولات."
+          },
+          {
+            "en": "Take mole ratio H2O / CuSO4.",
+            "ar": "احسب نسبة مولات الماء إلى الملح."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📊 Official College Board AP Chemistry CED Blueprint (9 Units)",
+        "rows": [
+          {
+            "topic": "Unit 1 — Moles, Mass Spec, PES, Coulomb & Periodic Trends",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 1",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 2 — Bonding, Lattice Energy, Lewis, VSEPR & Hybridization",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 2",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 3 — IMFs, Solids, Ideal Gases, Solutions & Beer-Lambert",
+            "barPercent": 64,
+            "pctText": "18–22%",
+            "tags": [
+              {
+                "text": "Unit 3",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 4 — Net Ionic Equations, Stoichiometry, Titrations & Redox",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 4",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 5 — Rate Laws, Integrated Kinetics, Mechanisms & Catalysis",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 5",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 6 — Calorimetry, Enthalpy, Hess Law & Bond Energies",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 6",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 7 — Equilibrium Kc/Kp, Q vs K, ICE Tables, Le Chatelier & Ksp",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 7",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 8 — pH/pOH, Weak Acids/Bases, Titration Curves & Buffers",
+            "barPercent": 42,
+            "pctText": "11–15%",
+            "tags": [
+              {
+                "text": "Unit 8",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Unit 9 — Entropy, Gibbs Free Energy, Galvanic/Electrolytic & Nernst",
+            "barPercent": 26,
+            "pctText": "7–9%",
+            "tags": [
+              {
+                "text": "Unit 9",
+                "className": "ap-tag"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Avogadro Constant",
+              "ar": "ثابت أفوجادرو"
+            },
+            "value": {
+              "en": "\\(N_A = 6.022 \\times 10^{23}\\,\\text{mol}^{-1}\\)",
+              "ar": "\\(N_A = 6.022 \\times 10^{23}\\,\\text{mol}^{-1}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Average Atomic Mass",
+              "ar": "الكتلة الذرية المتوسطة"
+            },
+            "value": {
+              "en": "\\(\\bar{M} = \\sum f_i m_i\\)",
+              "ar": "\\(\\bar{M} = \\sum f_i m_i\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Coulomb Force",
+              "ar": "قوة كولوم"
+            },
+            "value": {
+              "en": "\\(F \\propto q_1 q_2 / r^2\\)",
+              "ar": "\\(F \\propto q_1 q_2 / r^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "PES Peak Height",
+              "ar": "ارتفاع قمة PES"
+            },
+            "value": {
+              "en": "Proportional to subshell electron count",
+              "ar": "يتناسب مع عدد إلكترونات الغلاف الفرعي"
+            }
+          },
+          {
+            "label": {
+              "en": "Isoelectronic Size",
+              "ar": "حجم الأيونات متساوية الإلكترونات"
+            },
+            "value": {
+              "en": "More protons → smaller ionic radius",
+              "ar": "كلما زادت البروتونات قل نصف القطر الأيوني"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2. Bonding & VSEPR",
+            "chapterId": "apchem-u2",
+            "trackId": "apchem"
+          },
+          {
+            "label": "9. Thermo & Electrochem",
+            "chapterId": "apchem-u9",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 1 · Atomic Structure & Properties"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,711 @@
+{
+  "id": "apphyscm-u1",
+  "chapterNumber": "1",
+  "title": {
+    "en": "Kinematics With Calculus",
+    "ar": "الكينماتيكا بالتفاضل والتكامل"
+  },
+  "railLabel": {
+    "en": "1. Calculus Kinematics",
+    "ar": "1. الكينماتيكا التفاضلية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 1",
+      "10–15%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 1 replaces constant-acceleration algebra with instantaneous derivatives \\(\\vec{v} = d\\vec{r}/dt\\), \\(\\vec{a} = d\\vec{v}/dt\\), definite integrals \\(\\Delta x = \\int v\\,dt\\), and chain-rule acceleration \\(a = v\\,dv/dx\\) for non-uniform motion.</p>",
+          "ar": "<p>تستبدل الوحدة الأولى جبر التسارع الثابت بالمشتقات اللحظية والتكاملات المحددة وقاعدة السلسلة \\(a = v\\,dv/dx\\) للحركة ذات التسارع المتغير.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Instantaneous Vector Derivatives & Integrals",
+          "ar": "تعريف · المشتقات والتكاملات المتجهة للحركة"
+        },
+        "body": {
+          "en": "\\(\\vec{v}(t) = \\frac{d\\vec{r}}{dt}\\), \\(\\vec{a}(t) = \\frac{d\\vec{v}}{dt} = \\frac{d^2\\vec{r}}{dt^2}\\), and inversely \\(\\Delta\\vec{v} = \\int_{t_1}^{t_2}\\vec{a}(t)\\,dt\\) and \\(\\Delta\\vec{r} = \\int_{t_1}^{t_2}\\vec{v}(t)\\,dt\\).",
+          "ar": "السرعة مشتقة الموضع والتسارع مشتقة السرعة، وبالتكامل المحدد نحصل على تغير السرعة والإزاحة من المنحنيات المتغيرة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Cubic Position x(t)=t³-6t²+9t vs Velocity v(t)=3t²-12t+9",
+          "xl": [
+            0,
+            4.5
+          ],
+          "yl": [
+            -5,
+            10
+          ],
+          "fns": [
+            {
+              "expr": "x^3 - 6*x^2 + 9*x",
+              "color": "#ea580c"
+            },
+            {
+              "expr": "3*x^2 - 12*x + 9",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Zeros of v(t) at t = 1 s and t = 3 s correspond precisely to local extrema (turning points) of x(t).",
+          "ar": "أصفار السرعة عند t=1 و t=3 تطابق تماماً القيم العظمى والصغرى المحلية لمنحنى الموضع."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When acceleration is given as a function of position \\(a(x)\\) instead of time, apply the chain rule \\(a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx}\\), integrating \\(\\frac{1}{2}(v^2 - v_0^2) = \\int_{x_0}^x a(x)\\,dx\\).</p>",
+          "ar": "<p>عندما يُعطى التسارع كدالة في الموضع نستخدم قاعدة السلسلة \\(a = v\\,dv/dx\\) ونكامل الطرفين مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "2D Parametric Speed & Normal/Tangential Acceleration",
+          "ar": "السرعة البارامترية والتسارع المماسي والعمودي"
+        },
+        "body": {
+          "en": "<p>Given \\(\\vec{r}(t) = x(t)\\hat{i} + y(t)\\hat{j}\\), speed is \\(|\\vec{v}| = \\sqrt{\\dot{x}^2 + \\dot{y}^2}\\); tangential acceleration \\(a_t = d|\\vec{v}|/dt\\) changes speed while normal acceleration \\(a_n = v^2/R\\) curves the trajectory.</p>",
+          "ar": "<p>السرعة العددية \\(\\sqrt{\\dot{x}^2 + \\dot{y}^2}\\)؛ يغيّر التسارع المماسي مقدار السرعة بينما يحني العمودي اتجاه المسار.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Non-Uniform Acceleration & Integral Lab",
+          "ar": "مختبر التسارع المتغير والتكامل التفاعلي"
+        },
+        "canvasId": "apphyscmU1Canvas",
+        "ariaLabel": {
+          "en": "Interactive calculus kinematics polynomial position velocity acceleration explorer",
+          "ar": "مستكشف تفاعلي لمشتقات وتكاملات الموضع والسرعة والتسارع"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU1DataBtn",
+          "panelId": "apphyscmU1DataPanel",
+          "descId": "apphyscmU1DataDesc",
+          "rowsId": "apphyscmU1DataRows",
+          "caption": {
+            "en": "Time t, cubic coefficient β, instantaneous x(t), v(t), and a(t)",
+            "ar": "الزمن ومعامل التكعيب والموضع والسرعة والتسارع اللحظي"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU1T",
+            "label": {
+              "en": "Time t (s)",
+              "ar": "الزمن t (s)"
+            },
+            "min": 0,
+            "max": 4,
+            "value": 2,
+            "step": 0.25,
+            "valueDisplayId": "apphyscmU1TVal",
+            "valueDisplay": "2.00 s",
+            "ariaLabel": {
+              "en": "Time t (s)",
+              "ar": "الزمن t (s)"
+            }
+          },
+          {
+            "id": "apphyscmU1B",
+            "label": {
+              "en": "Jerk Param β (m/s³)",
+              "ar": "معامل الجيرك β"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 1,
+            "valueDisplayId": "apphyscmU1BVal",
+            "valueDisplay": "3 m/s³",
+            "ariaLabel": {
+              "en": "Jerk Param β (m/s³)",
+              "ar": "معامل الجيرك β"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU1X",
+            "label": {
+              "en": "x(t) = (β/6)t³",
+              "ar": "الموضع x(t)"
+            },
+            "value": "4.00 m"
+          },
+          {
+            "id": "apphyscmU1V",
+            "label": {
+              "en": "v(t) = (β/2)t²",
+              "ar": "السرعة v(t)"
+            },
+            "value": "6.00 m/s"
+          },
+          {
+            "id": "apphyscmU1A",
+            "label": {
+              "en": "a(t) = βt",
+              "ar": "التسارع a(t)"
+            },
+            "value": "6.00 m/s²"
+          }
+        ],
+        "note": {
+          "en": "Never apply v = v0 + at when a(t) varies with time—always integrate a(t) dt!",
+          "ar": "لا تستخدم معادلات التسارع الثابت أبداً عندما يتغير التسارع مع الزمن؛ كامل a(t) dt دائماً!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Time-Varying Acceleration a(t) = 6t (Area = Δv = 3t²)",
+          "xl": [
+            0,
+            4
+          ],
+          "yl": [
+            0,
+            26
+          ],
+          "fns": [
+            {
+              "expr": "6*x",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              12
+            ],
+            [
+              4,
+              24
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Integrating linear acceleration a(t) = 6t from 0 to 4 s yields Δv = 48 m/s (triangular area).",
+          "ar": "تكامل التسارع الخطي 6t من 0 إلى 4 ثوانٍ يعطي تغير سرعة 48 m/s."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Total distance traveled equals \\(\\int_{t_1}^{t_2} |v(t)|\\,dt\\), requiring you to split the integral at every velocity zero where the particle reverses direction.</p>",
+          "ar": "<p>المسافة الكلية تساوي تكامل القيمة المطلقة للسرعة \\(\\int |v(t)|dt\\) مما يتطلب تجزئة التكامل عند نقاط انعكاس الحركة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting Integration Constants (Initial Conditions)",
+          "ar": "خطأ شائع · نسيان ثوابت التكامل (الشروط الابتدائية)"
+        },
+        "body": {
+          "en": "<p>Always include \\(v_0\\) when integrating \\(a(t)\\) and \\(x_0\\) when integrating \\(v(t)\\): \\(v(t) = v_0 + \\int_0^t a(t')\\,dt'\\).</p>",
+          "ar": "<p>أضف دائماً السرعة الابتدائية \\(v_0\\) والموضع الابتدائي \\(x_0\\) عند إجراء التكامل المحدد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof of Constant-Acceleration Kinematics",
+          "ar": "برهان معادلات التسارع الثابت بالتكامل"
+        },
+        "body": {
+          "en": "<p>For constant \\(a\\), \\(v(t) = v_0 + \\int_0^t a\\,dt = v_0 + at\\); integrating again yields \\(x(t) = x_0 + v_0 t + \\frac{1}{2}at^2\\).</p>",
+          "ar": "<p>بتكامل التسارع الثابت مرتين مع الشروط الابتدائية نحصل مباشرة على معادلتي السرعة والموضع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Distance vs Displacement Check",
+          "ar": "استراتيجية · التمييز بين المسافة والإزاحة بالتكامل"
+        },
+        "body": {
+          "en": "<p>Displacement \\(\\int v\\,dt\\) lets negative areas subtract; total distance \\(\\int |v|\\,dt\\) adds the magnitudes of every interval between roots of \\(v(t) = 0\\).</p>",
+          "ar": "<p>الإزاحة تطرح المساحات السالبة أما المسافة فتجمع مقادير المساحات بين أصفار السرعة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Calculus Kinematics Operators",
+          "ar": "مؤثرات الكينماتيكا بالتفاضل والتكامل"
+        },
+        "columns": [
+          {
+            "en": "Given",
+            "ar": "المعطى"
+          },
+          {
+            "en": "To Find",
+            "ar": "المطلوب"
+          },
+          {
+            "en": "Operation",
+            "ar": "العملية الرياضية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "x(t)",
+              "ar": "الموضع"
+            },
+            {
+              "en": "v(t), a(t)",
+              "ar": "السرعة والتسارع"
+            },
+            {
+              "en": "Differentiate dx/dt, d²x/dt²",
+              "ar": "الاشتقاق بالنسبة للزمن"
+            }
+          ],
+          [
+            {
+              "en": "a(t), v0",
+              "ar": "التسارع"
+            },
+            {
+              "en": "v(t)",
+              "ar": "السرعة"
+            },
+            {
+              "en": "v0 + ∫ a(t) dt",
+              "ar": "التكامل المحدد"
+            }
+          ],
+          [
+            {
+              "en": "a(x), v0",
+              "ar": "تسارع بدلالة x"
+            },
+            {
+              "en": "v(x)",
+              "ar": "سرعة بدلالة x"
+            },
+            {
+              "en": "(1/2)(v² - v0²) = ∫ a(x) dx",
+              "ar": "قاعدة السلسلة v dv/dx"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.1 · Cubic Position Turning Points",
+          "ar": "مثال محلول 1.1 · نقاط انعكاس حركة تكعيبية"
+        },
+        "problem": {
+          "en": "<p>A particle moves as \\(x(t) = 2t^3 - 9t^2 + 12t\\). Find all times when velocity is zero and acceleration at \\(t = 2\\,\\text{s}\\).</p>",
+          "ar": "<p>يتحرك جسيم وفق \\(x(t) = 2t^3 - 9t^2 + 12t\\). أوجد لحظات السكون اللحظي والتسارع عند 2 s.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v(t) = 6t^2 - 18t + 12 = 6(t-1)(t-2) = 0 \\Rightarrow t = 1, 2\\,\\text{s}\\). \\(a(t) = 12t - 18 \\Rightarrow a(2) = +6\\,\\text{m/s}^2\\).</p>",
+          "ar": "<p>السرعة تنعدم عند \\(t=1, 2\\,\\text{s}\\) والتسارع عند 2 s هو \\(+6\\,\\text{m/s}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.2 · Integrating Linear Acceleration",
+          "ar": "مثال محلول 1.2 · تكامل تسارع خطي متغير"
+        },
+        "problem": {
+          "en": "<p>Starting from rest at \\(x = 0\\), a rocket has \\(a(t) = 4t\\). Find velocity and position at \\(t = 3\\,\\text{s}\\).</p>",
+          "ar": "<p>ينطلق صاروخ من السكون بتسارع \\(a(t) = 4t\\). أوجد السرعة والموضع عند 3 ثوانٍ.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v(t) = 2t^2 \\Rightarrow v(3) = 18\\,\\text{m/s}\\); \\(x(t) = \\frac{2}{3}t^3 \\Rightarrow x(3) = 18\\,\\text{m}\\).</p>",
+          "ar": "<p>\\(v(3) = 18\\,\\text{m/s}\\) و\\(x(3) = 18\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.3 · Position-Dependent Acceleration",
+          "ar": "مثال محلول 1.3 · تسارع دالة في الموضع"
+        },
+        "problem": {
+          "en": "<p>A particle at \\(x = 0\\) with \\(v_0 = 2\\,\\text{m/s}\\) has \\(a(x) = 3x^2\\). Find speed at \\(x = 2\\,\\text{m}\\).</p>",
+          "ar": "<p>جسيم سرعته الابتدائية 2 m/s عند الأصل وتسارعه \\(a(x) = 3x^2\\). أوجد سرعته عند 2 m.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\frac{1}{2}(v^2 - 4) = \\int_0^2 3x^2\\,dx = 8 \\Rightarrow v^2 = 20 \\Rightarrow v = 4.47\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v^2 - 4 = 16\\) ومنه \\(v = \\sqrt{20} = 4.47\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 1.4 · 2D Parametric Acceleration Magnitude",
+          "ar": "مثال محلول 1.4 · مقدار التسارع البارامتري ثنائي البعد"
+        },
+        "problem": {
+          "en": "<p>Given \\(\\vec{r}(t) = (3t^2)\\hat{i} + (4t^3)\\hat{j}\\), find \\(|\\vec{a}(1)|\\).</p>",
+          "ar": "<p>إذا كان \\(\\vec{r}(t) = 3t^2\\hat{i} + 4t^3\\hat{j}\\) فأوجد مقدار التسارع عند 1 s.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\vec{a}(t) = 6\\hat{i} + 24t\\hat{j} \\Rightarrow |\\vec{a}(1)| = \\sqrt{6^2 + 24^2} = \\sqrt{612} = 24.7\\,\\text{m/s}^2\\).</p>",
+          "ar": "<p>\\(|\\vec{a}(1)| = \\sqrt{36 + 576} = 24.7\\,\\text{m/s}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Given \\(x(t) = 5t^2 - 20t + 7\\), find the time when the particle reverses direction.",
+          "ar": "إذا كان \\(x(t) = 5t^2 - 20t + 7\\) فأوجد لحظة انعكاس الحركة."
+        },
+        "solution": {
+          "en": "\\(v(t) = 10t - 20 = 0 \\Rightarrow t = 2.0\\,\\text{s}\\).",
+          "ar": "\\(v(t) = 10t - 20 = 0 \\Rightarrow t = 2.0\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate x(t) to get v(t).",
+            "ar": "اشتق x(t) لإيجاد v(t)."
+          },
+          {
+            "en": "Set 10t - 20 = 0.",
+            "ar": "ساوِ السرعة بالصفر."
+          },
+          {
+            "en": "Solve t = 2 s.",
+            "ar": "الناتج 2 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(v(t) = 3t^2\\) and \\(x(0) = 5\\,\\text{m}\\), find \\(x(2)\\).",
+          "ar": "إذا كانت \\(v(t) = 3t^2\\) و\\(x(0) = 5\\,\\text{m}\\) فأوجد \\(x(2)\\)."
+        },
+        "solution": {
+          "en": "\\(x(2) = 5 + \\int_0^2 3t^2\\,dt = 5 + 8 = 13\\,\\text{m}\\).",
+          "ar": "\\(x(2) = 5 + 2^3 = 13\\,\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Integrate 3t^2 -> t^3.",
+            "ar": "كامل 3t^2 لتصبح t^3."
+          },
+          {
+            "en": "Evaluate at t = 2 -> 8.",
+            "ar": "عوّض t=2 لتحصل على 8."
+          },
+          {
+            "en": "Add initial x(0) = 5.",
+            "ar": "أضف الموضع الابتدائي 5."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A particle has \\(v(t) = 4 - 2t\\). Find total distance traveled from \\(t = 0\\) to \\(t = 4\\,\\text{s}\\).",
+          "ar": "سرعة جسيم \\(v(t) = 4 - 2t\\). أوجد المسافة الكلية من 0 إلى 4 ثوانٍ."
+        },
+        "solution": {
+          "en": "Zero at \\(t=2\\): \\(\\int_0^2 (4-2t)dt = +4\\), \\(\\int_2^4 |4-2t|dt = 4\\) → total distance = \\(8.0\\,\\text{m}\\) (displacement = 0).",
+          "ar": "ينعكس عند t=2 فتكون المسافة \\(4 + 4 = 8.0\\,\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find root v=0 at t=2.",
+            "ar": "أوجد جذر السرعة t=2."
+          },
+          {
+            "en": "Integrate [0,2] and [2,4] separately.",
+            "ar": "كامل الفترتين منفصلتين."
+          },
+          {
+            "en": "Sum absolute values: 4 + 4 = 8 m.",
+            "ar": "اجمع القيم المطلقة: 8 m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Given \\(a(t) = 6\\cos(2t)\\) and \\(v(0) = 0\\), write \\(v(t)\\).",
+          "ar": "إذا كان \\(a(t) = 6\\cos(2t)\\) و\\(v(0)=0\\) فاكتب \\(v(t)\\)."
+        },
+        "solution": {
+          "en": "\\(v(t) = \\int_0^t 6\\cos(2t')\\,dt' = 3\\sin(2t)\\).",
+          "ar": "\\(v(t) = 3\\sin(2t)\\)."
+        },
+        "hints": [
+          {
+            "en": "Antiderivative of cos(2t) is (1/2)sin(2t).",
+            "ar": "تكامل cos(2t) هو (1/2)sin(2t)."
+          },
+          {
+            "en": "Multiply by 6 -> 3 sin(2t).",
+            "ar": "اضرب في 6."
+          },
+          {
+            "en": "Check v(0) = 0.",
+            "ar": "تحقق من v(0)=0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "When is speed increasing for a 1D particle described by \\(v(t)\\) and \\(a(t)\\)?",
+          "ar": "متى تتزايد السرعة العددية لجسيم في بعد واحد بدلالة v(t) و a(t)؟"
+        },
+        "solution": {
+          "en": "Whenever \\(v(t) \\cdot a(t) > 0\\) (since \\(\\frac{d}{dt}(v^2) = 2va > 0\\)).",
+          "ar": "عندما يكون حاصل الضرب \\(v(t)\\cdot a(t) > 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate v^2 with respect to t.",
+            "ar": "اشتق v^2 بالنسبة للزمن."
+          },
+          {
+            "en": "Require 2va > 0.",
+            "ar": "اشترط 2va > 0."
+          },
+          {
+            "en": "Same sign for v and a.",
+            "ar": "نفس الإشارة لـ v و a."
+          }
+        ]
+      },
+      {
+        "kind": "syllabusMap",
+        "title": "📊 Revised 2025–2026 College Board AP Physics C: Mechanics CED Blueprint",
+        "rows": [
+          {
+            "topic": "Ch. 1 · CED Unit 1 — Derivatives/Integrals of r(t), v(t), a(t) & Parametric 2D",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 1 · CED Unit 1",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 2 · CED Unit 2 — Newton 2nd Law, Coupled Systems & Linear/Quadratic Drag ODEs",
+            "barPercent": 72,
+            "pctText": "20–25%",
+            "tags": [
+              {
+                "text": "Ch. 2 · CED Unit 2",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 3 · CED Unit 3 — Work Line Integrals ∫F·dr, F = -dU/dx & Stability Equilibria",
+            "barPercent": 56,
+            "pctText": "15–20%",
+            "tags": [
+              {
+                "text": "Ch. 3 · CED Unit 3",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 4 · CED Unit 4 — Impulse Integrals ∫F dt, Continuous COM ∫x dm & Collisions",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 4 · CED Unit 4",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 5 · CED Unit 5 — Torque Cross Product r×F & Moment of Inertia Integrals ∫r² dm",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 5 · CED Unit 5",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 6 · CED Unit 6 — Rolling Dynamics With Friction, L = r×p & Angular Impulse",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 6 · CED Unit 6",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 7 · CED Unit 7 — SHM ODE d²x/dt² = -ω²x, Physical & Torsional Pendulums",
+            "barPercent": 40,
+            "pctText": "10–15%",
+            "tags": [
+              {
+                "text": "Ch. 7 · CED Unit 7",
+                "className": "ap-tag"
+              }
+            ]
+          },
+          {
+            "topic": "Ch. 8 · Orbits & ODEs — Shell Theorem, Kepler Laws, Escape Speed & Calculus Lab FRQs",
+            "barPercent": 28,
+            "pctText": "Integrated",
+            "tags": [
+              {
+                "text": "Ch. 8 · Orbits & ODEs",
+                "className": "ap-tag"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Velocity Derivative",
+              "ar": "مشتقة الموضع"
+            },
+            "value": {
+              "en": "\\(\\vec{v} = d\\vec{r}/dt\\)",
+              "ar": "\\(\\vec{v} = d\\vec{r}/dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Acceleration Derivative",
+              "ar": "مشتقة السرعة"
+            },
+            "value": {
+              "en": "\\(\\vec{a} = d\\vec{v}/dt = d^2\\vec{r}/dt^2\\)",
+              "ar": "\\(\\vec{a} = d\\vec{v}/dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Chain-Rule Accel",
+              "ar": "قاعدة السلسلة للتسارع"
+            },
+            "value": {
+              "en": "\\(a = v\\,dv/dx\\)",
+              "ar": "\\(a = v\\,dv/dx\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Total Distance",
+              "ar": "المسافة الكلية"
+            },
+            "value": {
+              "en": "\\(D = \\int_{t_1}^{t_2} |v(t)|\\,dt\\)",
+              "ar": "\\(D = \\int |v(t)|\\,dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Average Velocity",
+              "ar": "متوسط السرعة"
+            },
+            "value": {
+              "en": "\\(\\bar{v} = \\frac{1}{t_2-t_1}\\int_{t_1}^{t_2} v(t)\\,dt\\)",
+              "ar": "\\(\\bar{v} = \\Delta x / \\Delta t\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2. Dynamics & Drag ODE",
+            "chapterId": "apphyscm-u2",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "8. Orbits & Shell Thm",
+            "chapterId": "apphyscm-u8",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 1 · Kinematics (Calculus)"
+    ],
+    "enabled": true
+  }
+}

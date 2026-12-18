@@ -742,6 +742,42 @@
       { name: 'AP® Statistics — Section I Multiple Choice', minutes: 90, qCount: 40, calc: true, typeFilter: 'mcq', domains: ['exploring-data', 'sampling-experimentation', 'probability', 'inference'] },
       { name: 'AP® Statistics — Section II Multi-Part Free Response', minutes: 90, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' }
     ],
+    apchem: [
+      { name: 'AP® Chemistry — Section I Multiple Choice (60 Qs · 90 min · Calculator)', minutes: 90, qCount: 60, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Chemistry — Section II Structured Free Response (7 FRQs · 105 min)', minutes: 105, qCount: 7, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Chemistry Book 1 — Complete CED Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apchem', bookPackId: 'prep' },
+      { name: 'AP® Chemistry Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apchem', bookPackId: 'exams' }
+    ],
+    apbio: [
+      { name: 'AP® Biology — Section I Multiple Choice (60 Qs · 90 min · Calculator)', minutes: 90, qCount: 60, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Biology — Section II Structured Free Response (6 FRQs · 90 min)', minutes: 90, qCount: 6, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Biology Book 1 — Complete CED Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apbio', bookPackId: 'prep' },
+      { name: 'AP® Biology Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apbio', bookPackId: 'exams' }
+    ],
+    apphys1: [
+      { name: 'AP® Physics 1 — Section I Multiple Choice (40 Qs · 80 min · 2025–26 CED)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Physics 1 — Section II Structured Free Response (4 FRQs · 100 min)', minutes: 100, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Physics 1 Book 1 — Complete Preparation Book incl. Fluids (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apphys1', bookPackId: 'prep' },
+      { name: 'AP® Physics 1 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apphys1', bookPackId: 'exams' }
+    ],
+    apphys2: [
+      { name: 'AP® Physics 2 — Section I Multiple Choice (40 Qs · 80 min · 2025–26 CED)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Physics 2 — Section II Structured Free Response (4 FRQs · 100 min)', minutes: 100, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Physics 2 Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apphys2', bookPackId: 'prep' },
+      { name: 'AP® Physics 2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apphys2', bookPackId: 'exams' }
+    ],
+    apphyscm: [
+      { name: 'AP® Physics C: Mechanics — Section I MCQ (40 Qs · 80 min · Calculus-Based)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Physics C: Mechanics — Section II Structured FRQ (4 FRQs · 100 min)', minutes: 100, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Physics C: Mechanics Book 1 — Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apphyscm', bookPackId: 'prep' },
+      { name: 'AP® Physics C: Mechanics Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apphyscm', bookPackId: 'exams' }
+    ],
+    apphyscem: [
+      { name: 'AP® Physics C: E&M — Section I MCQ (40 Qs · 80 min · Calculus-Based)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
+      { name: 'AP® Physics C: E&M — Section II Structured FRQ (4 FRQs · 100 min)', minutes: 100, qCount: 4, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® Physics C: E&M Book 1 — Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apphyscem', bookPackId: 'prep' },
+      { name: 'AP® Physics C: E&M Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apphyscem', bookPackId: 'exams' }
+    ],
     aslevel: [
       { name: 'Cambridge 9709 — Paper 1 (Pure Mathematics 1)', minutes: 115, qCount: 11, calc: true, domains: ['Indices, Surds', 'Simultaneous', 'Graphs', 'Coordinate', 'Trigonometry', 'Differentiation', 'Circular', 'Sequences'] },
       { name: 'Cambridge 9709 — Paper 2 (Pure Mathematics 2)', minutes: 75, qCount: 8, calc: true, domains: ['Pure Mathematics 2'] },
@@ -3440,6 +3476,72 @@
         ['prep', 'Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
         ['exams', '20 Timed Exams (800 Qs)', '20 اختباراً موقّتاً (800 س)']
       ]
+    },
+    apchem: {
+      label: 'AP® Chemistry',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apbio: {
+      label: 'AP® Biology',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 60,
+      packs: [
+        ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apphys1: {
+      label: 'AP® Physics 1 (Algebra-Based)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 80,
+      packs: [
+        ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apphys2: {
+      label: 'AP® Physics 2 (Algebra-Based)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 80,
+      packs: [
+        ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apphyscm: {
+      label: 'AP® Physics C: Mechanics',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 80,
+      packs: [
+        ['prep', 'Calculus Preparation Book (200 Qs)', 'كتاب التأسيس بالتفاضل (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apphyscem: {
+      label: 'AP® Physics C: E&M',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 80,
+      packs: [
+        ['prep', 'Calculus Preparation Book (200 Qs)', 'كتاب التأسيس بالتفاضل (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
     }
   };
 
@@ -4564,6 +4666,10 @@
     if (baseTrack === 'ibsl' || baseTrack === 'ibhl') {
       var ibG = p >= 0.80 ? 'Grade 7' : p >= 0.68 ? 'Grade 6' : p >= 0.55 ? 'Grade 5' : p >= 0.40 ? 'Grade 4' : 'Grade 3';
       return { label: 'Projected IB Boundary', value: ibG, badge: p >= 0.68 ? 'Top Band' : 'Standard' };
+    }
+    if (baseTrack === 'apab' || baseTrack === 'apbc' || baseTrack === 'appc' || baseTrack === 'apstats' || baseTrack === 'apchem' || baseTrack === 'apbio' || baseTrack === 'apphys1' || baseTrack === 'apphys2' || baseTrack === 'apphyscm' || baseTrack === 'apphyscem') {
+      var apScore = p >= 0.75 ? 5 : p >= 0.60 ? 4 : p >= 0.45 ? 3 : p >= 0.30 ? 2 : 1;
+      return { label: 'Projected College Board AP Score', value: apScore + ' / 5', badge: apScore >= 4 ? 'Well Qualified' : apScore === 3 ? 'Qualified' : 'Needs Review' };
     }
     return { label: 'Accuracy Rating', value: Math.round(p * 100) + '%', badge: 'Completed' };
   }

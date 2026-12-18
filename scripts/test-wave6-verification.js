@@ -31,7 +31,7 @@ function stripProtected(s) {
 
 function testBanksWave6() {
   const files = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(files.length, 49, 'Expected 49 question banks');
+  assert.strictEqual(files.length, 55, 'Expected 55 question banks');
 
   let totalItems = 0;
   let mismatches = 0;

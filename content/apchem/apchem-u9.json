@@ -1,0 +1,636 @@
+{
+  "id": "apchem-u9",
+  "chapterNumber": "9",
+  "title": {
+    "en": "Thermodynamics & Electrochemistry",
+    "ar": "الديناميكا الحرارية والكيمياء الكهربائية"
+  },
+  "railLabel": {
+    "en": "9. Thermo & Electrochem",
+    "ar": "9. الديناميكا والكهربائية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 9",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 9 unifies entropy \\(\\Delta S\\), Gibbs free energy \\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = -RT\\ln K = -nFE^\\circ\\), kinetic vs thermodynamic control, galvanic and electrolytic cells, Nernst shifts, and Faraday’s Law.</p>",
+          "ar": "<p>توحد الوحدة التاسعة الإنتروبي \\(\\Delta S\\) وطاقة جيبس الحرة \\(\\Delta G^\\circ\\) وربطها بثابت الاتزان وجهد الخلية الجلفانية والتحليلية ومعادلة نيرنست وقانون فاراداي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Thermodynamic Triad (ΔG°, K, E°)",
+          "ar": "تعريف · مثلث الديناميكا الحرارية (ΔG°, K, E°)"
+        },
+        "body": {
+          "en": "Thermodynamically favored processes have \\(\\Delta G^\\circ < 0\\), \\(K > 1\\), and \\(E^\\circ_{\\text{cell}} > 0\\), linked by \\(\\Delta G^\\circ = -RT\\ln K = -nFE^\\circ\\) (\\(F = 96{,}485\\,\\text{C/mol }e^-\\)).",
+          "ar": "العمليات المفضلة ثيرموديناميكياً تحقق \\(\\Delta G^\\circ < 0\\) و\\(K > 1\\) و\\(E^\\circ > 0\\) وترتبط بالعلاقة \\(\\Delta G^\\circ = -RT\\ln K = -nFE^\\circ\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Nernst Cell Potential vs log(Q) at 298 K (n=2, E°=1.10 V)",
+          "xl": [
+            -4,
+            4
+          ],
+          "yl": [
+            0.9,
+            1.3
+          ],
+          "fns": [
+            {
+              "expr": "1.10 - (0.0592/2)*x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1.1
+            ],
+            [
+              2,
+              1.041
+            ],
+            [
+              -2,
+              1.159
+            ]
+          ]
+        },
+        "caption": {
+          "en": "By the Nernst equation, increasing [products] raises Q and lowers E_cell until E_cell = 0 at equilibrium (Q = K).",
+          "ar": "حسب معادلة نيرنست يؤدي ارتفاع حاصل التفاعل Q إلى انخفاض جهد الخلية حتى ينعدم عند الاتزان."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In every electrochemical cell (galvanic OR electrolytic), oxidation ALWAYS occurs at the ANODE (AN OX) and reduction ALWAYS occurs at the CATHODE (RED CAT), with electrons flowing externally from anode to cathode.</p>",
+          "ar": "<p>في جميع الخلايا الكهربائية (جلفانية أو تحليلية) تحدث الأكسدة دائماً عند المصعد والاختزال دائماً عند المهبط وتتدفق الإلكترونات خارجياً من المصعد للمهبط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Faraday Electrolysis Law",
+          "ar": "قانون فاراداي للتحليل الكهربائي"
+        },
+        "body": {
+          "en": "<p>Total charge passed is \\(Q = I t\\), giving moles of electrons \\(n_{e^-} = \\frac{It}{F}\\), which converts via half-reaction stoichiometry to mass of metal plated or gas evolved.</p>",
+          "ar": "<p>الشحنة الكلية \\(Q = It\\) ومنها مولات الإلكترونات \\(n_{e^-} = It/F\\) لحساب كتلة الفلز المترسب أو حجم الغاز المتصاعد.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Gibbs & Galvanic Cell Simulator",
+          "ar": "محاكي جيبس والخلية الجلفانية التفاعلي"
+        },
+        "canvasId": "apchemU9Canvas",
+        "ariaLabel": {
+          "en": "Interactive Gibbs free energy ΔG = ΔH - TΔS and Nernst galvanic cell explorer",
+          "ar": "مستكشف تفاعلي لطاقة جيبس وجهد الخلية الجلفانية"
+        },
+        "dataPanel": {
+          "btnId": "apchemU9DataBtn",
+          "panelId": "apchemU9DataPanel",
+          "descId": "apchemU9DataDesc",
+          "rowsId": "apchemU9DataRows",
+          "caption": {
+            "en": "Enthalpy, entropy, temperature, ΔG°, and predicted spontaneity",
+            "ar": "الإنثالبي والإنتروبي والحرارة وطاقة جيبس والتلقائية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU9DH",
+            "label": {
+              "en": "ΔH° (kJ/mol)",
+              "ar": "الإنثالبي ΔH°"
+            },
+            "min": -100,
+            "max": 100,
+            "value": -40,
+            "step": 10,
+            "valueDisplayId": "apchemU9DHVal",
+            "valueDisplay": "-40 kJ",
+            "ariaLabel": {
+              "en": "ΔH° (kJ/mol)",
+              "ar": "الإنثالبي ΔH°"
+            }
+          },
+          {
+            "id": "apchemU9DS",
+            "label": {
+              "en": "ΔS° (J/mol·K)",
+              "ar": "الإنتروبي ΔS°"
+            },
+            "min": -200,
+            "max": 200,
+            "value": -100,
+            "step": 20,
+            "valueDisplayId": "apchemU9DSVal",
+            "valueDisplay": "-100 J/K",
+            "ariaLabel": {
+              "en": "ΔS° (J/mol·K)",
+              "ar": "الإنتروبي ΔS°"
+            }
+          },
+          {
+            "id": "apchemU9T",
+            "label": {
+              "en": "Temp T (K)",
+              "ar": "الحرارة T (K)"
+            },
+            "min": 200,
+            "max": 700,
+            "value": 300,
+            "step": 25,
+            "valueDisplayId": "apchemU9TVal",
+            "valueDisplay": "300 K",
+            "ariaLabel": {
+              "en": "Temp T (K)",
+              "ar": "الحرارة T (K)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU9DG",
+            "label": {
+              "en": "ΔG° (kJ/mol)",
+              "ar": "طاقة جيبس ΔG°"
+            },
+            "value": "-10.0 kJ/mol"
+          },
+          {
+            "id": "apchemU9Sp",
+            "label": {
+              "en": "Favorability",
+              "ar": "التلقائية"
+            },
+            "value": "Thermodynamically Favored"
+          },
+          {
+            "id": "apchemU9Tc",
+            "label": {
+              "en": "Crossover T",
+              "ar": "حرارة التحول"
+            },
+            "value": "400 K"
+          }
+        ],
+        "note": {
+          "en": "Watch units carefully: ΔH° is in kJ/mol while ΔS° is in J/(mol·K), so divide TΔS° by 1000 before subtracting.",
+          "ar": "انتبه للوحدات: ΔH° بالكيلوجول بينما ΔS° بالجول، لذا اقسم TΔS° على 1000 قبل الطرح."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "table",
+          "headers": [
+            "ΔH°",
+            "ΔS°",
+            "ΔG° = ΔH° - TΔS° Favorability"
+          ],
+          "rows": [
+            [
+              "-",
+              "+",
+              "Favored at ALL temperatures"
+            ],
+            [
+              "+",
+              "-",
+              "NEVER favored (needs coupling/electricity)"
+            ],
+            [
+              "-",
+              "-",
+              "Favored at LOW temperatures"
+            ],
+            [
+              "+",
+              "+",
+              "Favored at HIGH temperatures"
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Four-quadrant Gibbs sign matrix predicts temperature-dependent thermodynamic favorability.",
+          "ar": "مصفوفة إشارات جيبس تحدد التلقائية الثيرموديناميكية تبعاً لدرجة الحرارة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A reaction with \\(\\Delta G^\\circ < 0\\) can still proceed undetectably slowly at room temperature if its activation energy \\(E_a\\) is huge (kinetic control, e.g., diamond converting to graphite).</p>",
+          "ar": "<p>قد يكون التفاعل مفضلاً ثيرموديناميكياً (\\(\\Delta G^\\circ < 0\\)) لكنه بطيء جداً عملياً بسبب ارتفاع طاقة التنشيط (التحكم الحركي).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Never Multiply Standard Reduction Potentials E°",
+          "ar": "خطأ شائع · لا تضرب جهود الاختزال القياسية E° أبداً"
+        },
+        "body": {
+          "en": "<p>Cell potential \\(E^\\circ\\) is an intensive property (J/C). When balancing electrons by multiplying a half-reaction by 2 or 3, DO NOT multiply \\(E^\\circ\\)! Only flip its sign when reversing a half-reaction.</p>",
+          "ar": "<p>جهد الاختزال خاصية مكثفة لا تتضاعف بضرب نصف التفاعل، بل تُعكس إشارته فقط عند عكس المعادلة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Role of the Salt Bridge",
+          "ar": "دور القنطرة الملحية في الخلية الجلفانية"
+        },
+        "body": {
+          "en": "<p>Without a salt bridge, positive charge builds in the anode compartment and negative charge in the cathode compartment, instantly halting electron flow. Salt bridge anions migrate to the anode and cations to the cathode to preserve electrical neutrality.</p>",
+          "ar": "<p>تمنع القنطرة الملحية تراكم الشحنات بتحرك الأنيونات نحو المصعد والكاتيونات نحو المهبط للحفاظ على التعادل الكهربائي واستمرار التيار.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Always Compute E°cell = E°red(cathode) - E°red(anode)",
+          "ar": "استراتيجية · حساب جهد الخلية بدقة"
+        },
+        "body": {
+          "en": "<p>For a spontaneous galvanic cell, select the half-reaction with the MORE POSITIVE \\(E^\\circ_{\\text{red}}\\) as the cathode and subtract the less positive anode potential.</p>",
+          "ar": "<p>في الخلية الجلفانية التلقائية اختر نصف التفاعل الأعلى جهد اختزال مهبطاً واطرح منه جهد المصعد.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Galvanic vs Electrolytic Cells",
+          "ar": "مقارنة الخلايا الجلفانية والتحليلية"
+        },
+        "columns": [
+          {
+            "en": "Feature",
+            "ar": "الخاصية"
+          },
+          {
+            "en": "Galvanic (Voltaic)",
+            "ar": "جلفانية"
+          },
+          {
+            "en": "Electrolytic",
+            "ar": "تحليلية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "ΔG° & E°cell",
+              "ar": "طاقة جيبس والجهد"
+            },
+            {
+              "en": "ΔG° < 0, E° > 0",
+              "ar": "ΔG° < 0 و E° > 0"
+            },
+            {
+              "en": "ΔG° > 0, E° < 0",
+              "ar": "ΔG° > 0 و E° < 0"
+            }
+          ],
+          [
+            {
+              "en": "Anode / Cathode",
+              "ar": "المصعد / المهبط"
+            },
+            {
+              "en": "Oxidation / Reduction",
+              "ar": "أكسدة / اختزال"
+            },
+            {
+              "en": "Oxidation / Reduction",
+              "ar": "أكسدة / اختزال"
+            }
+          ],
+          [
+            {
+              "en": "External Source",
+              "ar": "مصدر خارجي"
+            },
+            {
+              "en": "Produces current",
+              "ar": "تنتج تياراً"
+            },
+            {
+              "en": "Requires battery > |E°|",
+              "ar": "تتطلب بطارية خارجية"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 9.1 · Gibbs Crossover Temperature",
+          "ar": "مثال محلول 9.1 · حرارة تحول التلقائية"
+        },
+        "problem": {
+          "en": "<p>A reaction has \\(\\Delta H^\\circ = +60\\,\\text{kJ/mol}\\) and \\(\\Delta S^\\circ = +150\\,\\text{J/(mol}\\cdot\\text{K)}\\). Above what temperature is it favored?</p>",
+          "ar": "<p>تفاعل له \\(\\Delta H^\\circ = +60\\,\\text{kJ}\\) و\\(\\Delta S^\\circ = +150\\,\\text{J/K}\\). فوق أي حرارة يصبح تلقائياً؟</p>"
+        },
+        "solution": {
+          "en": "<p>Set \\(\\Delta G^\\circ = 0 \\Rightarrow T = \\Delta H^\\circ / \\Delta S^\\circ = 60{,}000 / 150 = 400\\,\\text{K}\\). Favored for \\(T > 400\\,\\text{K}\\).</p>",
+          "ar": "<p>بجعل \\(\\Delta G^\\circ = 0\\) نجد \\(T = 60000/150 = 400\\,\\text{K}\\) ويكون تلقائياً فوقها.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 9.2 · Galvanic Cell Potential & ΔG°",
+          "ar": "مثال محلول 9.2 · جهد الخلية وطاقة جيبس"
+        },
+        "problem": {
+          "en": "<p>Given \\(\\text{Cu}^{2+}+2e^-\\to\\text{Cu}\\) (+0.34 V) and \\(\\text{Zn}^{2+}+2e^-\\to\\text{Zn}\\) (-0.76 V), find \\(E^\\circ_{\\text{cell}}\\) and \\(\\Delta G^\\circ\\).</p>",
+          "ar": "<p>احسب جهد خلية النحاس-الخارصين وطاقة جيبس القياسية لها.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E^\\circ = 0.34 - (-0.76) = +1.10\\,\\text{V}\\); \\(\\Delta G^\\circ = -(2)(96485)(1.10) = -212\\,\\text{kJ/mol}\\).</p>",
+          "ar": "<p>الجهد القياسي \\(+1.10\\,\\text{V}\\) وطاقة جيبس \\(-212\\,\\text{kJ/mol}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 9.3 · Faraday Metal Plating",
+          "ar": "مثال محلول 9.3 · طلاء فلزي بقانون فاراداي"
+        },
+        "problem": {
+          "en": "<p>A 5.00 A current plates \\(\\text{Cu}^{2+}\\) for 1930 s. Find grams of Cu (63.55 g/mol) deposited.</p>",
+          "ar": "<p>مرّ تيار 5.00 A لمدة 1930 ثانية في محلول \\(\\text{Cu}^{2+}\\). احسب كتلة النحاس المترسب.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(Q = 9650\\,\\text{C} \\Rightarrow n_{e^-} = 0.100\\,\\text{mol} \\Rightarrow n_{\\text{Cu}} = 0.0500\\,\\text{mol} \\Rightarrow m = 3.18\\,\\text{g}\\).</p>",
+          "ar": "<p>مولات الإلكترونات 0.100 ومولات النحاس 0.0500 والكتلة المترسبة 3.18 g.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 9.4 · Nernst Qualitative Shift",
+          "ar": "مثال محلول 9.4 · تأثير التركيز في نيرنست"
+        },
+        "problem": {
+          "en": "<p>In \\(\\text{Zn}(s) + \\text{Cu}^{2+}(aq) \\to \\text{Zn}^{2+}(aq) + \\text{Cu}(s)\\), how does raising \\([\\text{Cu}^{2+}]\\) affect \\(E_{\\text{cell}}\\)?</p>",
+          "ar": "<p>كيف يؤثر رفع تركيز \\([\\text{Cu}^{2+}]\\) في جهد الخلية؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\text{Cu}^{2+}\\) is a reactant, so raising it makes \\(Q < 1\\) (\\(\\ln Q < 0\\)), increasing \\(E_{\\text{cell}} > E^\\circ\\).</p>",
+          "ar": "<p>رفع تركيز متفاعل يخفض \\(Q\\) فيرتفع جهد الخلية فوق القيمة القياسية.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Predict the sign of \\(\\Delta S^\\circ\\) for \\(2\\text{NH}_3(g) \\to \\text{N}_2(g) + 3\\text{H}_2(g)\\).",
+          "ar": "توقع إشارة الإنتروبي لتفكك الأمونيا الغازية."
+        },
+        "solution": {
+          "en": "Positive (\\(\\Delta S^\\circ > 0\\)): gas moles increase from 2 to 4, creating far more microstates.",
+          "ar": "موجبة لأن عدد مولات الغاز يزداد من 2 إلى 4 مما يرفع العشوائية."
+        },
+        "hints": [
+          {
+            "en": "Count gas moles on each side.",
+            "ar": "عدّ مولات الغاز في الطرفين."
+          },
+          {
+            "en": "2 gas -> 4 gas increases microstates.",
+            "ar": "زيادة مولات الغاز تزيد الحالات المجهرية."
+          },
+          {
+            "en": "Conclude ΔS° > 0.",
+            "ar": "استنتج ΔS° > 0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(K = 1.0\\times 10^{-4}\\) at 298 K, what is the sign of \\(\\Delta G^\\circ\\)?",
+          "ar": "إذا كان \\(K = 10^{-4}\\) فما إشارة \\(\\Delta G^\\circ\\)؟"
+        },
+        "solution": {
+          "en": "Positive (\\(\\Delta G^\\circ > 0\\)): since \\(K < 1\\), \\(\\ln K < 0\\), so \\(-RT\\ln K > 0\\).",
+          "ar": "موجبة لأن \\(K < 1\\) فيكون \\(\\ln K < 0\\) وبالتالي \\(\\Delta G^\\circ > 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Use ΔG° = -RT ln K.",
+            "ar": "استخدم علاقة جيبس والاتزان."
+          },
+          {
+            "en": "Check sign of ln(1e-4).",
+            "ar": "تحقق من إشارة اللوغاريتم."
+          },
+          {
+            "en": "Multiply by negative sign.",
+            "ar": "اضرب في الإشارة السالبة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a galvanic cell, which electrode gains mass as the cell operates?",
+          "ar": "في الخلية الجلفانية أي قطب تزداد كتلته أثناء التشغيل؟"
+        },
+        "solution": {
+          "en": "The cathode gains mass because aqueous metal cations are reduced and plate onto the solid cathode surface.",
+          "ar": "تزداد كتلة المهبط لأن كاتيونات الفلز تختزل وتترسب عليه."
+        },
+        "hints": [
+          {
+            "en": "Recall reduction happens at cathode.",
+            "ar": "تذكر حدوث الاختزال عند المهبط."
+          },
+          {
+            "en": "Write M^(n+) + ne- -> M(s).",
+            "ar": "اكتب معادلة الاختزال."
+          },
+          {
+            "en": "Conclude cathode mass increases.",
+            "ar": "استنتج زيادة كتلة المهبط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How many coulombs are needed to deposit 1.0 mol of Al from \\(\\text{Al}^{3+}\\)?",
+          "ar": "كم كولوم يلزم لترسيب 1.0 mol ألومنيوم من \\(\\text{Al}^{3+}\\)؟"
+        },
+        "solution": {
+          "en": "1 mol Al requires 3 mol \\(e^-\\) → \\(Q = 3(96{,}485) = 2.89\\times 10^5\\,\\text{C}\\).",
+          "ar": "يلزم 3 مول إلكترونات أي \\(2.89\\times 10^5\\,\\text{C}\\)."
+        },
+        "hints": [
+          {
+            "en": "Check charge 3+ on Al.",
+            "ar": "تحقق من شحنة الألومنيوم +3."
+          },
+          {
+            "en": "Multiply 3 mol e- by F.",
+            "ar": "اضرب 3 في ثابت فاراداي."
+          },
+          {
+            "en": "Report in coulombs.",
+            "ar": "اكتب الناتج بالكولوم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does adding more solid Zn to a Zn/Cu galvanic cell NOT change \\(E_{\\text{cell}}\\)?",
+          "ar": "لماذا لا يغيّر إضافة مزيد من الخارصين الصلب جهد خلية Zn/Cu؟"
+        },
+        "solution": {
+          "en": "Pure solids have constant activity of 1 and do not appear in \\(Q\\), so voltage is unchanged (though total run time increases).",
+          "ar": "المواد الصلبة النقية لا تدخل في حاصل التفاعل Q لذا لا يتغير الجهد وإن طالت مدة عمل الخلية."
+        },
+        "hints": [
+          {
+            "en": "Recall Q omits pure solids.",
+            "ar": "تذكر استبعاد المواد الصلبة من Q."
+          },
+          {
+            "en": "Check Nernst equation.",
+            "ar": "راجع معادلة نيرنست."
+          },
+          {
+            "en": "Distinguish voltage vs capacity.",
+            "ar": "ميّز بين الجهد وسعة التشغيل."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Gibbs Free Energy",
+              "ar": "طاقة جيبس الحرة"
+            },
+            "value": {
+              "en": "\\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ\\)",
+              "ar": "\\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Free Energy & K",
+              "ar": "طاقة جيبس والاتزان"
+            },
+            "value": {
+              "en": "\\(\\Delta G^\\circ = -RT\\ln K\\) (\\(R=8.314\\))",
+              "ar": "\\(\\Delta G^\\circ = -RT\\ln K\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Free Energy & E°",
+              "ar": "طاقة جيبس وجهد الخلية"
+            },
+            "value": {
+              "en": "\\(\\Delta G^\\circ = -nFE^\\circ\\) (\\(F=96485\\))",
+              "ar": "\\(\\Delta G^\\circ = -nFE^\\circ\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Nernst Equation",
+              "ar": "معادلة نيرنست"
+            },
+            "value": {
+              "en": "\\(E = E^\\circ - \\frac{RT}{nF}\\ln Q\\)",
+              "ar": "\\(E = E^\\circ - \\frac{RT}{nF}\\ln Q\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Faraday Charge",
+              "ar": "قانون فاراداي"
+            },
+            "value": {
+              "en": "\\(n_{e^-} = It / 96{,}485\\)",
+              "ar": "\\(n_{e^-} = It / 96{,}485\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Atomic & PES",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "8. Acids & Buffers",
+            "chapterId": "apchem-u8",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 9 · Applications of Thermodynamics"
+    ],
+    "enabled": true
+  }
+}

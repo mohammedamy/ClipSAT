@@ -469,8 +469,8 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       </div>`, 'en');
   }
 
-  if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)) {
-    const _baseSci = trackId.endsWith('phys') ? 'tahphys' : (trackId.endsWith('chem') ? 'tahchem' : 'tahbio');
+  if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)) {
+    const _baseSci = /phys/.test(trackId) ? 'tahphys' : (/chem/.test(trackId) ? 'tahchem' : 'tahbio');
     const CARDS = {
       tahphys: {
         arTitle: '📘 ملخص قوانين الفيزياء التحصيلي (SAAT Physics Reference)',
@@ -527,6 +527,12 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       : trackId === 'act2phys' ? '📘 ACT® 2 Physics Formula & Lab Constants Reference (Calculator Permitted)'
       : trackId === 'act2chem' ? '📘 ACT® 2 Chemistry Reference & Periodic Table Highlights (Calc & PT)'
       : trackId === 'act2bio' ? '📘 ACT® 2 Biology Core Concepts & Reference Sheet (No Calculator)'
+      : trackId === 'apchem' ? '📘 AP® Chemistry Equations, Constants & Periodic Reference (Calculator Permitted)'
+      : trackId === 'apbio' ? '📘 AP® Biology Equations, Chi-Square & Hardy-Weinberg Reference (Calc Permitted)'
+      : trackId === 'apphys1' ? '📘 AP® Physics 1 Table of Information & Equations incl. Fluids (Calculator Permitted)'
+      : trackId === 'apphys2' ? '📘 AP® Physics 2 Table of Information & Equations (Thermo, E&M, Optics, Quantum)'
+      : trackId === 'apphyscm' ? '📘 AP® Physics C: Mechanics Calculus Equations & Constants Sheet (Calc Permitted)'
+      : trackId === 'apphyscem' ? '📘 AP® Physics C: E&M Calculus & Maxwell Equations Sheet (Calc Permitted)'
       : CARDS.enTitle;
     const hdrAr = trackId === 'est2phys' ? '📘 ملخص قوانين وثوابت فيزياء EST II (الحاسبة العلمية متاحة)'
       : trackId === 'est2chem' ? '📘 مرجع كيمياء EST II والجدول الدوري (الحاسبة والجدول متاحان)'
@@ -534,6 +540,12 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       : trackId === 'act2phys' ? '📘 مرجع قوانين وثوابت فيزياء ACT® 2 (الحاسبة متاحة)'
       : trackId === 'act2chem' ? '📘 مرجع كيمياء ACT® 2 والجدول الدوري (الحاسبة والجدول متاحان)'
       : trackId === 'act2bio' ? '📘 ملخص مفاهيم أحياء ACT® 2 (بدون آلة حاسبة)'
+      : trackId === 'apchem' ? '📘 ورقة قوانين وثوابت كيمياء AP® والجدول الدوري (الحاسبة متاحة)'
+      : trackId === 'apbio' ? '📘 ورقة قوانين وإحصاء أحياء AP® (مربع كاي وهاردي-واينبرغ · الحاسبة متاحة)'
+      : trackId === 'apphys1' ? '📘 ورقة قوانين وثوابت فيزياء AP® 1 شاملة وحدة الموائع (الحاسبة متاحة)'
+      : trackId === 'apphys2' ? '📘 ورقة قوانين وثوابت فيزياء AP® 2 (الحرارة والكهرباء والبصريات والكم · الحاسبة متاحة)'
+      : trackId === 'apphyscm' ? '📘 ورقة قوانين وثوابت فيزياء AP® C الميكانيكا بالتفاضل والتكامل (الحاسبة متاحة)'
+      : trackId === 'apphyscem' ? '📘 ورقة معادلات ماكسويل وثوابت فيزياء AP® C الكهرباء والمغناطيسية (الحاسبة متاحة)'
       : CARDS.arTitle;
     const items = langMode === 'ar' ? CARDS.ar : CARDS.en;
     return formatMarkdownAndMath(`
@@ -1013,7 +1025,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2066,10 +2078,10 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)
+        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
-          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.')}`,
+          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^ap(chem|bio|phys)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة مع ورقة القوانين الرسمية طوال القسمين.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
           'لا توجد درجات سالبة للإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
@@ -2643,6 +2655,56 @@ const EXAM_CATALOG = [
     ]
   },
 
+  // ── AP Science Tracks (10 EN + 10 AR Full Exams each — Revised 2025–2026 College Board CED) ──
+  {
+    trackId: 'apchem',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apchem', slug: 'apchem-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Chemistry (Section I 60 MCQ + Section II 7 FRQ · 3 hr 15 min)', shortTitle: 'AP Chemistry — Full Practice Exam' },
+      { specKey: 'apchem', slug: 'apchem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — كيمياء AP (القسم ١: ٦٠ سؤالاً + القسم ٢: ٧ مقالية · ٣ س ١٥ د)', shortTitle: 'اختبار كيمياء AP — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'apbio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apbio', slug: 'apbio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Biology (Section I 60 MCQ + Section II 6 FRQ · 3 hr)', shortTitle: 'AP Biology — Full Practice Exam' },
+      { specKey: 'apbio', slug: 'apbio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — أحياء AP (القسم ١: ٦٠ سؤالاً + القسم ٢: ٦ مقالية · ٣ ساعات)', shortTitle: 'اختبار أحياء AP — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'apphys1',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apphys1', slug: 'apphys1-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Physics 1 incl. Fluids (Section I 40 MCQ + Section II 4 FRQ · 3 hr)', shortTitle: 'AP Physics 1 — Full Practice Exam' },
+      { specKey: 'apphys1', slug: 'apphys1-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — فيزياء AP 1 (القسم ١: ٤٠ سؤالاً + القسم ٢: ٤ مقالية · ٣ ساعات)', shortTitle: 'اختبار فيزياء AP 1 — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'apphys2',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apphys2', slug: 'apphys2-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Physics 2 Revised CED (Section I 40 MCQ + Section II 4 FRQ · 3 hr)', shortTitle: 'AP Physics 2 — Full Practice Exam' },
+      { specKey: 'apphys2', slug: 'apphys2-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — فيزياء AP 2 (القسم ١: ٤٠ سؤالاً + القسم ٢: ٤ مقالية · ٣ ساعات)', shortTitle: 'اختبار فيزياء AP 2 — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'apphyscm',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apphyscm', slug: 'apphyscm-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Physics C: Mechanics (Section I 40 MCQ + Section II 4 FRQ · 3 hr)', shortTitle: 'AP Physics C: Mechanics — Full Practice Exam' },
+      { specKey: 'apphyscm', slug: 'apphyscm-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — فيزياء AP C الميكانيكا (القسم ١: ٤٠ + القسم ٢: ٤ مقالية · ٣ ساعات)', shortTitle: 'اختبار فيزياء AP C الميكانيكا — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'apphyscem',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apphyscem', slug: 'apphyscem-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP Physics C: E&M (Section I 40 MCQ + Section II 4 FRQ · 3 hr)', shortTitle: 'AP Physics C: E&M — Full Practice Exam' },
+      { specKey: 'apphyscem', slug: 'apphyscem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — فيزياء AP C الكهرباء والمغناطيسية (٤٠ اختيارياً + ٤ مقالية · ٣ ساعات)', shortTitle: 'اختبار فيزياء AP C الكهرباء والمغناطيسية — الكامل' }
+    ]
+  },
+
   // ── IGCSE 0580 (Core & Extended) + Edexcel IGCSE Showcase (Every Paper — 10 Full Exams per paper) ──
   {
     trackId: 'igcse',
@@ -3126,7 +3188,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

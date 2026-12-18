@@ -306,7 +306,7 @@
   /* ---------- init ---------- */
   function init(){
     var _rawHash=(location.hash||'').replace(/^#/,'');
-    var _VIEWS=['home','calculus','algebra','alg2','apab','apbc','igcse','geo','qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','sat','satrw','act','acter','aslevel','a2level','est','estlw','est2','act2','act2l2','est2l2','gmat','gmatdi','gmatvr','est2phys','est2chem','est2bio','act2phys','act2chem','act2bio','appc','apstats','precalc','linalg','mvc','odes','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad','ibslaa','ibhlaa','ibslai','ibhlai'];
+    var _VIEWS=['home','calculus','algebra','alg2','apab','apbc','igcse','geo','qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','sat','satrw','act','acter','aslevel','a2level','est','estlw','est2','act2','act2l2','est2l2','gmat','gmatdi','gmatvr','est2phys','est2chem','est2bio','act2phys','act2chem','act2bio','appc','apstats','apchem','apbio','apphys1','apphys2','apphyscm','apphyscem','precalc','linalg','mvc','odes','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad','ibslaa','ibhlaa','ibslai','ibhlai'];
     (function(){
       var parts=_rawHash.split('/');
       var viewId=(window.CLIPSAT_TRACK&&window.CLIPSAT_TRACK!=='home')?window.CLIPSAT_TRACK:'home', chapId='';

@@ -7,20 +7,20 @@ Read this first, every session. All curriculum counts and track tables below are
 ClipSAT (`https://clipsat.org`) is a free, bilingual (English LTR + Arabic RTL) mathematics platform maintained by Mr. Mohamed Abdallah.
 
 <!-- @AUTOGEN:STATS_START -->
-- **Curriculum Tracks:** **49** tracks (`content/{track}/_meta.json`)
-- **Chapters & Locale-Split SSG Routes:** **457** chapters → **914** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **76,931** items (**55,774** executable SymPy certificates + **21,157** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
-- **Interactive Learning & Exports:** **4,574** bilingual interactive activities, **2,450** chapter practice-set items, **671** topic worksheets, and **1342** printable PDFs
+- **Curriculum Tracks:** **55** tracks (`content/{track}/_meta.json`)
+- **Chapters & Locale-Split SSG Routes:** **506** chapters → **1,012** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
+- **Verified Question Bank (Schema v2):** **85,019** items (**59,622** executable SymPy certificates + **25,397** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Interactive Learning & Exports:** **5,064** bilingual interactive activities, **2,750** chapter practice-set items, **769** topic worksheets, and **1538** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
 <!-- @AUTOGEN:TRACKS_START -->
-### Supported Curriculum Tracks (49 Tracks · 457 Chapters · 76,931 Bank Questions)
+### Supported Curriculum Tracks (55 Tracks · 506 Chapters · 85,019 Bank Questions)
 
 | Category | Tracks (Slug, Chapters, Verified Bank Items) |
 | :--- | :--- |
 | **US & Regional Standardized Testing** | Digital SAT Math (`sat`, 11 ch, 1,605 Qs) · Digital SAT Reading & Writing (`satrw`, 8 ch, 1,280 Qs) · ACT Math (`act`, 9 ch, 1,397 Qs) · ACT English & Reading (`acter`, 8 ch, 1,280 Qs) · ACT 2 Math Level 1 (`act2`, 9 ch, 1,572 Qs) · ACT 2 Math Level 2 (`act2l2`, 8 ch, 1,368 Qs) · ACT Subject Test — Physics (`act2phys`, 8 ch, 1,280 Qs) · ACT Subject Test — Chemistry (`act2chem`, 8 ch, 1,280 Qs) · ACT Subject Test — Biology (`act2bio`, 8 ch, 1,280 Qs) · EST Math (`est`, 9 ch, 1,398 Qs) · EST I Literacy (Reading & Writing) (`estlw`, 8 ch, 1,280 Qs) · EST 2 Math Level 1 (`est2`, 9 ch, 1,446 Qs) · EST 2 Math Level 2 (`est2l2`, 8 ch, 1,368 Qs) · EST II Subject Test — Physics (`est2phys`, 8 ch, 1,280 Qs) · EST II Subject Test — Chemistry (`est2chem`, 8 ch, 1,280 Qs) · EST II — Biology (`est2bio`, 8 ch, 1,280 Qs) · GMAT™ Focus — Quantitative Reasoning (`gmat`, 9 ch, 1,440 Qs) · GMAT™ Focus — Data Insights (`gmatdi`, 8 ch, 1,280 Qs) · GMAT™ Focus — Verbal Reasoning (`gmatvr`, 8 ch, 1,280 Qs) |
 | **Saudi National Exams (ETEC / Qiyas)** | GAT Qudrat (`qudrat`, 9 ch, 2,040 Qs) · GAT Qudrat — Verbal (`qudratv`, 8 ch, 1,280 Qs) · SAAT Tahsili (`tahsili`, 10 ch, 2,087 Qs) · SAAT Tahsili — Physics (`tahphys`, 8 ch, 1,280 Qs) · SAAT Tahsili — Chemistry (`tahchem`, 8 ch, 1,280 Qs) · SAAT Tahsili — Biology (`tahbio`, 8 ch, 1,280 Qs) · Post-Graduate Qudrat (PGAT · Qiyas) (`pgat`, 8 ch, 1,280 Qs) · Post-Graduate Qudrat Verbal (`pgatv`, 8 ch, 1,280 Qs) · English GAT & SAAT (Qiyas) (`gaten`, 8 ch, 1,360 Qs) |
-| **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,693 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,500 Qs) · AP Precalculus (`appc`, 8 ch, 1,391 Qs) · AP Statistics (`apstats`, 8 ch, 1,372 Qs) |
+| **Advanced Placement (College Board AP)** | AP Calculus AB (`apab`, 11 ch, 1,693 Qs) · AP Calculus BC (`apbc`, 9 ch, 1,500 Qs) · AP Precalculus (`appc`, 8 ch, 1,391 Qs) · AP Statistics (`apstats`, 8 ch, 1,372 Qs) · AP Chemistry (`apchem`, 9 ch, 1,368 Qs) · AP Biology (`apbio`, 8 ch, 1,344 Qs) · AP Physics 1 (Algebra-Based) (`apphys1`, 8 ch, 1,344 Qs) · AP Physics 2 (Algebra-Based) (`apphys2`, 8 ch, 1,344 Qs) · AP Physics C: Mechanics (Calculus-Based) (`apphyscm`, 8 ch, 1,344 Qs) · AP Physics C: Electricity and Magnetism (Calculus-Based) (`apphyscem`, 8 ch, 1,344 Qs) |
 | **Cambridge & Pearson Edexcel (IGCSE / A-Level)** | IGCSE 0580 (`igcse`, 10 ch, 1,511 Qs) · Pearson Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1 · 4PM1) (`edexcel`, 10 ch, 1,535 Qs) · Additional Mathematics (0606 / 4PM1) (`addmath`, 8 ch, 1,210 Qs) · AS Level Mathematics (A.S. · P1, P2, M & S1) (`aslevel`, 21 ch, 3,205 Qs) · A2 Level Mathematics (AL2 · P3, M & S2) (`a2level`, 17 ch, 2,949 Qs) |
 | **International Baccalaureate (IBO)** | IB Math SL (AA/AI) (`ibsl`, 9 ch, 1,536 Qs) · IB Math HL (AA/AI) (`ibhl`, 9 ch, 1,525 Qs) |
 | **Mathematical Olympiad & Competitions** | Mathematical Olympiad · NSMO of KSA & KAUST (`olympiad`, 12 ch, 1,910 Qs) |
@@ -65,7 +65,7 @@ npm run item:add     # Shortcut for `node scripts/studio-cli.js add-item`
 - **Bilingual AST Parity:** Protect all `\(...\)`, `\[...\]`, and HTML tags as immutable `__MATH_k__` tokens when authoring or translating `.ar` strings (`scripts/quality_engine/ast_arabic_translator.py`). Keep Arabic prose outside KaTeX `\text{...}`.
 - **Build & Performance Budgets:** `_site/ < 70 MiB`, individual HTML `< 95 KB` & `< 3,500` DOM nodes, `public/js/engine.js < 350,000` bytes, and `src/scripts/modules/02-core-app.js < 350` lines.
 - **Documentation Sync:** After adding a track, chapter, or bank item, run `npm run docs:sync`; CI Gate 1 (`scripts/ci/validate-schema-v2.mjs`) fails closed if `README.md`, `AGENTS.md`, or `docs/ARCHITECTURE.md` drift from `content/*/_meta.json`.
-- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 20` / `4.6.9`, so the next Android release must be set to `versionCode = 21` / `4.7.0`).
+- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 21` / `4.7.0`, so the next Android release must be set to `versionCode = 22` / `4.7.1`).
 
 ## Where to Look Next
 

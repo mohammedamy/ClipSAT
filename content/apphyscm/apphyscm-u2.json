@@ -1,0 +1,599 @@
+{
+  "id": "apphyscm-u2",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Newtonian Dynamics & Air-Drag ODEs",
+    "ar": "الديناميكا النيوتنية ومعادلات مقاومة الهواء التفاضلية"
+  },
+  "railLabel": {
+    "en": "2. Dynamics & Drag ODE",
+    "ar": "2. الديناميكا ومقاومة الهواء"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 2",
+      "20–25%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>The highest-weighted AP Physics C: Mechanics unit (20–25%) combines vector Newton’s laws, coupled Atwood/incline systems, banked circular curves, and separable differential equations for linear (\\(-bv\\)) and quadratic (\\(-cv^2\\)) resistive drag.</p>",
+          "ar": "<p>أعلى وحدات الميكانيكا وزناً (20–25%)، تجمع قوانين نيوتن المتجهة والمنعطفات المائلة وحل المعادلات التفاضلية القابلة للفصل لمقاومة الهواء الخطية والتربيعية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Velocity-Dependent Linear Drag ODE",
+          "ar": "تعريف · المعادلة التفاضلية لمقاومة الهواء الخطية"
+        },
+        "body": {
+          "en": "For a falling mass under \\(F_{\\text{drag}} = -bv\\): \\(m\\frac{dv}{dt} = mg - bv\\). Terminal velocity occurs when \\(dv/dt = 0 \\Rightarrow v_T = mg/b\\). Separating variables yields \\(v(t) = v_T(1 - e^{-bt/m})\\).",
+          "ar": "لجسم ساقط بمقاومة خطية \\(m\\frac{dv}{dt} = mg - bv\\)، السرعة الحدية \\(v_T = mg/b\\) والحل الأسي \\(v(t) = v_T(1 - e^{-bt/m})\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Falling Object With Linear Air Drag v(t) = v_T (1 - e^(-t/τ))",
+          "xl": [
+            0,
+            8
+          ],
+          "yl": [
+            0,
+            22
+          ],
+          "fns": [
+            {
+              "expr": "20*(1 - Math.exp(-x/1.5))",
+              "color": "#ea580c"
+            },
+            {
+              "expr": "20",
+              "color": "#64748b"
+            }
+          ],
+          "pts": [
+            [
+              1.5,
+              12.64
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Velocity starts with slope g (zero drag at t=0) and asymptotically approaches terminal speed v_T = mg/b with time constant τ = m/b.",
+          "ar": "تبدأ السرعة بميل g وتقترب تقاربياً من السرعة الحدية v_T بثابت زمني τ = m/b."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For quadratic air drag \\(F_d = cv^2\\) (high-speed skydiver), terminal speed is \\(v_T = \\sqrt{mg/c}\\): doubling mass increases terminal speed by \\(\\sqrt{2}\\) (whereas linear drag doubles \\(v_T\\)).</p>",
+          "ar": "<p>في مقاومة الهواء التربيعية \\(cv^2\\) تكون السرعة الحدية \\(v_T = \\sqrt{mg/c}\\) فتتناسب مع جذر الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Horizontal Drag Exponential Decay & Finite Stopping Distance",
+          "ar": "التباطؤ الأسي الأفقي ومسافة التوقف المحدودة"
+        },
+        "body": {
+          "en": "<p>If a boat coasts horizontally under \\(-bv = m\\frac{dv}{dt}\\), speed decays as \\(v(t) = v_0 e^{-bt/m}\\), yet integrating \\(\\int_0^\\infty v(t)\\,dt\\) gives a FINITE total coasting distance \\(x_{\\max} = mv_0/b\\)!</p>",
+          "ar": "<p>لجسم يتباطأ أفقياً بمقاومة خطية تتناقص سرعته أسياً \\(v_0 e^{-bt/m}\\) لكن المسافة الكلية محدودة تماماً \\(x_{\\max} = mv_0/b\\)!</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Resistive Drag ODE & Terminal Speed Lab",
+          "ar": "مختبر معادلة مقاومة الهواء التفاضلية"
+        },
+        "canvasId": "apphyscmU2Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Physics C linear drag differential equation terminal velocity simulator",
+          "ar": "محاكي تفاعلي للمعادلة التفاضلية لمقاومة الهواء الخطية والسرعة الحدية"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU2DataBtn",
+          "panelId": "apphyscmU2DataPanel",
+          "descId": "apphyscmU2DataDesc",
+          "rowsId": "apphyscmU2DataRows",
+          "caption": {
+            "en": "Mass m, drag coefficient b, terminal velocity v_T, time constant τ = m/b, and v(τ)",
+            "ar": "الكتلة ومعامل المقاومة والسرعة الحدية وثابت الزمن τ والسرعة عند τ"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU2M",
+            "label": {
+              "en": "Mass m (kg)",
+              "ar": "الكتلة m (kg)"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apphyscmU2MVal",
+            "valueDisplay": "4 kg",
+            "ariaLabel": {
+              "en": "Mass m (kg)",
+              "ar": "الكتلة m (kg)"
+            }
+          },
+          {
+            "id": "apphyscmU2B",
+            "label": {
+              "en": "Drag b (N·s/m)",
+              "ar": "معامل المقاومة b"
+            },
+            "min": 0.5,
+            "max": 4,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "apphyscmU2BVal",
+            "valueDisplay": "2.0 N·s/m",
+            "ariaLabel": {
+              "en": "Drag b (N·s/m)",
+              "ar": "معامل المقاومة b"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU2Vt",
+            "label": {
+              "en": "Terminal Speed v_T",
+              "ar": "السرعة الحدية v_T"
+            },
+            "value": "19.6 m/s"
+          },
+          {
+            "id": "apphyscmU2Tau",
+            "label": {
+              "en": "Time Constant τ = m/b",
+              "ar": "ثابت الزمن τ"
+            },
+            "value": "2.00 s"
+          },
+          {
+            "id": "apphyscmU2A0",
+            "label": {
+              "en": "Initial Accel a(0)",
+              "ar": "التسارع الابتدائي"
+            },
+            "value": "9.80 m/s²"
+          }
+        ],
+        "note": {
+          "en": "Watch how a(t) = g e^(-bt/m) starts at g and decays exponentially to zero as drag force approaches mg.",
+          "ar": "لاحظ أن التسارع يبدأ من g ويتناقص أسياً نحو الصفر كلما اقتربت قوة المقاومة من الوزن mg."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Acceleration Decay a(t) = g e^(-bt/m) During Linear Drag Fall",
+          "xl": [
+            0,
+            8
+          ],
+          "yl": [
+            0,
+            11
+          ],
+          "fns": [
+            {
+              "expr": "9.8*Math.exp(-x/1.5)",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              9.8
+            ],
+            [
+              1.5,
+              3.6
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Because net force mg - bv shrinks as speed builds, downward acceleration decreases monotonically from g toward zero.",
+          "ar": "مع تزايد السرعة تتقلص القوة المحصلة فيتناقص التسارع تدريجياً من g نحو الصفر."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>On a frictionless banked curve of angle \\(\\theta\\), horizontal normal component provides centripetal force \\(F_N\\sin\\theta = mv^2/r\\) while \\(F_N\\cos\\theta = mg\\), yielding ideal speed \\(v = \\sqrt{rg\\tan\\theta}\\).</p>",
+          "ar": "<p>على منعطف مائل أملس توفر المركبة الأفقية للقوة العمودية القوة المركزية بسرعة مثالية \\(v = \\sqrt{rg\\tan\\theta}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting the Negative Sign When Integrating dv/(mg - bv)",
+          "ar": "خطأ شائع · نسيان الإشارة السالبة عند تكامل dv/(mg - bv)"
+        },
+        "body": {
+          "en": "<p>With substitution \\(u = mg - bv\\), \\(du = -b\\,dv\\), so \\(\\int_0^v \\frac{dv}{mg - bv} = -\\frac{1}{b}\\ln\\left(\\frac{mg - bv}{mg}\\right) = \\frac{t}{m}\\). Always verify \\(v(0)=0\\) and \\(v(\\infty)=mg/b\\)!</p>",
+          "ar": "<p>عند التعويض \\(u = mg - bv\\) تذكر عامل \\(-1/b\\) وتحقق دائماً من الشرطين \\(v(0)=0\\) و\\(v(\\infty)=mg/b\\)!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Separable ODE Solution for Horizontal Quadratic Drag",
+          "ar": "حل المعادلة التفاضلية لمقاومة الهواء التربيعية الأفقية"
+        },
+        "body": {
+          "en": "<p>\\(m\\frac{dv}{dt} = -cv^2 \\Rightarrow \\int_{v_0}^v \\frac{dv}{v^2} = -\\frac{c}{m}t \\Rightarrow \\frac{1}{v} - \\frac{1}{v_0} = \\frac{ct}{m} \\Rightarrow v(t) = \\frac{v_0}{1 + (cv_0/m)t}\\).</p>",
+          "ar": "<p>بفصل المتغيرات وتكامل \\(dv/v^2\\) نحصل على الحل الصريح \\(v(t) = v_0/(1 + cv_0 t/m)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Coffee-Filter Terminal Speed Linearization",
+          "ar": "استراتيجية · التحويل الخطي لتجربة فلاتر القهوة"
+        },
+        "body": {
+          "en": "<p>For quadratic drag \\(N mg = c v_T^2\\), plotting \\(v_T^2\\) vs number of stacked filters \\(N\\) yields a straight line of slope \\(mg/c\\).</p>",
+          "ar": "<p>في تجربة فلاتر القهوة ارسم \\(v_T^2\\) مقابل عدد الفلاتر N لتحصل على خط مستقيم ميله \\(mg/c\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Linear vs Quadratic Drag Solutions",
+          "ar": "مقارنة المقاومة الخطية والتربيعية"
+        },
+        "columns": [
+          {
+            "en": "Drag Law",
+            "ar": "قانون المقاومة"
+          },
+          {
+            "en": "ODE (Falling)",
+            "ar": "المعادلة التفاضلية"
+          },
+          {
+            "en": "Terminal Speed v_T",
+            "ar": "السرعة الحدية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Linear (-bv)",
+              "ar": "خطية (-bv)"
+            },
+            {
+              "en": "m dv/dt = mg - bv",
+              "ar": "m dv/dt = mg - bv"
+            },
+            {
+              "en": "v_T = mg / b (∝ m)",
+              "ar": "mg / b"
+            }
+          ],
+          [
+            {
+              "en": "Quadratic (-cv²)",
+              "ar": "تربيعية (-cv²)"
+            },
+            {
+              "en": "m dv/dt = mg - cv²",
+              "ar": "m dv/dt = mg - cv²"
+            },
+            {
+              "en": "v_T = √(mg / c) (∝ √m)",
+              "ar": "√(mg / c)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 · Solving Linear Drag ODE",
+          "ar": "مثال محلول 2.1 · حل معادلة السقوط بمقاومة خطية"
+        },
+        "problem": {
+          "en": "<p>A 2.0 kg sphere falls from rest with \\(F_d = -4.0v\\) (\\(g=10\\)). Find \\(v_T\\), \\(\\tau\\), and speed at \\(t = 0.50\\,\\text{s}\\).</p>",
+          "ar": "<p>تسقط كرة 2.0 kg من السكون بمقاومة \\(-4.0v\\). أوجد السرعة الحدية وثابت الزمن والسرعة عند 0.50 s.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v_T = 20/4.0 = 5.0\\,\\text{m/s}\\), \\(\\tau = 2.0/4.0 = 0.50\\,\\text{s}\\); \\(v(0.50) = 5.0(1 - e^{-1}) = 3.16\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v_T = 5.0\\,\\text{m/s}\\) و\\(\\tau = 0.50\\,\\text{s}\\) والسرعة عند \\(\\tau\\) هي \\(3.16\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 · Finite Stopping Distance in Viscous Fluid",
+          "ar": "مثال محلول 2.2 · مسافة التوقف في مائع لزج"
+        },
+        "problem": {
+          "en": "<p>A 0.50 kg puck glides horizontally with \\(v_0 = 8.0\\,\\text{m/s}\\) under \\(F_d = -2.0v\\). Find total distance before stopping.</p>",
+          "ar": "<p>ينزلق قرص 0.50 kg بسرعة 8.0 m/s بمقاومة \\(-2.0v\\). أوجد أقصى مسافة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(x_{\\max} = \\int_0^\\infty v_0 e^{-bt/m}\\,dt = mv_0/b = (0.50)(8.0)/2.0 = 2.0\\,\\text{m}\\).</p>",
+          "ar": "<p>\\(x_{\\max} = mv_0/b = 2.0\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 · Quadratic Drag Scaling",
+          "ar": "مثال محلول 2.3 · تناسب السرعة الحدية التربيعية"
+        },
+        "problem": {
+          "en": "<p>One coffee filter has terminal speed 1.2 m/s under \\(cv^2\\). Find terminal speed of 4 stacked filters.</p>",
+          "ar": "<p>فلتر قهوة سرعته الحدية 1.2 m/s. ما السرعة الحدية لـ 4 فلاتر متراكبة؟</p>"
+        },
+        "solution": {
+          "en": "<p>Quadrupling mass doubles \\(v_T = \\sqrt{4mg/c} = 2(1.2) = 2.4\\,\\text{m/s}\\).</p>",
+          "ar": "<p>مضاعفة الكتلة 4 مرات تضاعف السرعة الحدية مرتين إلى 2.4 m/s.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 · Banked Highway Ideal Speed",
+          "ar": "مثال محلول 2.4 · السرعة المثالية لمنعطف مائل"
+        },
+        "problem": {
+          "en": "<p>A frictionless curve of radius 90 m is banked at 30° (\\(g=10\\)). Find ideal design speed.</p>",
+          "ar": "<p>منعطف أملس نصف قطره 90 m ومائل بزاوية 30°. أوجد السرعة المثالية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v = \\sqrt{(90)(10)\\tan 30^\\circ} = \\sqrt{519.6} = 22.8\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v = \\sqrt{900\\tan 30^\\circ} = 22.8\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Write the differential equation for a mass \\(m\\) launched straight UP with linear drag \\(-bv\\).",
+          "ar": "اكتب المعادلة التفاضلية لكتلة قُذفت رأسياً لأعلى بوجود مقاومة هواء خطية."
+        },
+        "solution": {
+          "en": "Taking upward as positive, both gravity and drag point downward: \\(m\\frac{dv}{dt} = -mg - bv\\).",
+          "ar": "باعتبار الأعلى موجباً تشير القوتان لأسفل: \\(m\\frac{dv}{dt} = -mg - bv\\)."
+        },
+        "hints": [
+          {
+            "en": "Check direction of gravity (down).",
+            "ar": "الجاذبية لأسفل."
+          },
+          {
+            "en": "Check direction of drag while rising (down).",
+            "ar": "المقاومة تعاكس الصعود فتكون لأسفل."
+          },
+          {
+            "en": "Write m dv/dt = -mg - bv.",
+            "ar": "اكتب المعادلة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A falling object reaches terminal speed \\(v_T = 30\\,\\text{m/s}\\) under linear drag. What is its acceleration when \\(v = 15\\,\\text{m/s}\\)?",
+          "ar": "جسم سرعته الحدية 30 m/s بمقاومة خطية. ما تسارعه عند سرعة 15 m/s؟"
+        },
+        "solution": {
+          "en": "\\(a = g(1 - v/v_T) = g(1 - 15/30) = 0.5g \\approx 4.9\\,\\text{m/s}^2\\).",
+          "ar": "\\(a = g(1 - 0.5) = 0.5g\\)."
+        },
+        "hints": [
+          {
+            "en": "Substitute bv = mg(v/v_T).",
+            "ar": "عوّض عن bv بدلالة v_T."
+          },
+          {
+            "en": "Factor a = g(1 - v/v_T).",
+            "ar": "استخرج g عاملاً مشتركاً."
+          },
+          {
+            "en": "Evaluate 0.5g.",
+            "ar": "الناتج 0.5g."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Using \\(m\\frac{dv}{dt} = -cv^2\\), what happens to total stopping distance \\(\\int_0^\\infty v(t)\\,dt\\)?",
+          "ar": "في المقاومة التربيعية الأفقية \\(-cv^2\\)، ما ناتج تكامل المسافة الكلية؟"
+        },
+        "solution": {
+          "en": "Since \\(v(t) \\sim 1/t\\), the integral \\(\\int dt/t\\) diverges logarithmically (mathematically unbounded unless another friction stops it).",
+          "ar": "يتباعد التكامل لوغاريتمياً لأن \\(v(t) \\sim 1/t\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall v(t) = v0/(1 + kt).",
+            "ar": "تذكر شكل v(t)."
+          },
+          {
+            "en": "Integrate 1/(1+kt) -> ln(1+kt).",
+            "ar": "التكامل لوغاريتمي."
+          },
+          {
+            "en": "Diverges as t -> ∞.",
+            "ar": "يتباعد عند اللانهاية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A particle moving at \\(v_0\\) under \\(F = -bv\\) slows to \\(v_0/e\\) in 3.0 s. Find \\(m/b\\).",
+          "ar": "جسيم يتباطأ من \\(v_0\\) إلى \\(v_0/e\\) خلال 3.0 s تحت مقاومة \\(-bv\\). أوجد \\(m/b\\)."
+        },
+        "solution": {
+          "en": "By definition of the exponential time constant, \\(\\tau = m/b = 3.0\\,\\text{s}\\).",
+          "ar": "ثابت الزمن \\(\\tau = m/b = 3.0\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write v(t) = v0 e^(-t/τ).",
+            "ar": "اكتب معادلة التناقص."
+          },
+          {
+            "en": "Match v0 e^(-1) at t = 3 s.",
+            "ar": "طابق الأس عند t=3 s."
+          },
+          {
+            "en": "Conclude m/b = 3.0 s.",
+            "ar": "الناتج 3.0 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a conical pendulum, how does increasing angular speed \\(\\omega\\) affect angle \\(\\theta\\) from the vertical?",
+          "ar": "في بندول مخروطي كيف يؤثر رفع السرعة الزاوية ω في الزاوية θ مع الرأسي؟"
+        },
+        "solution": {
+          "en": "Since \\(\\cos\\theta = g/(L\\omega^2)\\), increasing \\(\\omega\\) decreases \\(\\cos\\theta\\) and swings the bob OUTWARD (larger \\(\\theta\\)).",
+          "ar": "بما أن \\(\\cos\\theta = g/(L\\omega^2)\\) فإن زيادة ω توسّع الزاوية θ للخارج."
+        },
+        "hints": [
+          {
+            "en": "Balance T cosθ = mg and T sinθ = mω²L sinθ.",
+            "ar": "وازن المركبتين."
+          },
+          {
+            "en": "Solve cosθ = g/(Lω²).",
+            "ar": "احسب cosθ."
+          },
+          {
+            "en": "Larger ω -> larger θ.",
+            "ar": "زيادة ω تكبر الزاوية."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Linear Drag v(t)",
+              "ar": "سرعة السقوط بمقاومة خطية"
+            },
+            "value": {
+              "en": "\\(v(t) = \\frac{mg}{b}(1 - e^{-bt/m})\\)",
+              "ar": "\\(v(t) = (mg/b)(1 - e^{-bt/m})\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Horizontal Linear x_max",
+              "ar": "أقصى مسافة تباطؤ خطي"
+            },
+            "value": {
+              "en": "\\(x_{\\max} = mv_0 / b\\)",
+              "ar": "\\(x_{\\max} = mv_0 / b\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Quadratic Terminal v_T",
+              "ar": "السرعة الحدية التربيعية"
+            },
+            "value": {
+              "en": "\\(v_T = \\sqrt{mg / c}\\)",
+              "ar": "\\(v_T = \\sqrt{mg / c}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Banked Curve Speed",
+              "ar": "سرعة المنعطف المائل"
+            },
+            "value": {
+              "en": "\\(v = \\sqrt{rg\\tan\\theta}\\) (frictionless)",
+              "ar": "\\(v = \\sqrt{rg\\tan\\theta}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Drag Time Constant",
+              "ar": "ثابت الزمن للمقاومة"
+            },
+            "value": {
+              "en": "\\(\\tau = m / b\\)",
+              "ar": "\\(\\tau = m / b\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "3. Work & F=-dU/dx",
+            "chapterId": "apphyscm-u3",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "1. Calculus Kinematics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 2 · Force and Translational Dynamics (Calculus)"
+    ],
+    "enabled": true
+  }
+}

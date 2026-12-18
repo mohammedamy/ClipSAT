@@ -1,0 +1,603 @@
+{
+  "id": "apphys1-u2",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Force & Translational Dynamics",
+    "ar": "القوة والديناميكا الانتقالية والجاذبية"
+  },
+  "railLabel": {
+    "en": "2. Forces & Gravity",
+    "ar": "2. القوى والجاذبية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 2",
+      "18–23%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 2 (18–23% of AP Physics 1) masters free-body diagrams, Newton’s three laws, inclined planes, coupled Atwood systems, static/kinetic friction, Hooke’s Law springs, uniform circular motion, and universal gravitation.</p>",
+          "ar": "<p>تغطي الوحدة الثانية (18–23% من الاختبار) مخططات الجسم الحر وقوانين نيوتن والسطوح المائلة وبكرات آتوود والاحتكاك ونوابض هوك والحركة الدائرية والجاذبية الكونية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Newton’s Second Law & Centripetal Acceleration",
+          "ar": "تعريف · قانون نيوتن الثاني والتسارع المركزي"
+        },
+        "body": {
+          "en": "\\(\\vec{a}_{\\text{sys}} = \\frac{\\sum \\vec{F}_{\\text{ext}}}{m_{\\text{sys}}}\\). Static friction satisfies \\(f_s \\le \\mu_s F_N\\); kinetic friction is \\(f_k = \\mu_k F_N\\). Circular motion requires net inward force \\(F_c = \\frac{mv^2}{r}\\).",
+          "ar": "التسارع يساوي محصلة القوى الخارجية مقسوماً على الكتلة الكلية، ويتطلب المسار الدائري قوة محصلة نحو المركز \\(mv^2/r\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Orbital Speed v = sqrt(GM/r) vs Orbital Radius r",
+          "xl": [
+            1,
+            8
+          ],
+          "yl": [
+            0,
+            11
+          ],
+          "fns": [
+            {
+              "expr": "10/Math.sqrt(x)",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              10
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Quadrupling orbital radius reduces circular orbital speed by half (v ∝ 1/√r), independent of satellite mass.",
+          "ar": "مضاعفة نصف قطر المدار 4 مرات تنصّف السرعة المدارية بصرف النظر عن كتلة القمر الصناعي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>System-approach acceleration treats coupled blocks as one combined mass \\(m_1 + m_2\\) so internal tension cancels, then isolates one block to solve for tension \\(T\\).</p>",
+          "ar": "<p>تتعامل طريقة النظام مع الكتل المترابطة ككتلة واحدة لإلغاء الشد الداخلي وإيجاد التسارع، ثم تعزل كتلة واحدة لحساب الشد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Newton’s Third Law Pair Test",
+          "ar": "اختبار زوج الفعل ورد الفعل لنيوتن الثالث"
+        },
+        "body": {
+          "en": "<p>Action-reaction forces ALWAYS act on TWO DIFFERENT objects with equal magnitude, opposite direction, and identical force type (e.g., Earth pulls book down ↔ book pulls Earth up; normal force and gravity on the same book are NOT a 3rd-law pair).</p>",
+          "ar": "<p>تؤثر قوتا الفعل ورد الفعل دائماً على جسمين مختلفين بمقدار متساوٍ واتجاه متعاكس ومن نفس النوع الفيزيائي.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Incline & Friction Dynamics Lab",
+          "ar": "مختبر السطح المائل والاحتكاك التفاعلي"
+        },
+        "canvasId": "apphys1U2Canvas",
+        "ariaLabel": {
+          "en": "Interactive inclined plane free body diagram and acceleration simulator",
+          "ar": "محاكي تفاعلي للسطح المائل والاحتكاك ومخطط الجسم الحر"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U2DataBtn",
+          "panelId": "apphys1U2DataPanel",
+          "descId": "apphys1U2DataDesc",
+          "rowsId": "apphys1U2DataRows",
+          "caption": {
+            "en": "Incline angle θ, friction μ, normal force, friction force, and net acceleration",
+            "ar": "زاوية الميل ومعامل الاحتكاك والقوة العمودية والاحتكاك والتسارع"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U2Ang",
+            "label": {
+              "en": "Incline Angle θ (°)",
+              "ar": "زاوية الميل (°)"
+            },
+            "min": 10,
+            "max": 60,
+            "value": 30,
+            "step": 5,
+            "valueDisplayId": "apphys1U2AngVal",
+            "valueDisplay": "30°",
+            "ariaLabel": {
+              "en": "Incline Angle θ (°)",
+              "ar": "زاوية الميل (°)"
+            }
+          },
+          {
+            "id": "apphys1U2Mu",
+            "label": {
+              "en": "Friction Coeff μ",
+              "ar": "معامل الاحتكاك μ"
+            },
+            "min": 0,
+            "max": 0.6,
+            "value": 0.2,
+            "step": 0.05,
+            "valueDisplayId": "apphys1U2MuVal",
+            "valueDisplay": "0.20",
+            "ariaLabel": {
+              "en": "Friction Coeff μ",
+              "ar": "معامل الاحتكاك μ"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U2Fn",
+            "label": {
+              "en": "Normal Force (10 kg)",
+              "ar": "القوة العمودية"
+            },
+            "value": "84.9 N"
+          },
+          {
+            "id": "apphys1U2Ff",
+            "label": {
+              "en": "Friction Force",
+              "ar": "قوة الاحتكاك"
+            },
+            "value": "17.0 N"
+          },
+          {
+            "id": "apphys1U2Acc",
+            "label": {
+              "en": "Acceleration a",
+              "ar": "التسارع a"
+            },
+            "value": "3.20 m/s²"
+          }
+        ],
+        "note": {
+          "en": "Notice the block accelerates down the incline only when tan(θ) > μ_s, independent of mass m!",
+          "ar": "لاحظ أن الكتلة تنزلق فقط عندما \\(\\tan\\theta > \\mu_s\\) باستقلالية تامة عن كتلتها!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Apparent Weight (Normal Force) in Elevator (m=60 kg, g=10)",
+          "bars": [
+            {
+              "label": "Accel Up (+2)",
+              "value": 720
+            },
+            {
+              "label": "Const v (0)",
+              "value": 600
+            },
+            {
+              "label": "Accel Down (-2)",
+              "value": 480
+            }
+          ]
+        },
+        "caption": {
+          "en": "A scale reads normal force F_N = m(g + a_y): heavier when accelerating upward, lighter when accelerating downward.",
+          "ar": "يقرأ الميزان القوة العمودية التي تزداد عند التسارع لأعلى وتقل عند التسارع لأسفل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>On a flat road, static friction provides centripetal force (\\(v_{\\max} = \\sqrt{\\mu_s g r}\\)). At the top of a vertical loop, minimum speed to stay on track occurs when \\(F_N = 0\\) so \\(v_{\\min} = \\sqrt{gr}\\).</p>",
+          "ar": "<p>على منعطف أفقي يوفر الاحتكاك السكوني القوة المركزية (\\(v_{\\max}=\\sqrt{\\mu_s g r}\\))، وفي أعلى حلقة رأسية \\(v_{\\min}=\\sqrt{gr}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · NEVER Draw \"Centripetal Force\" or \"Net Force\" on a Free-Body Diagram",
+          "ar": "خطأ شائع · لا ترسم أبداً «القوة المركزية» أو «القوة المحصلة» على مخطط الجسم الحر"
+        },
+        "body": {
+          "en": "<p>AP Physics 1 FBDs may ONLY show real physical interaction forces (\\(F_g, F_N, F_T, F_f, F_s\\))—never draw \\(F_c\\), \\(ma\\), or components directly on a graded FBD.</p>",
+          "ar": "<p>مخطط الجسم الحر يُظهر القوى الفيزيائية الحقيقية فقط (الوزن، العمودية، الشد، الاحتكاك) دون رسم \\(F_c\\) أو \\(ma\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Derivation · Modified Atwood Machine Acceleration",
+          "ar": "اشتقاق · تسارع نظام آتوود المعدّل"
+        },
+        "body": {
+          "en": "<p>For block \\(m_1\\) on a frictionless table pulled by hanging \\(m_2\\), external gravity \\(m_2 g\\) accelerates total mass \\(m_1 + m_2\\), giving \\(a = \\frac{m_2 g}{m_1 + m_2}\\) and tension \\(T = m_1 a < m_2 g\\).</p>",
+          "ar": "<p>تسحب الجاذبية \\(m_2 g\\) الكتلة الكلية \\(m_1 + m_2\\) فيكون التسارع \\(a = m_2 g/(m_1+m_2)\\) والشد أقل دائماً من \\(m_2 g\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Surface Gravity Scaling",
+          "ar": "استراتيجية · تناسب تسارع الجاذبية السطحي"
+        },
+        "body": {
+          "en": "<p>Surface gravitational field is \\(g = GM/R^2\\). A planet with \\(2M\\) and \\(2R\\) has \\(g_{\\text{new}} = 2/4\\,g = \\frac{1}{2}g\\).</p>",
+          "ar": "<p>تسارع الجاذبية \\(g = GM/R^2\\)، فمضاعفة الكتلة ونصف القطر معاً تخفض الجاذبية إلى النصف.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Forces & Mathematical Models",
+          "ar": "القوى الأساسية ونماذجها الرياضية"
+        },
+        "columns": [
+          {
+            "en": "Force",
+            "ar": "القوة"
+          },
+          {
+            "en": "Equation",
+            "ar": "المعادلة"
+          },
+          {
+            "en": "Direction",
+            "ar": "الاتجاه"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Universal Gravity",
+              "ar": "الجاذبية الكونية"
+            },
+            {
+              "en": "F_g = G m1 m2 / r²",
+              "ar": "F_g = G m1 m2 / r²"
+            },
+            {
+              "en": "Attractive along line of centers",
+              "ar": "تجاذب نحو المركز"
+            }
+          ],
+          [
+            {
+              "en": "Spring (Hooke)",
+              "ar": "قوة النابض"
+            },
+            {
+              "en": "|F_s| = k |Δx|",
+              "ar": "|F_s| = k |Δx|"
+            },
+            {
+              "en": "Restoring toward equilibrium",
+              "ar": "استرجاعية نحو الاتزان"
+            }
+          ],
+          [
+            {
+              "en": "Static Friction",
+              "ar": "الاحتكاك السكوني"
+            },
+            {
+              "en": "f_s ≤ μ_s F_N",
+              "ar": "f_s ≤ μ_s F_N"
+            },
+            {
+              "en": "Opposes impending slip",
+              "ar": "يعاكس ميل الانزلاق"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 · Atwood Machine Acceleration & Tension",
+          "ar": "مثال محلول 2.1 · تسارع وشد بكرة آتوود"
+        },
+        "problem": {
+          "en": "<p>Masses 3 kg and 5 kg hang over an ideal pulley (\\(g=10\\)). Find acceleration and string tension.</p>",
+          "ar": "<p>كتلتان 3 kg و5 kg معلقتان عبر بكرة مثالية. أوجد التسارع والشد.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(a = \\frac{(5-3)(10)}{5+3} = 2.5\\,\\text{m/s}^2\\); on 3 kg block: \\(T - 30 = 3(2.5) \\Rightarrow T = 37.5\\,\\text{N}\\).</p>",
+          "ar": "<p>التسارع \\(2.5\\,\\text{m/s}^2\\) والشد \\(T = 37.5\\,\\text{N}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 · Banked/Flat Turn Max Speed",
+          "ar": "مثال محلول 2.2 · أقصى سرعة في منعطف أفقي"
+        },
+        "problem": {
+          "en": "<p>A car turns on a flat circle of radius 40 m with \\(\\mu_s = 0.40\\) (\\(g=10\\)). Find maximum safe speed.</p>",
+          "ar": "<p>سيارة تنعطف في مسار أفقي نصف قطره 40 m ومعامل احتكاكه 0.40. أوجد أقصى سرعة آمنة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{(0.40)(10)(40)} = \\sqrt{160} \\approx 12.6\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v_{\\max} = \\sqrt{0.40 \\times 10 \\times 40} = 12.6\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 · Vertical Loop Bottom Normal Force",
+          "ar": "مثال محلول 2.3 · القوة العمودية أسفل حلقة رأسية"
+        },
+        "problem": {
+          "en": "<p>A 2 kg cart passes the bottom of a vertical loop (\\(r=5\\,\\text{m}\\)) at 10 m/s (\\(g=10\\)). Find \\(F_N\\).</p>",
+          "ar": "<p>عربة 2 kg تمر بأسفل حلقة رأسية نصف قطرها 5 m بسرعة 10 m/s. أوجد القوة العمودية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(F_N - mg = mv^2/r \\Rightarrow F_N = 20 + 2(100)/5 = 60\\,\\text{N}\\).</p>",
+          "ar": "<p>\\(F_N = 20 + 40 = 60\\,\\text{N}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 · Planet Surface Field Ratio",
+          "ar": "مثال محلول 2.4 · نسبة جاذبية كوكب جديد"
+        },
+        "problem": {
+          "en": "<p>Planet X has 3× Earth’s mass and 2× Earth’s radius. Express \\(g_X\\) in terms of \\(g_E\\).</p>",
+          "ar": "<p>كوكب كتلته 3 أضعاف الأرض ونصف قطره ضعف الأرض. احسب جاذبيته.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(g_X = G(3M)/(2R)^2 = \\frac{3}{4}g_E = 0.75\\,g_E\\).</p>",
+          "ar": "<p>\\(g_X = 3/4\\,g_E = 0.75\\,g_E\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 4 kg block slides down a frictionless 30° incline (\\(g=10\\)). Find its acceleration.",
+          "ar": "تنزلق كتلة 4 kg على سطح مائل أملس بزاوية 30°. أوجد تسارعها."
+        },
+        "solution": {
+          "en": "\\(a = g\\sin 30^\\circ = 10(0.5) = 5.0\\,\\text{m/s}^2\\).",
+          "ar": "\\(a = 10\\sin 30^\\circ = 5.0\\,\\text{m/s}^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Resolve gravity parallel to incline.",
+            "ar": "حلّل الوزن موازياً للمائل."
+          },
+          {
+            "en": "Divide mg sin30 by m.",
+            "ar": "اقسم على m."
+          },
+          {
+            "en": "Compute 5.0 m/s^2.",
+            "ar": "الناتج 5.0 m/s^2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 50 N horizontal pull moves a 10 kg box at constant velocity across a floor. Find \\(\\mu_k\\) (\\(g=10\\)).",
+          "ar": "سحب أفقي 50 N يحرك صندوقاً 10 kg بسرعة ثابتة. أوجد \\(\\mu_k\\)."
+        },
+        "solution": {
+          "en": "Constant velocity → \\(f_k = 50\\,\\text{N}\\), \\(F_N = 100\\,\\text{N} \\Rightarrow \\mu_k = 50/100 = 0.50\\).",
+          "ar": "بما أن السرعة ثابتة فإن \\(f_k = 50\\,\\text{N}\\) ومنه \\(\\mu_k = 0.50\\)."
+        },
+        "hints": [
+          {
+            "en": "Set a = 0.",
+            "ar": "اجعل التسارع صفراً."
+          },
+          {
+            "en": "Equate fk = 50 N.",
+            "ar": "ساوِ الاحتكاك بـ 50 N."
+          },
+          {
+            "en": "Divide by FN = 100 N.",
+            "ar": "اقسم على القوة العمودية 100 N."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If distance between two stars triples, by what factor does gravitational force change?",
+          "ar": "إذا تضاعفت المسافة بين نجمين 3 مرات فبأي عامل تتغير قوة الجاذبية؟"
+        },
+        "solution": {
+          "en": "By inverse-square law \\(1/r^2\\), force becomes \\(1/9\\) of its original value.",
+          "ar": "وفق قانون التربيع العكسي تقل القوة إلى \\(1/9\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall F ∝ 1/r^2.",
+            "ar": "تذكر التربيع العكسي."
+          },
+          {
+            "en": "Square factor 3 -> 9.",
+            "ar": "ربع العامل 3 ليصبح 9."
+          },
+          {
+            "en": "Conclude 1/9.",
+            "ar": "الناتج 1/9."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two identical springs of constant \\(k = 200\\,\\text{N/m}\\) are connected in series. Find \\(k_{\\text{eq}}\\).",
+          "ar": "نابضان متماثلان ثابت كل منهما 200 N/m موصولان على التوالي. أوجد الثابت المكافئ."
+        },
+        "solution": {
+          "en": "\\(1/k_{\\text{eq}} = 1/200 + 1/200 = 1/100 \\Rightarrow k_{\\text{eq}} = 100\\,\\text{N/m}\\).",
+          "ar": "على التوالي ينخفض الثابت للنصف فيصبح \\(100\\,\\text{N/m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use series spring formula.",
+            "ar": "استخدم قانون التوالي للنوابض."
+          },
+          {
+            "en": "Sum reciprocals.",
+            "ar": "اجمع المقلوبين."
+          },
+          {
+            "en": "Invert to get 100 N/m.",
+            "ar": "اقلب لتحصل على 100 N/m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is the string tension in a vertical conical pendulum greater than \\(mg\\)?",
+          "ar": "لماذا يكون الشد في خيط بندول مخروطي أكبر من الوزن mg؟"
+        },
+        "solution": {
+          "en": "The vertical component \\(T\\cos\\theta = mg\\) balances weight while the horizontal component \\(T\\sin\\theta = mv^2/r\\) provides centripetal acceleration, so \\(T = mg/\\cos\\theta > mg\\).",
+          "ar": "لأن المركبة الرأسية وحدها تعادل الوزن \\(T\\cos\\theta = mg\\) فتكون \\(T > mg\\)."
+        },
+        "hints": [
+          {
+            "en": "Write vertical equilibrium T cosθ = mg.",
+            "ar": "اكتب الاتزان الرأسي."
+          },
+          {
+            "en": "Note cosθ < 1.",
+            "ar": "لاحظ أن cosθ < 1."
+          },
+          {
+            "en": "Conclude T > mg.",
+            "ar": "استنتج T > mg."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Newton 2nd Law",
+              "ar": "قانون نيوتن الثاني"
+            },
+            "value": {
+              "en": "\\(\\vec{a} = \\sum\\vec{F}/m\\)",
+              "ar": "\\(\\vec{a} = \\sum\\vec{F}/m\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Centripetal Accel",
+              "ar": "التسارع المركزي"
+            },
+            "value": {
+              "en": "\\(a_c = v^2 / r\\) directed inward",
+              "ar": "\\(a_c = v^2 / r\\) نحو المركز"
+            }
+          },
+          {
+            "label": {
+              "en": "Incline Components",
+              "ar": "مركبات الوزن على مائل"
+            },
+            "value": {
+              "en": "Parallel: \\(mg\\sin\\theta\\); Normal: \\(mg\\cos\\theta\\)",
+              "ar": "موازي \\(mg\\sin\\theta\\) وعمودي \\(mg\\cos\\theta\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Orbital Speed",
+              "ar": "السرعة المدارية"
+            },
+            "value": {
+              "en": "\\(v = \\sqrt{GM/r}\\)",
+              "ar": "\\(v = \\sqrt{GM/r}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Series vs Parallel Springs",
+              "ar": "توصيل النوابض"
+            },
+            "value": {
+              "en": "Parallel: \\(k_{\\text{eq}}=k_1+k_2\\); Series: \\(1/k_{\\text{eq}}=1/k_1+1/k_2\\)",
+              "ar": "التوازي يجمع الثوابت والتوالي يجمع المقلوب"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "3. Work & Energy",
+            "chapterId": "apphys1-u3",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "1. Kinematics",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 2 · Force and Translational Dynamics"
+    ],
+    "enabled": true
+  }
+}

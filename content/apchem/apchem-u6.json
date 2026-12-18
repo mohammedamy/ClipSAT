@@ -1,0 +1,607 @@
+{
+  "id": "apchem-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Thermochemistry",
+    "ar": "الكيمياء الحرارية"
+  },
+  "railLabel": {
+    "en": "6. Thermochem",
+    "ar": "6. الحرارية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 6",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 6 quantifies heat transfer, coffee-cup calorimetry, heating curves with phase transitions, standard enthalpies of formation, Hess’s Law, and bond enthalpy approximations.</p>",
+          "ar": "<p>تقيس الوحدة السادسة انتقال الحرارة والمسعرية ومنحنيات التسخين وتحولات الطور وإنثالبيات التكوين القياسية وقانون هس وتقدير إنثالبي التفاعل من طاقات الروابط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Calorimetry & Enthalpy Pathways",
+          "ar": "تعريف · المسعرية وطرق حساب الإنثالبي"
+        },
+        "body": {
+          "en": "Heat absorbed by solution is \\(q = mc\\Delta T\\), and \\(q_{\\text{rxn}} = -q_{\\text{soln}}\\) with \\(\\Delta H_{\\text{rxn}} = q_{\\text{rxn}}/n\\). Using formation enthalpies: \\(\\Delta H^\\circ = \\sum \\Delta H_f^\\circ(\\text{prod}) - \\sum \\Delta H_f^\\circ(\\text{react})\\).",
+          "ar": "الحرارة الممتصة \\(q = mc\\Delta T\\) وتكون \\(q_{\\text{rxn}} = -q_{\\text{soln}}\\) و\\(\\Delta H = q_{\\text{rxn}}/n\\). ومن إنثالبيات التكوين نطرح المتفاعلات من النواتج."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Heating Curve of Water (Solid -> Liquid -> Gas)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            -20,
+            120
+          ],
+          "fns": [
+            {
+              "expr": "x<2 ? -20+10*x : (x<4 ? 0 : (x<6 ? 50*(x-4) : (x<9 ? 100 : 100+20*(x-9))))",
+              "color": "#dc2626"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Temperature plateaus during melting (ΔHfus) and boiling (ΔHvap) because added heat increases potential energy by overcoming IMFs.",
+          "ar": "تثبت درجة الحرارة عند الانصهار والغليان لأن الحرارة المضافة تزيد طاقة الوضع للتغلب على القوى بين الجزيئية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Because enthalpy \\(H\\) is a state function, Hess’s Law lets us reverse reactions (flip sign of \\(\\Delta H\\)), multiply equations (scale \\(\\Delta H\\)), and add steps to obtain target \\(\\Delta H_{\\text{rxn}}\\).</p>",
+          "ar": "<p>لأن الإنثالبي دالة حالة يتيح قانون هس عكس المعادلات مع عكس إشارة \\(\\Delta H\\) وضربها وجمعها لحساب إنثالبي التفاعل المطلوب.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Formula · Bond Enthalpy Estimation",
+          "ar": "قانون · تقدير الإنثالبي من طاقات الروابط"
+        },
+        "body": {
+          "en": "<p>Breaking bonds is always endothermic (+) and forming bonds is always exothermic (-): \\(\\Delta H_{\\text{rxn}} \\approx \\sum D(\\text{bonds broken}) - \\sum D(\\text{bonds formed})\\).</p>",
+          "ar": "<p>كسر الروابط ماص دائماً (+) وتكوينها طارد دائماً (-)، لذا \\(\\Delta H_{\\text{rxn}} \\approx \\sum D_{\\text{broken}} - \\sum D_{\\text{formed}}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Coffee-Cup Calorimeter Lab",
+          "ar": "مختبر المسعر الكيميائي التفاعلي"
+        },
+        "canvasId": "apchemU6Canvas",
+        "ariaLabel": {
+          "en": "Interactive coffee-cup calorimetry heat transfer and molar enthalpy simulator",
+          "ar": "محاكي تفاعلي لمسعر الكوب وانتقال الحرارة والإنثالبي المولي"
+        },
+        "dataPanel": {
+          "btnId": "apchemU6DataBtn",
+          "panelId": "apchemU6DataPanel",
+          "descId": "apchemU6DataDesc",
+          "rowsId": "apchemU6DataRows",
+          "caption": {
+            "en": "Solution mass, temperature change, heat released, and molar ΔHrxn",
+            "ar": "كتلة المحلول وتغير الحرارة والحرارة المنطلقة والإنثالبي المولي"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU6Mass",
+            "label": {
+              "en": "Total Mass (g)",
+              "ar": "الكتلة الكلية (g)"
+            },
+            "min": 50,
+            "max": 250,
+            "value": 100,
+            "step": 10,
+            "valueDisplayId": "apchemU6MassVal",
+            "valueDisplay": "100 g",
+            "ariaLabel": {
+              "en": "Total Mass (g)",
+              "ar": "الكتلة الكلية (g)"
+            }
+          },
+          {
+            "id": "apchemU6DT",
+            "label": {
+              "en": "Temp Change ΔT (°C)",
+              "ar": "تغير الحرارة ΔT"
+            },
+            "min": -15,
+            "max": 20,
+            "value": 8,
+            "step": 1,
+            "valueDisplayId": "apchemU6DTVal",
+            "valueDisplay": "+8 °C",
+            "ariaLabel": {
+              "en": "Temp Change ΔT (°C)",
+              "ar": "تغير الحرارة ΔT"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU6Q",
+            "label": {
+              "en": "q_soln (kJ)",
+              "ar": "حرارة المحلول"
+            },
+            "value": "+3.34 kJ"
+          },
+          {
+            "id": "apchemU6DH",
+            "label": {
+              "en": "ΔH (per 0.05 mol)",
+              "ar": "الإنثالبي المولي"
+            },
+            "value": "-66.9 kJ/mol"
+          },
+          {
+            "id": "apchemU6Type",
+            "label": {
+              "en": "Process Sign",
+              "ar": "نوع التفاعل"
+            },
+            "value": "Exothermic"
+          }
+        ],
+        "note": {
+          "en": "Remember: a rising thermometer (ΔT > 0) means the solution gained heat from an EXOTHERMIC reaction (ΔH < 0).",
+          "ar": "تذكر: ارتفاع قراءة الترمومتر يعني أن المحلول اكتسب حرارة من تفاعل طارد للحرارة (ΔH < 0)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Phase Transition Energy of 1 mol H2O (kJ)",
+          "bars": [
+            {
+              "label": "ΔH_fus (melt)",
+              "value": 6.01
+            },
+            {
+              "label": "Warm 0→100°C",
+              "value": 7.53
+            },
+            {
+              "label": "ΔH_vap (boil)",
+              "value": 40.7
+            }
+          ]
+        },
+        "caption": {
+          "en": "Vaporizing water requires nearly 7× more energy than melting because boiling completely separates all intermolecular H-bonds.",
+          "ar": "يتطلب تبخير الماء نحو 7 أضعاف طاقة الانصهار لأنه يفصل جميع الروابط الهيدروجينية بالكامل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When mixing two aqueous solutions in a calorimeter, the mass \\(m\\) in \\(q = mc\\Delta T\\) must be the TOTAL mass of the combined solution (often assuming density 1.00 g/mL and \\(c = 4.18\\,\\text{J/g}\\cdot^\\circ\\text{C}\\)).</p>",
+          "ar": "<p>عند خلط محلولين مائيين في المسعر يجب استخدام الكتلة الكلية للمحلول المختلط في \\(q = mc\\Delta T\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Reversed Subtraction for Bond Energies vs Formation Enthalpies",
+          "ar": "خطأ شائع · عكس الطرح بين طاقات الروابط وإنثالبيات التكوين"
+        },
+        "body": {
+          "en": "<p>Formation enthalpies use Products MINUS Reactants, whereas Bond Energies use Broken (Reactants) MINUS Formed (Products). Mixing the two flips the sign of \\(\\Delta H\\)!</p>",
+          "ar": "<p>إنثالبيات التكوين تكون (النواتج ناقص المتفاعلات)، بينما طاقات الروابط تكون (المكسورة ناقص المتكونة). الخلط بينهما يعكس الإشارة!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Error Analysis · Heat Loss to Uninsulated Room",
+          "ar": "تحليل الخطأ · فقد الحرارة للمحيط في المسعر"
+        },
+        "body": {
+          "en": "<p>For an exothermic neutralization, heat escaping to the surroundings makes observed \\(\\Delta T\\) smaller, so the calculated magnitude \\(|\\Delta H|\\) is smaller (less negative) than the true value.</p>",
+          "ar": "<p>في التفاعل الطارد يؤدي تسرب الحرارة للمحيط إلى صغر \\(\\Delta T\\) المقاس فتظهر القيمة المطلقة لـ \\(\\Delta H\\) أقل من الحقيقية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Watch Units (J vs kJ)",
+          "ar": "استراتيجية · انتبه لوحدة الجول والكيلوجول"
+        },
+        "body": {
+          "en": "<p>\\(q = mc\\Delta T\\) outputs joules (J) when \\(c = 4.18\\,\\text{J/g}\\cdot^\\circ\\text{C}\\), while AP molar \\(\\Delta H\\) asks for kJ/mol—always divide by 1000.</p>",
+          "ar": "<p>يعطي \\(q = mc\\Delta T\\) الناتج بالجول بينما يُطلب الإنثالبي عادة بوحدة kJ/mol، لذا اقسم دائماً على 1000.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Four Ways to Determine ΔHrxn on AP Chemistry",
+          "ar": "أربع طرق لحساب إنثالبي التفاعل في AP"
+        },
+        "columns": [
+          {
+            "en": "Method",
+            "ar": "الطريقة"
+          },
+          {
+            "en": "Equation",
+            "ar": "المعادلة"
+          },
+          {
+            "en": "Notes",
+            "ar": "ملاحظات"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Calorimetry",
+              "ar": "المسعرية"
+            },
+            {
+              "en": "ΔH = -mcΔT / n",
+              "ar": "ΔH = -mcΔT / n"
+            },
+            {
+              "en": "Use limiting reactant moles n",
+              "ar": "استخدم مولات المادة المحددة"
+            }
+          ],
+          [
+            {
+              "en": "Hess Law",
+              "ar": "قانون هس"
+            },
+            {
+              "en": "ΔH = Σ ΔH_steps",
+              "ar": "مجموع خطوات التفاعل"
+            },
+            {
+              "en": "Flip sign when reversing",
+              "ar": "اعكس الإشارة عند عكس المعادلة"
+            }
+          ],
+          [
+            {
+              "en": "Formation ΔHf°",
+              "ar": "إنثالبيات التكوين"
+            },
+            {
+              "en": "Σ Prod - Σ React",
+              "ar": "النواتج - المتفاعلات"
+            },
+            {
+              "en": "Elements in std state = 0",
+              "ar": "العناصر بحالتها القياسية = 0"
+            }
+          ],
+          [
+            {
+              "en": "Bond Energies",
+              "ar": "طاقات الروابط"
+            },
+            {
+              "en": "Σ Broken - Σ Formed",
+              "ar": "المكسورة - المتكونة"
+            },
+            {
+              "en": "Gas-phase average values",
+              "ar": "قيم متوسطة في الطور الغازي"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Neutralization Calorimetry",
+          "ar": "مثال محلول 6.1 · مسعرية التعادل"
+        },
+        "problem": {
+          "en": "<p>50.0 mL of 1.0 M HCl and 50.0 mL of 1.0 M NaOH warm from 22.0 °C to 28.8 °C (100 g, \\(c=4.18\\)). Find \\(\\Delta H\\) in kJ/mol.</p>",
+          "ar": "<p>خلط 50 mL من HCl و50 mL من NaOH بتركيز 1.0 M فارتفعت الحرارة من 22.0 إلى 28.8 °C. احسب الإنثالبي المولي.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(q_{\\text{soln}} = 100(4.18)(6.8) = 2842\\,\\text{J} = 2.84\\,\\text{kJ}\\). With \\(n = 0.050\\,\\text{mol}\\), \\(\\Delta H = -2.84/0.050 = -56.8\\,\\text{kJ/mol}\\).</p>",
+          "ar": "<p>حرارة المحلول 2.84 kJ وعدد المولات 0.050 mol فتكون \\(\\Delta H = -56.8\\,\\text{kJ/mol}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Hess Law Target",
+          "ar": "مثال محلول 6.2 · تطبيق قانون هس"
+        },
+        "problem": {
+          "en": "<p>Given \\(A\\to B\\) (\\(-40\\,\\text{kJ}\\)) and \\(C\\to B\\) (\\(+25\\,\\text{kJ}\\)), find \\(\\Delta H\\) for \\(A\\to C\\).</p>",
+          "ar": "<p>إذا كان \\(A\\to B\\) إنثالبيه -40 kJ و\\(C\\to B\\) إنثالبيه +25 kJ، أوجد \\(\\Delta H\\) للتفاعل \\(A\\to C\\).</p>"
+        },
+        "solution": {
+          "en": "<p>Keep first (-40 kJ) and reverse second (-25 kJ); sum gives \\(-65\\,\\text{kJ}\\).</p>",
+          "ar": "<p>نعكس الثانية لتصبح -25 kJ وبالجمع ينتج \\(-65\\,\\text{kJ}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Bond Energy Estimation",
+          "ar": "مثال محلول 6.3 · تقدير الإنثالبي بطاقات الروابط"
+        },
+        "problem": {
+          "en": "<p>Estimate \\(\\Delta H\\) for \\(\\text{H}_2 + \\text{Cl}_2 \\to 2\\text{HCl}\\) given H–H 436, Cl–Cl 243, H–Cl 432 kJ/mol.</p>",
+          "ar": "<p>قدّر \\(\\Delta H\\) لتفاعل \\(\\text{H}_2 + \\text{Cl}_2 \\to 2\\text{HCl}\\) بطاقات الروابط المعطاة.</p>"
+        },
+        "solution": {
+          "en": "<p>Broken: \\(436 + 243 = 679\\); Formed: \\(2(432) = 864\\) → \\(\\Delta H = 679 - 864 = -185\\,\\text{kJ/mol}\\).</p>",
+          "ar": "<p>المكسورة 679 والمتكونة 864 فتكون \\(\\Delta H = -185\\,\\text{kJ/mol}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Metal-Water Thermal Equilibrium",
+          "ar": "مثال محلول 6.4 · الاتزان الحراري بين فلز وماء"
+        },
+        "problem": {
+          "en": "<p>A 50 g metal block at 100 °C drops into 100 g water (\\(c=4.18\\)) at 20 °C; final \\(T = 24.0^\\circ\\text{C}\\). Find \\(c_{\\text{metal}}\\).</p>",
+          "ar": "<p>أُسقطت قطعة فلز 50 g عند 100 °C في 100 g ماء عند 20 °C فاستقرت الحرارة عند 24 °C. أوجد السعة النوعية للفلز.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(q_w = 100(4.18)(4) = 1672\\,\\text{J} = 50 c_m (76) \\Rightarrow c_m = 0.44\\,\\text{J/g}\\cdot^\\circ\\text{C}\\).</p>",
+          "ar": "<p>الحرارة المكتسبة للماء 1672 J وبقسمتها على \\(50\\times 76\\) ينتج \\(0.44\\,\\text{J/g}\\cdot^\\circ\\text{C}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Dissolving \\(\\text{NH}_4\\text{NO}_3\\) drops water temperature from 24 °C to 18 °C. Is dissolution exothermic or endothermic?",
+          "ar": "إذابة \\(\\text{NH}_4\\text{NO}_3\\) تخفض حرارة الماء من 24 إلى 18 °C. هل الذوبان ماص أم طارد؟"
+        },
+        "solution": {
+          "en": "Endothermic (\\(\\Delta H > 0\\)): the dissolution absorbs heat from the surrounding water, lowering water temperature.",
+          "ar": "ماص للحرارة (\\(\\Delta H > 0\\)) لأن عملية الذوبان تمتص الحرارة من الماء المحيط فتنخفض حرارته."
+        },
+        "hints": [
+          {
+            "en": "Check sign of ΔT of water.",
+            "ar": "تحقق من إشارة تغير حرارة الماء."
+          },
+          {
+            "en": "Remember q_rxn = -q_water.",
+            "ar": "تذكر أن q_rxn = -q_water."
+          },
+          {
+            "en": "Relate +q_rxn to endothermic.",
+            "ar": "اربط الإشارة الموجبة بالماص للحرارة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compute \\(\\Delta H^\\circ\\) for \\(\\text{CH}_4 + 2\\text{O}_2 \\to \\text{CO}_2 + 2\\text{H}_2\\text{O}(l)\\) given \\(\\Delta H_f^\\circ\\): CH4 -75, CO2 -394, H2O(l) -286 kJ/mol.",
+          "ar": "احسب \\(\\Delta H^\\circ\\) لاحتراق الميثان باستخدام إنثالبيات التكوين المعطاة."
+        },
+        "solution": {
+          "en": "\\([-394 + 2(-286)] - [-75 + 0] = -966 + 75 = -891\\,\\text{kJ/mol}\\).",
+          "ar": "\\([-394 - 572] - [-75] = -891\\,\\text{kJ/mol}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall ΔHf°(O2) = 0.",
+            "ar": "تذكر أن إنثالبي تكوين O2 يساوي صفراً."
+          },
+          {
+            "en": "Multiply H2O by 2.",
+            "ar": "اضرب إنثالبي الماء في 2."
+          },
+          {
+            "en": "Subtract reactants from products.",
+            "ar": "اطرح المتفاعلات من النواتج."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is temperature constant during the melting plateau of ice?",
+          "ar": "لماذا تثبت درجة الحرارة أثناء انصهار الجليد؟"
+        },
+        "solution": {
+          "en": "All absorbed thermal energy breaks intermolecular H-bonds (increasing potential energy) rather than increasing average molecular kinetic energy.",
+          "ar": "تُستهلك كل الحرارة الممتصة في إضعاف الروابط الهيدروجينية وزيادة طاقة الوضع دون زيادة متوسط الطاقة الحركية."
+        },
+        "hints": [
+          {
+            "en": "Link temperature to average KE.",
+            "ar": "اربط الحرارة بمتوسط الطاقة الحركية."
+          },
+          {
+            "en": "Link phase change to potential energy.",
+            "ar": "اربط تغير الطور بطاقة الوضع."
+          },
+          {
+            "en": "Mention overcoming IMFs.",
+            "ar": "اذكر التغلب على القوى البينية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How much heat melts 36.0 g of ice at 0 °C (\\(\\Delta H_{\\text{fus}} = 6.01\\,\\text{kJ/mol}\\))?",
+          "ar": "كم حرارة تلزم لصهر 36.0 g من الجليد عند 0 °C؟"
+        },
+        "solution": {
+          "en": "\\(n = 36.0 / 18.02 = 2.00\\,\\text{mol} \\Rightarrow q = 2.00(6.01) = 12.0\\,\\text{kJ}\\).",
+          "ar": "عدد المولات 2.00 mol فالحرارة \\(2.00 \\times 6.01 = 12.0\\,\\text{kJ}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert grams to moles of H2O.",
+            "ar": "حوّل الجرامات إلى مولات ماء."
+          },
+          {
+            "en": "Multiply by ΔH_fus.",
+            "ar": "اضرب في حرارة الانصهار المولية."
+          },
+          {
+            "en": "Keep units in kJ.",
+            "ar": "اكتب الناتج بالكيلوجول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a reaction is doubled and reversed, how does \\(\\Delta H\\) change?",
+          "ar": "إذا ضوعفت معادلة تفاعل وعُكست، كيف يتغير \\(\\Delta H\\)؟"
+        },
+        "solution": {
+          "en": "It multiplies by \\(-2\\): reversing flips the sign and doubling multiplies magnitude by 2.",
+          "ar": "يُضرب في \\(-2\\): العكس يقلب الإشارة والمضاعفة تضرب المقدار في 2."
+        },
+        "hints": [
+          {
+            "en": "Reverse flips sign.",
+            "ar": "العكس يقلب الإشارة."
+          },
+          {
+            "en": "Doubling scales by 2.",
+            "ar": "المضاعفة تضرب في 2."
+          },
+          {
+            "en": "Combine factor = -2.",
+            "ar": "المعامل الكلي -2."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Calorimetry Heat",
+              "ar": "حرارة المسعر"
+            },
+            "value": {
+              "en": "\\(q = mc\\Delta T\\), \\(\\Delta H = -q_{\\text{soln}}/n\\)",
+              "ar": "\\(q = mc\\Delta T\\) و\\(\\Delta H = -q_{\\text{soln}}/n\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Enthalpy of Formation",
+              "ar": "إنثالبي التكوين"
+            },
+            "value": {
+              "en": "\\(\\Delta H^\\circ = \\sum \\Delta H_f^\\circ(\\text{prod}) - \\sum \\Delta H_f^\\circ(\\text{react})\\)",
+              "ar": "مجموع النواتج ناقص المتفاعلات"
+            }
+          },
+          {
+            "label": {
+              "en": "Bond Enthalpy",
+              "ar": "طاقات الروابط"
+            },
+            "value": {
+              "en": "\\(\\Delta H \\approx \\sum D_{\\text{broken}} - \\sum D_{\\text{formed}}\\)",
+              "ar": "المكسورة ناقص المتكونة"
+            }
+          },
+          {
+            "label": {
+              "en": "Standard Element ΔHf°",
+              "ar": "إنثالبي تكوين العنصر"
+            },
+            "value": {
+              "en": "\\(\\Delta H_f^\\circ = 0\\) for O2(g), N2(g), C(graphite)",
+              "ar": "يساوي صفراً للعناصر بحالتها القياسية"
+            }
+          },
+          {
+            "label": {
+              "en": "Thermal Equilibrium",
+              "ar": "الاتزان الحراري"
+            },
+            "value": {
+              "en": "\\(m_1 c_1 (T_f - T_1) = -m_2 c_2 (T_f - T_2)\\)",
+              "ar": "الحرارة المكتسبة تساوي سالب المفقودة"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. Equilibrium & Ksp",
+            "chapterId": "apchem-u7",
+            "trackId": "apchem"
+          },
+          {
+            "label": "5. Kinetics",
+            "chapterId": "apchem-u5",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 6 · Thermochemistry"
+    ],
+    "enabled": true
+  }
+}

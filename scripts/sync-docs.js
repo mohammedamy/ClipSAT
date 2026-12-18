@@ -21,7 +21,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CATEGORY_RULES = [
   { label: 'US & Regional Standardized Testing', tracks: ['sat', 'satrw', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'gmat', 'gmatdi', 'gmatvr'] },
   { label: 'Saudi National Exams (ETEC / Qiyas)', tracks: ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten'] },
-  { label: 'Advanced Placement (College Board AP)', tracks: ['apab', 'apbc', 'appc', 'apstats'] },
+  { label: 'Advanced Placement (College Board AP)', tracks: ['apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'] },
   { label: 'Cambridge & Pearson Edexcel (IGCSE / A-Level)', tracks: ['igcse', 'edexcel', 'addmath', 'aslevel', 'a2level'] },
   { label: 'International Baccalaureate (IBO)', tracks: ['ibsl', 'ibhl'] },
   { label: 'Mathematical Olympiad & Competitions', tracks: ['olympiad'] },

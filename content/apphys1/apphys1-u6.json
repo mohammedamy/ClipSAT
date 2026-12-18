@@ -1,0 +1,617 @@
+{
+  "id": "apphys1-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Energy & Momentum of Rotating Systems",
+    "ar": "الطاقة والزخم الزاوي للأنظمة الدوارة"
+  },
+  "railLabel": {
+    "en": "6. Rolling & Ang. Mom.",
+    "ar": "6. التدحرج والزخم الزاوي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 6",
+      "5–8%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 6 unites rotational kinetic energy \\(K_{\\text{rot}} = \\frac{1}{2}I\\omega^2\\), rolling-without-slipping downhill races, angular momentum \\(L = I\\omega\\) and \\(L = rmv\\sin\\theta\\), angular impulse, and planetary Kepler-II angular momentum conservation.</p>",
+          "ar": "<p>تجمع الوحدة السادسة الطاقة الحركية الدورانية وسباق الأجسام المتدحرجة دون انزلاق والزخم الزاوي للأجسام والكتل النقطية والدفع الزاوي وحفظ الزخم الزاوي في المدارات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Rotational Energy, Rolling & Angular Momentum",
+          "ar": "تعريف · الطاقة الدورانية والتدحرج والزخم الزاوي"
+        },
+        "body": {
+          "en": "Total rolling kinetic energy is \\(K = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2\\) with \\(v_{\\text{cm}} = R\\omega\\). Angular momentum is \\(L = I\\omega\\) (rigid body) or \\(L = r_{\\perp}mv\\) (point particle), with \\(\\Delta L = \\tau_{\\text{ext}}\\Delta t\\).",
+          "ar": "طاقة التدحرج \\(K = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2\\)، والزخم الزاوي \\(L = I\\omega\\) أو \\(r_{\\perp}mv\\) ويُحفظ عند انعدام العزم الخارجي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Downhill Race Speed Ratio v / sqrt(2gh) (No Slipping)",
+          "bars": [
+            {
+              "label": "Slide Block (1.00)",
+              "value": 1
+            },
+            {
+              "label": "Solid Sphere (0.85)",
+              "value": 0.85
+            },
+            {
+              "label": "Solid Disk (0.82)",
+              "value": 0.82
+            },
+            {
+              "label": "Thin Hoop (0.71)",
+              "value": 0.71
+            }
+          ]
+        },
+        "caption": {
+          "en": "Smaller shape factor c = I/(MR²) wins the downhill rolling race: sliding block > solid sphere > solid disk > thin hoop (independent of M and R!).",
+          "ar": "الجسم ذو معامل القصور الأصغر يفوز بسباق التدحرج نزولاً بصرف النظر عن الكتلة ونصف القطر!"
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Static friction during rolling without slipping does ZERO net work (the contact point is instantaneously at rest), serving only to convert a fraction of translational KE into rotational KE.</p>",
+          "ar": "<p>الاحتكاك السكوني أثناء التدحرج دون انزلاق لا يبدد طاقة لأنه يؤثر على نقطة تلامس ساكنة لحظياً، بل يحول جزءاً من الطاقة الانتقالية إلى دورانية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Ice-Skater & Elliptical Orbit Conservation of L",
+          "ar": "حفظ الزخم الزاوي في المتزلج والمدارات الإهليلجية"
+        },
+        "body": {
+          "en": "<p>Pulling arms inward decreases \\(I\\), forcing \\(\\omega\\) to rise so \\(I_1\\omega_1 = I_2\\omega_2\\); meanwhile rotational kinetic energy \\(K = \\frac{L^2}{2I}\\) INCREASES because internal muscles do positive work! In elliptical orbits, gravity exerts zero torque about the star so \\(r_1 v_1 = r_2 v_2\\).</p>",
+          "ar": "<p>ضم الذراعين يخفض I فتزداد \\(\\omega\\) وتزداد الطاقة الحركية الدورانية \\(L^2/(2I)\\) بشغل داخلي؛ وفي المدارات الإهليلجية \\(r_1 v_1 = r_2 v_2\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Rolling Race & Ice-Skater Lab",
+          "ar": "مختبر سباق التدحرج وحفظ الزخم الزاوي"
+        },
+        "canvasId": "apphys1U6Canvas",
+        "ariaLabel": {
+          "en": "Interactive rolling without slipping energy split and angular momentum simulator",
+          "ar": "محاكي تفاعلي لسباق التدحرج وتوزع الطاقة وحفظ الزخم الزاوي"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U6DataBtn",
+          "panelId": "apphys1U6DataPanel",
+          "descId": "apphys1U6DataDesc",
+          "rowsId": "apphys1U6DataRows",
+          "caption": {
+            "en": "Shape factor c, ramp height h, translational vs rotational KE split, and bottom speed",
+            "ar": "معامل الشكل وارتفاع المنحدر وتوزع الطاقة الانتقالية والدورانية والسرعة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U6C",
+            "label": {
+              "en": "Shape c (0.4 sph, 0.5 disk, 1 hoop)",
+              "ar": "معامل الشكل c"
+            },
+            "min": 0.4,
+            "max": 1,
+            "value": 0.5,
+            "step": 0.1,
+            "valueDisplayId": "apphys1U6CVal",
+            "valueDisplay": "0.50 (Disk)",
+            "ariaLabel": {
+              "en": "Shape c (0.4 sph, 0.5 disk, 1 hoop)",
+              "ar": "معامل الشكل c"
+            }
+          },
+          {
+            "id": "apphys1U6H",
+            "label": {
+              "en": "Ramp Height h (m)",
+              "ar": "ارتفاع المنحدر (m)"
+            },
+            "min": 2,
+            "max": 15,
+            "value": 6,
+            "step": 1,
+            "valueDisplayId": "apphys1U6HVal",
+            "valueDisplay": "6 m",
+            "ariaLabel": {
+              "en": "Ramp Height h (m)",
+              "ar": "ارتفاع المنحدر (m)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U6V",
+            "label": {
+              "en": "Bottom Speed v",
+              "ar": "السرعة عند القاع"
+            },
+            "value": "8.85 m/s"
+          },
+          {
+            "id": "apphys1U6Ktr",
+            "label": {
+              "en": "Translational %",
+              "ar": "نسبة الانتقالية"
+            },
+            "value": "66.7%"
+          },
+          {
+            "id": "apphys1U6Krot",
+            "label": {
+              "en": "Rotational %",
+              "ar": "نسبة الدورانية"
+            },
+            "value": "33.3%"
+          }
+        ],
+        "note": {
+          "en": "Formula: v = √(2gh / (1 + c)). Notice mass M and radius R cancel completely!",
+          "ar": "القانون \\(v = \\sqrt{2gh/(1+c)}\\)؛ لاحظ اختفاء الكتلة ونصف القطر تماماً!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Skater Angular Speed ω = L/I and KE = L²/(2I) vs Inertia I",
+          "xl": [
+            1,
+            5
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "fns": [
+            {
+              "expr": "10/x",
+              "color": "#2563eb"
+            },
+            {
+              "expr": "5/x",
+              "color": "#059669"
+            }
+          ]
+        },
+        "caption": {
+          "en": "When rotational inertia I drops by half at constant L, both ω and K_rot double.",
+          "ar": "عندما ينخفض عزم القصور إلى النصف مع ثبات L تتضاعف كل من السرعة الزاوية والطاقة الحركية الدورانية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When clay hits and sticks to a pivoted rod, linear momentum is NOT conserved (the pivot exerts an external impulse), mechanical energy is NOT conserved (inelastic), ONLY angular momentum about the pivot is conserved!</p>",
+          "ar": "<p>عند اصطدام طين بقضيب مثبّت بمفصل لا يُحفظ الزخم الخطي ولا الطاقة الحركية، بل يُحفظ الزخم الزاوي حول المفصل فقط!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Rotational KE Is NOT Conserved When a Skater Pulls Arms In",
+          "ar": "خطأ شائع · الطاقة الحركية الدورانية لا تُحفظ عند ضم الذراعين"
+        },
+        "body": {
+          "en": "<p>Angular momentum \\(L\\) is conserved, but \\(K = L^2/(2I)\\) INCREASES when \\(I\\) shrinks because the skater’s internal muscles convert chemical energy into mechanical work.</p>",
+          "ar": "<p>يُحفظ الزخم الزاوي L بينما تزداد الطاقة الحركية الدورانية لأن العضلات تبذل شغلاً داخلياً موجباً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Rolling Speed Derivation",
+          "ar": "اشتقاق سرعة التدحرج دون انزلاق"
+        },
+        "body": {
+          "en": "<p>\\(Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}(cMR^2)(v/R)^2 = \\frac{1}{2}(1+c)Mv^2 \\Rightarrow v = \\sqrt{\\frac{2gh}{1+c}}\\).</p>",
+          "ar": "<p>بتوحيد الطاقة الانتقالية والدورانية نحصل على \\(v = \\sqrt{2gh/(1+c)}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Rotational Collision Checklist",
+          "ar": "استراتيجية · قائمة التحقق لتصادمات الدوران"
+        },
+        "body": {
+          "en": "<p>Pivoted rod hit by dart: \\(r_{\\perp} m v_0 = (I_{\\text{rod}} + m r^2)\\omega_f\\). Free rod on ice hit off-center: conserve BOTH linear \\(p\\) and angular \\(L\\) about COM.</p>",
+          "ar": "<p>قضيب بمفصل: احفظ الزخم الزاوي حول المفصل؛ قضيب حر على جليد: احفظ الخطي والزاوي معاً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Conservation Laws in Rotational Collisions",
+          "ar": "قوانين الحفظ في التصادمات الدورانية"
+        },
+        "columns": [
+          {
+            "en": "Scenario",
+            "ar": "الحالة"
+          },
+          {
+            "en": "Linear p",
+            "ar": "الزخم الخطي"
+          },
+          {
+            "en": "Angular L (pivot)",
+            "ar": "الزخم الزاوي"
+          },
+          {
+            "en": "Mechanical E",
+            "ar": "الطاقة الميكانيكية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Dart sticks to pivoted rod",
+              "ar": "سهم يلتحم بقضيب بمفصل"
+            },
+            {
+              "en": "No (pivot impulse)",
+              "ar": "لا"
+            },
+            {
+              "en": "Yes",
+              "ar": "نعم"
+            },
+            {
+              "en": "No (sticky)",
+              "ar": "لا"
+            }
+          ],
+          [
+            {
+              "en": "Skater pulls arms in",
+              "ar": "متزلج يضم ذراعيه"
+            },
+            {
+              "en": "Yes (0)",
+              "ar": "نعم"
+            },
+            {
+              "en": "Yes",
+              "ar": "نعم"
+            },
+            {
+              "en": "No (increases)",
+              "ar": "تزداد"
+            }
+          ],
+          [
+            {
+              "en": "Rolling down rough ramp",
+              "ar": "تدحرج دون انزلاق"
+            },
+            {
+              "en": "No (gravity/friction)",
+              "ar": "لا"
+            },
+            {
+              "en": "No (torque)",
+              "ar": "لا"
+            },
+            {
+              "en": "Yes (K_tr + K_rot + Ug)",
+              "ar": "نعم"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Solid Disk Rolling Down Ramp",
+          "ar": "مثال محلول 6.1 · تدحرج قرص مصمت على منحدر"
+        },
+        "problem": {
+          "en": "<p>A solid disk (\\(c=0.5\\)) rolls without slipping from height 3.0 m (\\(g=10\\)). Find bottom speed.</p>",
+          "ar": "<p>قرص مصمت يتدحرج دون انزلاق من ارتفاع 3.0 m. أوجد سرعته عند القاع.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v = \\sqrt{2(10)(3.0)/(1 + 0.5)} = \\sqrt{40} = 6.32\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v = \\sqrt{60/1.5} = 6.32\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Turntable + Dropped Clay Disk",
+          "ar": "مثال محلول 6.2 · قرص دوار يُسقط عليه قرص آخر"
+        },
+        "problem": {
+          "en": "<p>A turntable (\\(I_1 = 4\\)) spins at 6 rad/s; a non-rotating disk (\\(I_2 = 2\\)) drops coaxially onto it. Find final \\(\\omega\\).</p>",
+          "ar": "<p>قرص دوار \\(I_1 = 4\\) بسرعة 6 rad/s يسقط عليه قرص ساكن \\(I_2 = 2\\). أوجد السرعة النهائية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(L = 4(6) = (4+2)\\omega_f \\Rightarrow \\omega_f = 4.0\\,\\text{rad/s}\\).</p>",
+          "ar": "<p>\\(\\omega_f = 24/6 = 4.0\\,\\text{rad/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Dart Hits Pivoted Rod",
+          "ar": "مثال محلول 6.3 · سهم يصطدم بقضيب مثبّت بمفصل"
+        },
+        "problem": {
+          "en": "<p>A 0.5 kg dart at 8 m/s hits and sticks at the end of a pivoted rod (\\(L=1\\,\\text{m}, I_{\\text{rod}}=1.5\\)). Find \\(\\omega_f\\).</p>",
+          "ar": "<p>سهم 0.5 kg بسرعة 8 m/s يلتحم بطرف قضيب طوله 1 m وقصوره 1.5. أوجد \\(\\omega_f\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(L_i = (1)(0.5)(8) = 4.0 = (1.5 + 0.5\\cdot 1^2)\\omega_f = 2.0\\omega_f \\Rightarrow \\omega_f = 2.0\\,\\text{rad/s}\\).</p>",
+          "ar": "<p>\\(\\omega_f = 4.0/2.0 = 2.0\\,\\text{rad/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Satellite Perihelion Speed",
+          "ar": "مثال محلول 6.4 · سرعة القمر عند الحضيض"
+        },
+        "problem": {
+          "en": "<p>A comet moves at 10 km/s at aphelion \\(4R\\). Find its speed at perihelion \\(R\\).</p>",
+          "ar": "<p>مذنب سرعته 10 km/s عند الأوج \\(4R\\). أوجد سرعته عند الحضيض \\(R\\).</p>"
+        },
+        "solution": {
+          "en": "<p>By angular momentum conservation, \\(v_p = v_a (4R/R) = 40\\,\\text{km/s}\\).</p>",
+          "ar": "<p>من حفظ الزخم الزاوي \\(v_p = 40\\,\\text{km/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which reaches the bottom of an incline first when released together: a solid sphere or a thin hoop?",
+          "ar": "أيهما يصل أسفل المنحدر أولاً بالتدحرج دون انزلاق: كرة مصمتة أم حلقة رقيقة؟"
+        },
+        "solution": {
+          "en": "The solid sphere (\\(c = 0.4\\)) beats the thin hoop (\\(c = 1.0\\)) because less energy goes into rotation.",
+          "ar": "الكرة المصمتة لأن معامل قصورها أصغر فتتحول نسبة أكبر لطاقة انتقالية."
+        },
+        "hints": [
+          {
+            "en": "Compare c = 2/5 vs c = 1.",
+            "ar": "قارن 2/5 مع 1."
+          },
+          {
+            "en": "Recall v = sqrt(2gh/(1+c)).",
+            "ar": "تذكر قانون سرعة التدحرج."
+          },
+          {
+            "en": "Smaller c wins.",
+            "ar": "الأصغر يفوز."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A figure skater halves her moment of inertia from 4 to 2 \\(\\text{kg}\\cdot\\text{m}^2\\). If initial \\(\\omega = 3\\,\\text{rad/s}\\), find final \\(\\omega\\).",
+          "ar": "متزلجة تخفض عزم قصورها من 4 إلى 2. إذا كانت سرعتها 3 rad/s فأوجد السرعة الجديدة."
+        },
+        "solution": {
+          "en": "\\(4(3) = 2\\omega_f \\Rightarrow \\omega_f = 6.0\\,\\text{rad/s}\\).",
+          "ar": "\\(\\omega_f = 12/2 = 6.0\\,\\text{rad/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply I1*ω1 = I2*ω2.",
+            "ar": "طبّق حفظ الزخم الزاوي."
+          },
+          {
+            "en": "Halving I doubles ω.",
+            "ar": "تنصيف I يضاعف ω."
+          },
+          {
+            "en": "Result 6 rad/s.",
+            "ar": "الناتج 6 rad/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "For a rolling solid disk (\\(c = 0.5\\)), what fraction of total kinetic energy is rotational?",
+          "ar": "لقرص مصمت يتدحرج دون انزلاق ما الكسر الدوراني من طاقته الحركية الكلية؟"
+        },
+        "solution": {
+          "en": "\\(\\frac{c}{1+c} = \\frac{0.5}{1.5} = 1/3\\) (33.3% rotational, 66.7% translational).",
+          "ar": "الثلث \\(1/3\\) دورانية والثلثان انتقالية."
+        },
+        "hints": [
+          {
+            "en": "Compare (1/2)cMv^2 to total (1/2)(1+c)Mv^2.",
+            "ar": "قارن الطاقتين."
+          },
+          {
+            "en": "Evaluate 0.5 / 1.5.",
+            "ar": "احسب 0.5/1.5."
+          },
+          {
+            "en": "Obtain 1/3.",
+            "ar": "الناتج 1/3."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 2 kg particle flies along line \\(y = 3\\,\\text{m}\\) at 5 m/s. Find its angular momentum about the origin.",
+          "ar": "جسيم 2 kg يطير على خط \\(y=3\\,\\text{m}\\) بسرعة 5 m/s. أوجد زخمه الزاوي حول الأصل."
+        },
+        "solution": {
+          "en": "\\(L = r_{\\perp}mv = (3)(2)(5) = 30\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}\\).",
+          "ar": "\\(L = 3 \\times 2 \\times 5 = 30\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Identify perpendicular distance r⊥ = 3 m.",
+            "ar": "حدد البعد العمودي 3 m."
+          },
+          {
+            "en": "Multiply r⊥*m*v.",
+            "ar": "اضرب 3×2×5."
+          },
+          {
+            "en": "Result 30.",
+            "ar": "الناتج 30."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does total kinetic energy change when a stationary disk drops onto a spinning turntable?",
+          "ar": "كيف تتغير الطاقة الحركية الكلية عند سقوط قرص ساكن على قرص دوار؟"
+        },
+        "solution": {
+          "en": "It decreases—friction between the disks dissipates mechanical energy into thermal energy while angular momentum stays conserved.",
+          "ar": "تنخفض لأن الاحتكاك بين القرصين يبدد جزءاً من الطاقة كحرارة مع بقاء الزخم الزاوي محفوظاً."
+        },
+        "hints": [
+          {
+            "en": "Classify as rotational inelastic collision.",
+            "ar": "صنّفه كتصادم دوراني غير مرن."
+          },
+          {
+            "en": "Compute Kf = L^2/(2 I_total).",
+            "ar": "احسب الطاقة النهائية."
+          },
+          {
+            "en": "Larger I_total -> lower K.",
+            "ar": "زيادة القصور تخفض الطاقة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Rotational KE",
+              "ar": "الطاقة الدورانية"
+            },
+            "value": {
+              "en": "\\(K_{\\text{rot}} = \\frac{1}{2}I\\omega^2 = L^2/(2I)\\)",
+              "ar": "\\(K_{\\text{rot}} = \\frac{1}{2}I\\omega^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rolling Speed",
+              "ar": "سرعة التدحرج"
+            },
+            "value": {
+              "en": "\\(v = \\sqrt{2gh/(1 + c)}\\)",
+              "ar": "\\(v = \\sqrt{2gh/(1+c)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rigid Angular Mom.",
+              "ar": "الزخم الزاوي الصلب"
+            },
+            "value": {
+              "en": "\\(L = I\\omega\\)",
+              "ar": "\\(L = I\\omega\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Particle Angular Mom.",
+              "ar": "الزخم الزاوي لجسيم"
+            },
+            "value": {
+              "en": "\\(L = rmv\\sin\\theta = r_{\\perp}mv\\)",
+              "ar": "\\(L = r_{\\perp}mv\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Elliptical Orbit L",
+              "ar": "المدار الإهليلجي"
+            },
+            "value": {
+              "en": "\\(r_p v_p = r_a v_a\\) (faster at perihelion)",
+              "ar": "أسرع عند الحضيض \\(r_p v_p = r_a v_a\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. Oscillations",
+            "chapterId": "apphys1-u7",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "5. Torque & Rotation",
+            "chapterId": "apphys1-u5",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 6 · Energy and Momentum of Rotating Systems"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "id": "apbio-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Heredity, Meiosis & Chi-Square",
+    "ar": "الوراثة والانقسام المنصف واختبار مربع كاي"
+  },
+  "railLabel": {
+    "en": "5. Heredity & χ²",
+    "ar": "5. الوراثة وكاي²"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 5",
+      "8–11%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 5 integrates meiosis (crossing over, independent assortment, nondisjunction), Mendelian probability, sex-linked and mitochondrial inheritance, gene linkage recombination frequency, and chi-square (\\(\\chi^2\\)) hypothesis testing.</p>",
+          "ar": "<p>تدمج الوحدة الخامسة الانقسام المنصف والعبور والتوزيع المستقل واحتمالات مندل والصفات المرتبطة بالجنس والميتوكوندريا وتردد العبور واختبار مربع كاي \\(\\chi^2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Chi-Square Goodness-of-Fit Test",
+          "ar": "تعريف · اختبار مربع كاي لجودة المطابقة"
+        },
+        "body": {
+          "en": "\\(\\chi^2 = \\sum \\frac{(O - E)^2}{E}\\) with degrees of freedom \\(df = n - 1\\) (number of phenotype classes minus 1). If \\(\\chi^2 > \\chi^2_{\\text{crit}}\\) at \\(p = 0.05\\), REJECT the null hypothesis; if \\(\\chi^2 \\le \\chi^2_{\\text{crit}}\\), FAIL TO REJECT the null.",
+          "ar": "\\(\\chi^2 = \\sum (O - E)^2 / E\\) بدرجات حرية \\(df = n - 1\\). إذا تجاوزت القيمة المحسوبة القيمة الحرجة عند \\(p = 0.05\\) نرفض الفرض الصفري، وإلا نفشل في رفضه."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Dihybrid Testcross: Unlinked (1:1:1:1) vs Linked",
+          "bars": [
+            {
+              "label": "Parental 1",
+              "value": 42
+            },
+            {
+              "label": "Parental 2",
+              "value": 42
+            },
+            {
+              "label": "Recomb 1",
+              "value": 8
+            },
+            {
+              "label": "Recomb 2",
+              "value": 8
+            }
+          ]
+        },
+        "caption": {
+          "en": "Excess parental phenotypes and 16% recombinants indicate linked genes separated by 16 map units (cM) on the same chromosome.",
+          "ar": "غلبة الأنماط الأبوية وبروز 16% تراكيب جديدة يدل على ارتباط الجينين بمسافة 16 وحدة خريطة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Three sources of genetic variation in sexual reproduction: (1) crossing over between non-sister chromatids in Prophase I, (2) independent assortment of homologous pairs in Metaphase I, and (3) random fertilization.</p>",
+          "ar": "<p>المصادر الثلاثة للتنوع الوراثي: العبور في التمهيدي الأول، والتوزيع المستقل في الاستوائي الأول، والإخصاب العشوائي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Inheritance Signatures · X-Linked & Mitochondrial Pedigrees",
+          "ar": "بصمات الوراثة · السجلات المرتبطة بـ X والميتوكوندريا"
+        },
+        "body": {
+          "en": "<p>X-linked recessive traits appear far more often in males and never pass father-to-son. Mitochondrial/chloroplast genes show strict maternal inheritance (affected mothers pass to ALL offspring; affected fathers to NONE).</p>",
+          "ar": "<p>الصفات المتنحية المرتبطة بـ X تشيع في الذكور ولا تنتقل من الأب لابنه، بينما تنتقل جينات الميتوكوندريا من الأم فقط لجميع أبنائها.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Chi-Square (χ²) Genetics Lab",
+          "ar": "مختبر مربع كاي الوراثي التفاعلي"
+        },
+        "canvasId": "apbioU5Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Biology chi-square 3:1 monohybrid hypothesis testing calculator",
+          "ar": "حاسبة تفاعلية لاختبار مربع كاي للنسبة المندلية 3:1"
+        },
+        "dataPanel": {
+          "btnId": "apbioU5DataBtn",
+          "panelId": "apbioU5DataPanel",
+          "descId": "apbioU5DataDesc",
+          "rowsId": "apbioU5DataRows",
+          "caption": {
+            "en": "Observed dominant/recessive counts, expected 3:1 values, χ², and null decision",
+            "ar": "الأعداد المشاهدة والمتوقعة وقيمة مربع كاي وقرار الفرض الصفري"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU5Dom",
+            "label": {
+              "en": "Observed Dominant",
+              "ar": "السائد المشاهد"
+            },
+            "min": 50,
+            "max": 95,
+            "value": 72,
+            "step": 1,
+            "valueDisplayId": "apbioU5DomVal",
+            "valueDisplay": "72 / 100",
+            "ariaLabel": {
+              "en": "Observed Dominant",
+              "ar": "السائد المشاهد"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU5Chi",
+            "label": {
+              "en": "Chi-Square χ²",
+              "ar": "قيمة مربع كاي"
+            },
+            "value": "0.48"
+          },
+          {
+            "id": "apbioU5Crit",
+            "label": {
+              "en": "Critical (df=1, p=0.05)",
+              "ar": "القيمة الحرجة"
+            },
+            "value": "3.84"
+          },
+          {
+            "id": "apbioU5Dec",
+            "label": {
+              "en": "Null Decision",
+              "ar": "قرار الفرض الصفري"
+            },
+            "value": "Fail to Reject H0"
+          }
+        ],
+        "note": {
+          "en": "AP Biology NEVER says \"accept\" or \"prove\" the null hypothesis—always state \"fail to reject H0\" or \"reject H0\".",
+          "ar": "في أحياء AP لا تقل أبداً «نقبل» أو «نثبت» الفرض الصفري؛ استخدم دائماً «نفشل في رفض H0» أو «نرفض H0»."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "table",
+          "headers": [
+            "df",
+            "p = 0.05 Critical χ²",
+            "p = 0.01 Critical χ²"
+          ],
+          "rows": [
+            [
+              "1 (2 classes)",
+              "3.84",
+              "6.63"
+            ],
+            [
+              "2 (3 classes)",
+              "5.99",
+              "9.21"
+            ],
+            [
+              "3 (4 classes)",
+              "7.81",
+              "11.34"
+            ],
+            [
+              "4 (5 classes)",
+              "9.49",
+              "13.28"
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Official AP Biology Chi-Square critical values table (p = 0.05 is the standard threshold unless specified otherwise).",
+          "ar": "جدول القيم الحرجة الرسمي لمربع كاي في أحياء AP عند مستوى دلالة 0.05."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Phenotypic plasticity shows that identical genotypes can produce distinct phenotypes under different environments (e.g., hydrangea flower color changing with soil pH, Himalayan rabbit coat pigment with temperature).</p>",
+          "ar": "<p>توضح المرونة المظهرية أن نفس الطراز الجيني قد يعطي مظاهر مختلفة باختلاف البيئة مثل لون زهر الهيدرانجيا بتغير pH التربة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Degrees of Freedom = Categories - 1 (NOT Sample Size - 1)",
+          "ar": "خطأ شائع · درجات الحرية = عدد الفئات - 1 وليس حجم العينة"
+        },
+        "body": {
+          "en": "<p>In a dihybrid cross with 4 phenotype classes and 400 flies, \\(df = 4 - 1 = 3\\) (critical 7.81), NEVER 399!</p>",
+          "ar": "<p>في التزاوج الثنائي ذي 4 فئات مظهرية و400 ذبابة تكون درجات الحرية \\(4 - 1 = 3\\) وليست 399.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Meiosis I vs Meiosis II Separation",
+          "ar": "الفصل في المنصف الأول مقابل الثاني"
+        },
+        "body": {
+          "en": "<p>Meiosis I is reductional (separates HOMOLOGOUS CHROMOSOMES, \\(2n \\to n\\)); Meiosis II is equational (separates SISTER CHROMATIDS, \\(n \\to n\\)).</p>",
+          "ar": "<p>يفصل المنصف الأول الكروموسومات المتماثلة ليختزل العدد إلى n، بينما يفصل المنصف الثاني الكروماتيدات الشقيقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Multiplication Rule Beats Giant Punnett Squares",
+          "ar": "استراتيجية · قاعدة الضرب أسرع من مربع بانيت الضخم"
+        },
+        "body": {
+          "en": "<p>For \\(\\text{AaBbCc} \\times \\text{AaBbcc}\\), multiply single-gene probabilities: \\(P(\\text{aaBbcc}) = \\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{16}\\).</p>",
+          "ar": "<p>للتزاوج متعدد الجينات اضرب احتمالات كل جين على حدة بدلاً من رسم جدول ضخم.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Non-Mendelian Inheritance Patterns",
+          "ar": "أنماط الوراثة غير المندلية"
+        },
+        "columns": [
+          {
+            "en": "Pattern",
+            "ar": "النمط"
+          },
+          {
+            "en": "Mechanism",
+            "ar": "الآلية"
+          },
+          {
+            "en": "Signature Ratio / Clue",
+            "ar": "العلامة المميزة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Incomplete Dominance",
+              "ar": "سيادة غير تامة"
+            },
+            {
+              "en": "Heterozygote is intermediate blend",
+              "ar": "الهجين وسط بين الأبوين"
+            },
+            {
+              "en": "1:2:1 phenotype ratio",
+              "ar": "نسبة مظهرية 1:2:1"
+            }
+          ],
+          [
+            {
+              "en": "Codominance",
+              "ar": "سيادة مشتركة"
+            },
+            {
+              "en": "Both alleles expressed fully",
+              "ar": "تعبير كامل للأليلين"
+            },
+            {
+              "en": "ABO type AB blood",
+              "ar": "فصيلة الدم AB"
+            }
+          ],
+          [
+            {
+              "en": "Epistasis",
+              "ar": "التفوق الجيني"
+            },
+            {
+              "en": "One gene masks another",
+              "ar": "جين يحجب تعبير جين آخر"
+            },
+            {
+              "en": "9:3:4 or 9:7 ratio",
+              "ar": "نسبة 9:3:4 أو 9:7"
+            }
+          ],
+          [
+            {
+              "en": "Linked Genes",
+              "ar": "الجينات المرتبطة"
+            },
+            {
+              "en": "Close loci on same chromosome",
+              "ar": "مواقع متقاربة على نفس الكروموسوم"
+            },
+            {
+              "en": "Recombinant % < 50%",
+              "ar": "تراكيب جديدة < 50%"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Chi-Square 3:1 Evaluation",
+          "ar": "مثال محلول 5.1 · تقييم مربع كاي لنسبة 3:1"
+        },
+        "problem": {
+          "en": "<p>Out of 100 F2 plants, 65 are tall and 35 are short (expected 3:1). Calculate \\(\\chi^2\\) and evaluate at \\(p = 0.05\\) (\\(\\chi^2_{\\text{crit}} = 3.84\\)).</p>",
+          "ar": "<p>من 100 نبتة كانت 65 طويلة و35 قصيرة (المتوقع 3:1). احسب \\(\\chi^2\\) واتخذ القرار.</p>"
+        },
+        "solution": {
+          "en": "<p>Expected: 75 tall, 25 short. \\(\\chi^2 = (65-75)^2/75 + (35-25)^2/25 = 1.33 + 4.00 = 5.33 > 3.84\\) → REJECT null hypothesis.</p>",
+          "ar": "<p>المتوقع 75 و25 فتكون \\(\\chi^2 = 5.33 > 3.84\\) لذا نرفض الفرض الصفري.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · Recombination Map Distance",
+          "ar": "مثال محلول 5.2 · المسافة الخرائطية بالعبور"
+        },
+        "problem": {
+          "en": "<p>A testcross yields 430 AB, 420 ab, 78 Ab, and 72 aB offspring. Find map distance between A and B.</p>",
+          "ar": "<p>أعطى تزاوج اختباري 430 AB و420 ab و78 Ab و72 aB. احسب المسافة الخرائطية.</p>"
+        },
+        "solution": {
+          "en": "<p>Recombinants = \\(78 + 72 = 150\\) out of 1000 → \\(15.0\\% = 15\\,\\text{map units (cM)}\\).</p>",
+          "ar": "<p>التراكيب الجديدة 150 من 1000 أي مسافة 15 وحدة خريطة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Multi-Locus Probability",
+          "ar": "مثال محلول 5.3 · احتمال متعدد الجينات"
+        },
+        "problem": {
+          "en": "<p>In \\(\\text{AaBb} \\times \\text{Aabb}\\), find the probability of an \\(\\text{Aabb}\\) offspring.</p>",
+          "ar": "<p>في التزاوج \\(\\text{AaBb} \\times \\text{Aabb}\\) أوجد احتمال ناتج \\(\\text{Aabb}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(P(\\text{Aa}) = 1/2\\) and \\(P(\\text{bb}) = 1/2 \\Rightarrow (1/2)(1/2) = 1/4 = 25\\%\\).</p>",
+          "ar": "<p>\\(P(\\text{Aa}) = 1/2\\) و\\(P(\\text{bb}) = 1/2\\) فالحاصل \\(1/4\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · X-Linked Carrier Cross",
+          "ar": "مثال محلول 5.4 · تزاوج صفة مرتبطة بـ X"
+        },
+        "problem": {
+          "en": "<p>A carrier mother (\\(X^H X^h\\)) and unaffected father (\\(X^H Y\\)) have a son. What is the probability he expresses the recessive trait?</p>",
+          "ar": "<p>أم حاملة للمرض وأب سليم أنجبا ذكراً. ما احتمال إصابته؟</p>"
+        },
+        "solution": {
+          "en": "<p>A son inherits Y from dad and either \\(X^H\\) or \\(X^h\\) from mom → \\(50\\%\\) chance of \\(X^h Y\\).</p>",
+          "ar": "<p>يرث الابن Y من الأب وإحدى X من الأم فاحتمال إصابته 50%.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How many degrees of freedom apply to a 9:3:3:1 dihybrid chi-square test?",
+          "ar": "كم درجة حرية تنطبق على اختبار مربع كاي لنسبة 9:3:3:1؟"
+        },
+        "solution": {
+          "en": "There are 4 phenotypic classes, so \\(df = 4 - 1 = 3\\).",
+          "ar": "يوجد 4 فئات مظهرية فتكون درجات الحرية \\(4 - 1 = 3\\)."
+        },
+        "hints": [
+          {
+            "en": "Count phenotype categories (4).",
+            "ar": "عدّ الفئات المظهرية."
+          },
+          {
+            "en": "Subtract 1.",
+            "ar": "اطرح 1."
+          },
+          {
+            "en": "State df = 3.",
+            "ar": "الناتج df = 3."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "When does crossing over between homologous chromosomes occur?",
+          "ar": "متى يحدث العبور الوراثي بين الكروموسومات المتماثلة؟"
+        },
+        "solution": {
+          "en": "During Prophase I of meiosis when homologous pairs synapse to form tetrads.",
+          "ar": "خلال الطور التمهيدي الأول للانقسام المنصف."
+        },
+        "hints": [
+          {
+            "en": "Distinguish Meiosis I vs II.",
+            "ar": "ميّز بين المنصف الأول والثاني."
+          },
+          {
+            "en": "Identify synapsis stage.",
+            "ar": "حدد مرحلة التصالب."
+          },
+          {
+            "en": "Name Prophase I.",
+            "ar": "اذكر التمهيدي الأول."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A male has a mitochondrial disorder. What fraction of his children will inherit it?",
+          "ar": "رجل مصاب باضطراب ميتوكوندري. ما نسبة أبنائه الذين سيرثونه؟"
+        },
+        "solution": {
+          "en": "0%—mitochondria are inherited strictly from the mother’s egg cytoplasm.",
+          "ar": "0% لأن الميتوكوندريا تورث حصراً من سيتوبلازم بويضة الأم."
+        },
+        "hints": [
+          {
+            "en": "Recall organelle inheritance.",
+            "ar": "تذكر وراثة العضيات."
+          },
+          {
+            "en": "Sperm contributes nucleus only.",
+            "ar": "الحيوان المنوي يساهم بالنواة فقط."
+          },
+          {
+            "en": "Conclude 0%.",
+            "ar": "استنتج 0%."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If an organism has \\(2n = 12\\), how many unique gamete combinations form from independent assortment alone?",
+          "ar": "إذا كان \\(2n = 12\\) فكم توليفة أمشاج تنتج من التوزيع المستقل وحده؟"
+        },
+        "solution": {
+          "en": "Haploid \\(n = 6\\), giving \\(2^6 = 64\\) unique combinations.",
+          "ar": "العدد الأحادي \\(n=6\\) فيعطي \\(2^6 = 64\\) توليفة."
+        },
+        "hints": [
+          {
+            "en": "Divide 2n by 2 to get n.",
+            "ar": "اقسم 2n على 2."
+          },
+          {
+            "en": "Compute 2^n.",
+            "ar": "احسب 2^n."
+          },
+          {
+            "en": "Result = 64.",
+            "ar": "الناتج 64."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why can recombination frequency between two linked genes never exceed 50%?",
+          "ar": "لماذا لا يتجاوز تردد العبور بين جينين مرتبطين 50%؟"
+        },
+        "solution": {
+          "en": "50% recombinant gametes is indistinguishable from unlinked independent assortment (even with multiple crossovers, half remain parental).",
+          "ar": "لأن 50% تعادل التوزيع المستقل تماماً ولا يمكن تمييزها عن الجينات غير المرتبطة."
+        },
+        "hints": [
+          {
+            "en": "Compare 50% to unlinked ratio.",
+            "ar": "قارن 50% بالتوزيع المستقل."
+          },
+          {
+            "en": "Recall double crossovers restore parentals.",
+            "ar": "تذكر أن العبور المزدوج يعيد الأبوي."
+          },
+          {
+            "en": "Conclude max RF = 50%.",
+            "ar": "استنتج الحد الأقصى 50%."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Chi-Square Formula",
+              "ar": "معادلة مربع كاي"
+            },
+            "value": {
+              "en": "\\(\\chi^2 = \\sum (O - E)^2 / E\\), \\(df = n - 1\\)",
+              "ar": "\\(\\chi^2 = \\sum (O - E)^2 / E\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Recombination Frequency",
+              "ar": "تردد العبور"
+            },
+            "value": {
+              "en": "\\(\\text{RF} = (\\text{Recombinants} / \\text{Total}) \\times 100\\%\\)",
+              "ar": "(التراكيب الجديدة ÷ الكلي) × 100%"
+            }
+          },
+          {
+            "label": {
+              "en": "Nondisjunction",
+              "ar": "عدم الانفصال الصبغي"
+            },
+            "value": {
+              "en": "Failure of homologs/chromatids to separate → aneuploidy",
+              "ar": "فشل انفصال الكروموسومات مسبباً اختلال الصيغة الصبغية"
+            }
+          },
+          {
+            "label": {
+              "en": "Maternal Inheritance",
+              "ar": "الوراثة الأمومية"
+            },
+            "value": {
+              "en": "Mitochondrial/chloroplast DNA passed only via egg",
+              "ar": "تنتقل عبر البويضة فقط من الأم"
+            }
+          },
+          {
+            "label": {
+              "en": "Independent Assortment",
+              "ar": "التوزيع المستقل"
+            },
+            "value": {
+              "en": "Metaphase I alignment yields \\(2^n\\) gamete combinations",
+              "ar": "يعطي \\(2^n\\) توليفة أمشاج مختلفة"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Gene Expression",
+            "chapterId": "apbio-u6",
+            "trackId": "apbio"
+          },
+          {
+            "label": "4. Signaling & Cycle",
+            "chapterId": "apbio-u4",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 5 · Heredity"
+    ],
+    "enabled": true
+  }
+}

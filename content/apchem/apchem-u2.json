@@ -1,0 +1,669 @@
+{
+  "id": "apchem-u2",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Compound Structure & Properties",
+    "ar": "بنية المركبات وخواصها"
+  },
+  "railLabel": {
+    "en": "2. Bonding & VSEPR",
+    "ar": "2. الروابط و VSEPR"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 2",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 2 connects electronegativity differences, lattice energy, potential energy curves, Lewis structures, resonance, formal charge, VSEPR geometry, and orbital hybridization.</p>",
+          "ar": "<p>تربط الوحدة الثانية بين فروق السالبية الكهربائية وطاقة الشبكة ومنحنيات طاقة الوضع وتراكيب لويس والرنين والشحنة الرسمية وهندسة VSEPR والتهجين المداري.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Formal Charge & Lattice Energy",
+          "ar": "تعريف · الشحنة الرسمية وطاقة الشبكة البلورية"
+        },
+        "body": {
+          "en": "Formal charge is \\(FC = V - N_{\\text{nb}} - \\frac{1}{2}N_b\\). Preferred Lewis structures minimize \\(|FC|\\) and place negative formal charge on the most electronegative atom. Lattice energy increases with \\(|q_+ q_-|/r\\).",
+          "ar": "الشحنة الرسمية \\(FC = V - N_{\\text{nb}} - \\frac{1}{2}N_b\\)، والتركيب الأفضل يقلل القيم المطلقة للشحنة الرسمية ويضع السالبة على الأعلى سالبية. وتزداد طاقة الشبكة مع \\(|q_+ q_-|/r\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Internuclear Potential Energy Curve (H2 Bond)",
+          "xl": [
+            0.3,
+            3
+          ],
+          "yl": [
+            -500,
+            300
+          ],
+          "fns": [
+            {
+              "expr": "436*((0.74/x)^12 - 2*(0.74/x)^6)",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0.74,
+              -436
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Minimum potential energy occurs at equilibrium bond length (74 pm for H2) with well depth equal to bond energy (-436 kJ/mol).",
+          "ar": "تحدث أقل طاقة وضع عند طول الرابطة المتزن (74 pm للهيدروجين) بعمق يساوي طاقة الرابطة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>VSEPR predicts electron-domain geometry from total domains (bonding + lone pairs). Lone pairs occupy more angular volume than bonding pairs, compressing bond angles (e.g., \\(109.5^\\circ \\to 107^\\circ \\to 104.5^\\circ\\)).</p>",
+          "ar": "<p>تتنبأ نظرية VSEPR بالشكل الهندسي من عدد المجالات الإلكترونية، وتضغط الأزواج غير الرابطة زوايا الروابط لأنها تشغل حيزاً زاوياً أكبر من الأزواج الرابطة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Theorem · Resonance & Delocalized Pi Bonding",
+          "ar": "مبرهنة · الرنين والروابط باي غير المتمركزة"
+        },
+        "body": {
+          "en": "<p>When equivalent resonance structures exist (such as \\(\\text{CO}_3^{2-}\\) or \\(\\text{O}_3\\)), all equivalent bonds have identical fractional bond order and intermediate length rather than flipping rapidly.</p>",
+          "ar": "<p>عند وجود تراكيب رنين مكافئة مثل \\(\\text{CO}_3^{2-}\\) تمتلك جميع الروابط رتبة كسرية متماثلة وطولاً وسطياً ثابتاً نتيجة عدم تمركز إلكترونات باي.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive VSEPR & Potential Energy Lab",
+          "ar": "مختبر VSEPR وطاقة الرابطة التفاعلي"
+        },
+        "canvasId": "apchemU2Canvas",
+        "ariaLabel": {
+          "en": "Interactive VSEPR molecular geometry and bond angle explorer",
+          "ar": "مستكشف تفاعلي لهندسة الجزيئات VSEPR وزوايا الروابط"
+        },
+        "dataPanel": {
+          "btnId": "apchemU2DataBtn",
+          "panelId": "apchemU2DataPanel",
+          "descId": "apchemU2DataDesc",
+          "rowsId": "apchemU2DataRows",
+          "caption": {
+            "en": "Electron domains, lone pairs, hybridization, and ideal bond angles",
+            "ar": "المجالات الإلكترونية والأزواج الحرة والتهجين وزوايا الروابط"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU2Dom",
+            "label": {
+              "en": "Steric Domains",
+              "ar": "عدد المجالات"
+            },
+            "min": 2,
+            "max": 6,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apchemU2DomVal",
+            "valueDisplay": "4",
+            "ariaLabel": {
+              "en": "Steric Domains",
+              "ar": "عدد المجالات"
+            }
+          },
+          {
+            "id": "apchemU2LP",
+            "label": {
+              "en": "Lone Pairs",
+              "ar": "الأزواج الحرة"
+            },
+            "min": 0,
+            "max": 3,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apchemU2LPVal",
+            "valueDisplay": "1",
+            "ariaLabel": {
+              "en": "Lone Pairs",
+              "ar": "الأزواج الحرة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU2Shape",
+            "label": {
+              "en": "Molecular Shape",
+              "ar": "الشكل الجزيئي"
+            },
+            "value": "Trigonal Pyramidal"
+          },
+          {
+            "id": "apchemU2Hyb",
+            "label": {
+              "en": "Hybridization",
+              "ar": "التهجين"
+            },
+            "value": "sp³"
+          },
+          {
+            "id": "apchemU2Ang",
+            "label": {
+              "en": "Approx. Angle",
+              "ar": "الزاوية التقريبية"
+            },
+            "value": "107°"
+          }
+        ],
+        "note": {
+          "en": "Adjust steric domains (2–6) and lone pairs (0–3) to compare molecular shape, hybridization, and polarity.",
+          "ar": "اضبط المجالات الإلكترونية والأزواج الحرة لمقارنة الشكل الجزيئي والتهجين والقطبية."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Lattice Energy Magnitude Comparison (kJ/mol)",
+          "bars": [
+            {
+              "label": "NaCl (1+,1-)",
+              "value": 787
+            },
+            {
+              "label": "LiF (small r)",
+              "value": 1030
+            },
+            {
+              "label": "MgO (2+,2-)",
+              "value": 3795
+            }
+          ]
+        },
+        "caption": {
+          "en": "Doubling both ionic charges from NaCl to MgO multiplies Coulombic lattice energy roughly fourfold.",
+          "ar": "مضاعفة شحنتي الأيونين من NaCl إلى MgO تضاعف طاقة الشبكة قرابة أربع مرات."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Every single covalent bond has \\(1\\sigma\\) bond; double bonds have \\(1\\sigma + 1\\pi\\); triple bonds have \\(1\\sigma + 2\\pi\\). Substitutional alloys have similar atomic radii, whereas interstitial alloys place small atoms like C into metallic voids.</p>",
+          "ar": "<p>تتكون الرابطة الأحادية من \\(1\\sigma\\) والثنائية من \\(1\\sigma + 1\\pi\\) والثلاثية من \\(1\\sigma + 2\\pi\\). وتتميز السبائك الاستبدالية بتقارب أنصاف الأقطار بينما تملأ الخلالية الفجوات بذرات صغيرة كالكربون.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Hybridization on AP Exam",
+          "ar": "تنبيه اختبار AP · حدود التهجين المطلوب"
+        },
+        "body": {
+          "en": "<p>College Board tests \\(sp, sp^2, sp^3\\) hybridization (2, 3, 4 domains) and explicitly excludes \\(d\\)-orbital hybridization labels like \\(sp^3d\\) or \\(sp^3d^2\\) for expanded octets.</p>",
+          "ar": "<p>يختبر مجلس الكليات التهجين \\(sp, sp^2, sp^3\\) فقط، ويستبعد تسميات تهجين مدارات d لثُمانيات التكافؤ الموسعة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Proof · Why MgO Melts Higher Than NaF",
+          "ar": "تفسير · لماذا ينصهر MgO عند حرارة أعلى من NaF"
+        },
+        "body": {
+          "en": "<p>Both have similar internuclear distances, but \\(\\text{Mg}^{2+}\\) and \\(\\text{O}^{2-}\\) carry \\(\\pm 2\\) charges versus \\(\\pm 1\\) in \\(\\text{NaF}\\), making the Coulombic lattice attraction ~4× stronger.</p>",
+          "ar": "<p>المسافة البينية متقاربة لكن شحنة أيوني MgO هي \\(\\pm 2\\) مقارنة بـ \\(\\pm 1\\) في NaF مما يجعل طاقة الشبكة أقوى بنحو أربعة أضعاف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Dipole Cancellation Check",
+          "ar": "استراتيجية · التحقق من إلغاء ثنائي القطب"
+        },
+        "body": {
+          "en": "<p>Polar bonds do not guarantee a polar molecule: symmetric shapes with identical terminal atoms (\\(\\text{CO}_2, \\text{BF}_3, \\text{CCl}_4, \\text{SF}_6\\)) have zero net dipole moment.</p>",
+          "ar": "<p>الروابط القطبية لا تعني بالضرورة جزيئاً قطبياً؛ فالأشكال المتماثلة بذرات طرفية متطابقة تلغي عزوم ثنائي القطب.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "VSEPR Shapes & Hybridization Summary",
+          "ar": "ملخص أشكال VSEPR والتهجين"
+        },
+        "columns": [
+          {
+            "en": "Domains / LP",
+            "ar": "المجالات / حرة"
+          },
+          {
+            "en": "Molecular Geometry",
+            "ar": "الشكل الجزيئي"
+          },
+          {
+            "en": "Bond Angle",
+            "ar": "الزاوية"
+          },
+          {
+            "en": "Example",
+            "ar": "مثال"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "2 / 0",
+              "ar": "2 / 0"
+            },
+            {
+              "en": "Linear (sp)",
+              "ar": "خطي"
+            },
+            {
+              "en": "180°",
+              "ar": "180°"
+            },
+            {
+              "en": "CO2",
+              "ar": "CO2"
+            }
+          ],
+          [
+            {
+              "en": "3 / 0",
+              "ar": "3 / 0"
+            },
+            {
+              "en": "Trigonal Planar (sp2)",
+              "ar": "مثلث مستوٍ"
+            },
+            {
+              "en": "120°",
+              "ar": "120°"
+            },
+            {
+              "en": "BF3",
+              "ar": "BF3"
+            }
+          ],
+          [
+            {
+              "en": "4 / 1",
+              "ar": "4 / 1"
+            },
+            {
+              "en": "Trigonal Pyramidal (sp3)",
+              "ar": "هرم ثلاثي"
+            },
+            {
+              "en": "~107°",
+              "ar": "~107°"
+            },
+            {
+              "en": "NH3",
+              "ar": "NH3"
+            }
+          ],
+          [
+            {
+              "en": "4 / 2",
+              "ar": "4 / 2"
+            },
+            {
+              "en": "Bent (sp3)",
+              "ar": "منحنٍ"
+            },
+            {
+              "en": "~104.5°",
+              "ar": "~104.5°"
+            },
+            {
+              "en": "H2O",
+              "ar": "H2O"
+            }
+          ],
+          [
+            {
+              "en": "5 / 1",
+              "ar": "5 / 1"
+            },
+            {
+              "en": "Seesaw",
+              "ar": "أرجوحة"
+            },
+            {
+              "en": "<90°, <120°",
+              "ar": "<90°, <120°"
+            },
+            {
+              "en": "SF4",
+              "ar": "SF4"
+            }
+          ],
+          [
+            {
+              "en": "6 / 2",
+              "ar": "6 / 2"
+            },
+            {
+              "en": "Square Planar",
+              "ar": "مربع مستوٍ"
+            },
+            {
+              "en": "90°",
+              "ar": "90°"
+            },
+            {
+              "en": "XeF4",
+              "ar": "XeF4"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 · Formal Charge Selection",
+          "ar": "مثال محلول 2.1 · اختيار التركيب بالشحنة الرسمية"
+        },
+        "problem": {
+          "en": "<p>Determine the preferred Lewis structure of \\(\\text{OCN}^-\\) using formal charges.</p>",
+          "ar": "<p>حدد تركيب لويس المفضل لأيون \\(\\text{OCN}^-\\) باستخدام الشحنة الرسمية.</p>"
+        },
+        "solution": {
+          "en": "<p>Structure \\([\\text{O}-\\text{C}\\equiv\\text{N}]^-\\) gives FC(O)=-1, FC(C)=0, FC(N)=0, placing the -1 charge on the more electronegative O atom.</p>",
+          "ar": "<p>التركيب \\([\\text{O}-\\text{C}\\equiv\\text{N}]^-\\) يعطي شحنة رسمية -1 على الأكسجين الأعلى سالبية كهربائية وصفر على الكربون والنيتروجين.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 · Resonance Bond Order",
+          "ar": "مثال محلول 2.2 · رتبة الرابطة بالرنين"
+        },
+        "problem": {
+          "en": "<p>Calculate the C–O bond order in the carbonate ion \\(\\text{CO}_3^{2-}\\).</p>",
+          "ar": "<p>احسب رتبة الرابطة C–O في أيون الكربونات \\(\\text{CO}_3^{2-}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>Three equivalent resonance structures share 4 bonding pairs across 3 C–O positions → bond order \\(= 4/3 = 1.33\\).</p>",
+          "ar": "<p>تشترك ثلاث بنيات رنين متكافئة في 4 أزواج ربط عبر 3 مواقع فرتبة الرابطة \\(4/3 = 1.33\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 · Hybridization & Pi Bonds",
+          "ar": "مثال محلول 2.3 · التهجين وروابط باي"
+        },
+        "problem": {
+          "en": "<p>In acrylonitrile \\(\\text{H}_2\\text{C}=\\text{CH}-\\text{C}\\equiv\\text{N}\\), count total \\(\\sigma\\) and \\(\\pi\\) bonds and give the nitrile carbon hybridization.</p>",
+          "ar": "<p>في جزيء \\(\\text{H}_2\\text{C}=\\text{CH}-\\text{C}\\equiv\\text{N}\\) احسب روابط سيجما وباي وحدد تهجين كربون السيانيد.</p>"
+        },
+        "solution": {
+          "en": "<p>There are 6 \\(\\sigma\\) bonds and 3 \\(\\pi\\) bonds (1 in C=C, 2 in C≡N). The nitrile C has 2 domains → \\(sp\\) hybridized.</p>",
+          "ar": "<p>يوجد 6 روابط سيجما و3 روابط باي، وكربون السيانيد يمتلك مجالين إلكترونيين فتهجينه \\(sp\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 · Polarity of XeF4 vs SF4",
+          "ar": "مثال محلول 2.4 · قطبية XeF4 مقابل SF4"
+        },
+        "problem": {
+          "en": "<p>Explain why \\(\\text{SF}_4\\) is polar while \\(\\text{XeF}_4\\) is nonpolar.</p>",
+          "ar": "<p>فسّر لماذا \\(\\text{SF}_4\\) قطبي بينما \\(\\text{XeF}_4\\) غير قطبي.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\text{SF}_4\\) is seesaw (5 domains, 1 LP), so bond dipoles do not cancel. \\(\\text{XeF}_4\\) is square planar (6 domains, 2 trans LP), so all four Xe–F dipoles cancel symmetrically.</p>",
+          "ar": "<p>\\(\\text{SF}_4\\) شكله أرجوحة غير متماثل فتبقى محصلة قطبية، بينما \\(\\text{XeF}_4\\) مربع مستوٍ متماثل فتلغي عزوم الروابط بعضها.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Predict the molecular geometry and polarity of \\(\\text{ClF}_3\\).",
+          "ar": "توقع الشكل الجزيئي والقطبية لجزيء \\(\\text{ClF}_3\\)."
+        },
+        "solution": {
+          "en": "Cl has 3 bonding pairs and 2 lone pairs (5 domains) → T-shaped geometry, asymmetric, therefore polar.",
+          "ar": "يمتلك الكلور 3 أزواج رابطة وزوجين حرين (5 مجالات) فشكله حرف T غير متماثل وهو قطبي."
+        },
+        "hints": [
+          {
+            "en": "Count 28 valence electrons.",
+            "ar": "احسب 28 إلكترون تكافؤ."
+          },
+          {
+            "en": "Place 2 lone pairs equatorially.",
+            "ar": "ضع الزوجين الحرين في الوضع الاستوائي."
+          },
+          {
+            "en": "Check symmetry of dipoles.",
+            "ar": "تحقق من تماثل عزوم الروابط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compare lattice energy of \\(\\text{KCl}\\) vs \\(\\text{NaF}\\).",
+          "ar": "قارن طاقة الشبكة البلورية بين \\(\\text{KCl}\\) و\\(\\text{NaF}\\)."
+        },
+        "solution": {
+          "en": "Both are +1/-1 salts, but \\(\\text{Na}^+\\) and \\(\\text{F}^-\\) have smaller ionic radii, yielding smaller \\(r\\) and much higher lattice energy for \\(\\text{NaF}\\).",
+          "ar": "كلاهما ملح أحادي الشحنة، لكن نصفي قطري أيوني NaF أصغر، لذا المسافة أقل وطاقة الشبكة أعلى في NaF."
+        },
+        "hints": [
+          {
+            "en": "Compare ion charges first.",
+            "ar": "قارن شحنات الأيونات أولاً."
+          },
+          {
+            "en": "Compare ionic radii r.",
+            "ar": "قارن أنصاف الأقطار الأيونية."
+          },
+          {
+            "en": "Apply Coulomb law.",
+            "ar": "طبّق قانون كولوم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the formal charge on sulfur in sulfate \\(\\text{SO}_4^{2-}\\) with two S=O and two S–O bonds?",
+          "ar": "ما الشحنة الرسمية للكبريت في \\(\\text{SO}_4^{2-}\\) بوجود رابطتين ثنائيتين ورابطتين أحاديتين؟"
+        },
+        "solution": {
+          "en": "Sulfur has 6 valence electrons, 0 nonbonding electrons, and 6 bonds (12 shared electrons) → \\(FC = 6 - 0 - 6 = 0\\).",
+          "ar": "للكبريت 6 إلكترونات تكافؤ ولا أزواج حرة و6 روابط، لذا \\(FC = 6 - 0 - 6 = 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall V = 6 for sulfur.",
+            "ar": "تذكر أن V=6 للكبريت."
+          },
+          {
+            "en": "Count 6 total bonds around S.",
+            "ar": "احسب 6 روابط حول الكبريت."
+          },
+          {
+            "en": "Compute FC = V - nb - b/2.",
+            "ar": "طبّق معادلة الشحنة الرسمية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is steel (Fe + C) harder and less malleable than pure iron?",
+          "ar": "لماذا الفولاذ (حديد + كربون) أصلب وأقل قابلية للطرق من الحديد النقي؟"
+        },
+        "solution": {
+          "en": "Small carbon atoms fit into interstitial spaces between Fe atoms, distorting lattice planes and restricting metal-layer sliding.",
+          "ar": "تدخل ذرات الكربون الصغيرة في الفجوات الخلالية بين ذرات الحديد فتعيق انزلاق الطبقات الفلزية."
+        },
+        "hints": [
+          {
+            "en": "Identify alloy type (interstitial).",
+            "ar": "حدد نوع السبيكة (خلالية)."
+          },
+          {
+            "en": "Compare radii of C and Fe.",
+            "ar": "قارن نصف قطر الكربون بالحديد."
+          },
+          {
+            "en": "Link to slip-plane resistance.",
+            "ar": "اربط ذلك بمقاومة انزلاق الطبقات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does solid NaCl fail to conduct electricity while aqueous NaCl conducts well?",
+          "ar": "لماذا لا يوصل NaCl الصلب الكهرباء بينما يوصلها محلوله المائي؟"
+        },
+        "solution": {
+          "en": "In solid NaCl ions are locked in a rigid crystal lattice; when dissolved in water, hydrated \\(\\text{Na}^+\\) and \\(\\text{Cl}^-\\) ions move freely to carry charge.",
+          "ar": "في الحالة الصلبة تكون الأيونات مقيدة في الشبكة البلورية، وعند الذوبان تتحرر الأيونات المميّهة وتنقل الشحنة."
+        },
+        "hints": [
+          {
+            "en": "Check mobility of charge carriers.",
+            "ar": "تحقق من حرية حركة حاملات الشحنة."
+          },
+          {
+            "en": "Distinguish lattice vs hydrated ions.",
+            "ar": "ميّز بين الشبكة الصلبة والأيونات المميّهة."
+          },
+          {
+            "en": "State what conducts current.",
+            "ar": "وضّح ما الذي ينقل التيار."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Formal Charge",
+              "ar": "الشحنة الرسمية"
+            },
+            "value": {
+              "en": "\\(FC = V - N_{\\text{nb}} - \\frac{1}{2}N_b\\)",
+              "ar": "\\(FC = V - N_{\\text{nb}} - \\frac{1}{2}N_b\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Bond Order (Resonance)",
+              "ar": "رتبة الرابطة بالرنين"
+            },
+            "value": {
+              "en": "\\(\\text{BO} = \\text{total shared pairs} / \\text{bond sites}\\)",
+              "ar": "مجموع أزواج الربط مقسوماً على عدد مواقع الرابطة"
+            }
+          },
+          {
+            "label": {
+              "en": "Sigma & Pi Count",
+              "ar": "عدّ روابط سيجما وباي"
+            },
+            "value": {
+              "en": "Single=1σ, Double=1σ+1π, Triple=1σ+2π",
+              "ar": "أحادية=1σ، ثنائية=1σ+1π، ثلاثية=1σ+2π"
+            }
+          },
+          {
+            "label": {
+              "en": "Interstitial Alloy",
+              "ar": "سبيكة خلالية"
+            },
+            "value": {
+              "en": "Small atoms (C) fill voids in host metal (Fe) → stiffer",
+              "ar": "ذرات صغيرة كالكربون تملأ فجوات الفلز فتزيد صلابته"
+            }
+          },
+          {
+            "label": {
+              "en": "Ionic Conductivity",
+              "ar": "توصيل المركبات الأيونية"
+            },
+            "value": {
+              "en": "Conducts only when molten or aqueous (mobile ions)",
+              "ar": "توصّل الكهرباء فقط في الحالة المصهورة أو المحلول المائي"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "3. IMFs & Gases",
+            "chapterId": "apchem-u3",
+            "trackId": "apchem"
+          },
+          {
+            "label": "1. Atomic & PES",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 2 · Compound Structure & Properties"
+    ],
+    "enabled": true
+  }
+}

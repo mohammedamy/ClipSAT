@@ -1,0 +1,621 @@
+{
+  "id": "apphyscem-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "LC Oscillations, Mutual Inductance & Maxwell's Equations",
+    "ar": "تذبذبات LC والحث المتبادل ومعادلات ماكسويل"
+  },
+  "railLabel": {
+    "en": "8. LC & Maxwell's Eqns",
+    "ar": "8. دوائر LC وماكسويل"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 13B",
+      "8–12%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>The final chapter unifies electricity and magnetism through the harmonic LC oscillator ODE, mutual inductance, displacement current, and all four integral Maxwell equations.</p>",
+          "ar": "<p>يوحّد الفصل الأخير الكهرباء والمغناطيسية عبر معادلة تذبذب LC والحث المتبادل وتيار الإزاحة ومعادلات ماكسويل الأربع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · LC Harmonic Oscillator ODE & Ampère-Maxwell Law",
+          "ar": "تعريف · معادلة تذبذب LC وقانون أمبير-ماكسويل"
+        },
+        "body": {
+          "en": "Loop equation \\(L\\frac{d^2 q}{dt^2} + \\frac{q}{C} = 0\\) yields \\(\\omega = \\frac{1}{\\sqrt{LC}}\\). Maxwell completed Ampère's Law with displacement current: \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0\\left(I + \\varepsilon_0\\frac{d\\Phi_E}{dt}\\right)\\).",
+          "ar": "تذبذب دائرة LC توافقياً بتردد \\(\\omega = 1/\\sqrt{LC}\\)، وأكمل ماكسويل قانون أمبير بإضافة تيار الإزاحة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Ideal LC Energy Exchange: U_E = cos²(ωt) & U_B = sin²(ωt)",
+          "xl": [
+            0,
+            6.28
+          ],
+          "yl": [
+            0,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "cos(x)^2",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "sin(x)^2",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              0.785,
+              0.5
+            ],
+            [
+              1.571,
+              1
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Total energy U_E + U_B stays identically constant as electric and magnetic energies swap twice per cycle.",
+          "ar": "يبقى مجموع الطاقة ثابتاً مع تبادل الطاقة الكهربائية والمغناطيسية مرتين كل دورة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>An ideal LC circuit maps one-to-one onto a mass-spring oscillator: \\(L \\leftrightarrow m\\), \\(1/C \\leftrightarrow k\\), \\(q \\leftrightarrow x\\), \\(I \\leftrightarrow v\\), giving \\(I_{\\max} = \\omega Q_{\\max} = Q_{\\max}/\\sqrt{LC}\\).</p>",
+          "ar": "<p>تماثل دائرة LC المثالية نظام الكتلة والنابض تماماً مما يعطي \\(I_{\\max} = Q_{\\max}/\\sqrt{LC}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Maxwell's Displacement Current & Electromagnetic Wave Speed",
+          "ar": "تيار الإزاحة لماكسويل وسرعة الموجات الكهرومغناطيسية"
+        },
+        "body": {
+          "en": "<p>Between charging capacitor plates, \\(I_d = \\varepsilon_0 d\\Phi_E/dt = I_{\\text{cond}}\\), generating a circular \\(B\\)-field in empty space. Coupling Faraday and Ampère-Maxwell predicts EM waves at \\(c = 1/\\sqrt{\\mu_0\\varepsilon_0}\\).</p>",
+          "ar": "<p>يساوي تيار الإزاحة تيار التوصيل بين لوحي المكثف، ويدمج قانونا فاراداي وأمبير-ماكسويل لإنتاج سرعة الضوء \\(c = 1/\\sqrt{\\mu_0\\varepsilon_0}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive LC Harmonic Oscillator & Resonance Lab",
+          "ar": "مختبر تذبذب دائرة LC والرنين التفاعلي"
+        },
+        "canvasId": "apphyscemU8Canvas",
+        "ariaLabel": {
+          "en": "Interactive LC oscillator inductance capacitance frequency period and energy exchange explorer",
+          "ar": "مستكشف تفاعلي لدائرة LC والتردد الزاوي والزمن الدوري وتبادل الطاقة"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU8DataBtn",
+          "panelId": "apphyscemU8DataPanel",
+          "descId": "apphyscemU8DataDesc",
+          "rowsId": "apphyscemU8DataRows",
+          "caption": {
+            "en": "Inductance L (mH), capacitance C (μF), angular frequency ω, frequency f, and period T",
+            "ar": "الحث والسعة والتردد الزاوي والتردد والزمن الدوري"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU8L",
+            "label": {
+              "en": "Inductance L (mH)",
+              "ar": "الحث L (mH)"
+            },
+            "min": 1,
+            "max": 25,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apphyscemU8LVal",
+            "valueDisplay": "4 mH",
+            "ariaLabel": {
+              "en": "Inductance L (mH)",
+              "ar": "الحث L (mH)"
+            }
+          },
+          {
+            "id": "apphyscemU8C",
+            "label": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            },
+            "min": 1,
+            "max": 25,
+            "value": 9,
+            "step": 1,
+            "valueDisplayId": "apphyscemU8CVal",
+            "valueDisplay": "9 μF",
+            "ariaLabel": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU8W",
+            "label": {
+              "en": "Angular Freq ω",
+              "ar": "التردد الزاوي ω"
+            },
+            "value": "5270 rad/s"
+          },
+          {
+            "id": "apphyscemU8F",
+            "label": {
+              "en": "Resonant Freq f",
+              "ar": "تردد الرنين f"
+            },
+            "value": "839 Hz"
+          },
+          {
+            "id": "apphyscemU8T",
+            "label": {
+              "en": "Period T = 2π√(LC)",
+              "ar": "الزمن الدوري T"
+            },
+            "value": "1.19 ms"
+          }
+        ],
+        "note": {
+          "en": "Charge q(t) and current I(t) are 90° out of phase: when q = 0 at t = T/4, current and U_B reach maximum!",
+          "ar": "فرق الطور بين الشحنة والتيار 90 درجة؛ فعند انعدام الشحنة عند T/4 يبلغ التيار ذروته."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "LC Phase Quadrature: q(t)/Q_max = cos(ωt) vs I(t)/I_max = -sin(ωt)",
+          "xl": [
+            0,
+            6.28
+          ],
+          "yl": [
+            -1.1,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "cos(x)",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "-sin(x)",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              1.571,
+              0
+            ],
+            [
+              1.571,
+              -1
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Current peaks one-quarter period (T/4) after starting from a fully charged capacitor.",
+          "ar": "يبلغ التيار ذروته بعد ربع دورة من بدء التفريغ من شحن كامل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Mutual inductance \\(M\\) couples two neighboring coils symmetrically (\\(M_{12} = M_{21} = M\\)) via \\(\\mathcal{E}_2 = -M\\frac{dI_1}{dt}\\), governing transformers and wireless power transfer.</p>",
+          "ar": "<p>يربط الحث المتبادل ملفين متجاورين بتماثل تام عبر \\(\\mathcal{E}_2 = -M\\,dI_1/dt\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Confusing Energy Frequency With Current Frequency",
+          "ar": "خطأ شائع · الخلط بين تردد الطاقة وتردد التيار"
+        },
+        "body": {
+          "en": "<p>Since \\(\\cos^2(\\omega t) = \\frac{1}{2}(1 + \\cos 2\\omega t)\\), electrical and magnetic energies oscillate at TWICE the current frequency (\\(2f\\))!</p>",
+          "ar": "<p>تتذبذب الطاقة الكهربائية والمغناطيسية بضعف تردد التيار (2f) بسبب التربيع.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Displacement Current Equals Conduction Current",
+          "ar": "برهان · تساوي تيار الإزاحة مع تيار التوصيل"
+        },
+        "body": {
+          "en": "<p>Between capacitor plates, \\(\\Phi_E = EA = \\frac{Q}{\\varepsilon_0 A}\\cdot A = \\frac{Q}{\\varepsilon_0}\\). Differentiating gives \\(I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt} = \\frac{dQ}{dt} = I\\).</p>",
+          "ar": "<p>باشتقاق التدفق \\(Q/\\varepsilon_0\\) بالنسبة للزمن وضربه بـ \\(\\varepsilon_0\\) ينتج \\(dQ/dt = I\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Use Energy Conservation to Skip LC Calculus",
+          "ar": "استراتيجية · استخدام حفظ الطاقة لاختصار حسابات LC"
+        },
+        "body": {
+          "en": "<p>Whenever asked for \\(I\\) at a given partial charge \\(q\\), write \\(\\frac{Q_{\\max}^2}{2C} = \\frac{q^2}{2C} + \\frac{1}{2}LI^2\\) immediately — faster and cleaner than inverse trig!</p>",
+          "ar": "<p>لإيجاد التيار عند شحنة جزئية استخدم حفظ الطاقة مباشرة بدلاً من الدوال المثلثية العكسية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Maxwell's Four Integral Equations",
+          "ar": "معادلات ماكسويل الأربع بالصيغة التكاملية"
+        },
+        "columns": [
+          {
+            "en": "Law",
+            "ar": "القانون"
+          },
+          {
+            "en": "Equation",
+            "ar": "المعادلة"
+          },
+          {
+            "en": "Meaning",
+            "ar": "المعنى الفيزيائي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Gauss (Electric)",
+              "ar": "غاوس للكهرباء"
+            },
+            {
+              "en": "∮ E·dA = Q_enc / ε₀",
+              "ar": "∮ E·dA = Q_enc / ε₀"
+            },
+            {
+              "en": "Charges source E",
+              "ar": "الشحنات مصدر المجال"
+            }
+          ],
+          [
+            {
+              "en": "Gauss (Magnetic)",
+              "ar": "غاوس للمغناطيسية"
+            },
+            {
+              "en": "∮ B·dA = 0",
+              "ar": "∮ B·dA = 0"
+            },
+            {
+              "en": "No monopoles",
+              "ar": "لا أقطاب منفردة"
+            }
+          ],
+          [
+            {
+              "en": "Faraday & Ampère-Maxwell",
+              "ar": "فاراداي وأمبير-ماكسويل"
+            },
+            {
+              "en": "∮E·dl=-dΦ_B/dt; ∮B·dl=μ₀(I+ε₀dΦ_E/dt)",
+              "ar": "قانونا الحث وتيار الإزاحة"
+            },
+            {
+              "en": "EM waves at c=1/√(μ₀ε₀)",
+              "ar": "موجات بسرعة الضوء"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · LC Equal Energy Split",
+          "ar": "مثال محلول 8.1 · تساوي الطاقتين في LC"
+        },
+        "problem": {
+          "en": "<p>When \\(U_E = U_B\\) in an ideal LC oscillator, express \\(|q|\\) in terms of \\(Q_{\\max}\\).</p>",
+          "ar": "<p>عند تساوي الطاقتين في LC عبّر عن |q| بدلالة Q_max.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(q^2/(2C) = \\frac{1}{2}[Q_{\\max}^2/(2C)] \\Rightarrow |q| = Q_{\\max}/\\sqrt{2}\\).</p>",
+          "ar": "<p>\\(|q| = Q_{\\max}/\\sqrt{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Field Inside Charging Capacitor",
+          "ar": "مثال محلول 8.2 · المجال داخل مكثف يُشحن"
+        },
+        "problem": {
+          "en": "<p>A circular capacitor of radius \\(R\\) charges with current \\(I\\). Find \\(B\\) between plates at \\(r = R/2\\).</p>",
+          "ar": "<p>مكثف دائري نصف قطره R يُشحن بتيار I. أوجد B عند r = R/2.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I_{d,\\text{enc}} = I/4\\); \\(B(2\\pi(R/2)) = \\mu_0(I/4) \\Rightarrow B = \\frac{\\mu_0 I}{4\\pi R}\\).</p>",
+          "ar": "<p>\\(B = \\frac{\\mu_0 I}{4\\pi R}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Mutual Inductance EMF",
+          "ar": "مثال محلول 8.3 · القوة الدافعة بالحث المتبادل"
+        },
+        "problem": {
+          "en": "<p>Two coils have \\(M = 0.40\\,\\text{H}\\). If \\(dI_1/dt = 15\\,\\text{A/s}\\), find \\(|\\mathcal{E}_2|\\).</p>",
+          "ar": "<p>ملفان حثهما المتبادل 0.40 H و\\(dI_1/dt = 15\\,\\text{A/s}\\). أوجد \\(|\\mathcal{E}_2|\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(|\\mathcal{E}_2| = (0.40)(15) = 6.0\\,\\text{V}\\).</p>",
+          "ar": "<p>\\(|\\mathcal{E}_2| = 6.0\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · LC Resonant Frequency",
+          "ar": "مثال محلول 8.4 · تردد الرنين في LC"
+        },
+        "problem": {
+          "en": "<p>Find \\(\\omega\\) and \\(I_{\\max}\\) for \\(L = 0.25\\,\\text{H}\\), \\(C = 16\\,\\mu\\text{F}\\), and \\(Q_{\\max} = 2\\,\\text{mC}\\).</p>",
+          "ar": "<p>أوجد \\(\\omega\\) و\\(I_{\\max}\\) لـ L=0.25 H و C=16 μF و Q_max=2 mC.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\omega = 1/\\sqrt{4\\times 10^{-6}} = 500\\,\\text{rad/s}\\); \\(I_{\\max} = 500(0.002) = 1.0\\,\\text{A}\\).</p>",
+          "ar": "<p>\\(\\omega = 500\\,\\text{rad/s}\\) و\\(I_{\\max} = 1.0\\,\\text{A}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(\\omega\\) for an LC circuit with \\(L = 0.25\\,\\text{H}\\) and \\(C = 16\\,\\mu\\text{F}\\).",
+          "ar": "أوجد \\(\\omega\\) لـ L=0.25 H و C=16 μF."
+        },
+        "solution": {
+          "en": "\\(\\omega = 1/\\sqrt{0.25 \\times 16\\times 10^{-6}} = 500\\,\\text{rad/s}\\).",
+          "ar": "\\(\\omega = 500\\,\\text{rad/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "LC = 4×10⁻⁶.",
+            "ar": "LC = 4×10⁻⁶."
+          },
+          {
+            "en": "√(LC) = 2×10⁻³.",
+            "ar": "الجذر 2×10⁻³."
+          },
+          {
+            "en": "1/(2×10⁻³) = 500 rad/s.",
+            "ar": "500 rad/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Starting from full charge at \\(t = 0\\), after what fraction of \\(T\\) is all energy first purely magnetic?",
+          "ar": "بدءاً من الشحن الكامل، بعد أي كسر من T تصبح الطاقة مغناطيسية بالكامل لأول مرة؟"
+        },
+        "solution": {
+          "en": "\\(t = T/4\\) (when \\(q = 0\\) and \\(|I| = I_{\\max}\\)).",
+          "ar": "\\(T/4\\)."
+        },
+        "hints": [
+          {
+            "en": "q = Q_max cos(2πt/T) = 0.",
+            "ar": "تنعدم الشحنة عند طور π/2."
+          },
+          {
+            "en": "2πt/T = π/2.",
+            "ar": "2πt/T = π/2."
+          },
+          {
+            "en": "t = T/4.",
+            "ar": "t = T/4."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A capacitor charges with conduction current \\(3.5\\,\\text{A}\\). Find total displacement current \\(I_d\\).",
+          "ar": "مكثف يُشحن بتيار توصيل 3.5 A. أوجد تيار الإزاحة الكلي."
+        },
+        "solution": {
+          "en": "\\(I_d = 3.5\\,\\text{A}\\) by continuity of Ampère-Maxwell's Law.",
+          "ar": "\\(I_d = 3.5\\,\\text{A}\\)."
+        },
+        "hints": [
+          {
+            "en": "I_d = ε₀ dΦ_E/dt = I.",
+            "ar": "تيار الإزاحة يساوي تيار التوصيل."
+          },
+          {
+            "en": "I = 3.5 A.",
+            "ar": "3.5 A."
+          },
+          {
+            "en": "3.5 A.",
+            "ar": "3.5 A."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which Maxwell equation guarantees that magnetic field lines always form closed loops?",
+          "ar": "أي معادلة لماكسويل تضمن إغلاق خطوط المجال المغناطيسي دائماً؟"
+        },
+        "solution": {
+          "en": "Gauss's Law for Magnetism (\\(\\oint \\vec{B}\\cdot d\\vec{A} = 0\\)).",
+          "ar": "قانون غاوس للمغناطيسية."
+        },
+        "hints": [
+          {
+            "en": "Zero net flux out of closed surface.",
+            "ar": "التدفق المغلق صفر."
+          },
+          {
+            "en": "No magnetic monopoles.",
+            "ar": "لا أقطاب منفردة."
+          },
+          {
+            "en": "∮ B·dA = 0.",
+            "ar": "∮ B·dA = 0."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If both \\(L\\) and \\(C\\) are quadrupled, how does the LC period \\(T\\) change?",
+          "ar": "إذا تضاعف L و C أربع مرات، كيف يتغير الزمن الدوري T؟"
+        },
+        "solution": {
+          "en": "Quadruples (\\(4T\\)) because \\(T = 2\\pi\\sqrt{(4L)(4C)} = 4T_0\\).",
+          "ar": "يتضاعف 4 مرات (4T)."
+        },
+        "hints": [
+          {
+            "en": "Use T = 2π√(LC).",
+            "ar": "T = 2π√(LC)."
+          },
+          {
+            "en": "√(16 LC) = 4√(LC).",
+            "ar": "جذر 16 يساوي 4."
+          },
+          {
+            "en": "4T.",
+            "ar": "4T."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "LC Angular Frequency",
+              "ar": "التردد الزاوي LC"
+            },
+            "value": {
+              "en": "\\(\\omega = 1/\\sqrt{LC}\\)",
+              "ar": "\\(\\omega = 1/\\sqrt{LC}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "LC Max Current",
+              "ar": "أقصى تيار في LC"
+            },
+            "value": {
+              "en": "\\(I_{\\max} = Q_{\\max}/\\sqrt{LC}\\)",
+              "ar": "\\(I_{\\max} = Q_{\\max}/\\sqrt{LC}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Mutual Inductance EMF",
+              "ar": "الحث المتبادل"
+            },
+            "value": {
+              "en": "\\(\\mathcal{E}_2 = -M\\,dI_1/dt\\)",
+              "ar": "\\(\\mathcal{E}_2 = -M\\,dI_1/dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Displacement Current",
+              "ar": "تيار الإزاحة"
+            },
+            "value": {
+              "en": "\\(I_d = \\varepsilon_0\\,d\\Phi_E/dt\\)",
+              "ar": "\\(I_d = \\varepsilon_0\\,d\\Phi_E/dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Speed of Light",
+              "ar": "سرعة الضوء"
+            },
+            "value": {
+              "en": "\\(c = 1/\\sqrt{\\mu_0\\varepsilon_0}\\)",
+              "ar": "\\(c = 1/\\sqrt{\\mu_0\\varepsilon_0}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Coulomb Integrals",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "7. Faraday & RL ODEs",
+            "chapterId": "apphyscem-u7",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 13B · LC Oscillations & Maxwell Synthesis"
+    ],
+    "enabled": true
+  }
+}

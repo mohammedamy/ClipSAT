@@ -1,0 +1,613 @@
+{
+  "id": "apbio-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Gene Expression, Operons & Biotech",
+    "ar": "التعبير الجيني والأوبرونات والتقنية الحيوية"
+  },
+  "railLabel": {
+    "en": "6. Gene Expression",
+    "ar": "6. التعبير الجيني"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 6",
+      "12–16%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 6 traces the Central Dogma (semiconservative replication, eukaryotic transcription & RNA splicing, translation), prokaryotic lac/trp operons, epigenetic chromatin control, mutations, and PCR/gel electrophoresis/CRISPR.</p>",
+          "ar": "<p>تتتبع الوحدة السادسة العقيدة المركزية (التضاعف شبه المحافظ، النسخ وتضفير RNA، الترجمة)، وأوبرونات بدائيات النواة (lac/trp)، والتنظيم فوق الجيني، والطفرات، وتقنيات PCR والفصل الكهربائي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Central Dogma & Synthesis Polarity",
+          "ar": "تعريف · العقيدة المركزية واتجاه البناء"
+        },
+        "body": {
+          "en": "DNA polymerase and RNA polymerase ALWAYS synthesize new strands in the \\(5'\\to 3'\\) direction (reading template \\(3'\\to 5'\\)). Retroviruses use reverse transcriptase (\\(\\text{RNA}\\to\\text{DNA}\\)).",
+          "ar": "تبني إنزيمات بلمرة DNA و RNA السلاسل الجديدة دائماً بالاتجاه \\(5'\\to 3'\\) قراءةً للقالب من \\(3'\\to 5'\\). وتستخدم الفيروسات الراجعة النسخ العكسي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Gel Electrophoresis Migration Distance (mm) vs Fragment Size (kb)",
+          "bars": [
+            {
+              "label": "8.0 kb",
+              "value": 12
+            },
+            {
+              "label": "4.0 kb",
+              "value": 24
+            },
+            {
+              "label": "2.0 kb",
+              "value": 38
+            },
+            {
+              "label": "0.5 kb",
+              "value": 62
+            }
+          ]
+        },
+        "caption": {
+          "en": "Negatively charged DNA migrates toward the positive anode; smaller fragments travel much farther through agarose pores.",
+          "ar": "يتهاجر DNA سالب الشحنة نحو القطب الموجب، وتقطع القطع الأصغر مسافة أطول بكثير عبر مسام الهلام."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Eukaryotic pre-mRNA undergoes three nuclear modifications before export: 5' GTP cap, 3' poly-A tail, and spliceosome removal of introns—with alternative splicing enabling one gene to yield multiple distinct proteins.</p>",
+          "ar": "<p>يخضع pre-mRNA في حقيقيات النواة لإضافة قبعة 5' وذيل poly-A وإزالة الإنترونات، ويتيح التضفير البديل إنتاج عدة بروتينات من جين واحد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Operon Logic · Inducible (lac) vs Repressible (trp)",
+          "ar": "منطق الأوبرونات · المحفّز (lac) مقابل المثبّط (trp)"
+        },
+        "body": {
+          "en": "<p>In the inducible lac operon, the repressor is normally ACTIVE until allolactose binds and inactivates it (turning transcription ON). In the repressible trp operon, the repressor is normally INACTIVE until excess tryptophan binds as a corepressor (turning transcription OFF).</p>",
+          "ar": "<p>في أوبرون lac يكون الكابح نشطاً أصلاً حتى يثبطه اللاكتوز ليبدأ النسخ، وفي أوبرون trp يكون الكابح خاملاً حتى يفعّله فائض التربتوفان لإيقاف النسخ.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive lac Operon & Gel Electrophoresis Lab",
+          "ar": "مختبر أوبرون lac والفصل الكهربائي"
+        },
+        "canvasId": "apbioU6Canvas",
+        "ariaLabel": {
+          "en": "Interactive prokaryotic lac operon glucose and lactose transcriptional control simulator",
+          "ar": "محاكي تفاعلي لتنظيم أوبرون اللاكتوز بوجود الجلوكوز واللاكتوز"
+        },
+        "dataPanel": {
+          "btnId": "apbioU6DataBtn",
+          "panelId": "apbioU6DataPanel",
+          "descId": "apbioU6DataDesc",
+          "rowsId": "apbioU6DataRows",
+          "caption": {
+            "en": "Lactose presence, glucose presence, repressor state, CAP-cAMP binding, and transcription rate",
+            "ar": "وجود اللاكتوز والجلوكوز وحالة الكابح ومعدل النسخ"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU6Lac",
+            "label": {
+              "en": "Lactose (0=Off, 1=On)",
+              "ar": "اللاكتوز (0/1)"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apbioU6LacVal",
+            "valueDisplay": "Present",
+            "ariaLabel": {
+              "en": "Lactose (0=Off, 1=On)",
+              "ar": "اللاكتوز (0/1)"
+            }
+          },
+          {
+            "id": "apbioU6Glu",
+            "label": {
+              "en": "Glucose (0=Low, 1=High)",
+              "ar": "الجلوكوز (0/1)"
+            },
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "apbioU6GluVal",
+            "valueDisplay": "Low",
+            "ariaLabel": {
+              "en": "Glucose (0=Low, 1=High)",
+              "ar": "الجلوكوز (0/1)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU6Rep",
+            "label": {
+              "en": "Repressor on Operator",
+              "ar": "الكابح على المشغّل"
+            },
+            "value": "Unbound (Inactive)"
+          },
+          {
+            "id": "apbioU6Cap",
+            "label": {
+              "en": "cAMP-CAP Complex",
+              "ar": "معقد cAMP-CAP"
+            },
+            "value": "Bound (Activated)"
+          },
+          {
+            "id": "apbioU6Rate",
+            "label": {
+              "en": "Transcription Level",
+              "ar": "مستوى النسخ"
+            },
+            "value": "HIGH (100%)"
+          }
+        ],
+        "note": {
+          "en": "Maximum lac operon expression requires BOTH lactose present (removes repressor) AND glucose low (high cAMP activates CAP).",
+          "ar": "يتطلب أعلى تعبير لأوبرون اللاكتوز وجود اللاكتوز (لإزالة الكابح) وانخفاض الجلوكوز معاً (لتنشيط CAP)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Mutation Type",
+            "Codon Change",
+            "Protein Consequence"
+          ],
+          "rows": [
+            [
+              "Silent",
+              "UUA → UUG (both Leu)",
+              "Identical amino acid (wobble)"
+            ],
+            [
+              "Missense",
+              "GAG (Glu) → GUG (Val)",
+              "Single amino acid substitution"
+            ],
+            [
+              "Nonsense",
+              "UAC (Tyr) → UAG (STOP)",
+              "Truncated nonfunctional polypeptide"
+            ],
+            [
+              "Frameshift",
+              "+1 or -1 base indel",
+              "Alters all downstream codons"
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Frameshift and early nonsense mutations typically cause the most severe loss of protein function.",
+          "ar": "تسبب طفرات الإزاحة والتوقف المبكر عادةً أشد فقدان لوظيفة البروتين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Epigenetic control tunes eukaryotic transcription without altering DNA sequence: histone acetylation loosens chromatin into active euchromatin (↑ transcription), whereas DNA methylation condenses heterochromatin (↓ transcription).</p>",
+          "ar": "<p>يرخي أستلة الهستونات الكروماتين لزيادة النسخ بينما تكثّف مثيلة DNA الكروماتين لتقليله دون تغيير تسلسل القواعد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Introns Are Excised, Exons Are Expressed",
+          "ar": "خطأ شائع · تُحذف الإنترونات وتُعبّر الإكسونات"
+        },
+        "body": {
+          "en": "<p>Never confuse the two: INtrons stay IN the nucleus (removed by spliceosomes), while EXons EXit the nucleus in mature mRNA to be translated.</p>",
+          "ar": "<p>تُزال الإنترونات داخل النواة بينما تغادر الإكسونات في mRNA الناضج للترجمة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "PCR Exponential Amplification",
+          "ar": "التضخيم الأسي في تفاعل PCR"
+        },
+        "body": {
+          "en": "<p>Each thermal cycle (Denature 95°C → Anneal primers ~55°C → Extend via heat-stable Taq polymerase 72°C) doubles target DNA copies: \\(N = N_0 \\cdot 2^n\\).</p>",
+          "ar": "<p>تضاعف كل دورة حرارية (تمسخ ← ارتباط البادئات ← استطالة بإنزيم Taq) عدد النسخ أسياً وفق \\(N_0 \\cdot 2^n\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Prokaryotic vs Eukaryotic Transcription Coupling",
+          "ar": "استراتيجية · اقتران النسخ والترجمة"
+        },
+        "body": {
+          "en": "<p>Prokaryotes lack a nuclear envelope, so ribosomes translate mRNA simultaneously while RNA polymerase is still transcribing; eukaryotes separate nuclear RNA processing from cytosolic translation.</p>",
+          "ar": "<p>في بدائيات النواة يحدث النسخ والترجمة معاً لغياب الغلاف النووي، بينما ينفصلان في حقيقيات النواة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key DNA Replication Enzymes",
+          "ar": "الإنزيمات الرئيسة في تضاعف DNA"
+        },
+        "columns": [
+          {
+            "en": "Enzyme",
+            "ar": "الإنزيم"
+          },
+          {
+            "en": "Primary Function",
+            "ar": "الوظيفة الأساسية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Topoisomerase",
+              "ar": "توبوأيزوميراز"
+            },
+            {
+              "en": "Relieves supercoiling tension ahead of fork",
+              "ar": "يخفف الالتواء الزائد أمام الشوكة"
+            }
+          ],
+          [
+            {
+              "en": "Helicase",
+              "ar": "هيليكاز"
+            },
+            {
+              "en": "Unwinds double helix by breaking H-bonds",
+              "ar": "يفك اللولب بكسر الروابط الهيدروجينية"
+            }
+          ],
+          [
+            {
+              "en": "Primase",
+              "ar": "بريماز"
+            },
+            {
+              "en": "Synthesizes short RNA primer for 3'-OH start",
+              "ar": "يصنع بادئ RNA لبدء البناء"
+            }
+          ],
+          [
+            {
+              "en": "DNA Polymerase III",
+              "ar": "بوليميراز DNA الثالث"
+            },
+            {
+              "en": "Elongates 5'→3' leading & Okazaki fragments",
+              "ar": "يبني السلسلة الجديدة 5'→3'"
+            }
+          ],
+          [
+            {
+              "en": "DNA Ligase",
+              "ar": "ليجاز DNA"
+            },
+            {
+              "en": "Seals phosphodiester nicks between Okazaki fragments",
+              "ar": "يلحم قطع أوكازاكي"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Template to mRNA to Polypeptide",
+          "ar": "مثال محلول 6.1 · من القالب إلى mRNA إلى البروتين"
+        },
+        "problem": {
+          "en": "<p>Transcribe the DNA template \\(3'\\text{-TAC GGA ATT-5'}\\) into mRNA and identify the start/stop signals.</p>",
+          "ar": "<p>انسخ قالب DNA المعطى إلى mRNA وحدد كودوني البدء والتوقف.</p>"
+        },
+        "solution": {
+          "en": "<p>mRNA is \\(5'\\text{-AUG CCU UAA-3'}\\): AUG = Start (Met), CCU = Pro, UAA = Stop.</p>",
+          "ar": "<p>شريط mRNA هو \\(5'\\text{-AUG CCU UAA-3'}\\) يبدأ بـ Met ثم Pro ويتوقف عند UAA.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Plasmid Restriction Digest",
+          "ar": "مثال محلول 6.2 · الهضم الإنزيمي للبلازميد"
+        },
+        "problem": {
+          "en": "<p>A circular 10 kb plasmid has 3 EcoRI sites producing fragments of 5 kb, 3 kb, and 2 kb. Which band lies closest to the wells?</p>",
+          "ar": "<p>بلازميد حلقي طوله 10 kb قُطع إلى 5 و3 و2 kb. أي حزمة تكون الأقرب للآبار؟</p>"
+        },
+        "solution": {
+          "en": "<p>The largest fragment (5 kb) experiences the greatest friction in agarose gel and remains closest to the negative loading wells.</p>",
+          "ar": "<p>القطعة الأكبر (5 kb) تواجه أعلى مقاومة وتبقى الأقرب إلى آبار التحميل.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · lac Operon Operator Mutation",
+          "ar": "مثال محلول 6.3 · طفرة مشغّل أوبرون اللاكتوز"
+        },
+        "problem": {
+          "en": "<p>A mutation prevents the lac repressor from binding the operator. Predict enzyme expression with NO lactose present.</p>",
+          "ar": "<p>طفرة تمنع ارتباط كابح اللاكتوز بالمشغّل. توقع التعبير الجيني بغياب اللاكتوز.</p>"
+        },
+        "solution": {
+          "en": "<p>Because the repressor cannot block RNA polymerase, lac genes are transcribed constitutively (always ON) even without lactose.</p>",
+          "ar": "<p>لعدم قدرة الكابح على الإغلاق تُنسخ الجينات باستمرار حتى بغياب اللاكتوز.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · PCR Copy Count",
+          "ar": "مثال محلول 6.4 · حساب نسخ PCR"
+        },
+        "problem": {
+          "en": "<p>Starting from 1 target DNA duplex, how many copies exist after 10 PCR cycles?</p>",
+          "ar": "<p>بدءاً من نسخة DNA واحدة، كم نسخة تتكون بعد 10 دورات PCR؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(2^{10} = 1{,}024\\) double-stranded DNA copies.</p>",
+          "ar": "<p>\\(2^{10} = 1{,}024\\) نسخة DNA.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is the lagging strand synthesized discontinuously in Okazaki fragments?",
+          "ar": "لماذا تُبنى السلسلة المتأخرة بشكل متقطع كقطع أوكازاكي؟"
+        },
+        "solution": {
+          "en": "DNA polymerase can only add nucleotides to a free 3'-OH (\\(5'\\to 3'\\)), forcing synthesis away from the moving replication fork on the antiparallel template.",
+          "ar": "لأن بوليميراز DNA يبني بالاتجاه \\(5'\\to 3'\\) فقط مما يفرض البناء عكس اتجاه حركة شوكة التضاعف."
+        },
+        "hints": [
+          {
+            "en": "State polymerase 5'→3' rule.",
+            "ar": "اذكر قاعدة البناء 5'→3'."
+          },
+          {
+            "en": "Note antiparallel strands.",
+            "ar": "لاحظ تعاكس الشريطين."
+          },
+          {
+            "en": "Connect to fork motion.",
+            "ar": "اربطه باتجاه الشوكة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How can human cells make >100,000 proteins from only ~20,000 genes?",
+          "ar": "كيف تصنع خلايا الإنسان أكثر من 100,000 بروتين من 20,000 جين فقط؟"
+        },
+        "solution": {
+          "en": "Through alternative RNA splicing, which combines different subsets of exons from the same pre-mRNA into multiple mature mRNAs.",
+          "ar": "عبر التضفير البديل الذي يجمع توليفات مختلفة من الإكسونات لنفس الجين."
+        },
+        "hints": [
+          {
+            "en": "Recall eukaryotic RNA processing.",
+            "ar": "تذكر معالجة RNA في النواة."
+          },
+          {
+            "en": "Define alternative splicing.",
+            "ar": "عرّف التضفير البديل."
+          },
+          {
+            "en": "Link to multiple protein isoforms.",
+            "ar": "اربطه بتعدد البروتينات."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is a 3-base deletion less disruptive than a 1-base deletion?",
+          "ar": "لماذا يكون حذف 3 قواعد أقل تدميراً من حذف قاعدة واحدة؟"
+        },
+        "solution": {
+          "en": "Deleting 3 bases removes one single amino acid while preserving the downstream reading frame; deleting 1 base causes a frameshift scrambling every subsequent codon.",
+          "ar": "حذف 3 قواعد يزيل حمضاً أمينياً واحداً ويحفظ إطار القراءة، أما حذف قاعدة واحدة فيسبب إزاحة لكل الكودونات اللاحقة."
+        },
+        "hints": [
+          {
+            "en": "Recall triplet genetic code.",
+            "ar": "تذكر الشفرة الثلاثية."
+          },
+          {
+            "en": "Compare 3-base vs 1-base frame.",
+            "ar": "قارن أثرهما على إطار القراءة."
+          },
+          {
+            "en": "Contrast single loss vs frameshift.",
+            "ar": "قارن فقد حمض واحد بالإزاحة الكاملة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why do bacteria fail to translate an unmodified human gene containing introns?",
+          "ar": "لماذا تعجز البكتيريا عن ترجمة جين بشري غير معدل يحوي إنترونات؟"
+        },
+        "solution": {
+          "en": "Prokaryotes lack spliceosomes to excise introns, so biotech workflows insert intron-free cDNA made via reverse transcriptase.",
+          "ar": "تفتقر البكتيريا لأجسام التضفير لإزالة الإنترونات، لذا يُستخدم cDNA خالٍ من الإنترونات."
+        },
+        "hints": [
+          {
+            "en": "Check prokaryotic RNA processing.",
+            "ar": "تحقق من غياب التضفير في البكتيريا."
+          },
+          {
+            "en": "Explain intron interference.",
+            "ar": "اشرح تشويش الإنترونات."
+          },
+          {
+            "en": "Mention cDNA solution.",
+            "ar": "اذكر حل cDNA."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In what direction does a ribosome read mRNA during translation?",
+          "ar": "بأي اتجاه يقرأ الريبوسوم شريط mRNA أثناء الترجمة؟"
+        },
+        "solution": {
+          "en": "Ribosomes always read mRNA codons from \\(5'\\to 3'\\) while pairing antiparallel tRNA anticodons (\\(3'\\to 5'\\)).",
+          "ar": "يقرأ الريبوسوم الكودونات دائماً بالاتجاه \\(5'\\to 3'\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall mRNA polarity.",
+            "ar": "تذكر قطبية mRNA."
+          },
+          {
+            "en": "Link 5' cap to start codon.",
+            "ar": "اربط قبعة 5' بكودون البدء."
+          },
+          {
+            "en": "State 5'→3'.",
+            "ar": "اذكر 5'→3'."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Leading vs Lagging",
+              "ar": "الرائدة مقابل المتأخرة"
+            },
+            "value": {
+              "en": "Leading: continuous 5'→3'; Lagging: Okazaki fragments",
+              "ar": "الرائدة مستمرة والمتأخرة بقطع أوكازاكي"
+            }
+          },
+          {
+            "label": {
+              "en": "Histone Acetylation",
+              "ar": "أستلة الهستونات"
+            },
+            "value": {
+              "en": "Loosens chromatin → increases transcription",
+              "ar": "ترخي الكروماتين فتزيد النسخ"
+            }
+          },
+          {
+            "label": {
+              "en": "DNA Methylation",
+              "ar": "مثيلة DNA"
+            },
+            "value": {
+              "en": "Condenses chromatin → decreases transcription",
+              "ar": "تكثف الكروماتين فتثبط النسخ"
+            }
+          },
+          {
+            "label": {
+              "en": "Gel Electrophoresis",
+              "ar": "الفصل الكهربائي للهلام"
+            },
+            "value": {
+              "en": "DNA (-) moves to (+); smaller fragments travel farthest",
+              "ar": "القطع الأصغر تتحرك أسرع نحو القطب الموجب"
+            }
+          },
+          {
+            "label": {
+              "en": "pGLO Transformation",
+              "ar": "التحول البكتيري بالبلازميد"
+            },
+            "value": {
+              "en": "AmpR confers ampicillin resistance; GFP glows with arabinose",
+              "ar": "يمنح البلازميد مقاومة الأمبيسلين وتوهج GFP مع الأرابينوز"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. Evolution & HW",
+            "chapterId": "apbio-u7",
+            "trackId": "apbio"
+          },
+          {
+            "label": "5. Heredity & χ²",
+            "chapterId": "apbio-u5",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 6 · Gene Expression and Regulation"
+    ],
+    "enabled": true
+  }
+}

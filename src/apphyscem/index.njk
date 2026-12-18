@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: apphyscem
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/apphyscem/"
+enAltPath: "/apphyscem/"
+arAltPath: "/ar/apphyscem/"
+title: "AP Physics C: Electricity & Magnetism (Calculus-Based) · 2025–2026 CED Syllabus & Bank · ClipSAT"
+description: "Master AP Physics C: E&M with 8 calculus-based bilingual chapters, interactive E&M labs, 1,344+ verified MCQs & FRQs, equations sheet, and 20 full exams."
+keywords: "AP Physics C E&M, Electricity and Magnetism, College Board 2025 CED, Gauss Law, Biot-Savart, Ampere Law, Faraday Law, RC RL LC Circuits, Maxwell Equations"
+---
+{% set trackData = migratedContent.apphyscem %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'apphyscem-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🧲' %}
+{% set testGeneratorId = 'apphyscem-testgen' %}
+{% set downloadsId = 'apphyscem-downloads' %}
+<main id="view-apphyscem" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'apphyscem-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'apphyscem-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

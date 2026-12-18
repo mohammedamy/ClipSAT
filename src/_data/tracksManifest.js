@@ -29,7 +29,7 @@ const CATEGORY_META = {
   },
   ap: {
     id: 'ap',
-    tracks: ['apab', 'apbc', 'appc', 'apstats'],
+    tracks: ['apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'],
   },
   ukCamEdx: {
     id: 'igcse-edexcel',
@@ -241,7 +241,7 @@ function computeTracksManifest(rootDir = ROOT_DEFAULT) {
       ib: 8, // ibsl, ibhl + 6 IB pathway hubs
       core: 5, // calculus, algebra, alg2, geo, precalc
       univ: 4, // linalg, mvc, odes, mathai
-      ap: 4, // apab, apbc, appc, apstats
+      ap: 10, // apab, apbc, appc, apstats, apchem, apbio, apphys1, apphys2, apphyscm, apphyscem
       intl: 24, // 16 igcseEdexcel + 8 ib
     },
     navTree: NAV_TREE_DATA,

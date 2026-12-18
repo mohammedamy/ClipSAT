@@ -1,0 +1,600 @@
+{
+  "id": "apphyscm-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Universal Gravitation, Orbits & AP Calculus FRQ Synthesis",
+    "ar": "الجاذبية الكونية والمدارات والأسئلة المقالية بالتفاضل"
+  },
+  "railLabel": {
+    "en": "8. Orbits & Shell Thm",
+    "ar": "8. المدارات ومبرهنة القشرة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "Gravitation & FRQ",
+      "Synthesis",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Synthesizes Newton’s Shell Theorem (\\(g_{\\text{inside}} \\propto r\\), gravitational SHM tunnel through a planet), exact orbital energy \\(E = -\\frac{GMm}{2r}\\), escape speed \\(\\sqrt{2GM/R}\\), Kepler’s three laws, elliptical Hohmann transfers, and calculus-based AP Lab FRQs.</p>",
+          "ar": "<p>تجمع الوحدة الثامنة مبرهنة القشرة لنيوتن ونفق الجاذبية التوافقي وطاقة المدار الكلية وسرعة الإفلات وقوانين كبلر الثلاثة والانتقالات المدارية والأسئلة المقالية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Shell Theorem, Orbital Energy & Escape Velocity",
+          "ar": "تعريف · مبرهنة القشرة وطاقة المدار وسرعة الإفلات"
+        },
+        "body": {
+          "en": "Inside a uniform sphere of radius \\(R\\): \\(g(r) = \\frac{GM}{R^3}r\\); outside: \\(g(r) = \\frac{GM}{r^2}\\). Circular orbit: \\(K = \\frac{GMm}{2r}\\), \\(U = -\\frac{GMm}{r}\\), \\(E = -\\frac{GMm}{2r}\\). Escape velocity (\\(E=0\\)): \\(v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}\\).",
+          "ar": "داخل كرة منتظمة يزداد \\(g\\) خطياً مع r وخارجها يتناقص مع \\(1/r^2\\)؛ الطاقة المدارية \\(-GMm/(2r)\\) وسرعة الإفلات \\(\\sqrt{2GM/R}\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Gravitational Field g(r) Inside (∝ r) & Outside (∝ 1/r²) Planet (R=2)",
+          "xl": [
+            0,
+            8
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "fns": [
+            {
+              "expr": "x<=2 ? 5*x : 40/(x*x)",
+              "color": "#ea580c"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              10
+            ],
+            [
+              4,
+              2.5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "By Newton’s Shell Theorem, enclosed mass M_enc = M(r/R)³ produces a linear restoring field inside a uniform planet and inverse-square field outside.",
+          "ar": "بمبرهنة القشرة يتناسب المجال خطياً داخل الكوكب وعكسياً مع مربع المسافة خارجه."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Kepler’s Third Law for circular or elliptical orbits of semi-major axis \\(a\\) derives directly from \\(GMm/r^2 = m(4\\pi^2/T^2)r\\): \\(T^2 = \\frac{4\\pi^2}{GM}a^3\\).</p>",
+          "ar": "<p>قانون كبلر الثالث \\(T^2 = \\frac{4\\pi^2}{GM}a^3\\) يتيح استخراج كتلة النجم المركزي مباشرة من ميل رسم \\(T^2\\) مقابل \\(a^3\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Virial Theorem & Counter-Intuitive Atmospheric Drag Paradox",
+          "ar": "مبرهنة فيريال ومفارقة مقاومة الغلاف الجوي للأقمار"
+        },
+        "body": {
+          "en": "<p>Because \\(E = -K = \\frac{1}{2}U\\) in circular orbit, light atmospheric drag removes total energy \\(E\\) (making \\(E\\) MORE negative), pulling the satellite to a SMALLER radius \\(r\\) where orbital speed \\(v = \\sqrt{GM/r}\\) actually INCREASES!</p>",
+          "ar": "<p>لأن الطاقة الكلية سالبة وتساوي سالب الحركية، فإن فقد الطاقة بمقاومة الهواء يخفض نصف قطر المدار فتزداد سرعة القمر الصناعي!</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Kepler Orbit & Escape Speed Lab",
+          "ar": "مختبر مدارات كبلر وسرعة الإفلات"
+        },
+        "canvasId": "apphyscmU8Canvas",
+        "ariaLabel": {
+          "en": "Interactive orbital mechanics energy velocity and Kepler period simulator",
+          "ar": "محاكي تفاعلي لطاقة المدار وسرعة الإفلات وقانون كبلر الثالث"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU8DataBtn",
+          "panelId": "apphyscmU8DataPanel",
+          "descId": "apphyscmU8DataDesc",
+          "rowsId": "apphyscmU8DataRows",
+          "caption": {
+            "en": "Orbital radius r/R, circular speed v_orb, escape speed v_esc, and Kepler period ratio",
+            "ar": "نصف قطر المدار والسرعة المدارية وسرعة الإفلات ونسبة الزمن الدوري"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU8R",
+            "label": {
+              "en": "Orbit Radius r / R_E",
+              "ar": "نصف قطر المدار r/R"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "apphyscmU8RVal",
+            "valueDisplay": "2.0 R_E",
+            "ariaLabel": {
+              "en": "Orbit Radius r / R_E",
+              "ar": "نصف قطر المدار r/R"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU8Vorb",
+            "label": {
+              "en": "Circular Speed v_orb",
+              "ar": "السرعة المدارية"
+            },
+            "value": "5.59 km/s"
+          },
+          {
+            "id": "apphyscmU8Vesc",
+            "label": {
+              "en": "Local Escape Speed",
+              "ar": "سرعة الإفلات المحلية"
+            },
+            "value": "7.91 km/s"
+          },
+          {
+            "id": "apphyscmU8T",
+            "label": {
+              "en": "Period Ratio T / T_0",
+              "ar": "نسبة الزمن الدوري"
+            },
+            "value": "2.83×"
+          }
+        ],
+        "note": {
+          "en": "At ANY radius r, local escape speed is ALWAYS exactly √2 × circular orbital speed (v_esc = √2 v_orb)!",
+          "ar": "عند أي نصف قطر تساوي سرعة الإفلات دائماً \\(\\sqrt{2}\\) مضروبة في السرعة المدارية الدائرية!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Circular Orbit Energy Balance (Units of GMm/2r)",
+          "bars": [
+            {
+              "label": "Kinetic (+1)",
+              "value": 1
+            },
+            {
+              "label": "Total E (-1)",
+              "value": -1
+            },
+            {
+              "label": "Potential (-2)",
+              "value": -2
+            }
+          ]
+        },
+        "caption": {
+          "en": "Bound orbits ALWAYS have negative total energy E = -GMm/(2a); E = 0 is parabolic escape and E > 0 is hyperbolic.",
+          "ar": "المدارات المقيدة طاقتها الكلية سالبة دائماً، وعند E=0 يتحقق الإفلات."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A straight frictionless tunnel bored through the center of a uniform planet experiences restoring gravity \\(F_r = -(GMm/R^3)r\\)—exact SHM with period \\(T = 2\\pi\\sqrt{R^3/(GM)} = 2\\pi\\sqrt{R/g}\\), identical to a surface grazing satellite (~84 min on Earth)!</p>",
+          "ar": "<p>جسم يُسقط في نفق مستقيم يمر بمركز كوكب منتظم يتذبذب بحركة توافقية بسيطة زمنها الدوري مطابق تماماً لزمن دوران قمر ملاصق للسطح (~84 دقيقة على الأرض)!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Elliptical Orbits Conserve BOTH E and L, NOT Circular Speed Formula",
+          "ar": "خطأ شائع · المدارات الإهليلجية تحفظ الطاقة والزخم الزاوي معاً ولا تتبع v = √(GM/r)"
+        },
+        "body": {
+          "en": "<p>For an elliptical orbit between periapsis \\(r_p\\) and apoapsis \\(r_a\\), solve the coupled pair \\(r_p v_p = r_a v_a\\) AND \\(\\frac{1}{2}v_p^2 - \\frac{GM}{r_p} = \\frac{1}{2}v_a^2 - \\frac{GM}{r_a}\\)!</p>",
+          "ar": "<p>للمدار الإهليلجي احل معادلتي حفظ الزخم الزاوي وحفظ الطاقة معاً عند الحضيض والأوج!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Integral Proof of Gravitational Potential Energy",
+          "ar": "برهان طاقة الوضع الجاذبية بالتكامل"
+        },
+        "body": {
+          "en": "<p>\\(U(r) - U(\\infty) = -\\int_\\infty^r \\left(-\\frac{GMm}{r'^2}\\right)dr' = -\\frac{GMm}{r}\\).</p>",
+          "ar": "<p>بتكامل قوة الجاذبية من اللانهاية حتى r نحصل على \\(U(r) = -GMm/r\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Energy Needed to Raise an Orbit From r1 to r2",
+          "ar": "استراتيجية · الطاقة اللازمة لرفع مدار من r1 إلى r2"
+        },
+        "body": {
+          "en": "<p>Compute \\(\\Delta E = E_2 - E_1 = \\frac{GMm}{2}\\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)\\)—never forget the factor of \\(\\frac{1}{2}\\) because kinetic energy drops while potential energy rises!</p>",
+          "ar": "<p>لا تنسَ عامل النصف \\(\\frac{1}{2}\\) لأن رفع المدار يرفع طاقة الوضع لكنه يخفض الطاقة الحركية.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Gravitational Mechanics Master Formulas",
+          "ar": "القوانين الشاملة للجاذبية والمدارات"
+        },
+        "columns": [
+          {
+            "en": "Quantity",
+            "ar": "الكمية"
+          },
+          {
+            "en": "Formula",
+            "ar": "القانون"
+          },
+          {
+            "en": "Validity",
+            "ar": "نطاق الصلاحية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Inside Uniform Planet",
+              "ar": "داخل كوكب منتظم"
+            },
+            {
+              "en": "g(r) = (GM/R³) r",
+              "ar": "تناسب خطي مع r"
+            },
+            {
+              "en": "r ≤ R (hollow cavity = 0)",
+              "ar": "r ≤ R"
+            }
+          ],
+          [
+            {
+              "en": "Circular Speed",
+              "ar": "سرعة المدار الدائري"
+            },
+            {
+              "en": "v = √(GM / r)",
+              "ar": "√(GM/r)"
+            },
+            {
+              "en": "Circular orbit only",
+              "ar": "دائري فقط"
+            }
+          ],
+          [
+            {
+              "en": "Escape Speed",
+              "ar": "سرعة الإفلات"
+            },
+            {
+              "en": "v_esc = √(2GM / R)",
+              "ar": "√(2GM/R)"
+            },
+            {
+              "en": "Independent of launch angle",
+              "ar": "مستقل عن الزاوية"
+            }
+          ],
+          [
+            {
+              "en": "Kepler 3rd Law",
+              "ar": "قانون كبلر الثالث"
+            },
+            {
+              "en": "T² = (4π²/GM) a³",
+              "ar": "T² ∝ a³"
+            },
+            {
+              "en": "All closed orbits",
+              "ar": "دائرية وإهليلجية"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · Kepler Period Ratio",
+          "ar": "مثال محلول 8.1 · نسبة الزمن الدوري بقانون كبلر"
+        },
+        "problem": {
+          "en": "<p>Satellite A orbits at radius \\(R\\) with period 2.0 h. Find the period of Satellite B orbiting at \\(4R\\).</p>",
+          "ar": "<p>قمر صناعي على نصف قطر R زمنه الدوري 2.0 ساعة. ما الزمن الدوري لقمر على 4R؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(T_B / T_A = (4/1)^{3/2} = 8 \\Rightarrow T_B = 16.0\\,\\text{h}\\).</p>",
+          "ar": "<p>\\(T_B = 2.0 \\times 4^{3/2} = 16.0\\,\\text{h}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Energy to Lift Satellite to 3R",
+          "ar": "مثال محلول 8.2 · طاقة رفع قمر صناعي من R إلى 3R"
+        },
+        "problem": {
+          "en": "<p>Express the minimum work required to move a satellite of mass \\(m\\) from circular orbit \\(R\\) to circular orbit \\(3R\\).</p>",
+          "ar": "<p>احسب أقل شغل لنقل قمر صناعي من مدار دائري R إلى مدار 3R.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(W = E_f - E_i = -\\frac{GMm}{6R} - \\left(-\\frac{GMm}{2R}\\right) = +\\frac{GMm}{3R}\\).</p>",
+          "ar": "<p>\\(W = \\frac{GMm}{2R} - \\frac{GMm}{6R} = \\frac{GMm}{3R}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Maximum Height of Vertical Rocket",
+          "ar": "مثال محلول 8.3 · أقصى ارتفاع لصاروخ رأسي بدون إهمال تغير g"
+        },
+        "problem": {
+          "en": "<p>A rocket launches vertically from Earth’s surface at \\(v_0 = \\sqrt{GM/R}\\). Find maximum distance from Earth’s center.</p>",
+          "ar": "<p>أُطلق صاروخ رأسياً بسرعة \\(\\sqrt{GM/R}\\). أوجد أقصى بعد عن مركز الأرض.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\frac{1}{2}m(GM/R) - \\frac{GMm}{R} = -\\frac{GMm}{r_{\\max}} \\Rightarrow -\\frac{1}{2R} = -\\frac{1}{r_{\\max}} \\Rightarrow r_{\\max} = 2R\\).</p>",
+          "ar": "<p>من حفظ الطاقة \\(r_{\\max} = 2R\\) أي ارتفاع R فوق السطح.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · Gravity Inside Uniform Planet",
+          "ar": "مثال محلول 8.4 · الجاذبية داخل كوكب منتظم"
+        },
+        "problem": {
+          "en": "<p>At depth \\(R/2\\) below the surface of a uniform planet of surface gravity \\(g_0\\), what is \\(g\\)?</p>",
+          "ar": "<p>على عمق نصف نصف القطر داخل كوكب منتظم، ما قيمة التسارع الجاذبي؟</p>"
+        },
+        "solution": {
+          "en": "<p>At \\(r = R/2\\), linear shell scaling gives \\(g = (r/R)g_0 = 0.5\\,g_0\\).</p>",
+          "ar": "<p>بالتناسب الخطي يكون \\(g = 0.5\\,g_0\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the gravitational field inside a hollow spherical shell of mass \\(M\\) and radius \\(R\\)?",
+          "ar": "ما شدة مجال الجاذبية داخل قشرة كروية مجوفة؟"
+        },
+        "solution": {
+          "en": "Zero everywhere inside the hollow cavity by Newton’s Shell Theorem.",
+          "ar": "صفر في كل نقطة داخل التجويف بمبرهنة القشرة."
+        },
+        "hints": [
+          {
+            "en": "Invoke Newton Shell Theorem.",
+            "ar": "استحضر مبرهنة القشرة."
+          },
+          {
+            "en": "Enclosed mass is 0.",
+            "ar": "الكتلة المحصورة صفر."
+          },
+          {
+            "en": "Field is zero everywhere inside.",
+            "ar": "المجال صفر بالداخل."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a satellite in circular orbit has kinetic energy \\(K = 5.0\\,\\text{GJ}\\), find its potential energy \\(U\\) and total energy \\(E\\).",
+          "ar": "قمر صناعي طاقته الحركية 5.0 GJ في مدار دائري. أوجد طاقة وضعه وطاقته الكلية."
+        },
+        "solution": {
+          "en": "By virial theorem, \\(U = -2K = -10.0\\,\\text{GJ}\\) and \\(E = -K = -5.0\\,\\text{GJ}\\).",
+          "ar": "\\(U = -10.0\\,\\text{GJ}\\) و\\(E = -5.0\\,\\text{GJ}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall U = -2K.",
+            "ar": "تذكر U = -2K."
+          },
+          {
+            "en": "Recall E = -K.",
+            "ar": "تذكر E = -K."
+          },
+          {
+            "en": "Compute -10 GJ and -5 GJ.",
+            "ar": "الناتج -10 و-5 GJ."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Planet Y has 2× Earth’s mass and 2× Earth’s radius. Compare its escape velocity to Earth’s.",
+          "ar": "كوكب كتلته ضعف الأرض ونصف قطره ضعف الأرض. قارن سرعة إفلاته بالأرض."
+        },
+        "solution": {
+          "en": "\\(v_{\\text{esc}} = \\sqrt{2G(2M)/(2R)} = \\sqrt{2GM/R}\\) — IDENTICAL to Earth’s!",
+          "ar": "مطابقة تماماً لسرعة الإفلات من الأرض!"
+        },
+        "hints": [
+          {
+            "en": "Write sqrt(2GM/R).",
+            "ar": "اكتب قانون سرعة الإفلات."
+          },
+          {
+            "en": "Cancel 2M / 2R.",
+            "ar": "اختصر 2 من البسط والمقام."
+          },
+          {
+            "en": "Unchanged.",
+            "ar": "متطابقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A planet orbits in an ellipse with \\(r_p = 2\\,\\text{AU}\\) and \\(r_a = 6\\,\\text{AU}\\). Find its semi-major axis \\(a\\) and speed ratio \\(v_p/v_a\\).",
+          "ar": "كوكب مداره الإهليلجي حضيضه 2 AU وأوجه 6 AU. أوجد نصف المحور الأكبر ونسبة السرعتين."
+        },
+        "solution": {
+          "en": "\\(a = (2+6)/2 = 4\\,\\text{AU}\\); by angular momentum conservation, \\(v_p/v_a = r_a/r_p = 6/2 = 3\\).",
+          "ar": "نصف المحور الأكبر 4 AU ونسبة السرعتين 3."
+        },
+        "hints": [
+          {
+            "en": "a = (rp + ra)/2 = 4.",
+            "ar": "متوسط الحضيض والأوج 4."
+          },
+          {
+            "en": "L = mrv -> vp/va = ra/rp.",
+            "ar": "احفظ الزخم الزاوي."
+          },
+          {
+            "en": "Ratio = 3.",
+            "ar": "النسبة 3."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does the slope of \\(T^2\\) vs \\(r^3\\) yield central star mass \\(M\\)?",
+          "ar": "كيف يُستخرج كتلة النجم المركزي M من ميل رسم T² مقابل r³؟"
+        },
+        "solution": {
+          "en": "Since \\(T^2 = \\frac{4\\pi^2}{GM}r^3\\), slope \\(m = 4\\pi^2/(GM) \\Rightarrow M = 4\\pi^2/(G\\cdot\\text{slope})\\).",
+          "ar": "الميل يساوي \\(4\\pi^2/(GM)\\) ومنه \\(M = 4\\pi^2/(G\\cdot\\text{slope})\\)."
+        },
+        "hints": [
+          {
+            "en": "Write Kepler 3rd Law.",
+            "ar": "اكتب كبلر الثالث."
+          },
+          {
+            "en": "Identify slope = 4π²/(GM).",
+            "ar": "حدد الميل."
+          },
+          {
+            "en": "Solve for M.",
+            "ar": "استخرج M."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Shell Theorem Inside",
+              "ar": "مبرهنة القشرة بالداخل"
+            },
+            "value": {
+              "en": "Hollow shell: \\(g = 0\\); solid sphere: \\(g \\propto r\\)",
+              "ar": "داخل قشرة مجوفة صفر، وداخل كرة مصمتة خطي"
+            }
+          },
+          {
+            "label": {
+              "en": "Total Orbit Energy",
+              "ar": "طاقة المدار الكلية"
+            },
+            "value": {
+              "en": "\\(E = -GMm / (2a)\\)",
+              "ar": "\\(E = -GMm/(2a)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Escape Speed",
+              "ar": "سرعة الإفلات"
+            },
+            "value": {
+              "en": "\\(v_{\\text{esc}} = \\sqrt{2GM/R} = \\sqrt{2}\\,v_{\\text{orb}}\\)",
+              "ar": "\\(v_{\\text{esc}} = \\sqrt{2GM/R}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Kepler 3rd Law",
+              "ar": "كبلر الثالث"
+            },
+            "value": {
+              "en": "\\(T^2 = (4\\pi^2/(GM))a^3\\)",
+              "ar": "\\(T^2 = (4\\pi^2/GM)a^3\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Planet Tunnel SHM",
+              "ar": "نفق الكوكب التوافقي"
+            },
+            "value": {
+              "en": "\\(T = 2\\pi\\sqrt{R/g}\\) (matches low orbit!)",
+              "ar": "\\(T = 2\\pi\\sqrt{R/g}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Calculus Kinematics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "7. SHM ODE & Pendulums",
+            "chapterId": "apphyscm-u7",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8 · Universal Gravitation and Orbits (Calculus)"
+    ],
+    "enabled": true
+  }
+}

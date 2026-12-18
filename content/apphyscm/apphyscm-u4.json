@@ -1,0 +1,605 @@
+{
+  "id": "apphyscm-u4",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Impulse Integrals & Continuous Center of Mass",
+    "ar": "تكامل الدفع ومركز الكتلة المتصل والتصادمات"
+  },
+  "railLabel": {
+    "en": "4. Impulse & COM ∫",
+    "ar": "4. الدفع ومركز الكتلة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 4",
+      "10–15%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 4 formulates Newton’s second law as \\(\\vec{F} = d\\vec{p}/dt\\), computes impulse via \\(\\vec{J} = \\int \\vec{F}(t)\\,dt\\), locates continuous center of mass using \\(x_{\\text{cm}} = \\frac{1}{M}\\int x\\,dm\\), and analyzes 1D/2D collisions and rocket/variable-mass systems.</p>",
+          "ar": "<p>تصوغ الوحدة الرابعة نيوتن الثاني كـ \\(d\\vec{p}/dt\\) وتحسب الدفع بتكامل القوة مع الزمن وتحدد مركز الكتلة للأجسام المتصلة بالتكامل وتحلل التصادمات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Continuous Center of Mass & Impulse Integral",
+          "ar": "تعريف · مركز الكتلة المتصل وتكامل الدفع"
+        },
+        "body": {
+          "en": "\\(\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\Delta\\vec{p}\\). For a non-uniform rod of linear density \\(\\lambda(x)\\): \\(M = \\int_0^L \\lambda(x)\\,dx\\) and \\(x_{\\text{cm}} = \\frac{\\int_0^L x\\,\\lambda(x)\\,dx}{\\int_0^L \\lambda(x)\\,dx}\\).",
+          "ar": "الدفع تكامل القوة بالنسبة للزمن، ومركز الكتلة لقضيب غير منتظم يساوي \\(\\int x\\lambda(x)dx / \\int \\lambda(x)dx\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Linear Density λ(x) = 2x Along Rod [0, 3 m] → x_cm = (2/3)L = 2.0 m",
+          "xl": [
+            0,
+            3.2
+          ],
+          "yl": [
+            0,
+            6.5
+          ],
+          "fns": [
+            {
+              "expr": "2*x",
+              "color": "#ea580c"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "caption": {
+          "en": "When density increases linearly from 0 at the left end to λ_max at L, center of mass shifts to (2/3)L.",
+          "ar": "عندما تزداد الكثافة خطياً من الصفر عند الطرف الأيسر ينزاح مركز الكتلة إلى ثلثي الطول (2/3)L."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Even when external forces act on a multi-body system, the center of mass accelerates purely as a point particle of total mass \\(M\\): \\(\\sum \\vec{F}_{\\text{ext}} = M\\vec{a}_{\\text{cm}}\\).</p>",
+          "ar": "<p>يتسارع مركز كتلة أي نظام كما لو كانت كل الكتلة مركزة فيه تحت تأثير القوى الخارجية فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "General 1D Elastic Collision Formula & COM Frame",
+          "ar": "صيغة التصادم المرن العام وإطار مركز الكتلة"
+        },
+        "body": {
+          "en": "<p>In an elastic 1D collision with target \\(m_2\\) initially at rest: \\(v_{1f} = \\frac{m_1 - m_2}{m_1 + m_2}v_0\\) and \\(v_{2f} = \\frac{2m_1}{m_1 + m_2}v_0\\). Relative velocity reverses sign identically!</p>",
+          "ar": "<p>في التصادم المرن مع هدف ساكن ينعكس مقدار السرعة النسبية تماماً وتُحسب السرعتان النهائيتان بدقة من نسب الكتلتين.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Non-Uniform Rod COM & Impulse Lab",
+          "ar": "مختبر تكامل مركز الكتلة والدفع التفاعلي"
+        },
+        "canvasId": "apphyscmU4Canvas",
+        "ariaLabel": {
+          "en": "Interactive continuous center of mass power-law density integral simulator",
+          "ar": "محاكي تفاعلي لتكامل مركز الكتلة لقضيب بكثافة أسّية متغيرة"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU4DataBtn",
+          "panelId": "apphyscmU4DataPanel",
+          "descId": "apphyscmU4DataDesc",
+          "rowsId": "apphyscmU4DataRows",
+          "caption": {
+            "en": "Density power n in λ(x)=c x^n, rod length L, and exact x_cm / L ratio",
+            "ar": "أس الكثافة n وطول القضيب L ونسبة موضع مركز الكتلة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU4N",
+            "label": {
+              "en": "Density Power n (λ∝xⁿ)",
+              "ar": "أس الكثافة n"
+            },
+            "min": 0,
+            "max": 4,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apphyscmU4NVal",
+            "valueDisplay": "n = 1 (Linear)",
+            "ariaLabel": {
+              "en": "Density Power n (λ∝xⁿ)",
+              "ar": "أس الكثافة n"
+            }
+          },
+          {
+            "id": "apphyscmU4L",
+            "label": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L (m)"
+            },
+            "min": 1,
+            "max": 6,
+            "value": 3,
+            "step": 0.5,
+            "valueDisplayId": "apphyscmU4LVal",
+            "valueDisplay": "3.0 m",
+            "ariaLabel": {
+              "en": "Rod Length L (m)",
+              "ar": "طول القضيب L (m)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU4Frac",
+            "label": {
+              "en": "Ratio x_cm / L",
+              "ar": "النسبة x_cm / L"
+            },
+            "value": "0.667 (2/3)"
+          },
+          {
+            "id": "apphyscmU4Xcm",
+            "label": {
+              "en": "Exact x_cm (m)",
+              "ar": "مركز الكتلة x_cm"
+            },
+            "value": "2.00 m"
+          },
+          {
+            "id": "apphyscmU4Form",
+            "label": {
+              "en": "Closed Formula",
+              "ar": "الصيغة المغلقة"
+            },
+            "value": "(n+1)/(n+2) L"
+          }
+        ],
+        "note": {
+          "en": "Verify the universal calculus result: for λ(x) = c xⁿ on [0, L], x_cm = ((n+1)/(n+2)) L!",
+          "ar": "تحقق من النتيجة التكاملية العامة: عندما \\(\\lambda(x) = c x^n\\) يكون \\(x_{\\text{cm}} = \\frac{n+1}{n+2}L\\)!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Sinusoidal Force Pulse F(t) = 50 sin(πt) on [0, 1 s]",
+          "xl": [
+            0,
+            1.1
+          ],
+          "yl": [
+            0,
+            55
+          ],
+          "fns": [
+            {
+              "expr": "50*Math.sin(Math.PI*x)",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              0.5,
+              50
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Integrating half-sine impulse from 0 to 1 s gives J = 50(2/π) = 31.8 N·s.",
+          "ar": "تكامل نبضة جيبية من 0 إلى 1 s يعطي دفعاً 31.8 N·s."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When a person walks from one end of a frictionless boat on calm water to the other, the boat shifts backward so that the combined system’s center of mass stays stationary (\\(m_p \\Delta x_p + m_b \\Delta x_b = 0\\)).</p>",
+          "ar": "<p>عندما يمشي شخص داخل قارب عائم بلا احتكاك يتحرك القارب للخلف بحيث يبقى مركز الكتلة الكلي ساكناً تماماً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting to Compute Total Mass M = ∫ dm Before Dividing",
+          "ar": "خطأ شائع · نسيان حساب الكتلة الكلية M = ∫ dm قبل القسمة"
+        },
+        "body": {
+          "en": "<p>For a variable-density rod, \\(M \\ne \\lambda(L) L\\)! Always integrate BOTH the denominator \\(M = \\int \\lambda(x)\\,dx\\) and numerator \\(\\int x\\lambda(x)\\,dx\\).</p>",
+          "ar": "<p>للقضيب غير المنتظم يجب تكامل المقام لحساب الكتلة الكلية \\(\\int \\lambda(x)dx\\) قبل القسمة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Proof of x_cm for λ(x) = c xⁿ",
+          "ar": "برهان مركز الكتلة لكثافة أسّية"
+        },
+        "body": {
+          "en": "<p>\\(M = c\\int_0^L x^n\\,dx = \\frac{cL^{n+1}}{n+1}\\), \\(\\int_0^L x\\,dm = c\\int_0^L x^{n+1}\\,dx = \\frac{cL^{n+2}}{n+2}\\), so ratio \\(x_{\\text{cm}} = \\frac{n+1}{n+2}L\\).</p>",
+          "ar": "<p>بقسمة تكامل البسط على تكامل المقام يختصر الثابت c وينتج \\(\\frac{n+1}{n+2}L\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Center-of-Mass Energy Decomposition",
+          "ar": "استراتيجية · تفكيك الطاقة الحركية في التصادمات"
+        },
+        "body": {
+          "en": "<p>In any 2-body sticky collision, maximum energy lost is the KE relative to the COM frame; kinetic energy of the COM \\(\\frac{1}{2}(m_1+m_2)v_{\\text{cm}}^2\\) can NEVER be lost in an isolated collision!</p>",
+          "ar": "<p>لا يمكن فقد الطاقة الحركية لمركز الكتلة أبداً في تصادم معزول.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Common Continuous COM Results",
+          "ar": "مواقع مركز الكتلة لأجسام متصلة شائعة"
+        },
+        "columns": [
+          {
+            "en": "Object",
+            "ar": "الجسم"
+          },
+          {
+            "en": "Density / Shape",
+            "ar": "الكثافة / الشكل"
+          },
+          {
+            "en": "x_cm",
+            "ar": "مركز الكتلة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Uniform Rod",
+              "ar": "قضيب منتظم"
+            },
+            {
+              "en": "λ = const",
+              "ar": "كثافة ثابتة"
+            },
+            {
+              "en": "L / 2",
+              "ar": "L / 2"
+            }
+          ],
+          [
+            {
+              "en": "Linear-Density Rod",
+              "ar": "قضيب خطي الكثافة"
+            },
+            {
+              "en": "λ = c x",
+              "ar": "λ = c x"
+            },
+            {
+              "en": "(2/3) L",
+              "ar": "(2/3) L"
+            }
+          ],
+          [
+            {
+              "en": "Quadratic-Density Rod",
+              "ar": "قضيب تربيعي الكثافة"
+            },
+            {
+              "en": "λ = c x²",
+              "ar": "λ = c x²"
+            },
+            {
+              "en": "(3/4) L",
+              "ar": "(3/4) L"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 · Integrating Non-Uniform Rod COM",
+          "ar": "مثال محلول 4.1 · تكامل مركز كتلة قضيب غير منتظم"
+        },
+        "problem": {
+          "en": "<p>A 2.0 m rod has linear density \\(\\lambda(x) = 3x^2\\,\\text{kg/m}\\). Find total mass and \\(x_{\\text{cm}}\\).</p>",
+          "ar": "<p>قضيب طوله 2.0 m كثافته \\(\\lambda(x) = 3x^2\\). أوجد كتلته الكلية ومركز كتلته.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(M = \\int_0^2 3x^2\\,dx = 8.0\\,\\text{kg}\\); \\(\\int_0^2 3x^3\\,dx = 12\\,\\text{kg}\\cdot\\text{m} \\Rightarrow x_{\\text{cm}} = 12/8 = 1.50\\,\\text{m}\\) (= 3/4 L).</p>",
+          "ar": "<p>الكتلة 8.0 kg ومركز الكتلة 1.50 m (= 3/4 الطول).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 · Polynomial Force Pulse Impulse",
+          "ar": "مثال محلول 4.2 · دفع نبضة قوة متعددة الحدود"
+        },
+        "problem": {
+          "en": "<p>A 2 kg block at rest experiences \\(F(t) = 12t - 3t^2\\) from \\(t=0\\) to \\(t=4\\,\\text{s}\\). Find final velocity.</p>",
+          "ar": "<p>كتلة 2 kg ساكنة تتعرض لقوة \\(F(t) = 12t - 3t^2\\) حتى 4 s. أوجد سرعتها النهائية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(J = \\int_0^4 (12t - 3t^2)\\,dt = [6t^2 - t^3]_0^4 = 96 - 64 = 32\\,\\text{N}\\cdot\\text{s} \\Rightarrow v_f = 32/2 = 16\\,\\text{m/s}\\).</p>",
+          "ar": "<p>الدفع 32 N·s وبقسمته على 2 kg تصبح السرعة 16 m/s.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 · Light Ball Hits Heavy Wall Elastically",
+          "ar": "مثال محلول 4.3 · تصادم مرن بين كرة خفيفة وثقيلة"
+        },
+        "problem": {
+          "en": "<p>A 1 kg ball at 10 m/s strikes a stationary 3 kg ball elastically. Find both final velocities.</p>",
+          "ar": "<p>كرة 1 kg بسرعة 10 m/s تصطدم بمرونة بكرة ساكنة 3 kg. أوجد السرعتين النهائيتين.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v_{1f} = \\frac{1-3}{4}(10) = -5.0\\,\\text{m/s}\\); \\(v_{2f} = \\frac{2(1)}{4}(10) = +5.0\\,\\text{m/s}\\).</p>",
+          "ar": "<p>ترتد الأولى بسرعة -5.0 m/s وتنطلق الثانية بسرعة +5.0 m/s.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 · Boat Shift on Calm Water",
+          "ar": "مثال محلول 4.4 · إزاحة القارب بحفظ مركز الكتلة"
+        },
+        "problem": {
+          "en": "<p>A 60 kg person walks 4.0 m right along a 180 kg boat on frictionless water. How far does the boat move?</p>",
+          "ar": "<p>يمشي شخص 60 kg مسافة 4.0 m يميناً داخل قارب 180 kg. كم يتحرك القارب؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(60(4.0 - d) = 180 d \\Rightarrow 240 = 240 d \\Rightarrow d = 1.0\\,\\text{m}\\) left.</p>",
+          "ar": "<p>يتحرك القارب 1.0 m يساراً للحفاظ على ثبات مركز الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(x_{\\text{cm}}\\) of a 4.0 m rod with \\(\\lambda(x) = 5x\\).",
+          "ar": "أوجد مركز كتلة قضيب طوله 4.0 m كثافته \\(\\lambda(x) = 5x\\)."
+        },
+        "solution": {
+          "en": "For \\(n = 1\\), \\(x_{\\text{cm}} = \\frac{2}{3}L = \\frac{8}{3} = 2.67\\,\\text{m}\\).",
+          "ar": "\\(x_{\\text{cm}} = (2/3)(4.0) = 2.67\\,\\text{m}\\)."
+        },
+        "hints": [
+          {
+            "en": "Integrate 5x and 5x^2 on [0,4].",
+            "ar": "كامل 5x و5x^2."
+          },
+          {
+            "en": "Use (n+1)/(n+2) L = (2/3)L.",
+            "ar": "استخدم (2/3)L."
+          },
+          {
+            "en": "Result 2.67 m.",
+            "ar": "الناتج 2.67 m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compute impulse of \\(F(t) = 6t^2\\) from \\(t=0\\) to \\(t=2\\,\\text{s}\\).",
+          "ar": "احسب دفع القوة \\(F(t) = 6t^2\\) من 0 إلى 2 s."
+        },
+        "solution": {
+          "en": "\\(J = [2t^3]_0^2 = 16\\,\\text{N}\\cdot\\text{s}\\).",
+          "ar": "\\(J = 2(2^3) = 16\\,\\text{N}\\cdot\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Antiderivative of 6t^2 is 2t^3.",
+            "ar": "التكامل 2t^3."
+          },
+          {
+            "en": "Evaluate at t=2.",
+            "ar": "عوّض 2."
+          },
+          {
+            "en": "Result 16 N·s.",
+            "ar": "الناتج 16 N·s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A rocket ejects exhaust at \\(2000\\,\\text{m/s}\\) at rate \\(5.0\\,\\text{kg/s}\\). Find thrust force.",
+          "ar": "يقذف صاروخ عادماً بسرعة 2000 m/s بمعدل 5.0 kg/s. أوجد قوة الدفع."
+        },
+        "solution": {
+          "en": "\\(F = v_{\\text{ex}}|dm/dt| = (2000)(5.0) = 10{,}000\\,\\text{N}\\).",
+          "ar": "\\(F = 2000 \\times 5.0 = 10{,}000\\,\\text{N}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use F = v_ex |dm/dt|.",
+            "ar": "استخدم قانون دفع الصاروخ."
+          },
+          {
+            "en": "Multiply 2000 × 5.",
+            "ar": "اضرب 2000 × 5."
+          },
+          {
+            "en": "Result 10 kN.",
+            "ar": "الناتج 10 kN."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If momentum is \\(p(t) = 4t^3 - 2t\\), find net force at \\(t = 2\\,\\text{s}\\).",
+          "ar": "إذا كان الزخم \\(p(t) = 4t^3 - 2t\\) فأوجد القوة عند 2 s."
+        },
+        "solution": {
+          "en": "\\(F(t) = dp/dt = 12t^2 - 2 \\Rightarrow F(2) = 48 - 2 = 46\\,\\text{N}\\).",
+          "ar": "\\(F(2) = 12(4) - 2 = 46\\,\\text{N}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate p(t).",
+            "ar": "اشتق p(t)."
+          },
+          {
+            "en": "Plug in t = 2.",
+            "ar": "عوّض t=2."
+          },
+          {
+            "en": "Result 46 N.",
+            "ar": "الناتج 46 N."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a 1D elastic collision, what is the ratio of relative speed of separation to relative speed of approach?",
+          "ar": "في تصادم مرن أحادي البعد ما نسبة سرعة التباعد النسبية إلى سرعة الاقتراب النسبية؟"
+        },
+        "solution": {
+          "en": "Exactly 1 (coefficient of restitution \\(e = 1\\)).",
+          "ar": "تساوي 1 تماماً."
+        },
+        "hints": [
+          {
+            "en": "Recall elastic collision identity.",
+            "ar": "تذكر خاصية التصادم المرن."
+          },
+          {
+            "en": "v1i - v2i = -(v1f - v2f).",
+            "ar": "تنعكس السرعة النسبية بنفس المقدار."
+          },
+          {
+            "en": "Ratio = 1.",
+            "ar": "النسبة 1."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Impulse Integral",
+              "ar": "تكامل الدفع"
+            },
+            "value": {
+              "en": "\\(\\vec{J} = \\int \\vec{F}(t)\\,dt = \\Delta\\vec{p}\\)",
+              "ar": "\\(\\vec{J} = \\int \\vec{F}(t)\\,dt\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Continuous COM",
+              "ar": "مركز الكتلة المتصل"
+            },
+            "value": {
+              "en": "\\(x_{\\text{cm}} = \\frac{1}{M}\\int x\\,dm\\)",
+              "ar": "\\(x_{\\text{cm}} = \\frac{1}{M}\\int x\\,dm\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rocket Thrust",
+              "ar": "دفع الصاروخ"
+            },
+            "value": {
+              "en": "\\(F_{\\text{thrust}} = v_{\\text{ex}} |dm/dt|\\)",
+              "ar": "\\(F = v_{\\text{ex}} |dm/dt|\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Elastic Target v2f",
+              "ar": "سرعة الهدف بالتصادم المرن"
+            },
+            "value": {
+              "en": "\\(v_{2f} = \\frac{2m_1}{m_1+m_2}v_0\\)",
+              "ar": "\\(v_{2f} = 2m_1 v_0/(m_1+m_2)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Newton 2nd (Momentum)",
+              "ar": "نيوتن الثاني بالزخم"
+            },
+            "value": {
+              "en": "\\(\\vec{F}_{\\text{net}} = d\\vec{p}/dt = M\\vec{a}_{\\text{cm}}\\)",
+              "ar": "\\(\\vec{F} = d\\vec{p}/dt\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "5. Inertia ∫ & Torque",
+            "chapterId": "apphyscm-u5",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "3. Work & F=-dU/dx",
+            "chapterId": "apphyscm-u3",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 4 · Linear Momentum (Calculus)"
+    ],
+    "enabled": true
+  }
+}

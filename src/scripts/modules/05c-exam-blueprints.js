@@ -95,6 +95,36 @@
         T('Unit 3: Inference for Categorical Data: Proportions',20,'confidence intervals and significance tests for one and two proportions, errors and power',['Unit 4 · Statistical Inference: Proportions, Means & Slopes']),
         T('Unit 4: Inference for Quantitative Data: Means',15,'t-intervals and t-tests for a mean, a mean difference and a difference of means',['Unit 4 · Statistical Inference: Proportions, Means & Slopes']),
         T('Unit 5: Regression Analysis',15,'two-variable data, scatterplots, correlation, least-squares regression, residuals, interpreting slope and intercept',['Unit 1 · Exploring One-Variable & Two-Variable Data','AP Statistics Exam Format & Study Design'])]},
+    apchem:{source:'College Board AP Chemistry CED (9 units, 60 MCQ + 7 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 1-2: Atomic Structure & Bonding',16,'PES, electron configuration, VSEPR, hybridization',['Unit 1 · Atomic Structure and Properties','Unit 2 · Compound Structure and Properties']),
+      T('Unit 3: IMFs, Gases & Solutions',20,'intermolecular forces, ideal gas law, Beer-Lambert',['Unit 3 · Properties of Substances and Mixtures']),
+      T('Units 4-6: Reactions, Kinetics & Thermochemistry',24,'stoichiometry, redox, rate laws, calorimetry, Hess law',['Unit 4 · Chemical Reactions','Unit 5 · Kinetics','Unit 6 · Thermochemistry']),
+      T('Units 7-9: Equilibrium, Acids-Bases & Electrochem',40,'Keq, Ksp, Henderson-Hasselbalch, buffers, Gibbs, Nernst',['Unit 7 · Equilibrium','Unit 8 · Acids and Bases','Unit 9 · Thermodynamics and Electrochemistry'])]},
+    apbio:{source:'College Board AP Biology CED (8 units, 60 MCQ + 6 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 1-2: Biochemistry & Cell Transport',22,'macromolecules, membrane transport, water potential',['Unit 1 · Chemistry of Life','Unit 2 · Cell Structure and Function']),
+      T('Units 3-4: Energetics, Signaling & Cell Cycle',26,'enzymes, respiration, photosynthesis, signal cascades, mitosis',['Unit 3 · Cellular Energetics','Unit 4 · Cell Communication and Cell Cycle']),
+      T('Units 5-6: Heredity & Gene Expression',24,'meiosis, chi-square, DNA replication, transcription, operons',['Unit 5 · Heredity','Unit 6 · Gene Expression and Regulation']),
+      T('Units 7-8: Evolution & Ecology',28,'natural selection, Hardy-Weinberg, phylogeny, logistic growth, trophic dynamics',['Unit 7 · Natural Selection','Unit 8 · Ecology'])]},
+    apphys1:{source:'College Board AP Physics 1 Revised 2025-2026 CED (8 units incl. Fluids, 40 MCQ + 4 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 1-2: Kinematics & Translational Dynamics',32,'projectiles, Newton laws, inclines, friction, circular motion',['Unit 1 · Kinematics','Unit 2 · Force and Translational Dynamics']),
+      T('Units 3-4: Work-Energy & Linear Momentum',32,'work-energy theorem, conservation, collisions, impulse',['Unit 3 · Work, Energy, and Power','Unit 4 · Linear Momentum']),
+      T('Units 5-7: Rotation & SHM',26,'torque, rotational inertia, rolling, angular momentum, springs & pendulums',['Unit 5 · Torque and Rotational Dynamics','Unit 6 · Energy and Momentum of Rotating Systems','Unit 7 · Oscillations']),
+      T('Unit 8: Fluids',10,'density, hydrostatic pressure, buoyancy, continuity, Bernoulli',['Unit 8 · Fluids'])]},
+    apphys2:{source:'College Board AP Physics 2 Revised 2025-2026 CED (Units 9-15 + Lab Linearization, 40 MCQ + 4 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 9-10: Thermodynamics & Electrostatics',32,'PV cycles, first law, entropy, Coulomb, electric potential, capacitors',['Unit 9 · Thermodynamics','Unit 10 · Electric Force, Field, and Potential']),
+      T('Units 11-12: Circuits & Electromagnetism',30,'Kirchhoff rules, RC transients, Lorentz force, Faraday induction',['Unit 11 · Electric Circuits','Unit 12 · Magnetism and Electromagnetism']),
+      T('Units 13-14: Geometric & Wave Optics',24,'mirrors, thin lenses, Snell law, interference, diffraction',['Unit 13 · Geometric Optics','Unit 14 · Waves, Sound, and Physical Optics']),
+      T('Unit 15 & Lab Linearization',14,'photoelectric effect, de Broglie, nuclear decay, linearized graphs',['Unit 15 · Modern Physics','Unit 8 · Experimental Design and AP Lab Synthesis'])]},
+    apphyscm:{source:'College Board AP Physics C: Mechanics Revised 2025-2026 CED (40 MCQ + 4 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 1-2: Calculus Kinematics & Drag ODEs',34,'derivatives, integrals, Newton laws, linear/quadratic drag',['Unit 1 · Kinematics (Calculus)','Unit 2 · Force and Translational Dynamics']),
+      T('Units 3-4: Potential Wells & Continuous CM',28,'line-integral work, F=-dU/dx, variable-density center of mass, collisions',['Unit 3 · Work, Energy, and Power','Unit 4 · Linear Momentum and Center of Mass']),
+      T('Units 5-6: Rotational Inertia & Rolling',22,'integral inertia, parallel-axis theorem, rolling, angular impulse',['Unit 5 · Torque and Rotational Dynamics','Unit 6 · Energy and Momentum of Rotating Systems']),
+      T('Units 7-8: Physical Pendulum SHM & Orbits',16,'SHM ODE, physical pendulum, Kepler laws, Shell Theorem',['Unit 7 · Oscillations (Calculus SHM)','Unit 8 · Gravitation and Orbital Mechanics'])]},
+    apphyscem:{source:'College Board AP Physics C: E&M Revised 2025-2026 CED (40 MCQ + 4 FRQ)',difficulty:MIX,order:'mixed',topics:[
+      T('Units 1-2: Continuous Charge & Gauss Law',28,'rod/ring/disk integrals, Gauss spherical/cylindrical/planar symmetry',['Unit 1 · Electric Charges, Fields, and Continuous Distributions','Unit 2 · Gauss Law and Electrostatic Symmetry']),
+      T('Units 3-4: Potential, Conductors & Dielectrics',24,'E=-dV/dr, electrostatic shielding, capacitors & dielectric insertion',['Unit 3 · Electric Potential and Conductors','Unit 4 · Capacitors and Dielectrics']),
+      T('Units 5-6: RC ODEs, Biot-Savart & Ampere',28,'RC differential equations, magnetic field integration, Ampere law',['Unit 5 · Electric Circuits and RC Differential Equations','Unit 6 · Magnetic Fields, Biot-Savart, and Ampere Law']),
+      T('Units 7-8: Faraday, RL/LC ODEs & Maxwell',20,'Faraday flux derivative, RL growth/decay, LC harmonic tank, Maxwell equations',['Unit 7 · Electromagnetic Induction and RL Circuits','Unit 8 · LC Oscillations and Maxwell Equations'])]},
     igcse:{source:'Cambridge IGCSE Mathematics 0580 syllabus 2025–2027 (unchanged for 2028–2030), Extended tier. Cambridge publishes no topic weighting, so each topic is weighted by its share of the Extended learning outcomes (31/22/7/13/5/6/8/5/9 of 106). Assessment objectives follow the published component weighting: AO1 40–50%, AO2 50–60%.',
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:45,desc:'Knowledge and understanding of mathematical techniques: recall and apply techniques, carry out routine procedures, calculate with and without a calculator'},
@@ -935,6 +965,12 @@
     'ap precalculus':'appc',
     'apstats':'apstats',
     'ap statistics':'apstats',
+    'apchem':'apchem','ap chemistry':'apchem',
+    'apbio':'apbio','ap biology':'apbio',
+    'apphys1':'apphys1','ap physics 1':'apphys1',
+    'apphys2':'apphys2','ap physics 2':'apphys2',
+    'apphyscm':'apphyscm','ap physics c: mechanics':'apphyscm','ap physics c mechanics':'apphyscm',
+    'apphyscem':'apphyscem','ap physics c: electricity and magnetism':'apphyscem','ap physics c e&m':'apphyscem',
     'est':'est',
     'est i — mathematics':'est',
     'est i mathematics':'est',
@@ -1092,6 +1128,12 @@
     if(/calculus\s*bc\b|apbc/.test(norm)) return 'apbc';
     if(/precalc|appc/.test(norm)) return 'appc';
     if(/stats|apstats/.test(norm)) return 'apstats';
+    if(/apchem|ap.*chem/.test(norm)) return 'apchem';
+    if(/apbio|ap.*bio/.test(norm)) return 'apbio';
+    if(/apphyscem|physics\s*c.*(e&m|electr|mag)/.test(norm)) return 'apphyscem';
+    if(/apphyscm|physics\s*c.*mech/.test(norm)) return 'apphyscm';
+    if(/apphys2|ap\s*physics\s*2/.test(norm)) return 'apphys2';
+    if(/apphys1|ap\s*physics\s*1/.test(norm)) return 'apphys1';
     if(/estlw|est.*literacy/.test(norm)) return 'estlw';
     if(/est2phys|est.*phys/.test(norm)) return 'est2phys';
     if(/est2chem|est.*chem/.test(norm)) return 'est2chem';

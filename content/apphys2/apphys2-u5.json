@@ -1,0 +1,617 @@
+{
+  "id": "apphys2-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Geometric Optics: Mirrors & Thin Lenses",
+    "ar": "البصريات الهندسية: المرايا والعدسات الرقيقة"
+  },
+  "railLabel": {
+    "en": "5. Geometric Optics (U13)",
+    "ar": "5. البصريات الهندسية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 13",
+      "12–15%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 13 develops law of reflection, Snell’s Law of refraction, total internal reflection (critical angle), principal ray diagrams, and the thin-lens / spherical-mirror equation with strict sign conventions.</p>",
+          "ar": "<p>تطور الوحدة الثالثة عشرة قانون الانعكاس وقانون سنل للانكسار والانعكاس الكلي الداخلي ومخططات الأشعة الرئيسة ومعادلة المرايا والعدسات الرقيقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Snell’s Law, Critical Angle & Imaging Equation",
+          "ar": "تعريف · قانون سنل والزاوية الحرجة ومعادلة التصوير"
+        },
+        "body": {
+          "en": "Refraction: \\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\) with \\(v = c/n\\) and \\(\\sin\\theta_c = n_2/n_1\\) (\\(n_1 > n_2\\)). Imaging: \\(\\frac{1}{f} = \\frac{1}{s_o} + \\frac{1}{s_i}\\) and lateral magnification \\(M = \\frac{h_i}{h_o} = -\\frac{s_i}{s_o}\\).",
+          "ar": "الانكسار \\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\)، والزاوية الحرجة \\(\\sin\\theta_c = n_2/n_1\\)، ومعادلة التصوير \\(1/f = 1/s_o + 1/s_i\\) والتكبير \\(M = -s_i/s_o\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Image Distance s_i vs Object Distance s_o (f = +10 cm)",
+          "xl": [
+            12,
+            40
+          ],
+          "yl": [
+            10,
+            60
+          ],
+          "fns": [
+            {
+              "expr": "10*x/(x-10)",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              20,
+              20
+            ],
+            [
+              30,
+              15
+            ]
+          ]
+        },
+        "caption": {
+          "en": "For a converging lens/mirror (f = +10 cm), placing an object at s_o = 2f = 20 cm forms an inverted real image of equal size at s_i = 20 cm.",
+          "ar": "عند وضع الجسم عند ضعفي البعد البؤري 2f تتكون صورة حقيقية مقلوبة مساوية للحجم عند 2f."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>When light crosses into a higher-index medium (\\(n_2 > n_1\\)), frequency \\(f\\) stays STRICTLY CONSTANT while speed \\(v\\) and wavelength \\(\\lambda = \\lambda_0 / n\\) decrease and the ray bends TOWARD the normal.</p>",
+          "ar": "<p>عند دخول الضوء لوسط أعلى معامل انكسار يبقى التردد ثابتاً تماماً بينما تنخفض السرعة والطول الموجي وينكسر الشعاع نحو العمود المقام.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Diverging Optics Universal Rule",
+          "ar": "القاعدة الشاملة للعدسات المقعرة والمرايا المحدبة"
+        },
+        "body": {
+          "en": "<p>A single diverging lens or convex mirror (\\(f < 0\\)) ALWAYS forms a VIRTUAL, UPRIGHT, REDUCED image (\\(s_i < 0, 0 < M < 1\\)) regardless of where the real object is placed.</p>",
+          "ar": "<p>تُكوّن العدسة المفرقة أو المرآة المحدبة دائماً صورة خيالية معتدلة مصغرة مهما كان موضع الجسم.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Thin Lens & Snell Refraction Lab",
+          "ar": "مختبر العدسة الرقيقة وقانون سنل التفاعلي"
+        },
+        "canvasId": "apphys2U5Canvas",
+        "ariaLabel": {
+          "en": "Interactive converging and diverging thin lens ray tracing and magnification calculator",
+          "ar": "محاكي تفاعلي للعدسات الرقيقة وموضع الصورة والتكبير"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U5DataBtn",
+          "panelId": "apphys2U5DataPanel",
+          "descId": "apphys2U5DataDesc",
+          "rowsId": "apphys2U5DataRows",
+          "caption": {
+            "en": "Focal length f, object distance s_o, image distance s_i, magnification M, and image type",
+            "ar": "البعد البؤري وبعد الجسم وبعد الصورة والتكبير ونوع الصورة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U5F",
+            "label": {
+              "en": "Focal Length f (cm)",
+              "ar": "البعد البؤري f (cm)"
+            },
+            "min": -20,
+            "max": 20,
+            "value": 10,
+            "step": 5,
+            "valueDisplayId": "apphys2U5FVal",
+            "valueDisplay": "+10 cm",
+            "ariaLabel": {
+              "en": "Focal Length f (cm)",
+              "ar": "البعد البؤري f (cm)"
+            }
+          },
+          {
+            "id": "apphys2U5So",
+            "label": {
+              "en": "Object Dist s_o (cm)",
+              "ar": "بعد الجسم s_o (cm)"
+            },
+            "min": 5,
+            "max": 40,
+            "value": 15,
+            "step": 5,
+            "valueDisplayId": "apphys2U5SoVal",
+            "valueDisplay": "15 cm",
+            "ariaLabel": {
+              "en": "Object Dist s_o (cm)",
+              "ar": "بعد الجسم s_o (cm)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U5Si",
+            "label": {
+              "en": "Image Dist s_i",
+              "ar": "بعد الصورة s_i"
+            },
+            "value": "+30.0 cm"
+          },
+          {
+            "id": "apphys2U5M",
+            "label": {
+              "en": "Magnification M",
+              "ar": "التكبير M"
+            },
+            "value": "-2.00×"
+          },
+          {
+            "id": "apphys2U5Type",
+            "label": {
+              "en": "Image Properties",
+              "ar": "صفات الصورة"
+            },
+            "value": "Real, Inverted, Enlarged"
+          }
+        ],
+        "note": {
+          "en": "Move s_o inside f (e.g., s_o = 5 cm with f = +10 cm) to turn a converging lens into an upright magnifying glass!",
+          "ar": "قرّب الجسم ليصبح أصغر من f (مثلاً 5 cm مع f=+10 cm) لتحويل العدسة المجمعة إلى عدسة مكبّرة بصورة خيالية معتدلة!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Critical Angle θ_c in Air (n2 = 1.00) by Material",
+          "bars": [
+            {
+              "label": "Water (48.8°)",
+              "value": 48.8
+            },
+            {
+              "label": "Glass (41.8°)",
+              "value": 41.8
+            },
+            {
+              "label": "Diamond (24.4°)",
+              "value": 24.4
+            }
+          ]
+        },
+        "caption": {
+          "en": "Diamond’s high index (n = 2.42) gives a tiny 24.4° critical angle, trapping light via total internal reflection.",
+          "ar": "يمنح معامل انكسار الألماس العالي زاوية حرجة صغيرة جداً (24.4°) تحبس الضوء بالانعكاس الكلي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Covering half of a converging lens with opaque black tape does NOT erase half the image—every unobstructed part of the lens still focuses rays from the entire object, so the full image remains intact at half brightness!</p>",
+          "ar": "<p>تغطية نصف العدسة بشريط معتم لا تحذف نصف الصورة؛ بل تبقى الصورة كاملة لكن بسطوع أقل للنصف فقط!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Total Internal Reflection Only Occurs From Higher n to Lower n",
+          "ar": "خطأ شائع · الانعكاس الكلي يحدث فقط من وسط أكبر n إلى وسط أصغر n"
+        },
+        "body": {
+          "en": "<p>Light traveling from air into glass can NEVER undergo total internal reflection; TIR strictly requires \\(n_1 > n_2\\) AND \\(\\theta_1 > \\theta_c\\).</p>",
+          "ar": "<p>لا يحدث الانعكاس الكلي أبداً عند الانتقال من الهواء للزجاج، بل حصراً من معامل انكسار أكبر لأصغر وبزاوية أكبر من الحرجة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "AP Sign Convention Reference",
+          "ar": "مرجع الإشارات القياسي في البصريات"
+        },
+        "body": {
+          "en": "<p>Converging (concave mirror / convex lens): \\(f > 0\\); Diverging (convex mirror / concave lens): \\(f < 0\\). Real image: \\(s_i > 0, M < 0\\) (inverted); Virtual image: \\(s_i < 0, M > 0\\) (upright).</p>",
+          "ar": "<p>المجمّع \\(f>0\\) والمفرّق \\(f<0\\)؛ الصورة الحقيقية \\(s_i>0\\) ومقلوبة، والخيالية \\(s_i<0\\) ومعتدلة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Measuring Focal Length Directly",
+          "ar": "استراتيجية · قياس البعد البؤري خطياً"
+        },
+        "body": {
+          "en": "<p>Plot \\(1/s_i\\) vs \\(1/s_o\\): both x-intercept and y-intercept equal \\(1/f\\), with slope exactly \\(-1\\)!</p>",
+          "ar": "<p>رسم \\(1/s_i\\) مقابل \\(1/s_o\\) يعطي خطاً ميله \\(-1\\) ومقطعه \\(1/f\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Converging Lens / Concave Mirror Image Cases (f > 0)",
+          "ar": "حالات تكون الصور في العدسة المجمعة والمرآة المقعرة"
+        },
+        "columns": [
+          {
+            "en": "Object Position",
+            "ar": "موضع الجسم"
+          },
+          {
+            "en": "Image Type",
+            "ar": "نوع الصورة"
+          },
+          {
+            "en": "Orientation & Size",
+            "ar": "الوضع والحجم"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "s_o > 2f",
+              "ar": "أبعد من 2f"
+            },
+            {
+              "en": "Real (f < s_i < 2f)",
+              "ar": "حقيقية"
+            },
+            {
+              "en": "Inverted, Reduced",
+              "ar": "مقلوبة مصغرة"
+            }
+          ],
+          [
+            {
+              "en": "s_o = 2f",
+              "ar": "عند 2f"
+            },
+            {
+              "en": "Real (s_i = 2f)",
+              "ar": "حقيقية"
+            },
+            {
+              "en": "Inverted, Same Size",
+              "ar": "مقلوبة مساوية"
+            }
+          ],
+          [
+            {
+              "en": "f < s_o < 2f",
+              "ar": "بين f و2f"
+            },
+            {
+              "en": "Real (s_i > 2f)",
+              "ar": "حقيقية"
+            },
+            {
+              "en": "Inverted, Enlarged",
+              "ar": "مقلوبة مكبرة"
+            }
+          ],
+          [
+            {
+              "en": "s_o < f",
+              "ar": "أقرب من f"
+            },
+            {
+              "en": "Virtual (s_i < 0)",
+              "ar": "خيالية"
+            },
+            {
+              "en": "Upright, Enlarged",
+              "ar": "معتدلة مكبرة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Converging Lens Image & Height",
+          "ar": "مثال محلول 5.1 · صورة وارتفاع عدسة مجمعة"
+        },
+        "problem": {
+          "en": "<p>A 3.0 cm object stands 30 cm from a converging lens (\\(f = +10\\,\\text{cm}\\)). Find \\(s_i\\), \\(M\\), and \\(h_i\\).</p>",
+          "ar": "<p>جسم ارتفاعه 3.0 cm على بعد 30 cm من عدسة مجمعة بعدها البؤري +10 cm. أوجد بعد الصورة والتكبير.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(1/s_i = 1/10 - 1/30 = 2/30 \\Rightarrow s_i = +15\\,\\text{cm}\\); \\(M = -15/30 = -0.50\\); \\(h_i = -1.5\\,\\text{cm}\\) (real, inverted).</p>",
+          "ar": "<p>بعد الصورة +15 cm والتكبير -0.50 والارتفاع -1.5 cm (حقيقية مقلوبة).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · Diverging Lens Virtual Image",
+          "ar": "مثال محلول 5.2 · صورة عدسة مفرقة"
+        },
+        "problem": {
+          "en": "<p>An object sits 20 cm before a diverging lens (\\(f = -20\\,\\text{cm}\\)). Find \\(s_i\\) and \\(M\\).</p>",
+          "ar": "<p>جسم على بعد 20 cm أمام عدسة مفرقة بعدها البؤري -20 cm. أوجد بعد الصورة والتكبير.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(1/s_i = -1/20 - 1/20 = -1/10 \\Rightarrow s_i = -10\\,\\text{cm}\\); \\(M = -(-10)/20 = +0.50\\) (virtual, upright).</p>",
+          "ar": "<p>بعد الصورة -10 cm والتكبير +0.50 (خيالية معتدلة مصغرة).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Glass-to-Air Critical Angle",
+          "ar": "مثال محلول 5.3 · الزاوية الحرجة بين الزجاج والهواء"
+        },
+        "problem": {
+          "en": "<p>Find the critical angle for glass (\\(n = 1.50\\)) surrounded by air (\\(n = 1.00\\)).</p>",
+          "ar": "<p>أوجد الزاوية الحرجة للزجاج (n=1.50) في الهواء.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\sin\\theta_c = 1.00/1.50 = 0.667 \\Rightarrow \\theta_c = 41.8^\\circ\\).</p>",
+          "ar": "<p>\\(\\theta_c = \\arcsin(1/1.5) = 41.8^\\circ\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Wavelength Inside Water",
+          "ar": "مثال محلول 5.4 · الطول الموجي داخل الماء"
+        },
+        "problem": {
+          "en": "<p>Red laser light of 660 nm in air enters water (\\(n = 1.33\\)). Find its wavelength inside water.</p>",
+          "ar": "<p>ضوء ليزر طوله الموجي 660 nm في الهواء يدخل الماء (n=1.33). أوجد طوله الموجي بالماء.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\lambda_w = 660 / 1.33 = 496\\,\\text{nm}\\) while frequency remains unchanged.</p>",
+          "ar": "<p>\\(\\lambda_w = 660/1.33 = 496\\,\\text{nm}\\) مع ثبات التردد.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Can a convex mirror ever produce a real image of a real object?",
+          "ar": "هل تستطيع المرآة المحدبة تكوين صورة حقيقية لجسم حقيقي؟"
+        },
+        "solution": {
+          "en": "No—a convex mirror (\\(f < 0\\)) always yields a virtual, upright, diminished image.",
+          "ar": "لا، لأن المرآة المحدبة تكوّن دائماً صورة خيالية معتدلة مصغرة."
+        },
+        "hints": [
+          {
+            "en": "Note f < 0 for convex mirror.",
+            "ar": "تذكر أن f سالب للمرآة المحدبة."
+          },
+          {
+            "en": "Solve 1/si = 1/f - 1/so < 0.",
+            "ar": "سيكون si سالباً دائماً."
+          },
+          {
+            "en": "Conclude always virtual.",
+            "ar": "خيالية دائماً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Light travels at \\(2.0\\times 10^8\\,\\text{m/s}\\) in a transparent crystal. Find its index of refraction \\(n\\).",
+          "ar": "يسير الضوء بسرعة \\(2.0\\times 10^8\\,\\text{m/s}\\) في بلورة. أوجد معامل انكسارها."
+        },
+        "solution": {
+          "en": "\\(n = c/v = (3.0\\times 10^8)/(2.0\\times 10^8) = 1.50\\).",
+          "ar": "\\(n = 3.0/2.0 = 1.50\\)."
+        },
+        "hints": [
+          {
+            "en": "Use n = c/v.",
+            "ar": "استخدم n = c/v."
+          },
+          {
+            "en": "Divide 3e8 by 2e8.",
+            "ar": "اقسم 3e8 على 2e8."
+          },
+          {
+            "en": "Result 1.50.",
+            "ar": "الناتج 1.50."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A concave mirror has radius of curvature 24 cm. Where must an object sit to form a real image of identical size?",
+          "ar": "مرآة مقعرة نصف قطر تكورها 24 cm. أين يوضع جسم لتكوين صورة حقيقية مساوية له؟"
+        },
+        "solution": {
+          "en": "At the center of curvature \\(s_o = R = 2f = 24\\,\\text{cm}\\).",
+          "ar": "عند مركز التكور \\(2f = 24\\,\\text{cm}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall f = R/2 = 12 cm.",
+            "ar": "البعد البؤري 12 cm."
+          },
+          {
+            "en": "Same size occurs at 2f.",
+            "ar": "تساوي الحجم عند 2f."
+          },
+          {
+            "en": "Answer 24 cm.",
+            "ar": "الناتج 24 cm."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If an object stands 8 cm from a +12 cm lens, is the image real or virtual?",
+          "ar": "جسم على بعد 8 cm من عدسة بعدها +12 cm. هل الصورة حقيقية أم خيالية؟"
+        },
+        "solution": {
+          "en": "Virtual, upright, and enlarged (\\(s_i = -24\\,\\text{cm}, M = +3\\)) because \\(s_o < f\\).",
+          "ar": "خيالية معتدلة مكبرة لأن بعد الجسم أصغر من البعد البؤري."
+        },
+        "hints": [
+          {
+            "en": "Compare so (8) < f (12).",
+            "ar": "قارن 8 مع 12."
+          },
+          {
+            "en": "Solve 1/si = 1/12 - 1/8 = -1/24.",
+            "ar": "احسب si = -24 cm."
+          },
+          {
+            "en": "Negative si -> virtual.",
+            "ar": "القيمة السالبة تعني خيالية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which wave property stays constant when light refracts from air into glass?",
+          "ar": "أي خاصية موجية تبقى ثابتة عند انكسار الضوء من الهواء إلى الزجاج؟"
+        },
+        "solution": {
+          "en": "Frequency \\(f\\) stays unchanged (determined solely by the source), while speed and wavelength both decrease by factor \\(1/n\\).",
+          "ar": "يبقى التردد f ثابتاً تماماً بينما تنخفض السرعة والطول الموجي."
+        },
+        "hints": [
+          {
+            "en": "Distinguish f, v, λ.",
+            "ar": "ميّز بين التردد والسرعة والطول الموجي."
+          },
+          {
+            "en": "Source sets f.",
+            "ar": "المصدر يحدد التردد."
+          },
+          {
+            "en": "State frequency is constant.",
+            "ar": "التردد ثابت."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Snell Law",
+              "ar": "قانون سنل"
+            },
+            "value": {
+              "en": "\\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\)",
+              "ar": "\\(n_1\\sin\\theta_1 = n_2\\sin\\theta_2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Critical Angle",
+              "ar": "الزاوية الحرجة"
+            },
+            "value": {
+              "en": "\\(\\sin\\theta_c = n_2 / n_1\\) (\\(n_1 > n_2\\))",
+              "ar": "\\(\\sin\\theta_c = n_2 / n_1\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Thin Lens / Mirror",
+              "ar": "معادلة العدسة والمرآة"
+            },
+            "value": {
+              "en": "\\(1/f = 1/s_o + 1/s_i\\)",
+              "ar": "\\(1/f = 1/s_o + 1/s_i\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Magnification",
+              "ar": "التكبير الخطي"
+            },
+            "value": {
+              "en": "\\(M = h_i/h_o = -s_i/s_o\\)",
+              "ar": "\\(M = -s_i/s_o\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Spherical Mirror f",
+              "ar": "بؤرة المرآة الكروية"
+            },
+            "value": {
+              "en": "\\(f = R / 2\\)",
+              "ar": "\\(f = R / 2\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Waves & Optics (U14)",
+            "chapterId": "apphys2-u6",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "4. Magnetism & Faraday (U12)",
+            "chapterId": "apphys2-u4",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 13 · Geometric Optics"
+    ],
+    "enabled": true
+  }
+}

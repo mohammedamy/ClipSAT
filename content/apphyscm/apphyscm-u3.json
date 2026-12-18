@@ -1,0 +1,617 @@
+{
+  "id": "apphyscm-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Work Integrals & Potential Energy Gradients",
+    "ar": "تكاملات الشغل وتدرج طاقة الوضع والاستقرار"
+  },
+  "railLabel": {
+    "en": "3. Work & F=-dU/dx",
+    "ar": "3. تكامل الشغل و F=-dU/dx"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Mechanics",
+    "badges": [
+      "CED Unit 3",
+      "15–20%",
+      "AP Phys C: Mech"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 3 generalizes work to line integrals \\(W = \\int \\vec{F}\\cdot d\\vec{r}\\), derives conservative force from potential energy via \\(F_x = -dU/dx\\), classifies stable/unstable equilibria using \\(d^2U/dx^2\\), and computes instantaneous power \\(P = dW/dt = \\vec{F}\\cdot\\vec{v}\\).</p>",
+          "ar": "<p>تعمم الوحدة الثالثة الشغل إلى التكامل الخطي وتشتق القوى المحافظة من طاقة الوضع عبر \\(F_x = -dU/dx\\) وتصنف نقاط الاتزان المستقر وغير المستقر باستخدام المشتقة الثانية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Conservative Force Gradient & Equilibrium Stability",
+          "ar": "تعريف · تدرج القوة المحافظة واستقرار الاتزان"
+        },
+        "body": {
+          "en": "\\(W = \\int_{r_1}^{r_2} \\vec{F}\\cdot d\\vec{r}\\), \\(\\Delta U = -\\int \\vec{F}_c\\cdot d\\vec{r}\\), and \\(F_x = -\\frac{dU}{dx}\\). Equilibrium occurs where \\(\\frac{dU}{dx} = 0\\): stable if \\(\\frac{d^2U}{dx^2} > 0\\) (local minimum), unstable if \\(\\frac{d^2U}{dx^2} < 0\\) (local maximum).",
+          "ar": "القوة المحافظة تساوي سالب مشتقة طاقة الوضع \\(F_x = -dU/dx\\)، والاتزان مستقر عند الصغرى المحلية (\\(U''>0\\)) وغير مستقر عند العظمى المحلية (\\(U''<0\\))."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Potential Energy Well U(x) = x⁴ - 4x² + 4 (Stable Minima at ±√2)",
+          "xl": [
+            -2.4,
+            2.4
+          ],
+          "yl": [
+            -1,
+            8
+          ],
+          "fns": [
+            {
+              "expr": "x^4 - 4*x^2 + 4",
+              "color": "#ea580c"
+            },
+            {
+              "expr": "2.5",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              -1.41,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1.41,
+              0
+            ]
+          ]
+        },
+        "caption": {
+          "en": "A particle with total mechanical energy E = 2.5 J is trapped in one potential well; turning points occur where U(x) = E.",
+          "ar": "جسيم طاقته الميكانيكية 2.5 J محصور في أحد البئرين وتحدث نقطتا الانعكاس عند تساوي U(x) مع E."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A force is conservative if and only if its work around every closed loop is zero (path-independent). Non-conservative forces like kinetic friction convert mechanical energy into thermal energy \\(\\Delta E_{\\text{mech}} = W_{\\text{nc}}\\).</p>",
+          "ar": "<p>تكون القوة محافظة إذا وفقط إذا انعدم شغلها حول أي مسار مغلق (لا يعتمد على المسار).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Small-Oscillation Frequency Near a Potential Minimum",
+          "ar": "تردد التذبذب الصغير قرب صغرى طاقة الوضع"
+        },
+        "body": {
+          "en": "<p>Expanding \\(U(x)\\) in a Taylor series around a stable minimum \\(x_0\\) gives effective spring constant \\(k_{\\text{eff}} = U''(x_0)\\) and small-amplitude angular frequency \\(\\omega = \\sqrt{U''(x_0)/m}\\).</p>",
+          "ar": "<p>قرب أي نقطة اتزان مستقر \\(x_0\\) يعمل النظام كنابض فعال ثابته \\(k_{\\text{eff}} = U''(x_0)\\) وتردده \\(\\omega = \\sqrt{U''(x_0)/m}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Potential Well U(x) & Turning Points Lab",
+          "ar": "مختبر بئر طاقة الوضع ونقاط الانعكاس"
+        },
+        "canvasId": "apphyscmU3Canvas",
+        "ariaLabel": {
+          "en": "Interactive potential energy curve force derivative and kinetic energy explorer",
+          "ar": "مستكشف تفاعلي لمنحنى طاقة الوضع ومشتقة القوة والطاقة الحركية"
+        },
+        "dataPanel": {
+          "btnId": "apphyscmU3DataBtn",
+          "panelId": "apphyscmU3DataPanel",
+          "descId": "apphyscmU3DataDesc",
+          "rowsId": "apphyscmU3DataRows",
+          "caption": {
+            "en": "Total energy E, particle position x, force F = -dU/dx, and kinetic energy K(x)",
+            "ar": "الطاقة الكلية وموضع الجسيم والقوة المحافظة والطاقة الحركية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscmU3E",
+            "label": {
+              "en": "Total Energy E (J)",
+              "ar": "الطاقة الكلية E (J)"
+            },
+            "min": 1,
+            "max": 7,
+            "value": 3,
+            "step": 0.5,
+            "valueDisplayId": "apphyscmU3EVal",
+            "valueDisplay": "3.0 J",
+            "ariaLabel": {
+              "en": "Total Energy E (J)",
+              "ar": "الطاقة الكلية E (J)"
+            }
+          },
+          {
+            "id": "apphyscmU3X",
+            "label": {
+              "en": "Position x (m)",
+              "ar": "الموضع x (m)"
+            },
+            "min": -2,
+            "max": 2,
+            "value": 1,
+            "step": 0.2,
+            "valueDisplayId": "apphyscmU3XVal",
+            "valueDisplay": "1.0 m",
+            "ariaLabel": {
+              "en": "Position x (m)",
+              "ar": "الموضع x (m)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscmU3U",
+            "label": {
+              "en": "U(x) Value",
+              "ar": "قيمة طاقة الوضع"
+            },
+            "value": "1.00 J"
+          },
+          {
+            "id": "apphyscmU3K",
+            "label": {
+              "en": "Kinetic K = E - U",
+              "ar": "الطاقة الحركية K"
+            },
+            "value": "2.00 J"
+          },
+          {
+            "id": "apphyscmU3F",
+            "label": {
+              "en": "Force F = -dU/dx",
+              "ar": "القوة المحافظة F"
+            },
+            "value": "+4.00 N"
+          }
+        ],
+        "note": {
+          "en": "Force ALWAYS pushes a particle \"downhill\" along U(x), toward regions of lower potential energy.",
+          "ar": "تدفع القوة المحافظة الجسيم دائماً «لأسفل التل» على منحنى طاقة الوضع U(x)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Nonlinear Spring Work W = ∫(100x + 40x³)dx",
+          "xl": [
+            0,
+            1.5
+          ],
+          "yl": [
+            0,
+            300
+          ],
+          "fns": [
+            {
+              "expr": "100*x + 40*x^3",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              140
+            ]
+          ]
+        },
+        "caption": {
+          "en": "For a nonlinear stiffening spring F = kx + αx³, elastic potential energy is U(x) = (1/2)kx² + (1/4)αx⁴.",
+          "ar": "للنابض غير الخطي تتكامل القوة لتعطي طاقة وضع من الدرجة الرابعة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Constant-power acceleration (\\(P = Fv = mv\\,dv/dt = \\text{const}\\)) integrates directly to \\(\\frac{1}{2}mv^2 = Pt \\Rightarrow v(t) = \\sqrt{2Pt/m}\\), so acceleration decreases as \\(a \\propto t^{-1/2}\\).</p>",
+          "ar": "<p>التسارع بقدرة ثابتة يعطي \\(v(t) = \\sqrt{2Pt/m}\\) ويتناقص التسارع مع الزمن.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Forgetting the Minus Sign in F_x = -dU/dx",
+          "ar": "خطأ شائع · نسيان الإشارة السالبة في F_x = -dU/dx"
+        },
+        "body": {
+          "en": "<p>Where \\(U(x)\\) slopes UPWARD to the right (\\(dU/dx > 0\\)), the restoring force points LEFT (\\(F_x < 0\\))!</p>",
+          "ar": "<p>عندما يصعد منحنى U(x) نحو اليمين يكون ميله موجباً فتكون القوة سالبة (نحو اليسار).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Work-Energy Proof Via Chain Rule",
+          "ar": "برهان مبرهنة الشغل والطاقة بقاعدة السلسلة"
+        },
+        "body": {
+          "en": "<p>\\(W_{\\text{net}} = \\int_{x_1}^{x_2} m\\left(v\\frac{dv}{dx}\\right)dx = \\int_{v_1}^{v_2} mv\\,dv = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2\\).</p>",
+          "ar": "<p>بتعويض \\(a = v\\,dv/dx\\) داخل تكامل الشغل ينتج التغير في الطاقة الحركية مباشرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Forbidden Regions on U(x) Plots",
+          "ar": "استراتيجية · المناطق المحظورة على منحنى U(x)"
+        },
+        "body": {
+          "en": "<p>Since kinetic energy \\(K = E - U(x) \\ge 0\\), a classical particle can NEVER enter any region where \\(U(x) > E\\).</p>",
+          "ar": "<p>بما أن الطاقة الحركية غير سالبة يستحيل كلاسيكياً دخول الجسيم أي منطقة يكون فيها \\(U(x) > E\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Equilibrium Classification via U(x)",
+          "ar": "تصنيف نقاط الاتزان من طاقة الوضع"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "ar": "النوع"
+          },
+          {
+            "en": "1st Deriv dU/dx",
+            "ar": "المشتقة الأولى"
+          },
+          {
+            "en": "2nd Deriv d²U/dx²",
+            "ar": "المشتقة الثانية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Stable",
+              "ar": "مستقر"
+            },
+            {
+              "en": "0",
+              "ar": "0"
+            },
+            {
+              "en": "> 0 (concave up / valley)",
+              "ar": "> 0 (قاع)"
+            }
+          ],
+          [
+            {
+              "en": "Unstable",
+              "ar": "غير مستقر"
+            },
+            {
+              "en": "0",
+              "ar": "0"
+            },
+            {
+              "en": "< 0 (concave down / peak)",
+              "ar": "< 0 (قمة)"
+            }
+          ],
+          [
+            {
+              "en": "Neutral",
+              "ar": "متعادل"
+            },
+            {
+              "en": "0",
+              "ar": "0"
+            },
+            {
+              "en": "0 (flat plateau)",
+              "ar": "0 (مستوٍ)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · Force & Equilibria From U(x)",
+          "ar": "مثال محلول 3.1 · القوة ونقاط الاتزان من U(x)"
+        },
+        "problem": {
+          "en": "<p>A particle has \\(U(x) = x^3 - 12x\\). Find \\(F(x)\\) and classify all equilibrium points.</p>",
+          "ar": "<p>طاقة وضع جسيم \\(U(x) = x^3 - 12x\\). أوجد القوة وصنف نقاط الاتزان.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(F(x) = -3x^2 + 12 = 0 \\Rightarrow x = \\pm 2\\). \\(U''(x) = 6x\\): at \\(x = +2\\), \\(U''=+12 > 0\\) (stable); at \\(x = -2\\), \\(U''=-12 < 0\\) (unstable).</p>",
+          "ar": "<p>نقطتا الاتزان عند \\(\\pm 2\\): عند +2 مستقر وعند -2 غير مستقر.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Nonlinear Spring Work Integral",
+          "ar": "مثال محلول 3.2 · تكامل شغل نابض غير خطي"
+        },
+        "problem": {
+          "en": "<p>Stretching a nonlinear cord requires \\(F(x) = 20x + 12x^2\\). Find work from \\(x = 0\\) to \\(x = 1.0\\,\\text{m}\\).</p>",
+          "ar": "<p>قوة شد حبل غير خطي \\(F(x) = 20x + 12x^2\\). احسب الشغل من 0 إلى 1.0 m.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(W = \\int_0^1 (20x + 12x^2)\\,dx = [10x^2 + 4x^3]_0^1 = 14.0\\,\\text{J}\\).</p>",
+          "ar": "<p>\\(W = 10(1) + 4(1) = 14.0\\,\\text{J}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · Maximum Speed in Potential Well",
+          "ar": "مثال محلول 3.3 · أقصى سرعة في بئر طاقة وضع"
+        },
+        "problem": {
+          "en": "<p>A 2 kg particle with \\(E = 10\\,\\text{J}\\) moves in \\(U(x) = 2x^2 - 8x + 10\\). Find its maximum speed.</p>",
+          "ar": "<p>جسيم 2 kg طاقته الكلية 10 J يتحرك في \\(U(x) = 2x^2 - 8x + 10\\). أوجد أقصى سرعة.</p>"
+        },
+        "solution": {
+          "en": "<p>Minimum \\(U\\) at \\(x = 2\\): \\(U_{\\min} = 2\\,\\text{J} \\Rightarrow K_{\\max} = 8\\,\\text{J} \\Rightarrow v_{\\max} = \\sqrt{2(8)/2} = 2.83\\,\\text{m/s}\\).</p>",
+          "ar": "<p>أدنى طاقة وضع 2 J فتكون أقصى حركية 8 J والسرعة العظمى 2.83 m/s.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Constant-Power Car Acceleration",
+          "ar": "مثال محلول 3.4 · تسارع سيارة بقدرة ثابتة"
+        },
+        "problem": {
+          "en": "<p>A 1000 kg car accelerates from rest at constant power 50 kW. Find its speed after 9.0 s.</p>",
+          "ar": "<p>تتسارع سيارة 1000 kg من السكون بقدرة ثابتة 50 kW. أوجد سرعتها بعد 9.0 s.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\frac{1}{2}(1000)v^2 = (50{,}000)(9.0) = 450{,}000 \\Rightarrow v = 30.0\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v = \\sqrt{2Pt/m} = 30.0\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Given \\(U(x) = 4x^2 - 16x\\), find the force at \\(x = 3\\,\\text{m}\\).",
+          "ar": "إذا كانت \\(U(x) = 4x^2 - 16x\\) فأوجد القوة عند 3 m."
+        },
+        "solution": {
+          "en": "\\(F(x) = -dU/dx = -(8x - 16) = 16 - 8x \\Rightarrow F(3) = -8.0\\,\\text{N}\\).",
+          "ar": "\\(F(3) = 16 - 24 = -8.0\\,\\text{N}\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate U(x) -> 8x - 16.",
+            "ar": "اشتق U(x)."
+          },
+          {
+            "en": "Negate to get 16 - 8x.",
+            "ar": "اعكس الإشارة."
+          },
+          {
+            "en": "Plug in x = 3 -> -8 N.",
+            "ar": "عوّض x=3."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compute work done by \\(F(x) = 6x^2\\) from \\(x = 1\\) to \\(x = 3\\,\\text{m}\\).",
+          "ar": "احسب شغل القوة \\(F(x) = 6x^2\\) من 1 إلى 3 m."
+        },
+        "solution": {
+          "en": "\\(W = [2x^3]_1^3 = 54 - 2 = 52\\,\\text{J}\\).",
+          "ar": "\\(W = 2(27 - 1) = 52\\,\\text{J}\\)."
+        },
+        "hints": [
+          {
+            "en": "Antiderivative of 6x^2 is 2x^3.",
+            "ar": "تكامل 6x^2 هو 2x^3."
+          },
+          {
+            "en": "Evaluate at 3 and 1.",
+            "ar": "عوّض 3 و1."
+          },
+          {
+            "en": "Subtract 54 - 2 = 52 J.",
+            "ar": "الناتج 52 J."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(\\vec{F}\\cdot\\vec{v}\\) instantaneous power for \\(\\vec{F} = 3\\hat{i} + 4\\hat{j}\\,\\text{N}\\) and \\(\\vec{v} = 2\\hat{i} - 1\\hat{j}\\,\\text{m/s}\\).",
+          "ar": "احسب القدرة اللحظية للقوة والسرعة المتجهتين المعطاتين."
+        },
+        "solution": {
+          "en": "\\(P = (3)(2) + (4)(-1) = 6 - 4 = 2.0\\,\\text{W}\\).",
+          "ar": "\\(P = 6 - 4 = 2.0\\,\\text{W}\\)."
+        },
+        "hints": [
+          {
+            "en": "Compute dot product Fx*vx + Fy*vy.",
+            "ar": "احسب الضرب النقطي."
+          },
+          {
+            "en": "6 + (-4) = 2 W.",
+            "ar": "الناتج 2 W."
+          },
+          {
+            "en": "Power is scalar.",
+            "ar": "القدرة كمية قياسية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "At a stable equilibrium point \\(U(x_0)\\), what are the signs of \\(U'(x_0)\\) and \\(U''(x_0)\\)?",
+          "ar": "عند نقطة اتزان مستقر ما إشارتا المشتقتين الأولى والثانية لـ U؟"
+        },
+        "solution": {
+          "en": "\\(U'(x_0) = 0\\) and \\(U''(x_0) > 0\\).",
+          "ar": "\\(U'(x_0) = 0\\) و\\(U''(x_0) > 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Equilibrium -> F = -U' = 0.",
+            "ar": "الاتزان يعني U'=0."
+          },
+          {
+            "en": "Stable -> concave up valley.",
+            "ar": "المستقر يعني تقعر لأعلى."
+          },
+          {
+            "en": "U'' > 0.",
+            "ar": "المشتقة الثانية موجبة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(U(x) = A/x^2 - B/x\\), find the equilibrium bond length \\(x_0\\).",
+          "ar": "إذا كانت \\(U(x) = A/x^2 - B/x\\) فأوجد طول الرابطة المتزن."
+        },
+        "solution": {
+          "en": "\\(dU/dx = -2A/x^3 + B/x^2 = 0 \\Rightarrow x_0 = 2A/B\\).",
+          "ar": "\\(x_0 = 2A/B\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate power terms.",
+            "ar": "اشتق الحدود."
+          },
+          {
+            "en": "Set equal to 0.",
+            "ar": "ساوِ بالصفر."
+          },
+          {
+            "en": "Solve x0 = 2A/B.",
+            "ar": "الناتج 2A/B."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Work Line Integral",
+              "ar": "التكامل الخطي للشغل"
+            },
+            "value": {
+              "en": "\\(W = \\int \\vec{F}\\cdot d\\vec{r}\\)",
+              "ar": "\\(W = \\int \\vec{F}\\cdot d\\vec{r}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Conservative Force",
+              "ar": "القوة المحافظة"
+            },
+            "value": {
+              "en": "\\(F_x = -dU/dx\\)",
+              "ar": "\\(F_x = -dU/dx\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Instantaneous Power",
+              "ar": "القدرة اللحظية"
+            },
+            "value": {
+              "en": "\\(P = dW/dt = \\vec{F}\\cdot\\vec{v}\\)",
+              "ar": "\\(P = \\vec{F}\\cdot\\vec{v}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Stable Equilibrium",
+              "ar": "الاتزان المستقر"
+            },
+            "value": {
+              "en": "\\(U'(x_0) = 0\\) and \\(U''(x_0) > 0\\)",
+              "ar": "\\(U'=0\\) و\\(U''>0\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Small-Oscillation ω",
+              "ar": "تردد التذبذب الصغير"
+            },
+            "value": {
+              "en": "\\(\\omega = \\sqrt{U''(x_0)/m}\\)",
+              "ar": "\\(\\omega = \\sqrt{U''(x_0)/m}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Impulse & COM ∫",
+            "chapterId": "apphyscm-u4",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "2. Dynamics & Drag ODE",
+            "chapterId": "apphyscm-u2",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 3 · Work, Energy, and Power (Calculus)"
+    ],
+    "enabled": true
+  }
+}

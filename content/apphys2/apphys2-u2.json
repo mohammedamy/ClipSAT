@@ -1,0 +1,638 @@
+{
+  "id": "apphys2-u2",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Electric Force, Field & Potential",
+    "ar": "القوة الكهربائية والمجال والجهد الكهربائي"
+  },
+  "railLabel": {
+    "en": "2. Electrostatics (U10)",
+    "ar": "2. الكهروستاتيكا"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 10",
+      "15–18%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 10 develops vector Coulomb forces, electric field maps, scalar electric potential \\(V\\), equipotential isolines perpendicular to \\(\\vec{E}\\), uniform parallel-plate capacitors, and electrostatic energy.</p>",
+          "ar": "<p>تطور الوحدة العاشرة قانون كولوم المتجه وخرائط المجال الكهربائي والجهد القياسي وخطوط تساوي الجهد المتعامدة مع المجال والمكثفات المتوازية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Electric Field, Scalar Potential & Parallel Plates",
+          "ar": "تعريف · المجال والجهد القياسي والألواح المتوازية"
+        },
+        "body": {
+          "en": "Point charge: \\(E = k|q|/r^2\\) (vector) and \\(V = kq/r\\) (scalar). Electric field points toward decreasing potential: \\(E_x = -\\Delta V/\\Delta x\\). Parallel plates: \\(C = \\kappa\\varepsilon_0 A/d\\), \\(Q = CV\\), \\(U_C = \\frac{1}{2}CV^2\\).",
+          "ar": "للشحنة النقطية \\(E = k|q|/r^2\\) متجه و\\(V = kq/r\\) قياسي، ويشير المجال نحو تناقص الجهد \\(E = -\\Delta V/\\Delta x\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Point Charge Field E ~ 1/r² vs Potential V ~ 1/r",
+          "xl": [
+            1,
+            5
+          ],
+          "yl": [
+            0,
+            10
+          ],
+          "fns": [
+            {
+              "expr": "9/(x*x)",
+              "color": "#dc2626"
+            },
+            {
+              "expr": "9/x",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              9
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Field magnitude drops as 1/r² while scalar potential falls more gently as 1/r.",
+          "ar": "يتناقص المجال الكهربائي مع 1/r² بينما يتناقص الجهد القياسي ببطء أكبر مع 1/r."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Inside a solid conductor in electrostatic equilibrium, \\(\\vec{E} = 0\\) everywhere, all excess charge resides on the outer surface, and the entire conductor is an equipotential volume.</p>",
+          "ar": "<p>داخل موصل في اتزان كهروستاتيكي ينعدم المجال تماماً وتتوزع الشحنات الفائضة على السطح الخارجي ويكون الجهد ثابتاً في كل أجزائه.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Work & Kinetic Energy Across Potential Difference",
+          "ar": "الشغل والطاقة الحركية عبر فرق الجهد"
+        },
+        "body": {
+          "en": "<p>Moving charge \\(q\\) across potential difference \\(\\Delta V\\) changes electric potential energy by \\(\\Delta U_E = q\\Delta V\\), so an isolated charge accelerates to \\(\\Delta K = -q\\Delta V\\) (positive charges fall toward lower \\(V\\); negative electrons accelerate toward HIGHER \\(V\\)!).</p>",
+          "ar": "<p>تتغير طاقة الوضع الكهربائية بمقدار \\(q\\Delta V\\)، فتتسارع الشحنة الموجبة نحو الجهد الأقل بينما تتسارع الإلكترونات السالبة نحو الجهد الأعلى.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Parallel-Plate Capacitor & Dielectric Lab",
+          "ar": "مختبر المكثف المتوازي والعازل التفاعلي"
+        },
+        "canvasId": "apphys2U2Canvas",
+        "ariaLabel": {
+          "en": "Interactive parallel plate capacitor dielectric field and stored energy simulator",
+          "ar": "محاكي تفاعلي للمكثف ذي اللوحين المتوازيين والعازل والطاقة المختزنة"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U2DataBtn",
+          "panelId": "apphys2U2DataPanel",
+          "descId": "apphys2U2DataDesc",
+          "rowsId": "apphys2U2DataRows",
+          "caption": {
+            "en": "Plate voltage V, separation d, dielectric κ, electric field E, and energy U",
+            "ar": "جهد اللوحين والمسافة والعازل والمجال الكهربائي والطاقة المختزنة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U2V",
+            "label": {
+              "en": "Voltage V (V)",
+              "ar": "الجهد V (V)"
+            },
+            "min": 2,
+            "max": 24,
+            "value": 12,
+            "step": 2,
+            "valueDisplayId": "apphys2U2VVal",
+            "valueDisplay": "12 V",
+            "ariaLabel": {
+              "en": "Voltage V (V)",
+              "ar": "الجهد V (V)"
+            }
+          },
+          {
+            "id": "apphys2U2D",
+            "label": {
+              "en": "Separation d (mm)",
+              "ar": "المسافة d (mm)"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "apphys2U2DVal",
+            "valueDisplay": "4 mm",
+            "ariaLabel": {
+              "en": "Separation d (mm)",
+              "ar": "المسافة d (mm)"
+            }
+          },
+          {
+            "id": "apphys2U2K",
+            "label": {
+              "en": "Dielectric κ",
+              "ar": "ثابت العزل κ"
+            },
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apphys2U2KVal",
+            "valueDisplay": "1 (Vacuum)",
+            "ariaLabel": {
+              "en": "Dielectric κ",
+              "ar": "ثابت العزل κ"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U2E",
+            "label": {
+              "en": "Uniform Field E",
+              "ar": "المجال المنتظم E"
+            },
+            "value": "3000 V/m"
+          },
+          {
+            "id": "apphys2U2C",
+            "label": {
+              "en": "Rel. Capacitance",
+              "ar": "السعة النسبية"
+            },
+            "value": "0.25 C0"
+          },
+          {
+            "id": "apphys2U2U",
+            "label": {
+              "en": "Energy Scale",
+              "ar": "مقياس الطاقة"
+            },
+            "value": "18.0 units"
+          }
+        ],
+        "note": {
+          "en": "Inserting a dielectric κ increases C by κ: if battery stays connected (V fixed), Q and U increase by κ; if disconnected (Q fixed), V and U DECREASE by 1/κ!",
+          "ar": "إدخال عازل يضاعف السعة: مع البطارية المتصلة تزداد الشحنة والطاقة، ومع البطارية المفصولة ينخفض الجهد والطاقة بمقدار 1/κ!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Dielectric κ=3 Insertion: Battery Connected vs Disconnected",
+          "bars": [
+            {
+              "label": "Connected U/U0",
+              "value": 3
+            },
+            {
+              "label": "Disconnected U/U0",
+              "value": 0.33
+            }
+          ]
+        },
+        "caption": {
+          "en": "Always identify whether a capacitor stays connected to a battery (fixed V) or isolated (fixed Q) before changing d or κ.",
+          "ar": "حدد دائماً هل المكثف متصل بالبطارية (V ثابت) أم معزول (Q ثابت) قبل تغيير المسافة أو العازل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Equipotential surfaces are ALWAYS perpendicular to electric field lines, and denser equipotential spacing (for equal \\(\\Delta V\\) steps) indicates a STRONGER electric field.</p>",
+          "ar": "<p>تتعامد سطوح تساوي الجهد دائماً مع خطوط المجال، وتقاربها يعني مجالاً كهربائياً أقوى.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Zero Field Does NOT Require Zero Potential",
+          "ar": "خطأ شائع · انعدام المجال لا يعني انعدام الجهد"
+        },
+        "body": {
+          "en": "<p>Midway between two identical positive charges \\(+q\\) and \\(+q\\), vector fields cancel (\\(E = 0\\)), but scalar potentials ADD (\\(V = 2kq/r > 0\\)). Conversely, midway between \\(+q\\) and \\(-q\\), \\(V = 0\\) while \\(E \\ne 0\\)!</p>",
+          "ar": "<p>في المنتصف بين شحنتين موجبتين متطابقتين ينعدم المجال لكن الجهد موجب؛ وبين \\(+q\\) و\\(-q\\) ينعدم الجهد لكن المجال لا ينعدم!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Electron-Volt Energy Conversion",
+          "ar": "التحويل بين الإلكترون-فولت والجول"
+        },
+        "body": {
+          "en": "<p>One electron-volt is the kinetic energy gained by an elementary charge \\(e\\) across \\(1\\,\\text{V}\\): \\(1\\,\\text{eV} = 1.60\\times 10^{-19}\\,\\text{J}\\).</p>",
+          "ar": "<p>الإلكترون-فولت الواحد يساوي \\(1.60\\times 10^{-19}\\,\\text{J}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Sign Discipline for Scalar V vs Vector E",
+          "ar": "استراتيجية · الإشارات بين الجهد القياسي والمجال المتجه"
+        },
+        "body": {
+          "en": "<p>Include the charge sign (+ or -) directly in \\(V = kq/r\\) and \\(U_E = kq_1 q_2 / r\\). For vector \\(\\vec{E}\\) and \\(\\vec{F}\\), compute magnitudes with \\(|q|\\) and assign directions geometrically!</p>",
+          "ar": "<p>أدخل إشارة الشحنة مباشرة في الجهد وطاقة الوضع، أما في المجال والقوة فاحسب المقدار بـ |q| وحدد الاتجاه هندسياً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Electrostatic Quantities Comparison",
+          "ar": "مقارنة الكميات الكهروستاتيكية"
+        },
+        "columns": [
+          {
+            "en": "Quantity",
+            "ar": "الكمية"
+          },
+          {
+            "en": "Type",
+            "ar": "النوع"
+          },
+          {
+            "en": "Point Charge Formula",
+            "ar": "قانون الشحنة النقطية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Force F",
+              "ar": "القوة"
+            },
+            {
+              "en": "Vector",
+              "ar": "متجه"
+            },
+            {
+              "en": "k |q1 q2| / r²",
+              "ar": "k |q1 q2| / r²"
+            }
+          ],
+          [
+            {
+              "en": "Field E",
+              "ar": "المجال"
+            },
+            {
+              "en": "Vector",
+              "ar": "متجه"
+            },
+            {
+              "en": "k |q| / r²",
+              "ar": "k |q| / r²"
+            }
+          ],
+          [
+            {
+              "en": "Potential Energy U_E",
+              "ar": "طاقة الوضع"
+            },
+            {
+              "en": "Scalar",
+              "ar": "قياسي"
+            },
+            {
+              "en": "k q1 q2 / r",
+              "ar": "k q1 q2 / r"
+            }
+          ],
+          [
+            {
+              "en": "Electric Potential V",
+              "ar": "الجهد"
+            },
+            {
+              "en": "Scalar",
+              "ar": "قياسي"
+            },
+            {
+              "en": "k q / r",
+              "ar": "k q / r"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 · Midpoint Dipole Field & Potential",
+          "ar": "مثال محلول 2.1 · المجال والجهد في منتصف ثنائي القطب"
+        },
+        "problem": {
+          "en": "<p>Charges \\(+4\\,\\mu\\text{C}\\) and \\(-4\\,\\mu\\text{C}\\) sit 0.20 m apart. Find \\(V\\) and \\(E\\) at the midpoint.</p>",
+          "ar": "<p>شحنتان \\(+4\\,\\mu\\text{C}\\) و\\(-4\\,\\mu\\text{C}\\) تفصلهما 0.20 m. أوجد الجهد والمجال بالمنتصف.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(r = 0.10\\,\\text{m}\\): \\(V = k(+q-q)/r = 0\\,\\text{V}\\); both fields point toward \\(-q\\), so \\(E = 2(9\\times10^9)(4\\times10^{-6})/0.01 = 7.2\\times 10^6\\,\\text{N/C}\\).</p>",
+          "ar": "<p>الجهد صفر بينما يجمع المجالان ليعطيا \\(7.2\\times 10^6\\,\\text{N/C}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 · Electron Accelerated Across Plates",
+          "ar": "مثال محلول 2.2 · تسريع إلكترون بين لوحين"
+        },
+        "problem": {
+          "en": "<p>An electron starts from rest at a 0 V plate and crosses to a +500 V plate. Find its kinetic energy in eV and joules.</p>",
+          "ar": "<p>انطلق إلكترون من السكون من لوح 0 V إلى +500 V. أوجد طاقته الحركية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(K = |q\\Delta V| = 500\\,\\text{eV} = 500(1.6\\times 10^{-19}) = 8.0\\times 10^{-17}\\,\\text{J}\\).</p>",
+          "ar": "<p>الطاقة الحركية 500 eV أو \\(8.0\\times 10^{-17}\\,\\text{J}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 · Isolated Capacitor Plate Pull",
+          "ar": "مثال محلول 2.3 · سحب لوحي مكثف معزول"
+        },
+        "problem": {
+          "en": "<p>An isolated charged capacitor has energy 20 μJ. Its plates are pulled to double separation \\(2d\\). Find new energy.</p>",
+          "ar": "<p>مكثف معزول طاقته 20 μJ ضوعفت المسافة بين لوحيه إلى 2d. أوجد طاقته الجديدة.</p>"
+        },
+        "solution": {
+          "en": "<p>With \\(Q\\) fixed, doubling \\(d\\) halves \\(C\\), so \\(U = Q^2/(2C)\\) DOUBLES to \\(40\\,\\mu\\text{J}\\) (external pull does +20 μJ work).</p>",
+          "ar": "<p>بثبات الشحنة ونصف السعة تتضاعف الطاقة إلى 40 μJ.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 · Equipotential Field Magnitude",
+          "ar": "مثال محلول 2.4 · المجال من خطوط تساوي الجهد"
+        },
+        "problem": {
+          "en": "<p>Equipotential lines of 40 V and 10 V are separated by 0.050 m. Find average field magnitude and direction.</p>",
+          "ar": "<p>خطا تساوي جهد 40 V و10 V تفصلهما 0.050 m. أوجد المجال واتجاهه.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = (40 - 10)/0.050 = 600\\,\\text{V/m}\\) pointing from 40 V toward 10 V.</p>",
+          "ar": "<p>\\(E = 30/0.050 = 600\\,\\text{V/m}\\) من 40 V نحو 10 V.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Moving a +2 C charge along an equipotential line of 50 V requires how much work?",
+          "ar": "ما الشغل اللازم لتحريك شحنة +2 C على خط تساوي جهد 50 V؟"
+        },
+        "solution": {
+          "en": "Zero—since \\(\\Delta V = 0\\) everywhere along an equipotential line, \\(W = q\\Delta V = 0\\).",
+          "ar": "صفر لأن فرق الجهد \\(\\Delta V = 0\\) على خط تساوي الجهد."
+        },
+        "hints": [
+          {
+            "en": "Check ΔV along equipotential.",
+            "ar": "تحقق من ΔV على الخط."
+          },
+          {
+            "en": "Use W = qΔV.",
+            "ar": "استخدم W = qΔV."
+          },
+          {
+            "en": "Result 0 J.",
+            "ar": "الشغل صفر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 4 μF capacitor is charged to 10 V. Find stored charge and energy.",
+          "ar": "شُحن مكثف 4 μF بجهد 10 V. أوجد الشحنة والطاقة المختزنة."
+        },
+        "solution": {
+          "en": "\\(Q = CV = 40\\,\\mu\\text{C}\\); \\(U = \\frac{1}{2}CV^2 = 200\\,\\mu\\text{J}\\).",
+          "ar": "الشحنة 40 μC والطاقة 200 μJ."
+        },
+        "hints": [
+          {
+            "en": "Multiply C*V for Q.",
+            "ar": "احسب Q = CV."
+          },
+          {
+            "en": "Compute 0.5*C*V^2.",
+            "ar": "احسب 0.5*C*V^2."
+          },
+          {
+            "en": "Check μ units.",
+            "ar": "تحقق من وحدة الميكرو."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If an electron moves in the direction of electric field lines, does its potential energy increase or decrease?",
+          "ar": "إذا تحرك إلكترون في نفس اتجاه خطوط المجال هل تزداد طاقة وضعه أم تقل؟"
+        },
+        "solution": {
+          "en": "Increases—electric field points toward lower \\(V\\), and since electron charge \\(q < 0\\), \\(\\Delta U = q\\Delta V > 0\\).",
+          "ar": "تزداد لأن المجال يتجه نحو جهد أقل وللإلكترون شحنة سالبة فيكون \\(q\\Delta V > 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Field points to lower V (ΔV < 0).",
+            "ar": "المجال يتجه لجهد أقل."
+          },
+          {
+            "en": "Electron has q < 0.",
+            "ar": "شحنة الإلكترون سالبة."
+          },
+          {
+            "en": "(-)(-) = +ΔU.",
+            "ar": "إذن طاقة الوضع تزداد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the electric field inside a hollow charged metallic sphere in equilibrium?",
+          "ar": "ما المجال الكهربائي داخل كرة معدنية مجوفة مشحونة في حالة اتزان؟"
+        },
+        "solution": {
+          "en": "Zero everywhere inside the cavity and conducting shell.",
+          "ar": "صفر في كل نقطة داخل الكرة المعدنية."
+        },
+        "hints": [
+          {
+            "en": "Recall conductor shielding.",
+            "ar": "تذكر الحجب الكهروستاتيكي للموصل."
+          },
+          {
+            "en": "State E = 0 inside.",
+            "ar": "المجال صفر بالداخل."
+          },
+          {
+            "en": "All charge sits on outer surface.",
+            "ar": "تتوزع الشحنة على السطح الخارجي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does Coulomb force change if both charges double and distance doubles?",
+          "ar": "كيف تتغير قوة كولوم إذا ضوعفت الشحنتان والمسافة معاً؟"
+        },
+        "solution": {
+          "en": "\\(F_{\\text{new}} = (2\\cdot 2)/2^2 F = F\\) — completely unchanged!",
+          "ar": "لا تتغير لأن \\((2\\times 2)/2^2 = 1\\)."
+        },
+        "hints": [
+          {
+            "en": "Numerator scales by 4.",
+            "ar": "البسط يضاعف 4 مرات."
+          },
+          {
+            "en": "Denominator scales by 2^2 = 4.",
+            "ar": "المقام يضاعف 4 مرات."
+          },
+          {
+            "en": "Ratio = 1 (unchanged).",
+            "ar": "تبقى ثابتة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Coulomb Force",
+              "ar": "قوة كولوم"
+            },
+            "value": {
+              "en": "\\(F = k|q_1 q_2|/r^2\\) (\\(k = 9\\times 10^9\\))",
+              "ar": "\\(F = k|q_1 q_2|/r^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Uniform Field",
+              "ar": "المجال المنتظم"
+            },
+            "value": {
+              "en": "\\(E = \\Delta V / d\\) (V/m = N/C)",
+              "ar": "\\(E = \\Delta V / d\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Capacitance",
+              "ar": "السعة الكهربائية"
+            },
+            "value": {
+              "en": "\\(C = Q/V = \\kappa\\varepsilon_0 A/d\\)",
+              "ar": "\\(C = Q/V = \\kappa\\varepsilon_0 A/d\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Capacitor Energy",
+              "ar": "طاقة المكثف"
+            },
+            "value": {
+              "en": "\\(U_C = \\frac{1}{2}QV = \\frac{1}{2}CV^2 = Q^2/(2C)\\)",
+              "ar": "\\(U_C = \\frac{1}{2}CV^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Conductor Equilibrium",
+              "ar": "اتزان الموصل"
+            },
+            "value": {
+              "en": "\\(E_{\\text{inside}} = 0\\), \\(V = \\text{const}\\)",
+              "ar": "\\(E_{\\text{inside}} = 0\\) وجهد ثابت"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "3. Circuits & RC (U11)",
+            "chapterId": "apphys2-u3",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "1. Thermodynamics (U9)",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 10 · Electric Force, Field, and Electric Potential"
+    ],
+    "enabled": true
+  }
+}

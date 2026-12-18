@@ -1,0 +1,603 @@
+{
+  "id": "apchem-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Acids, Bases & Buffers",
+    "ar": "الأحماض والقواعد والمحاليل المنظمة"
+  },
+  "railLabel": {
+    "en": "8. Acids & Buffers",
+    "ar": "8. الأحماض والمنظمات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 8",
+      "11–15%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 8 (11–15% of the AP exam) masters pH/pOH, weak acid/base equilibria (\\(K_a, K_b\\)), conjugate strength, titration curves, half-equivalence points, Henderson-Hasselbalch buffers, and buffer capacity.</p>",
+          "ar": "<p>تغطي الوحدة الثامنة (11–15% من الاختبار) الأس الهيدروجيني واتزان الأحماض والقواعد الضعيفة ومنحنيات المعايرة ونقطة نصف التكافؤ ومعادلة هندرسون-هاسلبالخ وسعة المحلول المنظم.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Water Autoionization & Henderson-Hasselbalch",
+          "ar": "تعريف · التأين الذاتي للماء ومعادلة هندرسون-هاسلبالخ"
+        },
+        "body": {
+          "en": "At 25 °C, \\(K_w = K_a K_b = 1.0\\times10^{-14}\\) and \\(\\text{pH} + \\text{pOH} = 14\\). For a conjugate buffer pair: \\(\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}\\).",
+          "ar": "عند 25 °C يكون \\(K_w = K_a K_b = 10^{-14}\\)، وللمحلول المنظم \\(\\text{pH} = \\text{p}K_a + \\log([\\text{A}^-]/[\\text{HA}])\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Weak Acid Titrated With Strong Base (pKa = 4.74)",
+          "xl": [
+            0,
+            40
+          ],
+          "yl": [
+            2,
+            13
+          ],
+          "fns": [
+            {
+              "expr": "x<24.5 ? 4.74 + Math.log10(Math.max(0.02,x/(25-x))) : (x<25.5 ? 8.7 : 12.2 + Math.log10((x-25)/15))",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              12.5,
+              4.74
+            ],
+            [
+              25,
+              8.72
+            ]
+          ]
+        },
+        "caption": {
+          "en": "At the half-equivalence point (12.5 mL), [HA] = [A-] so pH = pKa; at equivalence (25 mL), conjugate base A- hydrolyzes to yield pH > 7.",
+          "ar": "عند نقطة نصف التكافؤ يتساوى الحمض وقاعدته المرافقة فيكون pH = pKa، وعند التكافؤ يكون الوسط قاعدياً (pH > 7)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>An ideal buffer contains appreciable, roughly equal concentrations of a weak acid and its conjugate base, operating effectively within \\(\\text{pH} = \\text{p}K_a \\pm 1\\). Raising both concentrations equally boosts buffer capacity without changing pH.</p>",
+          "ar": "<p>يتكون المحلول المنظم المثالي من تراكيز متقاربة ومعتبرة من حمض ضعيف وقاعدته المرافقة ويعمل بكفاءة ضمن \\(\\text{p}K_a \\pm 1\\)، وتزيد سعته برفع التركيزين معاً دون تغيير pH.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Dominant Species Rule · pH vs pKa",
+          "ar": "قاعدة النوع السائد · مقارنة pH مع pKa"
+        },
+        "body": {
+          "en": "<p>When \\(\\text{pH} < \\text{p}K_a\\), the protonated acid \\(\\text{HA}\\) dominates; when \\(\\text{pH} > \\text{p}K_a\\), the deprotonated conjugate base \\(\\text{A}^-\\) dominates; at \\(\\text{pH} = \\text{p}K_a\\), \\([\\text{HA}] = [\\text{A}^-]\\).</p>",
+          "ar": "<p>عندما \\(\\text{pH} < \\text{p}K_a\\) يسود الحمض \\(\\text{HA}\\)، وعندما \\(\\text{pH} > \\text{p}K_a\\) تسود القاعدة المرافقة \\(\\text{A}^-\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Titration Curve & Buffer Lab",
+          "ar": "مختبر منحنى المعايرة والمحلول المنظم"
+        },
+        "canvasId": "apchemU8Canvas",
+        "ariaLabel": {
+          "en": "Interactive weak acid strong base titration curve and Henderson-Hasselbalch lab",
+          "ar": "مختبر تفاعلي لمنحنى معايرة حمض ضعيف بقاعدة قوية ومعادلة هندرسون"
+        },
+        "dataPanel": {
+          "btnId": "apchemU8DataBtn",
+          "panelId": "apchemU8DataPanel",
+          "descId": "apchemU8DataDesc",
+          "rowsId": "apchemU8DataRows",
+          "caption": {
+            "en": "Acid pKa, base added volume, buffer ratio, and live pH readout",
+            "ar": "قيمة pKa وحجم القاعدة المضافة ونسبة المنظم وقراءة pH"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU8PKa",
+            "label": {
+              "en": "Acid pKa",
+              "ar": "قيمة pKa"
+            },
+            "min": 2.5,
+            "max": 9.5,
+            "value": 4.74,
+            "step": 0.25,
+            "valueDisplayId": "apchemU8PKaVal",
+            "valueDisplay": "4.74",
+            "ariaLabel": {
+              "en": "Acid pKa",
+              "ar": "قيمة pKa"
+            }
+          },
+          {
+            "id": "apchemU8Vol",
+            "label": {
+              "en": "Base Added (mL / 25 eq)",
+              "ar": "حجم القاعدة (mL)"
+            },
+            "min": 2,
+            "max": 35,
+            "value": 12.5,
+            "step": 0.5,
+            "valueDisplayId": "apchemU8VolVal",
+            "valueDisplay": "12.5 mL",
+            "ariaLabel": {
+              "en": "Base Added (mL / 25 eq)",
+              "ar": "حجم القاعدة (mL)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU8PH",
+            "label": {
+              "en": "Live Solution pH",
+              "ar": "قراءة pH"
+            },
+            "value": "4.74"
+          },
+          {
+            "id": "apchemU8Reg",
+            "label": {
+              "en": "Titration Region",
+              "ar": "منطقة المعايرة"
+            },
+            "value": "Half-Equivalence (pH = pKa)"
+          },
+          {
+            "id": "apchemU8Dom",
+            "label": {
+              "en": "Dominant Species",
+              "ar": "النوع السائد"
+            },
+            "value": "[HA] = [A⁻]"
+          }
+        ],
+        "note": {
+          "en": "Set volume to 12.5 mL (half of 25 mL equivalence) to verify pH = pKa across every weak acid.",
+          "ar": "اضبط الحجم عند 12.5 mL (نصف حجم التكافؤ 25 mL) للتحقق من تساوي pH و pKa."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Equivalence-Point pH by Titration Pair",
+          "bars": [
+            {
+              "label": "Weak Base + SA",
+              "value": 5.2
+            },
+            {
+              "label": "Strong + Strong",
+              "value": 7
+            },
+            {
+              "label": "Weak Acid + SB",
+              "value": 8.7
+            }
+          ]
+        },
+        "caption": {
+          "en": "Only strong-acid + strong-base titrations reach equivalence at pH 7.0; weak-acid equivalence is basic (>7) and weak-base equivalence is acidic (<7).",
+          "ar": "معايرة القوي بالقوي فقط تتعادل عند pH=7؛ بينما معايرة الحمض الضعيف بقاعدة قوية تتعادل فوق 7."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Molecular structure governs acid strength: down Group 17 (HF < HCl < HBr < HI), weaker H–X bonds make stronger acids; in oxyacids (HClO < HClO2 < HClO3 < HClO4), extra electronegative oxygen atoms polarize the O–H bond and stabilize the conjugate base.</p>",
+          "ar": "<p>تزداد قوة الأحماض الهالوجينية نزولاً في المجموعة لضعف الرابطة، وتزداد قوة الأحماض الأكسجينية بزيادة عدد ذرات الأكسجين الساحبة للإلكترونات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Neutral Water Above 25 °C Is NOT pH 7",
+          "ar": "خطأ شائع · الماء المتعادل فوق 25 °C ليس pH = 7"
+        },
+        "body": {
+          "en": "<p>Water autoionization is endothermic, so heating water increases \\(K_w\\) and lowers neutral pH below 7—yet water remains strictly neutral because \\([\\text{H}_3\\text{O}^+] = [\\text{OH}^-]\\).</p>",
+          "ar": "<p>التأين الذاتي للماء ماص للحرارة، فرفع الحرارة يزيد \\(K_w\\) ويخفض pH دون 7، لكن الماء يبقى متعادلاً تماماً لتساوي الأيونين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Buffer Action · Net Ionic Response to Added H+ or OH-",
+          "ar": "آلية المنظم · استجابة المحلول المنظم للحمض والقاعدة"
+        },
+        "body": {
+          "en": "<p>Added strong acid is neutralized by conjugate base: \\(\\text{H}_3\\text{O}^+ + \\text{A}^- \\to \\text{HA} + \\text{H}_2\\text{O}\\); added strong base is neutralized by weak acid: \\(\\text{OH}^- + \\text{HA} \\to \\text{A}^- + \\text{H}_2\\text{O}\\).</p>",
+          "ar": "<p>يعادل الأنيون \\(\\text{A}^-\\) الحمض القوي المضاف، ويعادل الحمض الضعيف \\(\\text{HA}\\) القاعدة القوية المضافة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Choosing an Indicator",
+          "ar": "استراتيجية · اختيار الكاشف المناسب"
+        },
+        "body": {
+          "en": "<p>Pick an indicator whose \\(\\text{p}K_{\\text{In}}\\) lies within \\(\\pm 1\\) pH unit of the equivalence-point pH (e.g., phenolphthalein for weak acid + strong base).</p>",
+          "ar": "<p>اختر كاشفاً تقع قيمة \\(\\text{p}K_{\\text{In}}\\) له ضمن \\(\\pm 1\\) من pH نقطة التكافؤ.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Acid-Base Quick Formulas (25 °C)",
+          "ar": "قوانين الأحماض والقواعد السريعة"
+        },
+        "columns": [
+          {
+            "en": "Quantity",
+            "ar": "الكمية"
+          },
+          {
+            "en": "Formula",
+            "ar": "القانون"
+          },
+          {
+            "en": "Use Case",
+            "ar": "الاستخدام"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "pH / pOH",
+              "ar": "الأس الهيدروجيني"
+            },
+            {
+              "en": "pH = -log[H3O+], pH+pOH=14",
+              "ar": "pH = -log[H3O+]"
+            },
+            {
+              "en": "All aqueous solutions",
+              "ar": "جميع المحاليل المائية"
+            }
+          ],
+          [
+            {
+              "en": "Weak Acid",
+              "ar": "حمض ضعيف"
+            },
+            {
+              "en": "[H+] ≈ √(Ka · C0)",
+              "ar": "[H+] ≈ √(Ka · C0)"
+            },
+            {
+              "en": "When x < 5% of C0",
+              "ar": "عندما يكون التفكك < 5%"
+            }
+          ],
+          [
+            {
+              "en": "Buffer",
+              "ar": "محلول منظم"
+            },
+            {
+              "en": "pH = pKa + log([A-]/[HA])",
+              "ar": "هندرسون-هاسلبالخ"
+            },
+            {
+              "en": "Conjugate mixtures",
+              "ar": "خليط الحمض وقاعدته المرافقة"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · Weak Acid pH",
+          "ar": "مثال محلول 8.1 · حساب pH لحمض ضعيف"
+        },
+        "problem": {
+          "en": "<p>Find the pH of \\(0.10\\,\\text{M}\\,\\text{HA}\\) with \\(K_a = 1.0\\times 10^{-5}\\).</p>",
+          "ar": "<p>احسب pH لمحلول \\(0.10\\,\\text{M}\\) من حمض ضعيف \\(K_a = 1.0\\times 10^{-5}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\([\\text{H}^+] = \\sqrt{0.10\\times 10^{-5}} = 1.0\\times 10^{-3}\\,\\text{M} \\Rightarrow \\text{pH} = 3.00\\).</p>",
+          "ar": "<p>\\([\\text{H}^+] = 1.0\\times 10^{-3}\\,\\text{M}\\) ومنه \\(\\text{pH} = 3.00\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Buffer pH After Base Addition",
+          "ar": "مثال محلول 8.2 · pH المنظم بعد إضافة قاعدة"
+        },
+        "problem": {
+          "en": "<p>A 1.0 L buffer has 0.30 mol HA (\\(\\text{p}K_a = 4.74\\)) and 0.30 mol \\(\\text{A}^-\\). Add 0.10 mol NaOH. Find new pH.</p>",
+          "ar": "<p>محلول منظم فيه 0.30 mol من HA و0.30 mol من A- أضيف إليه 0.10 mol من NaOH. احسب pH الجديد.</p>"
+        },
+        "solution": {
+          "en": "<p>Stoichiometry gives 0.20 mol HA and 0.40 mol \\(\\text{A}^-\\) → \\(\\text{pH} = 4.74 + \\log(0.40/0.20) = 4.74 + 0.30 = 5.04\\).</p>",
+          "ar": "<p>يصبح الحمض 0.20 mol والقاعدة 0.40 mol فتكون \\(\\text{pH} = 4.74 + 0.30 = 5.04\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Salt Hydrolysis pH",
+          "ar": "مثال محلول 8.3 · التميؤ الملحي"
+        },
+        "problem": {
+          "en": "<p>Predict whether aqueous \\(\\text{NH}_4\\text{Cl}\\) and \\(\\text{NaF}\\) are acidic or basic.</p>",
+          "ar": "<p>توقع حمضية أو قاعدية محلولي \\(\\text{NH}_4\\text{Cl}\\) و\\(\\text{NaF}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\text{NH}_4^+\\) is the conjugate acid of weak base \\(\\text{NH}_3\\) (acidic, pH < 7). \\(\\text{F}^-\\) is the conjugate base of weak acid HF (basic, pH > 7).</p>",
+          "ar": "<p>\\(\\text{NH}_4\\text{Cl}\\) حمضي بسبب \\(\\text{NH}_4^+\\) بينما \\(\\text{NaF}\\) قاعدي بسبب \\(\\text{F}^-\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · Equivalence Point Volume",
+          "ar": "مثال محلول 8.4 · حجم نقطة التكافؤ"
+        },
+        "problem": {
+          "en": "<p>20.0 mL of 0.15 M \\(\\text{CH}_3\\text{COOH}\\) is titrated with 0.10 M NaOH. Find equivalence volume and half-equivalence pH (\\(\\text{p}K_a = 4.74\\)).</p>",
+          "ar": "<p>عايرنا 20 mL من حمض الخليك 0.15 M بـ NaOH تركيزه 0.10 M. أوجد حجم التكافؤ و pH نصف التكافؤ.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(V_{\\text{eq}} = (0.15\\times 20.0)/0.10 = 30.0\\,\\text{mL}\\); at 15.0 mL (half-equivalence), \\(\\text{pH} = \\text{p}K_a = 4.74\\).</p>",
+          "ar": "<p>حجم التكافؤ 30.0 mL وعند 15.0 mL تكون \\(\\text{pH} = 4.74\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find pH of \\(0.0050\\,\\text{M}\\,\\text{Ba(OH)}_2\\) at 25 °C.",
+          "ar": "احسب pH لمحلول \\(0.0050\\,\\text{M}\\,\\text{Ba(OH)}_2\\)."
+        },
+        "solution": {
+          "en": "\\([\\text{OH}^-] = 2(0.0050) = 0.010\\,\\text{M} \\Rightarrow \\text{pOH} = 2.00 \\Rightarrow \\text{pH} = 12.00\\).",
+          "ar": "\\([\\text{OH}^-] = 0.010\\,\\text{M}\\) ومنه \\(\\text{pOH} = 2\\) و\\(\\text{pH} = 12.00\\)."
+        },
+        "hints": [
+          {
+            "en": "Multiply molarity by 2 OH-.",
+            "ar": "اضرب التركيز في 2 لمجموعتي OH-."
+          },
+          {
+            "en": "Compute pOH = -log(0.010).",
+            "ar": "احسب pOH."
+          },
+          {
+            "en": "Subtract from 14.",
+            "ar": "اطرح من 14."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which is stronger: \\(\\text{HClO}_3\\) or \\(\\text{HClO}_2\\)? Explain.",
+          "ar": "أيهما أقوى: \\(\\text{HClO}_3\\) أم \\(\\text{HClO}_2\\)؟ فسّر."
+        },
+        "solution": {
+          "en": "\\(\\text{HClO}_3\\) is stronger because its extra electronegative oxygen withdraws electron density from the O–H bond and better stabilizes the conjugate base.",
+          "ar": "\\(\\text{HClO}_3\\) أقوى لوجود ذرة أكسجين إضافية تزيد استقطاب رابطة O–H وتثبّت القاعدة المرافقة."
+        },
+        "hints": [
+          {
+            "en": "Count terminal oxygen atoms.",
+            "ar": "عدّ ذرات الأكسجين الطرفية."
+          },
+          {
+            "en": "Link to inductive electron pull.",
+            "ar": "اربط ذلك بالسحب الإلكتروني."
+          },
+          {
+            "en": "Link to conjugate base stability.",
+            "ar": "اربطه باستقرار القاعدة المرافقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "An acid has \\(\\text{p}K_a = 3.8\\). In a solution at pH 6.0, does HA or A- dominate?",
+          "ar": "حمض قيمة \\(\\text{p}K_a = 3.8\\). في محلول pH له 6.0 أيهما يسود HA أم A-؟"
+        },
+        "solution": {
+          "en": "Since \\(\\text{pH} > \\text{p}K_a\\), the deprotonated conjugate base \\(\\text{A}^-\\) strongly dominates.",
+          "ar": "بما أن \\(\\text{pH} > \\text{p}K_a\\) تسود القاعدة المرافقة \\(\\text{A}^-\\)."
+        },
+        "hints": [
+          {
+            "en": "Compare pH (6.0) with pKa (3.8).",
+            "ar": "قارن pH مع pKa."
+          },
+          {
+            "en": "Recall pH > pKa favors A-.",
+            "ar": "تذكر أن pH > pKa يرجّح A-."
+          },
+          {
+            "en": "Confirm log([A-]/[HA]) > 0.",
+            "ar": "تحقق أن اللوغاريتم موجب."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compute \\(K_b\\) for \\(\\text{F}^-\\) given \\(K_a(\\text{HF}) = 6.8\\times 10^{-4}\\).",
+          "ar": "احسب \\(K_b\\) لأيون \\(\\text{F}^-\\) علماً أن \\(K_a(\\text{HF}) = 6.8\\times 10^{-4}\\)."
+        },
+        "solution": {
+          "en": "\\(K_b = K_w / K_a = 1.0\\times 10^{-14} / 6.8\\times 10^{-4} = 1.5\\times 10^{-11}\\).",
+          "ar": "\\(K_b = 1.0\\times 10^{-14} / 6.8\\times 10^{-4} = 1.5\\times 10^{-11}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use Ka * Kb = Kw.",
+            "ar": "استخدم Ka * Kb = Kw."
+          },
+          {
+            "en": "Divide 1e-14 by 6.8e-4.",
+            "ar": "اقسم 1e-14 على 6.8e-4."
+          },
+          {
+            "en": "Keep 2 sig figs.",
+            "ar": "حافظ على رقمين معنويين."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does a 1.0 M / 1.0 M buffer outperform a 0.1 M / 0.1 M buffer of the same acid?",
+          "ar": "لماذا يتفوق منظم 1.0 M / 1.0 M على منظم 0.1 M / 0.1 M من نفس الحمض؟"
+        },
+        "solution": {
+          "en": "Both have identical initial pH (\\(\\text{p}K_a\\)), but the 1.0 M buffer has 10× higher buffer capacity and absorbs far more acid or base before pH shifts.",
+          "ar": "كلاهما يمتلك نفس pH الابتدائي، لكن الأول يمتلك سعة تنظيمية أكبر بعشرة أضعاف."
+        },
+        "hints": [
+          {
+            "en": "Compare initial [A-]/[HA] ratio.",
+            "ar": "قارن نسبة التركيزين الابتدائية."
+          },
+          {
+            "en": "Compare total moles of buffer.",
+            "ar": "قارن إجمالي مولات المنظم."
+          },
+          {
+            "en": "Define buffer capacity.",
+            "ar": "عرّف سعة المحلول المنظم."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Henderson-Hasselbalch",
+              "ar": "هندرسون-هاسلبالخ"
+            },
+            "value": {
+              "en": "\\(\\text{pH} = \\text{p}K_a + \\log([\\text{A}^-]/[\\text{HA}])\\)",
+              "ar": "\\(\\text{pH} = \\text{p}K_a + \\log([\\text{A}^-]/[\\text{HA}])\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Conjugate Product",
+              "ar": "حاصل ضرب المرافقين"
+            },
+            "value": {
+              "en": "\\(K_a \\cdot K_b = K_w = 1.0\\times 10^{-14}\\)",
+              "ar": "\\(K_a \\cdot K_b = K_w\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Half-Equivalence",
+              "ar": "نصف التكافؤ"
+            },
+            "value": {
+              "en": "\\(\\text{pH} = \\text{p}K_a\\) when \\([\\text{HA}] = [\\text{A}^-]\\)",
+              "ar": "\\(\\text{pH} = \\text{p}K_a\\) عند نصف التكافؤ"
+            }
+          },
+          {
+            "label": {
+              "en": "Percent Ionization",
+              "ar": "نسبة التأين"
+            },
+            "value": {
+              "en": "\\(([\\text{H}^+]/C_0)\\times 100\\%\\) (rises on dilution)",
+              "ar": "تزداد نسبة التأين بتخفيف الحمض الضعيف"
+            }
+          },
+          {
+            "label": {
+              "en": "Best Buffer Pair",
+              "ar": "أفضل زوج منظم"
+            },
+            "value": {
+              "en": "Choose weak acid with \\(\\text{p}K_a \\approx\\) target pH",
+              "ar": "اختر حمضاً ضعيفاً \\(\\text{p}K_a\\) له قريب من pH المطلوب"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "9. Thermo & Electrochem",
+            "chapterId": "apchem-u9",
+            "trackId": "apchem"
+          },
+          {
+            "label": "7. Equilibrium & Ksp",
+            "chapterId": "apchem-u7",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8 · Acids and Bases"
+    ],
+    "enabled": true
+  }
+}

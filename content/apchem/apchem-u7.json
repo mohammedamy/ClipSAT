@@ -1,0 +1,597 @@
+{
+  "id": "apchem-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Chemical Equilibrium & Solubility",
+    "ar": "الاتزان الكيميائي وحاصل الذوبانية"
+  },
+  "railLabel": {
+    "en": "7. Equilibrium & Ksp",
+    "ar": "7. الاتزان و Ksp"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 7",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 7 governs reversible reactions, equilibrium constants \\(K_c\\) and \\(K_p\\), reaction quotient \\(Q\\) vs \\(K\\), ICE tables, Le Châtelier’s Principle, solubility product \\(K_{sp}\\), and the common-ion effect.</p>",
+          "ar": "<p>تحكم الوحدة السابعة التفاعلات العكسية وثوابت الاتزان \\(K_c\\) و\\(K_p\\) وحاصل التفاعل \\(Q\\) وجداول ICE ومبدأ لوشاتلييه وحاصل الذوبانية \\(K_{sp}\\) وأثر الأيون المشترك.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Reaction Quotient Q vs Equilibrium Constant K",
+          "ar": "تعريف · حاصل التفاعل Q وثابت الاتزان K"
+        },
+        "body": {
+          "en": "Pure solids and liquids are omitted from \\(K\\) and \\(Q\\). If \\(Q < K\\), the reaction shifts forward (right) to reach equilibrium; if \\(Q > K\\), it shifts reverse (left); if \\(Q = K\\), the system is at equilibrium.",
+          "ar": "تُحذف المواد الصلبة والسائلة النقية من تعبيري \\(K\\) و\\(Q\\). إذا كان \\(Q < K\\) ينزاح التفاعل للأمام، وإذا كان \\(Q > K\\) ينزاح للخلف."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Approach to Dynamic Equilibrium (Reactant vs Product)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            1.2
+          ],
+          "fns": [
+            {
+              "expr": "0.35 + 0.65*Math.exp(-0.6*x)",
+              "color": "#dc2626"
+            },
+            {
+              "expr": "0.65*(1 - Math.exp(-0.6*x))",
+              "color": "#0284c7"
+            }
+          ]
+        },
+        "caption": {
+          "en": "Concentrations level off once forward and reverse rates become equal, NOT when concentrations are equal.",
+          "ar": "تثبت التراكيز عندما تتساوى سرعتا التفاعلين الأمامي والعكسي، وليس عند تساوي التراكيز نفسها."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Manipulating equations changes \\(K\\) multiplicatively: reversing gives \\(1/K\\), multiplying by \\(n\\) raises to \\(K^n\\), and adding reactions multiplies their constants \\(K_{\\text{net}} = K_1 K_2\\).</p>",
+          "ar": "<p>عند عكس المعادلة يصبح الثابت \\(1/K\\)، وعند ضربها في \\(n\\) يصبح \\(K^n\\)، وعند جمع معادلتين يُضرب الثابتان \\(K_{\\text{net}} = K_1 K_2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Rule · Only Temperature Changes K",
+          "ar": "قاعدة ذهبية · درجة الحرارة فقط تغيّر ثابت الاتزان K"
+        },
+        "body": {
+          "en": "<p>Adding reactants, changing volume/pressure, or adding a catalyst NEVER changes \\(K\\)—only temperature alters \\(K\\) (raising \\(T\\) increases \\(K\\) for endothermic reactions and decreases \\(K\\) for exothermic reactions).</p>",
+          "ar": "<p>تغيير التركيز أو الضغط أو إضافة حفاز لا يغيّر قيمة \\(K\\) أبداً؛ فقط درجة الحرارة تغيّر \\(K\\) برفعه للماص وخفضه للطارد.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Q vs K & Ksp Precipitation Lab",
+          "ar": "مختبر Q مقابل K والترسيب التفاعلي"
+        },
+        "canvasId": "apchemU7Canvas",
+        "ariaLabel": {
+          "en": "Interactive chemical equilibrium Q vs K and ICE table simulator",
+          "ar": "محاكي تفاعلي للاتزان الكيميائي وحاصل التفاعل Q وجدول ICE"
+        },
+        "dataPanel": {
+          "btnId": "apchemU7DataBtn",
+          "panelId": "apchemU7DataPanel",
+          "descId": "apchemU7DataDesc",
+          "rowsId": "apchemU7DataRows",
+          "caption": {
+            "en": "Initial quotient Q, equilibrium constant K, shift direction, and molar solubility",
+            "ar": "حاصل التفاعل الابتدائي Q وثابت الاتزان K واتجاه الإزاحة والذوبانية المولية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU7K",
+            "label": {
+              "en": "Equilibrium K",
+              "ar": "ثابت الاتزان K"
+            },
+            "min": 0.2,
+            "max": 10,
+            "value": 4,
+            "step": 0.2,
+            "valueDisplayId": "apchemU7KVal",
+            "valueDisplay": "4.0",
+            "ariaLabel": {
+              "en": "Equilibrium K",
+              "ar": "ثابت الاتزان K"
+            }
+          },
+          {
+            "id": "apchemU7Q",
+            "label": {
+              "en": "Initial Quotient Q",
+              "ar": "حاصل التفاعل Q"
+            },
+            "min": 0.2,
+            "max": 10,
+            "value": 1,
+            "step": 0.2,
+            "valueDisplayId": "apchemU7QVal",
+            "valueDisplay": "1.0",
+            "ariaLabel": {
+              "en": "Initial Quotient Q",
+              "ar": "حاصل التفاعل Q"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU7Dir",
+            "label": {
+              "en": "Shift Direction",
+              "ar": "اتجاه الإزاحة"
+            },
+            "value": "Forward (Q < K)"
+          },
+          {
+            "id": "apchemU7Ratio",
+            "label": {
+              "en": "Ratio Q / K",
+              "ar": "النسبة Q / K"
+            },
+            "value": "0.25"
+          },
+          {
+            "id": "apchemU7Fav",
+            "label": {
+              "en": "Favored Side",
+              "ar": "الجهة المفضلة"
+            },
+            "value": "Products (K > 1)"
+          }
+        ],
+        "note": {
+          "en": "Compare Q against K to predict shift direction quantitatively—AP graders prefer Q vs K arguments over vague Le Châtelier phrases.",
+          "ar": "قارن Q بـ K للتنبؤ الكمي باتجاه الإزاحة كما يفضل مصححو AP Chemistry."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Common-Ion Suppression of AgCl Solubility (x10^-5 M)",
+          "bars": [
+            {
+              "label": "Pure H2O",
+              "value": 1.34
+            },
+            {
+              "label": "0.001 M NaCl",
+              "value": 0.018
+            },
+            {
+              "label": "0.01 M NaCl",
+              "value": 0.0018
+            }
+          ]
+        },
+        "caption": {
+          "en": "Adding common Cl- ions forces Qsp > Ksp and dramatically suppresses AgCl molar solubility.",
+          "ar": "تؤدي إضافة أيون كلوريد مشترك إلى كبح ذوبانية AgCl المولية بشكل حاد."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For \\(\\text{MX}_2(s) \\rightleftharpoons \\text{M}^{2+} + 2\\text{X}^-\\), molar solubility \\(s\\) satisfies \\(K_{sp} = (s)(2s)^2 = 4s^3\\). Do NOT directly compare \\(K_{sp}\\) values of salts with different ion stoichiometries without solving for \\(s\\).</p>",
+          "ar": "<p>للملح \\(\\text{MX}_2\\) تكون \\(K_{sp} = 4s^3\\)، ولا يجوز مقارنة \\(K_{sp}\\) مباشرة بين أملاح مختلفة نسب الأيونات قبل حساب الذوبانية المولية \\(s\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Inert Gas at Constant Volume",
+          "ar": "خطأ شائع · إضافة غاز خامل عند حجم ثابت"
+        },
+        "body": {
+          "en": "<p>Injecting an inert gas like He(g) into a rigid container raises total pressure but leaves every reactant/product partial pressure unchanged, so \\(Q = K\\) and NO shift occurs.</p>",
+          "ar": "<p>حقن غاز خامل في وعاء ثابت الحجم يرفع الضغط الكلي لكنه لا يغيّر الضغوط الجزئية للمتفاعلات والنواتج فلا يحدث أي انزياح.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Quantitative Proof · Why Diluting a Gas Reaction Shifts Toward More Moles",
+          "ar": "برهان كمي · لماذا يزيح التوسيع نحو المولات الغازية الأكثر"
+        },
+        "body": {
+          "en": "<p>Doubling volume halves every gas concentration; for \\(\\text{N}_2\\text{O}_4 \\rightleftharpoons 2\\text{NO}_2\\), \\(Q = \\frac{([\\text{NO}_2]/2)^2}{[\\text{N}_2\\text{O}_4]/2} = \\frac{1}{2}K < K\\), forcing a shift right toward 2 moles of gas.</p>",
+          "ar": "<p>مضاعفة الحجم تنصف التراكيز فيصبح \\(Q = \\frac{1}{2}K < K\\) مما يدفع التفاعل نحو الطرف ذي المولات الغازية الأكثر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · pH Effect on Solubility",
+          "ar": "استراتيجية · أثر الأس الهيدروجيني على الذوبانية"
+        },
+        "body": {
+          "en": "<p>Salts whose anion is a conjugate base of a weak acid (\\(\\text{CaCO}_3, \\text{Mg(OH)}_2, \\text{BaF}_2\\)) become MORE soluble in acidic solution because \\(\\text{H}^+\\) consumes the anion.</p>",
+          "ar": "<p>تزداد ذوبانية الأملاح التي يكون أنيونها قاعدة مرافقة لحمض ضعيف في الوسط الحمضي لأن \\(\\text{H}^+\\) يستهلك الأنيون.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Stoichiometry to Ksp Solubility Mapping",
+          "ar": "العلاقة بين الصيغة وحاصل الذوبانية Ksp"
+        },
+        "columns": [
+          {
+            "en": "Salt Type",
+            "ar": "صيغة الملح"
+          },
+          {
+            "en": "Ksp Expression",
+            "ar": "تعبير Ksp"
+          },
+          {
+            "en": "Molar Solubility s",
+            "ar": "الذوبانية المولية s"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "AB (AgCl)",
+              "ar": "AB"
+            },
+            {
+              "en": "s²",
+              "ar": "s²"
+            },
+            {
+              "en": "√Ksp",
+              "ar": "√Ksp"
+            }
+          ],
+          [
+            {
+              "en": "AB2 (PbI2)",
+              "ar": "AB2"
+            },
+            {
+              "en": "4s³",
+              "ar": "4s³"
+            },
+            {
+              "en": "(Ksp / 4)^(1/3)",
+              "ar": "(Ksp / 4)^(1/3)"
+            }
+          ],
+          [
+            {
+              "en": "AB3 (Fe(OH)3)",
+              "ar": "AB3"
+            },
+            {
+              "en": "27s⁴",
+              "ar": "27s⁴"
+            },
+            {
+              "en": "(Ksp / 27)^(1/4)",
+              "ar": "(Ksp / 27)^(1/4)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · ICE Table Calculation",
+          "ar": "مثال محلول 7.1 · حساب جدول ICE"
+        },
+        "problem": {
+          "en": "<p>For \\(\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}\\) with \\(K_c = 64\\), initial \\([\\text{H}_2]=[\\text{I}_2]=0.50\\,\\text{M}\\). Find \\([\\text{HI}]_{\\text{eq}}\\).</p>",
+          "ar": "<p>إذا كان \\(K_c = 64\\) وبدأنا بـ \\(0.50\\,\\text{M}\\) من كل متفاعل أوجد \\([\\text{HI}]\\) عند الاتزان.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\frac{(2x)^2}{(0.50-x)^2} = 64 \\Rightarrow \\frac{2x}{0.50-x} = 8 \\Rightarrow 10x = 4 \\Rightarrow x = 0.40\\,\\text{M}\\), so \\([\\text{HI}] = 0.80\\,\\text{M}\\).</p>",
+          "ar": "<p>بأخذ الجذر التربيعي للطرفين نجد \\(x = 0.40\\,\\text{M}\\) وبالتالي \\([\\text{HI}] = 0.80\\,\\text{M}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Ksp Molar Solubility",
+          "ar": "مثال محلول 7.2 · الذوبانية المولية من Ksp"
+        },
+        "problem": {
+          "en": "<p>Calculate the molar solubility of \\(\\text{PbCl}_2\\) given \\(K_{sp} = 3.2\\times 10^{-5}\\).</p>",
+          "ar": "<p>احسب الذوبانية المولية لـ \\(\\text{PbCl}_2\\) إذا كان \\(K_{sp} = 3.2\\times 10^{-5}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(4s^3 = 3.2\\times 10^{-5} \\Rightarrow s^3 = 8.0\\times 10^{-6} \\Rightarrow s = 2.0\\times 10^{-2}\\,\\text{M}\\).</p>",
+          "ar": "<p>\\(4s^3 = 3.2\\times 10^{-5}\\) وبأخذ الجذر التكعيبي نجد \\(s = 0.020\\,\\text{M}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · Common-Ion Solubility",
+          "ar": "مثال محلول 7.3 · الذوبانية مع أيون مشترك"
+        },
+        "problem": {
+          "en": "<p>Find the molar solubility of \\(\\text{AgCl}\\) (\\(K_{sp} = 1.8\\times 10^{-10}\\)) in \\(0.10\\,\\text{M}\\,\\text{NaCl}\\).</p>",
+          "ar": "<p>أوجد ذوبانية \\(\\text{AgCl}\\) في محلول \\(0.10\\,\\text{M}\\,\\text{NaCl}\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(s(0.10 + s) \\approx 0.10s = 1.8\\times 10^{-10} \\Rightarrow s = 1.8\\times 10^{-9}\\,\\text{M}\\).</p>",
+          "ar": "<p>بتقريب \\(0.10 + s \\approx 0.10\\) نجد \\(s = 1.8\\times 10^{-9}\\,\\text{M}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · Combining K Values",
+          "ar": "مثال محلول 7.4 · دمج ثوابت الاتزان"
+        },
+        "problem": {
+          "en": "<p>If \\(A \\rightleftharpoons B\\) has \\(K_1 = 4\\) and \\(C \\rightleftharpoons B\\) has \\(K_2 = 2\\), find \\(K\\) for \\(2A \\rightleftharpoons 2C\\).</p>",
+          "ar": "<p>إذا كان \\(K_1=4\\) و\\(K_2=2\\) فأوجد ثابت الاتزان للتفاعل \\(2A \\rightleftharpoons 2C\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(A\\rightleftharpoons C\\) has \\(K = K_1/K_2 = 2\\); doubling squares \\(K\\) → \\(2^2 = 4\\).</p>",
+          "ar": "<p>ثابت \\(A\\rightleftharpoons C\\) هو \\(4/2 = 2\\) وبمضاعفة المعادلة نربع ليصبح \\(K = 4\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "For an exothermic reaction, how does increasing temperature affect \\(K\\)?",
+          "ar": "لتفاعل طارد للحرارة كيف يؤثر رفع درجة الحرارة في ثابت الاتزان K؟"
+        },
+        "solution": {
+          "en": "Increasing temperature shifts an exothermic equilibrium toward reactants, decreasing the value of \\(K\\).",
+          "ar": "يرفع تسخين التفاعل الطارد الاتجاه العكسي مما يقلل قيمة ثابت الاتزان \\(K\\)."
+        },
+        "hints": [
+          {
+            "en": "Treat heat as a product.",
+            "ar": "اعتبر الحرارة ناتجاً."
+          },
+          {
+            "en": "Apply Le Chatelier shift.",
+            "ar": "طبّق إزاحة لوشاتلييه."
+          },
+          {
+            "en": "State K decreases.",
+            "ar": "وضّح انخفاض K."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is solid \\(\\text{CaCO}_3(s)\\) excluded from \\(K_p\\) in \\(\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)\\)?",
+          "ar": "لماذا يُستثنى الصلب \\(\\text{CaCO}_3(s)\\) من تعبير \\(K_p\\)؟"
+        },
+        "solution": {
+          "en": "Pure solids have constant density/activity equal to 1, so \\(K_p = P_{\\text{CO}_2}\\).",
+          "ar": "لأن المواد الصلبة النقية ذات تركيز ونشاط ثابت يساوي 1 فيكون \\(K_p = P_{\\text{CO}_2}\\)."
+        },
+        "hints": [
+          {
+            "en": "Recall activity of pure solids.",
+            "ar": "تذكر نشاط المواد الصلبة النقية."
+          },
+          {
+            "en": "Write Kp expression.",
+            "ar": "اكتب تعبير Kp."
+          },
+          {
+            "en": "Note only CO2 gas appears.",
+            "ar": "لاحظ ظهور غاز CO2 فقط."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Mix equal volumes of \\(2.0\\times10^{-4}\\,\\text{M}\\,\\text{Ag}^+\\) and \\(2.0\\times10^{-4}\\,\\text{M}\\,\\text{Cl}^-\\). Does AgCl (\\(K_{sp}=1.8\\times10^{-10}\\)) precipitate?",
+          "ar": "عند خلط حجمين متساويين بتركيز \\(2.0\\times10^{-4}\\,\\text{M}\\) هل يترسب AgCl؟"
+        },
+        "solution": {
+          "en": "Dilution halves each to \\(1.0\\times10^{-4}\\,\\text{M}\\), so \\(Q_{sp} = 1.0\\times10^{-8} > K_{sp}\\) → yes, AgCl precipitates.",
+          "ar": "ينخفض كل تركيز للنصف فيصبح \\(Q_{sp} = 1.0\\times10^{-8} > K_{sp}\\) نعم يترسب."
+        },
+        "hints": [
+          {
+            "en": "Halve both concentrations upon mixing.",
+            "ar": "نصّف التركيزين بسبب تضاعف الحجم."
+          },
+          {
+            "en": "Compute Qsp = [Ag+][Cl-].",
+            "ar": "احسب حاصل التفاعل Qsp."
+          },
+          {
+            "en": "Compare Qsp to Ksp.",
+            "ar": "قارن Qsp مع Ksp."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(K_c = 10\\) for \\(A(g) \\rightleftharpoons B(g)\\), what is \\(K_p\\)?",
+          "ar": "إذا كان \\(K_c = 10\\) للتفاعل \\(A(g) \\rightleftharpoons B(g)\\) فما قيمة \\(K_p\\)؟"
+        },
+        "solution": {
+          "en": "Since \\(\\Delta n_g = 1 - 1 = 0\\), \\(K_p = K_c(RT)^0 = 10\\).",
+          "ar": "بما أن \\(\\Delta n_g = 0\\) فإن \\(K_p = K_c = 10\\)."
+        },
+        "hints": [
+          {
+            "en": "Find Δn_g = products - reactants.",
+            "ar": "احسب فرق مولات الغاز."
+          },
+          {
+            "en": "Apply Kp = Kc(RT)^Δn.",
+            "ar": "طبّق العلاقة."
+          },
+          {
+            "en": "Conclude Kp = 10.",
+            "ar": "استنتج Kp = 10."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Does adding \\(\\text{HNO}_3\\) increase the solubility of \\(\\text{CaF}_2(s)\\)?",
+          "ar": "هل تزيد إضافة حمض \\(\\text{HNO}_3\\) من ذوبانية \\(\\text{CaF}_2(s)\\)؟"
+        },
+        "solution": {
+          "en": "Yes: \\(\\text{H}^+\\) reacts with weak-acid conjugate base \\(\\text{F}^-\\) to form HF, lowering \\([\\text{F}^-]\\) and shifting dissolution forward.",
+          "ar": "نعم لأن \\(\\text{H}^+\\) يتحد مع \\(\\text{F}^-\\) لتكوين HF الضعيف فينزاح الذوبان للأمام."
+        },
+        "hints": [
+          {
+            "en": "Check if F- is basic.",
+            "ar": "تحقق من قاعدية F-."
+          },
+          {
+            "en": "Write H+ + F- -> HF.",
+            "ar": "اكتب تفاعل البروتون مع الفلوريد."
+          },
+          {
+            "en": "Apply Q < K shift.",
+            "ar": "طبّق الإزاحة للأمام."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Q vs K Rule",
+              "ar": "قاعدة Q مقابل K"
+            },
+            "value": {
+              "en": "Q < K → right; Q > K → left; Q = K → eq",
+              "ar": "Q<K للأمام، Q>K للخلف، Q=K اتزان"
+            }
+          },
+          {
+            "label": {
+              "en": "Kp and Kc",
+              "ar": "العلاقة بين Kp و Kc"
+            },
+            "value": {
+              "en": "\\(K_p = K_c(RT)^{\\Delta n_g}\\)",
+              "ar": "\\(K_p = K_c(RT)^{\\Delta n_g}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Combined K",
+              "ar": "ثابت التفاعلات المجموعة"
+            },
+            "value": {
+              "en": "Add steps → multiply K; reverse → 1/K",
+              "ar": "الجمع يضرب الثوابت والعكس يقلبه"
+            }
+          },
+          {
+            "label": {
+              "en": "Solubility Product",
+              "ar": "حاصل الذوبانية"
+            },
+            "value": {
+              "en": "Precipitation occurs iff \\(Q_{sp} > K_{sp}\\)",
+              "ar": "يحدث الترسيب فقط عندما \\(Q_{sp} > K_{sp}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Common Ion Effect",
+              "ar": "أثر الأيون المشترك"
+            },
+            "value": {
+              "en": "Presence of shared ion decreases molar solubility",
+              "ar": "وجود أيون مشترك يقلل الذوبانية المولية"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. Acids & Buffers",
+            "chapterId": "apchem-u8",
+            "trackId": "apchem"
+          },
+          {
+            "label": "6. Thermochem",
+            "chapterId": "apchem-u6",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 7 · Equilibrium"
+    ],
+    "enabled": true
+  }
+}

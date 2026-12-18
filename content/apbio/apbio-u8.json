@@ -1,0 +1,634 @@
+{
+  "id": "apbio-u8",
+  "chapterNumber": "8",
+  "title": {
+    "en": "Ecology & Population Dynamics",
+    "ar": "علم البيئة وديناميكية الجماعات"
+  },
+  "railLabel": {
+    "en": "8. Ecology",
+    "ar": "8. علم البيئة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 8",
+      "10–15%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 8 models behavioral responses, exponential vs logistic population growth (\\(dN/dt\\)), carrying capacity \\(K\\), Simpson’s Diversity Index, community interactions, keystone species, 10% trophic energy transfer, and biogeochemical resilience.</p>",
+          "ar": "<p>تنمذج الوحدة الثامنة الاستجابات السلوكية والنمو الأسي واللوجستي للجماعات والسعة الاستيعابية \\(K\\) ومؤشر سيمبسون للتنوع والتفاعلات الحيوية والأنواع المفتاحية وقاعدة انتقال الطاقة 10%.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Exponential, Logistic Growth & Simpson Diversity",
+          "ar": "تعريف · النمو الأسي واللوجستي ومؤشر سيمبسون للتنوع"
+        },
+        "body": {
+          "en": "Exponential: \\(\\frac{dN}{dt} = r_{\\max}N\\); Logistic: \\(\\frac{dN}{dt} = r_{\\max}N\\left(\\frac{K-N}{K}\\right)\\). Simpson’s Diversity Index is \\(D = 1 - \\sum\\left(\\frac{n}{N}\\right)^2\\) (closer to 1 = higher diversity and resilience).",
+          "ar": "النمو الأسي \\(dN/dt = r_{\\max}N\\)، واللوجستي \\(dN/dt = r_{\\max}N(K-N)/K\\)، ومؤشر سيمبسون للتنوع \\(D = 1 - \\sum(n/N)^2\\) وكلما اقترب من 1 زاد التنوع والمرونة البيئية."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Logistic Growth S-Curve (K = 1000, Max Rate at N = K/2)",
+          "xl": [
+            0,
+            12
+          ],
+          "yl": [
+            0,
+            1100
+          ],
+          "fns": [
+            {
+              "expr": "1000/(1 + 19*Math.exp(-0.6*x))",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              4.9,
+              500
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Logistic population growth rate dN/dt reaches its maximum inflection point at N = K/2 and approaches zero as N → K.",
+          "ar": "تبلغ سرعة النمو اللوجستي ذروتها عند نصف السعة الاستيعابية K/2 ثم تتباطأ نحو الصفر عند K."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Energy flows ONE-WAY through ecosystems (sun → producers → consumers → heat, ~10% transferred per trophic level), whereas matter (C, N, P, \\(\\text{H}_2\\text{O}\\)) cycles continuously.</p>",
+          "ar": "<p>تتدفق الطاقة باتجاه واحد عبر المستويات الغذائية بنسبة ~10% وتُفقد كحرارة، بينما تدور المادة (الكربون والنيتروجين والفوسفور) باستمرار.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Community Ecology · Keystone Species & Trophic Cascades",
+          "ar": "بيئة المجتمعات · الأنواع المفتاحية والشلالات الغذائية"
+        },
+        "body": {
+          "en": "<p>A keystone species (e.g., sea otters eating urchins in kelp forests, wolves in Yellowstone) exerts a disproportionately large stabilizing effect relative to its biomass; removing it triggers a trophic cascade collapsing diversity.</p>",
+          "ar": "<p>يمتلك النوع المفتاحي تأثيراً منظماً هائلاً مقارنة بكتلته الحيوية، وإزالته تُطلق شلالاً غذائياً ينهار معه التنوع البيئي.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Logistic Growth & Diversity Lab",
+          "ar": "مختبر النمو اللوجستي والتنوع البيئي"
+        },
+        "canvasId": "apbioU8Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Biology logistic population growth dN/dt and carrying capacity simulator",
+          "ar": "محاكي تفاعلي للنمو اللوجستي للجماعات والسعة الاستيعابية K"
+        },
+        "dataPanel": {
+          "btnId": "apbioU8DataBtn",
+          "panelId": "apbioU8DataPanel",
+          "descId": "apbioU8DataDesc",
+          "rowsId": "apbioU8DataRows",
+          "caption": {
+            "en": "Intrinsic rate r_max, carrying capacity K, current N, and instantaneous dN/dt",
+            "ar": "معدل النمو r والسعة الاستيعابية K والحجم الحالي وسرعة النمو اللحظية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU8R",
+            "label": {
+              "en": "Growth Rate r_max",
+              "ar": "معدل النمو r_max"
+            },
+            "min": 0.1,
+            "max": 1,
+            "value": 0.4,
+            "step": 0.1,
+            "valueDisplayId": "apbioU8RVal",
+            "valueDisplay": "0.40",
+            "ariaLabel": {
+              "en": "Growth Rate r_max",
+              "ar": "معدل النمو r_max"
+            }
+          },
+          {
+            "id": "apbioU8K",
+            "label": {
+              "en": "Carrying Capacity K",
+              "ar": "السعة الاستيعابية K"
+            },
+            "min": 200,
+            "max": 1000,
+            "value": 600,
+            "step": 100,
+            "valueDisplayId": "apbioU8KVal",
+            "valueDisplay": "600",
+            "ariaLabel": {
+              "en": "Carrying Capacity K",
+              "ar": "السعة الاستيعابية K"
+            }
+          },
+          {
+            "id": "apbioU8N",
+            "label": {
+              "en": "Current Size N",
+              "ar": "الحجم الحالي N"
+            },
+            "min": 50,
+            "max": 950,
+            "value": 300,
+            "step": 50,
+            "valueDisplayId": "apbioU8NVal",
+            "valueDisplay": "300",
+            "ariaLabel": {
+              "en": "Current Size N",
+              "ar": "الحجم الحالي N"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU8Rate",
+            "label": {
+              "en": "Instant dN/dt",
+              "ar": "سرعة النمو dN/dt"
+            },
+            "value": "+60.0 / yr"
+          },
+          {
+            "id": "apbioU8Frac",
+            "label": {
+              "en": "Unused Factor (K-N)/K",
+              "ar": "عامل السعة المتاحة"
+            },
+            "value": "0.50"
+          },
+          {
+            "id": "apbioU8Trend",
+            "label": {
+              "en": "Population Trend",
+              "ar": "اتجاه الجماعة"
+            },
+            "value": "Peak Growth (N = K/2)"
+          }
+        ],
+        "note": {
+          "en": "Drag N past K to observe negative dN/dt (density-dependent crash back toward carrying capacity).",
+          "ar": "حرّك N ليتجاوز K لملاحظة تحول سرعة النمو إلى سالبة وعودة الجماعة نحو السعة الاستيعابية."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "10% Trophic Energy Pyramid (kcal/m²/yr)",
+          "bars": [
+            {
+              "label": "Producers",
+              "value": 10000
+            },
+            {
+              "label": "Primary Cons.",
+              "value": 1000
+            },
+            {
+              "label": "Secondary",
+              "value": 100
+            },
+            {
+              "label": "Tertiary",
+              "value": 10
+            }
+          ]
+        },
+        "caption": {
+          "en": "Because ~90% of energy is lost to cellular respiration and heat at each link, food chains rarely exceed 4–5 trophic levels.",
+          "ar": "بسبب فقد نحو 90% من الطاقة بالتنفس والحرارة في كل مستوى نادراً ما تتجاوز السلاسل الغذائية 4–5 مستويات."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Net Primary Productivity (\\(\\text{NPP} = \\text{GPP} - R\\)) measures the chemical energy stored in producer biomass actually available to primary consumers.</p>",
+          "ar": "<p>صافي الإنتاجية الأولية (\\(\\text{NPP} = \\text{GPP} - R\\)) يقيس الطاقة الكيميائية المخزنة في المنتجين والمتاحة فعلياً للمستهلكين.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Per-Capita Rate vs Population Rate dN/dt",
+          "ar": "خطأ شائع · التمييز بين معدل الفرد ومعدل الجماعة dN/dt"
+        },
+        "body": {
+          "en": "<p>In logistic growth, per-capita growth rate \\(r_{\\max}(K-N)/K\\) decreases linearly as \\(N\\) rises, whereas total population growth rate \\(dN/dt\\) peaks at \\(N = K/2\\).</p>",
+          "ar": "<p>ينخفض معدل النمو للفرد خطياً مع زيادة N بينما يبلغ معدل نمو الجماعة الكلي \\(dN/dt\\) ذروته عند \\(N = K/2\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Why Invasive Species Explode Exponentially",
+          "ar": "لماذا تنفجر الأنواع الغازية أسياً"
+        },
+        "body": {
+          "en": "<p>Invasive species introduced to a new ecosystem lack their coevolved predators, parasites, and competitors, allowing near-exponential expansion that competitively excludes native species.</p>",
+          "ar": "<p>تفتقر الأنواع الغازية لمفترساتها وطفيلياتها الطبيعية في الموطن الجديد فتتوسع أسياً وتقصي الأنواع المحلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Endotherm vs Ectotherm Energy Budgets",
+          "ar": "استراتيجية · ميزانية طاقة ثابتات ومتغيرات الحرارة"
+        },
+        "body": {
+          "en": "<p>Endotherms maintain constant internal body temperature via high metabolic respiration (small endotherms like shrews have the highest mass-specific metabolic rate due to high SA:V heat loss).</p>",
+          "ar": "<p>تحافظ ثابتات الحرارة على حرارتها بأيض مرتفع، ويمتلك الأصغر حجماً أعلى معدل أيض لكل جرام بسبب ارتفاع نسبة السطح للحجم.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Interspecific Community Interactions",
+          "ar": "التفاعلات بين الأنواع في المجتمع الحيوي"
+        },
+        "columns": [
+          {
+            "en": "Interaction",
+            "ar": "التفاعل"
+          },
+          {
+            "en": "Effect (+ / - / 0)",
+            "ar": "الأثر"
+          },
+          {
+            "en": "Example",
+            "ar": "مثال"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Mutualism",
+              "ar": "تقايض"
+            },
+            {
+              "en": "+ / +",
+              "ar": "+ / +"
+            },
+            {
+              "en": "Mycorrhizae fungi & plant roots",
+              "ar": "فطريات الجذور والنبات"
+            }
+          ],
+          [
+            {
+              "en": "Commensalism",
+              "ar": "تعايش"
+            },
+            {
+              "en": "+ / 0",
+              "ar": "+ / 0"
+            },
+            {
+              "en": "Barnacles on whales",
+              "ar": "البرنقيل على الحيتان"
+            }
+          ],
+          [
+            {
+              "en": "Predation / Parasitism",
+              "ar": "افتراس / تطفل"
+            },
+            {
+              "en": "+ / -",
+              "ar": "+ / -"
+            },
+            {
+              "en": "Lynx & snowshoe hare",
+              "ar": "الوشق والأرنب"
+            }
+          ],
+          [
+            {
+              "en": "Competition",
+              "ar": "تنافس"
+            },
+            {
+              "en": "- / -",
+              "ar": "- / -"
+            },
+            {
+              "en": "Competitive exclusion / niche partitioning",
+              "ar": "الإقصاء التنافسي وتقسيم النمط"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.1 · Logistic Growth Rate Calculation",
+          "ar": "مثال محلول 8.1 · حساب سرعة النمو اللوجستي"
+        },
+        "problem": {
+          "en": "<p>A deer population has \\(r_{\\max} = 0.25\\), \\(K = 800\\), and \\(N = 600\\). Calculate \\(dN/dt\\).</p>",
+          "ar": "<p>جماعة غزلان \\(r_{\\max} = 0.25\\) و\\(K = 800\\) و\\(N = 600\\). احسب \\(dN/dt\\).</p>"
+        },
+        "solution": {
+          "en": "<p>\\(dN/dt = 0.25(600)(800 - 600)/800 = 150(0.25) = +37.5\\) deer/year.</p>",
+          "ar": "<p>\\(dN/dt = 0.25(600)(200/800) = 37.5\\) غزالاً/سنة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.2 · Simpson Diversity Index",
+          "ar": "مثال محلول 8.2 · حساب مؤشر سيمبسون للتنوع"
+        },
+        "problem": {
+          "en": "<p>A meadow has 40 Species A, 30 Species B, and 30 Species C (\\(N = 100\\)). Compute Simpson’s Diversity Index.</p>",
+          "ar": "<p>مرج فيه 40 من النوع A و30 من B و30 من C. احسب مؤشر سيمبسون.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(D = 1 - (0.4^2 + 0.3^2 + 0.3^2) = 1 - (0.16 + 0.09 + 0.09) = 0.66\\).</p>",
+          "ar": "<p>\\(D = 1 - (0.16 + 0.09 + 0.09) = 0.66\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.3 · Trophic Energy Transfer",
+          "ar": "مثال محلول 8.3 · انتقال الطاقة عبر السلسلة الغذائية"
+        },
+        "problem": {
+          "en": "<p>Producers fix \\(50{,}000\\,\\text{kcal/m}^2\\). How much energy reaches tertiary consumers at 10% efficiency per step?</p>",
+          "ar": "<p>تثبت المنتِجات \\(50{,}000\\,\\text{kcal/m}^2\\). كم يصل للمستهلكات الثالثية بكفاءة 10% لكل خطوة؟</p>"
+        },
+        "solution": {
+          "en": "<p>Primary: 5,000 → Secondary: 500 → Tertiary: \\(50\\,\\text{kcal/m}^2\\).</p>",
+          "ar": "<p>الأولية 5000 ← الثانوية 500 ← الثالثية \\(50\\,\\text{kcal/m}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 8.4 · Keystone Removal Prediction",
+          "ar": "مثال محلول 8.4 · توقع إزالة نوع مفتاحي"
+        },
+        "problem": {
+          "en": "<p>Removing predatory sea stars (Pisaster) caused mussel dominance and halved intertidal species richness. Explain.</p>",
+          "ar": "<p>أدت إزالة نجم البحر المفترس لهيمنة بلح البحر وهبوط التنوع للنصف. فسّر.</p>"
+        },
+        "solution": {
+          "en": "<p>Sea stars are a keystone predator keeping competitively dominant mussels in check; without them mussels monopolize rock space and exclude other species.</p>",
+          "ar": "<p>نجم البحر مفترس مفتاحي يكبح هيمنة بلح البحر التنافسية، وبغيابه يحتكر بلح البحر المساحة ويقصي بقية الأنواع.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "At what population size \\(N\\) is logistic growth rate \\(dN/dt\\) maximized?",
+          "ar": "عند أي حجم جماعة N تبلغ سرعة النمو اللوجستي ذروتها؟"
+        },
+        "solution": {
+          "en": "At \\(N = K/2\\), half of carrying capacity, where \\(N(K-N)\\) is maximized.",
+          "ar": "عند نصف السعة الاستيعابية \\(N = K/2\\)."
+        },
+        "hints": [
+          {
+            "en": "Inspect quadratic N(K - N).",
+            "ar": "تأمل المقدار N(K - N)."
+          },
+          {
+            "en": "Find vertex of parabola.",
+            "ar": "أوجد قمة القطع المكافئ."
+          },
+          {
+            "en": "Conclude N = K/2.",
+            "ar": "استنتج N = K/2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compare Community X (\\(D = 0.82\\)) and Community Y (\\(D = 0.31\\)) after a drought.",
+          "ar": "قارن مرونة المجتمع X (\\(D=0.82\\)) والمجتمع Y (\\(D=0.31\\)) بعد جفاف."
+        },
+        "solution": {
+          "en": "Community X has higher species diversity and trophic redundancy, making it significantly more resilient to environmental disturbance.",
+          "ar": "المجتمع X أعلى تنوعاً وأكثر مرونة وقدرة على التعافي من الاضطراب البيئي."
+        },
+        "hints": [
+          {
+            "en": "Higher D = higher diversity.",
+            "ar": "القيمة الأكبر تعني تنوعاً أعلى."
+          },
+          {
+            "en": "Link diversity to resilience.",
+            "ar": "اربط التنوع بالمرونة البيئية."
+          },
+          {
+            "en": "Select Community X.",
+            "ar": "اختر المجتمع X."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Classify a hurricane flooding a coastal marsh as density-dependent or density-independent.",
+          "ar": "صنّف إعصاراً يغمر مستنقعاً ساحلياً كعامل يعتمد على الكثافة أم مستقل عنها."
+        },
+        "solution": {
+          "en": "Density-independent: abiotic weather disasters reduce populations regardless of population density.",
+          "ar": "مستقل عن الكثافة لأنه كارثة لا حيوية تؤثر بغض النظر عن كثافة الجماعة."
+        },
+        "hints": [
+          {
+            "en": "Check biotic vs abiotic.",
+            "ar": "تحقق هل هو حيوي أم لا حيوي."
+          },
+          {
+            "en": "Check dependence on crowding.",
+            "ar": "هل يعتمد على الازدحام؟"
+          },
+          {
+            "en": "State density-independent.",
+            "ar": "مستقل عن الكثافة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Compute NPP if aquatic algae have \\(\\text{GPP} = 18.4\\,\\text{mg O}_2/\\text{L}\\) and respiration \\(R = 6.2\\,\\text{mg O}_2/\\text{L}\\).",
+          "ar": "احسب NPP إذا كانت GPP = 18.4 و R = 6.2."
+        },
+        "solution": {
+          "en": "\\(\\text{NPP} = 18.4 - 6.2 = 12.2\\,\\text{mg O}_2/\\text{L}\\).",
+          "ar": "\\(\\text{NPP} = 18.4 - 6.2 = 12.2\\,\\text{mg O}_2/\\text{L}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write NPP = GPP - R.",
+            "ar": "اكتب NPP = GPP - R."
+          },
+          {
+            "en": "Subtract 6.2 from 18.4.",
+            "ar": "اطرح 6.2 من 18.4."
+          },
+          {
+            "en": "Keep units.",
+            "ar": "حافظ على الوحدة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does removing nitrogen-fixing bacteria from soil reduce primary productivity?",
+          "ar": "لماذا يخفض غياب البكتيريا المثبتة للنيتروجين الإنتاجية الأولية للنبات؟"
+        },
+        "solution": {
+          "en": "Plants cannot assimilate atmospheric \\(\\text{N}_2\\) directly; without fixed \\(\\text{NH}_4^+/\\text{NO}_3^-\\), plants lack nitrogen needed to synthesize amino acids, proteins, and nucleic acids.",
+          "ar": "تعجز النباتات عن امتصاص \\(\\text{N}_2\\) الجوي مباشرة وتحتاج النيتروجين المثبّت لبناء البروتينات والأحماض النووية."
+        },
+        "hints": [
+          {
+            "en": "Recall plants cannot use N2 gas.",
+            "ar": "تذكر أن النبات لا يستخدم N2 مباشرة."
+          },
+          {
+            "en": "Identify molecules needing N.",
+            "ar": "اذكر الجزيئات المحتاجة للنيتروجين."
+          },
+          {
+            "en": "Link to lower biomass growth.",
+            "ar": "اربطه بانخفاض النمو."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Logistic Growth",
+              "ar": "النمو اللوجستي"
+            },
+            "value": {
+              "en": "\\(dN/dt = r_{\\max}N(K-N)/K\\)",
+              "ar": "\\(dN/dt = r_{\\max}N(K-N)/K\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Simpson Diversity",
+              "ar": "مؤشر سيمبسون"
+            },
+            "value": {
+              "en": "\\(D = 1 - \\sum (n/N)^2\\)",
+              "ar": "\\(D = 1 - \\sum (n/N)^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Net Primary Productivity",
+              "ar": "صافي الإنتاجية الأولية"
+            },
+            "value": {
+              "en": "\\(\\text{NPP} = \\text{GPP} - R\\)",
+              "ar": "\\(\\text{NPP} = \\text{GPP} - R\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "10% Energy Rule",
+              "ar": "قاعدة 10% للطاقة"
+            },
+            "value": {
+              "en": "~10% passes to next trophic level; ~90% lost as heat",
+              "ar": "ينتقل 10% للمستوى التالي ويفقد 90% كحرارة"
+            }
+          },
+          {
+            "label": {
+              "en": "Density-Dependent Factors",
+              "ar": "عوامل تعتمد على الكثافة"
+            },
+            "value": {
+              "en": "Competition, disease, predation (regulate K)",
+              "ar": "التنافس والأمراض والافتراس تنظم K"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "1. Chemistry of Life",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "7. Evolution & HW",
+            "chapterId": "apbio-u7",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8 · Ecology"
+    ],
+    "enabled": true
+  }
+}

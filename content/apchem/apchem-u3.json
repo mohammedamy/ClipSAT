@@ -1,0 +1,649 @@
+{
+  "id": "apchem-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Properties of Substances & Mixtures",
+    "ar": "خواص المواد والمخاليط والغازات"
+  },
+  "railLabel": {
+    "en": "3. IMFs & Gases",
+    "ar": "3. القوى والغازات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 3",
+      "18–22%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 3 is the highest-weighted unit on the AP Chemistry exam (18–22%), uniting intermolecular forces (IMFs), solid classifications, kinetic molecular theory, ideal/real gases, solutions, chromatography, and Beer-Lambert spectrophotometry.</p>",
+          "ar": "<p>الوحدة الثالثة هي الأعلى وزناً في اختبار AP Chemistry (18–22%)، وتجمع القوى بين الجزيئية وتصنيف المواد الصلبة والنظرية الحركية للغازات والمحاليل والكروماتوغرافيا وقانون بير-لامبرت الطيفي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Ideal Gas, KMT & Beer-Lambert Law",
+          "ar": "تعريف · الغاز المثالي والنظرية الحركية وبير-لامبرت"
+        },
+        "body": {
+          "en": "Ideal gases obey \\(PV = nRT\\) with average kinetic energy \\(KE_{\\text{avg}} = \\frac{3}{2}RT\\) depending only on Kelvin temperature. Spectrophotometric absorbance follows \\(A = \\varepsilon b c\\).",
+          "ar": "تتبع الغازات المثالية \\(PV = nRT\\) بمتوسط طاقة حركية يعتمد على درجة الحرارة المطلقة فقط. ويتبع الامتصاص الطيفي قانون بير-لامبرت \\(A = \\varepsilon b c\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Beer-Lambert Calibration Curve (A = e*b*c)",
+          "xl": [
+            0,
+            0.5
+          ],
+          "yl": [
+            0,
+            1
+          ],
+          "fns": [
+            {
+              "expr": "1.8*x",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0.1,
+              0.18
+            ],
+            [
+              0.2,
+              0.36
+            ],
+            [
+              0.3,
+              0.54
+            ],
+            [
+              0.4,
+              0.72
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Linear absorbance vs molarity curve (slope = εb) enables determination of unknown colored solute concentrations.",
+          "ar": "العلاقة الخطية بين الامتصاص والتركيز المولاري تتيح إيجاد تراكيز المحاليل المجهولة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>London dispersion forces (LDF) exist in all molecules and strengthen with larger, more polarizable electron clouds. Hydrogen bonding occurs when H is covalently bonded to N, O, or F and interacts with a lone pair on N, O, or F.</p>",
+          "ar": "<p>توجد قوى التشتت اللندنية في جميع الجزيئات وتزداد مع كبر السحابة الإلكترونية وقابليتها للاستقطاب، بينما تنشأ الرابطة الهيدروجينية عند ارتباط H تساهمياً بـ N أو O أو F.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Principle · Real Gas Deviations",
+          "ar": "مبدأ أساسي · انحرافات الغازات الحقيقية"
+        },
+        "body": {
+          "en": "<p>Real gases deviate most from \\(PV=nRT\\) at high pressure (finite molecular volume makes \\(V_{\\text{real}} > V_{\\text{ideal}}\\)) and low temperature (intermolecular attractions lower wall collision force, making \\(P_{\\text{real}} < P_{\\text{ideal}}\\)).</p>",
+          "ar": "<p>تنحرف الغازات الحقيقية عند الضغط المرتفع بسبب الحجم الفعلي للجزيئات وعند الحرارة المنخفضة بسبب قوى التجاذب بين الجزيئات التي تقلل الضغط المقاس.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Maxwell-Boltzmann & Ideal Gas Lab",
+          "ar": "مختبر ماكسويل-بولتزمان والغاز المثالي"
+        },
+        "canvasId": "apchemU3Canvas",
+        "ariaLabel": {
+          "en": "Interactive Maxwell-Boltzmann speed distribution and ideal gas simulator",
+          "ar": "محاكي تفاعلي لتوزيع ماكسويل-بولتزمان وسرعات الغاز المثالي"
+        },
+        "dataPanel": {
+          "btnId": "apchemU3DataBtn",
+          "panelId": "apchemU3DataPanel",
+          "descId": "apchemU3DataDesc",
+          "rowsId": "apchemU3DataRows",
+          "caption": {
+            "en": "Temperature and molar mass effects on root-mean-square speed and pressure",
+            "ar": "أثر درجة الحرارة والكتلة المولية على السرعة الجذرية والضغط"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU3T",
+            "label": {
+              "en": "Temperature (K)",
+              "ar": "درجة الحرارة (K)"
+            },
+            "min": 200,
+            "max": 800,
+            "value": 300,
+            "step": 25,
+            "valueDisplayId": "apchemU3TVal",
+            "valueDisplay": "300 K",
+            "ariaLabel": {
+              "en": "Temperature (K)",
+              "ar": "درجة الحرارة (K)"
+            }
+          },
+          {
+            "id": "apchemU3M",
+            "label": {
+              "en": "Molar Mass (g/mol)",
+              "ar": "الكتلة المولية"
+            },
+            "min": 4,
+            "max": 64,
+            "value": 28,
+            "step": 4,
+            "valueDisplayId": "apchemU3MVal",
+            "valueDisplay": "28 g/mol",
+            "ariaLabel": {
+              "en": "Molar Mass (g/mol)",
+              "ar": "الكتلة المولية"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU3Vrms",
+            "label": {
+              "en": "RMS Speed",
+              "ar": "السرعة الجذرية"
+            },
+            "value": "517 m/s"
+          },
+          {
+            "id": "apchemU3KE",
+            "label": {
+              "en": "Avg Molar KE",
+              "ar": "متوسط الطاقة الحركية"
+            },
+            "value": "3.74 kJ/mol"
+          },
+          {
+            "id": "apchemU3P",
+            "label": {
+              "en": "Pressure (1 mol, 10 L)",
+              "ar": "الضغط (1 مول، 10 لتر)"
+            },
+            "value": "2.46 atm"
+          }
+        ],
+        "note": {
+          "en": "Raise T to broaden and flatten the speed curve rightward; increase molar mass M to shift the peak toward lower speeds.",
+          "ar": "ارفع الحرارة لتوسيع منحنى السرعات نحو اليمين، وزِد الكتلة المولية لإزاحة القمة نحو سرعات أقل."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Normal Boiling Points Driven by IMFs (K)",
+          "bars": [
+            {
+              "label": "CH4 (LDF)",
+              "value": 112
+            },
+            {
+              "label": "H2S (Dipole)",
+              "value": 213
+            },
+            {
+              "label": "NH3 (H-bond)",
+              "value": 240
+            },
+            {
+              "label": "H2O (2 H-bonds)",
+              "value": 373
+            }
+          ]
+        },
+        "caption": {
+          "en": "Water boils far higher than H2S because each H2O molecule forms an extensive network of hydrogen bonds.",
+          "ar": "يغلي الماء عند حرارة أعلى بكثير من H2S بسبب شبكة الروابط الهيدروجينية القوية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In paper or thin-layer chromatography, \\(R_f = d_{\\text{solute}} / d_{\\text{solvent}}\\). Polar solutes travel farther with polar mobile phases and stick tighter to polar stationary phases.</p>",
+          "ar": "<p>في الكروماتوغرافيا يُعرّف معامل الإعاقة \\(R_f = d_{\\text{solute}} / d_{\\text{solvent}}\\)، وتنجذب المذابات القطبية أكثر للطور المتوافق معها في القطبية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Breaking Covalent Bonds vs IMFs",
+          "ar": "خطأ شائع · كسر الروابط التساهمية مقابل القوى البينية"
+        },
+        "body": {
+          "en": "<p>Boiling molecular substances (like \\(\\text{H}_2\\text{O}\\) or \\(\\text{I}_2\\)) NEVER breaks intramolecular covalent bonds; it only overcomes intermolecular attractions between intact molecules.</p>",
+          "ar": "<p>غليان المواد الجزيئية لا يكسر الروابط التساهمية داخل الجزيء أبداً، بل يتغلب فقط على القوى بين الجزيئات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Error Analysis · Wet Cuvette in Beer-Lambert Lab",
+          "ar": "تحليل الخطأ · خلية مبللة في تجربة بير-لامبرت"
+        },
+        "body": {
+          "en": "<p>Rinsing a cuvette with distilled water instead of the sample dilutes concentration \\(c\\), lowering measured absorbance \\(A\\) and causing the calculated concentration to be artificially low.</p>",
+          "ar": "<p>شطف الخلية بالماء المقطر بدل العينة يخفف التركيز \\(c\\) فيقل الامتصاص المقاس \\(A\\) ويعطي تركيزاً محسوباً أقل من الحقيقي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Solid Type Identification",
+          "ar": "استراتيجية · تصنيف المواد الصلبة"
+        },
+        "body": {
+          "en": "<p>High melting point + conducts only when molten/aqueous = ionic; high MP + never conducts + very hard = covalent network (SiO2, diamond); low MP + soft = molecular.</p>",
+          "ar": "<p>انصهار عالٍ وتوصيل بالمصهور = أيوني؛ انصهار عالٍ وعدم توصيل = شبكي تساهمي؛ انصهار منخفض ولين = جزيئي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Four Classes of Crystalline Solids",
+          "ar": "الأصناف الأربعة للمواد الصلبة البلورية"
+        },
+        "columns": [
+          {
+            "en": "Solid Type",
+            "ar": "نوع الصلب"
+          },
+          {
+            "en": "Particles & Forces",
+            "ar": "الجسيمات والقوى"
+          },
+          {
+            "en": "Melting Point",
+            "ar": "درجة الانصهار"
+          },
+          {
+            "en": "Conductivity",
+            "ar": "التوصيل الكهربائي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Ionic (NaCl)",
+              "ar": "أيوني"
+            },
+            {
+              "en": "Cations/anions · Coulomb",
+              "ar": "أيونات · جذب كولومي"
+            },
+            {
+              "en": "High",
+              "ar": "مرتفعة"
+            },
+            {
+              "en": "Molten / aqueous only",
+              "ar": "مصهور أو محلول فقط"
+            }
+          ],
+          [
+            {
+              "en": "Molecular (I2)",
+              "ar": "جزيئي"
+            },
+            {
+              "en": "Molecules · IMFs",
+              "ar": "جزيئات · قوى بينية"
+            },
+            {
+              "en": "Low",
+              "ar": "منخفضة"
+            },
+            {
+              "en": "None",
+              "ar": "غير موصل"
+            }
+          ],
+          [
+            {
+              "en": "Covalent Network",
+              "ar": "شبكي تساهمي"
+            },
+            {
+              "en": "Atoms · covalent bonds",
+              "ar": "ذرات · روابط تساهمية"
+            },
+            {
+              "en": "Very High",
+              "ar": "عالية جداً"
+            },
+            {
+              "en": "None (except graphite)",
+              "ar": "غير موصل إلا الجرافيت"
+            }
+          ],
+          [
+            {
+              "en": "Metallic (Cu)",
+              "ar": "فلزي"
+            },
+            {
+              "en": "Cations + sea of e-",
+              "ar": "أيونات موجبة وبحر إلكترونات"
+            },
+            {
+              "en": "Moderate–High",
+              "ar": "متوسطة–عالية"
+            },
+            {
+              "en": "Solid & liquid",
+              "ar": "صلب وسائل"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · Gas Density & Molar Mass",
+          "ar": "مثال محلول 3.1 · كثافة الغاز والكتلة المولية"
+        },
+        "problem": {
+          "en": "<p>A gas has density \\(1.96\\,\\text{g/L}\\) at \\(273\\,\\text{K}\\) and \\(1.00\\,\\text{atm}\\). Calculate its molar mass.</p>",
+          "ar": "<p>غاز كثافته \\(1.96\\,\\text{g/L}\\) عند \\(273\\,\\text{K}\\) وضغط \\(1.00\\,\\text{atm}\\). احسب كتلته المولية.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(M = \\frac{dRT}{P} = \\frac{1.96(0.08206)(273)}{1.00} = 43.9\\,\\text{g/mol}\\) (consistent with \\(\\text{CO}_2\\)).</p>",
+          "ar": "<p>\\(M = dRT/P = 43.9\\,\\text{g/mol}\\) وهو ما يتطابق مع \\(\\text{CO}_2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Dalton Partial Pressures",
+          "ar": "مثال محلول 3.2 · الضغوط الجزئية لدالتون"
+        },
+        "problem": {
+          "en": "<p>A rigid flask holds 0.40 mol He and 0.60 mol Ar at total pressure 5.0 atm. Find \\(P_{\\text{He}}\\).</p>",
+          "ar": "<p>دورق صلب يحوي 0.40 mol هيليوم و0.60 mol أرجون بضغط كلي 5.0 atm. أوجد الضغط الجزئي للهيليوم.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(X_{\\text{He}} = 0.40 / 1.00 = 0.40\\), so \\(P_{\\text{He}} = 0.40 \\times 5.0 = 2.0\\,\\text{atm}\\).</p>",
+          "ar": "<p>الكسر المولي للهيليوم 0.40 وبضربه في 5.0 ينتج \\(P_{\\text{He}} = 2.0\\,\\text{atm}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · Beer-Lambert Concentration",
+          "ar": "مثال محلول 3.3 · حساب التركيز بقانون بير-لامبرت"
+        },
+        "problem": {
+          "en": "<p>A \\(\\text{CuSO}_4\\) standard of \\(0.20\\,\\text{M}\\) has absorbance 0.48 in a 1.0 cm cuvette. What is the concentration of an unknown with absorbance 0.72?</p>",
+          "ar": "<p>محلول قياسي تركيزه \\(0.20\\,\\text{M}\\) امتصاصه 0.48 في خلية 1.0 cm. ما تركيز محلول مجهول امتصاصه 0.72؟</p>"
+        },
+        "solution": {
+          "en": "<p>Since \\(A \\propto c\\), \\(c = 0.20 \\times (0.72 / 0.48) = 0.30\\,\\text{M}\\).</p>",
+          "ar": "<p>بما أن الامتصاص يتناسب طردياً مع التركيز فإن \\(c = 0.20 \\times (0.72/0.48) = 0.30\\,\\text{M}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Comparing IMF Boiling Points",
+          "ar": "مثال محلول 3.4 · مقارنة درجات الغليان بالقوى البينية"
+        },
+        "problem": {
+          "en": "<p>Explain why \\(\\text{I}_2\\) is a solid at room temperature while \\(\\text{Cl}_2\\) is a gas.</p>",
+          "ar": "<p>فسّر لماذا \\(\\text{I}_2\\) صلب في حرارة الغرفة بينما \\(\\text{Cl}_2\\) غاز.</p>"
+        },
+        "solution": {
+          "en": "<p>Both are nonpolar with only LDF, but \\(\\text{I}_2\\) has far more electrons and a larger, more polarizable electron cloud, giving stronger LDF.</p>",
+          "ar": "<p>كلاهما غير قطبي بقوى تشتت فقط، لكن \\(\\text{I}_2\\) يمتلك سحابة إلكترونية أكبر وأكثر قابلية للاستقطاب مما يقوي قوى التشتت.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "At 300 K, how does the average kinetic energy of \\(\\text{He}\\) compare with \\(\\text{O}_2\\)?",
+          "ar": "عند 300 K كيف تقارن متوسط الطاقة الحركية للهيليوم مع الأكسجين؟"
+        },
+        "solution": {
+          "en": "They are identical because average translational kinetic energy \\(\\frac{3}{2}k_B T\\) depends only on Kelvin temperature, though He moves faster.",
+          "ar": "متساويتان تماماً لأن متوسط الطاقة الحركية يعتمد على درجة الحرارة المطلقة فقط، وإن كان الهيليوم أسرع حركة."
+        },
+        "hints": [
+          {
+            "en": "Recall KMT energy formula.",
+            "ar": "تذكر قانون الطاقة الحركية للغازات."
+          },
+          {
+            "en": "Check if molar mass enters KE_avg.",
+            "ar": "تحقق هل تدخل الكتلة المولية في متوسط الطاقة."
+          },
+          {
+            "en": "Distinguish speed vs kinetic energy.",
+            "ar": "ميّز بين السرعة والطاقة الحركية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate the volume of 0.50 mol of an ideal gas at 2.0 atm and 400 K.",
+          "ar": "احسب حجم 0.50 mol من غاز مثالي عند 2.0 atm و400 K."
+        },
+        "solution": {
+          "en": "\\(V = nRT/P = (0.50)(0.08206)(400)/2.0 = 8.21\\,\\text{L}\\).",
+          "ar": "\\(V = nRT/P = 8.21\\,\\text{L}\\)."
+        },
+        "hints": [
+          {
+            "en": "Write PV = nRT.",
+            "ar": "اكتب PV = nRT."
+          },
+          {
+            "en": "Substitute R = 0.08206.",
+            "ar": "عوّض R = 0.08206."
+          },
+          {
+            "en": "Divide by P = 2.0 atm.",
+            "ar": "اقسم على الضغط 2.0 atm."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A photon has wavelength 500 nm. Compute its energy in joules.",
+          "ar": "فوتون طوله الموجي 500 nm. احسب طاقته بالجول."
+        },
+        "solution": {
+          "en": "\\(E = hc/\\lambda = (6.626\\times10^{-34})(3.00\\times10^8)/(5.00\\times10^{-7}) = 3.98\\times10^{-19}\\,\\text{J}\\).",
+          "ar": "\\(E = hc/\\lambda = 3.98\\times10^{-19}\\,\\text{J}\\)."
+        },
+        "hints": [
+          {
+            "en": "Convert 500 nm to meters.",
+            "ar": "حوّل 500 nm إلى متر."
+          },
+          {
+            "en": "Use E = hc / lambda.",
+            "ar": "استخدم E = hc / lambda."
+          },
+          {
+            "en": "Multiply h and c carefully.",
+            "ar": "اضرب الثوابت بدقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is ethanol (\\(\\text{CH}_3\\text{CH}_2\\text{OH}\\)) miscible with water while hexane is not?",
+          "ar": "لماذا يمتزج الإيثانول بالماء بينما لا يمتزج الهكسان؟"
+        },
+        "solution": {
+          "en": "Ethanol forms hydrogen bonds with water via its –OH group; hexane only has LDF, which cannot compensate for breaking water–water H-bonds.",
+          "ar": "يكوّن الإيثانول روابط هيدروجينية مع الماء عبر مجموعة –OH، بينما يقتصر الهكسان على قوى التشتت الضعيفة."
+        },
+        "hints": [
+          {
+            "en": "Identify IMFs in water, ethanol, hexane.",
+            "ar": "حدد القوى البينية في المواد الثلاث."
+          },
+          {
+            "en": "Compare solute-solvent attraction.",
+            "ar": "قارن تجاذب المذاب والمذيب."
+          },
+          {
+            "en": "Explain why water H-bonds persist.",
+            "ar": "فسّر بقاء روابط الماء الهيدروجينية."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How many mL of 6.0 M HCl are needed to prepare 250 mL of 0.30 M HCl?",
+          "ar": "كم mL من HCl بتركيز 6.0 M يلزم لتحضير 250 mL بتركيز 0.30 M؟"
+        },
+        "solution": {
+          "en": "\\(V_1 = M_2 V_2 / M_1 = (0.30)(250)/6.0 = 12.5\\,\\text{mL}\\).",
+          "ar": "\\(V_1 = (0.30)(250)/6.0 = 12.5\\,\\text{mL}\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply M1V1 = M2V2.",
+            "ar": "طبّق M1V1 = M2V2."
+          },
+          {
+            "en": "Solve for V1 in mL.",
+            "ar": "احسب V1 بوحدة mL."
+          },
+          {
+            "en": "Check reasonableness (small volume).",
+            "ar": "تحقق من معقولية الناتج."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Ideal Gas Law",
+              "ar": "قانون الغاز المثالي"
+            },
+            "value": {
+              "en": "\\(PV = nRT\\), \\(R = 0.08206\\,\\text{L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})\\)",
+              "ar": "\\(PV = nRT\\) حيث \\(R = 0.08206\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Dalton Partial Pressure",
+              "ar": "قانون دالتون للضغوط الجزئية"
+            },
+            "value": {
+              "en": "\\(P_A = X_A P_{\\text{total}}\\)",
+              "ar": "\\(P_A = X_A P_{\\text{total}}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Beer-Lambert Law",
+              "ar": "قانون بير-لامبرت"
+            },
+            "value": {
+              "en": "\\(A = \\varepsilon b c\\)",
+              "ar": "\\(A = \\varepsilon b c\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Photon Energy",
+              "ar": "طاقة الفوتون"
+            },
+            "value": {
+              "en": "\\(E = h\\nu = hc/\\lambda\\)",
+              "ar": "\\(E = h\\nu = hc/\\lambda\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Dilution Equation",
+              "ar": "معادلة التخفيف"
+            },
+            "value": {
+              "en": "\\(M_1 V_1 = M_2 V_2\\)",
+              "ar": "\\(M_1 V_1 = M_2 V_2\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Reactions & Stoich",
+            "chapterId": "apchem-u4",
+            "trackId": "apchem"
+          },
+          {
+            "label": "2. Bonding & VSEPR",
+            "chapterId": "apchem-u2",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 3 · Properties of Substances & Mixtures"
+    ],
+    "enabled": true
+  }
+}

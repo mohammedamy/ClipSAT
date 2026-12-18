@@ -1,0 +1,622 @@
+{
+  "id": "apphyscem-u2",
+  "chapterNumber": "2",
+  "title": {
+    "en": "Gauss's Law & Symmetry Distributions",
+    "ar": "قانون غاوس وتوزيعات التماثل"
+  },
+  "railLabel": {
+    "en": "2. Gauss's Law",
+    "ar": "2. قانون غاوس"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 8B",
+      "10–14%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Gauss's Law \\(\\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0\\) converts difficult 3D Coulomb integrals into algebraic steps whenever spherical, cylindrical, or planar symmetry holds.</p>",
+          "ar": "<p>يحوّل قانون غاوس التكاملات الثلاثية المعقدة إلى خطوات جبرية دقيقة كلما توفر تماثل كروي أو أسطواني أو مستوٍ.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Electric Flux & Gauss's Law",
+          "ar": "تعريف · التدفق الكهربائي وقانون غاوس"
+        },
+        "body": {
+          "en": "Net outward electric flux through any closed Gaussian surface depends solely on enclosed charge: \\(\\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}\\), with \\(Q_{\\text{enc}}(r) = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'\\) in spherical symmetry.",
+          "ar": "يتوقف التدفق الصافي عبر أي سطح مغلق على الشحنة المحصورة فقط \\(Q_{\\text{enc}}/\\varepsilon_0\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Uniform Insulating Sphere E(r)/E(R): Linear Inside, 1/r² Outside",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.2
+          ],
+          "fns": [
+            {
+              "expr": "x<1 ? x : 1/(x^2)",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0.25
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Inside a uniform insulating sphere E(r) grows linearly with r; outside r > R it falls as 1/r².",
+          "ar": "يتزايد المجال خطياً داخل كرة عازلة منتظمة ثم يتناقص وفق 1/r² خارجها."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Inside a solid uniform sphere of density \\(\\rho\\), \\(E(r) = \\frac{\\rho r}{3\\varepsilon_0}\\). Inside a uniform infinite solid cylinder, \\(E(r) = \\frac{\\rho r}{2\\varepsilon_0}\\) and outside \\(E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\).</p>",
+          "ar": "<p>داخل كرة عازلة منتظمة \\(E = \\rho r/(3\\varepsilon_0)\\)، وداخل أسطوانة منتظمة \\(E = \\rho r/(2\\varepsilon_0)\\) وخارجها \\(\\lambda/(2\\pi\\varepsilon_0 r)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Electrostatic Equilibrium & Induced Surface Charges on Shells",
+          "ar": "الاتزان الكهروستاتيكي والشحنات المستحثة على القشرات الموصلة"
+        },
+        "body": {
+          "en": "<p>Inside the metal of any conductor in static equilibrium, \\(\\vec{E} = 0\\); a Gaussian surface buried inside the conductor proves \\(Q_{\\text{enc}} = 0\\), forcing exact opposite charge \\(-q_{\\text{cav}}\\) onto the cavity wall.</p>",
+          "ar": "<p>داخل معدن أي موصل متزن ساكن ينعدم المجال، مما يجبر جدار التجويف الداخلي على حمل شحنة مساوية ومعاكسة للشحنة المحصورة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Gauss's Law Symmetry & E(r) Explorer",
+          "ar": "مستكشف قانون غاوس ومنحنيات المجال التفاعلي"
+        },
+        "canvasId": "apphyscemU2Canvas",
+        "ariaLabel": {
+          "en": "Interactive Gauss law spherical uniform non-uniform and cylindrical E(r) explorer",
+          "ar": "مستكشف تفاعلي لمنحنيات المجال الكهربائي بقانون غاوس"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU2DataBtn",
+          "panelId": "apphyscemU2DataPanel",
+          "descId": "apphyscemU2DataDesc",
+          "rowsId": "apphyscemU2DataRows",
+          "caption": {
+            "en": "Geometry selector (Uniform Sphere, ρ∝r Sphere, Cylinder), probe r/R, Q_enc/Q and E/E(R)",
+            "ar": "نوع الهندسة ونسبة نصف القطر والشحنة المحصورة والمجال المعياري"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU2Geo",
+            "label": {
+              "en": "Geometry",
+              "ar": "الهندسة"
+            },
+            "options": [
+              {
+                "value": "sphere",
+                "label": "Uniform Sphere (ρ=const)"
+              },
+              {
+                "value": "nonunif",
+                "label": "Non-Uniform Sphere (ρ∝r)"
+              },
+              {
+                "value": "cyl",
+                "label": "Solid Cylinder (ρ=const)"
+              }
+            ],
+            "value": "sphere",
+            "ariaLabel": {
+              "en": "Geometry",
+              "ar": "الهندسة"
+            }
+          },
+          {
+            "id": "apphyscemU2R",
+            "label": {
+              "en": "Probe r / R",
+              "ar": "الموضع r / R"
+            },
+            "min": 0.2,
+            "max": 3,
+            "value": 1,
+            "step": 0.1,
+            "valueDisplayId": "apphyscemU2RVal",
+            "valueDisplay": "1.00 R",
+            "ariaLabel": {
+              "en": "Probe r / R",
+              "ar": "الموضع r / R"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU2Qenc",
+            "label": {
+              "en": "Enclosed Q_enc / Q",
+              "ar": "نسبة الشحنة المحصورة"
+            },
+            "value": "1.00"
+          },
+          {
+            "id": "apphyscemU2E",
+            "label": {
+              "en": "Field E(r) / E(R)",
+              "ar": "المجال المعياري E(r)/E(R)"
+            },
+            "value": "1.00"
+          },
+          {
+            "id": "apphyscemU2Regime",
+            "label": {
+              "en": "Region & Scaling",
+              "ar": "المنطقة والتناسب"
+            },
+            "value": "Surface (r = R)"
+          }
+        ],
+        "note": {
+          "en": "For ρ(r) ∝ r, enclosed charge inside scales as r⁴ so interior field scales quadratically as E ∝ r²!",
+          "ar": "عندما ρ(r) ∝ r تتناسب الشحنة المحصورة مع r⁴ فيتناسب المجال الداخلي تربيعياً مع r²!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Infinite Solid Cylinder E(r)/E(R): Linear Inside, 1/r Outside",
+          "xl": [
+            0,
+            3.5
+          ],
+          "yl": [
+            0,
+            1.2
+          ],
+          "fns": [
+            {
+              "expr": "x<1 ? x : 1/x",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Infinite solid cylinder field decays more slowly outside (1/r) than a spherical source (1/r²).",
+          "ar": "يتناقص مجال الأسطوانة خارجياً وفق 1/r وهو أبطأ من التربيع العكسي للكرة."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For any radially varying spherical density \\(\\rho(r) = \\alpha r^n\\), integrating \\(Q_{\\text{enc}} = \\int_0^r \\alpha r'^n (4\\pi r'^2 dr') = \\frac{4\\pi\\alpha}{n+3}r^{n+3}\\) gives \\(E(r) = \\frac{\\alpha}{(n+3)\\varepsilon_0}r^{n+1}\\) for \\(r < R\\).</p>",
+          "ar": "<p>للكثافة الكروية \\(\\rho(r) = \\alpha r^n\\) يعطي التكامل مجالاً داخلياً \\(E(r) = \\frac{\\alpha}{(n+3)\\varepsilon_0}r^{n+1}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Multiplying Variable ρ(r) by Sphere Volume",
+          "ar": "خطأ شائع · ضرب الكثافة المتغيرة في حجم الكرة مباشرة"
+        },
+        "body": {
+          "en": "<p>Never compute \\(Q_{\\text{enc}} = \\rho(r)\\cdot\\frac{4}{3}\\pi r^3\\) when \\(\\rho\\) depends on \\(r\\); you must integrate spherical shells \\(dV = 4\\pi r^2 dr\\) (or cylindrical shells \\(dV = 2\\pi r L\\,dr\\)).</p>",
+          "ar": "<p>لا تضرب الكثافة المتغيرة في الحجم الكلي؛ كامل القشرات الكروية \\(4\\pi r^2 dr\\) دائماً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Non-Uniform Sphere ρ(r) = αr",
+          "ar": "برهان · مجال كرة كثافتها ρ(r) = αr"
+        },
+        "body": {
+          "en": "<p>\\(Q_{\\text{enc}}(r) = \\int_0^r (\\alpha r')(4\\pi r'^2\\,dr') = \\pi\\alpha r^4\\). Applying \\(E(4\\pi r^2) = Q_{\\text{enc}}/\\varepsilon_0\\) yields \\(E(r) = \\frac{\\alpha r^2}{4\\varepsilon_0}\\).</p>",
+          "ar": "<p>بتكامل \\(4\\pi\\alpha r'^3 dr'\\) ينتج \\(\\pi\\alpha r^4\\) وبقسمته على \\(4\\pi\\varepsilon_0 r^2\\) ينتج \\(\\alpha r^2/(4\\varepsilon_0)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Sketching Piecewise E(r) Across Concentric Shells",
+          "ar": "استراتيجية · رسم منحنى E(r) للقشرات المتراكزة"
+        },
+        "body": {
+          "en": "<p>Label every boundary radius \\(a, b, c\\), draw \\(E = 0\\) explicitly inside every conducting wall, and show vertical jump discontinuities wherever a thin surface charge \\(\\sigma\\) sits.</p>",
+          "ar": "<p>حدد أنصاف الأقطار على المحور وضع E=0 داخل جدران الموصل وأوضح القفزات عند السطوح المشحونة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Gaussian Surface Symmetry Reference",
+          "ar": "مرجع السطوح الغاوسية حسب التماثل"
+        },
+        "columns": [
+          {
+            "en": "Symmetry",
+            "ar": "التماثل"
+          },
+          {
+            "en": "Surface Area",
+            "ar": "مساحة السطح"
+          },
+          {
+            "en": "Exterior Field",
+            "ar": "المجال الخارجي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Spherical (Q)",
+              "ar": "كروي"
+            },
+            {
+              "en": "4πr²",
+              "ar": "4πr²"
+            },
+            {
+              "en": "Q / (4πε₀ r²)",
+              "ar": "Q / (4πε₀ r²)"
+            }
+          ],
+          [
+            {
+              "en": "Cylindrical (λ)",
+              "ar": "أسطواني"
+            },
+            {
+              "en": "2πrL",
+              "ar": "2πrL"
+            },
+            {
+              "en": "λ / (2πε₀ r)",
+              "ar": "λ / (2πε₀ r)"
+            }
+          ],
+          [
+            {
+              "en": "Non-conducting sheet (σ)",
+              "ar": "صفيحة عازلة"
+            },
+            {
+              "en": "2A (both caps)",
+              "ar": "2A (قاعدتان)"
+            },
+            {
+              "en": "σ / (2ε₀)",
+              "ar": "σ / (2ε₀)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.1 · Non-Uniform Spherical Density",
+          "ar": "مثال محلول 2.1 · كثافة شحنة كروية غير منتظمة"
+        },
+        "problem": {
+          "en": "<p>A sphere of radius \\(R\\) has \\(\\rho(r) = \\alpha r\\). Find \\(E(r)\\) for \\(r < R\\).</p>",
+          "ar": "<p>كرة كثافتها \\(\\rho(r) = \\alpha r\\). أوجد \\(E(r)\\) داخلها.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(Q_{\\text{enc}} = \\int_0^r \\alpha r'(4\\pi r'^2 dr') = \\pi\\alpha r^4 \\Rightarrow E = \\frac{\\pi\\alpha r^4}{4\\pi\\varepsilon_0 r^2} = \\frac{\\alpha r^2}{4\\varepsilon_0}\\).</p>",
+          "ar": "<p>\\(E(r) = \\frac{\\alpha r^2}{4\\varepsilon_0}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.2 · Concentric Conducting Shell",
+          "ar": "مثال محلول 2.2 · قشرة كروية موصلة متحدة المركز"
+        },
+        "problem": {
+          "en": "<p>A \\(+4\\,\\mu\\text{C}\\) charge sits inside a neutral conducting spherical shell. Find charges on its inner and outer surfaces.</p>",
+          "ar": "<p>شحنة \\(+4\\,\\mu\\text{C}\\) داخل قشرة موصلة متعادلة. أوجد شحنتي السطحين الداخلي والخارجي.</p>"
+        },
+        "solution": {
+          "en": "<p>Inside metal \\(E = 0 \\Rightarrow Q_{\\text{enc}} = 0 \\Rightarrow q_{\\text{in}} = -4\\,\\mu\\text{C}\\); conservation gives \\(q_{\\text{out}} = +4\\,\\mu\\text{C}\\).</p>",
+          "ar": "<p>السطح الداخلي \\(-4\\,\\mu\\text{C}\\) والخارجي \\(+4\\,\\mu\\text{C}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.3 · Solid Insulating Cylinder",
+          "ar": "مثال محلول 2.3 · أسطوانة عازلة صلبة"
+        },
+        "problem": {
+          "en": "<p>An infinite solid cylinder has uniform density \\(\\rho\\). Find \\(E(r)\\) for \\(r < R\\).</p>",
+          "ar": "<p>أسطوانة صلبة لانهائية كثافتها \\(\\rho\\). أوجد المجال داخلها.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E(2\\pi rL) = \\rho(\\pi r^2 L)/\\varepsilon_0 \\Rightarrow E = \\frac{\\rho r}{2\\varepsilon_0}\\).</p>",
+          "ar": "<p>\\(E = \\frac{\\rho r}{2\\varepsilon_0}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 2.4 · Flux Through One Cube Face",
+          "ar": "مثال محلول 2.4 · التدفق عبر وجه واحد لمكعب"
+        },
+        "problem": {
+          "en": "<p>A point charge \\(q\\) sits at the center of a cube. Find flux through one face.</p>",
+          "ar": "<p>شحنة نقطية q في مركز مكعب. أوجد التدفق عبر وجه واحد.</p>"
+        },
+        "solution": {
+          "en": "<p>By 6-fold symmetry, \\(\\Phi_{\\text{face}} = \\frac{q}{6\\varepsilon_0}\\).</p>",
+          "ar": "<p>بالتماثل \\(\\Phi = \\frac{q}{6\\varepsilon_0}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A uniform insulating sphere has surface field \\(E_0\\). Find \\(E\\) at \\(r = R/2\\).",
+          "ar": "كرة عازلة منتظمة مجالها السطحي \\(E_0\\). أوجد المجال عند \\(r = R/2\\)."
+        },
+        "solution": {
+          "en": "\\(E(R/2) = E_0/2\\) because \\(E \\propto r\\) inside.",
+          "ar": "\\(E = E_0/2\\)."
+        },
+        "hints": [
+          {
+            "en": "Inside uniform sphere E ∝ r.",
+            "ar": "داخلياً E ∝ r."
+          },
+          {
+            "en": "Evaluate at r = R/2.",
+            "ar": "عوّض r = R/2."
+          },
+          {
+            "en": "E₀/2.",
+            "ar": "E₀/2."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A sphere has \\(\\rho(r) = \\beta/r\\). Find \\(E(r)\\) inside the sphere.",
+          "ar": "كرة كثافتها \\(\\rho(r) = \\beta/r\\). أوجد \\(E(r)\\) داخلها."
+        },
+        "solution": {
+          "en": "\\(Q_{\\text{enc}} = \\int_0^r (\\beta/r')(4\\pi r'^2 dr') = 2\\pi\\beta r^2 \\Rightarrow E = \\frac{\\beta}{2\\varepsilon_0}\\) (constant!).",
+          "ar": "\\(E = \\frac{\\beta}{2\\varepsilon_0}\\) ثابت لا يعتمد على r."
+        },
+        "hints": [
+          {
+            "en": "Integrate 4πβr dr -> 2πβr².",
+            "ar": "التكامل يعطي 2πβr²."
+          },
+          {
+            "en": "Divide by 4πε₀r².",
+            "ar": "اقسم على 4πε₀r²."
+          },
+          {
+            "en": "r² cancels -> constant β/(2ε₀).",
+            "ar": "يختصر r² فيصبح ثابتاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two parallel infinite non-conducting sheets carry \\(+\\sigma\\) and \\(-\\sigma\\). Find \\(E\\) between them.",
+          "ar": "صفيحتان عازلتان متوازيتان بكثافتين \\(+\\sigma\\) و\\(-\\sigma\\). أوجد المجال بينهما."
+        },
+        "solution": {
+          "en": "Each contributes \\(\\sigma/(2\\varepsilon_0)\\) in the same direction between the plates, summing to \\(E = \\sigma/\\varepsilon_0\\).",
+          "ar": "\\(E = \\sigma/\\varepsilon_0\\)."
+        },
+        "hints": [
+          {
+            "en": "Each sheet gives σ/(2ε₀).",
+            "ar": "كل صفيحة تعطي σ/(2ε₀)."
+          },
+          {
+            "en": "Fields add between sheets.",
+            "ar": "المجالان يجمعان بينهما."
+          },
+          {
+            "en": "Total σ/ε₀.",
+            "ar": "المجموع σ/ε₀."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A point charge \\(+q\\) sits at one corner of a cube. Find total flux exiting the cube.",
+          "ar": "شحنة \\(+q\\) عند رأس مكعب. أوجد التدفق الكلي الخارج من المكعب."
+        },
+        "solution": {
+          "en": "8 cubes symmetrically surround the corner, so the cube captures \\(\\Phi = q/(8\\varepsilon_0)\\).",
+          "ar": "\\(\\Phi = q/(8\\varepsilon_0)\\)."
+        },
+        "hints": [
+          {
+            "en": "Surround corner with 8 cubes.",
+            "ar": "أحط الرأس بـ 8 مكعبات."
+          },
+          {
+            "en": "Total flux is q/ε₀.",
+            "ar": "التدفق الكلي q/ε₀."
+          },
+          {
+            "en": "Divide by 8 -> q/(8ε₀).",
+            "ar": "اقسم على 8."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is \\(E\\) inside a hollow uniformly charged spherical shell of total charge \\(Q\\)?",
+          "ar": "ما قيمة E داخل قشرة كروية مجوفة مشحونة بانتظام؟"
+        },
+        "solution": {
+          "en": "\\(E = 0\\) everywhere inside since a concentric Gaussian sphere encloses \\(Q_{\\text{enc}} = 0\\).",
+          "ar": "\\(E = 0\\) لانعدام الشحنة المحصورة."
+        },
+        "hints": [
+          {
+            "en": "Draw concentric Gaussian sphere r < R.",
+            "ar": "ارسم كرة غاوس r < R."
+          },
+          {
+            "en": "Q_enc = 0.",
+            "ar": "الشحنة المحصورة صفر."
+          },
+          {
+            "en": "E = 0.",
+            "ar": "المجال صفر."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Gauss's Law",
+              "ar": "قانون غاوس"
+            },
+            "value": {
+              "en": "\\(\\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0\\)",
+              "ar": "\\(\\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Uniform Sphere (r<R)",
+              "ar": "داخل كرة منتظمة"
+            },
+            "value": {
+              "en": "\\(E = \\frac{\\rho r}{3\\varepsilon_0} = \\frac{kQr}{R^3}\\)",
+              "ar": "\\(E = \\frac{\\rho r}{3\\varepsilon_0}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Infinite Line Charge",
+              "ar": "خط شحنة لانهائي"
+            },
+            "value": {
+              "en": "\\(E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\)",
+              "ar": "\\(E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Conductor Surface E",
+              "ar": "مجال سطح موصل"
+            },
+            "value": {
+              "en": "\\(E = \\sigma/\\varepsilon_0\\)",
+              "ar": "\\(E = \\sigma/\\varepsilon_0\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Spherical Volume Element",
+              "ar": "عنصر الحجم الكروي"
+            },
+            "value": {
+              "en": "\\(dV = 4\\pi r^2\\,dr\\)",
+              "ar": "\\(dV = 4\\pi r^2\\,dr\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "3. Potential & Gradients",
+            "chapterId": "apphyscem-u3",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "1. Coulomb Integrals",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 8B · Gauss's Law"
+    ],
+    "enabled": true
+  }
+}

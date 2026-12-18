@@ -1,0 +1,613 @@
+{
+  "id": "apphyscem-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "DC Circuits, Current Density & RC Differential Equations",
+    "ar": "دوائر التيار المستمر وكثافة التيار ومعادلات RC التفاضلية"
+  },
+  "railLabel": {
+    "en": "5. DC & RC Circuits",
+    "ar": "5. دوائر DC و RC"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics C: Electricity and Magnetism",
+    "badges": [
+      "CED Unit 11",
+      "15–25%",
+      "AP Phys C: E&M"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 11 links microscopic current density \\(\\vec{J} = \\sigma\\vec{E}\\) to macroscopic Ohm's Law, Kirchhoff's rules, and first-order separable RC circuit differential equations.</p>",
+          "ar": "<p>تربط الوحدة 11 كثافة التيار المجهرية بقانون أوم وقواعد كيرشوف والمعادلات التفاضلية من الرتبة الأولى لدوائر RC.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Current Density Integral & RC Charging ODE",
+          "ar": "تعريف · تكامل كثافة التيار والمعادلة التفاضلية لشحن RC"
+        },
+        "body": {
+          "en": "Total current \\(I = \\int \\vec{J}\\cdot d\\vec{A}\\). Kirchhoff's loop law yields \\(\\mathcal{E} - R\\frac{dq}{dt} - \\frac{q}{C} = 0\\), with solution \\(q(t) = C\\mathcal{E}(1 - e^{-t/RC})\\) and \\(I(t) = \\frac{\\mathcal{E}}{R}e^{-t/RC}\\).",
+          "ar": "التيار الكلي هو تكامل كثافة التيار، وحل معادلة كيرشوف التفاضلية يعطي الشحن الأسي للمكثف."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "RC Charging Transients: q(t)/Q_max & I(t)/I₀ vs t/τ",
+          "xl": [
+            0,
+            5
+          ],
+          "yl": [
+            0,
+            1.15
+          ],
+          "fns": [
+            {
+              "expr": "1 - exp(-x)",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "exp(-x)",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              0.632
+            ],
+            [
+              1,
+              0.368
+            ]
+          ]
+        },
+        "caption": {
+          "en": "In one time constant τ = RC, capacitor charge climbs to 63.2% of Cℰ while current drops to 36.8% of ℰ/R.",
+          "ar": "خلال ثابت زمني واحد τ = RC تصل الشحنة إلى 63.2% ويهبط التيار إلى 36.8%."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In multi-resistor RC networks, replace the resistive sub-network by its Thevenin resistance \\(R_{\\text{Th}}\\) (shorting ideal batteries) to obtain the exact transient time constant \\(\\tau = R_{\\text{Th}} C\\).</p>",
+          "ar": "<p>في شبكات RC المعقدة نستخدم مقاومة ثيفينين المكافئة \\(R_{\\text{Th}}\\) لحساب الثابت الزمني الدقيق \\(\\tau = R_{\\text{Th}}C\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "RC Boundary Shortcuts & 50% Energy Dissipation Theorem",
+          "ar": "اختصارات حدود RC ومبرهنة تبديد نصف الطاقة"
+        },
+        "body": {
+          "en": "<p>At \\(t = 0^+\\), an uncharged capacitor acts like a wire (\\(V_C = 0\\)); at \\(t \\to \\infty\\), it acts like an open switch (\\(I_C = 0\\)). Charging from 0 to \\(\\mathcal{E}\\) always dissipates \\(\\frac{1}{2}C\\mathcal{E}^2\\) in \\(R\\), independent of \\(R\\)!</p>",
+          "ar": "<p>عند t=0⁺ يتصرف المكثف الفارغ كسلك وعند اللانهاية كدائرة مفتوحة، ويتبدد دوماً نصف شغل البطارية حرارة في المقاومة مهما كانت قيمتها.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive RC Differential Equation & Time Constant Lab",
+          "ar": "مختبر المعادلة التفاضلية لدائرة RC التفاعلي"
+        },
+        "canvasId": "apphyscemU5Canvas",
+        "ariaLabel": {
+          "en": "Interactive RC circuit resistance capacitance time constant charging lab",
+          "ar": "مستكشف تفاعلي لدائرة RC والثابت الزمني ومنحنى الشحن"
+        },
+        "dataPanel": {
+          "btnId": "apphyscemU5DataBtn",
+          "panelId": "apphyscemU5DataPanel",
+          "descId": "apphyscemU5DataDesc",
+          "rowsId": "apphyscemU5DataRows",
+          "caption": {
+            "en": "Resistance R (kΩ), capacitance C (μF), time constant τ, initial current I0, and half-time t_50",
+            "ar": "المقاومة والسعة والثابت الزمني والتيار الابتدائي وزمن النصف"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphyscemU5R",
+            "label": {
+              "en": "Resistance R (kΩ)",
+              "ar": "المقاومة R (kΩ)"
+            },
+            "min": 1,
+            "max": 20,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "apphyscemU5RVal",
+            "valueDisplay": "5 kΩ",
+            "ariaLabel": {
+              "en": "Resistance R (kΩ)",
+              "ar": "المقاومة R (kΩ)"
+            }
+          },
+          {
+            "id": "apphyscemU5C",
+            "label": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            },
+            "min": 10,
+            "max": 200,
+            "value": 100,
+            "step": 10,
+            "valueDisplayId": "apphyscemU5CVal",
+            "valueDisplay": "100 μF",
+            "ariaLabel": {
+              "en": "Capacitance C (μF)",
+              "ar": "السعة C (μF)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphyscemU5Tau",
+            "label": {
+              "en": "Time Constant τ = RC",
+              "ar": "الثابت الزمني τ"
+            },
+            "value": "0.50 s"
+          },
+          {
+            "id": "apphyscemU5I0",
+            "label": {
+              "en": "Initial I₀ (12 V)",
+              "ar": "التيار الابتدائي"
+            },
+            "value": "2.40 mA"
+          },
+          {
+            "id": "apphyscemU5T50",
+            "label": {
+              "en": "50% Charge Time",
+              "ar": "زمن 50% شحن"
+            },
+            "value": "0.35 s"
+          }
+        ],
+        "note": {
+          "en": "Doubling either R or C doubles τ = RC, stretching the exponential charging curve horizontally.",
+          "ar": "مضاعفة المقاومة أو السعة تضاعف الثابت الزمني وتمدّد منحنى الشحن أفقياً."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Maximum Power Transfer P_L/(ℰ²/r) = x/(x+1)² vs x = R_L/r",
+          "xl": [
+            0,
+            5
+          ],
+          "yl": [
+            0,
+            0.3
+          ],
+          "fns": [
+            {
+              "expr": "x/((x+1)^2)",
+              "color": "#059669"
+            }
+          ],
+          "pts": [
+            [
+              1,
+              0.25
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Load power peaks at P_max = ℰ²/(4r) precisely when external load R_L matches internal resistance r.",
+          "ar": "تبلغ قدرة الحمل ذروتها عندما تتساوى مقاومة الحمل مع المقاومة الداخلية للبطارية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>For a resistive conductor whose cross-section or resistivity varies continuously along \\(x\\), slice thin disks of resistance \\(dR = \\frac{\\rho(x)\\,dx}{A(x)}\\) and integrate in series from \\(0\\) to \\(L\\).</p>",
+          "ar": "<p>لموصل متغير المقطع أو المقاومية نجزئه لشرائح رقيقة \\(dR = \\rho(x)dx/A(x)\\) ونكاملها على التوالي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Wrong Effective Resistance in Multi-Branch RC Circuits",
+          "ar": "خطأ شائع · استخدام مقاومة خاطئة للثابت الزمني في الدوائر المتفرعة"
+        },
+        "body": {
+          "en": "<p>When a resistor \\(R_2\\) sits in parallel with capacitor \\(C\\) while \\(R_1\\) is in series with the battery, charging uses \\(R_{\\text{Th}} = R_1 \\parallel R_2\\), whereas discharging after opening the battery switch uses only \\(R_2\\)!</p>",
+          "ar": "<p>في الشحن نستخدم توازي \\(R_1\\) و\\(R_2\\) أما عند فتح مفتاح البطارية فيفرغ المكثف عبر \\(R_2\\) فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Calculus Proof · Solving the RC Charging Separable ODE",
+          "ar": "برهان · حل معادلة الشحن التفاضلية بفصل المتغيرات"
+        },
+        "body": {
+          "en": "<p>Rewrite \\(\\frac{dq}{C\\mathcal{E} - q} = \\frac{dt}{RC}\\); integrating from \\(q(0) = 0\\) yields \\(-\\ln\\left(1 - \\frac{q}{C\\mathcal{E}}\\right) = \\frac{t}{RC} \\Rightarrow q(t) = C\\mathcal{E}(1 - e^{-t/RC})\\).</p>",
+          "ar": "<p>بفصل المتغيرات والتكامل من الصفر نحصل مباشرة على الدالة الأسية \\(C\\mathcal{E}(1-e^{-t/RC})\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Linearize RC Lab Data via ln(I) vs t",
+          "ar": "استراتيجية · تحويل بيانات دائرة RC خطياً برسم ln(I) ضد t"
+        },
+        "body": {
+          "en": "<p>Plotting \\(\\ln(I)\\) versus \\(t\\) gives a straight line of slope \\(-1/(RC)\\), letting you determine unknown capacitance \\(C = -1/(R\\cdot\\text{slope})\\) with high accuracy.</p>",
+          "ar": "<p>رسم \\(\\ln(I)\\) مقابل الزمن يعطي خطاً مستقيماً ميله \\(-1/(RC)\\) لحساب السعة بدقة.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "RC Circuit Transient Equations",
+          "ar": "معادلات دوائر RC العابرة"
+        },
+        "columns": [
+          {
+            "en": "Regime",
+            "ar": "الحالة"
+          },
+          {
+            "en": "Charge q(t)",
+            "ar": "الشحنة q(t)"
+          },
+          {
+            "en": "Current I(t)",
+            "ar": "التيار I(t)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Charging from 0",
+              "ar": "الشحن من الصفر"
+            },
+            {
+              "en": "Cℰ(1 - e^(-t/RC))",
+              "ar": "Cℰ(1 - e^(-t/RC))"
+            },
+            {
+              "en": "(ℰ/R) e^(-t/RC)",
+              "ar": "(ℰ/R) e^(-t/RC)"
+            }
+          ],
+          [
+            {
+              "en": "Discharging from Q₀",
+              "ar": "التفريغ من Q₀"
+            },
+            {
+              "en": "Q₀ e^(-t/RC)",
+              "ar": "Q₀ e^(-t/RC)"
+            },
+            {
+              "en": "-(Q₀/RC) e^(-t/RC)",
+              "ar": "-(Q₀/RC) e^(-t/RC)"
+            }
+          ],
+          [
+            {
+              "en": "Energy Balance (Charging)",
+              "ar": "موازنة الطاقة"
+            },
+            {
+              "en": "U_C = (1/2)Cℰ²",
+              "ar": "طاقة المكثف"
+            },
+            {
+              "en": "E_R = (1/2)Cℰ² (50%)",
+              "ar": "حرارة المقاومة (50%)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Non-Uniform Wire Current",
+          "ar": "مثال محلول 5.1 · التيار في سلك بكثافة متغيرة"
+        },
+        "problem": {
+          "en": "<p>A wire of radius \\(R\\) has \\(J(r) = J_0(r/R)\\). Find total current \\(I\\).</p>",
+          "ar": "<p>سلك نصف قطره R وكثافة تياره \\(J_0(r/R)\\). أوجد التيار الكلي.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(I = \\int_0^R J_0(r/R)(2\\pi r\\,dr) = \\frac{2}{3}\\pi R^2 J_0\\).</p>",
+          "ar": "<p>\\(I = \\frac{2}{3}\\pi R^2 J_0\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · 50% Charging Time",
+          "ar": "مثال محلول 5.2 · زمن الوصول إلى 50% شحن"
+        },
+        "problem": {
+          "en": "<p>An RC circuit has \\(R = 10\\,\\text{k}\\Omega\\) and \\(C = 200\\,\\mu\\text{F}\\). When does \\(q(t)\\) reach half its max value?</p>",
+          "ar": "<p>دائرة RC مقاومتها 10 kΩ وسعتها 200 μF. متى تصل الشحنة لنصف العظمى؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\tau = 2.0\\,\\text{s}\\); \\(1 - e^{-t/2} = 0.5 \\Rightarrow t = 2\\ln 2 = 1.39\\,\\text{s}\\).</p>",
+          "ar": "<p>\\(t = 2\\ln 2 = 1.39\\,\\text{s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Thevenin RC Time Constant",
+          "ar": "مثال محلول 5.3 · الثابت الزمني بثيفينين"
+        },
+        "problem": {
+          "en": "<p>Battery \\(\\mathcal{E}\\) drives \\(R\\) in series with a parallel pair \\(R \\parallel C\\). Find charging \\(\\tau\\).</p>",
+          "ar": "<p>بطارية متصلة بـ R على التوالي مع توازي R و C. أوجد الثابت الزمني.</p>"
+        },
+        "solution": {
+          "en": "<p>Shorting battery gives \\(R_{\\text{Th}} = R \\parallel R = R/2\\), so \\(\\tau = RC/2\\).</p>",
+          "ar": "<p>\\(\\tau = RC/2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Linearly Varying Resistivity",
+          "ar": "مثال محلول 5.4 · مقاومية متغيرة خطياً"
+        },
+        "problem": {
+          "en": "<p>A bar of length \\(L\\) and area \\(A\\) has \\(\\rho(x) = \\rho_0(1 + x/L)\\). Find \\(R\\).</p>",
+          "ar": "<p>قضيب مقاوميته \\(\\rho_0(1+x/L)\\) ومقطعه A. أوجد مقاومته.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(R = \\frac{\\rho_0}{A}\\int_0^L (1 + x/L)\\,dx = \\frac{3\\rho_0 L}{2A}\\).</p>",
+          "ar": "<p>\\(R = \\frac{3\\rho_0 L}{2A}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What fraction of battery energy becomes heat in \\(R\\) during full charging of an empty capacitor?",
+          "ar": "ما نسبة طاقة البطارية المتبددة حرارة أثناء الشحن الكامل لمكثف فارغ؟"
+        },
+        "solution": {
+          "en": "\\(1/2\\) (50%), completely independent of \\(R\\).",
+          "ar": "النصف (50%) بغض النظر عن قيمة المقاومة."
+        },
+        "hints": [
+          {
+            "en": "Battery work = Cℰ².",
+            "ar": "شغل البطارية Cℰ²."
+          },
+          {
+            "en": "Capacitor stores ½Cℰ².",
+            "ar": "المكثف يختزن ½Cℰ²."
+          },
+          {
+            "en": "Remaining ½ goes to R.",
+            "ar": "النصف الآخر حرارة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Find \\(\\tau\\) for \\(R = 4\\,\\text{k}\\Omega\\) and \\(C = 50\\,\\mu\\text{F}\\).",
+          "ar": "أوجد الثابت الزمني لـ 4 kΩ و50 μF."
+        },
+        "solution": {
+          "en": "\\(\\tau = 4000 \\times 50\\times 10^{-6} = 0.20\\,\\text{s}\\).",
+          "ar": "\\(\\tau = 0.20\\,\\text{s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Multiply R by C.",
+            "ar": "اضرب R في C."
+          },
+          {
+            "en": "4×10³ × 5×10⁻⁵.",
+            "ar": "4×10³ × 5×10⁻⁵."
+          },
+          {
+            "en": "0.20 s.",
+            "ar": "0.20 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "At \\(t = 0^+\\), an uncharged capacitor connects in series with \\(6\\,\\Omega\\) and \\(12\\,\\text{V}\\). Find \\(I(0^+)\\).",
+          "ar": "عند t=0⁺ وصل مكثف فارغ مع 6 Ω و12 V. أوجد التيار الابتدائي."
+        },
+        "solution": {
+          "en": "\\(I(0^+) = \\mathcal{E}/R = 12/6 = 2.0\\,\\text{A}\\).",
+          "ar": "\\(I(0^+) = 2.0\\,\\text{A}\\)."
+        },
+        "hints": [
+          {
+            "en": "V_C(0⁺) = 0.",
+            "ar": "جهد المكثف الفارغ صفر."
+          },
+          {
+            "en": "I₀ = 12/6.",
+            "ar": "12/6."
+          },
+          {
+            "en": "2.0 A.",
+            "ar": "2.0 A."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A battery (\\(12\\,\\text{V}, r = 2\\,\\Omega\\)) delivers maximum power to what load \\(R_L\\)?",
+          "ar": "بطارية مقاومتها الداخلية 2 Ω تعطي أقصى قدرة لأي حمل \\(R_L\\)؟"
+        },
+        "solution": {
+          "en": "\\(R_L = r = 2.0\\,\\Omega\\).",
+          "ar": "\\(R_L = 2.0\\,\\Omega\\)."
+        },
+        "hints": [
+          {
+            "en": "Use max power transfer theorem.",
+            "ar": "شرط أقصى نقل قدرة."
+          },
+          {
+            "en": "Set R_L = r.",
+            "ar": "R_L = r."
+          },
+          {
+            "en": "2 Ω.",
+            "ar": "2 Ω."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Write the discharging differential equation for \\(q(t)\\) across \\(R\\) and \\(C\\).",
+          "ar": "اكتب المعادلة التفاضلية لتفريغ مكثف C عبر مقاومة R."
+        },
+        "solution": {
+          "en": "\\(R\\frac{dq}{dt} + \\frac{q}{C} = 0\\).",
+          "ar": "\\(R\\frac{dq}{dt} + \\frac{q}{C} = 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Sum voltages = 0.",
+            "ar": "مجموع الجهود صفر."
+          },
+          {
+            "en": "q/C + R(dq/dt) = 0.",
+            "ar": "q/C + R dq/dt = 0."
+          },
+          {
+            "en": "Gives exponential decay.",
+            "ar": "تعطي اضمحلالاً أسياً."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Microscopic Ohm's Law",
+              "ar": "قانون أوم المجهري"
+            },
+            "value": {
+              "en": "\\(\\vec{J} = \\sigma\\vec{E} = nq\\vec{v}_d\\)",
+              "ar": "\\(\\vec{J} = \\sigma\\vec{E} = nq\\vec{v}_d\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "RC Time Constant",
+              "ar": "الثابت الزمني RC"
+            },
+            "value": {
+              "en": "\\(\\tau = R_{\\text{Th}} C\\)",
+              "ar": "\\(\\tau = R_{\\text{Th}} C\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "RC Charging Current",
+              "ar": "تيار شحن RC"
+            },
+            "value": {
+              "en": "\\(I(t) = (\\mathcal{E}/R)e^{-t/RC}\\)",
+              "ar": "\\(I(t) = (\\mathcal{E}/R)e^{-t/RC}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Max Power Transfer",
+              "ar": "شرط أقصى قدرة"
+            },
+            "value": {
+              "en": "\\(R_L = r_{\\text{int}}\\)",
+              "ar": "\\(R_L = r_{\\text{int}}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Variable Resistance",
+              "ar": "مقاومة موصل متغير"
+            },
+            "value": {
+              "en": "\\(R = \\int_0^L \\frac{\\rho(x)}{A(x)}\\,dx\\)",
+              "ar": "\\(R = \\int_0^L \\frac{\\rho(x)}{A(x)}\\,dx\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Biot-Savart & Ampère",
+            "chapterId": "apphyscem-u6",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "4. Capacitors & Dielectrics",
+            "chapterId": "apphyscem-u4",
+            "trackId": "apphyscem"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          },
+          {
+            "label": "AP Calculus BC",
+            "chapterId": "apbc-u1",
+            "trackId": "apbc"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 11 · Electric Circuits & RC ODEs"
+    ],
+    "enabled": true
+  }
+}

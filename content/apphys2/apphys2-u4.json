@@ -1,0 +1,607 @@
+{
+  "id": "apphys2-u4",
+  "chapterNumber": "4",
+  "title": {
+    "en": "Magnetism & Electromagnetic Induction",
+    "ar": "المغناطيسية والحث الكهرومغناطيسي"
+  },
+  "railLabel": {
+    "en": "4. Magnetism & Faraday (U12)",
+    "ar": "4. المغناطيسية وفاراداي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 12",
+      "12–15%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 12 examines Lorentz magnetic forces on moving charges and currents, circular cyclotron orbits, velocity selectors, wire/solenoid magnetic fields, magnetic flux, Faraday’s Law, Lenz’s Law, and motional EMF.</p>",
+          "ar": "<p>تدرس الوحدة الثانية عشرة قوة لورنتز المغناطيسية ومسارات السيكلوترون ومنتقي السرعة ومجالات الأسلاك والملفات والتدفق المغناطيسي وقانوني فاراداي ولنز والقوة الدافعة الحركية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Magnetic Force, Wire Field & Faraday’s Law",
+          "ar": "تعريف · القوة المغناطيسية ومجال السلك وقانون فاراداي"
+        },
+        "body": {
+          "en": "Force: \\(F_B = |q|vB\\sin\\theta\\) and \\(F = ILB\\sin\\theta\\). Long wire field: \\(B = \\frac{\\mu_0 I}{2\\pi r}\\). Magnetic flux \\(\\Phi_B = BA\\cos\\theta\\), induced EMF \\(|\\mathcal{E}| = N\\left|\\frac{\\Delta\\Phi_B}{\\Delta t}\\right|\\), motional EMF \\(|\\mathcal{E}| = BLv\\).",
+          "ar": "القوة \\(qvB\\sin\\theta\\)، ومجال السلك \\(\\mu_0 I/(2\\pi r)\\)، وقانون فاراداي \\(|\\mathcal{E}| = N|\\Delta\\Phi_B/\\Delta t|\\)، والحركية \\(BLv\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Long Straight Wire Magnetic Field B(r) ~ 1/r (I = 10 A)",
+          "xl": [
+            1,
+            10
+          ],
+          "yl": [
+            0,
+            220
+          ],
+          "fns": [
+            {
+              "expr": "200/x",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              2,
+              100
+            ],
+            [
+              4,
+              50
+            ],
+            [
+              10,
+              20
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Magnetic field around a long wire curls concentrically (right-hand rule) and falls inversely as 1/r.",
+          "ar": "يلتف المجال المغناطيسي حول السلك بدوائر متحدة المركز ويتناقص عكسياً مع 1/r."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Magnetic force is ALWAYS perpendicular to particle velocity (\\(\\vec{F}_B \\perp \\vec{v}\\)), so a static magnetic field does ZERO work and NEVER changes a charge’s speed—only its direction (cyclotron radius \\(r = mv/(|q|B)\\)).</p>",
+          "ar": "<p>القوة المغناطيسية عمودية دائماً على السرعة فلا تبذل شغلاً ولا تغيّر مقدار السرعة بل تحني المسار دائرياً بنصف قطر \\(r = mv/(|q|B)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Lenz’s Law · Opposition to Flux CHANGE",
+          "ar": "قانون لنز · معاكسة التغير في التدفق المغناطيسي"
+        },
+        "body": {
+          "en": "<p>Induced current ALWAYS generates an induced magnetic field \\(\\vec{B}_{\\text{ind}}\\) that OPPOSES the CHANGE in magnetic flux (NOT the flux itself!), enforcing conservation of energy.</p>",
+          "ar": "<p>يولّد التيار المستحث مجالاً يعاكس التغير في التدفق المغناطيسي (وليس التدفق نفسه) تحقيقاً لحفظ الطاقة.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Mass Spectrometer & Motional EMF Lab",
+          "ar": "مختبر مطياف الكتلة والقوة الدافعة الحركية"
+        },
+        "canvasId": "apphys2U4Canvas",
+        "ariaLabel": {
+          "en": "Interactive cyclotron radius and sliding rail motional EMF simulator",
+          "ar": "محاكي تفاعلي لنصف قطر مسار السيكلوترون والقوة الدافعة الحركية"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U4DataBtn",
+          "panelId": "apphys2U4DataPanel",
+          "descId": "apphys2U4DataDesc",
+          "rowsId": "apphys2U4DataRows",
+          "caption": {
+            "en": "Magnetic field B, rod speed v, length L, motional EMF, current, and drag force",
+            "ar": "المجال المغناطيسي وسرعة القضيب وطوله والقوة الدافعة والتيار وقوة الكبح"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U4B",
+            "label": {
+              "en": "Field B (T)",
+              "ar": "المجال B (T)"
+            },
+            "min": 0.2,
+            "max": 2,
+            "value": 0.8,
+            "step": 0.2,
+            "valueDisplayId": "apphys2U4BVal",
+            "valueDisplay": "0.8 T",
+            "ariaLabel": {
+              "en": "Field B (T)",
+              "ar": "المجال B (T)"
+            }
+          },
+          {
+            "id": "apphys2U4V",
+            "label": {
+              "en": "Rod Speed v (m/s)",
+              "ar": "السرعة v (m/s)"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "apphys2U4VVal",
+            "valueDisplay": "5 m/s",
+            "ariaLabel": {
+              "en": "Rod Speed v (m/s)",
+              "ar": "السرعة v (m/s)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U4Emf",
+            "label": {
+              "en": "Motional EMF (L=0.5m)",
+              "ar": "القوة الدافعة الحركية"
+            },
+            "value": "2.00 V"
+          },
+          {
+            "id": "apphys2U4I",
+            "label": {
+              "en": "Current (R=4 Ω)",
+              "ar": "التيار المستحث"
+            },
+            "value": "0.50 A"
+          },
+          {
+            "id": "apphys2U4F",
+            "label": {
+              "en": "Magnetic Drag F",
+              "ar": "قوة الكبح المغناطيسي"
+            },
+            "value": "0.20 N"
+          }
+        ],
+        "note": {
+          "en": "Pulling a conducting rod across rails requires mechanical power Fv = B²L²v²/R, which exactly equals electrical Joule heating I²R!",
+          "ar": "القدرة الميكانيكية اللازمة لسحب القضيب \\(B^2L^2v^2/R\\) تساوي تماماً القدرة الحرارية الكهربائية \\(I^2R\\)!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Cyclotron Orbit Radius r = mv/(qB) Comparison (Same v, B)",
+          "bars": [
+            {
+              "label": "Proton (1u,+1)",
+              "value": 1
+            },
+            {
+              "label": "Deuteron (2u,+1)",
+              "value": 2
+            },
+            {
+              "label": "Alpha (4u,+2)",
+              "value": 2
+            }
+          ]
+        },
+        "caption": {
+          "en": "Deuteron (2m, +e) and alpha particle (4m, +2e) share the exact same mass-to-charge ratio m/q and trace identical circular radii.",
+          "ar": "يتشارك الديوترون وجسيم ألفا في نفس نسبة الكتلة للشحنة فيرسمان نفس نصف القطر الدائري."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Two parallel wires carrying currents in the SAME direction ATTRACT each other; opposite currents REPEL. Velocity selectors balance \\(qE = qvB \\Rightarrow v = E/B\\) independent of mass and charge.</p>",
+          "ar": "<p>السلكان المتوازيان بتيارين بنفس الاتجاه يتجاذبان، وباتجاهين متعاكسين يتنافران، ومنتقي السرعة يمرر \\(v = E/B\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Stationary Loop in Constant Strong B-Field Has ZERO Induced EMF",
+          "ar": "خطأ شائع · حلقة ساكنة في مجال مغناطيسي ثابت قوي تولّد قوة دافعة تساوي صفراً"
+        },
+        "body": {
+          "en": "<p>Large flux alone does NOT induce current—flux must CHANGE (via changing \\(B\\), area \\(A\\), or angle \\(\\theta\\))!</p>",
+          "ar": "<p>التدفق الكبير وحده لا يولّد تياراً؛ يجب أن يتغير التدفق عبر تغيّر المجال أو المساحة أو الزاوية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Right-Hand Rule Negative Charge Flip",
+          "ar": "عكس قاعدة اليد اليمنى للشحنة السالبة"
+        },
+        "body": {
+          "en": "<p>Point fingers along \\(\\vec{v}\\), curl toward \\(\\vec{B}\\), thumb gives force on a POSITIVE charge—always FLIP 180° for electrons or negative ions!</p>",
+          "ar": "<p>طبّق قاعدة اليد اليمنى للشحنة الموجبة ثم اعكس الاتجاه 180° للإلكترونات والأيونات السالبة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Lenz Law 3-Step Checklist",
+          "ar": "استراتيجية · خطوات قانون لنز الثلاث"
+        },
+        "body": {
+          "en": "<p>(1) Direction of external \\(\\vec{B}\\)? (2) Is flux increasing or decreasing? (3) Point \\(\\vec{B}_{\\text{ind}}\\) OPPOSITE if increasing, SAME if decreasing, then curl right-hand fingers to read current direction!</p>",
+          "ar": "<p>(1) اتجاه المجال الخارجي، (2) هل التدفق يزداد أم ينقص؟ (3) اجعل المجال المستحث معاكساً عند الزيادة وموافقاً عند النقصان.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Electric vs Magnetic Force on a Charge",
+          "ar": "مقارنة القوة الكهربائية والمغناطيسية"
+        },
+        "columns": [
+          {
+            "en": "Property",
+            "ar": "الخاصية"
+          },
+          {
+            "en": "Electric Force qE",
+            "ar": "القوة الكهربائية"
+          },
+          {
+            "en": "Magnetic Force qv×B",
+            "ar": "القوة المغناطيسية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Acts on stationary q?",
+              "ar": "تؤثر على شحنة ساكنة؟"
+            },
+            {
+              "en": "Yes",
+              "ar": "نعم"
+            },
+            {
+              "en": "No (requires v ≠ 0)",
+              "ar": "لا"
+            }
+          ],
+          [
+            {
+              "en": "Direction",
+              "ar": "الاتجاه"
+            },
+            {
+              "en": "Parallel to E",
+              "ar": "موازية للمجال"
+            },
+            {
+              "en": "Perpendicular to BOTH v and B",
+              "ar": "عمودية على v و B معاً"
+            }
+          ],
+          [
+            {
+              "en": "Work done on charge",
+              "ar": "الشغل المبذول"
+            },
+            {
+              "en": "Can change speed/KE",
+              "ar": "تغيّر السرعة والطاقة"
+            },
+            {
+              "en": "Always ZERO work",
+              "ar": "الشغل صفر دائماً"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.1 · Velocity Selector Field",
+          "ar": "مثال محلول 4.1 · حساب المجال في منتقي السرعة"
+        },
+        "problem": {
+          "en": "<p>Protons travel straight at \\(2.0\\times 10^5\\,\\text{m/s}\\) through crossed \\(B = 0.25\\,\\text{T}\\) and \\(E\\). Find \\(E\\).</p>",
+          "ar": "<p>تتحرك بروتونات باستقامة بسرعة \\(2.0\\times 10^5\\,\\text{m/s}\\) في مجال \\(B = 0.25\\,\\text{T}\\). أوجد E.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = vB = (2.0\\times 10^5)(0.25) = 5.0\\times 10^4\\,\\text{V/m}\\).</p>",
+          "ar": "<p>\\(E = vB = 5.0\\times 10^4\\,\\text{V/m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.2 · Faraday Coil Induction",
+          "ar": "مثال محلول 4.2 · الحث في ملف متعدد اللفات"
+        },
+        "problem": {
+          "en": "<p>A 50-turn coil of area \\(0.020\\,\\text{m}^2\\) faces a field dropping from 0.60 T to 0.10 T in 0.25 s. Find induced EMF.</p>",
+          "ar": "<p>ملف من 50 لفة مساحته 0.020 m² يتناقص المجال العمودي عليه من 0.60 إلى 0.10 T خلال 0.25 s. أوجد EMF.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(|\\mathcal{E}| = 50(0.020)(0.50)/0.25 = 2.0\\,\\text{V}\\).</p>",
+          "ar": "<p>\\(|\\mathcal{E}| = 50\\times 0.020 \\times 0.50 / 0.25 = 2.0\\,\\text{V}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.3 · Motional Rail Current",
+          "ar": "مثال محلول 4.3 · تيار قضيب منزلق على قضبان"
+        },
+        "problem": {
+          "en": "<p>A 0.40 m rod slides at 5.0 m/s perpendicular to \\(B = 0.50\\,\\text{T}\\) on rails closed by a 2.0 Ω resistor. Find current.</p>",
+          "ar": "<p>قضيب طوله 0.40 m ينزلق بسرعة 5.0 m/s في مجال 0.50 T مع مقاومة 2.0 Ω. أوجد التيار.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\mathcal{E} = (0.50)(0.40)(5.0) = 1.0\\,\\text{V} \\Rightarrow I = 1.0/2.0 = 0.50\\,\\text{A}\\).</p>",
+          "ar": "<p>القوة الدافعة 1.0 V والتيار المستحث 0.50 A.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 4.4 · Parallel Wire Field Cancellation",
+          "ar": "مثال محلول 4.4 · انعدام المجال بين سلكين متوازيين"
+        },
+        "problem": {
+          "en": "<p>Two parallel wires 12 cm apart carry equal currents \\(I\\) in the same direction. Where is net \\(B = 0\\)?</p>",
+          "ar": "<p>سلكان متوازيان بينهما 12 cm يحملان نفس التيار في نفس الاتجاه. أين ينعدم المجال؟</p>"
+        },
+        "solution": {
+          "en": "<p>Exact midpoint (6 cm from each wire), where their concentric fields point in opposite directions with equal magnitude.</p>",
+          "ar": "<p>في المنتصف تماماً (6 cm من كل سلك) حيث يتعاكس المجالان ويتساويان.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A proton moves parallel to a uniform magnetic field \\(\\vec{B}\\). Find the magnetic force on it.",
+          "ar": "يتحرك بروتون موازياً لمجال مغناطيسي منتظم. ما القوة المغناطيسية عليه؟"
+        },
+        "solution": {
+          "en": "Zero—since \\(\\theta = 0^\\circ\\) and \\(\\sin 0^\\circ = 0\\).",
+          "ar": "صفر لأن \\(\\sin 0^\\circ = 0\\)."
+        },
+        "hints": [
+          {
+            "en": "Check angle between v and B.",
+            "ar": "تحقق من الزاوية بين v و B."
+          },
+          {
+            "en": "Recall sin 0° = 0.",
+            "ar": "تذكر sin 0° = 0."
+          },
+          {
+            "en": "Force is zero.",
+            "ar": "القوة صفر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does the magnetic field at distance \\(r\\) from a long wire change if current doubles and distance doubles?",
+          "ar": "كيف يتغير مجال سلك طويل إذا تضاعف التيار والمسافة معاً؟"
+        },
+        "solution": {
+          "en": "Unchanged—\\(B = \\mu_0(2I)/(2\\pi\\cdot 2r) = B_0\\).",
+          "ar": "لا يتغير لأن عامل 2 يختصر بين البسط والمقام."
+        },
+        "hints": [
+          {
+            "en": "Write B = μ0 I / (2πr).",
+            "ar": "اكتب قانون مجال السلك."
+          },
+          {
+            "en": "Scale I by 2 and r by 2.",
+            "ar": "ضاعف I و r معاً."
+          },
+          {
+            "en": "Cancel 2/2 = 1.",
+            "ar": "يبقى ثابتاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A magnetic field pointing INTO the page through a wire loop increases rapidly. What is the direction of induced current?",
+          "ar": "مجال مغناطيسي داخل الصفحة عبر حلقة يزداد بسرعة. ما اتجاه التيار المستحث؟"
+        },
+        "solution": {
+          "en": "Counterclockwise—Lenz’s Law produces an OUT-of-page induced field to oppose the increasing inward flux.",
+          "ar": "عكس عقارب الساعة لتوليد مجال خارج الصفحة يعاكس زيادة التدفق."
+        },
+        "hints": [
+          {
+            "en": "Flux INTO page is increasing.",
+            "ar": "التدفق للداخل يزداد."
+          },
+          {
+            "en": "Induced B points OUT of page.",
+            "ar": "المجال المستحث للخارج."
+          },
+          {
+            "en": "Right-hand curl -> CCW.",
+            "ar": "التيار عكس عقارب الساعة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 0.50 m wire carrying 4.0 A sits perpendicular to a 0.30 T field. Find the magnetic force.",
+          "ar": "سلك طوله 0.50 m يمر به 4.0 A عمودياً على مجال 0.30 T. أوجد القوة."
+        },
+        "solution": {
+          "en": "\\(F = ILB = (4.0)(0.50)(0.30) = 0.60\\,\\text{N}\\).",
+          "ar": "\\(F = 4.0 \\times 0.50 \\times 0.30 = 0.60\\,\\text{N}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use F = ILB sin90°.",
+            "ar": "استخدم F = ILB."
+          },
+          {
+            "en": "Multiply 4 × 0.5 × 0.3.",
+            "ar": "اضرب القيم."
+          },
+          {
+            "en": "Result 0.60 N.",
+            "ar": "الناتج 0.60 N."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If a particle’s speed doubles in a uniform magnetic field, what happens to its circular orbit radius?",
+          "ar": "إذا تضاعفت سرعة جسيم في مجال مغناطيسي منتظم ماذا يحدث لنصف قطر مساره؟"
+        },
+        "solution": {
+          "en": "Radius doubles since \\(r = mv/(|q|B) \\propto v\\).",
+          "ar": "يتضاعف نصف القطر لأنه يتناسب طردياً مع السرعة."
+        },
+        "hints": [
+          {
+            "en": "Write r = mv/(qB).",
+            "ar": "اكتب قانون نصف القطر."
+          },
+          {
+            "en": "Double v.",
+            "ar": "ضاعف v."
+          },
+          {
+            "en": "Radius doubles.",
+            "ar": "يتضاعف نصف القطر."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Lorentz Force",
+              "ar": "قوة لورنتز"
+            },
+            "value": {
+              "en": "\\(F = |q|vB\\sin\\theta\\), \\(F = ILB\\sin\\theta\\)",
+              "ar": "\\(F = |q|vB\\sin\\theta\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Cyclotron Radius",
+              "ar": "نصف قطر السيكلوترون"
+            },
+            "value": {
+              "en": "\\(r = mv / (|q|B)\\)",
+              "ar": "\\(r = mv / (|q|B)\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Velocity Selector",
+              "ar": "منتقي السرعة"
+            },
+            "value": {
+              "en": "\\(v = E / B\\) (undeflected)",
+              "ar": "\\(v = E / B\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Faraday Law",
+              "ar": "قانون فاراداي"
+            },
+            "value": {
+              "en": "\\(|\\mathcal{E}| = N|\\Delta(BA\\cos\\theta)/\\Delta t|\\)",
+              "ar": "\\(|\\mathcal{E}| = N|\\Delta\\Phi_B/\\Delta t|\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Motional EMF",
+              "ar": "القوة الدافعة الحركية"
+            },
+            "value": {
+              "en": "\\(|\\mathcal{E}| = BLv\\)",
+              "ar": "\\(|\\mathcal{E}| = BLv\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "5. Geometric Optics (U13)",
+            "chapterId": "apphys2-u5",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "3. Circuits & RC (U11)",
+            "chapterId": "apphys2-u3",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 12 · Magnetism and Electromagnetism"
+    ],
+    "enabled": true
+  }
+}

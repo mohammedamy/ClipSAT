@@ -1,0 +1,607 @@
+{
+  "id": "apphys2-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Waves, Sound & Physical Optics",
+    "ar": "الموجات والصوت والبصريات الموجية"
+  },
+  "railLabel": {
+    "en": "6. Waves & Optics (U14)",
+    "ar": "6. الموجات والتداخل"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 14",
+      "12–15%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Expanded in the 2025–2026 CED (Unit 14), this unit combines mechanical waves, string/pipe standing-wave harmonics, beats, Doppler effect, Young’s double-slit interference, diffraction gratings, polarization, and thin-film interference.</p>",
+          "ar": "<p>تجمع الوحدة الرابعة عشرة المحدثة الموجات الميكانيكية والموجات الموقوفة والضربات وظاهرة دوبلر وتداخل الشق المزدوج ليونغ ومحزوز الحيود والاستقطاب وتداخل الأغشية الرقيقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Wave Speed, Standing Harmonics & Interference",
+          "ar": "تعريف · سرعة الموجة والموجات الموقوفة والتداخل"
+        },
+        "body": {
+          "en": "Wave speed \\(v = \\lambda f\\) (string: \\(v = \\sqrt{F_T/\\mu}\\)). Open-open pipe / string: \\(f_n = n\\frac{v}{2L}\\); closed-open pipe: odd harmonics only \\(f_n = n\\frac{v}{4L}\\) (\\(n=1,3,5\\)). Double-slit maxima: \\(d\\sin\\theta = m\\lambda\\) (\\(\\Delta y \\approx \\frac{\\lambda L}{d}\\)).",
+          "ar": "سرعة الموجة \\(v = \\lambda f\\)، وتوافقات الأنبوب المغلق فردية فقط، وقمم الشق المزدوج \\(d\\sin\\theta = m\\lambda\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Double-Slit Fringe Intensity I(y) = cos²(π y / Δy)",
+          "xl": [
+            -3,
+            3
+          ],
+          "yl": [
+            0,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "Math.pow(Math.cos(Math.PI*x), 2)",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0.5,
+              0
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Constructive maxima occur at path difference ΔL = mλ (integers) and destructive dark fringes at (m + 1/2)λ.",
+          "ar": "تحدث أهداب التداخل البناء عند فرق مسار عدد صحيح من λ والهدام عند أنصاف أعداد فردية."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Thin-film interference requires tracking BOTH phase inversions (a \\(\\lambda/2\\) phase shift occurs ONLY upon reflecting off a HIGHER-index boundary \\(n_2 > n_1\\)) AND film wavelength \\(\\lambda_{\\text{film}} = \\lambda_{\\text{air}}/n_{\\text{film}}\\).</p>",
+          "ar": "<p>يتطلب تداخل الأغشية الرقيقة تتبع انقلاب الطور (يحدث عند الانعكاس عن معامل انكسار أعلى فقط) واستخدام الطول الموجي داخل الغشاء \\(\\lambda/n\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Malus Polarization & Beat Frequency",
+          "ar": "قانون مالوس للاستقطاب وتردد الضربات"
+        },
+        "body": {
+          "en": "<p>Unpolarized light passing an ideal polarizer drops to \\(I_1 = \\frac{1}{2}I_0\\); a second polarizer at angle \\(\\theta\\) transmits \\(I_2 = I_1\\cos^2\\theta\\). Two close frequencies produce beat frequency \\(f_{\\text{beat}} = |f_1 - f_2|\\).</p>",
+          "ar": "<p>ينخفض الضوء غير المستقطب للنصف بعد المستقطب الأول ثم يتبع \\(\\cos^2\\theta\\) (قانون مالوس)، وتردد الضربات \\(|f_1 - f_2|\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Young Double-Slit & Harmonics Lab",
+          "ar": "مختبر الشق المزدوج ليونغ والتوافقات الموجية"
+        },
+        "canvasId": "apphys2U6Canvas",
+        "ariaLabel": {
+          "en": "Interactive double slit interference fringe spacing wavelength and slit separation lab",
+          "ar": "مختبر تفاعلي لتباعد أهداب التداخل في تجربة الشق المزدوج"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U6DataBtn",
+          "panelId": "apphys2U6DataPanel",
+          "descId": "apphys2U6DataDesc",
+          "rowsId": "apphys2U6DataRows",
+          "caption": {
+            "en": "Wavelength λ, slit spacing d, screen distance L, and bright fringe spacing Δy",
+            "ar": "الطول الموجي وتباعد الشقين ومسافة الشاشة وتباعد الأهداب Δy"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U6Lam",
+            "label": {
+              "en": "Wavelength λ (nm)",
+              "ar": "الطول الموجي λ (nm)"
+            },
+            "min": 400,
+            "max": 700,
+            "value": 550,
+            "step": 25,
+            "valueDisplayId": "apphys2U6LamVal",
+            "valueDisplay": "550 nm",
+            "ariaLabel": {
+              "en": "Wavelength λ (nm)",
+              "ar": "الطول الموجي λ (nm)"
+            }
+          },
+          {
+            "id": "apphys2U6D",
+            "label": {
+              "en": "Slit Spacing d (mm)",
+              "ar": "تباعد الشقين d (mm)"
+            },
+            "min": 0.1,
+            "max": 1,
+            "value": 0.25,
+            "step": 0.05,
+            "valueDisplayId": "apphys2U6DVal",
+            "valueDisplay": "0.25 mm",
+            "ariaLabel": {
+              "en": "Slit Spacing d (mm)",
+              "ar": "تباعد الشقين d (mm)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U6Dy",
+            "label": {
+              "en": "Fringe Spacing (L=2m)",
+              "ar": "تباعد الأهداب Δy"
+            },
+            "value": "4.40 mm"
+          },
+          {
+            "id": "apphys2U6Col",
+            "label": {
+              "en": "Spectral Color",
+              "ar": "اللون الطيفي"
+            },
+            "value": "Green"
+          },
+          {
+            "id": "apphys2U6Ord",
+            "label": {
+              "en": "3rd Max Position",
+              "ar": "موضع الهدب الثالث"
+            },
+            "value": "13.2 mm"
+          }
+        ],
+        "note": {
+          "en": "Submerging the entire double-slit apparatus in water reduces λ by 1/n, shrinking fringe spacing Δy!",
+          "ar": "غمر تجربة الشق المزدوج في الماء يقلل الطول الموجي بمقدار 1/n فيقترب تباعد الأهداب Δy!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Standing-Wave Harmonic Ratios (f_n / f_1)",
+          "bars": [
+            {
+              "label": "Open-Open n=1,2,3",
+              "value": 2
+            },
+            {
+              "label": "Closed-Open n=1,3,5",
+              "value": 3
+            }
+          ]
+        },
+        "caption": {
+          "en": "Closed-open pipes (one node, one antinode) resonate ONLY at odd integer multiples (f1, 3f1, 5f1).",
+          "ar": "ترن الأنابيب المغلقة من طرف واحد عند التوافقات الفردية فقط (f1, 3f1, 5f1)."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Transverse waves (like electromagnetic light) can be polarized; longitudinal waves (like sound in air) CANNOT be polarized because oscillation is parallel to propagation.</p>",
+          "ar": "<p>الموجات المستعرضة كالضوء قابلة للاستقطاب بينما الموجات الطولية كالصوت غير قابلة للاستقطاب.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Single-Slit Minimum Formula Looks Like Double-Slit Maximum",
+          "ar": "خطأ شائع · معادلة الإظلام للشق الأحادي تشبه معادلة الإضاءة للشق المزدوج"
+        },
+        "body": {
+          "en": "<p>Double-slit BRIGHT maxima use \\(d\\sin\\theta = m\\lambda\\), whereas single-slit DARK minima use \\(a\\sin\\theta = m\\lambda\\) (with central bright fringe TWICE as wide as side maxima)!</p>",
+          "ar": "<p>الشق المزدوج \\(d\\sin\\theta = m\\lambda\\) يعطي أهداباً مضيئة، بينما الشق الأحادي \\(a\\sin\\theta = m\\lambda\\) يعطي أهداباً مظلمة!</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Thin-Film Destructive Condition (Anti-Reflective Coating)",
+          "ar": "شرط التداخل الهدام للطلاء المضاد للانعكاس"
+        },
+        "body": {
+          "en": "<p>For air (1.0) → coating (1.38) → glass (1.52), BOTH boundaries invert phase (net 0 shift), so destructive interference occurs at minimum thickness \\(2t = \\frac{1}{2}\\lambda_{\\text{film}} \\Rightarrow t_{\\min} = \\frac{\\lambda_0}{4n_{\\text{film}}}\\).</p>",
+          "ar": "<p>عند انقلاب الطور عند السطحين معاً يحدث الإلغاء الهدام عند أقل سمك \\(t_{\\min} = \\lambda_0/(4n)\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Doppler Shift Direction",
+          "ar": "استراتيجية · اتجاه انزياح دوبلر"
+        },
+        "body": {
+          "en": "<p>Source and observer moving CLOSER → observed wavelength shrinks, observed frequency RISES (higher pitch / blue shift); moving APART → frequency DROPS (red shift).</p>",
+          "ar": "<p>الاقتراب يضغط الطول الموجي ويرفع التردد (انزياح أزرق)، والابتعاد يخفض التردد (انزياح أحمر).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Wave Interference & Diffraction Formulas",
+          "ar": "قوانين التداخل والحيود والاستقطاب"
+        },
+        "columns": [
+          {
+            "en": "Phenomenon",
+            "ar": "الظاهرة"
+          },
+          {
+            "en": "Equation",
+            "ar": "المعادلة"
+          },
+          {
+            "en": "Meaning of m",
+            "ar": "دلالة m"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Double Slit / Grating Max",
+              "ar": "أهداب الشق المزدوج والمحزوز"
+            },
+            {
+              "en": "d sinθ = mλ",
+              "ar": "d sinθ = mλ"
+            },
+            {
+              "en": "m = 0, ±1, ±2 (bright)",
+              "ar": "أهداب مضيئة"
+            }
+          ],
+          [
+            {
+              "en": "Single-Slit Minima",
+              "ar": "إظلام الشق الأحادي"
+            },
+            {
+              "en": "a sinθ = mλ",
+              "ar": "a sinθ = mλ"
+            },
+            {
+              "en": "m = ±1, ±2 (dark)",
+              "ar": "أهداب مظلمة"
+            }
+          ],
+          [
+            {
+              "en": "Malus Law",
+              "ar": "قانون مالوس"
+            },
+            {
+              "en": "I = I0 cos²θ",
+              "ar": "I = I0 cos²θ"
+            },
+            {
+              "en": "θ = angle between axes",
+              "ar": "الزاوية بين محوري الاستقطاب"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Double-Slit Fringe Spacing",
+          "ar": "مثال محلول 6.1 · تباعد أهداب تجربة يونغ"
+        },
+        "problem": {
+          "en": "<p>600 nm light illuminates slits \\(0.20\\,\\text{mm}\\) apart; screen is 2.0 m away. Find adjacent bright fringe spacing \\(\\Delta y\\).</p>",
+          "ar": "<p>ضوء 600 nm يضيء شقين بينهما 0.20 mm وشاشة على بعد 2.0 m. أوجد تباعد الأهداب.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\Delta y = (6.0\\times 10^{-7})(2.0)/(2.0\\times 10^{-4}) = 6.0\\times 10^{-3}\\,\\text{m} = 6.0\\,\\text{mm}\\).</p>",
+          "ar": "<p>\\(\\Delta y = 6.0\\,\\text{mm}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Closed-Open Organ Pipe",
+          "ar": "مثال محلول 6.2 · رنين أنبوب مغلق الطرف"
+        },
+        "problem": {
+          "en": "<p>A 0.50 m pipe closed at one end resonates in air (\\(v = 340\\,\\text{m/s}\\)). Find its fundamental and next resonant frequency.</p>",
+          "ar": "<p>أنبوب طوله 0.50 m مغلق من طرف واحد في هواء سرعته 340 m/s. أوجد التردد الأساسي والتالي.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(f_1 = 340/(4\\times 0.50) = 170\\,\\text{Hz}\\); next harmonic is \\(n=3 \\Rightarrow f_3 = 510\\,\\text{Hz}\\).</p>",
+          "ar": "<p>التردد الأساسي 170 Hz والتوافق التالي هو الثالث 510 Hz.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Two-Polarizer Transmission",
+          "ar": "مثال محلول 6.3 · نفاذ الضوء عبر مستقطبين"
+        },
+        "problem": {
+          "en": "<p>Unpolarized light (\\(I_0 = 80\\,\\text{W/m}^2\\)) passes two polarizers angled at 60° to each other. Find final intensity.</p>",
+          "ar": "<p>ضوء غير مستقطب شدته 80 يمر عبر مستقطبين بينهما 60°. أوجد الشدة النهائية.</p>"
+        },
+        "solution": {
+          "en": "<p>First cuts in half: \\(I_1 = 40\\). Second applies Malus: \\(I_2 = 40\\cos^2(60^\\circ) = 40(0.25) = 10\\,\\text{W/m}^2\\).</p>",
+          "ar": "<p>بعد الأول 40 وبعد الثاني \\(40\\cos^2 60^\\circ = 10\\,\\text{W/m}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Anti-Reflective Coating Thickness",
+          "ar": "مثال محلول 6.4 · سمك الطلاء المضاد للانعكاس"
+        },
+        "problem": {
+          "en": "<p>Find minimum thickness of \\(n = 1.40\\) coating on \\(n = 1.50\\) glass to eliminate reflection of 560 nm light.</p>",
+          "ar": "<p>أوجد أقل سمك لطلاء n=1.40 على زجاج n=1.50 لمنع انعكاس ضوء 560 nm.</p>"
+        },
+        "solution": {
+          "en": "<p>Both interfaces shift by \\(\\lambda/2\\), so \\(t = \\lambda_0/(4n) = 560/(4\\times 1.40) = 100\\,\\text{nm}\\).</p>",
+          "ar": "<p>\\(t = 560/(4\\times 1.40) = 100\\,\\text{nm}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two tuning forks (440 Hz and 446 Hz) sound simultaneously. What beat frequency is heard?",
+          "ar": "تُقرع شوكتان رنانتان 440 Hz و446 Hz معاً. ما تردد الضربات المسموع؟"
+        },
+        "solution": {
+          "en": "\\(f_{\\text{beat}} = |446 - 440| = 6\\,\\text{Hz}\\).",
+          "ar": "\\(f_{\\text{beat}} = 6\\,\\text{Hz}\\)."
+        },
+        "hints": [
+          {
+            "en": "Subtract the two frequencies.",
+            "ar": "اطرح الترددين."
+          },
+          {
+            "en": "Take absolute value.",
+            "ar": "خذ القيمة المطلقة."
+          },
+          {
+            "en": "Result 6 Hz.",
+            "ar": "الناتج 6 Hz."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does quadrupling tension on a guitar string change its fundamental frequency?",
+          "ar": "كيف يؤثر مضاعفة شد وتر جيتار 4 مرات في تردده الأساسي؟"
+        },
+        "solution": {
+          "en": "Since \\(v = \\sqrt{F_T/\\mu}\\), wave speed and fundamental frequency both DOUBLE.",
+          "ar": "تتضاعف سرعة الموجة والتردد الأساسي مرتين."
+        },
+        "hints": [
+          {
+            "en": "Recall v ∝ sqrt(FT).",
+            "ar": "تذكر التناسب مع جذر الشد."
+          },
+          {
+            "en": "Take sqrt(4) = 2.",
+            "ar": "جذر 4 يساوي 2."
+          },
+          {
+            "en": "Frequency doubles.",
+            "ar": "يتضاعف التردد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why can sound waves NOT be polarized?",
+          "ar": "لماذا لا يمكن استقطاب الموجات الصوتية في الهواء؟"
+        },
+        "solution": {
+          "en": "Sound in air is a longitudinal wave whose oscillations lie strictly parallel to the direction of propagation.",
+          "ar": "لأن الصوت في الهواء موجة طولية تهتز جزيئاتها موازية لاتجاه الانتشار."
+        },
+        "hints": [
+          {
+            "en": "Identify sound as longitudinal.",
+            "ar": "حدد الصوت كموجة طولية."
+          },
+          {
+            "en": "Polarization needs transverse plane.",
+            "ar": "الاستقطاب يتطلب موجة مستعرضة."
+          },
+          {
+            "en": "Conclude unpolarizable.",
+            "ar": "لا يستقطب."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In Young’s double-slit experiment, how does switching from blue to red light affect fringe spacing?",
+          "ar": "في تجربة الشق المزدوج كيف يؤثر استبدال الضوء الأزرق بالأحمر على تباعد الأهداب؟"
+        },
+        "solution": {
+          "en": "Red light has a longer wavelength \\(\\lambda\\), so fringe spacing \\(\\Delta y = \\lambda L/d\\) INCREASES.",
+          "ar": "الطول الموجي للأحمر أكبر فتتسع المسافة بين الأهداب."
+        },
+        "hints": [
+          {
+            "en": "Compare λ_red > λ_blue.",
+            "ar": "قارن طولي الموجة."
+          },
+          {
+            "en": "Use Δy ∝ λ.",
+            "ar": "استخدم التناسب الطردي."
+          },
+          {
+            "en": "Spacing increases.",
+            "ar": "يزداد التباعد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Two speakers emit 1.0 m wavelength sound in phase; a listener sits 5.0 m from one and 6.5 m from the other. Constructive or destructive?",
+          "ar": "سماعتان تبثان موجات طولها 1.0 m بطور متفق؛ مستمع على بعد 5.0 m و6.5 m. هل التداخل بناء أم هدام؟"
+        },
+        "solution": {
+          "en": "Path difference \\(\\Delta L = 1.5\\,\\text{m} = 1.5\\lambda\\) (half-integer) → DESTRUCTIVE interference.",
+          "ar": "فرق المسار 1.5 طول موجي (نصف عدد فردي) لذا التداخل هدام."
+        },
+        "hints": [
+          {
+            "en": "Subtract distances: 1.5 m.",
+            "ar": "اطرح المسافتين: 1.5 m."
+          },
+          {
+            "en": "Divide by λ = 1.0 m -> 1.5.",
+            "ar": "اقسم على λ."
+          },
+          {
+            "en": "Half-integer = destructive.",
+            "ar": "نصف صحيح = هدام."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "String Wave Speed",
+              "ar": "سرعة موجة الوتر"
+            },
+            "value": {
+              "en": "\\(v = \\sqrt{F_T / \\mu}\\)",
+              "ar": "\\(v = \\sqrt{F_T / \\mu}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Double-Slit Spacing",
+              "ar": "تباعد أهداب يونغ"
+            },
+            "value": {
+              "en": "\\(\\Delta y = \\lambda L / d\\)",
+              "ar": "\\(\\Delta y = \\lambda L / d\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Closed Pipe Harmonics",
+              "ar": "توافقات الأنبوب المغلق"
+            },
+            "value": {
+              "en": "\\(f_n = nv/(4L)\\), \\(n = 1, 3, 5\\dots\\)",
+              "ar": "توافقات فردية فقط"
+            }
+          },
+          {
+            "label": {
+              "en": "Beat Frequency",
+              "ar": "تردد الضربات"
+            },
+            "value": {
+              "en": "\\(f_{\\text{beat}} = |f_1 - f_2|\\)",
+              "ar": "\\(f_{\\text{beat}} = |f_1 - f_2|\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "AR Film Thickness",
+              "ar": "سمك الطلاء المضاد للانعكاس"
+            },
+            "value": {
+              "en": "\\(t_{\\min} = \\lambda_0 / (4n_{\\text{film}})\\) (2 shifts)",
+              "ar": "\\(t_{\\min} = \\lambda_0 / (4n)\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "7. Modern Physics (U15)",
+            "chapterId": "apphys2-u7",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "5. Geometric Optics (U13)",
+            "chapterId": "apphys2-u5",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 14 · Waves, Sound, and Physical Optics"
+    ],
+    "enabled": true
+  }
+}

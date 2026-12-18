@@ -1,0 +1,590 @@
+{
+  "id": "apbio-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Natural Selection & Hardy-Weinberg",
+    "ar": "الانتخاب الطبيعي واتزان هاردي-واينبرغ"
+  },
+  "railLabel": {
+    "en": "7. Evolution & HW",
+    "ar": "7. التطور وهاردي-واينبرغ"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 7",
+      "13–20%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 7 is the largest unit in AP Biology (13–20%), synthesizing Darwinian fitness, genetic drift, gene flow, Hardy-Weinberg population genetics (\\(p+q=1, p^2+2pq+q^2=1\\)), reproductive isolation/speciation, and phylogenetic trees.</p>",
+          "ar": "<p>الوحدة السابعة هي الأكبر وزناً في أحياء AP (13–20%)، وتجمع اللياقة الداروينية والانحراف الوراثي وتدفق الجينات ومعادلات هاردي-واينبرغ والعزل التكاثري والأشجار التطورية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Hardy-Weinberg Equilibrium Equations",
+          "ar": "تعريف · معادلتا اتزان هاردي-واينبرغ"
+        },
+        "body": {
+          "en": "Allele frequencies satisfy \\(p + q = 1\\) and genotype frequencies satisfy \\(p^2 + 2pq + q^2 = 1\\) ONLY under 5 strict conditions: large population, random mating, no mutation, no migration (gene flow), and no natural selection.",
+          "ar": "تحقق ترددات الأليلات \\(p+q=1\\) والطرز الجينية \\(p^2+2pq+q^2=1\\) فقط عند تحقق 5 شروط: جماعة كبيرة، تزاوج عشوائي، لا طفرات، لا هجرة، ولا انتخاب طبيعي."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Hardy-Weinberg Genotype Frequencies vs Recessive Allele q",
+          "xl": [
+            0,
+            1
+          ],
+          "yl": [
+            0,
+            1
+          ],
+          "fns": [
+            {
+              "expr": "(1-x)^2",
+              "color": "#0284c7"
+            },
+            {
+              "expr": "2*x*(1-x)",
+              "color": "#059669"
+            },
+            {
+              "expr": "x^2",
+              "color": "#dc2626"
+            }
+          ],
+          "pts": [
+            [
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Heterozygote frequency 2pq peaks at 0.50 when p = q = 0.50, while recessive phenotype frequency q² grows quadratically.",
+          "ar": "يبلغ تردد الهجائن 2pq ذروته (0.50) عند p=q=0.50 بينما ينمو تردد المتنحي تربيعياً."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Natural selection acts on PHENOTYPES of individuals, but EVOLUTION occurs in POPULATIONS as heritable allele frequencies shift across generations.</p>",
+          "ar": "<p>يعمل الانتخاب الطبيعي على الأنماط المظهرية للأفراد، لكن التطور يحدث في الجماعات بتغيّر ترددات الأليلات الوراثية عبر الأجيال.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Phylogenetics · Clades, Synapomorphies & Parsimony",
+          "ar": "علم السلالات · التفرعات والصفات المشتقة المشتركة والاقتصاد"
+        },
+        "body": {
+          "en": "<p>A cladogram groups taxa by shared derived characters (synapomorphies) and molecular homology (DNA/amino acid differences). Rotating branches around a node NEVER changes evolutionary relationships.</p>",
+          "ar": "<p>تُصنّف شجرة السلالات الكائنات بالصفات المشتقة المشتركة والتماثل الجزيئي، وتدوير الفروع حول العقدة لا يغيّر علاقات القرابة أبداً.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Hardy-Weinberg Equilibrium Calculator",
+          "ar": "حاسبة اتزان هاردي-واينبرغ التفاعلية"
+        },
+        "canvasId": "apbioU7Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Biology Hardy-Weinberg allele and genotype frequency simulator",
+          "ar": "محاكي تفاعلي لترددات الأليلات والطرز الجينية في هاردي-واينبرغ"
+        },
+        "dataPanel": {
+          "btnId": "apbioU7DataBtn",
+          "panelId": "apbioU7DataPanel",
+          "descId": "apbioU7DataDesc",
+          "rowsId": "apbioU7DataRows",
+          "caption": {
+            "en": "Recessive phenotype percentage q², allele frequencies p and q, and carrier frequency 2pq",
+            "ar": "نسبة المتنحي q² وتردد الأليلين p و q وتردد الحاملين 2pq"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU7Q2",
+            "label": {
+              "en": "Recessive Phenotype q² (%)",
+              "ar": "المتنحي q² (%)"
+            },
+            "min": 1,
+            "max": 64,
+            "value": 16,
+            "step": 1,
+            "valueDisplayId": "apbioU7Q2Val",
+            "valueDisplay": "16%",
+            "ariaLabel": {
+              "en": "Recessive Phenotype q² (%)",
+              "ar": "المتنحي q² (%)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU7Q",
+            "label": {
+              "en": "Recessive Allele q",
+              "ar": "الأليل المتنحي q"
+            },
+            "value": "0.400"
+          },
+          {
+            "id": "apbioU7P",
+            "label": {
+              "en": "Dominant Allele p",
+              "ar": "الأليل السائد p"
+            },
+            "value": "0.600"
+          },
+          {
+            "id": "apbioU7Het",
+            "label": {
+              "en": "Carriers 2pq (%)",
+              "ar": "نسبة الحاملين 2pq"
+            },
+            "value": "48.0%"
+          }
+        ],
+        "note": {
+          "en": "Always solve Hardy-Weinberg problems starting from the homozygous recessive phenotype q²—never assume dominant phenotypes equal p²!",
+          "ar": "ابدأ حل مسائل هاردي-واينبرغ دائماً من المتنحي q²؛ ولا تفترض أبداً أن المظهر السائد يساوي p² وحده!"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Modes of Selection: Trait Mean vs Variance",
+          "bars": [
+            {
+              "label": "Directional",
+              "value": 85
+            },
+            {
+              "label": "Stabilizing",
+              "value": 50
+            },
+            {
+              "label": "Disruptive",
+              "value": 90
+            }
+          ]
+        },
+        "caption": {
+          "en": "Directional selection shifts the mean; stabilizing narrows variance around intermediates; disruptive favors both extremes.",
+          "ar": "يزيح الانتخاب الموجه المتوسط، ويضيّق المثبت التباين، ويرجّح المفرق الطرفين المتقابلين."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Genetic drift (bottleneck and founder effects) causes random allele-frequency fluctuations that are strongest in SMALL populations and reduce genetic diversity regardless of fitness.</p>",
+          "ar": "<p>يسبب الانحراف الوراثي (عنق الزجاجة والمؤسس) تقلبات عشوائية أشد في الجماعات الصغيرة ويقلل التنوع الجيني.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Never Use Lamarckian \"Need\" Language",
+          "ar": "خطأ شائع · لا تكتب أن الكائنات «تتطور لأنها تحتاج»"
+        },
+        "body": {
+          "en": "<p>Antibiotics do NOT create resistant mutations; random variation ALREADY existed in the bacterial population, and the antibiotic simply selected pre-existing resistant cells with higher reproductive success.</p>",
+          "ar": "<p>المضادات الحيوية لا تصنع طفرات المقاومة؛ بل التباين العشوائي موجود مسبقاً وينتخب المضاد الخلايا المقاومة ذات النجاح التكاثري الأعلى.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Allopatric vs Sympatric Speciation",
+          "ar": "التنوع المتباين مقابل المتماثل جغرافياً"
+        },
+        "body": {
+          "en": "<p>Allopatric speciation begins with physical geographic barriers interrupting gene flow; sympatric speciation occurs in the same geographic area via polyploidy, habitat differentiation, or sexual selection.</p>",
+          "ar": "<p>يبدأ التنوع المتباين بحاجز جغرافي يوقف تدفق الجينات، بينما يحدث المتماثل في نفس الموطن عبر تعدد المجموعات الصبغية أو العزل السلوكي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Reading Phylogenetic Trees Accurately",
+          "ar": "استراتيجية · قراءة الأشجار التطورية بدقة"
+        },
+        "body": {
+          "en": "<p>Never judge relatedness by tip proximity along the top edge—trace back to the MOST RECENT COMMON ANCESTOR (MRCA) node!</p>",
+          "ar": "<p>لا تحكم على القرابة من تجاور الأسماء على الحافة، بل تتبع أحدث سلف مشترك (MRCA)!</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Prezygotic vs Postzygotic Reproductive Barriers",
+          "ar": "حواجز العزل التكاثري قبل وبعد الزيجوت"
+        },
+        "columns": [
+          {
+            "en": "Category",
+            "ar": "التصنيف"
+          },
+          {
+            "en": "Barrier Type",
+            "ar": "نوع الحاجز"
+          },
+          {
+            "en": "Example",
+            "ar": "مثال"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Prezygotic",
+              "ar": "قبل الزيجوت"
+            },
+            {
+              "en": "Temporal / Behavioral / Mechanical",
+              "ar": "زمني / سلوكي / ميكانيكي"
+            },
+            {
+              "en": "Different mating seasons or songs",
+              "ar": "اختلاف مواسم أو أهازيج التزاوج"
+            }
+          ],
+          [
+            {
+              "en": "Prezygotic",
+              "ar": "قبل الزيجوت"
+            },
+            {
+              "en": "Habitat / Gametic Isolation",
+              "ar": "بيئي / مشيجي"
+            },
+            {
+              "en": "Incompatible sperm-egg receptors",
+              "ar": "عدم توافق مستقبلات الأمشاج"
+            }
+          ],
+          [
+            {
+              "en": "Postzygotic",
+              "ar": "بعد الزيجوت"
+            },
+            {
+              "en": "Hybrid Inviability / Sterility",
+              "ar": "عدم بقاء أو عقم الهجين"
+            },
+            {
+              "en": "Sterile mule (horse × donkey)",
+              "ar": "البغل العقيم"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · Hardy-Weinberg Carrier Frequency",
+          "ar": "مثال محلول 7.1 · حساب تردد الحاملين"
+        },
+        "problem": {
+          "en": "<p>In a population at Hardy-Weinberg equilibrium, 9% express a recessive trait. Find \\(q\\), \\(p\\), and heterozygote frequency \\(2pq\\).</p>",
+          "ar": "<p>في جماعة متزنة يظهر 9% الصفة المتنحية. أوجد q و p وتردد الهجائن 2pq.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(q^2 = 0.09 \\Rightarrow q = 0.30, p = 0.70 \\Rightarrow 2pq = 2(0.70)(0.30) = 0.42 = 42\\%\\).</p>",
+          "ar": "<p>\\(q = 0.30\\) و\\(p = 0.70\\) وتردد الهجائن \\(2pq = 42\\%\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Testing HW Equilibrium Deviation",
+          "ar": "مثال محلول 7.2 · اختبار انحراف الجماعة عن الاتزان"
+        },
+        "problem": {
+          "en": "<p>A population of 100 has 45 AA, 10 Aa, and 45 aa. Find allele frequencies and expected HW heterozygotes.</p>",
+          "ar": "<p>جماعة من 100 فرد فيها 45 AA و10 Aa و45 aa. احسب تردد الأليلات والهجائن المتوقعة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(p = (90+10)/200 = 0.50, q = 0.50\\). Expected Aa = \\(2(0.5)(0.5)(100) = 50\\) vs observed 10 → strong deviation (assortative mating or selection).</p>",
+          "ar": "<p>\\(p=q=0.50\\) والهجائن المتوقعة 50 مقابل 10 مشاهدة مما يثبت عدم الاتزان.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · Molecular Cladogram Distance",
+          "ar": "مثال محلول 7.3 · بناء شجرة تطورية جزيئية"
+        },
+        "problem": {
+          "en": "<p>Species A differs from B by 2 amino acids, from C by 12, and from outgroup D by 24. Which two share the most recent common ancestor?</p>",
+          "ar": "<p>يختلف النوع A عن B بحمضين أمينيين وعن C بـ 12 وعن D بـ 24. أي نوعين أقرب سلفاً؟</p>"
+        },
+        "solution": {
+          "en": "<p>Species A and B have the fewest molecular differences (2), indicating they diverged most recently and form a sister clade.</p>",
+          "ar": "<p>النوعان A و B هما الأقل اختلافاً جزيئياً لذا يشتركان في أحدث سلف مشترك.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · Convergent Evolution Recognition",
+          "ar": "مثال محلول 7.4 · تمييز التطور المتقارب"
+        },
+        "problem": {
+          "en": "<p>Dolphins (mammals) and sharks (fish) both evolved streamlined fins. Are these homologous or analogous?</p>",
+          "ar": "<p>تطورت زعانف انسيابية لدى الدلافين وأسماك القرش. هل هي متماثلة أم متشابهة وظيفياً؟</p>"
+        },
+        "solution": {
+          "en": "<p>Analogous structures arising from convergent evolution under similar aquatic hydrodynamic selection pressures.</p>",
+          "ar": "<p>تراكيب متشابهة وظيفياً (متقاربة) نشأت استجابة لضغوط بيئية مائية متماثلة.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If 1 in 10,000 newborns has a recessive condition, estimate carrier frequency \\(2pq\\).",
+          "ar": "إذا أصيب 1 من كل 10,000 مولود بحالة متنحية فقدّر تردد الحاملين."
+        },
+        "solution": {
+          "en": "\\(q^2 = 10^{-4} \\Rightarrow q = 0.01, p = 0.99 \\Rightarrow 2pq = 2(0.99)(0.01) \\approx 0.020 = 2\\%\\).",
+          "ar": "\\(q = 0.01\\) وتردد الحاملين \\(2pq \\approx 2\\%\\)."
+        },
+        "hints": [
+          {
+            "en": "Take square root of 1e-4.",
+            "ar": "خذ الجذر التربيعي لـ 1e-4."
+          },
+          {
+            "en": "Find p = 1 - q.",
+            "ar": "احسب p = 1 - q."
+          },
+          {
+            "en": "Compute 2pq ≈ 2%.",
+            "ar": "احسب 2pq."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Which evolutionary mechanism consistently produces adaptive evolution?",
+          "ar": "أي آلية تطورية تنتج التكيف البيئي باستمرار؟"
+        },
+        "solution": {
+          "en": "Natural selection—because drift, mutation, and gene flow are random with respect to environmental fitness.",
+          "ar": "الانتخاب الطبيعي لأن الانحراف والطفرات والتدفق عشوائية بالنسبة للتكيف."
+        },
+        "hints": [
+          {
+            "en": "List the 5 evolutionary agents.",
+            "ar": "اذكر الآليات الخمس."
+          },
+          {
+            "en": "Eliminate random mechanisms.",
+            "ar": "استبعد الآليات العشوائية."
+          },
+          {
+            "en": "Select natural selection.",
+            "ar": "اختر الانتخاب الطبيعي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does gene flow between two separated populations slow down speciation?",
+          "ar": "لماذا يبطئ تدفق الجينات بين جماعتين عملية تكون الأنواع؟"
+        },
+        "solution": {
+          "en": "Migration continually mixes alleles between the two gene pools, preventing genetic divergence and reproductive isolation.",
+          "ar": "يمزج تدفق الجينات الأليلات باستمرار مما يمنع التباعد الوراثي والعزل التكاثري."
+        },
+        "hints": [
+          {
+            "en": "Define gene flow.",
+            "ar": "عرّف تدفق الجينات."
+          },
+          {
+            "en": "Link to shared allele pool.",
+            "ar": "اربطه بتماثل المجمع الجيني."
+          },
+          {
+            "en": "Connect to speciation barrier.",
+            "ar": "اربطه بمنع التباعد."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why is the genetic code strong evidence for universal common ancestry?",
+          "ar": "لماذا تُعد الشفرة الوراثية دليلاً قوياً على السلف المشترك العام؟"
+        },
+        "solution": {
+          "en": "Virtually all organisms from bacteria to humans use the same triplet codons to specify the exact same 20 amino acids.",
+          "ar": "تستخدم جميع الكائنات تقريباً نفس الكودونات الثلاثية لنفس الأحماض الأمينية العشرين."
+        },
+        "hints": [
+          {
+            "en": "Note codon universality.",
+            "ar": "لاحظ عالمية الكودونات."
+          },
+          {
+            "en": "Contrast with independent origins.",
+            "ar": "قارن باحتمال النشوء المستقل."
+          },
+          {
+            "en": "Conclude shared ancestry.",
+            "ar": "استنتج السلف المشترك."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does genetic drift have a much larger effect on an island population of 25 birds than on 25,000 mainland birds?",
+          "ar": "لماذا يؤثر الانحراف الوراثي بقوة أكبر في 25 طائراً بجزيرة مقارنة بـ 25,000؟"
+        },
+        "solution": {
+          "en": "Sampling error scales inversely with population size; random mortality of a few individuals can rapidly fix or eliminate alleles in a tiny gene pool.",
+          "ar": "أخطاء العينات العشوائية تتضخم في الجماعات الصغيرة وقد تثبت أو تفقد أليلات بسرعة."
+        },
+        "hints": [
+          {
+            "en": "Compare sample sizes 25 vs 25,000.",
+            "ar": "قارن حجم الجماعتين."
+          },
+          {
+            "en": "Link to random sampling error.",
+            "ar": "اربطه بخطأ العينة العشوائي."
+          },
+          {
+            "en": "Note allele fixation/loss.",
+            "ar": "اذكر تثبيت أو فقد الأليل."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Hardy-Weinberg",
+              "ar": "هاردي-واينبرغ"
+            },
+            "value": {
+              "en": "\\(p + q = 1\\) and \\(p^2 + 2pq + q^2 = 1\\)",
+              "ar": "\\(p+q=1\\) و\\(p^2+2pq+q^2=1\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Evolutionary Fitness",
+              "ar": "اللياقة التطورية"
+            },
+            "value": {
+              "en": "Relative contribution of surviving fertile offspring",
+              "ar": "المساهمة النسبية بالنسل الحي الخصب"
+            }
+          },
+          {
+            "label": {
+              "en": "Homology vs Analogy",
+              "ar": "التماثل مقابل التشابه الوظيفي"
+            },
+            "value": {
+              "en": "Homologous = common ancestor; Analogous = convergent",
+              "ar": "المتماثل من سلف مشترك؛ المتشابه من تطور متقارب"
+            }
+          },
+          {
+            "label": {
+              "en": "Bottleneck Effect",
+              "ar": "أثر عنق الزجاجة"
+            },
+            "value": {
+              "en": "Sudden population crash sharply reduces genetic diversity",
+              "ar": "تراجع حاد في العدد يقلل التنوع الجيني عشوائياً"
+            }
+          },
+          {
+            "label": {
+              "en": "Heterozygote Advantage",
+              "ar": "أفضلية الهجين"
+            },
+            "value": {
+              "en": "Maintains recessive allele (e.g. sickle-cell vs malaria)",
+              "ar": "تحافظ على الأليل المتنحي مثل مقاومة الملاريا"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. Ecology",
+            "chapterId": "apbio-u8",
+            "trackId": "apbio"
+          },
+          {
+            "label": "6. Gene Expression",
+            "chapterId": "apbio-u6",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 7 · Natural Selection"
+    ],
+    "enabled": true
+  }
+}

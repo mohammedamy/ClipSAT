@@ -69,6 +69,12 @@ var VIEW_META = {
   apbc:{label:'AP Calculus BC',board:'College Board'},
   appc:{label:'AP Pre-Calculus',board:'College Board'},
   apstats:{label:'AP Statistics',board:'College Board'},
+  apchem:{label:'AP Chemistry',board:'College Board'},
+  apbio:{label:'AP Biology',board:'College Board'},
+  apphys1:{label:'AP Physics 1',board:'College Board'},
+  apphys2:{label:'AP Physics 2',board:'College Board'},
+  apphyscm:{label:'AP Physics C: Mechanics',board:'College Board'},
+  apphyscem:{label:'AP Physics C: E&M',board:'College Board'},
   olympiad:{label:'Olympiad Math (NSMO & KAUST)',board:'Olympiad · NSMO · KAUST'}
 };
 window.CSViewMeta = window.VIEW_META = VIEW_META;

@@ -1,0 +1,603 @@
+{
+  "id": "apphys1-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Work, Energy & Power",
+    "ar": "الشغل والطاقة والقدرة الميكانيكية"
+  },
+  "railLabel": {
+    "en": "3. Work & Energy",
+    "ar": "3. الشغل والطاقة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 3",
+      "18–23%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 3 (18–23% of AP Physics 1) develops energy-bar-chart reasoning, open vs closed system boundaries, work-energy theorem, spring/gravitational potential energy, dissipation by friction, and instantaneous power.</p>",
+          "ar": "<p>تطور الوحدة الثالثة (18–23% من الاختبار) تحليل مخططات الطاقة وتحديد حدود النظام المفتوح والمغلق ومبرهنة الشغل-الطاقة وطاقة الوضع المرونية والجاذبية وتبدد الطاقة بالاحتكاك والقدرة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Work, Mechanical Energy & Power",
+          "ar": "تعريف · الشغل والطاقة الميكانيكية والقدرة"
+        },
+        "body": {
+          "en": "Constant-force work is \\(W = F_{\\parallel}d = Fd\\cos\\theta\\) (area under \\(F(x)\\) graph for variable force). Mechanical forms: \\(K = \\frac{1}{2}mv^2\\), \\(U_g = mgy\\) (or \\(-GMm/r\\)), \\(U_s = \\frac{1}{2}kx^2\\). Power: \\(P = \\frac{\\Delta E}{\\Delta t} = F_{\\parallel}v\\).",
+          "ar": "الشغل \\(W = Fd\\cos\\theta\\) (والمساحة تحت منحنى القوة-الموضع للقوة المتغيرة)، والقدرة \\(P = \\Delta E/\\Delta t = F_{\\parallel}v\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Spring Force F(x) = kx: Triangular Area = (1/2)kx²",
+          "xl": [
+            0,
+            0.5
+          ],
+          "yl": [
+            0,
+            120
+          ],
+          "fns": [
+            {
+              "expr": "200*x",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              0.4,
+              80
+            ]
+          ]
+        },
+        "caption": {
+          "en": "Area under the linear Hooke-law graph F = kx equals elastic potential energy stored in the spring, Us = (1/2)kx².",
+          "ar": "المساحة المثلثية تحت منحنى هوك تساوي طاقة الوضع المرونية المختزنة في النابض."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>System choice determines whether a force does EXTERNAL work or transfers INTERNAL potential energy: gravity does external work on a block-only system, whereas \\(U_g\\) belongs inside a block-Earth system.</p>",
+          "ar": "<p>تحديد النظام يقرر ما إذا كانت القوة تبذل شغلاً خارجياً أم تمثل طاقة وضع داخلية؛ فطاقة الوضع الجاذبية توجد فقط إذا كانت الأرض داخل النظام.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Work-Kinetic Energy Theorem",
+          "ar": "مبرهنة الشغل والطاقة الحركية"
+        },
+        "body": {
+          "en": "<p>The net work done by ALL forces acting on a single rigid object ALWAYS equals its change in translational kinetic energy: \\(W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2\\).</p>",
+          "ar": "<p>الشغل المحصل لجميع القوى المؤثرة على جسم يساوي دائماً التغير في طاقته الحركية الانتقالية \\(\\Delta K\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Roller-Coaster Energy Conservation Lab",
+          "ar": "مختبر حفظ الطاقة الميكانيكية التفاعلي"
+        },
+        "canvasId": "apphys1U3Canvas",
+        "ariaLabel": {
+          "en": "Interactive mechanical energy conservation kinetic potential and thermal bar chart lab",
+          "ar": "مختبر تفاعلي لحفظ الطاقة الحركية وطاقة الوضع والاحتكاك"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U3DataBtn",
+          "panelId": "apphys1U3DataPanel",
+          "descId": "apphys1U3DataDesc",
+          "rowsId": "apphys1U3DataRows",
+          "caption": {
+            "en": "Initial height h, friction μ, kinetic energy, thermal loss, and bottom speed",
+            "ar": "الارتفاع الابتدائي ومعامل الاحتكاك والطاقة الحركية والفقد الحراري والسرعة"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U3H",
+            "label": {
+              "en": "Start Height h (m)",
+              "ar": "ارتفاع البداية h (m)"
+            },
+            "min": 2,
+            "max": 20,
+            "value": 10,
+            "step": 1,
+            "valueDisplayId": "apphys1U3HVal",
+            "valueDisplay": "10 m",
+            "ariaLabel": {
+              "en": "Start Height h (m)",
+              "ar": "ارتفاع البداية h (m)"
+            }
+          },
+          {
+            "id": "apphys1U3Loss",
+            "label": {
+              "en": "Thermal Loss (%)",
+              "ar": "الفقد الحراري (%)"
+            },
+            "min": 0,
+            "max": 50,
+            "value": 10,
+            "step": 5,
+            "valueDisplayId": "apphys1U3LossVal",
+            "valueDisplay": "10%",
+            "ariaLabel": {
+              "en": "Thermal Loss (%)",
+              "ar": "الفقد الحراري (%)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U3E0",
+            "label": {
+              "en": "Initial Ug (2 kg)",
+              "ar": "طاقة الوضع الابتدائية"
+            },
+            "value": "196 J"
+          },
+          {
+            "id": "apphys1U3Kf",
+            "label": {
+              "en": "Bottom KE",
+              "ar": "الطاقة الحركية أسفل"
+            },
+            "value": "176 J"
+          },
+          {
+            "id": "apphys1U3Vf",
+            "label": {
+              "en": "Bottom Speed",
+              "ar": "السرعة عند القاع"
+            },
+            "value": "13.3 m/s"
+          }
+        ],
+        "note": {
+          "en": "At 0% thermal loss, bottom speed √(2gh) is completely independent of ramp shape and object mass.",
+          "ar": "عند انعدام الفقد الحراري تعتمد السرعة عند القاع \\(\\sqrt{2gh}\\) على الارتفاع فقط بصرف النظر عن الكتلة أو شكل المسار."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Energy Partition of Falling Block + Spring System (J)",
+          "bars": [
+            {
+              "label": "Initial Ug",
+              "value": 100
+            },
+            {
+              "label": "Mid KE",
+              "value": 60
+            },
+            {
+              "label": "Max Us",
+              "value": 85
+            },
+            {
+              "label": "Thermal",
+              "value": 15
+            }
+          ]
+        },
+        "caption": {
+          "en": "Total system energy stays strictly conserved: Ug + K + Us + ΔE_th = constant for a closed system.",
+          "ar": "يبقى مجموع طاقات النظام المغلق ثابتاً تماماً بما في ذلك الطاقة الحرارية الناتجة عن الاحتكاك."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A force perpendicular to instantaneous velocity (such as normal force on a fixed track or centripetal tension in circular motion) ALWAYS does ZERO work (\\(\\cos 90^\\circ = 0\\)).</p>",
+          "ar": "<p>القوة العمودية على اتجاه السرعة اللحظية تبذل دائماً شغلاً يساوي صفراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Single Object Cannot Store Potential Energy Alone",
+          "ar": "خطأ شائع · جسم مفرد لا يمتلك طاقة وضع بمفرده"
+        },
+        "body": {
+          "en": "<p>Never write \"the block has gravitational potential energy\" if the prompt defines the system as ONLY the block—potential energy is a property of a multi-object interacting system (block + Earth or block + spring).</p>",
+          "ar": "<p>لا تنسب طاقة الوضع الجاذبية للكتلة وحدها إذا عُرّف النظام بأنه الكتلة فقط؛ بل للنظام المشترك (الكتلة + الأرض).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Spring Launch Compression Scaling",
+          "ar": "تناسب انضغاط النابض مع ارتفاع القذف"
+        },
+        "body": {
+          "en": "<p>Equating \\(\\frac{1}{2}kx^2 = mgh\\) gives \\(h = \\frac{kx^2}{2mg}\\): doubling spring compression \\(x\\) quadruples maximum launch height \\(h\\).</p>",
+          "ar": "<p>من تساوي \\(\\frac{1}{2}kx^2 = mgh\\) نجد أن مضاعفة انضغاط النابض تضاعف أقصى ارتفاع 4 مرات.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Energy Beats Kinematics on Curved Tracks",
+          "ar": "استراتيجية · الطاقة أسرع من الكينماتيكا على المسارات المنحنية"
+        },
+        "body": {
+          "en": "<p>Whenever acceleration varies (curved ramps, pendulums, nonlinear springs), kinematics fails—immediately invoke conservation of energy!</p>",
+          "ar": "<p>عندما يتغير التسارع على مسار منحنٍ أو نابض، تخلَّ عن معادلات التسارع الثابت واستخدم حفظ الطاقة فوراً!</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "System Choice & Energy Accounting",
+          "ar": "اختيار النظام والمحاسبة الطاقية"
+        },
+        "columns": [
+          {
+            "en": "System Definition",
+            "ar": "تعريف النظام"
+          },
+          {
+            "en": "Internal Energies",
+            "ar": "الطاقات الداخلية"
+          },
+          {
+            "en": "External Work Agents",
+            "ar": "القوى الخارجية"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Block only",
+              "ar": "الكتلة فقط"
+            },
+            {
+              "en": "K only",
+              "ar": "K فقط"
+            },
+            {
+              "en": "Gravity, spring, friction, pull",
+              "ar": "الجاذبية والنابض والاحتكاك"
+            }
+          ],
+          [
+            {
+              "en": "Block + Earth",
+              "ar": "الكتلة + الأرض"
+            },
+            {
+              "en": "K + Ug",
+              "ar": "K + Ug"
+            },
+            {
+              "en": "Spring, friction, pull",
+              "ar": "النابض والاحتكاك"
+            }
+          ],
+          [
+            {
+              "en": "Block + Earth + Spring + Surface",
+              "ar": "النظام الكامل"
+            },
+            {
+              "en": "K + Ug + Us + Eth",
+              "ar": "كل الطاقات"
+            },
+            {
+              "en": "None (W_ext = 0)",
+              "ar": "لا يوجد (نظام مغلق)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · Spring Launcher Speed",
+          "ar": "مثال محلول 3.1 · سرعة إطلاق النابض"
+        },
+        "problem": {
+          "en": "<p>A spring (\\(k = 400\\,\\text{N/m}\\)) compressed 0.20 m launches a 0.50 kg cart horizontally without friction. Find launch speed.</p>",
+          "ar": "<p>نابض ثابته 400 N/m مضغوط 0.20 m يطلق عربة 0.50 kg أفقياً بلا احتكاك. أوجد السرعة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\frac{1}{2}(400)(0.04) = 8.0\\,\\text{J} = \\frac{1}{2}(0.50)v^2 \\Rightarrow v = \\sqrt{32} = 5.66\\,\\text{m/s}\\).</p>",
+          "ar": "<p>طاقة النابض 8.0 J ومنها السرعة \\(v = \\sqrt{32} = 5.66\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Ramp With Friction Stopping Distance",
+          "ar": "مثال محلول 3.2 · مسافة التوقف بالاحتكاك بعد منحدر"
+        },
+        "problem": {
+          "en": "<p>A 2 kg block slides down a frictionless 5 m ramp (\\(g=10\\)) onto a rough floor (\\(\\mu_k = 0.25\\)). How far does it slide on the floor?</p>",
+          "ar": "<p>تنزلق كتلة 2 kg من ارتفاع 5 m بلا احتكاك إلى أرضية خشنة (\\(\\mu_k = 0.25\\)). ما مسافة توقفها؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(mgh = \\mu_k mg d \\Rightarrow d = h/\\mu_k = 5/0.25 = 20\\,\\text{m}\\) (independent of mass!).</p>",
+          "ar": "<p>\\(d = h/\\mu_k = 5/0.25 = 20\\,\\text{m}\\) باستقلالية عن الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · Constant-Speed Climbing Power",
+          "ar": "مثال محلول 3.3 · قدرة صعود بسرعة ثابتة"
+        },
+        "problem": {
+          "en": "<p>A 1200 kg car drives up a hill at constant 15 m/s against 2000 N total resistive + gravity parallel force. Find engine power.</p>",
+          "ar": "<p>سيارة تصعد تلاً بسرعة ثابتة 15 m/s ضد قوة مقاومة وجاذبية 2000 N. احسب القدرة.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(P = Fv = (2000\\,\\text{N})(15\\,\\text{m/s}) = 30{,}000\\,\\text{W} = 30\\,\\text{kW}\\).</p>",
+          "ar": "<p>\\(P = 2000 \\times 15 = 30\\,\\text{kW}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Pendulum Speed at Lowest Point",
+          "ar": "مثال محلول 3.4 · سرعة البندول عند أدنى نقطة"
+        },
+        "problem": {
+          "en": "<p>A pendulum bob is released from height 0.80 m above its lowest point (\\(g=10\\)). Find its speed at the bottom.</p>",
+          "ar": "<p>أُطلقت كرة بندول من ارتفاع 0.80 m فوق أدنى نقطة. أوجد سرعتها عند القاع.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(v = \\sqrt{2gh} = \\sqrt{2(10)(0.80)} = 4.0\\,\\text{m/s}\\).</p>",
+          "ar": "<p>\\(v = \\sqrt{2(10)(0.80)} = 4.0\\,\\text{m/s}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How much work does gravity do on a satellite completing one circular orbit?",
+          "ar": "ما الشغل الذي تبذله الجاذبية على قمر صناعي في مدار دائري؟"
+        },
+        "solution": {
+          "en": "Zero—gravitational force is always perpendicular to the tangential displacement of a circular orbit.",
+          "ar": "صفر لأن قوة الجاذبية عمودية دائماً على الإزاحة المماسية."
+        },
+        "hints": [
+          {
+            "en": "Check angle between Fg and v.",
+            "ar": "تحقق من الزاوية بين القوة والسرعة."
+          },
+          {
+            "en": "Recall cos 90° = 0.",
+            "ar": "تذكر cos 90° = 0."
+          },
+          {
+            "en": "State W = 0.",
+            "ar": "الشغل صفر."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A net work of 75 J accelerates a 6 kg sled from rest. Find its final speed.",
+          "ar": "شغل محصل 75 J يسرّع زلاجة 6 kg من السكون. أوجد سرعتها النهائية."
+        },
+        "solution": {
+          "en": "\\(75 = \\frac{1}{2}(6)v^2 \\Rightarrow v^2 = 25 \\Rightarrow v = 5.0\\,\\text{m/s}\\).",
+          "ar": "\\(3v^2 = 75\\) ومنه \\(v = 5.0\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Apply Wnet = ΔK.",
+            "ar": "طبّق مبرهنة الشغل والطاقة."
+          },
+          {
+            "en": "Solve 3v^2 = 75.",
+            "ar": "حل 3v^2 = 75."
+          },
+          {
+            "en": "Take square root -> 5 m/s.",
+            "ar": "الناتج 5 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 500 W motor lifts a 25 kg load vertically at constant speed (\\(g=10\\)). Find lift speed.",
+          "ar": "محرك قدرته 500 W يرفع كتلة 25 kg رأسياً بسرعة ثابتة. أوجد سرعة الرفع."
+        },
+        "solution": {
+          "en": "\\(P = mgv \\Rightarrow 500 = 250v \\Rightarrow v = 2.0\\,\\text{m/s}\\).",
+          "ar": "\\(v = 500/250 = 2.0\\,\\text{m/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Find required lifting force mg = 250 N.",
+            "ar": "احسب الوزن 250 N."
+          },
+          {
+            "en": "Use P = Fv.",
+            "ar": "استخدم P = Fv."
+          },
+          {
+            "en": "Divide 500 by 250.",
+            "ar": "الناتج 2.0 m/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If kinetic energy of an object quadruples, by what factor does its speed change?",
+          "ar": "إذا تضاعفت الطاقة الحركية لجسم 4 مرات فبأي عامل تتغير سرعته؟"
+        },
+        "solution": {
+          "en": "Since \\(K \\propto v^2\\), speed doubles (\\(\\sqrt{4} = 2\\)).",
+          "ar": "بما أن الطاقة الحركية تتناسب مع مربع السرعة تتضاعف السرعة مرتين."
+        },
+        "hints": [
+          {
+            "en": "Write K = (1/2)mv^2.",
+            "ar": "اكتب قانون الطاقة الحركية."
+          },
+          {
+            "en": "Take square root of 4.",
+            "ar": "خذ الجذر التربيعي لـ 4."
+          },
+          {
+            "en": "Speed doubles.",
+            "ar": "تتضاعف السرعة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A spring stores 12 J when stretched 0.20 m. How much energy does it store when stretched 0.40 m?",
+          "ar": "يخزن نابض 12 J عند استطالته 0.20 m. كم يخزن عند استطالته 0.40 m؟"
+        },
+        "solution": {
+          "en": "Doubling stretch multiplies \\(U_s = \\frac{1}{2}kx^2\\) by 4 → \\(48\\,\\text{J}\\).",
+          "ar": "مضاعفة الاستطالة تضاعف الطاقة المرونية 4 مرات فتصبح 48 J."
+        },
+        "hints": [
+          {
+            "en": "Recall Us ∝ x^2.",
+            "ar": "تذكر التناسب مع مربع الاستطالة."
+          },
+          {
+            "en": "Square factor 2 -> 4.",
+            "ar": "مربع 2 يساوي 4."
+          },
+          {
+            "en": "Multiply 12 × 4 = 48 J.",
+            "ar": "الناتج 48 J."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Work Formula",
+              "ar": "قانون الشغل"
+            },
+            "value": {
+              "en": "\\(W = Fd\\cos\\theta\\) (area under F–x)",
+              "ar": "\\(W = Fd\\cos\\theta\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Kinetic Energy",
+              "ar": "الطاقة الحركية"
+            },
+            "value": {
+              "en": "\\(K = \\frac{1}{2}mv^2\\)",
+              "ar": "\\(K = \\frac{1}{2}mv^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Spring Energy",
+              "ar": "طاقة الوضع المرونية"
+            },
+            "value": {
+              "en": "\\(U_s = \\frac{1}{2}kx^2\\)",
+              "ar": "\\(U_s = \\frac{1}{2}kx^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Universal Grav U_g",
+              "ar": "طاقة الوضع الكونية"
+            },
+            "value": {
+              "en": "\\(U_g = -GMm/r\\)",
+              "ar": "\\(U_g = -GMm/r\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Instantaneous Power",
+              "ar": "القدرة اللحظية"
+            },
+            "value": {
+              "en": "\\(P = dE/dt = Fv\\cos\\theta\\)",
+              "ar": "\\(P = Fv\\cos\\theta\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Momentum",
+            "chapterId": "apphys1-u4",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "2. Forces & Gravity",
+            "chapterId": "apphys1-u2",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 3 · Work, Energy, and Power"
+    ],
+    "enabled": true
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "id": "apphys1-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Simple Harmonic Oscillations",
+    "ar": "التذبذبات والحركة التوافقية البسيطة"
+  },
+  "railLabel": {
+    "en": "7. Oscillations",
+    "ar": "7. التذبذبات SHM"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 1",
+    "badges": [
+      "Unit 7",
+      "5–8%",
+      "AP Phys 1"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 7 studies linear restoring forces \\(F = -kx\\), mass-spring oscillators (\\(T_s = 2\\pi\\sqrt{m/k}\\)), small-angle simple pendulums (\\(T_p = 2\\pi\\sqrt{L/g}\\)), sinusoidal phase relationships, and SHM energy graphs.</p>",
+          "ar": "<p>تدرس الوحدة السابعة قوى الاسترجاع الخطية وهزاز الكتلة-النابض والبندول البسيط للزوايا الصغيرة وعلاقات الطور الجيبية ورسوم طاقة الحركة التوافقية البسيطة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · SHM Periods & Sinusoidal Kinematics",
+          "ar": "تعريف · الزمن الدوري والكينماتيكا الجيبية للحركة التوافقية"
+        },
+        "body": {
+          "en": "Mass-spring: \\(T_s = 2\\pi\\sqrt{\\frac{m}{k}}\\) (independent of \\(A\\) and \\(g\\)); Simple pendulum: \\(T_p = 2\\pi\\sqrt{\\frac{L}{g}}\\) (independent of \\(m\\) and small \\(\\theta\\)). Position \\(x(t) = A\\cos(\\omega t)\\), \\(v_{\\max} = \\omega A\\), \\(a_{\\max} = \\omega^2 A\\).",
+          "ar": "للنابض \\(T_s = 2\\pi\\sqrt{m/k}\\) (مستقل عن السعة و g)، وللبندول \\(T_p = 2\\pi\\sqrt{L/g}\\) (مستقل عن الكتلة)، وتكون \\(v_{\\max} = \\omega A\\) و\\(a_{\\max} = \\omega^2 A\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "SHM Energy Curves vs Position x (E_tot = K + U = const)",
+          "xl": [
+            -2,
+            2
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "fns": [
+            {
+              "expr": "2.5*x*x",
+              "color": "#dc2626"
+            },
+            {
+              "expr": "10 - 2.5*x*x",
+              "color": "#2563eb"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              -2,
+              10
+            ]
+          ]
+        },
+        "caption": {
+          "en": "At equilibrium x = 0, K is maximized and U = 0; at turning points x = ±A, v = 0 and |a|, |F|, and U reach maximum.",
+          "ar": "عند الاتزان تبلغ الطاقة الحركية ذروتها، وعند نقطتي الانعكاس ±A تبلغ طاقة الوضع والتسارع ذروتهما."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Hanging a spring vertically shifts the equilibrium position downward by \\(y_0 = mg/k\\), but does NOT change the period \\(T = 2\\pi\\sqrt{m/k}\\) because constant gravity simply offsets the linear Hooke-law restoring slope.</p>",
+          "ar": "<p>تعليق النابض رأسياً يزيح موضع الاتزان للأسفل فقط ولا يغيّر الزمن الدوري \\(2\\pi\\sqrt{m/k}\\) أبداً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Phase Offsets Between x(t), v(t), and a(t)",
+          "ar": "علاقات الطور بين الموضع والسرعة والتسارع"
+        },
+        "body": {
+          "en": "<p>Acceleration \\(a(t) = -\\omega^2 x(t)\\) is ALWAYS 180° out of phase with displacement (opposite sign), while velocity \\(v(t)\\) leads/lags by 90° (a quarter period \\(T/4\\)).</p>",
+          "ar": "<p>التسارع معاكس دائماً لإشارة الإزاحة (فرق طور 180°)، بينما تختلف السرعة بربع دورة (90°).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive SHM Spring & Pendulum Lab",
+          "ar": "مختبر النابض والبندول التفاعلي"
+        },
+        "canvasId": "apphys1U7Canvas",
+        "ariaLabel": {
+          "en": "Interactive simple harmonic motion mass-spring oscillator and energy simulator",
+          "ar": "محاكي تفاعلي لهزاز الكتلة والنابض وطاقته التوافقية"
+        },
+        "dataPanel": {
+          "btnId": "apphys1U7DataBtn",
+          "panelId": "apphys1U7DataPanel",
+          "descId": "apphys1U7DataDesc",
+          "rowsId": "apphys1U7DataRows",
+          "caption": {
+            "en": "Mass m, spring constant k, amplitude A, period T, max speed, and total energy",
+            "ar": "الكتلة وثابت النابض والسعة والزمن الدوري والسرعة القصوى والطاقة الكلية"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys1U7M",
+            "label": {
+              "en": "Mass m (kg)",
+              "ar": "الكتلة m (kg)"
+            },
+            "min": 0.5,
+            "max": 8,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "apphys1U7MVal",
+            "valueDisplay": "2.0 kg",
+            "ariaLabel": {
+              "en": "Mass m (kg)",
+              "ar": "الكتلة m (kg)"
+            }
+          },
+          {
+            "id": "apphys1U7K",
+            "label": {
+              "en": "Spring k (N/m)",
+              "ar": "ثابت النابض k"
+            },
+            "min": 20,
+            "max": 200,
+            "value": 80,
+            "step": 20,
+            "valueDisplayId": "apphys1U7KVal",
+            "valueDisplay": "80 N/m",
+            "ariaLabel": {
+              "en": "Spring k (N/m)",
+              "ar": "ثابت النابض k"
+            }
+          },
+          {
+            "id": "apphys1U7A",
+            "label": {
+              "en": "Amplitude A (m)",
+              "ar": "السعة A (m)"
+            },
+            "min": 0.1,
+            "max": 0.6,
+            "value": 0.3,
+            "step": 0.05,
+            "valueDisplayId": "apphys1U7AVal",
+            "valueDisplay": "0.30 m",
+            "ariaLabel": {
+              "en": "Amplitude A (m)",
+              "ar": "السعة A (m)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys1U7T",
+            "label": {
+              "en": "Period T (s)",
+              "ar": "الزمن الدوري T"
+            },
+            "value": "0.99 s"
+          },
+          {
+            "id": "apphys1U7Vmax",
+            "label": {
+              "en": "Max Speed v_max",
+              "ar": "السرعة القصوى"
+            },
+            "value": "1.90 m/s"
+          },
+          {
+            "id": "apphys1U7Etot",
+            "label": {
+              "en": "Total Energy E",
+              "ar": "الطاقة الكلية"
+            },
+            "value": "3.60 J"
+          }
+        ],
+        "note": {
+          "en": "Change amplitude A: notice total energy scales as A² and v_max scales as A, while Period T stays 100% unchanged!",
+          "ar": "غيّر السعة A ولاحظ أن الطاقة تتناسب مع \\(A^2\\) والسرعة القصوى مع A بينما يبقى الزمن الدوري T ثابتاً تماماً."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "sinusoid",
+          "amplitude": 3,
+          "period": 4,
+          "title": "SHM Displacement x(t) = 3 cos((π/2)t)"
+        },
+        "caption": {
+          "en": "One full cycle from crest to crest equals period T = 4 s, giving frequency f = 0.25 Hz.",
+          "ar": "دورة كاملة من قمة إلى قمة تساوي الزمن الدوري T = 4 s والتردد 0.25 Hz."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>On the Moon (\\(g_{\\text{Moon}} = g/6\\)), a simple pendulum oscillates \\(\\sqrt{6} \\approx 2.45\\times\\) slower (longer period), whereas a mass-spring oscillator keeps the EXACT same period.</p>",
+          "ar": "<p>على سطح القمر يتباطأ البندول البسيط بمقدار \\(\\sqrt{6}\\)، بينما يحتفظ هزاز الكتلة والنابض بنفس الزمن الدوري تماماً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Doubling Amplitude Does NOT Change SHM Period",
+          "ar": "خطأ شائع · مضاعفة السعة لا تغيّر الزمن الدوري"
+        },
+        "body": {
+          "en": "<p>Because stronger restoring force at larger amplitude accelerates the mass proportionally faster, period \\(T\\) is strictly independent of amplitude in ideal SHM.</p>",
+          "ar": "<p>لأن قوة الاسترجاع تزداد طردياً مع الإزاحة فإن الزمن الدوري مستقل تماماً عن السعة في الحركة التوافقية المثالية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Linearizing Pendulum Data to Measure g",
+          "ar": "التمثيل الخطي لبيانات البندول لحساب g"
+        },
+        "body": {
+          "en": "<p>Squaring \\(T = 2\\pi\\sqrt{L/g}\\) gives \\(T^2 = \\frac{4\\pi^2}{g} L\\); plotting \\(T^2\\) versus \\(L\\) yields slope \\(m = 4\\pi^2/g\\), so \\(g = 4\\pi^2 / \\text{slope}\\).</p>",
+          "ar": "<p>بتربيع قانون البندول نحصل على \\(T^2 = (4\\pi^2/g)L\\) ومنه \\(g = 4\\pi^2/\\text{slope}\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Sticky Mass Dropped at Equilibrium vs Turning Point",
+          "ar": "استراتيجية · إسقاط كتلة على هزاز عند الاتزان مقابل الطرف"
+        },
+        "body": {
+          "en": "<p>Dropping clay onto an oscillating block at \\(x = \\pm A\\) (where \\(v=0\\)) leaves amplitude \\(A\\) and energy unchanged while increasing \\(T\\); dropping it at \\(x = 0\\) reduces velocity via momentum conservation, shrinking both energy and amplitude!</p>",
+          "ar": "<p>إسقاط كتلة عند الطرف لا يغير السعة ويزيد الزمن الدوري، أما عند الاتزان فيخفض السرعة والطاقة والسعة معاً.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "SHM State at Key Positions",
+          "ar": "حالة الحركة التوافقية عند المواضع الرئيسة"
+        },
+        "columns": [
+          {
+            "en": "Position",
+            "ar": "الموضع"
+          },
+          {
+            "en": "Velocity |v|",
+            "ar": "السرعة"
+          },
+          {
+            "en": "Acceleration |a|",
+            "ar": "التسارع"
+          },
+          {
+            "en": "Energy Split",
+            "ar": "توزع الطاقة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Equilibrium (x = 0)",
+              "ar": "الاتزان x=0"
+            },
+            {
+              "en": "Maximum (ωA)",
+              "ar": "قصوى"
+            },
+            {
+              "en": "Zero",
+              "ar": "صفر"
+            },
+            {
+              "en": "100% K, 0% U",
+              "ar": "100% حركية"
+            }
+          ],
+          [
+            {
+              "en": "Turning Points (x = ±A)",
+              "ar": "الأطراف ±A"
+            },
+            {
+              "en": "Zero",
+              "ar": "صفر"
+            },
+            {
+              "en": "Maximum (ω²A)",
+              "ar": "قصوى"
+            },
+            {
+              "en": "0% K, 100% U",
+              "ar": "100% وضع"
+            }
+          ],
+          [
+            {
+              "en": "Half Amplitude (x = A/2)",
+              "ar": "نصف السعة"
+            },
+            {
+              "en": "(√3/2) v_max",
+              "ar": "86.6% قصوى"
+            },
+            {
+              "en": "(1/2) a_max",
+              "ar": "نصف الأقصى"
+            },
+            {
+              "en": "75% K, 25% U",
+              "ar": "75% حركية، 25% وضع"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · Spring Maximum Speed",
+          "ar": "مثال محلول 7.1 · أقصى سرعة لهزاز نابضي"
+        },
+        "problem": {
+          "en": "<p>A 0.50 kg block on a \\(k = 200\\,\\text{N/m}\\) spring oscillates with amplitude 0.15 m. Find \\(v_{\\max}\\) and \\(a_{\\max}\\).</p>",
+          "ar": "<p>كتلة 0.50 kg على نابض 200 N/m تتذبذب بسعة 0.15 m. أوجد أقصى سرعة وأقصى تسارع.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\omega = \\sqrt{200/0.50} = 20\\,\\text{rad/s}\\); \\(v_{\\max} = 20(0.15) = 3.0\\,\\text{m/s}\\); \\(a_{\\max} = 400(0.15) = 60\\,\\text{m/s}^2\\).</p>",
+          "ar": "<p>\\(\\omega = 20\\,\\text{rad/s}\\) فتكون \\(v_{\\max} = 3.0\\,\\text{m/s}\\) و\\(a_{\\max} = 60\\,\\text{m/s}^2\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Pendulum Length for 2-Second Period",
+          "ar": "مثال محلول 7.2 · طول بندول زمنه الدوري ثانيتان"
+        },
+        "problem": {
+          "en": "<p>Find the length of a simple pendulum on Earth (\\(g = 9.8\\)) with period \\(T = 2.0\\,\\text{s}\\).</p>",
+          "ar": "<p>أوجد طول بندول بسيط زمنه الدوري ثانيتان على الأرض.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(L = gT^2/(4\\pi^2) = 9.8(4)/(39.48) \\approx 0.99\\,\\text{m}\\).</p>",
+          "ar": "<p>\\(L = gT^2/(4\\pi^2) \\approx 0.99\\,\\text{m}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · Half-Amplitude Energy Partition",
+          "ar": "مثال محلول 7.3 · توزع الطاقة عند نصف السعة"
+        },
+        "problem": {
+          "en": "<p>At \\(x = A/2\\), what fraction of a spring oscillator’s total energy is kinetic?</p>",
+          "ar": "<p>عند \\(x = A/2\\) ما نسبة الطاقة الحركية من الطاقة الكلية؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(U = \\frac{1}{2}k(A/2)^2 = \\frac{1}{4}E \\Rightarrow K = \\frac{3}{4}E = 75\\%\\).</p>",
+          "ar": "<p>طاقة الوضع ربع الطاقة الكلية فتكون الحركية 75%.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · Mass Scaling on Spring",
+          "ar": "مثال محلول 7.4 · أثر مضاعفة الكتلة على الزمن الدوري"
+        },
+        "problem": {
+          "en": "<p>A mass-spring system has period 1.2 s. What is the new period if mass is quadrupled?</p>",
+          "ar": "<p>هزاز نابضي زمنه الدوري 1.2 s. ما زمنه الدوري إذا تضاعفت كتلته 4 مرات؟</p>"
+        },
+        "solution": {
+          "en": "<p>Since \\(T \\propto \\sqrt{m}\\), quadrupling mass doubles period to \\(2.4\\,\\text{s}\\).</p>",
+          "ar": "<p>بما أن \\(T\\propto\\sqrt{m}\\) يتضاعف الزمن الدوري إلى 2.4 s.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does quadrupling a pendulum’s bob mass change its period?",
+          "ar": "كيف يؤثر مضاعفة كتلة كرة البندول 4 مرات في زمنه الدوري؟"
+        },
+        "solution": {
+          "en": "No change—simple pendulum period \\(2\\pi\\sqrt{L/g}\\) is independent of bob mass.",
+          "ar": "لا يتغير أبداً لأن الزمن الدوري للبندول مستقل عن الكتلة."
+        },
+        "hints": [
+          {
+            "en": "Check pendulum period formula.",
+            "ar": "راجع قانون البندول."
+          },
+          {
+            "en": "Does m appear?",
+            "ar": "هل تظهر m في القانون؟"
+          },
+          {
+            "en": "Conclude unchanged.",
+            "ar": "يبقى ثابتاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A spring oscillator completes 20 cycles in 10 s. Find frequency and period.",
+          "ar": "يكمل هزاز 20 دورة في 10 ثوانٍ. أوجد التردد والزمن الدوري."
+        },
+        "solution": {
+          "en": "\\(f = 20/10 = 2.0\\,\\text{Hz}\\) and \\(T = 1/f = 0.50\\,\\text{s}\\).",
+          "ar": "التردد 2.0 Hz والزمن الدوري 0.50 s."
+        },
+        "hints": [
+          {
+            "en": "f = cycles / time.",
+            "ar": "التردد = الدورات ÷ الزمن."
+          },
+          {
+            "en": "T = 1/f.",
+            "ar": "الزمن الدوري مقلوب التردد."
+          },
+          {
+            "en": "Compute 2 Hz and 0.5 s.",
+            "ar": "الناتج 2 Hz و0.5 s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A mass-spring clock runs accurately on Earth. How does its period change on Mars (\\(g/2.6\\))?",
+          "ar": "ساعة نابضية مضبوطة على الأرض. كيف يتغير زمنها الدوري على المريخ؟"
+        },
+        "solution": {
+          "en": "Unchanged—spring period \\(2\\pi\\sqrt{m/k}\\) does not depend on gravitational field \\(g\\).",
+          "ar": "لا يتغير لأن زمن النابض الدوري مستقل عن الجاذبية g."
+        },
+        "hints": [
+          {
+            "en": "Compare Ts vs Tp.",
+            "ar": "قارن قانون النابض بالبندول."
+          },
+          {
+            "en": "Note g is absent from Ts.",
+            "ar": "لاحظ غياب g من قانون النابض."
+          },
+          {
+            "en": "Conclude unchanged.",
+            "ar": "يبقى ثابتاً."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What is the total distance traveled by an oscillator of amplitude 0.25 m during one full period?",
+          "ar": "ما المسافة الكلية التي يقطعها جسم متذبذب سعته 0.25 m خلال دورة كاملة؟"
+        },
+        "solution": {
+          "en": "One complete cycle covers \\(4A = 4(0.25) = 1.00\\,\\text{m}\\) (while net displacement is 0).",
+          "ar": "يقطع الجسم \\(4A = 1.00\\,\\text{m}\\) في الدورة الكاملة."
+        },
+        "hints": [
+          {
+            "en": "Trace +A -> 0 -> -A -> 0 -> +A.",
+            "ar": "تتبع المسار الكامل للدورة."
+          },
+          {
+            "en": "Sum 4 amplitudes.",
+            "ar": "اجمع 4 سعات."
+          },
+          {
+            "en": "Compute 1.00 m.",
+            "ar": "الناتج 1.00 m."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If spring stiffness \\(k\\) is doubled and amplitude stays fixed, how does total energy change?",
+          "ar": "إذا ضوعف ثابت النابض k مع ثبات السعة كيف تتغير الطاقة الكلية؟"
+        },
+        "solution": {
+          "en": "Since \\(E = \\frac{1}{2}kA^2\\), total energy doubles.",
+          "ar": "تتضاعف الطاقة الكلية لأن \\(E = \\frac{1}{2}kA^2\\)."
+        },
+        "hints": [
+          {
+            "en": "Write E = (1/2)kA^2.",
+            "ar": "اكتب قانون الطاقة."
+          },
+          {
+            "en": "Double k with fixed A.",
+            "ar": "ضاعف k وثبّت A."
+          },
+          {
+            "en": "Conclude E doubles.",
+            "ar": "تتضاعف الطاقة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Spring Period",
+              "ar": "الزمن الدوري للنابض"
+            },
+            "value": {
+              "en": "\\(T_s = 2\\pi\\sqrt{m/k}\\)",
+              "ar": "\\(T_s = 2\\pi\\sqrt{m/k}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Pendulum Period",
+              "ar": "الزمن الدوري للبندول"
+            },
+            "value": {
+              "en": "\\(T_p = 2\\pi\\sqrt{L/g}\\)",
+              "ar": "\\(T_p = 2\\pi\\sqrt{L/g}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Total SHM Energy",
+              "ar": "طاقة الهزاز الكلية"
+            },
+            "value": {
+              "en": "\\(E = \\frac{1}{2}kA^2 = \\frac{1}{2}mv_{\\max}^2\\)",
+              "ar": "\\(E = \\frac{1}{2}kA^2\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Restoring Acceleration",
+              "ar": "تسارع الاسترجاع"
+            },
+            "value": {
+              "en": "\\(a = -(k/m)x = -\\omega^2 x\\)",
+              "ar": "\\(a = -\\omega^2 x\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Frequency & Period",
+              "ar": "التردد والزمن الدوري"
+            },
+            "value": {
+              "en": "\\(f = 1/T\\), \\(\\omega = 2\\pi f\\)",
+              "ar": "\\(f = 1/T\\), \\(\\omega = 2\\pi f\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. Fluids (2025 CED)",
+            "chapterId": "apphys1-u8",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "6. Rolling & Ang. Mom.",
+            "chapterId": "apphys1-u6",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics C: Mechanics",
+            "chapterId": "apphyscm-u1",
+            "trackId": "apphyscm"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 7 · Oscillations"
+    ],
+    "enabled": true
+  }
+}

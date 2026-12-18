@@ -1,0 +1,631 @@
+{
+  "id": "apchem-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Chemical Kinetics",
+    "ar": "الحركية الكيميائية"
+  },
+  "railLabel": {
+    "en": "5. Kinetics",
+    "ar": "5. الحركية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Chemistry",
+    "badges": [
+      "Unit 5",
+      "7–9%",
+      "AP Chem"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 5 analyzes differential and integrated rate laws (0th, 1st, 2nd order), constant first-order half-life, collision theory, Arrhenius activation energy, multistep reaction mechanisms, and catalysis.</p>",
+          "ar": "<p>تحلل الوحدة الخامسة قوانين السرعة التفاضلية والمتكاملة (الرتب 0 و1 و2) وعمر النصف الثابت للرتبة الأولى ونظرية التصادم وطاقة التنشيط وآليات التفاعل متعددة الخطوات والتحفيز.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Integrated Rate Laws & Linear Plots",
+          "ar": "تعريف · قوانين السرعة المتكاملة والرسوم الخطية"
+        },
+        "body": {
+          "en": "0th order: \\([A]_t = -kt + [A]_0\\); 1st order: \\(\\ln[A]_t = -kt + \\ln[A]_0\\) with constant \\(t_{1/2} = \\frac{0.693}{k}\\); 2nd order: \\(\\frac{1}{[A]_t} = kt + \\frac{1}{[A]_0}\\).",
+          "ar": "الرتبة صفر: \\([A]_t = -kt + [A]_0\\)؛ الرتبة الأولى: \\(\\ln[A]_t = -kt + \\ln[A]_0\\) بعمر نصف ثابت \\(t_{1/2} = 0.693/k\\)؛ الرتبة الثانية: \\(1/[A]_t = kt + 1/[A]_0\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "First-Order Exponential Decay [A](t) = [A]0 e^(-kt)",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            1.1
+          ],
+          "fns": [
+            {
+              "expr": "Math.exp(-0.35*x)",
+              "color": "#0284c7"
+            }
+          ],
+          "pts": [
+            [
+              0,
+              1
+            ],
+            [
+              1.98,
+              0.5
+            ],
+            [
+              3.96,
+              0.25
+            ],
+            [
+              5.94,
+              0.125
+            ]
+          ]
+        },
+        "caption": {
+          "en": "First-order decay cuts concentration in half every constant interval t1/2 = 0.693 / k.",
+          "ar": "ينخفض التركيز في تفاعل الرتبة الأولى إلى النصف كل فترة زمنية ثابتة t1/2."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A valid multistep mechanism must satisfy two tests: (1) the elementary steps sum to the overall balanced equation, and (2) the rate law derived from the slow (rate-determining) step matches the experimentally observed rate law.</p>",
+          "ar": "<p>يجب أن تحقق آلية التفاعل شرطين: مجموع الخطوات الأولية يساوي المعادلة الكلية، وقانون سرعة الخطوة البطيئة يطابق قانون السرعة التجريبي.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Theorem · Fast Reversible Pre-Equilibrium Substitution",
+          "ar": "مبرهنة · التعويض عند الاتزان السريع المسبق"
+        },
+        "body": {
+          "en": "<p>When an intermediate appears in the slow-step rate law, equate forward and reverse rates of the preceding fast equilibrium to express the intermediate in terms of original reactants.</p>",
+          "ar": "<p>إذا ظهر ناتج وسطي في قانون سرعة الخطوة البطيئة، نساوي سرعتي التفاعل الأمامي والعكسي في خطوة الاتزان السريع السابقة للتعويض عنه بتركيز المتفاعلات الأصلية.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Reaction Order & Energy Profile Lab",
+          "ar": "مختبر رتبة التفاعل ومنحنى طاقة التنشيط"
+        },
+        "canvasId": "apchemU5Canvas",
+        "ariaLabel": {
+          "en": "Interactive kinetics integrated rate law and activation energy explorer",
+          "ar": "مستكشف تفاعلي لقوانين السرعة المتكاملة وطاقة التنشيط"
+        },
+        "dataPanel": {
+          "btnId": "apchemU5DataBtn",
+          "panelId": "apchemU5DataPanel",
+          "descId": "apchemU5DataDesc",
+          "rowsId": "apchemU5DataRows",
+          "caption": {
+            "en": "Reaction order, rate constant k, half-life, and concentration vs time",
+            "ar": "رتبة التفاعل وثابت السرعة وعمر النصف والتركيز مع الزمن"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apchemU5Ord",
+            "label": {
+              "en": "Order (0, 1, 2)",
+              "ar": "الرتبة"
+            },
+            "min": 0,
+            "max": 2,
+            "value": 1,
+            "step": 1,
+            "valueDisplayId": "apchemU5OrdVal",
+            "valueDisplay": "1st Order",
+            "ariaLabel": {
+              "en": "Order (0, 1, 2)",
+              "ar": "الرتبة"
+            }
+          },
+          {
+            "id": "apchemU5K",
+            "label": {
+              "en": "Rate Constant k",
+              "ar": "ثابت السرعة k"
+            },
+            "min": 0.1,
+            "max": 1,
+            "value": 0.35,
+            "step": 0.05,
+            "valueDisplayId": "apchemU5KVal",
+            "valueDisplay": "0.35",
+            "ariaLabel": {
+              "en": "Rate Constant k",
+              "ar": "ثابت السرعة k"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apchemU5Lin",
+            "label": {
+              "en": "Linear Plot",
+              "ar": "الرسم الخطي"
+            },
+            "value": "ln[A] vs t"
+          },
+          {
+            "id": "apchemU5Half",
+            "label": {
+              "en": "First Half-Life",
+              "ar": "عمر النصف الأول"
+            },
+            "value": "1.98 s"
+          },
+          {
+            "id": "apchemU5Units",
+            "label": {
+              "en": "Units of k",
+              "ar": "وحدة k"
+            },
+            "value": "s⁻¹"
+          }
+        ],
+        "note": {
+          "en": "Switch between 0th, 1st, and 2nd order to inspect how decay curvature and half-life dependence change.",
+          "ar": "بدّل بين الرتب 0 و1 و2 لمراقبة تغير انحناء التناقص وعلاقة عمر النصف."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Uncatalyzed vs Catalyzed Reaction Coordinate",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            120
+          ],
+          "fns": [
+            {
+              "expr": "40 + 65*Math.exp(-0.25*(x-5)^2) - 2*x",
+              "color": "#dc2626"
+            },
+            {
+              "expr": "40 + 35*Math.exp(-0.25*(x-5)^2) - 2*x",
+              "color": "#059669"
+            }
+          ]
+        },
+        "caption": {
+          "en": "A catalyst provides an alternative pathway with lower activation energy Ea without changing overall ΔH.",
+          "ar": "يوفر العامل الحفاز مساراً بديلاً بطاقة تنشيط أقل دون تغيير الإنثالبي الكلي للتفاعل."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>A catalyst is consumed in an early elementary step and regenerated in a later step, whereas a reaction intermediate is produced first and consumed later.</p>",
+          "ar": "<p>يُستهلك العامل الحفاز في خطوة مبكرة ويُعاد إنتاجه في خطوة لاحقة، بينما يُنتج الناتج الوسطي أولاً ثم يُستهلك لاحقاً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Stoichiometric Coefficients Are NOT Reaction Orders",
+          "ar": "خطأ شائع · المعاملات الموزونة ليست رتب التفاعل"
+        },
+        "body": {
+          "en": "<p>You may NEVER read reaction orders from the overall balanced equation; orders come only from experimental rate data or directly from an elementary step.</p>",
+          "ar": "<p>لا تستخرج رتب التفاعل أبداً من المعادلة الكلية الموزونة، بل من البيانات التجريبية أو من خطوة أولية صريحة فقط.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Collision Theory · Two Requirements for Effective Collisions",
+          "ar": "نظرية التصادم · شرطا التصادم الفعال"
+        },
+        "body": {
+          "en": "<p>Reactant collisions form products only if colliding particles possess kinetic energy \\(E \\ge E_a\\) AND proper spatial orientation.</p>",
+          "ar": "<p>لا تنتج التصادمات نواتج إلا إذا امتلكت الجسيمات طاقة حركية لا تقل عن طاقة التنشيط واتجاهاً فراغياً مناسباً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Instant Units of k",
+          "ar": "استراتيجية · وحدة ثابت السرعة k فوراً"
+        },
+        "body": {
+          "en": "<p>For overall order \\(n\\), units of \\(k\\) are always \\(\\text{M}^{1-n}\\text{s}^{-1}\\): 0th = \\(\\text{M s}^{-1}\\), 1st = \\(\\text{s}^{-1}\\), 2nd = \\(\\text{M}^{-1}\\text{s}^{-1}\\), 3rd = \\(\\text{M}^{-2}\\text{s}^{-1}\\).</p>",
+          "ar": "<p>للتفاعل من الرتبة الكلية n تكون وحدة k دائماً \\(\\text{M}^{1-n}\\text{s}^{-1}\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Integrated Rate Laws Cheat Sheet",
+          "ar": "ملخص قوانين السرعة المتكاملة"
+        },
+        "columns": [
+          {
+            "en": "Order",
+            "ar": "الرتبة"
+          },
+          {
+            "en": "Linear Plot",
+            "ar": "الرسم الخطي"
+          },
+          {
+            "en": "Slope",
+            "ar": "الميل"
+          },
+          {
+            "en": "Half-Life t1/2",
+            "ar": "عمر النصف"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "0th",
+              "ar": "صفر"
+            },
+            {
+              "en": "[A] vs t",
+              "ar": "[A] مقابل t"
+            },
+            {
+              "en": "-k",
+              "ar": "-k"
+            },
+            {
+              "en": "[A]0 / (2k)",
+              "ar": "[A]0 / (2k)"
+            }
+          ],
+          [
+            {
+              "en": "1st",
+              "ar": "أولى"
+            },
+            {
+              "en": "ln[A] vs t",
+              "ar": "ln[A] مقابل t"
+            },
+            {
+              "en": "-k",
+              "ar": "-k"
+            },
+            {
+              "en": "0.693 / k (constant)",
+              "ar": "0.693 / k ثابت"
+            }
+          ],
+          [
+            {
+              "en": "2nd",
+              "ar": "ثانية"
+            },
+            {
+              "en": "1/[A] vs t",
+              "ar": "1/[A] مقابل t"
+            },
+            {
+              "en": "+k",
+              "ar": "+k"
+            },
+            {
+              "en": "1 / (k[A]0)",
+              "ar": "1 / (k[A]0)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Method of Initial Rates",
+          "ar": "مثال محلول 5.1 · طريقة السرعات الابتدائية"
+        },
+        "problem": {
+          "en": "<p>Doubling \\([A]\\) quadruples rate; doubling \\([B]\\) leaves rate unchanged. Write the rate law and units of \\(k\\).</p>",
+          "ar": "<p>مضاعفة \\([A]\\) تضاعف السرعة 4 مرات ومضاعفة \\([B]\\) لا تغيرها. اكتب قانون السرعة ووحدة k.</p>"
+        },
+        "solution": {
+          "en": "<p>Order in A is 2, order in B is 0 → \\(\\text{Rate} = k[A]^2\\), overall 2nd order, units of \\(k\\) are \\(\\text{M}^{-1}\\text{s}^{-1}\\).</p>",
+          "ar": "<p>الرتبة بالنسبة لـ A هي 2 وبالنسبة لـ B هي 0، لذا \\(\\text{Rate} = k[A]^2\\) ووحدة k هي \\(\\text{M}^{-1}\\text{s}^{-1}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · First-Order Half-Life Decay",
+          "ar": "مثال محلول 5.2 · تناقص الرتبة الأولى بعمر النصف"
+        },
+        "problem": {
+          "en": "<p>A 1st-order reaction has \\(k = 0.0231\\,\\text{min}^{-1}\\). How long does it take for 75% of the reactant to decay?</p>",
+          "ar": "<p>تفاعل رتبة أولى ثابته \\(k = 0.0231\\,\\text{min}^{-1}\\). كم يلزم لاستهلاك 75% من المتفاعل؟</p>"
+        },
+        "solution": {
+          "en": "<p>\\(t_{1/2} = 0.693/0.0231 = 30.0\\,\\text{min}\\). Leaving 25% requires 2 half-lives = 60.0 min.</p>",
+          "ar": "<p>عمر النصف 30 دقيقة، وتبقي 25% يعني فترتي عمر نصف أي 60 دقيقة.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Pre-Equilibrium Mechanism",
+          "ar": "مثال محلول 5.3 · آلية الاتزان السريع المسبق"
+        },
+        "problem": {
+          "en": "<p>Step 1 (fast eq): \\(2\\text{NO} \\rightleftharpoons \\text{N}_2\\text{O}_2\\). Step 2 (slow): \\(\\text{N}_2\\text{O}_2 + \\text{H}_2 \\to \\text{N}_2\\text{O} + \\text{H}_2\\text{O}\\). Derive the rate law.</p>",
+          "ar": "<p>الخطوة 1 سريعة متزنة \\(2\\text{NO} \\rightleftharpoons \\text{N}_2\\text{O}_2\\) والخطوة 2 بطيئة بتفاعلها مع \\(\\text{H}_2\\). اشتق قانون السرعة.</p>"
+        },
+        "solution": {
+          "en": "<p>From Step 2, \\(\\text{Rate} = k_2[\\text{N}_2\\text{O}_2][\\text{H}_2]\\). From Step 1, \\([\\text{N}_2\\text{O}_2] = K_1[\\text{NO}]^2\\) → \\(\\text{Rate} = k_{\\text{obs}}[\\text{NO}]^2[\\text{H}_2]\\).</p>",
+          "ar": "<p>بالتعويض عن الوسيط من الاتزان السريع نحصل على \\(\\text{Rate} = k_{\\text{obs}}[\\text{NO}]^2[\\text{H}_2]\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Second-Order Concentration",
+          "ar": "مثال محلول 5.4 · التركيز في الرتبة الثانية"
+        },
+        "problem": {
+          "en": "<p>For 2nd order with \\(k = 0.50\\,\\text{M}^{-1}\\text{s}^{-1}\\) and \\([A]_0 = 0.20\\,\\text{M}\\), find \\([A]\\) at \\(t = 10\\,\\text{s}\\).</p>",
+          "ar": "<p>لتفاعل رتبة ثانية حيث \\(k = 0.50\\) و\\([A]_0 = 0.20\\,\\text{M}\\) أوجد \\([A]\\) بعد 10 ثوانٍ.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(1/[A]_t = 1/0.20 + (0.50)(10) = 5 + 5 = 10\\,\\text{M}^{-1} \\Rightarrow [A]_t = 0.10\\,\\text{M}\\).</p>",
+          "ar": "<p>\\(1/[A]_t = 5 + 5 = 10\\) ومنه \\([A]_t = 0.10\\,\\text{M}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "If \\(1/[A]\\) vs \\(t\\) is linear with slope \\(+0.040\\,\\text{M}^{-1}\\text{s}^{-1}\\), what is the order and \\(k\\)?",
+          "ar": "إذا كان رسم \\(1/[A]\\) مقابل الزمن خطياً بميل \\(+0.040\\)، فما الرتبة وقيمة k؟"
+        },
+        "solution": {
+          "en": "Linear \\(1/[A]\\) vs \\(t\\) identifies a 2nd-order reaction with \\(k = 0.040\\,\\text{M}^{-1}\\text{s}^{-1}\\).",
+          "ar": "الرسم الخطي لـ \\(1/[A]\\) يدل على رتبة ثانية وثابت سرعة \\(k = 0.040\\,\\text{M}^{-1}\\text{s}^{-1}\\)."
+        },
+        "hints": [
+          {
+            "en": "Match linear plot to order.",
+            "ar": "طابق الرسم الخطي مع الرتبة."
+          },
+          {
+            "en": "Recall slope = +k for 2nd order.",
+            "ar": "تذكر أن الميل يساوي +k للرتبة الثانية."
+          },
+          {
+            "en": "Include proper units.",
+            "ar": "أضف الوحدة الصحيحة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In \\(2\\text{N}_2\\text{O}_5 \\to 4\\text{NO}_2 + \\text{O}_2\\), if \\(\\text{O}_2\\) forms at \\(0.015\\,\\text{M/s}\\), how fast does \\(\\text{NO}_2\\) form?",
+          "ar": "إذا تكوّن الأكسجين بمعدل \\(0.015\\,\\text{M/s}\\) فما معدل تكوّن \\(\\text{NO}_2\\)؟"
+        },
+        "solution": {
+          "en": "By 4:1 stoichiometry, \\(\\Delta[\\text{NO}_2]/\\Delta t = 4(0.015) = 0.060\\,\\text{M/s}\\).",
+          "ar": "بنسبة 4:1 يكون معدل تكوّن \\(\\text{NO}_2\\) هو \\(0.060\\,\\text{M/s}\\)."
+        },
+        "hints": [
+          {
+            "en": "Check coefficient ratio 4:1.",
+            "ar": "تحقق من نسبة المعاملات 4:1."
+          },
+          {
+            "en": "Multiply O2 rate by 4.",
+            "ar": "اضرب معدل O2 في 4."
+          },
+          {
+            "en": "Keep units M/s.",
+            "ar": "حافظ على الوحدة M/s."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does raising temperature sharply increase rate constant \\(k\\)?",
+          "ar": "لماذا يؤدي رفع درجة الحرارة إلى زيادة حادة في ثابت السرعة k؟"
+        },
+        "solution": {
+          "en": "Higher temperature shifts the Maxwell-Boltzmann distribution rightward, greatly increasing the fraction of collisions with energy \\(\\ge E_a\\).",
+          "ar": "يرفع تسخين النظام نسبة الجزيئات التي تمتلك طاقة تصادم أكبر من أو تساوي طاقة التنشيط \\(E_a\\)."
+        },
+        "hints": [
+          {
+            "en": "Invoke Maxwell-Boltzmann curve.",
+            "ar": "استحضر منحنى ماكسويل-بولتزمان."
+          },
+          {
+            "en": "Compare fraction above Ea.",
+            "ar": "قارن الكسر فوق طاقة التنشيط."
+          },
+          {
+            "en": "Mention collision frequency as secondary.",
+            "ar": "اذكر تكرار التصادمات كعامل ثانوي."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A 1st-order isotope has \\(t_{1/2} = 12\\,\\text{h}\\). What fraction remains after 36 h?",
+          "ar": "نظير عمر نصفه 12 ساعة. ما الكسر المتبقي بعد 36 ساعة؟"
+        },
+        "solution": {
+          "en": "36 h is 3 half-lives → \\((1/2)^3 = 1/8 = 12.5\\%\\).",
+          "ar": "36 ساعة تعادل 3 أعمار نصف فيتبقى \\((1/2)^3 = 1/8\\)."
+        },
+        "hints": [
+          {
+            "en": "Divide 36 by 12.",
+            "ar": "اقسم 36 على 12."
+          },
+          {
+            "en": "Raise 1/2 to the 3rd power.",
+            "ar": "ارفع 1/2 للأس 3."
+          },
+          {
+            "en": "Express as 1/8 or 12.5%.",
+            "ar": "اكتب الناتج 1/8 أو 12.5%."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Does a catalyst change the equilibrium constant \\(K\\)? Explain.",
+          "ar": "هل يغيّر العامل الحفاز ثابت الاتزان K؟ فسّر."
+        },
+        "solution": {
+          "en": "No. A catalyst lowers activation energy equally for forward and reverse pathways, speeding both rates equally without altering \\(\\Delta G^\\circ\\) or \\(K\\).",
+          "ar": "لا، لأنه يخفض طاقة التنشيط للتفاعلين الأمامي والعكسي بنفس المقدار دون تغيير \\(\\Delta G^\\circ\\) أو ثابت الاتزان."
+        },
+        "hints": [
+          {
+            "en": "Compare forward and reverse Ea.",
+            "ar": "قارن أثره على طاقة التنشيط الأمامية والعكسية."
+          },
+          {
+            "en": "Recall K depends on Delta G.",
+            "ar": "تذكر أن K يعتمد على طاقة جيبس."
+          },
+          {
+            "en": "Conclude K is unchanged.",
+            "ar": "استنتج ثبات K."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "First-Order Half-Life",
+              "ar": "عمر النصف للرتبة الأولى"
+            },
+            "value": {
+              "en": "\\(t_{1/2} = \\ln 2 / k = 0.693 / k\\)",
+              "ar": "\\(t_{1/2} = 0.693 / k\\) مستقل عن التركيز"
+            }
+          },
+          {
+            "label": {
+              "en": "Arrhenius Equation",
+              "ar": "معادلة أرهينيوس"
+            },
+            "value": {
+              "en": "\\(k = A e^{-E_a / (RT)}\\)",
+              "ar": "\\(k = A e^{-E_a / (RT)}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Intermediate vs Catalyst",
+              "ar": "الوسيط مقابل الحفاز"
+            },
+            "value": {
+              "en": "Intermediate: made then used; Catalyst: used then regenerated",
+              "ar": "الوسيط يُنتج ثم يُستهلك؛ الحفاز يُستهلك ثم يُعاد إنتاجه"
+            }
+          },
+          {
+            "label": {
+              "en": "Units of k",
+              "ar": "وحدات ثابت السرعة"
+            },
+            "value": {
+              "en": "\\(\\text{M}^{1-n}\\text{time}^{-1}\\)",
+              "ar": "\\(\\text{M}^{1-n}\\text{time}^{-1}\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Rate Stoichiometry",
+              "ar": "ترابط سرعات التفاعل"
+            },
+            "value": {
+              "en": "\\(-\\frac{1}{a}\\frac{\\Delta[A]}{\\Delta t} = +\\frac{1}{c}\\frac{\\Delta[C]}{\\Delta t}\\)",
+              "ar": "تتناسب سرعات التغير مع المعاملات الموزونة"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "6. Thermochem",
+            "chapterId": "apchem-u6",
+            "trackId": "apchem"
+          },
+          {
+            "label": "4. Reactions & Stoich",
+            "chapterId": "apchem-u4",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Biology",
+            "chapterId": "apbio-u1",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Physics 2",
+            "chapterId": "apphys2-u1",
+            "trackId": "apphys2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 5 · Kinetics"
+    ],
+    "enabled": true
+  }
+}

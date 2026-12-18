@@ -1,0 +1,607 @@
+{
+  "id": "apphys2-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "Modern Physics: Quantum & Nuclear",
+    "ar": "الفيزياء الحديثة: الكم والنووية"
+  },
+  "railLabel": {
+    "en": "7. Modern Physics (U15)",
+    "ar": "7. الفيزياء الحديثة"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Physics 2",
+    "badges": [
+      "CED Unit 15",
+      "12–15%",
+      "AP Phys 2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>CED Unit 15 covers Planck-Einstein photons, the photoelectric effect (\\(K_{\\max} = hf - \\phi\\)), Compton scattering, de Broglie matter waves, discrete atomic emission/absorption spectra, mass-energy equivalence \\(E=mc^2\\), radioactive decay, and fission/fusion.</p>",
+          "ar": "<p>تغطي الوحدة الخامسة عشرة فوتونات بلانك-أينشتاين والظاهرة الكهروضوئية وتشتت كومبتون وموجات دي برولي والأطياف الذرية وتكافؤ الكتلة والطاقة والانحلال النووي والانشطار والاندماج.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Photoelectric Effect, de Broglie & Mass Defect",
+          "ar": "تعريف · الظاهرة الكهروضوئية وموجات دي برولي ونقص الكتلة"
+        },
+        "body": {
+          "en": "Photon energy \\(E = hf = hc/\\lambda\\) (\\(hc = 1240\\,\\text{eV}\\cdot\\text{nm}\\)). Photoelectric max KE: \\(K_{\\max} = hf - \\phi = e V_{\\text{stop}}\\). Matter wave: \\(\\lambda = h/p = h/(mv)\\). Nuclear energy: \\(E = \\Delta m c^2\\).",
+          "ar": "طاقة الفوتون \\(E = hc/\\lambda\\)، والطاقة الحركية العظمى للإلكترونات \\(K_{\\max} = hf - \\phi = eV_{\\text{stop}}\\)، وطول موجة دي برولي \\(\\lambda = h/p\\)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Photoelectric K_max (eV) vs Frequency f (x10^15 Hz): Slope = h",
+          "xl": [
+            0.4,
+            2
+          ],
+          "yl": [
+            0,
+            6
+          ],
+          "fns": [
+            {
+              "expr": "Math.max(0, 4.14*(x - 0.6))",
+              "color": "#7c3aed"
+            }
+          ],
+          "pts": [
+            [
+              0.6,
+              0
+            ],
+            [
+              1.6,
+              4.14
+            ]
+          ]
+        },
+        "caption": {
+          "en": "All metals yield the exact same slope (Planck’s constant h); x-intercept is threshold frequency f0 = φ/h and y-intercept is -φ.",
+          "ar": "تعطي جميع الفلزات نفس الميل (ثابت بلانك h)، والمقطع السيني هو تردد العتبة f0."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Above threshold frequency \\(f_0\\), raising light INTENSITY increases the NUMBER of emitted photoelectrons (photocurrent) WITHOUT changing \\(K_{\\max}\\) or stopping potential \\(V_{\\text{stop}}\\); only raising FREQUENCY increases \\(K_{\\max}\\).</p>",
+          "ar": "<p>فوق تردد العتبة يؤدي رفع شدة الضوء لزيادة عدد الإلكترونات (التيار) دون تغيير طاقتها العظمى؛ فقط رفع التردد يزيد الطاقة العظمى وجهد الإيقاف.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Nuclear Conservation Laws & Radioactive Half-Life",
+          "ar": "قوانين الحفظ النووية وعمر النصف الإشعاعي"
+        },
+        "body": {
+          "en": "<p>Every nuclear reaction strictly conserves nucleon number \\(A\\) (top), electric charge \\(Z\\) (bottom), momentum, and total mass-energy. Remaining nuclei obey \\(N(t) = N_0 (1/2)^{t/T_{1/2}}\\).</p>",
+          "ar": "<p>تحفظ التفاعلات النووية العدد الكتلي A والعدد الذري Z والزخم والطاقة الكلية، ويتناقص النشاط الإشعاعي وفق \\(N_0 (1/2)^{t/T_{1/2}}\\).</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Photoelectric Effect & Stopping Potential Lab",
+          "ar": "مختبر الظاهرة الكهروضوئية وجهد الإيقاف"
+        },
+        "canvasId": "apphys2U7Canvas",
+        "ariaLabel": {
+          "en": "Interactive AP Physics 2 photoelectric effect wavelength work function and stopping voltage simulator",
+          "ar": "محاكي تفاعلي للظاهرة الكهروضوئية ودالة الشغل وجهد الإيقاف"
+        },
+        "dataPanel": {
+          "btnId": "apphys2U7DataBtn",
+          "panelId": "apphys2U7DataPanel",
+          "descId": "apphys2U7DataDesc",
+          "rowsId": "apphys2U7DataRows",
+          "caption": {
+            "en": "Incident wavelength λ, metal work function φ, photon energy, K_max, and V_stop",
+            "ar": "الطول الموجي الساقط ودالة الشغل وطاقة الفوتون والطاقة العظمى وجهد الإيقاف"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apphys2U7Lam",
+            "label": {
+              "en": "Wavelength λ (nm)",
+              "ar": "الطول الموجي (nm)"
+            },
+            "min": 150,
+            "max": 650,
+            "value": 310,
+            "step": 10,
+            "valueDisplayId": "apphys2U7LamVal",
+            "valueDisplay": "310 nm",
+            "ariaLabel": {
+              "en": "Wavelength λ (nm)",
+              "ar": "الطول الموجي (nm)"
+            }
+          },
+          {
+            "id": "apphys2U7Phi",
+            "label": {
+              "en": "Work Function φ (eV)",
+              "ar": "دالة الشغل φ (eV)"
+            },
+            "min": 1.5,
+            "max": 5,
+            "value": 2.3,
+            "step": 0.1,
+            "valueDisplayId": "apphys2U7PhiVal",
+            "valueDisplay": "2.3 eV",
+            "ariaLabel": {
+              "en": "Work Function φ (eV)",
+              "ar": "دالة الشغل φ (eV)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apphys2U7Eph",
+            "label": {
+              "en": "Photon Energy (eV)",
+              "ar": "طاقة الفوتون"
+            },
+            "value": "4.00 eV"
+          },
+          {
+            "id": "apphys2U7Kmax",
+            "label": {
+              "en": "Max KE (eV)",
+              "ar": "الطاقة الحركية العظمى"
+            },
+            "value": "1.70 eV"
+          },
+          {
+            "id": "apphys2U7Vstop",
+            "label": {
+              "en": "Stopping Potential",
+              "ar": "جهد الإيقاف"
+            },
+            "value": "1.70 V"
+          }
+        ],
+        "note": {
+          "en": "Fast AP shortcut: E(eV) = 1240 / λ(nm)! If E < φ, ZERO electrons escape regardless of laser intensity.",
+          "ar": "اختصار AP السريع: \\(E(\\text{eV}) = 1240/\\lambda(\\text{nm})\\)! وإذا كانت أقل من دالة الشغل لا ينبعث أي إلكترون مهما زادت الشدة."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Hydrogen Energy Levels Magnitude |E_n| = 13.6 / n² (eV)",
+          "bars": [
+            {
+              "label": "n=1 (13.6)",
+              "value": 13.6
+            },
+            {
+              "label": "n=2 (3.40)",
+              "value": 3.4
+            },
+            {
+              "label": "n=3 (1.51)",
+              "value": 1.51
+            },
+            {
+              "label": "n=4 (0.85)",
+              "value": 0.85
+            }
+          ]
+        },
+        "caption": {
+          "en": "Electrons emit a photon of exact energy ΔE = E_high - E_low when dropping between discrete energy levels.",
+          "ar": "تُطلق الذرة فوتوناً بطاقة مساوية تماماً لفرق المستويين عند هبوط الإلكترون."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Compton scattering proves photons carry momentum \\(p = h/\\lambda\\): when an X-ray photon bounces off an electron, the electron gains KE so the scattered photon loses energy and emerges with a LONGER wavelength.</p>",
+          "ar": "<p>يثبت تشتت كومبتون أن للفوتون زخماً \\(h/\\lambda\\)، فعند تصادمه بإلكترون يفقد طاقة ويخرج بطول موجي أطول.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Higher Binding Energy Means LESS Mass (Mass Defect)",
+          "ar": "خطأ شائع · طاقة الربط الأكبر تعني كتلة أصغر (نقص الكتلة)"
+        },
+        "body": {
+          "en": "<p>A bound nucleus ALWAYS has LESS mass than the sum of its separated protons and neutrons! Both fusion (light nuclei → Fe) and fission (heavy nuclei → Fe) move toward higher binding energy per nucleon, converting lost mass into kinetic/gamma energy.</p>",
+          "ar": "<p>كتلة النواة المتماسكة أقل دائماً من مجموع كتل نيوكليوناتها المنفصلة؛ والانشطار والاندماج يحولان نقص الكتلة إلى طاقة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Number of Distinct Emission Lines From Level n",
+          "ar": "عدد خطوط الانبعاث الممكنة من المستوى n"
+        },
+        "body": {
+          "en": "<p>An ensemble of atoms excited to level \\(n\\) can cascade through \\(\\frac{n(n-1)}{2}\\) distinct downward transitions (e.g., from \\(n = 4\\): 6 distinct spectral lines).</p>",
+          "ar": "<p>من المستوى n يمكن صدور \\(n(n-1)/2\\) خطاً طيفياً مميزاً (مثلاً 6 خطوط من المستوى الرابع).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Nuclear Decay Modes Table",
+          "ar": "استراتيجية · جدول أنماط الانحلال النووي"
+        },
+        "body": {
+          "en": "<p>Alpha (\\(^4_2\\text{He}\\)): \\(A-4, Z-2\\); Beta-minus (\\(^0_{-1}e\\)): \\(A\\) same, \\(Z+1\\); Beta-plus (\\(^0_{+1}e\\)): \\(A\\) same, \\(Z-1\\); Gamma (\\(^0_0\\gamma\\)): \\(A, Z\\) unchanged.</p>",
+          "ar": "<p>ألفا ينقص A بـ 4 و Z بـ 2؛ بيتا السالبة ترفع Z بـ 1؛ بيتا الموجبة تنقص Z بـ 1؛ جاما لا تغير A أو Z.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Modern Physics Relations",
+          "ar": "العلاقات الأساسية في الفيزياء الحديثة"
+        },
+        "columns": [
+          {
+            "en": "Phenomenon",
+            "ar": "الظاهرة"
+          },
+          {
+            "en": "Formula",
+            "ar": "المعادلة"
+          },
+          {
+            "en": "Core Evidence",
+            "ar": "الدليل الفيزيائي"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Photoelectric Effect",
+              "ar": "الظاهرة الكهروضوئية"
+            },
+            {
+              "en": "K_max = hf - φ",
+              "ar": "K_max = hf - φ"
+            },
+            {
+              "en": "Particle nature of light (photons)",
+              "ar": "الطبيعة الجسيمية للضوء"
+            }
+          ],
+          [
+            {
+              "en": "de Broglie Diffraction",
+              "ar": "حيود دي برولي"
+            },
+            {
+              "en": "λ = h / (mv)",
+              "ar": "λ = h / (mv)"
+            },
+            {
+              "en": "Wave nature of electrons/matter",
+              "ar": "الطبيعة الموجية للمادة"
+            }
+          ],
+          [
+            {
+              "en": "Mass-Energy",
+              "ar": "الكتلة والطاقة"
+            },
+            {
+              "en": "ΔE = Δm c²",
+              "ar": "ΔE = Δm c²"
+            },
+            {
+              "en": "Nuclear binding & fission/fusion",
+              "ar": "طاقة الربط النووي"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · Photoelectric Stopping Potential",
+          "ar": "مثال محلول 7.1 · حساب جهد الإيقاف الكهروضوئي"
+        },
+        "problem": {
+          "en": "<p>Light of \\(\\lambda = 248\\,\\text{nm}\\) strikes a metal with work function \\(\\phi = 3.2\\,\\text{eV}\\). Find \\(K_{\\max}\\) and \\(V_{\\text{stop}}\\).</p>",
+          "ar": "<p>ضوء 248 nm يسقط على فلز دالة شغله 3.2 eV. أوجد الطاقة العظمى وجهد الإيقاف.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(E = 1240/248 = 5.0\\,\\text{eV} \\Rightarrow K_{\\max} = 5.0 - 3.2 = 1.8\\,\\text{eV} \\Rightarrow V_{\\text{stop}} = 1.8\\,\\text{V}\\).</p>",
+          "ar": "<p>طاقة الفوتون 5.0 eV فتكون الطاقة العظمى 1.8 eV وجهد الإيقاف 1.8 V.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · Atomic Transition Wavelength",
+          "ar": "مثال محلول 7.2 · طول موجة الانتقال الذري"
+        },
+        "problem": {
+          "en": "<p>An electron drops from \\(-1.51\\,\\text{eV}\\) to \\(-3.40\\,\\text{eV}\\). Find the emitted photon’s wavelength.</p>",
+          "ar": "<p>هبط إلكترون من -1.51 إلى -3.40 eV. أوجد طول موجة الفوتون المنبعث.</p>"
+        },
+        "solution": {
+          "en": "<p>\\(\\Delta E = 1.89\\,\\text{eV} \\Rightarrow \\lambda = 1240/1.89 = 656\\,\\text{nm}\\) (red Balmer-alpha line).</p>",
+          "ar": "<p>\\(\\Delta E = 1.89\\,\\text{eV}\\) والطول الموجي 656 nm (الخط الأحمر).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · Beta-Minus Nuclear Equation",
+          "ar": "مثال محلول 7.3 · معادلة انحلال بيتا السالبة"
+        },
+        "problem": {
+          "en": "<p>Complete the decay \\(^{14}_{6}\\text{C} \\to {^A_Z\\text{X}} + {^0_{-1}e} + \\bar{\\nu}_e\\).</p>",
+          "ar": "<p>أكمل معادلة انحلال الكربون-14 بإطلاق جسيم بيتا سالب.</p>"
+        },
+        "solution": {
+          "en": "<p>Conserving \\(A=14\\) and \\(Z = 6 - (-1) = 7\\) yields Nitrogen-14 (\\(^{14}_{7}\\text{N}\\)).</p>",
+          "ar": "<p>بحفظ A=14 و Z=7 ينتج النيتروجين \\(^{14}_{7}\\text{N}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · de Broglie Wavelength Comparison",
+          "ar": "مثال محلول 7.4 · مقارنة موجة دي برولي"
+        },
+        "problem": {
+          "en": "<p>An electron and proton move at the same speed \\(v\\). Which has the longer de Broglie wavelength?</p>",
+          "ar": "<p>إلكترون وبروتون يتحركان بنفس السرعة. أيهما أطول موجة دي برولي؟</p>"
+        },
+        "solution": {
+          "en": "<p>The electron—since \\(\\lambda = h/(mv)\\) is inversely proportional to mass, and the electron is ~1836× lighter.</p>",
+          "ar": "<p>الإلكترون لأن طول موجة دي برولي يتناسب عكسياً مع الكتلة.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Calculate the energy (in eV) of a 400 nm violet photon.",
+          "ar": "احسب طاقة فوتون بنفسجي طوله الموجي 400 nm بوحدة eV."
+        },
+        "solution": {
+          "en": "\\(E = 1240 / 400 = 3.10\\,\\text{eV}\\).",
+          "ar": "\\(E = 1240/400 = 3.10\\,\\text{eV}\\)."
+        },
+        "hints": [
+          {
+            "en": "Use E(eV) = 1240 / λ(nm).",
+            "ar": "استخدم 1240/λ."
+          },
+          {
+            "en": "Divide 1240 by 400.",
+            "ar": "اقسم 1240 على 400."
+          },
+          {
+            "en": "Result 3.10 eV.",
+            "ar": "الناتج 3.10 eV."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In a photoelectric experiment above threshold, doubling light intensity affects \\(K_{\\max}\\) and photocurrent how?",
+          "ar": "في تجربة كهروضوئية فوق العتبة، كيف يؤثر مضاعفة شدة الضوء في الطاقة العظمى والتيار؟"
+        },
+        "solution": {
+          "en": "\\(K_{\\max}\\) stays UNCHANGED (photon energy \\(hf\\) is unchanged), while photocurrent DOUBLES (twice as many photons/sec).",
+          "ar": "تبقى الطاقة العظمى ثابتة بينما يتضاعف التيار الكهروضوئي."
+        },
+        "hints": [
+          {
+            "en": "Intensity = photon rate.",
+            "ar": "الشدة تمثل عدد الفوتونات."
+          },
+          {
+            "en": "Frequency sets Kmax.",
+            "ar": "التردد يحدد الطاقة العظمى."
+          },
+          {
+            "en": "Current doubles, Kmax same.",
+            "ar": "يتضاعف التيار وتثبت الطاقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "\\(^{238}_{92}\\text{U}\\) emits an alpha particle. Identify the daughter nucleus.",
+          "ar": "يطلق اليورانيوم-238 جسيم ألفا. حدد النواة الوليدة."
+        },
+        "solution": {
+          "en": "\\(A = 238 - 4 = 234\\), \\(Z = 92 - 2 = 90\\) → Thorium-234 (\\(^{234}_{90}\\text{Th}\\)).",
+          "ar": "تنقص الكتلة 4 والعدد الذري 2 لينتج الثوريوم \\(^{234}_{90}\\text{Th}\\)."
+        },
+        "hints": [
+          {
+            "en": "Subtract 4 from A.",
+            "ar": "اطرح 4 من A."
+          },
+          {
+            "en": "Subtract 2 from Z.",
+            "ar": "اطرح 2 من Z."
+          },
+          {
+            "en": "Obtain 234-90 Th.",
+            "ar": "الناتج Th-234."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "A radioactive sample has half-life 4 days. What fraction remains after 16 days?",
+          "ar": "عينة مشعة عمر نصفها 4 أيام. ما الكسر المتبقي بعد 16 يوماً؟"
+        },
+        "solution": {
+          "en": "16 days = 4 half-lives → \\((1/2)^4 = 1/16\\) (6.25%).",
+          "ar": "4 أعمار نصف فيتبقى \\((1/2)^4 = 1/16\\)."
+        },
+        "hints": [
+          {
+            "en": "Divide 16 by 4 = 4 half-lives.",
+            "ar": "احسب عدد أعمار النصف: 4."
+          },
+          {
+            "en": "Raise 1/2 to 4th power.",
+            "ar": "ارفع 1/2 للأس 4."
+          },
+          {
+            "en": "Result 1/16.",
+            "ar": "الناتج 1/16."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does an atom only absorb photons matching exact energy-level gaps?",
+          "ar": "لماذا تمتص الذرة فقط فوتونات تطابق تماماً فروق مستويات الطاقة؟"
+        },
+        "solution": {
+          "en": "Bound electron energies are quantized; an electron can only transition to an allowed discrete state by absorbing a single photon with \\(E_{\\text{photon}} = \\Delta E\\).",
+          "ar": "لأن مستويات الطاقة مكمّاة فلا ينتقل الإلكترون إلا بامتصاص فوتون طاقته تطابق فرق المستويين بدقة."
+        },
+        "hints": [
+          {
+            "en": "Recall quantized energy states.",
+            "ar": "تذكر تكميم المستويات."
+          },
+          {
+            "en": "Energy must be conserved exactly.",
+            "ar": "يجب حفظ الطاقة تماماً."
+          },
+          {
+            "en": "Non-matching photons pass unabsorbed.",
+            "ar": "تمر الفوتونات المخالفة دون امتصاص."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Photon Shortcut",
+              "ar": "اختصار طاقة الفوتون"
+            },
+            "value": {
+              "en": "\\(E(\\text{eV}) = 1240 / \\lambda(\\text{nm})\\)",
+              "ar": "\\(E(\\text{eV}) = 1240 / \\lambda(\\text{nm})\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Photoelectric Law",
+              "ar": "معادلة أينشتاين الكهروضوئية"
+            },
+            "value": {
+              "en": "\\(K_{\\max} = hf - \\phi = eV_{\\text{stop}}\\)",
+              "ar": "\\(K_{\\max} = hf - \\phi\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "de Broglie Wave",
+              "ar": "طول موجة دي برولي"
+            },
+            "value": {
+              "en": "\\(\\lambda = h / p = h / (mv)\\)",
+              "ar": "\\(\\lambda = h / p\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Compton Momentum",
+              "ar": "زخم الفوتون"
+            },
+            "value": {
+              "en": "\\(p = E/c = h/\\lambda\\)",
+              "ar": "\\(p = h/\\lambda\\)"
+            }
+          },
+          {
+            "label": {
+              "en": "Radioactive Decay",
+              "ar": "التناقص الإشعاعي"
+            },
+            "value": {
+              "en": "\\(N = N_0 (1/2)^{t/T_{1/2}}\\)",
+              "ar": "\\(N = N_0 (1/2)^{t/T_{1/2}}\\)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "8. AP Lab & FRQ",
+            "chapterId": "apphys2-u8",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "6. Waves & Optics (U14)",
+            "chapterId": "apphys2-u6",
+            "trackId": "apphys2"
+          },
+          {
+            "label": "AP Physics 1",
+            "chapterId": "apphys1-u1",
+            "trackId": "apphys1"
+          },
+          {
+            "label": "AP Physics C: E&M",
+            "chapterId": "apphyscem-u1",
+            "trackId": "apphyscem"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 15 · Modern Physics"
+    ],
+    "enabled": true
+  }
+}

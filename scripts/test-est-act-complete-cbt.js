@@ -37,7 +37,13 @@ const EXPECTED = {
   act2bio: { prep: 200, exams: 760 },
   gmat: { prep: 225, exams: 420 },
   gmatdi: { prep: 200, exams: 400 },
-  gmatvr: { prep: 200, exams: 460 }
+  gmatvr: { prep: 200, exams: 460 },
+  apchem: { prep: 225, exams: 800 },
+  apbio: { prep: 200, exams: 800 },
+  apphys1: { prep: 200, exams: 800 },
+  apphys2: { prep: 200, exams: 800 },
+  apphyscm: { prep: 200, exams: 800 },
+  apphyscem: { prep: 200, exams: 800 }
 };
 
 console.log('Verifying Complete 12-Book EST & ACT CBT & Download Integration...');

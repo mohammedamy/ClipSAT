@@ -106,6 +106,12 @@ function examSystemPrompt(examId){
     precalc:{name:'Pre-Calculus',letters:'A B C D',desc:'High school pre-calculus: trigonometry, unit circle, conic sections, vectors, polar coordinates, exponential/logarithmic functions, rational functions, sequences and series.'},
     appc:{name:'AP Precalculus',letters:'A B C D',desc:'College Board AP Precalculus: polynomial/rational functions, rates of change, exponential/logarithmic functions, sinusoidal functions, polar functions, parametric equations, vectors, matrices.'},
     apstats:{name:'AP Statistics',letters:'A B C D',desc:'College Board AP Statistics, revised five-unit course (May 2027 exam): exploring one-variable data and collecting data, probability, random variables and distributions, inference for proportions, inference for means, regression analysis. Four answer choices per MCQ. NOT assessed: transformations to achieve linearity, combining random variables, the geometric distribution, chi-square goodness of fit, inference for regression slopes.'},
+    apchem:{name:'AP Chemistry',letters:'A B C D',desc:'College Board AP Chemistry (9 CED units): atomic structure & PES, VSEPR & bonding, IMFs & gas laws, stoichiometry & redox, kinetics, thermochemistry, equilibrium & Ksp, acids/bases/buffers, Gibbs free energy & electrochemistry. 60 MCQ + 7 FRQs; scientific/graphing calculator & periodic table allowed.'},
+    apbio:{name:'AP Biology',letters:'A B C D',desc:'College Board AP Biology (8 CED units): chemistry of life, cell structure & water potential, enzymes & cellular energetics, signaling & cell cycle, Mendelian heredity & chi-square, gene expression & operons, natural selection & Hardy-Weinberg, ecology & logistic growth. 60 MCQ + 6 FRQs.'},
+    apphys1:{name:'AP Physics 1 (Algebra-Based)',letters:'A B C D',desc:'College Board AP Physics 1 (revised 2025-2026 8-unit CED including Unit 8 Fluids): kinematics, translational dynamics, work-energy-power, linear momentum, torque & rotational dynamics, rolling & angular momentum, oscillations (SHM), and fluids (buoyancy, continuity, Bernoulli). 40 MCQ + 4 FRQs.'},
+    apphys2:{name:'AP Physics 2 (Algebra-Based)',letters:'A B C D',desc:'College Board AP Physics 2 (revised 2025-2026 CED Units 9-15 + Lab Linearization): thermodynamics, electrostatics, DC & RC circuits, magnetism & electromagnetic induction, geometric optics, wave & physical optics, modern & nuclear physics. 40 MCQ + 4 FRQs.'},
+    apphyscm:{name:'AP Physics C: Mechanics',letters:'A B C D',desc:'College Board AP Physics C: Mechanics (revised 2025-2026 calculus-based CED): differential kinematics, drag differential equations, conservative work & potential wells, continuous center of mass, rotational inertia integrals & parallel-axis theorem, rolling, physical pendulum SHM, gravitation & Shell Theorem. 40 MCQ + 4 FRQs.'},
+    apphyscem:{name:'AP Physics C: Electricity and Magnetism',letters:'A B C D',desc:'College Board AP Physics C: E&M (revised 2025-2026 calculus-based CED): continuous charge integration, Gauss law symmetry, electric potential gradients & conductors, capacitors & dielectrics, RC/RL/LC differential equations, Biot-Savart & Ampere law, Faraday induction & Maxwell equations. 40 MCQ + 4 FRQs.'},
     calculus:{name:'AP Calculus AB/BC',letters:'A B C D',desc:'US College Board exam. Cover: limits, derivatives, integrals, FTC, series (BC).'},
     algebra:{name:'Algebra',letters:'A B C D',desc:'High school algebra: linear equations, quadratics, systems, polynomials, inequalities.'},
     alg2:{name:'Algebra 2',letters:'A B C D',desc:'Algebra 2: complex numbers, polynomials, rational functions, conic sections, logarithms, sequences.'},
@@ -268,7 +274,7 @@ function examSystemPrompt(examId){
 function examRefSheet(viewId){
   var id=String(viewId||'').toLowerCase();
   var isSatEst=/^(sat|est|est2|est2l2|act|act2|act2l2|gmat|gmatdi|gmatvr|geo|algebra|alg2|olympiad)/.test(id);
-  var isScience=/^(est2phys|est2chem|est2bio|act2phys|act2chem|act2bio)/.test(id);
+  var isScience=/^(est2phys|est2chem|est2bio|act2phys|act2chem|act2bio|apchem|apbio|apphys1|apphys2|apphyscm|apphyscem)/.test(id);
   var isCambridge=/^(igcse|edexcel|addmath|aslevel|a2level)/.test(id);
   var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten|satrw|acter|estlw)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);

@@ -311,7 +311,7 @@
       var TRACK_TO_CAT = {
         sat: 'us', satrw: 'us', act: 'us', acter: 'us', act2: 'us', act2l2: 'us', act2phys: 'us', act2chem: 'us', act2bio: 'us', est: 'us', estlw: 'us', est2: 'us', est2l2: 'us', est2phys: 'us', est2chem: 'us', est2bio: 'us', gmat: 'us', gmatdi: 'us', gmatvr: 'us',
         qudrat: 'saudi', qudratv: 'saudi', tahsili: 'saudi', tahphys: 'saudi', tahchem: 'saudi', tahbio: 'saudi', pgat: 'saudi', pgatv: 'saudi', gaten: 'saudi',
-        apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap',
+        apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', apchem: 'ap', apbio: 'ap', apphys1: 'ap', apphys2: 'ap', apphyscm: 'ap', apphyscem: 'ap',
         igcse: 'uk', edexcel: 'uk', addmath: 'uk', aslevel: 'uk', a2level: 'uk',
         ibsl: 'ib', ibhl: 'ib',
         algebra: 'school', alg2: 'school', geo: 'school', precalc: 'school',

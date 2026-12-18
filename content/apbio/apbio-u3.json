@@ -1,0 +1,611 @@
+{
+  "id": "apbio-u3",
+  "chapterNumber": "3",
+  "title": {
+    "en": "Cellular Energetics",
+    "ar": "الطاقة الخلوية (الإنزيمات والتنفس والبناء الضوئي)"
+  },
+  "railLabel": {
+    "en": "3. Energetics",
+    "ar": "3. الطاقة الخلوية"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ap-tag",
+    "badgeClassName": "ap-wt",
+    "trackLabel": "AP Biology",
+    "badges": [
+      "Unit 3",
+      "12–16%",
+      "AP Bio"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Unit 3 connects enzyme kinetics and competitive/allosteric inhibition to metabolic energy capture in photosynthesis (light reactions & Calvin cycle) and cellular respiration (glycolysis, Krebs, ETC, and chemiosmosis).</p>",
+          "ar": "<p>تربط الوحدة الثالثة حركية الإنزيمات والتثبيط التنافسي وغير التنافسي باقتناص الطاقة في البناء الضوئي والتنفس الخلوي والأسموزية الكيميائية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Definition · Enzyme Catalysis & Chemiosmosis",
+          "ar": "تعريف · التحفيز الإنزيمي والأسموزية الكيميائية"
+        },
+        "body": {
+          "en": "Enzymes bind substrates at an active site to lower activation energy \\(E_a\\) without altering \\(\\Delta G\\). Both mitochondria and chloroplasts synthesize ATP via a proton-motive \\(\\text{H}^+\\) gradient driving ATP synthase.",
+          "ar": "ترتبط الإنزيمات بالركيزة لخفض طاقة التنشيط دون تغيير \\(\\Delta G\\)، وتصنع الميتوكوندريا والبلاستيدات ATP عبر تدرج بروتونات \\(\\text{H}^+\\) يشغّل إنزيم ATP synthase."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "plot",
+          "title": "Enzyme Rate vs [Substrate]: Normal vs Competitive Inhibitor",
+          "xl": [
+            0,
+            10
+          ],
+          "yl": [
+            0,
+            11
+          ],
+          "fns": [
+            {
+              "expr": "10*x/(1+x)",
+              "color": "#059669"
+            },
+            {
+              "expr": "10*x/(4+x)",
+              "color": "#dc2626"
+            }
+          ]
+        },
+        "caption": {
+          "en": "A competitive inhibitor raises apparent Km but high [S] still reaches the same Vmax; a noncompetitive inhibitor permanently lowers Vmax.",
+          "ar": "يرفع المثبط التنافسي Km لكنه يبلغ نفس Vmax عند تراكيز ركيزة عالية، بينما يخفض المثبط غير التنافسي Vmax."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>In photosynthesis, light reactions on the thylakoid membrane split \\(\\text{H}_2\\text{O}\\) (releasing \\(\\text{O}_2\\)) to produce ATP and NADPH, which power carbon fixation in the stroma (Calvin cycle).</p>",
+          "ar": "<p>في البناء الضوئي تشطر التفاعلات الضوئية الماء على أغشية الثايلاكويد لإنتاج ATP و NADPH اللازمين لتثبيت الكربون في حلقة كالفن داخل اللحمة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Respiration Coupling · Role of Oxygen & Fermentation",
+          "ar": "اقتران التنفس · دور الأكسجين والتخمر"
+        },
+        "body": {
+          "en": "<p>Oxygen serves as the terminal electron acceptor of the mitochondrial ETC, forming \\(\\text{H}_2\\text{O}\\). Without \\(\\text{O}_2\\), fermentation regenerates \\(\\text{NAD}^+\\) from NADH so glycolysis can keep producing 2 net ATP.</p>",
+          "ar": "<p>يعمل الأكسجين كمستقبل نهائي للإلكترونات مكوناً الماء، وعند غيابه يجدد التخمر \\(\\text{NAD}^+\\) لاستمرار التحلل السكري.</p>"
+        }
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "Interactive Enzyme Kinetics & Inhibition Lab",
+          "ar": "مختبر حركية الإنزيمات والتثبيط التفاعلي"
+        },
+        "canvasId": "apbioU3Canvas",
+        "ariaLabel": {
+          "en": "Interactive Michaelis-Menten enzyme velocity and inhibition lab",
+          "ar": "مختبر تفاعلي لسرعة الإنزيمات والتثبيط التنافسي وغير التنافسي"
+        },
+        "dataPanel": {
+          "btnId": "apbioU3DataBtn",
+          "panelId": "apbioU3DataPanel",
+          "descId": "apbioU3DataDesc",
+          "rowsId": "apbioU3DataRows",
+          "caption": {
+            "en": "Substrate concentration, inhibitor mode, Vmax, and reaction velocity",
+            "ar": "تركيز الركيزة ونوع المثبط والسرعة القصوى وسرعة التفاعل"
+          },
+          "columns": [
+            {
+              "en": "Quantity",
+              "ar": "الكمية العلمية"
+            },
+            {
+              "en": "Live Reading",
+              "ar": "القراءة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "apbioU3Sub",
+            "label": {
+              "en": "[Substrate] (mM)",
+              "ar": "تركيز الركيزة (mM)"
+            },
+            "min": 0.5,
+            "max": 10,
+            "value": 3,
+            "step": 0.5,
+            "valueDisplayId": "apbioU3SubVal",
+            "valueDisplay": "3.0 mM",
+            "ariaLabel": {
+              "en": "[Substrate] (mM)",
+              "ar": "تركيز الركيزة (mM)"
+            }
+          },
+          {
+            "id": "apbioU3Inh",
+            "label": {
+              "en": "Inhibitor (0=None,1=Comp,2=Non)",
+              "ar": "المثبط (0-2)"
+            },
+            "min": 0,
+            "max": 2,
+            "value": 0,
+            "step": 1,
+            "valueDisplayId": "apbioU3InhVal",
+            "valueDisplay": "None",
+            "ariaLabel": {
+              "en": "Inhibitor (0=None,1=Comp,2=Non)",
+              "ar": "المثبط (0-2)"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "apbioU3Vel",
+            "label": {
+              "en": "Reaction Rate v",
+              "ar": "سرعة التفاعل"
+            },
+            "value": "7.50 μmol/s"
+          },
+          {
+            "id": "apbioU3Vmax",
+            "label": {
+              "en": "Effective Vmax",
+              "ar": "السرعة القصوى"
+            },
+            "value": "10.0 μmol/s"
+          },
+          {
+            "id": "apbioU3Km",
+            "label": {
+              "en": "Apparent Km",
+              "ar": "ثابت Km الظاهري"
+            },
+            "value": "1.0 mM"
+          }
+        ],
+        "note": {
+          "en": "Compare inhibitor 1 (competitive—overcome by high [S]) with inhibitor 2 (noncompetitive—lowers Vmax at all [S]).",
+          "ar": "قارن المثبط التنافسي (يمكن التغلب عليه بزيادة الركيزة) مع غير التنافسي (يخفض Vmax دائماً)."
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "bars",
+          "title": "Approximate ATP Yield per Glucose Molecule",
+          "bars": [
+            {
+              "label": "Glycolysis",
+              "value": 2
+            },
+            {
+              "label": "Krebs Cycle",
+              "value": 2
+            },
+            {
+              "label": "Oxidative Phos.",
+              "value": 28
+            }
+          ]
+        },
+        "caption": {
+          "en": "Oxidative phosphorylation via ETC chemiosmosis produces ~90% of aerobic cellular ATP.",
+          "ar": "تنتج الفسفرة التأكسدية عبر الأسموزية الكيميائية نحو 90% من مجمل ATP الهوائي."
+        }
+      },
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>Proton gradients face opposite geometries: mitochondria pump \\(\\text{H}^+\\) FROM matrix TO intermembrane space (low pH in IMS), whereas chloroplasts pump \\(\\text{H}^+\\) FROM stroma INTO the thylakoid lumen (low pH in lumen).</p>",
+          "ar": "<p>تضخ الميتوكوندريا البروتونات من الحشوة إلى الحيز بين الغشائي، بينما تضخها البلاستيدات من اللحمة إلى تجويف الثايلاكويد.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "AP FRQ Pitfall · Purpose of Fermentation Is NOT Making Extra ATP",
+          "ar": "خطأ شائع · هدف التخمر ليس إنتاج ATP إضافي"
+        },
+        "body": {
+          "en": "<p>Fermentation reactions themselves produce ZERO ATP; their sole essential role is oxidizing NADH back to \\(\\text{NAD}^+\\) so glycolysis does not stall.</p>",
+          "ar": "<p>تفاعلات التخمر ذاتها لا تنتج أي ATP؛ هدفها الوحيد إعادة أكسدة NADH إلى \\(\\text{NAD}^+\\) لمنع توقف التحلل السكري.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Uncouplers & Brown Fat Thermogenesis",
+          "ar": "فصل الاقتران وتوليد الحرارة"
+        },
+        "body": {
+          "en": "<p>A proton-leak uncoupler (like DNP or UCP1) allows \\(\\text{H}^+\\) to bypass ATP synthase, collapsing ATP synthesis while ETC oxygen consumption accelerates and energy dissipates as heat.</p>",
+          "ar": "<p>تسمح مواد فصل الاقتران بتسرب البروتونات بعيداً عن ATP synthase فيتوقف إنتاج ATP وتتبدد الطاقة كحرارة.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Track Carbon & Electron Carriers",
+          "ar": "استراتيجية · تتبع الكربون وحاملات الإلكترونات"
+        },
+        "body": {
+          "en": "<p>Respiration uses \\(\\text{NAD}^+ / \\text{FAD}\\) to strip electrons from glucose to \\(\\text{CO}_2\\); Photosynthesis uses \\(\\text{NADP}^+\\) (P for Photosynthesis) to reduce \\(\\text{CO}_2\\) into G3P sugar.</p>",
+          "ar": "<p>يستخدم التنفس \\(\\text{NAD}^+ / \\text{FAD}\\) بينما يستخدم البناء الضوئي \\(\\text{NADP}^+\\).</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Cellular Respiration vs Photosynthesis",
+          "ar": "مقارنة التنفس الخلوي والبناء الضوئي"
+        },
+        "columns": [
+          {
+            "en": "Stage",
+            "ar": "المرحلة"
+          },
+          {
+            "en": "Location",
+            "ar": "الموقع"
+          },
+          {
+            "en": "Key Outputs",
+            "ar": "النواتج الرئيسة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Glycolysis",
+              "ar": "التحلل السكري"
+            },
+            {
+              "en": "Cytosol (all organisms)",
+              "ar": "السيتوسول"
+            },
+            {
+              "en": "2 Pyruvate, 2 ATP, 2 NADH",
+              "ar": "2 بيروفات، 2 ATP، 2 NADH"
+            }
+          ],
+          [
+            {
+              "en": "Citric Acid Cycle",
+              "ar": "حلقة كربس"
+            },
+            {
+              "en": "Mitochondrial Matrix",
+              "ar": "حشوة الميتوكوندريا"
+            },
+            {
+              "en": "CO2, 2 ATP, 6 NADH, 2 FADH2",
+              "ar": "CO2، 2 ATP، 6 NADH، 2 FADH2"
+            }
+          ],
+          [
+            {
+              "en": "Light Reactions",
+              "ar": "التفاعلات الضوئية"
+            },
+            {
+              "en": "Thylakoid Membrane",
+              "ar": "غشاء الثايلاكويد"
+            },
+            {
+              "en": "O2, ATP, NADPH",
+              "ar": "O2، ATP، NADPH"
+            }
+          ],
+          [
+            {
+              "en": "Calvin Cycle",
+              "ar": "حلقة كالفن"
+            },
+            {
+              "en": "Chloroplast Stroma",
+              "ar": "لحمة البلاستيدة"
+            },
+            {
+              "en": "G3P sugar (uses ATP, NADPH)",
+              "ar": "سكر G3P"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.1 · Identifying Inhibitor Type",
+          "ar": "مثال محلول 3.1 · تحديد نوع المثبط الإنزيمي"
+        },
+        "problem": {
+          "en": "<p>Adding compound X lowers enzyme rate at low [S], but excess [S] restores full Vmax. Classify X.</p>",
+          "ar": "<p>إضافة المركب X تخفض السرعة عند تركيز ركيزة منخفض لكن زيادة الركيزة تعيد Vmax كاملة. صنّف X.</p>"
+        },
+        "solution": {
+          "en": "<p>Compound X is a competitive inhibitor competing directly with substrate for the active site.</p>",
+          "ar": "<p>المركب X مثبط تنافسي ينافس الركيزة مباشرة على الموقع النشط.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.2 · Proton Gradient pH Prediction",
+          "ar": "مثال محلول 3.2 · توقع pH التدرج البروتوني"
+        },
+        "problem": {
+          "en": "<p>During active light reactions in chloroplasts, does the thylakoid lumen become more acidic or more basic than the stroma?</p>",
+          "ar": "<p>أثناء التفاعلات الضوئية هل يصبح تجويف الثايلاكويد أكثر حمضية أم قاعدية من اللحمة؟</p>"
+        },
+        "solution": {
+          "en": "<p>More acidic (lower pH): ETC pumps \\(\\text{H}^+\\) into the thylakoid lumen and water splitting releases additional \\(\\text{H}^+\\) there.</p>",
+          "ar": "<p>أكثر حمضية لأن سلسلة نقل الإلكترون تضخ \\(\\text{H}^+\\) إلى التجويف كما يحرره انشطار الماء.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.3 · Respirometer O2 Consumption",
+          "ar": "مثال محلول 3.3 · قياس استهلاك الأكسجين في المسعر التنفسي"
+        },
+        "problem": {
+          "en": "<p>Why is KOH placed in a respirometer measuring germinating pea respiration?</p>",
+          "ar": "<p>لماذا يُوضع KOH في جهاز قياس تنفس البذور النابتة؟</p>"
+        },
+        "solution": {
+          "en": "<p>KOH absorbs evolved \\(\\text{CO}_2\\) gas into solid carbonate so volume decrease directly reflects \\(\\text{O}_2\\) consumed.</p>",
+          "ar": "<p>يمتص KOH غاز \\(\\text{CO}_2\\) المنطلق بحيث يعكس نقص الحجم مباشرة استهلاك الأكسجين.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 3.4 · Cyanide Poisoning Mechanism",
+          "ar": "مثال محلول 3.4 · آلية التسمم بالسيانيد"
+        },
+        "problem": {
+          "en": "<p>Cyanide blocks Complex IV of the ETC. Predict immediate effects on proton gradient and ATP synthesis.</p>",
+          "ar": "<p>يعيق السيانيد المعقد الرابع في سلسلة نقل الإلكترون. توقع أثره على تدرج البروتونات وإنتاج ATP.</p>"
+        },
+        "solution": {
+          "en": "<p>Electron flow halts, proton pumping stops, the \\(\\text{H}^+\\) gradient collapses, and oxidative phosphorylation ceases.</p>",
+          "ar": "<p>يتوقف نقل الإلكترونات وضخ البروتونات فينهار التدرج ويتوقف تصنيع ATP التأكسدي.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Where does the \\(\\text{O}_2\\) released during photosynthesis originate?",
+          "ar": "ما مصدر غاز الأكسجين المنطلق في البناء الضوئي؟"
+        },
+        "solution": {
+          "en": "From the splitting (photolysis) of water molecules at Photosystem II, confirmed using \\(^{18}\\text{O}\\)-labeled water.",
+          "ar": "من انشطار جزيئات الماء في النظام الضوئي الثاني."
+        },
+        "hints": [
+          {
+            "en": "Recall Photosystem II.",
+            "ar": "تذكر النظام الضوئي الثاني."
+          },
+          {
+            "en": "Contrast H2O vs CO2.",
+            "ar": "قارن الماء وثاني أكسيد الكربون."
+          },
+          {
+            "en": "Cite 18O isotope experiment.",
+            "ar": "استشهد بتجربة نظير 18O."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Why does glycolysis support common ancestry across all domains of life?",
+          "ar": "لماذا يدعم التحلل السكري السلف المشترك لجميع الكائنات؟"
+        },
+        "solution": {
+          "en": "Glycolysis uses conserved enzymes in the cytosol without requiring organelles or oxygen, indicating evolution before eukaryotic compartmentalization and atmospheric \\(\\text{O}_2\\).",
+          "ar": "يحدث التحلل السكري بإنزيمات محفوظة في السيتوسول دون عضيات أو أكسجين في جميع الكائنات."
+        },
+        "hints": [
+          {
+            "en": "Note cytosolic location.",
+            "ar": "لاحظ حدوثه في السيتوسول."
+          },
+          {
+            "en": "Note anaerobic nature.",
+            "ar": "لاحظ أنه لا يحتاج أكسجين."
+          },
+          {
+            "en": "Link to early common ancestor.",
+            "ar": "اربطه بالسلف المشترك القديم."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "What happens to ATP synthase if the inner mitochondrial membrane becomes freely permeable to \\(\\text{H}^+\\)?",
+          "ar": "ماذا يحدث لإنتاج ATP إذا أصبح الغشاء الداخلي للميتوكوندريا منفذاً بحرية للبروتونات؟"
+        },
+        "solution": {
+          "en": "Protons diffuse across the lipid bilayer without passing through ATP synthase, eliminating the proton-motive force and halting ATP production.",
+          "ar": "تتسرب البروتونات خارج إنزيم ATP synthase فينهار التدرج ويتوقف إنتاج ATP."
+        },
+        "hints": [
+          {
+            "en": "Check requirement for chemiosmosis.",
+            "ar": "تحقق من شرط الأسموزية الكيميائية."
+          },
+          {
+            "en": "Trace proton bypass.",
+            "ar": "تتبع تسرب البروتونات."
+          },
+          {
+            "en": "Predict ATP drop.",
+            "ar": "توقع توقف ATP."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "How does the Calvin cycle stall immediately in total darkness?",
+          "ar": "لماذا تتوقف حلقة كالفن سريعاً في الظلام التام؟"
+        },
+        "solution": {
+          "en": "Although it does not absorb light directly, the Calvin cycle rapidly depletes ATP and NADPH generated exclusively by the light reactions.",
+          "ar": "لأنها تستهلك سريعاً ATP و NADPH اللذين تنتجهما التفاعلات الضوئية فقط."
+        },
+        "hints": [
+          {
+            "en": "Identify Calvin inputs.",
+            "ar": "حدد مدخلات حلقة كالفن."
+          },
+          {
+            "en": "Link to light-reaction products.",
+            "ar": "اربطها بنواتج التفاعلات الضوئية."
+          },
+          {
+            "en": "Conclude cycle halts.",
+            "ar": "استنتج توقف الحلقة."
+          }
+        ]
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Explain why enzyme activity drops steeply above its optimum temperature.",
+          "ar": "فسّر هبوط نشاط الإنزيم بحدة فوق حرارته المثلى."
+        },
+        "solution": {
+          "en": "Excess thermal kinetic energy disrupts H-bonds and hydrophobic interactions, denaturing the active-site 3D shape so substrate can no longer bind.",
+          "ar": "تؤدي الحرارة المفرطة لتمسخ الشكل ثلاثي الأبعاد للموقع النشط فتعجز الركيزة عن الارتباط."
+        },
+        "hints": [
+          {
+            "en": "Distinguish kinetic rise vs denaturation.",
+            "ar": "ميّز بين زيادة التصادم والتمسخ."
+          },
+          {
+            "en": "Cite active-site deformation.",
+            "ar": "اذكر تغير شكل الموقع النشط."
+          },
+          {
+            "en": "Conclude binding fails.",
+            "ar": "استنتج فشل ارتباط الركيزة."
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "heading": "Key Formulas, Laws & Concept Cards",
+        "items": [
+          {
+            "label": {
+              "en": "Competitive Inhibitor",
+              "ar": "مثبط تنافسي"
+            },
+            "value": {
+              "en": "Binds active site; overcome by raising [substrate]",
+              "ar": "يرتبط بالموقع النشط ويُتغلب عليه بزيادة الركيزة"
+            }
+          },
+          {
+            "label": {
+              "en": "Allosteric / Noncompetitive",
+              "ar": "مثبط غير تنافسي"
+            },
+            "value": {
+              "en": "Binds allosteric site; alters active-site shape, lowers Vmax",
+              "ar": "يرتبط بموقع آخر ويغيّر شكل الموقع النشط ويخفض Vmax"
+            }
+          },
+          {
+            "label": {
+              "en": "Terminal e- Acceptor",
+              "ar": "المستقبل النهائي للإلكترونات"
+            },
+            "value": {
+              "en": "O2 in aerobic ETC → forms H2O",
+              "ar": "الأكسجين O2 في التنفس الهوائي لتكوين الماء"
+            }
+          },
+          {
+            "label": {
+              "en": "Source of O2 in Plants",
+              "ar": "مصدر الأكسجين بالبناء الضوئي"
+            },
+            "value": {
+              "en": "Photolysis of H2O at Photosystem II (not CO2)",
+              "ar": "تحلل الماء في النظام الضوئي الثاني وليس من CO2"
+            }
+          },
+          {
+            "label": {
+              "en": "Universal Pathway",
+              "ar": "المسار الأيضي المشترك"
+            },
+            "value": {
+              "en": "Glycolysis occurs in cytosol of all domains of life",
+              "ar": "يحدث التحلل السكري في سيتوسول جميع الكائنات الحية"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "4. Signaling & Cycle",
+            "chapterId": "apbio-u4",
+            "trackId": "apbio"
+          },
+          {
+            "label": "2. Cells & Ψ",
+            "chapterId": "apbio-u2",
+            "trackId": "apbio"
+          },
+          {
+            "label": "AP Chemistry",
+            "chapterId": "apchem-u1",
+            "trackId": "apchem"
+          },
+          {
+            "label": "AP Statistics",
+            "chapterId": "apstats-ch1",
+            "trackId": "apstats"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Unit 3 · Cellular Energetics"
+    ],
+    "enabled": true
+  }
+}

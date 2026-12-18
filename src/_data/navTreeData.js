@@ -87,6 +87,12 @@ const NAV_TREE_DATA = [
           { id: 'apbc', code: 'AP-BC', en: 'AP Calculus BC', ar: 'تفاضل وتكامل AP BC' },
           { id: 'appc', code: 'AP-PC', en: 'AP Precalculus', ar: 'ما قبل التفاضل AP' },
           { id: 'apstats', code: 'AP-STAT', en: 'AP Statistics', ar: 'الإحصاء المتقدم AP' },
+          { id: 'apchem', code: 'AP-CHEM', en: 'AP Chemistry', ar: 'الكيمياء المتقدمة AP' },
+          { id: 'apbio', code: 'AP-BIO', en: 'AP Biology', ar: 'الأحياء المتقدمة AP' },
+          { id: 'apphys1', code: 'AP-PH1', en: 'AP Physics 1 (Algebra)', ar: 'فيزياء AP 1 (جبري)' },
+          { id: 'apphys2', code: 'AP-PH2', en: 'AP Physics 2 (Algebra)', ar: 'فيزياء AP 2 (جبري)' },
+          { id: 'apphyscm', code: 'AP-PCM', en: 'AP Physics C: Mechanics', ar: 'فيزياء AP C: الميكانيكا' },
+          { id: 'apphyscem', code: 'AP-PCEM', en: 'AP Physics C: E&M', ar: 'فيزياء AP C: الكهرباء والمغناطيسية' },
         ],
       },
       {
