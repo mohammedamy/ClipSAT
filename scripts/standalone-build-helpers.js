@@ -221,7 +221,7 @@ function transformModuleSource(name, src) {
 }
 
 function getStandaloneTailScripts(srcDir) {
-  const files = ['offline-worksheet-print.js', 'device-ux.js', 'tv-dpad-nav.js'];
+  const files = ['offline-worksheet-print.js', 'device-ux.js', 'tv-dpad-nav.js', 'lesson-chunk-pager.js'];
   const chunks = files.map((fn) => fs.readFileSync(path.join(srcDir, 'scripts', 'standalone', fn), 'utf8'));
   chunks.push(
     '(function(){' +

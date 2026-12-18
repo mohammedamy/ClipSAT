@@ -563,9 +563,10 @@
       }
     });
 
-    var spacer = navWrap.querySelector('.spacer');
-    if (spacer) navWrap.insertBefore(bar, spacer);
-    else navWrap.appendChild(bar);
+    /* Secondary rail BELOW the primary bar so Brand + #dmToggle + #i18n-toggle-btn never overflow the overscan-safe zone */
+    var headerEl = navWrap.closest ? navWrap.closest('header.site') : null;
+    if (headerEl && headerEl.parentNode) headerEl.parentNode.insertBefore(bar, headerEl.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
   }
 
   function _initDeviceUx() {

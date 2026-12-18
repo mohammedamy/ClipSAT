@@ -110,7 +110,8 @@
       if (hdr) {
         var hcs = window.getComputedStyle ? window.getComputedStyle(hdr) : null;
         if (hcs && (hcs.position === 'fixed' || hcs.position === 'sticky') && hcs.display !== 'none') {
-          topIn = Math.max(8, Math.min(96, Math.round(hdr.getBoundingClientRect().bottom)));
+          /* offsetHeight: stable even if the header slides off-screen while scrolling */
+          topIn = Math.max(8, Math.min(96, Math.round(hdr.offsetHeight)));
         }
       }
       return { top: topIn, bottom: vh - 8, height: Math.max(200, vh - topIn - 8) };
@@ -172,31 +173,11 @@
     }
   }
 
-  /* ── TV Screen-by-Screen Pager & Horizontal Lesson Progress Bar ── */
+  /* ── TV lesson progress: top #csReadingProgress ONLY. The bottom #cs-tv-screen-pager was removed. ── */
   function _ensureTvScreenPager() {
-    if (!_isTvMode() || !document.body) return null;
-    var pager = document.getElementById('cs-tv-screen-pager');
-    if (pager) return pager;
-    pager = document.createElement('div');
-    pager.id = 'cs-tv-screen-pager';
-    pager.className = 'cs-tv-screen-pager no-print';
-    pager.setAttribute('aria-label', _isArRtl() ? 'التقدم في الدرس والتنقل شاشة بشاشة' : 'Lesson progress and screen-by-screen navigation');
-    pager.innerHTML = [
-      '<button type="button" id="cs-tv-page-prev" class="cs-tv-page-btn" title="' + (_isArRtl() ? 'الشاشة السابقة (Page Up)' : 'Previous Screen (Page Up)') + '" aria-label="' + (_isArRtl() ? 'الشاشة السابقة' : 'Previous screen') + '">▲</button>',
-      '<div class="cs-tv-mini-prog" aria-hidden="true">',
-      '  <div class="cs-tv-mini-track"><div id="cs-tv-mini-fill" class="cs-tv-mini-fill"></div></div>',
-      '  <span id="cs-tv-mini-pct" class="cs-tv-mini-pct">0%</span>',
-      '</div>',
-      '<button type="button" id="cs-tv-page-next" class="cs-tv-page-btn" title="' + (_isArRtl() ? 'الشاشة التالية (Page Down)' : 'Next Screen (Page Down)') + '" aria-label="' + (_isArRtl() ? 'الشاشة التالية' : 'Next screen') + '">▼</button>'
-    ].join('');
-    pager.querySelector('#cs-tv-page-prev').addEventListener('click', function () {
-      _pageTvScreen(-1);
-    });
-    pager.querySelector('#cs-tv-page-next').addEventListener('click', function () {
-      _pageTvScreen(1);
-    });
-    document.body.appendChild(pager);
-    return pager;
+    var stale = document.getElementById('cs-tv-screen-pager');
+    if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+    return null;
   }
 
   function _updateTvLessonProgress() {
@@ -251,6 +232,74 @@
     }
   }
 
+  /* ── Chunk-by-chunk pagination ──
+     Lesson chunks = direct children of the active .chapter. Consecutive chunks are greedily packed into
+     one viewport screen (headings stay glued to the block that follows). A block taller than a screen
+     is split only at its own boundaries (viewport steps), never mid-way through other blocks. */
+  function _computeChunkStops(bounds) {
+    var chapter = document.querySelector('main[data-chapter-route="1"] .chapter.ch-active, .chapter.ch-active');
+    if (!chapter) return null;
+    var base = window.scrollY || (document.scrollingElement && document.scrollingElement.scrollTop) || 0;
+    var avail = bounds.height - 8;
+    var kids = Array.prototype.slice.call(chapter.children).filter(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.height > 2 && window.getComputedStyle(el).display !== 'none';
+    });
+    if (!kids.length) return null;
+    var rects = kids.map(function (el) {
+      var r = el.getBoundingClientRect();
+      return { top: r.top + base, bottom: r.bottom + base, head: /^H[1-6]$/.test(el.tagName) || el.classList.contains('chead') };
+    });
+    var stops = [];
+    var start = rects[0].top;
+    var i = 0;
+    stops.push(start);
+    while (i < rects.length) {
+      var r = rects[i];
+      if (r.bottom - start > avail) {
+        if (r.top > start + 4) {
+          // block does not fit with the previous ones: start a new screen at this block
+          start = r.top;
+          stops.push(start);
+        }
+        // oversize block: advance in viewport steps until its bottom is reached
+        while (rects[i].bottom - start > avail) {
+          start += avail;
+          stops.push(start);
+        }
+        i++;
+        continue;
+      }
+      // glue heading to the following block
+      if (r.head && i + 1 < rects.length && rects[i + 1].bottom - start > avail && r.top > start + 4) {
+        start = r.top;
+        stops.push(start);
+        continue;
+      }
+      i++;
+    }
+    return stops.map(function (t) { return Math.max(0, Math.round(t - bounds.top + 8)); });
+  }
+
+  function _nextChunkStop(delta, curTop, bounds, maxScroll) {
+    var stops = _computeChunkStops(bounds);
+    if (!stops || !stops.length) return null;
+    var best = null;
+    var i;
+    if (delta > 0) {
+      for (i = 0; i < stops.length; i++) {
+        if (stops[i] > curTop + 6) { best = stops[i]; break; }
+      }
+      if (best === null) best = maxScroll;
+    } else {
+      for (i = stops.length - 1; i >= 0; i--) {
+        if (stops[i] < curTop - 6) { best = stops[i]; break; }
+      }
+      if (best === null) best = 0;
+    }
+    return Math.max(0, Math.min(maxScroll, best));
+  }
+
   function _pageTvScreen(deltaScreens, explicitHost) {
     var scope = _getActiveScopeRoot();
     var host = explicitHost || _getScrollHost(scope);
@@ -267,6 +316,10 @@
 
     var step = Math.max(180, Math.round(bounds.height * 0.88));
     var nextTop = Math.max(0, Math.min(maxScroll, curTop + deltaScreens * step));
+    if (isDoc) {
+      var chunkTop = _nextChunkStop(deltaScreens, curTop, bounds, maxScroll);
+      if (chunkTop !== null) nextTop = chunkTop;
+    }
     if (Math.abs(nextTop - curTop) < 4) return false;
 
     if (isDoc) {

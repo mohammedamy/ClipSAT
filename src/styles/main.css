@@ -29510,3 +29510,134 @@ body.dark #cs-gradebook-modal textarea {
 
 
 
+
+
+/* ============================================================================
+   CS-SCREEN v1 — final authoritative layer (loads last; supersedes earlier
+   header.site / .dm-toggle / #i18n-toggle-btn / lesson-typography overrides).
+   Token sheet (Day / Night): surface, elevated, ink, muted ink, primary, secondary, border.
+   ========================================================================== */
+:root {
+  --cs-surface: #F3F6FA;
+  --cs-elevated: #FFFFFF;
+  --cs-ink: #0F172A;
+  --cs-ink-muted: #475569;       /* 7.2:1 on --cs-surface */
+  --cs-primary: #3730A3;         /* deep indigo, 9.5:1 on white */
+  --cs-secondary: #0E7490;       /* ocean teal, 5.4:1 on white */
+  --cs-border: #CBD5E1;
+  --cs-ok: #047857;
+  --cs-warn: #92400E;
+  --paper: var(--cs-surface);
+  --paper-2: #E8EEF6;
+  --line: var(--cs-border);
+  --grid: #E2E8F0;
+  --serif-body: var(--sans);
+  --serif-display: var(--sans);
+  --cs-ar: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+body.dark {
+  --cs-surface: #0B1020;
+  --cs-elevated: #151C32;
+  --cs-ink: #F1F5F9;
+  --cs-ink-muted: #A8B6CC;       /* 8.6:1 on --cs-surface */
+  --cs-primary: #A5B4FC;
+  --cs-secondary: #22D3EE;
+  --cs-border: #2B3656;
+  --cs-ok: #34D399;
+  --cs-warn: #FBBF24;
+  --paper: #0B0E14;
+  --line: #2B3656;
+}
+body.hc, body.dark.hc {
+  --cs-ink-muted: var(--cs-ink);
+  --cs-border: currentColor;
+}
+.rtl .chapter, [dir="rtl"] .chapter { font-family: var(--cs-ar); }
+
+/* Lesson screens: crisp sans, clear hierarchy, distinct hint/title/math */
+.chapter { font-family: var(--sans); color: var(--cs-ink); line-height: 1.7; }
+.chapter h1, .chapter h2, .chapter h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.01em; color: var(--cs-ink); }
+.chapter h3 { border-inline-start: 4px solid var(--cs-secondary); padding-inline-start: 10px; }
+.chapter p, .chapter li { color: var(--cs-ink); }
+.chapter .callout, .chapter .fcard, .chapter .explorer, .chapter .we-card {
+  background: var(--cs-elevated);
+  border-color: var(--cs-border);
+}
+.chapter .callout .lab { color: var(--cs-primary); font-weight: 800; text-transform: none; letter-spacing: 0; }
+.hint-tier-sum, .cs-hint-tier-lbl { color: var(--cs-secondary); font-weight: 800; text-transform: none; letter-spacing: 0; font-family: var(--sans); }
+.cs-hint-body { color: var(--cs-ink); border-inline-start: 3px solid var(--cs-secondary); padding-inline-start: 10px; }
+.chapter .mono, .chapter .badge { color: var(--cs-ink-muted); }
+
+/* KaTeX: crisp weight, generous leading, no shrink, bidi-safe in RTL prose */
+.katex { font-size: 1.1em; line-height: 1.45; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; color: inherit; }
+.katex-display { font-size: 1.12em; margin: 0.9em 0; line-height: 1.6; }
+.katex-display > .katex { font-size: 1em; }
+.katex .mfrac, .katex .sqrt, .katex .mop.op-limits { padding-block: 0.08em; }
+[dir="rtl"] .katex, .rtl .katex, [dir="rtl"] .katex-display, .rtl .katex-display { direction: ltr; unicode-bidi: isolate; }
+.katex .mord, .katex .mbin, .katex .mrel, .katex .mop { font-weight: 500; }
+
+/* Header toggles: ONE predictable cascade (desktop, tablet, mobile; EN + AR) */
+header.site { position: sticky; top: 0; z-index: 1000; overflow: visible; }
+header.site .wrap.nav { min-width: 0; flex-wrap: nowrap; }
+header.site .brand { min-width: 0; flex: 0 1 auto; }
+header.site .brand .site-logo-img { display: block; width: auto; height: 36px; min-width: 32px; object-fit: contain; overflow: visible; }
+header.site .nav-links { min-width: 0; flex: 0 1 auto; }
+header.site .nav .dm-toggle,
+header.site #dmToggle,
+header.site #i18n-toggle-btn {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  margin-block: 0;
+  margin-inline: 0 6px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.5px solid var(--cs-border);
+  background: var(--cs-elevated);
+  color: var(--cs-ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+header.site .nav #dmToggle { margin-inline-start: auto; }
+header.site .nav #i18n-toggle-btn { width: auto; padding-inline: 12px; font-size: 14px; font-weight: 700; white-space: nowrap; gap: 4px; }
+header.site .nav .dm-toggle:hover { border-color: var(--cs-primary); background: var(--cs-elevated); }
+header.site .nav .dm-toggle:focus-visible { outline: 3px solid var(--cs-secondary); outline-offset: 2px; }
+body.dark header.site .nav .dm-toggle { background: var(--cs-elevated); border-color: #475569; color: var(--cs-ink); }
+body.hc header.site .nav .dm-toggle { border-color: currentColor; border-width: 2px; }
+header.site .nav .dm-toggle:last-of-type { margin-inline-end: 0; }
+@media (max-width: 767px) {
+  header.site .nav .dm-toggle, header.site #dmToggle, header.site #i18n-toggle-btn { min-width: 44px; height: 44px; }
+  header.site .nav #i18n-toggle-btn { padding-inline: 10px; font-size: 13px; }
+  header.site .brand .name { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* CS-SCREEN v1 — explorers & tables fit one screen: canvas + controls side by side on wide
+   viewports, compact stack on phones. No mid-interaction scrolling. */
+.chapter .explorer { --cs-hdr: 130px; max-height: calc(100dvh - var(--cs-hdr)); display: flex; flex-direction: column; min-height: 0; }
+.chapter .explorer .ex-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; min-height: 0; overflow: auto; }
+.chapter .explorer .ex-canvas { min-height: 0; min-width: 0; }
+.chapter .explorer .canvas-wrap { max-height: calc(100dvh - var(--cs-hdr) - 120px); aspect-ratio: 1 / 1; margin-inline: auto; }
+.chapter .explorer .canvas-wrap canvas { max-width: 100%; max-height: 100%; width: 100%; height: auto; }
+.chapter .explorer .ex-controls { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.chapter .explorer .ctrl input[type=range] { width: 100%; min-height: 28px; }
+.chapter .explorer .ex-data-panel:not([hidden]) { max-height: 30dvh; overflow: auto; }
+@media (max-width: 700px) {
+  .chapter .explorer .ex-body { grid-template-columns: 1fr; gap: 8px; }
+  .chapter .explorer .canvas-wrap { aspect-ratio: 4 / 3; max-height: 34dvh; }
+  .chapter .explorer .readout .readrow { padding-block: 4px; }
+}
+.chapter table { max-width: 100%; font-size: clamp(0.82rem, 1.6vw, 1rem); }
+.chapter .table-wrap, .chapter .tbl-wrap { max-height: calc(100dvh - 150px); overflow: auto; }
+
+/* a11y: category-count chips on the home filter bar — 4.13:1 in Night mode, raise to >= 4.5:1 */
+body.dark .cat-count { color: #CBD5E1; }
