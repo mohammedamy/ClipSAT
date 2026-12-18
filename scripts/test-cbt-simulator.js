@@ -203,6 +203,30 @@ it('Supports openCustomCBT across all quiz/exam generators and Android zero-scro
   assert.ok(ktBridge.includes('fun setImmersiveMode(enabled: Boolean)'), 'ClipSATJsBridge.kt must expose setImmersiveMode');
 });
 
+it('Delivers Colorful Cosmic-Arena CBT UI + TV Screen-by-Screen Pager, Horizontal Progress Bar & Touch-Free Remote UX', () => {
+  assert.ok(cbtContent.includes('_syncCBTArenaHud'), '17-mock-exam-mode.js must mount _syncCBTArenaHud progress bar');
+  assert.ok(cbtContent.includes('cbt-arena-progress') && cbtContent.includes('cbt-arena-prog-fill'), '17-mock-exam-mode.js must render neon progress pill');
+  assert.ok(cbtContent.includes('cbt-choices-wide-2x2') && cbtContent.includes('data-choice-idx='), '17-mock-exam-mode.js must render color-coded choice indices & wide 2x2 grid');
+  assert.ok(cbtContent.includes('mock-choice-check') && cbtContent.includes('is-selected'), '17-mock-exam-mode.js must toggle semantic is-selected & checkmark badge');
+  assert.ok(cbtContent.includes('__csCbtArenaKeysBound'), '17-mock-exam-mode.js must support keyboard/remote A-E & 1-5 choice selection');
+
+  const mainCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf8');
+  assert.ok(mainCss.includes('.mock-choice-row[data-choice-idx="0"] .mock-choice-let'), 'main.css must style color-coded letter badge A (pink)');
+  assert.ok(mainCss.includes('.mock-choice-row[data-choice-idx="1"] .mock-choice-let'), 'main.css must style color-coded letter badge B (cyan)');
+  assert.ok(mainCss.includes('.mock-choice-row[data-choice-idx="2"] .mock-choice-let'), 'main.css must style color-coded letter badge C (gold)');
+  assert.ok(mainCss.includes('.mock-choice-row[data-choice-idx="3"] .mock-choice-let'), 'main.css must style color-coded letter badge D (amber)');
+
+  const tvNav = fs.readFileSync(path.join(__dirname, '..', 'src', 'scripts', 'standalone', 'tv-dpad-nav.js'), 'utf8');
+  assert.ok(tvNav.includes('function _pageTvScreen'), 'tv-dpad-nav.js must implement screen-by-screen viewport paging');
+  assert.ok(tvNav.includes('function _updateTvLessonProgress'), 'tv-dpad-nav.js must update horizontal lesson progress bar');
+  assert.ok(tvNav.includes('function _openTvSelectPicker'), 'tv-dpad-nav.js must provide touch-free D-pad <select> picker');
+  assert.ok(tvNav.includes('function _openTvOsk'), 'tv-dpad-nav.js must provide touch-free on-screen D-pad keypad');
+  assert.ok(tvNav.includes('function _enterCanvasMode'), 'tv-dpad-nav.js must provide touch-free D-pad canvas crosshair mode');
+
+  const devCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'standalone-devices.css'), 'utf8');
+  assert.ok(devCss.includes('html.device-tv #csReadingProgress.cs-tv-prog-visible'), 'standalone-devices.css must enable small horizontal lesson progress bar on TV');
+});
+
 console.log(`\n── CBT Simulator Tests Summary: ${passed} passed, ${failed} failed ──`);
 if (failed > 0) process.exit(1);
 console.log('✅ All CBT Simulator unit tests passed successfully!\n');

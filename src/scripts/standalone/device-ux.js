@@ -94,7 +94,7 @@
     modal.setAttribute('aria-label', 'About ClipSAT & Offline Privacy');
     modal.innerHTML = [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.0</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.1</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 55 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -147,7 +147,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.0</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.1</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -357,19 +357,22 @@
     }
 
     var hd = sheet.querySelector('#cs-mtracks-heading');
-    if (hd) hd.textContent = ar ? '📚 جميع المسارات (58)' : '📚 All Tracks (58)';
+    if (hd) hd.textContent = ar ? '📚 جميع المسارات (55)' : '📚 All Tracks (55)';
     sheet.setAttribute('aria-label', ar ? 'اختيار المسار' : 'Select Track');
     var flt = sheet.querySelector('#cs-mtracks-filter');
     if (flt) {
       flt.value = '';
       filterQuery = '';
-      flt.setAttribute('placeholder', ar ? 'ابحث في المسارات… (مثل SAT أو ACT أو قدرات)' : 'Filter 58 tracks… (e.g. SAT, ACT, EST)');
+      flt.setAttribute('placeholder', ar ? 'ابحث في المسارات… (مثل SAT أو ACT أو قدرات)' : 'Filter 55 tracks… (e.g. SAT, ACT, AP)');
     }
     var ts = document.getElementById('cs-mobile-tools-sheet');
     if (ts) ts.classList.remove('show');
     renderList();
     sheet.classList.add('show');
     if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    if (_profile.formFactor === 'tv' && window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function') {
+      setTimeout(function () { window.CSTvNav.focusFirstInScope(); }, 40);
+    }
   }
 
   /* ── Mount Mobile 4-Tab Bottom Navigation Bar (Home · Tracks · Tools · Progress) ── */
@@ -503,6 +506,68 @@
     document.body.appendChild(rail);
   }
 
+  /* ── Mount TV Top-Bar Study Tools (100% Remote + Optional Mouse/Keyboard, Zero Touch Needed) ── */
+  function _mountTvTopBarTools() {
+    if (_profile.formFactor !== 'tv' || !document.body) return;
+    if (document.getElementById('cs-tv-top-tools')) return;
+    var navWrap = document.querySelector('header.site .nav');
+    if (!navWrap) return;
+    var ar = _isAr();
+    var trk = window.CLIPSAT_TRACK || 'home';
+    var bar = document.createElement('div');
+    bar.id = 'cs-tv-top-tools';
+    bar.className = 'cs-tv-top-tools no-print';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', ar ? 'أدوات التلفاز' : 'TV study toolbar');
+    bar.innerHTML = [
+      '<button type="button" class="cs-tv-tool-pill' + (trk === 'home' ? ' is-active' : '') + '" data-tv-act="home">🏠 <span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill' + (trk !== 'home' ? ' is-active' : '') + '" data-tv-act="tracks">📚 <span>' + (ar ? 'المسارات' : 'Tracks') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="formulas">📐 <span>' + (ar ? 'القوانين' : 'Formulas') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="glossary">📖 <span>' + (ar ? 'القاموس' : 'Glossary') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="calc">🧮 <span>' + (ar ? 'الحاسبة' : 'Calc') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="progress">📊 <span>' + (ar ? 'التقدم' : 'Progress') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="mistakes">📋 <span>' + (ar ? 'الأخطاء' : 'Mistakes') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="privacy">🛡️ <span>' + (ar ? 'الخصوصية' : 'Privacy') + '</span></button>'
+    ].join('');
+
+    bar.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-tv-act]');
+      if (!btn) return;
+      var act = btn.getAttribute('data-tv-act');
+      if (act === 'home') {
+        _closeMobileSheets();
+        if (trk === 'home' && typeof window.__csCloseAndroidHomeSub === 'function') {
+          window.__csCloseAndroidHomeSub();
+        } else if (window.showView) {
+          window.showView('home');
+        } else {
+          window.location.href = ar ? '/ar/' : '/';
+        }
+      } else if (act === 'tracks') {
+        _openTracksPickerSheet();
+      } else if (act === 'formulas' && window.openFormulaModal) {
+        window.openFormulaModal();
+      } else if (act === 'glossary' && window.openGlossaryModal) {
+        window.openGlossaryModal();
+      } else if (act === 'calc' && window.toggleFloatingCalc) {
+        window.toggleFloatingCalc();
+      } else if (act === 'progress' && window.openProgress) {
+        window.openProgress();
+      } else if (act === 'mistakes' && window.openMistakes) {
+        window.openMistakes();
+      } else if (act === 'privacy' && window.openAboutPrivacyModal) {
+        window.openAboutPrivacyModal();
+      }
+      if (window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function' && act !== 'home' && act !== 'tracks') {
+        setTimeout(function () { window.CSTvNav.focusFirstInScope(); }, 80);
+      }
+    });
+
+    var spacer = navWrap.querySelector('.spacer');
+    if (spacer) navWrap.insertBefore(bar, spacer);
+    else navWrap.appendChild(bar);
+  }
+
   function _initDeviceUx() {
     if (!window.STANDALONE_ANDROID) return;
     if (_profile.formFactor === 'tv' && document.body) {
@@ -510,9 +575,15 @@
         document.body.classList.add('dark');
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      var brand = document.querySelector('header.site .brand');
+      if (brand && !brand.hasAttribute('tabindex')) {
+        brand.setAttribute('tabindex', '0');
+        brand.setAttribute('role', 'button');
+      }
     }
     _mountMobileBottomNav();
     _mountTabletRail();
+    _mountTvTopBarTools();
 
     document.addEventListener('click', function (e) {
       var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;

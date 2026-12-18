@@ -68,7 +68,8 @@ html.device-mobile body {
 }
 html.standalone-android #cs-study-banners-fold,
 html.standalone-android #cs-study-chrome-mount,
-html.standalone-android #csReadingProgress,
+html.standalone-android:not(.device-tv) #csReadingProgress,
+html.standalone-android.device-tv #csReadingProgress:not(.cs-tv-prog-visible),
 html.standalone-android #cs-tablet-split-companion,
 html.standalone-android #fsb-toggle,
 html.standalone-android #fc-toggle-btn,
@@ -598,9 +599,293 @@ html.device-tv #cbt-scratchpad-btn,
 html.device-tv .tg-print,
 html.device-tv .cq-print-btn,
 html.device-tv #cs-ows-print-btn,
+html.device-tv [onclick*="window.print"],
 html.device-tv .cs-diag-report-actions [onclick*="print"],
 html.device-tv .dl-grid {
   display: none !important;
+}
+
+/* ── TV Very Small Horizontal Lesson Content Progress Bar ── */
+html.device-tv #csReadingProgress.cs-tv-prog-visible {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 4px !important;
+  z-index: 96500 !important;
+  background: rgba(148, 163, 184, 0.2) !important;
+  pointer-events: none !important;
+}
+html.device-tv #csReadingProgress.cs-tv-prog-visible #csReadingProgressBar {
+  height: 100% !important;
+  background: linear-gradient(90deg, #22d3ee 0%, #a855f7 52%, #facc15 100%) !important;
+  box-shadow: 0 1px 8px rgba(34, 211, 238, 0.55) !important;
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ── TV Top-Bar Study Toolbar & Non-Touch Screen Pager / Pickers / Remote Keypad ── */
+.cs-tv-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 14px;
+  flex-wrap: nowrap;
+}
+.cs-tv-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.78);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-tv-tool-pill.is-active {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-color: rgba(196, 181, 253, 0.7);
+  color: #ffffff;
+}
+
+/* Tiny Corner Horizontal Lesson Progress & Screen-Step Controls */
+.cs-tv-screen-pager {
+  position: fixed;
+  bottom: max(16px, 2vh);
+  inset-inline-end: max(22px, 2vw);
+  z-index: 9400;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  color: #f8fafc;
+}
+.cs-tv-screen-pager.show {
+  display: inline-flex;
+}
+.cs-tv-page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.92);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cs-tv-page-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.cs-tv-mini-prog {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cs-tv-mini-track {
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+.cs-tv-mini-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee 0%, #a855f7 55%, #facc15 100%);
+  transition: width 180ms ease-out;
+}
+.cs-tv-mini-pct {
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+  min-width: 34px;
+  text-align: end;
+}
+
+.cs-tv-pill-done {
+  margin-inline-start: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #6ee7b7;
+  background: #10b981;
+  color: #022c22;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* TV D-Pad <select> Option Picker Modal */
+.cs-tv-select-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99920;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 22, 0.78);
+  padding: 24px;
+}
+.cs-tv-select-overlay.show {
+  display: flex;
+}
+.cs-tv-select-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #161f35;
+  border: 2px solid rgba(148, 163, 184, 0.36);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.cs-tv-select-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  font-size: 1.15rem;
+}
+.cs-tv-sel-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.cs-tv-select-list {
+  padding: 12px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cs-tv-sel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.cs-tv-sel-opt.is-selected {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+.cs-tv-sel-chk {
+  font-weight: 900;
+  color: #38bdf8;
+}
+
+/* TV On-Screen D-Pad Keypad (#cs-tv-osk) */
+.cs-tv-osk {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99930;
+  display: none;
+  justify-content: center;
+  padding: 12px 28px max(18px, 2.5vh);
+  background: linear-gradient(180deg, rgba(6, 10, 24, 0) 0%, rgba(6, 10, 24, 0.86) 24%);
+}
+.cs-tv-osk.show {
+  display: flex;
+}
+.cs-tv-osk-card {
+  width: 100%;
+  max-width: 920px;
+  border-radius: 20px;
+  padding: 14px 18px;
+  background: #141c30;
+  border: 2px solid rgba(56, 189, 248, 0.48);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+}
+.cs-tv-osk-card.is-num {
+  max-width: 720px;
+}
+.cs-tv-osk-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cs-tv-osk-lbl {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.cs-tv-osk-preview {
+  flex: 1;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #fde047;
+  font-size: 1.12rem;
+  font-weight: 800;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-tv-osk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+.cs-tv-osk-key {
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cs-tv-osk-key.is-wide {
+  grid-column: span 2;
+}
+.cs-tv-osk-key.is-act {
+  background: #334155;
+  color: #fde68a;
+}
+.cs-tv-osk-key.is-done {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  border-color: #6ee7b7;
+  color: #022c22;
 }
 
 /* Unmistakable D-Pad Focus Ring & Slider Adjust Mode */
@@ -1619,27 +1904,35 @@ html.standalone-android #mock-exam-overlay.show {
   z-index: 10050 !important;
   display: flex !important;
   flex-direction: column !important;
-  background: var(--paper, #f8fafc) !important;
+  background-color: #1b0538 !important;
+  background-image:
+    radial-gradient(110% 80% at 50% -6%, rgba(147, 51, 234, 0.48) 0%, rgba(88, 28, 135, 0.22) 46%, transparent 78%),
+    linear-gradient(180deg, #2b0a57 0%, #1c053b 54%, #120329 100%) !important;
+  color: #f8fafc !important;
   overflow: hidden !important;
   padding: 0 !important;
 }
 
-/* Minimal single-row 42px immersive header */
+/* Minimal single-row 42px immersive Cosmic Arena header */
 html.standalone-android #mock-exam-header {
   flex: 0 0 auto !important;
-  min-height: 40px !important;
-  padding: calc(4px + var(--safe-top)) calc(8px + var(--safe-right)) 4px calc(8px + var(--safe-left)) !important;
+  min-height: 42px !important;
+  padding: calc(4px + var(--safe-top)) calc(10px + var(--safe-right)) 4px calc(10px + var(--safe-left)) !important;
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
   flex-wrap: nowrap !important;
-  background: linear-gradient(135deg, #0f172a, #1e3a8a) !important;
+  background: linear-gradient(90deg, rgba(24, 5, 52, 0.96) 0%, rgba(52, 14, 108, 0.96) 50%, rgba(24, 5, 52, 0.96) 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2) !important;
+  border-bottom: 1px solid rgba(216, 180, 254, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(7, 2, 20, 0.42) !important;
   z-index: 20 !important;
 }
 html.standalone-android #mock-exam-title {
   margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
   font-size: 0.85rem !important;
   display: flex !important;
   align-items: center !important;
@@ -1650,16 +1943,23 @@ html.standalone-android #mock-exam-title {
 html.standalone-android .cbt-and-qpill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  gap: 6px;
+  padding: 4px 12px;
   min-height: 32px;
+  max-width: min(56vw, 560px);
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(232, 121, 249, 0.55);
+  background: rgba(18, 4, 42, 0.72);
   color: #ffffff;
   font-size: 0.84rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+  white-space: nowrap;
+}
+html.standalone-android .cbt-and-qpill-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 html.standalone-android .cbt-and-qpill-sub {
@@ -1673,11 +1973,33 @@ html.standalone-android #mock-exam-timer {
   margin: 0 auto !important;
   font-size: 0.84rem !important;
   font-weight: 800 !important;
-  padding: 3px 9px !important;
+  padding: 4px 12px !important;
   border-radius: 999px !important;
-  background: rgba(15, 23, 42, 0.35) !important;
+  background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #f59e0b 100%) !important;
+  color: #1b0638 !important;
+  border: 1px solid rgba(254, 249, 195, 0.78) !important;
   white-space: nowrap !important;
   letter-spacing: 0.02em;
+}
+html.standalone-android #mock-exam-timer.is-practice-timer {
+  background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 100%) !important;
+  color: #051c2c !important;
+  border-color: rgba(186, 230, 253, 0.78) !important;
+}
+html.standalone-android #mock-exam-timer.is-low-time {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(254, 205, 211, 0.82) !important;
+}
+html.standalone-android .cbt-arena-progress {
+  padding: 5px calc(10px + var(--safe-right)) 2px calc(10px + var(--safe-left));
+  gap: 8px;
+}
+html.standalone-android .cbt-arena-prog-pill {
+  height: 18px;
+}
+html.standalone-android .cbt-arena-prog-txt {
+  font-size: 0.7rem;
 }
 html.standalone-android #mock-exam-header .mock-tools-wrap {
   margin: 0 !important;
@@ -1725,13 +2047,13 @@ html.standalone-android .cbt-more-menu {
   position: absolute;
   top: calc(100% + 6px);
   inset-inline-end: 0;
-  min-width: 190px;
+  min-width: 196px;
   padding: 6px;
-  border-radius: 12px;
-  background: var(--panel, #ffffff);
-  color: var(--ink, #0f172a);
-  border: 1px solid var(--line, #cbd5e1);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+  border-radius: 14px;
+  background: #240a4f;
+  color: #f8fafc;
+  border: 1.5px solid rgba(192, 132, 252, 0.52);
+  box-shadow: 0 16px 36px rgba(6, 2, 18, 0.65);
   z-index: 60;
   flex-direction: column;
   gap: 4px;
@@ -1746,9 +2068,9 @@ html.standalone-android .cbt-more-item {
   gap: 8px;
   padding: 9px 12px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
-  color: var(--ink, #0f172a);
+  color: #f8fafc;
   font-size: 0.86rem;
   font-weight: 700;
   text-align: start;
@@ -1756,7 +2078,7 @@ html.standalone-android .cbt-more-item {
 }
 html.standalone-android .cbt-more-item:active,
 html.standalone-android .cbt-more-item:hover {
-  background: var(--paper-2, #f1f5f9);
+  background: rgba(168, 85, 247, 0.28);
 }
 html.standalone-android .cbt-more-lang {
   padding: 6px 4px 2px;
@@ -1780,13 +2102,13 @@ html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body {
   width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
-  padding: 6px calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left)) !important;
+  padding: 8px calc(12px + var(--safe-right)) 8px calc(12px + var(--safe-left)) !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
+  align-items: center !important;
+  justify-content: center !important;
   box-sizing: border-box !important;
-  background: var(--panel, #ffffff) !important;
+  background: transparent !important;
 }
 /* Review & Results screens scroll vertically as normal */
 html.standalone-android #mock-exam-overlay.cbt-review-mode #mock-exam-body,
@@ -1799,22 +2121,39 @@ html.standalone-android #mock-exam-overlay.cbt-results-mode #mock-exam-body {
   display: block !important;
 }
 
-/* Clean full-area question card */
+/* Clean framed Cosmic Arena question card — wraps question + choices snugly */
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q {
-  margin: 0 auto !important;
-  padding: 4px 2px !important;
+  margin: auto !important;
+  padding: 18px 18px !important;
   width: 100% !important;
-  max-width: 960px !important;
-  height: 100% !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
+  max-width: 1040px !important;
+  height: auto !important;
+  max-height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
+  box-shadow: 0 18px 44px rgba(6, 2, 18, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-q {
+  max-width: 1340px !important;
+  padding: 28px 36px !important;
+  border-radius: 24px !important;
+}
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-q-main {
+  gap: 20px !important;
+}
+html.standalone-android.device-mobile #mock-exam-overlay.cbt-active-q .mock-q-main {
+  gap: 14px !important;
+}
+html.standalone-android.device-mobile #mock-exam-overlay.cbt-active-q .mock-choices-list {
+  gap: 10px !important;
+}
+html.standalone-android.device-mobile #mock-exam-overlay.cbt-active-q .mock-choice-row {
+  min-height: 52px !important;
+  padding: 10px 14px !important;
+  border-radius: 999px !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
   justify-content: flex-start !important;
@@ -1880,13 +2219,13 @@ html.standalone-android #mock-exam-overlay table.cs-stack-table {
   margin: 0 auto !important;
   table-layout: auto !important;
   border-collapse: collapse !important;
-  border: 1px solid var(--border, #cbd5e1) !important;
-  border-radius: 8px !important;
+  border: 1px solid rgba(192, 132, 252, 0.42) !important;
+  border-radius: 10px !important;
   overflow: hidden !important;
   font-size: 0.84rem !important;
   line-height: 1.28 !important;
-  background: var(--panel, #ffffff) !important;
-  color: var(--ink, #0f172a) !important;
+  background: #1d0a42 !important;
+  color: #f8fafc !important;
 }
 html.standalone-android #mock-exam-overlay table > thead {
   display: table-header-group !important;
@@ -1913,7 +2252,9 @@ html.standalone-android #mock-exam-overlay table th,
 html.standalone-android #mock-exam-overlay table td {
   display: table-cell !important;
   padding: 5px 8px !important;
-  border: 1px solid var(--border, #cbd5e1) !important;
+  border: 1px solid rgba(192, 132, 252, 0.28) !important;
+  color: #f8fafc !important;
+  background: #1d0a42 !important;
   text-align: center !important;
   vertical-align: middle !important;
   white-space: normal !important;
@@ -1931,32 +2272,32 @@ html.standalone-android #mock-exam-overlay table td::before {
   display: none !important;
 }
 html.standalone-android #mock-exam-overlay table th {
-  background: #1e3a6e !important;
+  background: linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(216, 180, 254, 0.35) !important;
 }
 html.standalone-android #mock-exam-overlay table tbody tr:nth-child(even) td {
-  background: var(--paper-2, #f8fafc) !important;
+  background: #271056 !important;
 }
 html.standalone-android body.dark #mock-exam-overlay table,
 html.standalone-android body.dark #mock-exam-overlay table.exam-table,
 html.standalone-android body.dark #mock-exam-overlay table.mfig-table,
 html.standalone-android body.dark #mock-exam-overlay table.cs-cbt-tbl {
-  background: #0f172a !important;
-  color: #f1f5f9 !important;
-  border-color: #334155 !important;
+  background: #1d0a42 !important;
+  color: #f8fafc !important;
+  border-color: rgba(192, 132, 252, 0.42) !important;
 }
 html.standalone-android body.dark #mock-exam-overlay table th {
-  background: #1e3a8a !important;
+  background: linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%) !important;
   color: #ffffff !important;
-  border-color: #334155 !important;
+  border-color: rgba(216, 180, 254, 0.35) !important;
 }
 html.standalone-android body.dark #mock-exam-overlay table td {
-  border-color: #334155 !important;
+  border-color: rgba(192, 132, 252, 0.28) !important;
 }
 html.standalone-android body.dark #mock-exam-overlay table tbody tr:nth-child(even) td {
-  background: #172033 !important;
+  background: #271056 !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] table {
   font-size: 0.79rem !important;
@@ -1991,7 +2332,8 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure {
   min-height: 0 !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure svg.mfig-svg,
-html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure img {
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure img,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mq-fig img {
   width: auto !important;
   max-width: 100% !important;
   height: auto !important;
@@ -1999,16 +2341,20 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure img {
   object-fit: contain !important;
   margin: 0 auto !important;
   display: block !important;
-  border-radius: 10px !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+  background: #f8fafc !important;
+  padding: 6px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.5) !important;
+  box-shadow: 0 6px 18px rgba(7, 2, 20, 0.35) !important;
+  box-sizing: border-box !important;
 }
 
-/* Question text: crisp, readable, zero horizontal overflow */
+/* Question text: crisp white on royal-plum CBT card, zero horizontal overflow */
 html.standalone-android #mock-exam-overlay.cbt-active-q .mq-text {
-  font-size: 0.98rem !important;
+  font-size: 0.99rem !important;
   line-height: 1.5 !important;
   margin: 0 !important;
-  color: var(--ink, #0f172a) !important;
+  color: #f8fafc !important;
   overflow-wrap: break-word !important;
   word-break: normal !important;
 }
@@ -2040,21 +2386,29 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list {
   gap: 7px !important;
   width: 100% !important;
 }
-html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-grid-2x2 {
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-grid-2x2,
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 8px !important;
+  gap: 10px !important;
+}
+@media (min-width: 820px) {
+  html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-wrap {
   min-width: 0 !important;
   width: 100% !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-row {
-  padding: 10px 12px !important;
+  padding: 9px 13px !important;
   min-height: 44px !important;
-  gap: 8px !important;
-  border-radius: 10px !important;
-  font-size: 0.94rem !important;
+  gap: 10px !important;
+  border-radius: 16px !important;
+  font-size: 0.95rem !important;
   line-height: 1.38 !important;
   box-sizing: border-box !important;
   width: 100% !important;
@@ -2062,15 +2416,39 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-row {
   overflow-wrap: break-word !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-row input[type="radio"] {
-  width: 18px !important;
-  height: 18px !important;
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
   margin: 0 !important;
-  flex-shrink: 0 !important;
-  accent-color: #2563eb;
+  pointer-events: none !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-let {
   flex-shrink: 0 !important;
-  font-size: 0.92rem !important;
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 0.88rem !important;
+}
+@media (min-width: 820px) {
+  html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-row {
+    padding: 0 !important;
+    border-radius: 14px !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-let {
+    width: 48px !important;
+    height: auto !important;
+    min-height: 100% !important;
+    border-radius: 0 !important;
+    font-size: 1.08rem !important;
+  }
+  html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-text {
+    padding: 10px 14px !important;
+  }
+  html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-check {
+    margin-inline-end: 12px !important;
+  }
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-text {
   min-width: 0 !important;
@@ -2152,12 +2530,12 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"
   font-size: 0.82rem !important;
 }
 
-/* Minimal single-row 46px footer */
+/* Minimal single-row 48px Cosmic Arena footer */
 html.standalone-android #mock-exam-footer {
   flex: 0 0 auto !important;
-  padding: 5px calc(10px + var(--safe-right)) calc(5px + var(--safe-bottom) + var(--ime-bottom)) calc(10px + var(--safe-left)) !important;
-  border-top: 1px solid var(--line, #e2e8f0) !important;
-  background: var(--panel, #ffffff) !important;
+  padding: 6px calc(12px + var(--safe-right)) calc(6px + var(--safe-bottom) + var(--ime-bottom)) calc(12px + var(--safe-left)) !important;
+  border-top: 1px solid rgba(216, 180, 254, 0.22) !important;
+  background: linear-gradient(90deg, rgba(18, 4, 40, 0.97) 0%, rgba(36, 9, 76, 0.97) 50%, rgba(18, 4, 40, 0.97) 100%) !important;
   z-index: 15 !important;
 }
 html.standalone-android .cbt-and-footer-nav {
@@ -2168,65 +2546,86 @@ html.standalone-android .cbt-and-footer-nav {
   width: 100% !important;
 }
 html.standalone-android .cbt-and-footer-nav .cbt-nav-btn {
-  min-height: 38px !important;
-  padding: 7px 14px !important;
+  min-height: 40px !important;
+  padding: 8px 16px !important;
   font-size: 0.86rem !important;
-  font-weight: 700 !important;
-  border-radius: 10px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
   flex: 1 1 0;
-  max-width: 165px;
+  max-width: 195px;
   justify-content: center;
 }
 html.standalone-android .cbt-and-footer-nav .cbt-and-check {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: #eff6ff !important;
-  color: #1d4ed8 !important;
-  border-color: #93c5fd !important;
+  background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%) !important;
+  color: #041d2e !important;
+  border-color: rgba(186, 230, 253, 0.78) !important;
 }
 
-/* Tablet & Google TV typography upgrades inside CBT */
+/* Tablet & Google TV typography & 2x2 Arena upgrades inside CBT */
 html.standalone-android.device-tablet #mock-exam-overlay.cbt-active-q .mq-text {
   font-size: 1.08rem !important;
   line-height: 1.56 !important;
 }
 html.standalone-android.device-tablet #mock-exam-overlay.cbt-active-q .mock-choice-row {
   font-size: 1.02rem !important;
-  padding: 12px 15px !important;
-  min-height: 48px !important;
+  min-height: 52px !important;
+}
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q #mock-exam-body {
+  max-width: min(1380px, 95vw) !important;
 }
 html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mq-text {
-  font-size: 1.32rem !important;
-  line-height: 1.5 !important;
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  text-align: center;
+  line-height: 1.48 !important;
 }
 html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choice-row {
-  font-size: 1.2rem !important;
-  padding: 14px 18px !important;
-  min-height: 54px !important;
+  font-size: 1.32rem !important;
+  min-height: 86px !important;
+}
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 {
+  gap: 16px !important;
+}
+html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-let {
+  width: 76px !important;
+  font-size: 1.55rem !important;
 }
 
-/* Dark mode polish for Android CBT */
-html.standalone-android body.dark #mock-exam-overlay.cbt-active-q #mock-exam-body,
+/* Keep Android CBT body &card Cosmic-Violet in both Day and Dark themes */
+html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body {
+  background: transparent !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q {
+  background: linear-gradient(180deg, rgba(40, 12, 86, 0.95) 0%, rgba(23, 6, 52, 0.97) 100%) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.52) !important;
+  border-radius: 18px !important;
+  color: #f8fafc !important;
+}
+html.standalone-android body.dark #mock-exam-overlay.cbt-active-q #mock-exam-body {
+  background: transparent !important;
+}
 html.standalone-android body.dark #mock-exam-footer {
-  background: #0f172a !important;
-  border-color: #1e293b !important;
+  background: linear-gradient(90deg, rgba(16, 4, 38, 0.98) 0%, rgba(34, 8, 72, 0.98) 50%, rgba(16, 4, 38, 0.98) 100%) !important;
+  border-color: rgba(216, 180, 254, 0.22) !important;
 }
 html.standalone-android body.dark .cbt-more-menu {
-  background: #1e293b !important;
-  border-color: #334155 !important;
+  background: #240a4f !important;
+  border-color: rgba(192, 132, 252, 0.52) !important;
   color: #f8fafc !important;
 }
 html.standalone-android body.dark .cbt-more-item {
   color: #f8fafc !important;
 }
 html.standalone-android body.dark .cbt-more-item:hover {
-  background: #334155 !important;
+  background: rgba(168, 85, 247, 0.28) !important;
 }
 html.standalone-android body.dark .cbt-and-footer-nav .cbt-and-check {
-  background: rgba(59, 130, 246, 0.2) !important;
-  color: #93c5fd !important;
-  border-color: rgba(147, 197, 253, 0.45) !important;
+  background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%) !important;
+  color: #041d2e !important;
+  border-color: rgba(186, 230, 253, 0.78) !important;
 }
 
 /* Android WebView Explicit Hints & Solutions Contrast Lock (Day · Night · HC) */

@@ -1895,7 +1895,9 @@ function _buildGP(cfg,box){
   var hud=document.createElement('div');hud.className='ix-gp-hud';hud.textContent='(0, 0)';
   wrap.appendChild(canvas);wrap.appendChild(hud);box.appendChild(wrap);
 
-  var hint=document.createElement('div');hint.className='ix-gp-hint';hint.textContent=_t('ix.gp.hint');
+  var isTvGp=typeof document!=='undefined'&&document.documentElement&&document.documentElement.classList&&document.documentElement.classList.contains('device-tv');
+  var hint=document.createElement('div');hint.className='ix-gp-hint';
+  hint.textContent=isTvGp?(_ixIsAr()?'اضغط OK على الشبكة لتحريك المؤشر بالأسهم وتحديد النقاط (أو انقر بالفأرة).':'Press OK on the grid to move the crosshair with D-Pad & plot points (or click with mouse).'):_t('ix.gp.hint');
   box.appendChild(hint);
 
   // Controls row

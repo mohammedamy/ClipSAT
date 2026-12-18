@@ -1299,6 +1299,10 @@
       overlay.classList.toggle('cbt-review-mode', mode === 'review');
       overlay.classList.toggle('cbt-results-mode', mode === 'results');
     }
+    var progHud = document.getElementById('cbt-arena-progress');
+    if (progHud && mode !== 'active') {
+      progHud.style.display = 'none';
+    }
     if (window.STANDALONE_ANDROID) {
       try {
         if (window.ClipSATNative && typeof window.ClipSATNative.setImmersiveMode === 'function') {
@@ -1360,8 +1364,10 @@
     var availW = body.clientWidth;
     if (!availH || !availW) return;
 
-    // Adaptive 2x2 choice grid when all choices are short
+    // Adaptive 2x2 choice grid: on landscape/tablet/TV (>=640px) use 2x2 for concise/moderate choices;
+    // on portrait mobile (<640px) default to the iconic 1-column Neon Pill Stack unless vertical space overflows!
     var chList = card.querySelector('.mock-choices-list');
+    var canShort2x2 = false;
     if (chList) {
       chList.classList.remove('cbt-choices-grid-2x2');
       var choiceTexts = chList.querySelectorAll('.mock-choice-text');
@@ -1370,12 +1376,13 @@
         for (var ci = 0; ci < choiceTexts.length; ci++) {
           var ct = choiceTexts[ci];
           var plain = (ct.textContent || '').replace(/\s+/g, ' ').trim();
-          if (plain.length > 22 || ct.querySelector('table, svg, br, .katex-display')) {
+          if (plain.length > 26 || ct.querySelector('table, svg, br, .katex-display')) {
             allShort = false;
             break;
           }
         }
-        if (allShort) chList.classList.add('cbt-choices-grid-2x2');
+        canShort2x2 = allShort;
+        if (allShort && availW >= 640) chList.classList.add('cbt-choices-grid-2x2');
       }
     }
 
@@ -1409,6 +1416,10 @@
     // Progressive vertical fit so standard questions + tables fit 100% on one screen with zero scrolling
     function overflowsY() {
       return body.scrollHeight > body.clientHeight + 2;
+    }
+
+    if (overflowsY() && canShort2x2 && chList && !chList.classList.contains('cbt-choices-grid-2x2')) {
+      chList.classList.add('cbt-choices-grid-2x2');
     }
 
     var cbtTables = card.querySelectorAll('table');
@@ -1619,8 +1630,12 @@
     var titleEl = document.getElementById('mock-exam-title');
     if (titleEl && _paper) {
       if (isAndroid) {
+        var isWideAnd = Boolean(typeof document !== 'undefined' && document.documentElement && document.documentElement.classList && (document.documentElement.classList.contains('device-tv') || document.documentElement.classList.contains('device-tablet')));
+        var qTxt = isWideAnd
+          ? ((ar ? ('س' + (_curIdx + 1) + ' من ' + _pool.length) : ('Q' + (_curIdx + 1) + ' of ' + _pool.length)) + '  |  ' + (_paper.name || ''))
+          : ((_curIdx + 1) + '/' + _pool.length);
         titleEl.innerHTML = '<button type="button" class="cbt-and-qpill" onclick="window.toggleCBTPalette()" aria-label="Question navigator">'
-          + '<span>' + (_curIdx + 1) + '/' + _pool.length + '</span>'
+          + '<span class="cbt-and-qpill-txt">' + qTxt + '</span>'
           + '<span class="cbt-and-qpill-sub">▾</span>'
           + '</button>';
       } else if (typeof effCalc === 'boolean' && !_isSubmitted) {
@@ -1630,6 +1645,52 @@
         titleEl.innerHTML = '<span>' + _paper.name + '</span> ' + calcBadge;
       }
     }
+  }
+
+  function _shouldUseWide2x2Choices(choicesArr) {
+    if (!Array.isArray(choicesArr) || choicesArr.length < 2 || choicesArr.length > 4) return false;
+    for (var i = 0; i < choicesArr.length; i++) {
+      var raw = String(choicesArr[i] == null ? '' : choicesArr[i]);
+      if (/<table\b/i.test(raw)) return false;
+      var plain = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (plain.length > 96) return false;
+    }
+    return true;
+  }
+
+  function _syncCBTArenaHud(answeredCount) {
+    var overlay = document.getElementById('mock-exam-overlay');
+    var hdr = document.getElementById('mock-exam-header');
+    if (!overlay || !hdr) return;
+    var hud = document.getElementById('cbt-arena-progress');
+    if (_isSubmitted || !_pool.length || overlay.classList.contains('cbt-review-mode') || overlay.classList.contains('cbt-results-mode')) {
+      if (hud) hud.style.display = 'none';
+      return;
+    }
+    if (!hud) {
+      hud = document.createElement('div');
+      hud.id = 'cbt-arena-progress';
+      hud.className = 'cbt-arena-progress';
+      hud.setAttribute('aria-hidden', 'true');
+      hdr.insertAdjacentElement('afterend', hud);
+    }
+    var ar = _cbtIsAr();
+    var total = Math.max(1, _pool.length);
+    var curNum = Math.min(total, Math.max(1, _curIdx + 1));
+    var pct = Math.max(4, Math.min(100, Math.round((curNum / total) * 100)));
+    var qLabel = ar
+      ? (curNum + ' / ' + total + ' سؤال')
+      : (curNum + ' / ' + total + ' Questions');
+    var statusLabel = ar
+      ? ('المجاب: ' + answeredCount + ' / ' + total)
+      : ('Answered: ' + answeredCount + ' / ' + total);
+    hud.style.display = 'flex';
+    hud.innerHTML = '<div class="cbt-arena-prog-pill">'
+      + '<div class="cbt-arena-prog-fill" style="width:' + pct + '%"></div>'
+      + '<span class="cbt-arena-prog-txt">' + qLabel + '</span>'
+      + '</div>'
+      + '<span class="cbt-arena-prog-frac">' + curNum + '/' + total + '</span>'
+      + '<span class="cbt-arena-score-pill">' + statusLabel + '</span>';
   }
 
   function _updateFooterNav() {
@@ -1644,21 +1705,29 @@
     for (var i = 0; i < _pool.length; i++) {
       if (_isQuestionAnswered(i)) answeredCount++;
     }
+    _syncCBTArenaHud(answeredCount);
 
     var isSatBank = Boolean(_paper && _paper.isSatBank);
     var isBookBank = Boolean(_paper && _paper.isBookBank);
     var isSatFull = Boolean((isSatBank && _paper.satBankMode === 'full') || (isBookBank && _paper.bookBankMode === 'full'));
     var showCheck = !_isTestingMode();
+    var isTvDev = Boolean(typeof document !== 'undefined' && document.documentElement && document.documentElement.classList.contains('device-tv'));
+    var tvLegendHtml = isTvDev
+      ? ('<div class="cbt-remote-legend" aria-hidden="true">'
+        + (ar ? '[▲▼◀▶] تنقل · [OK] اختيار / تأكيد · [← رجوع] خروج' : '[▲▼◀▶ / A–D] Select · [OK] Confirm · [← Back] Exit')
+        + '</div>')
+      : '';
 
     if (window.STANDALONE_ANDROID) {
       var andCheckHtml = showCheck
         ? '<button type="button" class="cbt-nav-btn cbt-footer-check-btn cbt-and-check" onclick="window.cbtCheckCurrentAnswer()">' + (ar ? '✓ تحقق' : '✓ Check') + '</button>'
         : '';
       var andNextHtml = (isLast || isSatFull)
-        ? '<button type="button" class="cbt-nav-btn cbt-nav-primary cbt-and-next" onclick="window.cbtShowReviewScreen()">' + (ar ? 'إنهاء ✓' : 'Finish ✓') + '</button>'
-        : '<button type="button" class="cbt-nav-btn cbt-nav-primary cbt-and-next" onclick="window.cbtNextQuestion()">' + (ar ? 'التالي ←' : 'Next →') + '</button>';
+        ? '<button type="button" class="cbt-nav-btn cbt-nav-primary cbt-and-next" onclick="window.cbtShowReviewScreen()">' + (ar ? 'إنهاء الاختبار ✓' : 'Finish ✓') + '</button>'
+        : '<button type="button" class="cbt-nav-btn cbt-nav-primary cbt-and-next" onclick="window.cbtNextQuestion()">' + (ar ? 'السؤال التالي ←' : 'Next Question →') + '</button>';
       footer.innerHTML = '<div class="mock-cbt-nav cbt-and-footer-nav">'
         + '<button type="button" class="cbt-nav-btn cbt-and-prev" onclick="window.cbtPrevQuestion()" ' + (isFirst ? 'disabled' : '') + '>' + (ar ? '→ السابق' : '← Prev') + '</button>'
+        + tvLegendHtml
         + andCheckHtml
         + andNextHtml
         + '</div>';
@@ -1677,10 +1746,11 @@
       + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
       + '  <button type="button" class="cbt-q-pill" onclick="window.toggleCBTPalette()">'
       + '    <span>▤ <span class="cbt-hide-sm">Question </span>' + (_curIdx + 1) + '<span class="cbt-hide-sm"> of </span><span class="cbt-show-sm">/</span>' + _pool.length + '</span>'
-      + '    <span style="font-size:.72rem;background:rgba(0,0,0,.08);padding:2px 6px;border-radius:10px">' + answeredCount + '/' + _pool.length + '</span>'
+      + '    <span class="cbt-q-pill-count">' + answeredCount + '/' + _pool.length + '</span>'
       + '  </button>'
       + checkBtnHtml
       + viewAllBtnHtml
+      + '  <span class="cbt-remote-legend cbt-hide-sm" aria-hidden="true">[A–D] Select</span>'
       + '</div>';
 
     if (isLast || isSatFull) {
@@ -1690,13 +1760,13 @@
       html += '<div style="display:flex;gap:6px">';
       if (isSatFull && !isLast) {
         html += '<button type="button" class="cbt-nav-btn" onclick="window.cbtShowReviewScreen()">' + finishLabel + '</button>';
-        html += '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.cbtNextQuestion()">Next →</button>';
+        html += '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.cbtNextQuestion()">Next Question →</button>';
       } else {
         html += '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.cbtShowReviewScreen()">' + finishLabel + '</button>';
       }
       html += '</div>';
     } else {
-      html += '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.cbtNextQuestion()">Next →</button>';
+      html += '<button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.cbtNextQuestion()">Next Question →</button>';
     }
     html += '</div>';
 
@@ -2011,8 +2081,8 @@
       h += secBanner
         + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
         + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.9rem;color:var(--indigo,#1e3e70)">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
-        + '    <span style="font-size:.74rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + '</span>'
+        + '    <span style="font-weight:800;font-size:.92rem;color:#fde047">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
+        + '    <span style="font-size:.74rem;background:rgba(168,85,247,.26);border:1px solid rgba(216,180,254,.4);padding:2px 10px;border-radius:999px;color:#f3e8ff;font-weight:700">' + (q.domain || 'Math') + '</span>'
         + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
         + marksBadge
         + '  </div>'
@@ -2069,21 +2139,23 @@
           + '</div>';
       } else if (activeChoices && activeChoices.length) {
         if (isFRQ) {
-          h += '<div style="font-size:.83rem;font-weight:700;color:var(--indigo,#1e3e70);margin-bottom:8px">Select your verified final analytical result for CBT auto-grading:</div>';
+          h += '<div class="cbt-frq-select-lbl">Select your verified final analytical result for CBT auto-grading:</div>';
         }
-        h += '<div class="mock-choices-list" style="display:flex;flex-direction:column;gap:8px">';
+        var wide2x2Cls = _shouldUseWide2x2Choices(activeChoices) ? ' cbt-choices-wide-2x2' : '';
+        h += '<div class="mock-choices-list' + wide2x2Cls + '">';
         activeChoices.forEach(function (c, ci) {
           var letLabel = letters[ci] || String.fromCharCode(65 + ci);
           var chText = isPre ? String(c || '') : (typeof window.CSAutoMath === 'function' ? window.CSAutoMath(c) : String(c || ''));
           var plainChoice = String(c || '').replace(/<[^>]*>/g, '').replace(/\\\(|\\\)/g, '').replace(/"/g, '&quot;').trim();
           var isChecked = (currentAns === ci);
-          h += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
-            + '<label class="mock-choice-row" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + (isChecked ? '#3b82f6' : 'var(--border,#e2e8f0)') + ';border-radius:8px;cursor:pointer;background:' + (isChecked ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)') + ';transition:all .15s ease">'
+          h += '<div class="mock-choice-wrap">'
+            + '<label class="mock-choice-row' + (isChecked ? ' is-selected' : '') + '" data-choice-idx="' + (ci % 5) + '">'
             + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="' + letLabel + ': ' + plainChoice + '" ' + (isChecked ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
-            + '<span class="mock-choice-let" style="font-weight:800;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
-            + '<span class="mock-choice-text" style="flex:1">' + (isPre ? chText : _fmtBi(chText)) + '</span>'
+            + '<span class="mock-choice-let">' + letLabel + '</span>'
+            + '<span class="mock-choice-text">' + (isPre ? chText : _fmtBi(chText)) + '</span>'
+            + '<span class="mock-choice-check" aria-hidden="true">✓</span>'
             + '</label>'
-            + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="' + (isArPaper ? 'استبعاد الخيار (شطب)' : 'Cross out / eliminate option') + '" aria-label="' + (isArPaper ? 'استبعاد الخيار ' + letLabel : 'Cross out option ' + letLabel) + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
+            + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="' + (isArPaper ? 'استبعاد الخيار (شطب)' : 'Cross out / eliminate option') + '" aria-label="' + (isArPaper ? 'استبعاد الخيار ' + letLabel : 'Cross out option ' + letLabel) + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
             + '</div>';
         });
         h += '</div>';
@@ -2198,15 +2270,16 @@
       rows.forEach(function (r, ci) {
         var checked = (val === ci);
         r.classList.remove('cbt-choice-correct', 'cbt-choice-wrong');
-        r.style.borderColor = checked ? '#3b82f6' : 'var(--border,#e2e8f0)';
-        r.style.background = checked ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)';
+        r.classList.toggle('is-selected', checked);
+        r.style.borderColor = '';
+        r.style.background = '';
         r.style.fontWeight = '';
       });
       var sprInp = qEl.querySelector('.mock-spr-input');
       if (sprInp) {
         sprInp.classList.remove('cbt-spr-ok', 'cbt-spr-bad', 'cbt-spr-info');
-        sprInp.style.borderColor = 'var(--border,#cbd5e1)';
-        sprInp.style.background = 'var(--paper,#fff)';
+        sprInp.style.borderColor = '';
+        sprInp.style.background = '';
       }
       var slot = qEl.querySelector('.cbt-check-feedback-slot');
       if (slot && !_isSubmitted) slot.innerHTML = '';
@@ -2572,7 +2645,12 @@
       if (_tmr) clearInterval(_tmr);
       if (_cbtPracticeMode || _secs <= 0) {
         var ptEl = document.getElementById('mock-exam-timer');
-        if (ptEl) { ptEl.textContent = (_activeExamLang(_trackId) === 'ar') ? 'تدريب · بلا مؤقت' : 'Practice · Untimed'; ptEl.style.color = '#fde68a'; }
+        if (ptEl) {
+          ptEl.textContent = (_activeExamLang(_trackId) === 'ar') ? 'تدريب · بلا مؤقت' : 'Practice · Untimed';
+          ptEl.style.color = '';
+          ptEl.classList.remove('is-low-time');
+          ptEl.classList.add('is-practice-timer');
+        }
       } else {
         _renderTimer();
         _tmr = setInterval(function () {
@@ -2678,10 +2756,10 @@
     if (!isAndClean) {
       h += '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
         + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">Question ' + (i + 1) + ' of ' + _pool.length + '</span>'
-        + '    <span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + (q.domain || 'Math') + (q.skill ? ' · ' + q.skill : '') + '</span>'
+        + '    <span style="font-weight:800;font-size:.92rem;color:#fde047">Question ' + (i + 1) + ' of ' + _pool.length + '</span>'
+        + '    <span style="font-size:.75rem;background:rgba(168,85,247,.26);border:1px solid rgba(216,180,254,.4);padding:2px 10px;border-radius:999px;color:#f3e8ff;font-weight:700">' + (q.domain || 'Math') + (q.skill ? ' · ' + q.skill : '') + '</span>'
         + '    <span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;' + diffStyle + '">' + diffLabel + '</span>'
-        + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">#' + (q.origIdx + 1) + ' (' + q.id + ')</span>'
+        + '    <span style="font-size:.72rem;color:#e9d5ff;font-family:var(--mono,monospace)">#' + (q.origIdx + 1) + ' (' + q.id + ')</span>'
         + '  </div>'
         + '</div>';
     }
@@ -2695,25 +2773,24 @@
     } else if (asset && Array.isArray(asset.choices)) {
       var letters = ['A', 'B', 'C', 'D'];
       var hasTallChoices = asset.choices.some(function (c) { return c && c.h >= 55 && c.w >= 100; });
-      h += '<div class="mock-choices-list' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '" style="display:flex;flex-direction:column;gap:8px">';
+      h += '<div class="mock-choices-list cbt-choices-wide-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
       asset.choices.forEach(function (chObj, ci) {
         var letLabel = letters[ci] || String.fromCharCode(65 + ci);
         var isSel = (currentAns === ci);
-        var rowBg = isSel ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)';
-        var rowBorder = isSel ? '#3b82f6' : 'var(--border,#e2e8f0)';
-        var rowCls = '';
+        var rowCls = isSel ? ' is-selected' : '';
         if (isChecked) {
-          if (ci === q.answer) rowCls = ' cbt-choice-correct';
-          else if (isSel && ci !== q.answer) rowCls = ' cbt-choice-wrong';
+          if (ci === q.answer) rowCls += ' cbt-choice-correct';
+          else if (isSel && ci !== q.answer) rowCls += ' cbt-choice-wrong';
         }
         var chSz = _cbtScaleCrop(chObj, 'choice');
-        h += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
-          + '<label class="mock-choice-row' + rowCls + '" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + rowBorder + ';border-radius:8px;cursor:pointer;background:' + rowBg + ';transition:all .15s ease">'
+        h += '<div class="mock-choice-wrap">'
+          + '<label class="mock-choice-row' + rowCls + '" data-choice-idx="' + (ci % 5) + '">'
           + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="Choice ' + letLabel + '" ' + (isSel ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
-          + '<span style="font-weight:800;font-size:1rem;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
-          + '<span class="mock-choice-text" style="flex:1"><img class="cs-cbt-choice-img" src="' + chObj.src + '" width="' + chSz.w + '" height="' + chSz.h + '" style="width:' + chSz.w + 'px;max-width:100%;height:auto" alt="Choice ' + letLabel + '"></span>'
+          + '<span class="mock-choice-let">' + letLabel + '</span>'
+          + '<span class="mock-choice-text"><img class="cs-cbt-choice-img" src="' + chObj.src + '" width="' + chSz.w + '" height="' + chSz.h + '" style="width:' + chSz.w + 'px;max-width:100%;height:auto" alt="Choice ' + letLabel + '"></span>'
+          + '<span class="mock-choice-check" aria-hidden="true">✓</span>'
           + '</label>'
-          + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out / eliminate option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
+          + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out / eliminate option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
           + '</div>';
       });
       h += '</div>';
@@ -2882,7 +2959,12 @@
     _secs = 0;
     _totalSecs = 0;
     var timerEl = document.getElementById('mock-exam-timer');
-    if (timerEl) { timerEl.textContent = 'Untimed'; timerEl.style.color = '#ffffff'; }
+    if (timerEl) {
+      timerEl.textContent = window.STANDALONE_ANDROID ? '📖 Practice' : 'Practice · Untimed';
+      timerEl.style.color = '';
+      timerEl.classList.remove('is-low-time');
+      timerEl.classList.add('is-practice-timer');
+    }
     _renderSatBankActiveQuestion();
     _updateHeaderTools();
     _updateFooterNav();
@@ -2998,7 +3080,9 @@
       if (tEl) {
         var isArT = (_activeExamLang(_trackId) === 'ar');
         tEl.textContent = window.STANDALONE_ANDROID ? (isArT ? '📖 تدريب' : '📖 Practice') : (isArT ? 'تدريب · بلا مؤقت' : 'Practice · Untimed');
-        tEl.style.color = '#fde68a';
+        tEl.style.color = '';
+        tEl.classList.remove('is-low-time');
+        tEl.classList.add('is-practice-timer');
       }
     } else {
       if (_secs <= 0 && _paper && _paper.minutes > 0) {
@@ -3037,12 +3121,14 @@
           var selVal = _answers[qi];
           qEl.querySelectorAll('.mock-choice-row').forEach(function (r, ci) {
             var sel = (selVal === ci);
-            r.style.borderColor = sel ? '#3b82f6' : 'var(--border,#e2e8f0)';
-            r.style.background = sel ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)';
+            r.classList.remove('cbt-choice-correct', 'cbt-choice-wrong');
+            r.classList.toggle('is-selected', sel);
+            r.style.borderColor = '';
+            r.style.background = '';
             r.style.fontWeight = '';
           });
           var spr = qEl.querySelector('.mock-spr-input');
-          if (spr) { spr.style.borderColor = 'var(--border,#cbd5e1)'; spr.style.background = 'var(--paper,#fff)'; }
+          if (spr) { spr.style.borderColor = ''; spr.style.background = ''; }
         });
       }
     }
@@ -3814,27 +3900,27 @@
     // 4-Choice MCQ List
     var choicesList = (itemData.choices || []);
     var choicesArList = (itemData.choices_ar || choicesList);
-    var choicesHtml = '<div class="mock-choices-list" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">';
+    var wideBookCls = _shouldUseWide2x2Choices(lang === 'ar' ? choicesArList : choicesList) ? ' cbt-choices-wide-2x2' : '';
+    var choicesHtml = '<div class="mock-choices-list' + wideBookCls + '" style="margin-top:12px">';
     choicesList.forEach(function (chEn, ci) {
       var chAr = choicesArList[ci] || chEn;
       var chDisp = (lang === 'ar') ? _bookHtml(chAr)
-        : (lang === 'both' && chAr !== chEn ? (_bookHtml(chAr) + ' <span style="color:var(--muted,#64748b);margin:0 4px">·</span> ' + _bookHtml(chEn)) : _bookHtml(chEn));
+        : (lang === 'both' && chAr !== chEn ? (_bookHtml(chAr) + ' <span style="opacity:.75;margin:0 4px">·</span> ' + _bookHtml(chEn)) : _bookHtml(chEn));
       var letLabel = letters[ci] || String.fromCharCode(65 + ci);
       var isSel = (currentAns === ci);
-      var rowBg = isSel ? 'rgba(59,130,246,0.08)' : 'var(--paper,#fff)';
-      var rowBorder = isSel ? '#3b82f6' : 'var(--border,#e2e8f0)';
-      var rowCls = '';
+      var rowCls = isSel ? ' is-selected' : '';
       if (isChecked) {
-        if (ci === itemData.answer) rowCls = ' cbt-choice-correct';
-        else if (isSel && ci !== itemData.answer) rowCls = ' cbt-choice-wrong';
+        if (ci === itemData.answer) rowCls += ' cbt-choice-correct';
+        else if (isSel && ci !== itemData.answer) rowCls += ' cbt-choice-wrong';
       }
-      choicesHtml += '<div class="mock-choice-wrap" style="display:flex;align-items:center;gap:6px">'
-        + '<label class="mock-choice-row' + rowCls + '" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1.5px solid ' + rowBorder + ';border-radius:8px;cursor:pointer;background:' + rowBg + ';transition:all .15s ease">'
+      choicesHtml += '<div class="mock-choice-wrap">'
+        + '<label class="mock-choice-row' + rowCls + '" data-choice-idx="' + (ci % 5) + '">'
         + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="Choice ' + letLabel + '" ' + (isSel ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
-        + '<span style="font-weight:800;font-size:1rem;color:var(--indigo,#1e3e70)">' + letLabel + '.</span>'
-        + '<span class="mock-choice-text" style="flex:1;font-size:.98rem">' + chDisp + '</span>'
+        + '<span class="mock-choice-let">' + letLabel + '</span>'
+        + '<span class="mock-choice-text">' + chDisp + '</span>'
+        + '<span class="mock-choice-check" aria-hidden="true">✓</span>'
         + '</label>'
-        + ((window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt') ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)" style="min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--paper,#fff);color:var(--muted,#64748b);font-size:.8rem;font-weight:800;cursor:pointer;flex-shrink:0"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
+        + ((window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt') ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
         + '</div>';
     });
     choicesHtml += '</div>';
@@ -3877,11 +3963,11 @@
     return '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + dirAttr + '">'
       + (isAndBookClean ? '' : ('<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
         + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.92rem;color:var(--indigo,#1e3e70)">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
-        + (chLbl ? ('<span style="font-size:.75rem;background:var(--paper-2,#f1f5f9);padding:2px 8px;border-radius:4px;color:var(--muted,#64748b)">' + _bookEsc(chLbl) + '</span>') : '')
-        + (secLbl ? ('<span style="font-size:.72rem;background:#eef2ff;color:#1e40af;padding:2px 8px;border-radius:4px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
+        + '    <span style="font-weight:800;font-size:.92rem;color:#fde047">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
+        + (chLbl ? ('<span style="font-size:.75rem;background:rgba(168,85,247,.26);border:1px solid rgba(216,180,254,.4);padding:2px 10px;border-radius:999px;color:#f3e8ff;font-weight:700">' + _bookEsc(chLbl) + '</span>') : '')
+        + (secLbl ? ('<span style="font-size:.72rem;background:rgba(34,211,238,.2);color:#cffafe;border:1px solid rgba(34,211,238,.45);padding:2px 10px;border-radius:999px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
         + (itemData.isQC ? '<span style="font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#fef3c7;color:#92400e">QC · مقارنة</span>' : '')
-        + '    <span style="font-size:.72rem;color:var(--muted,#64748b);font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
+        + '    <span style="font-size:.72rem;color:#e9d5ff;font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
         + '  </div>'
         + '</div>'))
       + '<div class="mq-text" style="margin-bottom:12px">' + stemHtml + '</div>'
@@ -4023,7 +4109,12 @@
     _secs = 0;
     _totalSecs = 0;
     var timerEl = document.getElementById('mock-exam-timer');
-    if (timerEl) { timerEl.textContent = 'Practice · Untimed'; timerEl.style.color = '#fde68a'; }
+    if (timerEl) {
+      timerEl.textContent = 'Practice · Untimed';
+      timerEl.style.color = '';
+      timerEl.classList.remove('is-low-time');
+      timerEl.classList.add('is-practice-timer');
+    }
     _renderBookBankActiveQuestion();
     _updateHeaderTools();
     _updateFooterNav();
@@ -4377,7 +4468,12 @@
         if (_tmr) clearInterval(_tmr);
         if (_cbtPracticeMode) {
           var ptEl2 = document.getElementById('mock-exam-timer');
-          if (ptEl2) { ptEl2.textContent = 'Practice · Untimed'; ptEl2.style.color = '#fde68a'; }
+          if (ptEl2) {
+            ptEl2.textContent = 'Practice · Untimed';
+            ptEl2.style.color = '';
+            ptEl2.classList.remove('is-low-time');
+            ptEl2.classList.add('is-practice-timer');
+          }
         } else {
           _renderTimer();
           _tmr = setInterval(function () {
@@ -4544,7 +4640,9 @@
       if (_cbtPracticeMode || _secs <= 0) {
         if (ptEl) {
           ptEl.textContent = window.STANDALONE_ANDROID ? (isArLang ? '📖 تدريب' : '📖 Practice') : (isArLang ? 'تدريب · بلا مؤقت' : 'Practice · Untimed');
-          ptEl.style.color = '#fde68a';
+          ptEl.style.color = '';
+          ptEl.classList.remove('is-low-time');
+          ptEl.classList.add('is-practice-timer');
         }
       } else {
         _renderTimer();
@@ -4594,8 +4692,45 @@
     if (!el) return;
     var m = Math.floor(Math.max(0, _secs) / 60);
     var s = Math.max(0, _secs) % 60;
-    el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-    el.style.color = _secs < 300 ? '#fca5a5' : '#ffffff';
+    var isTvTmr = Boolean(typeof document !== 'undefined' && document.documentElement && document.documentElement.classList.contains('device-tv'));
+    var timeStr = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    el.textContent = isTvTmr ? ((_cbtIsAr() ? 'المؤقت: ' : 'Timer: ') + timeStr) : timeStr;
+    el.style.color = '';
+    el.classList.remove('is-practice-timer');
+    el.classList.toggle('is-low-time', _secs > 0 && _secs < 300);
+  }
+
+  // Keyboard & Remote quick A–E / 1–5 choice selection inside active CBT
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !window.__csCbtArenaKeysBound) {
+    window.__csCbtArenaKeysBound = true;
+    document.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      var ov = document.getElementById('mock-exam-overlay');
+      if (!ov || !ov.classList.contains('show') || _isSubmitted || _viewMode !== 'cbt') return;
+      if (ov.classList.contains('cbt-review-mode') || ov.classList.contains('cbt-results-mode')) return;
+      var pal = document.getElementById('cbt-palette-modal');
+      if (pal && pal.classList.contains('show')) return;
+      var act = document.activeElement;
+      if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) && act.type !== 'radio') return;
+
+      var k = String(e.key || '').toUpperCase();
+      var mapIdx = { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 }[k];
+      if (typeof mapIdx === 'number') {
+        var qCard = document.getElementById('mock-q-' + _curIdx);
+        var rows = qCard ? qCard.querySelectorAll('.mock-choice-row') : null;
+        if (rows && rows[mapIdx]) {
+          var rad = rows[mapIdx].querySelector('input[type="radio"]');
+          if (rad && !rad.disabled) {
+            e.preventDefault();
+            rad.checked = true;
+            window.cbtRecordAnswer(_curIdx, mapIdx);
+            if (window.CSTvNav && typeof window.CSTvNav.focusElement === 'function' && document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv')) {
+              window.CSTvNav.focusElement(rows[mapIdx]);
+            }
+          }
+        }
+      }
+    });
   }
 
   function _getScaledScoreEstimate(trackId, correct, total) {

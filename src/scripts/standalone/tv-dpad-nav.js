@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   tv-dpad-nav.js — Spatial 4-Way D-Pad Engine & Predictive Back Handler
+   tv-dpad-nav.js — Spatial 4-Way D-Pad Engine, Screen-by-Screen TV Pager,
+   Horizontal Lesson Progress Bar & 100% Touch-Free Remote/Mouse/Keyboard UX
    Designed for Google TV / Android TV Leanback remotes + Android 16
    Predictive Back across Phone, Tablet, and TV.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -8,7 +9,10 @@
 
   var _activeEl = null;
   var _adjustSlider = null;
+  var _adjustCanvas = null;
   var _adjustBadge = null;
+  var _selectTarget = null;
+  var _oskTarget = null;
   var _backInterceptArmed = true;
 
   function _isTvMode() {
@@ -16,7 +20,15 @@
   }
 
   function _isArRtl() {
-    return typeof document !== 'undefined' && document.documentElement && document.documentElement.dir === 'rtl';
+    return typeof document !== 'undefined' && document.documentElement && (document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar');
+  }
+
+  function _escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function _isVisibleFocusable(el) {
@@ -30,18 +42,23 @@
 
   function _getActiveScopeRoot() {
     var modalSelectors = [
+      '#cs-tv-select-modal.show',
+      '#cs-tv-osk.show',
       '#cs-cbt-exit-confirm.show',
+      '#cbt-palette-modal.show',
+      '#cs-mobile-tracks-sheet.show',
+      '#cs-mobile-tools-sheet.show',
       '#cs-offline-ws-modal.show',
       '#about-privacy-modal.show',
       '#mq-review-overlay',
       '#mistake-quiz-overlay',
       '#mock-exam-overlay.show',
-      '#cbt-palette-modal.show',
       '#cs-diag-overlay.show',
       '#formulaOverlay.open, #formulaOverlay.show',
       '#glossaryOverlay.open, #glossaryOverlay.show',
       '#mistake-overlay.open, #mistake-overlay.show',
       '#progress-overlay.open, #progress-overlay.show',
+      '#cs-floating-calc[style*="flex"]',
       '#navMorePanel:not([hidden])',
       '#navTreePanel:not([hidden])'
     ];
@@ -52,36 +69,241 @@
     return document.body || document.documentElement;
   }
 
-  function _getFocusableCandidates(scope) {
+  function _getScrollHost(scope) {
     var root = scope || _getActiveScopeRoot();
-    var nodes = Array.prototype.slice.call(root.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), .card, .cq-opt, .mock-choice-row'
-    ));
-    return nodes.filter(_isVisibleFocusable);
+    if (root && root !== document.body && root !== document.documentElement) {
+      var innerSelectors = [
+        '.cs-tv-select-list',
+        '.cs-mtracks-list',
+        '.cs-offline-ws-body',
+        '.cbt-palette-card',
+        '#glossaryBody',
+        '.glossary-list',
+        '.formula-body',
+        '#mock-exam-body',
+        '.cs-ap-card'
+      ];
+      for (var i = 0; i < innerSelectors.length; i++) {
+        var sub = root.matches && root.matches(innerSelectors[i]) ? root : root.querySelector(innerSelectors[i]);
+        if (sub && sub.scrollHeight > sub.clientHeight + 8) {
+          var scs = window.getComputedStyle ? window.getComputedStyle(sub) : null;
+          if (!scs || scs.overflowY !== 'hidden') return sub;
+        }
+      }
+      if (root.scrollHeight > root.clientHeight + 8) {
+        var rcs = window.getComputedStyle ? window.getComputedStyle(root) : null;
+        if (rcs && (rcs.overflowY === 'auto' || rcs.overflowY === 'scroll')) return root;
+      }
+    }
+    return document.scrollingElement || document.documentElement;
   }
 
-  function _setFocus(el) {
+  function _isDocScrollHost(host) {
+    return !host || host === document.scrollingElement || host === document.documentElement || host === document.body;
+  }
+
+  function _getHostViewportBounds(host) {
+    var vh = window.innerHeight || 1080;
+    if (_isDocScrollHost(host)) {
+      var hdr = document.querySelector('header.site');
+      var topIn = 8;
+      if (hdr) {
+        var hcs = window.getComputedStyle ? window.getComputedStyle(hdr) : null;
+        if (hcs && (hcs.position === 'fixed' || hcs.position === 'sticky') && hcs.display !== 'none') {
+          topIn = Math.max(8, Math.min(96, Math.round(hdr.getBoundingClientRect().bottom)));
+        }
+      }
+      return { top: topIn, bottom: vh - 8, height: Math.max(200, vh - topIn - 8) };
+    }
+    var hr = host.getBoundingClientRect();
+    var t = Math.max(0, hr.top);
+    var b = Math.min(vh, hr.bottom);
+    return { top: t, bottom: b, height: Math.max(120, b - t) };
+  }
+
+  function _isInCurrentScreen(el, bounds) {
+    var r = el.getBoundingClientRect();
+    var cy = r.top + r.height / 2;
+    return r.bottom > bounds.top + 6 && r.top < bounds.bottom - 6 && cy >= bounds.top - 2 && cy <= bounds.bottom + 2;
+  }
+
+  function _getFocusableCandidates(scope, includePager) {
+    var root = scope || _getActiveScopeRoot();
+    var nodes = Array.prototype.slice.call(root.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), canvas[tabindex]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]), .card, .cq-opt, .mock-choice-row'
+    ));
+    return nodes.filter(function (el) {
+      if (el.tagName === 'INPUT' && el.type === 'radio' && el.closest && el.closest('.mock-choice-row')) {
+        return false; // Focus the parent .mock-choice-row card cleanly instead of hidden radio
+      }
+      if (!includePager && el.closest && el.closest('#cs-tv-screen-pager')) {
+        return false;
+      }
+      return _isVisibleFocusable(el);
+    });
+  }
+
+  function _setFocus(el, opts) {
     if (!el) return;
+    opts = opts || {};
     if (_activeEl && _activeEl !== el) _activeEl.classList.remove('tv-focused');
     _activeEl = el;
     el.classList.add('tv-focused');
     try { el.focus({ preventScroll: true }); } catch (_e) {}
-    try {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-    } catch (_e2) {}
+    if (!opts.noScroll && !_isTvMode()) {
+      try {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      } catch (_e2) {}
+    } else if (!opts.noScroll && _isTvMode()) {
+      // On TV, only snap-page if explicitly focused programmatically outside current screen
+      var scope = _getActiveScopeRoot();
+      var host = _getScrollHost(scope);
+      var bounds = _getHostViewportBounds(host);
+      if (!_isInCurrentScreen(el, bounds)) {
+        var r = el.getBoundingClientRect();
+        var curTop = _isDocScrollHost(host) ? (window.scrollY || host.scrollTop || 0) : host.scrollTop;
+        var pageH = Math.max(180, Math.round(bounds.height * 0.88));
+        var delta = r.top - bounds.top;
+        var targetPageTop = Math.max(0, curTop + Math.floor(delta / pageH) * pageH);
+        if (_isDocScrollHost(host)) window.scrollTo({ top: targetPageTop, behavior: 'auto' });
+        else host.scrollTop = targetPageTop;
+        _updateTvLessonProgress();
+      }
+    }
   }
 
-  function _moveFocus(dir) {
-    var candidates = _getFocusableCandidates(_getActiveScopeRoot());
-    if (!candidates.length) return false;
-    if (!_activeEl || candidates.indexOf(_activeEl) === -1) {
-      _setFocus(candidates[0]);
-      return true;
-    }
-    var cur = _activeEl.getBoundingClientRect();
-    var cx = cur.left + cur.width / 2;
-    var cy = cur.top + cur.height / 2;
+  /* ── TV Screen-by-Screen Pager & Horizontal Lesson Progress Bar ── */
+  function _ensureTvScreenPager() {
+    if (!_isTvMode() || !document.body) return null;
+    var pager = document.getElementById('cs-tv-screen-pager');
+    if (pager) return pager;
+    pager = document.createElement('div');
+    pager.id = 'cs-tv-screen-pager';
+    pager.className = 'cs-tv-screen-pager no-print';
+    pager.setAttribute('aria-label', _isArRtl() ? 'التقدم في الدرس والتنقل شاشة بشاشة' : 'Lesson progress and screen-by-screen navigation');
+    pager.innerHTML = [
+      '<button type="button" id="cs-tv-page-prev" class="cs-tv-page-btn" title="' + (_isArRtl() ? 'الشاشة السابقة (Page Up)' : 'Previous Screen (Page Up)') + '" aria-label="' + (_isArRtl() ? 'الشاشة السابقة' : 'Previous screen') + '">▲</button>',
+      '<div class="cs-tv-mini-prog" aria-hidden="true">',
+      '  <div class="cs-tv-mini-track"><div id="cs-tv-mini-fill" class="cs-tv-mini-fill"></div></div>',
+      '  <span id="cs-tv-mini-pct" class="cs-tv-mini-pct">0%</span>',
+      '</div>',
+      '<button type="button" id="cs-tv-page-next" class="cs-tv-page-btn" title="' + (_isArRtl() ? 'الشاشة التالية (Page Down)' : 'Next Screen (Page Down)') + '" aria-label="' + (_isArRtl() ? 'الشاشة التالية' : 'Next screen') + '">▼</button>'
+    ].join('');
+    pager.querySelector('#cs-tv-page-prev').addEventListener('click', function () {
+      _pageTvScreen(-1);
+    });
+    pager.querySelector('#cs-tv-page-next').addEventListener('click', function () {
+      _pageTvScreen(1);
+    });
+    document.body.appendChild(pager);
+    return pager;
+  }
 
+  function _updateTvLessonProgress() {
+    if (!_isTvMode()) return;
+    var topWrap = document.getElementById('csReadingProgress');
+    var topBar = document.getElementById('csReadingProgressBar');
+    var pager = _ensureTvScreenPager();
+    var isHome = Boolean(document.body && document.body.classList.contains('track-home'));
+    var cbtOpen = Boolean(document.getElementById('mock-exam-overlay') && document.getElementById('mock-exam-overlay').classList.contains('show'));
+    var docEl = document.scrollingElement || document.documentElement;
+    var vh = window.innerHeight || 1080;
+    var scrollTop = window.scrollY || docEl.scrollTop || 0;
+
+    // Measure lesson completion against active .chapter if on a lesson/practice route, else document
+    var chapterEl = document.querySelector('main[data-chapter-route="1"] .chapter.ch-active, .chapter.ch-active');
+    var totalEnd = docEl.scrollHeight || 0;
+    if (chapterEl) {
+      var chRect = chapterEl.getBoundingClientRect();
+      totalEnd = Math.max(vh, Math.round(chRect.bottom + scrollTop));
+    }
+    var maxScroll = Math.max(0, (docEl.scrollHeight || 0) - vh);
+    var lessonMax = Math.max(0, totalEnd - vh);
+    var showIndicator = !isHome && !cbtOpen && (Boolean(chapterEl) || maxScroll > 28);
+
+    var pct = 100;
+    if (lessonMax > 12) {
+      // Screen 1 starts with proportional visible height done and reaches 100% on the final screen
+      var viewed = Math.min(totalEnd, scrollTop + vh);
+      pct = Math.max(4, Math.min(100, Math.round((viewed / Math.max(1, totalEnd)) * 100)));
+      if (scrollTop >= maxScroll - 8) pct = 100;
+    }
+
+    if (topWrap) {
+      topWrap.classList.toggle('cs-tv-prog-visible', showIndicator);
+    }
+    if (topBar && showIndicator) {
+      topBar.style.width = pct + '%';
+    }
+    if (pager) {
+      var showPager = showIndicator && maxScroll > 28;
+      pager.classList.toggle('show', showPager);
+      if (showPager) {
+        var fill = document.getElementById('cs-tv-mini-fill');
+        var pctLbl = document.getElementById('cs-tv-mini-pct');
+        var prevBtn = document.getElementById('cs-tv-page-prev');
+        var nextBtn = document.getElementById('cs-tv-page-next');
+        if (fill) fill.style.width = pct + '%';
+        if (pctLbl) pctLbl.textContent = pct + '%';
+        if (prevBtn) prevBtn.disabled = scrollTop <= 6;
+        if (nextBtn) nextBtn.disabled = scrollTop >= maxScroll - 6;
+      }
+    }
+  }
+
+  function _pageTvScreen(deltaScreens, explicitHost) {
+    var scope = _getActiveScopeRoot();
+    var host = explicitHost || _getScrollHost(scope);
+    var isDoc = _isDocScrollHost(host);
+    var bounds = _getHostViewportBounds(host);
+    var curTop = isDoc ? (window.scrollY || host.scrollTop || 0) : host.scrollTop;
+    var maxScroll = isDoc
+      ? Math.max(0, (host.scrollHeight || 0) - (window.innerHeight || 1080))
+      : Math.max(0, host.scrollHeight - host.clientHeight);
+
+    if (maxScroll <= 6) return false;
+    if (deltaScreens > 0 && curTop >= maxScroll - 6) return false;
+    if (deltaScreens < 0 && curTop <= 6) return false;
+
+    var step = Math.max(180, Math.round(bounds.height * 0.88));
+    var nextTop = Math.max(0, Math.min(maxScroll, curTop + deltaScreens * step));
+    if (Math.abs(nextTop - curTop) < 4) return false;
+
+    if (isDoc) {
+      window.scrollTo({ top: nextTop, behavior: 'auto' });
+    } else {
+      host.scrollTop = nextTop;
+    }
+    _updateTvLessonProgress();
+
+    // Focus the most natural visible control on the newly revealed screen without re-scrolling
+    var freshBounds = _getHostViewportBounds(host);
+    var screenCands = _getFocusableCandidates(scope, false).filter(function (el) {
+      return _isInCurrentScreen(el, freshBounds);
+    });
+    if (screenCands.length) {
+      screenCands.sort(function (a, b) {
+        var ra = a.getBoundingClientRect();
+        var rb = b.getBoundingClientRect();
+        if (Math.abs(ra.top - rb.top) > 14) return ra.top - rb.top;
+        return _isArRtl() ? (rb.right - ra.right) : (ra.left - rb.left);
+      });
+      var pick = deltaScreens > 0 ? screenCands[0] : screenCands[screenCands.length - 1];
+      _setFocus(pick, { noScroll: true });
+    } else if (isDoc) {
+      // Pure reading screen with 0 buttons: anchor .tv-focused on the tiny screen-pager button
+      var fallbackBtn = document.getElementById(deltaScreens > 0 && nextTop < maxScroll - 6 ? 'cs-tv-page-next' : 'cs-tv-page-prev')
+        || document.getElementById('cs-tv-page-next');
+      if (fallbackBtn && !fallbackBtn.disabled && _isVisibleFocusable(fallbackBtn)) {
+        _setFocus(fallbackBtn, { noScroll: true });
+      }
+    }
+    return true;
+  }
+
+  function _findBestSpatialCandidate(candidates, originRect, dir) {
+    var cx = originRect.left + originRect.width / 2;
+    var cy = originRect.top + originRect.height / 2;
     var best = null;
     var bestScore = Infinity;
     for (var i = 0; i < candidates.length; i++) {
@@ -106,6 +328,70 @@
         best = cand;
       }
     }
+    return best;
+  }
+
+  function _moveFocus(dir) {
+    var scope = _getActiveScopeRoot();
+    var onPagerBtn = Boolean(_activeEl && _activeEl.closest && _activeEl.closest('#cs-tv-screen-pager'));
+    var allCandidates = _getFocusableCandidates(scope, onPagerBtn);
+
+    if (_isTvMode()) {
+      var host = _getScrollHost(scope);
+      var bounds = _getHostViewportBounds(host);
+      var screenCandidates = allCandidates.filter(function (el) {
+        return _isInCurrentScreen(el, bounds);
+      });
+
+      // If active element is the corner screen-pager button and user presses Down/Up, page screen-by-screen!
+      if (onPagerBtn && (dir === 'down' || dir === 'up')) {
+        if (_pageTvScreen(dir === 'down' ? 1 : -1, host)) return true;
+      }
+
+      if (!_activeEl || !_isVisibleFocusable(_activeEl) || !_isInCurrentScreen(_activeEl, bounds)) {
+        if (screenCandidates.length) {
+          _setFocus(screenCandidates[0], { noScroll: true });
+          return true;
+        }
+        if ((dir === 'down' || dir === 'up') && _pageTvScreen(dir === 'down' ? 1 : -1, host)) {
+          return true;
+        }
+        if (allCandidates.length) {
+          _setFocus(allCandidates[0]);
+          return true;
+        }
+        return false;
+      }
+
+      var curRect = _activeEl.getBoundingClientRect();
+      var inScreenBest = _findBestSpatialCandidate(screenCandidates, curRect, dir);
+      if (inScreenBest) {
+        _setFocus(inScreenBest, { noScroll: true });
+        return true;
+      }
+
+      // Reached top or bottom of current screen -> move screen by screen!
+      if (dir === 'down' || dir === 'up') {
+        if (_pageTvScreen(dir === 'down' ? 1 : -1, host)) {
+          return true;
+        }
+      }
+
+      // If cannot scroll further (already on final/first screen), check any remaining candidate in scope
+      var fallbackBest = _findBestSpatialCandidate(allCandidates, curRect, dir);
+      if (fallbackBest) {
+        _setFocus(fallbackBest);
+        return true;
+      }
+      return false;
+    }
+
+    if (!allCandidates.length) return false;
+    if (!_activeEl || allCandidates.indexOf(_activeEl) === -1) {
+      _setFocus(allCandidates[0]);
+      return true;
+    }
+    var best = _findBestSpatialCandidate(allCandidates, _activeEl.getBoundingClientRect(), dir);
     if (best) {
       _setFocus(best);
       return true;
@@ -113,30 +399,53 @@
     return false;
   }
 
-  function _enterAdjustMode(slider) {
-    if (!slider || slider.tagName !== 'INPUT' || slider.type !== 'range') return false;
-    _adjustSlider = slider;
-    slider.classList.add('tv-adjust-mode');
-    var row = slider.closest('.ctrl') || slider.closest('.ex-range-row') || slider.parentElement;
-    if (row) row.classList.add('tv-adjust-mode');
+  /* ── 1. Slider Adjust Mode (<input type="range">) ── */
+  function _showModeBadge(htmlText, onDoneClick) {
     if (!_adjustBadge) {
       _adjustBadge = document.createElement('div');
       _adjustBadge.className = 'cs-tv-adjust-pill';
       document.body.appendChild(_adjustBadge);
     }
-    _adjustBadge.textContent = _isArRtl() ? '◀ ▶ تعديل القيمة · موافق للإنهاء' : '◀ ▶ Adjust Parameter · OK Done';
+    _adjustBadge.innerHTML = '<span>' + htmlText + '</span>'
+      + '<button type="button" class="cs-tv-pill-done">' + (_isArRtl() ? '✓ تم' : '✓ Done') + '</button>';
+    var btn = _adjustBadge.querySelector('.cs-tv-pill-done');
+    if (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        if (typeof onDoneClick === 'function') onDoneClick();
+      };
+    }
     _adjustBadge.classList.add('show');
+  }
+
+  function _hideModeBadge() {
+    if (_adjustBadge) _adjustBadge.classList.remove('show');
+  }
+
+  function _enterAdjustMode(slider) {
+    if (!slider || slider.tagName !== 'INPUT' || slider.type !== 'range') return false;
+    _exitCanvasMode();
+    _adjustSlider = slider;
+    slider.classList.add('tv-adjust-mode');
+    var row = slider.closest('.ctrl') || slider.closest('.ex-range-row') || slider.parentElement;
+    if (row) row.classList.add('tv-adjust-mode');
+    _showModeBadge(
+      _isArRtl() ? '◀ ▶ تعديل القيمة بالريموت · موافق للإنهاء' : '◀ ▶ Adjust Parameter · OK Done',
+      _exitAdjustMode
+    );
     if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     return true;
   }
 
   function _exitAdjustMode() {
     if (!_adjustSlider) return false;
+    var prev = _adjustSlider;
     _adjustSlider.classList.remove('tv-adjust-mode');
     var row = _adjustSlider.closest('.ctrl') || _adjustSlider.closest('.ex-range-row') || _adjustSlider.parentElement;
     if (row) row.classList.remove('tv-adjust-mode');
-    if (_adjustBadge) _adjustBadge.classList.remove('show');
+    _hideModeBadge();
     _adjustSlider = null;
+    _setFocus(prev, { noScroll: true });
     if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     return true;
   }
@@ -152,6 +461,194 @@
     _adjustSlider.value = String(next);
     _adjustSlider.dispatchEvent(new Event('input', { bubbles: true }));
     _adjustSlider.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /* ── 2. Interactive Canvas Crosshair Plot Mode (<canvas tabindex="0">) ── */
+  function _enterCanvasMode(canvas) {
+    if (!canvas || canvas.tagName !== 'CANVAS') return false;
+    _exitAdjustMode();
+    _adjustCanvas = canvas;
+    canvas.classList.add('tv-adjust-mode');
+    try { canvas.focus({ preventScroll: true }); } catch (_e) {}
+    // Prime crosshair display immediately
+    try {
+      canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    } catch (_e2) {}
+    _showModeBadge(
+      _isArRtl() ? '▲▼◀▶ تحريك المؤشر · OK تحديد النقطة · رجوع للإنهاء' : '▲▼◀▶ Move Crosshair · OK Plot Point · Back Done',
+      _exitCanvasMode
+    );
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return true;
+  }
+
+  function _exitCanvasMode() {
+    if (!_adjustCanvas) return false;
+    var prev = _adjustCanvas;
+    _adjustCanvas.classList.remove('tv-adjust-mode');
+    _hideModeBadge();
+    _adjustCanvas = null;
+    _setFocus(prev, { noScroll: true });
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return true;
+  }
+
+  /* ── 3. D-Pad Dropdown Picker for <select> on TV ── */
+  function _closeTvSelectPicker() {
+    var modal = document.getElementById('cs-tv-select-modal');
+    var prev = _selectTarget;
+    _selectTarget = null;
+    if (modal) modal.classList.remove('show');
+    if (prev && _isVisibleFocusable(prev)) _setFocus(prev, { noScroll: true });
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return Boolean(modal);
+  }
+
+  function _openTvSelectPicker(selectEl) {
+    if (!selectEl || selectEl.tagName !== 'SELECT' || selectEl.disabled) return false;
+    _selectTarget = selectEl;
+    var modal = document.getElementById('cs-tv-select-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cs-tv-select-modal';
+      modal.className = 'cs-tv-select-overlay';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal || ev.target.closest('.cs-tv-sel-close')) {
+          _closeTvSelectPicker();
+          return;
+        }
+        var optBtn = ev.target.closest('button[data-opt-idx]');
+        if (!optBtn || !_selectTarget) return;
+        var idx = parseInt(optBtn.getAttribute('data-opt-idx'), 10);
+        if (!isNaN(idx) && _selectTarget.options[idx]) {
+          _selectTarget.selectedIndex = idx;
+          _selectTarget.value = _selectTarget.options[idx].value;
+          _selectTarget.dispatchEvent(new Event('input', { bubbles: true }));
+          _selectTarget.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        _closeTvSelectPicker();
+      });
+      document.body.appendChild(modal);
+    }
+
+    var ar = _isArRtl();
+    var lblText = selectEl.getAttribute('aria-label') || (ar ? 'اختر القيمة' : 'Choose Option');
+    var optsHtml = '';
+    for (var i = 0; i < selectEl.options.length; i++) {
+      var opt = selectEl.options[i];
+      if (opt.disabled) continue;
+      var sel = (i === selectEl.selectedIndex);
+      optsHtml += '<button type="button" class="cs-tv-sel-opt' + (sel ? ' is-selected' : '') + '" data-opt-idx="' + i + '">'
+        + '<span>' + _escHtml(opt.textContent || opt.label || opt.value) + '</span>'
+        + '<span class="cs-tv-sel-chk" aria-hidden="true">' + (sel ? '✓' : '') + '</span>'
+        + '</button>';
+    }
+    modal.innerHTML = '<div class="cs-tv-select-card">'
+      + '<div class="cs-tv-select-head">'
+      + '  <strong>' + _escHtml(lblText) + '</strong>'
+      + '  <button type="button" class="cs-tv-sel-close" aria-label="Close">✕</button>'
+      + '</div>'
+      + '<div class="cs-tv-select-list">' + optsHtml + '</div>'
+      + '</div>';
+    modal.classList.add('show');
+    var activeOpt = modal.querySelector('.cs-tv-sel-opt.is-selected') || modal.querySelector('.cs-tv-sel-opt');
+    if (activeOpt) _setFocus(activeOpt, { noScroll: true });
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return true;
+  }
+
+  /* ── 4. On-Screen TV Remote Keypad (#cs-tv-osk) for Text / Numeric Inputs ── */
+  function _closeTvOsk() {
+    var osk = document.getElementById('cs-tv-osk');
+    var prev = _oskTarget;
+    _oskTarget = null;
+    if (osk) osk.classList.remove('show');
+    if (prev && _isVisibleFocusable(prev)) _setFocus(prev, { noScroll: true });
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return Boolean(osk);
+  }
+
+  function _isNumericLikeInput(el) {
+    if (!el) return false;
+    var cls = el.className || '';
+    var im = (el.getAttribute('inputmode') || '').toLowerCase();
+    var tp = (el.type || '').toLowerCase();
+    return tp === 'number' || im === 'decimal' || im === 'numeric' ||
+      /mock-spr-input|cs-sat-jump|ix-num|ix-sb|cs-sfrq|ocalc/.test(cls) ||
+      /7\/4|1\.75/.test(el.placeholder || '');
+  }
+
+  function _openTvOsk(inputEl) {
+    if (!inputEl || inputEl.readOnly || inputEl.disabled) return false;
+    _oskTarget = inputEl;
+    var osk = document.getElementById('cs-tv-osk');
+    if (!osk) {
+      osk = document.createElement('div');
+      osk.id = 'cs-tv-osk';
+      osk.className = 'cs-tv-osk';
+      osk.setAttribute('role', 'dialog');
+      osk.setAttribute('aria-modal', 'true');
+      osk.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-osk]');
+        if (!btn || !_oskTarget) return;
+        var k = btn.getAttribute('data-osk');
+        var cur = String(_oskTarget.value || '');
+        if (k === 'DONE') {
+          var targetRef = _oskTarget;
+          _closeTvOsk();
+          if (targetRef.classList && targetRef.classList.contains('mock-spr-input') && typeof window.cbtCheckCurrentAnswer === 'function' && window.isCBTTestingMode && !window.isCBTTestingMode()) {
+            window.cbtCheckCurrentAnswer();
+          }
+          return;
+        }
+        if (k === 'CLEAR') cur = '';
+        else if (k === 'BKSP') cur = cur.slice(0, -1);
+        else if (k === 'SPACE') cur += ' ';
+        else cur += k;
+
+        _oskTarget.value = cur;
+        var prevEl = osk.querySelector('#cs-tv-osk-preview');
+        if (prevEl) prevEl.textContent = cur || (_oskTarget.placeholder || '—');
+        _oskTarget.dispatchEvent(new Event('input', { bubbles: true }));
+        _oskTarget.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      document.body.appendChild(osk);
+    }
+
+    var ar = _isArRtl();
+    var isNum = _isNumericLikeInput(inputEl);
+    var keys = isNum
+      ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '/', '-', '+', '(', ')', '^', 'x', 'y', 'π', '√(']
+      : (ar
+        ? ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي', 'ة', 'ى', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
+        : ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '/']);
+
+    var keysHtml = keys.map(function (k) {
+      return '<button type="button" class="cs-tv-osk-key" data-osk="' + _escHtml(k) + '">' + _escHtml(k) + '</button>';
+    }).join('');
+    if (!isNum) {
+      keysHtml += '<button type="button" class="cs-tv-osk-key is-wide" data-osk="SPACE">' + (ar ? 'مسافة' : 'Space') + '</button>';
+    }
+    keysHtml += '<button type="button" class="cs-tv-osk-key is-act" data-osk="BKSP">⌫</button>'
+      + '<button type="button" class="cs-tv-osk-key is-act" data-osk="CLEAR">' + (ar ? 'مسح' : 'Clear') + '</button>'
+      + '<button type="button" class="cs-tv-osk-key is-done" data-osk="DONE">' + (ar ? '✓ تم' : '✓ Done') + '</button>';
+
+    osk.innerHTML = '<div class="cs-tv-osk-card' + (isNum ? ' is-num' : '') + '">'
+      + '<div class="cs-tv-osk-top">'
+      + '  <span class="cs-tv-osk-lbl">' + (ar ? 'إدخال بالريموت أو لوحة المفاتيح:' : 'Remote / Keyboard Input:') + '</span>'
+      + '  <code id="cs-tv-osk-preview" class="cs-tv-osk-preview">' + _escHtml(inputEl.value || inputEl.placeholder || '—') + '</code>'
+      + '  <button type="button" class="cs-tv-osk-key is-done" data-osk="DONE">' + (ar ? '✓ إغلاق' : '✓ Done') + '</button>'
+      + '</div>'
+      + '<div class="cs-tv-osk-grid">' + keysHtml + '</div>'
+      + '</div>';
+    osk.classList.add('show');
+    var firstKey = osk.querySelector('.cs-tv-osk-grid .cs-tv-osk-key');
+    if (firstKey) _setFocus(firstKey, { noScroll: true });
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    return true;
   }
 
   /* ── Save CBT Autosave & Prompt Before Back Exit ── */
@@ -205,14 +702,17 @@
       document.body.appendChild(modal);
     }
     modal.classList.add('show');
-    if (_isTvMode()) _setFocus(modal.querySelector('#cs-cbt-resume-btn'));
+    if (_isTvMode()) _setFocus(modal.querySelector('#cs-cbt-resume-btn'), { noScroll: true });
     return true;
   }
 
   function _syncNativeBackIntercept() {
     var hasState = Boolean(
       _adjustSlider ||
-      document.querySelector('#cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      _adjustCanvas ||
+      _selectTarget ||
+      _oskTarget ||
+      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -222,11 +722,19 @@
         window.ClipSATNative.setCanInterceptBack(hasState);
       }
     } catch (_e) {}
+    _updateTvLessonProgress();
     return hasState;
   }
   window.__csSyncBackState = _syncNativeBackIntercept;
 
   window.__csHandleAndroidBack = function () {
+    var tvSel = document.getElementById('cs-tv-select-modal');
+    if (tvSel && tvSel.classList.contains('show')) { return _closeTvSelectPicker(); }
+
+    var tvOsk = document.getElementById('cs-tv-osk');
+    if (tvOsk && tvOsk.classList.contains('show')) { return _closeTvOsk(); }
+
+    if (_adjustCanvas) { _exitCanvasMode(); return true; }
     if (_adjustSlider) { _exitAdjustMode(); return true; }
 
     var mTools = document.getElementById('cs-mobile-tools-sheet');
@@ -337,6 +845,21 @@
       }
       return window.__csHandleAndroidBack();
     }
+    if (key === 'PageUp') return _pageTvScreen(-1);
+    if (key === 'PageDown') return _pageTvScreen(1);
+
+    if (_adjustCanvas) {
+      if (/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(key)) {
+        _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
+        return true;
+      }
+      if (key === 'Enter' || key === ' ' || key === 'Center') {
+        _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        return true;
+      }
+      return true;
+    }
+
     if (_adjustSlider) {
       if (key === 'ArrowLeft') { _stepAdjustSlider(-1); return true; }
       if (key === 'ArrowRight') { _stepAdjustSlider(1); return true; }
@@ -344,16 +867,36 @@
       if (key === 'ArrowUp' || key === 'ArrowDown') { _exitAdjustMode(); return _moveFocus(key === 'ArrowUp' ? 'up' : 'down'); }
       return true;
     }
+
     if (key === 'ArrowUp') return _moveFocus('up');
     if (key === 'ArrowDown') return _moveFocus('down');
     if (key === 'ArrowLeft') return _moveFocus('left');
     if (key === 'ArrowRight') return _moveFocus('right');
+
     if (key === 'Enter' || key === 'Center') {
       var target = _activeEl || document.activeElement;
-      if (target && target.tagName === 'INPUT' && target.type === 'range') {
+      if (!target) return false;
+      if (target.tagName === 'INPUT' && target.type === 'range') {
         return _enterAdjustMode(target);
       }
-      if (target && typeof target.click === 'function') {
+      if (target.tagName === 'CANVAS' && target.hasAttribute('tabindex')) {
+        return _enterCanvasMode(target);
+      }
+      if (target.tagName === 'SELECT') {
+        return _openTvSelectPicker(target);
+      }
+      if ((target.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|file|hidden)$/i.test(target.type || 'text')) || target.tagName === 'TEXTAREA') {
+        return _openTvOsk(target);
+      }
+      if (target.classList && target.classList.contains('mock-choice-row')) {
+        var radio = target.querySelector('input[type="radio"]');
+        if (radio && !radio.disabled) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        }
+      }
+      if (typeof target.click === 'function') {
         target.click();
         return true;
       }
@@ -365,13 +908,23 @@
     if (!window.STANDALONE_ANDROID) return;
     _syncNativeBackIntercept();
     document.addEventListener('clipsat:modals-mounted', _syncNativeBackIntercept);
+
     document.addEventListener('keydown', function (e) {
       if (!_isTvMode() && e.key !== 'Escape') return;
-      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range') {
-        if (e.key === 'Escape') { e.preventDefault(); window.__csHandleAndroidBack(); }
+      var isTextTarget = Boolean(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/^(range|radio|checkbox|button|submit)$/i.test(e.target.type || 'text'));
+      if (isTextTarget) {
+        if (e.key === 'Escape') { e.preventDefault(); window.__csHandleAndroidBack(); return; }
+        // Keep typing keys working natively for external keyboards; let D-Pad navigate if OSK is open or move focus out on Up/Down
+        if (_oskTarget && document.getElementById('cs-tv-osk') && document.getElementById('cs-tv-osk').classList.contains('show')) {
+          var livePrev = document.getElementById('cs-tv-osk-preview');
+          if (livePrev) setTimeout(function () { if (_oskTarget) livePrev.textContent = _oskTarget.value || '—'; }, 0);
+        }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          if (window.__csHandleTvKey(e.key)) e.preventDefault();
+        }
         return;
       }
-      if (_isTvMode() && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|Enter|Escape)$/.test(e.key)) {
+      if (_isTvMode() && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|PageUp|PageDown|Enter|Escape)$/.test(e.key)) {
         if (window.__csHandleTvKey(e.key)) e.preventDefault();
       } else if (e.key === 'Escape') {
         if (window.__csHandleAndroidBack()) e.preventDefault();
@@ -379,9 +932,45 @@
     });
 
     if (_isTvMode()) {
+      // Sync .tv-focused seamlessly when optional external mouse clicks or keyboard Tabs
+      document.addEventListener('pointerdown', function (e) {
+        var hit = e.target && e.target.closest
+          ? e.target.closest('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), canvas[tabindex], [tabindex]:not([tabindex="-1"]), .mock-choice-row, .cq-opt')
+          : null;
+        if (hit && _isVisibleFocusable(hit)) {
+          if (_activeEl && _activeEl !== hit) _activeEl.classList.remove('tv-focused');
+          _activeEl = hit;
+          hit.classList.add('tv-focused');
+        }
+      }, true);
+
+      document.addEventListener('focusin', function (e) {
+        var el = e.target;
+        if (!el || (el.tagName === 'INPUT' && el.type === 'radio' && el.closest && el.closest('.mock-choice-row'))) {
+          el = el && el.closest ? el.closest('.mock-choice-row') : null;
+        }
+        if (el && el !== _activeEl && _isVisibleFocusable(el)) {
+          if (_activeEl) _activeEl.classList.remove('tv-focused');
+          _activeEl = el;
+          el.classList.add('tv-focused');
+        }
+      });
+
+      window.addEventListener('scroll', function () {
+        _updateTvLessonProgress();
+      }, { passive: true });
+      window.addEventListener('resize', function () {
+        _updateTvLessonProgress();
+      });
+
       setTimeout(function () {
-        var first = _getFocusableCandidates(_getActiveScopeRoot())[0];
-        if (first) _setFocus(first);
+        _updateTvLessonProgress();
+        var scope = _getActiveScopeRoot();
+        var bounds = _getHostViewportBounds(_getScrollHost(scope));
+        var cands = _getFocusableCandidates(scope, false);
+        var inScreen = cands.filter(function (el) { return _isInCurrentScreen(el, bounds); });
+        var first = inScreen[0] || cands[0];
+        if (first) _setFocus(first, { noScroll: true });
       }, 150);
     }
   }
@@ -393,10 +982,15 @@
       return _activeEl;
     },
     focusFirstInScope: function () {
-      var first = _getFocusableCandidates(_getActiveScopeRoot())[0];
-      if (first) _setFocus(first);
+      var scope = _getActiveScopeRoot();
+      var bounds = _getHostViewportBounds(_getScrollHost(scope));
+      var cands = _getFocusableCandidates(scope, false);
+      var first = cands.filter(function (el) { return _isInCurrentScreen(el, bounds); })[0] || cands[0];
+      if (first) _setFocus(first, { noScroll: true });
       return first || null;
     },
+    pageScreen: _pageTvScreen,
+    updateProgress: _updateTvLessonProgress,
     enterAdjustMode: _enterAdjustMode,
     exitAdjustMode: _exitAdjustMode,
     getActive: function () { return _activeEl; }

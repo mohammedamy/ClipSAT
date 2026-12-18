@@ -101,6 +101,10 @@ document.addEventListener('click',function(e){
   var ticking = false;
   function updateReadingProgress(){
     ticking = false;
+    if(document.documentElement.classList.contains('device-tv') && window.CSTvNav && window.CSTvNav.updateProgress){
+      window.CSTvNav.updateProgress();
+      return;
+    }
     var docEl = document.documentElement;
     var scrollTop = window.scrollY || docEl.scrollTop || 0;
     var maxScroll = Math.max(1, (docEl.scrollHeight || 0) - (window.innerHeight || 0));

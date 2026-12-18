@@ -238,6 +238,73 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     const moved = await page.evaluate(() => window.__csHandleTvKey && window.__csHandleTvKey('ArrowDown'));
     expect(moved).toBe(true);
     expect(await page.evaluate(() => document.querySelectorAll('.tv-focused').length)).toBeGreaterThan(0);
+    await expect(page.locator('#cs-tv-top-tools .cs-tv-tool-pill').first()).toBeVisible();
+
+    // Verify TV Lesson Screen-by-Screen Scrolling, Small Horizontal Progress Bar & Touch-Free Controls
+    await page.goto('https://appassets.androidplatform.net/calculus/ch-derivatives/', { waitUntil: 'networkidle' });
+    await page.waitForSelector('html.device-tv');
+    await page.waitForTimeout(350);
+
+    const progBefore = await page.evaluate(() => {
+      const wrap = document.getElementById('csReadingProgress');
+      const bar = document.getElementById('csReadingProgressBar');
+      const r = wrap ? wrap.getBoundingClientRect() : null;
+      return {
+        visible: wrap ? wrap.classList.contains('cs-tv-prog-visible') && getComputedStyle(wrap).display !== 'none' : false,
+        height: r ? Math.round(r.height) : 0,
+        pctBefore: bar ? parseFloat(bar.style.width) || 0 : 0,
+        scrollBefore: window.scrollY
+      };
+    });
+    expect(progBefore.visible).toBe(true);
+    expect(progBefore.height).toBeLessThanOrEqual(6);
+    expect(progBefore.pctBefore).toBeGreaterThan(0);
+
+    const pagedDown = await page.evaluate(() => window.__csHandleTvKey && window.__csHandleTvKey('PageDown'));
+    expect(pagedDown).toBe(true);
+    const progAfter = await page.evaluate(() => {
+      const bar = document.getElementById('csReadingProgressBar');
+      return {
+        scrollAfter: window.scrollY,
+        pctAfter: bar ? parseFloat(bar.style.width) || 0 : 0,
+        focusedCount: document.querySelectorAll('.tv-focused').length
+      };
+    });
+    expect(progAfter.scrollAfter).toBeGreaterThan(progBefore.scrollBefore + 500);
+    expect(progAfter.pctAfter).toBeGreaterThan(progBefore.pctBefore);
+    expect(progAfter.focusedCount).toBeGreaterThan(0);
+
+    // Touch-free <select> option picker via D-pad Enter + Back
+    const openedSelect = await page.evaluate(() => {
+      const sel = document.querySelector('select.cq-count');
+      if (!sel || !window.CSTvNav) return false;
+      window.CSTvNav.focusElement(sel);
+      return window.__csHandleTvKey('Enter');
+    });
+    expect(openedSelect).toBe(true);
+    await expect(page.locator('#cs-tv-select-modal.show')).toBeVisible();
+    await page.evaluate(() => window.__csHandleTvKey('Escape'));
+    await expect(page.locator('#cs-tv-select-modal')).not.toHaveClass(/\bshow\b/);
+
+    // Colorful 2x2 Arena CBT on TV: remote Enter / keyboard letter selects option cleanly
+    await page.evaluate(() => {
+      window.openCustomCBT({
+        title: 'TV Arena CBT Check',
+        trackId: 'sat',
+        practice: false,
+        questions: [{
+          id: 'tv-q1',
+          text: 'If \\(3x + 5 = 20\\), what is the value of \\(x\\)?',
+          choices: ['3', '5', '7', '15'],
+          answer: 1
+        }]
+      });
+    });
+    await page.waitForSelector('#mock-exam-overlay.show .mock-choice-row[data-choice-idx="1"]', { timeout: 8000 });
+    await expect(page.locator('#cbt-arena-progress')).toBeVisible();
+    await page.keyboard.press('B');
+    await expect(page.locator('#mock-exam-overlay .mock-choice-row[data-choice-idx="1"]')).toHaveClass(/\bis-selected\b/);
+    await page.evaluate(() => window.exitMockExam && window.exitMockExam());
 
     // Verify Offline Calculator route has zero Desmos iframes
     await page.goto('https://appassets.androidplatform.net/calculator/', { waitUntil: 'domcontentloaded' });
