@@ -19,7 +19,7 @@
       <button type="button" class="cs-ah-cat-card cs-ah-c-ap" data-cat="ap">
         <span class="cs-ah-cat-icon" aria-hidden="true">🎓</span>
         <span class="cs-ah-cat-title">{{ 'اختبارات AP' if _isAr else 'AP Exams' }}</span>
-        <span class="cs-ah-cat-badge">{{ '٤ مسارات' if _isAr else '4 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ '١٠ مسارات' if _isAr else '10 Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-uk" data-cat="uk">
@@ -169,6 +169,24 @@
       ]
     }
   };
+
+  /* Badge counts derive from the real track lists so they never drift */
+  (function () {
+    var cards = document.querySelectorAll('.cs-ah-cat-card[data-cat] .cs-ah-cat-badge');
+    for (var i = 0; i < cards.length; i++) {
+      var id = cards[i].parentNode.getAttribute('data-cat');
+      if (!DATA[id]) continue;
+      var n = DATA[id].items.length;
+      var txt;
+      if (isAr) {
+        var an = n.toLocaleString('ar-EG');
+        txt = n === 2 ? 'مساران' : (n >= 3 && n <= 10 ? an + ' مسارات' : an + ' مساراً');
+      } else {
+        txt = n + (n === 1 ? ' Track' : ' Tracks');
+      }
+      cards[i].textContent = txt;
+    }
+  })();
 
   var catsEl = document.getElementById('cs-ah-cats');
   var subEl = document.getElementById('cs-ah-sub');

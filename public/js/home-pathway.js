@@ -1,4 +1,33 @@
 /* ClipSAT Homepage Pathway Navigator & Catalog Filter */
+function _catalogCardMatches(c, cat) {
+  if (cat === 'featured') return c.getAttribute('data-featured') === '1';
+  return cat === 'all' || c.getAttribute('data-category') === cat ||
+    (cat === 'english-rw' && c.getAttribute('data-rw') === '1') ||
+    (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') ||
+    (cat === 'alevel' && c.getAttribute('data-alevel') === '1') ||
+    (cat === 'ib' && c.getAttribute('data-ib') === '1');
+}
+
+/* Live catalog statistics: every pill count and the Explore-All label are derived from the real cards,
+   so they can never drift from the catalog (previously hard-coded). */
+function refreshCatalogStats() {
+  var cards = document.querySelectorAll('#catalog .cards .card');
+  var pills = document.querySelectorAll('.cat-pill[data-cat]');
+  for (var i = 0; i < pills.length; i++) {
+    var cat = pills[i].getAttribute('data-cat');
+    var n = 0;
+    for (var j = 0; j < cards.length; j++) { if (_catalogCardMatches(cards[j], cat)) n++; }
+    var badge = pills[i].querySelector('.cat-count');
+    if (badge) badge.textContent = String(n);
+  }
+  var st = window.CLIPSAT_STATS || {};
+  window.__csCatalogStats = { tracks: st.tracks || 0, hubs: cards.length, featured: (function () { var f = 0; for (var k = 0; k < cards.length; k++) { if (cards[k].getAttribute('data-featured') === '1') f++; } return f; })() };
+}
+
+function _catalogNum(n, ar) {
+  return ar ? Number(n).toLocaleString('ar-EG') : String(n);
+}
+
 function filterCatalog(cat, btn) {
   var pills = document.querySelectorAll('.cat-pill');
   for (var i = 0; i < pills.length; i++) {
@@ -16,11 +45,15 @@ function filterCatalog(cat, btn) {
   if (expBtn) {
     if (cat === 'featured') {
       expBtn.style.display = '';
-      expBtn.textContent = ar ? 'عرض جميع المسارات (٤٩ مسارًا · ٦٦ بوابة امتحان) ↓' : 'Explore All 49 Tracks (66 Exam Hubs) ↓';
+      var cs = window.__csCatalogStats || {};
+      expBtn.textContent = ar
+        ? ('عرض جميع المسارات (' + _catalogNum(cs.tracks, true) + ' مسارًا · ' + _catalogNum(cs.hubs, true) + ' بوابة امتحان) ↓')
+        : ('Explore All ' + cs.tracks + ' Tracks (' + cs.hubs + ' Exam Hubs) ↓');
       expBtn.setAttribute('aria-expanded', 'false');
     } else if (cat === 'all') {
       expBtn.style.display = '';
-      expBtn.textContent = ar ? 'عرض المسارات المميزة فقط (٦) ↑' : 'Show Featured Tracks Only (6) ↑';
+      var cf = window.__csCatalogStats || {};
+      expBtn.textContent = ar ? ('عرض المسارات المميزة فقط (' + _catalogNum(cf.featured, true) + ') ↑') : ('Show Featured Tracks Only (' + cf.featured + ') ↑');
       expBtn.setAttribute('aria-expanded', 'true');
     } else {
       expBtn.style.display = 'none';
@@ -29,12 +62,12 @@ function filterCatalog(cat, btn) {
   var cards = document.querySelectorAll('#catalog .cards .card');
   for (var j = 0; j < cards.length; j++) {
     var c = cards[j];
-    var show = (cat === 'featured')
-      ? (c.getAttribute('data-featured') === '1')
-      : (cat === 'all' || c.getAttribute('data-category') === cat || (cat === 'english-rw' && c.getAttribute('data-rw') === '1') || (cat === 'igcse-edexcel' && c.getAttribute('data-igcse') === '1') || (cat === 'alevel' && c.getAttribute('data-alevel') === '1') || (cat === 'ib' && c.getAttribute('data-ib') === '1'));
+    var show = _catalogCardMatches(c, cat);
     c.style.display = show ? '' : 'none';
   }
 }
+
+refreshCatalogStats();
 
 window.toggleCatalogExpandAll = function() {
   var cardsWrap = document.querySelector('#catalog .cards');

@@ -12014,6 +12014,111 @@ body.dark .ch-note-area {
   color: #fde047 !important
 }
 
+/* ── ONE-SCREEN, ZERO-SCROLL ACTIVE QUESTION (Web · Phone · Tablet · TV) ──
+   The JS fitter (_fitAndroidCBTQuestion) tightens density tiers, splits diagram|text on wide screens,
+   then uniformly scales the card so the question, diagram and all choices always fit one viewport. */
+#mock-exam-overlay.show.cbt-active-q {
+  overflow: hidden
+}
+
+#mock-exam-overlay.show.cbt-active-q #mock-exam-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q {
+  margin: auto;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
+  overflow-y: auto;
+  justify-content: flex-start
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q-layout,
+#mock-exam-overlay.cbt-active-q .mock-q-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  width: 100%
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-split-fig .mock-q-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  align-items: center;
+  gap: 16px
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q-figure {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q-figure svg,
+#mock-exam-overlay.cbt-active-q .mock-q-figure img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain
+}
+
+#mock-exam-overlay.cbt-active-q .mq-text {
+  margin-bottom: 8px
+}
+
+#mock-exam-overlay.cbt-active-q .mq-num {
+  margin-bottom: 6px
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-split-text .mock-q-main {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  grid-auto-flow: row;
+  column-gap: 16px;
+  row-gap: 8px;
+  align-items: start
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-split-text .mock-q-main > .mq-text {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: center
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-split-text .mock-q-main > :not(.mq-text) {
+  grid-column: 2
+}
+
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] .mq-text { font-size: .98rem; line-height: 1.5 }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] .mock-choice-row { padding-block: 7px; min-height: 0 }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mq-text { font-size: .92rem; line-height: 1.42 }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mock-choice-row { padding-block: 5px; min-height: 0; font-size: .94rem }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mq-text { font-size: .86rem; line-height: 1.36 }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mock-choice-row { padding-block: 4px; min-height: 0; font-size: .88rem }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] .mock-choices-list,
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mock-choices-list,
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mock-choices-list { gap: 6px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mock-choice-let,
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mock-choice-let { width: 28px; height: 28px; font-size: .84rem }
+
 
 .m-btns {
   display: flex;

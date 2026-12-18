@@ -1334,7 +1334,6 @@
   };
 
   function _fitAndroidCBTQuestion() {
-    if (!window.STANDALONE_ANDROID) return;
     var overlay = document.getElementById('mock-exam-overlay');
     var body = document.getElementById('mock-exam-body');
     if (!overlay || !body || !overlay.classList.contains('show') || !overlay.classList.contains('cbt-active-q')) return;
@@ -1344,7 +1343,8 @@
 
     // Reset previous dynamic adjustments before measuring
     card.removeAttribute('data-cbt-fit');
-    card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll');
+    card.style.zoom = '';
+    card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll', 'cbt-split-text');
     var figWrap = card.querySelector('.mock-q-figure');
     var figSvg = figWrap ? figWrap.querySelector('svg') : null;
     var figImg = figWrap ? figWrap.querySelector('img') : null;
@@ -1386,6 +1386,11 @@
       }
     }
 
+    // Short landscape screens (phone sideways): put question text left and choices right when no diagram
+    if (!figWrap && availW >= 640 && availH < 520) {
+      card.classList.add('cbt-split-text');
+    }
+
     // Side-by-side layout on landscape phones, tablets, and TV when a diagram or table is present
     var useSplit = Boolean(figWrap) && availW >= 580 && availW > availH * 1.12;
     if (useSplit) {
@@ -1415,7 +1420,7 @@
 
     // Progressive vertical fit so standard questions + tables fit 100% on one screen with zero scrolling
     function overflowsY() {
-      return body.scrollHeight > body.clientHeight + 2;
+      return body.scrollHeight > body.clientHeight + 2 || card.scrollHeight > card.clientHeight + 2;
     }
 
     if (overflowsY() && canShort2x2 && chList && !chList.classList.contains('cbt-choices-grid-2x2')) {
@@ -1467,7 +1472,14 @@
       }
     });
 
-    // Safety fallback ONLY for huge multi-paragraph reading passages that physically cannot fit
+    // Guaranteed one-screen fit: uniformly scale the whole question card down until nothing is clipped or scrolls
+    if (overflowsY()) {
+      var zoomSteps = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.42, 0.38, 0.34];
+      for (var zi = 0; zi < zoomSteps.length && overflowsY(); zi++) {
+        card.style.zoom = String(zoomSteps[zi]);
+      }
+    }
+    // Last resort ONLY when even 46% scale cannot fit (extreme multi-page reading passages)
     if (overflowsY()) {
       card.classList.add('cbt-allow-y-scroll');
     }
@@ -1476,11 +1488,14 @@
   }
 
   function _scheduleAndroidCBTFit() {
-    if (!window.STANDALONE_ANDROID) return;
     if (_cbtFitRaf) cancelAnimationFrame(_cbtFitRaf);
     _cbtFitRaf = requestAnimationFrame(function () {
       _cbtFitRaf = 0;
       _fitAndroidCBTQuestion();
+    });
+    // Re-fit after async KaTeX typesetting and diagram/image loads settle
+    [220, 650, 1400].forEach(function (ms) {
+      setTimeout(function () { _fitAndroidCBTQuestion(); }, ms);
     });
     if (!_cbtFitResizeBound) {
       _cbtFitResizeBound = true;
