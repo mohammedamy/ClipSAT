@@ -122,8 +122,16 @@
     return { top: t, bottom: b, height: Math.max(120, b - t) };
   }
 
+  function _isPinnedChrome(el) {
+    /* Fixed/sticky header controls (language, theme, menu) sit above bounds.top but are always on screen */
+    return Boolean(el && el.closest && el.closest('header.site, .site-header, [data-tv-pinned]'));
+  }
+
   function _isInCurrentScreen(el, bounds) {
     var r = el.getBoundingClientRect();
+    if (_isPinnedChrome(el)) {
+      return r.top >= -2 && r.bottom <= (window.innerHeight || 1080) + 2 && r.right > 0 && r.left < (window.innerWidth || 1920);
+    }
     var cy = r.top + r.height / 2;
     return r.bottom > bounds.top + 6 && r.top < bounds.bottom - 6 && cy >= bounds.top - 2 && cy <= bounds.bottom + 2;
   }
@@ -163,7 +171,7 @@
       if (!_isInCurrentScreen(el, bounds)) {
         var r = el.getBoundingClientRect();
         var curTop = _isDocScrollHost(host) ? (window.scrollY || host.scrollTop || 0) : host.scrollTop;
-        var pageH = Math.max(180, Math.round(bounds.height * 0.88));
+        var pageH = Math.max(180, Math.round((bounds.height - 24)));
         var delta = r.top - bounds.top;
         var targetPageTop = Math.max(0, curTop + Math.floor(delta / pageH) * pageH);
         if (_isDocScrollHost(host)) window.scrollTo({ top: targetPageTop, behavior: 'auto' });
@@ -236,20 +244,35 @@
      Lesson chunks = direct children of the active .chapter. Consecutive chunks are greedily packed into
      one viewport screen (headings stay glued to the block that follows). A block taller than a screen
      is split only at its own boundaries (viewport steps), never mid-way through other blocks. */
+  /* Break the page into "keep-together" blocks. A block that fits one screen is never split;
+     an oversize block is descended into so breaks fall between its children, not through text. */
+  function _flattenBlocks(el, avail, out, base, depth) {
+    var kids = Array.prototype.filter.call(el.children, function (c) {
+      if (c.hidden || /^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)) return false;
+      var r = c.getBoundingClientRect();
+      if (r.height <= 2) return false;
+      var cs = window.getComputedStyle(c);
+      return cs.display !== 'none' && cs.position !== 'fixed';
+    });
+    kids.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      if (r.height > avail && depth < 6 && c.children.length > 1 && !/^(TABLE|UL|OL|PRE|svg|CANVAS)$/i.test(c.tagName) === true) {
+        _flattenBlocks(c, avail, out, base, depth + 1);
+      } else {
+        out.push({ top: r.top + base, bottom: r.bottom + base, head: /^H[1-6]$/.test(c.tagName) || c.classList.contains('chead') });
+      }
+    });
+  }
+
   function _computeChunkStops(bounds) {
-    var chapter = document.querySelector('main[data-chapter-route="1"] .chapter.ch-active, .chapter.ch-active');
-    if (!chapter) return null;
+    var root = document.querySelector('main[data-chapter-route="1"] .chapter.ch-active, .chapter.ch-active')
+      || document.querySelector('main') || document.getElementById('app') || null;
+    if (!root) return null;
     var base = window.scrollY || (document.scrollingElement && document.scrollingElement.scrollTop) || 0;
     var avail = bounds.height - 8;
-    var kids = Array.prototype.slice.call(chapter.children).filter(function (el) {
-      var r = el.getBoundingClientRect();
-      return r.height > 2 && window.getComputedStyle(el).display !== 'none';
-    });
-    if (!kids.length) return null;
-    var rects = kids.map(function (el) {
-      var r = el.getBoundingClientRect();
-      return { top: r.top + base, bottom: r.bottom + base, head: /^H[1-6]$/.test(el.tagName) || el.classList.contains('chead') };
-    });
+    var rects = [];
+    _flattenBlocks(root, avail, rects, base, 0);
+    if (!rects.length) return null;
     var stops = [];
     var start = rects[0].top;
     var i = 0;
@@ -258,11 +281,9 @@
       var r = rects[i];
       if (r.bottom - start > avail) {
         if (r.top > start + 4) {
-          // block does not fit with the previous ones: start a new screen at this block
           start = r.top;
           stops.push(start);
         }
-        // oversize block: advance in viewport steps until its bottom is reached
         while (rects[i].bottom - start > avail) {
           start += avail;
           stops.push(start);
@@ -270,7 +291,7 @@
         i++;
         continue;
       }
-      // glue heading to the following block
+      // glue a heading to the block that follows it
       if (r.head && i + 1 < rects.length && rects[i + 1].bottom - start > avail && r.top > start + 4) {
         start = r.top;
         stops.push(start);
@@ -314,7 +335,7 @@
     if (deltaScreens > 0 && curTop >= maxScroll - 6) return false;
     if (deltaScreens < 0 && curTop <= 6) return false;
 
-    var step = Math.max(180, Math.round(bounds.height * 0.88));
+    var step = Math.max(180, Math.round(bounds.height - 24));
     var nextTop = Math.max(0, Math.min(maxScroll, curTop + deltaScreens * step));
     if (isDoc) {
       var chunkTop = _nextChunkStop(deltaScreens, curTop, bounds, maxScroll);
@@ -423,7 +444,7 @@
         return true;
       }
 
-      // Reached top or bottom of current screen -> move screen by screen!
+      // Reached top or bottom of current screen -> move one full page (block-aligned)
       if (dir === 'down' || dir === 'up') {
         if (_pageTvScreen(dir === 'down' ? 1 : -1, host)) {
           return true;

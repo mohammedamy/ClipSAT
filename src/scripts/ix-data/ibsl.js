@@ -1858,6 +1858,7 @@ D["ibsl-t5"] = [
     "ti": "IB Math AA SL Paper 1: Kinematics Multi-Part Exam Question",
     "ti_ar": "ورقة اختبار IB Math AA SL 1: مسألة الحركيات متعددة الأجزاء",
     "q": "A particle moves along a horizontal straight line such that its velocity at time \\(t\\) seconds is given by \\(v(t) = 6t - 3t^2\\) for \\(t \\ge 0\\).<br><b>(a)</b> Find the acceleration of the particle at \\(t = 2\\). [2 marks]<br><b>(b)</b> Find the values of \\(t\\) when the particle is instantaneously at rest. [2 marks]<br><b>(c)</b> Given that the particle starts at displacement \\(s(0) = 4\\text{ m}\\), find its displacement at \\(t = 3\\). [3 marks]",
+    "q_ar": "يتحرك جسيم على خط مستقيم أفقي بحيث تُعطى سرعته عند الزمن \\(t\\) ثانية بالعلاقة \\(v(t) = 6t - 3t^2\\) حيث \\(t \\ge 0\\).<br><b>(a)</b> أوجد تسارع الجسيم عند \\(t = 2\\). [درجتان]<br><b>(b)</b> أوجد قيم \\(t\\) التي يكون عندها الجسيم ساكنًا لحظيًا. [درجتان]<br><b>(c)</b> علمًا بأن الجسيم يبدأ من الإزاحة \\(s(0) = 4\\text{ m}\\)، أوجد إزاحته عند \\(t = 3\\). [3 درجات]",
     "parts": [
       {
         "label": "Part (a)",

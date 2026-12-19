@@ -2324,6 +2324,7 @@ D["as-calculus"] = [
     "ti": "Cambridge AS Level 9709: Stationary Points & Tangent Paper",
     "ti_ar": "كامبريدج AS Level 9709: مسألة النقاط الحرجة والمماس",
     "q": "The equation of a curve is \\(y = 2x + \\frac{8}{x}\\) for \\(x > 0\\).<br><b>(a)</b> Find \\(\\frac{dy}{dx}\\) and \\(\\frac{d^2y}{dx^2}\\). [3 marks]<br><b>(b)</b> Find the coordinates of the stationary point and determine its nature. [3 marks]<br><b>(c)</b> Find the equation of the normal to the curve at the point where \\(x = 4\\). [3 marks]",
+    "q_ar": "معادلة منحنى هي \\(y = 2x + \\frac{8}{x}\\) حيث \\(x > 0\\).<br><b>(a)</b> أوجد \\(\\frac{dy}{dx}\\) و\\(\\frac{d^2y}{dx^2}\\). [3 درجات]<br><b>(b)</b> أوجد إحداثيات النقطة الحرجة وحدّد نوعها. [3 درجات]<br><b>(c)</b> أوجد معادلة العمودي على المنحنى عند النقطة التي فيها \\(x = 4\\). [3 درجات]",
     "parts": [
       {
         "label": "Part (a)",

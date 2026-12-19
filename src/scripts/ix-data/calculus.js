@@ -1951,6 +1951,7 @@ D["ch-applications"] = [
     "ti": "AP Calculus AB Free Response Question (FRQ): Extrema & Accumulation",
     "ti_ar": "سؤال الاستجابة الحرة (FRQ) في AP Calculus AB: القيم القصوى والتراكم",
     "q": "Let \\(f\\) be a continuous function defined on \\([-2, 4]\\) with derivative \\(f'(x) = 2x - 4\\) and initial condition \\(f(0) = 5\\).<br><b>(a)</b> Find the critical point of \\(f\\) on \\([-2, 4]\\) and justify whether it is a relative minimum, relative maximum, or neither. [3 marks]<br><b>(b)</b> Find the absolute maximum and absolute minimum values of \\(f\\) on the closed interval \\([-2, 4]\\). [3 marks]<br><b>(c)</b> Find the average value of \\(f'(x)\\) on \\([0, 4]\\). [3 marks]",
+    "q_ar": "لتكن \\(f\\) دالة متصلة معرّفة على \\([-2, 4]\\) مشتقتها \\(f'(x) = 2x - 4\\) والشرط الابتدائي \\(f(0) = 5\\).<br><b>(a)</b> أوجد النقطة الحرجة للدالة \\(f\\) على \\([-2, 4]\\) وبرّر هل هي نهاية صغرى نسبية أم عظمى نسبية أم لا هذا ولا ذاك. [3 درجات]<br><b>(b)</b> أوجد القيمة العظمى المطلقة والقيمة الصغرى المطلقة للدالة \\(f\\) على الفترة المغلقة \\([-2, 4]\\). [3 درجات]<br><b>(c)</b> أوجد القيمة المتوسطة للدالة \\(f'(x)\\) على \\([0, 4]\\). [3 درجات]",
     "parts": [
       {
         "label": "Part (a)",

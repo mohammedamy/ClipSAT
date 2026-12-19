@@ -510,6 +510,7 @@ D["ig-algebra"] = [
     "ti": "Cambridge IGCSE 0580: Multi-Part Quadratic Paper",
     "ti_ar": "كامبريدج IGCSE 0580: مسألة تربيعية متعددة الأجزاء",
     "q": "The equation of a curve is \\(y = 2x^2 - 8x + 6\\).<br><b>(a)</b> Find the coordinates of the points where the curve crosses the x-axis. [3 marks]<br><b>(b)</b> Write \\(2x^2 - 8x + 6\\) in the form \\(a(x - h)^2 + k\\). [3 marks]<br><b>(c)</b> Hence state the coordinates of the turning point. [1 mark]",
+    "q_ar": "معادلة منحنى هي \\(y = 2x^2 - 8x + 6\\).<br><b>(a)</b> أوجد إحداثيات النقاط التي يقطع فيها المنحنى محور السينات. [3 درجات]<br><b>(b)</b> اكتب \\(2x^2 - 8x + 6\\) على الصورة \\(a(x - h)^2 + k\\). [3 درجات]<br><b>(c)</b> ومن ثمّ اكتب إحداثيات نقطة الانعطاف (الرأس). [درجة واحدة]",
     "parts": [
       {
         "label": "Part (a)",

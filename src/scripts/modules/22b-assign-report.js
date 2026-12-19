@@ -64,12 +64,14 @@
   }
 
   Object.assign(_TT_STR.en, {
+    caExportForm: 'Export as Google Form', caFormUnavailable: 'Google Forms export is not available on this page.',
     caSendClassroom: 'Send to Google Classroom', caOpenClassroom: 'Open Google Classroom',
     caClassroomHelp: 'Choose your class in Google\'s window, then pick Assignment. Students open the link and answer on ClipSAT; each answer is marked on the spot.',
     caClassroomBody: 'Open the link, answer every question, then mark this assignment as done.',
     caStudentLink: 'Student link', caCopy: 'Copy', caCopied: 'Copied', caPreview: 'Preview the assignment'
   });
   Object.assign(_TT_STR.ar, {
+    caExportForm: 'تصدير كنموذج Google', caFormUnavailable: 'تصدير نماذج Google غير متاح في هذه الصفحة.',
     caSendClassroom: 'إرسال إلى Google Classroom', caOpenClassroom: 'فتح Google Classroom',
     caClassroomHelp: 'اختر الفصل في نافذة Google ثم اختر «واجب». يفتح الطلاب الرابط ويجيبون على ClipSAT، وتُصحَّح كل إجابة فورًا.',
     caClassroomBody: 'افتح الرابط وأجب عن جميع الأسئلة، ثم حدّد هذا الواجب كمكتمل.',
@@ -146,6 +148,7 @@ window.CSAssign = {
       +'<button onclick="window.CSAssign.generate(true)" style="flex:1;padding:10px;background:#166534;color:#fff;border:none;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600">'+_tt('genAssignKeyBtn')+'</button>'
       +'</div>'
       +'<button id="ca-classroom" onclick="window.CSAssign.classroom()" style="width:100%;margin-top:10px;padding:10px;background:#fff;color:#1e8e3e;border:1.5px solid #1e8e3e;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600">'+_tt('caSendClassroom')+'</button>'
+      +(window.STANDALONE_ANDROID?'':'<button id="ca-gform" type="button" onclick="window.CSAssign.exportForm()" style="width:100%;margin-top:10px;padding:10px;background:#fff;color:#673ab7;border:1.5px solid #673ab7;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600">📝 '+_tt('caExportForm')+'</button>')
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0">'
       +'<button type="button" onclick="document.getElementById(\'cs-assign-modal\').remove();window.CSCustomCart.open()" style="padding:8px 10px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:700">🧰 '+(_ar?'مصمم أوراق العمل':'Custom Cart Builder')+'</button>'
       +'<button type="button" onclick="document.getElementById(\'cs-assign-modal\').remove();window.CSGradebook.open()" style="padding:8px 10px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:700">📊 '+(_ar?'سجل درجات الفصل':'Class Gradebook')+'</button>'
@@ -283,6 +286,43 @@ window.CSAssign = {
        show them to the student), shared with Google's own Share to Classroom button as an
        assignment. The teacher picks the class and posts it in Google's window. Posting through the
        Classroom API instead would need its restricted coursework scope (see quiz-capture-ui.js). */
+    /* Export the picked questions as a Google Form (same flow as Teacher Studio > Export). */
+    exportForm: function () {
+      if (window.STANDALONE_ANDROID) return; /* web only */
+      var courseEl = document.getElementById('ca-course'), countEl = document.getElementById('ca-count'), diffEl = document.getElementById('ca-diff');
+      if (!courseEl || !countEl) return;
+      if (!window.ClipSATQuizUI || typeof window.ClipSATQuizUI.beginCreateFlow !== 'function') { alert(_tt('caFormUnavailable')); return; }
+      var viewId = courseEl.value, n = Math.min(40, Math.max(3, parseInt(countEl.value, 10) || 10)), diff = diffEl ? diffEl.value : 'all';
+      Promise.all([
+        window.CS_loadTrackBank(viewId),
+        window._ensureFigures ? window._ensureFigures().catch(function () { }) : Promise.resolve()
+      ]).then(function () {
+        var selected = pick(viewId, n, diff);
+        if (!selected) return;
+        var L = window.CSItemLocale;
+        var label = (VIEW_META[viewId] && VIEW_META[viewId].label) || viewId.toUpperCase();
+        var m = document.getElementById('cs-assign-modal'); if (m) m.remove();
+        window.ClipSATQuizUI.beginCreateFlow({
+          title: 'ClipSAT ' + _tt('assignmentWord', viewId) + ' — ' + label,
+          trackId: viewId,
+          source: 'assignment-tool',
+          questions: selected.map(function (q) {
+            var ch = (L && L.choices(q)) || q.choices || q.options || [];
+            return {
+              text: (L && L.text(q)) || q.text || q.q || q.stem || '',
+              choices: ch,
+              correctIndex: q.answer != null ? q.answer : (q.correct != null ? q.correct : q.correctIndex),
+              type: q.type || (ch.length ? 'mcq' : 'frq'),
+              points: Number(q.marks || q.points) || 1,
+              ans: q.ans != null ? String(q.ans) : '',
+              sol: (L && L.sol(q)) || q.sol || q.explanation || '',
+              figure: q.figure || q.fig || q.table || null,
+              figureHtml: q.figureHtml || null
+            };
+          })
+        });
+      });
+    },
     classroom: function () {
       var courseEl = document.getElementById('ca-course'), countEl = document.getElementById('ca-count'), diffEl = document.getElementById('ca-diff');
       if (!courseEl || !countEl) return;
