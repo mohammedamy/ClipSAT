@@ -48,6 +48,7 @@ assert.ok(aiSrc.includes('IMMUTABLE_MATH_SYSTEM_GUARD'), 'ai-proxy must define s
 assert.ok(/role\s*!==\s*["']system["']|m\.role\s*===\s*["']system["']/.test(aiSrc), 'ai-proxy must strip client role:"system" overrides');
 assert.ok(aiSrc.includes('clampTokens') && /MAX_OUTPUT_TOKENS\s*=\s*(?:4096|8192)/.test(aiSrc), 'ai-proxy must clamp maxTokens via MAX_OUTPUT_TOKENS');
 assert.ok(aiSrc.includes('validateAttachment'), 'ai-proxy must enforce attachment payload size limits via validateAttachment');
+assert.ok(aiSrc.includes('gemini-helium'), 'ai-proxy must target gemini-helium as primary model');
 assert.ok(aiSrc.includes('gemini-2.5-flash'), 'ai-proxy must include gemini-2.5-flash model support');
 
 const ttsSrc = fs.readFileSync(path.join(FN_DIR, 'tts-proxy', 'index.ts'), 'utf8');

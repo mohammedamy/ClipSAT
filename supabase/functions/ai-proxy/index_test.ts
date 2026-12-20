@@ -5,6 +5,7 @@ import app, {
   checkContentSafety,
   checkTextSafety,
   DAILY_CREDIT_CAP,
+  DEFAULT_GEMINI_MODEL,
   IMMUTABLE_MATH_SYSTEM_GUARD,
   MAX_OUTPUT_TOKENS,
   PAID_MULTIPLIER,
@@ -43,6 +44,7 @@ Deno.test("ai-proxy: prompt-injection & XSS guard blocks attacks while permittin
 });
 
 Deno.test("ai-proxy: enforces immutable math guard, 20 base / 200 Plus daily credits, and output token ceiling", () => {
+  assert(DEFAULT_GEMINI_MODEL === "gemini-helium", "default Gemini model must be gemini-helium");
   assert(IMMUTABLE_MATH_SYSTEM_GUARD.includes("NON-OVERRIDABLE"), "immutable system guard must be present");
   assert(DAILY_CREDIT_CAP === 20, "free daily credit cap must be 20");
   assert(DAILY_CREDIT_CAP * PAID_MULTIPLIER === 200, "Plus daily credit cap must be 200");

@@ -129,6 +129,38 @@ module.exports = function () {
           ar: 'نعم، تتوفر بوابات مخصصة للرياضيات الإضافية (0606 / 4PM1) ورياضيات إدكسل الدولية (4MA1 الأساسي والمتقدم، المعياري، ورياضيات B).'
         }
       }
+    ],
+    calculator: [
+      {
+        q: {
+          en: 'Does ClipSAT Exam Mode match the Digital SAT and AP Bluebook graphing calculator?',
+          ar: 'هل يطابق وضع الاختبار في حاسبة ClipSAT آلة Desmos المعتمدة في SAT الرقمي واختبارات AP؟'
+        },
+        a: {
+          en: 'Yes. Exam Mode enables the official restricted-function configuration (disabling image uploads, notes, folders, and extra menus while keeping graphing, intersections, extrema, sliders, and regression tables) so you can rehearse under real test-day rules.',
+          ar: 'نعم، يفعّل وضع الاختبار الإعدادات المقيّدة الرسمية (تعطيل الصور والملاحظات والمجلدات مع إبقاء الرسم البياني ونقاط التقاطع والقيم العظمى وجداول الانحدار) للتدريب ببيئة مطابقة ليوم الاختبار.'
+        }
+      },
+      {
+        q: {
+          en: 'Which probability distributions are supported in the Statistical Distributions Suite?',
+          ar: 'ما هي التوزيعات الإحصائية المدعومة في حزمة التوزيعات؟'
+        },
+        a: {
+          en: 'The built-in Distributions tab computes exact probabilities, critical cutoffs, z-scores, and shaded SVG curves for Normal CDF, Inverse Normal (invNorm), Binomial B(n, p), Poisson Po(λ), Student’s t(df), and Chi-Square χ²(df) — aligned with AP Statistics, Cambridge 9709 S1/S2, and IB Math AA/AI.',
+          ar: 'تحسب حزمة التوزيعات الاحتمالات والقيم الحرجة والمنحنيات المظللة للتوزيع الطبيعي (Normal CDF) والطبيعي العكسي (invNorm) وذو الحدين B(n, p) وبواسون Po(λ) وتوزيع ستيودنت t ومربع كاي χ² بما يتوافق مع AP Statistics و Cambridge 9709 و IB.'
+        }
+      },
+      {
+        q: {
+          en: 'Which standardized exams allow a graphing calculator versus strictly non-calculator testing?',
+          ar: 'ما الاختبارات التي تسمح بالآلة الحاسبة البيانية وما الاختبارات التي تمنعها؟'
+        },
+        a: {
+          en: 'Digital SAT Math, ACT Math, AP Calculus AB/BC (calculator sections), AP Precalculus, AP Statistics, and IB Math Paper 2/3 permit graphing calculators, whereas Saudi GAT Qudrat, SAAT Tahsili, GMAT Focus Quantitative Reasoning, and Cambridge IGCSE Paper 1/2 are strictly non-calculator.',
+          ar: 'تسمح اختبارات SAT الرقمي و ACT و AP Calculus و AP Statistics و IB Paper 2/3 بالحاسبة البيانية، بينما تمنع اختبارات القدرات العامة والتحصيلي السعودي و GMAT الكمي وأوراق كامبريدج IGCSE 1/2 استخدام الحاسبة.'
+        }
+      }
     ]
   };
 };

@@ -116,10 +116,14 @@ npm install -g supabase
 # 2. Link your local repo to your remote project:
 supabase link --project-ref <your-project-id>
 
-# 3. Set the AI model key secret (server-side only, never committed to git):
-supabase secrets set GROQ_API_KEY="gsk_..."
-# Or if using OpenAI:
-supabase secrets set OPENAI_API_KEY="sk-..."
+# 3. Set the AI model secrets (server-side only, never committed to git):
+supabase secrets set GEMINI_API_KEY="AIza..."
+# Optional overrides (ai-proxy defaults to gemini-helium and thinking_level="low"):
+supabase secrets set GEMINI_MODEL="gemini-helium"
+supabase secrets set GEMINI_THINKING_LEVEL="low"   # minimal | low | medium | high | xhigh
+# Optional fallback providers:
+# supabase secrets set GROQ_API_KEY="gsk_..."
+# supabase secrets set OPENAI_API_KEY="sk-..."
 
 # 4. Deploy the edge functions:
 supabase functions deploy ai-proxy
@@ -130,8 +134,11 @@ supabase functions deploy google-token
 
 | Name | Type | Where It Goes | Purpose |
 | :--- | :--- | :--- | :--- |
-| `GROQ_API_KEY` | Secret | Supabase Edge Function Secret | Powers "Ask Mr. Mohamed" AI tutoring proxy |
-| `OPENAI_API_KEY` | Secret | Supabase Edge Function Secret | Fallback provider for AI tutoring |
+| `GEMINI_API_KEY` | Secret | Supabase Edge Function Secret | Primary AI provider key for "Ask Mr. Mohamed" (`gemini-helium`) |
+| `GEMINI_MODEL` | Secret (Optional) | Supabase Edge Function Secret | Overrides default Gemini model (defaults to `gemini-helium`) |
+| `GEMINI_THINKING_LEVEL` | Secret (Optional) | Supabase Edge Function Secret | Gemini Helium thinking depth: `minimal`, `low` (default), `medium`, `high`, or `xhigh` |
+| `GROQ_API_KEY` | Secret (Optional) | Supabase Edge Function Secret | Fallback AI provider if `GEMINI_API_KEY` is unset |
+| `OPENAI_API_KEY` | Secret (Optional) | Supabase Edge Function Secret | Secondary fallback AI provider |
 | `SUPABASE_URL` | Public Config | `public/js/cloud-config.js` | Endpoint for browser client to query Postgres |
 | `SUPABASE_ANON_KEY` | Public Config | `public/js/cloud-config.js` | Public API key (access controlled by RLS policies) |
 | `ANTHROPIC_API_KEY` | Environment Secret | Python Flask server (`app.py`) | Only required if running the standalone Python proxy |

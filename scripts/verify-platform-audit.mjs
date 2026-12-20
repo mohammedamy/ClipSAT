@@ -290,6 +290,90 @@ if (!fs.existsSync(sitemapPath)) {
     seoErrs++;
     fail(`sitemap.xml only contains ${locs.length} URLs (expected > 900 covering all EN/AR chapters & hubs)`);
   }
+  const urlBlocks = [...sm.matchAll(/<url>[\s\S]*?<\/url>/gi)].map((m) => m[0]);
+  const missingLastmod = urlBlocks.filter((blk) => !/<lastmod>20\d\d-\d\d-\d\d<\/lastmod>/.test(blk)).length;
+  if (missingLastmod > 0) {
+    seoErrs++;
+    fail(`sitemap.xml has ${missingLastmod} <url> entries missing ISO-8601 <lastmod>`);
+  }
+
+  // Crawl-graph BFS from `/`, internal HTML link integrity, and unique meta descriptions
+  const htmlFiles = [];
+  (function walkHtml(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fp = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (['vendor', 'js', 'css', 'bank-shards', 'worksheet-data', 'downloads'].includes(ent.name)) continue;
+        walkHtml(fp);
+      } else if (ent.isFile() && ent.name.endsWith('.html')) {
+        htmlFiles.push(fp);
+      }
+    }
+  })(SITE_DIR);
+
+  const fpToUrl = (fp) => {
+    const rel = '/' + path.relative(SITE_DIR, fp).replace(/\\/g, '/');
+    if (rel === '/index.html') return '/';
+    return rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel;
+  };
+  const allHtmlUrls = new Set(htmlFiles.map(fpToUrl));
+  const adj = new Map();
+  const brokenLinks = [];
+  const descOwners = new Map();
+
+  for (const fp of htmlFiles) {
+    const u = fpToUrl(fp);
+    const h = readText(fp);
+    const isNoindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(h);
+    if (!isNoindex) {
+      const dm = h.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+      const desc = dm ? dm[1].trim() : '';
+      if (desc) {
+        if (!descOwners.has(desc)) descOwners.set(desc, []);
+        descOwners.get(desc).push(u);
+      }
+    }
+    const out = [];
+    for (const am of h.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+      const raw = am[1].trim();
+      if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('javascript:') || raw.startsWith('tel:')) continue;
+      if (/^https?:\/\//i.test(raw) && !raw.startsWith('https://clipsat.org')) continue;
+      const clean = raw.replace(/^https?:\/\/clipsat\.org/i, '').split('#')[0].split('?')[0];
+      if (!clean || clean.startsWith('/downloads/')) continue;
+      out.push(clean);
+      const targetFp = clean.endsWith('/') ? path.join(SITE_DIR, clean, 'index.html') : path.join(SITE_DIR, clean);
+      if (!fs.existsSync(targetFp)) brokenLinks.push(`${u} -> ${clean}`);
+    }
+    adj.set(u, out);
+  }
+
+  if (brokenLinks.length > 0) {
+    seoErrs++;
+    fail(`Found ${brokenLinks.length} broken internal HTML links (sample: ${brokenLinks.slice(0, 5).join(', ')})`);
+  }
+
+  const visited = new Set(['/']);
+  const queue = ['/'];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const nxt of adj.get(cur) || []) {
+      if (!visited.has(nxt) && allHtmlUrls.has(nxt)) {
+        visited.add(nxt);
+        queue.push(nxt);
+      }
+    }
+  }
+  const unreachable = locs.filter((u) => !visited.has(u));
+  if (unreachable.length > 0) {
+    seoErrs++;
+    fail(`${unreachable.length} sitemap URLs unreachable via static <a href> from / (sample: ${unreachable.slice(0, 5).join(', ')})`);
+  }
+
+  const dupDescs = [...descOwners.entries()].filter(([, owners]) => owners.length > 1);
+  if (dupDescs.length > 0) {
+    seoErrs++;
+    fail(`Found ${dupDescs.length} duplicate <meta name="description"> groups across indexable pages (sample: ${dupDescs.slice(0, 3).map(([, o]) => o.join(' == ')).join('; ')})`);
+  }
 }
 
 const SEO_PAIRS = [

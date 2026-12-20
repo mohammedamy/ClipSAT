@@ -795,7 +795,8 @@ html.device-tv #cs-tv-screen-pager { display: none !important; }
   color: #38bdf8;
 }
 
-/* TV On-Screen D-Pad Keypad (#cs-tv-osk) */
+/* Compact Non-Blocking TV On-Screen D-Pad Keypad (#cs-tv-osk)
+   Docks cleanly to a bottom corner so the question AND answer input stay visible. */
 .cs-tv-osk {
   position: fixed;
   left: 0;
@@ -803,65 +804,82 @@ html.device-tv #cs-tv-screen-pager { display: none !important; }
   bottom: 0;
   z-index: 99930;
   display: none;
-  justify-content: center;
-  padding: 12px 28px max(18px, 2.5vh);
-  background: linear-gradient(180deg, rgba(6, 10, 24, 0) 0%, rgba(6, 10, 24, 0.86) 24%);
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 0 max(18px, 2vw) max(12px, 1.8vh);
+  background: transparent;
+  pointer-events: none;
+}
+.cs-tv-osk.is-dock-start {
+  justify-content: flex-start;
 }
 .cs-tv-osk.show {
   display: flex;
 }
 .cs-tv-osk-card {
-  width: 100%;
-  max-width: 920px;
-  border-radius: 20px;
-  padding: 14px 18px;
-  background: #141c30;
-  border: 2px solid rgba(56, 189, 248, 0.48);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  width: auto;
+  max-width: min(520px, 56vw);
+  border-radius: 14px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 2px solid rgba(56, 189, 248, 0.58);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   color: #f8fafc;
 }
 .cs-tv-osk-card.is-num {
-  max-width: 720px;
+  max-width: min(340px, 42vw);
 }
 .cs-tv-osk-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 .cs-tv-osk-lbl {
-  font-size: 0.92rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #cbd5e1;
+  white-space: nowrap;
 }
 .cs-tv-osk-preview {
   flex: 1;
-  padding: 7px 14px;
-  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 7px;
   background: #0b1120;
-  border: 1px solid rgba(148, 163, 184, 0.32);
+  border: 1px solid rgba(148, 163, 184, 0.35);
   color: #fde047;
-  font-size: 1.12rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  min-height: 36px;
+  min-height: 26px;
   display: inline-flex;
   align-items: center;
 }
 .cs-tv-osk-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(10, minmax(30px, 1fr));
+  gap: 4px;
+}
+.cs-tv-osk-card.is-num .cs-tv-osk-grid {
+  grid-template-columns: repeat(7, minmax(34px, 1fr));
+  gap: 4px;
 }
 .cs-tv-osk-key {
-  min-height: 46px;
-  padding: 6px 10px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  min-height: 30px;
+  padding: 3px 5px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
   background: #1e293b;
   color: #f8fafc;
-  font-size: 1.05rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  line-height: 1;
   cursor: pointer;
+  white-space: nowrap;
 }
 .cs-tv-osk-key.is-wide {
   grid-column: span 2;
@@ -2328,10 +2346,10 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"
   padding: 2.5px 4px !important;
 }
 
-html.standalone-android #mock-exam-overlay .mock-q-figure,
-html.standalone-android #mock-exam-overlay .mq-fig,
+html.standalone-android #mock-exam-overlay .mock-q-figure:not(:has(table)),
+html.standalone-android #mock-exam-overlay .mq-fig:not(:has(table)),
 html.standalone-android #mock-exam-overlay svg.mfig-svg,
-html.standalone-android #mock-exam-overlay .mock-choice-text svg {
+html.standalone-android #mock-exam-overlay .mock-choice-text > svg.mfig-svg {
   --fig-bg: #F8FAFC;
   --fig-bg-soft: #F1F5F9;
   --fig-border: #CBD5E1;
@@ -2786,9 +2804,10 @@ html.device-tablet .chapter .explorer { --cs-hdr: 150px; }
 html.cs-chunked { scroll-snap-type: y proximity; }
 html.cs-chunked [data-cs-snap] { scroll-snap-align: start; scroll-margin-top: var(--cs-snap-top, 0px); }
 .cs-chunk-steps {
-  position: fixed; inset-inline-end: 6px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 9300;
-  display: flex; flex-direction: column; gap: 4px;
-  opacity: 0.26;
+  position: fixed; inset-inline-end: 8px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 9300;
+  display: flex; flex-direction: row; gap: 4px; padding: 3px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.32);
+  opacity: 0.42;
   transition: opacity 0.22s ease;
 }
 .cs-chunk-steps.is-active,
@@ -2796,6 +2815,9 @@ html.cs-chunked [data-cs-snap] { scroll-snap-align: start; scroll-margin-top: va
 .cs-chunk-steps:focus-within { opacity: 0.94; }
 .cs-chunk-steps.is-yielded { opacity: 0 !important; pointer-events: none !important; }
 .cs-chunk-steps[hidden] { display: none; }
+body:has(#mock-exam-overlay.show, #cs-quiz-modal.show, #cs-diag-overlay.show, #cs-mobile-tracks-sheet.show, #cs-mobile-tools-sheet.show) .cs-chunk-steps {
+  display: none !important;
+}
 .cs-chunk-steps button {
   width: 34px; height: 34px; border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer;
   border: 1.5px solid var(--cs-border, #475569); background: var(--cs-elevated, #151C32); color: var(--cs-ink, #F1F5F9);
@@ -2803,6 +2825,223 @@ html.cs-chunked [data-cs-snap] { scroll-snap-align: start; scroll-margin-top: va
 }
 .cs-chunk-steps button:focus-visible { outline: 3px solid var(--cs-secondary, #22D3EE); outline-offset: 2px; }
 html.device-tv .cs-chunk-steps { display: none !important; }
+
+/* ── Android Phone & Tablet "Ask in AI App" Share Pill (Strictly Hidden on TV) ── */
+html.device-tv .cs-and-ai-share-btn,
+html.device-tv .cs-and-ai-bar,
+html.device-tv #cs-and-ai-toast {
+  display: none !important;
+}
+.cs-and-ai-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: nowrap;
+}
+.cs-and-ai-bar.is-cbt {
+  margin: 0 0 4px;
+}
+.cs-and-ai-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(14, 116, 144, 0.14);
+  color: var(--cs-secondary, #0e7490);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+body.dark .cs-and-ai-share-btn,
+#mock-exam-overlay .cs-and-ai-share-btn {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #e0f2fe;
+}
+.cs-and-ai-share-btn .cs-ai-ico {
+  flex-shrink: 0;
+  line-height: 1;
+}
+.cs-and-ai-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + var(--safe-bottom, 0px));
+  transform: translateX(-50%) translateY(16px);
+  z-index: 99960;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.cs-and-ai-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Android CBT Table & Equation Contrast Floor (Day + Night) ── */
+html.standalone-android #mock-exam-overlay .mock-q-figure:has(table),
+html.standalone-android #mock-exam-overlay .mq-fig:has(table) {
+  background: transparent !important;
+  color: #f8fafc !important;
+  --ink: #f8fafc !important;
+  --cs-ink: #f8fafc !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+html.standalone-android #mock-exam-overlay table caption,
+html.standalone-android #mock-exam-overlay .cs-cbt-tbl-cap {
+  color: #e9d5ff !important;
+}
+html.standalone-android #mock-exam-overlay table .katex,
+html.standalone-android #mock-exam-overlay table .katex *,
+html.standalone-android #mock-exam-overlay .mq-text .katex,
+html.standalone-android #mock-exam-overlay .mq-text .katex *,
+html.standalone-android #mock-exam-overlay .mock-q-text .katex,
+html.standalone-android #mock-exam-overlay .mock-q-text .katex *,
+html.standalone-android #mock-exam-overlay .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-text .katex *,
+html.standalone-android #mock-exam-overlay .mock-qc-box .katex,
+html.standalone-android #mock-exam-overlay .mock-qc-box .katex *,
+html.standalone-android #mock-exam-overlay .mock-sol .katex,
+html.standalone-android #mock-exam-overlay .mock-sol .katex * {
+  color: #f8fafc !important;
+}
+html.standalone-android #mock-exam-overlay .katex svg {
+  color: inherit !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  background: transparent !important;
+}
+html.standalone-android #mock-exam-overlay .katex svg path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+html.standalone-android #mock-exam-overlay .katex .frac-line,
+html.standalone-android #mock-exam-overlay .katex .sqrt-line,
+html.standalone-android #mock-exam-overlay .katex .overline-line,
+html.standalone-android #mock-exam-overlay .katex .underline-line,
+html.standalone-android #mock-exam-overlay .katex .rule {
+  border-color: currentColor !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected {
+  background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 100%) !important;
+  border-color: #22d3ee !important;
+  color: #ffffff !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text .katex * {
+  color: #ffffff !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-correct,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct {
+  background: linear-gradient(135deg, #065f46 0%, #043e2e 100%) !important;
+  border-color: #34d399 !important;
+  color: #ecfdf5 !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text,
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex *,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text .katex * {
+  color: #ecfdf5 !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-wrong,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong {
+  background: linear-gradient(135deg, #7f1d1d 0%, #4c0b1d 100%) !important;
+  border-color: #fb7185 !important;
+  color: #ffe4e6 !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text,
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex *,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text .katex,
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text .katex * {
+  color: #ffe4e6 !important;
+}
+html.standalone-android #mock-exam-overlay .mock-choice-row .mock-choice-text:has(> img.cs-cbt-choice-img),
+html.standalone-android #mock-exam-overlay .mock-choice-row .mock-choice-text:has(> svg.mfig-svg),
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text:has(> img.cs-cbt-choice-img),
+html.standalone-android #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text:has(> svg.mfig-svg) {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+/* Prevent CBT item overlaps & ensure tall math lines never collide */
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-main {
+  position: relative;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  gap: 8px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mq-text,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-text {
+  line-height: 1.62 !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-text {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+html.standalone-android #mock-exam-overlay .cs-and-ai-bar.is-cbt {
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+/* ── TV Interactives & Single-Line Icon Polish ── */
+html.device-tv .ix-box .ix-opt,
+html.device-tv .ix-box .ix-mt-item,
+html.device-tv .ix-box .ix-cat-pill,
+html.device-tv .ix-box .ix-deck-step,
+html.device-tv summary {
+  cursor: pointer;
+}
+html.device-tv .explorer .ctrl input[type="range"] {
+  min-height: 30px;
+  accent-color: #22d3ee;
+}
+html.device-tv .cs-tv-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+html.standalone-android #mock-exam-header,
+html.standalone-android #mock-exam-footer {
+  flex-wrap: nowrap !important;
+}
+html.standalone-android .ex-top,
+html.standalone-android .ix-box-top,
+html.standalone-android .we-actions,
+html.standalone-android .ps-item-actions {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html.standalone-android .problem-actions {
+  flex-wrap: wrap !important;
+}
 
 /* TV & Mobile polish for #cs-quiz-modal */
 html.device-tv #cs-quiz-modal .tv-focused,

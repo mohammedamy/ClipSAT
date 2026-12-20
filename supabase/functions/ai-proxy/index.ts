@@ -1,8 +1,8 @@
 // ClipSAT AI proxy (Wave 0 Hardened)
 // ════════════════════════════════════════════════════════════════════════
-// Holds AI API keys server-side (GEMINI_API_KEY primary running gemini-3.8-flash
+// Holds AI API keys server-side (GEMINI_API_KEY primary running gemini-helium
 // via the Gemini Interactions API [interactions.create / POST /v1beta/interactions]
-// with gemini-2.5-flash + gemini-flash-latest fallbacks, plus GROQ_API_KEY and OPENAI_API_KEY).
+// with gemini-3.8-flash + gemini-2.5-flash + gemini-flash-latest fallbacks, plus GROQ_API_KEY and OPENAI_API_KEY).
 // Enforces:
 // - Allowlisted Origin CORS (clipsat.org + localhost dev)
 // - Daily credit cap via use_ai_quota with automatic refund on upstream provider failure
@@ -24,6 +24,9 @@ const PAID_MULTIPLIER = 10;
 
 const MIN_OUTPUT_TOKENS = 64;
 const MAX_OUTPUT_TOKENS = 8192;
+
+const DEFAULT_GEMINI_MODEL = "gemini-helium";
+const ALLOWED_THINKING_LEVELS = new Set(["minimal", "low", "medium", "high", "xhigh"]);
 
 const IMMUTABLE_MATH_SYSTEM_GUARD = [
   "MANDATORY PLATFORM POLICY (NON-OVERRIDABLE):",
@@ -173,7 +176,7 @@ function extractGeminiInteractionText(interaction: unknown): string {
   if (Array.isArray(obj.outputs)) {
     const parts: string[] = [];
     for (const out of obj.outputs) {
-      if (out && typeof out === "object" && (out as any).type === "text" && typeof (out as any).text === "string") {
+      if (out && typeof out === "object" && (out as any).type === "text" && !(out as any).thought && typeof (out as any).text === "string") {
         parts.push((out as any).text);
       }
     }
@@ -184,7 +187,7 @@ function extractGeminiInteractionText(interaction: unknown): string {
     for (const step of obj.steps) {
       if (step && typeof step === "object" && (step as any).type === "model_output" && Array.isArray((step as any).content)) {
         for (const c of (step as any).content) {
-          if (c && typeof c === "object" && (c as any).type === "text" && typeof (c as any).text === "string") {
+          if (c && typeof c === "object" && (c as any).type === "text" && !(c as any).thought && typeof (c as any).text === "string") {
             parts.push((c as any).text);
           }
         }
@@ -287,7 +290,9 @@ const aiHandler = withSupabase({ auth: "user" }, async (req, ctx) => {
     ((Deno.env.get("AI_PROVIDER") === "gemini" || rawAiKey.startsWith("AIza")) ? rawAiKey : "");
 
   if (geminiKey) {
-    const preferredModel = Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash";
+    const preferredModel = (Deno.env.get("GEMINI_MODEL") || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
+    const rawThinking = (Deno.env.get("GEMINI_THINKING_LEVEL") || "low").trim().toLowerCase();
+    const thinkingLevel = ALLOWED_THINKING_LEVELS.has(rawThinking) ? rawThinking : "low";
     const systemParts: string[] = [IMMUTABLE_MATH_SYSTEM_GUARD];
     const steps: Array<{ type: "user_input" | "model_output"; content: Array<Record<string, unknown>> }> = [];
 
@@ -355,7 +360,7 @@ const aiHandler = withSupabase({ auth: "user" }, async (req, ctx) => {
     }
 
     const cappedGemTokens = clampTokens(maxTokens, 2500);
-    const interactionModels = Array.from(new Set([preferredModel, "gemini-2.5-flash", "gemini-flash-latest"]));
+    const interactionModels = Array.from(new Set([preferredModel, "gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"]));
 
     let lastErrorMsg = "";
     let lastStatus = 502;
@@ -367,7 +372,7 @@ const aiHandler = withSupabase({ auth: "user" }, async (req, ctx) => {
         store: false,
         generation_config: {
           max_output_tokens: cappedGemTokens,
-          thinking_level: "low",
+          thinking_level: thinkingLevel,
         },
         system_instruction: systemParts.join("\n\n"),
       };
@@ -400,56 +405,68 @@ const aiHandler = withSupabase({ auth: "user" }, async (req, ctx) => {
       }
     }
 
-    try {
-      const contents = steps.map((st) => ({
-        role: st.type === "model_output" ? "model" : "user",
-        parts: st.content.map((c) => {
-          if (c.type === "image" || c.type === "document") {
-            return {
-              inline_data: {
-                mime_type: c.mime_type,
-                data: c.data,
-              },
-            };
-          }
-          return { text: String(c.text || "") };
-        }),
-      }));
-      const gcBody: Record<string, unknown> = {
-        contents,
-        systemInstruction: {
-          parts: [{ text: systemParts.join("\n\n") }],
-        },
-        generationConfig: {
+    const contents = steps.map((st) => ({
+      role: st.type === "model_output" ? "model" : "user",
+      parts: st.content.map((c) => {
+        if (c.type === "image" || c.type === "document") {
+          return {
+            inline_data: {
+              mime_type: c.mime_type,
+              data: c.data,
+            },
+          };
+        }
+        return { text: String(c.text || "") };
+      }),
+    }));
+    const gcModels = Array.from(new Set([preferredModel, "gemini-3.8-flash", "gemini-2.5-flash"]));
+    for (const gcModel of gcModels) {
+      try {
+        const generationConfig: Record<string, unknown> = {
           maxOutputTokens: cappedGemTokens,
           temperature: safeTemperature,
-        },
-      };
-      if (json) {
-        (gcBody.generationConfig as Record<string, unknown>).responseMimeType = "application/json";
-      }
-      const gcModel = preferredModel || "gemini-2.5-flash";
-      const gcRes = await fetch(`${GEMINI_GENERATE_BASE}/${encodeURIComponent(gcModel)}:generateContent`, {
-        method: "POST",
-        headers: {
-          "x-goog-api-key": geminiKey,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(gcBody),
-      });
-      if (gcRes.ok) {
-        const gcData = await gcRes.json();
-        const content = extractGeminiInteractionText(gcData);
-        if (content) {
-          return Response.json({ quota, content, model: gcModel });
+        };
+        if (json) {
+          generationConfig.responseMimeType = "application/json";
         }
-      } else {
-        const errData = await gcRes.json().catch(() => ({}));
-        lastErrorMsg = (errData as any)?.error?.message || lastErrorMsg || `Gemini HTTP ${gcRes.status}`;
-        lastStatus = gcRes.status;
+        if (/^gemini-(helium|4-|3\.)/i.test(gcModel)) {
+          generationConfig.thinkingConfig = {
+            thinkingLevel: thinkingLevel.toUpperCase(),
+            includeThoughts: false,
+          };
+        }
+        const gcBody: Record<string, unknown> = {
+          contents,
+          systemInstruction: {
+            parts: [{ text: systemParts.join("\n\n") }],
+          },
+          generationConfig,
+        };
+        const gcRes = await fetch(`${GEMINI_GENERATE_BASE}/${encodeURIComponent(gcModel)}:generateContent`, {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": geminiKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(gcBody),
+        });
+        if (gcRes.ok) {
+          const gcData = await gcRes.json();
+          const content = extractGeminiInteractionText(gcData);
+          if (content) {
+            return Response.json({ quota, content, model: gcModel });
+          }
+        } else {
+          const errData = await gcRes.json().catch(() => ({}));
+          lastErrorMsg = (errData as any)?.error?.message || lastErrorMsg || `Gemini HTTP ${gcRes.status}`;
+          lastStatus = gcRes.status;
+          if (gcRes.status === 401 || gcRes.status === 403 || gcRes.status === 429) {
+            break;
+          }
+        }
+      } catch (err) {
+        if (!lastErrorMsg) lastErrorMsg = err instanceof Error ? err.message : String(err);
       }
-    } catch (err) {
-      if (!lastErrorMsg) lastErrorMsg = err instanceof Error ? err.message : String(err);
     }
 
     console.error("Gemini API error:", lastStatus, lastErrorMsg);
@@ -588,6 +605,7 @@ export {
   checkContentSafety,
   checkTextSafety,
   DAILY_CREDIT_CAP,
+  DEFAULT_GEMINI_MODEL,
   IMMUTABLE_MATH_SYSTEM_GUARD,
   MAX_OUTPUT_TOKENS,
   PAID_MULTIPLIER,

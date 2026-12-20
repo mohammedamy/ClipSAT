@@ -54,7 +54,7 @@ const APPHYSCEM_CFG = {
   psIntro: b('Fifty non-redundant calculus E&M problems spanning continuous charge integrals, Gauss symmetry, potential gradients, dielectrics, RC/RL/LC ODEs, Biot-Savart, Ampère, Faraday, and Maxwell.', 'خمسون مسألة كهرباء ومغناطيسية بالتفاضل والتكامل تغطي تكاملات الشحنة وقانون غاوس وتدرج الجهد والعوازل ومعادلات RC/RL/LC وبيو-سافار وأمبير وفاراداي وماكسويل.'),
   crossLinks: [
     { label: 'AP Physics C: Mechanics', chapterId: 'apphyscm-u1', trackId: 'apphyscm' },
-    { label: 'AP Calculus BC', chapterId: 'apbc-u1', trackId: 'apbc' },
+    { label: 'AP Calculus BC', chapterId: 'apbc-c1', trackId: 'apbc' },
   ],
   syllabusMap: {
     heading: b('Revised 2025–2026 College Board AP Physics C: E&M CED Blueprint', 'المخطط الرسمي المحدث لمنهج AP Physics C: الكهرباء والمغناطيسية'),

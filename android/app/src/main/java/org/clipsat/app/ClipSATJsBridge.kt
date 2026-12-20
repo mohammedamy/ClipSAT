@@ -3,7 +3,10 @@ package org.clipsat.app
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.UiModeManager
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
@@ -13,6 +16,7 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.view.HapticFeedbackConstants
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
@@ -173,6 +177,65 @@ class ClipSATJsBridge(
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
                 runCatching { onImmersiveModeChanged(enabled) }
+            }
+        }
+    }
+
+    @JavascriptInterface
+    fun shareTextToApp(title: String?, text: String?): Boolean {
+        val p = cachedProfile
+        if (p.isTv || text.isNullOrBlank()) return false
+        val safeTitle = sanitizeJobName(title ?: "Ask in AI App")
+        val payload = text.trim().take(16000)
+        if (payload.isEmpty()) return false
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    cm?.setPrimaryClip(ClipData.newPlainText("ClipSAT Question", payload))
+                }
+                runCatching {
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, safeTitle)
+                        putExtra(Intent.EXTRA_TEXT, payload)
+                    }
+                    val chooser = Intent.createChooser(sendIntent, safeTitle)
+                    activity.startActivity(chooser)
+                }
+            }
+        }
+        return true
+    }
+
+    @JavascriptInterface
+    fun copyTextToClipboard(label: String?, text: String?): Boolean {
+        if (text.isNullOrBlank()) return false
+        val safeLabel = sanitizeJobName(label ?: "ClipSAT Question")
+        val payload = text.trim().take(16000)
+        if (payload.isEmpty()) return false
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    cm?.setPrimaryClip(ClipData.newPlainText(safeLabel, payload))
+                }
+            }
+        }
+        return true
+    }
+
+    @JavascriptInterface
+    fun hideSoftKeyboard() {
+        runCatching {
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                    imm?.hideSoftInputFromWindow(webView.windowToken, 0)
+                }
             }
         }
     }

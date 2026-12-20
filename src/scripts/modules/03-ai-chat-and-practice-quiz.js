@@ -512,7 +512,7 @@
      provider was OpenRouter; only the endpoint/key/model actually change.)
 
      All AI calls route through a Supabase Edge Function (supabase/functions/ai-proxy)
-     holding server secrets (GEMINI_API_KEY for Gemini 3.8 Flash, with fallback to GROQ_API_KEY).
+     holding server secrets (GEMINI_API_KEY for Gemini Helium (gemini-helium), with fallback to GROQ_API_KEY).
      Calls require an active signed-in session. Quotas and IP limits are enforced server-side.
      ═══════════════════════════════════════════════════════════════ */
   try { localStorage.removeItem('clip_or_key'); } catch(e){}
@@ -1693,7 +1693,7 @@ window.launchPracticeQuiz=function(mistake){
     if(input) input.focus();
   }
 
-  /* ── AI call (Gemini 3.8 Flash via shared Supabase proxy defined above) ── */
+  /* ── AI call (Gemini Helium (gemini-helium) via shared Supabase proxy defined above) ── */
   function askAI(attPayload){
     return window._openrouterChatMessages(
       [{role:'system',content:SYSTEM}].concat(history),

@@ -11388,7 +11388,7 @@ body.dark .ch-note-area {
 #mock-exam-overlay .mock-q-figure,
 #mock-exam-overlay .mq-fig,
 #mock-exam-overlay svg.mfig-svg,
-.mock-choice-text svg {
+.mock-choice-text > svg.mfig-svg {
   --fig-bg: #F8FAFC;
   --fig-bg-soft: #F1F5F9;
   --fig-border: #CBD5E1;
@@ -11776,7 +11776,7 @@ body.dark .ch-note-area {
 
 /* Preserve crisp readability on PNG choice image crops & SVG choice diagrams */
 .mock-choice-text:has(> img.cs-cbt-choice-img),
-.mock-choice-text:has(> svg) {
+.mock-choice-text:has(> svg.mfig-svg) {
   background: #f8fafc;
   color: #0f172a;
   padding: 5px 10px;
@@ -29576,26 +29576,22 @@ body.hc #mock-exam-overlay .mock-choice-row.is-selected {
   outline: 3px solid #fde047 !important;
 }
 
-:not(#mock-exam-overlay) > .mock-choice-row.cbt-choice-correct,
 .cq-paper .mock-choice-row.cbt-choice-correct {
   background: #f0fdf4 !important;
   border-color: #16a34a !important;
   color: #14532d !important;
   font-weight: 700;
 }
-:not(#mock-exam-overlay) > .mock-choice-row.cbt-choice-wrong,
 .cq-paper .mock-choice-row.cbt-choice-wrong {
   background: #fef2f2 !important;
   border-color: #dc2626 !important;
   color: #7f1d1d !important;
 }
-body.dark :not(#mock-exam-overlay) > .mock-choice-row.cbt-choice-correct,
 body.dark .cq-paper .mock-choice-row.cbt-choice-correct {
   background: #112b20 !important;
   border-color: #34d399 !important;
   color: #d1fae5 !important;
 }
-body.dark :not(#mock-exam-overlay) > .mock-choice-row.cbt-choice-wrong,
 body.dark .cq-paper .mock-choice-row.cbt-choice-wrong {
   background: #2d1419 !important;
   border-color: #f87171 !important;
@@ -30478,4 +30474,261 @@ body.dark .ix-deck-step.is-active { background: #2563eb !important; border-color
   #cs-quiz-modal .cq-item.is-qm-hidden {
     display: block !important;
   }
+}
+
+/* ============================================================================
+   CBT High-Contrast Ink Guard (Tables & Equations in BOTH Day & Night Modes)
+   #mock-exam-overlay always renders on a dark cosmic canvas (#1c063b), so tables,
+   captions, and KaTeX formulas must NEVER inherit dark #0f172a ink from light
+   mode or .mock-q-figure pearl-stage rules.
+   ========================================================================== */
+#mock-exam-overlay .mock-q-figure:has(table),
+#mock-exam-overlay .mq-fig:has(table),
+#mock-exam-overlay .mock-q-figure:not(:has(svg)):not(:has(img)),
+#mock-exam-overlay .mq-fig:not(:has(svg)):not(:has(img)) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #f8fafc !important;
+  --ink: #f8fafc !important;
+  --cs-ink: #f8fafc !important;
+  --muted: #cbd5e1 !important;
+  --indigo: #93c5fd !important;
+}
+#mock-exam-overlay table,
+#mock-exam-overlay table.mfig-table,
+#mock-exam-overlay table.exam-table,
+#mock-exam-overlay table.cs-cbt-tbl,
+#mock-exam-overlay table.cs-stack-table {
+  background: #1d0a42 !important;
+  color: #f8fafc !important;
+  border-color: rgba(192, 132, 252, 0.45) !important;
+}
+#mock-exam-overlay table th {
+  background: linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(216, 180, 254, 0.35) !important;
+}
+#mock-exam-overlay table td {
+  background: #1d0a42 !important;
+  color: #f8fafc !important;
+  border-color: rgba(192, 132, 252, 0.28) !important;
+}
+#mock-exam-overlay table tbody tr:nth-child(even) td {
+  background: #271056 !important;
+  color: #f8fafc !important;
+}
+#mock-exam-overlay table caption,
+#mock-exam-overlay .cs-cbt-tbl-cap {
+  color: #e9d5ff !important;
+}
+#mock-exam-overlay table .katex,
+#mock-exam-overlay table .katex *,
+#mock-exam-overlay .cs-cbt-tbl-cap .katex,
+#mock-exam-overlay .cs-cbt-tbl-cap .katex *,
+#mock-exam-overlay .mq-text .katex,
+#mock-exam-overlay .mq-text .katex *,
+#mock-exam-overlay .mock-q-text .katex,
+#mock-exam-overlay .mock-q-text .katex *,
+#mock-exam-overlay .mock-qc-box .katex,
+#mock-exam-overlay .mock-qc-box .katex *,
+#mock-exam-overlay .mock-qc-context .katex,
+#mock-exam-overlay .mock-qc-context .katex *,
+#mock-exam-overlay .mock-sol .katex,
+#mock-exam-overlay .mock-sol .katex *,
+#mock-exam-overlay .cbt-sol .katex,
+#mock-exam-overlay .cbt-sol .katex *,
+#mock-exam-overlay .cbt-rev-card .katex,
+#mock-exam-overlay .cbt-rev-card .katex *,
+#mock-exam-overlay .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-text .katex * {
+  color: #f8fafc !important;
+}
+/* KaTeX SVGs (\sqrt, stretchy arrows, braces, wide hats) & rule lines inherit crisp light ink */
+#mock-exam-overlay .katex svg {
+  color: inherit !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  background: transparent !important;
+}
+#mock-exam-overlay .katex svg path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+#mock-exam-overlay .katex .frac-line,
+#mock-exam-overlay .katex .sqrt-line,
+#mock-exam-overlay .katex .overline-line,
+#mock-exam-overlay .katex .underline-line,
+#mock-exam-overlay .katex .rule {
+  border-color: currentColor !important;
+}
+
+/* Selected / Correct / Wrong CBT choice states: dark high-contrast surfaces + crisp white ink (zero yellow-on-white) */
+#mock-exam-overlay .mock-choice-row.is-selected {
+  background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 100%) !important;
+  border-color: #22d3ee !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.55), 0 8px 22px rgba(34, 211, 238, 0.28) !important;
+}
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text,
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text .katex *,
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text *:not(svg.mfig-svg):not(svg.mfig-svg *):not(.cs-cbt-choice-img) {
+  color: #ffffff !important;
+}
+#mock-exam-overlay .mock-choice-row.cbt-choice-correct,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct {
+  background: linear-gradient(135deg, #065f46 0%, #043e2e 100%) !important;
+  border-color: #34d399 !important;
+  color: #ecfdf5 !important;
+}
+#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text,
+#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex *,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct .mock-choice-text .katex * {
+  color: #ecfdf5 !important;
+}
+#mock-exam-overlay .mock-choice-row.cbt-choice-wrong,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong {
+  background: linear-gradient(135deg, #7f1d1d 0%, #4c0b1d 100%) !important;
+  border-color: #fb7185 !important;
+  color: #ffe4e6 !important;
+}
+#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text,
+#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex *,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text .katex,
+#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong .mock-choice-text .katex * {
+  color: #ffe4e6 !important;
+}
+/* Keep diagram/crop choices dark-on-pearl even when row is selected */
+#mock-exam-overlay .mock-choice-row .mock-choice-text:has(> img.cs-cbt-choice-img),
+#mock-exam-overlay .mock-choice-row .mock-choice-text:has(> svg.mfig-svg),
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text:has(> img.cs-cbt-choice-img),
+#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text:has(> svg.mfig-svg) {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Anti-overlap spacing & math line-height inside CBT */
+#mock-exam-overlay .mq-text,
+#mock-exam-overlay .mock-q-text,
+#mock-exam-overlay .mock-choice-text,
+#mock-exam-overlay table td {
+  line-height: 1.65;
+}
+#mock-exam-overlay .mock-choice-row {
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+#mock-exam-overlay .mock-choice-text {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+#mock-exam-overlay .mock-q-main {
+  position: relative;
+  min-height: 0;
+}
+
+/* ============================================================================
+   Single-Line Icon & Action-Bar Polish (Zero Torn / Orphaned Single-Line Icons)
+   ========================================================================== */
+.we-actions,
+.ps-item-actions,
+.ix-box-actions,
+.ex-top-actions,
+.ex-tool-group,
+.cs-qm-hdr-actions,
+#mock-exam-header .mock-tools-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.problem-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.problem-actions > .ps-check-row {
+  flex: 1 1 240px;
+}
+.problem-actions > .ps-item-actions {
+  flex: 0 0 auto;
+}
+.we-actions::-webkit-scrollbar,
+.ps-item-actions::-webkit-scrollbar,
+.ix-box-actions::-webkit-scrollbar,
+.ex-top-actions::-webkit-scrollbar,
+.ex-tool-group::-webkit-scrollbar,
+.cs-qm-hdr-actions::-webkit-scrollbar,
+#mock-exam-header .mock-tools-wrap::-webkit-scrollbar {
+  display: none;
+}
+.chapter .explorer .ex-top,
+.ix-box .ix-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.chapter .explorer .ex-top .et,
+.ix-box .ix-box-top > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chapter .explorer .ex-top .ex-tool-group,
+.chapter .explorer .ex-top .ex-top-actions,
+.ix-box .ix-box-top .ix-box-actions {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+.btn-twin-prob,
+.btn-ex-graph,
+.btn-intuition-ar,
+.btn-ai-explain,
+.sol-btn,
+.ex-tool-btn,
+.ex-reset-btn,
+.cbt-and-icon-btn,
+.cbt-nav-btn,
+.hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.btn-twin-prob svg,
+.btn-ex-graph svg,
+.btn-intuition-ar svg,
+.btn-ai-explain svg,
+.sol-btn svg,
+.ex-tool-btn svg,
+.ex-reset-btn svg,
+.cbt-and-icon-btn svg,
+.hdr-btn svg,
+header.site .dm-toggle svg {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
 }

@@ -30,6 +30,7 @@ module.exports = function (eleventyConfig) {
       "src/ads.txt.njk",
       "src/free-tier-promise.njk",
       "src/sitemap.xml.njk",
+      "src/legacy-redirects.njk",
       "src/changelog.njk",
     ].forEach((pat) => eleventyConfig.ignores.add(pat));
   }

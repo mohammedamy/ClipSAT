@@ -1585,7 +1585,7 @@ GMATDI_CHAPTERS.push(
     ],
     seeAlso: [
       { label: 'Multi-Source Reasoning — Dual-Tab Synthesis', chapterId: 'gmatdi-multi-source', trackId: 'gmatdi' },
-      { label: 'Two-Part & MSR Overview (GMAT)', chapterId: 'gmat-two-part-msr', trackId: 'gmat' },
+      { label: 'Data Insights Structure & Strategy', chapterId: 'gmatdi-about', trackId: 'gmatdi' },
     ],
   },
 

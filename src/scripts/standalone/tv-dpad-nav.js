@@ -138,10 +138,46 @@
     return r.bottom > bounds.top + 6 && r.top < bounds.bottom - 6 && cy >= bounds.top - 2 && cy <= bounds.bottom + 2;
   }
 
+  function _isTextEntry(el) {
+    if (!el) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    return el.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|file|hidden)$/i.test(el.type || 'text');
+  }
+
+  function _suppressNativeIme(el) {
+    if (!_isTvMode()) return;
+    if (el && _isTextEntry(el)) {
+      if (!el.hasAttribute('data-orig-inputmode') && el.hasAttribute('inputmode')) {
+        el.setAttribute('data-orig-inputmode', el.getAttribute('inputmode') || '');
+      }
+      el.setAttribute('inputmode', 'none');
+    }
+    try {
+      if (window.ClipSATNative && typeof window.ClipSATNative.hideSoftKeyboard === 'function') {
+        window.ClipSATNative.hideSoftKeyboard();
+      }
+    } catch (_e) {}
+  }
+
+  function _prepTvInteractiveControls() {
+    if (!_isTvMode() || !document.body) return;
+    Array.prototype.forEach.call(document.querySelectorAll('input:not([type="range"]):not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="file"]), textarea'), function (inp) {
+      if (inp.getAttribute('inputmode') !== 'none') {
+        if (!inp.hasAttribute('data-orig-inputmode') && inp.hasAttribute('inputmode')) {
+          inp.setAttribute('data-orig-inputmode', inp.getAttribute('inputmode') || '');
+        }
+        inp.setAttribute('inputmode', 'none');
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.ix-gp-canvas, .ix-fn-canvas'), function (cv) {
+      if (!cv.hasAttribute('tabindex')) cv.setAttribute('tabindex', '0');
+    });
+  }
+
   function _getFocusableCandidates(scope, includePager) {
     var root = scope || _getActiveScopeRoot();
     var nodes = Array.prototype.slice.call(root.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), canvas[tabindex]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]), .card, .cq-opt, .mock-choice-row'
+      'a[href], button:not([disabled]), summary, input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), canvas[tabindex]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]), .card, .cq-opt, .mock-choice-row, .ix-opt, .ix-mt-item, .ix-cat-pill, .ix-deck-step, .ex-step-btn, .ex-tool-btn, .ix-gp-canvas, .ix-fn-canvas'
     ));
     return nodes.filter(function (el) {
       if (el.tagName === 'INPUT' && el.type === 'radio' && el.closest && el.closest('.mock-choice-row')) {
@@ -160,7 +196,15 @@
     if (_activeEl && _activeEl !== el) _activeEl.classList.remove('tv-focused');
     _activeEl = el;
     el.classList.add('tv-focused');
-    try { el.focus({ preventScroll: true }); } catch (_e) {}
+    if (_isTvMode() && _isTextEntry(el)) {
+      // Never call native .focus() when standing on a text box on TV, so Android IME / OSK never auto-pops.
+      if (document.activeElement && _isTextEntry(document.activeElement)) {
+        try { document.activeElement.blur(); } catch (_b) {}
+      }
+      _suppressNativeIme(el);
+    } else {
+      try { el.focus({ preventScroll: true }); } catch (_e) {}
+    }
     if (!opts.noScroll && !_isTvMode()) {
       try {
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
@@ -526,17 +570,22 @@
     return true;
   }
 
-  function _stepAdjustSlider(deltaDir) {
-    if (!_adjustSlider) return;
-    var min = _adjustSlider.min !== '' ? parseFloat(_adjustSlider.min) : 0;
-    var max = _adjustSlider.max !== '' ? parseFloat(_adjustSlider.max) : 100;
-    var step = parseFloat(_adjustSlider.step) || (max - min) / 40 || 1;
-    var cur = parseFloat(_adjustSlider.value) || min;
+  function _stepRangeInput(slider, deltaDir) {
+    if (!slider || slider.tagName !== 'INPUT' || slider.type !== 'range') return;
+    var min = slider.min !== '' ? parseFloat(slider.min) : 0;
+    var max = slider.max !== '' ? parseFloat(slider.max) : 100;
+    var step = parseFloat(slider.step) || (max - min) / 40 || 1;
+    var cur = parseFloat(slider.value) || min;
     var effectiveDir = _isArRtl() ? -deltaDir : deltaDir;
     var next = Math.max(min, Math.min(max, Math.round((cur + effectiveDir * step) * 1e6) / 1e6));
-    _adjustSlider.value = String(next);
-    _adjustSlider.dispatchEvent(new Event('input', { bubbles: true }));
-    _adjustSlider.dispatchEvent(new Event('change', { bubbles: true }));
+    slider.value = String(next);
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    slider.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function _stepAdjustSlider(deltaDir) {
+    if (!_adjustSlider) return;
+    _stepRangeInput(_adjustSlider, deltaDir);
   }
 
   /* ── 2. Interactive Canvas Crosshair Plot Mode (<canvas tabindex="0">) ── */
@@ -660,6 +709,7 @@
   function _openTvOsk(inputEl) {
     if (!inputEl || inputEl.readOnly || inputEl.disabled) return false;
     _oskTarget = inputEl;
+    _suppressNativeIme(inputEl);
     var osk = document.getElementById('cs-tv-osk');
     if (!osk) {
       osk = document.createElement('div');
@@ -714,12 +764,22 @@
 
     osk.innerHTML = '<div class="cs-tv-osk-card' + (isNum ? ' is-num' : '') + '">'
       + '<div class="cs-tv-osk-top">'
-      + '  <span class="cs-tv-osk-lbl">' + (ar ? 'إدخال بالريموت أو لوحة المفاتيح:' : 'Remote / Keyboard Input:') + '</span>'
+      + '  <span class="cs-tv-osk-lbl">' + (ar ? 'إدخال:' : 'Input:') + '</span>'
       + '  <code id="cs-tv-osk-preview" class="cs-tv-osk-preview">' + _escHtml(inputEl.value || inputEl.placeholder || '—') + '</code>'
-      + '  <button type="button" class="cs-tv-osk-key is-done" data-osk="DONE">' + (ar ? '✓ إغلاق' : '✓ Done') + '</button>'
+      + '  <button type="button" class="cs-tv-osk-key is-done" data-osk="DONE">' + (ar ? '✓ تم' : '✓ Done') + '</button>'
       + '</div>'
       + '<div class="cs-tv-osk-grid">' + keysHtml + '</div>'
       + '</div>';
+    // Dock keypad on the opposite horizontal side if input sits in bottom-end corner, so question + answer box stay visible
+    var inCbt = Boolean(inputEl.closest && inputEl.closest('#mock-exam-overlay'));
+    if (!inCbt) {
+      try { inputEl.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (_s) {}
+    }
+    var ir = inputEl.getBoundingClientRect();
+    var vw = window.innerWidth || 960;
+    var vh = window.innerHeight || 540;
+    var endOverlap = _isArRtl() ? (ir.left < vw * 0.5) : (ir.right > vw * 0.5);
+    osk.classList.toggle('is-dock-start', Boolean(ir.bottom > vh * 0.62 && endOverlap));
     osk.classList.add('show');
     var firstKey = osk.querySelector('.cs-tv-osk-grid .cs-tv-osk-key');
     if (firstKey) _setFocus(firstKey, { noScroll: true });
@@ -950,6 +1010,18 @@
       return true;
     }
 
+    // Direct Left/Right slider control on TV: pressing Left/Right on a focused range slider adjusts immediately!
+    if ((key === 'ArrowLeft' || key === 'ArrowRight') && _activeEl && _activeEl.tagName === 'INPUT' && _activeEl.type === 'range') {
+      _stepRangeInput(_activeEl, key === 'ArrowLeft' ? -1 : 1);
+      var sRow = _activeEl.closest('.ctrl') || _activeEl.closest('.ex-range-row') || _activeEl.parentElement;
+      if (sRow) {
+        sRow.classList.add('tv-adjust-mode');
+        clearTimeout(sRow._tvFlashTimer);
+        sRow._tvFlashTimer = setTimeout(function () { sRow.classList.remove('tv-adjust-mode'); }, 700);
+      }
+      return true;
+    }
+
     if (key === 'ArrowUp') return _moveFocus('up');
     if (key === 'ArrowDown') return _moveFocus('down');
     if (key === 'ArrowLeft') return _moveFocus('left');
@@ -967,8 +1039,13 @@
       if (target.tagName === 'SELECT') {
         return _openTvSelectPicker(target);
       }
-      if ((target.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|file|hidden)$/i.test(target.type || 'text')) || target.tagName === 'TEXTAREA') {
+      if (_isTextEntry(target)) {
         return _openTvOsk(target);
+      }
+      if (target.tagName === 'SUMMARY') {
+        target.click();
+        _setFocus(target, { noScroll: true });
+        return true;
       }
       if (target.classList && target.classList.contains('mock-choice-row')) {
         var radio = target.querySelector('input[type="radio"]');
@@ -1096,12 +1173,29 @@
         if (!el || (el.tagName === 'INPUT' && el.type === 'radio' && el.closest && el.closest('.mock-choice-row'))) {
           el = el && el.closest ? el.closest('.mock-choice-row') : null;
         }
+        if (el && _isTextEntry(el) && _oskTarget !== el) {
+          // Suppress automatic keyboard popup when focus lands on a text box on TV; keep D-Pad ring on it
+          try { el.blur(); } catch (_b) {}
+          _suppressNativeIme(el);
+        }
         if (el && el !== _activeEl && _isVisibleFocusable(el)) {
           if (_activeEl) _activeEl.classList.remove('tv-focused');
           _activeEl = el;
           el.classList.add('tv-focused');
         }
       });
+
+      _prepTvInteractiveControls();
+      if (window.MutationObserver && document.body) {
+        var _tvPrepTimer = 0;
+        new MutationObserver(function () {
+          if (_tvPrepTimer) return;
+          _tvPrepTimer = setTimeout(function () {
+            _tvPrepTimer = 0;
+            _prepTvInteractiveControls();
+          }, 120);
+        }).observe(document.body, { childList: true, subtree: true });
+      }
 
       window.addEventListener('scroll', function () {
         _updateTvLessonProgress();

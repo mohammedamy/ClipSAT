@@ -54,7 +54,7 @@ const APPHYSCM_CFG = {
   psIntro: b('Fifty non-redundant calculus-based mechanics problems spanning derivatives, drag ODEs, line-integral work, inertia integrals, physical pendulums, and central orbits.', 'خمسون مسألة ميكانيكا بالتفاضل والتكامل تغطي الاشتقاق ومقاومة الهواء والتكامل الخطي وعزم القصور والبندول الفيزيائي والمدارات.'),
   crossLinks: [
     { label: 'AP Physics C: E&M', chapterId: 'apphyscem-u1', trackId: 'apphyscem' },
-    { label: 'AP Calculus BC', chapterId: 'apbc-u1', trackId: 'apbc' },
+    { label: 'AP Calculus BC', chapterId: 'apbc-c1', trackId: 'apbc' },
   ],
   syllabusMap: {
     heading: b('Revised 2025–2026 College Board AP Physics C: Mechanics CED Blueprint', 'المخطط الرسمي المحدث لمنهج AP Physics C: الميكانيكا'),

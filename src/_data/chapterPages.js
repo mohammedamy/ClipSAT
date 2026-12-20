@@ -26,13 +26,17 @@ function stripHtmlAndMath(raw) {
     .replace(/\\\([\s\S]*?\\\)/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&middot;/g, '·')
     .replace(/&mdash;/g, '—')
     .replace(/&ndash;/g, '–')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    .replace(/\(\s*\)/g, ' ')
     .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .replace(/([.,;:])\s*\1+/g, '$1')
     .trim();
 }
 
@@ -54,24 +58,24 @@ function countChapterFlashcards(ch) {
   return count;
 }
 
-function extractChapterSummary(ch, locale) {
+function extractChapterSummary(ch, locale, courseTitle) {
   const blocks = (ch && ch.content && Array.isArray(ch.content.blocks)) ? ch.content.blocks : [];
   for (const b of blocks) {
     let candidate = '';
-    if (b.kind === 'text' && b.body) {
-      candidate = (locale === 'ar' && b.body.ar) ? b.body.ar : (b.body.en || '');
-    } else if (b.kind === 'callout' && b.body) {
-      candidate = (locale === 'ar' && b.body.ar) ? b.body.ar : (b.body.en || '');
+    if ((b.kind === 'text' || b.kind === 'callout') && b.body) {
+      candidate = locale === 'ar' ? (b.body.ar || '') : (b.body.en || '');
     }
     const clean = stripHtmlAndMath(candidate);
-    if (clean.length >= 35) {
+    if (clean.length >= 35 && (locale !== 'ar' || /[\u0600-\u06FF]/.test(clean))) {
       return clean.length > 155 ? clean.slice(0, 152).replace(/\s+\S*$/, '') + '…' : clean;
     }
   }
   const titleTxt = (locale === 'ar' && ch.title && ch.title.ar) ? ch.title.ar : ((ch.title && ch.title.en) || ch.id);
+  const cleanTitle = stripHtmlAndMath(titleTxt);
+  const ctx = courseTitle ? (locale === 'ar' ? ` — ${courseTitle}` : ` (${courseTitle})`) : '';
   return locale === 'ar'
-    ? `شرح تفاعلي وأمثلة محلولة وتمارين تدريبية لدرس ${stripHtmlAndMath(titleTxt)} على منصة ClipSAT.`
-    : `Interactive math lesson, worked examples, visual explorers, and practice quiz for ${stripHtmlAndMath(titleTxt)} on ClipSAT.`;
+    ? `شرح تفاعلي وأمثلة محلولة وتمارين تدريبية لدرس ${cleanTitle}${ctx} على منصة ClipSAT.`
+    : `Interactive math lesson, worked examples, visual explorers, and practice quiz for ${cleanTitle}${ctx} on ClipSAT.`;
 }
 
 function parseTrackUtilityIds(trackId) {
@@ -98,6 +102,7 @@ function parseTrackUtilityIds(trackId) {
 module.exports = function () {
   const migrated = require('./migratedContent')();
   const pages = [];
+  const seenDescriptions = new Set();
 
   for (const trackId of Object.keys(migrated).sort()) {
     const track = migrated[trackId];
@@ -120,6 +125,19 @@ module.exports = function () {
         );
         const flashcardCount = countChapterFlashcards(ch);
 
+        let desc = extractChapterSummary(ch, locale, cTitle);
+        if (seenDescriptions.has(desc)) {
+          const prefix = `${chHeading} (${cTitle}): `;
+          const combined = prefix + desc;
+          desc = combined.length > 160 ? combined.slice(0, 157).replace(/\s+\S*$/, '') + '…' : combined;
+          if (seenDescriptions.has(desc)) {
+            desc = locale === 'ar'
+              ? `شرح تفاعلي وأمثلة محلولة وتمارين تدريبية لدرس ${chHeading} — ${cTitle} على منصة ClipSAT.`
+              : `Interactive lesson, worked examples, visual explorers, and practice quiz for ${chHeading} (${cTitle}) on ClipSAT.`;
+          }
+        }
+        seenDescriptions.add(desc);
+
         pages.push({
           trackId,
           chapterIndex: idx,
@@ -136,7 +154,7 @@ module.exports = function () {
           enAltPath: `/${trackId}/${ch.id}/`,
           arAltPath: `/ar/${trackId}/${ch.id}/`,
           title: `${chHeading} · ${cTitle} · ClipSAT`,
-          description: extractChapterSummary(ch, locale),
+          description: desc,
           courseTitle: cTitle,
           chapterHeading: chHeading,
           prevChapter: prev ? { id: prev.id, num: prev.chapterNumber, title: prev.title } : null,

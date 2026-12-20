@@ -1,0 +1,41 @@
+---
+eleventyExcludeFromCollections: true
+pagination:
+  data: legacyRedirects
+  size: 1
+  alias: r
+permalink: "{{ r.from }}index.html"
+legacyRedirects:
+  - from: "/gmat/gmat-data-sufficiency/"
+    to: "/gmatdi/gmatdi-ds-algebra/"
+    lang: "en"
+  - from: "/gmat/gmat-table-graphics-di/"
+    to: "/gmatdi/gmatdi-table-analysis/"
+    lang: "en"
+  - from: "/gmat/gmat-two-part-msr/"
+    to: "/gmatdi/gmatdi-two-part/"
+    lang: "en"
+  - from: "/ar/gmat/gmat-data-sufficiency/"
+    to: "/ar/gmatdi/gmatdi-ds-algebra/"
+    lang: "ar"
+  - from: "/ar/gmat/gmat-table-graphics-di/"
+    to: "/ar/gmatdi/gmatdi-table-analysis/"
+    lang: "ar"
+  - from: "/ar/gmat/gmat-two-part-msr/"
+    to: "/ar/gmatdi/gmatdi-two-part/"
+    lang: "ar"
+---
+<!DOCTYPE html>
+<html lang="{{ r.lang }}"{% if r.lang == 'ar' %} dir="rtl"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://clipsat.org{{ r.to }}">
+  <meta http-equiv="refresh" content="0; url={{ r.to }}">
+  <title>Redirecting · ClipSAT</title>
+  <script>location.replace({{ r.to | dump | safe }}+(location.hash||''));</script>
+</head>
+<body>
+  <p>Moved permanently to <a href="{{ r.to }}">https://clipsat.org{{ r.to }}</a>.</p>
+</body>
+</html>

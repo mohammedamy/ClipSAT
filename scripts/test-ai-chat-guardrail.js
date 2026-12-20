@@ -253,9 +253,9 @@ it('public/js/engine.js contains the compiled guardrail logic', () => {
   }
 });
 
-// ── 8. Gemini 3.8 Flash Multimodal, Graph Rendering & Strict 10/Day Only Limit Verification ──
-it('Supports Gemini 3.8 Flash, multimodal attachments, figure_json diagrams, and enforces ONLY the daily credit limit (20 text or 10 photo/PDF; paid x10) with all other limits removed', () => {
-  assert.ok(!SYSTEM.includes('Gemini 3.8'), 'SYSTEM prompt must not expose model version name in persona');
+// ── 8. Gemini Helium (gemini-helium) Multimodal, Graph Rendering & Strict 20-Credit Daily Limit Verification ──
+it('Supports Gemini Helium (gemini-helium), multimodal attachments, figure_json diagrams, and enforces ONLY the daily credit limit (20 text or 10 photo/PDF; paid x10) with all other limits removed', () => {
+  assert.ok(!SYSTEM.includes('Gemini 3.8') && !SYSTEM.includes('Gemini Helium'), 'SYSTEM prompt must not expose model version name in persona');
   assert.ok(SYSTEM.includes('IMAGE, CAMERA, PDF, DOCX & HANDWRITING RULES'), 'SYSTEM prompt must include multimodal & handwriting rules');
   assert.ok(!SYSTEM.includes('SINGLE QUESTION POLICY'), 'SYSTEM prompt must not enforce secondary single-question restriction');
   assert.ok(SYSTEM.includes('figure_json'), 'SYSTEM prompt must instruct bot to emit figure_json diagrams when helpful');
@@ -272,7 +272,8 @@ it('Supports Gemini 3.8 Flash, multimodal attachments, figure_json diagrams, and
 
   const proxyPath = path.join(__dirname, '..', 'supabase', 'functions', 'ai-proxy', 'index.ts');
   const proxySource = fs.readFileSync(proxyPath, 'utf8');
-  assert.ok(proxySource.includes('gemini-3.8-flash'), 'Supabase ai-proxy must target gemini-3.8-flash');
+  assert.ok(proxySource.includes('gemini-helium'), 'Supabase ai-proxy must target gemini-helium');
+  assert.ok(proxySource.includes('DEFAULT_GEMINI_MODEL = "gemini-helium"'), 'Supabase ai-proxy must set DEFAULT_GEMINI_MODEL to gemini-helium');
   assert.ok(proxySource.includes('GEMINI_API_KEY'), 'Supabase ai-proxy must read GEMINI_API_KEY from server secrets');
   assert.ok(proxySource.includes('interactions.create'), 'Supabase ai-proxy must use Gemini Interactions API');
   assert.ok(proxySource.includes('const DAILY_CREDIT_CAP = 20;'), 'Supabase ai-proxy must enforce DAILY_CREDIT_CAP = 20');

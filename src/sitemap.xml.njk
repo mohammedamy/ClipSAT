@@ -13,6 +13,7 @@ eleventyExcludeFromCollections: true
   {%- for sp in staticPages %}
   <url>
     <loc>https://clipsat.org{{ sp.path }}</loc>
+    <lastmod>{{ sitemapLastmod.forStatic(sp.path) }}</lastmod>
     <changefreq>{{ sp.freq }}</changefreq>
     <priority>{{ sp.priority }}</priority>
   </url>
@@ -25,6 +26,7 @@ eleventyExcludeFromCollections: true
   {%- for bp in bilingualRootPages %}
   <url>
     <loc>https://clipsat.org{{ bp.enPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forStatic(bp.enPath) }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ bp.enPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ bp.arPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ bp.enPath }}" />
@@ -33,6 +35,7 @@ eleventyExcludeFromCollections: true
   </url>
   <url>
     <loc>https://clipsat.org{{ bp.arPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forStatic(bp.arPath) }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ bp.enPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ bp.arPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ bp.enPath }}" />
@@ -51,6 +54,7 @@ eleventyExcludeFromCollections: true
   {%- for bp in bilingualStaticPages %}
   <url>
     <loc>https://clipsat.org/{{ bp.slug }}/</loc>
+    <lastmod>{{ sitemapLastmod.forStatic("/" + bp.slug + "/") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org/{{ bp.slug }}/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org/ar/{{ bp.slug }}/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org/{{ bp.slug }}/" />
@@ -59,6 +63,7 @@ eleventyExcludeFromCollections: true
   </url>
   <url>
     <loc>https://clipsat.org/ar/{{ bp.slug }}/</loc>
+    <lastmod>{{ sitemapLastmod.forStatic("/ar/" + bp.slug + "/") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org/{{ bp.slug }}/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org/ar/{{ bp.slug }}/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org/{{ bp.slug }}/" />
@@ -69,6 +74,7 @@ eleventyExcludeFromCollections: true
   {%- for hub in arabicTrackHubs %}
   <url>
     <loc>https://clipsat.org{{ hub.enAltPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forTrack(hub.trackId, "en") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ hub.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ hub.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ hub.enAltPath }}" />
@@ -77,6 +83,7 @@ eleventyExcludeFromCollections: true
   </url>
   <url>
     <loc>https://clipsat.org{{ hub.arAltPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forTrack(hub.trackId, "ar") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ hub.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ hub.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ hub.enAltPath }}" />
@@ -87,6 +94,7 @@ eleventyExcludeFromCollections: true
   {%- for st in edexcelSubtracks %}
   <url>
     <loc>https://clipsat.org{{ st.canonicalPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forSubtrack(st.hostTrackId, "src/_data/edexcelSubtracks.js") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ st.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ st.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ st.enAltPath }}" />
@@ -97,6 +105,7 @@ eleventyExcludeFromCollections: true
   {%- for st in alevelSubtracks %}
   <url>
     <loc>https://clipsat.org{{ st.canonicalPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forSubtrack(st.hostTrackId, "src/_data/alevelSubtracks.js") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ st.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ st.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ st.enAltPath }}" />
@@ -107,6 +116,7 @@ eleventyExcludeFromCollections: true
   {%- for st in ibSubtracks %}
   <url>
     <loc>https://clipsat.org{{ st.canonicalPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forSubtrack(st.hostTrackId, "src/_data/ibSubtracks.js") }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ st.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ st.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ st.enAltPath }}" />
@@ -117,6 +127,7 @@ eleventyExcludeFromCollections: true
   {%- for cp in chapterPages %}
   <url>
     <loc>https://clipsat.org{{ cp.canonicalPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forChapter(cp.trackId, cp.activeChapterId) }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ cp.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ cp.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ cp.enAltPath }}" />
@@ -127,6 +138,7 @@ eleventyExcludeFromCollections: true
   {%- for pp in practicePages %}
   <url>
     <loc>https://clipsat.org{{ pp.canonicalPath }}</loc>
+    <lastmod>{{ sitemapLastmod.forPractice(pp.trackId) }}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://clipsat.org{{ pp.enAltPath }}" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://clipsat.org{{ pp.arAltPath }}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://clipsat.org{{ pp.enAltPath }}" />

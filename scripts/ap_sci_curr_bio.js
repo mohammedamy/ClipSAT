@@ -54,7 +54,7 @@ const APBIO_CFG = {
   psIntro: b('Fifty non-redundant AP Biology problems spanning all 8 CED units including water potential, enzyme kinetics, chi-square, Hardy-Weinberg, and population ecology.', 'خمسون مسألة أحياء AP غير مكررة تغطي الوحدات الثماني شاملةً جهد الماء وحركية الإنزيمات ومربع كاي وهاردي-واينبرغ والبيئة.'),
   crossLinks: [
     { label: 'AP Chemistry', chapterId: 'apchem-u1', trackId: 'apchem' },
-    { label: 'AP Statistics', chapterId: 'apstats-ch1', trackId: 'apstats' },
+    { label: 'AP Statistics', chapterId: 'aps-u1', trackId: 'apstats' },
   ],
   syllabusMap: {
     heading: b('Official College Board AP Biology CED Blueprint (8 Units)', 'المخطط الرسمي لمنهج AP Biology من مجلس الكليات (8 وحدات)'),
