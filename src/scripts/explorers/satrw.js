@@ -63,7 +63,7 @@
     var canvas = document.getElementById('satrwVocCanvas'); if (!canvas) return;
     var relEl = document.getElementById('satrwVocRel'), degEl = document.getElementById('satrwVocDeg');
     var rel = (relEl && relEl.value) || 'contrast', deg = parseInt((degEl && degEl.value) || '2', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -1, ymax: 4 };
+    var view = { xmin: -3, xmax: 3, ymin: -1, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwVocCanvasDataBtn'), document.getElementById('satrwVocCanvasDataPanel'));
     var CASES = {
       contrast: { x: -2.0, col: ROSE, pred: 'unexpected / conflicting', key: 'incongruous / diverge ✓', trap: 'harmonious ✗' },
@@ -103,7 +103,7 @@
     var canvas = document.getElementById('satrwStrCanvas'); if (!canvas) return;
     var modeEl = document.getElementById('satrwStrMode'), scEl = document.getElementById('satrwStrScope');
     var mode = (modeEl && modeEl.value) || 'refute', sc = parseInt((scEl && scEl.value) || '1', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 3 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 3, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwStrCanvasDataBtn'), document.getElementById('satrwStrCanvasDataPanel'));
     var MAP = {
       refute:  { role: 'Challenges common consensus', link: 'Pivot "However/Instead"', bad: 'Summarizes unrelated history', pt: [-1.5, 2.0] },
@@ -143,7 +143,7 @@
     var canvas = document.getElementById('satrwCentCanvas'); if (!canvas) return;
     var typEl = document.getElementById('satrwCntTyp'), stEl = document.getElementById('satrwCntStrict');
     var typ = (typEl && typEl.value) || 'goldilocks', st = parseInt((stEl && stEl.value) || '2', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -3, ymax: 3 };
+    var view = { xmin: -3, xmax: 3, ymin: -3, ymax: 3, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwCentCanvasDataBtn'), document.getElementById('satrwCentCanvasDataPanel'));
     var PROF = {
       goldilocks: { x: 0, y: 2.0, col: TEAL, scope: 'Covers Problem + Discovery ✓', qual: 'Measured ("suggests / often") ✓', v: 'VALID KEY ✓' },
@@ -219,7 +219,7 @@
     var canvas = document.getElementById('satrwBndCanvas'); if (!canvas) return;
     var jEl = document.getElementById('satrwBndJoin'), mEl = document.getElementById('satrwBndMod');
     var join = (jEl && jEl.value) || 'semi', isIc = parseInt((mEl && mEl.value) || '1', 10) === 1;
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwBndCanvasDataBtn'), document.getElementById('satrwBndCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -255,7 +255,7 @@
     var canvas = document.getElementById('satrwFrmCanvas'); if (!canvas) return;
     var rEl = document.getElementById('satrwFrmRule'), nEl = document.getElementById('satrwFrmNum');
     var rule = (rEl && rEl.value) || 'sva', num = parseInt((nEl && nEl.value) || '1', 10);
-    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 4 };
+    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwFrmCanvasDataBtn'), document.getElementById('satrwFrmCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -266,9 +266,9 @@
     function draw(ctx, w, ht) {
       var P = new Plot(ctx, w, ht, view, { l: 24, r: 14, t: 12, b: 22 }); P.clear(); P.grid();
       var sg = num === 1;
-      P.dot(1.2, 2.5, INDIGO, 7); P.label(1.2, 3.0, sg ? 'Head: Singular' : 'Head: Plural', INK, 'center');
-      P.dot(3.8, 2.5, TEAL, 7); P.label(3.8, 3.0, sg ? 'Verb: -s / is' : 'Verb: base / are', INK, 'center');
-      P.arrow(1.5, 2.5, 3.5, 2.5, TEAL, 2.4);
+      P.dot(1.15, 2.35, INDIGO, 7); P.label(1.15, 2.95, sg ? 'Head: Singular' : 'Head: Plural', INK, 'center');
+      P.dot(3.85, 2.35, TEAL, 7); P.label(3.85, 2.95, sg ? 'Verb: -s / is' : 'Verb: base / are', INK, 'center');
+      P.arrow(1.55, 2.35, 3.45, 2.35, TEAL, 2.4);
       var head = rule === 'mod' ? 'Opening phrase agent' : (sg ? 'A dense collection (of maps)' : 'Detailed catalogs (of ruins)');
       var verb = rule === 'fin' ? 'collects / reveals (Finite ✓)' : (sg ? 'remains / has preserved ✓' : 'remain / have preserved ✓');
       var why = rule === 'poss' ? 'its (own) vs it’s (it is); plural s’' : (rule === 'mod' ? 'Post-comma noun MUST do intro action!' : 'Ignore plural inside "of ..." prep phrases');
@@ -292,7 +292,7 @@
     var canvas = document.getElementById('satrwExpCanvas'); if (!canvas) return;
     var tEl = document.getElementById('satrwExpType'), cEl = document.getElementById('satrwExpCheck');
     var typ = (tEl && tEl.value) || 'contrast', chk = parseInt((cEl && cEl.value) || '2', 10);
-    var view = { xmin: -2, xmax: 2, ymin: -2, ymax: 2 };
+    var view = { xmin: -2, xmax: 2, ymin: -2, ymax: 2, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('satrwExpCanvasDataBtn'), document.getElementById('satrwExpCanvasDataPanel'));
     var INFO = {
       contrast:    { dir: [-1.3, 1.3], s: 'Contrast / Counterpoint (-)', a: 'However, / By contrast, ✓', tr: 'Therefore / Consequently ✗' },

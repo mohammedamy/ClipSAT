@@ -69,6 +69,25 @@
     window.scrollTo({ top: Math.max(0, target), behavior: 'auto' });
   }
 
+  var idleTimer = 0;
+  function pulseButtons() {
+    if (!btnWrap) return;
+    btnWrap.classList.add('is-active');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (btnWrap) btnWrap.classList.remove('is-active');
+    }, 1600);
+  }
+  function syncYield() {
+    if (!btnWrap) return;
+    var ae = document.activeElement;
+    var yieldNow = Boolean(
+      document.querySelector('#cs-quiz-modal.show, #mock-exam-overlay.show, #formulaOverlay.open, #glossaryOverlay.open') ||
+      (ae && ae.closest && ae.closest('.explorer, .ix-math-palette.open'))
+    );
+    btnWrap.classList.toggle('is-yielded', yieldNow);
+  }
+
   function mountButtons(show) {
     if (!show) { if (btnWrap) btnWrap.hidden = true; return; }
     if (!btnWrap) {
@@ -83,11 +102,16 @@
         '<button type="button" data-d="1" aria-label="' + (ar ? 'القسم التالي' : 'Next step') + '">&#9660;</button>';
       btnWrap.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-d]');
-        if (b) step(parseInt(b.getAttribute('data-d'), 10));
+        if (b) { pulseButtons(); step(parseInt(b.getAttribute('data-d'), 10)); }
       });
       document.body.appendChild(btnWrap);
+      window.addEventListener('scroll', function () { pulseButtons(); syncYield(); }, { passive: true });
+      document.addEventListener('focusin', syncYield, true);
+      document.addEventListener('focusout', function () { setTimeout(syncYield, 60); }, true);
+      document.addEventListener('click', function () { setTimeout(syncYield, 60); }, true);
     }
     btnWrap.hidden = false;
+    syncYield();
   }
 
   function schedule() { clearTimeout(timer); timer = setTimeout(pack, 250); }

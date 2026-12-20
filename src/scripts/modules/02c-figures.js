@@ -80,6 +80,18 @@
   }
   window._svgBadgeText = _svgBadgeText;
 
+  var _figUidSeq = 0;
+  function _nextFigUid(seed) {
+    _figUidSeq = (_figUidSeq + 1) % 999999;
+    var h = 2166136261, s = String(seed || '');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0).toString(36).slice(0, 4)) + _figUidSeq.toString(36);
+  }
+  window._nextFigUid = _nextFigUid;
+
   var _SUPERS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', '/': 'ᐟ', 'a': 'ᵃ', 'b': 'ᵇ', 'c': 'ᶜ', 'd': 'ᵈ', 'e': 'ᵉ', 'f': 'ᶠ', 'g': 'ᵍ', 'h': 'ʰ', 'i': 'ⁱ', 'j': 'ʲ', 'k': 'ᵏ', 'l': 'ˡ', 'm': 'ᵐ', 'n': 'ⁿ', 'o': 'ᵒ', 'p': 'ᵖ', 'r': 'ʳ', 's': 'ˢ', 't': 'ᵗ', 'u': 'ᵘ', 'v': 'ᵛ', 'w': 'ʷ', 'x': 'ˣ', 'y': 'ʸ', 'z': 'ᶻ' };
   var _SUBS = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '⁶', '7': '⁷', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ' };
 
@@ -1221,7 +1233,7 @@
         var basePadL0 = Math.max(42, Math.min(62, estYTxtLen * 5.6 + 18));
         var basePadR0 = Math.max(28, String(fig.xlabel || 'x').length * 5.8 + 18);
         coordPadT = fig.title ? 34 : 22;
-        coordPadB = 30;
+        coordPadB = (fig.xlabel && String(fig.xlabel).length > 3) ? 36 : 30;
         var capPlotW = +fig.w > 120 ? Math.max(180, +fig.w - basePadL0 - basePadR0) : 276;
         var capPlotH = +fig.h > 120 ? Math.max(150, +fig.h - coordPadT - coordPadB) : 236;
         coordLat = _computeSvgSquareLattice(coordXl, coordYl, capPlotW, capPlotH, { xStep: fig.xStep, yStep: fig.yStep });
@@ -1278,6 +1290,8 @@
       var a11y = _figA11yLabel(fig);
       var s = '<svg direction="ltr" class="mfig-svg" shape-rendering="geometricPrecision" role="img" aria-label="' + esc(a11y) + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:var(--font-sans, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif);background:' + FIG_BG + ';border-radius:8px;border:1px solid ' + FIG_BORDER + ';box-shadow:0 1px 3px rgba(0,0,0,0.04);">';
       s += '<title>' + esc(a11y) + '</title>';
+      var figUid = _nextFigUid(a11y);
+      var arrId = 'arr-' + figUid, arr2Id = 'arr2-' + figUid;
       /* ── coordinate axes + function plots ── */
       if (isCoordGraph) {
         var xl = coordXl;
@@ -1287,8 +1301,11 @@
         var gw = coordLat.gw, gh = coordLat.gh;
         var xRight = padL + gw, yBot = padT + gh;
         var sx = coordLat.sx, sy = coordLat.sy;
-        var ox = Math.max(padL, Math.min(xRight, padL + (-xl[0]) * sx));
-        var oy = Math.max(padT, Math.min(yBot, padT + (yl[1]) * sy));
+        var hasZeroX = (xl[0] <= 1e-9 && xl[1] >= -1e-9);
+        var hasZeroY = (yl[0] <= 1e-9 && yl[1] >= -1e-9);
+        var ox = hasZeroX ? Math.max(padL, Math.min(xRight, padL + (-xl[0]) * sx)) : padL;
+        var oy = hasZeroY ? Math.max(padT, Math.min(yBot, padT + (yl[1]) * sy)) : yBot;
+        var shadeBaseY = Math.max(padT, Math.min(yBot, padT + (yl[1]) * sy));
         var COLS = FIG_SERIES;
         var cleanPts = [];
         (fig.points || []).forEach(function (p) {
@@ -1359,7 +1376,7 @@
             for (var si3 = steps2; si3 >= 0; si3--) { var xx3 = rx1 + (rx2 - rx1) * si3 / steps2; var yy3 = _safeEval(rFn2, xx3); if (isNaN(yy3)) continue; var cy3 = Math.max(yl[0], Math.min(yl[1], yy3)); pts2.push((padL + (xx3 - xl[0]) * sx).toFixed(1) + ',' + (padT + (yl[1] - cy3) * sy).toFixed(1)); }
           } else {
             for (var si2 = 0; si2 <= steps2; si2++) { var xx2 = rx1 + (rx2 - rx1) * si2 / steps2; var yy2 = _safeEval(rFn, xx2); if (isNaN(yy2)) continue; var cy2 = Math.max(yl[0], Math.min(yl[1], yy2)); pts2.push((padL + (xx2 - xl[0]) * sx).toFixed(1) + ',' + (padT + (yl[1] - cy2) * sy).toFixed(1)); }
-            pts2.push((padL + (rx2 - xl[0]) * sx).toFixed(1) + ',' + oy.toFixed(1)); pts2.push((padL + (rx1 - xl[0]) * sx).toFixed(1) + ',' + oy.toFixed(1));
+            pts2.push((padL + (rx2 - xl[0]) * sx).toFixed(1) + ',' + shadeBaseY.toFixed(1)); pts2.push((padL + (rx1 - xl[0]) * sx).toFixed(1) + ',' + shadeBaseY.toFixed(1));
           }
           if (pts2.length > 2) s += '<polygon points="' + pts2.join(' ') + '" fill="' + (r.color || FIG_INDIGO_FILL2) + '"/>';
         });
@@ -1397,35 +1414,46 @@
           s += '</g>';
         }
         s += '<rect x="' + padL.toFixed(2) + '" y="' + padT.toFixed(2) + '" width="' + gw.toFixed(2) + '" height="' + gh.toFixed(2) + '" fill="none" stroke="' + FIG_GRID + '" stroke-width="0.8"/>';
-        /* 3. Axes */
-        s += '<line x1="' + padL.toFixed(1) + '" y1="' + oy.toFixed(1) + '" x2="' + xRight.toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.25" marker-end="url(#arr)"/>';
-        s += '<line x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + padT.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.25" marker-end="url(#arr2)"/>';
-        s += '<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M1,1 L5,3 L1,5 Z" fill="' + FIG_INK + '"/></marker><marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="2" orient="auto"><path d="M1,5 L3,1 L5,5 Z" fill="' + FIG_INK + '"/></marker></defs>';
+        /* 3. Axes (crisp 1.75px stroke + unique marker IDs; unmistakable L-frame along padL & yBot when 0 is outside range) */
+        var xAxisEnd = Math.min(W - 5, xRight + 4.5);
+        var yAxisEnd = Math.max(4, padT - 4.5);
+        s += '<defs><marker id="' + arrId + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + arr2Id + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+        s += '<line class="mfig-axis mfig-axis-x" x1="' + padL.toFixed(1) + '" y1="' + oy.toFixed(1) + '" x2="' + xAxisEnd.toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + arrId + ')"/>';
+        s += '<line class="mfig-axis mfig-axis-y" x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + yAxisEnd.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + arr2Id + ')"/>';
         /* 4. Tick labels */
         var xAxisLbl = String(fig.xlabel || 'x');
         var yAxisLbl = String(fig.ylabel || 'y');
-        var xLblX = _clampLabelX(xRight + 7, xAxisLbl, 10.5, 'start', padL + 10, W - 5);
-        var xLblY = Math.max(padT + 10, Math.min(plotH - 6, oy + 4));
+        var isLongXLbl = xAxisLbl.length > 3 && (!hasZeroY || oy >= yBot - 4);
+        var xLblAnc = isLongXLbl ? 'middle' : 'start';
+        var xLblX = isLongXLbl ? (padL + gw / 2) : _clampLabelX(xAxisEnd + 4, xAxisLbl, 10.5, 'start', padL + 10, W - 4);
+        var xLblY = isLongXLbl ? (plotH - 4) : Math.max(padT + 10, Math.min(plotH - 6, oy + 4));
         var yLblX = _clampLabelX(ox + 6, yAxisLbl, 10.5, 'start', 6, W - 6);
-        var yLblY = Math.max(fig.title ? 28 : 13, padT - 5);
+        var yLblY = Math.max(fig.title ? 28 : 13, yAxisEnd - 2);
+        var xLblW = xAxisLbl.length * 6.5 + 6;
         var seedBoxes = [
-          { x1: xLblX - 3, x2: xLblX + xAxisLbl.length * 6.5 + 3, y1: xLblY - 11, y2: xLblY + 4 },
+          { x1: xLblAnc === 'middle' ? (xLblX - xLblW / 2) : (xLblX - 3), x2: xLblAnc === 'middle' ? (xLblX + xLblW / 2) : (xLblX + xLblW - 3), y1: xLblY - 11, y2: xLblY + 4 },
           { x1: yLblX - 3, x2: yLblX + yAxisLbl.length * 6.5 + 3, y1: yLblY - 11, y2: yLblY + 4 }
         ];
         if (fig.title) seedBoxes.push({ x1: 8, x2: W - 8, y1: 2, y2: 24 });
-        var xTickY = (oy + 14 > plotH - 4) ? (oy - 6) : (oy + 13);
-        s += '<g font-size="8.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">';
+        var isBottomAxis = (!hasZeroY || oy >= yBot - 2);
+        var isLeftAxis = (!hasZeroX || ox <= padL + 2);
+        var xTickY = isBottomAxis ? (yBot + 14) : ((oy + 14 > plotH - 4) ? (oy - 6) : (oy + 14));
+        s += '<g font-size="8.8" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">';
         var lastTickPxX = -1e9;
         for (var ktx = Math.ceil(xl[0] / stepX - 1e-9); ktx <= Math.floor(xl[1] / stepX + 1e-9); ktx++) {
           var tx = Math.round(ktx * stepX * 1e6) / 1e6;
-          if (Math.abs(tx) < 1e-9) continue;
+          if (Math.abs(tx) < 1e-9 && hasZeroX && hasZeroY && !isBottomAxis && !isLeftAxis) continue;
           var tpx = padL + (tx - xl[0]) * sx;
           var txStr = String(tx);
           var txHalfW = txStr.length * 2.9 + 3;
-          if (tpx - txHalfW < padL + 2 || tpx + txHalfW > xRight - 10 || Math.abs(tpx - ox) < txHalfW + 8 || (tpx - lastTickPxX) < Math.max(22, txHalfW * 2 + 6)) continue;
-          s += '<line x1="' + tpx.toFixed(1) + '" y1="' + (oy - 3).toFixed(1) + '" x2="' + tpx.toFixed(1) + '" y2="' + (oy + 3).toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.8"/>';
-          var txBox = { x1: tpx - txHalfW, x2: tpx + txHalfW, y1: xTickY - 9, y2: xTickY + 2 };
-          var hitsXDot = cleanPts.some(function (cp) {
+          if (tpx < padL - 0.5 || tpx > xRight + 0.5) continue;
+          if (!isBottomAxis && hasZeroX && Math.abs(tpx - ox) < txHalfW + 7) continue;
+          if ((tpx - lastTickPxX) < Math.max(22, txHalfW * 2 + 5)) continue;
+          var tkY1 = isBottomAxis ? oy : (oy - 3.5), tkY2 = isBottomAxis ? (oy + 4.5) : (oy + 3.5);
+          s += '<line x1="' + tpx.toFixed(1) + '" y1="' + tkY1.toFixed(1) + '" x2="' + tpx.toFixed(1) + '" y2="' + tkY2.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
+          var clTx = Math.max(txHalfW + 2, Math.min(W - txHalfW - 2, tpx));
+          var txBox = { x1: clTx - txHalfW, x2: clTx + txHalfW, y1: xTickY - 9, y2: xTickY + 2 };
+          var hitsXDot = !isBottomAxis && cleanPts.some(function (cp) {
             var cpx = padL + (cp.x - xl[0]) * sx, cpy = padT + (yl[1] - cp.y) * sy;
             return cpx >= txBox.x1 - 7 && cpx <= txBox.x2 + 7 && cpy >= txBox.y1 - 7 && cpy <= txBox.y2 + 7;
           });
@@ -1434,23 +1462,27 @@
           });
           if (!hitsXDot && !hitsXSeed) {
             seedBoxes.push(txBox);
-            s += '<text x="' + tpx.toFixed(1) + '" y="' + xTickY.toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(txStr) + '</text>';
+            s += '<text x="' + clTx.toFixed(1) + '" y="' + xTickY.toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">' + esc(txStr) + '</text>';
             lastTickPxX = tpx;
           }
         }
-        s += '</g><g font-size="8.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="end">';
+        s += '</g><g font-size="8.8" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="end">';
         var lastTickPyY = 1e9;
         for (var kty = Math.ceil(yl[0] / stepY - 1e-9); kty <= Math.floor(yl[1] / stepY + 1e-9); kty++) {
           var ty = Math.round(kty * stepY * 1e6) / 1e6;
-          if (Math.abs(ty) < 1e-9) continue;
+          if (Math.abs(ty) < 1e-9 && hasZeroX && hasZeroY && !isLeftAxis && !isBottomAxis) continue;
           var tpy = padT + (yl[1] - ty) * sy;
-          if (tpy < padT + 9 || tpy > yBot - 8 || Math.abs(tpy - oy) < 13 || Math.abs(lastTickPyY - tpy) < 17) continue;
-          s += '<line x1="' + (ox - 3).toFixed(1) + '" y1="' + tpy.toFixed(1) + '" x2="' + (ox + 3).toFixed(1) + '" y2="' + tpy.toFixed(1) + '" stroke="' + FIG_MUTED + '" stroke-width="0.8"/>';
+          if (tpy < padT - 0.5 || tpy > yBot + 0.5) continue;
+          if (!isLeftAxis && hasZeroY && Math.abs(tpy - oy) < 12) continue;
+          if (!isLeftAxis && (tpy < padT + 7 || tpy > yBot - 6)) continue;
+          if (Math.abs(lastTickPyY - tpy) < 16) continue;
+          var tkX1 = isLeftAxis ? (ox - 4.5) : (ox - 3.5), tkX2 = isLeftAxis ? ox : (ox + 3.5);
+          s += '<line x1="' + tkX1.toFixed(1) + '" y1="' + tpy.toFixed(1) + '" x2="' + tkX2.toFixed(1) + '" y2="' + tpy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
           var tyStr = String(ty);
           var tyW = tyStr.length * 5.6 + 5;
-          var tyAnchorX = Math.max(tyW + 4, ox - 5);
+          var tyAnchorX = Math.max(tyW + 3, ox - 6);
           var tyBox = { x1: tyAnchorX - tyW, x2: tyAnchorX + 1, y1: tpy - 6, y2: tpy + 5 };
-          var hitsYDot = cleanPts.some(function (cp) {
+          var hitsYDot = !isLeftAxis && cleanPts.some(function (cp) {
             var cpx = padL + (cp.x - xl[0]) * sx, cpy = padT + (yl[1] - cp.y) * sy;
             return cpx >= tyBox.x1 - 7 && cpx <= tyBox.x2 + 7 && cpy >= tyBox.y1 - 7 && cpy <= tyBox.y2 + 7;
           });
@@ -1463,8 +1495,19 @@
             lastTickPyY = tpy;
           }
         }
+        if (hasZeroX && hasZeroY && !isBottomAxis && !isLeftAxis) {
+          var oBox = { x1: ox - 13, x2: ox - 3, y1: oy + 2, y2: oy + 13 };
+          var hitsODot = cleanPts.some(function (cp) {
+            var cpx = padL + (cp.x - xl[0]) * sx, cpy = padT + (yl[1] - cp.y) * sy;
+            return cpx >= oBox.x1 - 5 && cpx <= oBox.x2 + 5 && cpy >= oBox.y1 - 5 && cpy <= oBox.y2 + 5;
+          });
+          if (!hitsODot) {
+            seedBoxes.push(oBox);
+            s += '<text x="' + (ox - 5).toFixed(1) + '" y="' + (oy + 12).toFixed(1) + '" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3" stroke-linejoin="round">0</text>';
+          }
+        }
         s += '</g>';
-        s += '<text x="' + xLblX.toFixed(1) + '" y="' + xLblY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(xAxisLbl) + '</text>';
+        s += '<text x="' + xLblX.toFixed(1) + '" y="' + xLblY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_INK + '" text-anchor="' + xLblAnc + '"' + (isLongXLbl ? '' : ' font-style="italic"') + ' paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(xAxisLbl) + '</text>';
         s += '<text x="' + yLblX.toFixed(1) + '" y="' + yLblY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + FIG_INK + '" font-style="italic" paint-order="stroke fill" stroke="' + FIG_BG + '" stroke-width="3">' + esc(yAxisLbl) + '</text>';
         /* 5. Reference lines & asymptotes (lines drawn before curves/labels) */
         if (fig.asymptoteX != null) {
@@ -1585,7 +1628,7 @@
             var x2 = padL + (Number(sg.x2) - xl[0]) * sx, y2 = padT + (yl[1] - Number(sg.y2)) * sy;
             var sgCol = sg.color || FIG_INDIGO2;
             var dAttr = sg.dash ? (' stroke-dasharray="' + (typeof sg.dash === 'string' ? sg.dash : '4,3') + '"') : '';
-            var mAttr = sg.arrow ? ' marker-end="url(#arr)"' : '';
+            var mAttr = sg.arrow ? (' marker-end="url(#' + arrId + ')"') : '';
             s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + sgCol + '" stroke-width="2.2" stroke-linecap="round"' + dAttr + mAttr + '/>';
           });
         }
@@ -1748,8 +1791,9 @@
         var toS = function (v) { return [(v[0] - minx2) * sc3 + offX3, H - ((v[1] - miny2) * sc3 + offY3)]; };
         var p0 = toS(verts[0]), p1 = toS(verts[1]), p2 = toS(verts[2]);
         var pts3 = [p0, p1, p2].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
-        s += '<defs><linearGradient id="triFillG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + FIG_INDIGO2 + '" stop-opacity="0.16"/><stop offset="100%" stop-color="' + FIG_TEAL + '" stop-opacity="0.10"/></linearGradient></defs>';
-        s += '<polygon points="' + pts3 + '" fill="url(#triFillG)" stroke="' + FIG_INDIGO + '" stroke-width="2.2" stroke-linejoin="round"/>';
+        var triFillId = 'triFillG-' + figUid;
+        s += '<defs><linearGradient id="' + triFillId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + FIG_INDIGO2 + '" stop-opacity="0.16"/><stop offset="100%" stop-color="' + FIG_TEAL + '" stop-opacity="0.10"/></linearGradient></defs>';
+        s += '<polygon points="' + pts3 + '" fill="url(#' + triFillId + ')" stroke="' + FIG_INDIGO + '" stroke-width="2.2" stroke-linejoin="round"/>';
         /* exterior-angle construction */
         if (fig.ext_angle) {
           var eaP = [p0, p1, p2];
@@ -2877,7 +2921,7 @@
             s += '<text x="' + lx.toFixed(1) + '" y="' + chosenY.toFixed(1) + '" font-size="9.5" fill="' + (p.color || FIG_AMBER_TEXT) + '" text-anchor="middle">' + esc(pStr) + '</text>';
           }
         });
-        (fig.arrows || []).forEach(function (a) { var ax1 = padN + (a.x1 - nl[0]) * scnl, ax2 = padN + (a.x2 - nl[0]) * scnl; var col = a.color || FIG_INDIGO2; s += '<line x1="' + ax1 + '" y1="' + my + '" x2="' + ax2 + '" y2="' + my + '" stroke="' + col + '" stroke-width="3" marker-end="url(#nlarr' + a.x2 + ')"/><defs><marker id="nlarr' + a.x2 + '" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="' + col + '"/></marker></defs>'; });
+        (fig.arrows || []).forEach(function (a, ai) { var ax1 = padN + (a.x1 - nl[0]) * scnl, ax2 = padN + (a.x2 - nl[0]) * scnl; var col = a.color || FIG_INDIGO2; var nlArrId = 'nlarr-' + figUid + '-' + ai; s += '<defs><marker id="' + nlArrId + '" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="' + col + '"/></marker></defs><line x1="' + ax1 + '" y1="' + my + '" x2="' + ax2 + '" y2="' + my + '" stroke="' + col + '" stroke-width="3" marker-end="url(#' + nlArrId + ')"/>'; });
       }
       /* ── rectangle / polygon ── */
       else if (fig.type === 'rect' || fig.type === 'polygon') {
@@ -3028,6 +3072,7 @@
   var esc = window._figEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var _svgTitle = window._svgTitle;
   var _svgBadgeText = window._svgBadgeText;
+  var _nextFigUid = window._nextFigUid;
   var _clampLabelX = window._clampLabelX;
   var _figA11yLabel = window._figA11yLabel;
   var _solvePointLabels = window._solvePointLabels;
@@ -3747,8 +3792,9 @@
 
     if (solid === 'sphere' || solid === 'hemisphere') {
       var cx5 = W / 2, cy5 = H / 2 + (s.title ? 8 : 0), rp5 = 74, ey5 = rp5 * 0.32;
-      svg += '<defs><radialGradient id="sphereGrad" cx="36%" cy="32%"><stop offset="0%" stop-color="' + FIG_BG + '" stop-opacity="0.95"/><stop offset="45%" stop-color="' + FIG_INDIGO_FILL + '"/><stop offset="100%" stop-color="' + FIG_INDIGO2 + '" stop-opacity="0.55"/></radialGradient></defs>';
-      svg += '<circle cx="' + cx5.toFixed(1) + '" cy="' + cy5.toFixed(1) + '" r="' + rp5 + '" fill="url(#sphereGrad)" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
+      var sphGradId = 'sphereGrad-' + _nextFigUid(a11y);
+      svg += '<defs><radialGradient id="' + sphGradId + '" cx="36%" cy="32%"><stop offset="0%" stop-color="' + FIG_BG + '" stop-opacity="0.95"/><stop offset="45%" stop-color="' + FIG_INDIGO_FILL + '"/><stop offset="100%" stop-color="' + FIG_INDIGO2 + '" stop-opacity="0.55"/></radialGradient></defs>';
+      svg += '<circle cx="' + cx5.toFixed(1) + '" cy="' + cy5.toFixed(1) + '" r="' + rp5 + '" fill="url(#' + sphGradId + ')" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
       svg += '<path d="M' + (cx5 - rp5) + ',' + cy5 + ' A' + rp5 + ',' + ey5.toFixed(1) + ' 0 0,1 ' + (cx5 + rp5) + ',' + cy5 + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="1.1" stroke-dasharray="5 3"/>';
       svg += '<path d="M' + (cx5 - rp5) + ',' + cy5 + ' A' + rp5 + ',' + ey5.toFixed(1) + ' 0 0,0 ' + (cx5 + rp5) + ',' + cy5 + '" fill="none" stroke="' + FIG_INDIGO + '" stroke-width="1.5"/>';
       svg += '<circle cx="' + cx5.toFixed(1) + '" cy="' + cy5.toFixed(1) + '" r="2.6" fill="' + FIG_INDIGO + '"/>';
@@ -3817,8 +3863,8 @@
       svg += '<text x="' + (ml - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" font-size="9" fill="' + FIG_MUTED + '" text-anchor="end">' + Math.round(gv) + '</text>';
     }
     // Axes
-    svg += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    svg += '<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (ml + pw) + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+    svg += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.75"/>';
+    svg += '<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (ml + pw) + '" y2="' + (mt + ph) + '" stroke="' + FIG_INK + '" stroke-width="1.75"/>';
     // Axis labels
     if (s.ylabel) svg += '<text x="12" y="' + (mt + ph / 2).toFixed(1) + '" font-size="9.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90,12,' + (mt + ph / 2).toFixed(1) + ')">' + esc(s.ylabel) + '</text>';
     if (s.xlabel) svg += '<text x="' + (ml + pw / 2).toFixed(1) + '" y="' + (H - 5) + '" font-size="9.5" font-weight="600" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
@@ -3911,8 +3957,9 @@
     for (var ktx = Math.ceil(xmin2 / scLat.stepX - 1e-9); ktx <= Math.floor(xmax2 / scLat.stepX + 1e-9); ktx++) {
       var gxLbl = Math.round(ktx * scLat.stepX * 1e6) / 1e6;
       var lxPx = sx2(gxLbl);
-      if (lxPx >= ml + 4 && lxPx <= ml + pw - 4 && lxPx - lastScX >= 26) {
-        svg += '<text x="' + lxPx.toFixed(1) + '" y="' + (mt + ph + 12).toFixed(1) + '" font-size="8.5" fill="' + FIG_INK + '" text-anchor="middle">' + gxLbl + '</text>';
+      if (lxPx >= ml && lxPx <= ml + pw && lxPx - lastScX >= 26) {
+        svg += '<line x1="' + lxPx.toFixed(1) + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + lxPx.toFixed(1) + '" y2="' + (mt + ph + 4).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
+        svg += '<text x="' + lxPx.toFixed(1) + '" y="' + (mt + ph + 13).toFixed(1) + '" font-size="8.5" font-weight="600" fill="' + FIG_INK + '" text-anchor="middle">' + gxLbl + '</text>';
         lastScX = lxPx;
       }
     }
@@ -3920,16 +3967,19 @@
     for (var kty = Math.ceil(ymin2 / scLat.stepY - 1e-9); kty <= Math.floor(ymax2 / scLat.stepY + 1e-9); kty++) {
       var gyLbl = Math.round(kty * scLat.stepY * 1e6) / 1e6;
       var lyPx = sy2(gyLbl);
-      if (lyPx >= mt + 4 && lyPx <= mt + ph - 4 && Math.abs(lastScY - lyPx) >= 16) {
-        svg += '<text x="' + (ml - 5) + '" y="' + (lyPx + 3).toFixed(1) + '" font-size="8.5" fill="' + FIG_INK + '" text-anchor="end">' + gyLbl + '</text>';
+      if (lyPx >= mt && lyPx <= mt + ph && Math.abs(lastScY - lyPx) >= 16) {
+        svg += '<line x1="' + (ml - 4).toFixed(1) + '" y1="' + lyPx.toFixed(1) + '" x2="' + ml + '" y2="' + lyPx.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
+        svg += '<text x="' + (ml - 6) + '" y="' + (lyPx + 3).toFixed(1) + '" font-size="8.5" font-weight="600" fill="' + FIG_INK + '" text-anchor="end">' + gyLbl + '</text>';
         lastScY = lyPx;
       }
     }
-    // Axes
-    svg += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + (ml + pw).toFixed(1) + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    if (s.xlabel) svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 3) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
-    if (s.ylabel) svg += '<text x="11" y="' + (mt + ph / 2) + '" font-size="10" fill="' + FIG_MUTED + '" text-anchor="middle" transform="rotate(-90,11,' + (mt + ph / 2) + ')">' + esc(s.ylabel) + '</text>';
+    // Axes (L-frame with arrowheads)
+    var scUid = _nextFigUid(a11y), scArrX = 'arr-' + scUid, scArrY = 'arr2-' + scUid;
+    svg += '<defs><marker id="' + scArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + scArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ml + '" y2="' + Math.max(4, mt - 4).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + scArrY + ')"/>';
+    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + Math.min(W - 4, ml + pw + 4).toFixed(1) + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + scArrX + ')"/>';
+    if (s.xlabel) svg += '<text x="' + (ml + pw / 2) + '" y="' + (H - 3) + '" font-size="10" font-weight="600" fill="' + FIG_INK + '" text-anchor="middle">' + esc(s.xlabel) + '</text>';
+    if (s.ylabel) svg += '<text x="11" y="' + (mt + ph / 2) + '" font-size="10" font-weight="600" fill="' + FIG_INK + '" text-anchor="middle" transform="rotate(-90,11,' + (mt + ph / 2) + ')">' + esc(s.ylabel) + '</text>';
     // Trend line (explicit s.line / best_fit_line or computed OLS via s.trendline)
     if (lnObj && lnObj.m != null) {
       var lm = +lnObj.m, lb = +(lnObj.b != null ? lnObj.b : (lnObj.c != null ? lnObj.c : 0));
@@ -4399,10 +4449,12 @@
     }
 
     // Axes
-    svg += '<line x1="' + (ox - R - 18) + '" y1="' + oy + '" x2="' + (ox + R + 18) + '" y2="' + oy + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
-    svg += '<line x1="' + ox + '" y1="' + (oy + R + 18) + '" x2="' + ox + '" y2="' + (oy - R - 18) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
-    svg += '<text x="' + (ox + R + 22) + '" y="' + (oy + 4) + '" font-size="10" font-style="italic" fill="' + FIG_INK + '">x</text>';
-    svg += '<text x="' + (ox + 4) + '" y="' + (oy - R - 16) + '" font-size="10" font-style="italic" fill="' + FIG_INK + '">y</text>';
+    var ucUid = _nextFigUid(a11y), ucArrX = 'arr-' + ucUid, ucArrY = 'arr2-' + ucUid;
+    svg += '<defs><marker id="' + ucArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + ucArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + (ox - R - 18) + '" y1="' + oy + '" x2="' + (ox + R + 18) + '" y2="' + oy + '" stroke="' + FIG_INK + '" stroke-width="1.65" marker-end="url(#' + ucArrX + ')"/>';
+    svg += '<line x1="' + ox + '" y1="' + (oy + R + 18) + '" x2="' + ox + '" y2="' + (oy - R - 18) + '" stroke="' + FIG_INK + '" stroke-width="1.65" marker-end="url(#' + ucArrY + ')"/>';
+    svg += '<text x="' + (ox + R + 24) + '" y="' + (oy + 4) + '" font-size="10.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">x</text>';
+    svg += '<text x="' + (ox + 5) + '" y="' + (oy - R - 18) + '" font-size="10.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">y</text>';
 
     // Unit Circle
     svg += '<circle cx="' + ox + '" cy="' + oy + '" r="' + R + '" fill="none" stroke="' + FIG_BORDER + '" stroke-width="1.5"/>';
@@ -4503,9 +4555,14 @@
     svg += '</g>';
 
     // Axes
-    var ax0 = sx(0), ay0 = Math.max(mt, Math.min(mt + ph, sy(0)));
-    svg += '<line x1="' + ml + '" y1="' + ay0.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + ay0.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
-    svg += '<line x1="' + ax0.toFixed(1) + '" y1="' + (mt + ph) + '" x2="' + ax0.toFixed(1) + '" y2="' + mt + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
+    var sinUid = _nextFigUid(a11y), sinArrX = 'arr-' + sinUid, sinArrY = 'arr2-' + sinUid;
+    var sinHasZeroX = (xmin <= 1e-9 && xmax >= -1e-9), sinHasZeroY = (ymin <= 1e-9 && ymax >= -1e-9);
+    var ax0 = sinHasZeroX ? sx(0) : ml, ay0 = sinHasZeroY ? Math.max(mt, Math.min(mt + ph, sy(0))) : (mt + ph);
+    svg += '<defs><marker id="' + sinArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + sinArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + ml + '" y1="' + ay0.toFixed(1) + '" x2="' + (W - mr + 4) + '" y2="' + ay0.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + sinArrX + ')"/>';
+    svg += '<line x1="' + ax0.toFixed(1) + '" y1="' + (mt + ph) + '" x2="' + ax0.toFixed(1) + '" y2="' + Math.max(4, mt - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + sinArrY + ')"/>';
+    svg += '<text x="' + (W - mr + 8) + '" y="' + (ay0 + 4).toFixed(1) + '" font-size="10" font-weight="700" font-style="italic" fill="' + FIG_INK + '">x</text>';
+    svg += '<text x="' + (ax0 + 5).toFixed(1) + '" y="' + Math.max(12, mt - 5) + '" font-size="10" font-weight="700" font-style="italic" fill="' + FIG_INK + '">y</text>';
 
     // Midline
     var mY = sy(midline);
@@ -4672,9 +4729,15 @@
     svg += '</g>';
 
     // Axes
-    var ax0 = Math.max(ml, Math.min(xRight, sx(0))), ay0 = Math.max(mt, Math.min(mt + ph, sy(0)));
-    svg += '<line x1="' + ml + '" y1="' + ay0.toFixed(1) + '" x2="' + xRight.toFixed(1) + '" y2="' + ay0.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
-    svg += '<line x1="' + ax0.toFixed(1) + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ax0.toFixed(1) + '" y2="' + mt + '" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
+    var sfUid = _nextFigUid(a11y), sfArrX = 'arr-' + sfUid, sfArrY = 'arr2-' + sfUid;
+    var sfHasZeroX = (xr[0] <= 1e-9 && xr[1] >= -1e-9), sfHasZeroY = (yr[0] <= 1e-9 && yr[1] >= -1e-9);
+    var ax0 = sfHasZeroX ? Math.max(ml, Math.min(xRight, sx(0))) : ml;
+    var ay0 = sfHasZeroY ? Math.max(mt, Math.min(mt + ph, sy(0))) : (mt + ph);
+    svg += '<defs><marker id="' + sfArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + sfArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + ml + '" y1="' + ay0.toFixed(1) + '" x2="' + Math.min(W - 4, xRight + 4).toFixed(1) + '" y2="' + ay0.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.7" marker-end="url(#' + sfArrX + ')"/>';
+    svg += '<line x1="' + ax0.toFixed(1) + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ax0.toFixed(1) + '" y2="' + Math.max(4, mt - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.7" marker-end="url(#' + sfArrY + ')"/>';
+    svg += '<text x="' + Math.min(W - 4, xRight + 7).toFixed(1) + '" y="' + (ay0 + 3.5).toFixed(1) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">x</text>';
+    svg += '<text x="' + (ax0 + 5).toFixed(1) + '" y="' + Math.max(12, mt - 3) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">y</text>';
 
     // Slope Segments Grid
     var segLen = 11;
@@ -4943,9 +5006,11 @@ function renderTwoWayTable(s){
     svg += '</g>';
     svg += '<rect x="' + ml + '" y="' + mt + '" width="' + pw.toFixed(2) + '" height="' + ph.toFixed(2) + '" fill="none" stroke="' + FIG_GRID + '" stroke-width="0.8"/>';
 
-    // Axes
-    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + (ml + pw).toFixed(1) + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ml + '" y2="' + mt + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
+    // Axes (L-frame with unique marker arrowheads)
+    var cfUid = _nextFigUid(a11y), cfArrX = 'arr-' + cfUid, cfArrY = 'arr2-' + cfUid;
+    svg += '<defs><marker id="' + cfArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + cfArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + Math.min(W - 4, ml + pw + 4).toFixed(1) + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + cfArrX + ')"/>';
+    svg += '<line x1="' + ml + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ml + '" y2="' + Math.max(4, mt - 4).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + cfArrY + ')"/>';
 
     // Tick labels
     var lastCfX = -1e9;
@@ -5136,9 +5201,11 @@ function renderTwoWayTable(s){
       svg += _svgTitle(s.title, W, 16, 10.5, FIG_INK);
     }
 
+    var brUid = _nextFigUid(a11y);
+    var northArrId = 'northArr-' + brUid, lineArrId = 'lineArr-' + brUid;
     svg += '<defs>';
-    svg += '<marker id="northArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M1,5 L3,1 L5,5 Z" fill="' + FIG_INK + '"/></marker>';
-    svg += '<marker id="lineArr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M1,1 L5,3 L1,5 Z" fill="' + FIG_INDIGO2 + '"/></marker>';
+    svg += '<marker id="' + northArrId + '" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M1,5 L3,1 L5,5 Z" fill="' + FIG_INK + '"/></marker>';
+    svg += '<marker id="' + lineArrId + '" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M1,1 L5,3 L1,5 Z" fill="' + FIG_INDIGO2 + '"/></marker>';
     svg += '</defs>';
 
     // Support 3-point two-leg bearing schema (originLabel, destLabel, thirdLabel, bearing1, bearing2, dist1, dist2)
@@ -5152,9 +5219,9 @@ function renderTwoWayTable(s){
       var cx0 = bx0 + leg2 * Math.sin(b2Rad), cy0 = by0 - leg2 * Math.cos(b2Rad);
       var nLen = 48;
       // North lines at O and A
-      svg += '<line x1="' + ax0 + '" y1="' + ay0 + '" x2="' + ax0 + '" y2="' + (ay0 - nLen) + '" stroke="' + FIG_INK + '" stroke-width="1.6" marker-end="url(#northArr)"/>';
+      svg += '<line x1="' + ax0 + '" y1="' + ay0 + '" x2="' + ax0 + '" y2="' + (ay0 - nLen) + '" stroke="' + FIG_INK + '" stroke-width="1.6" marker-end="url(#' + northArrId + ')"/>';
       svg += '<text x="' + ax0 + '" y="' + (ay0 - nLen - 5) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">N</text>';
-      svg += '<line x1="' + bx0.toFixed(1) + '" y1="' + by0.toFixed(1) + '" x2="' + bx0.toFixed(1) + '" y2="' + (by0 - nLen).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#northArr)"/>';
+      svg += '<line x1="' + bx0.toFixed(1) + '" y1="' + by0.toFixed(1) + '" x2="' + bx0.toFixed(1) + '" y2="' + (by0 - nLen).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#' + northArrId + ')"/>';
       svg += '<text x="' + bx0.toFixed(1) + '" y="' + (by0 - nLen - 5).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">N</text>';
       // Triangle edges O->A, A->B, O--B
       svg += '<line x1="' + ax0 + '" y1="' + ay0 + '" x2="' + bx0.toFixed(1) + '" y2="' + by0.toFixed(1) + '" stroke="' + FIG_INDIGO2 + '" stroke-width="2.2"/>';
@@ -5194,17 +5261,17 @@ function renderTwoWayTable(s){
 
     // North line at Point A
     var northLen = s.northLength || 65;
-    svg += '<line x1="' + ax + '" y1="' + ay + '" x2="' + ax + '" y2="' + (ay - northLen) + '" stroke="' + FIG_INK + '" stroke-width="1.8" marker-end="url(#northArr)"/>';
+    svg += '<line x1="' + ax + '" y1="' + ay + '" x2="' + ax + '" y2="' + (ay - northLen) + '" stroke="' + FIG_INK + '" stroke-width="1.8" marker-end="url(#' + northArrId + ')"/>';
     svg += '<text x="' + ax + '" y="' + (ay - northLen - 6) + '" font-size="11" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">N</text>';
 
     // Optional North line at Point B
     if (s.showNorthB) {
-      svg += '<line x1="' + bx + '" y1="' + by + '" x2="' + bx + '" y2="' + (by - northLen) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#northArr)"/>';
+      svg += '<line x1="' + bx + '" y1="' + by + '" x2="' + bx + '" y2="' + (by - northLen) + '" stroke="' + FIG_INK + '" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#' + northArrId + ')"/>';
       svg += '<text x="' + bx + '" y="' + (by - northLen - 6) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">N</text>';
     }
 
     // Connecting line from A to B
-    svg += '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="' + FIG_INDIGO2 + '" stroke-width="2.2" marker-end="url(#lineArr)"/>';
+    svg += '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="' + FIG_INDIGO2 + '" stroke-width="2.2" marker-end="url(#' + lineArrId + ')"/>';
 
     // Clockwise bearing arc from North line
     var dx = bx - ax, dy = by - ay;
@@ -5397,9 +5464,15 @@ function renderTwoWayTable(s){
     }
     svg += '</g>';
 
-    var ox = Math.max(pad, Math.min(xRight, sx(0))), oy = Math.max(topPad, Math.min(yBot, sy(0)));
-    svg += '<line x1="' + pad + '" y1="' + oy.toFixed(1) + '" x2="' + xRight.toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
-    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + topPad + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
+    var tgHasZeroX = (xmin <= 1e-9 && xmax >= -1e-9), tgHasZeroY = (ymin <= 1e-9 && ymax >= -1e-9);
+    var ox = tgHasZeroX ? Math.max(pad, Math.min(xRight, sx(0))) : pad;
+    var oy = tgHasZeroY ? Math.max(topPad, Math.min(yBot, sy(0))) : yBot;
+    var tgUid = _nextFigUid(a11y), tgArrX = 'arr-' + tgUid, tgArrY = 'arr2-' + tgUid;
+    svg += '<defs><marker id="' + tgArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + tgArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + pad + '" y1="' + oy.toFixed(1) + '" x2="' + Math.min(W - 4, xRight + 4).toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + tgArrX + ')"/>';
+    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + Math.max(4, topPad - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + tgArrY + ')"/>';
+    svg += '<text x="' + Math.min(W - 4, xRight + 7).toFixed(1) + '" y="' + (oy + 3.5).toFixed(1) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">x</text>';
+    svg += '<text x="' + (ox + 5).toFixed(1) + '" y="' + Math.max(12, topPad - 4) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">y</text>';
 
     var tgBoxes = [];
     if (s.title) {
@@ -5631,7 +5704,7 @@ function renderTwoWayTable(s){
     }
 
     // Bounding box / axes
-    svg += '<rect x="' + pad + '" y="' + topPad + '" width="' + gw + '" height="' + gh + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.2"/>';
+    svg += '<rect x="' + pad + '" y="' + topPad + '" width="' + gw + '" height="' + gh + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.65"/>';
 
     // Coordinate numbers along border
     svg += '<g font-size="8.5" fill="' + FIG_MUTED + '" text-anchor="middle">';
@@ -5876,9 +5949,9 @@ function renderTwoWayTable(s){
     }
 
     // Axes Re(z) and Im(z)
-    svg += '<line x1="' + ml + '" y1="' + oy.toFixed(1) + '" x2="' + (ml + pw + 6) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+    svg += '<line x1="' + ml + '" y1="' + oy.toFixed(1) + '" x2="' + (ml + pw + 6) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75"/>';
     svg += '<polygon points="' + (ml + pw + 8) + ',' + oy.toFixed(1) + ' ' + (ml + pw + 2) + ',' + (oy - 3).toFixed(1) + ' ' + (ml + pw + 2) + ',' + (oy + 3).toFixed(1) + '" fill="' + FIG_INK + '"/>';
-    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + (mt + ph + 4) + '" x2="' + ox.toFixed(1) + '" y2="' + (mt - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + (mt + ph + 4) + '" x2="' + ox.toFixed(1) + '" y2="' + (mt - 4) + '" stroke="' + FIG_INK + '" stroke-width="1.75"/>';
     svg += '<polygon points="' + ox.toFixed(1) + ',' + (mt - 6) + ' ' + (ox - 3).toFixed(1) + ',' + mt + ' ' + (ox + 3).toFixed(1) + ',' + mt + '" fill="' + FIG_INK + '"/>';
     svg += '<text x="' + reLblX.toFixed(1) + '" y="' + (oy + 4).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '">Re</text>';
     svg += '<text x="' + (ox + 6).toFixed(1) + '" y="' + (mt + 9).toFixed(1) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '">Im</text>';
@@ -6085,7 +6158,8 @@ function renderTwoWayTable(s){
     var a11y = s.title || 'Shaded region geometric figure';
     var svg = '<svg direction="ltr" role="img" aria-label="' + esc(a11y) + '" viewBox="0 0 ' + W + ' ' + H + '" class="mfig-svg" xmlns="http://www.w3.org/2000/svg">';
     svg += '<title>' + esc(a11y) + '</title>';
-    svg += '<defs><pattern id="qudHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="' + FIG_AMBER + '" stroke-width="1.6" opacity="0.55"/></pattern></defs>';
+    var qhId = 'qudHatch-' + _nextFigUid(a11y);
+    svg += '<defs><pattern id="' + qhId + '" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="' + FIG_AMBER + '" stroke-width="1.6" opacity="0.55"/></pattern></defs>';
     svg += '<rect width="' + W + '" height="' + H + '" fill="' + FIG_BG + '" rx="8"/>';
 
     var cx = W / 2, cy = H / 2 + 6;
@@ -6099,7 +6173,7 @@ function renderTwoWayTable(s){
 
     if (variant === 'square_inscribed_circle') {
       svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-      svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="url(#qudHatch)"/>';
+      svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="url(#' + qhId + ')"/>';
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + FIG_BG + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R) + '" y2="' + cy + '" stroke="' + FIG_INDIGO2 + '" stroke-width="1.6" stroke-dasharray="4,3"/>';
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + FIG_INDIGO + '"/>';
@@ -6108,7 +6182,7 @@ function renderTwoWayTable(s){
     } else if (variant === 'circle_inscribed_square') {
       var halfSq = R / Math.SQRT2;
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
-      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#qudHatch)"/>';
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#' + qhId + ')"/>';
       svg += '<rect x="' + (cx - halfSq).toFixed(1) + '" y="' + (cy - halfSq).toFixed(1) + '" width="' + (2 * halfSq).toFixed(1) + '" height="' + (2 * halfSq).toFixed(1) + '" fill="' + FIG_BG + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
       svg += '<line x1="' + (cx - halfSq).toFixed(1) + '" y1="' + (cy + halfSq).toFixed(1) + '" x2="' + (cx + halfSq).toFixed(1) + '" y2="' + (cy - halfSq).toFixed(1) + '" stroke="' + FIG_INDIGO2 + '" stroke-width="1.5" stroke-dasharray="4,3"/>';
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + FIG_INDIGO + '"/>';
@@ -6116,7 +6190,7 @@ function renderTwoWayTable(s){
     } else if (variant === 'four_tangent_circles') {
       var rSmall = R / 2;
       svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-      svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="url(#qudHatch)"/>';
+      svg += '<rect x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + S + '" height="' + S + '" fill="url(#' + qhId + ')"/>';
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) {
         var ccx = cx + d[0] * rSmall, ccy = cy + d[1] * rSmall;
         svg += '<circle cx="' + ccx + '" cy="' + ccy + '" r="' + rSmall + '" fill="' + FIG_BG + '" stroke="' + FIG_INDIGO + '" stroke-width="1.8"/>';
@@ -6129,7 +6203,7 @@ function renderTwoWayTable(s){
     } else if (variant === 'semicircle_triangle') {
       var yBase = cy + 36, radS = 84;
       svg += '<path d="M' + (cx - radS) + ',' + yBase + ' A' + radS + ',' + radS + ' 0 0,1 ' + (cx + radS) + ',' + yBase + ' Z" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
-      svg += '<path d="M' + (cx - radS) + ',' + yBase + ' A' + radS + ',' + radS + ' 0 0,1 ' + (cx + radS) + ',' + yBase + ' Z" fill="url(#qudHatch)"/>';
+      svg += '<path d="M' + (cx - radS) + ',' + yBase + ' A' + radS + ',' + radS + ' 0 0,1 ' + (cx + radS) + ',' + yBase + ' Z" fill="url(#' + qhId + ')"/>';
       var angC = (s.angleDeg || 53.13) * Math.PI / 180;
       var vxC = cx + radS * Math.cos(Math.PI - angC * 2) * 0.28;
       var vyC = yBase - Math.sqrt(Math.max(100, radS * radS - Math.pow(vxC - cx, 2)));
@@ -6145,13 +6219,13 @@ function renderTwoWayTable(s){
       var apexX = rx0 + rw * (s.apexRatio || 0.62);
       svg += '<rect x="' + rx0 + '" y="' + ry0 + '" width="' + rw + '" height="' + rh + '" fill="' + FIG_INDIGO_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
       svg += '<polygon points="' + rx0 + ',' + (ry0 + rh) + ' ' + (rx0 + rw) + ',' + (ry0 + rh) + ' ' + apexX.toFixed(1) + ',' + ry0 + '" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_AMBER + '" stroke-width="2"/>';
-      svg += '<polygon points="' + rx0 + ',' + (ry0 + rh) + ' ' + (rx0 + rw) + ',' + (ry0 + rh) + ' ' + apexX.toFixed(1) + ',' + ry0 + '" fill="url(#qudHatch)"/>';
+      svg += '<polygon points="' + rx0 + ',' + (ry0 + rh) + ' ' + (rx0 + rw) + ',' + (ry0 + rh) + ' ' + apexX.toFixed(1) + ',' + ry0 + '" fill="url(#' + qhId + ')"/>';
       svg += '<text x="' + cx + '" y="' + (ry0 + rh + 16) + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle">' + esc(s.wLabel || ('w = ' + (s.wVal || 12))) + '</text>';
       svg += '<text x="' + (rx0 - 8) + '" y="' + cy + '" font-size="10" font-weight="bold" fill="' + FIG_INK + '" text-anchor="end">' + esc(s.hLabel || ('h = ' + (s.hVal || 8))) + '</text>';
     } else {
       var rOut = 76, rIn = 42;
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="' + FIG_AMBER_FILL + '" stroke="' + FIG_INDIGO + '" stroke-width="2"/>';
-      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="url(#qudHatch)"/>';
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="url(#' + qhId + ')"/>';
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rIn + '" fill="' + FIG_BG + '" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rOut) + '" y2="' + cy + '" stroke="' + FIG_INDIGO + '" stroke-width="1.6"/>';
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - rIn) + '" stroke="' + FIG_TEAL + '" stroke-width="1.6"/>';
@@ -6201,8 +6275,15 @@ function renderTwoWayTable(s){
       if (cyp >= mt - 0.5 && cyp <= mt + ph + 0.5) svg += '<line x1="' + ml + '" y1="' + cyp.toFixed(2) + '" x2="' + (ml + pw).toFixed(2) + '" y2="' + cyp.toFixed(2) + '"/>';
     }
     svg += '</g>';
-    svg += '<line x1="' + ml + '" y1="' + oy.toFixed(1) + '" x2="' + (ml + pw).toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
-    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + mt + '" x2="' + ox.toFixed(1) + '" y2="' + (mt + ph).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.3"/>';
+    var conHasZeroX = (xmin <= 1e-9 && xmax >= -1e-9), conHasZeroY = (ymin <= 1e-9 && ymax >= -1e-9);
+    ox = conHasZeroX ? ox : ml;
+    oy = conHasZeroY ? oy : (mt + ph);
+    var conUid = _nextFigUid(a11y), conArrX = 'arr-' + conUid, conArrY = 'arr2-' + conUid;
+    svg += '<defs><marker id="' + conArrX + '" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6 Z" fill="' + FIG_INK + '"/></marker><marker id="' + conArrY + '" markerWidth="7" markerHeight="7" refX="3.5" refY="2.5" orient="auto"><path d="M1,6 L3.5,1 L6,6 Z" fill="' + FIG_INK + '"/></marker></defs>';
+    svg += '<line x1="' + ml + '" y1="' + oy.toFixed(1) + '" x2="' + Math.min(W - 4, ml + pw + 4).toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + conArrX + ')"/>';
+    svg += '<line x1="' + ox.toFixed(1) + '" y1="' + (mt + ph).toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + Math.max(4, mt - 4).toFixed(1) + '" stroke="' + FIG_INK + '" stroke-width="1.75" marker-end="url(#' + conArrY + ')"/>';
+    svg += '<text x="' + Math.min(W - 4, ml + pw + 7).toFixed(1) + '" y="' + (oy + 3.5).toFixed(1) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">x</text>';
+    svg += '<text x="' + (ox + 5).toFixed(1) + '" y="' + Math.max(12, mt - 4) + '" font-size="9.5" font-weight="700" font-style="italic" fill="' + FIG_INK + '">y</text>';
 
     if (kind === 'ellipse') {
       var rx = Math.abs(sx(h + a) - sx(h));

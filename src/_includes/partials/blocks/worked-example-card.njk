@@ -5,7 +5,7 @@
   {% if block.figure %}<div class="lesson-figure-svg we-figure" data-lazy-fig='{{ block.figure | jsonAttr | safe }}'></div>{% endif %}
   <details class="we-solution-reveal">
     <summary class="we-solution-summary"><span>▸</span> {{ bl.text({"en": "Show step-by-step solution", "ar": "عرض خطوات الحل بالتفصيل"}) }}</summary>
-    <div class="solution we-solution-body">{{ bl.text(block.solution, 'div') }}</div>
+    <div class="solution we-solution-body">{{ bl.sol(block.solution, 'div') }}</div>
   </details>
   <div class="we-actions no-print">
     {% if not (siteConfig and siteConfig.standaloneAndroid) %}

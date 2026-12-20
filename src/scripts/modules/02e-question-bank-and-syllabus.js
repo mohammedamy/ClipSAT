@@ -283,7 +283,7 @@
   };
   ['pointerdown','focusin'].forEach(function(ev){
     document.addEventListener(ev,function(e){
-      if(!window._renderFig&&e.target&&e.target.closest&&e.target.closest('.ch-quiz-wrap')) window._ensureFigures().catch(function(){});
+      if(!window._renderFig&&e.target&&e.target.closest&&e.target.closest('.ch-quiz-wrap, #cs-quiz-modal')) window._ensureFigures().catch(function(){});
     },true);
   });
 

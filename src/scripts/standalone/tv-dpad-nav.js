@@ -59,6 +59,7 @@
       '#mistake-overlay.open, #mistake-overlay.show',
       '#progress-overlay.open, #progress-overlay.show',
       '#cs-floating-calc[style*="flex"]',
+      '#cs-quiz-modal.show',
       '#navMorePanel:not([hidden])',
       '#navTreePanel:not([hidden])'
     ];
@@ -80,6 +81,7 @@
         '#glossaryBody',
         '.glossary-list',
         '.formula-body',
+        '.cs-qm-body',
         '#mock-exam-body',
         '.cs-ap-card'
       ];
@@ -786,7 +788,7 @@
       _adjustCanvas ||
       _selectTarget ||
       _oskTarget ||
-      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -841,6 +843,9 @@
     var diagOv = document.getElementById('cs-diag-overlay');
     if (diagOv && diagOv.classList.contains('show') && window.closeDiagnosticTest) { window.closeDiagnosticTest(); _syncNativeBackIntercept(); return true; }
 
+    var openMp = document.querySelector('.ix-math-palette.open');
+    if (openMp && typeof openMp._csCloseToCheck === 'function') { openMp._csCloseToCheck(); return true; }
+
     var flCalc = document.getElementById('cs-floating-calc');
     if (flCalc && flCalc.style.display === 'flex' && window.closeFloatingCalc) { window.closeFloatingCalc(); _syncNativeBackIntercept(); return true; }
 
@@ -852,6 +857,9 @@
     if (mo && (mo.classList.contains('open') || mo.classList.contains('show')) && window.closeMistakes) { window.closeMistakes(); _syncNativeBackIntercept(); return true; }
     var po = document.getElementById('progress-overlay');
     if (po && (po.classList.contains('open') || po.classList.contains('show')) && window.closeProgress) { window.closeProgress(); _syncNativeBackIntercept(); return true; }
+
+    var qm = document.getElementById('cs-quiz-modal');
+    if (qm && qm.classList.contains('show') && window.closeChapterQuizModal) { window.closeChapterQuizModal(); _syncNativeBackIntercept(); return true; }
 
     var cbtMore = document.getElementById('cbt-more-menu');
     if (cbtMore && cbtMore.classList.contains('show')) { cbtMore.classList.remove('show'); return true; }

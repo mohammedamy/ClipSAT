@@ -80,7 +80,7 @@ window.launchPracticeQuiz = function(mistake){
     if(msg.indexOf('NOT_SIGNED_IN') > -1){
       hint = '🔒 Sign in to generate a practice quiz — it\'s free and takes 10 seconds.';
       extraBtn = '<button onclick="document.getElementById(\'pq-overlay\').remove();window.openCloudAuthModal&&window.openCloudAuthModal()" '
-        + 'style="padding:8px 18px;background:var(--indigo);color:#fff;border:none;border-radius:8px;cursor:pointer">☁️ Sign in</button>';
+        + 'style="padding:8px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;cursor:pointer">☁️ Sign in</button>';
     } else if(msg.indexOf('429') > -1 || msg.indexOf('limit reached') > -1){
       hint = '⏳ Daily AI limit reached (20 credits per day; a photo/PDF costs 2). Please try again tomorrow, or review your previous mistakes!';
     } else {
@@ -254,7 +254,7 @@ function showPracticeQuiz(ov, questions, origMistake){
       ? ('<span style="color:#16a34a;font-weight:700">&#x2713; ' + (_isArFB ? 'إجابة صحيحة!' : 'Correct!') + '</span>')
       : ('<span style="color:#dc2626;font-weight:700">&#x2717; ' + (_isArFB ? ('الإجابة الصحيحة هي ' + _dispAns) : ('Answer is ' + _dispAns)) + '</span>'))
       + ' &nbsp;<button onclick="pqNext()" style="margin-inline-start:10px;padding:4px 16px;'
-      + 'background:var(--indigo);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">'
+      + 'background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">'
       + (current+1<total ? (_isArFB ? 'التالي &larr;' : 'Next &rarr;') : (_isArFB ? 'عرض النتيجة' : 'See Results'))+'</button>';
   };
 

@@ -123,22 +123,8 @@
     {% endif %}
   {% endfor %}
   {% if _quizCh %}
-  <div class="ch-quiz-wrap" data-topic-id="{{ _quizCh.id }}"{% if _quizCh.quizWidget.domains %} data-quiz-domains="{{ _quizCh.quizWidget.domains | join('|') }}"{% endif %}>
-    <div class="ch-quiz-bar">
-      <span class="ch-quiz-label">📝 <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}اختبار سريع للفصل{% else %}Quick Chapter Quiz{% endif %}</span></span>
-      <div class="ch-quiz-controls">
-        <label><span data-i18n="quiz.count">{% if pageLocale == 'ar' %}عدد الأسئلة{% else %}Questions{% endif %}</span>
-          <select class="cq-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
-        </label>
-        <label><span data-i18n="quiz.level">{% if pageLocale == 'ar' %}المستوى{% else %}Level{% endif %}</span>
-          <select class="cq-level"><option value="all">{% if pageLocale == 'ar' %}جميع المستويات{% else %}All Levels{% endif %}</option><option value="Easy">{% if pageLocale == 'ar' %}سهل{% else %}Easy{% endif %}</option><option value="Medium">{% if pageLocale == 'ar' %}متوسط{% else %}Medium{% endif %}</option><option value="Hard">{% if pageLocale == 'ar' %}صعب{% else %}Hard{% endif %}</option></select>
-        </label>
-        <button class="btn cq-btn" onclick="genChapterQuiz(this)"><span data-i18n="quiz.generate">{% if pageLocale == 'ar' %}إنشاء اختبار{% else %}Generate Quiz{% endif %}</span> ↻</button>
-        <button type="button" class="btn cq-tool-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="{% if pageLocale == 'ar' %}فتح الآلة الحاسبة{% else %}Open Calculator{% endif %}" aria-label="{% if pageLocale == 'ar' %}فتح الآلة الحاسبة{% else %}Open Calculator{% endif %}">🧮</button>
-        <button type="button" class="btn cq-tool-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="{% if pageLocale == 'ar' %}ورقة القوانين{% else %}Formula Sheet{% endif %}" aria-label="{% if pageLocale == 'ar' %}ورقة القوانين{% else %}Formula Sheet{% endif %}">📐</button>
-      </div>
-    </div>
-    <div class="cq-out"></div>
+  <div class="ch-quiz-wrap ch-quiz-launch-wrap no-print" data-topic-id="{{ _quizCh.id }}"{% if _quizCh.quizWidget.domains %} data-quiz-domains="{{ _quizCh.quizWidget.domains | join('|') }}"{% endif %}>
+    <button type="button" class="btn cq-launch-modal-btn" onclick="window.openChapterQuizModal&&window.openChapterQuizModal(this)">📝 <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}ابدأ اختبار الفصل{% else %}Take Chapter Quiz{% endif %}</span></button>
   </div>
   {% endif %}
 

@@ -575,11 +575,22 @@ html.device-tv body.dark {
   background: #0B1220 !important;
   color: #F8FAFC;
 }
-html.device-tv .card,
-html.device-tv .explorer,
-html.device-tv .callout,
-html.device-tv .cbt-q-card {
+html.device-tv body.dark .card,
+html.device-tv body.dark .explorer,
+html.device-tv body.dark .callout,
+html.device-tv body.dark .cbt-q-card {
   background: #131E32;
+  color: #F8FAFC;
+}
+html.device-tv body:not(.dark):not(.hc) .card,
+html.device-tv body:not(.dark):not(.hc) .explorer,
+html.device-tv body:not(.dark):not(.hc) .callout,
+html.device-tv body:not(.dark):not(.hc) .cbt-q-card,
+html.device-tv body:not(.dark):not(.hc) .fcard,
+html.device-tv body:not(.dark):not(.hc) .we-card,
+html.device-tv body:not(.dark):not(.hc) .problem {
+  background: #FFFFFF;
+  color: #0F172A;
 }
 html.device-tv .cq-qt,
 html.device-tv .cq-ct,
@@ -2059,17 +2070,32 @@ html.standalone-android .cbt-more-item:hover {
 }
 html.standalone-android .cbt-more-lang {
   padding: 6px 4px 2px;
-  border-top: 1px solid var(--line, #e2e8f0);
+  border-top: 1px solid rgba(192, 132, 252, 0.28);
 }
 html.standalone-android .cbt-more-lang .cs-lang-toggle-group {
   display: flex;
   gap: 4px;
   margin: 0 !important;
+  background: rgba(15, 4, 34, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  border-radius: 10px;
+  padding: 3px;
 }
 html.standalone-android .cbt-more-lang .cs-lt-btn {
   flex: 1;
   padding: 6px 8px;
   font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 8px;
+  background: transparent;
+  color: #f3e8ff !important;
+}
+html.standalone-android .cbt-more-lang .cs-lt-btn:hover {
+  background: rgba(168, 85, 247, 0.26);
+}
+html.standalone-android .cbt-more-lang .cs-lt-btn.active {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%) !important;
+  color: #041d2e !important;
 }
 
 /* Full-bleed ZERO-SCROLL question body during active question */
@@ -2086,6 +2112,10 @@ html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body {
   justify-content: center !important;
   box-sizing: border-box !important;
   background: transparent !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body:has(.mock-q.cbt-allow-y-scroll) {
+  overflow-y: auto !important;
+  justify-content: flex-start !important;
 }
 /* Review & Results screens scroll vertically as normal */
 html.standalone-android #mock-exam-overlay.cbt-review-mode #mock-exam-body,
@@ -2298,6 +2328,27 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"
   padding: 2.5px 4px !important;
 }
 
+html.standalone-android #mock-exam-overlay .mock-q-figure,
+html.standalone-android #mock-exam-overlay .mq-fig,
+html.standalone-android #mock-exam-overlay svg.mfig-svg,
+html.standalone-android #mock-exam-overlay .mock-choice-text svg {
+  --fig-bg: #F8FAFC;
+  --fig-bg-soft: #F1F5F9;
+  --fig-border: #CBD5E1;
+  --fig-ink: #0F172A;
+  --fig-muted: #334155;
+  --fig-grid: #CBD5E1;
+  --fig-indigo: #1D4ED8;
+  --fig-indigo-2: #2563EB;
+  --fig-amber: #D97706;
+  --fig-amber-text: #92400E;
+  --fig-teal: #0F766E;
+  --ink: #0F172A;
+  --muted: #334155;
+  --paper: #F8FAFC;
+  color: #0F172A;
+}
+
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure {
   margin: 0 auto 2px !important;
   padding: 4px !important;
@@ -2310,7 +2361,8 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure {
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure svg.mfig-svg,
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-figure img,
-html.standalone-android #mock-exam-overlay.cbt-active-q .mq-fig img {
+html.standalone-android #mock-exam-overlay.cbt-active-q .mq-fig img,
+html.standalone-android #mock-exam-overlay .cs-cbt-crop-img {
   width: auto !important;
   max-width: 100% !important;
   height: auto !important;
@@ -2324,6 +2376,8 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mq-fig img {
   border: 1.5px solid rgba(192, 132, 252, 0.5) !important;
   box-shadow: 0 6px 18px rgba(7, 2, 20, 0.35) !important;
   box-sizing: border-box !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
 
 /* Question text: crisp white on royal-plum CBT card, zero horizontal overflow */
@@ -2717,7 +2771,10 @@ html.device-tablet .chapter .explorer { --cs-hdr: 150px; }
   .chapter .explorer .ex-top-actions .badge { display: none; }
   .chapter .explorer .ex-top button, .chapter .explorer .ex-top .ex-btn { min-height: 32px; padding: 2px 10px; font-size: 0.8rem; }
   .chapter .explorer .ex-body { gap: 10px; padding: 8px 12px; }
-  .chapter .explorer .canvas-wrap { max-height: calc(100dvh - var(--cs-hdr) - 40px); }
+  .chapter .explorer .canvas-wrap:not(.ex-dual-pane):not(.ex-3d-wrap) {
+    max-width: calc((100dvh - var(--cs-hdr, 180px) - 44px) * 16 / 11);
+    max-height: none !important;
+  }
   .chapter .explorer .ex-data-btn, .chapter .explorer .ex-foot, .chapter .explorer .ex-caption { display: none; }
   .chapter .explorer .ex-controls { gap: 4px; }
   .chapter .explorer .ctrl label { font-size: 0.8rem; }
@@ -2725,18 +2782,33 @@ html.device-tablet .chapter .explorer { --cs-hdr: 150px; }
   .chapter .explorer .readout .readrow { padding: 3px 8px; font-size: 0.78rem; }
 }
 
-/* Phone/tablet chunk pager: each packed screen start snaps to the top (below the sticky header) */
+/* Phone/tablet chunk pager: slim edge-docked pill that auto-fades when idle and yields inside explorers/modals */
 html.cs-chunked { scroll-snap-type: y proximity; }
 html.cs-chunked [data-cs-snap] { scroll-snap-align: start; scroll-margin-top: var(--cs-snap-top, 0px); }
 .cs-chunk-steps {
-  position: fixed; inset-inline-end: 12px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 9300;
-  display: flex; flex-direction: column; gap: 6px;
+  position: fixed; inset-inline-end: 6px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 9300;
+  display: flex; flex-direction: column; gap: 4px;
+  opacity: 0.26;
+  transition: opacity 0.22s ease;
 }
+.cs-chunk-steps.is-active,
+.cs-chunk-steps:hover,
+.cs-chunk-steps:focus-within { opacity: 0.94; }
+.cs-chunk-steps.is-yielded { opacity: 0 !important; pointer-events: none !important; }
 .cs-chunk-steps[hidden] { display: none; }
 .cs-chunk-steps button {
-  width: 44px; height: 44px; border-radius: 999px; font-size: 16px; line-height: 1; cursor: pointer;
+  width: 34px; height: 34px; border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer;
   border: 1.5px solid var(--cs-border, #475569); background: var(--cs-elevated, #151C32); color: var(--cs-ink, #F1F5F9);
-  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  box-shadow: 0 3px 10px rgba(0,0,0,.22); backdrop-filter: blur(6px);
 }
 .cs-chunk-steps button:focus-visible { outline: 3px solid var(--cs-secondary, #22D3EE); outline-offset: 2px; }
 html.device-tv .cs-chunk-steps { display: none !important; }
+
+/* TV & Mobile polish for #cs-quiz-modal */
+html.device-tv #cs-quiz-modal .tv-focused,
+html.device-tv #cs-quiz-modal button:focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px;
+}
+html.device-mobile #cs-quiz-modal { padding: calc(6px + var(--safe-top)) 6px calc(6px + var(--safe-bottom)); }
+html.device-mobile #cs-quiz-modal .cs-qm-card { max-height: 94dvh; border-radius: 14px; }

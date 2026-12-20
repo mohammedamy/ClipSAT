@@ -718,6 +718,48 @@ window.launchPracticeQuiz=function(mistake){
     setTimeout(_try,700);  /* safety net — handles slow MathJax init */
   }
 
+  function _formatSolMd(str){
+    if(str == null) return '';
+    var s = String(str);
+    if(s.indexOf('**') === -1 && !/(?:^|\n)[ \t]*-\s+/.test(s) && !/\s+-\s+(?=\*\*)/.test(s)) return s;
+    var saved = [];
+    s = s.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|<\/?[a-zA-Z][^>]*>/g, function(tok){
+      var i = saved.length;
+      saved.push(tok);
+      return '\uE010' + i + '\uE011';
+    });
+    s = s.replace(/\r\n?/g, '\n');
+    s = s.replace(/\s+-\s+(?=\*\*)/g, '\n- ');
+    s = s.replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, function(full, inner){
+      return /\S$/.test(inner) ? ('<strong>' + inner + '</strong>') : full;
+    });
+    var lines = s.split('\n'), out = [], items = [], inList = false;
+    function flush(){
+      if(!inList) return;
+      out.push('<ul class="cs-sol-steps">' + items.map(function(it){ return '<li>' + it + '</li>'; }).join('') + '</ul>');
+      items = []; inList = false;
+    }
+    for(var li = 0; li < lines.length; li++){
+      var ln = lines[li], bm = /^[ \t]*-\s+(.*)$/.exec(ln);
+      if(bm){
+        inList = true;
+        items.push(bm[1].trim());
+      } else if(inList){
+        if(!ln.trim()){
+          flush();
+        } else if(items.length){
+          items[items.length - 1] += '<br>' + ln.trim();
+        }
+      } else {
+        out.push(ln);
+      }
+    }
+    flush();
+    s = out.join('\n');
+    return s.replace(/\uE010(\d+)\uE011/g, function(_, idx){ return saved[Number(idx)] || ''; });
+  }
+  window.CSFormatSolutionMarkdown = _formatSolMd;
+
   function _maths(s){
     if(!s && s !== 0) return '';
     s = String(s);
@@ -809,6 +851,7 @@ window.launchPracticeQuiz=function(mistake){
       else out+=c;
       i++;
     }
+    out = _formatSolMd(out);
     return typeof window.CSRenderMathString === 'function' ? window.CSRenderMathString(out) : out;
   }
   /* shared with the assignment view (assignment-view.js, ADR 0047) */
@@ -884,7 +927,7 @@ window.launchPracticeQuiz=function(mistake){
     if(diffAttr && lvlSelEl) lvlSelEl.value = (diffAttr === 'all') ? 'all' : diffAttr;
     document.dispatchEvent(new CustomEvent('clipsat:quiz-start',{detail:{btn:btn,wrap:wrap,out:out}}));
     var main=btn.closest('main[id^="view-"]');
-    var viewId=(main?main.id.replace('view-',''):null) || window.CLIPSAT_TRACK;
+    var viewId=wrap.getAttribute('data-track-id') || (main?main.id.replace('view-',''):null) || window.CLIPSAT_TRACK;
     if(!viewId && window.location.pathname){
       var segs=window.location.pathname.split('/').filter(Boolean);
       if(segs[0]==='ar') segs.shift();
@@ -901,9 +944,10 @@ window.launchPracticeQuiz=function(mistake){
       }
 
       /* ── Chapter keyword extraction — heading + definitions + example titles ── */
-      var chEl=btn.closest('.chapter');
+      var srcChId = wrap.getAttribute('data-source-chapter-id') || wrap.getAttribute('data-topic-id') || '';
+      var chEl=btn.closest('.chapter') || (srcChId ? document.getElementById(srcChId) : null);
       var chH2=chEl&&chEl.querySelector('.chead h1, .chead h2');
-      var chTitle=chH2?chH2.textContent.trim():'';
+      var chTitle=wrap.getAttribute('data-chapter-title') || (chH2?chH2.textContent.trim():'');
       var _kSet={};
       var _stopWords={the:1,and:1,with:1,that:1,this:1,from:1,into:1,their:1,will:1,
         have:1,'for':1,chapter:1,section:1,introduction:1,overview:1,review:1,
@@ -1206,7 +1250,7 @@ window.launchPracticeQuiz=function(mistake){
       h+='<ul class="cq-opts" role="radiogroup" aria-label="Question '+(i+1)+' choices">';
       choices.forEach(function(c,ci){
         var rawC=rawChoices&&rawChoices[ci]?String(rawChoices[ci]).replace(/"/g,'&quot;').replace(/\n/g,' '):'';
-        h+='<li><button type="button" class="cq-opt" role="radio" aria-checked="false" tabindex="'+(ci===0?'0':'-1')+'" onclick="cqPick(this)" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+rawC+'"><span class="cq-lt">'+LTR[ci]+'.</span><span class="cq-ct">'+c+'</span></button></li>';
+        h+='<li><button type="button" class="cq-opt" role="radio" aria-checked="false" tabindex="0" onclick="cqPick(this)" onkeydown="if(window._cqKey)window._cqKey(event,this)" data-raw="'+rawC+'"><span class="cq-lt">'+LTR[ci]+'.</span><span class="cq-ct">'+c+'</span></button></li>';
       });
       h+='</ul>';
       if(window.CSHintEngine && typeof window.CSHintEngine.renderHintWidget === 'function'){

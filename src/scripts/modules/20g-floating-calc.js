@@ -86,7 +86,8 @@
       '.cs-gs-btn{border:1px solid var(--border,#cbd5e1);background:var(--panel,#ffffff);color:var(--ink,#0f172a);border-radius:7px;padding:4px 9px;min-height:30px;font-size:.76rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}',
       '.cs-gs-root.is-dark .cs-gs-btn{background:#18243b;border-color:#334155;color:#e2e8f0}',
       '.cs-gs-btn:hover{border-color:var(--indigo,#4f46e5)}',
-      '.cs-gs-btn.is-on,.cs-gs-btn.is-primary{background:var(--indigo,#1e3a8a);border-color:var(--indigo,#1e3a8a);color:#fff}',
+      '.cs-gs-btn.is-on,.cs-gs-btn.is-primary{background:#1e3a8a;border-color:#1e3a8a;color:#fff}',
+      '.cs-gs-root.is-dark .cs-gs-btn.is-on,.cs-gs-root.is-dark .cs-gs-btn.is-primary{background:#2563eb;border-color:#3b82f6;color:#fff}',
       '.cs-gs-btn.is-danger{color:#b91c1c;border-color:#fca5a5}',
       '.cs-gs-root.is-dark .cs-gs-btn.is-danger{color:#fca5a5;border-color:#7f1d1d}',
       '.cs-gs-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,36%) minmax(0,1fr);overflow:hidden}',
@@ -1647,7 +1648,7 @@
     ].join(';');
 
     _calcEl.innerHTML = [
-      '<div id="cs-fcalc-header" style="background:var(--indigo,#132746);color:#fff;padding:8px 10px;display:flex;align-items:center;gap:6px;cursor:move;user-select:none;flex-shrink:0;flex-wrap:wrap">',
+      '<div id="cs-fcalc-header" style="background:#132746;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:6px;cursor:move;user-select:none;flex-shrink:0;flex-wrap:wrap">',
         '<span style="font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:5px">🧮 <span>' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</span></span>',
         '<div style="display:flex;gap:3px;margin-left:auto;background:rgba(0,0,0,.2);padding:2px 4px;border-radius:6px">',
           '<button type="button" class="cs-fcalc-tab" data-mode="graphing" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:4px;padding:3px 7px;font-size:.72rem;font-weight:600;cursor:pointer">' + (ar ? 'بياني' : 'Graphing') + '</button>',

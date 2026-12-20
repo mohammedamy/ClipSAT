@@ -57,17 +57,6 @@
       <div id="{{ block.canvas3d.wrapId }}" class="canvas-wrap ex-3d-wrap" hidden role="img" {{ bl.attr('aria-label', block.canvas3d.ariaLabel) }}></div>
       {% if block.canvas3d.hintId %}<p id="{{ block.canvas3d.hintId }}" class="ex-3d-hint" hidden>{{ bl.text({ en: 'Drag to rotate, scroll to zoom · loads a small 3D library on first use', ar: 'اسحب للتدوير ومرّر للتكبير · تُحمَّل مكتبة ثلاثية الأبعاد صغيرة عند أول استخدام' }) }}</p>{% endif %}
       {% endif %}
-      {% if block.dataPanel %}
-      <button type="button" id="{{ block.dataPanel.btnId }}" class="ex-data-btn" aria-expanded="false" aria-controls="{{ block.dataPanel.panelId }}">{{ bl.text({ en: '📊 View as data (non-visual equivalent)', ar: '📊 عرض كبيانات (بديل غير مرئي)' }) }}</button>
-      <div id="{{ block.dataPanel.panelId }}" class="ex-data-panel" hidden>
-        <p id="{{ block.dataPanel.descId }}"></p>
-        <table class="ex-data-table">
-          {% if block.dataPanel.caption %}<caption>{{ bl.text(block.dataPanel.caption) }}</caption>{% endif %}
-          <thead><tr>{% for col in block.dataPanel.columns %}<th scope="col">{{ bl.text(col) }}</th>{% endfor %}</tr></thead>
-          <tbody id="{{ block.dataPanel.rowsId }}"></tbody>
-        </table>
-      </div>
-      {% endif %}
       {% if block.canvasId and block.canvas3d %}
       <button type="button" id="{{ block.canvas3d.btnId }}" class="ex-3d-btn" aria-expanded="false" aria-controls="{{ block.canvas3d.wrapId }}"{% if block.canvas3d.btnStyle %} style="{{ block.canvas3d.btnStyle }}"{% endif %}>{{ block.canvas3d.btnLabel }}</button>
       <div id="{{ block.canvas3d.wrapId }}" class="canvas-wrap ex-3d-wrap" hidden role="img" {{ bl.attr('aria-label', block.canvas3d.ariaLabel) }}></div>
@@ -85,6 +74,19 @@
       {% if block.extraReadouts and block.extraReadouts.length %}{{ renderReadouts(block.extraReadouts) }}{% endif %}
     </div>
   </div>
+  {% if block.dataPanel %}
+  <div class="ex-data-bar no-print">
+    <button type="button" id="{{ block.dataPanel.btnId }}" class="ex-data-btn" aria-expanded="false" aria-controls="{{ block.dataPanel.panelId }}">{{ bl.text({ en: '📊 View as data (non-visual equivalent)', ar: '📊 عرض كبيانات (بديل غير مرئي)' }) }}</button>
+  </div>
+  <div id="{{ block.dataPanel.panelId }}" class="ex-data-panel" hidden>
+    <p id="{{ block.dataPanel.descId }}"></p>
+    <table class="ex-data-table">
+      {% if block.dataPanel.caption %}<caption>{{ bl.text(block.dataPanel.caption) }}</caption>{% endif %}
+      <thead><tr>{% for col in block.dataPanel.columns %}<th scope="col">{{ bl.text(col) }}</th>{% endfor %}</tr></thead>
+      <tbody id="{{ block.dataPanel.rowsId }}"></tbody>
+    </table>
+  </div>
+  {% endif %}
   {% if siteConfig and siteConfig.standaloneAndroid %}
   <div class="ex-footer">
     <span>{{ bl.text({ en: 'Interactive offline visualizer · Educator-verified curriculum', ar: 'عارض تفاعلي يعمل دون إنترنت · منهج مراجع تربوياً' }) }}</span>

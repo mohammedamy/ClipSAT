@@ -367,6 +367,11 @@
           if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
+        var launchBtn = activeCh.querySelector('.cq-launch-modal-btn');
+        if (typeof window.openChapterQuizModal === 'function') {
+          window.openChapterQuizModal(launchBtn || activeCh);
+          return;
+        }
       }
       if (window.Mastery && typeof window.Mastery.startMistakeQuiz === 'function' && window.ML && window.ML.getAll().length) {
         window.Mastery.startMistakeQuiz();

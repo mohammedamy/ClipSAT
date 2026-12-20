@@ -33,7 +33,7 @@
         <button type="button" class="cs-flag-btn no-print" onclick="window.CSErrorFlagManager&&window.CSErrorFlagManager.openReportPopover(this,event)" title="{{ 'الإبلاغ عن خطأ في هذا السؤال' if pageLocale == 'ar' else 'Report an error in this question' }}" aria-label="{{ 'إبلاغ عن خطأ' if pageLocale == 'ar' else 'Report Error' }}"><span>🚩</span><span class="cs-flag-lbl">{{ 'إبلاغ عن خطأ' if pageLocale == 'ar' else 'Report Error' }}</span></button>
         {% endif %}
       </div>
-      <div class="solution">{{ bl.text(item.solution, 'div', pageLocale) }}</div>
+      <div class="solution">{{ bl.sol(item.solution, 'div', pageLocale) }}</div>
     </div>
     {% endfor %}
   {% else %}
@@ -52,7 +52,7 @@
         <button type="button" class="cs-flag-btn no-print" onclick="window.CSErrorFlagManager&&window.CSErrorFlagManager.openReportPopover(this,event)" title="{{ 'الإبلاغ عن خطأ في هذا السؤال' if pageLocale == 'ar' else 'Report an error in this question' }}" aria-label="{{ 'إبلاغ عن خطأ' if pageLocale == 'ar' else 'Report Error' }}"><span>🚩</span><span class="cs-flag-lbl">{{ 'إبلاغ عن خطأ' if pageLocale == 'ar' else 'Report Error' }}</span></button>
         {% endif %}
       </div>
-      <div class="solution">{{ bl.text(item.solution, 'div', pageLocale) }}</div>
+      <div class="solution">{{ bl.sol(item.solution, 'div', pageLocale) }}</div>
     </div>
     {% endfor %}
   {% endif %}

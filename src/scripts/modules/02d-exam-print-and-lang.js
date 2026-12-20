@@ -77,6 +77,7 @@
     if (m) {
       var ar = m[1].trim();
       var en = m[2].trim();
+      if (!ar || !en) return ar || en;
       return '<span class="q-lang-wrap">'
         + '<span class="q-lang-ar" dir="rtl">' + ar + '</span>'
         + '<span class="q-lang-en" dir="ltr">' + en + '</span>'

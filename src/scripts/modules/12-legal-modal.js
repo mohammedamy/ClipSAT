@@ -218,10 +218,12 @@
     var tErr = WL_I18N[pageIsAr ? 'ar' : 'en'];
     var cdnPrefix = window.STANDALONE_ANDROID ? '' : String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
     var sameOriginUrl = '/downloads/' + trackId + '/manifest.json';
+    var rawGhManifest = window.STANDALONE_ANDROID ? '' : ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + trackId + '/manifest.json');
     var urls = [sameOriginUrl];
     if(cdnPrefix && cdnPrefix !== (typeof location !== 'undefined' ? location.origin : '')){
       urls.push(cdnPrefix + sameOriginUrl);
     }
+    if(rawGhManifest) urls.push(rawGhManifest);
     function fetchManifest(idx){
       return fetch(urls[idx]).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);

@@ -134,8 +134,10 @@
   /* ---------- Plot helper (works in CSS pixels) ---------- */
   function _placeCanvasLabel(plot, str, px, py, fs, align, baseline){
     var c=plot.ctx, s=String(str), obs=plot._obs||(plot._obs=[]);
+    var p=plot.pad||{l:24,r:14,t:12,b:22};
+    var minX=p.l+4, maxX=plot.w-p.r-4, minY=p.t+4, maxY=plot.h-p.b-4;
     var tw=(c.measureText&&c.measureText(s).width)||(s.length*fs*0.56);
-    var w=Math.max(fs*0.7, tw), h=fs*1.15;
+    var w=Math.max(fs*0.7, tw)+6, h=fs*1.22+4;
     function mkB(x,y){
       var x0=align==='center'?x-w/2:(align==='right'||align==='end'?x-w:x);
       var y0=baseline==='top'?y:(baseline==='bottom'?y-h:y-h/2);
@@ -143,25 +145,28 @@
     }
     function cl(x,y){
       var b=mkB(x,y), nx=x, ny=y;
-      if(w<plot.w-8){
-        if(b.x0<4) nx+=4-b.x0;
-        else if(b.x1>plot.w-4) nx-=b.x1-(plot.w-4);
+      if(w<maxX-minX){
+        if(b.x0<minX) nx+=minX-b.x0;
+        else if(b.x1>maxX) nx-=b.x1-maxX;
       }
-      if(b.y0<3) ny+=3-b.y0;
-      else if(b.y1>plot.h-3) ny-=b.y1-(plot.h-3);
+      if(b.y0<minY) ny+=minY-b.y0;
+      else if(b.y1>maxY) ny-=b.y1-maxY;
       return [nx,ny];
     }
-    var offs=[[0,0],[0,-11],[0,11],[10,-9],[-10,-9],[10,9],[-10,9],[0,-19],[0,19]];
+    var nearTop = py < minY + 28;
+    var offs = nearTop
+      ? [[0,18],[0,28],[0,0],[0,-14],[22,16],[-22,16],[34,12],[-34,12],[0,38]]
+      : [[0,0],[0,-15],[0,17],[0,-25],[0,27],[18,-15],[-18,-15],[18,17],[-18,17],[30,0],[-30,0],[0,-36],[0,36],[38,-16],[-38,-16]];
     var bx=px, by=py, bestS=1e9, bestB=null;
     for(var i=0;i<offs.length;i++){
-      var p=cl(px+offs[i][0], py+offs[i][1]), b=mkB(p[0],p[1]), sc=0;
+      var pt=cl(px+offs[i][0], py+offs[i][1]), b=mkB(pt[0],pt[1]), sc=0;
       for(var j=0;j<obs.length;j++){
-        var o=obs[j], ox=Math.min(b.x1+2,o.x1)-Math.max(b.x0-2,o.x0);
-        if(ox>0){ var oy=Math.min(b.y1+2,o.y1)-Math.max(b.y0-2,o.y0); if(oy>0) sc+=ox*oy; }
+        var o=obs[j], ox=Math.min(b.x1+6,o.x1)-Math.max(b.x0-6,o.x0);
+        if(ox>0){ var oy=Math.min(b.y1+4,o.y1)-Math.max(b.y0-4,o.y0); if(oy>0) sc+=ox*oy; }
       }
-      if(sc<bestS){ bestS=sc; bx=p[0]; by=p[1]; bestB=b; if(sc===0) break; }
+      if(sc<bestS){ bestS=sc; bx=pt[0]; by=pt[1]; bestB=b; if(sc===0) break; }
     }
-    if(bestB) obs.push(bestB);
+    if(bestB) obs.push({x0:bestB.x0-4,y0:bestB.y0-3,x1:bestB.x1+4,y1:bestB.y1+3});
     return [bx,by];
   }
   function Plot(ctx,w,h,view,pad){
@@ -200,7 +205,9 @@
             xmin: xr[0], xmax: xr[1], ymin: yr[0], ymax: yr[1],
             square: true, squareLattice: true,
             step: view.step, stepX: stepMaj, stepY: stepMaj,
-            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax
+            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax,
+            hideTickNumbers: Boolean(view.hideTickNumbers || view.schematic),
+            showAxes: view.showAxes
           };
         } else {
           this.square = false;
@@ -217,7 +224,9 @@
             xmin: xr2[0], xmax: xr2[1], ymin: yr2[0], ymax: yr2[1],
             square: false, squareLattice: true,
             stepX: stX, stepY: stY,
-            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax
+            baseXmin: xmin, baseXmax: xmax, baseYmin: ymin, baseYmax: ymax,
+            hideTickNumbers: Boolean(view.hideTickNumbers || view.schematic),
+            showAxes: view.showAxes
           };
         }
       } else {
@@ -290,24 +299,45 @@
       c.restore();
     }
     c.lineWidth=1; c.strokeStyle=GRID;
-    var lastTx=-1e9, minPxX=isCompact?48:(this.w<380?40:28);
+    var hideNums = Boolean(v && (v.hideTickNumbers || v.schematic));
+    var mults = [1, 2, 5, 10, 20, 50, 100];
+    var unitPxX = Math.abs(this.X(v.xmin + sx) - this.X(v.xmin));
+    var minPxX = isCompact ? 42 : (this.w < 380 ? 36 : 28);
+    var multX = 1;
+    for(var mix=0; mix<mults.length; mix++){ multX=mults[mix]; if(unitPxX*multX >= minPxX) break; }
+    var lblStepX = Math.round(sx * multX * 1e9) / 1e9;
+    var unitPxY = Math.abs(this.Y(v.ymin + sy) - this.Y(v.ymin));
+    var minPyY = isCompact ? 26 : 20, multY = 1;
+    for(var miy=0; miy<mults.length; miy++){ multY=mults[miy]; if(unitPxY*multY >= minPyY) break; }
+    var lblStepY = Math.round(sy * multY * 1e9) / 1e9;
+
     for(var kx=Math.ceil(v.xmin/sx - 1e-9); kx<=Math.floor(v.xmax/sx + 1e-9); kx++){
       var x = Math.round(kx*sx*1e9)/1e9, px=this.X(x);
       if(px<p.l-0.5 || px>this.w-p.r+0.5) continue;
       c.beginPath(); c.moveTo(px,p.t); c.lineTo(px,this.h-p.b); c.stroke();
-      if(Math.abs(x)>1e-9 && px>=p.l+6 && px<=this.w-p.r-6 && (px-lastTx)>=minPxX){
-        c.textAlign='center'; c.textBaseline='top'; c.fillText(this._lbl(x), px, this.h-p.b+5);
-        lastTx=px;
-      }
     }
-    var lastTy=1e9, minPyY=isCompact?28:20;
     for(var ky=Math.ceil(v.ymin/sy - 1e-9); ky<=Math.floor(v.ymax/sy + 1e-9); ky++){
       var y = Math.round(ky*sy*1e9)/1e9, py=this.Y(y);
       if(py<p.t-0.5 || py>this.h-p.b+0.5) continue;
       c.beginPath(); c.moveTo(p.l,py); c.lineTo(this.w-p.r,py); c.stroke();
-      if(Math.abs(y)>1e-9 && py>=p.t+6 && py<=this.h-p.b-6 && Math.abs(lastTy-py)>=minPyY){
-        c.textAlign='right'; c.textBaseline='middle'; c.fillText(this._lbl(y), p.l-6, py);
-        lastTy=py;
+    }
+    if(!hideNums){
+      var hasOX0 = v.xmin<=1e-9 && v.xmax>=-1e-9, hasOY0 = v.ymin<=1e-9 && v.ymax>=-1e-9;
+      c.textAlign='center'; c.textBaseline='top';
+      for(var klx=Math.ceil(v.xmin/lblStepX - 1e-9); klx<=Math.floor(v.xmax/lblStepX + 1e-9); klx++){
+        var lx = Math.round(klx*lblStepX*1e9)/1e9, lpx=this.X(lx);
+        if(Math.abs(lx)<=1e-9 && hasOX0 && hasOY0) continue;
+        if(lpx>=p.l+8 && lpx<=this.w-p.r-8){
+          c.fillText(this._lbl(lx), lpx, this.h-p.b+5);
+        }
+      }
+      c.textAlign='right'; c.textBaseline='middle';
+      for(var kly=Math.ceil(v.ymin/lblStepY - 1e-9); kly<=Math.floor(v.ymax/lblStepY + 1e-9); kly++){
+        var ly = Math.round(kly*lblStepY*1e9)/1e9, lpy=this.Y(ly);
+        if(Math.abs(ly)<=1e-9 && hasOX0 && hasOY0) continue;
+        if(lpy>=p.t+8 && lpy<=this.h-p.b-8){
+          c.fillText(this._lbl(ly), p.l-6, lpy);
+        }
       }
     }
     if(c.strokeRect){
@@ -315,22 +345,24 @@
       c.strokeRect(p.l, p.t, this.w-p.l-p.r, this.h-p.t-p.b);
       c.restore();
     }
-    c.strokeStyle=AXIS; c.fillStyle=AXIS; c.lineWidth=1.5;
-    var hasOriginX = v.xmin<=1e-9 && v.xmax>=-1e-9, hasOriginY = v.ymin<=1e-9 && v.ymax>=-1e-9;
-    var ax = hasOriginX ? this.X(0) : -1, ay = hasOriginY ? this.Y(0) : -1;
-    if(hasOriginY && ay>=p.t-1 && ay<=this.h-p.b+1){
-      c.beginPath(); c.moveTo(p.l,ay); c.lineTo(this.w-p.r,ay); c.stroke();
-      var xTip=this.w-p.r;
-      c.beginPath(); c.moveTo(xTip,ay); c.lineTo(xTip-6,ay-3.2); c.lineTo(xTip-6,ay+3.2); c.closePath(); c.fill();
-    }
-    if(hasOriginX && ax>=p.l-1 && ax<=this.w-p.r+1){
-      c.beginPath(); c.moveTo(ax,p.t); c.lineTo(ax,this.h-p.b); c.stroke();
-      var yTip=p.t;
-      c.beginPath(); c.moveTo(ax,yTip); c.lineTo(ax-3.2,yTip+6); c.lineTo(ax+3.2,yTip+6); c.closePath(); c.fill();
-    }
-    if(hasOriginX && hasOriginY && ax>p.l+14 && ax<this.w-p.r-10 && ay>p.t+10 && ay<this.h-p.b-14){
-      c.fillStyle=MUTED; c.textAlign='right'; c.textBaseline='top';
-      c.fillText('0', ax-5, ay+4);
+    if(!hideNums || (v && v.showAxes)){
+      c.strokeStyle=AXIS; c.fillStyle=AXIS; c.lineWidth=1.5;
+      var hasOriginX = v.xmin<=1e-9 && v.xmax>=-1e-9, hasOriginY = v.ymin<=1e-9 && v.ymax>=-1e-9;
+      var ax = hasOriginX ? this.X(0) : -1, ay = hasOriginY ? this.Y(0) : -1;
+      if(hasOriginY && ay>=p.t-1 && ay<=this.h-p.b+1){
+        c.beginPath(); c.moveTo(p.l,ay); c.lineTo(this.w-p.r,ay); c.stroke();
+        var xTip=this.w-p.r;
+        c.beginPath(); c.moveTo(xTip,ay); c.lineTo(xTip-6,ay-3.2); c.lineTo(xTip-6,ay+3.2); c.closePath(); c.fill();
+      }
+      if(hasOriginX && ax>=p.l-1 && ax<=this.w-p.r+1){
+        c.beginPath(); c.moveTo(ax,p.t); c.lineTo(ax,this.h-p.b); c.stroke();
+        var yTip=p.t;
+        c.beginPath(); c.moveTo(ax,yTip); c.lineTo(ax-3.2,yTip+6); c.lineTo(ax+3.2,yTip+6); c.closePath(); c.fill();
+      }
+      if(!hideNums && hasOriginX && hasOriginY && ax>p.l+14 && ax<this.w-p.r-10 && ay>p.t+10 && ay<this.h-p.b-14){
+        c.fillStyle=MUTED; c.textAlign='right'; c.textBaseline='top';
+        c.fillText('0', ax-5, ay+4);
+      }
     }
     c.restore();
   };
@@ -416,13 +448,20 @@
     if(dash) c.setLineDash(dash); c.stroke(); c.restore();
   };
   Plot.prototype.label=function(x,y,str,color,align){
-    var c=this.ctx, fs=12; c.save();
+    var c=this.ctx, fs=12, s=String(str); c.save();
     c.font='600 '+fs+'px ui-sans-serif, system-ui, sans-serif';
     c.textAlign=align||'left'; c.textBaseline='middle';
-    var pos=_placeCanvasLabel(this, str, this.X(x), this.Y(y), fs, c.textAlign, c.textBaseline);
-    c.lineJoin='round'; c.lineWidth=4; c.strokeStyle=PAPER||WHITE;
-    if(c.strokeText) c.strokeText(String(str),pos[0],pos[1]);
-    c.fillStyle=color||INK; c.fillText(String(str),pos[0],pos[1]);
+    var pos=_placeCanvasLabel(this, s, this.X(x), this.Y(y), fs, c.textAlign, c.textBaseline);
+    if(s.trim() && c.roundRect){
+      var tw=(c.measureText&&c.measureText(s).width)||(s.length*fs*0.56);
+      var bx=c.textAlign==='center'?pos[0]-tw/2:(c.textAlign==='right'||c.textAlign==='end'?pos[0]-tw:pos[0]);
+      var by=pos[1]-fs*0.6;
+      c.save(); c.globalAlpha=0.88; c.fillStyle=PAPER||WHITE; c.strokeStyle=GRID; c.lineWidth=1;
+      c.beginPath(); c.roundRect(bx-5, by-2, tw+10, fs*1.2+4, 5); c.fill(); c.stroke(); c.restore();
+    }
+    c.lineJoin='round'; c.lineWidth=3.5; c.strokeStyle=PAPER||WHITE;
+    if(c.strokeText) c.strokeText(s,pos[0],pos[1]);
+    c.fillStyle=color||INK; c.fillText(s,pos[0],pos[1]);
     c.restore();
   };
   Plot.prototype.polygon=function(pts,fill,stroke,width){
@@ -1338,7 +1377,14 @@
     };
     document.addEventListener('input', _exEvtHandler, true);
     document.addEventListener('change', _exEvtHandler, true);
-    document.addEventListener('click', _exEvtHandler, true);
+    document.addEventListener('click', function(e){
+      var btn = e && e.target && e.target.closest && e.target.closest('#dmToggle, #hcToggle');
+      if(btn){
+        if(typeof requestAnimationFrame==='function') requestAnimationFrame(redrawAll);
+        setTimeout(redrawAll, 0);
+      }
+      _exEvtHandler(e);
+    }, true);
   }
 
   /* ---------- Shared "View as Data" helpers ---------- */

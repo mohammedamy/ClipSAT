@@ -68,6 +68,9 @@
     if (chapterEl) {
       var h2 = chapterEl.querySelector('.chead h1, .chead h2');
       if (h2) chapterName = h2.textContent.trim();
+    } else {
+      var qWrap = paper.closest && paper.closest('.ch-quiz-wrap');
+      if (qWrap && qWrap.getAttribute('data-chapter-title')) chapterName = qWrap.getAttribute('data-chapter-title').trim();
     }
 
     /* On Web, route through Live Split-Pane Print Preview Studio when teacher-mode is available */

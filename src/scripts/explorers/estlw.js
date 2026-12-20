@@ -59,7 +59,7 @@
     var canvas = document.getElementById('estlwIdCanvas'); if (!canvas) return;
     var pEl = document.getElementById('estlwIdPair'), lEl = document.getElementById('estlwIdLine');
     var pair = (pEl && pEl.value) || 'matched', sl = parseInt((lEl && lEl.value) || '2', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 3 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 3, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwIdCanvasDataBtn'), document.getElementById('estlwIdCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -130,7 +130,7 @@
     var canvas = document.getElementById('estlwRhtCanvas'); if (!canvas) return;
     var dEl = document.getElementById('estlwRhtDev'), iEl = document.getElementById('estlwRhtInt');
     var dev = (dEl && dEl.value) || 'concede', urg = parseInt((iEl && iEl.value) || '2', 10);
-    var view = { xmin: 0, xmax: 4, ymin: 0, ymax: 4 };
+    var view = { xmin: 0, xmax: 4, ymin: 0, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwRhtCanvasDataBtn'), document.getElementById('estlwRhtCanvasDataPanel'));
     var DEV = {
       concede:    { why: 'Anticipate counterargument & disarm it', tn: 'Reasoned, credible, non-dogmatic ✓', tr: 'Summarizes enemy trivia without purpose' },
@@ -170,7 +170,7 @@
     var canvas = document.getElementById('estlwPrdCanvas'); if (!canvas) return;
     var rEl = document.getElementById('estlwPrdRel'), sEl = document.getElementById('estlwPrdStage');
     var rel = (rEl && rEl.value) || 'qualify', stg = parseInt((sEl && sEl.value) || '2', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwPrdCanvasDataBtn'), document.getElementById('estlwPrdCanvasDataPanel'));
     var DEB = {
       qualify:    { p1: 'Urges strict tariff barrier', p2: 'Favors targeted R&D subsidies', rs: 'B shares goal; rejects tariffs as costly ✓' },
@@ -210,7 +210,7 @@
     var canvas = document.getElementById('estlwExpCanvas'); if (!canvas) return;
     var tEl = document.getElementById('estlwExpTyp'), lEl = document.getElementById('estlwExpLvl');
     var typ = (tEl && tEl.value) || 'goal', lvl = parseInt((lEl && lEl.value) || '2', 10);
-    var view = { xmin: 0, xmax: 4, ymin: 0, ymax: 4 };
+    var view = { xmin: 0, xmax: 4, ymin: 0, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwExpCanvasDataBtn'), document.getElementById('estlwExpCanvasDataPanel'));
     var INFO = {
       goal:  { k: 'Literal alignment with goal ("show scale")', w: 'Contains concrete measurement/size ✓', f: 'Smooth prose ignoring exact goal ✗' },
@@ -250,7 +250,7 @@
     var canvas = document.getElementById('estlwGrmCanvas'); if (!canvas) return;
     var rEl = document.getElementById('estlwGrmRule'), sEl = document.getElementById('estlwGrmSubj');
     var rule = (rEl && rEl.value) || 'invert', num = parseInt((sEl && sEl.value) || '2', 10);
-    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 4 };
+    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwGrmCanvasDataBtn'), document.getElementById('estlwGrmCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -261,9 +261,9 @@
     function draw(ctx, w, ht) {
       var P = new Plot(ctx, w, ht, view, { l: 24, r: 14, t: 12, b: 22 }); P.clear(); P.grid();
       var sg = (num === 1 || rule === 'each');
-      P.dot(1.2, 2.2, INDIGO, 7); P.label(1.2, 2.75, sg ? 'Subj: Singular' : 'Subj: Plural', INK, 'center');
-      P.dot(3.8, 2.2, TEAL, 8); P.label(3.8, 2.75, sg ? 'sits / depicts / is' : 'sit / depict / are', INK, 'center');
-      P.arrow(1.5, 2.2, 3.5, 2.2, TEAL, 2.4);
+      P.dot(1.15, 2.2, INDIGO, 7); P.label(1.15, 2.85, sg ? 'Subj: Singular' : 'Subj: Plural', INK, 'center');
+      P.dot(3.85, 2.2, TEAL, 8); P.label(3.85, 2.85, sg ? 'sits / depicts / is' : 'sit / depict / are', INK, 'center');
+      P.arrow(1.55, 2.2, 3.45, 2.2, TEAL, 2.4);
       _set('estlwGrmOrder', rule === 'each' ? 'Each (always singular head!)' : (sg ? 'Ancient scroll sits inside vault' : 'Ancient manuscripts sit inside vault'));
       _set('estlwGrmKey', sg ? 'sits / depicts / has been ✓' : 'sit / depict / have been ✓');
       _set('estlwGrmWhy', rule === 'invert' ? 'Prepositional phrase NEVER governs verb' : (rule === 'each' ? 'Each/Every ignores plural after "of"' : 'Match timeline / like-with-like target'));
@@ -286,7 +286,7 @@
     var canvas = document.getElementById('estlwPctCanvas'); if (!canvas) return;
     var tEl = document.getElementById('estlwPctType'), eEl = document.getElementById('estlwPctEss');
     var typ = (tEl && tEl.value) || 'that_which', ess = parseInt((eEl && eEl.value) || '1', 10) === 1;
-    var view = { xmin: 0, xmax: 4, ymin: 0, ymax: 4 };
+    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('estlwPctCanvasDataBtn'), document.getElementById('estlwPctCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -296,9 +296,10 @@
     }
     function draw(ctx, w, ht) {
       var P = new Plot(ctx, w, ht, view, { l: 24, r: 14, t: 12, b: 22 }); P.clear(); P.grid();
-      P.dot(1.2, ess ? 2.5 : 1.5, INDIGO, 7); P.label(1.2, (ess ? 2.5 : 1.5) + 0.45, ess ? 'Essential' : 'Removable', INK, 'center');
-      P.dot(3.0, ess ? 2.5 : 1.5, TEAL, 8); P.label(3.0, (ess ? 2.5 : 1.5) + 0.45, typ === 'super_semi' ? '; Dividers' : (ess ? 'Zero Commas' : ', which ,'), INK, 'center');
-      P.arrow(1.5, ess ? 2.5 : 1.5, 2.7, ess ? 2.5 : 1.5, TEAL, 2.4);
+      var yPos = ess ? 2.45 : 1.5;
+      P.dot(1.15, yPos, INDIGO, 7); P.label(1.15, yPos + 0.55, ess ? 'Essential' : 'Removable', INK, 'center');
+      P.dot(3.85, yPos, TEAL, 8); P.label(3.85, yPos + 0.55, typ === 'super_semi' ? '; Dividers' : (ess ? 'Zero Commas' : ', which ,'), INK, 'center');
+      P.arrow(1.55, yPos, 3.45, yPos, TEAL, 2.4);
       var mk = typ === 'super_semi' ? 'Semicolons separate City, Country items ✓' : (typ === 'colon_frag' ? 'Complete IC required BEFORE colon ✓' : (ess ? 'Zero commas + restrictive "that" ✓' : 'Pair commas around ", which ..., " ✓'));
       var ex = typ === 'super_semi' ? 'Fez, Morocco; Tunis, Tunisia; and Oslo, Norway.' : (typ === 'colon_frag' ? 'Packed three supplies: rope, salt, and maps.' : (ess ? 'Soils that drain slowly starve roots.' : 'Our soil, which drains well, thrives.'));
       var bn = typ === 'colon_frag' ? 'Broken "included: water..." ✗' : 'Comma before "that" OR "IC, IC" splice ✗';

@@ -58,7 +58,7 @@
     var canvas = document.getElementById('acterStrCanvas'); if (!canvas) return;
     var typEl = document.getElementById('acterStrTyp'), cEl = document.getElementById('acterStrComma');
     var typ = (typEl && typEl.value) || 'shared_subj', com = parseInt((cEl && cEl.value) || '0', 10) === 1;
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('acterStrCanvasDataBtn'), document.getElementById('acterStrCanvasDataPanel'));
     if (attachChallenge) {
       attachChallenge(canvas, {
@@ -94,7 +94,7 @@
     var canvas = document.getElementById('acterPctCanvas'); if (!canvas) return;
     var rEl = document.getElementById('acterPctRule'), tEl = document.getElementById('acterPctTest');
     var rule = (rEl && rEl.value) || 'its', tst = parseInt((tEl && tEl.value) || '1', 10) === 1;
-    var view = { xmin: 0, xmax: 4, ymin: -1, ymax: 3 };
+    var view = { xmin: 0, xmax: 4, ymin: -1, ymax: 3, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('acterPctCanvasDataBtn'), document.getElementById('acterPctCanvasDataPanel'));
     var INFO = {
       its:      { exp: 'Substitute "it is" aloud', key: 'its (possessive) ✓', kill: 'its’ (NEVER exists!) ✗' },
@@ -111,9 +111,9 @@
     function draw(ctx, w, ht) {
       var P = new Plot(ctx, w, ht, view, { l: 24, r: 14, t: 12, b: 22 }); P.clear(); P.grid();
       var info = INFO[rule] || INFO.its;
-      P.dot(1, 1.5, INDIGO, 7); P.label(1, 2.0, 'Anchor', INK, 'center');
-      P.dot(3, 1.5, tst ? TEAL : AMBER2, 7); P.label(3, 2.0, tst ? 'Verified ✓' : 'Raw', INK, 'center');
-      P.arrow(1.3, 1.5, 2.7, 1.5, tst ? TEAL : INDIGO, 2.4);
+      P.dot(0.85, 1.35, INDIGO, 7); P.label(0.85, 1.95, 'Anchor', INK, 'center');
+      P.dot(3.15, 1.35, tst ? TEAL : AMBER2, 7); P.label(3.15, 1.95, tst ? 'Verified ✓' : 'Raw', INK, 'center');
+      P.arrow(1.2, 1.35, 2.8, 1.35, tst ? TEAL : INDIGO, 2.4);
       _set('acterPctExp', info.exp); _set('acterPctKey', info.key); _set('acterPctKill', info.kill);
       var d = document.getElementById('acterPctCanvasDataDesc'), rw = document.getElementById('acterPctCanvasDataRows');
       if (d) d.textContent = 'ACT Punctuation "' + rule + '": ' + info.key + '.';
@@ -210,7 +210,7 @@
     var canvas = document.getElementById('acterKeyCanvas'); if (!canvas) return;
     var dEl = document.getElementById('acterKeyDom'), lEl = document.getElementById('acterKeyLine');
     var dom = (dEl && dEl.value) || 'prose', para = parseInt((lEl && lEl.value) || '2', 10);
-    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 5 };
+    var view = { xmin: 0, xmax: 5, ymin: 0, ymax: 5, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('acterKeyCanvasDataBtn'), document.getElementById('acterKeyCanvasDataPanel'));
     var LOOK = {
       prose:  ['Setting & Characters', 'Core Conflict Shift', 'Climax / Tension', 'Reflective Realization'],
@@ -253,7 +253,7 @@
     var canvas = document.getElementById('acterCrftCanvas'); if (!canvas) return;
     var mEl = document.getElementById('acterCrfMode'), tEl = document.getElementById('acterCrfTone');
     var mode = (mEl && mEl.value) || 'check', tn = parseInt((tEl && tEl.value) || '2', 10);
-    var view = { xmin: -2, xmax: 4, ymin: -1, ymax: 4 };
+    var view = { xmin: -2, xmax: 4, ymin: -1, ymax: 4, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('acterCrftCanvasDataBtn'), document.getElementById('acterCrftCanvasDataPanel'));
     var SENSE = {
       check:  { trap: '"verified / examined" ✗', key: '"halted / restrained" ✓', rule: 'Plug into phrase directly!' },
@@ -293,7 +293,7 @@
     var canvas = document.getElementById('acterIntCanvas'); if (!canvas) return;
     var rEl = document.getElementById('acterIntRel'), aEl = document.getElementById('acterIntA');
     var rel = (rEl && rEl.value) || 'partial', stg = parseInt((aEl && aEl.value) || '3', 10);
-    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2 };
+    var view = { xmin: -3, xmax: 3, ymin: -2, ymax: 2, hideTickNumbers: true, square: false };
     wireDataToggle(document.getElementById('acterIntCanvasDataBtn'), document.getElementById('acterIntCanvasDataPanel'));
     var PAIR = {
       partial: { ag: 'Both cite rising light pollution', cl: 'Shield fixtures (A) vs Cutoff law (B)', how: 'Cite 1 exact line in A AND B ✓' },

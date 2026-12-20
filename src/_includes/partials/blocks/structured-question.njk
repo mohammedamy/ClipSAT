@@ -69,7 +69,7 @@
   {% if _frqSol %}
     <details class="cs-chapter-frq-solution">
       <summary>{{ 'الحل الكامل التفصيلي' if _sqLang == 'ar' else 'Complete Worked Solution' }}</summary>
-      <div class="cs-chapter-frq-sol-body">{{ _frqSol | safe }}</div>
+      <div class="cs-chapter-frq-sol-body">{{ _frqSol | solMd | safe }}</div>
     </details>
   {% endif %}
 </article>

@@ -9,11 +9,11 @@ Complete step-by-step release checklist for publishing **ClipSAT** across **Andr
 | Property | Value |
 | :--- | :--- |
 | **Application ID** | `org.clipsat.app` |
-| **Version Name / Code** | `4.7.5` / `26` |
+| **Version Name / Code** | `4.7.6` / `27` |
 | **Min / Compile / Target SDK** | `24` / `36` / `36` (Android 16) |
 | **Release Bundle (`.aab`) Size** | `42 MB` (`android/app/build/outputs/bundle/release/app-release.aab`, well below Play's 200 MB base-module limit) |
 | **16 KB Page Alignment** | Verified via `zipalign -c -v -P 16 4` + `jniLibs.useLegacyPackaging = false` |
-| **Bundled Web Assets** | `3,110` files (`249.96 MiB` uncompressed), `engine.js = 305,634 B`, `0` policy violations |
+| **Bundled Web Assets** | `3,110` files (`249.57 MiB` uncompressed), `engine.js = 331,661 B`, `0` policy violations |
 | **Declared Android Permissions** | **Zero** runtime or network permissions (`INTERNET` & `ACCESS_NETWORK_STATE` removed via `tools:node="remove"`) |
 
 ---

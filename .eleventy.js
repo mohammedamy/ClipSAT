@@ -286,6 +286,44 @@ module.exports = function (eleventyConfig) {
 
   // ── Allow raw HTML in includes to render unescaped ────────────────────────
   eleventyConfig.addFilter("safe", (str) => str);
+  function formatSolutionMarkdown(raw) {
+    if (raw == null) return "";
+    let s = String(raw);
+    if (s.indexOf("**") === -1 && !/(?:^|\n)[ \t]*-\s+/.test(s) && !/\s+-\s+(?=\*\*)/.test(s)) return s;
+    const saved = [];
+    s = s.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|<\/?[a-zA-Z][^>]*>/g, (tok) => {
+      const i = saved.length;
+      saved.push(tok);
+      return `\uE010${i}\uE011`;
+    });
+    s = s.replace(/\r\n?/g, "\n");
+    s = s.replace(/\s+-\s+(?=\*\*)/g, "\n- ");
+    s = s.replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, (full, inner) => (/\S$/.test(inner) ? `<strong>${inner}</strong>` : full));
+    const lines = s.split("\n"), out = [], items = [];
+    let inList = false;
+    function flush() {
+      if (!inList) return;
+      out.push('<ul class="cs-sol-steps">' + items.map((it) => "<li>" + it + "</li>").join("") + "</ul>");
+      items.length = 0;
+      inList = false;
+    }
+    for (let li = 0; li < lines.length; li++) {
+      const ln = lines[li], bm = /^[ \t]*-\s+(.*)$/.exec(ln);
+      if (bm) {
+        inList = true;
+        items.push(bm[1].trim());
+      } else if (inList) {
+        if (!ln.trim()) flush();
+        else if (items.length) items[items.length - 1] += "<br>" + ln.trim();
+      } else {
+        out.push(ln);
+      }
+    }
+    flush();
+    s = out.join("\n");
+    return s.replace(/\uE010(\d+)\uE011/g, (_, idx) => saved[Number(idx)] || "");
+  }
+  eleventyConfig.addNunjucksFilter("solMd", formatSolutionMarkdown);
   eleventyConfig.addNunjucksFilter("jsonAttr", function (spec) {
     if (!spec || typeof spec !== "object") return "";
     return JSON.stringify(spec)

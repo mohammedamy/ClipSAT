@@ -94,7 +94,7 @@
     modal.setAttribute('aria-label', 'About ClipSAT & Offline Privacy');
     modal.innerHTML = [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.5</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.6</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 55 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -147,7 +147,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.5</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.6</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -471,6 +471,7 @@
     rail.innerHTML = [
       '<button type="button" class="cs-rail-item' + (trk === 'home' ? ' is-active' : '') + '" data-rail="home" title="' + (ar ? 'الرئيسية' : 'Home') + '"><span>🏠</span><small>' + (ar ? 'الرئيسية' : 'Home') + '</small></button>',
       '<button type="button" class="cs-rail-item' + (trk !== 'home' ? ' is-active' : '') + '" data-rail="tracks" title="' + (ar ? 'المسارات' : 'Tracks') + '"><span>📚</span><small>' + (ar ? 'المسارات' : 'Tracks') + '</small></button>',
+      '<button type="button" class="cs-rail-item" data-rail="quiz" title="' + (ar ? 'اختبار الفصل' : 'Chapter Quiz') + '"><span>📝</span><small>' + (ar ? 'اختبار' : 'Quiz') + '</small></button>',
       '<button type="button" class="cs-rail-item" data-rail="formulas" title="' + (ar ? 'القوانين' : 'Formulas') + '"><span>📐</span><small>' + (ar ? 'القوانين' : 'Formulas') + '</small></button>',
       '<button type="button" class="cs-rail-item" data-rail="glossary" title="' + (ar ? 'القاموس' : 'Glossary') + '"><span>📖</span><small>' + (ar ? 'القاموس' : 'Glossary') + '</small></button>',
       '<button type="button" class="cs-rail-item" data-rail="calc" title="' + (ar ? 'الحاسبة' : 'Calculator') + '"><span>🧮</span><small>' + (ar ? 'الحاسبة' : 'Calc') + '</small></button>',
@@ -496,6 +497,7 @@
         if (window.STANDALONE_ANDROID) _openTracksPickerSheet();
         else { var ntb = document.getElementById('navTreeBtn'); if (ntb) ntb.click(); }
       }
+      else if (act === 'quiz' && window.openChapterQuizModal) window.openChapterQuizModal(btn);
       else if (act === 'formulas' && window.openFormulaModal) window.openFormulaModal();
       else if (act === 'glossary' && window.openGlossaryModal) window.openGlossaryModal();
       else if (act === 'calc' && window.toggleFloatingCalc) window.toggleFloatingCalc();
@@ -522,6 +524,7 @@
     bar.innerHTML = [
       '<button type="button" class="cs-tv-tool-pill' + (trk === 'home' ? ' is-active' : '') + '" data-tv-act="home">🏠 <span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>',
       '<button type="button" class="cs-tv-tool-pill' + (trk !== 'home' ? ' is-active' : '') + '" data-tv-act="tracks">📚 <span>' + (ar ? 'المسارات' : 'Tracks') + '</span></button>',
+      '<button type="button" class="cs-tv-tool-pill" data-tv-act="quiz">📝 <span>' + (ar ? 'اختبار' : 'Quiz') + '</span></button>',
       '<button type="button" class="cs-tv-tool-pill" data-tv-act="formulas">📐 <span>' + (ar ? 'القوانين' : 'Formulas') + '</span></button>',
       '<button type="button" class="cs-tv-tool-pill" data-tv-act="glossary">📖 <span>' + (ar ? 'القاموس' : 'Glossary') + '</span></button>',
       '<button type="button" class="cs-tv-tool-pill" data-tv-act="calc">🧮 <span>' + (ar ? 'الحاسبة' : 'Calc') + '</span></button>',
@@ -545,6 +548,8 @@
         }
       } else if (act === 'tracks') {
         _openTracksPickerSheet();
+      } else if (act === 'quiz' && window.openChapterQuizModal) {
+        window.openChapterQuizModal(btn);
       } else if (act === 'formulas' && window.openFormulaModal) {
         window.openFormulaModal();
       } else if (act === 'glossary' && window.openGlossaryModal) {
