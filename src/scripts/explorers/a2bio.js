@@ -27,12 +27,10 @@
     var aEl = document.getElementById('a2bRespA'), bEl = document.getElementById('a2bRespB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bRespDataBtn'), document.getElementById('a2bRespDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 0;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -129,7 +127,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -140,12 +138,10 @@
     var aEl = document.getElementById('a2bPhotoA'), bEl = document.getElementById('a2bPhotoB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bPhotoDataBtn'), document.getElementById('a2bPhotoDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 1;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -242,7 +238,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -253,12 +249,10 @@
     var aEl = document.getElementById('a2bHomeoA'), bEl = document.getElementById('a2bHomeoB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bHomeoDataBtn'), document.getElementById('a2bHomeoDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 2;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -355,7 +349,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -366,12 +360,10 @@
     var aEl = document.getElementById('a2bCoordA'), bEl = document.getElementById('a2bCoordB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bCoordDataBtn'), document.getElementById('a2bCoordDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 3;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -468,7 +460,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -479,12 +471,10 @@
     var aEl = document.getElementById('a2bInheritA'), bEl = document.getElementById('a2bInheritB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bInheritDataBtn'), document.getElementById('a2bInheritDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 4;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -581,7 +571,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -592,12 +582,10 @@
     var aEl = document.getElementById('a2bEvolA'), bEl = document.getElementById('a2bEvolB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bEvolDataBtn'), document.getElementById('a2bEvolDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 5;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -694,7 +682,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -705,12 +693,10 @@
     var aEl = document.getElementById('a2bBiodivA'), bEl = document.getElementById('a2bBiodivB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bBiodivDataBtn'), document.getElementById('a2bBiodivDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 6;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -807,7 +793,7 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
@@ -818,12 +804,10 @@
     var aEl = document.getElementById('a2bBiotechA'), bEl = document.getElementById('a2bBiotechB');
     var aVal = parseFloat((aEl && aEl.value) || '1'), bVal = parseFloat((bEl && bEl.value) || '1');
     wireDataToggle(document.getElementById('a2bBiotechDataBtn'), document.getElementById('a2bBiotechDataPanel'));
-    if (attachChallenge) {
-      attachChallenge(canvas, {
-        prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
-        check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
-      });
-    }
+    var chApi = attachChallenge ? attachChallenge(canvas, {
+      prompt: { en: 'Adjust the biological parameters until the primary readout enters the optimal Cambridge target band.', ar: 'اضبط المتغيرات الحيوية حتى تدخل القراءة الرئيسة في النطاق الأمثل لمنهج كامبريدج.' },
+      check: function () { return Math.abs(aVal - parseFloat(aEl.getAttribute('value') || '0')) > 0; }
+    }) : null;
     function draw(ctx, w, ht) {
       var mode = 7;
       var r1 = '', r2 = '', r3 = '', desc = '', rows = [];
@@ -920,8 +904,8 @@
       if (d) d.textContent = desc;
       if (rw) renderDataRows(rw, rows);
     }
-    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); redrawAll(); }
+    function upd() { aVal = parseFloat((aEl && aEl.value) || '1'); bVal = parseFloat((bEl && bEl.value) || '1'); if (chApi) chApi.check(); redrawAll(); }
     register(canvas, draw);
     bind(aEl, upd); bind(bEl, upd);
   })();
-})(window.CSPlot);
+})(window.CSExplorerKit);

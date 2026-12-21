@@ -113,10 +113,105 @@ for (const [trackId, cfg] of Object.entries(TRACKS)) {
   // Hub Nunjucks
   assert.ok(fs.existsSync(path.join(ROOT, 'src', trackId, 'index.njk')), `${trackId}: hub index.njk missing`);
 
-  // Explorers
+  // Explorers: static + runtime execution against mocked CSExplorerKit & chapter DOM
   const exSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/explorers', `${trackId}.js`), 'utf8');
+  assert.ok(!exSrc.includes('window.CSPlot'), `${trackId} explorer must not bind undefined window.CSPlot`);
+  assert.ok(exSrc.includes('window.CSExplorerKit'), `${trackId} explorer must bind window.CSExplorerKit`);
   for (const m of exSrc.matchAll(/\bP\.([a-zA-Z0-9_]+)\s*\(/g)) {
     assert.ok(plotMethods.has(m[1]), `${trackId} explorer calls unknown Plot method P.${m[1]}`);
+  }
+  {
+    const domById = new Map();
+    const explorerBlocks = [];
+    for (const chId of meta.chapterOrder) {
+      const ch = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', trackId, `${chId}.json`), 'utf8'));
+      for (const blk of ch.content.blocks) {
+        if (blk.kind !== 'explorer') continue;
+        explorerBlocks.push(blk);
+        const makeEl = (id, initVal) => {
+          const listeners = {};
+          const el = {
+            id,
+            value: initVal !== undefined ? String(initVal) : '',
+            textContent: '',
+            innerHTML: '',
+            _attrs: initVal !== undefined ? { value: String(initVal) } : {},
+            getAttribute(k) { return this._attrs[k] ?? null; },
+            setAttribute(k, v) { this._attrs[k] = String(v); },
+            addEventListener(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); },
+            _listeners: listeners,
+          };
+          domById.set(id, el);
+          return el;
+        };
+        makeEl(blk.canvasId);
+        if (blk.dataPanel) {
+          for (const k of ['btnId', 'panelId', 'descId', 'rowsId']) {
+            if (blk.dataPanel[k]) makeEl(blk.dataPanel[k]);
+          }
+        }
+        for (const c of blk.controls || []) {
+          makeEl(c.id, c.value);
+          if (c.valueDisplayId) makeEl(c.valueDisplayId, c.valueDisplay ?? c.value);
+        }
+        for (const r of blk.readouts || []) {
+          makeEl(r.id);
+        }
+      }
+    }
+    const registered = [];
+    const challengeChecks = new Map();
+    const setCalls = new Map();
+    function MockPlot(ctx, w, h, v, pad) { this.ctx = ctx; this.w = w; this.h = h; this.v = v; this.pad = pad; }
+    for (const meth of plotMethods) {
+      MockPlot.prototype[meth] = function () {
+        if (meth === 'curve' && typeof arguments[0] === 'function') {
+          const val = arguments[0](5);
+          assert.ok(Number.isFinite(val), `${trackId}: curve callback returned non-finite value`);
+        }
+      };
+    }
+    const mockKit = {
+      Plot: MockPlot,
+      colors: () => ({ INK: '#111', INDIGO: '#4f46e5', INDIGO2: '#6366f1', AMBER: '#d97706', AMBER2: '#f59e0b', LINE: '#ccc', MUTED: '#666', PAPER: '#fff', WHITE: '#fff', AXIS: '#333', TEAL: '#0d9488', ROSE: '#e11d48' }),
+      register: (canvas, drawFn) => { registered.push({ canvas, drawFn }); },
+      redrawAll: () => { registered.forEach((r) => r.drawFn({}, 640, 320)); },
+      wireDataToggle: () => {},
+      renderDataRows: (el, rows) => { el._rows = rows; },
+      attachChallenge: (canvas, spec) => {
+        const api = {
+          checks: 0,
+          solved: false,
+          check: () => { api.checks++; if (spec && typeof spec.check === 'function' && spec.check()) api.solved = true; return api.solved; },
+        };
+        challengeChecks.set(canvas.id, api);
+        return api;
+      },
+      _set: (id, val) => { setCalls.set(id, val); const el = domById.get(id); if (el) el.textContent = String(val); },
+    };
+    vm.runInNewContext(exSrc, {
+      window: { CSExplorerKit: mockKit },
+      document: { getElementById: (id) => domById.get(id) || null },
+      Math, Number, String, parseFloat, parseInt, isFinite,
+    });
+    assert.strictEqual(registered.length, 8, `${trackId}: expected 8 registered labs, got ${registered.length}`);
+    for (const r of registered) {
+      r.drawFn({}, 640, 320);
+    }
+    for (const blk of explorerBlocks) {
+      for (const ro of blk.readouts || []) {
+        const v = setCalls.get(ro.id);
+        assert.ok(typeof v === 'string' && v.trim().length > 0 && v !== '—', `${trackId}: readout ${ro.id} did not populate`);
+      }
+      const ctrlA = blk.controls && blk.controls[0];
+      assert.ok(ctrlA, `${trackId}: missing first control for ${blk.canvasId}`);
+      const elA = domById.get(ctrlA.id);
+      const nextVal = Number(ctrlA.value) + Number(ctrlA.step || 1);
+      elA.value = String(nextVal <= Number(ctrlA.max) ? nextVal : Number(ctrlA.min));
+      for (const fn of elA._listeners.input || []) fn();
+      const chSpy = challengeChecks.get(blk.canvasId);
+      assert.ok(chSpy && chSpy.checks >= 1 && chSpy.solved, `${trackId}: challenge check did not trigger/solve on slider input for ${blk.canvasId}`);
+    }
   }
 
   // IX activities

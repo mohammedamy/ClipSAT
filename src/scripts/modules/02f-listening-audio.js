@@ -45,7 +45,11 @@
     }
     if (!p) return '';
     if (/^https?:\/\//i.test(p) || /^blob:/i.test(p)) return p;
-    return p.charAt(0) === '/' ? p : ('/' + p);
+    p = p.charAt(0) === '/' ? p : ('/' + p);
+    if (window.STANDALONE_ANDROID && /^\/audio\/.+\.mp3$/i.test(p)) {
+      p = p.replace(/\.mp3$/i, '.m4a');
+    }
+    return p;
   }
 
   function _setPlayBtnState(btn, playing, isAr) {
@@ -114,7 +118,8 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       }).then(function (buf) {
-        var burl = window.URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+        var mime = /\.m4a$/i.test(src) ? 'audio/mp4' : 'audio/mpeg';
+        var burl = window.URL.createObjectURL(new Blob([buf], { type: mime }));
         _blobCache[src] = burl;
         if (_activeSrc === src) _playSrc(burl, src);
       }).catch(function () {

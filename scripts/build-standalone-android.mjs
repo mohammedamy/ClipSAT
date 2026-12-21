@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,7 +92,167 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
-function runStandaloneBuild() {
+function findExecutable(candidates) {
+  for (const cand of candidates) {
+    if (cand.includes('/')) {
+      if (fs.existsSync(cand)) return cand;
+      continue;
+    }
+    try {
+      const resolved = execFileSync('which', [cand], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      if (resolved && fs.existsSync(resolved)) return resolved;
+    } catch (_) {}
+  }
+  return null;
+}
+
+function isValidM4a(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const stat = fs.statSync(filePath);
+  if (stat.size <= 512) return false;
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.alloc(12);
+  fs.readSync(fd, buf, 0, 12, 0);
+  fs.closeSync(fd);
+  return buf.slice(4, 8).toString('ascii') === 'ftyp';
+}
+
+function isValidWebp(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const stat = fs.statSync(filePath);
+  if (stat.size <= 32) return false;
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.alloc(12);
+  fs.readSync(fd, buf, 0, 12, 0);
+  fs.closeSync(fd);
+  return buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP';
+}
+
+async function runPool(items, concurrency, worker) {
+  let idx = 0;
+  const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const cur = items[idx++];
+      await worker(cur);
+    }
+  });
+  await Promise.all(runners);
+}
+
+async function optimizeAndroidOnlyMedia(targetRoot) {
+  const cacheRoot = path.join(ROOT, '.cache', 'android-media');
+  const audioCacheDir = path.join(cacheRoot, 'audio');
+  const imgCacheDir = path.join(cacheRoot, 'images');
+
+  // 1. App-only speech audio transcoding: assets/www/audio/**/*.mp3 -> 24 kbps AAC-LC .m4a
+  const audioDir = path.join(targetRoot, 'audio');
+  if (fs.existsSync(audioDir)) {
+    const mp3Files = walkFiles(audioDir).filter((f) => f.toLowerCase().endsWith('.mp3'));
+    if (mp3Files.length) {
+      const afconvert = findExecutable(['/usr/bin/afconvert', 'afconvert']);
+      const ffmpeg = afconvert ? null : findExecutable(['ffmpeg', '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg']);
+      if (!afconvert && !ffmpeg) {
+        console.warn('  ⚠ Skipping app-only audio optimization (neither afconvert nor ffmpeg found); keeping .mp3');
+      } else {
+        fs.mkdirSync(audioCacheDir, { recursive: true });
+        let beforeBytes = 0;
+        let afterBytes = 0;
+        let cacheHits = 0;
+        await runPool(mp3Files, 8, async (mp3Path) => {
+          const rel = path.relative(audioDir, mp3Path).replace(/\\/g, '/');
+          const pubSrc = path.join(ROOT, 'public', 'audio', rel);
+          const stat = fs.statSync(fs.existsSync(pubSrc) ? pubSrc : mp3Path);
+          beforeBytes += stat.size;
+          const key = crypto.createHash('sha1').update(`aac24v1:${rel}:${stat.size}:${Math.trunc(stat.mtimeMs)}`).digest('hex');
+          const cachedM4a = path.join(audioCacheDir, `${key}.m4a`);
+          if (isValidM4a(cachedM4a)) {
+            cacheHits++;
+          } else {
+            const tmpOut = `${cachedM4a}.tmp.${process.pid}.m4a`;
+            try {
+              if (afconvert) {
+                await execFileAsync(afconvert, ['-f', 'm4af', '-d', 'aac ', '-b', '24000', '-s', '2', mp3Path, tmpOut]);
+              } else {
+                await execFileAsync(ffmpeg, ['-y', '-i', mp3Path, '-c:a', 'aac', '-b:a', '24k', '-ac', '1', '-ar', '24000', '-movflags', '+faststart', tmpOut]);
+              }
+              if (!isValidM4a(tmpOut)) {
+                throw new Error(`Invalid M4A output generated for ${rel}`);
+              }
+              fs.renameSync(tmpOut, cachedM4a);
+            } finally {
+              if (fs.existsSync(tmpOut)) fs.rmSync(tmpOut, { force: true });
+            }
+          }
+          const destM4a = mp3Path.replace(/\.mp3$/i, '.m4a');
+          fs.copyFileSync(cachedM4a, destM4a);
+          fs.rmSync(mp3Path, { force: true });
+          afterBytes += fs.statSync(destM4a).size;
+        });
+        const stepManifestPath = path.join(audioDir, 'step', 'manifest.json');
+        if (fs.existsSync(stepManifestPath)) {
+          const mfRaw = fs.readFileSync(stepManifestPath, 'utf8');
+          fs.writeFileSync(stepManifestPath, mfRaw.replace(/\.mp3\b/gi, '.m4a'), 'utf8');
+        }
+        console.log(
+          `  ✓ App-only audio optimization (${afconvert ? 'afconvert' : 'ffmpeg'} AAC 24kbps .m4a): ${mp3Files.length} files (${cacheHits} cached), ` +
+          `${(beforeBytes / 1048576).toFixed(2)} MiB -> ${(afterBytes / 1048576).toFixed(2)} MiB (-${((beforeBytes - afterBytes) / 1048576).toFixed(2)} MiB)`
+        );
+      }
+    }
+  }
+
+  // 2. App-only biology micrograph optimization: assets/www/images/bio/*.webp -> 1280px q=68 WebP
+  const bioImgDir = path.join(targetRoot, 'images', 'bio');
+  if (fs.existsSync(bioImgDir)) {
+    const webpFiles = walkFiles(bioImgDir).filter((f) => f.toLowerCase().endsWith('.webp'));
+    if (webpFiles.length) {
+      const cwebp = findExecutable(['/opt/homebrew/bin/cwebp', '/usr/local/bin/cwebp', 'cwebp']);
+      if (!cwebp) {
+        console.warn('  ⚠ Skipping app-only image optimization (cwebp not found); keeping 4K WebP');
+      } else {
+        fs.mkdirSync(imgCacheDir, { recursive: true });
+        let beforeBytes = 0;
+        let afterBytes = 0;
+        let cacheHits = 0;
+        await runPool(webpFiles, 6, async (imgPath) => {
+          const rel = path.relative(bioImgDir, imgPath).replace(/\\/g, '/');
+          const pubSrc = path.join(ROOT, 'public', 'images', 'bio', rel);
+          const stat = fs.statSync(fs.existsSync(pubSrc) ? pubSrc : imgPath);
+          beforeBytes += stat.size;
+          const key = crypto.createHash('sha1').update(`cwebp1280q68v1:${rel}:${stat.size}:${Math.trunc(stat.mtimeMs)}`).digest('hex');
+          const cachedWebp = path.join(imgCacheDir, `${key}.webp`);
+          if (isValidWebp(cachedWebp)) {
+            cacheHits++;
+          } else {
+            const tmpOut = `${cachedWebp}.tmp.${process.pid}.webp`;
+            try {
+              await execFileAsync(cwebp, ['-quiet', '-q', '68', '-m', '6', '-resize', '1280', '0', imgPath, '-o', tmpOut]);
+              if (!isValidWebp(tmpOut)) {
+                throw new Error(`Invalid WebP output generated for ${rel}`);
+              }
+              fs.renameSync(tmpOut, cachedWebp);
+            } finally {
+              if (fs.existsSync(tmpOut)) fs.rmSync(tmpOut, { force: true });
+            }
+          }
+          const optSize = fs.statSync(cachedWebp).size;
+          if (optSize < stat.size) {
+            fs.copyFileSync(cachedWebp, imgPath);
+            afterBytes += optSize;
+          } else {
+            afterBytes += stat.size;
+          }
+        });
+        console.log(
+          `  ✓ App-only bio images optimization (cwebp 1280px q=68): ${webpFiles.length} files (${cacheHits} cached), ` +
+          `${(beforeBytes / 1048576).toFixed(2)} MiB -> ${(afterBytes / 1048576).toFixed(2)} MiB (-${((beforeBytes - afterBytes) / 1048576).toFixed(2)} MiB)`
+        );
+      }
+    }
+  }
+}
+
+async function runStandaloneBuild() {
   if (fs.existsSync(ANDROID_PUBLIC_DIR)) {
     fs.rmSync(ANDROID_PUBLIC_DIR, { recursive: true, force: true });
   }
@@ -110,6 +274,8 @@ function runStandaloneBuild() {
     fs.rmSync(ASSETS_WWW_DIR, { recursive: true, force: true });
   }
   copyRecursiveSync(SITE_ANDROID_DIR, ASSETS_WWW_DIR);
+  console.log('── Optimizing App-Only Offline Media (android/app/src/main/assets/www/) ──');
+  await optimizeAndroidOnlyMedia(ASSETS_WWW_DIR);
 }
 
 function verifyStandaloneAssets(targetRoot) {
@@ -202,7 +368,7 @@ function verifyStandaloneAssets(targetRoot) {
 }
 
 if (!VERIFY_ONLY) {
-  runStandaloneBuild();
+  await runStandaloneBuild();
 }
 const checkDir = fs.existsSync(ASSETS_WWW_DIR) ? ASSETS_WWW_DIR : SITE_ANDROID_DIR;
 verifyStandaloneAssets(checkDir);

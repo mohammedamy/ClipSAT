@@ -27,6 +27,17 @@ function isValidMp3(filePath) {
   return false;
 }
 
+function isValidM4a(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const stat = fs.statSync(filePath);
+  if (stat.size <= 512) return false;
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.alloc(12);
+  fs.readSync(fd, buf, 0, 12, 0);
+  fs.closeSync(fd);
+  return buf.slice(4, 8).toString('ascii') === 'ftyp';
+}
+
 function assertMp3Ref(audioRel, label) {
   assert(typeof audioRel === 'string' && audioRel.startsWith('/audio/step/') && audioRel.endsWith('.mp3'),
     `${label}: invalid audio path ${JSON.stringify(audioRel)}`);
@@ -143,6 +154,9 @@ vm.runInNewContext(
 const LA = listenSandbox.CSListeningAudio;
 assert(LA && typeof LA.renderPlayer === 'function', 'CSListeningAudio must be exposed on window');
 assert.strictEqual(LA.resolveUrl(bankListen[0]), `/audio/step/${bankListen[0].id}.mp3`, 'resolveUrl must return item MP3');
+listenSandbox.STANDALONE_ANDROID = true;
+assert.strictEqual(LA.resolveUrl(bankListen[0]), `/audio/step/${bankListen[0].id}.m4a`, 'resolveUrl must rewrite /audio/*.mp3 to .m4a under STANDALONE_ANDROID');
+listenSandbox.STANDALONE_ANDROID = false;
 const playerHtml = LA.renderPlayer(bankListen[0].audio, { qIdx: 0, lang: 'en' });
 assert(playerHtml.includes('class="cs-listen-player') && playerHtml.includes('cs-listen-play') && playerHtml.includes('cs-listen-rw') && playerHtml.includes('cs-listen-rate'),
   'renderPlayer must emit Play, Rewind, and Speed buttons');
@@ -160,6 +174,8 @@ const webViewClientKt = fs.readFileSync(
   'utf8'
 );
 assert(webViewClientKt.includes('"audio/mpeg"'), 'LocalAssetWebViewClient.kt must map .mp3 to audio/mpeg');
+assert(webViewClientKt.includes('"audio/mp4"') && webViewClientKt.includes('.dropLast(4)}.m4a'),
+  'LocalAssetWebViewClient.kt must map .m4a to audio/mp4 and support .mp3 -> .m4a fallback');
 assert(webViewClientKt.includes('"Partial Content"') && webViewClientKt.includes('"Content-Range"') && webViewClientKt.includes('"Accept-Ranges"'),
   'LocalAssetWebViewClient.kt must implement HTTP 206 Partial Content byte-range serving');
 
@@ -208,9 +224,18 @@ if (REQUIRE_ANDROID || fs.existsSync(androidDir)) {
   assert(!andExtras.includes('CSSpeakingTutor'), 'Android study-hub-extras.js must exclude CSSpeakingTutor');
   assert(isValidMp3(path.join(androidDir, 'audio', 'step', 'step-listening-dialog-001.mp3')),
     '_site_android/audio/step/step-listening-dialog-001.mp3 must exist');
-  const assetsMp3 = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'www', 'audio', 'step', 'step-listening-dialog-001.mp3');
-  assert(isValidMp3(assetsMp3), 'android/app/src/main/assets/www/audio/step/step-listening-dialog-001.mp3 must exist');
-  console.log('  ✓ Standalone Android build (_site_android + assets/www): Offline MP3s present, Speaking UI 100% absent');
+  const assetsAudioDir = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'www', 'audio', 'step');
+  const assetsM4a = path.join(assetsAudioDir, 'step-listening-dialog-001.m4a');
+  const assetsMp3 = path.join(assetsAudioDir, 'step-listening-dialog-001.mp3');
+  if (fs.existsSync(assetsM4a)) {
+    assert(isValidM4a(assetsM4a), 'android/app/src/main/assets/www/audio/step/step-listening-dialog-001.m4a must be valid M4A');
+    const leftoverMp3 = fs.readdirSync(assetsAudioDir).filter((f) => f.toLowerCase().endsWith('.mp3'));
+    assert.strictEqual(leftoverMp3.length, 0, `Expected 0 leftover .mp3 files in assets/www/audio/step when .m4a is built, found ${leftoverMp3.length}`);
+    console.log('  ✓ Standalone Android build (_site_android + assets/www): App-only AAC .m4a audio verified (0 leftover MP3s), Speaking UI 100% absent');
+  } else {
+    assert(isValidMp3(assetsMp3), 'android/app/src/main/assets/www/audio/step/step-listening-dialog-001.mp3 must exist');
+    console.log('  ✓ Standalone Android build (_site_android + assets/www): Offline MP3s present, Speaking UI 100% absent');
+  }
 }
 
 console.log('✅ All English-track Listening Audio & Web-only AI Speaking Tutor assertions passed!');

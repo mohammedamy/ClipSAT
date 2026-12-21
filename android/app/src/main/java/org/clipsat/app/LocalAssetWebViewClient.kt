@@ -60,7 +60,9 @@ class LocalAssetWebViewClient(
             } else if (clean.endsWith("/")) {
                 clean += "index.html"
             }
-            val candidatePaths = if (clean.contains(".")) {
+            val candidatePaths = if (clean.endsWith(".mp3", ignoreCase = true)) {
+                listOf("www/$clean", "www/${clean.dropLast(4)}.m4a")
+            } else if (clean.contains(".")) {
                 listOf("www/$clean")
             } else {
                 listOf("www/$clean/index.html", "www/$clean.html", "www/$clean")
