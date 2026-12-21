@@ -61,7 +61,7 @@
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
     pgatv: 'PGAT Verbal & Critical Reasoning',
-    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal', sat: 'Digital SAT Math', satrw: 'Digital SAT Reading & Writing', acter: 'ACT English & Reading', estlw: 'EST I Literacy (Reading & Writing)',
+    precalc: 'Pre-Calculus', qudrat: 'GAT Qudrat (قدرات كمي)', qudratv: 'GAT Qudrat Verbal', step: 'STEP — English Proficiency (Qiyas)', sat: 'Digital SAT Math', satrw: 'Digital SAT Reading & Writing', acter: 'ACT English & Reading', estlw: 'EST I Literacy (Reading & Writing)',
     tahsili: 'SAAT Tahsili Math (تحصيلي رياضيات)', tahphys: 'SAAT Physics (تحصيلي فيزياء)', tahchem: 'SAAT Chemistry (تحصيلي كيمياء)', tahbio: 'SAAT Biology (تحصيلي أحياء)'
   };
 
@@ -96,7 +96,7 @@
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
     pgat: 'اختبار القدرات العامة للجامعيين (قياس · PGAT)',
     pgatv: 'قدرات الجامعيين — القسم اللفظي والتفكير النقدي (قياس)',
-    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', sat: 'السات الرقمي Digital SAT Math', satrw: 'SAT الرقمي — القراءة والكتابة', acter: 'ACT الإنجليزية والقراءة', estlw: 'EST I — القراءة والكتابة (Literacy)',
+    precalc: 'الرياضيات التمهيدية والتحليلية', qudrat: 'اختبار القدرات العامة (قياس كمي)', qudratv: 'القدرات العامة — القسم اللفظي (قياس)', step: 'اختبار كفايات اللغة الإنجليزية STEP (قياس)', sat: 'السات الرقمي Digital SAT Math', satrw: 'SAT الرقمي — القراءة والكتابة', acter: 'ACT الإنجليزية والقراءة', estlw: 'EST I — القراءة والكتابة (Literacy)',
     tahsili: 'اختبار التحصيلي — الرياضيات (قياس)', tahphys: 'التحصيلي العلمي — الفيزياء (قياس)', tahchem: 'التحصيلي العلمي — الكيمياء (قياس)', tahbio: 'التحصيلي العلمي — الأحياء (قياس)'
   };
 
@@ -140,6 +140,12 @@
       { domain: /completion|إكمال/i, title: 'Sentence Completion', titleAr: 'إكمال الجمل والروابط المنطقية', url: '/qudratv/?ch=qudv-completion', ix: 'Clause Polarity Explorer' },
       { domain: /context|سياقي|odd|شاذة/i, title: 'Contextual Error & Odd-One-Out', titleAr: 'الخطأ السياقي والمفردة الشاذة', url: '/qudratv/?ch=qudv-context-error', ix: 'Antonym Healing Explorer' },
       { domain: /reading|مقروء|centur|قرون|review/i, title: 'Reading Comprehension & Centuries', titleAr: 'استيعاب المقروء والقرون الهجرية', url: '/qudratv/?ch=qudv-reading-comp', ix: 'Century & Reading Scope' }
+    ],
+    step: [
+      { domain: /reading|blueprint|strategy/i, title: 'STEP Reading Comprehension (40%)', titleAr: 'استيعاب المقروء (٤٠٪)', url: '/step/?ch=step-reading-main', ix: 'Macro-Scope & Vocab Lab' },
+      { domain: /structure|grammar/i, title: 'STEP Structure & Grammar (30%)', titleAr: 'التراكيب النحوية (٣٠٪)', url: '/step/?ch=step-grammar-verbs', ix: 'Tense Timeline & Clause Stripper' },
+      { domain: /listening/i, title: 'STEP Listening Comprehension (20%)', titleAr: 'فهم المسموع (٢٠٪)', url: '/step/?ch=step-listening-dialog', ix: 'Idiom Decoder & Signpost Lab' },
+      { domain: /compositional|analysis|writing/i, title: 'STEP Compositional Analysis (10%)', titleAr: 'التحليل الكتابي (١٠٪)', url: '/step/?ch=step-comp-analysis', ix: 'Punctuation & Unity Lab' }
     ],
     pgatv: [
       { domain: /analog|completion|إكمال|تناظر/i, title: 'Graduate Analogies & Completion', titleAr: 'التناظر الأكاديمي وإكمال الجمل الفكرية', url: '/pgatv/?ch=pgatv-analogies', ix: 'Epistemic Bridge Explorer' },
@@ -836,6 +842,11 @@
       var secScale = Math.min(90, Math.max(60, Math.round(60 + (pct / 100) * 30)));
       var secLbl = trackId === 'gmatdi' ? 'GMAT DI' : (trackId === 'gmatvr' ? 'GMAT VR' : 'GMAT QR');
       return secScale + ' / 90 (' + secLbl + ' Scale)';
+    }
+    if (trackId === 'step') {
+      var stScore = Math.max(25, Math.min(100, Math.round(pct)));
+      var stCefr = stScore >= 83 ? 'CEFR C1' : (stScore >= 68 ? 'CEFR B2' : (stScore >= 52 ? 'CEFR B1' : 'CEFR A2'));
+      return stScore + ' / 100 (' + stCefr + ' · Qiyas STEP)';
     }
     if (trackId === 'qudrat' || trackId === 'qudratv' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat' || trackId === 'pgatv' || trackId === 'gaten') {
       var qScore = Math.round(55 + (pct / 100) * 44);

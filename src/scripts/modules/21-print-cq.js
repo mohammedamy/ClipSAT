@@ -14,7 +14,7 @@
     gmat: 'GMAT Focus Quantitative Reasoning', gmatdi: 'GMAT Focus Data Insights', gmatvr: 'GMAT Focus Verbal Reasoning',
     qudrat: 'GAT Qudrat Quantitative', qudratv: 'GAT Qudrat Verbal',
     tahsili: 'SAAT Tahsili Math', tahphys: 'SAAT Tahsili Physics', tahchem: 'SAAT Tahsili Chemistry', tahbio: 'SAAT Tahsili Biology',
-    pgat: 'Post-Graduate Qudrat (PGAT)', pgatv: 'Post-Graduate Qudrat Verbal', gaten: 'English GAT & SAAT',
+    pgat: 'Post-Graduate Qudrat (PGAT)', pgatv: 'Post-Graduate Qudrat Verbal', step: 'STEP — English Proficiency (Qiyas)', gaten: 'English GAT & SAAT',
     apab: 'AP Calculus AB', apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     apchem: 'AP Chemistry', apbio: 'AP Biology', apphys1: 'AP Physics 1', apphys2: 'AP Physics 2',
     apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism',

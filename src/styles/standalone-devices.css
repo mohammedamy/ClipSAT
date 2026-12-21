@@ -608,6 +608,7 @@ html.device-tv .wb-fab,
 html.device-tv #moreWhiteboardBtn,
 html.device-tv [onclick*="toggleWhiteboard"],
 html.device-tv .cs-sfrq-scratch-wrap,
+html.device-tv .cs-sfrq-scratch-btn,
 html.device-tv #cbt-scratchpad-btn,
 html.device-tv .tg-print,
 html.device-tv .cq-print-btn,
@@ -1932,6 +1933,7 @@ html.standalone-android #mock-exam-header {
   color: #ffffff !important;
   border-bottom: 1px solid rgba(216, 180, 254, 0.25) !important;
   box-shadow: 0 4px 16px rgba(7, 2, 20, 0.42) !important;
+  overflow: visible !important;
   z-index: 20 !important;
 }
 html.standalone-android #mock-exam-title {
@@ -2013,6 +2015,7 @@ html.standalone-android #mock-exam-header .mock-tools-wrap {
   align-items: center !important;
   gap: 4px !important;
   flex-shrink: 0 !important;
+  overflow: visible !important;
 }
 html.standalone-android .cbt-and-icon-btn {
   min-width: 34px !important;
@@ -2050,22 +2053,23 @@ html.standalone-android .cbt-more-wrap {
 }
 html.standalone-android .cbt-more-menu {
   display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  inset-inline-end: 0;
-  min-width: 196px;
+  position: fixed !important;
+  top: 48px;
+  inset-inline-end: 10px;
+  min-width: 210px;
+  max-width: min(290px, calc(100vw - 16px));
   padding: 6px;
   border-radius: 14px;
   background: #240a4f;
   color: #f8fafc;
-  border: 1.5px solid rgba(192, 132, 252, 0.52);
-  box-shadow: 0 16px 36px rgba(6, 2, 18, 0.65);
-  z-index: 60;
+  border: 1.5px solid rgba(192, 132, 252, 0.58);
+  box-shadow: 0 18px 42px rgba(6, 2, 18, 0.78);
+  z-index: 98500 !important;
   flex-direction: column;
   gap: 4px;
 }
 html.standalone-android .cbt-more-menu.show {
-  display: flex;
+  display: flex !important;
 }
 html.standalone-android .cbt-more-item {
   width: 100%;
@@ -2131,9 +2135,19 @@ html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body {
   box-sizing: border-box !important;
   background: transparent !important;
 }
-html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body:has(.mock-q.cbt-allow-y-scroll) {
+html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body:has(.mock-q.cbt-allow-y-scroll),
+html.standalone-android #mock-exam-overlay.cbt-active-q.cbt-body-scroll #mock-exam-body {
   overflow-y: auto !important;
+  overflow-x: hidden !important;
   justify-content: flex-start !important;
+  -webkit-overflow-scrolling: touch;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
+  max-height: none !important;
+  overflow: visible !important;
+  justify-content: flex-start !important;
+  margin-top: 4px !important;
+  margin-bottom: 12px !important;
 }
 /* Review & Results screens scroll vertically as normal */
 html.standalone-android #mock-exam-overlay.cbt-review-mode #mock-exam-body,
@@ -2432,8 +2446,11 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-qc-box {
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list {
   display: flex !important;
   flex-direction: column !important;
-  gap: 7px !important;
+  gap: 8px !important;
   width: 100% !important;
+  padding: 4px 6px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-grid-2x2,
 html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 {
@@ -2451,18 +2468,22 @@ html.standalone-android.device-tv #mock-exam-overlay.cbt-active-q .mock-choices-
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-wrap {
   min-width: 0 !important;
   width: 100% !important;
+  overflow: visible !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-row {
-  padding: 9px 13px !important;
+  padding: 10px 14px !important;
   min-height: 44px !important;
+  height: auto !important;
   gap: 10px !important;
-  border-radius: 16px !important;
+  border-radius: 14px !important;
   font-size: 0.95rem !important;
-  line-height: 1.38 !important;
+  line-height: 1.44 !important;
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 0 !important;
-  overflow-wrap: break-word !important;
+  overflow: visible !important;
+  align-items: center !important;
+  overflow-wrap: anywhere !important;
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-row input[type="radio"] {
   position: absolute !important;
@@ -2483,13 +2504,18 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-let {
     padding: 0 !important;
     border-radius: 14px !important;
     gap: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+    height: auto !important;
   }
   html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-let {
     width: 48px !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: 44px !important;
+    align-self: stretch !important;
     border-radius: 0 !important;
+    border-start-start-radius: 12px !important;
+    border-end-start-radius: 12px !important;
     font-size: 1.08rem !important;
   }
   html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choices-list.cbt-choices-wide-2x2 .mock-choice-text {
@@ -2501,7 +2527,62 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-let {
 }
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-choice-text {
   min-width: 0 !important;
-  overflow-wrap: break-word !important;
+  flex: 1 1 0% !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+/* TV D-Pad CBT Choice Focus: never scale-clip or tear selected choice cards */
+html.device-tv #mock-exam-overlay .mock-choice-row.tv-focused,
+html.device-tv #mock-exam-overlay .mock-choice-row.is-selected,
+html.device-tv #mock-exam-overlay .mock-choice-row.is-selected.tv-focused {
+  transform: none !important;
+}
+html.device-tv #mock-exam-overlay .mock-choice-row.tv-focused {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.28) !important;
+}
+html.device-tv #mock-exam-overlay .mock-choice-row.is-selected.tv-focused {
+  border-color: #22d3ee !important;
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.34) !important;
+}
+html.device-tv #mock-exam-overlay .cbt-more-item.tv-focused {
+  transform: none !important;
+  background: rgba(168, 85, 247, 0.35) !important;
+  outline: 2px solid #38bdf8 !important;
+  outline-offset: 1px !important;
+}
+html.device-tv #mock-exam-overlay .cs-sfrq-part-tab.tv-focused,
+html.device-tv #mock-exam-overlay .cs-sfrq-step-btn.tv-focused {
+  transform: none !important;
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px !important;
+}
+html.device-tv #mock-exam-overlay.cbt-active-q .mock-q.cbt-has-sfrq {
+  padding: 14px 20px !important;
+}
+html.device-tv #mock-exam-overlay.cbt-active-q .cs-sfrq-widget {
+  padding: 10px 12px !important;
+  gap: 7px !important;
+}
+html.device-tv #mock-exam-overlay.cbt-active-q .cs-sfrq-part {
+  padding: 8px 10px !important;
+}
+html.device-mobile #mock-exam-overlay.cbt-active-q .cs-sfrq-widget {
+  padding: 9px 10px !important;
+  gap: 7px !important;
+}
+html.device-mobile #mock-exam-overlay.cbt-active-q .cs-sfrq-part {
+  padding: 8px 10px !important;
+}
+html.device-mobile #mock-exam-overlay.cbt-active-q .cs-sfrq-part-tab {
+  padding: 5px 9px !important;
+  min-height: 32px !important;
+  font-size: 0.78rem !important;
 }
 
 /* SPR input compact */

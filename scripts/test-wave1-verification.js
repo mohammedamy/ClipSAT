@@ -113,7 +113,7 @@ console.log('Running Wave 1 Verification Suite (WP-10 through WP-20)...');
 
   const bankDir = path.join(ROOT, 'bank-data');
   const bankFiles = fs.readdirSync(bankDir).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(bankFiles.length, 55, `WP-14: Expected 55 bank-data/*.json files, found ${bankFiles.length}`);
+  assert.strictEqual(bankFiles.length, 56, `WP-14: Expected 56 bank-data/*.json files, found ${bankFiles.length}`);
 
   const seenIds = new Set();
   const trackStems = {};
@@ -192,6 +192,10 @@ console.log('Running Wave 1 Verification Suite (WP-10 through WP-20)...');
     ['satrw', 'acter'],
     ['satrw', 'estlw'],
     ['acter', 'estlw'],
+    ['step', 'satrw'],
+    ['step', 'acter'],
+    ['step', 'estlw'],
+    ['step', 'gaten'],
     ['gmatdi', 'gmat'],
     ['gmatvr', 'gmat'],
     ['est2phys', 'act2phys'],
@@ -226,7 +230,7 @@ console.log('Running Wave 1 Verification Suite (WP-10 through WP-20)...');
     'WP-18: 02c-figures.js must not silently inject dummy {a:1, b:1, c:0, C:0, k:1} parameters'
   );
 
-  console.log(`  ✓ WP-14/15/16/18: All 55 banks (${seenIds.size.toLocaleString()} items) pass Schema v2, chi² < 4.0, < 5% overlap & >= 25 figures/bank`);
+  console.log(`  ✓ WP-14/15/16/18: All 56 banks (${seenIds.size.toLocaleString()} items) pass Schema v2, chi² < 4.0, < 5% overlap & >= 25 figures/bank`);
 }
 
 // ── WP-19: Worksheets (>= 25 Qs, 0 dups), 768/768 PDFs >= 35 KB & Downloads Cleanup

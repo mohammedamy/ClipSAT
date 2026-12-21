@@ -1,5 +1,5 @@
-/* qudratv/pgatv/satrw/acter/estlw are monolingual-toggleable: render Arabic OR English only (never both stacked) */
-function _isVerbalMono(v){ return v==='qudratv'||v==='pgatv'||v==='satrw'||v==='acter'||v==='estlw'; }
+/* qudratv/pgatv/satrw/acter/estlw/step are monolingual-toggleable: render Arabic OR English only (never both stacked) */
+function _isVerbalMono(v){ return v==='qudratv'||v==='pgatv'||v==='satrw'||v==='acter'||v==='estlw'||v==='step'; }
 function _verbalLang(){
   var l=''; try{ l=localStorage.getItem('clipsat_exam_lang')||''; }catch(e){}
   if(l==='ar'||l==='en') return l;
@@ -1034,6 +1034,45 @@ function _monoWrap(ar,en){
       logo:'EST Lit II',org:'EST Board',
       instructions:['44 Writing editing items covering Expression, Conciseness, Subject Concord & Punctuation (35 min).'],
       sections:[{title:'Literacy II Writing (44 Q)',time:'35 min',domains:['Literacy II — Expression & Transitions','Literacy II — Grammar & Usage','Literacy II — Punctuation & Boundaries'],parts:[{label:'',q:44,time:'35 min',calc:false,type:'mcq'}]}]},
+
+    step:{
+      title:'ETEC / Qiyas STEP — Full 100-Question Simulation (165 min)',totalTime:'165 min',bankId:'step',
+      logo:'STEP · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · كفايات اللغة الإنجليزية)',
+      instructions:[
+        '100 multiple-choice items across 4 official ETEC STEP sections (165 minutes / 2h 45m total): Reading 40%, Structure 30%, Listening 20%, Compositional Analysis 10%.',
+        'No calculator, no live speaking interview, and zero negative marking — answer every single item.',
+        'Score Scale 0–100 (CEFR A2: 40–51 · B1: 52–67 · B2: 68–82 · C1: 83–100; official validity 3 years).'],
+      sections:[
+        {title:'Section 1 · Reading Comprehension (40 Qs · 40%)',time:'68 min',domains:['Reading Comprehension','STEP Exam Strategy & Blueprint'],parts:[{label:'',q:40,time:'68 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Structure & Grammar (30 Qs · 30%)',time:'37 min',domains:['Structure & Grammar'],parts:[{label:'',q:30,time:'37 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Listening Comprehension (20 Qs · 20%)',time:'30 min',domains:['Listening Comprehension'],parts:[{label:'',q:20,time:'30 min',calc:false,type:'mcq'}]},
+        {title:'Section 4 · Compositional Analysis (10 Qs · 10%)',time:'30 min',domains:['Compositional Analysis'],parts:[{label:'',q:10,time:'30 min',calc:false,type:'mcq'}]}]},
+    'ETEC / Qiyas STEP — Full 100-Question Simulation (165 min)':{
+      title:'ETEC / Qiyas STEP — Full 100-Question Simulation (165 min)',totalTime:'165 min',bankId:'step',
+      logo:'STEP · قياس',org:'Education & Training Evaluation Commission (ETEC / Qiyas · كفايات اللغة الإنجليزية)',
+      instructions:['100 official-weight STEP items (165 min): Reading 40%, Grammar 30%, Listening 20%, Comp Analysis 10%. Zero guessing penalty.'],
+      sections:[
+        {title:'Section 1 · Reading Comprehension (40 Q)',time:'68 min',domains:['Reading Comprehension','STEP Exam Strategy & Blueprint'],parts:[{label:'',q:40,time:'68 min',calc:false,type:'mcq'}]},
+        {title:'Section 2 · Structure & Grammar (30 Q)',time:'37 min',domains:['Structure & Grammar'],parts:[{label:'',q:30,time:'37 min',calc:false,type:'mcq'}]},
+        {title:'Section 3 · Listening Comprehension (20 Q)',time:'30 min',domains:['Listening Comprehension'],parts:[{label:'',q:20,time:'30 min',calc:false,type:'mcq'}]},
+        {title:'Section 4 · Compositional Analysis (10 Q)',time:'30 min',domains:['Compositional Analysis'],parts:[{label:'',q:10,time:'30 min',calc:false,type:'mcq'}]}]},
+    'STEP Reading Comprehension Intensive (40 Q · 65 min)':{
+      title:'STEP Reading Comprehension Intensive (40 Q · 65 min)',totalTime:'65 min',bankId:'step',
+      logo:'STEP Read',org:'ETEC / Qiyas STEP',
+      instructions:['40 Reading Comprehension items (Main Idea, Details, Vocab-in-Context, Referents & Data Tables) — 65 minutes.'],
+      sections:[{title:'Reading Comprehension (40 Q)',time:'65 min',domains:['Reading Comprehension'],parts:[{label:'',q:40,time:'65 min',calc:false,type:'mcq'}]}]},
+    'STEP Structure & Grammar Drill (30 Q · 35 min)':{
+      title:'STEP Structure & Grammar Drill (30 Q · 35 min)',totalTime:'35 min',bankId:'step',
+      logo:'STEP Gram',org:'ETEC / Qiyas STEP',
+      instructions:['30 Structure & Grammar items (Verb Tenses, Conditionals, Passive, Clauses & Prepositions) — 35 minutes.'],
+      sections:[{title:'Structure & Grammar (30 Q)',time:'35 min',domains:['Structure & Grammar'],parts:[{label:'',q:30,time:'35 min',calc:false,type:'mcq'}]}]},
+    'STEP Listening & Compositional Analysis Sprint (30 Q · 40 min)':{
+      title:'STEP Listening & Compositional Analysis Sprint (30 Q · 40 min)',totalTime:'40 min',bankId:'step',
+      logo:'STEP List+Comp',org:'ETEC / Qiyas STEP',
+      instructions:['20 Listening Comprehension items (with Audio Playback) + 10 Compositional Analysis editing items — 40 minutes.'],
+      sections:[
+        {title:'Listening Comprehension (20 Q)',time:'25 min',domains:['Listening Comprehension'],parts:[{label:'',q:20,time:'25 min',calc:false,type:'mcq'}]},
+        {title:'Compositional Analysis (10 Q)',time:'15 min',domains:['Compositional Analysis'],parts:[{label:'',q:10,time:'15 min',calc:false,type:'mcq'}]}]},
 
     'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation':{
       title:'Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation',totalTime:'40 min',

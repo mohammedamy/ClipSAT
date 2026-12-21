@@ -31,7 +31,7 @@ function stripProtected(s) {
 
 function testBanksWave6() {
   const files = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(files.length, 55, 'Expected 55 question banks');
+  assert.strictEqual(files.length, 56, 'Expected 56 question banks');
 
   let totalItems = 0;
   let mismatches = 0;
@@ -43,7 +43,7 @@ function testBanksWave6() {
   let sampleAct0093 = null;
   let sampleAct2061 = null;
 
-const WAVE6_PRIORITY_BANKS = new Set(['olympiad.json', 'act.json', 'act2.json', 'act2l2.json', 'edexcel.json', 'addmath.json', 'algebra.json', 'alg2.json', 'precalc.json', 'pgat.json', 'qudratv.json', 'pgatv.json', 'tahphys.json', 'tahchem.json', 'tahbio.json', 'satrw.json', 'acter.json', 'estlw.json']);
+const WAVE6_PRIORITY_BANKS = new Set(['olympiad.json', 'act.json', 'act2.json', 'act2l2.json', 'edexcel.json', 'addmath.json', 'algebra.json', 'alg2.json', 'precalc.json', 'pgat.json', 'qudratv.json', 'pgatv.json', 'tahphys.json', 'tahchem.json', 'tahbio.json', 'satrw.json', 'acter.json', 'estlw.json', 'step.json']);
 
   for (const f of files) {
     const bank = JSON.parse(fs.readFileSync(path.join(BANK_DIR, f), 'utf8'));

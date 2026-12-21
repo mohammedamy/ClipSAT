@@ -311,6 +311,7 @@
         ['satrw', ar ? 'SAT القراءة والكتابة' : 'Digital SAT R&W'],
         ['act', ar ? 'ACT الرياضيات' : 'ACT Math'],
         ['qudrat', ar ? 'القدرات العامة' : 'GAT Qudrat'],
+        ['step', ar ? 'كفايات الإنجليزية STEP' : 'Qiyas STEP English'],
         ['tahsili', ar ? 'التحصيلي رياضيات' : 'SAAT Tahsili'],
         ['igcse', 'IGCSE 0580'],
         ['apab', 'AP Calculus AB'],
@@ -399,7 +400,7 @@
       '      <div class="cs-qm-field"><div id="cs-qm-timer-lbl" class="cs-qm-lbl"></div><div id="cs-qm-timer-pills" class="cs-qm-pills"></div></div>',
       '      <div class="cs-qm-setup-ctas">',
       '        <button type="button" id="cs-qm-start-btn" class="btn primary cs-qm-cta-primary"></button>',
-      '        <button type="button" id="cs-qm-cbt-btn" class="btn cs-qm-cta-cbt"></button>',
+      '        <button type="button" id="cs-qm-cbt-btn" class="btn cs-qm-cta-cbt" hidden></button>',
       '      </div>',
       '    </div>',
       '    <div id="cs-qm-stage" class="cs-qm-stage" hidden>',
@@ -444,7 +445,7 @@
       else window.print();
     });
     modal.querySelector('#cs-qm-start-btn').addEventListener('click', function () {
-      _startModalQuiz(false);
+      _startModalQuiz(true);
     });
     modal.querySelector('#cs-qm-cbt-btn').addEventListener('click', function () {
       _startModalQuiz(true);
@@ -511,8 +512,12 @@
     modal.querySelector('#cs-qm-count-lbl').textContent = ar ? 'عدد الأسئلة' : 'Question Count';
     modal.querySelector('#cs-qm-diff-lbl').textContent = ar ? 'مستوى الصعوبة' : 'Difficulty';
     modal.querySelector('#cs-qm-timer-lbl').textContent = ar ? 'المؤقت' : 'Timer';
-    modal.querySelector('#cs-qm-start-btn').textContent = ar ? '🚀 ابدأ الاختبار' : '🚀 Start Quiz';
-    modal.querySelector('#cs-qm-cbt-btn').textContent = ar ? '💻 افتح في محاكي CBT الكامل' : '💻 Open in Full CBT Arena';
+    modal.querySelector('#cs-qm-start-btn').textContent = ar ? '🚀 ابدأ الاختبار (CBT)' : '🚀 Start CBT Quiz';
+    var cbtAltBtn = modal.querySelector('#cs-qm-cbt-btn');
+    if (cbtAltBtn) {
+      cbtAltBtn.textContent = ar ? '💻 افتح في محاكي CBT الكامل' : '💻 Open in Full CBT Arena';
+      cbtAltBtn.hidden = true;
+    }
     modal.querySelector('#cs-qm-back-setup').textContent = ar ? '⚙ الإعداد' : '⚙ Setup';
     modal.querySelector('#cs-qm-back-setup').setAttribute('aria-label', ar ? 'العودة لإعداد الاختبار' : 'Quiz setup');
     modal.querySelector('#cs-qm-calc-btn').title = ar ? 'الآلة الحاسبة' : 'Calculator';
@@ -796,23 +801,48 @@
 
   document.addEventListener('clipsat:quiz-ready', function (ev) {
     if (!ev || !ev.detail) return;
-    var regId = _injectCBTLaunchButton(ev.detail);
-    if (_qmEl && ev.detail.outEl && ev.detail.outEl.id === 'cs-qm-out') {
+    var detail = ev.detail;
+    var regId = _injectCBTLaunchButton(detail);
+    var isTeacherWeb = !window.STANDALONE_ANDROID && Boolean(document.body && document.body.classList.contains('tm-on'));
+    if (_qmEl && detail.outEl && detail.outEl.id === 'cs-qm-out') {
       _qmState.lastRegId = regId;
-      if (_qmState.pendingCBT && regId >= 0) {
-        _qmState.pendingCBT = false;
+      _qmState.pendingCBT = false;
+      if (regId >= 0) {
+        detail.outEl.innerHTML = '';
         window.closeChapterQuizModal();
         window.csLaunchRegisteredCBT(regId);
         return;
       }
       _qmState.curQ = 0;
       _syncModalScoreAndSummary();
-      setTimeout(function () {
-        var firstOpt = _qmEl.querySelector('#cs-qm-out .cq-item.is-qm-cur .cq-opt');
-        if (firstOpt && document.documentElement && document.documentElement.classList.contains('device-tv')) {
-          firstOpt.focus();
-        }
-      }, 60);
+      return;
+    }
+    var src = String(detail.source || '');
+    var isGeneratedQuiz = src === 'genChapterQuiz' || src === 'genTest-bank' || src === 'genTest-legacy' || src === 'genTest-ai';
+    if (isGeneratedQuiz && !isTeacherWeb && regId >= 0) {
+      if (detail.outEl) {
+        var ar = _isArTm();
+        var count = Array.isArray(detail.questions) ? detail.questions.length : 0;
+        detail.outEl.innerHTML = '';
+        var bar = document.createElement('div');
+        bar.className = 'cs-cbt-launched-bar no-print';
+        var msg = document.createElement('span');
+        msg.className = 'cs-cbt-launched-msg';
+        msg.textContent = ar
+          ? ('💻 تم فتح الاختبار في محاكي CBT (' + count + ' أسئلة)')
+          : ('💻 Quiz opened in CBT Mode (' + count + ' questions)');
+        var reopen = document.createElement('button');
+        reopen.type = 'button';
+        reopen.className = 'cs-open-cbt-btn';
+        reopen.textContent = ar ? 'إعادة فتح CBT' : 'Reopen CBT';
+        reopen.addEventListener('click', function () {
+          window.csLaunchRegisteredCBT(regId);
+        });
+        bar.appendChild(msg);
+        bar.appendChild(reopen);
+        detail.outEl.appendChild(bar);
+      }
+      window.csLaunchRegisteredCBT(regId);
     }
   });
 

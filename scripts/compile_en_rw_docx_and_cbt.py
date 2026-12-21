@@ -59,6 +59,17 @@ RW_TRACK_META = {
         "examsSub": "Model Tests 1–20 (22 Reading + 18 Writing Qs · 45 min each)",
         "examsSubAr": "النماذج 1–20 (22 سؤال قراءة + 18 سؤال كتابة · 45 دقيقة)",
     },
+    "step": {
+        "prefix": "STEP",
+        "prepTitle": "ETEC / Qiyas STEP — Complete Preparation Book (200 Qs)",
+        "prepTitleAr": "كفايات اللغة الإنجليزية STEP (قياس) — كتاب التأسيس والشرح الكامل (200 سؤال)",
+        "prepSub": "8 chapters covering Reading (40%), Grammar (30%), Listening (20%), Comp Analysis (10%) + 200 Qs",
+        "prepSubAr": "8 فصول تغطي القراءة والتراكيب والاستماع والتحليل الكتابي مع 200 سؤال تدريبي",
+        "examsTitle": "ETEC / Qiyas STEP — 20 Timed Practice Exams (800 Qs)",
+        "examsTitleAr": "كفايات اللغة الإنجليزية STEP (قياس) — 20 اختباراً موقّتاً (800 سؤال)",
+        "examsSub": "Model Tests 1–20 (16 Reading · 12 Grammar · 8 Listening · 4 Comp · 65 min each)",
+        "examsSubAr": "النماذج 1–20 بأوزان قياس الرسمية 40/30/20/10 (40 سؤالاً · 65 دقيقة لكل نموذج)",
+    },
 }
 
 
@@ -92,7 +103,16 @@ def main():
     media_bytes = {}
     png_cache = {}
 
+    only_tracks = None
+    for idx, arg in enumerate(sys.argv[1:]):
+        if arg.startswith("--track="):
+            only_tracks = set(arg.split("=", 1)[1].split(","))
+        elif arg == "--track" and idx + 2 < len(sys.argv):
+            only_tracks = set(sys.argv[idx + 2].split(","))
+
     for track, meta in RW_TRACK_META.items():
+        if only_tracks and track not in only_tracks:
+            continue
         data = json.load(open(os.path.join(TMP_DIR, f"{track}.json"), "r", encoding="utf-8"))
         fig_map = data["figMap"]
         for _fk, _fv in fig_map.items():

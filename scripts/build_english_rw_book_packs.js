@@ -65,6 +65,23 @@ const TRACK_CONFIGS = {
     sec1Tag: 'Part 1 · Literacy I Reading & Quantitative Evidence (22 Qs · 25 min)',
     sec2Tag: 'Part 2 · Literacy II Expression, Conventions & Punctuation (18 Qs · 20 min)',
   },
+  step: {
+    prefix: 'STEP',
+    brandTitle: 'ETEC / Qiyas STEP — English Proficiency',
+    prepSub: 'Complete Qiyas STEP Preparation Textbook (Scale 0–100 · CEFR A2–C1)',
+    prepSub2: '8 Chapters · Reading (40%), Structure (30%), Listening (20%), Comp Analysis (10%) & 200 Unique Qs',
+    examsSub: 'Twenty Timed STEP Official-Weight Simulation Papers (40 Qs · 65 min each)',
+    examsSub2: '800 Unique Bank Questions · 16 Reading + 12 Grammar + 8 Listening + 4 Comp Analysis per Test',
+    calcNote: 'No Calculator — Exact 40/30/20/10 ETEC STEP Blueprint (zero negative marking, 0–100 composite scale).',
+    minutesPerExam: 65,
+    qPerExam: 40,
+    multiSplits: [
+      { domains: ['Reading Comprehension', 'STEP Exam Strategy & Blueprint'], count: 16, tag: 'Part 1 · Reading Comprehension (16 Qs · 26 min)' },
+      { domains: ['Structure & Grammar'], count: 12, tag: 'Part 2 · Structure & Grammar (12 Qs · 16 min)' },
+      { domains: ['Listening Comprehension'], count: 8, tag: 'Part 3 · Listening Comprehension Scripts (8 Qs · 14 min)' },
+      { domains: ['Compositional Analysis'], count: 4, tag: 'Part 4 · Compositional Analysis (4 Qs · 9 min)' },
+    ],
+  },
 };
 
 function escHtml(s) {
@@ -260,7 +277,38 @@ function buildExamsBook(track, cfg, figMap, remainingPool) {
   };
 
   const exams = [];
-  if (cfg.splitTagField) {
+  if (Array.isArray(cfg.multiSplits) && cfg.multiSplits.length) {
+    const rings = cfg.multiSplits.map((sp) => {
+      const domSet = new Set(sp.domains);
+      return { sp, ring: stridePerm(remainingPool.filter((q) => domSet.has(q.domain))) };
+    });
+    for (let m = 1; m <= nExams; m++) {
+      let qsRaw = [];
+      for (const rObj of rings) {
+        qsRaw = qsRaw.concat(draw(rObj.ring, rObj.sp.count, rObj.sp.tag));
+      }
+      const qs = qsRaw.map((q) => ({
+        id: q.id,
+        domain: q.domain,
+        difficulty: q.difficulty,
+        sectionTag: q.sectionTag,
+        text: stripTagsToPlain(q.text),
+        choices: (q.choices || []).map(stripTagsToPlain),
+        answer: typeof q.answer === 'number' ? q.answer : 0,
+        sol: stripTagsToPlain(q.sol),
+        figId: q.figure ? registerFigure(q.figure, q.figure.title || q.figure.caption, figMap) : null,
+      }));
+      exams.push({
+        examNum: m,
+        title: `Model Test ${m}`,
+        minutes: cfg.minutesPerExam,
+        qCount: qs.length,
+        figCount: qs.filter((q) => q.figId).length,
+        intro: `${qs.length} questions (16 Reading · 12 Grammar · 8 Listening · 4 Comp Analysis — exact 40/30/20/10 STEP weights) · Suggested time: ${cfg.minutesPerExam} minutes.`,
+        questions: qs,
+      });
+    }
+  } else if (cfg.splitTagField) {
     const s1Set = new Set(cfg.sec1Prefix);
     const ring1 = stridePerm(remainingPool.filter((q) => s1Set.has(q.domain)));
     const ring2 = stridePerm(remainingPool.filter((q) => !s1Set.has(q.domain)));
@@ -460,8 +508,12 @@ async function main() {
   const SANDBOX_CHROMIUM = process.env.PLAYWRIGHT_CHROME_PATH || '/opt/pw-browsers/chromium';
   const browser = await chromium.launch(fs.existsSync(SANDBOX_CHROMIUM) ? { headless: true, executablePath: SANDBOX_CHROMIUM } : { headless: true });
 
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const onlySet = onlyArg ? new Set(onlyArg.slice(7).split(',').map((s) => s.trim()).filter(Boolean)) : null;
+
   try {
     for (const [track, cfg] of Object.entries(TRACK_CONFIGS)) {
+      if (onlySet && !onlySet.has(track)) continue;
       const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', track, '_meta.json'), 'utf8'));
       const pool = JSON.parse(fs.readFileSync(path.join(ROOT, 'bank-data', `${track}.json`), 'utf8')).pool || [];
       const figMap = {};

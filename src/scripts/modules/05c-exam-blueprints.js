@@ -275,6 +275,13 @@
         T('Information & Ideas (Central Ideas & Evidence)',26,'main idea summaries, textual quotation evidence, quantitative charts/tables and deductive completion',['Information and Ideas']),
         T('Standard English Conventions (Boundaries & Forms)',26,'clauses, semicolons, colons, nonessential modifiers, subject-verb concord, tense harmony and dangling participles',['Standard English Conventions']),
         T('Expression of Ideas (Transitions & Synthesis)',20,'contrast/causal/addition logical transitions and rhetorical note-to-goal synthesis',['Expression of Ideas'])]},
+    step:{source:'Saudi ETEC / Qiyas Standardized Test of English Proficiency (STEP — 100 MCQs, 165 min, Scale 0–100, CEFR A2–C1): Reading Comprehension (40%), Structure & Grammar (30%), Listening Comprehension (20%), and Compositional Analysis (10%). Zero negative marking; strictly No Calculator.',
+      difficulty:MIX, order:'mixed',
+      topics:[
+        T('Reading Comprehension (Main Idea, Details, Vocab, Referents & Tables)',40,'main idea, best title, author purpose, tone, vocabulary in context, pronoun referents, explicit details/EXCEPT and data tables',['Reading Comprehension','STEP Exam Strategy & Blueprint']),
+        T('Structure & Grammar (Verbs, Conditionals, Passive, Clauses & Prepositions)',30,'verb tenses, conditionals, passive voice, modals, causatives, subject-verb agreement, relative/noun clauses, gerunds/infinitives and inversion',['Structure & Grammar']),
+        T('Listening Comprehension (Short Dialogues, Announcements & Mini-Lectures)',20,'short everyday dialogues, idioms, pragmatic inference, announcements, schedule tables and academic mini-lectures',['Listening Comprehension']),
+        T('Compositional Analysis (Punctuation, Error ID, Transitions & Unity)',10,'punctuation, capitalization, bracketed error identification, sentence combining, transitions, paragraph ordering and unity deletion',['Compositional Analysis'])]},
     acter:{source:'ACT, Inc. Enhanced ACT English (50 Qs · 35 min) & ACT Reading (36 Qs · 40 min), 1–36 composite scale, zero penalty, no calculator: Sentence Structure/Punctuation/Style/Production + Key Ideas/Craft/Paired Synthesis.',
       difficulty:MIX, order:'mixed',
       topics:[
@@ -874,6 +881,10 @@
   B['ACT Reading 4-Passage Sprint (36 Q · 40 min)'] = B['acter'];
   B['EST I Literacy (Reading & Writing) — Full 96-Question Simulation'] = B['estlw'];
   B['EST Literacy I — Reading Section Simulation (52 Q · 65 min)'] = B['estlw'];
+  B['ETEC / Qiyas STEP — Full 100-Question Simulation (165 min)'] = B['step'];
+  B['STEP Reading Comprehension Intensive (40 Q · 65 min)'] = B['step'];
+  B['STEP Structure & Grammar Drill (30 Q · 35 min)'] = B['step'];
+  B['STEP Listening & Compositional Analysis Sprint (30 Q · 40 min)'] = B['step'];
   B['EST Literacy II — Writing & Editing Simulation (44 Q · 35 min)'] = B['estlw'];
   B['ETEC / Qiyas GAT Qudrat Verbal — Full Verbal Simulation'] = B['qudratv'];
   B['GAT Verbal Single CBT Section (24 Q · 25 min)'] = B['qudratv'];
@@ -988,6 +999,11 @@
     'enhanced act english & reading — combined 86-question simulation':'acter',
     'estlw':'estlw',
     'est i literacy (reading & writing) — full 96-question simulation':'estlw',
+    'step':'step',
+    'etec qiyas step full 100 question simulation 165 min':'step',
+    'step reading comprehension intensive 40 q 65 min':'step',
+    'step structure grammar drill 30 q 35 min':'step',
+    'step listening compositional analysis sprint 30 q 40 min':'step',
     'qudratv':'qudratv',
     'etec qiyas gat qudrat verbal full verbal simulation':'qudratv',
     'gat verbal single cbt section 24 q 25 min':'GAT Verbal Single CBT Section (24 Q · 25 min)',

@@ -35,7 +35,7 @@
   <div class="cs-exam-lang-ctrl" style="margin:12px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
     <span style="font-size:.85rem;font-weight:600;color:var(--text-2,#475569)">{{ bl.text({"en":"Exam Language","ar":"لغة الاختبار"}) }}:</span>
     <div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">
-      {% set _vm = (trackId in ['qudratv','pgatv','satrw','acter','estlw','gmatvr']) %}
+      {% set _vm = (trackId in ['qudratv','pgatv','satrw','acter','estlw','gmatvr','step']) %}
       <button type="button" class="cs-lt-btn{% if _vm and pageLocale == 'ar' %} active{% endif %}" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">🇸🇦 عربي فقط</button>
       <button type="button" class="cs-lt-btn{% if (_vm and pageLocale != 'ar') or (not _vm and pageLocale != 'ar' and trackId not in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat']) %} active{% endif %}" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">🇬🇧 English</button>
       {% if not _vm %}<button type="button" class="cs-lt-btn{% if pageLocale == 'ar' or trackId in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat'] %} active{% endif %}" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">🌐 ثنائي اللغة</button>{% endif %}

@@ -149,7 +149,7 @@
 
     function quizArea(domain) {
       /* Navigate to the chapter that covers this domain using SM */
-      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'gmat', 'gmatdi', 'gmatvr', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
+      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'gmat', 'gmatdi', 'gmatvr', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
       for (var i = 0; i < allViews.length; i++) {
         var map = window.SM && window.SM.get(allViews[i]); if (!map) continue;
         for (var j = 0; j < map.topics.length; j++) {
@@ -170,7 +170,7 @@
     if(!pool.length){ alert('No mistakes to review yet!'); return; }
     var _loc = window.CSItemLocale;
     var _isArMq = Boolean(_loc && _loc.isAr());
-    if (window.STANDALONE_ANDROID && typeof window.openCustomCBT === 'function') {
+    if (typeof window.openCustomCBT === 'function') {
       window.openCustomCBT({
         title: _isArMq ? ('مراجعة الأخطاء — ' + pool.length + ' أسئلة') : ('Mistake Review — ' + pool.length + ' Questions'),
         trackId: window.CLIPSAT_TRACK || 'sat',

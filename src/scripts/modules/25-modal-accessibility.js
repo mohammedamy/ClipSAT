@@ -88,6 +88,7 @@
         .filter(function(n){ return n.offsetParent!==null; });
     }
     function closeOverlay(){
+      if(id==='mock-exam-overlay'&&window.exitMockExam){ window.exitMockExam(); return; }
       if(id==='glossaryOverlay'&&window.closeGlossaryModal){ window.closeGlossaryModal(); return; }
       if(id==='formulaOverlay'&&window.closeFormulaModal){ window.closeFormulaModal(); return; }
       if(id==='flashcards-sidebar'&&window.CSGamify&&window.CSGamify.closeFlashcards){ window.CSGamify.closeFlashcards(); return; }

@@ -139,6 +139,27 @@
   }
 
   var _renderedQuestions = {};
+  var _activeParts = {};
+  var _showAllParts = {};
+
+  function _isPartAnswered(st, pIdx) {
+    if (!st || typeof st !== 'object') return false;
+    var val = st.partInputs && st.partInputs[pIdx];
+    if (val != null && String(val).trim().length > 0) return true;
+    var cc = st.checkedCriteria || {};
+    var prefix = pIdx + ':';
+    var keys = Object.keys(cc);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf(prefix) === 0 && cc[keys[i]]) return true;
+    }
+    return false;
+  }
+
+  function _notifyRefit() {
+    if (typeof root !== 'undefined' && typeof root.__csRefitCBT === 'function') {
+      try { root.__csRefitCBT(); } catch (_e) {}
+    }
+  }
 
   function renderCBTWidget(q, qIdx, savedState, opts) {
     _renderedQuestions[qIdx] = q;
@@ -151,25 +172,63 @@
     var cChecks = st.checkedCriteria || {};
     var totalM = computeTotalMarks(q);
     var isAr = (langMode === 'ar');
+    var multi = parts.length > 1;
+    var activeP = (typeof _activeParts[qIdx] === 'number' && _activeParts[qIdx] >= 0 && _activeParts[qIdx] < parts.length) ? _activeParts[qIdx] : 0;
+    _activeParts[qIdx] = activeP;
+    var showAll = Boolean(_showAllParts[qIdx]);
 
     var isAP = /^ap(ab|bc|pc|stats)\b/i.test(String(q.id || '')) || /\bAP\b/i.test(String(q.course || ''));
     var unitSing = isAr ? ' نقطة' : (isAP ? ' pt' : ' mark');
     var unitPlur = isAr ? ' نقاط' : (isAP ? ' pts' : ' marks');
     var calcPill = (typeof q.calc === 'boolean')
-      ? '<span style="font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:' + (q.calc ? '#ecfdf5;color:#065f46' : '#fef2f2;color:#991b1b') + '">'
-        + (q.calc ? (isAr ? '🖩 آلة حاسبة' : '🖩 Calculator') : (isAr ? '🚫 بدون حاسبة' : '🚫 No Calc')) + '</span>'
+      ? '<span class="cs-sfrq-calc-pill ' + (q.calc ? 'is-calc' : 'is-nocalc') + '">'
+        + (q.calc ? (isAr ? '🖩 آلة حاسبة' : '🖩 Calc') : (isAr ? '🚫 بدون حاسبة' : '🚫 No Calc')) + '</span>'
       : '';
-    var html = '<div class="cs-sfrq-widget" data-qidx="' + qIdx + '" data-total-marks="' + totalM + '" style="margin-top:12px;border:1.5px solid var(--border,#cbd5e1);border-radius:10px;padding:14px;background:var(--paper-2,#f8fafc)">';
-    html += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border,#e2e8f0)">'
-      + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:.82rem;font-weight:800;color:var(--indigo,#1e3e70);text-transform:uppercase;letter-spacing:.03em">'
-      + (q.type === 'proof' ? (isAr ? 'برهان رياضي مهيكل متعدد الأجزاء' : 'Structured Mathematical Proof') : (isAr ? 'سؤال مقالي مهيكل متعدد الفقرات' : 'Multi-Part Structured Question'))
+    var html = '<div class="cs-sfrq-widget' + (multi ? ' is-multi' : '') + (showAll ? ' is-all-parts' : '') + '" data-qidx="' + qIdx + '" data-total-marks="' + totalM + '" data-active-part="' + activeP + '">';
+    html += '<div class="cs-sfrq-hdr">'
+      + '<div class="cs-sfrq-hdr-left"><span class="cs-sfrq-title">'
+      + (q.type === 'proof' ? (isAr ? 'برهان مهيكل' : 'Structured Proof') : (isAr ? 'سؤال متعدد الفقرات' : 'Multi-Part Question'))
       + ' · [' + totalM + (totalM === 1 ? unitSing : unitPlur) + ']</span>' + calcPill + '</div>'
-      + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
-      + '<button type="button" class="cbt-nav-btn cs-sfrq-toggle-ms" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleRubric(' + qIdx + ')" style="padding:4px 10px;font-size:.76rem">'
-      + (isAr ? '📋 سلم التصحيح [M1/A1/B1]' : '📋 Self-Score Rubric [M1/A1/B1]') + '</button>'
-      + (root.STANDALONE_ANDROID ? '' : ('<button type="button" class="cbt-nav-btn cs-sfrq-ai-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.requestAIRubricCheck(' + qIdx + ')" style="padding:4px 10px;font-size:.76rem">' + (isAr ? '🤖 فحص بالذكاء الاصطناعي' : '🤖 AI Rubric Check') + '</button>'))
+      + '<div class="cs-sfrq-hdr-actions">'
+      + '<button type="button" class="cbt-nav-btn cs-sfrq-toggle-ms" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleRubric(' + qIdx + ')">'
+      + (isAr ? '📋 سلم التصحيح' : '📋 Rubric') + '</button>'
+      + '<button type="button" class="cbt-nav-btn cs-sfrq-scratch-btn" aria-expanded="false" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleScratchpad(' + qIdx + ')">'
+      + (isAr ? '✏️ مسودة' : '✏️ Scratchpad') + '</button>'
+      + (root.STANDALONE_ANDROID ? '' : ('<button type="button" class="cbt-nav-btn cs-sfrq-ai-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.requestAIRubricCheck(' + qIdx + ')">' + (isAr ? '🤖 فحص AI' : '🤖 AI Check') + '</button>'))
       + '</div></div>';
 
+    if (multi) {
+      html += '<div class="cs-sfrq-part-bar" role="tablist" aria-label="' + (isAr ? 'فقرات السؤال' : 'Question parts') + '">'
+        + '<div class="cs-sfrq-part-tabs">';
+      for (var ti = 0; ti < parts.length; ti++) {
+        var tPt = parts[ti];
+        var tLbl = escHtml(tPt.label || '(' + String.fromCharCode(97 + ti) + ')');
+        var tMarks = Number(tPt.marks) || 1;
+        var tAns = _isPartAnswered(st, ti);
+        var tAct = !showAll && ti === activeP;
+        html += '<button type="button" role="tab" class="cs-sfrq-part-tab' + (tAct ? ' is-active' : '') + (tAns ? ' is-answered' : '') + '" '
+          + 'data-qidx="' + qIdx + '" data-pidx="' + ti + '" aria-selected="' + (tAct ? 'true' : 'false') + '" '
+          + 'onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.selectPart(' + qIdx + ',' + ti + ')">'
+          + '<span class="cs-sfrq-tab-lbl">' + tLbl + '</span>'
+          + '<span class="cs-sfrq-tab-m">[' + tMarks + ']</span>'
+          + '<span class="cs-sfrq-tab-ok" aria-hidden="true">✓</span>'
+          + '</button>';
+      }
+      html += '</div>'
+        + '<div class="cs-sfrq-step-nav">'
+        + '<button type="button" class="cs-sfrq-step-btn cs-sfrq-prev-part" aria-label="' + (isAr ? 'الفقرة السابقة' : 'Previous part') + '" '
+        + (showAll || activeP <= 0 ? 'disabled ' : '')
+        + 'onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.stepPart(' + qIdx + ',-1)">' + (isAr ? '›' : '‹') + '</button>'
+        + '<button type="button" class="cs-sfrq-step-btn cs-sfrq-next-part" aria-label="' + (isAr ? 'الفقرة التالية' : 'Next part') + '" '
+        + (showAll || activeP >= parts.length - 1 ? 'disabled ' : '')
+        + 'onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.stepPart(' + qIdx + ',1)">' + (isAr ? '‹' : '›') + '</button>'
+        + '<button type="button" class="cs-sfrq-step-btn cs-sfrq-all-btn' + (showAll ? ' is-active' : '') + '" '
+        + 'aria-pressed="' + (showAll ? 'true' : 'false') + '" '
+        + 'onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleAllParts(' + qIdx + ')">' + (isAr ? 'الكل' : 'All') + '</button>'
+        + '</div></div>';
+    }
+
+    html += '<div class="cs-sfrq-parts-list">';
     for (var pi = 0; pi < parts.length; pi++) {
       var pt = parts[pi];
       var lbl = escHtml(pt.label || '(' + String.fromCharCode(97 + pi) + ')');
@@ -177,65 +236,66 @@
       var pPrompt = _pickText(pt.prompt || '', pt.prompt_ar || '', langMode);
       var curVal = pInputs[pi] != null ? String(pInputs[pi]) : '';
       var isProofInput = (pt.inputType === 'proof' || pt.inputType === 'text');
+      var isVisiblePart = !multi || showAll || pi === activeP;
 
-      html += '<div class="cs-sfrq-part" data-part-idx="' + pi + '" style="background:var(--paper,#fff);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:12px;margin-bottom:10px">'
-        + '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px">'
-        + '<div style="font-size:.96rem;line-height:1.6"><strong style="color:var(--indigo,#1e3e70);margin-inline-end:6px">' + lbl + '</strong>' + fmtFn(pPrompt) + '</div>'
-        + '<span style="font-size:.75rem;font-weight:700;color:#475569;white-space:nowrap">[' + pMarks + (pMarks === 1 ? (isAr ? ' درجة' : ' mark') : (isAr ? ' درجات' : ' marks')) + ']</span>'
+      html += '<div class="cs-sfrq-part' + (isVisiblePart ? ' is-active-part' : ' is-part-hidden') + '" data-part-idx="' + pi + '">'
+        + '<div class="cs-sfrq-part-head">'
+        + '<div class="cs-sfrq-part-prompt"><strong class="cs-sfrq-part-lbl">' + lbl + '</strong>' + fmtFn(pPrompt) + '</div>'
+        + '<span class="cs-sfrq-part-marks">[' + pMarks + (pMarks === 1 ? (isAr ? ' درجة' : ' mark') : (isAr ? ' درجات' : ' marks')) + ']</span>'
         + '</div>';
 
       if (isProofInput) {
-        html += '<textarea class="cs-sfrq-input" data-qidx="' + qIdx + '" data-pidx="' + pi + '" rows="2" '
+        html += '<textarea class="cs-sfrq-input is-area" data-qidx="' + qIdx + '" data-pidx="' + pi + '" rows="2" '
           + 'placeholder="' + (isAr ? 'اكتب خطوات الاستنتاج والنتيجة النهائية...' : 'Write your deductive step & final expression...') + '" '
-          + 'oninput="window.CSStructuredFRQ&&window.CSStructuredFRQ.onPartInput(' + qIdx + ',' + pi + ',this.value)" '
-          + 'style="width:100%;padding:8px 11px;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;font-family:var(--sans);font-size:.9rem">'
+          + 'oninput="window.CSStructuredFRQ&&window.CSStructuredFRQ.onPartInput(' + qIdx + ',' + pi + ',this.value)">'
           + escHtml(curVal) + '</textarea>';
       } else {
-        html += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
-          + '<label style="font-size:.8rem;font-weight:700;color:var(--muted,#64748b)">' + (isAr ? 'الإجابة النهائية:' : 'Final Answer:') + '</label>'
+        html += '<div class="cs-sfrq-ans-row">'
+          + '<label class="cs-sfrq-ans-lbl">' + (isAr ? 'الإجابة:' : 'Answer:') + '</label>'
           + '<input type="text" class="cs-sfrq-input" data-qidx="' + qIdx + '" data-pidx="' + pi + '" value="' + escHtml(curVal) + '" '
+          + 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" '
           + 'placeholder="' + (pt.inputType === 'numeric' ? 'e.g. 12 or 7/4' : 'e.g. 2x + 3 or 5/2') + '" '
-          + 'oninput="window.CSStructuredFRQ&&window.CSStructuredFRQ.onPartInput(' + qIdx + ',' + pi + ',this.value)" '
-          + 'style="min-width:210px;padding:7px 11px;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;font-family:var(--mono,monospace);font-size:.95rem">'
+          + 'oninput="window.CSStructuredFRQ&&window.CSStructuredFRQ.onPartInput(' + qIdx + ',' + pi + ',this.value)">'
           + '</div>';
       }
 
       var scheme = Array.isArray(pt.markScheme) ? pt.markScheme : [];
       if (scheme.length) {
-        html += '<div class="cs-sfrq-rubric" id="cs-sfrq-rubric-' + qIdx + '-' + pi + '" style="display:none;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border,#cbd5e1)">'
-          + '<div style="font-size:.76rem;font-weight:800;color:#334155;margin-bottom:5px">'
+        html += '<div class="cs-sfrq-rubric" id="cs-sfrq-rubric-' + qIdx + '-' + pi + '" style="display:none">'
+          + '<div class="cs-sfrq-rubric-hdr">'
           + (isAr ? 'معايير التصحيح الجزئي (حدد الخطوات التي أنجزتها):' : 'Official Partial-Credit Mark Scheme (check earned steps):') + '</div>';
         for (var ci = 0; ci < scheme.length; ci++) {
           var crit = scheme[ci];
           var cKey = pi + ':' + ci;
           var isChk = !!cChecks[cKey];
           var critText = _pickText(crit.criterion || '', crit.criterion_ar || '', langMode);
-          var badgeBg = /^M/i.test(crit.code) ? '#dbeafe;color:#1e40af' : (/^A/i.test(crit.code) ? '#dcfce7;color:#166534' : '#fef3c7;color:#92400e');
-          html += '<label style="display:flex;align-items:flex-start;gap:8px;font-size:.83rem;padding:4px 0;cursor:pointer">'
+          var badgeCls = /^M/i.test(crit.code) ? 'is-m' : (/^A/i.test(crit.code) ? 'is-a' : 'is-b');
+          html += '<label class="cs-sfrq-crit-row">'
             + '<input type="checkbox" class="cs-sfrq-crit-cb" data-qidx="' + qIdx + '" data-pidx="' + pi + '" data-cidx="' + ci + '" '
             + (isChk ? 'checked ' : '')
-            + 'onchange="window.CSStructuredFRQ&&window.CSStructuredFRQ.onToggleCriterion(' + qIdx + ',' + pi + ',' + ci + ',this.checked)" style="margin-top:3px">'
-            + '<span style="font-family:var(--mono,monospace);font-size:.73rem;font-weight:800;padding:1px 6px;border-radius:4px;background:' + badgeBg + '">[' + escHtml(crit.code) + ']</span>'
-            + '<span style="flex:1">' + fmtFn(critText) + ' <em>(' + (Number(crit.marks) || 1) + 'm)</em></span>'
+            + 'onchange="window.CSStructuredFRQ&&window.CSStructuredFRQ.onToggleCriterion(' + qIdx + ',' + pi + ',' + ci + ',this.checked)">'
+            + '<span class="cs-sfrq-crit-code ' + badgeCls + '">[' + escHtml(crit.code) + ']</span>'
+            + '<span class="cs-sfrq-crit-txt">' + fmtFn(critText) + ' <em>(' + (Number(crit.marks) || 1) + 'm)</em></span>'
             + '</label>';
         }
         html += '</div>';
       }
       html += '</div>';
     }
+    html += '</div>';
 
-    // Inline HTML5 Scratchpad Canvas per Structured Question
-    html += '<div class="cs-sfrq-scratch-wrap" style="margin-top:10px;background:var(--paper,#fff);border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:10px">'
-      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px">'
-      + '<span style="font-size:.78rem;font-weight:700;color:var(--muted,#475569)">✏️ ' + (isAr ? 'مسودة الحل اليدوي (لوحة رسم حرة):' : 'Handwritten Working Scratchpad (Draw equations / diagrams):') + '</span>'
-      + '<div style="display:flex;gap:6px">'
-      + '<button type="button" class="cbt-nav-btn" style="padding:2px 8px;font-size:.73rem" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.clearCanvas(' + qIdx + ')">' + (isAr ? 'مسح اللوحة' : 'Clear Ink') + '</button>'
+    // Collapsible inline HTML5 Scratchpad Canvas (collapsed by default so multi-part questions fit 1 screen)
+    html += '<div class="cs-sfrq-scratch-wrap" id="cs-sfrq-scratch-' + qIdx + '" hidden>'
+      + '<div class="cs-sfrq-scratch-hdr">'
+      + '<span>✏️ ' + (isAr ? 'مسودة الحل اليدوي:' : 'Working Scratchpad:') + '</span>'
+      + '<div class="cs-sfrq-scratch-acts">'
+      + '<button type="button" class="cbt-nav-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.clearCanvas(' + qIdx + ')">' + (isAr ? 'مسح' : 'Clear') + '</button>'
+      + '<button type="button" class="cbt-nav-btn" onclick="window.CSStructuredFRQ&&window.CSStructuredFRQ.toggleScratchpad(' + qIdx + ',false)">✕</button>'
       + '</div></div>'
-      + '<canvas id="cs-sfrq-canvas-' + qIdx + '" class="cs-sfrq-canvas" width="640" height="160" '
-      + 'style="width:100%;height:160px;border:1px dashed #cbd5e1;border-radius:6px;background:#ffffff;touch-action:none;cursor:crosshair"></canvas>'
+      + '<canvas id="cs-sfrq-canvas-' + qIdx + '" class="cs-sfrq-canvas" width="640" height="130"></canvas>'
       + '</div>';
 
-    html += '<div id="cs-sfrq-ai-feedback-' + qIdx + '" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:.85rem"></div>';
+    html += '<div id="cs-sfrq-ai-feedback-' + qIdx + '" class="cs-sfrq-ai-fb" style="display:none"></div>';
     html += '</div>';
     return html;
   }
@@ -287,6 +347,75 @@
     cv.removeAttribute('data-dirty');
   }
 
+  function _syncPartView(qIdx) {
+    if (typeof document === 'undefined') return;
+    var qEl = document.getElementById('mock-q-' + qIdx) || document;
+    var widget = qEl.querySelector('.cs-sfrq-widget[data-qidx="' + qIdx + '"]');
+    if (!widget) return;
+    var parts = widget.querySelectorAll('.cs-sfrq-part');
+    if (parts.length <= 1) return;
+    var showAll = Boolean(_showAllParts[qIdx]);
+    var cur = Math.max(0, Math.min(parts.length - 1, _activeParts[qIdx] || 0));
+    _activeParts[qIdx] = cur;
+    widget.setAttribute('data-active-part', String(cur));
+    widget.classList.toggle('is-all-parts', showAll);
+
+    parts.forEach(function (el, idx) {
+      var vis = showAll || idx === cur;
+      el.classList.toggle('is-active-part', vis);
+      el.classList.toggle('is-part-hidden', !vis);
+    });
+    widget.querySelectorAll('.cs-sfrq-part-tab').forEach(function (tab, idx) {
+      var act = !showAll && idx === cur;
+      tab.classList.toggle('is-active', act);
+      tab.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    var prevBtn = widget.querySelector('.cs-sfrq-prev-part');
+    var nextBtn = widget.querySelector('.cs-sfrq-next-part');
+    var allBtn = widget.querySelector('.cs-sfrq-all-btn');
+    if (prevBtn) prevBtn.disabled = showAll || cur <= 0;
+    if (nextBtn) nextBtn.disabled = showAll || cur >= parts.length - 1;
+    if (allBtn) {
+      allBtn.classList.toggle('is-active', showAll);
+      allBtn.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+    }
+    _notifyRefit();
+  }
+
+  function selectPart(qIdx, pIdx) {
+    _showAllParts[qIdx] = false;
+    _activeParts[qIdx] = Number(pIdx) || 0;
+    _syncPartView(qIdx);
+  }
+
+  function stepPart(qIdx, delta) {
+    var cur = typeof _activeParts[qIdx] === 'number' ? _activeParts[qIdx] : 0;
+    _showAllParts[qIdx] = false;
+    _activeParts[qIdx] = cur + (Number(delta) || 0);
+    _syncPartView(qIdx);
+  }
+
+  function toggleAllParts(qIdx, forceAll) {
+    _showAllParts[qIdx] = typeof forceAll === 'boolean' ? forceAll : !Boolean(_showAllParts[qIdx]);
+    _syncPartView(qIdx);
+  }
+
+  function toggleScratchpad(qIdx, forceOpen) {
+    if (typeof document === 'undefined') return;
+    var wrap = document.getElementById('cs-sfrq-scratch-' + qIdx);
+    if (!wrap) return;
+    var next = typeof forceOpen === 'boolean' ? forceOpen : Boolean(wrap.hidden);
+    wrap.hidden = !next;
+    var qEl = document.getElementById('mock-q-' + qIdx) || document;
+    var btn = qEl.querySelector('.cs-sfrq-scratch-btn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      btn.classList.toggle('is-active', next);
+    }
+    if (next) bindCanvases(wrap);
+    _notifyRefit();
+  }
+
   function toggleRubric(qIdx, forceShow) {
     if (typeof document === 'undefined') return;
     var qEl = document.getElementById('mock-q-' + qIdx) || document;
@@ -295,6 +424,7 @@
       var show = typeof forceShow === 'boolean' ? forceShow : (el.style.display === 'none');
       el.style.display = show ? 'block' : 'none';
     });
+    _notifyRefit();
   }
 
   // Live state bridge into CBT _answers[qIdx]
@@ -307,6 +437,8 @@
 
   function resetStore() {
     _stateStore = {};
+    _activeParts = {};
+    _showAllParts = {};
   }
 
   function getState(qIdx) {
@@ -316,9 +448,19 @@
     return _stateStore[qIdx];
   }
 
+  function _syncPartTabBadge(qIdx, pIdx) {
+    if (typeof document === 'undefined') return;
+    var qEl = document.getElementById('mock-q-' + qIdx) || document;
+    var tab = qEl.querySelector('.cs-sfrq-part-tab[data-pidx="' + pIdx + '"]');
+    if (tab) {
+      tab.classList.toggle('is-answered', _isPartAnswered(getState(qIdx), pIdx));
+    }
+  }
+
   function onPartInput(qIdx, pIdx, val) {
     var st = getState(qIdx);
     st.partInputs[pIdx] = val;
+    _syncPartTabBadge(qIdx, pIdx);
     if (typeof _onChangeHook === 'function') _onChangeHook(qIdx, st);
   }
 
@@ -327,6 +469,7 @@
     var k = pIdx + ':' + cIdx;
     if (checked) st.checkedCriteria[k] = true;
     else delete st.checkedCriteria[k];
+    _syncPartTabBadge(qIdx, pIdx);
     if (typeof _onChangeHook === 'function') _onChangeHook(qIdx, st);
   }
 
@@ -429,6 +572,10 @@
     renderCBTWidget: renderCBTWidget,
     bindCanvases: bindCanvases,
     clearCanvas: clearCanvas,
+    selectPart: selectPart,
+    stepPart: stepPart,
+    toggleAllParts: toggleAllParts,
+    toggleScratchpad: toggleScratchpad,
     toggleRubric: toggleRubric,
     setOnChangeHook: setOnChangeHook,
     resetStore: resetStore,

@@ -34,6 +34,7 @@ var VIEW_META = {
   est2bio:{label:'EST 2 Biology',board:'EST'},
   qudrat:{label:'Qudrat (قدرات كمي)',board:'Qiyas'},
   qudratv:{label:'Qudrat Verbal (القدرات اللفظي)',board:'Qiyas'},
+  step:{label:'STEP — English Proficiency (كفايات STEP)',board:'Qiyas'},
   tahsili:{label:'SAAT Tahsili Math (تحصيلي رياضيات)',board:'Qiyas'},
   tahphys:{label:'SAAT Physics (تحصيلي فيزياء)',board:'Qiyas'},
   tahchem:{label:'SAAT Chemistry (تحصيلي كيمياء)',board:'Qiyas'},

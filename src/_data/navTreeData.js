@@ -69,6 +69,7 @@ const NAV_TREE_DATA = [
           { id: 'pgat', code: 'PGAT', en: 'Post-Graduate Qudrat (PGAT)', ar: 'قدرات الجامعيين (كمي)' },
           { id: 'pgatv', code: 'PGAT-V', en: 'PGAT Verbal & Critical', ar: 'قدرات الجامعيين — القسم اللفظي' },
           { id: 'gaten', code: 'QIYAS-EN', en: 'English GAT & SAAT', ar: 'قدرات وتحصيلي بالإنجليزية' },
+          { id: 'step', code: 'STEP', en: 'STEP — English Proficiency', ar: 'اختبار كفايات STEP (قياس)', rw: true },
         ],
       },
     ],

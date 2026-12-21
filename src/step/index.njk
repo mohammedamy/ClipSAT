@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: step
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/step/"
+enAltPath: "/step/"
+arAltPath: "/ar/step/"
+title: "STEP — English Proficiency (ETEC / Qiyas KSA) Complete Prep Guide | ClipSAT"
+description: "Free bilingual ETEC / Qiyas STEP English Proficiency guide: 8 interactive chapters, 1,280 verified items, Reading (40%), Grammar (30%), Listening with audio (20%), Compositional Analysis (10%), and 10 full 100-question exams."
+keywords: "Qiyas STEP exam, ETEC STEP English Proficiency, Saudi Arabia STEP prep, STEP reading grammar listening compositional analysis, CEFR STEP score, ClipSAT"
+---
+{% set trackData = migratedContent.step %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'step-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🎧' %}
+{% set testGeneratorId = 'step-testgen' %}
+{% set downloadsId = 'step-downloads' %}
+<main id="view-step" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'step-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'step-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

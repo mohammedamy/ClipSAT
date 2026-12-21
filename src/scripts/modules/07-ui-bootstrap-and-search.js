@@ -175,7 +175,7 @@ document.addEventListener('click',function(e){
     'precalc':'Pre-Calculus','appc':'AP Precalculus','apstats':'AP Statistics','apchem':'AP Chemistry','apbio':'AP Biology','apphys1':'AP Physics 1','apphys2':'AP Physics 2','apphyscm':'AP Physics C: Mechanics','apphyscem':'AP Physics C: E&M',
     'ibsl':'IB SL Math','ibhl':'IB HL Math','linalg':'Linear Algebra','mvc':'Multivariable Calculus','odes':'Differential Equations',
     'addmath':'Additional Mathematics (0606/4PM1)','mathai':'Math for AI & Data Science',
-    'edexcel':'Pearson Edexcel IGCSE (4MA1)','pgat':'Post-Graduate Qudrat (PGAT Quant)','pgatv':'PGAT Verbal & Critical','qudratv':'GAT Qudrat Verbal','gaten':'English GAT & SAAT (Qiyas)','olympiad':'Olympiad Math (NSMO & KAUST)'
+    'edexcel':'Pearson Edexcel IGCSE (4MA1)','pgat':'Post-Graduate Qudrat (PGAT Quant)','pgatv':'PGAT Verbal & Critical','qudratv':'GAT Qudrat Verbal','step':'STEP — English Proficiency (Qiyas)','gaten':'English GAT & SAAT (Qiyas)','olympiad':'Olympiad Math (NSMO & KAUST)'
   };
   window.VIEW_NAMES = VIEW_NAMES;
   var input = document.getElementById('csSearch');

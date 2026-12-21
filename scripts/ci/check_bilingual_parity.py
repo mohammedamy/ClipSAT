@@ -24,7 +24,7 @@ import ast_arabic_translator as aat  # noqa: E402
 
 CONTENT_DIR = os.path.join(ROOT, 'content')
 BANK_DIR = os.path.join(ROOT, 'bank-data')
-MENA_BANKS = ('qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'sat', 'satrw', 'acter', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'igcse', 'gmat', 'gmatdi', 'gmatvr', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem')
+MENA_BANKS = ('qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'step', 'sat', 'satrw', 'acter', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'igcse', 'gmat', 'gmatdi', 'gmatvr', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem')
 
 BOILERPLATE_AR_RE = re.compile(
     r'في مسألة رياضية ضمن|بتطبيق القوانين الرياضية المعتمدة|إرشاد منهجي'
@@ -90,8 +90,8 @@ def main() -> int:
                 data = json.load(f)
             walk(data, f'{td}/{fn}')
 
-    if chapter_count != 506:
-        errors.append(f'Expected 506 curriculum chapters, found {chapter_count}')
+    if chapter_count != 514:
+        errors.append(f'Expected 514 curriculum chapters, found {chapter_count}')
 
     mena_items = 0
     for mb in MENA_BANKS:

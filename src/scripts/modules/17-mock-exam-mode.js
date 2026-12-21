@@ -26,6 +26,7 @@
   var _lastDownloadArgs = null;
   var _lastCustomCBTConfig = null;
   var _cbtFitRaf = 0;
+  var _cbtFitTimers = [];
   var _cbtFitResizeBound = false;
   var _satFullPool = [];
   var _satAdaptiveState = null;
@@ -542,7 +543,7 @@
   }
 
   var MENA_BILINGUAL_TRACKS = {
-    qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1,
+    qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1, step: 1,
     sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1,
     est2phys: 1, est2chem: 1, est2bio: 1, act2phys: 1, act2chem: 1, act2bio: 1,
     igcse: 1, gmat: 1, gmatdi: 1, gmatvr: 1
@@ -578,12 +579,12 @@
   function _activeExamLang(trackId) {
     try {
       var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('clipsat_exam_lang')) || '';
-      if (saved === 'both' && (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw')) saved = '';
+      if (saved === 'both' && (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw' || trackId === 'step')) saved = '';
       if (saved === 'ar' || saved === 'en' || saved === 'both') {
         if (MENA_BILINGUAL_TRACKS[trackId]) return saved;
       }
     } catch (_e) { }
-    if (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
+    if (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw' || trackId === 'step') return ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) ? 'ar' : 'en';
     if (trackId === 'qudrat' || trackId === 'tahsili' || trackId === 'tahphys' || trackId === 'tahchem' || trackId === 'tahbio' || trackId === 'pgat') return 'both';
     if (typeof document !== 'undefined') {
       if ((document.documentElement && document.documentElement.lang === 'ar') || (document.body && document.body.classList.contains('rtl'))) {
@@ -686,6 +687,14 @@
     estlw: [
       { name: 'EST I — Literacy I: Reading Comprehension & Graphs (52 Qs)', minutes: 65, qCount: 52, calc: false, domains: ['Literacy I'] },
       { name: 'EST I — Literacy II: Writing, Expression & Punctuation (44 Qs)', minutes: 35, qCount: 44, calc: false, domains: ['Literacy II'] }
+    ],
+    step: [
+      { name: 'ETEC / Qiyas STEP — Full 100-Question CBT Simulation (40/30/20/10)', minutes: 165, qCount: 100, calc: false, domains: ['Reading', 'Structure', 'Listening', 'Compositional', 'Blueprint'] },
+      { name: 'STEP Reading Comprehension Intensive (40 Qs · 65 min)', minutes: 65, qCount: 40, calc: false, domains: ['Reading Comprehension'] },
+      { name: 'STEP Structure & Grammar Drill (30 Qs · 35 min)', minutes: 35, qCount: 30, calc: false, domains: ['Structure & Grammar'] },
+      { name: 'STEP Listening (Audio) & Compositional Analysis Sprint (30 Qs)', minutes: 40, qCount: 30, calc: false, domains: ['Listening Comprehension', 'Compositional Analysis'] },
+      { name: 'STEP Book 1 — Complete Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: false, bookTrack: 'step', bookPackId: 'prep' },
+      { name: 'STEP Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: false, bookTrack: 'step', bookPackId: 'exams' }
     ],
     est: [
       { name: 'EST I — Section 3: Mathematics (No Calculator)', minutes: 25, qCount: 20, calc: false, domains: ['algebra', 'functions', 'geometry'] },
@@ -1316,11 +1325,50 @@
     if (mode !== 'active') _closeAndroidMoreMenu();
   }
 
-  function _closeAndroidMoreMenu() {
+  function _clearAndroidCBTFitTimers() {
+    if (_cbtFitRaf) {
+      cancelAnimationFrame(_cbtFitRaf);
+      _cbtFitRaf = 0;
+    }
+    while (_cbtFitTimers.length) {
+      clearTimeout(_cbtFitTimers.pop());
+    }
+  }
+
+  function _closeAndroidMoreMenu(restoreFocus) {
     var menu = document.getElementById('cbt-more-menu');
+    var wasOpen = Boolean(menu && menu.classList.contains('show'));
     if (menu) menu.classList.remove('show');
     var btn = document.getElementById('cbt-more-btn');
     if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && wasOpen && btn && document.documentElement && document.documentElement.classList.contains('device-tv')) {
+      try {
+        if (window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') window.CSTvNav.focusElement(btn);
+        else btn.focus({ preventScroll: true });
+      } catch (_f) {}
+    }
+  }
+
+  function _positionAndroidMoreMenu(menu, btn) {
+    if (!menu || !btn) return;
+    var vw = window.innerWidth || 960;
+    var vh = window.innerHeight || 540;
+    var br = btn.getBoundingClientRect();
+    var isRtl = Boolean(document.documentElement && document.documentElement.dir === 'rtl');
+    menu.style.position = 'fixed';
+    menu.style.zIndex = '98500';
+    menu.style.right = 'auto';
+    menu.style.bottom = 'auto';
+    var mw = menu.offsetWidth || 220;
+    var mh = menu.offsetHeight || 180;
+    var left = isRtl ? br.left : (br.right - mw);
+    left = Math.max(8, Math.min(vw - mw - 8, Math.round(left)));
+    var top = Math.round(br.bottom + 6);
+    if (top + mh > vh - 10) {
+      top = Math.max(8, Math.round(br.top - mh - 6));
+    }
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
   }
 
   window.cbtToggleAndroidMoreMenu = function (ev) {
@@ -1329,8 +1377,31 @@
     var btn = document.getElementById('cbt-more-btn');
     if (!menu) return;
     var next = !menu.classList.contains('show');
-    menu.classList.toggle('show', next);
-    if (btn) btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    if (next) {
+      menu.classList.add('show');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        _positionAndroidMoreMenu(menu, btn);
+      }
+      if (typeof _updateHeaderTools === 'function') {
+        try { _updateHeaderTools(); } catch (_eH) {}
+      }
+      if (document.documentElement && document.documentElement.classList.contains('device-tv')) {
+        var firstItem = menu.querySelector('button:not([disabled])');
+        if (firstItem) {
+          setTimeout(function () {
+            try {
+              if (window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') window.CSTvNav.focusElement(firstItem);
+              else firstItem.focus({ preventScroll: true });
+            } catch (_f) {}
+          }, 20);
+        }
+      }
+      if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    } else {
+      _closeAndroidMoreMenu(true);
+      if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    }
   };
 
   function _fitAndroidCBTQuestion() {
@@ -1344,7 +1415,8 @@
     // Reset previous dynamic adjustments before measuring
     card.removeAttribute('data-cbt-fit');
     card.style.zoom = '';
-    card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll', 'cbt-split-text');
+    card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll', 'cbt-split-text', 'cbt-has-sfrq', 'cbt-sfrq-split');
+    overlay.classList.remove('cbt-body-scroll');
     var figWrap = card.querySelector('.mock-q-figure');
     var figSvg = figWrap ? figWrap.querySelector('svg') : null;
     var figImg = figWrap ? figWrap.querySelector('img') : null;
@@ -1364,38 +1436,57 @@
     var availW = body.clientWidth;
     if (!availH || !availW) return;
 
-    // Adaptive 2x2 choice grid: on landscape/tablet/TV (>=640px) use 2x2 for concise/moderate choices;
-    // on portrait mobile (<640px) default to the iconic 1-column Neon Pill Stack unless vertical space overflows!
+    // Adaptive 2x2 choice grid: only use 2x2 for genuinely short, single-line choices;
+    // on TV or split-figure screens, force 1-column full-width whenever choices are long or wrap tall
+    var isTv = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
+    var useSplit = Boolean(figWrap) && availW >= 580 && availW > availH * 1.12;
     var chList = card.querySelector('.mock-choices-list');
     var canShort2x2 = false;
     if (chList) {
       chList.classList.remove('cbt-choices-grid-2x2');
       var choiceTexts = chList.querySelectorAll('.mock-choice-text');
+      var wideLimit = isTv ? 36 : 44;
+      var anyTooLongFor2x2 = useSplit;
       if (choiceTexts.length >= 2 && choiceTexts.length <= 4) {
         var allShort = true;
         var allCompactMobile = true;
         for (var ci = 0; ci < choiceTexts.length; ci++) {
           var ct = choiceTexts[ci];
           var plain = (ct.textContent || '').replace(/\s+/g, ' ').trim();
-          if (plain.length > 26 || ct.querySelector('table, svg, br, .katex-display')) {
+          var hasComplex = Boolean(ct.querySelector('table, svg.mfig-svg, img, br, .katex-display, .mfrac'));
+          if (plain.length > wideLimit || hasComplex) {
+            anyTooLongFor2x2 = true;
+          }
+          if (plain.length > 24 || hasComplex || ct.querySelector('svg')) {
             allShort = false;
             allCompactMobile = false;
-            break;
           }
           if (plain.length > 18) allCompactMobile = false;
         }
-        canShort2x2 = allShort;
-        if (allShort && (availW >= 640 || (allCompactMobile && availW >= 340))) chList.classList.add('cbt-choices-grid-2x2');
+        if (anyTooLongFor2x2) {
+          chList.classList.remove('cbt-choices-wide-2x2');
+        }
+        canShort2x2 = allShort && !anyTooLongFor2x2;
+        if (canShort2x2 && (availW >= 640 || (allCompactMobile && availW >= 340))) chList.classList.add('cbt-choices-grid-2x2');
+      } else {
+        chList.classList.remove('cbt-choices-wide-2x2');
       }
     }
 
-    // Short landscape screens (phone sideways): put question text left and choices right when no diagram
-    if (!figWrap && availW >= 640 && availH < 520) {
+    var hasSfrq = Boolean(card.querySelector('.cs-sfrq-widget'));
+    if (hasSfrq) {
+      card.classList.add('cbt-has-sfrq');
+      if (availW >= 820 && availH >= 420) {
+        card.classList.add('cbt-sfrq-split');
+      }
+    }
+
+    // Short landscape screens (phone sideways): put question text left and choices right when no diagram or structured FRQ
+    if (!figWrap && !hasSfrq && availW >= 640 && availH < 520 && !isTv) {
       card.classList.add('cbt-split-text');
     }
 
     // Side-by-side layout on landscape phones, tablets, and TV when a diagram or table is present
-    var useSplit = Boolean(figWrap) && availW >= 580 && availW > availH * 1.12;
     if (useSplit) {
       card.classList.add('cbt-split-fig');
       var splitFigH = Math.max(120, Math.floor(availH - 20));
@@ -1475,6 +1566,19 @@
       }
     });
 
+    // After layout, verify no 2x2 choice is cramped, wrapping tall, or horizontally overflowing; if so, stack full-width
+    if (chList && (chList.classList.contains('cbt-choices-wide-2x2') || chList.classList.contains('cbt-choices-grid-2x2'))) {
+      var rows2x2 = chList.querySelectorAll('.mock-choice-row');
+      for (var ri = 0; ri < rows2x2.length; ri++) {
+        var rw = rows2x2[ri];
+        var txtNode = rw.querySelector('.mock-choice-text');
+        if (rw.scrollHeight > 74 || (txtNode && txtNode.scrollWidth > txtNode.clientWidth + 4)) {
+          chList.classList.remove('cbt-choices-wide-2x2', 'cbt-choices-grid-2x2');
+          break;
+        }
+      }
+    }
+
     // Gentle uniform zoom down to readable minimum (0.82), then guarantee vertical scroll so choices C/D/E never clip
     if (overflowsY()) {
       var zoomSteps = [0.95, 0.90, 0.85, 0.82];
@@ -1482,16 +1586,20 @@
         card.style.zoom = String(zoomSteps[zi]);
       }
     }
-    if (overflowsY() || card.scrollHeight > card.clientHeight + 1 || body.scrollHeight > body.clientHeight + 1) {
+    var needsScroll = overflowsY() || card.scrollHeight > card.clientHeight + 1 || body.scrollHeight > body.clientHeight + 1;
+    if (needsScroll) {
       card.style.zoom = '';
       card.classList.add('cbt-allow-y-scroll');
+      overlay.classList.add('cbt-body-scroll');
+    } else {
+      overlay.classList.remove('cbt-body-scroll');
     }
     body.scrollTop = 0;
     body.scrollLeft = 0;
   }
 
   function _scheduleAndroidCBTFit() {
-    if (_cbtFitRaf) cancelAnimationFrame(_cbtFitRaf);
+    _clearAndroidCBTFitTimers();
     _cbtFitRaf = requestAnimationFrame(function () {
       _cbtFitRaf = 0;
       _fitAndroidCBTQuestion();
@@ -1506,30 +1614,98 @@
         }
       });
     }
-    // Re-fit after async KaTeX typesetting and diagram/image loads settle
+    // Re-fit after async KaTeX typesetting and diagram/image loads settle (tracked & canceled on exit)
     [120, 320, 750, 1400].forEach(function (ms) {
-      setTimeout(function () { _fitAndroidCBTQuestion(); }, ms);
+      _cbtFitTimers.push(setTimeout(function () { _fitAndroidCBTQuestion(); }, ms));
     });
     if (!_cbtFitResizeBound) {
       _cbtFitResizeBound = true;
       var _onWinResize = function () { _scheduleAndroidCBTFit(); };
       window.addEventListener('resize', _onWinResize);
       window.addEventListener('orientationchange', function () {
-        setTimeout(_scheduleAndroidCBTFit, 120);
+        _cbtFitTimers.push(setTimeout(_scheduleAndroidCBTFit, 120));
       });
       document.addEventListener('click', function (ev) {
         var menu = document.getElementById('cbt-more-menu');
         if (menu && menu.classList.contains('show')) {
           if (!ev.target || (!ev.target.closest('#cbt-more-menu') && !ev.target.closest('#cbt-more-btn'))) {
-            _closeAndroidMoreMenu();
+            _closeAndroidMoreMenu(false);
+          }
+        }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          var menu = document.getElementById('cbt-more-menu');
+          if (menu && menu.classList.contains('show')) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            _closeAndroidMoreMenu(true);
           }
         }
       });
     }
   }
+  window.__csRefitCBT = _scheduleAndroidCBTFit;
+
+  var _stepSpeechActiveBtn = null;
+  function _stopStepAudio() {
+    try {
+      if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (_sa) {}
+    if (_stepSpeechActiveBtn) {
+      try {
+        _stepSpeechActiveBtn.classList.remove('is-playing');
+        var ic = _stepSpeechActiveBtn.querySelector('.cbt-listen-ic');
+        var lb = _stepSpeechActiveBtn.querySelector('.cbt-listen-lbl');
+        var isAr = document.documentElement && document.documentElement.lang === 'ar';
+        if (ic) ic.textContent = '🔊';
+        if (lb) lb.textContent = isAr ? 'استماع للتسجيل الصوتي' : 'Listen to Audio';
+      } catch (_sb) {}
+      _stepSpeechActiveBtn = null;
+    }
+  }
+  window.cbtToggleStepAudio = function (btn, qIdx) {
+    var wasSame = (_stepSpeechActiveBtn && _stepSpeechActiveBtn === btn && btn.classList.contains('is-playing'));
+    _stopStepAudio();
+    if (wasSame) return;
+    var q = _pool && _pool[qIdx];
+    if (!q) return;
+    var isAr = document.documentElement && document.documentElement.lang === 'ar';
+    if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+      var hint = btn && btn.parentElement && btn.parentElement.querySelector('.cbt-listen-hint');
+      if (hint) hint.textContent = isAr ? 'الصوت التلقائي غير مدعوم في هذا المتصفح — النص المسموع معروض بالأسفل' : 'Speech playback unavailable on this browser — full listening script is displayed below';
+      return;
+    }
+    var raw = String(q.text || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/🎙️\s*\[[^\]]*\]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!raw) return;
+    try {
+      var utter = new window.SpeechSynthesisUtterance(raw);
+      utter.lang = 'en-US';
+      utter.rate = 0.94;
+      utter.pitch = 1.0;
+      _stepSpeechActiveBtn = btn;
+      if (btn) {
+        btn.classList.add('is-playing');
+        var ic = btn.querySelector('.cbt-listen-ic');
+        var lb = btn.querySelector('.cbt-listen-lbl');
+        if (ic) ic.textContent = '⏹';
+        if (lb) lb.textContent = isAr ? 'إيقاف الصوت' : 'Stop Audio';
+      }
+      utter.onend = function () { _stopStepAudio(); };
+      utter.onerror = function () { _stopStepAudio(); };
+      window.speechSynthesis.speak(utter);
+    } catch (_se) {
+      _stopStepAudio();
+    }
+  };
 
   function _goToQuestion(idx) {
     if (idx < 0 || idx >= _pool.length) return;
+    _stopStepAudio();
     _curIdx = idx;
     if (!_isSubmitted && _viewMode === 'cbt') _setAndroidCBTMode('active');
 
@@ -1677,11 +1853,13 @@
 
   function _shouldUseWide2x2Choices(choicesArr) {
     if (!Array.isArray(choicesArr) || choicesArr.length < 2 || choicesArr.length > 4) return false;
+    var isTv = Boolean(typeof document !== 'undefined' && document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
+    var maxLen = isTv ? 36 : 44;
     for (var i = 0; i < choicesArr.length; i++) {
       var raw = String(choicesArr[i] == null ? '' : choicesArr[i]);
-      if (/<table\b/i.test(raw)) return false;
-      var plain = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (plain.length > 96) return false;
+      if (/<table\b|<br\b|\\frac\b|\\sqrt\b|\\begin\b|\\displaystyle\b/i.test(raw)) return false;
+      var plain = raw.replace(/<[^>]*>/g, ' ').replace(/\\\(|\\\)|\\\[|\\\]/g, '').replace(/\s+/g, ' ').trim();
+      if (plain.length > maxLen) return false;
     }
     return true;
   }
@@ -2141,6 +2319,19 @@
         + '</div>'
         + '</div>';
     } else {
+      var isStepListen = (String(q.domain || '').toLowerCase().indexOf('listening') !== -1)
+        || (String(q.topic_id || '').indexOf('step-listening') === 0)
+        || (String(q.text || '').indexOf('🎙️') !== -1);
+      if (isStepListen) {
+        var arUi = (activeLang === 'ar') || (document.documentElement && document.documentElement.lang === 'ar');
+        h += '<div class="cbt-listen-bar">'
+          + '<button type="button" class="cbt-listen-btn" data-qidx="' + i + '" onclick="window.cbtToggleStepAudio&&window.cbtToggleStepAudio(this,' + i + ')" aria-label="' + (arUi ? 'تشغيل الصوت لسؤال الاستماع في STEP' : 'Play STEP Listening Audio') + '">'
+          + '<span class="cbt-listen-ic" aria-hidden="true">🔊</span>'
+          + '<span class="cbt-listen-lbl">' + (arUi ? 'استماع للتسجيل الصوتي' : 'Listen to Audio') + '</span>'
+          + '</button>'
+          + '<span class="cbt-listen-hint">' + (arUi ? 'قسم فهم المسموع STEP · اضغط للاستماع إلى النص المنطوق' : 'STEP Listening Audio · Tap to hear the spoken script') + '</span>'
+          + '</div>';
+      }
       h += '<div class="mq-text">' + (isPre ? qText : _fmtBi(qText)) + '</div>';
     }
 
@@ -2407,11 +2598,10 @@
   function _buildCBTToolsHtml(prefixHtml, calcBtnHtml){
     var ar = _cbtIsAr();
     if (window.STANDALONE_ANDROID) {
-      var isMob = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'));
       var ptItem = (_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
         ? '<button type="button" class="cbt-more-item" id="cbt-pt-btn" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal(\'periodic\')">' + (ar ? '🧪 الجدول الدوري' : '🧪 Periodic Table') + '</button>'
         : '';
-      var calcItem = (calcBtnHtml && !isMob)
+      var calcItem = calcBtnHtml
         ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleFloatingCalc&&window.toggleFloatingCalc()">' + (ar ? '🧮 الآلة الحاسبة' : '🧮 Calculator') + '</button>'
         : '';
       return '<button type="button" class="cbt-flag-btn cbt-and-icon-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()" aria-label="' + (ar ? 'تمييز السؤال' : 'Flag question') + '">🏳️</button>'
@@ -2650,7 +2840,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'step' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
 
@@ -3592,6 +3782,17 @@
         ['exams', '20 Timed Exams (800 Qs)', '20 اختباراً موقّتاً (800 س)']
       ]
     },
+    step: {
+      label: 'ETEC / Qiyas STEP — English Proficiency',
+      bilingual: false,
+      calc: false,
+      timedQs: 40,
+      timedMin: 65,
+      packs: [
+        ['prep', 'STEP Preparation Book (200 Qs)', 'كتاب التأسيس والشرح STEP (200 س)'],
+        ['exams', 'STEP 20 Timed Exams (800 Qs)', '20 نموذج اختبار STEP موقّت (800 س)']
+      ]
+    },
     apchem: {
       label: 'AP® Chemistry',
       bilingual: true,
@@ -4280,7 +4481,7 @@
           langToggleHtml = '<div class="cs-lang-toggle-group" style="margin-right:4px">'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'ar' ? ' active' : '') + '" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'ar\',this)" title="Arabic Only">🇸🇦 عربي</button>'
             + '<button type="button" class="cs-lt-btn' + (curLang === 'en' ? ' active' : '') + '" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'en\',this)" title="English Only">🇬🇧 English</button>'
-            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
+            + ((typeof trackId !== 'undefined' ? trackId : _trackId) === 'qudratv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'pgatv' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'satrw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'acter' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'estlw' || (typeof trackId !== 'undefined' ? trackId : _trackId) === 'step' ? '' : '<button type="button" class="cs-lt-btn' + (curLang === 'both' ? ' active' : '') + '" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang(\'both\',this)" title="Bilingual">🌐 ثنائي</button>')
             + '</div>';
         }
         toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);
@@ -4782,6 +4983,11 @@
         est2bio: 'Projected EST II Biology Score'
       }[baseTrack] || 'Projected SAT Math Score';
       return { label: lbl200, value: satScore + ' / 800', badge: satScore >= 700 ? '95th+ Percentile' : 'Competitive' };
+    }
+    if (baseTrack === 'step') {
+      var stRaw = Math.max(0, Math.min(100, Math.round(p * 100)));
+      var stTier = stRaw >= 83 ? 'CEFR C1 (Advanced)' : (stRaw >= 68 ? 'CEFR B2 (Upper-Intermediate)' : (stRaw >= 52 ? 'CEFR B1 (Intermediate)' : 'CEFR A2 (Elementary)'));
+      return { label: 'ETEC / Qiyas STEP Composite Score', value: stRaw + ' / 100', badge: stTier };
     }
     if (baseTrack === 'qudrat' || baseTrack === 'qudratv' || baseTrack === 'tahsili' || baseTrack === 'tahphys' || baseTrack === 'tahchem' || baseTrack === 'tahbio' || baseTrack === 'pgat' || baseTrack === 'pgatv') {
       var qScore = Math.round(50 + p * 50);
@@ -5335,32 +5541,130 @@
     });
   };
 
-  window.exitMockExam = function () {
-    if (!_isSubmitted && _totalSecs > 0 && _secs > 0) {
-      var answered = 0;
-      for (var i = 0; i < _pool.length; i++) { if (_isQuestionAnswered(i)) answered++; }
-      var confirmMsg = 'You have completed ' + answered + ' of ' + _pool.length + ' questions.\nAre you sure you want to exit the CBT Simulator without saving?';
-      if (!confirm(confirmMsg)) return;
+  function _showCbtExitConfirm(answered, total, onConfirm) {
+    var ar = _cbtIsAr();
+    var modal = document.getElementById('cs-cbt-exit-confirm');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cs-cbt-exit-confirm';
+      modal.className = 'cs-cbt-exit-overlay';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) {
+          modal.classList.remove('show');
+          if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+        }
+      });
+      modal.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          ev.stopPropagation();
+          ev.preventDefault();
+          modal.classList.remove('show');
+          if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+        }
+      });
+      document.body.appendChild(modal);
     }
+    var titleTxt = ar ? 'الخروج من محاكي الاختبار؟' : 'Exit CBT Simulator?';
+    var bodyTxt = ar
+      ? ('لقد أجبت عن ' + answered + ' من ' + total + ' سؤالاً. هل تريد متابعة الاختبار أم الخروج الآن؟')
+      : ('You have answered ' + answered + ' of ' + total + ' questions. Resume the exam or exit now?');
+    modal.innerHTML = '<div class="cs-cbt-exit-card">'
+      + '<h3>' + titleTxt + '</h3>'
+      + '<p>' + bodyTxt + '</p>'
+      + '<div class="cs-cbt-exit-btns">'
+      + '  <button type="button" class="btn ghost" id="cs-cbt-resume-btn">' + (ar ? 'متابعة الاختبار' : 'Resume Exam') + '</button>'
+      + '  <button type="button" class="btn primary" id="cs-cbt-leave-btn">' + (ar ? 'خروج من الاختبار' : 'Exit Exam') + '</button>'
+      + '</div></div>';
+    var resBtn = modal.querySelector('#cs-cbt-resume-btn');
+    var leaveBtn = modal.querySelector('#cs-cbt-leave-btn');
+    if (resBtn) {
+      resBtn.onclick = function () {
+        modal.classList.remove('show');
+        if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+      };
+    }
+    if (leaveBtn) {
+      leaveBtn.onclick = function () {
+        modal.classList.remove('show');
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+    modal.classList.add('show');
+    if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    setTimeout(function () {
+      var target = resBtn || leaveBtn;
+      if (!target) return;
+      try {
+        if (document.documentElement && document.documentElement.classList.contains('device-tv') && window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') {
+          window.CSTvNav.focusElement(target);
+        } else {
+          target.focus({ preventScroll: true });
+        }
+      } catch (_f) {}
+    }, 20);
+  }
 
+  function _performExitMockExam() {
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
-    if (typeof window.setFloatingCalcLocked === 'function') {
-      window.setFloatingCalcLocked(false);
-    }
-    if (typeof window.closeFormulaModal === 'function') {
-      window.closeFormulaModal();
-    }
-    if (typeof window.closeFloatingCalc === 'function') {
-      window.closeFloatingCalc();
-    }
+    _clearAndroidCBTFitTimers();
+    _closeAndroidMoreMenu(false);
+
+    var exitConfirm = document.getElementById('cs-cbt-exit-confirm');
+    if (exitConfirm) exitConfirm.classList.remove('show');
+    var pal = document.getElementById('cbt-palette-modal');
+    if (pal) pal.classList.remove('show');
+
+    try {
+      if (typeof window.setFloatingCalcLocked === 'function') window.setFloatingCalcLocked(false);
+    } catch (_e1) {}
+    try {
+      if (typeof window.closeFormulaModal === 'function') window.closeFormulaModal();
+    } catch (_e2) {}
+    try { _stopStepAudio(); } catch (_sa0) {}
+    try {
+      if (typeof window.closeFloatingCalc === 'function') window.closeFloatingCalc();
+    } catch (_e3) {}
+    try {
+      if (window.CSGamify && window.CSGamify.wbActive && window.CSGamify.toggleWhiteboard) {
+        window.CSGamify.toggleWhiteboard();
+      }
+    } catch (_e4) {}
+
     var overlay = document.getElementById('mock-exam-overlay');
-    if (overlay) overlay.classList.remove('show');
-    document.body.classList.remove('cbt-open');
+    if (overlay) {
+      overlay.classList.remove('show', 'cbt-body-scroll');
+    }
+    if (document.body) document.body.classList.remove('cbt-open');
     _setAndroidCBTMode('off');
 
-    if (window.CSGamify && window.CSGamify.wbActive && window.CSGamify.toggleWhiteboard) {
-      window.CSGamify.toggleWhiteboard();
+    // Defer heavy DOM teardown & TV focus restore to next frame so exit paints instantly (<16ms)
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        var ov = document.getElementById('mock-exam-overlay');
+        if (ov && !ov.classList.contains('show')) {
+          var bodyEl = document.getElementById('mock-exam-body');
+          if (bodyEl) bodyEl.innerHTML = '';
+          var hud = document.getElementById('cbt-arena-progress');
+          if (hud) hud.style.display = 'none';
+        }
+        if (document.documentElement && document.documentElement.classList.contains('device-tv') &&
+            window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function') {
+          try { window.CSTvNav.focusFirstInScope(); } catch (_ft) {}
+        }
+      }, 0);
+    });
+  }
+
+  window.exitMockExam = function (forceImmediate) {
+    if (!forceImmediate && !_isSubmitted && _totalSecs > 0 && _secs > 0) {
+      var answered = 0;
+      for (var i = 0; i < _pool.length; i++) { if (_isQuestionAnswered(i)) answered++; }
+      _showCbtExitConfirm(answered, _pool.length, _performExitMockExam);
+      return;
     }
+    _performExitMockExam();
   };
   window.closeMockExam = window.exitMockExam;
   window.CSSatAdaptive = {

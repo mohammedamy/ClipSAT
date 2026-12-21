@@ -1965,9 +1965,14 @@ function _buildFN(cfg,box){
   }
 
   if(window.MutationObserver&&document.body&&document.body.nodeType===1){
+    var _plLastDark=document.body.classList.contains('dark');
     var themeObs=new MutationObserver(function(mutations){
       for(var i=0;i<mutations.length;i++){
-        if(mutations[i].attributeName==='class'){redraw();break;}
+        if(mutations[i].attributeName==='class'){
+          var nowDark=document.body.classList.contains('dark');
+          if(nowDark!==_plLastDark){ _plLastDark=nowDark; redraw(); }
+          break;
+        }
       }
     });
     themeObs.observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -2439,9 +2444,14 @@ function _buildGP(cfg,box){
     window.addEventListener('resize',function(){clearTimeout(gpRt);gpRt=setTimeout(redraw,120);});
   }
   if(window.MutationObserver&&document.body&&document.body.nodeType===1){
+    var _gpLastDark=document.body.classList.contains('dark');
     var gpThemeObs=new MutationObserver(function(mutations){
       for(var mi=0;mi<mutations.length;mi++){
-        if(mutations[mi].attributeName==='class'){redraw();break;}
+        if(mutations[mi].attributeName==='class'){
+          var nowDark=document.body.classList.contains('dark');
+          if(nowDark!==_gpLastDark){ _gpLastDark=nowDark; redraw(); }
+          break;
+        }
       }
     });
     gpThemeObs.observe(document.body,{attributes:true,attributeFilter:['class']});

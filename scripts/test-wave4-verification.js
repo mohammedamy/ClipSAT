@@ -41,7 +41,7 @@ const satBank = JSON.parse(fs.readFileSync(path.join(BANK_DIR, 'sat.json'), 'utf
 const satPool = satBank.pool || [];
 
 // ── WP-42: True 2-Stage Adaptive Digital SAT Simulator & Bank Calibration ──
-check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint, ~25% SPR, and 100% 3PL IRT across all 55 banks', () => {
+check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint, ~25% SPR, and 100% 3PL IRT across all 56 banks', () => {
   assert.strictEqual(satPool.length, 1605, `Expected 1,605 SAT items, found ${satPool.length}`);
   const domCounts = {};
   let sprCount = 0;
@@ -64,7 +64,7 @@ check('WP-42: sat.json matches exact College Board 35/35/15/15 domain blueprint,
 
   // Verify 100% of items across all 38 banks carry calibrated 3PL IRT {a, b, c}
   const bankFiles = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.strictEqual(bankFiles.length, 55, 'Expected 55 bank files');
+  assert.strictEqual(bankFiles.length, 56, 'Expected 56 bank files');
   let totalIrt = 0;
   for (const bf of bankFiles) {
     const pool = JSON.parse(fs.readFileSync(path.join(BANK_DIR, bf), 'utf8')).pool || [];
@@ -459,8 +459,8 @@ check('WP-48: sync-docs.js --check passes with 0 drift, Studio CLI validates/blo
   const docRes = syncDocs({ rootDir: ROOT, checkOnly: true });
   assert.strictEqual(docRes.drifted.length, 0, `Docs drifted: ${docRes.drifted.join(', ')}`);
   assert.strictEqual(docRes.staleHits.length, 0, `Stale doc strings: ${docRes.staleHits.join(', ')}`);
-  assert.strictEqual(docRes.metrics.trackCount, 55, 'Expected 55 tracks in collectRepoMetrics');
-  assert.strictEqual(docRes.metrics.chapterCount, 506, 'Expected 506 chapters in collectRepoMetrics');
+  assert.strictEqual(docRes.metrics.trackCount, 56, 'Expected 56 tracks in collectRepoMetrics');
+  assert.strictEqual(docRes.metrics.chapterCount, 514, 'Expected 514 chapters in collectRepoMetrics');
 
   const { scaffoldItem, addItemToTrack, validateAndPrepareItem } = require('./studio-cli');
   const validSpr = scaffoldItem({ track: 'sat', type: 'spr' });

@@ -1350,7 +1350,18 @@
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(redrawAll,120); });
   if(typeof MutationObserver !== 'undefined' && typeof document !== 'undefined'){
     var _themeTimer;
+    var _getThemeSig = function(){
+      var bDark = Boolean(document.body && document.body.classList.contains('dark'));
+      var hDark = Boolean(document.documentElement && (document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'));
+      var lang = document.documentElement ? (document.documentElement.lang || '') : '';
+      var dir = document.documentElement ? (document.documentElement.dir || '') : '';
+      return (bDark || hDark ? '1' : '0') + '|' + lang + '|' + dir;
+    };
+    var _lastThemeSig = _getThemeSig();
     var _themeObs = new MutationObserver(function(){
+      var sig = _getThemeSig();
+      if(sig === _lastThemeSig) return;
+      _lastThemeSig = sig;
       clearTimeout(_themeTimer);
       _themeTimer = setTimeout(function(){
         Array.prototype.forEach.call(document.querySelectorAll('.ex-reset-btn, .ex-tool-btn, .ex-challenge-card, .ex-3d-pill, .ex-drag-hint'), function(b){

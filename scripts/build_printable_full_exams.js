@@ -1025,7 +1025,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2078,7 +2078,7 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
+        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
           `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^ap(chem|bio|phys)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة مع ورقة القوانين الرسمية طوال القسمين.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
@@ -2909,6 +2909,14 @@ const EXAM_CATALOG = [
       { specKey: 'estlw', slug: 'estlw-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — EST I القراءة والكتابة بشرح عربي (٩٦ سؤالاً · ١٠٠ دقيقة)', shortTitle: 'اختبار EST القراءة والكتابة — الاختبار الكامل' }
     ]
   },
+  {
+    trackId: 'step',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'step', slug: 'step-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — ETEC / Qiyas STEP English Proficiency (100 Qs · 165 Min · 40/30/20/10)', shortTitle: 'ETEC / Qiyas STEP — Full 100-Question Exam' },
+      { specKey: 'step', slug: 'step-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — كفايات اللغة الإنجليزية STEP قياس بشرح عربي (١٠٠ سؤال · ١٦٥ دقيقة)', shortTitle: 'اختبار كفايات STEP — الاختبار الكامل' }
+    ]
+  },
 
   // ── SAAT Tahsili Scientific: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
   {
@@ -3188,7 +3196,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

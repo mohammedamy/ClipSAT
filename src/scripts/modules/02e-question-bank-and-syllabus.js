@@ -14,7 +14,7 @@
     est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1,
     act2:1, act2l2:1, act2phys:1, act2chem:1, act2bio:1, gmat:1, gmatdi:1, gmatvr:1,
     appc:1, apstats:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1, ibsl:1, ibhl:1, linalg:1, mvc:1, odes:1,
-    addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, gaten:1, olympiad:1
+    addmath:1, mathai:1, edexcel:1, pgat:1, pgatv:1, qudratv:1, step:1, gaten:1, olympiad:1
   };
   var SUB_BANK={'edexcel-4ma1-f':'edexcel','edexcel-4ma1-h':'edexcel','edexcel-4xma1':'edexcel','edexcel-4mb1':'edexcel','edexcel-4pm1':'addmath','alevel-p1':'aslevel','alevel-p2':'aslevel','alevel-m':'aslevel','alevel-s1':'aslevel','alevel-p3':'a2level','alevel-s2':'a2level','ib-myp':'ibsl','ib-aa-sl':'ibsl','ib-ai-sl':'ibsl','ib-aa-hl':'ibhl','ib-ai-hl':'ibhl','ib-hl-p3':'ibhl'};
   window.VALID_BANK_TRACKS = VALID_BANK_TRACKS;

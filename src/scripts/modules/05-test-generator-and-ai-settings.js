@@ -263,7 +263,7 @@ function _genTestOriginal(btn, optTrackId){
       if(out){
         out.innerHTML='';
         var _loc = window.CSItemLocale;
-        var _isVerbal = (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw');
+        var _isVerbal = (trackId === 'qudratv' || trackId === 'pgatv' || trackId === 'satrw' || trackId === 'acter' || trackId === 'estlw' || trackId === 'step');
         var _useAr = false;
         if (_isVerbal) {
           var _savedL = '';
@@ -382,7 +382,9 @@ function _genTestOriginal(btn, optTrackId){
 
         var ans=box.querySelector('.tg-ans');if(ans){ans.setAttribute('data-state','hidden');ans.textContent=_useAr?'إظهار جميع الإجابات':'Show all answers';}
         if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([out]).catch(function(){});
-        out.scrollIntoView({behavior:'smooth',block:'nearest'});
+        if(document.body && document.body.classList.contains('tm-on')){
+          out.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
         if(pick.length) document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genTest-bank',title:'Generated test ('+trackId.toUpperCase()+')',trackId:trackId,lang:_useAr?'ar':'en',questions:_csCaptureQ,outEl:out}}));
         return;
       }

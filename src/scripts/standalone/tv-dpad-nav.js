@@ -45,6 +45,9 @@
       '#cs-tv-select-modal.show',
       '#cs-tv-osk.show',
       '#cs-cbt-exit-confirm.show',
+      '#cbt-more-menu.show',
+      '#cs-floating-calc.cs-fcalc-open',
+      '#cs-floating-calc[style*="flex"]',
       '#cbt-palette-modal.show',
       '#cs-mobile-tracks-sheet.show',
       '#cs-mobile-tools-sheet.show',
@@ -58,7 +61,6 @@
       '#glossaryOverlay.open, #glossaryOverlay.show',
       '#mistake-overlay.open, #mistake-overlay.show',
       '#progress-overlay.open, #progress-overlay.show',
-      '#cs-floating-calc[style*="flex"]',
       '#cs-quiz-modal.show',
       '#navMorePanel:not([hidden])',
       '#navTreePanel:not([hidden])'
@@ -804,9 +806,7 @@
     if (modal && modal.classList.contains('show')) {
       modal.classList.remove('show');
       if (typeof window.exitMockExam === 'function') {
-        var origConfirm = window.confirm;
-        window.confirm = function () { return true; };
-        try { window.exitMockExam(); } finally { window.confirm = origConfirm; }
+        window.exitMockExam(true);
       }
       return true;
     }
@@ -816,27 +816,25 @@
       modal.className = 'cs-cbt-exit-overlay';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
-      var ar = _isArRtl();
-      modal.innerHTML = '<div class="cs-cbt-exit-card">'
-        + '<h3>' + (ar ? 'حفظ والخروج من الاختبار؟' : 'Save & Exit Exam?') + '</h3>'
-        + '<p>' + (ar ? 'تم حفظ تقدمك محلياً على جهازك. هل تريد متابعة الاختبار أم الخروج الآن؟' : 'Your progress is saved locally on this device. Resume the exam or exit cleanly?') + '</p>'
-        + '<div class="cs-cbt-exit-btns">'
-        + '  <button type="button" class="btn ghost" id="cs-cbt-resume-btn">' + (ar ? 'متابعة الاختبار' : 'Resume Exam') + '</button>'
-        + '  <button type="button" class="btn primary" id="cs-cbt-leave-btn">' + (ar ? 'حفظ وخروج' : 'Save & Exit Exam') + '</button>'
-        + '</div></div>';
-      modal.querySelector('#cs-cbt-resume-btn').addEventListener('click', function () {
-        modal.classList.remove('show');
-        window.__csSyncBackState();
-      });
-      modal.querySelector('#cs-cbt-leave-btn').addEventListener('click', function () {
-        modal.classList.remove('show');
-        var origC = window.confirm;
-        window.confirm = function () { return true; };
-        try { if (typeof window.exitMockExam === 'function') window.exitMockExam(); } finally { window.confirm = origC; }
-        window.__csSyncBackState();
-      });
       document.body.appendChild(modal);
     }
+    var ar = _isArRtl();
+    modal.innerHTML = '<div class="cs-cbt-exit-card">'
+      + '<h3>' + (ar ? 'حفظ والخروج من الاختبار؟' : 'Save & Exit Exam?') + '</h3>'
+      + '<p>' + (ar ? 'تم حفظ تقدمك محلياً على جهازك. هل تريد متابعة الاختبار أم الخروج الآن؟' : 'Your progress is saved locally on this device. Resume the exam or exit cleanly?') + '</p>'
+      + '<div class="cs-cbt-exit-btns">'
+      + '  <button type="button" class="btn ghost" id="cs-cbt-resume-btn">' + (ar ? 'متابعة الاختبار' : 'Resume Exam') + '</button>'
+      + '  <button type="button" class="btn primary" id="cs-cbt-leave-btn">' + (ar ? 'حفظ وخروج' : 'Save & Exit Exam') + '</button>'
+      + '</div></div>';
+    modal.querySelector('#cs-cbt-resume-btn').onclick = function () {
+      modal.classList.remove('show');
+      window.__csSyncBackState();
+    };
+    modal.querySelector('#cs-cbt-leave-btn').onclick = function () {
+      modal.classList.remove('show');
+      if (typeof window.exitMockExam === 'function') window.exitMockExam(true);
+      window.__csSyncBackState();
+    };
     modal.classList.add('show');
     if (_isTvMode()) _setFocus(modal.querySelector('#cs-cbt-resume-btn'), { noScroll: true });
     return true;
@@ -848,7 +846,7 @@
       _adjustCanvas ||
       _selectTarget ||
       _oskTarget ||
-      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -907,7 +905,7 @@
     if (openMp && typeof openMp._csCloseToCheck === 'function') { openMp._csCloseToCheck(); return true; }
 
     var flCalc = document.getElementById('cs-floating-calc');
-    if (flCalc && flCalc.style.display === 'flex' && window.closeFloatingCalc) { window.closeFloatingCalc(); _syncNativeBackIntercept(); return true; }
+    if (flCalc && (flCalc.classList.contains('cs-fcalc-open') || flCalc.style.display === 'flex') && window.closeFloatingCalc) { window.closeFloatingCalc(); _syncNativeBackIntercept(); return true; }
 
     var fo = document.getElementById('formulaOverlay');
     if (fo && (fo.classList.contains('open') || fo.classList.contains('show')) && window.closeFormulaModal) { window.closeFormulaModal(); _syncNativeBackIntercept(); return true; }
@@ -922,10 +920,22 @@
     if (qm && qm.classList.contains('show') && window.closeChapterQuizModal) { window.closeChapterQuizModal(); _syncNativeBackIntercept(); return true; }
 
     var cbtMore = document.getElementById('cbt-more-menu');
-    if (cbtMore && cbtMore.classList.contains('show')) { cbtMore.classList.remove('show'); return true; }
+    if (cbtMore && cbtMore.classList.contains('show')) {
+      if (typeof window.cbtToggleAndroidMoreMenu === 'function') window.cbtToggleAndroidMoreMenu();
+      else cbtMore.classList.remove('show');
+      _syncNativeBackIntercept();
+      return true;
+    }
 
     var cbtPal = document.getElementById('cbt-palette-modal');
     if (cbtPal && cbtPal.classList.contains('show') && window.closeCBTPalette) { window.closeCBTPalette(); return true; }
+
+    var exitModal = document.getElementById('cs-cbt-exit-confirm');
+    if (exitModal && exitModal.classList.contains('show')) {
+      exitModal.classList.remove('show');
+      _syncNativeBackIntercept();
+      return true;
+    }
 
     var mockOv = document.getElementById('mock-exam-overlay');
     if (mockOv && mockOv.classList.contains('show')) {
@@ -960,7 +970,7 @@
     if (trk && trk !== 'home') {
       var TRACK_TO_CAT = {
         sat: 'us', satrw: 'us', act: 'us', acter: 'us', act2: 'us', act2l2: 'us', act2phys: 'us', act2chem: 'us', act2bio: 'us', est: 'us', estlw: 'us', est2: 'us', est2l2: 'us', est2phys: 'us', est2chem: 'us', est2bio: 'us', gmat: 'us', gmatdi: 'us', gmatvr: 'us',
-        qudrat: 'saudi', qudratv: 'saudi', tahsili: 'saudi', tahphys: 'saudi', tahchem: 'saudi', tahbio: 'saudi', pgat: 'saudi', pgatv: 'saudi', gaten: 'saudi',
+        qudrat: 'saudi', qudratv: 'saudi', tahsili: 'saudi', tahphys: 'saudi', tahchem: 'saudi', tahbio: 'saudi', pgat: 'saudi', pgatv: 'saudi', gaten: 'saudi', step: 'saudi',
         apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', apchem: 'ap', apbio: 'ap', apphys1: 'ap', apphys2: 'ap', apphyscm: 'ap', apphyscem: 'ap',
         igcse: 'uk', edexcel: 'uk', addmath: 'uk', aslevel: 'uk', a2level: 'uk',
         ibsl: 'ib', ibhl: 'ib',

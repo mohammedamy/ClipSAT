@@ -63,7 +63,7 @@
   }
 
   var _calcEl = null;
-  var _activeMode = 'graphing';
+  var _activeMode = 'scientific';
   var _isDocked = false;
   var _isMinimized = false;
   var _isMaximized = false;
@@ -73,6 +73,87 @@
   var _apiMode = null;
   var _themeObserver = null;
   var _pendingExpressions = [];
+  var _calcSession = { degMode: true, fracMode: false, secondMode: false, ansVal: 0, expr: '', hist: [] };
+
+  function _ensureCalcUiCss(){
+    if(typeof document === 'undefined' || !document.head || document.getElementById('cs-fcalc-ui-css')) return;
+    var st = document.createElement('style');
+    st.id = 'cs-fcalc-ui-css';
+    st.textContent = [
+      '#cs-floating-calc{background:#f8fafc;color:#0f172a;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 20px 52px rgba(2,6,23,.34),0 4px 14px rgba(2,6,23,.14);font-family:var(--sans,system-ui,-apple-system,sans-serif);}',
+      '#cs-floating-calc.is-dark{background:#0f172a;color:#f1f5f9;border-color:#334155;box-shadow:0 24px 60px rgba(0,0,0,.62);}',
+      '#cs-fcalc-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;padding:7px 10px;display:flex;align-items:center;gap:6px;cursor:move;user-select:none;flex-shrink:0;border-bottom:1px solid rgba(148,163,184,.22);}',
+      '.cs-fcalc-title{font-weight:800;font-size:.82rem;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;}',
+      '.cs-fcalc-tabs{display:flex;gap:3px;margin-inline-start:auto;background:rgba(15,23,42,.55);padding:3px;border-radius:10px;border:1px solid rgba(148,163,184,.2);overflow-x:auto;scrollbar-width:none;}',
+      '.cs-fcalc-tabs::-webkit-scrollbar{display:none;}',
+      '.cs-fcalc-tab{background:transparent;color:rgba(241,245,249,.78);border:none;border-radius:7px;padding:5px 9px;min-height:30px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:background .12s,color .12s;}',
+      '.cs-fcalc-tab:hover{color:#fff;background:rgba(255,255,255,.1);}',
+      '.cs-fcalc-tab.is-active{background:#0284c7;color:#fff;box-shadow:0 2px 8px rgba(2,132,199,.4);}',
+      '.cs-fcalc-win-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;color:#f8fafc;min-width:30px;min-height:30px;font-size:.9rem;font-weight:700;padding:2px 7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:manipulation;}',
+      '.cs-fcalc-win-btn:hover{background:rgba(255,255,255,.2);}',
+      '#cs-fcalc-close-btn{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.42);color:#fecaca;font-size:1.05rem;}',
+      '#cs-fcalc-close-btn:hover{background:#dc2626;color:#fff;}',
+      'html.device-tv #cs-fcalc-dock-btn,html.device-tv #cs-fcalc-max-btn,html.device-tv #cs-fcalc-min-btn,html.device-mobile #cs-fcalc-max-btn,html.device-mobile #cs-fcalc-min-btn{display:none!important;}',
+      '#cs-fcalc-body{flex:1 1 0;min-height:0;position:relative;background:transparent;width:100%;overflow:hidden;display:flex;flex-direction:column;}',
+      '#cs-fcalc-api-box{position:relative;width:100%;height:100%;min-height:0;display:none;flex:1 1 0;}',
+      '.cs-sc-wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 10px 10px;gap:7px;box-sizing:border-box;background:#f8fafc;color:#0f172a;overflow:hidden;}',
+      '#cs-floating-calc.is-dark .cs-sc-wrap{background:#0f172a;color:#f8fafc;}',
+      '.cs-sc-bar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}',
+      '.cs-sc-bar::-webkit-scrollbar{display:none;}',
+      '.cs-sc-pill{border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;border-radius:8px;padding:4px 9px;min-height:30px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
+      '.cs-sc-pill.is-on{background:#0284c7;border-color:#0284c7;color:#ffffff;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill.is-on{background:#0ea5e9;border-color:#38bdf8;color:#041827;}',
+      '.cs-sc-pill.is-insert{margin-inline-start:auto;background:#059669;border-color:#059669;color:#ffffff;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill.is-insert{background:#10b981;border-color:#34d399;color:#022c22;}',
+      '.cs-sc-display{background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(15,23,42,.06);}',
+      '#cs-floating-calc.is-dark .cs-sc-display{background:#070d1a;border-color:#334155;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);}',
+      '.cs-sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.7rem;font-weight:700;color:#64748b;}',
+      '#cs-floating-calc.is-dark .cs-sc-meta{color:#94a3b8;}',
+      '.cs-sc-expr{width:100%;border:none;background:transparent;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08rem;font-weight:700;text-align:right;outline:none;padding:2px 0;min-height:26px;box-sizing:border-box;}',
+      '#cs-floating-calc.is-dark .cs-sc-expr{color:#e2e8f0;}',
+      '.cs-sc-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.42rem;font-weight:800;text-align:right;color:#0369a1;line-height:1.2;min-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '#cs-floating-calc.is-dark .cs-sc-res{color:#38bdf8;}',
+      '.cs-sc-res.is-dim{opacity:.55;font-size:1.18rem;}',
+      '.cs-sc-hist{max-height:110px;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;}',
+      '#cs-floating-calc.is-dark .cs-sc-hist{background:#111c32;border-color:#334155;}',
+      '.cs-sc-hist[hidden]{display:none!important;}',
+      '.cs-sc-hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:none;background:transparent;color:inherit;padding:6px 8px;border-radius:7px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.78rem;text-align:left;}',
+      '.cs-sc-hrow:hover{background:rgba(2,132,199,.12);}',
+      '.cs-sc-hrow strong{color:#0284c7;}',
+      '#cs-floating-calc.is-dark .cs-sc-hrow strong{color:#38bdf8;}',
+      '.cs-sc-fn-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex-shrink:0;}',
+      '.cs-sc-fn{border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;border-radius:9px;min-height:36px;padding:4px 2px;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .06s,background .12s;}',
+      '#cs-floating-calc.is-dark .cs-sc-fn{background:#1e293b;border-color:#334155;color:#cbd5e1;}',
+      '.cs-sc-fn:active{transform:scale(.96);}',
+      '.cs-sc-fn:hover{background:#cbd5e1;}',
+      '#cs-floating-calc.is-dark .cs-sc-fn:hover{background:#293952;color:#fff;}',
+      '.cs-sc-keys{flex:1 1 0;min-height:0;display:grid;gap:6px;}',
+      '.cs-sc-keys.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(42px,1fr));}',
+      '.cs-sc-keys.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(44px,1fr));}',
+      '.cs-sc-key{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:11px;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:transform .06s,background .1s;}',
+      '#cs-floating-calc.is-dark .cs-sc-key{background:#18243a;border-color:#334155;color:#f8fafc;box-shadow:0 1px 3px rgba(0,0,0,.35);}',
+      '.cs-sc-key:active{transform:scale(.95);}',
+      '.cs-sc-key:hover{background:#f1f5f9;}',
+      '#cs-floating-calc.is-dark .cs-sc-key:hover{background:#243450;}',
+      '.cs-sc-key.is-op{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;font-size:1.18rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-op{background:#0c2d48;border-color:#0369a1;color:#7dd3fc;}',
+      '.cs-sc-key.is-fn{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-size:.9rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-fn{background:#251a48;border-color:#5b21b6;color:#ddd6fe;}',
+      '.cs-sc-key.is-clr{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;font-size:.94rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-clr{background:#45121c;border-color:#991b1b;color:#fecaca;}',
+      '.cs-sc-key.is-eq{background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff;font-size:1.25rem;box-shadow:0 4px 12px rgba(37,99,235,.32);}',
+      '.cs-sc-key.is-eq:hover{filter:brightness(1.08);}',
+      '#cs-fcalc-stats{background:#f8fafc!important;color:#0f172a!important;}',
+      '#cs-floating-calc.is-dark #cs-fcalc-stats{background:#0f172a!important;color:#f1f5f9!important;}',
+      '#cs-floating-calc.is-dark #cs-fcalc-stats input,#cs-floating-calc.is-dark #cs-fcalc-stats select{background:#1e293b!important;color:#f8fafc!important;border-color:#475569!important;}',
+      '#cs-floating-calc.is-dark #cs-fcalc-stats > div > div,#cs-floating-calc.is-dark #cs-sdist-body > div{background:#172236!important;border-color:#334155!important;color:#e2e8f0!important;}',
+      '#cs-floating-calc.is-dark #cs-sc-result,#cs-floating-calc.is-dark #cs-sc-in-res,#cs-floating-calc.is-dark #cs-sc-bn-res,#cs-floating-calc.is-dark #cs-sc-ps-res{background:#172554!important;border-color:#1d4ed8!important;color:#e0f2fe!important;}',
+      'html.device-tv #cs-floating-calc .cs-sc-key,html.device-tv #cs-floating-calc .cs-sc-fn,html.device-tv #cs-floating-calc .cs-sc-pill,html.device-tv #cs-floating-calc .cs-fcalc-tab{min-height:40px;}',
+      'html.device-tv #cs-floating-calc .tv-focused{transform:none!important;outline:3px solid #f59e0b!important;outline-offset:1px!important;z-index:5!important;}'
+    ].join('');
+    document.head.appendChild(st);
+  }
 
   function _ensureStudioCss(){
     if(typeof document === 'undefined' || !document.head || document.getElementById('cs-gstudio-css')) return;
@@ -1614,11 +1695,13 @@
 
   function _buildCalcDOM(){
     if(_calcEl) return _calcEl;
+    _ensureCalcUiCss();
 
     _calcEl = document.createElement('div');
     _calcEl.id = 'cs-floating-calc';
     _calcEl.setAttribute('role', 'dialog');
     _calcEl.setAttribute('aria-label', 'Floating Exam Calculator');
+    if(_isDarkMode()) _calcEl.classList.add('is-dark');
     function _isArCalc(){
       return (document.documentElement && document.documentElement.lang === 'ar') ||
         (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
@@ -1627,41 +1710,36 @@
 
     _calcEl.style.cssText = [
       'position:fixed',
-      'top:72px',
-      'right:8px',
-      'width:min(560px, calc(100vw - 16px))',
-      'height:600px',
+      'top:68px',
+      'right:12px',
+      'width:min(410px, calc(100vw - 20px))',
+      'height:min(540px, calc(100dvh - 88px))',
       'min-width:min(300px, calc(100vw - 16px))',
       'min-height:300px',
       'max-width:96vw',
-      'max-height:90vh',
-      'background:var(--panel,#ffffff)',
-      'border:1.5px solid var(--border,#cbd5e1)',
-      'border-radius:12px',
-      'box-shadow:0 14px 40px rgba(0,0,0,.26), 0 3px 10px rgba(0,0,0,.12)',
+      'max-height:92vh',
       'z-index:99995',
       'display:none',
       'flex-direction:column',
       'overflow:hidden',
-      'resize:both',
-      'font-family:var(--sans,-apple-system,BlinkMacSystemFont,sans-serif)'
+      'resize:both'
     ].join(';');
 
     _calcEl.innerHTML = [
-      '<div id="cs-fcalc-header" style="background:#132746;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:6px;cursor:move;user-select:none;flex-shrink:0;flex-wrap:wrap">',
-        '<span style="font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:5px">🧮 <span>' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</span></span>',
-        '<div style="display:flex;gap:3px;margin-left:auto;background:rgba(0,0,0,.2);padding:2px 4px;border-radius:6px">',
-          '<button type="button" class="cs-fcalc-tab" data-mode="graphing" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:4px;padding:3px 7px;font-size:.72rem;font-weight:600;cursor:pointer">' + (ar ? 'بياني' : 'Graphing') + '</button>',
-          '<button type="button" class="cs-fcalc-tab" data-mode="scientific" style="background:transparent;color:rgba(255,255,255,.8);border:none;border-radius:4px;padding:3px 7px;font-size:.72rem;font-weight:600;cursor:pointer">' + (ar ? 'علمي' : 'Scientific') + '</button>',
-          '<button type="button" class="cs-fcalc-tab" data-mode="fourFunction" style="background:transparent;color:rgba(255,255,255,.8);border:none;border-radius:4px;padding:3px 7px;font-size:.72rem;font-weight:600;cursor:pointer">' + (ar ? 'سريع' : 'Quick') + '</button>',
-          '<button type="button" class="cs-fcalc-tab" data-mode="distributions" style="background:transparent;color:rgba(255,255,255,.8);border:none;border-radius:4px;padding:3px 7px;font-size:.72rem;font-weight:600;cursor:pointer">📊 ' + (ar ? 'إحصاء' : 'Stats') + '</button>',
+      '<div id="cs-fcalc-header">',
+        '<span class="cs-fcalc-title">🧮 <span>' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</span></span>',
+        '<div class="cs-fcalc-tabs" role="tablist">',
+          '<button type="button" class="cs-fcalc-tab is-active" data-mode="scientific" role="tab">' + (ar ? 'علمي' : 'Scientific') + '</button>',
+          '<button type="button" class="cs-fcalc-tab" data-mode="fourFunction" role="tab">' + (ar ? 'سريع' : 'Quick') + '</button>',
+          '<button type="button" class="cs-fcalc-tab" data-mode="graphing" role="tab">' + (ar ? 'بياني' : 'Graphing') + '</button>',
+          '<button type="button" class="cs-fcalc-tab" data-mode="distributions" role="tab">📊 ' + (ar ? 'إحصاء' : 'Stats') + '</button>',
         '</div>',
-        '<button type="button" id="cs-fcalc-dock-btn" title="' + (ar ? 'تثبيت على الجانب / نصف الشاشة' : 'Dock Side / Split Screen') + '" aria-label="' + (ar ? 'تثبيت جانبي' : 'Dock side') + '" style="background:transparent;border:none;color:#fff;font-size:.95rem;padding:2px 6px;cursor:pointer;opacity:.85;margin-left:2px">◫</button>',
-        '<button type="button" id="cs-fcalc-max-btn" title="' + (ar ? 'توسيع / استعادة' : 'Expand / Restore') + '" aria-label="' + (ar ? 'توسيع' : 'Expand') + '" style="background:transparent;border:none;color:#fff;font-size:.9rem;padding:2px 6px;cursor:pointer;opacity:.85">⛶</button>',
-        '<button type="button" id="cs-fcalc-min-btn" title="' + (ar ? 'تصغير' : 'Minimize') + '" aria-label="' + (ar ? 'تصغير' : 'Minimize') + '" style="background:transparent;border:none;color:#fff;font-size:.95rem;padding:2px 6px;cursor:pointer;opacity:.85">_</button>',
-        '<button type="button" id="cs-fcalc-close-btn" title="' + (ar ? 'إغلاق' : 'Close') + '" aria-label="' + (ar ? 'إغلاق' : 'Close') + '" style="background:transparent;border:none;color:#fff;font-size:1.15rem;padding:2px 6px;cursor:pointer;opacity:.85">&times;</button>',
+        '<button type="button" id="cs-fcalc-dock-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تثبيت على الجانب / نصف الشاشة' : 'Dock Side / Split Screen') + '" aria-label="' + (ar ? 'تثبيت جانبي' : 'Dock side') + '">◫</button>',
+        '<button type="button" id="cs-fcalc-max-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'توسيع / استعادة' : 'Expand / Restore') + '" aria-label="' + (ar ? 'توسيع' : 'Expand') + '">⛶</button>',
+        '<button type="button" id="cs-fcalc-min-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تصغير' : 'Minimize') + '" aria-label="' + (ar ? 'تصغير' : 'Minimize') + '">_</button>',
+        '<button type="button" id="cs-fcalc-close-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'إغلاق' : 'Close') + '" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">&times;</button>',
       '</div>',
-      '<div id="cs-fcalc-presets-bar" style="background:var(--subtle,#f1f5f9);border-bottom:1px solid var(--border,#e2e8f0);padding:4px 10px;display:flex;align-items:center;gap:6px;font-size:.72rem;flex-shrink:0;overflow-x:auto">',
+      '<div id="cs-fcalc-presets-bar" style="background:var(--subtle,#f1f5f9);border-bottom:1px solid var(--border,#e2e8f0);padding:4px 10px;display:none;align-items:center;gap:6px;font-size:.72rem;flex-shrink:0;overflow-x:auto">',
         '<span style="font-weight:700;color:var(--text-muted,#64748b);display:flex;align-items:center;gap:3px;white-space:nowrap">⚡ ' + (ar ? 'نماذج:' : 'Presets:') + '</span>',
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="linear" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#1e40af;white-space:nowrap">y=mx+b</button>',
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="quadratic" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#6b21a8;white-space:nowrap">y=ax²+bx+c</button>',
@@ -1672,10 +1750,10 @@
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="clear" style="margin-left:auto;background:transparent;border:1px solid #fca5a5;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:.7rem;color:#b91c1c;font-weight:600;white-space:nowrap">' + (ar ? 'مسح' : 'Clear') + '</button>',
         (!window.STANDALONE_ANDROID ? '<a href="https://www.desmos.com/calculator" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:700;color:var(--indigo,#2563eb);text-decoration:none;white-space:nowrap">Desmos ↗</a>' : ''),
       '</div>',
-      '<div id="cs-fcalc-body" style="flex:1;position:relative;background:#f8fafc;width:100%;height:100%;overflow:hidden">',
-        '<div id="cs-fcalc-api-box" style="position:relative;width:100%;height:100%;display:none"></div>',
+      '<div id="cs-fcalc-body">',
+        '<div id="cs-fcalc-api-box"></div>',
         '<iframe id="cs-fcalc-frame" title="Desmos Calculator" style="position:relative;width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>',
-        '<div id="cs-fcalc-stats" style="display:none;width:100%;height:100%;overflow-y:auto;padding:12px;box-sizing:border-box;background:#f8fafc;font-size:.85rem;color:#1e293b"></div>',
+        '<div id="cs-fcalc-stats" style="display:none;width:100%;height:100%;overflow-y:auto;padding:12px;box-sizing:border-box;font-size:.85rem"></div>',
         '<div id="cs-fcalc-shield" style="position:absolute;inset:0;z-index:9999;display:none;background:transparent;cursor:move"></div>',
       '</div>'
     ].join('');
@@ -2053,8 +2131,10 @@
     if(_themeObserver) return;
     try {
       _themeObserver = new MutationObserver(function(){
+        var dark = _isDarkMode();
+        if(_calcEl) _calcEl.classList.toggle('is-dark', dark);
         if(_apiCalc && typeof _apiCalc.updateSettings === 'function'){
-          _apiCalc.updateSettings({ invertedColors: _isDarkMode() });
+          _apiCalc.updateSettings({ invertedColors: dark });
         }
       });
       _themeObserver.observe(document.documentElement, {
@@ -2094,8 +2174,11 @@
         continue;
       }
       if(ch === '%'){ tokens.push({ t: 'pct', v: '%' }); i++; continue; }
+      if(ch === '!'){ tokens.push({ t: 'fact', v: '!' }); i++; continue; }
       if('+-*/^()'.indexOf(ch) !== -1){ tokens.push({ t: (ch === '(' || ch === ')') ? 'paren' : 'op', v: ch }); i++; continue; }
       if(ch === 'π'){ tokens.push({ t: 'num', v: Math.PI }); i++; continue; }
+      if(ch === '√'){ tokens.push({ t: 'fn', v: 'sqrt' }); i++; continue; }
+      if(ch === '∛'){ tokens.push({ t: 'fn', v: 'cbrt' }); i++; continue; }
       if(ch === '×'){ tokens.push({ t: 'op', v: '*' }); i++; continue; }
       if(ch === '÷'){ tokens.push({ t: 'op', v: '/' }); i++; continue; }
       if(ch === '−'){ tokens.push({ t: 'op', v: '-' }); i++; continue; }
@@ -2106,9 +2189,9 @@
       var cur = tokens[k];
       if(k > 0){
         var prev = tokens[k - 1];
-        var pv = prev.t === 'num' || prev.t === 'ans' || prev.t === 'pct' || (prev.t === 'paren' && prev.v === ')');
+        var pv = prev.t === 'num' || prev.t === 'ans' || prev.t === 'pct' || prev.t === 'fact' || (prev.t === 'paren' && prev.v === ')');
         var cs = cur.t === 'ans' || cur.t === 'fn' || (cur.t === 'paren' && cur.v === '(') || (pv && cur.t === 'num' && prev.t !== 'num');
-        if(pv && cs && cur.t !== 'pct') out.push({ t: 'op', v: '*' });
+        if(pv && cs && cur.t !== 'pct' && cur.t !== 'fact') out.push({ t: 'op', v: '*' });
       }
       out.push(cur);
     }
@@ -2116,7 +2199,19 @@
     var pos = 0;
     function peek(){ return out[pos] || null; }
     function consume(){ return out[pos++]; }
-    function post(v){ while(peek() && peek().t === 'pct'){ consume(); v *= 0.01; } return v; }
+    function factInt(n){
+      if(!Number.isFinite(n) || n < 0 || n > 170 || Math.abs(n - Math.round(n)) > 1e-9) return NaN;
+      var r = 1, m = Math.round(n);
+      for(var j = 2; j <= m; j++) r *= j;
+      return r;
+    }
+    function post(v){
+      while(peek() && (peek().t === 'pct' || peek().t === 'fact')){
+        var p = consume();
+        v = p.t === 'pct' ? (v * 0.01) : factInt(v);
+      }
+      return v;
+    }
     function primary(){
       var tk = peek(); if(!tk) return NaN;
       if(tk.t === 'op' && tk.v === '-'){ consume(); return -pow(); }
@@ -2140,6 +2235,8 @@
         else if(fn === 'acos') res = degMode ? (Math.acos(arg) * 180 / Math.PI) : Math.acos(arg);
         else if(fn === 'atan') res = degMode ? (Math.atan(arg) * 180 / Math.PI) : Math.atan(arg);
         else if(fn === 'sqrt') res = Math.sqrt(arg);
+        else if(fn === 'cbrt') res = Math.cbrt ? Math.cbrt(arg) : (arg < 0 ? -Math.pow(-arg, 1/3) : Math.pow(arg, 1/3));
+        else if(fn === 'exp') res = Math.exp(arg);
         else if(fn === 'abs') res = Math.abs(arg);
         else if(fn === 'ln') res = Math.log(arg);
         else if(fn === 'log') res = Math.log10 ? Math.log10(arg) : (Math.log(arg) / Math.LN10);
@@ -2174,91 +2271,306 @@
     return String(Number(clean.toFixed(8)));
   }
 
+  function _findActiveAnswerTarget(){
+    var cbtSpr = document.querySelector('#mock-exam-overlay.show .mock-q:not(.cbt-hidden) .mock-spr-input');
+    if(cbtSpr && cbtSpr.offsetParent !== null) return cbtSpr;
+    var active = document.activeElement;
+    if(active && active.tagName === 'INPUT' && !active.closest('#cs-floating-calc') && active.offsetParent !== null) return active;
+    return null;
+  }
+
+  function _escCalcHtml(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
   function _renderBuiltInSciCalc(container, mode){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar');
-    if(window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function'){
-      window.CSOfflineCalc.mountInto(container, mode);
-      return;
-    }
-    var degMode = true, fracMode = false, ansVal = 0, hist = [];
+    _ensureCalcUiCss();
+    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
+      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var st = _calcSession;
     var isQuick = mode === 'fourFunction';
-    var fnRow = isQuick
-      ? [{ k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: 'sqrt(', lbl: '√' }, { k: 'x^2', lbl: 'x²' }, { k: '%', lbl: '%' }]
-      : [{ k: 'sin(', lbl: 'sin' }, { k: 'cos(', lbl: 'cos' }, { k: 'tan(', lbl: 'tan' }, { k: 'ln(', lbl: 'ln' }, { k: 'log(', lbl: 'log' }, { k: 'sqrt(', lbl: '√' }, { k: 'π', lbl: 'π' }, { k: '%', lbl: '%' }];
-    var keys = [
-      { k: '(', lbl: '(', cls: 'is-op' }, { k: ')', lbl: ')', cls: 'is-op' }, { k: 'x^2', lbl: 'x²', cls: 'is-fn' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' }, { k: 'AC', lbl: 'AC', cls: 'is-clr' },
-      { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '÷', lbl: '÷', cls: 'is-op' }, { k: '^', lbl: '^', cls: 'is-fn' },
-      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '×', lbl: '×', cls: 'is-op' }, { k: 'Ans', lbl: 'Ans', cls: 'is-fn' },
-      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '−', lbl: '−', cls: 'is-op' }, { k: 'NEG', lbl: '±', cls: 'is-op' },
-      { k: '0', lbl: '0' }, { k: '.', lbl: '.' }, { k: '+', lbl: '+', cls: 'is-op' }, { k: '=', lbl: '=', cls: 'is-eq is-span2' }
+    var isTouchOrTv = Boolean(
+      (document.documentElement && (document.documentElement.classList.contains('device-mobile') || document.documentElement.classList.contains('device-tv'))) ||
+      window.STANDALONE_ANDROID || (typeof window !== 'undefined' && window.innerWidth <= 900)
+    );
+    var kbUnlocked = !isTouchOrTv;
+    var lastValidOut = '';
+
+    var fnPrimary = [
+      { k: 'sin(', lbl: 'sin' }, { k: 'cos(', lbl: 'cos' }, { k: 'tan(', lbl: 'tan' }, { k: 'log(', lbl: 'log' }, { k: 'ln(', lbl: 'ln' }, { k: 'π', lbl: 'π' },
+      { k: '^2', lbl: 'x²' }, { k: '^', lbl: 'xʸ' }, { k: 'sqrt(', lbl: '√' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: 'e', lbl: 'e' }
     ];
+    var fnShift = [
+      { k: 'asin(', lbl: 'sin⁻¹' }, { k: 'acos(', lbl: 'cos⁻¹' }, { k: 'atan(', lbl: 'tan⁻¹' }, { k: '10^(', lbl: '10ˣ' }, { k: 'exp(', lbl: 'eˣ' }, { k: '!', lbl: 'n!' },
+      { k: '^3', lbl: 'x³' }, { k: 'cbrt(', lbl: '∛' }, { k: 'abs(', lbl: '|x|' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: '%', lbl: '%' }
+    ];
+
+    var sciKeys = [
+      { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '÷', lbl: '÷', cls: 'is-op' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' },
+      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '×', lbl: '×', cls: 'is-op' }, { k: 'AC', lbl: 'AC', cls: 'is-clr' },
+      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '−', lbl: '−', cls: 'is-op' }, { k: 'Ans', lbl: 'Ans', cls: 'is-fn' },
+      { k: '0', lbl: '0' }, { k: '.', lbl: '.' }, { k: 'NEG', lbl: '±', cls: 'is-fn' }, { k: '+', lbl: '+', cls: 'is-op' }, { k: '=', lbl: '=', cls: 'is-eq' }
+    ];
+    var quickKeys = [
+      { k: 'AC', lbl: 'AC', cls: 'is-clr' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' }, { k: '%', lbl: '%', cls: 'is-fn' }, { k: '÷', lbl: '÷', cls: 'is-op' },
+      { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '×', lbl: '×', cls: 'is-op' },
+      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '−', lbl: '−', cls: 'is-op' },
+      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '+', lbl: '+', cls: 'is-op' },
+      { k: 'NEG', lbl: '±', cls: 'is-fn' }, { k: '0', lbl: '0' }, { k: '.', lbl: '.' }, { k: '=', lbl: '=', cls: 'is-eq' }
+    ];
+
+    var activeKeys = isQuick ? quickKeys : sciKeys;
+    var hasAnsTarget = Boolean(_findActiveAnswerTarget());
+
     container.innerHTML = [
-      '<div class="cs-ocalc-wrap" dir="ltr">',
-        '<div class="cs-ocalc-bar">',
-          '<button type="button" class="cs-ocalc-pill is-on" data-act="deg">DEG</button>',
-          '<button type="button" class="cs-ocalc-pill" data-act="frac">a/b</button>',
-          '<button type="button" class="cs-ocalc-pill" data-act="hist">🕒</button>',
-          '<button type="button" class="cs-ocalc-pill" data-act="desmos" style="margin-left:auto">' + (ar ? 'ديسموس ↗' : 'Desmos ↗') + '</button>',
+      '<div class="cs-sc-wrap" dir="ltr">',
+        '<div class="cs-sc-bar">',
+          '<button type="button" class="cs-sc-pill' + (st.degMode ? ' is-on' : '') + '" data-act="deg" title="Degrees / Radians">' + (st.degMode ? 'DEG' : 'RAD') + '</button>',
+          (!isQuick ? '<button type="button" class="cs-sc-pill' + (st.secondMode ? ' is-on' : '') + '" data-act="2nd" title="Inverse & extra functions">2nd</button>' : ''),
+          '<button type="button" class="cs-sc-pill' + (st.fracMode ? ' is-on' : '') + '" data-act="frac" title="Exact fraction toggle">a/b</button>',
+          '<button type="button" class="cs-sc-pill" data-act="hist" title="' + (ar ? 'السجل' : 'History') + '">🕒</button>',
+          '<button type="button" class="cs-sc-pill' + (kbUnlocked ? ' is-on' : '') + '" data-act="kb" title="' + (ar ? 'لوحة المفاتيح' : 'Keyboard input') + '">⌨</button>',
+          '<button type="button" class="cs-sc-pill is-insert" data-act="insert" title="' + (ar ? 'إدراج أو نسخ الناتج' : 'Insert into answer or copy') + '">' + (hasAnsTarget ? (ar ? '→ إدراج' : '→ Insert') : (ar ? '📋 نسخ' : '📋 Copy')) + '</button>',
         '</div>',
-        '<div class="cs-ocalc-history" hidden></div>',
-        '<div class="cs-ocalc-display">',
-          '<div class="cs-ocalc-meta"><span class="cs-ocalc-ans">Ans = 0</span><span class="cs-ocalc-mode-lbl">DEG</span></div>',
-          '<div class="cs-ocalc-main-row"><input type="text" class="cs-ocalc-input" inputmode="none" autocomplete="off" value="12 + 3^2" aria-label="Expression"><div class="cs-ocalc-result">= 21</div></div>',
+        '<div class="cs-sc-hist" hidden></div>',
+        '<div class="cs-sc-display">',
+          '<div class="cs-sc-meta"><span class="cs-sc-ans">Ans = ' + _escCalcHtml(_formatFloatingNum(st.ansVal, false)) + '</span><span class="cs-sc-mode-lbl">' + (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '') + '</span></div>',
+          '<input type="text" class="cs-sc-expr" inputmode="' + (kbUnlocked ? 'text' : 'none') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + _escCalcHtml(st.expr || '') + '" placeholder="0" aria-label="Calculator expression">',
+          '<div class="cs-sc-res" aria-live="polite">= 0</div>',
         '</div>',
-        '<div class="cs-ocalc-fn-row">' + fnRow.map(function(b){ return '<button type="button" class="cs-ocalc-fnbtn" data-k="' + b.k + '">' + b.lbl + '</button>'; }).join('') + '</div>',
-        '<div class="cs-ocalc-keys cs-ocalc-keys-5">' + keys.map(function(b){ return '<button type="button" class="cs-ocalc-key ' + (b.cls || '') + '" data-k="' + b.k + '">' + b.lbl + '</button>'; }).join('') + '</div>',
+        (!isQuick ? '<div class="cs-sc-fn-grid"></div>' : ''),
+        '<div class="cs-sc-keys ' + (isQuick ? 'cols-4' : 'cols-5') + '">' + activeKeys.map(function(b){
+          return '<button type="button" class="cs-sc-key ' + (b.cls || '') + '" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
+        }).join('') + '</div>',
       '</div>'
     ].join('');
-    var inp = container.querySelector('.cs-ocalc-input'), resEl = container.querySelector('.cs-ocalc-result');
-    var ansEl = container.querySelector('.cs-ocalc-ans'), modeEl = container.querySelector('.cs-ocalc-mode-lbl'), histEl = container.querySelector('.cs-ocalc-history');
+
+    var inp = container.querySelector('.cs-sc-expr');
+    var resEl = container.querySelector('.cs-sc-res');
+    var ansEl = container.querySelector('.cs-sc-ans');
+    var modeEl = container.querySelector('.cs-sc-mode-lbl');
+    var histEl = container.querySelector('.cs-sc-hist');
+    var fnGrid = container.querySelector('.cs-sc-fn-grid');
+    var insBtn = container.querySelector('[data-act="insert"]');
+
+    function renderFnStrip(){
+      if(!fnGrid) return;
+      var items = st.secondMode ? fnShift : fnPrimary;
+      fnGrid.innerHTML = items.map(function(b){
+        return '<button type="button" class="cs-sc-fn" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
+      }).join('');
+      fnGrid.querySelectorAll('.cs-sc-fn').forEach(function(btn){
+        btn.onclick = function(){ handleKey(btn.getAttribute('data-k')); };
+      });
+    }
+    renderFnStrip();
+
+    function renderHistory(){
+      if(!histEl) return;
+      if(!st.hist.length){
+        histEl.innerHTML = '<div style="padding:6px 8px;font-size:.76rem;opacity:.68;text-align:center">' + (ar ? 'لا توجد عمليات بعد' : 'No history yet') + '</div>';
+        return;
+      }
+      histEl.innerHTML = st.hist.map(function(it, ix){
+        return '<button type="button" class="cs-sc-hrow" data-hi="' + ix + '"><span>' + _escCalcHtml(it.expr) + '</span><strong>= ' + _escCalcHtml(it.out) + '</strong></button>';
+      }).join('');
+    }
+
+    function syncMeta(){
+      if(ansEl) ansEl.textContent = 'Ans = ' + _formatFloatingNum(st.ansVal, false);
+      if(modeEl) modeEl.textContent = (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '');
+    }
+
     function update(commit){
-      var v = inp.value || '', n = _evalFloatingMath(v, degMode, ansVal), out = _formatFloatingNum(n, fracMode);
-      resEl.textContent = Number.isFinite(n) ? ('= ' + out) : '—';
-      if(commit && Number.isFinite(n)){
-        ansVal = n; if(ansEl) ansEl.textContent = 'Ans = ' + _formatFloatingNum(ansVal, false);
-        if(!hist.length || hist[0].expr !== v){ hist.unshift({ expr: v, out: out }); if(hist.length > 6) hist.pop(); }
+      var v = String(inp.value || '');
+      st.expr = v;
+      if(!v.trim()){
+        lastValidOut = '0';
+        resEl.textContent = '= 0';
+        resEl.classList.remove('is-dim');
+        return;
+      }
+      var n = _evalFloatingMath(v, st.degMode, st.ansVal);
+      if(Number.isFinite(n)){
+        var out = _formatFloatingNum(n, st.fracMode);
+        lastValidOut = out;
+        resEl.textContent = '= ' + out;
+        resEl.classList.remove('is-dim');
+        if(commit){
+          st.ansVal = n;
+          syncMeta();
+          if(!st.hist.length || st.hist[0].expr !== v){
+            st.hist.unshift({ expr: v, out: out });
+            if(st.hist.length > 10) st.hist.pop();
+            if(histEl && !histEl.hidden) renderHistory();
+          }
+        }
+      } else {
+        if(lastValidOut){
+          resEl.textContent = '= ' + lastValidOut;
+          resEl.classList.add('is-dim');
+        } else {
+          resEl.textContent = '…';
+          resEl.classList.add('is-dim');
+        }
       }
     }
+
+    function insertToken(tok){
+      var s = String(inp.value || '');
+      var useCaret = kbUnlocked && document.activeElement === inp && typeof inp.selectionStart === 'number';
+      var start = useCaret ? inp.selectionStart : s.length;
+      var end = useCaret ? inp.selectionEnd : s.length;
+      inp.value = s.slice(0, start) + tok + s.slice(end);
+      var nextPos = start + tok.length;
+      if(useCaret && typeof inp.setSelectionRange === 'function'){
+        try { inp.setSelectionRange(nextPos, nextPos); } catch(_){}
+      }
+      inp.scrollLeft = inp.scrollWidth;
+      update(false);
+    }
+
+    function handleKey(k){
+      if(k === 'AC'){
+        inp.value = '';
+        st.expr = '';
+        lastValidOut = '0';
+        resEl.textContent = '= 0';
+        resEl.classList.remove('is-dim');
+        return;
+      }
+      if(k === 'BKSP'){
+        var s = String(inp.value || '');
+        if(!s) return;
+        var useCaret = kbUnlocked && document.activeElement === inp && typeof inp.selectionStart === 'number' && inp.selectionStart > 0;
+        var cut = useCaret ? inp.selectionStart : s.length;
+        var head = s.slice(0, cut);
+        var tail = s.slice(cut);
+        var m = head.match(/(?:asin|acos|atan|sqrt|cbrt|sin|cos|tan|abs|exp|log|ln|10\^|Ans|pi|π)\(?$|\^[23]$|[\s\S]$/i);
+        var delLen = m ? m[0].length : 1;
+        inp.value = head.slice(0, head.length - delLen) + tail;
+        if(useCaret && typeof inp.setSelectionRange === 'function'){
+          var np = Math.max(0, cut - delLen);
+          try { inp.setSelectionRange(np, np); } catch(_){}
+        }
+        update(false);
+        return;
+      }
+      if(k === 'NEG'){
+        var cur = String(inp.value || '');
+        if(!cur){ inp.value = '-'; }
+        else if(cur.charAt(0) === '-') inp.value = cur.slice(1);
+        else inp.value = '-' + cur;
+        update(false);
+        return;
+      }
+      if(k === '='){
+        update(true);
+        return;
+      }
+      insertToken(k);
+    }
+
     inp.oninput = function(){ update(false); };
-    inp.onkeydown = function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); update(true); } };
-    container.querySelectorAll('.cs-ocalc-pill').forEach(function(b){
+    inp.onkeydown = function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); update(true); }
+      else if(ev.key === 'Escape'){ ev.preventDefault(); window.closeFloatingCalc(); }
+    };
+
+    container.querySelectorAll('.cs-sc-pill').forEach(function(b){
       b.onclick = function(){
         var a = b.getAttribute('data-act');
-        if(a === 'deg'){ degMode = !degMode; b.textContent = degMode ? 'DEG' : 'RAD'; b.classList.toggle('is-on', degMode); if(modeEl) modeEl.textContent = degMode ? 'DEG' : 'RAD'; update(false); }
-        else if(a === 'frac'){ fracMode = !fracMode; b.classList.toggle('is-on', fracMode); update(false); }
-        else if(a === 'hist'){
-          histEl.hidden = !histEl.hidden; b.classList.toggle('is-on', !histEl.hidden);
-          histEl.innerHTML = hist.length ? hist.map(function(it, ix){ return '<button type="button" class="cs-ocalc-hist-row" data-hi="' + ix + '"><span>' + it.expr + '</span><strong>= ' + it.out + '</strong></button>'; }).join('') : '<div class="cs-ocalc-hist-empty">Empty</div>';
-        } else if(a === 'desmos'){
-          var fr = _calcEl && _calcEl.querySelector('#cs-fcalc-frame');
-          container.style.display = 'none';
-          if(fr){ fr.style.display = 'block'; if(fr.src !== MODES[mode].url) fr.src = MODES[mode].url; }
+        if(a === 'deg'){
+          st.degMode = !st.degMode;
+          b.textContent = st.degMode ? 'DEG' : 'RAD';
+          b.classList.toggle('is-on', st.degMode);
+          syncMeta();
+          update(false);
+        } else if(a === '2nd'){
+          st.secondMode = !st.secondMode;
+          b.classList.toggle('is-on', st.secondMode);
+          renderFnStrip();
+        } else if(a === 'frac'){
+          st.fracMode = !st.fracMode;
+          b.classList.toggle('is-on', st.fracMode);
+          syncMeta();
+          update(false);
+        } else if(a === 'kb'){
+          kbUnlocked = !kbUnlocked;
+          b.classList.toggle('is-on', kbUnlocked);
+          inp.setAttribute('inputmode', kbUnlocked ? 'text' : 'none');
+          if(kbUnlocked) inp.focus();
+        } else if(a === 'hist'){
+          histEl.hidden = !histEl.hidden;
+          b.classList.toggle('is-on', !histEl.hidden);
+          if(!histEl.hidden) renderHistory();
+        } else if(a === 'insert'){
+          update(true);
+          var valToSend = lastValidOut || _formatFloatingNum(st.ansVal, st.fracMode);
+          if(!valToSend || valToSend === '—') return;
+          var tgt = _findActiveAnswerTarget();
+          if(tgt){
+            tgt.value = valToSend;
+            tgt.dispatchEvent(new Event('input', { bubbles: true }));
+            tgt.dispatchEvent(new Event('change', { bubbles: true }));
+            if(insBtn){
+              var orig = insBtn.textContent;
+              insBtn.textContent = ar ? '✓ تم' : '✓ Sent';
+              setTimeout(function(){ if(insBtn) insBtn.textContent = orig; }, 1200);
+            }
+          } else {
+            if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+              navigator.clipboard.writeText(valToSend).catch(function(){});
+            }
+            if(insBtn){
+              var orig2 = insBtn.textContent;
+              insBtn.textContent = ar ? '✓ نُسخ' : '✓ Copied';
+              setTimeout(function(){ if(insBtn) insBtn.textContent = orig2; }, 1200);
+            }
+          }
         }
       };
     });
-    if(histEl) histEl.onclick = function(ev){ var r = ev.target && ev.target.closest ? ev.target.closest('.cs-ocalc-hist-row') : null; if(r){ var it = hist[parseInt(r.getAttribute('data-hi'),10)]; if(it){ inp.value = it.expr; update(false); } } };
-    container.querySelectorAll('.cs-ocalc-key, .cs-ocalc-fnbtn').forEach(function(b){
-      b.onclick = function(){
-        var k = b.getAttribute('data-k');
-        if(k === 'AC'){ inp.value = ''; resEl.textContent = '= 0'; return; }
-        if(k === 'BKSP'){ var s = inp.value; var m = s.match(/(?:sin|cos|tan|asin|acos|atan|sqrt|abs|log|ln|Ans|π|pi)\(?$|x\^2$|[\s\S]$/i); inp.value = s.slice(0, s.length - (m ? m[0].length : 1)); update(false); return; }
-        if(k === 'NEG'){ inp.value = inp.value.charAt(0) === '-' ? inp.value.slice(1) : ('-' + inp.value); update(false); return; }
-        if(k === '='){ update(true); return; }
-        inp.value += k; update(false);
+
+    if(histEl){
+      histEl.onclick = function(ev){
+        var r = ev.target && ev.target.closest ? ev.target.closest('.cs-sc-hrow') : null;
+        if(!r) return;
+        var it = st.hist[parseInt(r.getAttribute('data-hi'), 10)];
+        if(it){ inp.value = it.expr; update(false); histEl.hidden = true; }
       };
+    }
+
+    container.querySelectorAll('.cs-sc-key').forEach(function(b){
+      b.onclick = function(){ handleKey(b.getAttribute('data-k')); };
     });
+
+    // Store physical keyboard dispatcher on container
+    container._csCalcKey = function(ev){
+      if(document.activeElement === inp) return;
+      var k = ev.key;
+      if(k === 'Enter' || k === '='){ ev.preventDefault(); handleKey('='); }
+      else if(k === 'Backspace'){ ev.preventDefault(); handleKey('BKSP'); }
+      else if(k === 'Delete'){ ev.preventDefault(); handleKey('AC'); }
+      else if(/^[0-9.()^%]$/.test(k)){ ev.preventDefault(); handleKey(k); }
+      else if(k === '+'){ ev.preventDefault(); handleKey('+'); }
+      else if(k === '-'){ ev.preventDefault(); handleKey('−'); }
+      else if(k === '*'){ ev.preventDefault(); handleKey('×'); }
+      else if(k === '/'){ ev.preventDefault(); handleKey('÷'); }
+    };
+
     update(false);
   }
 
   function _switchMode(mode){
-    if(!MODES[mode]) mode = 'graphing';
+    if(!MODES[mode]) mode = 'scientific';
     _activeMode = mode;
 
     var tabs = _calcEl.querySelectorAll('.cs-fcalc-tab');
     tabs.forEach(function(b){
       var isActive = (b.getAttribute('data-mode') === mode);
-      b.style.background = isActive ? 'rgba(255,255,255,.25)' : 'transparent';
-      b.style.color = isActive ? '#fff' : 'rgba(255,255,255,.75)';
+      b.classList.toggle('is-active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
 
     var presetsBar = _calcEl.querySelector('#cs-fcalc-presets-bar');
@@ -2269,6 +2581,8 @@
     var apiBox = _calcEl.querySelector('#cs-fcalc-api-box');
     var frame = _calcEl.querySelector('#cs-fcalc-frame');
     var statsEl = _calcEl.querySelector('#cs-fcalc-stats');
+
+    if(!_isMinimized) _applyPlatformCalcLayout(_calcEl);
 
     if(mode === 'distributions'){
       if(apiBox) apiBox.style.display = 'none';
@@ -2282,40 +2596,32 @@
 
     if(statsEl) statsEl.style.display = 'none';
 
-    if(window.STANDALONE_ANDROID && window.CSOfflineCalc && typeof window.CSOfflineCalc.mountInto === 'function'){
-      if(frame) frame.style.display = 'none';
-      if(apiBox){
-        apiBox.style.display = 'block';
-        window.CSOfflineCalc.mountInto(apiBox, mode);
-      }
-      return;
-    }
-
-    // Mount native CSGraphStudio directly in Graphing mode when no commercial Desmos key is set
-    if(mode === 'graphing' && !_getDesmosApiKey()){
-      if(frame) frame.style.display = 'none';
-      if(apiBox){
-        apiBox.style.display = 'block';
-        if(!_apiCalc || _apiMode !== 'graphing'){
-          if(_apiCalc && typeof _apiCalc.destroy === 'function'){ try { _apiCalc.destroy(); } catch(_){} }
-          _apiCalc = CSGraphStudio.create(apiBox, { invertedColors: _isDarkMode() });
-          _apiMode = 'graphing';
-          _setupThemeObserver();
-        }
-        _flushPendingExpressions();
-        setTimeout(function(){ if(_apiCalc && typeof _apiCalc.resize === 'function') _apiCalc.resize(); }, 40);
-      }
-      return;
-    }
-
-    // Web Scientific & Quick Calc open instantaneously with built-in keypad (zero iframe lag)
-    if((mode === 'scientific' || mode === 'fourFunction') && !_getDesmosApiKey()){
+    // Unified reengineered Scientific & Quick calculator across ALL platforms (Web, Mobile, Tablet, TV)
+    if(mode === 'scientific' || mode === 'fourFunction'){
       if(frame) frame.style.display = 'none';
       if(apiBox){
         if(_apiCalc && typeof _apiCalc.destroy === 'function'){ try { _apiCalc.destroy(); } catch(_){} }
         _apiCalc = null; _apiMode = null;
         apiBox.style.display = 'block';
         _renderBuiltInSciCalc(apiBox, mode);
+      }
+      return;
+    }
+
+    // Graphing mode: native zero-eval CSGraphStudio on Android/TV or when no commercial Desmos key is set
+    if(mode === 'graphing' && (window.STANDALONE_ANDROID || !_getDesmosApiKey())){
+      if(frame) frame.style.display = 'none';
+      if(apiBox){
+        apiBox.style.display = 'block';
+        if(!_apiCalc || _apiMode !== 'graphing'){
+          if(_apiCalc && typeof _apiCalc.destroy === 'function'){ try { _apiCalc.destroy(); } catch(_){} }
+          apiBox.innerHTML = '';
+          _apiCalc = CSGraphStudio.create(apiBox, { invertedColors: _isDarkMode() });
+          _apiMode = 'graphing';
+          _setupThemeObserver();
+        }
+        _flushPendingExpressions();
+        setTimeout(function(){ if(_apiCalc && typeof _apiCalc.resize === 'function') _apiCalc.resize(); }, 40);
       }
       return;
     }
@@ -2444,37 +2750,67 @@
     }, 60);
   }
 
-  function _applyMobileCalcLayout(el){
+  function _applyPlatformCalcLayout(el){
     if(!el || typeof window === 'undefined' || _isMaximized) return;
     var vw = window.innerWidth || 360;
-    var isSmall = vw <= 767 || (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'));
-    if(!isSmall){
-      if(!_hasMoved){
-        el.style.top = '72px';
-        el.style.bottom = 'auto';
-        el.style.left = 'auto';
-        el.style.right = '12px';
-        el.style.width = 'min(520px, calc(100vw - 24px))';
-        el.style.height = 'min(580px, calc(100dvh - 96px))';
-        el.style.maxHeight = 'calc(100dvh - 96px)';
-        el.style.resize = 'both';
-      }
+    var docEl = document.documentElement;
+    var isTv = Boolean(docEl && docEl.classList && docEl.classList.contains('device-tv'));
+    var isRtl = Boolean(docEl && docEl.dir === 'rtl');
+    var isSmall = !isTv && (vw <= 767 || (docEl && docEl.classList && docEl.classList.contains('device-mobile')));
+    var isGraph = _activeMode === 'graphing';
+
+    if(isTv){
+      el.style.top = '54px';
+      el.style.bottom = '14px';
+      el.style.left = isRtl ? '14px' : 'auto';
+      el.style.right = isRtl ? 'auto' : '14px';
+      el.style.width = isGraph ? 'min(520px, 54vw)' : 'min(410px, 44vw)';
+      el.style.height = 'calc(100dvh - 68px)';
+      el.style.maxHeight = 'calc(100dvh - 68px)';
+      el.style.minHeight = '320px';
+      el.style.borderRadius = '16px';
+      el.style.resize = 'none';
       return;
     }
-    if(_hasMoved) return;
-    var bnav = document.getElementById('cs-mobile-bottom-nav');
-    var bnavVisible = !!(bnav && typeof getComputedStyle === 'function' && getComputedStyle(bnav).display !== 'none');
-    var bottomOff = bnavVisible ? 68 : 8;
-    el.style.top = 'auto';
-    el.style.bottom = 'calc(' + bottomOff + 'px + var(--safe-bottom, 0px) + var(--ime-bottom, 0px))';
-    el.style.left = 'calc(6px + var(--safe-left, 0px))';
-    el.style.right = 'calc(6px + var(--safe-right, 0px))';
-    el.style.width = 'calc(100vw - 12px - var(--safe-left, 0px) - var(--safe-right, 0px))';
-    el.style.height = 'min(74dvh, calc(100dvh - ' + (bottomOff + 56) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px)))';
-    el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 20) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px))';
-    el.style.minHeight = '280px';
-    el.style.resize = 'none';
+
+    if(isSmall){
+      if(_hasMoved) return;
+      var bnav = document.getElementById('cs-mobile-bottom-nav');
+      var bnavVisible = !!(bnav && typeof getComputedStyle === 'function' && getComputedStyle(bnav).display !== 'none');
+      var bottomOff = bnavVisible ? 64 : 0;
+      el.style.top = 'auto';
+      el.style.bottom = 'calc(' + bottomOff + 'px + var(--safe-bottom, 0px) + var(--ime-bottom, 0px))';
+      el.style.left = '0';
+      el.style.right = '0';
+      el.style.width = '100vw';
+      el.style.maxWidth = '100vw';
+      el.style.height = isGraph
+        ? 'min(74dvh, calc(100dvh - ' + (bottomOff + 54) + 'px - var(--safe-top, 0px)))'
+        : 'min(62dvh, 460px)';
+      el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 48) + 'px - var(--safe-top, 0px))';
+      el.style.minHeight = '320px';
+      el.style.borderRadius = '18px 18px 0 0';
+      el.style.resize = 'none';
+      return;
+    }
+
+    if(!_hasMoved){
+      var isTablet = vw < 1024;
+      var w = isGraph ? (isTablet ? 'min(520px, 60vw)' : 'min(560px, calc(100vw - 24px))')
+                      : (isTablet ? 'min(400px, 48vw)' : 'min(410px, calc(100vw - 24px))');
+      var h = isGraph ? 'min(590px, calc(100dvh - 88px))' : 'min(535px, calc(100dvh - 88px))';
+      el.style.top = '64px';
+      el.style.bottom = 'auto';
+      el.style.left = isRtl ? '12px' : 'auto';
+      el.style.right = isRtl ? 'auto' : '12px';
+      el.style.width = w;
+      el.style.height = h;
+      el.style.maxHeight = 'calc(100dvh - 84px)';
+      el.style.borderRadius = '16px';
+      el.style.resize = 'both';
+    }
   }
+  var _applyMobileCalcLayout = _applyPlatformCalcLayout;
 
   function _toggleMinimize(){
     var body = _calcEl.querySelector('#cs-fcalc-body');
@@ -2615,22 +2951,43 @@
       return;
     }
     var el = _buildCalcDOM();
-    if(!_isMinimized) _applyMobileCalcLayout(el);
+    el.classList.toggle('is-dark', _isDarkMode());
+    _setupThemeObserver();
     if(mode && MODES[mode]){
       _switchMode(mode);
     } else {
       _switchMode(_activeMode);
     }
+    if(!_isMinimized) _applyPlatformCalcLayout(el);
     el.style.display = 'flex';
+    el.classList.add('cs-fcalc-open');
+    if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     setTimeout(function(){
       if(_apiCalc && typeof _apiCalc.resize === 'function') _apiCalc.resize();
-    }, 50);
+      if(document.documentElement && document.documentElement.classList.contains('device-tv')){
+        var tvTarget = el.querySelector('.cs-sc-key[data-k="7"]') || el.querySelector('.cs-fcalc-tab.is-active') || el.querySelector('#cs-fcalc-close-btn');
+        if(tvTarget){
+          try {
+            if(window.CSTvNav && typeof window.CSTvNav.focusElement === 'function') window.CSTvNav.focusElement(tvTarget);
+            else tvTarget.focus({ preventScroll: true });
+          } catch(_f){}
+        }
+      }
+    }, 45);
   };
 
   window.closeFloatingCalc = function(){
     if(_isDocked && document.body && document.body.classList) document.body.classList.remove('cs-fcalc-docked');
     if(_calcEl){
       _calcEl.style.display = 'none';
+      _calcEl.classList.remove('cs-fcalc-open');
+    }
+    if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    if(document.documentElement && document.documentElement.classList.contains('device-tv') &&
+       window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function'){
+      setTimeout(function(){
+        try { window.CSTvNav.focusFirstInScope(); } catch(_f){}
+      }, 30);
     }
   };
 
@@ -2677,7 +3034,7 @@
     return _apiCalc;
   };
 
-  // Keyboard shortcut: Alt + C toggles the floating calculator
+  // Keyboard shortcuts: Alt+C toggles calculator; direct typing when calculator is open
   document.addEventListener('keydown', function(e){
     if(e.altKey && (e.key === 'c' || e.key === 'C')){
       if(_calcLocked){
@@ -2687,6 +3044,21 @@
       }
       window.toggleFloatingCalc();
       e.preventDefault();
+      return;
+    }
+    if(!_calcEl || !_calcEl.classList.contains('cs-fcalc-open')) return;
+    if(e.key === 'Escape'){
+      e.preventDefault();
+      e.stopPropagation();
+      window.closeFloatingCalc();
+      return;
+    }
+    var active = document.activeElement;
+    var outsideInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable) && !_calcEl.contains(active);
+    if(outsideInput || e.ctrlKey || e.metaKey || e.altKey) return;
+    var apiBox = _calcEl.querySelector('#cs-fcalc-api-box');
+    if(apiBox && typeof apiBox._csCalcKey === 'function' && (_activeMode === 'scientific' || _activeMode === 'fourFunction')){
+      apiBox._csCalcKey(e);
     }
   });
 

@@ -73,6 +73,22 @@ const SPECS = {
       { topic: 'estlw-writing-punctuation', num: '7.01', slug: 'estlw-writing-punctuation-rules', titleEn: 'Literacy II: Punctuation, Restrictive Clauses & Lists', titleAr: 'الكتابة II: الترقيم وقوائم المنقوطة وحدود الجمل' },
     ],
   },
+  step: {
+    subEn: 'ETEC / Qiyas STEP English Proficiency · Scale 0–100 (CEFR A2–C1) · No Calculator',
+    subAr: 'اختبار كفايات اللغة الإنجليزية STEP (قياس · ٠–١٠٠) · بدون آلة حاسبة',
+    hdrEn: 'ClipSAT Qiyas STEP',
+    hdrAr: 'كفايات اللغة الإنجليزية STEP',
+    units: [
+      { topic: 'step-about', num: '0.01', slug: 'step-blueprint-cefr-pacing', titleEn: 'STEP Blueprint, 0–100 Scale, CEFR Tiers & Pacing', titleAr: 'مخطط اختبار STEP ومقياس ٠–١٠٠ ومستويات CEFR وإدارة الوقت' },
+      { topic: 'step-reading-main', num: '1.01', slug: 'step-reading-main-ideas', titleEn: 'Reading I: Main Idea, Best Title, Purpose & Tone', titleAr: 'استيعاب المقروء ١: الفكرة الرئيسة والعنوان والغرض والنبرة' },
+      { topic: 'step-reading-detail', num: '2.01', slug: 'step-reading-details-vocab', titleEn: 'Reading II: Details, Vocab-in-Context, Referents & Tables', titleAr: 'استيعاب المقروء ٢: التفاصيل والمفردات والضمائر والجداول' },
+      { topic: 'step-grammar-verbs', num: '3.01', slug: 'step-grammar-verbs-modals', titleEn: 'Structure I: Verb Tenses, Conditionals, Passive & Modals', titleAr: 'التراكيب ١: الأزمنة والشرطيات والمبني للمجهول والأفعال الناقصة' },
+      { topic: 'step-grammar-clauses', num: '4.01', slug: 'step-grammar-clauses-concord', titleEn: 'Structure II: Subject–Verb Concord, Clauses & Prepositions', titleAr: 'التراكيب ٢: المطابقة وجمل الوصل والمصادر وحروف الجر' },
+      { topic: 'step-listening-dialog', num: '5.01', slug: 'step-listening-dialogues', titleEn: 'Listening I: Short Dialogues, Idioms & Implied Meaning', titleAr: 'فهم المسموع ١: الحوارات القصيرة والتعبيرات الاصطلاحية' },
+      { topic: 'step-listening-talks', num: '6.01', slug: 'step-listening-announcements-talks', titleEn: 'Listening II: Announcements, Schedules & Mini-Lectures', titleAr: 'فهم المسموع ٢: الإعلانات وجداول المواعيد والمحاضرات القصيرة' },
+      { topic: 'step-comp-analysis', num: '7.01', slug: 'step-compositional-analysis', titleEn: 'Compositional Analysis: Mechanics, Error ID, Transitions & Unity', titleAr: 'التحليل الكتابي: الترقيم وكشف الأخطاء وأدوات الربط وتماسك الفقرة' },
+    ],
+  },
 };
 
 function sample30NonRepeating(items, unitLabel) {
@@ -219,7 +235,9 @@ function buildTrackWorksheets(trackId) {
 }
 
 function main() {
-  for (const trackId of ['satrw', 'acter', 'estlw']) {
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const tracks = onlyArg ? onlyArg.slice(7).split(',').filter((t) => SPECS[t]) : ['satrw', 'acter', 'estlw', 'step'];
+  for (const trackId of tracks) {
     buildTrackWorksheets(trackId);
   }
 }

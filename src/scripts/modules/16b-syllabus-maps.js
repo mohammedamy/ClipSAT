@@ -295,6 +295,13 @@
       {id:'satrw-expr', label:'Expression: Transitions & Synthesis', tags:['transitions','synthesis'], examWeight:20, chapterId:'satrw-rhetorical-trans'}
     ]});
 
+    R({viewId:'step', name:'STEP — English Proficiency (Qiyas)', topics:[
+      {id:'step-read', label:'Reading Comprehension (40%)', tags:['main-idea','details','vocab','referents','tables'], examWeight:40, chapterId:'step-reading-main'},
+      {id:'step-gram', label:'Structure & Grammar (30%)', tags:['tenses','conditionals','passive','clauses','prepositions'], examWeight:30, chapterId:'step-grammar-verbs'},
+      {id:'step-list', label:'Listening Comprehension (20%)', tags:['dialogues','idioms','announcements','lectures'], examWeight:20, chapterId:'step-listening-dialog'},
+      {id:'step-comp', label:'Compositional Analysis (10%)', tags:['punctuation','error-id','transitions','unity'], examWeight:10, chapterId:'step-comp-analysis'}
+    ]});
+
     R({viewId:'acter', name:'ACT English & Reading', topics:[
       {id:'acter-eng', label:'Sentence Structure, Punctuation & Style', tags:['clauses','commas','conciseness','organization'], examWeight:58, chapterId:'acter-sentence-struct'},
       {id:'acter-read', label:'Key Ideas, Craft, POV & Paired Texts', tags:['reading','tone','pov','paired-passages'], examWeight:42, chapterId:'acter-key-ideas'}

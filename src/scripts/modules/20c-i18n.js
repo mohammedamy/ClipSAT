@@ -226,6 +226,8 @@
         'home.cat.qudrat.p':'The quantitative section of the General Aptitude Test — ratios, algebra, geometry, data, and quantitative comparisons across 9 chapters, 11 explorers, and 1,900 bilingual questions.',
         'home.cat.qudratv.ct':'QIYAS · GAT VERBAL','home.cat.qudratv.h3':'GAT Qudrat Verbal',
         'home.cat.qudratv.p':'Saudi ETEC / Qiyas GAT Verbal section — Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Passages & Hijri Centuries across 8 chapters and 1,280 bilingual items.',
+        'home.cat.step.ct':'QIYAS · STEP ENGLISH PROFICIENCY','home.cat.step.h3':'STEP — English Proficiency (Qiyas)',
+        'home.cat.step.p':'Saudi ETEC / Qiyas STEP (0–100 · CEFR A2–C1) — Reading (40%), Grammar (30%), Listening with audio (20%), Compositional Analysis (10%) across 8 chapters & 1,280 items.',
         'home.cat.pgat.ct':'QIYAS · POST-GRADUATE (PGAT)','home.cat.pgat.h3':'Post-Graduate Qudrat (PGAT)',
         'home.cat.pgat.p':'Saudi ETEC / Qiyas graduate exam — Quantitative Comparisons, Deductive Logic & Syllogisms, Sequences & Matrices, Spatial 3D Cube Nets & Data across 8 chapters and 1,280 bilingual questions.',
         'home.cat.pgatv.ct':'QIYAS · PGAT VERBAL & CRITICAL','home.cat.pgatv.h3':'PGAT Verbal & Critical Reasoning',

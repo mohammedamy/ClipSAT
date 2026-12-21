@@ -362,12 +362,30 @@
           body: 'Gas Constant: \\(R = 0.0821\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K}) = 8.314\\text{ J}/(\\text{mol}\\cdot\\text{K})\\)<br>Avogadro: \\(N_A = 6.022\\times 10^{23}\\text{ mol}^{-1}\\) · Faraday: \\(F = 96,485\\text{ C/mol}\\)<br>STP Ideal Gas: \\(22.4\\text{ L/mol}\\) at \\(273.15\\text{ K}, 1.00\\text{ atm}\\) · \\(K_w = 1.0\\times 10^{-14}\\) (25°C)<br>Always soluble salts: Group 1 (\\(\\text{Li}^+, \\text{Na}^+, \\text{K}^+\\)), \\(\\text{NH}_4^+\\), \\(\\text{NO}_3^-\\), \\(\\text{CH}_3\\text{COO}^-\\).'
         }
       ]
+    },
+    step: {
+      title: 'ETEC / Qiyas STEP — Official Blueprint, CEFR & Grammar Reference',
+      titleAr: 'مرجع اختبار كفايات اللغة الإنجليزية STEP (الأوزان، CEFR، والقواعد)',
+      sections: [
+        { heading: '1. Official ETEC STEP Blueprint (100 MCQs · 165 min · 0–100)', items: [
+          ['Reading Comprehension', '40% (40 Qs) · Main idea, title, tone, vocab-in-context, referents, inference, tables'],
+          ['Structure & Grammar', '30% (30 Qs) · Verb tenses, conditionals, passive, S-V concord, clauses, gerunds, prepositions'],
+          ['Listening Comprehension', '20% (20 Qs) · Short dialogues (idioms/Speaker 2), announcements, schedules, mini-lectures'],
+          ['Compositional Analysis', '10% (10 Qs) · Punctuation (IC; however, IC.), capitals, error ID, transitions, paragraph unity']
+        ]},
+        { heading: '2. Score-to-CEFR Concordance & Policy (3-Year Validity)', items: [
+          ['CEFR A2 (Elementary)', '40 – 51 / 100 · Foundation & basic intake'],
+          ['CEFR B1 (Intermediate)', '52 – 67 / 100 · Direct undergraduate & prep-year placement'],
+          ['CEFR B2 (Upper-Int.)', '68 – 82 / 100 · STEM/Medical exemptions & graduate entry'],
+          ['CEFR C1 (Advanced)', '83 – 100 / 100 · Scholarships & honors · Zero negative marking']
+        ]}
+      ]
     }
   };
 
   var TRACK_TO_FORMULA_TAB = {
     sat: 'sat', satrw: 'rw', act: 'sat', acter: 'rw', act2: 'sat', act2l2: 'sat', gmat: 'gmat', gmatdi: 'gmat', gmatvr: 'gmat',
-    est: 'sat', estlw: 'rw', est2: 'sat', est2l2: 'sat',
+    est: 'sat', estlw: 'rw', est2: 'sat', est2l2: 'sat', step: 'step',
     est2phys: 'science', est2chem: 'periodic', est2bio: 'science',
     act2phys: 'science', act2chem: 'periodic', act2bio: 'science',
     algebra: 'sat', geo: 'sat', alg2: 'sat', precalc: 'sat',

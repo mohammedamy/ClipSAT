@@ -25,7 +25,7 @@ const CATEGORY_META = {
   },
   saudiQiyas: {
     id: 'national',
-    tracks: ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten'],
+    tracks: ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'step'],
   },
   ap: {
     id: 'ap',
@@ -235,7 +235,7 @@ function computeTracksManifest(rootDir = ROOT_DEFAULT) {
       canonical: tracksList.length,
       national: CATEGORY_META.saudiQiyas.tracks.length,
       tests: CATEGORY_META.usStandardized.tracks.length + 1, // +1 olympiad in tests pill if tagged
-      englishRw: 4, // satrw, acter, estlw, gmatvr
+      englishRw: 5, // satrw, acter, estlw, gmatvr, step
       igcseEdexcel: 16, // igcse, addmath, edexcel (+5 subtracks), aslevel, a2level (+6 paper hubs)
       alevel: 8, // aslevel, a2level + 6 component hubs
       ib: 8, // ibsl, ibhl + 6 IB pathway hubs

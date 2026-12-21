@@ -42,7 +42,7 @@ const tracks = fs
   .readdirSync(contentDir)
   .filter((d) => fs.statSync(path.join(contentDir, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 55, `Expected 55 tracks in content/, found ${tracks.length}`);
+assert.strictEqual(tracks.length, 56, `Expected 56 tracks in content/, found ${tracks.length}`);
 
 // ── WP-21: Per-Chapter Locale-Split Eleventy SSG (< 95 KB HTML, < 3,500 DOM nodes)
 {
@@ -92,13 +92,13 @@ assert.strictEqual(tracks.length, 55, `Expected 55 tracks in content/, found ${t
     }
   }
 
-  assert.strictEqual(enChapters + arChapters, 1012, `WP-21: Expected 1012 EN+AR chapter routes, found ${enChapters + arChapters}`);
+  assert.strictEqual(enChapters + arChapters, 1028, `WP-21: Expected 1028 EN+AR chapter routes, found ${enChapters + arChapters}`);
   const scriptsNjk = read('src/_includes/shell/scripts.njk');
   assert(scriptsNjk.includes("link.rel = 'prefetch'"), 'WP-21: Hover/focus chapter prefetch must be wired in shell/scripts.njk');
   const pkg = JSON.parse(read('package.json'));
   assert(pkg.scripts.build.includes('--max-old-space-size=512'), 'WP-21: Eleventy build must run under --max-old-space-size=512');
   console.log(
-    `  ✓ WP-21: 1012 EN+AR chapter pages + 110 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
+    `  ✓ WP-21: 1028 EN+AR chapter pages + 112 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
   );
 }
 
