@@ -198,11 +198,11 @@ test('window.CSOfflinePack builds complete offline URL list for a track and pers
   assert.strictEqual(mockWindow.CSOfflinePack.isTrackSaved('calculus'), true);
 });
 
-test('public/bank-shards/ contains topic shards and _index.json for all 56 tracks', () => {
+test('public/bank-shards/ contains topic shards and _index.json for all 59 tracks', () => {
   const shardsRoot = path.join(ROOT, 'public/bank-shards');
   assert(fs.existsSync(shardsRoot), 'public/bank-shards directory missing');
   const tracks = fs.readdirSync(shardsRoot).filter(d => fs.statSync(path.join(shardsRoot, d)).isDirectory());
-  assert.strictEqual(tracks.length, 56, `Expected 56 sharded tracks, found ${tracks.length}`);
+  assert.strictEqual(tracks.length, 59, `Expected 59 sharded tracks, found ${tracks.length}`);
   const qbSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/02e-question-bank-and-syllabus.js'), 'utf8');
   const validTracksBlock = (qbSrc.match(/VALID_BANK_TRACKS\s*=\s*\{([\s\S]*?)\}/) || [])[1] || '';
   for (const tr of tracks) {

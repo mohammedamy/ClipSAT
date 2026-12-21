@@ -85,8 +85,15 @@ function checkFigure(fig, qContext, where) {
     if (!/<(path|line|polyline|polygon|circle|ellipse|rect)\b/.test(html)) {
       fail(where, 'rendered <svg> contains no visible geometry primitives');
     }
+  } else if (/<img\b/.test(html)) {
+    if (fig.type === 'image') {
+      const absImg = path.join(ROOT, 'public', String(fig.src || '').replace(/^\/+/, ''));
+      if (!fs.existsSync(absImg)) {
+        fail(where, `referenced scientific image missing on disk: ${fig.src}`);
+      }
+    }
   } else if (!/<table\b/.test(html)) {
-    fail(where, 'rendered figure contains neither <svg> nor <table>');
+    fail(where, 'rendered figure contains neither <svg>, <table>, nor <img>');
   }
   if (qContext) {
     const fp = figureProblem(JSON.parse(JSON.stringify(fig)), qContext);

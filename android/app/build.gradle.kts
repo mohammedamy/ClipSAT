@@ -13,8 +13,8 @@ android {
         applicationId = "org.clipsat.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 31
-        versionName = "4.7.10"
+        versionCode = 32
+        versionName = "4.7.11"
 
         ndk {
             debugSymbolLevel = "FULL"
@@ -80,8 +80,8 @@ android {
     }
 
     androidResources {
-        // Compress standard offline JSON/HTML/JS/CSS assets maximally; leave fonts/pngs untouched
-        noCompress += listOf("woff2", "png", "webp", "jpg")
+        // Compress standard offline JSON/HTML/JS/CSS assets maximally; leave fonts/images/audio uncompressed for fast byte-range seeking
+        noCompress += listOf("woff2", "png", "webp", "jpg", "mp3", "m4a", "ogg", "opus", "wav")
     }
 
     lint {

@@ -126,7 +126,7 @@ document.addEventListener('click',function(e){
   var visited = {};
   try { visited = JSON.parse(localStorage.getItem('clipsat_visited')||'{}') || {}; } catch(e){}
   var CANONICAL_TRACKS = {
-    calculus:1,algebra:1,apab:1,apbc:1,igcse:1,alg2:1,geo:1,qudrat:1,tahsili:1,tahphys:1,tahchem:1,tahbio:1,
+    calculus:1,algebra:1,apab:1,apbc:1,igcse:1,igcsebio:1,asbio:1,a2bio:1,alg2:1,geo:1,qudrat:1,tahsili:1,tahphys:1,tahchem:1,tahbio:1,
     sat:1,satrw:1,act:1,acter:1,aslevel:1,a2level:1,est:1,estlw:1,est2:1,est2l2:1,est2phys:1,est2chem:1,est2bio:1,act2:1,act2l2:1,act2phys:1,act2chem:1,act2bio:1,gmat:1,gmatdi:1,gmatvr:1,
     precalc:1,appc:1,apstats:1,apchem:1,apbio:1,apphys1:1,apphys2:1,apphyscm:1,apphyscem:1,ibsl:1,ibhl:1,linalg:1,mvc:1,odes:1,
     addmath:1,mathai:1,edexcel:1,pgat:1,pgatv:1,qudratv:1,gaten:1,olympiad:1
@@ -169,7 +169,7 @@ document.addEventListener('click',function(e){
 (function(){
   var VIEW_NAMES = {
     'calculus':'Calculus','algebra':'Algebra','apab':'AP Calculus AB','apbc':'AP Calculus BC',
-    'igcse':'IGCSE 0580','alg2':'Algebra 2','geo':'Geometry','qudrat':'GAT Qudrat',
+    'igcse':'IGCSE 0580','igcsebio':'Cambridge IGCSE Bio (0610)','asbio':'Cambridge AS Bio (9700)','a2bio':'Cambridge A2 Bio (9700)','alg2':'Algebra 2','geo':'Geometry','qudrat':'GAT Qudrat',
     'tahsili':'SAAT Tahsili Math','tahphys':'SAAT Physics','tahchem':'SAAT Chemistry','tahbio':'SAAT Biology','sat':'Digital SAT Math','satrw':'Digital SAT Reading & Writing','act':'ACT Math','acter':'ACT English & Reading','aslevel':'AS Level',
     'a2level':'A2 Level','est':'EST Math','estlw':'EST I Literacy (R&W)','est2':'EST 2 Math Level 1','est2l2':'EST 2 Math Level 2','est2phys':'EST 2 Physics','est2chem':'EST 2 Chemistry','est2bio':'EST 2 Biology','act2':'ACT 2 Math Level 1','act2l2':'ACT 2 Math Level 2','act2phys':'ACT 2 Physics','act2chem':'ACT 2 Chemistry','act2bio':'ACT 2 Biology','gmat':'GMAT™ Focus Quant Reasoning','gmatdi':'GMAT™ Focus Data Insights','gmatvr':'GMAT™ Focus Verbal Reasoning',
     'precalc':'Pre-Calculus','appc':'AP Precalculus','apstats':'AP Statistics','apchem':'AP Chemistry','apbio':'AP Biology','apphys1':'AP Physics 1','apphys2':'AP Physics 2','apphyscm':'AP Physics C: Mechanics','apphyscem':'AP Physics C: E&M',

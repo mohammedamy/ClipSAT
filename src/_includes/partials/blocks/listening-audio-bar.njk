@@ -1,0 +1,12 @@
+{% if audioSrc %}
+<div class="cs-listen-player no-print" data-audio-src="{{ audioSrc }}" data-rate="1" data-lang="{{ 'ar' if pageLocale == 'ar' else 'en' }}" role="group" aria-label="{{ 'مشغل الصوت لقسم الاستماع' if pageLocale == 'ar' else 'Listening audio player' }}">
+  <button type="button" class="cs-listen-play cbt-listen-btn" onclick="window.CSListeningAudio&&window.CSListeningAudio.toggle(this)" aria-pressed="false" aria-label="{{ 'تشغيل التسجيل الصوتي للسؤال' if pageLocale == 'ar' else 'Play pre-recorded listening audio' }}">
+    <span class="cs-listen-ic cbt-listen-ic" aria-hidden="true">▶</span>
+    <span class="cs-listen-lbl cbt-listen-lbl">{{ 'استماع للصوت' if pageLocale == 'ar' else 'Play Audio' }}</span>
+  </button>
+  <button type="button" class="cs-listen-rw" onclick="window.CSListeningAudio&&window.CSListeningAudio.rewind(this,5)" aria-label="{{ 'إرجاع 5 ثوانٍ' if pageLocale == 'ar' else 'Rewind 5 seconds' }}">↺ 5s</button>
+  <button type="button" class="cs-listen-rate" data-rate="1" onclick="window.CSListeningAudio&&window.CSListeningAudio.cycleRate(this)" aria-label="{{ 'تبديل سرعة الصوت' if pageLocale == 'ar' else 'Toggle playback speed' }}">1.0×</button>
+  <div class="cs-listen-track" aria-hidden="true"><div class="cs-listen-fill"></div></div>
+  <span class="cs-listen-time">0:00</span>
+</div>
+{% endif %}

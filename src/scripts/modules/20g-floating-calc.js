@@ -97,60 +97,74 @@
       '#cs-fcalc-body{flex:1 1 0;min-height:0;position:relative;background:transparent;width:100%;overflow:hidden;display:flex;flex-direction:column;}',
       '#cs-fcalc-api-box{position:relative;width:100%;height:100%;min-height:0;display:none;flex:1 1 0;}',
       '.cs-sc-wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 10px 10px;gap:7px;box-sizing:border-box;background:#f8fafc;color:#0f172a;overflow:hidden;}',
-      '#cs-floating-calc.is-dark .cs-sc-wrap{background:#0f172a;color:#f8fafc;}',
+      '#cs-floating-calc.is-dark .cs-sc-wrap,.cs-sc-wrap.is-dark{background:#0f172a;color:#f8fafc;}',
+      '.cs-sc-main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:7px;}',
+      '.cs-sc-left{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}',
+      '.cs-sc-right{flex:1 1 0;min-height:0;display:flex;flex-direction:column;}',
       '.cs-sc-bar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}',
       '.cs-sc-bar::-webkit-scrollbar{display:none;}',
-      '.cs-sc-pill{border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;border-radius:8px;padding:4px 9px;min-height:30px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;}',
-      '#cs-floating-calc.is-dark .cs-sc-pill{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
+      '.cs-sc-pill{border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;border-radius:8px;padding:4px 9px;min-height:32px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill,.cs-sc-wrap.is-dark .cs-sc-pill{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
       '.cs-sc-pill.is-on{background:#0284c7;border-color:#0284c7;color:#ffffff;}',
-      '#cs-floating-calc.is-dark .cs-sc-pill.is-on{background:#0ea5e9;border-color:#38bdf8;color:#041827;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill.is-on,.cs-sc-wrap.is-dark .cs-sc-pill.is-on{background:#0ea5e9;border-color:#38bdf8;color:#041827;}',
       '.cs-sc-pill.is-insert{margin-inline-start:auto;background:#059669;border-color:#059669;color:#ffffff;}',
-      '#cs-floating-calc.is-dark .cs-sc-pill.is-insert{background:#10b981;border-color:#34d399;color:#022c22;}',
-      '.cs-sc-display{background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(15,23,42,.06);}',
-      '#cs-floating-calc.is-dark .cs-sc-display{background:#070d1a;border-color:#334155;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);}',
-      '.cs-sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.7rem;font-weight:700;color:#64748b;}',
-      '#cs-floating-calc.is-dark .cs-sc-meta{color:#94a3b8;}',
-      '.cs-sc-expr{width:100%;border:none;background:transparent;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08rem;font-weight:700;text-align:right;outline:none;padding:2px 0;min-height:26px;box-sizing:border-box;}',
-      '#cs-floating-calc.is-dark .cs-sc-expr{color:#e2e8f0;}',
-      '.cs-sc-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.42rem;font-weight:800;text-align:right;color:#0369a1;line-height:1.2;min-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
-      '#cs-floating-calc.is-dark .cs-sc-res{color:#38bdf8;}',
-      '.cs-sc-res.is-dim{opacity:.55;font-size:1.18rem;}',
-      '.cs-sc-hist{max-height:110px;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;}',
-      '#cs-floating-calc.is-dark .cs-sc-hist{background:#111c32;border-color:#334155;}',
+      '#cs-floating-calc.is-dark .cs-sc-pill.is-insert,.cs-sc-wrap.is-dark .cs-sc-pill.is-insert{background:#10b981;border-color:#34d399;color:#022c22;}',
+      '.cs-sc-display{background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(15,23,42,.06);}',
+      '#cs-floating-calc.is-dark .cs-sc-display,.cs-sc-wrap.is-dark .cs-sc-display{background:#070d1a;border-color:#334155;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);}',
+      '.cs-sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:700;color:#64748b;}',
+      '#cs-floating-calc.is-dark .cs-sc-meta,.cs-sc-wrap.is-dark .cs-sc-meta{color:#94a3b8;}',
+      '.cs-sc-expr{width:100%;border:none;background:transparent;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;text-align:right;outline:none;padding:2px 0;min-height:26px;box-sizing:border-box;}',
+      '#cs-floating-calc.is-dark .cs-sc-expr,.cs-sc-wrap.is-dark .cs-sc-expr{color:#e2e8f0;}',
+      '.cs-sc-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:800;text-align:right;color:#0369a1;line-height:1.18;min-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '#cs-floating-calc.is-dark .cs-sc-res,.cs-sc-wrap.is-dark .cs-sc-res{color:#38bdf8;}',
+      '.cs-sc-res.is-dim{opacity:.55;font-size:1.2rem;}',
+      '.cs-sc-hist{max-height:104px;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;}',
+      '#cs-floating-calc.is-dark .cs-sc-hist,.cs-sc-wrap.is-dark .cs-sc-hist{background:#111c32;border-color:#334155;}',
       '.cs-sc-hist[hidden]{display:none!important;}',
       '.cs-sc-hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:none;background:transparent;color:inherit;padding:6px 8px;border-radius:7px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.78rem;text-align:left;}',
       '.cs-sc-hrow:hover{background:rgba(2,132,199,.12);}',
       '.cs-sc-hrow strong{color:#0284c7;}',
-      '#cs-floating-calc.is-dark .cs-sc-hrow strong{color:#38bdf8;}',
+      '#cs-floating-calc.is-dark .cs-sc-hrow strong,.cs-sc-wrap.is-dark .cs-sc-hrow strong{color:#38bdf8;}',
       '.cs-sc-fn-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex-shrink:0;}',
-      '.cs-sc-fn{border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;border-radius:9px;min-height:36px;padding:4px 2px;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .06s,background .12s;}',
-      '#cs-floating-calc.is-dark .cs-sc-fn{background:#1e293b;border-color:#334155;color:#cbd5e1;}',
+      '.cs-sc-fn{border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;border-radius:9px;min-height:36px;padding:4px 2px;font-size:.8rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .06s,background .12s;}',
+      '#cs-floating-calc.is-dark .cs-sc-fn,.cs-sc-wrap.is-dark .cs-sc-fn{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
       '.cs-sc-fn:active{transform:scale(.96);}',
       '.cs-sc-fn:hover{background:#cbd5e1;}',
-      '#cs-floating-calc.is-dark .cs-sc-fn:hover{background:#293952;color:#fff;}',
+      '#cs-floating-calc.is-dark .cs-sc-fn:hover,.cs-sc-wrap.is-dark .cs-sc-fn:hover{background:#293952;color:#fff;}',
       '.cs-sc-keys{flex:1 1 0;min-height:0;display:grid;gap:6px;}',
-      '.cs-sc-keys.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(42px,1fr));}',
-      '.cs-sc-keys.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(44px,1fr));}',
-      '.cs-sc-key{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:11px;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:transform .06s,background .1s;}',
-      '#cs-floating-calc.is-dark .cs-sc-key{background:#18243a;border-color:#334155;color:#f8fafc;box-shadow:0 1px 3px rgba(0,0,0,.35);}',
+      '.cs-sc-keys.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));}',
+      '.cs-sc-keys.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));}',
+      '.cs-sc-key{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:11px;min-height:42px;font-size:1.12rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:transform .06s,background .1s;}',
+      '#cs-floating-calc.is-dark .cs-sc-key,.cs-sc-wrap.is-dark .cs-sc-key{background:#18243a;border-color:#334155;color:#f8fafc;box-shadow:0 1px 3px rgba(0,0,0,.35);}',
       '.cs-sc-key:active{transform:scale(.95);}',
       '.cs-sc-key:hover{background:#f1f5f9;}',
-      '#cs-floating-calc.is-dark .cs-sc-key:hover{background:#243450;}',
-      '.cs-sc-key.is-op{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;font-size:1.18rem;}',
-      '#cs-floating-calc.is-dark .cs-sc-key.is-op{background:#0c2d48;border-color:#0369a1;color:#7dd3fc;}',
-      '.cs-sc-key.is-fn{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-size:.9rem;}',
-      '#cs-floating-calc.is-dark .cs-sc-key.is-fn{background:#251a48;border-color:#5b21b6;color:#ddd6fe;}',
-      '.cs-sc-key.is-clr{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;font-size:.94rem;}',
-      '#cs-floating-calc.is-dark .cs-sc-key.is-clr{background:#45121c;border-color:#991b1b;color:#fecaca;}',
-      '.cs-sc-key.is-eq{background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff;font-size:1.25rem;box-shadow:0 4px 12px rgba(37,99,235,.32);}',
+      '#cs-floating-calc.is-dark .cs-sc-key:hover,.cs-sc-wrap.is-dark .cs-sc-key:hover{background:#243450;}',
+      '.cs-sc-key.is-op{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;font-size:1.24rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-op,.cs-sc-wrap.is-dark .cs-sc-key.is-op{background:#0c2d48;border-color:#0369a1;color:#7dd3fc;}',
+      '.cs-sc-key.is-fn{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-size:.94rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-fn,.cs-sc-wrap.is-dark .cs-sc-key.is-fn{background:#251a48;border-color:#5b21b6;color:#ddd6fe;}',
+      '.cs-sc-key.is-clr{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;font-size:.96rem;}',
+      '#cs-floating-calc.is-dark .cs-sc-key.is-clr,.cs-sc-wrap.is-dark .cs-sc-key.is-clr{background:#45121c;border-color:#991b1b;color:#fecaca;}',
+      '.cs-sc-key.is-eq{background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff;font-size:1.3rem;box-shadow:0 4px 12px rgba(37,99,235,.32);}',
       '.cs-sc-key.is-eq:hover{filter:brightness(1.08);}',
       '#cs-fcalc-stats{background:#f8fafc!important;color:#0f172a!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats{background:#0f172a!important;color:#f1f5f9!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats input,#cs-floating-calc.is-dark #cs-fcalc-stats select{background:#1e293b!important;color:#f8fafc!important;border-color:#475569!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats > div > div,#cs-floating-calc.is-dark #cs-sdist-body > div{background:#172236!important;border-color:#334155!important;color:#e2e8f0!important;}',
       '#cs-floating-calc.is-dark #cs-sc-result,#cs-floating-calc.is-dark #cs-sc-in-res,#cs-floating-calc.is-dark #cs-sc-bn-res,#cs-floating-calc.is-dark #cs-sc-ps-res{background:#172554!important;border-color:#1d4ed8!important;color:#e0f2fe!important;}',
-      'html.device-tv #cs-floating-calc .cs-sc-key,html.device-tv #cs-floating-calc .cs-sc-fn,html.device-tv #cs-floating-calc .cs-sc-pill,html.device-tv #cs-floating-calc .cs-fcalc-tab{min-height:40px;}',
-      'html.device-tv #cs-floating-calc .tv-focused{transform:none!important;outline:3px solid #f59e0b!important;outline-offset:1px!important;z-index:5!important;}'
+      'html.device-tv .cs-sc-wrap{padding:10px 12px;gap:8px;}',
+      'html.device-tv .cs-sc-main{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:12px;align-items:stretch;}',
+      'html.device-tv .cs-sc-left{display:flex;flex-direction:column;gap:8px;min-height:0;}',
+      'html.device-tv .cs-sc-fn-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));flex:1 1 0;min-height:0;gap:6px;}',
+      'html.device-tv .cs-sc-fn{min-height:42px;font-size:.9rem;}',
+      'html.device-tv .cs-sc-keys{gap:8px;}',
+      'html.device-tv .cs-sc-key{min-height:50px;font-size:1.22rem;border-radius:12px;}',
+      'html.device-tv .cs-sc-pill[data-act="kb"]{display:none!important;}',
+      'html.device-tv .cs-sc-display{padding:10px 14px;}',
+      'html.device-tv .cs-sc-res{font-size:1.72rem;}',
+      'html.device-tv #cs-floating-calc .cs-sc-pill,html.device-tv #cs-floating-calc .cs-fcalc-tab{min-height:38px;font-size:.82rem;}',
+      'html.device-tv #cs-floating-calc .tv-focused{transform:none!important;outline:3px solid #f59e0b!important;outline-offset:1px!important;z-index:5!important;}',
+      '@media (max-width:767px){#cs-floating-calc .cs-fcalc-title span{display:none;}.cs-sc-wrap{padding:6px 8px 8px;gap:5px;}.cs-sc-display{padding:6px 10px;}.cs-sc-res{font-size:1.35rem;}.cs-sc-fn{min-height:34px;font-size:.76rem;}.cs-sc-key{min-height:38px;font-size:1.06rem;}}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -661,7 +675,7 @@
               '<div class="cs-gs-kpts" aria-label="' + (ar ? 'نقاط التقاطع والجذور' : 'Key Points') + '"></div>',
             '</div>',
           '</div>',
-          '<div class="cs-gs-keypad" hidden>',
+          '<div class="cs-gs-keypad">',
             [
               { k:'x', l:'x', fn:1 }, { k:'y', l:'y', fn:1 }, { k:'^2', l:'x²', fn:1 }, { k:'^', l:'xⁿ', fn:1 }, { k:'sqrt(', l:'√', fn:1 }, { k:'|x|', l:'|x|', fn:1 },
               { k:'7', l:'7' }, { k:'8', l:'8' }, { k:'9', l:'9' }, { k:'/', l:'÷', fn:1 }, { k:'(', l:'(', fn:1 }, { k:')', l:')', fn:1 },
@@ -1730,8 +1744,7 @@
         '<span class="cs-fcalc-title">🧮 <span>' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</span></span>',
         '<div class="cs-fcalc-tabs" role="tablist">',
           '<button type="button" class="cs-fcalc-tab is-active" data-mode="scientific" role="tab">' + (ar ? 'علمي' : 'Scientific') + '</button>',
-          '<button type="button" class="cs-fcalc-tab" data-mode="fourFunction" role="tab">' + (ar ? 'سريع' : 'Quick') + '</button>',
-          '<button type="button" class="cs-fcalc-tab" data-mode="graphing" role="tab">' + (ar ? 'بياني' : 'Graphing') + '</button>',
+          '<button type="button" class="cs-fcalc-tab" data-mode="graphing" role="tab">' + (ar ? 'بياني' : 'Graph') + '</button>',
           '<button type="button" class="cs-fcalc-tab" data-mode="distributions" role="tab">📊 ' + (ar ? 'إحصاء' : 'Stats') + '</button>',
         '</div>',
         '<button type="button" id="cs-fcalc-dock-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تثبيت على الجانب / نصف الشاشة' : 'Dock Side / Split Screen') + '" aria-label="' + (ar ? 'تثبيت جانبي' : 'Dock side') + '">◫</button>',
@@ -2321,27 +2334,34 @@
 
     var activeKeys = isQuick ? quickKeys : sciKeys;
     var hasAnsTarget = Boolean(_findActiveAnswerTarget());
+    var isTvDevice = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
 
     container.innerHTML = [
-      '<div class="cs-sc-wrap" dir="ltr">',
+      '<div class="cs-sc-wrap' + (_isDarkMode() ? ' is-dark' : '') + '" dir="ltr">',
         '<div class="cs-sc-bar">',
           '<button type="button" class="cs-sc-pill' + (st.degMode ? ' is-on' : '') + '" data-act="deg" title="Degrees / Radians">' + (st.degMode ? 'DEG' : 'RAD') + '</button>',
           (!isQuick ? '<button type="button" class="cs-sc-pill' + (st.secondMode ? ' is-on' : '') + '" data-act="2nd" title="Inverse & extra functions">2nd</button>' : ''),
           '<button type="button" class="cs-sc-pill' + (st.fracMode ? ' is-on' : '') + '" data-act="frac" title="Exact fraction toggle">a/b</button>',
           '<button type="button" class="cs-sc-pill" data-act="hist" title="' + (ar ? 'السجل' : 'History') + '">🕒</button>',
-          '<button type="button" class="cs-sc-pill' + (kbUnlocked ? ' is-on' : '') + '" data-act="kb" title="' + (ar ? 'لوحة المفاتيح' : 'Keyboard input') + '">⌨</button>',
+          (!isTvDevice ? '<button type="button" class="cs-sc-pill' + (kbUnlocked ? ' is-on' : '') + '" data-act="kb" title="' + (ar ? 'لوحة المفاتيح' : 'Keyboard input') + '">⌨</button>' : ''),
           '<button type="button" class="cs-sc-pill is-insert" data-act="insert" title="' + (ar ? 'إدراج أو نسخ الناتج' : 'Insert into answer or copy') + '">' + (hasAnsTarget ? (ar ? '→ إدراج' : '→ Insert') : (ar ? '📋 نسخ' : '📋 Copy')) + '</button>',
         '</div>',
         '<div class="cs-sc-hist" hidden></div>',
-        '<div class="cs-sc-display">',
-          '<div class="cs-sc-meta"><span class="cs-sc-ans">Ans = ' + _escCalcHtml(_formatFloatingNum(st.ansVal, false)) + '</span><span class="cs-sc-mode-lbl">' + (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '') + '</span></div>',
-          '<input type="text" class="cs-sc-expr" inputmode="' + (kbUnlocked ? 'text' : 'none') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + _escCalcHtml(st.expr || '') + '" placeholder="0" aria-label="Calculator expression">',
-          '<div class="cs-sc-res" aria-live="polite">= 0</div>',
+        '<div class="cs-sc-main">',
+          '<div class="cs-sc-left">',
+            '<div class="cs-sc-display">',
+              '<div class="cs-sc-meta"><span class="cs-sc-ans">Ans = ' + _escCalcHtml(_formatFloatingNum(st.ansVal, false)) + '</span><span class="cs-sc-mode-lbl">' + (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '') + '</span></div>',
+              '<input type="text" class="cs-sc-expr"' + (isTouchOrTv ? ' readonly' : '') + (isTvDevice ? ' tabindex="-1"' : '') + ' inputmode="' + (kbUnlocked ? 'text' : 'none') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + _escCalcHtml(st.expr || '') + '" placeholder="0" aria-label="Calculator expression">',
+              '<div class="cs-sc-res" aria-live="polite">= 0</div>',
+            '</div>',
+            (!isQuick ? '<div class="cs-sc-fn-grid"></div>' : ''),
+          '</div>',
+          '<div class="cs-sc-right">',
+            '<div class="cs-sc-keys ' + (isQuick ? 'cols-4' : 'cols-5') + '">' + activeKeys.map(function(b){
+              return '<button type="button" class="cs-sc-key ' + (b.cls || '') + '" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
+            }).join('') + '</div>',
+          '</div>',
         '</div>',
-        (!isQuick ? '<div class="cs-sc-fn-grid"></div>' : ''),
-        '<div class="cs-sc-keys ' + (isQuick ? 'cols-4' : 'cols-5') + '">' + activeKeys.map(function(b){
-          return '<button type="button" class="cs-sc-key ' + (b.cls || '') + '" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
-        }).join('') + '</div>',
       '</div>'
     ].join('');
 
@@ -2498,6 +2518,7 @@
         } else if(a === 'kb'){
           kbUnlocked = !kbUnlocked;
           b.classList.toggle('is-on', kbUnlocked);
+          inp.readOnly = !kbUnlocked;
           inp.setAttribute('inputmode', kbUnlocked ? 'text' : 'none');
           if(kbUnlocked) inp.focus();
         } else if(a === 'hist'){
@@ -2760,52 +2781,53 @@
     var isGraph = _activeMode === 'graphing';
 
     if(isTv){
-      el.style.top = '54px';
-      el.style.bottom = '14px';
-      el.style.left = isRtl ? '14px' : 'auto';
-      el.style.right = isRtl ? 'auto' : '14px';
-      el.style.width = isGraph ? 'min(520px, 54vw)' : 'min(410px, 44vw)';
-      el.style.height = 'calc(100dvh - 68px)';
-      el.style.maxHeight = 'calc(100dvh - 68px)';
+      el.style.top = '50%';
+      el.style.bottom = 'auto';
+      el.style.left = '50%';
+      el.style.right = 'auto';
+      el.style.transform = 'translate(-50%, -50%)';
+      el.style.width = isGraph ? 'min(820px, calc(100vw - 44px))' : 'min(780px, calc(100vw - 48px))';
+      el.style.height = 'min(460px, calc(100dvh - 64px))';
+      el.style.maxHeight = 'calc(100dvh - 56px)';
+      el.style.minHeight = '340px';
+      el.style.borderRadius = '18px';
+      el.style.resize = 'none';
+      return;
+    }
+
+    el.style.transform = '';
+
+    if(isSmall){
+      if(_hasMoved) return;
+      var bnav = document.getElementById('cs-mobile-bottom-nav');
+      var bnavVisible = !!(bnav && typeof getComputedStyle === 'function' && getComputedStyle(bnav).display !== 'none');
+      var bottomOff = bnavVisible ? 62 : 8;
+      el.style.top = 'calc(8px + var(--safe-top, 0px))';
+      el.style.bottom = 'calc(' + bottomOff + 'px + var(--safe-bottom, 0px) + var(--ime-bottom, 0px))';
+      el.style.left = '8px';
+      el.style.right = '8px';
+      el.style.width = 'auto';
+      el.style.maxWidth = 'calc(100vw - 16px)';
+      el.style.height = 'auto';
+      el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 16) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px))';
       el.style.minHeight = '320px';
       el.style.borderRadius = '16px';
       el.style.resize = 'none';
       return;
     }
 
-    if(isSmall){
-      if(_hasMoved) return;
-      var bnav = document.getElementById('cs-mobile-bottom-nav');
-      var bnavVisible = !!(bnav && typeof getComputedStyle === 'function' && getComputedStyle(bnav).display !== 'none');
-      var bottomOff = bnavVisible ? 64 : 0;
-      el.style.top = 'auto';
-      el.style.bottom = 'calc(' + bottomOff + 'px + var(--safe-bottom, 0px) + var(--ime-bottom, 0px))';
-      el.style.left = '0';
-      el.style.right = '0';
-      el.style.width = '100vw';
-      el.style.maxWidth = '100vw';
-      el.style.height = isGraph
-        ? 'min(74dvh, calc(100dvh - ' + (bottomOff + 54) + 'px - var(--safe-top, 0px)))'
-        : 'min(62dvh, 460px)';
-      el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 48) + 'px - var(--safe-top, 0px))';
-      el.style.minHeight = '320px';
-      el.style.borderRadius = '18px 18px 0 0';
-      el.style.resize = 'none';
-      return;
-    }
-
     if(!_hasMoved){
-      var isTablet = vw < 1024;
-      var w = isGraph ? (isTablet ? 'min(520px, 60vw)' : 'min(560px, calc(100vw - 24px))')
-                      : (isTablet ? 'min(400px, 48vw)' : 'min(410px, calc(100vw - 24px))');
-      var h = isGraph ? 'min(590px, calc(100dvh - 88px))' : 'min(535px, calc(100dvh - 88px))';
+      var isTablet = vw < 1100;
+      var w = isGraph ? (isTablet ? 'min(580px, 68vw)' : 'min(640px, calc(100vw - 24px))')
+                      : (isTablet ? 'min(460px, 52vw)' : 'min(440px, calc(100vw - 24px))');
+      var h = isGraph ? 'min(600px, calc(100dvh - 84px))' : 'min(590px, calc(100dvh - 84px))';
       el.style.top = '64px';
       el.style.bottom = 'auto';
       el.style.left = isRtl ? '12px' : 'auto';
       el.style.right = isRtl ? 'auto' : '12px';
       el.style.width = w;
       el.style.height = h;
-      el.style.maxHeight = 'calc(100dvh - 84px)';
+      el.style.maxHeight = 'calc(100dvh - 80px)';
       el.style.borderRadius = '16px';
       el.style.resize = 'both';
     }
@@ -3032,6 +3054,19 @@
 
   window.getFloatingCalcInstance = function(){
     return _apiCalc;
+  };
+
+  window.CSFloatingCalc = {
+    mountScientific: function(container, mode){
+      if(!container) return null;
+      _renderBuiltInSciCalc(container, mode || 'scientific');
+      return {
+        destroy: function(){ try { container.innerHTML = ''; } catch(_){} },
+        resize: function(){}
+      };
+    },
+    open: window.openFloatingCalc,
+    close: window.closeFloatingCalc
   };
 
   // Keyboard shortcuts: Alt+C toggles calculator; direct typing when calculator is open

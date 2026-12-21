@@ -220,6 +220,8 @@ body.rtl #catalog .cards .card[data-ar-full="1"]:not([data-category="national"])
   padding: 16px;
   background: rgba(15, 23, 42, 0.68);
 }
+.cs-cbt-exit-overlay { z-index: 100060; }
+html.device-tv #cbt-fs-btn { display: none !important; }
 .cs-mtools-overlay { align-items: flex-end; padding: 0; }
 .cs-mtools-overlay.show,
 .cs-offline-ws-overlay.show,
@@ -723,7 +725,7 @@ html.device-tv #cs-tv-screen-pager { display: none !important; }
 .cs-tv-select-overlay {
   position: fixed;
   inset: 0;
-  z-index: 99920;
+  z-index: 100040;
   display: none;
   align-items: center;
   justify-content: center;
@@ -803,7 +805,7 @@ html.device-tv #cs-tv-screen-pager { display: none !important; }
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 99930;
+  z-index: 100050;
   display: none;
   justify-content: flex-end;
   align-items: flex-end;
@@ -1742,16 +1744,39 @@ html.standalone-android.device-mobile .formula-modal {
 
 html.standalone-android .glossary-header,
 html.standalone-android .formula-header {
-  padding: 10px 14px;
+  padding: 7px 12px;
   gap: 8px;
   flex-shrink: 0;
 }
 
+html.standalone-android .formula-picker-bar {
+  padding: 6px 10px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+html.standalone-android .formula-track-select {
+  min-height: 38px;
+  font-size: 0.88rem;
+}
+
+html.standalone-android.device-tv .formula-modal {
+  max-width: min(920px, 100%);
+}
+
+html.standalone-android.device-tv .formula-track-select,
+html.standalone-android.device-tv .formula-nav-btn {
+  min-height: 44px;
+  font-size: 0.98rem;
+}
+
 html.standalone-android .glossary-title,
 html.standalone-android .formula-title {
-  font-size: 1rem;
+  font-size: 0.96rem;
   min-width: 0;
-  flex-wrap: wrap;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 html.standalone-android .glossary-close,
@@ -2817,26 +2842,25 @@ html.standalone-android body.dark.hc .cs-hint-tier {
 }
 
 
-/* ── TV: fit every card on one screen (columns/row height set by tv-dpad-nav.js _fitTvGrids) ── */
+/* ── TV: legible multi-line cards (never clip or slice >2-line lesson/track titles) ── */
 html.device-tv .cs-ah-sub-grid.tv-fit .cs-ah-track-card,
 html.device-tv .cs-android-ch-list.tv-fit .cs-android-ch-row {
-  min-height: 0;
-  height: 100%;
+  min-height: 68px;
+  height: auto;
+  padding: 10px 16px;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
+  align-items: center;
 }
-html.device-tv .tv-fit-compact .cs-ah-track-card { padding: 6px 16px; border-radius: 14px; }
-html.device-tv .tv-fit-compact .cs-ah-track-name { font-size: 1.05rem; line-height: 1.15; }
-html.device-tv .tv-fit-compact .cs-android-ch-row { padding: 6px 12px; border-radius: 14px; gap: 10px; }
-html.device-tv .tv-fit-compact .cs-android-ch-num { min-width: 34px; height: 34px; font-size: 0.95rem; }
-html.device-tv .tv-fit-compact .cs-android-ch-title { font-size: 1rem; line-height: 1.15; }
-html.device-tv .tv-fit-tight .cs-ah-track-name { font-size: 0.92rem; }
-html.device-tv .tv-fit-tight .cs-android-ch-title { font-size: 0.88rem; }
-html.device-tv .tv-fit-tight .cs-android-ch-num { min-width: 28px; height: 28px; font-size: 0.82rem; }
-html.device-tv .cs-android-ch-list.tv-fit { overflow: visible; }
+html.device-tv .tv-fit-compact .cs-ah-track-card { padding: 9px 14px; border-radius: 14px; }
+html.device-tv .tv-fit-compact .cs-ah-track-name { font-size: 1rem; line-height: 1.32; }
+html.device-tv .tv-fit-compact .cs-android-ch-row { padding: 9px 14px; border-radius: 14px; gap: 10px; }
+html.device-tv .tv-fit-compact .cs-android-ch-num { min-width: 34px; height: 34px; font-size: 0.95rem; flex-shrink: 0; }
+html.device-tv .tv-fit-compact .cs-android-ch-title { font-size: 0.98rem; line-height: 1.32; }
+html.device-tv .cs-android-ch-list.tv-fit { overflow: visible; padding-bottom: 24px; }
 html.standalone-android.device-tv main[data-syllabus-hub="1"] .subject-head { padding-top: 0; padding-bottom: 0; margin-bottom: 6px; }
 html.standalone-android.device-tv .cs-android-track-h1 { margin: 0 !important; }
-html.standalone-android.device-tv main[data-syllabus-hub="1"] { padding-top: 0; padding-bottom: 0; }
+html.standalone-android.device-tv main[data-syllabus-hub="1"] { padding-top: 0; padding-bottom: 20px; }
 
 /* TV toolbar must never be clipped on 960px-wide (1080p @2x) screens */
 @media (max-width: 1280px) {
@@ -2847,16 +2871,36 @@ html.standalone-android.device-tv main[data-syllabus-hub="1"] .cs-ah-back-btn,
 html.standalone-android.device-tv .cs-ah-stage .cs-ah-back-btn { min-height: 40px; padding: 4px 16px; font-size: 1rem; }
 html.standalone-android.device-tv .cs-android-track-h1 { font-size: 1.45rem !important; }
 html.standalone-android.device-tv .cs-ah-sub-title { font-size: 1.45rem; }
-html.device-tv .tv-fit-tight .cs-android-ch-row { padding: 3px 10px; gap: 8px; }
-html.device-tv .tv-fit-tight .cs-ah-track-card { padding: 3px 12px; }
 html.device-tv .tv-fit .cs-android-ch-title,
-html.device-tv .tv-fit .cs-ah-track-name { overflow-wrap: normal; word-break: normal; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+html.device-tv .tv-fit .cs-ah-track-name {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+  white-space: normal;
+  display: block;
+  overflow: visible;
+  line-height: 1.34;
+}
+html.device-tv .cs-android-ch-row.tv-focused,
+html.device-tv .cs-ah-track-card.tv-focused {
+  transform: none !important;
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px !important;
+}
+html.device-tv .chapter .card,
+html.device-tv .chapter .we-card,
+html.device-tv .chapter .fcard,
+html.device-tv .chapter .cs-card,
+html.device-tv .chapter .cards > * {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
 
 html.standalone-android.device-tv main[data-syllabus-hub="1"] .wrap,
 html.standalone-android.device-tv main[data-syllabus-hub="1"] .content,
-html.standalone-android.device-tv main[data-syllabus-hub="1"] .cs-syllabus-hub { padding-top: 2px; padding-bottom: 0; margin-top: 0; }
-html.standalone-android.device-tv body[class*="track-"]:not(.track-home) { padding-bottom: 0; }
-html.device-tv .tv-fit-tight .cs-android-ch-title { font-size: 0.8rem; line-height: 1.1; }
+html.standalone-android.device-tv main[data-syllabus-hub="1"] .cs-syllabus-hub { padding-top: 2px; padding-bottom: 16px; margin-top: 0; }
+html.standalone-android.device-tv body[class*="track-"]:not(.track-home) { padding-bottom: 16px; }
 
 /* CS-SCREEN v1 — TV/tablet: explorer sized to the viewport, safe against header + rail + progress bar */
 html.device-tv .chapter .explorer { --cs-hdr: 190px; }
@@ -3132,3 +3176,37 @@ html.device-tv #cs-quiz-modal button:focus-visible {
 }
 html.device-mobile #cs-quiz-modal { padding: calc(6px + var(--safe-top)) 6px calc(6px + var(--safe-bottom)); }
 html.device-mobile #cs-quiz-modal .cs-qm-card { max-height: 94dvh; border-radius: 14px; }
+
+/* ── Cross-Device Listening Audio Player (Phone / Tablet / Google TV) ── */
+html.device-mobile .cs-listen-play,
+html.device-mobile .cs-listen-rw,
+html.device-mobile .cs-listen-rate,
+html.device-tablet .cs-listen-play,
+html.device-tablet .cs-listen-rw,
+html.device-tablet .cs-listen-rate {
+  min-height: 44px;
+}
+html.device-mobile .cs-listen-player {
+  padding: 8px 10px;
+  gap: 6px;
+}
+html.device-tv .cs-listen-player {
+  padding: 12px 16px;
+  gap: 12px;
+  border-width: 2px;
+}
+html.device-tv .cs-listen-play,
+html.device-tv .cs-listen-rw,
+html.device-tv .cs-listen-rate {
+  min-height: 50px;
+  padding: 10px 18px;
+  font-size: 1rem;
+}
+html.device-tv .cs-listen-play.tv-focused,
+html.device-tv .cs-listen-rw.tv-focused,
+html.device-tv .cs-listen-rate.tv-focused,
+html.device-tv .cs-listen-summary.tv-focused {
+  outline: 3.5px solid #38bdf8 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25);
+}

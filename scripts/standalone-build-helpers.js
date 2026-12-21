@@ -20,6 +20,7 @@ const EXCLUDED_DEFERRED_OUTPUTS = new Set([
 const EXCLUDED_STUDY_HUB_SOURCES = new Set([
   '03d-voice-tutor.js',
   '03e-error-flag-manager.js',
+  '03f-english-speaking-tutor.js',
 ]);
 
 function shouldIncludeEngineModule(name) {

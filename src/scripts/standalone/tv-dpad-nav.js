@@ -802,9 +802,22 @@
       }));
     } catch (_e) {}
 
+    try {
+      var fsActive = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsActive && fsActive !== document.documentElement) {
+        var exFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exFs === 'function') {
+          var fsRes = exFs.call(document);
+          if (fsRes && typeof fsRes.catch === 'function') fsRes.catch(function () {});
+        }
+      }
+    } catch (_fsBack) {}
+
     var modal = document.getElementById('cs-cbt-exit-confirm');
     if (modal && modal.classList.contains('show')) {
       modal.classList.remove('show');
+      modal.inert = true;
+      modal.setAttribute('aria-hidden', 'true');
       if (typeof window.exitMockExam === 'function') {
         window.exitMockExam(true);
       }
@@ -828,13 +841,20 @@
       + '</div></div>';
     modal.querySelector('#cs-cbt-resume-btn').onclick = function () {
       modal.classList.remove('show');
+      modal.inert = true;
+      modal.setAttribute('aria-hidden', 'true');
       window.__csSyncBackState();
     };
     modal.querySelector('#cs-cbt-leave-btn').onclick = function () {
       modal.classList.remove('show');
+      modal.inert = true;
+      modal.setAttribute('aria-hidden', 'true');
       if (typeof window.exitMockExam === 'function') window.exitMockExam(true);
       window.__csSyncBackState();
     };
+    modal.inert = false;
+    modal.removeAttribute('inert');
+    modal.setAttribute('aria-hidden', 'false');
     modal.classList.add('show');
     if (_isTvMode()) _setFocus(modal.querySelector('#cs-cbt-resume-btn'), { noScroll: true });
     return true;
@@ -846,6 +866,8 @@
       _adjustCanvas ||
       _selectTarget ||
       _oskTarget ||
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
       document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
@@ -862,6 +884,8 @@
   window.__csSyncBackState = _syncNativeBackIntercept;
 
   window.__csHandleAndroidBack = function () {
+    var lb = document.getElementById('cs-photo-lightbox');
+    if (lb && lb.classList.contains('show')) { lb.classList.remove('show'); return true; }
     var tvSel = document.getElementById('cs-tv-select-modal');
     if (tvSel && tvSel.classList.contains('show')) { return _closeTvSelectPicker(); }
 
@@ -933,6 +957,8 @@
     var exitModal = document.getElementById('cs-cbt-exit-confirm');
     if (exitModal && exitModal.classList.contains('show')) {
       exitModal.classList.remove('show');
+      exitModal.inert = true;
+      exitModal.setAttribute('aria-hidden', 'true');
       _syncNativeBackIntercept();
       return true;
     }
@@ -940,6 +966,18 @@
     var mockOv = document.getElementById('mock-exam-overlay');
     if (mockOv && mockOv.classList.contains('show')) {
       return _autosaveAndPromptCbtExit();
+    }
+
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try {
+        var exFs2 = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exFs2 === 'function') {
+          var pFs2 = exFs2.call(document);
+          if (pFs2 && typeof pFs2.catch === 'function') pFs2.catch(function () {});
+        }
+      } catch (_fsEx2) {}
+      _syncNativeBackIntercept();
+      return true;
     }
 
     var ar = _isArRtl();
@@ -962,6 +1000,7 @@
     // 3. If on a Chapter or Practice page, go up 1 level to Track Hub
     var isPracticeRoute = /\/practice\/?$/.test(path);
     if ((window.CLIPSAT_CHAPTER_ID || isPracticeRoute) && trk && trk !== 'home') {
+      if (window.CSListeningAudio) window.CSListeningAudio.stop();
       window.location.href = pfx + '/' + trk + '/';
       return true;
     }
@@ -972,7 +1011,7 @@
         sat: 'us', satrw: 'us', act: 'us', acter: 'us', act2: 'us', act2l2: 'us', act2phys: 'us', act2chem: 'us', act2bio: 'us', est: 'us', estlw: 'us', est2: 'us', est2l2: 'us', est2phys: 'us', est2chem: 'us', est2bio: 'us', gmat: 'us', gmatdi: 'us', gmatvr: 'us',
         qudrat: 'saudi', qudratv: 'saudi', tahsili: 'saudi', tahphys: 'saudi', tahchem: 'saudi', tahbio: 'saudi', pgat: 'saudi', pgatv: 'saudi', gaten: 'saudi', step: 'saudi',
         apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', apchem: 'ap', apbio: 'ap', apphys1: 'ap', apphys2: 'ap', apphyscm: 'ap', apphyscem: 'ap',
-        igcse: 'uk', edexcel: 'uk', addmath: 'uk', aslevel: 'uk', a2level: 'uk',
+        igcse: 'uk', igcsebio: 'uk', edexcel: 'uk', addmath: 'uk', aslevel: 'uk', a2level: 'uk', asbio: 'uk', a2bio: 'uk',
         ibsl: 'ib', ibhl: 'ib',
         algebra: 'school', alg2: 'school', geo: 'school', precalc: 'school',
         calculus: 'uni', mvc: 'uni', linalg: 'uni', odes: 'uni', mathai: 'uni'
@@ -1074,9 +1113,10 @@
   };
 
 
-  /* ── TV fit-to-screen grids: pick columns/row height so every card is visible without scrolling ── */
+  /* ── TV fit-to-screen grids: keep every card legible (zero sliced multi-line text) ── */
   var _fitQueued = false;
-  var FIT_PLANS = [[2, 76], [3, 64], [3, 52], [4, 52], [4, 44], [5, 44]];
+  var FIT_PLANS_SUB = [[2, 82], [3, 72], [3, 66], [4, 64]];
+  var FIT_PLANS_CH = [[2, 84], [2, 74], [3, 70]];
   function _fitOneTvGrid(grid) {
     if (!grid || grid.hidden || grid.closest('[hidden]')) return;
     var kids = Array.prototype.filter.call(grid.children, function (c) { return !c.hidden && c.offsetParent !== null || (!c.hidden && c.getClientRects().length); });
@@ -1084,25 +1124,28 @@
     if (!n) return;
     var top = grid.getBoundingClientRect().top + (window.pageYOffset || 0);
     if (grid.dataset.tvFitTop && Math.abs(parseFloat(grid.dataset.tvFitTop) - top) < 1.5 && grid.dataset.tvFitN === String(n) && grid.dataset.tvFitVh === String(window.innerHeight) + 'x' + window.innerWidth) return;
+    var isChList = grid.classList.contains('cs-android-ch-list');
+    var plans = isChList ? FIT_PLANS_CH : FIT_PLANS_SUB;
+    var minRowH = isChList ? 70 : 66;
     var gap = 12;
     var avail = window.innerHeight - top - (grid.classList.contains('cs-ah-sub-grid') ? 12 : 0) - Math.max(34, window.innerHeight * 0.045);
-    var plan = FIT_PLANS[FIT_PLANS.length - 1], rowH = 0;
-    for (var i = 0; i < FIT_PLANS.length; i++) {
-      var cols = FIT_PLANS[i][0], rows = Math.ceil(n / cols);
+    var plan = plans[plans.length - 1], rowH = minRowH;
+    for (var i = 0; i < plans.length; i++) {
+      var cols = plans[i][0], rows = Math.ceil(n / cols);
       var h = (avail - (rows - 1) * gap) / rows;
-      plan = FIT_PLANS[i]; rowH = h;
-      if (h >= FIT_PLANS[i][1]) break;
+      plan = plans[i]; rowH = h;
+      if (h >= plans[i][1]) break;
     }
-    rowH = Math.max(34, Math.min(rowH, 110));
+    rowH = Math.max(minRowH, Math.min(Math.floor(rowH), 112));
     grid.style.display = 'grid';
     grid.style.gridTemplateColumns = 'repeat(' + plan[0] + ', minmax(0, 1fr))';
-    grid.style.gridAutoRows = rowH + 'px';
+    grid.style.gridAutoRows = 'minmax(' + rowH + 'px, auto)';
     grid.style.gridTemplateRows = '';
     grid.style.gap = gap + 'px';
     grid.style.overflow = 'visible';
     grid.style.alignContent = 'start';
-    grid.classList.toggle('tv-fit-compact', rowH < 66);
-    grid.classList.toggle('tv-fit-tight', rowH < 50);
+    grid.classList.toggle('tv-fit-compact', rowH < 76);
+    grid.classList.toggle('tv-fit-tight', false);
     grid.classList.add('tv-fit');
     grid.dataset.tvFitTop = String(top);
     grid.dataset.tvFitN = String(n);

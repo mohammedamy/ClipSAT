@@ -68,6 +68,11 @@
   }
   function figureProblem(fig, q){
     if(!fig) return null;
+    if(fig.type === 'image'){
+      return (typeof fig.src === 'string' && fig.src.indexOf('/images/') === 0 && (fig.alt || fig.title))
+        ? null
+        : 'image figure missing valid /images/ src or alt';
+    }
 
     // Check answer leak if question context is provided
     if(q){

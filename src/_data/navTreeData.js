@@ -115,6 +115,7 @@ const NAV_TREE_DATA = [
         ar: 'مناهج كامبريدج IGCSE',
         tracks: [
           { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580' },
+          { id: 'igcsebio', code: '0610', en: 'Cambridge IGCSE Biology (0610)', ar: 'أحياء IGCSE كامبريدج (0610)' },
           { id: 'addmath', code: '0606', en: 'Cambridge Additional Math 0606', ar: 'كامبريدج الإضافية 0606' },
         ],
       },
@@ -125,6 +126,8 @@ const NAV_TREE_DATA = [
         tracks: [
           { id: 'aslevel', code: 'A.S.', en: 'AS Level Math (9709 & IAL)', ar: 'المستوى التكميلي A.S. (P1·P2·M·S1)' },
           { id: 'a2level', code: 'AL2', en: 'A2 Level Math (9709 & IAL)', ar: 'المستوى المتقدم AL2 (P3·M·S2)' },
+          { id: 'asbio', code: '9700-AS', en: 'Cambridge AS Biology (9700)', ar: 'أحياء AS Level كامبريدج (9700)' },
+          { id: 'a2bio', code: '9700-A2', en: 'Cambridge A2 Biology (9700)', ar: 'أحياء A2 Level كامبريدج (9700)' },
           { id: 'alevel-p1', code: 'P1', en: 'Pure 1 (9709/1 · WMA11)', ar: 'البحتة 1 (P1 · WMA11)' },
           { id: 'alevel-p2', code: 'P2', en: 'Pure 2 (9709/2 · WMA12)', ar: 'البحتة 2 (P2 · WMA12)' },
           { id: 'alevel-p3', code: 'P3', en: 'Pure 3 & 4 (9709/3 · WMA13/14)', ar: 'البحتة 3 و 4 (P3 · WMA13/14)' },

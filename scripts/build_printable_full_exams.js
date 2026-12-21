@@ -469,7 +469,7 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       </div>`, 'en');
   }
 
-  if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)) {
+  if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)) {
     const _baseSci = /phys/.test(trackId) ? 'tahphys' : (/chem/.test(trackId) ? 'tahchem' : 'tahbio');
     const CARDS = {
       tahphys: {
@@ -529,6 +529,9 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       : trackId === 'act2bio' ? '📘 ACT® 2 Biology Core Concepts & Reference Sheet (No Calculator)'
       : trackId === 'apchem' ? '📘 AP® Chemistry Equations, Constants & Periodic Reference (Calculator Permitted)'
       : trackId === 'apbio' ? '📘 AP® Biology Equations, Chi-Square & Hardy-Weinberg Reference (Calc Permitted)'
+      : trackId === 'igcsebio' ? '📘 Cambridge IGCSE Biology (0610) — Microscopy, Osmosis & Physiology Reference (Calc Permitted)'
+      : trackId === 'asbio' ? '📘 Cambridge AS Level Biology (9700) — Microscopy, Water Potential & Kinetics Reference (Calc Permitted)'
+      : trackId === 'a2bio' ? '📘 Cambridge A2 Level Biology (9700) — RQ, Hardy-Weinberg, Chi-Square & Diversity Reference (Calc Permitted)'
       : trackId === 'apphys1' ? '📘 AP® Physics 1 Table of Information & Equations incl. Fluids (Calculator Permitted)'
       : trackId === 'apphys2' ? '📘 AP® Physics 2 Table of Information & Equations (Thermo, E&M, Optics, Quantum)'
       : trackId === 'apphyscm' ? '📘 AP® Physics C: Mechanics Calculus Equations & Constants Sheet (Calc Permitted)'
@@ -542,6 +545,9 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       : trackId === 'act2bio' ? '📘 ملخص مفاهيم أحياء ACT® 2 (بدون آلة حاسبة)'
       : trackId === 'apchem' ? '📘 ورقة قوانين وثوابت كيمياء AP® والجدول الدوري (الحاسبة متاحة)'
       : trackId === 'apbio' ? '📘 ورقة قوانين وإحصاء أحياء AP® (مربع كاي وهاردي-واينبرغ · الحاسبة متاحة)'
+      : trackId === 'igcsebio' ? '📘 ورقة قوانين أحياء كامبريدج IGCSE (0610) — التكبير والأسموزية والوظائف (الحاسبة متاحة)'
+      : trackId === 'asbio' ? '📘 ورقة قوانين أحياء كامبريدج AS Level (9700) — المجهر وجهد الماء وحركية الإنزيمات (الحاسبة متاحة)'
+      : trackId === 'a2bio' ? '📘 ورقة قوانين أحياء كامبريدج A2 Level (9700) — معامل التنفس وهاردي-واينبرغ ومربع كاي (الحاسبة متاحة)'
       : trackId === 'apphys1' ? '📘 ورقة قوانين وثوابت فيزياء AP® 1 شاملة وحدة الموائع (الحاسبة متاحة)'
       : trackId === 'apphys2' ? '📘 ورقة قوانين وثوابت فيزياء AP® 2 (الحرارة والكهرباء والبصريات والكم · الحاسبة متاحة)'
       : trackId === 'apphyscm' ? '📘 ورقة قوانين وثوابت فيزياء AP® C الميكانيكا بالتفاضل والتكامل (الحاسبة متاحة)'
@@ -1025,7 +1031,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2078,10 +2084,10 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
+        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
-          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^ap(chem|bio|phys)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة مع ورقة القوانين الرسمية طوال القسمين.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
+          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^(ap(chem|bio|phys)|igcsebio|asbio|a2bio)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة العلمية المعتمدة مع ورقة القوانين الرسمية.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
           'لا توجد درجات سالبة للإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
@@ -2917,6 +2923,30 @@ const EXAM_CATALOG = [
       { specKey: 'step', slug: 'step-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — كفايات اللغة الإنجليزية STEP قياس بشرح عربي (١٠٠ سؤال · ١٦٥ دقيقة)', shortTitle: 'اختبار كفايات STEP — الاختبار الكامل' }
     ]
   },
+  {
+    trackId: 'igcsebio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'igcsebio', slug: 'igcsebio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — Cambridge IGCSE Biology 0610 Paper 2 Extended (40 Qs · 45 Min)', shortTitle: 'Cambridge IGCSE Biology 0610 — Full Exam' },
+      { specKey: 'igcsebio', slug: 'igcsebio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — أحياء كامبريدج IGCSE 0610 الورقة الثانية (40 سؤالاً · 45 دقيقة)', shortTitle: 'أحياء كامبريدج IGCSE 0610 — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'asbio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'asbio', slug: 'asbio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — Cambridge AS Biology 9700 Paper 1 (40 Qs · 75 Min)', shortTitle: 'Cambridge AS Biology 9700 — Full Exam' },
+      { specKey: 'asbio', slug: 'asbio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — أحياء كامبريدج AS 9700 الورقة الأولى (40 سؤالاً · 75 دقيقة)', shortTitle: 'أحياء كامبريدج AS 9700 — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'a2bio',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'a2bio', slug: 'a2bio-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — Cambridge A2 Biology 9700 Paper 4 Simulation (40 Qs · 120 Min)', shortTitle: 'Cambridge A2 Biology 9700 — Full Exam' },
+      { specKey: 'a2bio', slug: 'a2bio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — أحياء كامبريدج A2 9700 الورقة الرابعة (40 سؤالاً · 120 دقيقة)', shortTitle: 'أحياء كامبريدج A2 9700 — الاختبار الكامل' }
+    ]
+  },
 
   // ── SAAT Tahsili Scientific: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
   {
@@ -3196,7 +3226,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

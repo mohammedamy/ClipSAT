@@ -38,6 +38,8 @@ module.exports = function (eleventyConfig) {
   // ── Static assets: copy public/css → _site/css, public/js → _site/js ──────
   eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/css`]: "css" });
   eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/js`]: "js" });
+  eleventyConfig.addPassthroughCopy({ "public/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "public/audio": "audio" });
   if (IS_STANDALONE_ANDROID) {
     eleventyConfig.addPassthroughCopy({ [`${ASSET_ROOT}/vendor/katex`]: "vendor/katex" });
     eleventyConfig.addPassthroughCopy({ "public/vendor/dompurify": "vendor/dompurify" });
@@ -100,7 +102,7 @@ module.exports = function (eleventyConfig) {
       for (const ent of fsMod.readdirSync(cur, { withFileTypes: true })) {
         const full = pathMod.join(cur, ent.name);
         if (ent.isDirectory()) {
-          if (ent.name === "bank-shards" || ent.name === "worksheet-data" || ent.name === "vendor" || ent.name === "js" || ent.name === "css") continue;
+          if (ent.name === "bank-shards" || ent.name === "worksheet-data" || ent.name === "vendor" || ent.name === "js" || ent.name === "css" || ent.name === "audio") continue;
           stack.push(full);
         } else if (ent.isFile() && ent.name.endsWith(".html")) {
           const rel = pathMod.relative(rootDir, full);

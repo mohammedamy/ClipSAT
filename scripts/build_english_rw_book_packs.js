@@ -82,6 +82,42 @@ const TRACK_CONFIGS = {
       { domains: ['Compositional Analysis'], count: 4, tag: 'Part 4 · Compositional Analysis (4 Qs · 9 min)' },
     ],
   },
+  igcsebio: {
+    prefix: 'Cambridge_IGCSE_Biology_0610',
+    brandTitle: 'Cambridge IGCSE® Biology (0610)',
+    prepSub: 'Complete Cambridge International IGCSE Biology 0610 Preparation Book',
+    prepSub2: '8 Syllabus Chapters · Core & Extended Rules, Worked Examples & 200 Unique Practice Qs',
+    examsSub: 'Twenty Timed Cambridge 0610 Paper 2 Extended Practice Exams (40 Qs · 45 min each)',
+    examsSub2: '800 Unique Bank Questions · All 8 Cambridge 0610 Chapters · Full Mark-Scheme Keys',
+    calcNote: 'Calculator Permitted — Strictly Cambridge Assessment International Education (CAIE) 0610 ONLY.',
+    minutesPerExam: 45,
+    qPerExam: 40,
+    splitTagField: false,
+  },
+  asbio: {
+    prefix: 'Cambridge_AS_Biology_9700',
+    brandTitle: 'Cambridge International AS Level Biology (9700)',
+    prepSub: 'Complete Cambridge International AS Level Biology 9700 Preparation Book',
+    prepSub2: '8 Syllabus Chapters (Topics 1–11) · TEM Ultrastructure, Enzymes, Transport & 200 Unique Qs',
+    examsSub: 'Twenty Timed Cambridge 9700 Paper 1 AS MCQ Practice Exams (40 Qs · 75 min each)',
+    examsSub2: '800 Unique Bank Questions · Topics 1–11 Coverage · Full Examiner Rationales',
+    calcNote: 'Calculator Permitted — Strictly Cambridge Assessment International Education (CAIE) 9700 AS ONLY.',
+    minutesPerExam: 75,
+    qPerExam: 40,
+    splitTagField: false,
+  },
+  a2bio: {
+    prefix: 'Cambridge_A2_Biology_9700',
+    brandTitle: 'Cambridge International A2 Level Biology (9700)',
+    prepSub: 'Complete Cambridge International A2 Level Biology 9700 Preparation Book',
+    prepSub2: '8 Syllabus Chapters (Topics 12–19) · Respiration, Homeostasis, Genetics, CRISPR & 200 Unique Qs',
+    examsSub: 'Twenty Timed Cambridge 9700 Paper 4 A2 Theory Simulation Exams (40 Qs · 120 min each)',
+    examsSub2: '800 Unique Bank Questions · Topics 12–19 Coverage · Full Examiner Rationales',
+    calcNote: 'Calculator Permitted — Strictly Cambridge Assessment International Education (CAIE) 9700 A2 ONLY.',
+    minutesPerExam: 120,
+    qPerExam: 40,
+    splitTagField: false,
+  },
 };
 
 function escHtml(s) {
@@ -115,7 +151,7 @@ function formatTextHtml(s) {
 }
 
 function registerFigure(figObj, caption, figMap) {
-  if (!figObj || !figObj.type) return null;
+  if (!figObj || !figObj.type || figObj.type === 'image') return null;
   const sig = JSON.stringify(figObj);
   for (const [k, v] of Object.entries(figMap)) {
     if (v._sig === sig) return k;

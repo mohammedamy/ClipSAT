@@ -1177,6 +1177,17 @@
       if (!fig) return '';
       if (typeof fig === 'string') return _sanitizeSvgString(fig);
       fig = _normalizeFigSpec(fig);
+      if (fig.type === 'image' && typeof fig.src === 'string' && /^\/images\/[a-zA-Z0-9._\/-]+\.(?:webp|png|jpe?g|avif)$/i.test(fig.src)) {
+        var isArImg = (typeof document !== 'undefined' && document.documentElement && (document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar'));
+        var imgAlt = esc(String((isArImg ? (fig.alt_ar || fig.title_ar || fig.alt || fig.title) : (fig.alt || fig.title)) || 'Scientific biological micrograph'));
+        var imgCap = esc(String((isArImg ? (fig.caption_ar || fig.title_ar || fig.caption || fig.title) : (fig.caption || fig.title)) || ''));
+        var wAttr = Number(fig.width) > 0 ? Number(fig.width) : 3840;
+        var hAttr = Number(fig.height) > 0 ? Number(fig.height) : 2160;
+        return '<figure class="cs-sci-photo" data-sci-photo="1">'
+          + '<img class="cs-sci-photo-img" src="' + esc(fig.src) + '" alt="' + imgAlt + '" width="' + wAttr + '" height="' + hAttr + '" loading="lazy" decoding="async" tabindex="0" onclick="window._openSciPhotoLightbox&&window._openSciPhotoLightbox(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();window._openSciPhotoLightbox&&window._openSciPhotoLightbox(this);}">'
+          + (imgCap ? '<figcaption class="cs-sci-photo-cap" dir="' + (isArImg ? 'rtl' : 'ltr') + '">' + imgCap + '</figcaption>' : '')
+          + '</figure>';
+      }
       /* one shared entry point: figures authored in the richer renderMathFigure schema
          (function_graph / geometry_2d / geometry_3d / bar_chart / pie / number_line / table /
           box_plot / histogram / dot_plot / unit_circle / sinusoid / normal_curve / slope_field / two_way_table)
@@ -7048,6 +7059,35 @@ function renderTwoWayTable(s){
   }
 
   if (typeof window !== 'undefined') {
+    window._openSciPhotoLightbox = function (imgEl) {
+      if (!imgEl || !imgEl.src || typeof document === 'undefined') return;
+      var lb = document.getElementById('cs-photo-lightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'cs-photo-lightbox';
+        lb.className = 'cs-photo-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.innerHTML = '<div class="cs-photo-lb-card"><button type="button" class="cs-photo-lb-close" aria-label="Close">✕</button><img class="cs-photo-lb-img" alt=""><div class="cs-photo-lb-cap"></div></div>';
+        lb.addEventListener('click', function (ev) {
+          if (ev.target === lb || (ev.target.closest && ev.target.closest('.cs-photo-lb-close'))) {
+            lb.classList.remove('show');
+          }
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && lb.classList.contains('show')) lb.classList.remove('show');
+        });
+        document.body.appendChild(lb);
+      }
+      var big = lb.querySelector('.cs-photo-lb-img');
+      var cap = lb.querySelector('.cs-photo-lb-cap');
+      if (big) { big.src = imgEl.src; big.alt = imgEl.alt || ''; }
+      if (cap) {
+        var fc = imgEl.parentElement && imgEl.parentElement.querySelector('figcaption');
+        cap.textContent = (fc && fc.textContent) || imgEl.alt || '';
+      }
+      lb.classList.add('show');
+    };
     if (typeof window._renderFig === 'function') {
       var _origRenderFig = window._renderFig;
       window._renderFig = function (fig) {

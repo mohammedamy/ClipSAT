@@ -33,7 +33,7 @@ const CATEGORY_META = {
   },
   ukCamEdx: {
     id: 'igcse-edexcel',
-    tracks: ['igcse', 'edexcel', 'addmath', 'aslevel', 'a2level'],
+    tracks: ['igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio'],
   },
   ib: {
     id: 'ib',
@@ -236,13 +236,13 @@ function computeTracksManifest(rootDir = ROOT_DEFAULT) {
       national: CATEGORY_META.saudiQiyas.tracks.length,
       tests: CATEGORY_META.usStandardized.tracks.length + 1, // +1 olympiad in tests pill if tagged
       englishRw: 5, // satrw, acter, estlw, gmatvr, step
-      igcseEdexcel: 16, // igcse, addmath, edexcel (+5 subtracks), aslevel, a2level (+6 paper hubs)
-      alevel: 8, // aslevel, a2level + 6 component hubs
+      igcseEdexcel: 19, // igcse, igcsebio, addmath, edexcel (+5 subtracks), aslevel, a2level, asbio, a2bio (+6 paper hubs)
+      alevel: 10, // aslevel, a2level, asbio, a2bio + 6 component hubs
       ib: 8, // ibsl, ibhl + 6 IB pathway hubs
       core: 5, // calculus, algebra, alg2, geo, precalc
       univ: 4, // linalg, mvc, odes, mathai
       ap: 10, // apab, apbc, appc, apstats, apchem, apbio, apphys1, apphys2, apphyscm, apphyscem
-      intl: 24, // 16 igcseEdexcel + 8 ib
+      intl: 27, // 19 igcseEdexcel + 8 ib
     },
     navTree: NAV_TREE_DATA,
     tracksById,

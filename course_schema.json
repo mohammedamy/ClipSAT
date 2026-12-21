@@ -41,6 +41,7 @@
               "solution":   { "$ref": "#/definitions/bilingualText" },
               "difficulty": { "type": "string", "description": "Free text, not a fixed enum — real source uses at least three different vocabularies (Basic/Intermediate/Advanced for most 'standard' tracks, Easy/Medium/Hard for 'compact', and — WP19, apbc — an item can be styled by one of Basic/Intermediate/Advanced's colors while its VISIBLE badge text is 'MCQ'/'FRQ', a different dimension entirely. This field always drives the CSS color class (must be exactly 'Basic'/'Intermediate'/'Advanced' for the 'standard' variant's color lookup to resolve); use levelLabel when the real visible text differs from this word." },
               "levelLabel": { "type": "string", "description": "Optional — the real visible text in the .lvl badge, when it differs from `difficulty` (e.g. apbc shows 'MCQ'/'FRQ' text on a Basic/Intermediate/Advanced-colored badge). Defaults to `difficulty` when absent." },
+              "audio":      { "type": "string", "minLength": 5, "description": "Optional pre-generated AI audio path (e.g. '/audio/step/step-listening-dialog-001.mp3') for English Listening Comprehension practice items." },
               "fig":        { "type": "object", "required": ["type"], "properties": { "type": { "type": "string" } }, "description": "Optional math figure descriptor rendered at build time via the renderFig filter (e.g. fn, triangle, circle, polygon, bar, scatter, box_plot, histogram, two_way_table, transformation_grid, unit_circle, slope_field)." }
             },
             "additionalProperties": false
@@ -328,7 +329,8 @@
         { "$ref": "#/definitions/topicGridBlock" },
         { "$ref": "#/definitions/seeAlsoBlock" },
         { "$ref": "#/definitions/figureBlock" },
-        { "$ref": "#/definitions/structuredQuestionBlock" }
+        { "$ref": "#/definitions/structuredQuestionBlock" },
+        { "$ref": "#/definitions/speakingTaskBlock" }
       ]
     },
 
@@ -430,6 +432,7 @@
         "kind":     { "const": "workedExampleCard" },
         "id":       { "type": "string" },
         "label":    { "$ref": "#/definitions/bilingualText" },
+        "audio":    { "type": "string", "minLength": 5, "description": "Optional pre-generated AI audio path (e.g. '/audio/step/step-listening-dialog-we-1.mp3') for English Listening worked examples." },
         "problem":  { "$ref": "#/definitions/bilingualText", "description": "Rendered after a static, non-translated 'Problem.' bold prefix the partial emits — matches source exactly, don't duplicate the prefix inside this field." },
         "figure":   { "$ref": "#/definitions/figureBlock/properties/figure" },
         "solution": { "$ref": "#/definitions/bilingualText" }
@@ -444,6 +447,7 @@
       "properties": {
         "kind":     { "const": "practiceProblem" },
         "id":       { "type": "string" },
+        "audio":    { "type": "string", "minLength": 5, "description": "Optional pre-generated AI audio path (e.g. '/audio/step/step-listening-dialog-pp-1.mp3') for English Listening practice problems." },
         "question": { "$ref": "#/definitions/bilingualText" },
         "hints":    {
           "type": "array",
@@ -750,6 +754,23 @@
             "additionalProperties": false
           }
         }
+      },
+      "additionalProperties": false
+    },
+
+    "speakingTaskBlock": {
+      "type": "object",
+      "description": "Web-only English Speaking practice task evaluated through the ClipSAT AI Tutor API (ai-proxy). Strictly omitted in offline standalone Android builds.",
+      "required": ["kind", "id", "title", "prompt"],
+      "properties": {
+        "kind":           { "const": "speakingTask" },
+        "id":             { "type": "string", "minLength": 2 },
+        "title":          { "$ref": "#/definitions/bilingualText" },
+        "prompt":         { "$ref": "#/definitions/bilingualText" },
+        "prepSeconds":    { "type": "integer", "minimum": 0, "maximum": 180 },
+        "speakSeconds":   { "type": "integer", "minimum": 15, "maximum": 300 },
+        "rubric":         { "type": "array", "items": { "$ref": "#/definitions/bilingualText" } },
+        "sampleResponse": { "$ref": "#/definitions/bilingualText" }
       },
       "additionalProperties": false
     }

@@ -1,6 +1,7 @@
 {% import "partials/_bilingual.njk" as bl with context %}
 <div class="fcard we-card">
   <div class="ft">{{ bl.text(block.label) }}</div>
+  {% if block.audio %}{% set audioSrc = block.audio %}{% include "partials/blocks/listening-audio-bar.njk" %}{% endif %}
   <div class="we-problem"><strong>{{ bl.text({"en": "Problem.", "ar": "المسألة."}) }}</strong> {{ bl.text(block.problem) }}</div>
   {% if block.figure %}<div class="lesson-figure-svg we-figure" data-lazy-fig='{{ block.figure | jsonAttr | safe }}'></div>{% endif %}
   <details class="we-solution-reveal">

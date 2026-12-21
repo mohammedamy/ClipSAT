@@ -232,7 +232,17 @@ function _makeRetryBtn(cfg,box,buildFn){
 function _buildQC(cfg,box){
   box.innerHTML='<span class="ix-badge qc">'+_t('ix.badge.qc')+'</span>';
   var h=document.createElement('h3');h.innerHTML=_loc(cfg,'ti');box.appendChild(h);
-  var p=document.createElement('p');p.style.cssText='margin:.3rem 0 .65rem;font-size:.9rem';p.innerHTML=_loc(cfg,'q');box.appendChild(p);
+  var qAudio=(cfg&&cfg.audio&&window.CSListeningAudio)?window.CSListeningAudio.resolveUrl(cfg.audio):'';
+  if(qAudio&&window.CSListeningAudio){
+    var auWrap=document.createElement('div');
+    auWrap.innerHTML=window.CSListeningAudio.renderPlayer(qAudio);
+    if(auWrap.firstChild)box.appendChild(auWrap.firstChild);
+  }
+  var rawQHtml=_loc(cfg,'q');
+  if(qAudio&&window.CSListeningAudio&&typeof window.CSListeningAudio.formatStemWithTranscript==='function'){
+    rawQHtml=window.CSListeningAudio.formatStemWithTranscript(rawQHtml,true);
+  }
+  var p=document.createElement('p');p.style.cssText='margin:.3rem 0 .65rem;font-size:.9rem';p.innerHTML=rawQHtml;box.appendChild(p);
   var od=document.createElement('div');od.className='ix-opts';
   var done=false;
 

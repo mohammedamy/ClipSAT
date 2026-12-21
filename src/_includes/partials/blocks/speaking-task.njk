@@ -1,0 +1,35 @@
+{% if not (siteConfig and siteConfig.standaloneAndroid) %}
+{% import "partials/_bilingual.njk" as bl with context %}
+<div class="cs-spk-card cs-speaking-task no-print" data-speaking-id="{{ block.id }}" data-prep-seconds="{{ block.prepSeconds or 15 }}" data-speak-seconds="{{ block.speakSeconds or 60 }}">
+  <div class="cs-spk-head">
+    <h3 class="cs-spk-title">🎤 {{ bl.text(block.title, 'span', pageLocale) }}</h3>
+    <div class="cs-spk-badges">
+      <span class="cs-spk-badge">{{ 'تقييم عبر AI Tutor (الويب فقط)' if pageLocale == 'ar' else 'AI Tutor Speaking Lab (Web Only)' }}</span>
+      {% if block.prepSeconds %}<span class="cs-spk-badge">{{ 'تحضير ' + block.prepSeconds + 'ث' if pageLocale == 'ar' else 'Prep ' + block.prepSeconds + 's' }}</span>{% endif %}
+      <span class="cs-spk-badge">{{ 'تحدث ' + (block.speakSeconds or 60) + 'ث' if pageLocale == 'ar' else 'Speak ' + (block.speakSeconds or 60) + 's' }}</span>
+    </div>
+  </div>
+  <div class="cs-spk-prompt">{{ bl.text(block.prompt, 'div', pageLocale) }}</div>
+  {% if block.rubric and block.rubric.length %}
+  <ul class="cs-spk-rubric" aria-label="{{ 'معايير تقييم التحدث' if pageLocale == 'ar' else 'Speaking evaluation rubric' }}">
+    {% for r in block.rubric %}
+    <li>✓ {{ bl.text(r, 'span', pageLocale) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="cs-spk-controls">
+    <button type="button" class="cs-spk-rec-btn" onclick="window.CSSpeakingTutor&&window.CSSpeakingTutor.toggleRecord(this)">{{ '🎙️ ابدأ التسجيل' if pageLocale == 'ar' else '🎙️ Start Recording' }}</button>
+    <button type="button" class="cs-spk-eval-btn" disabled onclick="window.CSSpeakingTutor&&window.CSSpeakingTutor.evaluate(this)">{{ '✨ تقييم عبر AI Tutor' if pageLocale == 'ar' else '✨ Evaluate with AI Tutor' }}</button>
+    <span class="cs-spk-timer">0:00 / {{ '1:00' if (block.speakSeconds or 60) == 60 else ('0:' + (block.speakSeconds or 45)) }}</span>
+  </div>
+  <div class="cs-spk-preview" hidden></div>
+  <div class="cs-spk-status" role="status" aria-live="polite"></div>
+  <div class="cs-spk-feedback" hidden></div>
+  {% if block.sampleResponse %}
+  <details class="cs-spk-sample">
+    <summary class="cs-listen-summary">{{ '▸ عرض نموذج إجابة متقدمة (CEFR C1)' if pageLocale == 'ar' else '▸ View Sample Model Response (CEFR C1)' }}</summary>
+    <div class="cs-listen-script-body">{{ bl.text(block.sampleResponse, 'div', pageLocale) }}</div>
+  </details>
+  {% endif %}
+</div>
+{% endif %}

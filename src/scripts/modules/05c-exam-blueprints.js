@@ -100,6 +100,21 @@
       T('Unit 3: IMFs, Gases & Solutions',20,'intermolecular forces, ideal gas law, Beer-Lambert',['Unit 3 · Properties of Substances and Mixtures']),
       T('Units 4-6: Reactions, Kinetics & Thermochemistry',24,'stoichiometry, redox, rate laws, calorimetry, Hess law',['Unit 4 · Chemical Reactions','Unit 5 · Kinetics','Unit 6 · Thermochemistry']),
       T('Units 7-9: Equilibrium, Acids-Bases & Electrochem',40,'Keq, Ksp, Henderson-Hasselbalch, buffers, Gibbs, Nernst',['Unit 7 · Equilibrium','Unit 8 · Acids and Bases','Unit 9 · Thermodynamics and Electrochemistry'])]},
+    igcsebio:{source:'Cambridge IGCSE Biology 0610 (CAIE Only, Extended, Papers 2/4/6)',difficulty:MIX,order:'mixed',topics:[
+      T('Cells, Molecules & Enzymes',26,'magnification M=I/A, osmosis, food tests, enzyme denaturation',['Cells, Magnification & Movement','Biological Molecules & Enzymes']),
+      T('Plant & Human Systems',26,'leaf structure, xylem/phloem, villi, alveoli, double circulation',['Plant Nutrition & Transport','Human Nutrition & Gas Exchange','Mammalian Circulation & Immunity']),
+      T('Respiration, Homeostasis & Coordination',24,'aerobic/anaerobic respiration, nephron ultrafiltration, reflex arc',['Respiration, Excretion & Coordination']),
+      T('Inheritance, Variation & Ecology',24,'mitosis/meiosis, codominance, natural selection, carbon/nitrogen cycles',['Reproduction, DNA & Inheritance','Ecology, Cycles & Biotechnology'])]},
+    asbio:{source:'Cambridge International AS Level Biology 9700 (CAIE Only, Papers 1–3, Topics 1–11)',difficulty:MIX,order:'mixed',topics:[
+      T('Microscopy, Biomolecules & Enzymes',28,'optical vs TEM/SEM, α/β-glucose, hemoglobin, Km/Vmax inhibition',['Cell Structure & Microscopy','Biological Molecules','Enzymes & Michaelis-Menten']),
+      T('Membranes, Mitosis & DNA',26,'fluid mosaic, Ψ=Ψs+Ψp, telomeres, semiconservative replication',['Membranes & Water Potential','Mitotic Cell Cycle & Telomeres','Nucleic Acids & Protein Synthesis']),
+      T('Plant & Mammalian Transport',24,'cohesion-tension, mass flow, cardiac cycle, Bohr shift',['Plant & Mammalian Transport']),
+      T('Infectious Diseases & Immunity',22,'cholera/malaria/TB/HIV, clonal selection, monoclonal antibodies',['Infectious Diseases & Immunity'])]},
+    a2bio:{source:'Cambridge International A2 Level Biology 9700 (CAIE Only, Papers 4–5, Topics 12–19)',difficulty:MIX,order:'mixed',topics:[
+      T('Respiration & Photosynthesis',26,'glycolysis, Krebs, chemiosmosis, RQ, Calvin cycle, C4 leaves',['Energy & Cellular Respiration','Photosynthesis & Calvin Cycle']),
+      T('Homeostasis & Nervous Control',24,'nephron Loop of Henle, ADH, action potential, cholinergic synapse, sarcomere',['Homeostasis, Kidney & ADH','Nervous, Synapse & Muscular Control']),
+      T('Inheritance, Selection & Biodiversity',26,'dihybrid epistasis, χ², Hardy-Weinberg, Simpson index D',['Inheritance, Linkage & Chi-Squared','Selection, Hardy-Weinberg & Speciation','Classification & Biodiversity']),
+      T('Genetic Technology & Bioinformatics',24,'PCR, electrophoresis, recombinant DNA, microarrays, CRISPR-Cas9',['Genetic Technology & Bioinformatics'])]},
     apbio:{source:'College Board AP Biology CED (8 units, 60 MCQ + 6 FRQ)',difficulty:MIX,order:'mixed',topics:[
       T('Units 1-2: Biochemistry & Cell Transport',22,'macromolecules, membrane transport, water potential',['Unit 1 · Chemistry of Life','Unit 2 · Cell Structure and Function']),
       T('Units 3-4: Energetics, Signaling & Cell Cycle',26,'enzymes, respiration, photosynthesis, signal cascades, mitosis',['Unit 3 · Cellular Energetics','Unit 4 · Cell Communication and Cell Cycle']),
@@ -978,6 +993,9 @@
     'ap statistics':'apstats',
     'apchem':'apchem','ap chemistry':'apchem',
     'apbio':'apbio','ap biology':'apbio',
+    'igcsebio':'igcsebio','igcse biology':'igcsebio','cambridge 0610':'igcsebio',
+    'asbio':'asbio','as biology':'asbio','cambridge 9700 as':'asbio',
+    'a2bio':'a2bio','a2 biology':'a2bio','cambridge 9700 a2':'a2bio',
     'apphys1':'apphys1','ap physics 1':'apphys1',
     'apphys2':'apphys2','ap physics 2':'apphys2',
     'apphyscm':'apphyscm','ap physics c: mechanics':'apphyscm','ap physics c mechanics':'apphyscm',
@@ -1127,6 +1145,9 @@
     if(/ib.*(?:analysis|aa).*sl.*paper\s*2/.test(norm)) return 'IB Math SL (AA) — Paper 2 (GDC Required)';
     if(/ib.*(?:analysis|aa).*hl.*paper\s*1/.test(norm)) return 'IB Math HL (AA) — Paper 1 (Non-Calculator)';
     if(/ib.*(?:analysis|aa).*hl.*paper\s*2/.test(norm)) return 'IB Math HL (AA) — Paper 2 (GDC Required)';
+    if(/0610|igcse.*bio/.test(norm)) return 'igcsebio';
+    if(/9700.*a2|a2.*bio/.test(norm)) return 'a2bio';
+    if(/9700|as.*bio/.test(norm)) return 'asbio';
     if(/0580|igcse/.test(norm)) return 'igcse';
     if(/satrw|sat.*reading|sat.*writing|sat.*r&w/.test(norm)) return 'satrw';
     if(/sat/.test(norm)) return 'sat';

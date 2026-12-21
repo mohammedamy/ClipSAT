@@ -43,7 +43,10 @@ const EXPECTED = {
   apphys1: { prep: 200, exams: 800 },
   apphys2: { prep: 200, exams: 800 },
   apphyscm: { prep: 200, exams: 800 },
-  apphyscem: { prep: 200, exams: 800 }
+  apphyscem: { prep: 200, exams: 800 },
+  igcsebio: { prep: 200, exams: 800 },
+  asbio: { prep: 200, exams: 800 },
+  a2bio: { prep: 200, exams: 800 }
 };
 
 console.log('Verifying Complete 12-Book EST & ACT CBT & Download Integration...');

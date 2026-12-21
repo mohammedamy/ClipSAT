@@ -546,7 +546,7 @@
     qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1, step: 1,
     sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1,
     est2phys: 1, est2chem: 1, est2bio: 1, act2phys: 1, act2chem: 1, act2bio: 1,
-    igcse: 1, gmat: 1, gmatdi: 1, gmatvr: 1
+    igcse: 1, igcsebio: 1, asbio: 1, a2bio: 1, gmat: 1, gmatdi: 1, gmatvr: 1
   };
 
   function _resolveBankTrack(viewId) {
@@ -762,6 +762,24 @@
       { name: 'AP® Biology — Section II Structured Free Response (6 FRQs · 90 min)', minutes: 90, qCount: 6, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
       { name: 'AP® Biology Book 1 — Complete CED Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apbio', bookPackId: 'prep' },
       { name: 'AP® Biology Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apbio', bookPackId: 'exams' }
+    ],
+    igcsebio: [
+      { name: 'Cambridge IGCSE Biology 0610 — Paper 2 Extended MCQ (40 Qs · 45 min)', minutes: 45, qCount: 40, calc: true },
+      { name: 'Cambridge IGCSE Biology 0610 — Paper 4 Theory Drill (35 Qs · 75 min)', minutes: 75, qCount: 35, calc: true },
+      { name: 'Cambridge 0610 Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'igcsebio', bookPackId: 'prep' },
+      { name: 'Cambridge 0610 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'igcsebio', bookPackId: 'exams' }
+    ],
+    asbio: [
+      { name: 'Cambridge AS Biology 9700 — Paper 1 Multiple Choice (40 Qs · 75 min)', minutes: 75, qCount: 40, calc: true },
+      { name: 'Cambridge AS Biology 9700 — Paper 2 Structured Drill (35 Qs · 75 min)', minutes: 75, qCount: 35, calc: true },
+      { name: 'Cambridge 9700 AS Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'asbio', bookPackId: 'prep' },
+      { name: 'Cambridge 9700 AS Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'asbio', bookPackId: 'exams' }
+    ],
+    a2bio: [
+      { name: 'Cambridge A2 Biology 9700 — Paper 4 Theory Simulation (40 Qs · 120 min)', minutes: 120, qCount: 40, calc: true },
+      { name: 'Cambridge A2 Biology 9700 — Paper 5 Planning & Analysis (25 Qs · 75 min)', minutes: 75, qCount: 25, calc: true },
+      { name: 'Cambridge 9700 A2 Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'a2bio', bookPackId: 'prep' },
+      { name: 'Cambridge 9700 A2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'a2bio', bookPackId: 'exams' }
     ],
     apphys1: [
       { name: 'AP® Physics 1 — Section I Multiple Choice (40 Qs · 80 min · 2025–26 CED)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
@@ -1650,26 +1668,39 @@
   var _stepSpeechActiveBtn = null;
   function _stopStepAudio() {
     try {
+      if (typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.stop === 'function') {
+        window.CSListeningAudio.stop();
+      }
+    } catch (_sa0) {}
+    try {
       if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
     } catch (_sa) {}
     if (_stepSpeechActiveBtn) {
       try {
         _stepSpeechActiveBtn.classList.remove('is-playing');
-        var ic = _stepSpeechActiveBtn.querySelector('.cbt-listen-ic');
-        var lb = _stepSpeechActiveBtn.querySelector('.cbt-listen-lbl');
+        var ic = _stepSpeechActiveBtn.querySelector('.cbt-listen-ic, .cs-listen-ic');
+        var lb = _stepSpeechActiveBtn.querySelector('.cbt-listen-lbl, .cs-listen-lbl');
         var isAr = document.documentElement && document.documentElement.lang === 'ar';
-        if (ic) ic.textContent = '🔊';
-        if (lb) lb.textContent = isAr ? 'استماع للتسجيل الصوتي' : 'Listen to Audio';
+        if (ic) ic.textContent = '▶';
+        if (lb) lb.textContent = isAr ? 'استماع للصوت' : 'Play Audio';
       } catch (_sb) {}
       _stepSpeechActiveBtn = null;
     }
   }
   window.cbtToggleStepAudio = function (btn, qIdx) {
+    var q = _pool && _pool[qIdx];
+    if (!q) return;
+    var preUrl = (typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function')
+      ? window.CSListeningAudio.resolveUrl(q)
+      : (q.audio || '');
+    if (preUrl && typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.playUrl === 'function') {
+      var pEl = btn && btn.closest ? btn.closest('.cs-listen-player') : null;
+      window.CSListeningAudio.playUrl(preUrl, btn, pEl);
+      return;
+    }
     var wasSame = (_stepSpeechActiveBtn && _stepSpeechActiveBtn === btn && btn.classList.contains('is-playing'));
     _stopStepAudio();
     if (wasSame) return;
-    var q = _pool && _pool[qIdx];
-    if (!q) return;
     var isAr = document.documentElement && document.documentElement.lang === 'ar';
     if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
       var hint = btn && btn.parentElement && btn.parentElement.querySelector('.cbt-listen-hint');
@@ -1690,8 +1721,8 @@
       _stepSpeechActiveBtn = btn;
       if (btn) {
         btn.classList.add('is-playing');
-        var ic = btn.querySelector('.cbt-listen-ic');
-        var lb = btn.querySelector('.cbt-listen-lbl');
+        var ic = btn.querySelector('.cbt-listen-ic, .cs-listen-ic');
+        var lb = btn.querySelector('.cbt-listen-lbl, .cs-listen-lbl');
         if (ic) ic.textContent = '⏹';
         if (lb) lb.textContent = isAr ? 'إيقاف الصوت' : 'Stop Audio';
       }
@@ -1790,13 +1821,38 @@
     _goToQuestion(_curIdx);
   }
 
-  function _toggleFullscreen() {
-    var overlay = document.getElementById('mock-exam-overlay');
-    if (!document.fullscreenElement) {
-      if (overlay && overlay.requestFullscreen) overlay.requestFullscreen();
-    } else {
-      if (document.exitFullscreen) document.exitFullscreen();
+  function _exitFullscreenSafe() {
+    try {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) return false;
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof ex === 'function') {
+        var res = ex.call(document);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      }
+      return true;
+    } catch (_fsE) {
+      return false;
     }
+  }
+
+  function _toggleFullscreen() {
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      _exitFullscreenSafe();
+      return;
+    }
+    if (document.documentElement && document.documentElement.classList.contains('device-tv')) {
+      return;
+    }
+    try {
+      var target = document.documentElement || document.getElementById('mock-exam-overlay');
+      var req = target && (target.requestFullscreen || target.webkitRequestFullscreen);
+      if (typeof req === 'function') {
+        var res = req.call(target);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      }
+    } catch (_fsReq) {}
   }
 
   function _updateHeaderTools() {
@@ -2319,11 +2375,21 @@
         + '</div>'
         + '</div>';
     } else {
-      var isStepListen = (String(q.domain || '').toLowerCase().indexOf('listening') !== -1)
+      var stepAudioUrl = (typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function')
+        ? window.CSListeningAudio.resolveUrl(q)
+        : (q.audio || '');
+      var isStepListen = Boolean(stepAudioUrl)
+        || (String(q.domain || '').toLowerCase().indexOf('listening') !== -1)
         || (String(q.topic_id || '').indexOf('step-listening') === 0)
         || (String(q.text || '').indexOf('🎙️') !== -1);
-      if (isStepListen) {
-        var arUi = (activeLang === 'ar') || (document.documentElement && document.documentElement.lang === 'ar');
+      var arUi = (activeLang === 'ar') || (document.documentElement && document.documentElement.lang === 'ar');
+      var renderedStem = (isPre ? qText : _fmtBi(qText));
+      if (stepAudioUrl && typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.renderPlayer === 'function') {
+        h += window.CSListeningAudio.renderPlayer(stepAudioUrl, { qIdx: i, lang: arUi ? 'ar' : 'en', extraClass: 'cbt-listen-bar' });
+        if (typeof window.CSListeningAudio.formatStemWithTranscript === 'function') {
+          renderedStem = window.CSListeningAudio.formatStemWithTranscript(renderedStem, true, arUi);
+        }
+      } else if (isStepListen) {
         h += '<div class="cbt-listen-bar">'
           + '<button type="button" class="cbt-listen-btn" data-qidx="' + i + '" onclick="window.cbtToggleStepAudio&&window.cbtToggleStepAudio(this,' + i + ')" aria-label="' + (arUi ? 'تشغيل الصوت لسؤال الاستماع في STEP' : 'Play STEP Listening Audio') + '">'
           + '<span class="cbt-listen-ic" aria-hidden="true">🔊</span>'
@@ -2332,14 +2398,17 @@
           + '<span class="cbt-listen-hint">' + (arUi ? 'قسم فهم المسموع STEP · اضغط للاستماع إلى النص المنطوق' : 'STEP Listening Audio · Tap to hear the spoken script') + '</span>'
           + '</div>';
       }
-      h += '<div class="mq-text">' + (isPre ? qText : _fmtBi(qText)) + '</div>';
+      h += '<div class="mq-text">' + renderedStem + '</div>';
     }
 
-    var isSPR = (q.type === 'spr' || q.isSPR);
-    var isFRQ = (q.type === 'frq');
-    var currentAns = _answers[i];
+      var isSPR = (q.type === 'spr' || q.isSPR);
+      var isFRQ = (q.type === 'frq');
+      var isSpk = (q.type === 'speaking' && !window.STANDALONE_ANDROID && typeof window.__csRenderSpk === 'function');
+      var currentAns = _answers[i];
 
-    if (isStructured) {
+      if (isSpk) {
+        h += window.__csRenderSpk(q, { lang: activeLang });
+      } else if (isStructured) {
       h += window.CSStructuredFRQ.renderCBTWidget(q, i, currentAns, {
         lang: activeLang,
         formatMath: _fmtBi
@@ -2516,6 +2585,12 @@
   };
 
   function _enterCBTModalLock(){
+    var ov = document.getElementById('mock-exam-overlay');
+    if (ov) {
+      ov.inert = false;
+      ov.removeAttribute('inert');
+      ov.setAttribute('aria-hidden', 'false');
+    }
     document.body.classList.add('cbt-open');
     _setAndroidCBTMode('active');
     var cp = document.getElementById('chatPanel');
@@ -2782,6 +2857,9 @@
         allPool = cvt(bank.easy, 'easy').concat(cvt(bank.medium, 'medium')).concat(cvt(bank.hard, 'hard'));
       }
 
+      if (window.STANDALONE_ANDROID) {
+        allPool = allPool.filter(function (q) { return q && q.type !== 'speaking'; });
+      }
       var tracker = window.ClipSATRedundancy ? window.ClipSATRedundancy.tracker() : null;
       var picked = _drawPaperPool(allPool, paper, tracker);
 
@@ -2975,6 +3053,12 @@
         + '    <span style="font-size:.72rem;color:#e9d5ff;font-family:var(--mono,monospace)">#' + (q.origIdx + 1) + ' (' + q.id + ')</span>'
         + '  </div>'
         + '</div>';
+    }
+    var satAudioUrl = (typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function')
+      ? window.CSListeningAudio.resolveUrl(q)
+      : (q.audio || '');
+    if (satAudioUrl && typeof window !== 'undefined' && window.CSListeningAudio && typeof window.CSListeningAudio.renderPlayer === 'function') {
+      h += window.CSListeningAudio.renderPlayer(satAudioUrl, { qIdx: i, lang: 'en', extraClass: 'cbt-listen-bar' });
     }
     h += '<div class="mq-text" style="margin-bottom:14px">' + stemHtml + '</div>';
 
@@ -3813,6 +3897,39 @@
       packs: [
         ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
         ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    igcsebio: {
+      label: 'Cambridge IGCSE Biology (0610)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 45,
+      packs: [
+        ['prep', 'Cambridge 0610 Prep Book (200 Qs)', 'كتاب التأسيس كامبريدج 0610 (200 س)'],
+        ['exams', '20 Paper 2 Exams (800 Qs)', '20 نموذج ورقة ثانية (800 س)']
+      ]
+    },
+    asbio: {
+      label: 'Cambridge AS Biology (9700)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 75,
+      packs: [
+        ['prep', 'Cambridge 9700 AS Prep Book (200 Qs)', 'كتاب التأسيس كامبريدج 9700 AS (200 س)'],
+        ['exams', '20 Paper 1 Exams (800 Qs)', '20 نموذج ورقة أولى (800 س)']
+      ]
+    },
+    a2bio: {
+      label: 'Cambridge A2 Biology (9700)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 120,
+      packs: [
+        ['prep', 'Cambridge 9700 A2 Prep Book (200 Qs)', 'كتاب التأسيس كامبريدج 9700 A2 (200 س)'],
+        ['exams', '20 Paper 4 Exams (800 Qs)', '20 نموذج ورقة رابعة (800 س)']
       ]
     },
     apphys1: {
@@ -5037,6 +5154,10 @@
       var ibG = p >= 0.80 ? 'Grade 7' : p >= 0.68 ? 'Grade 6' : p >= 0.55 ? 'Grade 5' : p >= 0.40 ? 'Grade 4' : 'Grade 3';
       return { label: 'Projected IB Boundary', value: ibG, badge: p >= 0.68 ? 'Top Band' : 'Standard' };
     }
+    if (baseTrack === 'igcsebio' || baseTrack === 'asbio' || baseTrack === 'a2bio') {
+      var caieG = p >= 0.85 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A*') : p >= 0.72 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A') : p >= 0.60 ? 'Grade B' : p >= 0.48 ? 'Grade C' : p >= 0.36 ? 'Grade D' : 'Grade E';
+      return { label: 'Projected Cambridge CAIE Grade', value: caieG, badge: p >= 0.72 ? 'Distinction Band' : 'Pass Band' };
+    }
     if (baseTrack === 'apab' || baseTrack === 'apbc' || baseTrack === 'appc' || baseTrack === 'apstats' || baseTrack === 'apchem' || baseTrack === 'apbio' || baseTrack === 'apphys1' || baseTrack === 'apphys2' || baseTrack === 'apphyscm' || baseTrack === 'apphyscem') {
       var apScore = p >= 0.75 ? 5 : p >= 0.60 ? 4 : p >= 0.45 ? 3 : p >= 0.30 ? 2 : 1;
       return { label: 'Projected College Board AP Score', value: apScore + ' / 5', badge: apScore >= 4 ? 'Well Qualified' : apScore === 3 ? 'Qualified' : 'Needs Review' };
@@ -5541,7 +5662,18 @@
     });
   };
 
+  function _hideCbtExitModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('show');
+    modal.inert = true;
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
   function _showCbtExitConfirm(answered, total, onConfirm) {
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl && fsEl !== document.documentElement) {
+      _exitFullscreenSafe();
+    }
     var ar = _cbtIsAr();
     var modal = document.getElementById('cs-cbt-exit-confirm');
     if (!modal) {
@@ -5552,7 +5684,7 @@
       modal.setAttribute('aria-modal', 'true');
       modal.addEventListener('click', function (ev) {
         if (ev.target === modal) {
-          modal.classList.remove('show');
+          _hideCbtExitModal(modal);
           if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
         }
       });
@@ -5560,7 +5692,7 @@
         if (ev.key === 'Escape') {
           ev.stopPropagation();
           ev.preventDefault();
-          modal.classList.remove('show');
+          _hideCbtExitModal(modal);
           if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
         }
       });
@@ -5581,16 +5713,19 @@
     var leaveBtn = modal.querySelector('#cs-cbt-leave-btn');
     if (resBtn) {
       resBtn.onclick = function () {
-        modal.classList.remove('show');
+        _hideCbtExitModal(modal);
         if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
       };
     }
     if (leaveBtn) {
       leaveBtn.onclick = function () {
-        modal.classList.remove('show');
+        _hideCbtExitModal(modal);
         if (typeof onConfirm === 'function') onConfirm();
       };
     }
+    modal.inert = false;
+    modal.removeAttribute('inert');
+    modal.setAttribute('aria-hidden', 'false');
     modal.classList.add('show');
     if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     setTimeout(function () {
@@ -5607,14 +5742,24 @@
   }
 
   function _performExitMockExam() {
+    _exitFullscreenSafe();
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
     _clearAndroidCBTFitTimers();
     _closeAndroidMoreMenu(false);
 
     var exitConfirm = document.getElementById('cs-cbt-exit-confirm');
-    if (exitConfirm) exitConfirm.classList.remove('show');
+    _hideCbtExitModal(exitConfirm);
     var pal = document.getElementById('cbt-palette-modal');
-    if (pal) pal.classList.remove('show');
+    if (pal) {
+      pal.classList.remove('show');
+      pal.inert = true;
+      pal.setAttribute('aria-hidden', 'true');
+    }
+    var moreMenu = document.getElementById('cbt-more-menu');
+    if (moreMenu) {
+      moreMenu.classList.remove('show');
+      moreMenu.setAttribute('aria-hidden', 'true');
+    }
 
     try {
       if (typeof window.setFloatingCalcLocked === 'function') window.setFloatingCalcLocked(false);
@@ -5634,10 +5779,31 @@
 
     var overlay = document.getElementById('mock-exam-overlay');
     if (overlay) {
-      overlay.classList.remove('show', 'cbt-body-scroll');
+      if (document.activeElement && overlay.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+        try { document.activeElement.blur(); } catch (_b0) {}
+      }
+      overlay.classList.remove('show', 'cbt-body-scroll', 'cbt-active-q', 'cbt-review-mode', 'cbt-results-mode');
+      overlay.style.display = '';
+      overlay.inert = true;
+      overlay.setAttribute('aria-hidden', 'true');
     }
-    if (document.body) document.body.classList.remove('cbt-open');
+    if (document.body) {
+      document.body.classList.remove('cbt-open');
+      document.body.style.overflow = '';
+      document.body.inert = false;
+      document.body.removeAttribute('inert');
+    }
+    if (document.documentElement) {
+      document.documentElement.style.overflow = '';
+    }
+    var mainEl = document.querySelector('main');
+    if (mainEl) { mainEl.inert = false; mainEl.removeAttribute('inert'); }
+    var hdrEl = document.querySelector('header.site');
+    if (hdrEl) { hdrEl.inert = false; hdrEl.removeAttribute('inert'); }
     _setAndroidCBTMode('off');
+    try {
+      if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    } catch (_eSync) {}
 
     // Defer heavy DOM teardown & TV focus restore to next frame so exit paints instantly (<16ms)
     requestAnimationFrame(function () {

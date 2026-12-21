@@ -1081,7 +1081,7 @@
       }
       var allowedTracks = {
         'reveal-precalc':   ['algebra', 'geo', 'alg2', 'precalc', 'calculus'],
-        'cambridge-igcse':  ['algebra', 'geo', 'igcse', 'edexcel', 'edexcel-4ma1-f', 'edexcel-4ma1-h', 'edexcel-4xma1', 'edexcel-4mb1', 'edexcel-4pm1', 'addmath', 'aslevel', 'a2level', 'alevel-p1', 'alevel-p2', 'alevel-p3', 'alevel-m', 'alevel-s1', 'alevel-s2', 'olympiad'],
+        'cambridge-igcse':  ['algebra', 'geo', 'igcse', 'igcsebio', 'edexcel', 'edexcel-4ma1-f', 'edexcel-4ma1-h', 'edexcel-4xma1', 'edexcel-4mb1', 'edexcel-4pm1', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio', 'alevel-p1', 'alevel-p2', 'alevel-p3', 'alevel-m', 'alevel-s1', 'alevel-s2', 'olympiad'],
         'collegeboard-sat': ['algebra', 'geo', 'alg2', 'precalc', 'sat', 'satrw', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'gmat', 'gmatdi', 'gmatvr'],
         'ib-diploma':       ['algebra', 'geo', 'alg2', 'precalc', 'calculus', 'ibsl', 'ibhl', 'ib-myp', 'ib-aa-sl', 'ib-ai-sl', 'ib-aa-hl', 'ib-ai-hl', 'ib-hl-p3', 'olympiad'],
         'mena-qiyas':       ['algebra', 'geo', 'alg2', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'gaten', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'olympiad'],

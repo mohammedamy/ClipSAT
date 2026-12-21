@@ -296,11 +296,32 @@
       <option value="2">{{ bl.text({"en": "Prep Book CBT — All 8 Maxwell Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول ماكسويل (200 سؤال)"}) }}</option>
       <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
     </select>
+    {% elif trackId == 'igcsebio' %}
+    <select id="tg-igcsebio-cbt-select" class="tg-cbt-paper" aria-label="Select Cambridge IGCSE Biology 0610 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "Cambridge 0610 — Paper 2 Extended MCQ (40 Qs · 45 min)", "ar": "كامبريدج 0610 — الورقة 2 اختيار متعدد ممتد (40 سؤالاً · 45 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Cambridge 0610 — Paper 4 Extended Theory Drill (35 Qs · 75 min)", "ar": "كامبريدج 0610 — الورقة 4 النظري الممتد (35 سؤالاً · 75 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — All 8 Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Papers 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'asbio' %}
+    <select id="tg-asbio-cbt-select" class="tg-cbt-paper" aria-label="Select Cambridge AS Biology 9700 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "Cambridge 9700 AS — Paper 1 Multiple Choice (40 Qs · 75 min)", "ar": "كامبريدج 9700 AS — الورقة 1 اختيار متعدد (40 سؤالاً · 75 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Cambridge 9700 AS — Paper 2 Structured Drill (35 Qs · 75 min)", "ar": "كامبريدج 9700 AS — الورقة 2 النظري المهيكَل (35 سؤالاً · 75 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — Topics 1–11 (200 Qs)", "ar": "كتاب التأسيس CBT — محاور 1–11 (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Papers 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
+    {% elif trackId == 'a2bio' %}
+    <select id="tg-a2bio-cbt-select" class="tg-cbt-paper" aria-label="Select Cambridge A2 Biology 9700 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "Cambridge 9700 A2 — Paper 4 Theory Simulation (40 Qs · 120 min)", "ar": "كامبريدج 9700 A2 — الورقة 4 النظري المتقدم (40 سؤالاً · 120 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Cambridge 9700 A2 — Paper 5 Planning & Analysis (25 Qs · 75 min)", "ar": "كامبريدج 9700 A2 — الورقة 5 التخطيط والتحليل (25 سؤالاً · 75 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — Topics 12–19 (200 Qs)", "ar": "كتاب التأسيس CBT — محاور 12–19 (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Papers 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
     {% endif %}
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
   </div>
-  {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem'] %}
+  {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'] %}
   <div class="callout info cs-books-jump-note" style="margin-top:12px">
     <div class="callout-label">{{ bl.text({"en":"📚 Training Books & Full Paper Packs","ar":"📚 كتب التدريب وحزم الاختبارات الكاملة"}) }}</div>
     <p>{{ bl.text({"en":"Looking for printable Training &amp; Practice Books? Jump straight to the downloads section below on this page.","ar":"هل تبحث عن كتب التدريب وحزم النماذج للطباعة؟ انتقل مباشرة إلى قسم التنزيلات أدناه في هذه الصفحة."}) }} <a class="btn ghost" style="margin-inline-start:8px" href="#{{ downloadsId or (trackId + '-downloads') }}">{{ bl.text({"en":"View Books & Downloads ↓","ar":"عرض الكتب والتنزيلات ↓"}) }}</a></p>

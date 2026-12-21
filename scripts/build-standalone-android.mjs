@@ -62,7 +62,7 @@ const FORBIDDEN_PATHS = [
 ];
 
 const BANNED_APP_UI_RE =
-  /\b(?:cs-voice-btn|cs-flag-btn|CSVoiceTutor|CSErrorFlagManager|btn-twin-prob|CSTwinProblem|ch-note-btn|cbt-scratchpad-btn|fc-toggle-btn)\b/g;
+  /\b(?:cs-voice-btn|cs-flag-btn|CSVoiceTutor|CSErrorFlagManager|CSSpeakingTutor|cs-speaking-task|btn-twin-prob|CSTwinProblem|ch-note-btn|cbt-scratchpad-btn|fc-toggle-btn)\b/g;
 const BANNED_APP_SHELL_RE = /\b(?:flashcards-sidebar|moreWhiteboardBtn|fc-backdrop)\b/g;
 
 function copyRecursiveSync(src, dest) {

@@ -75,6 +75,9 @@ function checkEntry(c, push) {
       if (new Set(c.o.map(norm)).size !== c.o.length) push('error', 'qc has duplicate options');
     }
     if (!norm(c.q)) push('error', 'qc missing question');
+    if (c.audio != null && (typeof c.audio !== 'string' || !c.audio.startsWith('/audio/'))) {
+      push('error', `qc audio must be a /audio/... path, got ${JSON.stringify(c.audio)}`);
+    }
   } else if (c.t === 'tf') {
     if (!Array.isArray(c.items) || !c.items.length) push('error', 'tf has no items');
     else c.items.forEach((it, i) => { if (typeof it.a !== 'boolean') push('error', `tf item ${i} answer is not true/false`); if (!norm(it.s)) push('error', `tf item ${i} has no statement`); });

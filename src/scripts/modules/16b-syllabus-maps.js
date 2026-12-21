@@ -40,6 +40,27 @@
       {id:'igcse-stats',   label:'Statistics & Probability',   tags:['statistics','probability','data'],              examWeight:20, chapterId:'ig-stats'}
     ]});
 
+    R({viewId:'igcsebio', name:'Cambridge IGCSE Biology (0610)', topics:[
+      {id:'igb-cells', label:'Cells & Osmosis', tags:['cell','osmosis'], examWeight:25, chapterId:'igb-cells'},
+      {id:'igb-enzymes', label:'Molecules & Enzymes', tags:['enzyme','food-test'], examWeight:25, chapterId:'igb-enzymes'},
+      {id:'igb-circ', label:'Circulation & Gas', tags:['heart','alveoli'], examWeight:25, chapterId:'igb-circ'},
+      {id:'igb-repro', label:'Genetics & Ecology', tags:['dna','ecology'], examWeight:25, chapterId:'igb-repro'}
+    ]});
+
+    R({viewId:'asbio', name:'Cambridge AS Biology (9700)', topics:[
+      {id:'asb-cells', label:'TEM & Biomolecules', tags:['tem','glucose'], examWeight:25, chapterId:'asb-cells'},
+      {id:'asb-enzymes', label:'Enzymes & Membranes', tags:['km','water-potential'], examWeight:25, chapterId:'asb-enzymes'},
+      {id:'asb-mitosis', label:'Mitosis & DNA', tags:['mitosis','dna'], examWeight:25, chapterId:'asb-mitosis'},
+      {id:'asb-mammals', label:'Transport & Immunity', tags:['bohr','immunity'], examWeight:25, chapterId:'asb-mammals'}
+    ]});
+
+    R({viewId:'a2bio', name:'Cambridge A2 Biology (9700)', topics:[
+      {id:'a2b-resp', label:'Respiration & Photo', tags:['rq','calvin'], examWeight:25, chapterId:'a2b-resp'},
+      {id:'a2b-homeo', label:'Kidney & Synapses', tags:['nephron','synapse'], examWeight:25, chapterId:'a2b-homeo'},
+      {id:'a2b-inherit', label:'Genetics & HWE', tags:['chi-square','hwe'], examWeight:25, chapterId:'a2b-inherit'},
+      {id:'a2b-biotech', label:'Biodiversity & CRISPR', tags:['simpson','crispr'], examWeight:25, chapterId:'a2b-biotech'}
+    ]});
+
     R({viewId:'aslevel', name:'Cambridge AS Level 9709', topics:[
       {id:'as-pure1',      label:'Pure Mathematics 1',         tags:['functions','coordinate','sequence','trig','calculus'],  examWeight:40, chapterId:'as-algebra'},
       {id:'as-mech',       label:'Mechanics',                  tags:['forces','kinematics','newton','energy'],               examWeight:30, chapterId:'as-mechanics'},

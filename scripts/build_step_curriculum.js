@@ -20,16 +20,17 @@ function makeCallout(style, labelEn, labelAr, bodyEn, bodyAr) {
   return { kind: 'callout', style, label: bi(labelEn, labelAr), body: bi(bodyEn, bodyAr) };
 }
 
-function makeWe(titleEn, titleAr, probEn, probAr, solEn, solAr) {
+function makeWe(titleEn, titleAr, probEn, probAr, solEn, solAr, audio) {
   return {
     kind: 'workedExampleCard',
     label: bi(`Worked Example — ${titleEn}`, `مثال محلول — ${titleAr}`),
+    ...(audio ? { audio } : {}),
     problem: bi(probEn.startsWith('<') ? probEn : `<p>${probEn}</p>`, probAr.startsWith('<') ? probAr : `<p>${probAr}</p>`),
     solution: bi(solEn.startsWith('<') ? solEn : `<p>${solEn}</p>`, solAr.startsWith('<') ? solAr : `<p>${solAr}</p>`),
   };
 }
 
-function makePp(probEn, probAr, solEn, solAr, hints) {
+function makePp(probEn, probAr, solEn, solAr, hints, audio) {
   const hintObjs = (hints || []).map((h) => (Array.isArray(h) ? bi(h[0], h[1]) : h));
   const defaults = [
     bi('Identify the key STEP domain rule, tense cue, or textual claim first.', 'حدّد قاعدة محور STEP أو المؤشر الزمني أو الفكرة النصية أولاً.'),
@@ -39,6 +40,7 @@ function makePp(probEn, probAr, solEn, solAr, hints) {
   while (hintObjs.length < 3) hintObjs.push(defaults[hintObjs.length]);
   return {
     kind: 'practiceProblem',
+    ...(audio ? { audio } : {}),
     question: bi(probEn.startsWith('<') ? probEn : `<p>${probEn}</p>`, probAr.startsWith('<') ? probAr : `<p>${probAr}</p>`),
     solution: bi(solEn.startsWith('<') ? solEn : `<p>${solEn}</p>`, solAr.startsWith('<') ? solAr : `<p>${solAr}</p>`),
     hints: hintObjs,
@@ -548,8 +550,8 @@ const CHAPTERS = [
     titleAr: 'فهم المسموع ١: الحوارات القصيرة، التعبيرات الاصطلاحية، والمعنى الضمني',
     badges: ['Listening · 20%', 'Short Dialogues'],
     domainList: ['Listening Comprehension'],
-    introEn: '<p><strong>Short Dialogues on STEP (20% Listening Domain):</strong> In STEP Listening Part 1, you hear brief two-turn exchanges between campus students, colleagues, or service staff followed by an immediate question about speaker intent, idioms, polite refusals, or next actions. ClipSAT’s CBT includes a built-in <strong>🔊 Listen</strong> audio button so you can practice true auditory comprehension.</p>',
-    introAr: '<p><strong>الحوارات القصيرة في فهم المسموع (٢٠٪ من الدرجة):</strong> يستمع المتقدم إلى حوار قصير من جملتين بين طالبين أو زميلين ثم يُسأل فوراً عن المقصود الضمني أو التعبير الاصطلاحي أو القرار التالي. يوفّر اختبار المحاكاة على ClipSAT زر <strong>🔊 استماع</strong> مدمجاً للتدريب السمعي الحقيقي.</p>',
+    introEn: '<p><strong>Short Dialogues on STEP (20% Listening Domain):</strong> In STEP Listening Part 1, you hear brief two-turn exchanges between campus students, colleagues, or service staff followed by an immediate question about speaker intent, idioms, polite refusals, or next actions. Every Listening item includes a studio-quality pre-recorded multi-speaker <strong>▶ Play Audio</strong> track that works seamlessly offline and online across Phone, Tablet, TV, and Web.</p>',
+    introAr: '<p><strong>الحوارات القصيرة في فهم المسموع (٢٠٪ من الدرجة):</strong> يستمع المتقدم إلى حوار قصير من جملتين بين طالبين أو زميلين ثم يُسأل فوراً عن المقصود الضمني أو التعبير الاصطلاحي أو القرار التالي. يضم كل سؤال استماع تسجيلاً صوتياً جاهزاً متعدد الأصوات عبر زر <strong>▶ استماع</strong> يعمل بسلاسة على الهاتف واللوحي والتلفاز والويب.</p>',
     cards: [
       ['Second-Speaker Focus', 'قاعدة المتحدث الثاني', '80%+ of dialogue answers live in Speaker 2’s reply', 'أكثر من ٨٠٪ من إجابات الحوارات تكمن في رد المتحدث الثاني'],
       ['Anti-Literal Idiom Rule', 'قاعدة ضد الترجمة الحرفية', 'Never pick options repeating literal words inside an idiom', 'استبعد الخيار الذي يترجم كلمات التعبير الاصطلاحي حرفياً'],
@@ -658,10 +660,10 @@ const CHAPTERS = [
     fig2: { type: 'bars', title: 'Sample Schedule Comprehension: Session Check-In Load', categories: ['08:30 ID', '09:30 Dean', '10:30 Lib', '11:30 STEP'], labels: ['08:30 ID', '09:30 Dean', '10:30 Lib', '11:30 STEP'], values: [45, 90, 60, 75] },
     fig2CapEn: 'Example multi-slot orientation schedule matching time windows to rooms and tasks.',
     fig2CapAr: 'مثال لجدول مواعيد إرشادي يربط كل فترة زمنية بالفعالية والموقع المحدد.',
-    tipLabelEn: '💡 Practice With CBT Built-In Audio Playback',
-    tipLabelAr: '💡 تدرّب عبر زر التشغيل الصوتي المدمج في CBT',
-    tipEn: '<p>Inside ClipSAT’s STEP CBT simulator, click <strong>🔊 Listen</strong> on any Listening question to hear the spoken dialogue or announcement aloud using your browser’s speech engine before answering.</p>',
-    tipAr: '<p>داخل محاكي CBT لاختبار STEP على ClipSAT، اضغط زر <strong>🔊 استماع</strong> في أسئلة فهم المسموع للاستماع إلى النص صوتياً قبل اختيار الإجابة.</p>',
+    tipLabelEn: '💡 Practice With Pre-Recorded Studio Multi-Speaker Audio',
+    tipLabelAr: '💡 تدرّب عبر التسجيلات الصوتية الجاهزة متعددة الأصوات',
+    tipEn: '<p>Tap <strong>▶ Play Audio</strong> on any Listening question, worked example, or CBT exam item to hear the pre-recorded neural spoken dialogue or announcement aloud before opening the optional transcript.</p>',
+    tipAr: '<p>اضغط زر <strong>▶ استماع</strong> في أي سؤال استماع أو مثال محلول أو اختبار محاكاة CBT للاستماع إلى التسجيل الصوتي الجاهز بوضوح قبل إظهار النص الاختياري.</p>',
     warnLabelEn: '⚠️ Watch Out for "Old Value" Traps',
     warnLabelAr: '⚠️ احذر فخ "الرقم أو الموعد القديم"',
     warnEn: '<p>Every time a speaker updates a room, departure time, deadline, or fee mid-announcement, expect the canceled value to appear among the four answer choices.</p>',
@@ -853,12 +855,78 @@ function main() {
     };
     const extraWe = pickFrac([0.14, 0.62]).map((q, k) => {
       const f = formatMcq(q, k + 1);
-      return makeWe(f.titleEn, f.titleAr, f.probEn, f.probAr, f.solEn, f.solAr);
+      return makeWe(f.titleEn, f.titleAr, f.probEn, f.probAr, f.solEn, f.solAr, q.audio);
     });
     const extraPp = pickFrac([0.28, 0.51, 0.84]).map((q, k) => {
       const f = formatMcq(q, k + 1);
-      return makePp(f.probEn, f.probAr, f.solEn, f.solAr, f.hints);
+      return makePp(f.probEn, f.probAr, f.solEn, f.solAr, f.hints, q.audio);
     });
+    const isListenCh = ch.id === 'step-listening-dialog' || ch.id === 'step-listening-talks';
+    const speakingTasksByCh = {
+      'step-listening-dialog': {
+        kind: 'speakingTask',
+        id: 'step-spk-campus-dialog',
+        title: bi('Spoken Response Lab — Polite Campus Problem-Solving', 'مختبر التحدث التفاعلي — حل موقف جامعي بأسلوب مهذب'),
+        prompt: bi(
+          '<p>Your partner asks whether you can join tonight’s STEP study session, but you have a conflict with a lab deadline. Record a <strong>30–45 second</strong> spoken English response that politely declines, explains your reason using natural phrasing (such as an idiom or polite hedge), and proposes an alternative meeting time tomorrow.</p>',
+          '<p>سألك زميلك إن كنت ستنضم إلى جلسة مذاكرة STEP الليلة، لكن لديك موعد تسليم مختبر. سجّل رداً منطوقاً بالإنجليزية مدته <strong>٣٠–٤٥ ثانية</strong> تعتذر فيه بأدب وتذكر السبب وتقترح موعداً بديلاً غداً.</p>'
+        ),
+        prepSeconds: 15,
+        speakSeconds: 45,
+        rubric: [
+          bi('Polite decline & pragmatic tone', 'الاعتذار المهذب والنبرة السياقية المناسبة'),
+          bi('Natural idiom or hedge usage', 'استخدام تعبير اصطلاحي أو تلطيف لغوي طبيعي'),
+          bi('Clear pronunciation & steady fluency', 'وضوح النطق وسلاسة الإلقاء'),
+          bi('Concrete alternative proposal', 'اقتراح موعد بديل واضح ومحدد'),
+        ],
+        sampleResponse: bi(
+          '<p>"I’d really love to join tonight’s STEP review, but I’m swamped trying to wrap up my chemistry lab report before midnight. Rather than cutting corners on either task, could we touch base tomorrow at four in the library reading room? I’ll bring my grammar notes so we can cover both sections together."</p>',
+          '<p>نموذج مقترح: استخدام اعتذار مهذب (I’d really love to, but...)، وتعبير اصطلاحي طبيعي (cutting corners / touch base)، وموعد بديل محدد غداً الساعة الرابعة في قاعة المكتبة.</p>'
+        ),
+      },
+      'step-listening-talks': {
+        kind: 'speakingTask',
+        id: 'step-spk-lecture-summary',
+        title: bi('Spoken Summary Lab — Academic Mini-Lecture Synthesis', 'مختبر التلخيص الشفهي — تلخيص محاضرة أكاديمية قصيرة'),
+        prompt: bi(
+          '<p>Imagine you just heard a short university talk comparing solar panels and radiative night-sky dew condensers in desert campuses. Speak for <strong>45–60 seconds</strong> summarizing two key advantages of passive desert engineering and explain which signpost words help listeners follow technical comparisons.</p>',
+          '<p>تخيّل أنك استمعت للتو إلى محاضرة جامعية قصيرة حول تقنيات التبريد الليلي والطاقة الشمسية في الجامعات الصحراوية. تحدّث بالإنجليزية لمدة <strong>٤٥–٦٠ ثانية</strong> لتلخيص ميزتين رئيستين مستخدماً إشارات الربط والتضاد الأكاديمية.</p>'
+        ),
+        prepSeconds: 20,
+        speakSeconds: 60,
+        rubric: [
+          bi('Coherent 2-point academic structure', 'تنظيم أكاديمي مترابط من نقطتين'),
+          bi('Accurate contrast/cause signposts', 'توظيف دقيق لإشارات التضاد والسبب'),
+          bi('Clear stress & intelligible articulation', 'نبر صوتي واضح ومخارج حروف سليمة'),
+          bi('Grammatical accuracy under time', 'دقة نحوية متماسكة خلال الوقت المحدد'),
+        ],
+        sampleResponse: bi(
+          '<p>"First, passive desert systems such as radiative dew condensers operate without external electricity by cooling corrugated foil toward the clear night sky. Second, unlike mechanical chillers that demand heavy maintenance, passive designs stay reliable in remote sites. Using signposts like ‘first’, ‘unlike’, and ‘consequently’ makes technical comparisons immediately clear to listeners."</p>',
+          '<p>نموذج مقترح: يبدأ بـ First ثم يستخدم رابط المقابلة unlike ثم يلخص فائدة إشارات التوجيه الصوتية بجمل مترابطة واضحة.</p>'
+        ),
+      },
+      'step-comp-analysis': {
+        kind: 'speakingTask',
+        id: 'step-spk-structured-argument',
+        title: bi('Spoken Cohesion Lab — Structured Mini-Argument', 'مختبر التماسك الشفهي — بناء حجة قصيرة منظمة'),
+        prompt: bi(
+          '<p>Give a <strong>45–60 second</strong> structured spoken opinion on whether university courses should assess students primarily through timed exams or semester-long projects. State a clear opening thesis, support it with one concrete example, acknowledge one counterpoint with <em>however</em>, and close with a concise takeaway.</p>',
+          '<p>قدّم رأياً منظماً بالإنجليزية لمدة <strong>٤٥–٦٠ ثانية</strong> حول تقييم طلاب الجامعة عبر الاختبارات الموقوتة مقابل المشاريع الفصلية: ابدأ بفكرة رئيسة واضحة، ثم مثال عملي، ثم استدراك بـ however، ثم خاتمة موجزة.</p>'
+        ),
+        prepSeconds: 20,
+        speakSeconds: 60,
+        rubric: [
+          bi('Clear thesis & unified closing', 'أطروحة افتتاحية واضحة وخاتمة موحدة'),
+          bi('Logical transitions (however / therefore)', 'أدوات انتقال منطقية سليمة'),
+          bi('Lexical variety & conciseness', 'تنوع المفردات والإيجاز دون حشو'),
+          bi('Natural rhythm & pronunciation', 'إيقاع طبيعي ونطق سليم'),
+        ],
+        sampleResponse: bi(
+          '<p>"University courses work best when they combine semester projects with shorter timed checkpoints. Projects let students apply concepts to authentic problems, such as designing a clean-water prototype. However, timed quizzes remain valuable for verifying individual mastery of core fundamentals. Therefore, a balanced grading rubric develops both deep research skills and quick analytical recall."</p>',
+          '<p>نموذج مقترح: أطروحة واضحة، مثال عملي محدد، استدراك بـ However، وخاتمة سببية بـ Therefore.</p>'
+        ),
+      },
+    };
 
     const blocks = [
       { kind: 'text', body: bi(ch.introEn, ch.introAr) },
@@ -902,10 +970,11 @@ function main() {
         `<p><strong>3-Step Rapid Protocol (${ch.domainList[0]}):</strong> <code>[1. Anchor]</code> Spot the key clue, tense marker, or speaker pivot &rarr; <code>[2. Filter]</code> Eliminate extreme scope, literal echoes, or agreement breaks &rarr; <code>[3. Proof]</code> Verify the final choice directly inside the prompt.</p>`,
         `<p><strong>المنهج الثلاثي السريع (${ch.titleAr}):</strong> <code>[١. المرتكز]</code> التقط القرينة أو المؤشر الزمني أو إشارة المتحدث &rarr; <code>[٢. التصفية]</code> استبعد التعميم المفرط والصدى الحرفي وأخطاء المطابقة &rarr; <code>[٣. الإثبات]</code> تحقّق من انسجام الخيار النهائي داخل الجملة.</p>`
       ),
-      ...ch.we.map(([te, ta, pe, pa, se, sa]) => makeWe(te, ta, pe, pa, se, sa)),
+      ...ch.we.map(([te, ta, pe, pa, se, sa], idx) => makeWe(te, ta, pe, pa, se, sa, isListenCh ? `/audio/step/${ch.id}-we-${idx + 1}.mp3` : undefined)),
       ...extraWe,
-      ...ch.pp.map(([pe, pa, se, sa, hs]) => makePp(pe, pa, se, sa, hs)),
+      ...ch.pp.map(([pe, pa, se, sa, hs], idx) => makePp(pe, pa, se, sa, hs, isListenCh ? `/audio/step/${ch.id}-pp-${idx + 1}.mp3` : undefined)),
       ...extraPp,
+      ...(speakingTasksByCh[ch.id] ? [speakingTasksByCh[ch.id]] : []),
       { kind: 'seeAlso', links: ch.seeAlso.map(([label, chapterId]) => ({ label, chapterId, trackId: 'step' })) }
     );
 
@@ -974,6 +1043,7 @@ function main() {
         `<p><strong>Answer: ${ansEn}</strong><br>${padEn}</p>`,
         `<p><strong>الإجابة: <span dir="ltr">${ansAr}</span></strong><br>${padAr}</p>`
       ),
+      ...(q.audio ? { audio: q.audio } : {}),
       ...(q.figure ? { fig: q.figure } : {}),
     };
   });

@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: igcsebio
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/igcsebio/"
+enAltPath: "/igcsebio/"
+arAltPath: "/ar/igcsebio/"
+title: "Cambridge IGCSE Biology (0610) · Complete Cambridge Syllabus, 4K Micrographs & Question Bank | ClipSAT"
+description: "Master Cambridge IGCSE Biology (0610) (Cambridge ONLY) with 8 bilingual chapters, 4K scientific biology photos, interactive labs, 1,280 verified items, worksheets, and 20 full simulation papers."
+keywords: "Cambridge IGCSE Biology (0610), Cambridge Biology 0610, CAIE Biology, 4K biology micrographs, ClipSAT"
+---
+{% set trackData = migratedContent.igcsebio %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'igcsebio-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🔬' %}
+{% set testGeneratorId = 'igcsebio-testgen' %}
+{% set downloadsId = 'igcsebio-downloads' %}
+<main id="view-igcsebio" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'igcsebio-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'igcsebio-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

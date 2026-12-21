@@ -24,7 +24,7 @@ ALL_TRACKS = [
     "apab", "apbc", "appc", "apstats",
     "apchem", "apbio", "apphys1", "apphys2", "apphyscm", "apphyscem",
     "calculus", "precalc", "linalg", "mvc", "odes",
-    "aslevel", "a2level", "addmath", "ibhl", "ibsl", "igcse", "mathai",
+    "aslevel", "a2level", "addmath", "ibhl", "ibsl", "igcse", "igcsebio", "asbio", "a2bio", "mathai",
     "algebra", "alg2", "geo",
 ]
 

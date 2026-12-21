@@ -57,4 +57,20 @@ Deno.test("ai-proxy: enforces immutable math guard, 20 base / 200 Plus daily cre
     validateAttachment({ type: "image", mime_type: "image/svg+xml", data: "abc" }) !== null,
     "disallowed image mime type must be rejected",
   );
+  assert(
+    validateAttachment({ type: "audio", mime_type: "audio/webm;codecs=opus", data: "UklGRg==" }) === null,
+    "valid WebM opus audio attachment must be allowed",
+  );
+  assert(
+    validateAttachment({ type: "audio", mime_type: "audio/mp4", data: "AAAAIGZ0eXA=" }) === null,
+    "valid MP4 audio attachment must be allowed",
+  );
+  assert(
+    validateAttachment({ type: "audio", mime_type: "audio/x-executable", data: "abc" }) !== null,
+    "disallowed audio mime type must be rejected",
+  );
+  assert(
+    validateAttachment({ type: "audio", mime_type: "audio/webm", data: "" }) !== null,
+    "empty audio data must be rejected",
+  );
 });

@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: a2bio
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/a2bio/"
+enAltPath: "/a2bio/"
+arAltPath: "/ar/a2bio/"
+title: "Cambridge A2 Level Biology (9700) · Complete Cambridge Syllabus, 4K Micrographs & Question Bank | ClipSAT"
+description: "Master Cambridge A2 Level Biology (9700) (Cambridge ONLY) with 8 bilingual chapters, 4K scientific biology photos, interactive labs, 1,280 verified items, worksheets, and 20 full simulation papers."
+keywords: "Cambridge A2 Level Biology (9700), Cambridge Biology 9700-A2, CAIE Biology, 4K biology micrographs, ClipSAT"
+---
+{% set trackData = migratedContent.a2bio %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'a2bio-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🧫' %}
+{% set testGeneratorId = 'a2bio-testgen' %}
+{% set downloadsId = 'a2bio-downloads' %}
+<main id="view-a2bio" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'a2bio-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'a2bio-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

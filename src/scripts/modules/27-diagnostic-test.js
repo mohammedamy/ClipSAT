@@ -56,7 +56,7 @@
     ibhl: 'IB Math HL (AA/AI)', ibsl: 'IB Math SL (AA/AI)',
     'ib-myp': 'IB MYP Mathematics (Std & Ext)', 'ib-aa-sl': 'IB DP AA SL', 'ib-ai-sl': 'IB DP AI SL',
     'ib-aa-hl': 'IB DP AA HL', 'ib-ai-hl': 'IB DP AI HL', 'ib-hl-p3': 'IB DP HL Paper 3 Investigations',
-    igcse: 'IGCSE 0580 & 4MA1', linalg: 'Linear Algebra',
+    igcse: 'IGCSE 0580 & 4MA1', igcsebio: 'Cambridge IGCSE Biology (0610)', asbio: 'Cambridge AS Biology (9700)', a2bio: 'Cambridge A2 Biology (9700)', linalg: 'Linear Algebra',
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
@@ -90,7 +90,7 @@
     ibhl: 'رياضيات البكالوريا الدولية المستوى العالي IB HL',
     ibsl: 'رياضيات البكالوريا الدولية المستوى القياسي IB SL',
     'ib-myp': 'IB MYP (عادي ومتقدم)', 'ib-aa-sl': 'التحليل والطرق AA SL', 'ib-ai-sl': 'التطبيقات والتفسير AI SL',
-    'ib-aa-hl': 'التحليل والطرق AA HL', 'ib-ai-hl': 'التطبيقات والتفسير AI HL', 'ib-hl-p3': 'الورقة الثالثة HL Paper 3', igcse: 'كامبريدج IGCSE 0580',
+    'ib-aa-hl': 'التحليل والطرق AA HL', 'ib-ai-hl': 'التطبيقات والتفسير AI HL', 'ib-hl-p3': 'الورقة الثالثة HL Paper 3', igcse: 'كامبريدج IGCSE 0580', igcsebio: 'أحياء IGCSE كامبريدج (0610)', asbio: 'أحياء AS Level كامبريدج (9700)', a2bio: 'أحياء A2 Level كامبريدج (9700)',
     linalg: 'الجبر الخطي والمصفوفات', mathai: 'رياضيات الذكاء الاصطناعي وعلوم البيانات',
     mvc: 'حساب التفاضل والتكامل متعدد المتغيرات', odes: 'المعادلات التفاضلية',
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
@@ -315,6 +315,18 @@
     apbio: [
       { domain: /chem|cell|energ|signal|cycle/i, title: 'AP Biology — Biochemistry, Water Potential & Energetics', titleAr: 'الكيمياء الحيوية والخلية والطاقة (AP Bio)', url: '/apbio/', ix: 'Osmosis & Enzyme Labs' },
       { domain: /hered|gene|select|evol|ecol/i, title: 'AP Biology — Heredity, Gene Regulation, Evolution & Ecology', titleAr: 'الوراثة والتعبير الجيني والتطور والبيئة (AP Bio)', url: '/apbio/', ix: 'Hardy-Weinberg & Logistic Labs' }
+    ],
+    igcsebio: [
+      { domain: /cell|molec|enzym|plant|human/i, title: 'Cambridge 0610 — Cells, Enzymes, Plants & Human Systems', titleAr: 'الخلية والإنزيمات والنبات والإنسان (كامبريدج 0610)', url: '/igcsebio/', ix: 'Magnification & Enzyme Labs' },
+      { domain: /circ|resp|excret|coord|reprod|dna|ecol/i, title: 'Cambridge 0610 — Circulation, Coordination, Genetics & Ecology', titleAr: 'الدوران والتنسيق والوراثة والبيئة (كامبريدج 0610)', url: '/igcsebio/', ix: 'Cardiac & Ecology Labs' }
+    ],
+    asbio: [
+      { domain: /cell|micro|molec|enzym|membr/i, title: 'Cambridge 9700 AS — Microscopy, Biomolecules, Enzymes & Membranes', titleAr: 'المجهر الإلكتروني والجزيئات والإنزيمات والأغشية (AS 9700)', url: '/asbio/', ix: 'TEM & Water Potential Labs' },
+      { domain: /mito|nucleic|dna|transp|immun|diseas/i, title: 'Cambridge 9700 AS — Mitosis, DNA, Transport & Immunity', titleAr: 'الانقسام و DNA والنقل والمناعة (AS 9700)', url: '/asbio/', ix: 'Bohr & Immunity Labs' }
+    ],
+    a2bio: [
+      { domain: /respir|photo|homeo|kidney|nerv|synap/i, title: 'Cambridge 9700 A2 — Respiration, Photosynthesis, Kidney & Synapses', titleAr: 'التنفس والبناء الضوئي والكلية والأعصاب (A2 9700)', url: '/a2bio/', ix: 'RQ & Nephron Labs' },
+      { domain: /inherit|select|hardy|class|biodiv|genet|crispr/i, title: 'Cambridge 9700 A2 — Genetics, Hardy-Weinberg, Biodiversity & CRISPR', titleAr: 'الوراثة وهاردي-واينبرغ والتنوع وتقنيات CRISPR (A2 9700)', url: '/a2bio/', ix: 'Hardy-Weinberg & Lincoln Labs' }
     ],
     apphys1: [
       { domain: /kinem|force|dynam|work|energ|moment/i, title: 'AP Physics 1 — Kinematics, Dynamics, Energy & Momentum', titleAr: 'الحركة والقوى والطاقة والزخم (AP Phys 1)', url: '/apphys1/', ix: 'Mechanics & Collision Labs' },
@@ -786,6 +798,12 @@
     }
 
     var isLast = state.currentIdx === total - 1;
+    var diagAudioUrl = (window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function') ? window.CSListeningAudio.resolveUrl(q) : '';
+    var diagAudioBar = diagAudioUrl ? window.CSListeningAudio.renderPlayer(diagAudioUrl, { lang: isArUi ? 'ar' : 'en' }) : '';
+    var diagStemHtml = formatMath(qStem);
+    if (diagAudioUrl && window.CSListeningAudio && typeof window.CSListeningAudio.formatStemWithTranscript === 'function') {
+      diagStemHtml = window.CSListeningAudio.formatStemWithTranscript(diagStemHtml, true, isArUi);
+    }
 
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
@@ -807,7 +825,8 @@
       + '<div class="cs-diag-body">'
       + '  <div class="cs-diag-domain-tag">' + escT(q.domain || 'Core Mathematics') + '</div>'
       + (figHtml ? '<div class="cs-diag-fig-wrap">' + figHtml + '</div>' : '')
-      + '  <div class="cs-diag-q-text">' + formatMath(qStem) + '</div>'
+      + diagAudioBar
+      + '  <div class="cs-diag-q-text">' + diagStemHtml + '</div>'
       + '  ' + responseAreaHtml
       + '</div>'
       + '<div class="cs-diag-footer">'
@@ -852,7 +871,7 @@
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }
-    if (trackId === 'igcse' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath' || (DIAG_BANK_MAP && DIAG_BANK_MAP[trackId])) {
+    if (trackId === 'igcse' || trackId === 'igcsebio' || trackId === 'asbio' || trackId === 'a2bio' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath' || (DIAG_BANK_MAP && DIAG_BANK_MAP[trackId])) {
       if (pct >= 85) return '9 / A* (Distinction)';
       if (pct >= 72) return '8 / A (Merit)';
       if (pct >= 58) return '6–7 / B (Proficient)';
@@ -1344,6 +1363,7 @@
   };
 
   window.closeDiagnosticTest = function () {
+    if (window.CSListeningAudio) window.CSListeningAudio.stop();
     var overlay = document.getElementById('cs-diagnostic-overlay');
     if (overlay) overlay.classList.remove('show');
   };
@@ -1373,6 +1393,7 @@
 
   window.nextDiagQuestion = function () {
     if (!_diagState) return;
+    if (window.CSListeningAudio) window.CSListeningAudio.stop();
     var idx = _diagState.currentIdx;
     var currentQ = _diagState.questions[idx];
     var userAns = _diagState.userAnswers[idx];
@@ -1406,6 +1427,7 @@
 
   window.prevDiagQuestion = function () {
     if (!_diagState) return;
+    if (window.CSListeningAudio) window.CSListeningAudio.stop();
     if (_diagState.currentIdx > 0) {
       _diagState.currentIdx--;
       renderQuestion();
@@ -1414,6 +1436,7 @@
 
   window.finishDiagnosticTest = function () {
     if (!_diagState) return;
+    if (window.CSListeningAudio) window.CSListeningAudio.stop();
     var idx = _diagState.currentIdx;
     var currentQ = _diagState.questions[idx];
     var userAns = _diagState.userAnswers[idx];

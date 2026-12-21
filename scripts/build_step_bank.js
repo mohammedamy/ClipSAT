@@ -120,6 +120,9 @@ function main() {
         irt: irtFor(raw.d, chIdx - 1),
         ...(raw.fig ? { figure: raw.fig, figure_ar: raw.figAr || raw.fig } : {}),
       });
+      if (ch.id === 'step-listening-dialog' || ch.id === 'step-listening-talks') {
+        item.audio = `/audio/step/${id}.mp3`;
+      }
 
       const stemKey = item.text.toLowerCase().replace(/\s+/g, ' ').trim();
       if (seenStems.has(stemKey)) throw new Error(`Duplicate stem in step: ${id}`);

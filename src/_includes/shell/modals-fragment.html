@@ -26,31 +26,36 @@
   </div>
 
   <!-- ══ Universal Formula & Reference Sheets Modal ══ -->
-  <div id="formulaOverlay" class="formula-overlay" role="dialog" aria-modal="true" aria-label="Official Mathematics Reference Sheets" inert onclick="if(event.target===this)window.closeFormulaModal&&window.closeFormulaModal()">
+  <div id="formulaOverlay" class="formula-overlay" role="dialog" aria-modal="true" aria-label="Official Reference & Formula Sheets" inert onclick="if(event.target===this)window.closeFormulaModal&&window.closeFormulaModal()">
     <div class="formula-modal">
       <div class="formula-header">
-        <h3 class="formula-title">📐 <span data-i18n="formula.title">Official Reference &amp; Formula Sheets</span> <span style="font-size:0.9rem;font-weight:normal;color:var(--muted)">/ أوراق القوانين والمفاهيم الرسمية</span></h3>
+        <h3 class="formula-title">📐 <span id="formulaModalTitle" data-i18n="formula.title">Reference &amp; Formula Sheets</span></h3>
         <div class="formula-header-actions">
           <button type="button" class="formula-print-btn" onclick="window.CSFormula&&window.CSFormula.printActiveTab()" title="Print / Save Reference Sheet PDF" aria-label="Print Reference Sheet">🖨 <span data-i18n="formula.print">Print</span></button>
           <button type="button" class="formula-close" onclick="window.closeFormulaModal&&window.closeFormulaModal()" aria-label="✕ — Close">✕</button>
         </div>
       </div>
-      <div class="formula-tabs-wrap">
-        <div class="formula-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" class="formula-tab-pill active" data-curriculum="sat" onclick="window.CSFormula&&window.CSFormula.setTab('sat', this)">🇺🇸 Digital SAT &amp; ACT</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="gmat" onclick="window.CSFormula&&window.CSFormula.setTab('gmat', this)">📐 GMAT™ Focus</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="science" onclick="window.CSFormula&&window.CSFormula.setTab('science', this)">🔬 Science (Phys/Chem/Bio)</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="periodic" onclick="window.CSFormula&&window.CSFormula.setTab('periodic', this)">🧪 Periodic Table (118 Elements)</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="rw" onclick="window.CSFormula&&window.CSFormula.setTab('rw', this)">✍️ English R&amp;W Rules</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="cambridge" onclick="window.CSFormula&&window.CSFormula.setTab('cambridge', this)">🇬🇧 Cambridge IGCSE 0580</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="addmath" onclick="window.CSFormula&&window.CSFormula.setTab('addmath', this)">🇬🇧 Additional Maths (0606/4PM1)</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="alevel" onclick="window.CSFormula&&window.CSFormula.setTab('alevel', this)">🇬🇧 Cambridge A-Level (MF19) &amp; IB</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="qudrat" onclick="window.CSFormula&&window.CSFormula.setTab('qudrat', this)">🇸🇦 قدرات وتحصيلي (Qudrat &amp; Tahsili)</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="ap" onclick="window.CSFormula&&window.CSFormula.setTab('ap', this)">📊 AP Calculus &amp; Statistics</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="olympiad" onclick="window.CSFormula&&window.CSFormula.setTab('olympiad', this)">🏆 Olympiad &amp; Contest Math</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="univ" onclick="window.CSFormula&&window.CSFormula.setTab('univ', this)">🎓 University Math (LinAlg/MVC/ODEs)</button>
-          <button type="button" role="tab" aria-selected="false" class="formula-tab-pill" data-curriculum="mathai" onclick="window.CSFormula&&window.CSFormula.setTab('mathai', this)">🤖 Math for AI &amp; Data Science</button>
-        </div>
+      <div class="formula-picker-bar">
+        <button type="button" id="formulaPrevTrack" class="formula-nav-btn" onclick="window.CSFormula&&window.CSFormula.stepTab(-1)" aria-label="Previous track">‹</button>
+        <label for="formulaTrackSelect" class="sr-only">Curriculum Reference Sheet</label>
+        <select id="formulaTrackSelect" class="formula-track-select" aria-label="Select track reference sheet" onchange="window.CSFormula&&window.CSFormula.setTab(this.value)">
+          <option value="sat" data-curriculum="sat">SAT / ACT / EST Math</option>
+          <option value="gmat" data-curriculum="gmat">GMAT™ Focus</option>
+          <option value="cambridge" data-curriculum="cambridge">IGCSE 0580 / Edexcel</option>
+          <option value="addmath" data-curriculum="addmath">Add Math 0606 / 4PM1</option>
+          <option value="alevel" data-curriculum="alevel">AS &amp; A2 Math / IB</option>
+          <option value="bio_cambridge" data-curriculum="bio_cambridge">Cambridge Biology (0610 / 9700)</option>
+          <option value="qudrat" data-curriculum="qudrat">GAT Qudrat / Tahsili / PGAT</option>
+          <option value="step" data-curriculum="step">Qiyas STEP English</option>
+          <option value="ap" data-curriculum="ap">AP Calculus / Stats</option>
+          <option value="science" data-curriculum="science">Physics, Chemistry &amp; Biology</option>
+          <option value="periodic" data-curriculum="periodic">Periodic Table</option>
+          <option value="rw" data-curriculum="rw">SAT / ACT / EST R&amp;W</option>
+          <option value="olympiad" data-curriculum="olympiad">Olympiad (NSMO / KAUST)</option>
+          <option value="univ" data-curriculum="univ">University STEM Math</option>
+          <option value="mathai" data-curriculum="mathai">Math for AI &amp; Data</option>
+        </select>
+        <button type="button" id="formulaNextTrack" class="formula-nav-btn" onclick="window.CSFormula&&window.CSFormula.stepTab(1)" aria-label="Next track">›</button>
       </div>
       <div id="formulaBody" class="formula-body"></div>
     </div>
@@ -446,6 +451,7 @@
   </optgroup>
   <optgroup label="Cambridge, Edexcel &amp; IB">
     <option value="igcse">IGCSE 0580</option>
+    <option value="igcsebio">Cambridge IGCSE Biology (0610)</option>
     <option value="edexcel">Pearson Edexcel IGCSE (All Suite)</option>
     <option value="edexcel-4ma1-f">Edexcel 4MA1 Foundation (1F/2F)</option>
     <option value="edexcel-4ma1-h">Edexcel 4MA1 Higher (1H/2H)</option>
@@ -455,6 +461,8 @@
     <option value="addmath">Cambridge Additional Maths (0606)</option>
     <option value="aslevel">Cambridge AS Level (A.S. · P1, P2, M, S1)</option>
     <option value="a2level">Cambridge A2 Level (AL2 · P3, P4, M, S2)</option>
+    <option value="asbio">Cambridge AS Level Biology (9700)</option>
+    <option value="a2bio">Cambridge A2 Level Biology (9700)</option>
     <option value="alevel-p1">A-Level Pure 1 (P1 · 9709/1 &amp; WMA11)</option>
     <option value="alevel-p2">A-Level Pure 2 (P2 · 9709/2 &amp; WMA12)</option>
     <option value="alevel-p3">A-Level Pure 3 &amp; 4 (P3 · WMA13/14)</option>

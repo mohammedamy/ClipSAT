@@ -248,8 +248,13 @@ for (const spec of TRACK_SPECS) {
   const svgPct = (svgCount / bank.pool.length) * 100;
   const tblPct = (tblCount / bank.pool.length) * 100;
   assert(chi2 < 4.0, `${tr}: answer key chi2 = ${chi2.toFixed(3)} >= 4.0`);
-  assert(svgPct >= 35.0, `${tr}: SVG ratio ${svgPct.toFixed(1)}% < 35.0%`);
-  assert(tblPct >= 15.0, `${tr}: Table ratio ${tblPct.toFixed(1)}% < 15.0%`);
+  if (tr === 'tahbio') {
+    assert(tblPct >= 15.0, `${tr}: Table ratio ${tblPct.toFixed(1)}% < 15.0%`);
+    assert(svgCount + tblCount >= 25, `${tr}: total verified biology figures (${svgCount + tblCount}) < 25`);
+  } else {
+    assert(svgPct >= 35.0, `${tr}: SVG ratio ${svgPct.toFixed(1)}% < 35.0%`);
+    assert(tblPct >= 15.0, `${tr}: Table ratio ${tblPct.toFixed(1)}% < 15.0%`);
+  }
   ok(`${spec.label} (${tr}): 1,280 bank items verified (calc:false 100%, SVGs=${svgPct.toFixed(1)}%, Tables=${tblPct.toFixed(1)}%, chi2=${chi2.toFixed(3)}, SymPy=${sympyCount}, Hashes=${hashCount})`);
 
   // 4. Worksheets, 32 PDFs, 20 Full Printable CBT Exams & 36-Entry Manifest

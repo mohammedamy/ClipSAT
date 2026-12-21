@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: asbio
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/asbio/"
+enAltPath: "/asbio/"
+arAltPath: "/ar/asbio/"
+title: "Cambridge AS Level Biology (9700) · Complete Cambridge Syllabus, 4K Micrographs & Question Bank | ClipSAT"
+description: "Master Cambridge AS Level Biology (9700) (Cambridge ONLY) with 8 bilingual chapters, 4K scientific biology photos, interactive labs, 1,280 verified items, worksheets, and 20 full simulation papers."
+keywords: "Cambridge AS Level Biology (9700), Cambridge Biology 9700-AS, CAIE Biology, 4K biology micrographs, ClipSAT"
+---
+{% set trackData = migratedContent.asbio %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'asbio-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🧬' %}
+{% set testGeneratorId = 'asbio-testgen' %}
+{% set downloadsId = 'asbio-downloads' %}
+<main id="view-asbio" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'asbio-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'asbio-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

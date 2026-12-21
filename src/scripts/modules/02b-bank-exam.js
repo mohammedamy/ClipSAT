@@ -111,6 +111,33 @@ function _monoWrap(ar,en){
         {title:'Section I — Multiple Choice',time:'1 hr 30 min',note:'60 questions. 50% of score.',parts:[{label:'',q:60,time:'90 min',calc:true,type:'mcq',note:''}]},
         {title:'Section II — Free Response',time:'1 hr 45 min',note:'7 structured FRQs (3 long, 4 short). 50% of score.',parts:[{label:'',q:7,time:'105 min',calc:true,type:'frq',note:''}]}]},
 
+    igcsebio:{
+      title:'Cambridge IGCSE® Biology (0610)',totalTime:'45 min',bankId:'igcsebio',
+      logo:'CAIE 0610 Biology',org:'Cambridge International (CAIE ONLY)',letters:['A','B','C','D'],
+      instructions:['Cambridge International IGCSE Biology 0610 (Extended) — Paper 2 Multiple Choice.',
+        '40 multiple-choice questions · 45 minutes · Scientific calculator permitted.',
+        'Answer all questions; zero negative marking.'],
+      sections:[
+        {title:'Paper 2 — Extended Multiple Choice',time:'45 min',note:'40 questions · 30% of IGCSE 0610.',parts:[{label:'',q:40,time:'45 min',calc:true,type:'mcq',note:''}]}]},
+
+    asbio:{
+      title:'Cambridge International AS Level Biology (9700)',totalTime:'1 hr 15 min',bankId:'asbio',
+      logo:'CAIE 9700 AS Biology',org:'Cambridge International (CAIE ONLY)',letters:['A','B','C','D'],
+      instructions:['Cambridge International AS Level Biology 9700 — Paper 1 Multiple Choice.',
+        '40 multiple-choice questions · 1 hour 15 minutes · Scientific calculator permitted.',
+        'Covers Topics 1–11 (Cell Structure, Biomolecules, Enzymes, Membranes, Mitosis, DNA, Transport & Immunity).'],
+      sections:[
+        {title:'Paper 1 — AS Multiple Choice',time:'1 hr 15 min',note:'40 questions · 31% of AS Level 9700.',parts:[{label:'',q:40,time:'75 min',calc:true,type:'mcq',note:''}]}]},
+
+    a2bio:{
+      title:'Cambridge International A2 Level Biology (9700)',totalTime:'2 hr',bankId:'a2bio',
+      logo:'CAIE 9700 A2 Biology',org:'Cambridge International (CAIE ONLY)',letters:['A','B','C','D'],
+      instructions:['Cambridge International A2 Level Biology 9700 — Paper 4 A-Level Theory Simulation.',
+        '40 high-depth items · 2 hours · Scientific calculator permitted.',
+        'Covers Topics 12–19 (Respiration, Photosynthesis, Homeostasis, Nervous Control, Genetics, Evolution, Biodiversity & CRISPR).'],
+      sections:[
+        {title:'Paper 4 — A-Level Theory & Analysis',time:'2 hr',note:'40 items · Topics 12–19 (A2 Level 9700).',parts:[{label:'',q:40,time:'120 min',calc:true,type:'mcq',note:''}]}]},
+
     apbio:{
       title:'AP® Biology',totalTime:'3 hr',
       logo:'AP® Biology',org:'College Board',letters:['A','B','C','D'],
@@ -3049,7 +3076,9 @@ function _monoWrap(ar,en){
           if(spec && spec.defaultLang === 'en' && _qBodyHtml.indexOf('q-lang-en') === -1){
             _qBodyHtml = '<span class="q-lang-en" dir="ltr">' + _qBodyHtml + '</span>';
           }
-          h+='<div class="fep-qbody">'+_qBodyHtml+_qCardHtml+'</div>';
+          var _stAudioUrl = (window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function') ? window.CSListeningAudio.resolveUrl(q) : '';
+          var _stAudioBar = _stAudioUrl ? window.CSListeningAudio.renderPlayer(_stAudioUrl, { lang: (spec && spec.defaultLang === 'en') ? 'en' : '' }) : '';
+          h+='<div class="fep-qbody">'+_stAudioBar+_qBodyHtml+_qCardHtml+'</div>';
           if(isMCQ&&q.choices){h+='<div class="fep-choices">';q.choices.forEach(function(ch,ci){var s=_autoMath(ch);h+='<div class="fep-choice"><span class="fep-cletter">'+globalLetters[ci]+'.</span><span class="fep-ctext">'+_fmtBi(_maths(s))+'</span></div>';});h+='</div>';}
           if(q.type==='frq'){h+='<div class="fep-work-space"><span class="fep-ws-label">Working:</span>';for(var l=0;l<5;l++)h+='<div class="fep-ws-line"></div>';h+='<div class="fep-ws-ans"><span>Answer:</span><span class="fep-ws-ans-line"></span></div></div>';}
           if(window.CSHintEngine && typeof window.CSHintEngine.renderHintWidget === 'function'){
@@ -3084,6 +3113,7 @@ function _monoWrap(ar,en){
     spec.sections.forEach(function(sec, si){
       sec.parts.forEach(function(part, pi){
         var strictPool = bank.pool.filter(function(q){
+          if(window.STANDALONE_ANDROID && q.type === 'speaking') return false;
           if(part.calc === false && q.calc !== false) return false;
           return true;
         });
@@ -3159,7 +3189,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, igcsebio:1, asbio:1, a2bio:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}
@@ -3345,7 +3375,9 @@ function _monoWrap(ar,en){
           var _subpartsHtml = (isFree && Array.isArray(q.parts) && q.parts.length)
             ? _renderPartsFallback(q, function(s){ return _fmtBi(_maths(s)); })
             : '';
-          h+='<div class="fep-qbody">'+_qBodyHtml+_qCardHtml+_subpartsHtml+'</div>';
+          var _fepAudioUrl = (window.CSListeningAudio && typeof window.CSListeningAudio.resolveUrl === 'function') ? window.CSListeningAudio.resolveUrl(q) : '';
+          var _fepAudioBar = _fepAudioUrl ? window.CSListeningAudio.renderPlayer(_fepAudioUrl, { lang: _uiAr ? 'ar' : 'en' }) : '';
+          h+='<div class="fep-qbody">'+_fepAudioBar+_qBodyHtml+_qCardHtml+_subpartsHtml+'</div>';
           var _fepChoices = (_vMono ? (q.choices||[]) : (_uiAr ? _loc.choices(q) : q.choices)) || [];
           if(isMCQ&&_fepChoices.length){
             h+='<div class="fep-choices">';

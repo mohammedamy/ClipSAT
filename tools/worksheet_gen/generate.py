@@ -58,7 +58,11 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 import numpy as np
 
@@ -1414,6 +1418,17 @@ def render_figure(raw_spec):
     key = hashlib.sha1(("figv4|" + json.dumps(spec, sort_keys=True)).encode()).hexdigest()[:16]
     path = os.path.join(CACHE_DIR, "fig_" + key + ".png")
     ftype = spec.get("type", "plot")
+    if ftype == "image":
+        rel_src = str(spec.get("src", "")).lstrip("/")
+        abs_src = os.path.join(REPO_ROOT, "public", rel_src)
+        if not os.path.exists(path) and os.path.exists(abs_src):
+            dwebp = "/opt/homebrew/bin/dwebp" if os.path.exists("/opt/homebrew/bin/dwebp") else shutil.which("dwebp")
+            if abs_src.lower().endswith(".webp") and dwebp:
+                subprocess.run([dwebp, abs_src, "-resize", "1280", "720", "-o", path], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not os.path.exists(path):
+                shutil.copyfile(abs_src, path)
+        if os.path.exists(path):
+            return (path, 280.0, 157.5)
     if not os.path.exists(path):
         fig = None
         try:

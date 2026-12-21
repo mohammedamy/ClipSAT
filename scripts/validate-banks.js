@@ -71,7 +71,7 @@ const BANK_SCHEMA_V2 = {
         additionalProperties: false,
         properties: {
           id: { type: 'string', minLength: 3 },
-          type: { enum: ['mcq', 'spr', 'frq', 'structured', 'proof'] },
+          type: { enum: ['mcq', 'spr', 'frq', 'structured', 'proof', 'speaking'] },
           domain: { type: 'string', minLength: 1 },
           difficulty: { enum: ['easy', 'medium', 'hard'] },
           text: { type: 'string', minLength: 3 },
@@ -101,6 +101,12 @@ const BANK_SCHEMA_V2 = {
           sympy_verified: { type: 'boolean' },
           sympy_cert: { type: 'string', minLength: 1 },
           educator_review_hash: { type: 'string', minLength: 16 },
+          audio: { type: 'string', minLength: 5 },
+          speakingPrompt: { type: 'string' },
+          speakingPrompt_ar: { type: 'string' },
+          speakingSeconds: { type: 'integer', minimum: 10, maximum: 300 },
+          rubric: { type: 'array', items: { type: 'string' } },
+          webOnly: { type: 'boolean' },
           fixedChoices: { type: 'boolean' },
           qc_col_a: { type: 'string' },
           qc_col_b: { type: 'string' },
@@ -212,7 +218,7 @@ function checkItem(q, push) {
     }
   }
   const stem = q.text;
-  const isFrq = q.type === 'frq' || q.type === 'spr' || q.type === 'structured' || q.type === 'proof';
+  const isFrq = q.type === 'frq' || q.type === 'spr' || q.type === 'structured' || q.type === 'proof' || q.type === 'speaking';
   if (!stem || !String(stem).trim()) push('error', 'missing stem');
   if (!isFrq) {
     const ch = q.choices;
