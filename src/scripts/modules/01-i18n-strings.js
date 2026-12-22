@@ -54,12 +54,16 @@ function _ttAr(track){
   return loc === 'ar';
 }
 function _ttDir(track){ return _ttAr(track) ? 'rtl' : 'ltr'; }
+window.csIcon = function(name, size){
+  var s = size || 16;
+  return '<svg class="cs-icon" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true"><use href="#i-' + String(name || 'circle').replace(/[^a-z0-9-]/gi, '') + '"/></svg>';
+};
 var _TT_STR = {
   en: {
-    printPdf:'🖨 Print / Save PDF', dateLabel:'Date:', teacherCopy:'Teacher Copy', studyNotes:'Study Notes',
+    printPdf:'Print / Save PDF', dateLabel:'Date:', teacherCopy:'Teacher Copy', studyNotes:'Study Notes',
     noContentToPrint:'No content found to print.', popupBlocked:'Please allow pop-ups for this site, then try again.',
     navigateFirst:'Navigate to a subject first.',
-    assignModalTitle:'📝 Generate Assignment', courseLabel:'Course', questionsLabel:'Questions', difficultyLabel:'Difficulty',
+    assignModalTitle:'Generate Assignment', courseLabel:'Course', questionsLabel:'Questions', difficultyLabel:'Difficulty',
     allLevels:'All Levels', easy:'Easy', medium:'Medium', hard:'Hard',
     genAssignBtn:'Generate Assignment', genAssignKeyBtn:'+ Answer Key',
     noBankFound:'No question bank found for: ', noQuestionsInBankPrefix:'No questions in bank for: ', noQuestionsInBankSuffix:'. Try another course.',

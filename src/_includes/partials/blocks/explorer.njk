@@ -75,17 +75,17 @@
     </div>
   </div>
   {% if block.dataPanel %}
-  <div class="ex-data-bar no-print">
-    <button type="button" id="{{ block.dataPanel.btnId }}" class="ex-data-btn" aria-expanded="false" aria-controls="{{ block.dataPanel.panelId }}">{{ bl.text({ en: '📊 View as data (non-visual equivalent)', ar: '📊 عرض كبيانات (بديل غير مرئي)' }) }}</button>
-  </div>
-  <div id="{{ block.dataPanel.panelId }}" class="ex-data-panel" hidden>
-    <p id="{{ block.dataPanel.descId }}"></p>
-    <table class="ex-data-table">
-      {% if block.dataPanel.caption %}<caption>{{ bl.text(block.dataPanel.caption) }}</caption>{% endif %}
-      <thead><tr>{% for col in block.dataPanel.columns %}<th scope="col">{{ bl.text(col) }}</th>{% endfor %}</tr></thead>
-      <tbody id="{{ block.dataPanel.rowsId }}"></tbody>
-    </table>
-  </div>
+  <details class="explorer-a11y-data no-print">
+    <summary id="{{ block.dataPanel.btnId }}" class="ex-data-btn" aria-controls="{{ block.dataPanel.panelId }}">{{ bl.text({ en: 'View as data (non-visual equivalent)', ar: 'عرض كبيانات (بديل غير مرئي)' }) }}</summary>
+    <div id="{{ block.dataPanel.panelId }}" class="ex-data-panel">
+      <p id="{{ block.dataPanel.descId }}"></p>
+      <table class="ex-data-table">
+        {% if block.dataPanel.caption %}<caption>{{ bl.text(block.dataPanel.caption) }}</caption>{% endif %}
+        <thead><tr>{% for col in block.dataPanel.columns %}<th scope="col">{{ bl.text(col) }}</th>{% endfor %}</tr></thead>
+        <tbody id="{{ block.dataPanel.rowsId }}"></tbody>
+      </table>
+    </div>
+  </details>
   {% endif %}
   {% if siteConfig and siteConfig.standaloneAndroid %}
   <div class="ex-footer">

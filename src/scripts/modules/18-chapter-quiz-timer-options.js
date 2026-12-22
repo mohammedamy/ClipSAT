@@ -219,7 +219,7 @@
     btn.className = 'cs-open-cbt-btn no-print';
     btn.setAttribute('data-cbt-reg', String(regId));
     btn.title = ar ? 'افتح هذا الاختبار في محاكي الاختبار المحوسب CBT' : 'Take this generated quiz/exam in the interactive CBT Simulator';
-    btn.innerHTML = '💻 ' + (ar ? 'حل في محاكي CBT' : (isFullExam ? 'Take Exam in CBT Mode' : 'Open in CBT Mode'));
+    btn.innerHTML = (window.csIcon ? window.csIcon('monitor', 14) + ' ' : '') + (ar ? 'حل في محاكي CBT' : (isFullExam ? 'Take Exam in CBT Mode' : 'Open in CBT Mode'));
     btn.addEventListener('click', function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
@@ -386,9 +386,9 @@
       '    <div id="cs-qm-score-pill" class="cs-qm-score-pill" hidden></div>',
       '    <div class="cs-qm-hdr-actions">',
       '      <button type="button" id="cs-qm-back-setup" class="cs-qm-icon-btn" hidden></button>',
-      '      <button type="button" id="cs-qm-calc-btn" class="cs-qm-icon-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()">🧮</button>',
-      '      <button type="button" id="cs-qm-formula-btn" class="cs-qm-icon-btn" onclick="window.openFormulaModal&&window.openFormulaModal()">📐</button>',
-      '      <button type="button" id="cs-qm-print-btn" class="cs-qm-icon-btn" hidden>🖨</button>',
+      '      <button type="button" id="cs-qm-calc-btn" class="cs-qm-icon-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-calc"/></svg></button>',
+      '      <button type="button" id="cs-qm-formula-btn" class="cs-qm-icon-btn" onclick="window.openFormulaModal&&window.openFormulaModal()"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-sigma"/></svg></button>',
+      '      <button type="button" id="cs-qm-print-btn" class="cs-qm-icon-btn" hidden><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-print"/></svg></button>',
       '      <button type="button" id="cs-qm-close-btn" class="cs-qm-close-btn">✕</button>',
       '    </div>',
       '  </div>',
@@ -445,7 +445,7 @@
       else window.print();
     });
     modal.querySelector('#cs-qm-start-btn').addEventListener('click', function () {
-      _startModalQuiz(true);
+      _startModalQuiz(Boolean(window.STANDALONE_ANDROID));
     });
     modal.querySelector('#cs-qm-cbt-btn').addEventListener('click', function () {
       _startModalQuiz(true);
@@ -806,8 +806,9 @@
     var isTeacherWeb = !window.STANDALONE_ANDROID && Boolean(document.body && document.body.classList.contains('tm-on'));
     if (_qmEl && detail.outEl && detail.outEl.id === 'cs-qm-out') {
       _qmState.lastRegId = regId;
+      var goCbt = Boolean(_qmState.pendingCBT);
       _qmState.pendingCBT = false;
-      if (regId >= 0) {
+      if (goCbt && regId >= 0) {
         detail.outEl.innerHTML = '';
         window.closeChapterQuizModal();
         window.csLaunchRegisteredCBT(regId);
@@ -819,7 +820,7 @@
     }
     var src = String(detail.source || '');
     var isGeneratedQuiz = src === 'genChapterQuiz' || src === 'genTest-bank' || src === 'genTest-legacy' || src === 'genTest-ai';
-    if (isGeneratedQuiz && !isTeacherWeb && regId >= 0) {
+    if (window.STANDALONE_ANDROID && isGeneratedQuiz && regId >= 0) {
       if (detail.outEl) {
         var ar = _isArTm();
         var count = Array.isArray(detail.questions) ? detail.questions.length : 0;

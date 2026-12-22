@@ -13,8 +13,12 @@ const katex = require('katex');
 const TOKEN_RE = /(<!--[\s\S]*?-->|<(?:script|style|textarea|pre|code|noscript|annotation)\b[^>]*>[\s\S]*?<\/(?:script|style|textarea|pre|code|noscript|annotation)>|<[^>]+>)/gi;
 const MATH_RE = /\\\((.+?)\\\)|\\\[(.+?)\\\]/gs;
 
-const MAX_RENDER_CACHE = 3000;
+const MAX_RENDER_CACHE = 2000;
 const RENDER_CACHE = new Map();
+
+function clearRenderCache() {
+  RENDER_CACHE.clear();
+}
 
 function decodeHtmlEntities(s) {
   if (s.indexOf('&') === -1) return s;
@@ -56,39 +60,58 @@ function texToSpeech(tex) {
     if (s === prev) break;
   }
   s = s
-    .replace(/\\(?:left|right|bigl|bigr|Bigl|Bigr|displaystyle|textstyle)\b/g, '')
+    .replace(/\\(?:left|right|bigl|bigr|Bigl|Bigr|displaystyle|textstyle)(?![a-zA-Z])/g, '')
     .replace(/\\[,;:!]\s*/g, ' ')
-    .replace(/\\quad\b|\\qquad\b/g, ' ')
-    .replace(/\\leq?\b/g, ' <= ')
-    .replace(/\\geq?\b/g, ' >= ')
-    .replace(/\\neq\b/g, ' != ')
-    .replace(/\\approx\b/g, ' approximately ')
-    .replace(/\\equiv\b/g, ' congruent to ')
-    .replace(/\\pm\b/g, ' plus or minus ')
-    .replace(/\\mp\b/g, ' minus or plus ')
-    .replace(/\\times\b/g, ' times ')
-    .replace(/\\cdot\b/g, ' times ')
-    .replace(/\\div\b/g, ' divided by ')
-    .replace(/\\infty\b/g, 'infinity')
-    .replace(/\\to\b|\\rightarrow\b/g, ' approaches ')
-    .replace(/\\Rightarrow\b/g, ' implies ')
-    .replace(/\\iff\b|\\Leftrightarrow\b/g, ' if and only if ')
-    .replace(/\\int\b/g, 'integral ')
-    .replace(/\\sum\b/g, 'sum ')
-    .replace(/\\prod\b/g, 'product ')
-    .replace(/\\lim\b/g, 'limit ')
-    .replace(/\\pi\b/g, 'pi')
-    .replace(/\\theta\b/g, 'theta')
-    .replace(/\\alpha\b/g, 'alpha')
-    .replace(/\\beta\b/g, 'beta')
-    .replace(/\\gamma\b/g, 'gamma')
-    .replace(/\\delta\b/g, 'delta')
-    .replace(/\\Delta\b/g, 'Delta')
-    .replace(/\\lambda\b/g, 'lambda')
-    .replace(/\\mu\b/g, 'mu')
-    .replace(/\\sigma\b/g, 'sigma')
-    .replace(/\\omega\b/g, 'omega')
-    .replace(/\\(?:sin|cos|tan|csc|sec|cot|arcsin|arccos|arctan|ln|log|det|gcd|lcm)\b/g, (m) => m.slice(1))
+    .replace(/\\(?:quad|qquad)(?![a-zA-Z])/g, ' ')
+    .replace(/\\leq?(?![a-zA-Z])/g, ' <= ')
+    .replace(/\\geq?(?![a-zA-Z])/g, ' >= ')
+    .replace(/\\neq?(?![a-zA-Z])/g, ' != ')
+    .replace(/\\approx(?![a-zA-Z])/g, ' approximately ')
+    .replace(/\\equiv(?![a-zA-Z])/g, ' congruent to ')
+    .replace(/\\pm(?![a-zA-Z])/g, ' plus or minus ')
+    .replace(/\\mp(?![a-zA-Z])/g, ' minus or plus ')
+    .replace(/\\times(?![a-zA-Z])/g, ' times ')
+    .replace(/\\cdot(?![a-zA-Z])/g, ' times ')
+    .replace(/\\div(?![a-zA-Z])/g, ' divided by ')
+    .replace(/\\infty(?![a-zA-Z])/g, 'infinity')
+    .replace(/\\(?:to|rightarrow)(?![a-zA-Z])/g, ' approaches ')
+    .replace(/\\Rightarrow(?![a-zA-Z])/g, ' implies ')
+    .replace(/\\(?:iff|Leftrightarrow)(?![a-zA-Z])/g, ' if and only if ')
+    .replace(/\\int(?![a-zA-Z])/g, 'integral ')
+    .replace(/\\sum(?![a-zA-Z])/g, 'sum ')
+    .replace(/\\prod(?![a-zA-Z])/g, 'product ')
+    .replace(/\\lim(?![a-zA-Z])/g, 'limit ')
+    .replace(/\\partial(?![a-zA-Z])/g, 'partial ')
+    .replace(/\\nabla(?![a-zA-Z])/g, 'nabla ')
+    .replace(/\\(?:forall)(?![a-zA-Z])/g, 'for all ')
+    .replace(/\\(?:exists)(?![a-zA-Z])/g, 'there exists ')
+    .replace(/\\(?:notin)(?![a-zA-Z])/g, ' not in ')
+    .replace(/\\(?:in)(?![a-zA-Z])/g, ' in ')
+    .replace(/\\(?:cup)(?![a-zA-Z])/g, ' union ')
+    .replace(/\\(?:cap)(?![a-zA-Z])/g, ' intersection ')
+    .replace(/\\pi(?![a-zA-Z])/g, 'pi')
+    .replace(/\\Pi(?![a-zA-Z])/g, 'Pi')
+    .replace(/\\theta(?![a-zA-Z])/g, 'theta')
+    .replace(/\\Theta(?![a-zA-Z])/g, 'Theta')
+    .replace(/\\alpha(?![a-zA-Z])/g, 'alpha')
+    .replace(/\\beta(?![a-zA-Z])/g, 'beta')
+    .replace(/\\gamma(?![a-zA-Z])/g, 'gamma')
+    .replace(/\\Gamma(?![a-zA-Z])/g, 'Gamma')
+    .replace(/\\delta(?![a-zA-Z])/g, 'delta')
+    .replace(/\\Delta(?![a-zA-Z])/g, 'Delta')
+    .replace(/\\lambda(?![a-zA-Z])/g, 'lambda')
+    .replace(/\\Lambda(?![a-zA-Z])/g, 'Lambda')
+    .replace(/\\mu(?![a-zA-Z])/g, 'mu')
+    .replace(/\\sigma(?![a-zA-Z])/g, 'sigma')
+    .replace(/\\Sigma(?![a-zA-Z])/g, 'Sigma')
+    .replace(/\\phi(?![a-zA-Z])/g, 'phi')
+    .replace(/\\varphi(?![a-zA-Z])/g, 'phi')
+    .replace(/\\Phi(?![a-zA-Z])/g, 'Phi')
+    .replace(/\\psi(?![a-zA-Z])/g, 'psi')
+    .replace(/\\Psi(?![a-zA-Z])/g, 'Psi')
+    .replace(/\\omega(?![a-zA-Z])/g, 'omega')
+    .replace(/\\Omega(?![a-zA-Z])/g, 'Omega')
+    .replace(/\\(?:sin|cos|tan|csc|sec|cot|arcsin|arccos|arctan|ln|log|det|gcd|lcm)(?![a-zA-Z])/g, (m) => m.slice(1))
     .replace(/\s{2,}/g, ' ')
     .trim();
   return s || tex;
@@ -138,6 +161,9 @@ function renderChunkMath(text, warn, state) {
           '<span class="katex">',
           () => `<span class="katex" data-tex="${escSrc}"><span class="sr-only">${escSpeech}</span>`
         );
+      }
+      if (!isDisplay) {
+        rendered = `<bdi dir="ltr" class="cs-math-bdi">${rendered}</bdi>`;
       }
       cacheSet(cacheKey, rendered);
       return rendered;
@@ -230,4 +256,4 @@ function renderChapterMath(html, pageLabel, opts) {
   return parts.join('');
 }
 
-module.exports = { renderChapterMath, texToSpeech };
+module.exports = { renderChapterMath, texToSpeech, clearRenderCache };

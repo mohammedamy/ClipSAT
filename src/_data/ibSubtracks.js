@@ -38,7 +38,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'On-Screen Format', ar: 'الاختبار الرقمي' }, value: { en: 'MYP Standard & MYP Extended (2 Hr · 100m)', ar: 'مسار Standard و Extended (ساعتان)' } },
       { label: { en: 'Criteria', ar: 'المعايير' }, value: { en: 'Criterion A–D Pattern & Modeling Rubric', ar: 'معايير الاستقصاء والنمذجة A–D' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'ibsl', id: 'ibsl-myp' },
@@ -87,7 +87,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: 'Paper 1 (80m · No Calc) + Paper 2 (80m · GDC)', ar: 'الورقة 1 (بدون حاسبة) + 2 (GDC)' } },
       { label: { en: 'Sections', ar: 'الأقسام' }, value: { en: 'Sec A Short (6 Q) + Sec B Extended (3 Q)', ar: 'القسم A (أسئلة قصيرة) + B (ممتدة)' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'ibsl', id: 'ibsl-overview' },
@@ -137,7 +137,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: 'Paper 1 Short (80m) + Paper 2 Extended (80m)', ar: 'الورقة 1 (قصيرة) + 2 (ممتدة)' } },
       { label: { en: 'Technology', ar: 'التقنية' }, value: { en: '100% GDC Statistical & Graphing Suite', ar: 'حاسبة GDC إحصائية ورسومية كاملة' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'ibsl', id: 'ibsl-ai' },
@@ -187,7 +187,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Full Suite', ar: 'الأوراق الثلاث' }, value: { en: 'P1 (110m No-GDC) + P2 (110m) + P3 (55m)', ar: 'P1 (بدون حاسبة) + P2 + P3 (75 د)' } },
       { label: { en: 'Extended FRQs', ar: 'الأسئلة الممتدة' }, value: { en: 'Sec B Multi-Part & P3 Proof Labs', ar: 'القسم B ومختبرات الورقة 3' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'ibhl', id: 'ibhl-overview' },
@@ -241,7 +241,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Full Suite', ar: 'الأوراق الثلاث' }, value: { en: 'P1 (110m) + P2 (110m) + P3 (55m · GDC)', ar: 'P1 + P2 + P3 (75 د بحاسبة GDC)' } },
       { label: { en: 'HL Topics', ar: 'موضوعات HL' }, value: { en: 'Graph Theory, Eigen/Markov & Phase Planes', ar: 'نظرية البيان وماركوف ومستويات الطور' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'ibhl', id: 'ibhl-aihl' },

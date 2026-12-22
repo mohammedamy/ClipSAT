@@ -62,15 +62,17 @@ check('Privacy Policy accurately discloses accounts, Supabase, and IP logging (n
 });
 
 // 3. Pricing & Homepage claims
-check('Pricing & Homepage replace "100% free forever" with core content free + optional Plus', () => {
+check('Pricing & Homepage align with Terms of Service §2 (core curriculum free forever + optional Plus 200 daily AI credits)', () => {
   const pricingHtml = fs.readFileSync(path.join(siteDir, 'pricing', 'index.html'), 'utf8');
-  assert.ok(pricingHtml.includes('Core content free forever. Optional ClipSAT Plus for cloud sync, unlimited AI tutor, and mock exams.'), 'Pricing must have updated hero copy');
+  assert.ok(pricingHtml.includes('Core curriculum free forever · Optional ClipSAT Plus (cloud sync &amp; 200 daily AI Tutor credits)') || pricingHtml.includes('Core curriculum free forever · Optional ClipSAT Plus (cloud sync & 200 daily AI Tutor credits)'), 'Pricing must match Terms §2 hero copy');
+  assert.ok(!/unlimited\s+ai\s+tutor/i.test(pricingHtml), 'Pricing must not claim unlimited AI tutor');
   assert.ok(pricingHtml.includes('14-Day Money-Back Guarantee') || pricingHtml.includes('14-day'), 'Pricing must include 14-day refund policy');
   assert.ok(pricingHtml.includes('Detailed Feature Comparison'), 'Pricing must include comparison table');
 
   const homeHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
   assert.ok(!homeHtml.includes('100% Free Educational Floor'), 'Home must not claim 100% free educational floor');
-  assert.ok(homeHtml.includes('Core Content Free Forever · Optional ClipSAT Plus'), 'Home must include accurate core content copy');
+  assert.ok(!/unlimited\s+ai\s+tutor/i.test(homeHtml), 'Home must not claim unlimited AI tutor');
+  assert.ok(homeHtml.includes('Core Content Free Forever · Optional ClipSAT Plus') || homeHtml.includes('Core curriculum free forever · Optional ClipSAT Plus'), 'Home must include accurate core content copy');
 });
 
 // 4. Renamed AI Tutor & Disclaimers

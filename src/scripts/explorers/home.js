@@ -68,7 +68,16 @@
     sine:  { f:function(x){ return 2*Math.sin(x); }, F:function(x){ return -2*Math.cos(x); },   label:'2\\sin x',       view:{xmin:-0.5,xmax:6.5,ymin:-2.4,ymax:2.4} },
     exp:   { f:function(x){ return Math.exp(x)/3; }, F:function(x){ return Math.exp(x)/3; },    label:'\\tfrac{1}{3}e^{x}', view:{xmin:-2,xmax:2,ymin:-0.2,ymax:2.6} }
   };
-  function typesetIfReady(el){ if(window.MathJax&&window.MathJax.typesetPromise) window.MathJax.typesetPromise([el]).catch(function(){}); }
+  function typesetIfReady(el){
+    if(!el) return;
+    if(typeof window.CSRenderMathIn==='function' && typeof window.renderMathInElement==='function'){
+      window.CSRenderMathIn(el);
+    } else if(window.katex && typeof window.CSRenderMathString==='function'){
+      el.innerHTML = window.CSRenderMathString(el.innerHTML);
+    } else if(window.MathJax&&window.MathJax.typesetPromise){
+      window.MathJax.typesetPromise([el]).catch(function(){});
+    }
+  }
 
   /* ===================== DERIVATIVE & TANGENT EXPLORER (homepage) ===================== */
   (function(){
@@ -93,11 +102,7 @@
        description of the same curve/tangent/secant the canvas draws, so a screen-reader
        user gets the actual shape and numbers, not just a static alt tag. */
     if(dataBtn&&dataPanel){
-      dataBtn.addEventListener('click',function(){
-        var opening=dataPanel.hasAttribute('hidden');
-        if(opening){ drawExplorerOf(dataBtn); dataPanel.removeAttribute('hidden'); } else dataPanel.setAttribute('hidden','');
-        dataBtn.setAttribute('aria-expanded', opening?'true':'false');
-      });
+      wireDataToggle(dataBtn, dataPanel);
     }
     function updateDataView(f,view,fa,m,hasSecant,ms,a2){
       if(!dataDesc||!dataRows) return;
@@ -202,11 +207,7 @@
        exact subintervals the picture draws, so a screen-reader user gets the
        real partition (not a re-sampled approximation of it). */
     if(dataBtn&&dataPanel){
-      dataBtn.addEventListener('click',function(){
-        var opening=dataPanel.hasAttribute('hidden');
-        if(opening){ drawExplorerOf(dataBtn); dataPanel.removeAttribute('hidden'); } else dataPanel.setAttribute('hidden','');
-        dataBtn.setAttribute('aria-expanded', opening?'true':'false');
-      });
+      wireDataToggle(dataBtn, dataPanel);
     }
     function updateDataView(fn,ap,ex){
       if(!dataDesc||!dataRows) return;

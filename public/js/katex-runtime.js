@@ -40,9 +40,11 @@
       var closeTok = mode === 1 ? C_IN : (mode === 2 ? C_DP : DD);
       var end = str.indexOf(closeTok, next + 2);
       if (end === -1) { out += str.slice(next); break; }
-      var rawTex = decodeEntities(str.slice(next + 2, end));
+      var rawTex = decodeEntities(str.slice(next + 2, end)).trim();
+      if (!rawTex) { i = end + 2; continue; }
       try {
-        out += window.katex.renderToString(rawTex, { displayMode: mode !== 1, output: 'html', throwOnError: false });
+        var html = window.katex.renderToString(rawTex, { displayMode: mode !== 1, output: 'html', throwOnError: false });
+        out += mode === 1 ? ('<bdi dir="ltr" class="cs-math-bdi">' + html + '</bdi>') : html;
       } catch (e) {
         out += str.slice(next, end + 2);
       }
@@ -80,6 +82,17 @@
     if (hasRawMath(el.textContent)) {
       try { window.renderMathInElement(el, KATEX_OPTS); } catch (e) {}
     }
+    var inlineKatex = el.querySelectorAll('.katex');
+    for (var k = 0; k < inlineKatex.length; k++) {
+      var kn = inlineKatex[k];
+      if (!kn.closest('.katex-display') && (!kn.parentElement || kn.parentElement.tagName !== 'BDI')) {
+        var bdi = document.createElement('bdi');
+        bdi.setAttribute('dir', 'ltr');
+        bdi.className = 'cs-math-bdi';
+        kn.parentNode.insertBefore(bdi, kn);
+        bdi.appendChild(kn);
+      }
+    }
     markScrollableMath(el);
   }
 
@@ -92,6 +105,7 @@
   window.CSRenderMathIn = function (el) {
     typesetSingle(el || document.body);
   };
+  window.CSRenderMathInEl = window.CSRenderMathIn;
 
   window.MathJax = {
     typesetPromise: function (elements) {
@@ -133,6 +147,8 @@
   function initOnReady() {
     if (typeof window.CSRenderAllExplorers === 'function') window.CSRenderAllExplorers();
     observeChapterBlocks();
+    var exNodes = document.querySelectorAll('.explorer');
+    for (var i = 0; i < exNodes.length; i++) typesetSingle(exNodes[i]);
   }
 
   if (document.readyState === 'loading') {
@@ -144,6 +160,16 @@
   document.addEventListener('clipsat:chapter-change', function () {
     observeChapterBlocks();
   });
+
+  document.addEventListener('toggle', function (ev) {
+    var det = ev && ev.target;
+    if (det && det.tagName === 'DETAILS' && det.open) {
+      typesetSingle(det);
+      if (typeof window.CSRenderAllExplorers === 'function' && det.closest && det.closest('.explorer')) {
+        window.CSRenderAllExplorers();
+      }
+    }
+  }, true);
 
   // Hydrate revealed solutions, worked-example cards, progressive hints & <details> on click
   document.addEventListener('click', function (ev) {

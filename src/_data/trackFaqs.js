@@ -1,6 +1,20 @@
 'use strict';
+const platformManifest = require('./platformManifest');
 
 module.exports = function () {
+  const pm = platformManifest();
+  const qQ = (pm.tracksById.qudrat && pm.tracksById.qudrat.bankQuestionsFmt) || '2,040';
+  const qCh = (pm.tracksById.qudrat && pm.tracksById.qudrat.chapters) || 9;
+  const qExp = (pm.tracksById.qudrat && pm.tracksById.qudrat.explorers) || 11;
+  const tQ = (pm.tracksById.tahsili && pm.tracksById.tahsili.bankQuestionsFmt) || '2,087';
+  const tCh = (pm.tracksById.tahsili && pm.tracksById.tahsili.chapters) || 10;
+  const sQ = (pm.tracksById.sat && pm.tracksById.sat.bankQuestionsFmt) || '1,605';
+  const sCh = (pm.tracksById.sat && pm.tracksById.sat.chapters) || 11;
+  const iQ = (pm.tracksById.igcse && pm.tracksById.igcse.bankQuestionsFmt) || '1,511';
+  const iCh = (pm.tracksById.igcse && pm.tracksById.igcse.chapters) || 10;
+  const iWs = (pm.tracksById.igcse && pm.tracksById.igcse.worksheetsEn) || 10;
+  const iEx = (pm.tracksById.igcse && pm.tracksById.igcse.examsEn) || 40;
+  const iTot = iWs + iEx;
   return {
     qudrat: [
       {
@@ -9,8 +23,8 @@ module.exports = function () {
           ar: 'هل يُسمح باستخدام الآلة الحاسبة في الاختبار الكمي للقدرات العامة (قياس)؟'
         },
         a: {
-          en: 'No. Both the paper-based and computer-based (CBT) GAT Qudrat exams prohibit calculators completely. ClipSAT trains mental estimation, fraction shortcuts, and Quantitative Comparison strategies without a calculator across 9 bilingual chapters and 1,900 verified items.',
-          ar: 'لا، يُمنع استخدام الآلة الحاسبة تمامًا في اختبار القدرات العامة (الورقي والمحوسب). يدرّبك ClipSAT على التقدير الذهني واختصارات الكسور والمقارنات الكمية بدون حاسبة عبر 9 فصول ثنائية اللغة و1,900 سؤال موثق.'
+          en: `No. Both the paper-based and computer-based (CBT) GAT Qudrat exams prohibit calculators completely. ClipSAT trains mental estimation, fraction shortcuts, and Quantitative Comparison strategies without a calculator across ${qCh} bilingual chapters and ${qQ} verified items.`,
+          ar: `لا، يُمنع استخدام الآلة الحاسبة تمامًا في اختبار القدرات العامة (الورقي والمحوسب). يدرّبك ClipSAT على التقدير الذهني واختصارات الكسور والمقارنات الكمية بدون حاسبة عبر ${qCh} فصول ثنائية اللغة و${qQ} سؤال موثق.`
         }
       },
       {
@@ -19,8 +33,8 @@ module.exports = function () {
           ar: 'كم عدد الأسئلة وأوراق العمل ونماذج الاختبارات المحوسبة المتاحة مجانًا في مسار القدرات؟'
         },
         a: {
-          en: 'All 9 interactive chapters, 11 live canvas explorers, 1,900 adaptive bank questions, 7 preparation books, and 40 full-length timed CBT mock exams (including Quantitative Comparison drills) are 100% free with zero paywalls.',
-          ar: 'جميع الفصول التسعة التفاعلية، و11 مستكشفًا بصريًا، و1,900 سؤال موثق، و7 كتب تدريبية، و40 نموذج اختبار محاكي كامل (CBT) متاحة مجانًا بالكامل.'
+          en: `All ${qCh} interactive chapters, ${qExp} live canvas explorers, ${qQ} adaptive bank questions, 7 preparation books, and full timed CBT mock exams (including 40s/Q pacing and Quantitative Comparison drills) are free forever with zero curriculum paywalls.`,
+          ar: `جميع الفصول الـ ${qCh} التفاعلية، و${qExp} مستكشفًا بصريًا، و${qQ} سؤال موثق، و7 كتب تدريبية، ونماذج الاختبارات المحاكية (CBT) متاحة مجانًا للأبد دون أي حجب للمنهج.`
         }
       },
       {
@@ -51,8 +65,8 @@ module.exports = function () {
           ar: 'هل تتوفر كتب التحصيلي PDF ونماذج المحاكاة المحوسبة مجانًا؟'
         },
         a: {
-          en: 'Yes. Students can practice 2,000 verified bilingual Math items, download 4 structured preparation books plus topic worksheets and answer keys, and sit timed CBT papers directly in their browser or offline in the Android app.',
-          ar: 'نعم، تتوفر 2,000 مسألة موثقة باللغتين، و4 كتب تحضيرية قابلة للطباعة مع أوراق عمل ومفاتيح حلول، ونماذج محاكاة موقوتة مجانًا في الموقع والتطبيق.'
+          en: `Yes. Students can practice ${tQ} verified bilingual Math items across ${tCh} chapters, download 4 structured preparation books plus topic worksheets and answer keys, and sit timed CBT papers directly in their browser or offline in the Android app.`,
+          ar: `نعم، تتوفر ${tQ} مسألة موثقة باللغتين عبر ${tCh} فصول، و4 كتب تحضيرية قابلة للطباعة مع أوراق عمل ومفاتيح حلول، ونماذج محاكاة موقوتة مجانًا في الموقع والتطبيق.`
         }
       },
       {
@@ -83,8 +97,8 @@ module.exports = function () {
           ar: 'كم عدد أسئلة Digital SAT وكتب التدريب المتاحة في ClipSAT؟'
         },
         a: {
-          en: 'ClipSAT includes 11 comprehensive chapters, 18 live explorers, 1,605 adaptive chapter bank questions, 2,095 tiered Easy/Medium/Hard & Desmos SAT Suite CBT items (3,700 total items), and printable PDF/Word course packs — all free.',
-          ar: 'يضم المسار 11 فصلًا، و18 مستكشفًا تفاعليًا، و1,605 أسئلة في البنك التكيفي، إضافة إلى 2,095 سؤالًا متدرج الصعوبة وتكتيكات Desmos، وحزم كتب PDF قابلة للطباعة مجانًا.'
+          en: `ClipSAT includes ${sCh} comprehensive chapters, 18 live explorers, ${sQ} adaptive chapter bank questions, 2,095 tiered Easy/Medium/Hard & Desmos SAT Suite CBT items, and printable PDF/Word course packs — free forever.`,
+          ar: `يضم المسار ${sCh} فصلًا، و18 مستكشفًا تفاعليًا، و${sQ} سؤالًا في البنك التكيفي، إضافة إلى 2,095 سؤالًا متدرج الصعوبة وتكتيكات Desmos، وحزم كتب PDF قابلة للطباعة مجانًا.`
         }
       },
       {
@@ -115,8 +129,8 @@ module.exports = function () {
           ar: 'كم عدد أوراق العمل ونماذج الاختبارات المتوفرة لـ IGCSE 0580؟'
         },
         a: {
-          en: 'The IGCSE 0580 library ships 10 topical worksheets with worked answer keys alongside 120 full-length printable exam papers and past-paper calibrated CBT simulator modes (130 downloadable items total).',
-          ar: 'تحتوي مكتبة IGCSE 0580 على 10 أوراق عمل موضوعية بمفاتيح الحل إلى جانب 120 نموذج اختبار كامل للطباعة والمحاكاة الإلكترونية (130 عنصرًا للتحميل).'
+          en: `The IGCSE 0580 library ships ${iWs} topical worksheets with worked answer keys alongside ${iEx} Cambridge 0580 Core & Extended printable exam papers and CBT simulator modes (${iTot} downloadable items total).`,
+          ar: `تحتوي مكتبة IGCSE 0580 على ${iWs} أوراق عمل موضوعية بمفاتيح الحل إلى جانب ${iEx} نموذج اختبار كامبريدج 0580 للطباعة والمحاكاة الإلكترونية (${iTot} عنصرًا للتحميل).`
         }
       },
       {

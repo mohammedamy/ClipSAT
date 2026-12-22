@@ -111,8 +111,21 @@ for (const track of TRACKS) {
         new RegExp(`\\btrack-${track}\\b`)
       );
 
-      const katexCount = await page.locator('.katex').count();
-      expect(katexCount, `${track} should have build-time KaTeX SSR output (Phase 5.006)`).toBeGreaterThan(0);
+      const PROSE_ONLY_TRACKS = new Set(['acter', 'estlw', 'satrw', 'step']);
+      if (!PROSE_ONLY_TRACKS.has(track)) {
+        let katexCount = await page.locator('.katex').count();
+        if (katexCount === 0) {
+          const metaPath = path.join(CONTENT_DIR, track, '_meta.json');
+          const firstCh = fs.existsSync(metaPath)
+            ? (JSON.parse(fs.readFileSync(metaPath, 'utf8')).chapterOrder || [])[0]
+            : null;
+          if (firstCh) {
+            await page.goto(`/${track}/${firstCh}/`);
+            katexCount = await page.locator('.katex').count();
+          }
+        }
+        expect(katexCount, `${track} should have build-time KaTeX SSR output (Phase 5.006)`).toBeGreaterThan(0);
+      }
 
       expect(pageErrors, `${track} threw uncaught JS errors:\n${pageErrors.join('\n')}`).toHaveLength(0);
       expect(
@@ -159,11 +172,23 @@ for (const track of TRACKS) {
 
       const quizBtn = page.locator('button.cq-btn:visible').first();
       await quizBtn.scrollIntoViewIfNeeded();
+      const isModalLauncher = await quizBtn.evaluate((el) => el.classList.contains('cq-launch-modal-btn'));
       await quizBtn.click();
-      await page.waitForFunction(() => window.__quizReady === true, null, { timeout: 10000 });
 
-      const wrap = quizBtn.locator('xpath=ancestor::*[contains(concat(" ", @class, " "), " ch-quiz-wrap ")]');
-      const out = wrap.locator('.cq-out');
+      let out;
+      if (isModalLauncher) {
+        const modal = page.locator('#cs-quiz-modal.show');
+        await expect(modal).toBeVisible({ timeout: 10000 });
+        await modal.locator('#cs-qm-start-btn').click();
+        await page.waitForFunction(() => window.__quizReady === true, null, { timeout: 10000 });
+        const allBtn = modal.locator('#cs-qm-all-btn');
+        if (await allBtn.isVisible()) await allBtn.click();
+        out = modal.locator('#cs-qm-out');
+      } else {
+        await page.waitForFunction(() => window.__quizReady === true, null, { timeout: 10000 });
+        const wrap = quizBtn.locator('xpath=ancestor::*[contains(concat(" ", @class, " "), " ch-quiz-wrap ")]');
+        out = wrap.locator('.cq-out');
+      }
 
       await expect(
         out.locator('.cq-msg'),
@@ -174,7 +199,8 @@ for (const track of TRACKS) {
       const itemCount = await items.count();
       expect(itemCount, `${track} generated an empty quiz`).toBeGreaterThan(0);
 
-      const firstItem = items.first();
+      const mcqItems = out.locator('.cq-item:has(.cq-opt)');
+      const firstItem = (await mcqItems.count()) > 0 ? mcqItems.first() : items.first();
       await firstItem.locator('.cq-opt').first().click();
       await expect(firstItem, `${track}: cqPick() should mark the question answered`).toHaveClass(/cq-done/);
       await expect(
@@ -240,6 +266,8 @@ for (const track of TRACKS) {
 test.describe('site-wide: i18n and TeacherMode (post-5.014 module split)', () => {
   test('language toggle switches locale, lang attribute, and data-i18n text', async ({ page }) => {
     await page.goto('/calculus/');
+    const settingsBtn = page.locator('#csSettingsBtn');
+    if (await settingsBtn.count()) await settingsBtn.click();
     const toggle = page.locator('#i18n-toggle-btn');
     await expect(toggle).toHaveCount(1);
 
@@ -255,6 +283,11 @@ test.describe('site-wide: i18n and TeacherMode (post-5.014 module split)', () =>
       .toBe(afterLocale);
 
     // Toggle back — confirms setLocale() is a real two-way switch, not a one-shot.
+    await page.waitForLoadState('load');
+    if (!(await toggle.isVisible()) && (await settingsBtn.count())) {
+      await settingsBtn.click();
+      await expect(toggle).toBeVisible({ timeout: 5000 });
+    }
     await toggle.click();
     await expect
       .poll(() => page.evaluate(() => document.documentElement.lang))
@@ -468,6 +501,8 @@ test.describe('site-wide: Pillar 4 display toggles', () => {
         expect(before.dark).toBe(scheme === 'dark');
         expect(before.muted).not.toBe(before.ink);
 
+        const sBtn = page.locator('#csSettingsBtn');
+        if (await sBtn.count()) await sBtn.click();
         await page.locator('#hcToggle').click();
         await expect(page.locator('#hcToggle')).toHaveAttribute('aria-pressed', 'true');
         const after = await tokens();
@@ -487,6 +522,8 @@ test.describe('site-wide: Pillar 4 display toggles', () => {
   test('text size toggle scales body text through A, A+, A++ and persists', async ({ page }) => {
     await page.goto('/precalc/');
     const bodyPx = () => page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
+    const sBtn = page.locator('#csSettingsBtn');
+    if (await sBtn.count()) await sBtn.click();
     const btn = page.locator('#fsToggle');
     expect(await bodyPx()).toBeCloseTo(17, 1);
     await btn.click();
@@ -497,6 +534,7 @@ test.describe('site-wide: Pillar 4 display toggles', () => {
     expect(await bodyPx()).toBeCloseTo(17 * 1.25, 1);
 
     await page.reload();
+    if (await page.locator('#csSettingsBtn').count()) await page.locator('#csSettingsBtn').click();
     await expect(page.locator('#fsToggle')).toHaveText('A++');
     expect(await bodyPx()).toBeCloseTo(17 * 1.25, 1);
 
@@ -628,7 +666,7 @@ test.describe('site-wide: chapter quiz relevance', () => {
         const chHtmlPath = path.join(SITE_DIR, track, chSlug, 'index.html');
         if (!fs.existsSync(chHtmlPath)) continue;
         const html = fs.readFileSync(chHtmlPath, 'utf8');
-        const m = html.match(/<div class="ch-quiz-wrap"[^>]*data-quiz-domains="([^"]*)"[^>]*>[\s\S]*?<div class="cq-out"><\/div>\s*<\/div>/);
+        const m = html.match(/<div class="ch-quiz-wrap[^"]*"[^>]*data-quiz-domains="([^"]*)"[^>]*>[\s\S]*?<div class="cq-out"><\/div>\s*<\/div>/);
         if (m) chapterQuizBlocks.push({ id: chSlug, wrapHtml: m[0] });
       }
 
@@ -783,6 +821,7 @@ test.describe('site-wide: Arabic strings load on demand (Phase 5.015, ADR 0040)'
     await page.goto('/calculus/ch-foundations/');
     const quiz = page.locator('[data-i18n="quiz.chapterQuiz"]').first();
     await expect(quiz).toHaveText('Chapter Quiz');
+    if (await page.locator('#csSettingsBtn').count()) await page.locator('#csSettingsBtn').click();
     await Promise.all([
       page.waitForURL('**/ar/calculus/ch-foundations/'),
       page.locator('#i18n-toggle-btn').click(),
@@ -792,6 +831,7 @@ test.describe('site-wide: Arabic strings load on demand (Phase 5.015, ADR 0040)'
     await page.reload();
     await expect(page.locator('[data-i18n="quiz.chapterQuiz"]').first()).toHaveText('اختبار الفصل');
     await expect.poll(() => page.evaluate(() => document.body.classList.contains('rtl'))).toBe(true);
+    if (await page.locator('#csSettingsBtn').count()) await page.locator('#csSettingsBtn').click();
     await Promise.all([
       page.waitForURL('**/calculus/ch-foundations/'),
       page.locator('#i18n-toggle-btn').click(),

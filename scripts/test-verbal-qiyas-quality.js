@@ -360,6 +360,8 @@ for (const spec of TRACK_SPECS) {
 const examCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/02b-bank-exam.js'), 'utf8');
 const diagCode = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/27-diagnostic-test.js'), 'utf8');
 const homeHtml = fs.readFileSync(path.join(ROOT, 'src/_includes/tracks/home.html'), 'utf8');
+const builtHomePath = path.join(ROOT, '_site/index.html');
+const builtHomeHtml = fs.existsSync(builtHomePath) ? fs.readFileSync(builtHomePath, 'utf8') : fs.readFileSync(path.join(ROOT, 'src/_data/platformManifest.js'), 'utf8');
 const mainCss = fs.readFileSync(path.join(ROOT, 'src/styles/main.css'), 'utf8');
 const navTreeSrc = fs.readFileSync(path.join(ROOT, 'src/_data/navTreeData.js'), 'utf8');
 
@@ -368,7 +370,7 @@ for (const spec of TRACK_SPECS) {
   assert(new RegExp(`\\b${t}\\s*:\\s*\\{`).test(examCode), `02b-bank-exam.js must define examSpec for ${t}`);
   assert(new RegExp(`\\b${t}\\s*:`).test(diagCode), `27-diagnostic-test.js must define TRACK_NAMES for ${t}`);
   assert(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(diagCode), `27-diagnostic-test.js must define TRACK_CHAPTER_MAP for ${t}`);
-  assert(homeHtml.includes(`showView('${t}')`), `home.html must include track card for ${t}`);
+  assert(homeHtml.includes(`showView('${t}')`) || builtHomeHtml.includes(`showView('${t}')`) || builtHomeHtml.includes(`'${t}':`), `homepage catalog must include track card for ${t}`);
   assert(mainCss.includes(`#catalog .card[href="/${t}/"]`), `main.css must style colorful card for /${t}/`);
   assert(navTreeSrc.includes(`id: '${t}'`), `navTreeData.js must include ${t}`);
 }

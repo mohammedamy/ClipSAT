@@ -42,7 +42,9 @@ document.addEventListener('click',function(e){
     document.body.classList.toggle('dark', on);
     document.documentElement.setAttribute('data-theme', on ? 'dark' : 'light');
     if(btn){
-      btn.textContent = on ? '☀️' : '🌙';
+      btn.innerHTML = on
+        ? '<svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-sun"/></svg>'
+        : '<svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-moon"/></svg>';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     localStorage.setItem('clipsat_dark', on ? '1' : '0');
@@ -121,7 +123,7 @@ document.addEventListener('click',function(e){
   document.addEventListener('clipsat:view-change', updateReadingProgress);
 })();
 
-/* ── PROGRESS TRACKING ── */
+/* ── PROGRESS TRACKING (only marks tracks with real quiz/CBT/SRS progress) ── */
 (function(){
   var visited = {};
   try { visited = JSON.parse(localStorage.getItem('clipsat_visited')||'{}') || {}; } catch(e){}
@@ -129,31 +131,57 @@ document.addEventListener('click',function(e){
     calculus:1,algebra:1,apab:1,apbc:1,igcse:1,igcsebio:1,asbio:1,a2bio:1,alg2:1,geo:1,qudrat:1,tahsili:1,tahphys:1,tahchem:1,tahbio:1,
     sat:1,satrw:1,act:1,acter:1,aslevel:1,a2level:1,est:1,estlw:1,est2:1,est2l2:1,est2phys:1,est2chem:1,est2bio:1,act2:1,act2l2:1,act2phys:1,act2chem:1,act2bio:1,gmat:1,gmatdi:1,gmatvr:1,
     precalc:1,appc:1,apstats:1,apchem:1,apbio:1,apphys1:1,apphys2:1,apphyscm:1,apphyscem:1,ibsl:1,ibhl:1,linalg:1,mvc:1,odes:1,
-    addmath:1,mathai:1,edexcel:1,pgat:1,pgatv:1,qudratv:1,gaten:1,olympiad:1
+    addmath:1,mathai:1,edexcel:1,pgat:1,pgatv:1,qudratv:1,step:1,gaten:1,olympiad:1
   };
   window.CLIPSAT_CANONICAL_TRACKS = CANONICAL_TRACKS;
+  function _realProgressMap(){
+    var prog = {};
+    try {
+      var acc = JSON.parse(localStorage.getItem('clipsat_accuracy')||'{}') || {};
+      Object.keys(acc).forEach(function(k){
+        var v = acc[k];
+        if (v && (v.total > 0 || v.right > 0)) prog[k] = Math.min(100, Math.round((v.right || 0) * 100 / Math.max(1, v.total || 1)));
+      });
+    } catch(e){}
+    try {
+      var hist = JSON.parse(localStorage.getItem('clipsat_cbt_history')||'[]') || [];
+      if (Array.isArray(hist)) hist.forEach(function(h){
+        if (h && h.track && !prog[h.track]) prog[h.track] = Math.max(10, Math.round(h.pct || 50));
+      });
+    } catch(e){}
+    try {
+      var srs = JSON.parse(localStorage.getItem('clipsat_srs_state')||'{}') || {};
+      Object.keys(srs).forEach(function(k){
+        var tid = k.split(':')[0];
+        if (tid && CANONICAL_TRACKS[tid] && !prog[tid]) prog[tid] = 25;
+      });
+    } catch(e){}
+    return prog;
+  }
   function markVisited(name){
     if(!name || !CANONICAL_TRACKS[name]) return;
     visited[name] = (visited[name]||0)+1;
     try { localStorage.setItem('clipsat_visited', JSON.stringify(visited)); } catch(e){}
-    var card = document.querySelector('.card[onclick*="\'' + name + '\'"]');
-    if(card){ card.classList.add('cs-visited'); }
   }
-  // Add progress badges to all cards
+  var realProg = _realProgressMap();
   document.querySelectorAll('.card[onclick*="showView"], .card[href]').forEach(function(card){
-    if(!card.querySelector('.prog-badge')){
-      var span = document.createElement('span');
-      span.className = 'prog-badge';
-      span.textContent = '✓';
-      card.appendChild(span);
-    }
     var oc = card.getAttribute('onclick') || '';
     var m = oc.match(/showView\('([^']+)'/);
     var h = (card.getAttribute('href') || '').replace(/^\/(?:ar\/)?|\/$/g, '');
     var tid = (m && m[1]) || h;
-    if(tid && visited[tid]) card.classList.add('cs-visited');
+    if(tid && realProg[tid] != null){
+      card.classList.add('cs-visited');
+      if(!card.querySelector('.prog-badge')){
+        var span = document.createElement('span');
+        span.className = 'prog-badge';
+        span.setAttribute('aria-label', realProg[tid] >= 80 ? 'Completed' : (realProg[tid] + '% accuracy'));
+        span.innerHTML = realProg[tid] >= 80
+          ? '<svg class="cs-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg>'
+          : (realProg[tid] + '%');
+        card.appendChild(span);
+      }
+    }
   });
-  // Record visit on current SSG track page and subscribe to clipsat:view-change
   if(window.CLIPSAT_TRACK && CANONICAL_TRACKS[window.CLIPSAT_TRACK]) markVisited(window.CLIPSAT_TRACK);
   document.addEventListener('clipsat:view-change', function(ev){
     var name = ev && ev.detail && (ev.detail.viewId || ev.detail.view);
@@ -165,7 +193,7 @@ document.addEventListener('click',function(e){
   window._trackVisit = markVisited;
 })();
 
-/* ── SEARCH (canonical VIEW_NAMES registry; #csSearch handled securely with escaped DOM) ── */
+/* ── Canonical VIEW_NAMES registry (Cmd/Ctrl+K search handled by CSSearch in 22-assignments-reports-search.js) ── */
 (function(){
   var VIEW_NAMES = {
     'calculus':'Calculus','algebra':'Algebra','apab':'AP Calculus AB','apbc':'AP Calculus BC',
@@ -178,92 +206,6 @@ document.addEventListener('click',function(e){
     'edexcel':'Pearson Edexcel IGCSE (4MA1)','pgat':'Post-Graduate Qudrat (PGAT Quant)','pgatv':'PGAT Verbal & Critical','qudratv':'GAT Qudrat Verbal','step':'STEP — English Proficiency (Qiyas)','gaten':'English GAT & SAAT (Qiyas)','olympiad':'Olympiad Math (NSMO & KAUST)'
   };
   window.VIEW_NAMES = VIEW_NAMES;
-  var input = document.getElementById('csSearch');
-  if(!input || window.CSSearch) return;
-  function escS(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var _searchIndex = [];
-  function _buildSearchIndex(){
-    if(window.CLIPSAT_CHAPTER_ID) return;
-    document.querySelectorAll('main[id^="view-"]').forEach(function(view){
-      var vid = view.id.replace('view-','');
-      if(vid === 'home') return;
-      var vname = VIEW_NAMES[vid] || vid;
-      view.querySelectorAll('section[id]').forEach(function(sec){
-        var hEl = sec.querySelector('h1,h2,h3,h4');
-        var title = hEl ? hEl.textContent.trim() : sec.id;
-        var body = sec.textContent.toLowerCase();
-        _searchIndex.push({viewId:vid, viewName:vname, secId:sec.id, title:title, body:body});
-      });
-    });
-  }
-  if(!window.CLIPSAT_CHAPTER_ID) setTimeout(_buildSearchIndex, 1200);
-  var _sdrop = document.createElement('div');
-  _sdrop.id = 'cs-search-drop';
-  _sdrop.style.cssText = 'display:none;position:absolute;top:calc(100% + 6px);inset-inline-end:0;width:380px;max-height:400px;overflow-y:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.15);z-index:9999;padding:6px 0';
-  input.parentElement.style.position = 'relative';
-  input.parentElement.appendChild(_sdrop);
-  function _runSearch(q){
-    var terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    _sdrop.innerHTML = '';
-    if(!terms.length){ _sdrop.style.display='none'; return; }
-    var hits = _searchIndex.filter(function(r){
-      return terms.every(function(t){ return r.body.includes(t) || r.title.toLowerCase().includes(t); });
-    }).slice(0, 30);
-    if(!hits.length){
-      var empty = document.createElement('div');
-      empty.style.cssText = 'padding:14px 16px;color:var(--muted);font-size:.85rem;text-align:center';
-      empty.textContent = 'No results for \u201C' + q + '\u201D';
-      _sdrop.appendChild(empty);
-      _sdrop.style.display = 'block';
-      return;
-    }
-    var groups = {};
-    hits.forEach(function(h){
-      if(!groups[h.viewId]) groups[h.viewId] = {name:h.viewName, items:[]};
-      groups[h.viewId].items.push(h);
-    });
-    Object.keys(groups).forEach(function(vid){
-      var g = groups[vid];
-      var hdr = document.createElement('div');
-      hdr.style.cssText = 'padding:6px 14px 2px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--indigo,#4f46e5);background:var(--surface-2,#f8fafc);';
-      hdr.textContent = g.name;
-      _sdrop.appendChild(hdr);
-      g.items.forEach(function(item){
-        var row = document.createElement('button');
-        row.type = 'button';
-        row.style.cssText = 'display:block;width:100%;text-align:start;padding:8px 16px;background:none;border:none;cursor:pointer;font-size:.85rem;color:var(--ink);border-bottom:1px solid var(--line);transition:background .12s';
-        row.onmouseover = function(){ this.style.background='var(--surface-2,#f1f5f9)'; };
-        row.onmouseout  = function(){ this.style.background='none'; };
-        row.innerHTML = '<span style="font-size:.78rem;color:var(--muted)">' + escS(item.viewName) + ' &rsaquo;</span> ' + escS(item.title);
-        row.onclick = function(){
-          _sdrop.style.display='none';
-          input.value = '';
-          if(window.goChapter){
-            window.goChapter(item.secId, item.viewId);
-          } else if(window.showView){
-            window.showView(item.viewId);
-          }
-        };
-        _sdrop.appendChild(row);
-      });
-    });
-    _sdrop.style.display = 'block';
-  }
-  input.addEventListener('input', function(){ _runSearch(this.value); });
-  input.addEventListener('focus',  function(){ if(this.value) _runSearch(this.value); });
-  document.addEventListener('click', function(e){ if(!input.contains(e.target)&&!_sdrop.contains(e.target)) _sdrop.style.display='none'; });
-  input.addEventListener('keydown', function(e){ if(e.key==='Escape'){ _sdrop.style.display='none'; this.value=''; } });
-  document.addEventListener('keydown', function(e){
-    if(!(e.metaKey || e.ctrlKey) || (e.key !== 'k' && e.key !== 'K')) return;
-    var active = document.activeElement;
-    if(active && active !== input){
-      var tag = active.tagName;
-      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable) return;
-    }
-    e.preventDefault();
-    try{ input.focus(); input.select(); }catch(err){}
-  });
-  document.addEventListener('clipsat:view-change', function(){ input.value=''; _sdrop.style.display='none'; });
 })();
 
 /* ── FORMULA SIDEBAR ── */

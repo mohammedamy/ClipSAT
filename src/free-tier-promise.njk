@@ -5,7 +5,8 @@ permalink: free-tier-promise.html
 canonicalPath: "/free-tier-promise.html"
 enAltPath: "/free-tier-promise.html"
 title: "The Free-Tier Promise — ClipSAT"
-description: "ClipSAT's Free-Tier Promise — a public, dated commitment that all 55 curriculum tracks, 506 chapters, 663 interactive explorers, mock exams, and flashcards stay free forever."
+eleventyComputed:
+  description: "ClipSAT's Free-Tier Promise — core curriculum free forever across all {{ platformManifest.totalTracks }} curriculum tracks, {{ platformManifest.totalChapters }} chapters, {{ platformManifest.totalExplorers }} interactive explorers, mock exams, and flashcards."
 isRtl: false
 ---
 {% import "partials/_bilingual.njk" as bl with context %}
@@ -43,7 +44,7 @@ isRtl: false
 <main class="ft-page view active" id="view-free-tier-promise">
   <h1 class="ft-title">{{ bl.text({"en": "The Free-Tier Promise", "ar": "وعد النسخة المجانية الدائمة"}) }}</h1>
   <p class="ft-subtitle">{{ bl.text({"en": "A public, dated commitment guaranteeing that core mathematics education on ClipSAT remains free forever.", "ar": "التزام علني مؤرَّخ يضمن بقاء المحتوى التعليمي الأساسي في ClipSAT مجانيًا للأبد."}) }}</p>
-  <p class="ft-updated">{{ bl.text({"en": "v2.1 · Updated December 2026 · Aligned with /pricing/", "ar": "الإصدار 2.1 · محدَّث في ديسمبر 2026 · متوافق مع صفحة التسعير"}) }}</p>
+  <p class="ft-updated">{{ bl.text({"en": "v2.2 · Updated " + platformManifest.lastUpdatedEn + " · Aligned with Terms of Service §2 & /pricing/", "ar": "الإصدار 2.2 · محدَّث في " + platformManifest.lastUpdatedAr + " · متوافق مع شروط الخدمة §2 وصفحة التسعير"}) }}</p>
 
   <div class="ft-thesis">
     <span class="ft-label">{{ bl.text({"en": "The commitment", "ar": "الالتزام"}) }}</span>
@@ -56,7 +57,7 @@ isRtl: false
     <ul class="ft-list free">
       <li><span class="ft-icon">✓</span><div>
         <b>{{ bl.text({"en": "Every chapter, proof, and derivation across all " + tracksManifest.totalTracks + " tracks (" + tracksManifest.totalChapters + " chapters)", "ar": "كل فصل وبرهان واشتقاق عبر جميع المسارات الـ " + tracksManifest.totalTracks + " (" + tracksManifest.totalChapters + " فصلًا)"}) }}</b>
-        <span>{{ bl.text({"en": "Digital SAT Math & R&W, ACT & English/Reading, ACT II (L1, L2, Physics, Chemistry, Biology), GMAT Focus (QR, DI, VR), EST I & II (Math, Literacy, L1, L2, Physics, Chemistry, Biology), GAT Qudrat (Quant & Verbal), SAAT Tahsili (Math, Physics, Chemistry, Biology), Post-Graduate Qudrat (PGAT Quant & Verbal), GAT-EN/SAAT-EN, Cambridge IGCSE/AS/A2/AddMath, Edexcel 4MA1/4XMA1/4MB1/4PM1, IB Math AA & AI (SL/HL) + MYP, AP Calculus AB/BC, AP Precalculus, AP Statistics, Core Math, University Math (Linear Algebra, MVC, ODEs, Math for AI), and Olympiad (NSMO & KAUST).", "ar": "جميع المسارات الوطنية والدولية والجامعية والأولمبية الـ " + tracksManifest.totalTracks + " كاملة دون أي حجب."}) }}</span>
+        <span>{{ bl.text({"en": "Digital SAT Math & R&W, ACT & English/Reading, ACT II (L1, L2, Physics, Chemistry, Biology), GMAT Focus (QR, DI, VR), EST I & II (Math, Literacy, L1, L2, Physics, Chemistry, Biology), GAT Qudrat (Quant & Verbal), SAAT Tahsili (Math, Physics, Chemistry, Biology), Post-Graduate Qudrat (PGAT Quant & Verbal), GAT-EN/SAAT-EN, Qiyas STEP, Cambridge IGCSE 0580 & Biology 0610, AS/A2 Math 9709 & Biology 9700, AddMath 0606, Edexcel 4MA1/4XMA1/4MB1/4PM1, IB Math AA & AI (SL/HL) + MYP, AP Calculus AB/BC, AP Precalculus, AP Statistics, AP Sciences (Chem, Bio, Physics 1, 2, C: Mech & E&M), Core Math, University Math (Linear Algebra, MVC, ODEs, Math for AI), and Olympiad (NSMO & KAUST).", "ar": "جميع المسارات الوطنية والدولية والجامعية والأولمبية الـ " + platformManifest.totalTracks + " كاملة دون أي حجب."}) }}</span>
       </div></li>
       <li><span class="ft-icon">✓</span><div>
         <b>{{ bl.text({"en": "All " + tracksManifest.totalExplorers + " interactive explorers, Mock CBT exams, Adaptive Diagnostics & SM-2 Flashcards", "ar": "جميع الأدوات الرسومية التفاعلية (" + tracksManifest.totalExplorers + ")، واختبارات المحاكاة، والتشخيص التكيّفي، وبطاقات التكرار المتباعد SM-2"}) }}</b>
@@ -70,15 +71,15 @@ isRtl: false
   </div>
 
   <div class="ft-section">
-    <h2 class="ft-h2">{{ bl.text({"en": "Optional ClipSAT Plus — Higher Cloud AI Capacity", "ar": "اشتراك ClipSAT Plus الاختياري — سعة يومية مضاعفة للمعلّم الذكي"}) }}</h2>
+    <h2 class="ft-h2">{{ bl.text({"en": "Optional ClipSAT Plus — Cloud Sync & 200 Daily AI Tutor Credits", "ar": "اشتراك ClipSAT Plus الاختياري — مزامنة سحابية و200 رصيد يومي للمعلّم الذكي"}) }}</h2>
     <div class="ft-pricing">
       <div class="ft-pricing-row">
-        <div class="ft-pricing-num">{{ bl.text({"en": "30 days", "ar": "30 يومًا"}) }}</div>
-        <div><b>{{ bl.text({"en": "Free trial of ClipSAT Plus", "ar": "تجربة مجانية لـ ClipSAT Plus"}) }}</b><span>{{ bl.text({"en": "Try expanded AI Tutor capacity risk-free; cancel anytime.", "ar": "جرّب السعة الموسّعة للمعلّم الذكي مجانًا مع إمكانية الإلغاء في أي وقت."}) }}</span></div>
+        <div class="ft-pricing-num">{{ bl.text({"en": "14 days", "ar": "14 يومًا"}) }}</div>
+        <div><b>{{ bl.text({"en": "14-Day Money-Back Guarantee (Terms §2)", "ar": "ضمان استرداد كامل خلال 14 يومًا (شروط الخدمة §2)"}) }}</b><span>{{ bl.text({"en": "Cancel anytime; full refund within 14 days of initial purchase or renewal via support@clipsat.org.", "ar": "إلغاء في أي وقت مع استرداد كامل خلال 14 يومًا من الاشتراك أو التجديد عبر support@clipsat.org."}) }}</span></div>
       </div>
       <div class="ft-pricing-row">
         <div class="ft-pricing-num">75 SAR<span class="ft-pricing-unit">{{ bl.text({"en": "/year (or 15 SAR/mo)", "ar": "/سنويًا (أو 15 ر.س/شهريًا)"}) }}</span></div>
-        <div><b>{{ bl.text({"en": "10× Daily AI Tutor Quota (200 credits/day)", "ar": "10 أضعاف الرصيد اليومي للمعلّم الذكي (200 رصيد/يوم)"}) }}</b><span>{{ bl.text({"en": "200 text questions or 100 photo/PDF solves per day + priority cloud voice synthesis. See /pricing/ for details.", "ar": "200 سؤال نصي أو 100 سؤال بالصور/PDF يوميًا مع أولوية النطق الصوتي السحابي. راجع صفحة الأسعار للتفاصيل."}) }}</span></div>
+        <div><b>{{ bl.text({"en": "Cloud Sync & 10× Daily AI Tutor Credits (200 credits/day)", "ar": "مزامنة سحابية و10 أضعاف الرصيد اليومي للمعلّم الذكي (200 رصيد/يوم)"}) }}</b><span>{{ bl.text({"en": "Cross-device cloud sync, SM-2 flashcard sync, and 200 daily AI Tutor credits (200 text questions or 100 photo/PDF solves per day). See /pricing/ and /terms/ for details.", "ar": "مزامنة سحابية عبر الأجهزة وجدولة SM-2 و200 رصيد يومي للمعلّم الذكي (200 سؤال نصي أو 100 صورة/PDF يوميًا). راجع صفحة الأسعار والشروط للتفاصيل."}) }}</span></div>
       </div>
     </div>
   </div>

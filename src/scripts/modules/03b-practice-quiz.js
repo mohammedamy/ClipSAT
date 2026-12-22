@@ -31,7 +31,6 @@ window.launchPracticeQuiz = function(mistake){
   ov.id = 'pq-overlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99600;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
   ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:32px 28px;max-width:560px;width:90%;text-align:center">'
-    + '<div style="font-size:2rem;margin-bottom:12px">&#129504;</div>'
     + '<h3 style="color:var(--indigo);margin:0 0 8px">Generating Practice Quiz&hellip;</h3>'
     + '<p style="color:var(--muted);font-size:.88rem">Creating 5 questions on the same trick</p>'
     + '<div style="margin-top:16px;height:4px;background:var(--line);border-radius:4px;overflow:hidden">'
@@ -78,16 +77,15 @@ window.launchPracticeQuiz = function(mistake){
     var msg = err.message || String(err);
     var hint, extraBtn = '';
     if(msg.indexOf('NOT_SIGNED_IN') > -1){
-      hint = '🔒 Sign in to generate a practice quiz — it\'s free and takes 10 seconds.';
+      hint = 'Sign in to generate a practice quiz — it\'s free and takes 10 seconds.';
       extraBtn = '<button onclick="document.getElementById(\'pq-overlay\').remove();window.openCloudAuthModal&&window.openCloudAuthModal()" '
-        + 'style="padding:8px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;cursor:pointer">☁️ Sign in</button>';
+        + 'style="padding:8px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;cursor:pointer">Sign in</button>';
     } else if(msg.indexOf('429') > -1 || msg.indexOf('limit reached') > -1){
-      hint = '⏳ Daily AI limit reached (20 credits per day; a photo/PDF costs 2). Please try again tomorrow, or review your previous mistakes!';
+      hint = 'Daily AI limit reached (20 credits per day; a photo/PDF costs 2). Please try again tomorrow, or review your previous mistakes!';
     } else {
       hint = 'Could not generate quiz. ' + escHtml(msg);
     }
     ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:28px;max-width:480px;width:90%;text-align:center">'
-      + '<div style="font-size:2rem;margin-bottom:8px">&#9888;&#65039;</div>'
       + '<p style="color:var(--ink);font-size:.9rem">'+hint+'</p>'
       + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">'
       + extraBtn
@@ -164,7 +162,7 @@ function showPracticeQuiz(ov, questions, origMistake){
         : '';
       ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:24px 28px;max-width:580px;width:90%;margin:auto;position:relative" dir="' + (_isArUI ? 'rtl' : 'ltr') + '">'
       + '<div style="position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:6px">'
-      + '<button type="button" id="pq-open-cbt-btn" class="cs-open-cbt-btn" style="padding:4px 10px;font-size:.74rem">💻 ' + (_isArUI ? 'CBT' : 'CBT Mode') + '</button>'
+      + '<button type="button" id="pq-open-cbt-btn" class="cs-open-cbt-btn" style="padding:4px 10px;font-size:.74rem">' + (_isArUI ? 'CBT' : 'CBT Mode') + '</button>'
       + '<button onclick="document.getElementById(\'pq-overlay\').remove()" style="background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:4px" title="Close">&times;</button>'
       + '</div>'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-inline-end:110px">'
@@ -250,12 +248,17 @@ function showPracticeQuiz(ov, questions, origMistake){
     var _arLetters = { A: 'أ', B: 'ب', C: 'ج', D: 'د', E: 'هـ' };
     var _dispAns = _isArFB ? (_arLetters[correct] || correct) : correct;
     var fb = document.getElementById('pq-feedback');
-    if(fb) fb.innerHTML = (isRight
-      ? ('<span style="color:#16a34a;font-weight:700">&#x2713; ' + (_isArFB ? 'إجابة صحيحة!' : 'Correct!') + '</span>')
-      : ('<span style="color:#dc2626;font-weight:700">&#x2717; ' + (_isArFB ? ('الإجابة الصحيحة هي ' + _dispAns) : ('Answer is ' + _dispAns)) + '</span>'))
-      + ' &nbsp;<button onclick="pqNext()" style="margin-inline-start:10px;padding:4px 16px;'
-      + 'background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">'
-      + (current+1<total ? (_isArFB ? 'التالي &larr;' : 'Next &rarr;') : (_isArFB ? 'عرض النتيجة' : 'See Results'))+'</button>';
+    var pqSol = qo.sol || qo.explanation || '';
+    var pqSolHtml = pqSol ? (typeof window.CSFormatDualSolution === 'function' ? window.CSFormatDualSolution(escHtml(pqSol), { trackId: window.CLIPSAT_TRACK || '', ar: _isArFB }) : '<div style="margin-top:8px">' + escHtml(pqSol) + '</div>') : '';
+    if(fb){
+      fb.innerHTML = '<div>' + (isRight
+        ? ('<span style="color:#16a34a;font-weight:700">&#x2713; ' + (_isArFB ? 'إجابة صحيحة!' : 'Correct!') + '</span>')
+        : ('<span style="color:#dc2626;font-weight:700">&#x2717; ' + (_isArFB ? ('الإجابة الصحيحة هي ' + _dispAns) : ('Answer is ' + _dispAns)) + '</span>'))
+        + ' &nbsp;<button onclick="pqNext()" style="margin-inline-start:10px;padding:4px 16px;'
+        + 'background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">'
+        + (current+1<total ? (_isArFB ? 'التالي &larr;' : 'Next &rarr;') : (_isArFB ? 'عرض النتيجة' : 'See Results'))+'</button></div>' + pqSolHtml;
+      if(typeof window.CSRenderMathIn === 'function') window.CSRenderMathIn(fb);
+    }
   };
 
   window.pqNext = function(){ current++; renderQ(); };
@@ -286,17 +289,15 @@ function showPQResult(ov, score, total, origMistake, userAnswers, questions){
   }
   var pct = Math.round(score/total*100);
   var passed = pct >= 60;
-  var stars = pct>=80?'&#11088;&#11088;&#11088;':pct>=60?'&#11088;&#11088;':pct>=40?'&#11088;':'';
   ov.innerHTML = '<div style="background:var(--panel);border-radius:16px;padding:32px 28px;max-width:520px;width:90%;margin:auto;text-align:center">'
-    + '<div style="font-size:2.5rem;margin-bottom:8px">'+(passed?'&#127881;':'&#128526;')+'</div>'
-    + '<h3 style="color:var(--indigo);margin:0 0 6px">'+score+' / '+total+' correct '+stars+'</h3>'
+    + '<h3 style="color:var(--indigo);margin:0 0 6px">'+score+' / '+total+' correct</h3>'
     + '<div style="height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0">'
     + '<div style="height:100%;width:'+pct+'%;background:'+(passed?'#16a34a':'#ef4444')+';border-radius:10px"></div></div>'
     + '<p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">'
     + (passed ? 'Great job! You\'ve got this concept.' : 'Keep practising — you\'re getting there!')
     + '</p>'
     + (!passed
-      ? '<button onclick="pqExplain()" style="display:block;width:100%;padding:11px;background:#1d4ed8;color:#fff;border:none;border-radius:9px;cursor:pointer;font-weight:700;font-size:.95rem;margin-bottom:10px">&#129302; AI Explain this topic to me</button>'
+      ? '<button onclick="pqExplain()" style="display:block;width:100%;padding:11px;background:#1d4ed8;color:#fff;border:none;border-radius:9px;cursor:pointer;font-weight:700;font-size:.95rem;margin-bottom:10px">AI Explain this topic to me</button>'
       : '')
     + '<button onclick="window.launchPracticeQuiz(window._pqMistake)" style="display:block;width:100%;padding:9px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;cursor:pointer;margin-bottom:8px">&#128260; Try 5 more questions</button>'
     + '<button onclick="document.getElementById(\'pq-overlay\').remove()" style="display:block;width:100%;padding:7px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.82rem">Close</button>'

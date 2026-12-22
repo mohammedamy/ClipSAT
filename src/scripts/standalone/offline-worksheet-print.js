@@ -226,6 +226,7 @@
       + '.cs-ows-sol{margin-top:8pt;padding:8pt;background:#f8fafc;border-inline-start:3px solid #1e3a6e;font-size:10pt;}'
       + '.cs-ows-fig svg{max-width:260pt;max-height:180pt;height:auto;display:block;margin:6pt auto;}'
       + '.katex,svg{direction:ltr!important;unicode-bidi:isolate;}'
+      + '.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;pointer-events:none!important;user-select:none!important;}'
       + '</style></head><body dir="' + dir + '">'
       + '<h1>' + _esc(title) + ' — ClipSAT</h1>'
       + innerHtml

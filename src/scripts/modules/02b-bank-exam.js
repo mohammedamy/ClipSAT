@@ -593,22 +593,39 @@ function _monoWrap(ar,en){
          parts:[{label:'',q:8,time:'75 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     qudrat:{
-      title:'GAT Qudrat — Quantitative Reasoning (اختبار القدرات العامة - القسم الكمي)',totalTime:'52 min',
+      title:'GAT Qudrat — Extended Quant Drill (اختبار القدرات العامة - القسم الكمي)',totalTime:'52 min',
       bankId:'qudrat',
       logo:'GAT Qudrat',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قياس)',
       instructions:[
-        '52 questions — 52 minutes (average 60 seconds per question).',
-        'Covers the official ETEC/Qiyas Quantitative domains: Arithmetic (40%), Geometry (24%), Algebra (23%), and Data Analysis & Probability (13%), with Quantitative Comparisons integrated across all areas.',
+        'Authentic ETEC / Qiyas GAT closed-section format: Digital CBT is 96 questions across 4 × 25-min closed sections (≈40–60s/Q); Paper is 120 questions across 5 × 25-min sections.',
+        'ClipSAT Extended Quant Drill: 52 quantitative questions in 52 minutes (strictly no calculator). Official ETEC quantitative domain weights are Arithmetic 40%, Geometry 24%, Algebra 23%, Statistics & Data 13% (with Quantitative Comparisons across all domains).',
         'Quantitative Comparison Fixed Choices: (أ / A) القيمة الأولى أكبر | (ب / B) القيمة الثانية أكبر | (ج / C) القيمتان متساويتان | (د / D) المعطيات غير كافية.',
         'No calculator is permitted in either Digital (المحوسب) or Paper-Based (الورقي) sessions.',
         'There is no penalty for guessing — answer every question.'],
       sections:[
-        {title:'Quantitative Reasoning · القسم الكمي الشامل',time:'52 min',
-         note:'52 questions — ETEC/Qiyas Official Blueprint (Arithmetic, Geometry, Algebra, Data & 28.8% Quantitative Comparisons).',
+        {title:'ClipSAT Extended Quant Drill · القسم الكمي الشامل',time:'52 min',
+         note:'52 questions — ClipSAT Extended Quant Drill aligned with ETEC/Qiyas Quantitative domains & Quantitative Comparisons.',
          domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','Algebra Essentials','Sequences & Patterns','Number Patterns & Sequences','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Quantitative Comparisons','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts'],
          parts:[
            {label:'Problem Solving & Analytical Shortcuts',q:37,time:'37 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
            {label:'Quantitative Comparisons · المقارنات الكمية',q:15,time:'15 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option ETEC/Qiyas comparison format. No calculator permitted.'}
+         ]}]},
+
+    '40s/Q CBT Pacing Drill (24 Q · 16 min)':{
+      title:'GAT Qudrat — 40s/Q CBT Pacing Drill (تمرين سرعة المحوسب)',totalTime:'16 min',
+      bankId:'qudrat',
+      logo:'Qudrat 40s Sprint',org:'ETEC / Qiyas Digital CBT Pacing Drill (96 Qs · 4 × 25-min Closed Sections)',
+      instructions:[
+        '24 Quantitative questions in 16 minutes (strictly 40 seconds/question CBT speed pacing).',
+        'Official ETEC Digital CBT consists of 96 questions across 4 × 25-minute closed sections (strictly no calculator).',
+        'Quantitative Comparison choices always appear in fixed order: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.'],
+      sections:[
+        {title:'40s/Q CBT Pacing Drill · تمرين سرعة المحوسب',time:'16 min',
+         note:'24 questions · 40 seconds/question pacing · No calculator.',
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Algebra Essentials','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Quantitative Comparisons','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
+         parts:[
+           {label:'Rapid Problem Solving',q:17,time:'11 min',calc:false,type:'mcq',excludeQC:true,note:'40s/Q target pace. No calculator.'},
+           {label:'Quantitative Comparisons · المقارنات الكمية',q:7,time:'5 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed أ/ب/ج/د options.'}
          ]}]},
 
     'GAT Qudrat — Quantitative Reasoning':{
@@ -690,17 +707,44 @@ function _monoWrap(ar,en){
          parts:[{label:'Geometry & Shaded Regions',q:15,time:'15 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     tahsili:{
-      title:'SAAT Tahsili — Mathematics (الاختبار التحصيلي العلمي - قسم الرياضيات)',totalTime:'50 min',
+      title:'SAAT Tahsili — ClipSAT Extended Math Drill (الاختبار التحصيلي العلمي - قسم الرياضيات)',totalTime:'50 min',
       bankId:'tahsili',
       logo:'SAAT Tahsili',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قياس)',
       instructions:[
-        '50 questions — 50 minutes (average 60 seconds per question).',
-        'Aligned with the Saudi Secondary Pathways Curriculum (نظام المسارات - المسار العام ومسار علوم الحاسب والهندسة والصحة): Year 1 (20%), Year 2 (30%), and Year 3 (50%).',
+        'Authentic ETEC / Qiyas SAAT Tahsili format: 110 questions across Mathematics, Physics, Chemistry & Biology in 5 × 25-minute closed sections (strictly no calculator).',
+        'ClipSAT Extended Math Drill: 50 mathematics questions in 50 minutes aligned with the Saudi Secondary Pathways Curriculum (نظام المسارات): Year 1 (20%), Year 2 (30%), and Year 3 (50%).',
         'Choose the single best answer from the four options (أ، ب، ج، د / A, B, C, D).',
         'No penalty for wrong answers. Calculators are strictly prohibited.'],
       sections:[
-        {title:'SAAT Tahsili Mathematics · قسم الرياضيات الشامل',time:'50 min',
+        {title:'ClipSAT Extended Math Drill · تدريب الرياضيات الموسّع للتحصيلي',time:'50 min',
          note:'50 questions · Saudi Secondary Pathways (20% Year 1 · 30% Year 2 · 50% Year 3).',
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
+
+    '25-Min Qiyas Section Sprint (22 Q · 25 min)':{
+      title:'SAAT Tahsili — 25-Min Qiyas Section Sprint (سباق قسم قياس الرسمي)',totalTime:'25 min',
+      bankId:'tahsili',
+      logo:'SAAT 25-Min Sprint',org:'ETEC / Qiyas SAAT Closed-Section Simulation (110 Qs · 5 × 25-min Sections)',
+      instructions:[
+        '22 mathematics questions in 25 minutes — matching the exact closed-section pacing of the official 110-question, 5 × 25-minute ETEC / Qiyas SAAT exam.',
+        'Weighted 20% Year 1, 30% Year 2, 50% Year 3 Secondary Pathways Mathematics.',
+        'Strictly no calculator permitted. No guessing penalty.'],
+      sections:[
+        {title:'25-Min Qiyas Section Sprint · سباق القسم الرسمي (٢٢ سؤالاً)',time:'25 min',
+         note:'22 questions · Official 25-minute Qiyas closed-section pacing · No calculator.',
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         parts:[{label:'',q:22,time:'25 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
+
+    'ClipSAT Extended Math Drill (50 Q · 50 min)':{
+      title:'SAAT Tahsili — ClipSAT Extended Math Drill (50 Q · 50 min)',totalTime:'50 min',
+      bankId:'tahsili',
+      logo:'SAAT Tahsili',org:'Education & Training Evaluation Commission (ETEC / Qiyas · قياس)',
+      instructions:[
+        'Authentic ETEC / Qiyas SAAT format: 110 questions across Math, Physics, Chemistry & Biology in 5 × 25-minute closed sections (strictly no calculator).',
+        'ClipSAT Extended Math Drill: 50 questions in 50 minutes (20% Year 1, 30% Year 2, 50% Year 3).'],
+      sections:[
+        {title:'ClipSAT Extended Math Drill · تدريب الرياضيات الموسّع للتحصيلي',time:'50 min',
+         note:'50 questions · Year 1 (20%), Year 2 (30%), Year 3 (50%).',
          domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 

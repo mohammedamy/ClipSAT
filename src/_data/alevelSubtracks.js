@@ -38,7 +38,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 1 (75m) & IAL WMA11 (75m)', ar: 'ورقة 9709/1 ووحدة WMA11' } },
       { label: { en: 'Level', ar: 'المستوى' }, value: { en: 'Compulsory AS Pure Foundation (A*–E)', ar: 'أساس بحت إلزامي للمستوى المتقدم' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'aslevel', id: 'as-algebra' },
@@ -90,7 +90,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 2 (50m) & IAL WMA12 (75m)', ar: 'ورقة 9709/2 ووحدة WMA12' } },
       { label: { en: 'New Topic Hub', ar: 'وحدة متخصصة' }, value: { en: 'Full P2 Chapter + 90 SymPy Items', ar: 'فصل P2 متكامل + 90 سؤالًا موثقًا' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'aslevel', id: 'as-pure2' },
@@ -138,7 +138,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 3, WMA13 & WMA14', ar: 'ورقة 9709/3 ووحدتا WMA13 و WMA14' } },
       { label: { en: 'Chapters', ar: 'الفصول' }, value: { en: '11 AL2 Pure Chapters & 3D Labs', ar: '11 فصلًا ومختبرات ثلاثية الأبعاد' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '30 Printable + Unlimited CBT', ar: '30 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '30 Printable + On-Demand CBT', ar: '30 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'a2level', id: 'a2l-functions' },
@@ -195,7 +195,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 4 (AS/A2) & IAL M1 / M2', ar: 'ورقة 9709/4 ووحدتا M1 و M2' } },
       { label: { en: 'Chapters', ar: 'الفصول' }, value: { en: '5 Core Mechanics Labs (g = 9.8 m/s²)', ar: '5 فصول تفاعلية (g = 9.8)' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '40 Printable + Unlimited CBT', ar: '40 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '40 Printable + On-Demand CBT', ar: '40 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'aslevel', id: 'as-mechanics' },
@@ -249,7 +249,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 5 (50m) & IAL WST01 (75m)', ar: 'ورقة 9709/5 ووحدة WST01' } },
       { label: { en: 'Chapters', ar: 'الفصول' }, value: { en: '6 Probability & Normal Labs', ar: '6 فصول إحصائية ومختبر التوزيع الطبيعي' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'aslevel', id: 'as-datarepresent' },
@@ -298,7 +298,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '9709 Paper 6 (50m) & IAL WST02 (75m)', ar: 'ورقة 9709/6 ووحدة WST02' } },
       { label: { en: 'Chapters', ar: 'الفصول' }, value: { en: '4 Advanced Inference & S2 Labs', ar: '4 فصول متقدمة في الاستدلال والفرضيات' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterRefs: [
       { track: 'a2level', id: 'a2l-poisson' },

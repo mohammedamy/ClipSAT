@@ -596,8 +596,9 @@
 
   var PAPERS = {
     qudrat: [
-      { name: 'القسم الكمي — اختبار محوسب كامل (Qudrat CBT)', minutes: 25, qCount: 24, calc: false, qcRatio: 0.292, domains: ['arithmetic', 'algebra', 'geometry', 'ratio', 'percent', 'speed', 'comparison'] },
-      { name: 'قسم المقارنات الرياضية (Quantitative Comparisons)', minutes: 20, qCount: 20, calc: false, qcOnly: true, domains: ['comparison', 'arithmetic', 'geometry'] },
+      { name: 'القسم الكمي — قسم محوسب رسمي (Qudrat CBT · 24 Qs · 25 min)', minutes: 25, qCount: 24, calc: false, qcRatio: 0.292, domains: ['arithmetic', 'algebra', 'geometry', 'ratio', 'percent', 'speed', 'comparison'] },
+      { name: 'قسم المقارنات الكمية (Quantitative Comparisons · 20 Qs)', minutes: 20, qCount: 20, calc: false, qcOnly: true, domains: ['comparison', 'arithmetic', 'geometry'] },
+      { name: 'تمرين سرعة المحوسب 40 ث/سؤال (40s/Q CBT Pacing Drill · 24 Qs · 16 min)', minutes: 16, qCount: 24, calc: false, qcRatio: 0.292, domains: ['arithmetic', 'algebra', 'geometry', 'ratio', 'percent', 'speed', 'comparison'] },
       { name: 'القدرات الكتاب 1: التأسيس والحساب المتقدم (1,313 Qs)', minutes: 0, qCount: 1313, calc: false, bookTrack: 'qudrat', bookPackId: 'q1' },
       { name: 'القدرات الكتاب 2: بنك الاختبارات القياسي (575 Qs)', minutes: 0, qCount: 575, calc: false, bookTrack: 'qudrat', bookPackId: 'q2' },
       { name: 'القدرات الكتاب 3: الرسوم البيانية والبيانات (370 Qs)', minutes: 0, qCount: 370, calc: false, bookTrack: 'qudrat', bookPackId: 'q3' },
@@ -607,7 +608,8 @@
       { name: 'القدرات الكتاب 7: تجميعات المحوسب المكثفة (476 Qs)', minutes: 0, qCount: 476, calc: false, bookTrack: 'qudrat', bookPackId: 'q7' }
     ],
     tahsili: [
-      { name: 'رياضيات التحصيلي — اختبار محوسب تجريبي (SAAT Math CBT)', minutes: 25, qCount: 22, calc: false, domains: ['functions', 'algebra', 'trig', 'vectors', 'matrices', 'calculus', 'probability'] },
+      { name: 'سباق قسم قياس الرسمي — 25-Min Qiyas Section Sprint (22 Qs · 25 min)', minutes: 25, qCount: 22, calc: false, domains: ['functions', 'algebra', 'trig', 'vectors', 'matrices', 'calculus', 'probability'] },
+      { name: 'تدريب ClipSAT الموسّع للرياضيات — Extended Math Drill (50 Qs · 50 min)', minutes: 50, qCount: 50, calc: false, domains: ['functions', 'algebra', 'trig', 'vectors', 'matrices', 'calculus', 'probability'] },
       { name: 'التحصيلي الجزء 1: المنطق والهندسة والمصفوفات (1,427 Qs)', minutes: 0, qCount: 1427, calc: false, bookTrack: 'tahsili', bookPackId: 'p1' },
       { name: 'التحصيلي الجزء 2: الدوال والتفاضل والتكامل (1,322 Qs)', minutes: 0, qCount: 1322, calc: false, bookTrack: 'tahsili', bookPackId: 'p2' },
       { name: 'التحصيلي الجزء 3: بنوك الاختبارات المحوسبة (400 Qs)', minutes: 0, qCount: 400, calc: false, bookTrack: 'tahsili', bookPackId: 'p3' },
@@ -672,9 +674,9 @@
       { name: 'Pearson Edexcel IGCSE® Further Pure (4PM1) — Paper 2 (Calculator Allowed)', minutes: 120, qCount: 11, calc: true, bankId: 'addmath', diffProfile: 'advanced_hl_a2', domains: ['functions', 'binomial', 'circular', 'differentiation', 'integration', 'kinematics', 'vector'] }
     ],
     act: [
-      { name: 'ACT® Mathematics — Enhanced 4-Choice CBT', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
+      { name: 'ACT® Mathematics — Enhanced 4-Choice CBT (45 Qs: 41 scored + 4 field-test · 50 min)', minutes: 50, qCount: 45, calc: true, domains: ['pre-algebra', 'elementary-algebra', 'intermediate-algebra', 'coordinate-geometry', 'plane-geometry', 'trigonometry'] },
       { name: 'ACT® Math Book 1 — Preparation Textbook (225 Qs)', minutes: 0, qCount: 225, calc: true, bookTrack: 'act', bookPackId: 'prep' },
-      { name: 'ACT® Math Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act', bookPackId: 'exams' }
+      { name: 'ACT® Math Book 2 — 20 Timed 40-Q Drills (800 Qs · 50 min pacing)', minutes: 0, qCount: 800, calc: true, bookTrack: 'act', bookPackId: 'exams' }
     ],
     satrw: [
       { name: 'Digital SAT® Reading & Writing — Module 1 (Adaptive Routing)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] },
@@ -1862,16 +1864,19 @@
     if (flagBtn) {
       var isFlagged = !!_flags[_curIdx];
       flagBtn.classList.toggle('flagged', isFlagged);
+      var flagIc = typeof window.csIcon === 'function' ? window.csIcon('flag', 14) : '';
       flagBtn.innerHTML = isAndroid
-        ? (isFlagged ? '🚩' : '🏳️')
-        : (isFlagged ? (ar ? '🚩 مميز' : '🚩 Flagged') : (ar ? '🏳️ تمييز' : '🏳️ Flag'));
+        ? flagIc
+        : (isFlagged ? (flagIc + (ar ? ' مميز' : ' Flagged')) : (flagIc + (ar ? ' تمييز' : ' Flag')));
       flagBtn.style.display = _isSubmitted ? 'none' : 'inline-flex';
     }
     var modeBtn = document.getElementById('cbt-mode-switch-btn');
     if (modeBtn) {
       var isTest = _isTestingMode();
       modeBtn.classList.toggle('practice-on', !isTest);
-      modeBtn.innerHTML = isTest ? (ar ? '📖 وضع التدريب' : '📖 Practice Mode') : (ar ? '⏱️ وضع الاختبار' : '⏱️ Testing Mode');
+      var bookIc = typeof window.csIcon === 'function' ? window.csIcon('book', 14) : '';
+      var clkIc = typeof window.csIcon === 'function' ? window.csIcon('clock', 14) : '';
+      modeBtn.innerHTML = isTest ? (bookIc + (ar ? ' وضع التدريب' : ' Practice Mode')) : (clkIc + (ar ? ' وضع الاختبار' : ' Testing Mode'));
       modeBtn.title = isTest
         ? 'Switch to untimed Practice Mode to check answers as you go'
         : 'Switch to timed Testing Mode (no answer checking until submit)';
@@ -1999,9 +2004,10 @@
     var checkBtnHtml = showCheck
       ? '<button type="button" class="cbt-nav-btn cbt-footer-check-btn" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>'
       : '';
+    var _ic = function (n) { return typeof window.csIcon === 'function' ? window.csIcon(n, 14) : ''; };
     var viewAllBtnHtml = (isSatBank || isBookBank || _pool.length > 65)
       ? ''
-      : '<button type="button" class="cbt-nav-btn" style="padding:6px 12px;font-size:.78rem" onclick="window.cbtToggleViewMode()">' + (_viewMode === 'cbt' ? '📄<span class="cbt-hide-sm"> View All</span>' : '🎯<span class="cbt-hide-sm"> Single Q</span>') + '</button>';
+      : '<button type="button" class="cbt-nav-btn" style="padding:6px 12px;font-size:.78rem" onclick="window.cbtToggleViewMode()">' + (_viewMode === 'cbt' ? _ic('grid') + '<span class="cbt-hide-sm"> View All</span>' : _ic('layers') + '<span class="cbt-hide-sm"> Single Q</span>') + '</button>';
 
     var html = '<div class="mock-cbt-nav">'
       + '<button type="button" class="cbt-nav-btn" onclick="window.cbtPrevQuestion()" ' + (isFirst ? 'disabled' : '') + '>←<span class="cbt-hide-sm"> Previous</span></button>'
@@ -2160,7 +2166,7 @@
 
     var alertMsg = (answeredCount === _pool.length)
       ? '<div class="cbt-review-alert is-ok">' + (ar ? ('أحسنت! أجبت عن جميع الأسئلة (' + _pool.length + '). هل أنت مستعد للتسليم؟') : ('Great job! You have answered all ' + _pool.length + ' questions. Ready to submit?')) + '</div>'
-      : '<div class="cbt-review-alert is-warn">' + (ar ? ('⚠️ تنبيه: لا يزال لديك <strong>' + (_pool.length - answeredCount) + ' سؤال/أسئلة غير مجابة</strong>. هل تريد إنهاء الاختبار الآن؟') : ('⚠️ Notice: You still have <strong>' + (_pool.length - answeredCount) + ' unanswered question(s)</strong>. Are you sure you want to finish now?')) + '</div>';
+      : '<div class="cbt-review-alert is-warn">' + (ar ? ('تنبيه: لا يزال لديك <strong>' + (_pool.length - answeredCount) + ' سؤال/أسئلة غير مجابة</strong>. هل تريد إنهاء الاختبار الآن؟') : ('Notice: You still have <strong>' + (_pool.length - answeredCount) + ' unanswered question(s)</strong>. Are you sure you want to finish now?')) + '</div>';
 
     body.innerHTML = [
       '<div class="cbt-rev-wrap">',
@@ -2330,7 +2336,7 @@
       secBanner = '<div class="cbt-sec-banner">'
         + '<span>' + q.sectionTitle + (q.partLabel ? ' · ' + q.partLabel : '') + '</span>'
         + (typeof _itemCalc === 'boolean'
-          ? '<span class="cbt-calc-tag ' + (_itemCalc ? 'is-ok' : 'is-no') + '">' + (_itemCalc ? (isArPaper ? '🖩 مسموح بالآلة الحاسبة' : '🖩 Calculator Permitted') : (isArPaper ? '🚫 بدون آلة حاسبة' : '🚫 No Calculator')) + '</span>'
+          ? '<span class="cbt-calc-tag ' + (_itemCalc ? 'is-ok' : 'is-no') + '">' + (_itemCalc ? (isArPaper ? 'مسموح بالآلة الحاسبة' : 'Calculator Permitted') : (isArPaper ? 'بدون آلة حاسبة' : 'No Calculator')) + '</span>'
           : '')
         + '</div>';
     }
@@ -2339,13 +2345,16 @@
       : '';
 
     var isAndClean = Boolean(window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt');
-    var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + (figHtml ? ' has-fig' : '') + '" id="mock-q-' + i + '" dir="' + (isArPaper ? 'rtl' : 'ltr') + '">';
+    var useArLetters = Boolean(isArPaper || activeLang === 'ar' || (document.documentElement && document.documentElement.dir === 'rtl'));
+    var effLetters = useArLetters ? ['أ', 'ب', 'ج', 'د', 'هـ'] : (letters || ['A', 'B', 'C', 'D', 'E']);
+    var hasSplitSurface = Boolean(figHtml || isComp || (qText && qText.length > 360));
+    var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + (figHtml ? ' has-fig' : '') + (hasSplitSurface ? ' mock-q-has-split' : '') + '" id="mock-q-' + i + '" dir="' + (useArLetters ? 'rtl' : 'ltr') + '">';
     if (!isAndClean) {
       h += secBanner
         + '<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
         + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.92rem;color:#fde047">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
-        + '    <span style="font-size:.74rem;background:rgba(168,85,247,.26);border:1px solid rgba(216,180,254,.4);padding:2px 10px;border-radius:999px;color:#f3e8ff;font-weight:700">' + (q.domain || 'Math') + '</span>'
+        + '    <span class="cbt-q-counter">' + (isArPaper ? 'السؤال ' + (i + 1) + ' من ' + _pool.length : 'Question ' + (i + 1) + ' of ' + _pool.length) + '</span>'
+        + '    <span class="cbt-domain-pill">' + (q.domain || 'Math') + '</span>'
         + '    <span class="cbt-diff-badge ' + diffCls + '">' + diffLabel + '</span>'
         + marksBadge
         + '  </div>'
@@ -2392,7 +2401,7 @@
       } else if (isStepListen) {
         h += '<div class="cbt-listen-bar">'
           + '<button type="button" class="cbt-listen-btn" data-qidx="' + i + '" onclick="window.cbtToggleStepAudio&&window.cbtToggleStepAudio(this,' + i + ')" aria-label="' + (arUi ? 'تشغيل الصوت لسؤال الاستماع في STEP' : 'Play STEP Listening Audio') + '">'
-          + '<span class="cbt-listen-ic" aria-hidden="true">🔊</span>'
+          + '<span class="cbt-listen-ic" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15"><use href="#i-volume"/></svg></span>'
           + '<span class="cbt-listen-lbl">' + (arUi ? 'استماع للتسجيل الصوتي' : 'Listen to Audio') + '</span>'
           + '</button>'
           + '<span class="cbt-listen-hint">' + (arUi ? 'قسم فهم المسموع STEP · اضغط للاستماع إلى النص المنطوق' : 'STEP Listening Audio · Tap to hear the spoken script') + '</span>'
@@ -2416,7 +2425,7 @@
     } else {
       if (isFRQ) {
         h += '<div style="margin:12px 0">'
-          + '<label class="cbt-frq-lbl">✏️ Structured Mathematical Working Space (Optional Scratchpad):</label>'
+          + '<label class="cbt-frq-lbl">Structured Mathematical Working Space (Optional Scratchpad):</label>'
           + '<textarea class="mock-frq-area" placeholder="Write your step-by-step derivation, equations, and working here..."></textarea>'
           + '</div>';
       }
@@ -2430,10 +2439,10 @@
         if (isFRQ) {
           h += '<div class="cbt-frq-select-lbl">Select your verified final analytical result for CBT auto-grading:</div>';
         }
-        var wide2x2Cls = _shouldUseWide2x2Choices(activeChoices) ? ' cbt-choices-wide-2x2' : '';
+        var wide2x2Cls = _shouldUseWide2x2Choices(activeChoices) ? ' cbt-choices-grid-2x2' : '';
         h += '<div class="mock-choices-list' + wide2x2Cls + '">';
         activeChoices.forEach(function (c, ci) {
-          var letLabel = letters[ci] || String.fromCharCode(65 + ci);
+          var letLabel = effLetters[ci] || String.fromCharCode(65 + ci);
           var chText = isPre ? String(c || '') : (typeof window.CSAutoMath === 'function' ? window.CSAutoMath(c) : String(c || ''));
           var plainChoice = String(c || '').replace(/<[^>]*>/g, '').replace(/\\\(|\\\)/g, '').replace(/"/g, '&quot;').trim();
           var isChecked = (currentAns === ci);
@@ -2672,19 +2681,20 @@
 
   function _buildCBTToolsHtml(prefixHtml, calcBtnHtml){
     var ar = _cbtIsAr();
+    var ic = function (n) { return typeof window.csIcon === 'function' ? window.csIcon(n, 14) : ''; };
     if (window.STANDALONE_ANDROID) {
       var ptItem = (_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
-        ? '<button type="button" class="cbt-more-item" id="cbt-pt-btn" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal(\'periodic\')">' + (ar ? '🧪 الجدول الدوري' : '🧪 Periodic Table') + '</button>'
+        ? '<button type="button" class="cbt-more-item" id="cbt-pt-btn" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal(\'periodic\')">' + ic('grid') + ' ' + (ar ? 'الجدول الدوري' : 'Periodic Table') + '</button>'
         : '';
       var calcItem = calcBtnHtml
-        ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleFloatingCalc&&window.toggleFloatingCalc()">' + (ar ? '🧮 الآلة الحاسبة' : '🧮 Calculator') + '</button>'
+        ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleFloatingCalc&&window.toggleFloatingCalc()">' + ic('calc') + ' ' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
         : '';
-      return '<button type="button" class="cbt-flag-btn cbt-and-icon-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()" aria-label="' + (ar ? 'تمييز السؤال' : 'Flag question') + '">🏳️</button>'
+      return '<button type="button" class="cbt-flag-btn cbt-and-icon-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()" aria-label="' + (ar ? 'تمييز السؤال' : 'Flag question') + '">' + ic('flag') + '</button>'
         + '<div class="cbt-more-wrap">'
         + '<button type="button" class="hdr-btn cbt-and-icon-btn" id="cbt-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + (ar ? 'أدوات إضافية' : 'More tools') + '" onclick="window.cbtToggleAndroidMoreMenu(event)">⋯</button>'
         + '<div id="cbt-more-menu" class="cbt-more-menu" role="menu">'
-        + '<button type="button" class="cbt-more-item" id="cbt-mode-switch-btn" onclick="window.cbtToggleAndroidMoreMenu();window.cbtTogglePracticeMode()">' + (ar ? '📖 وضع التدريب' : '📖 Practice Mode') + '</button>'
-        + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal()">' + (ar ? '📐 ورقة القوانين' : '📐 Formulas') + '</button>'
+        + '<button type="button" class="cbt-more-item" id="cbt-mode-switch-btn" onclick="window.cbtToggleAndroidMoreMenu();window.cbtTogglePracticeMode()">' + ic('book') + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode') + '</button>'
+        + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal()">' + ic('sigma') + ' ' + (ar ? 'ورقة القوانين' : 'Formulas') + '</button>'
         + ptItem
         + calcItem
         + (prefixHtml ? '<div class="cbt-more-lang">' + prefixHtml + '</div>' : '')
@@ -2692,16 +2702,16 @@
         + '</div>';
     }
     return (prefixHtml || '')
-      + '<button type="button" class="hdr-btn" id="cbt-mode-switch-btn" onclick="window.cbtTogglePracticeMode()" title="' + (ar ? 'التبديل بين وضع الاختبار المؤقت ووضع التدريب' : 'Switch between timed Testing Mode and untimed Practice Mode') + '">' + (ar ? '📖 وضع التدريب' : '📖 Practice Mode') + '</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-mode-switch-btn" onclick="window.cbtTogglePracticeMode()" title="' + (ar ? 'التبديل بين وضع الاختبار المؤقت ووضع التدريب' : 'Switch between timed Testing Mode and untimed Practice Mode') + '">' + ic('book') + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode') + '</button>'
       + (calcBtnHtml || '')
-      + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="' + (ar ? 'تظليل النص المحدد' : 'Highlight selected question text') + '">' + (ar ? '🖍️ تظليل' : '🖍️ Highlight') + '</button>'
+      + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="' + (ar ? 'تظليل النص المحدد' : 'Highlight selected question text') + '">' + ic('edit') + ' ' + (ar ? 'تظليل' : 'Highlight') + '</button>'
       + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="' + (ar ? 'مسح التظليل' : 'Clear highlights') + '">' + (ar ? 'مسح' : 'Clear') + '</button>'
       + ((_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
-        ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="' + (ar ? 'الجدول الدوري للعناصر (IUPAC)' : 'IUPAC Periodic Table of Elements') + '">' + (ar ? '🧪 الجدول الدوري' : '🧪 Periodic Table') + '</button>'
+        ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="' + (ar ? 'الجدول الدوري للعناصر (IUPAC)' : 'IUPAC Periodic Table of Elements') + '">' + ic('grid') + ' ' + (ar ? 'الجدول الدوري' : 'Periodic Table') + '</button>'
         : '')
-      + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="' + (ar ? 'ورقة القوانين المرجعية' : 'Reference Formulas') + '">' + (ar ? '📐 القوانين' : '📐 Formulas') + '</button>'
-      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="' + (ar ? 'فتح لوح المسودة (Alt+S)' : 'Open Scratchpad (Alt+S)') + '">' + (ar ? '✏️ مسودة' : '✏️ Scratchpad') + '</button>')
-      + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">' + (ar ? '🏳️ تمييز' : '🏳️ Flag') + '</button>'
+      + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="' + (ar ? 'ورقة القوانين المرجعية' : 'Reference Formulas') + '">' + ic('sigma') + ' ' + (ar ? 'القوانين' : 'Formulas') + '</button>'
+      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="' + (ar ? 'فتح لوح المسودة (Alt+S)' : 'Open Scratchpad (Alt+S)') + '">' + ic('edit') + ' ' + (ar ? 'مسودة' : 'Scratchpad') + '</button>')
+      + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">' + ic('flag') + ' ' + (ar ? 'تمييز' : 'Flag') + '</button>'
       + '<button type="button" class="hdr-btn" id="cbt-fs-btn" onclick="window.cbtToggleFullscreen()" title="' + (ar ? 'ملء الشاشة' : 'Toggle Fullscreen') + '">⛶</button>';
   }
 
@@ -2715,7 +2725,8 @@
         var flg = !!_flags[idx];
         var ar = _cbtIsAr();
         btn.classList.toggle('flagged', flg);
-        btn.innerHTML = flg ? (ar ? '🚩 مميز' : '🚩 Flagged') : (ar ? '🏳️ تمييز' : '🏳️ Flag');
+        var fIc = typeof window.csIcon === 'function' ? window.csIcon('flag', 14) : '';
+        btn.innerHTML = flg ? (fIc + (ar ? ' مميز' : ' Flagged')) : (fIc + (ar ? ' تمييز' : ' Flag'));
       }
     }
     _updateHeaderTools();
@@ -2731,6 +2742,7 @@
   };
 
   window.openMockExam = function (viewId, pidx, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     opts = opts || {};
     var trackId = String(viewId || '').toLowerCase().trim();
     if (!trackId && typeof window !== 'undefined') {
@@ -2910,7 +2922,7 @@
 
         var _cbtAr1 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = (paper.calc !== false)
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr1 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr1 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr1 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr1 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
 
         var langToggleHtml = '';
@@ -2959,7 +2971,7 @@
       if (body) {
         body.innerHTML = '<div style="text-align:center;padding:60px 20px">'
           + '<div style="font-size:2.4rem;margin-bottom:12px">⚠️</div>'
-          + '<h3 style="color:#dc2626;font-size:1.25rem;font-weight:700;margin-bottom:8px">CBT Preparation Error</h3>'
+          + '<h3 class="cbt-err-title" style="font-size:1.25rem;font-weight:700;margin-bottom:8px">CBT Preparation Error</h3>'
           + '<p style="color:var(--muted,#64748b);font-size:.92rem;max-width:480px;margin:0 auto 20px">' + String((err && err.message) || 'An unexpected error occurred while loading CBT.') + '</p>'
           + '<div style="display:flex;gap:12px;justify-content:center">'
           + '  <button type="button" class="cbt-nav-btn cbt-nav-primary" onclick="window.openMockExam(\'' + trackId + '\',' + pidx + ')">↻ Retry</button>'
@@ -3071,7 +3083,7 @@
     } else if (asset && Array.isArray(asset.choices)) {
       var letters = ['A', 'B', 'C', 'D'];
       var hasTallChoices = asset.choices.some(function (c) { return c && c.h >= 55 && c.w >= 100; });
-      h += '<div class="mock-choices-list cbt-choices-wide-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
+      h += '<div class="mock-choices-list cbt-choices-grid-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
       asset.choices.forEach(function (chObj, ci) {
         var letLabel = letters[ci] || String.fromCharCode(65 + ci);
         var isSel = (currentAns === ci);
@@ -3099,7 +3111,7 @@
         + (isAndClean ? '' : '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">✓ Check Answer</button>');
       if (_unansweredCheckWarnIdx === i && !isChecked) {
         h += '<span class="cbt-warn-inline">Select or enter an answer first, or</span>'
-          + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">👁️ Show Answer</button>';
+          + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">Show Answer</button>';
       }
       h += '</div>';
     }
@@ -3170,7 +3182,7 @@
       }
     }).catch(function (err) {
       body.innerHTML = _buildSatBankControlBarHtml()
-        + '<div style="text-align:center;padding:40px;color:#dc2626">Failed to load question shard: ' + String(err && err.message || err) + '</div>';
+        + '<div class="cbt-err-title" style="text-align:center;padding:40px">Failed to load question shard: ' + String(err && err.message || err) + '</div>';
     });
   }
 
@@ -3291,6 +3303,7 @@
     var solRaw = (isArPaper && _arSol) ? _arSol : (q.sol || q.expl || '');
     var solFormatted = solRaw && !isPre && typeof window.CSFormatSolutionMarkdown === 'function' ? window.CSFormatSolutionMarkdown(solRaw) : solRaw;
     var solHtml = solFormatted ? (isPre ? solFormatted : _fmtBi(typeof window.CSAutoMath === 'function' ? window.CSAutoMath(solFormatted) : solFormatted)) : '';
+    if (solHtml && typeof window.CSFormatDualSolution === 'function') solHtml = window.CSFormatDualSolution(solHtml, { trackId: _trackId, ar: isArPaper });
 
     if (isStructured) {
       var g = window.CSStructuredFRQ.gradeStructuredResponse(q, userAns, window.ClipSATAnswerCheck);
@@ -3298,10 +3311,10 @@
       var structCls = g.ratio >= 0.7 ? 'is-ok' : (g.ratio > 0 ? 'is-warn' : 'is-bad');
       slot.innerHTML = '<div class="mock-res-feedback ' + structCls + '">'
         + '<div class="mock-res-head">'
-        + (isFull ? (isArPaper ? '✓ الدرجة الكاملة' : '✓ Full Marks') : (g.awardedMarks > 0 ? (isArPaper ? '◐ درجة جزئية' : '◐ Partial Credit') : (isArPaper ? '📖 راجع نموذج الإجابة' : '📖 Review Markscheme')))
+        + (isFull ? (isArPaper ? 'الدرجة الكاملة' : 'Full Marks') : (g.awardedMarks > 0 ? (isArPaper ? 'درجة جزئية' : 'Partial Credit') : (isArPaper ? 'راجع نموذج الإجابة' : 'Review Markscheme')))
         + ' — <span>' + g.awardedMarks + ' / ' + g.totalMarks + ' ' + (isArPaper ? 'درجات' : 'marks') + '</span></div>'
         + window.CSStructuredFRQ.renderPrintableMarkScheme(q, _fmtBi, activeLang)
-        + (solHtml ? '<div class="mock-res-expl"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
+        + (solHtml ? '<div class="mock-res-expl">' + solHtml + '</div>' : '')
         + '</div>';
       _typesetMath(slot);
       return;
@@ -3322,9 +3335,9 @@
       var sprCls = !wasAnswered ? 'is-info' : (okNow ? 'is-ok' : 'is-bad');
       slot.innerHTML = '<div class="mock-res-feedback ' + sprCls + '">'
         + '<div class="mock-res-head">'
-        + (!wasAnswered ? ((isArPaper ? '📖 الإجابة الصحيحة: ' : '📖 Official Answer: ') + '<code>' + targetSpr + '</code>') : ((okNow ? (isArPaper ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArPaper ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + targetSpr + '</code>'))
+        + (!wasAnswered ? ((isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + targetSpr + '</code>') : ((okNow ? (isArPaper ? 'إجابة صحيحة' : 'Correct Answer') : (isArPaper ? 'إجابة غير صحيحة' : 'Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + targetSpr + '</code>'))
         + '</div>'
-        + (solHtml ? '<div class="mock-res-expl"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
+        + (solHtml ? '<div class="mock-res-expl">' + solHtml + '</div>' : '')
         + '</div>';
       _typesetMath(slot);
       return;
@@ -3348,9 +3361,9 @@
     var mcqCls = !wasAnswered ? 'is-info' : (okNow ? 'is-ok' : 'is-bad');
     slot.innerHTML = '<div class="mock-res-feedback ' + mcqCls + '">'
       + '<div class="mock-res-head">'
-      + (!wasAnswered ? ((isArPaper ? '📖 الإجابة الصحيحة: ' : '📖 Official Answer: ') + '<code>' + ansLbl + '</code>') : ((okNow ? (isArPaper ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArPaper ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + ansLbl + '</code>'))
+      + (!wasAnswered ? ((isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + ansLbl + '</code>') : ((okNow ? (isArPaper ? 'إجابة صحيحة' : 'Correct Answer') : (isArPaper ? 'إجابة غير صحيحة' : 'Incorrect')) + ' · ' + (isArPaper ? 'الإجابة الصحيحة: ' : 'Official Answer: ') + '<code>' + ansLbl + '</code>'))
       + '</div>'
-      + (solHtml ? '<div class="mock-res-expl"><strong>' + (isArPaper ? 'الشرح:' : 'Explanation:') + '</strong><br>' + solHtml + '</div>' : '')
+      + (solHtml ? '<div class="mock-res-expl">' + solHtml + '</div>' : '')
       + '</div>';
     _typesetMath(slot);
   }
@@ -3450,9 +3463,9 @@
         var qEl = document.getElementById('mock-q-' + _curIdx);
         var slot = qEl ? qEl.querySelector('.cbt-check-feedback-slot') : null;
         if (slot) {
-          slot.innerHTML = '<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem;color:#b45309;font-weight:600">'
+          slot.innerHTML = '<div class="cbt-warn-inline" style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem;font-weight:600">'
             + '<span>Select or enter an answer first, or</span>'
-            + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">👁️ Show Answer</button>'
+            + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">Show Answer</button>'
             + '</div>';
         }
       }
@@ -3522,6 +3535,7 @@
   };
 
   window.openSatBankCBT = function (tier, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     var normTier = String(tier || 'easy').toLowerCase().trim();
     if (normTier !== 'easy' && normTier !== 'medium' && normTier !== 'hard') normTier = 'easy';
     if (window.STANDALONE_ANDROID) {
@@ -3603,7 +3617,7 @@
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
         var _cbtAr2 = document.documentElement && document.documentElement.lang === 'ar';
-        var calcBtnHtml = '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr2 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr2 ? 'الآلة الحاسبة' : 'Calculator') + '</button>';
+        var calcBtnHtml = '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr2 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr2 ? 'الآلة الحاسبة' : 'Calculator') + '</button>';
         toolsDiv.innerHTML = _buildCBTToolsHtml('', calcBtnHtml);
       }
 
@@ -3611,7 +3625,7 @@
     }).catch(function (err) {
       if (body) {
         body.innerHTML = '<div style="text-align:center;padding:60px 20px">'
-          + '<h3 style="color:#dc2626">Unable to Load SAT ' + tier.toUpperCase() + ' Bank</h3>'
+          + '<h3 class="cbt-err-title">Unable to Load SAT ' + tier.toUpperCase() + ' Bank</h3>'
           + '<p style="color:var(--muted)">' + String((err && err.message) || err) + '</p>'
           + '<button type="button" class="cbt-nav-btn" onclick="window.closeMockExam()">✕ Close</button>'
           + '</div>';
@@ -4204,7 +4218,7 @@
           ? ('<div dir="rtl" style="margin-bottom:6px">' + _bookHtml(itemData.rule_body_ar) + '</div><div dir="ltr" class="cbt-book-en-sub">' + _bookHtml(itemData.rule_body || '') + '</div>')
           : _bookHtml(itemData.rule_body));
       ruleHtml = '<details class="cs-book-rule-box">'
-        + '<summary>📘 ' + _bookEsc(isArOnly ? 'القاعدة والقانون: ' : 'Rule & Law Reference: ') + _bookEsc(rTitle) + '</summary>'
+        + '<summary>' + _bookEsc(isArOnly ? 'القاعدة والقانون: ' : 'Rule & Law Reference: ') + _bookEsc(rTitle) + '</summary>'
         + '<div style="margin-top:8px;font-size:.88rem;line-height:1.6">' + rBody + '</div>'
         + '</details>';
     }
@@ -4215,10 +4229,10 @@
       var isAndCleanBook = Boolean(window.STANDALONE_ANDROID && !_isSubmitted && _viewMode === 'cbt');
       var figSz = _cbtScaleCrop(itemData.fig, 'diagram');
       var figZoomBtn = (!isAndCleanBook && itemData.fig.w >= 300)
-        ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">' + (isArOnly ? '🔍 تكبير الشكل' : '🔍 Tap diagram to zoom') + '</button>'
+        ? '<button type="button" class="cbt-mobile-zoom-btn" onclick="window.cbtToggleMobileCropZoom(this)">' + (isArOnly ? 'تكبير الشكل' : 'Tap diagram to zoom') + '</button>'
         : '';
       var legendHtml = (itemData.fig.legend_ar && (lang === 'ar' || lang === 'both'))
-        ? '<div dir="rtl" class="cbt-book-fig-legend">📌 ' + _bookEsc(itemData.fig.legend_ar) + '</div>'
+        ? '<div dir="rtl" class="cbt-book-fig-legend">' + _bookEsc(itemData.fig.legend_ar) + '</div>'
         : '';
       figHtml = '<div class="mq-fig">'
         + figZoomBtn
@@ -4249,13 +4263,15 @@
     // 4-Choice MCQ List
     var choicesList = (itemData.choices || []);
     var choicesArList = (itemData.choices_ar || choicesList);
-    var wideBookCls = _shouldUseWide2x2Choices(lang === 'ar' ? choicesArList : choicesList) ? ' cbt-choices-wide-2x2' : '';
+    var wideBookCls = _shouldUseWide2x2Choices(lang === 'ar' ? choicesArList : choicesList) ? ' cbt-choices-grid-2x2' : '';
     var choicesHtml = '<div class="mock-choices-list' + wideBookCls + '" style="margin-top:12px">';
+    var bookUseArLetters = Boolean(lang === 'ar' || isArOnly || (document.documentElement && document.documentElement.dir === 'rtl'));
+    var bookLetters = bookUseArLetters ? ['أ', 'ب', 'ج', 'د', 'هـ'] : (letters || ['A', 'B', 'C', 'D', 'E']);
     choicesList.forEach(function (chEn, ci) {
       var chAr = choicesArList[ci] || chEn;
       var chDisp = (lang === 'ar') ? _bookHtml(chAr)
         : (lang === 'both' && chAr !== chEn ? (_bookHtml(chAr) + ' <span style="opacity:.75;margin:0 4px">·</span> ' + _bookHtml(chEn)) : _bookHtml(chEn));
-      var letLabel = letters[ci] || String.fromCharCode(65 + ci);
+      var letLabel = bookLetters[ci] || String.fromCharCode(65 + ci);
       var isSel = (currentAns === ci);
       var rowCls = isSel ? ' is-selected' : '';
       if (isChecked) {
@@ -4281,7 +4297,7 @@
         + (isAndBookClean ? '' : '<button type="button" class="cbt-check-ans-btn" onclick="window.cbtCheckCurrentAnswer()">' + (isArOnly ? '✓ تحقّق من الإجابة' : '✓ Check Answer') + '</button>');
       if (_unansweredCheckWarnIdx === i && !isChecked) {
         actionsHtml += '<span class="cbt-warn-inline">' + (isArOnly ? 'اختر إجابة أولاً أو' : 'Select an option first, or') + '</span>'
-          + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">' + (isArOnly ? '👁️ إظهار الحل' : '👁️ Show Solution') + '</button>';
+          + '<button type="button" class="cbt-reveal-ans-btn" onclick="window.cbtCheckCurrentAnswer(true)">' + (isArOnly ? 'إظهار الحل' : 'Show Solution') + '</button>';
       }
       actionsHtml += '</div>';
     }
@@ -4299,24 +4315,24 @@
           : ('<div dir="ltr">' + _bookHtml(itemData.sol) + '</div>'));
       var fbCls = !wasAnswered ? 'is-info' : (okNow ? 'is-ok' : 'is-bad');
       var fbHead = !wasAnswered
-        ? (isArOnly ? '📖 الإجابة المعتمدة: ' : '📖 Official Answer: ') + letters[itemData.answer] + ' — ' + _bookHtml(ansText)
-        : ((okNow ? (isArOnly ? '✓ إجابة صحيحة' : '✓ Correct Answer') : (isArOnly ? '✗ إجابة غير صحيحة' : '✗ Incorrect')) + ' · ' + letters[itemData.answer] + ' — ' + _bookHtml(ansText));
+        ? (isArOnly ? 'الإجابة المعتمدة: ' : 'Official Answer: ') + letters[itemData.answer] + ' — ' + _bookHtml(ansText)
+        : ((okNow ? (isArOnly ? 'إجابة صحيحة' : 'Correct Answer') : (isArOnly ? 'إجابة غير صحيحة' : 'Incorrect')) + ' · ' + letters[itemData.answer] + ' — ' + _bookHtml(ansText));
+      var dualBookSol = typeof window.CSFormatDualSolution === 'function' ? window.CSFormatDualSolution(solContent, { trackId: bt || _trackId, ar: isArOnly }) : solContent;
       feedbackHtml = '<div class="mock-res-feedback ' + fbCls + '">'
         + '<div class="mock-res-head">' + fbHead + '</div>'
         + '<div class="mock-res-expl-card">'
-        + '<div class="mock-res-expl-title">' + (isArOnly ? 'الشرح التفصيلي:' : 'Step-by-Step Solution:') + '</div>'
-        + solContent
+        + dualBookSol
         + '</div></div>';
     }
 
     return '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="' + dirAttr + '">'
       + (isAndBookClean ? '' : ('<div class="mq-num" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">'
         + '  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">'
-        + '    <span style="font-weight:800;font-size:.92rem;color:#fde047">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
-        + (chLbl ? ('<span style="font-size:.75rem;background:rgba(168,85,247,.26);border:1px solid rgba(216,180,254,.4);padding:2px 10px;border-radius:999px;color:#f3e8ff;font-weight:700">' + _bookEsc(chLbl) + '</span>') : '')
-        + (secLbl ? ('<span style="font-size:.72rem;background:rgba(34,211,238,.2);color:#cffafe;border:1px solid rgba(34,211,238,.45);padding:2px 10px;border-radius:999px;font-weight:700">' + _bookEsc(secLbl) + '</span>') : '')
+        + '    <span class="cbt-book-qnum">' + (isArOnly ? ('السؤال ' + (i + 1) + ' من ' + _pool.length) : ('Question ' + (i + 1) + ' of ' + _pool.length)) + '</span>'
+        + (chLbl ? ('<span class="cbt-book-pill">' + _bookEsc(chLbl) + '</span>') : '')
+        + (secLbl ? ('<span class="cbt-book-pill is-sec">' + _bookEsc(secLbl) + '</span>') : '')
         + (itemData.isQC ? '<span class="cbt-diff-badge is-med">QC · مقارنة</span>' : '')
-        + '    <span style="font-size:.72rem;color:#e9d5ff;font-family:var(--mono,monospace)">' + _bookEsc(qLabelBadge) + '</span>'
+        + '    <span class="cbt-book-code">' + _bookEsc(qLabelBadge) + '</span>'
         + '  </div>'
         + '</div>'))
       + '<div class="mq-text" style="margin-bottom:12px">' + stemHtml + '</div>'
@@ -4593,7 +4609,7 @@
         }
         var _cbtAr3 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = hasCalc
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr3 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr3 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr3 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr3 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
         var langToggleHtml = '';
         if (trackMeta.bilingual) {
@@ -4619,6 +4635,7 @@
   }
 
   window.openBookPackCBT = function (bookTrack, packId, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     if (window.STANDALONE_ANDROID) {
       var targetTrack = (opts && opts.hostTrack) || bookTrack || 'qudrat';
       var pid = String(packId || '').toLowerCase().trim();
@@ -4631,6 +4648,7 @@
   };
 
   window.openQudratBankCBT = function (packId, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     if (window.STANDALONE_ANDROID) {
       var targetTrackQ = (opts && opts.hostTrack) || 'qudrat';
       var qPid = String(packId || 'q1').toLowerCase().trim();
@@ -4643,6 +4661,7 @@
   };
 
   window.openTahsiliBankCBT = function (packId, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     if (window.STANDALONE_ANDROID) {
       var targetTrackT = (opts && opts.hostTrack) || 'tahsili';
       var tPid = String(packId || 'p1').toLowerCase().trim();
@@ -4655,6 +4674,7 @@
   };
 
   window.openDownloadExamCBT = function (trackId, examFilename, examTitle, lang, opts) {
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     if (window.STANDALONE_ANDROID) {
       var dlMatch = String(examFilename || '').match(/(\d+)/);
       var dlIdx = dlMatch ? Math.max(0, parseInt(dlMatch[1], 10) - 1) : 0;
@@ -4802,7 +4822,7 @@
 
           var _cbtAr4 = document.documentElement && document.documentElement.lang === 'ar';
           var calcBtnHtml = hasAnyCalc
-            ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr4 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr4 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+            ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr4 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr4 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
             : '';
 
           var printLinkHtml = window.STANDALONE_ANDROID ? '' : ('<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>');
@@ -4968,7 +4988,7 @@
         }
         var _cbtAr5 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = (_paper.calc !== false)
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator (Alt+C)') + '">🧮 ' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
         var langToggleHtml = '';
         if (MENA_BILINGUAL_TRACKS[trackId]) {
@@ -5065,8 +5085,11 @@
       var act = document.activeElement;
       if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) && act.type !== 'radio') return;
 
-      var k = String(e.key || '').toUpperCase();
-      var mapIdx = { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 }[k];
+      var rawK = String(e.key || '');
+      var k = rawK.toUpperCase();
+      var mapIdx = { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2, 'د': 3, 'ه': 4 }[rawK] !== undefined
+        ? { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2, 'د': 3, 'ه': 4 }[rawK]
+        : { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 }[k];
       if (typeof mapIdx === 'number') {
         var qCard = document.getElementById('mock-q-' + _curIdx);
         var rows = qCard ? qCard.querySelectorAll('.mock-choice-row') : null;
@@ -5428,7 +5451,7 @@
           + (isRight ? '✓ Full Marks Awarded' : (g.awardedMarks > 0 ? '◐ Partial Credit Awarded' : '✗ Review Markscheme & Rubric'))
           + ' — <span>' + g.awardedMarks + ' / ' + g.totalMarks + ' marks</span></div>'
           + window.CSStructuredFRQ.renderPrintableMarkScheme(q, _fmtBi, activeLang)
-          + (meta.sol ? '<div class="mock-res-expl"><strong>Complete Examiner Solution:</strong><br>' + meta.sol + '</div>' : '');
+          + (meta.sol ? '<div class="mock-res-expl">' + (typeof window.CSFormatDualSolution === 'function' ? window.CSFormatDualSolution(meta.sol, { trackId: _trackId, ar: false }) : meta.sol) + '</div>' : '');
         qEl.appendChild(resBoxS);
 
       } else if (isSPR) {
@@ -5613,8 +5636,8 @@
       '<button type="button" class="cbt-nav-btn" onclick="window.cbtFilterReview(\'flagged\', this)">Flagged</button>',
       '</div>',
       '<div style="display:flex;gap:8px;flex-wrap:wrap">',
-      '<button type="button" class="cbt-nav-btn" onclick="window.print()">📄 Save PDF</button>',
-      '<button type="button" class="cbt-nav-btn" onclick="window.retakeCurrentCBTExam()">🔄 Retake</button>',
+      '<button type="button" class="cbt-nav-btn" onclick="window.print()">' + (window.csIcon ? window.csIcon('print', 14) : '') + ' Save PDF</button>',
+      '<button type="button" class="cbt-nav-btn" onclick="window.retakeCurrentCBTExam()">' + (window.csIcon ? window.csIcon('refresh', 14) : '') + ' Retake</button>',
       '</div>',
       '</div>',
       '</div>'
@@ -5627,7 +5650,7 @@
     if (footer) {
       footer.innerHTML = '<div style="display:flex;justify-content:space-between;width:100%">'
         + '<button class="mock-exit-btn" onclick="exitMockExam()">Close CBT Simulator</button>'
-        + '<button class="cbt-nav-btn cbt-nav-primary" onclick="window.retakeCurrentCBTExam()">🔄 Practice Again</button>'
+        + '<button class="cbt-nav-btn cbt-nav-primary" onclick="window.retakeCurrentCBTExam()">' + (window.csIcon ? window.csIcon('refresh', 14) : '') + ' Practice Again</button>'
         + '</div>';
     }
 

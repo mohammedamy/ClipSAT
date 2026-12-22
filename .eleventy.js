@@ -1,4 +1,4 @@
-const { renderChapterMath } = require("./scripts/katex-ssr.js");
+const { renderChapterMath, clearRenderCache } = require("./scripts/katex-ssr.js");
 const { stampSwVersion } = require("./scripts/stamp-sw-version.js");
 const UglifyJS = require("uglify-js");
 
@@ -65,18 +65,41 @@ module.exports = function (eleventyConfig) {
     const preserved = [];
     const masked = ldJsonMin.replace(
       /<(script|style|pre|textarea|code)\b[^>]*>[\s\S]*?<\/\1>/gi,
-      (m) => {
+      (m, tag) => {
         const idx = preserved.length;
-        preserved.push(m);
+        let out = m;
+        if (String(tag).toLowerCase() === "style") {
+          out = m.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/i, (_full, o, css, c) => {
+            const minCss = css
+              .replace(/\/\*[\s\S]*?\*\//g, "")
+              .replace(/\s*\n\s*/g, "")
+              .replace(/\s*([{}:;,])\s*/g, "$1")
+              .replace(/;}/g, "}");
+            return o + minCss + c;
+          });
+        } else if (String(tag).toLowerCase() === "script" && m.length > 4000 && !/\bsrc=/i.test(m.slice(0, 120)) && !/application\/ld\+json/i.test(m.slice(0, 120))) {
+          out = m.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/i, (_full, o, body, c) => {
+            try {
+              const res = UglifyJS.minify(body, { compress: false, mangle: { reserved: ["mountInteractiveStudio"] } });
+              if (!res.error && res.code && res.code.length < body.length) return o + res.code + c;
+            } catch (_e) {}
+            return _full;
+          });
+        }
+        preserved.push(out);
         return `\u0000CSPRESERVE_${idx}\u0000`;
       }
     );
+    const BLOCK_TAGS = "html|head|body|header|footer|nav|main|section|article|aside|div|ul|ol|li|dl|dt|dd|table|thead|tbody|tfoot|tr|td|th|form|fieldset|legend|select|option|optgroup|h[1-6]|p|blockquote|figure|figcaption|hr|details|summary|dialog|script|link|meta|style";
+    const blockCloseRe = new RegExp(`(<\\/(?:${BLOCK_TAGS})>)\\s+(?=<)`, "gi");
+    const blockOpenRe = new RegExp(`>\\s+(?=<(?:${BLOCK_TAGS})(?:\\s|>|\\/))`, "gi");
     const compacted = masked
       .replace(/<!--(?!\[if)[\s\S]*?-->/g, "")
       .replace(/[ \t]{2,}/g, " ")
       .replace(/\n[ \t]+/g, "\n")
       .replace(/\n{2,}/g, "\n")
-      .replace(/>\s+</g, "><");
+      .replace(blockCloseRe, "$1")
+      .replace(blockOpenRe, ">");
     const dedupButtons = compacted.replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi, (fullBtn, attrs, inner) => {
       const hasAria = /\baria-label\s*=/.test(attrs) || /\baria-labelledby\s*=/.test(attrs);
       const textOnly = inner.replace(/<[^>]+>/g, "").replace(/\s+/g, "").trim();
@@ -123,6 +146,7 @@ module.exports = function (eleventyConfig) {
         }
       }
     }
+    clearRenderCache();
   }
 
   // ── Root-level assets needed at the site root ─────────────────────────────
@@ -289,10 +313,60 @@ module.exports = function (eleventyConfig) {
 
   // ── Allow raw HTML in includes to render unescaped ────────────────────────
   eleventyConfig.addFilter("safe", (str) => str);
-  function formatSolutionMarkdown(raw) {
+  function _getStrategyMeta(trackId, locale) {
+    const ar = locale === "ar";
+    const t = String(trackId || "").toLowerCase();
+    if (t === "sat" || t === "satrw") {
+      return {
+        badge: ar ? "تكتيك Desmos والاختبار الرقمي" : "Desmos Graph / Regression Move",
+        tip: ar ? "تحقق سريعًا بالرسم أو الانحدار على حاسبة Desmos أو بالتعويض المباشر قبل الجبر المطوّل." : "Verify via Desmos graph/regression or back-substitution before long symbolic algebra."
+      };
+    }
+    if (t === "qudrat" || t === "pgat" || t === "gaten") {
+      return {
+        badge: ar ? "تكتيك قياس (٤٠ ثانية · أ/ب/ج/د)" : "40s Qiyas Shortcut · أ/ب/ج/د Elimination",
+        tip: ar ? "جرّب التعويض بأرقام بسيطة (0، 1، -1، ½) أو استبعاد الخيارات المتطرفة لتحقيق سرعة ٤٠ ثانية/سؤال." : "Plug smart test values (0, 1, −1, ½) or eliminate extreme options to stay under 40s/Q."
+      };
+    }
+    if (t === "tahsili" || t === "tahphys" || t === "tahchem" || t === "tahbio") {
+      return {
+        badge: ar ? "تكتيك القسم المغلق (٢٥ دقيقة · قياس)" : "25-Min Qiyas Section Recall",
+        tip: ar ? "استرجع القانون المباشر واستبعد البدائل غير المتسقة مع الإشارة أو الوحدة خلال ٤٥ ثانية." : "Recall the direct rule and eliminate sign/unit-mismatched distractors within 45s."
+      };
+    }
+    if (/^(igcse|edexcel|addmath|aslevel|a2level|ibsl|ibhl|igcsebio|asbio|a2bio|alevel-|ib-)/.test(t)) {
+      return {
+        badge: ar ? "توزيع درجات التصحيح [M1] [A1] [B1]" : "Markscheme Allocation [M1] [A1] [B1]",
+        tip: ar ? "اكتب خطوة الطريقة [M1] بوضوح قبل التبسيط لضمان درجات الطريقة حتى مع خطأ حسابي." : "Write explicit method steps [M1] before simplifying to lock in method marks alongside final accuracy [A1]/[B1]."
+      };
+    }
+    if (/^ap/.test(t)) {
+      return {
+        badge: ar ? "مهارة منهج College Board CED" : "AP College Board CED Skill",
+        tip: ar ? "اذكر شروط المبرهنة والوحدات بوضوح، واحتفظ بالدقة الكاملة حتى التقريب النهائي إلى ٣ منازل عشرية." : "State theorem hypotheses & units explicitly; retain full calculator precision until rounding to 3 decimals."
+      };
+    }
+    if (/^act/.test(t)) {
+      return {
+        badge: ar ? "إيقاع ACT المطوّر (٤ خيارات · ٥٠ د)" : "Enhanced ACT 4-Choice Pacing",
+        tip: ar ? "ابدأ بالتقدير السريع أو تجربة الخيار الأوسط في الاختيار من ٤ بدائل للحفاظ على وتيرة ٦٧ ثانية/سؤال." : "Estimate or back-solve from a middle choice across the 4 options to hold 67s/Q pace."
+      };
+    }
+    return {
+      badge: ar ? "استراتيجية يوم الامتحان" : "Exam-Day Strategy",
+      tip: ar ? "حدّد البنية الرياضية أولاً وتحقق من معقولية الناتج بالتعويض العكسي." : "Identify the core structure first, then verify your answer by quick substitution or dimensional check."
+    };
+  }
+
+  function _decorateMarkschemeTags(html) {
+    return html.replace(/\[((?:M|A|B|G|R|E|FT)\d+(?:\s*or\s*(?:M|A|B|G|R)\d+)?)\]/g, '<span class="cs-ms-tag">[$1]</span>');
+  }
+
+  function formatSolutionMarkdown(raw, trackId, locale) {
     if (raw == null) return "";
-    let s = String(raw);
-    if (s.indexOf("**") === -1 && !/(?:^|\n)[ \t]*-\s+/.test(s) && !/\s+-\s+(?=\*\*)/.test(s)) return s;
+    let s = String(raw).trim();
+    if (!s) return "";
+    if (s.indexOf("cs-dual-sol") !== -1) return s;
     const saved = [];
     s = s.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|<\/?[a-zA-Z][^>]*>/g, (tok) => {
       const i = saved.length;
@@ -323,13 +397,19 @@ module.exports = function (eleventyConfig) {
       }
     }
     flush();
-    s = out.join("\n");
-    return s.replace(/\uE010(\d+)\uE011/g, (_, idx) => saved[Number(idx)] || "");
+    let body = out.join("\n").replace(/\uE010(\d+)\uE011/g, (_, idx) => saved[Number(idx)] || "");
+    body = _decorateMarkschemeTags(body);
+    if (!trackId) return body;
+    const safeTrack = String(trackId).replace(/[^a-zA-Z0-9_-]/g, "");
+    return `<div class="cs-dual-sol" data-cs-dual="${safeTrack}">${body}</div>`;
   }
   eleventyConfig.addNunjucksFilter("solMd", formatSolutionMarkdown);
+  const { getTrackWorksheets } = require("./src/_data/platformManifest.js");
+  eleventyConfig.addNunjucksFilter("trackWorksheets", (slug) => getTrackWorksheets(slug));
   eleventyConfig.addNunjucksFilter("jsonAttr", function (spec) {
     if (!spec || typeof spec !== "object") return "";
     return JSON.stringify(spec)
+      .replace(/&amp;/g, "&")
       .replace(/&/g, "&amp;")
       .replace(/'/g, "&#39;")
       .replace(/</g, "&lt;")

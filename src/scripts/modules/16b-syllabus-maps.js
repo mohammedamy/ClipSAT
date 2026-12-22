@@ -175,7 +175,7 @@
       {id:'apphyscem-u8', label:'LC Oscillations & Maxwell', tags:['lc','maxwell'], examWeight:8, chapterId:'apphyscem-u8'}
     ]});
 
-    R({viewId:'qudrat', name:'Qudrat (GAT — قدرات كمي)', topics:[
+    R({viewId:'qudrat', name:'Qudrat (GAT — قدرات كمي · ClipSAT Practice Weights; Official ETEC: 40% Arith · 24% Geo · 23% Alg · 13% Data)', topics:[
       {id:'qud-arithmetic', label:'Arithmetic & Number Sense',         tags:['number','fraction','divisibility','lcm'],        examWeight:14, chapterId:'qud-arithmetic'},
       {id:'qud-ratio',      label:'Ratios, Proportions & Percentages', tags:['ratio','percent','zakat','discount'],            examWeight:12, chapterId:'qud-ratio'},
       {id:'qud-algebra',    label:'Algebra, Exponents & Radicals',     tags:['equation','inequality','exponent','radical'],    examWeight:14, chapterId:'qud-algebra'},

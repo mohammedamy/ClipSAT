@@ -66,17 +66,41 @@ isRtl: false
 
   <div style="display:flex;justify-content:center;margin-bottom:36px">
     <div class="cl-count">
-      <span><strong id="statVers">—</strong>Versions</span>
-      <span><strong id="statFeats">—</strong>Features</span>
-      <span><strong id="statFixes">—</strong>Bug Fixes</span>
-      <span><strong id="statChaps">{{ tracksManifest.totalChapters }}</strong>Chapters</span>
-      <span><strong id="statQuestions">{{ tracksManifest.totalBankQuestionsFmt }}</strong>Questions</span>
+      <span><strong id="statVers">{{ platformManifest.releaseStats.versions }}</strong>Versions</span>
+      <span><strong id="statFeats">{{ platformManifest.releaseStats.features }}+</strong>Features</span>
+      <span><strong id="statFixes">{{ platformManifest.releaseStats.fixes }}</strong>Bug Fixes</span>
+      <span><strong id="statChaps">{{ platformManifest.totalChapters }}</strong>Chapters</span>
+      <span><strong id="statQuestions">{{ platformManifest.totalBankQuestionsFmt }}</strong>Questions</span>
     </div>
   </div>
 
   <div class="timeline" id="timeline" aria-live="polite">
-    <p style="color:var(--muted,#6b7280);font-size:.9rem">Loading release history…</p>
+    {% for rel in platformManifest.recentReleases %}
+    <div class="cl-entry">
+      <div class="cl-dot{% if rel.type == 'major' %} major{% endif %}"></div>
+      <div class="cl-card">
+        <div class="cl-card-head">
+          <span class="cl-ver">{{ rel.version }}</span>
+          <span class="cl-badge badge-{{ rel.type or 'feature' }}">{{ 'Major Release' if rel.type == 'major' else ('Bug Fix' if rel.type == 'fix' else ('Patch' if rel.type == 'patch' else 'New Features')) }}</span>
+          <strong style="font-size:.9rem">{{ rel.title }}</strong>
+          <span class="cl-meta">{% if rel.commit %}<span class="cl-hash">{{ rel.commit }}</span>{% endif %}<span>{{ rel.date.slice(0, 10) }}</span></span>
+        </div>
+        <div class="cl-card-body">
+          <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.6">{{ rel.summary }}</p>
+          {% for sec in rel.sections %}
+          <p class="cl-section-lbl"><span class="cl-tag tag-{{ sec.tag if sec.tag in ['add','fix','improve','perf'] else 'add' }}">{{ sec.label }}</span></p>
+          <ul class="cl-items">{% for it in sec.items %}<li>{{ it }}</li>{% endfor %}</ul>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
   </div>
+  {% if platformManifest.releaseStats.versions > 12 %}
+  <div style="text-align:center;margin-top:16px">
+    <button type="button" class="btn ghost" id="clLoadAllBtn">Show Full Archive ({{ platformManifest.releaseStats.versions }} Releases)</button>
+  </div>
+  {% endif %}
 </main>
 <script>
 (function(){
@@ -117,30 +141,21 @@ isRtl: false
       + '</div>'
       + '</div>';
   }
-  fetch('/data/changelog-releases.json')
-    .then(function(r){ return r.json(); })
-    .then(function(releases){
-      if (!Array.isArray(releases)) return;
-      var sorted = releases.slice().sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
-      var tl = document.getElementById('timeline');
-      if (tl) tl.innerHTML = sorted.map(renderEntry).join('');
-      var feats = 0, fixes = 0;
-      releases.forEach(function(r){
-        (r.sections || []).forEach(function(s){
-          if (s.tag === 'add' || s.tag === 'feature') feats += (s.items || []).length;
-          if (s.tag === 'fix') fixes += (s.items || []).length;
-        });
-      });
-      var vEl = document.getElementById('statVers');
-      var fEl = document.getElementById('statFeats');
-      var xEl = document.getElementById('statFixes');
-      if (vEl) vEl.textContent = String(releases.length);
-      if (fEl) fEl.textContent = feats + '+';
-      if (xEl) xEl.textContent = String(fixes);
-    })
-    .catch(function(){
-      var tl = document.getElementById('timeline');
-      if (tl) tl.innerHTML = '<p style="color:var(--muted)">Release log is temporarily offline.</p>';
+  var loadBtn = document.getElementById('clLoadAllBtn');
+  if (loadBtn) {
+    loadBtn.addEventListener('click', function(){
+      loadBtn.disabled = true;
+      fetch('/data/releases.json')
+        .then(function(r){ return r.ok ? r.json() : fetch('/data/changelog-releases.json').then(function(r2){ return r2.json(); }); })
+        .then(function(releases){
+          if (!Array.isArray(releases)) return;
+          var sorted = releases.slice().sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+          var tl = document.getElementById('timeline');
+          if (tl) tl.innerHTML = sorted.map(renderEntry).join('');
+          loadBtn.remove();
+        })
+        .catch(function(){ loadBtn.disabled = false; });
     });
+  }
 })();
 </script>

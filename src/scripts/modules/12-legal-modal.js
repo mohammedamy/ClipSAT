@@ -7,8 +7,8 @@
   var _safeSlug = function(s){ return String(s || '').replace(/[^a-zA-Z0-9._/-]/g, ''); };
 
   var WL_I18N = {
-    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'💻 Solve in CBT', studio:'✨ Customize / Assign', none:'No worksheets or exams match "', wsLbl:'worksheets', exLbl:'full exams', loadFail:'Worksheet library failed to load.', retry:'↻ Retry'},
-    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'💻 حل في المحاكي (CBT)', studio:'✨ تخصيص / واجب', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "', wsLbl:'أوراق عمل', exLbl:'اختبارات كاملة', loadFail:'تعذّر تحميل مكتبة أوراق العمل والاختبارات.', retry:'↻ إعادة المحاولة'}
+    en: {searchPh:'Search worksheets & full exams…', of:' of ', topics:' items', unit:'Unit ', ws:'Worksheet', ak:'Answer Key', exam:'Full Exam', examAk:'Answer Key & Solutions', cbt:'Solve in CBT', studio:'Customize / Assign', none:'No worksheets or exams match "', wsLbl:'worksheets', exLbl:'full exams', loadFail:'Worksheet library failed to load.', retry:'Retry'},
+    ar: {searchPh:'ابحث في أوراق العمل والاختبارات الكاملة…', of:' من ', topics:' عنصرًا', unit:'الوحدة ', ws:'ورقة العمل', ak:'مفتاح الإجابة', exam:'الاختبار الكامل', examAk:'مفتاح الإجابة والحلول', cbt:'حل في المحاكي (CBT)', studio:'تخصيص / واجب', none:'لا توجد أوراق عمل أو اختبارات مطابقة لـ "', wsLbl:'أوراق عمل', exLbl:'اختبارات كاملة', loadFail:'تعذّر تحميل مكتبة أوراق العمل والاختبارات.', retry:'إعادة المحاولة'}
   };
 
   function renderLibrary(el, trackId, data){
@@ -167,9 +167,9 @@
           var barCss = '*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#334155;font-family:system-ui,-apple-system,sans-serif}.b{height:38px;padding:0 12px;background:#0f172a;color:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a{display:flex;gap:8px;flex-shrink:0}.btn{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:600;cursor:pointer}.p{background:#2563eb;border-color:#2563eb}#cs-pdf-frame{width:100%;height:calc(100vh - 38px);border:0;display:block;background:#525659}';
           var shell = '<!doctype html><html><head><meta charset="utf-8"><title>' + tSafe + ' — ClipSAT PDF</title><style>' + barCss + '</style></head><body>'
             + '<div class="b"><span class="t">' + tSafe + '</span><div class="a">'
-            + '<button type="button" class="btn" onclick="var f=document.getElementById(\'cs-pdf-frame\');try{f.contentWindow.focus();f.contentWindow.print()}catch(_){window.open(f.src,\'_blank\')}">🖨 Print</button>'
-            + '<a class="btn" href="' + blobUrl + '" target="_blank" rel="noopener">↗ Open Tab</a>'
-            + '<a class="btn p" href="' + blobUrl + '" download="' + _esc(fileName) + '">⬇ Download PDF</a>'
+            + '<button type="button" class="btn" onclick="var f=document.getElementById(\'cs-pdf-frame\');try{f.contentWindow.focus();f.contentWindow.print()}catch(_){window.open(f.src,\'_blank\')}">Print</button>'
+            + '<a class="btn" href="' + blobUrl + '" target="_blank" rel="noopener">Open Tab</a>'
+            + '<a class="btn p" href="' + blobUrl + '" download="' + _esc(fileName) + '">Download PDF</a>'
             + '</div></div>'
             + '<iframe id="cs-pdf-frame" src="' + blobUrl + '" title="' + tSafe + '"></iframe></body></html>';
           win.document.open();
@@ -207,8 +207,143 @@
   };
   window._openRawHtmlExam = window._openDownloadInBrowser;
 
-  function loadLibraryEl(el){
+  function _wireSsrActions(el, trackId){
+    if(el.dataset.wlActionsWired === '1') return;
+    el.dataset.wlActionsWired = '1';
+    el.addEventListener('click', function(ev){
+      var cbtBtn = ev.target && ev.target.closest ? ev.target.closest('button.wl-link.cbt') : null;
+      if(cbtBtn){
+        var tier = cbtBtn.getAttribute('data-tier');
+        if(tier && window.openSatBankCBT){ window.openSatBankCBT(tier); return; }
+        var row = cbtBtn.closest('.wl-row');
+        var ws = cbtBtn.getAttribute('data-ws') || '';
+        var title = cbtBtn.getAttribute('data-title') || (row && row.querySelector('.wl-title') ? row.querySelector('.wl-title').textContent.trim() : '');
+        var lang = cbtBtn.getAttribute('data-lang') || (row && row.getAttribute('data-wl-lang')) || 'en';
+        if(window.openDownloadExamCBT) window.openDownloadExamCBT(trackId, ws, title, lang);
+        return;
+      }
+      var studioBtn = ev.target && ev.target.closest ? ev.target.closest('button.wl-link.studio') : null;
+      if(studioBtn){
+        var sRow = studioBtn.closest('.wl-row');
+        var sNum = studioBtn.getAttribute('data-num') || (sRow && sRow.querySelector('.wl-num') ? sRow.querySelector('.wl-num').textContent.trim() : '');
+        var sTitle = studioBtn.getAttribute('data-title') || (sRow && sRow.querySelector('.wl-title') ? sRow.querySelector('.wl-title').textContent.trim() : '');
+        var sLang = studioBtn.getAttribute('data-lang') || (sRow && sRow.getAttribute('data-wl-lang')) || 'en';
+        var sWs = studioBtn.getAttribute('data-ws') || '';
+        (window._ensureTeacherMode ? window._ensureTeacherMode() : Promise.resolve()).then(function(){
+          if(window.CSTeacherStudio) window.CSTeacherStudio.openWorksheetRemix(trackId, sNum, sLang, sTitle, sWs);
+        });
+      }
+    });
+  }
+
+  function enhanceSsrLibrary(el){
+    var trackId = _safeSlug(el.getAttribute('data-track') || '');
+    if(!trackId || el.dataset.wlState === 'loaded') return;
+    el.dataset.wlState = 'loaded';
+    el.dataset.wlLoaded = '1';
+    _wireSsrActions(el, trackId);
+    if(el.getAttribute('data-wl-empty') === '1') return;
+    var listEl = el.querySelector('.wl-list');
+    var countEl = el.querySelector('.wl-count');
+    var searchEl = el.querySelector('.wl-search');
+    var toggleEl = el.querySelector('.wl-langtoggle');
+    var curLang = el.getAttribute('data-wl-lang') || 'en';
+    var hasBothPanes = el.getAttribute('data-wl-both') === '1';
+    var isTruncated = el.getAttribute('data-wl-truncated') === '1';
+
+    function triggerFullHydration(pendingQuery){
+      if(pendingQuery) el.dataset.wlPendingQuery = pendingQuery;
+      el.dataset.wlState = '';
+      el.dataset.wlPreferredLang = curLang;
+      loadLibraryEl(el, true);
+    }
+
+    var showAllBtn = el.querySelector('.wl-show-all-btn');
+    if(showAllBtn){
+      showAllBtn.addEventListener('click', function(){
+        showAllBtn.disabled = true;
+        triggerFullHydration('');
+      });
+    }
+
+    function applyFilter(){
+      if(!listEl) return;
+      var t = WL_I18N[curLang] || WL_I18N.en;
+      var q = (searchEl && searchEl.value || '').trim().toLowerCase();
+      var pane = listEl.querySelector('.wl-lang-pane[data-wl-pane="' + curLang + '"]') || listEl;
+      var units = pane.querySelectorAll('.wl-unit');
+      var total = 0, shown = 0, wsTotal = 0, exTotal = 0;
+      units.forEach(function(u){
+        var uTitle = (u.querySelector('.wl-unit-title') ? u.querySelector('.wl-unit-title').textContent : '').toLowerCase();
+        var unitShown = 0;
+        u.querySelectorAll('.wl-row').forEach(function(r){
+          total++;
+          if(r.classList.contains('wl-row-exam')) exTotal++; else wsTotal++;
+          var hay = (r.textContent + ' ' + uTitle).toLowerCase();
+          var ok = !q || hay.indexOf(q) >= 0;
+          r.hidden = !ok;
+          if(ok){ shown++; unitShown++; }
+        });
+        u.hidden = unitShown === 0;
+      });
+      var emptyMsg = pane.querySelector('.wl-empty-filter');
+      if(shown === 0 && q){
+        if(!emptyMsg){
+          emptyMsg = document.createElement('div');
+          emptyMsg.className = 'wl-empty wl-empty-filter';
+          pane.appendChild(emptyMsg);
+        }
+        emptyMsg.textContent = t.none + q + '".';
+        emptyMsg.hidden = false;
+      } else if(emptyMsg){
+        emptyMsg.hidden = true;
+      }
+      if(countEl){
+        var breakdown = [];
+        if(wsTotal > 0) breakdown.push(wsTotal + ' ' + t.wsLbl);
+        if(exTotal > 0) breakdown.push(exTotal + ' ' + t.exLbl);
+        countEl.textContent = shown + t.of + total + t.topics + (breakdown.length ? ' (' + breakdown.join(' · ') + ')' : '');
+      }
+      listEl.setAttribute('dir', curLang === 'ar' ? 'rtl' : 'ltr');
+    }
+
+    if(searchEl) searchEl.addEventListener('input', function(){
+      if(isTruncated && searchEl.value.trim()){
+        triggerFullHydration(searchEl.value);
+        return;
+      }
+      applyFilter();
+    });
+    if(toggleEl){
+      toggleEl.addEventListener('click', function(e){
+        var btn = e.target.closest('button[data-lang]');
+        if(!btn || btn.classList.contains('on')) return;
+        var nextLang = btn.getAttribute('data-lang');
+        var nextPane = listEl && listEl.querySelector('.wl-lang-pane[data-wl-pane="' + nextLang + '"]');
+        if(hasBothPanes && nextPane){
+          curLang = nextLang;
+          toggleEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b === btn); });
+          listEl.querySelectorAll('.wl-lang-pane').forEach(function(p){ p.hidden = p !== nextPane; });
+          if(searchEl){
+            searchEl.value = '';
+            searchEl.placeholder = (WL_I18N[curLang] || WL_I18N.en).searchPh;
+          }
+          applyFilter();
+        } else {
+          el.dataset.wlState = '';
+          el.dataset.wlPreferredLang = nextLang;
+          loadLibraryEl(el, true);
+        }
+      });
+    }
+  }
+
+  function loadLibraryEl(el, forceFetch){
     if(!el) return;
+    if(!forceFetch && el.getAttribute('data-wl-ssr') === '1'){
+      enhanceSsrLibrary(el);
+      return;
+    }
     if(el.dataset.wlState === 'loaded' || el.dataset.wlState === 'loading') return;
     var trackId = _safeSlug(el.getAttribute('data-track') || '');
     if(!trackId) return;
@@ -237,6 +372,21 @@
       .then(function(data){
         el.dataset.wlState = 'loaded';
         renderLibrary(el, trackId, Array.isArray(data) ? data : []);
+        if(el.dataset.wlPreferredLang){
+          var prefBtn = el.querySelector('.wl-langtoggle button[data-lang="' + el.dataset.wlPreferredLang + '"]');
+          if(prefBtn && !prefBtn.classList.contains('on')) prefBtn.click();
+          delete el.dataset.wlPreferredLang;
+        }
+        if(el.dataset.wlPendingQuery){
+          var pq = el.dataset.wlPendingQuery;
+          delete el.dataset.wlPendingQuery;
+          var newSearch = el.querySelector('.wl-search');
+          if(newSearch){
+            newSearch.value = pq;
+            newSearch.dispatchEvent(new Event('input', { bubbles: true }));
+            try { newSearch.focus(); } catch(_f) {}
+          }
+        }
       })
       .catch(function(){
         delete el.dataset.wlLoaded;
@@ -247,7 +397,7 @@
         if(retryBtn){
           retryBtn.addEventListener('click', function(){
             el.dataset.wlState = '';
-            loadLibraryEl(el);
+            loadLibraryEl(el, true);
           });
         }
       });
@@ -265,7 +415,10 @@
     if(!a) return;
     var href = a.getAttribute('href') || '';
     if(!/\/downloads\/(?!.*manifest\.json(?:$|[?#]))/i.test(href)) return;
-    window._openDownloadInBrowser(ev, a.href, a.getAttribute('data-dl-title') || (a.textContent || '').replace(/\s+/g, ' ').trim());
+    var rowTitleEl = a.closest ? (a.closest('.wl-row') && a.closest('.wl-row').querySelector('.wl-title')) : null;
+    var linkLbl = (a.textContent || '').replace(/\s+/g, ' ').trim();
+    var fallbackTitle = rowTitleEl ? (rowTitleEl.textContent.replace(/\s+/g, ' ').trim() + ' — ' + linkLbl) : linkLbl;
+    window._openDownloadInBrowser(ev, a.href, a.getAttribute('data-dl-title') || fallbackTitle);
   }, true);
 
   if(typeof window.addEventListener === 'function') window.addEventListener('pageshow', initLibraries);

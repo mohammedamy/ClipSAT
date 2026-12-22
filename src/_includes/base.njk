@@ -23,7 +23,9 @@
   {{ content | safe }}
   </div>
 {% include "shell/footer.njk" %}
+{% if trackId not in ['privacy','terms','cookies'] %}
 {% include "shell/overlays-and-chat.njk" %}
+{% endif %}
 {% include "shell/scripts.njk" %}
 </body>
 </html>

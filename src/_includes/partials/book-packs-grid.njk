@@ -23,17 +23,16 @@
     <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
     <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
     <div class="cs-sat-pack-actions">
-      <button type="button" class="btn primary" onclick="openQudratBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-      {% if pageLocale == 'ar' %}
-      <a class="btn" href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">📄 الكتاب بالعربية PDF</a>
-      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">📝 وورد عربي</a>
-      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">EN PDF</a>
-      {% else %}
-      <a class="btn" href="/downloads/qudrat/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">📄 EN PDF</a>
-      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">📝 EN Word</a>
-      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">🇸🇦 النسخة العربية PDF</a>
-      <a class="btn ghost" href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">🇸🇦 وورد عربي</a>
-      {% endif %}
+      <button type="button" class="btn primary" onclick="openQudratBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+      <details class="cs-pack-dl-menu">
+        <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (PDF / Word · EN / AR)", "ar": "تنزيل (PDF / Word · عربي / EN)"}) }}</summary>
+        <div class="cs-pack-dl-list">
+          <a href="/downloads/qudrat/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">English PDF</a>
+          <a href="/downloads/qudrat/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">English Word (.docx)</a>
+          <a href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">النسخة العربية PDF</a>
+          <a href="/downloads/qudrat/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">ملف وورد عربي (.docx)</a>
+        </div>
+      </details>
     </div>
   </div>
   {% endfor %}
@@ -48,17 +47,16 @@
     <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
     <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
     <div class="cs-sat-pack-actions">
-      <button type="button" class="btn primary" onclick="openTahsiliBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-      {% if pageLocale == 'ar' %}
-      <a class="btn" href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">📄 الكتاب بالعربية PDF</a>
-      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">📝 وورد عربي</a>
-      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">EN PDF</a>
-      {% else %}
-      <a class="btn" href="/downloads/tahsili/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">📄 EN PDF</a>
-      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">📝 EN Word</a>
-      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">🇸🇦 النسخة العربية PDF</a>
-      <a class="btn ghost" href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">🇸🇦 وورد عربي</a>
-      {% endif %}
+      <button type="button" class="btn primary" onclick="openTahsiliBankCBT('{{ bk.id }}',{hostTrack:'{{ trackId }}'})"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+      <details class="cs-pack-dl-menu">
+        <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (PDF / Word · EN / AR)", "ar": "تنزيل (PDF / Word · عربي / EN)"}) }}</summary>
+        <div class="cs-pack-dl-list">
+          <a href="/downloads/tahsili/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">English PDF</a>
+          <a href="/downloads/tahsili/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">English Word (.docx)</a>
+          <a href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} PDF'):true">النسخة العربية PDF</a>
+          <a href="/downloads/tahsili/bank-packs/{{ bk.fileAr }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleAr }} DOCX'):true">ملف وورد عربي (.docx)</a>
+        </div>
+      </details>
     </div>
   </div>
   {% endfor %}
@@ -80,7 +78,7 @@
   ],
   'act': [
     { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'ACT® Math — Complete Preparation Book (225 Qs)', titleAr: 'ACT® الرياضيات — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters from Pre-Algebra & Coordinate Geometry through Trig, Matrices & 225 unique Qs.', descAr: '9 فصول تغطي الجبر والهندسة الإحداثية والمثلثات والمصفوفات مع 225 سؤالًا.', file: 'ACT_Math_Preparation_Book_ClipSAT', cls: 'easy' },
-    { id: 'exams', badgeEn: 'Book 2 · 20 Model Tests', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'ACT® Math — 20 Timed Practice Exams (800 Qs)', titleAr: 'ACT® الرياضيات — 20 نموذج اختبار موقّت (800 سؤال)', descEn: 'Enhanced ACT Model Tests 1–20 (40 Qs · 50 min each) with diagrams & full worked solutions.', descAr: '20 نموذج اختبار ACT مطوّر (40 سؤالًا · 50 دقيقة لكل نموذج) مع الرسوم والحلول الكاملة.', file: 'ACT_Math_20_Practice_Exams_ClipSAT', cls: 'hard' }
+    { id: 'exams', badgeEn: 'Book 2 · 20 Timed Drills', badgeAr: 'الكتاب 2 · 20 اختبارًا تجريبيًا', titleEn: 'ACT® Math — 20 Timed Practice Exams (800 Qs · 40-Q Drills)', titleAr: 'ACT® الرياضيات — 20 نموذج اختبار موقّت (800 سؤال)', descEn: '20 timed 40-Q practice drills (50 min each) aligned to the 2025–2026 Enhanced ACT (45 Qs: 41 scored + 4 field-test · 50 min) with full solutions.', descAr: '20 نموذج تدريب موقّت (40 سؤالًا · 50 دقيقة لكل نموذج) متوافق مع اختبار ACT المطوّر (45 سؤالًا: 41 مُحتسبًا + 4 تجريبية · 50 دقيقة) مع الحلول الكاملة.', file: 'ACT_Math_20_Practice_Exams_ClipSAT', cls: 'hard' }
   ],
   'act2': [
     { id: 'prep', badgeEn: 'Book 1 · Preparation Textbook', badgeAr: 'الكتاب 1 · كتاب الشرح والتأسيس', titleEn: 'ACT 2 Math Level 1 — Complete Preparation Book (225 Qs)', titleAr: 'ACT 2 المستوى الأول — كتاب التأسيس والشرح الكامل (225 سؤالًا)', descEn: '9 chapters for the ACT International Subject Test Math 1 with formulas & 225 unique Qs.', descAr: '9 فصول لاختبار ACT الدولي المستوى الأول مع الصيغ والأمثلة و225 سؤالًا.', file: 'ACT_2_Math_Level_1_Preparation_Book_ClipSAT', cls: 'easy' },
@@ -187,9 +185,14 @@
     <h4>{{ bl.text({"en": bk.titleEn, "ar": bk.titleAr}) }}</h4>
     <p>{{ bl.text({"en": bk.descEn, "ar": bk.descAr}) }}</p>
     <div class="cs-sat-pack-actions">
-      <button type="button" class="btn primary" onclick="openBookPackCBT('{{ trackId }}','{{ bk.id }}',{hostTrack:'{{ trackId }}'})">{{ bl.text({"en": "💻 Solve in CBT", "ar": "💻 حل في CBT"}) }}</button>
-      <a class="btn" href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">{{ bl.text({"en": "📄 Book PDF", "ar": "📄 الكتاب PDF"}) }}</a>
-      <a class="btn ghost" href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">{{ bl.text({"en": "📝 Word", "ar": "📝 وورد DOCX"}) }}</a>
+      <button type="button" class="btn primary" onclick="openBookPackCBT('{{ trackId }}','{{ bk.id }}',{hostTrack:'{{ trackId }}'})"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+      <details class="cs-pack-dl-menu">
+        <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (PDF / Word)", "ar": "تنزيل (PDF / Word)"}) }}</summary>
+        <div class="cs-pack-dl-list">
+          <a href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} PDF'):true">{{ bl.text({"en": "Book PDF", "ar": "الكتاب PDF"}) }}</a>
+          <a href="/downloads/{{ trackId }}/bank-packs/{{ bk.file }}.docx" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'{{ bk.titleEn }} DOCX'):true">{{ bl.text({"en": "Editable Word (.docx)", "ar": "ملف وورد (.docx)"}) }}</a>
+        </div>
+      </details>
     </div>
   </div>
   {% endfor %}

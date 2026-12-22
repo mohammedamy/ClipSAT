@@ -8,7 +8,7 @@
         'ix.head':'Interactive Practice','ix.badge.qc':'Quick Check','ix.badge.sr':'Worked Example','ix.badge.fn':'Explorer',
         'ix.tryAgain':'Try again','ix.correct':'✓ Correct! ','ix.incorrect':'✗ Not quite. ',
         'ix.sr.showFirst':'Show first step ▸','ix.sr.showNext':'Show next step ▸ ({n}/{m})','ix.sr.restart':'↺ Restart','ix.sr.showAll':'Reveal all steps','ix.sr.predictPrompt':'Think: what is the next step?',
-        'ix.badge.mt':'Matching','ix.mt.allMatched':'🎉 All pairs matched!',
+        'ix.badge.mt':'Matching','ix.mt.allMatched':'All pairs matched!',
         'ix.badge.tf':'True / False','ix.tf.trueCorrect':'✓ True — ','ix.tf.falseCorrect':'✓ False — ','ix.tf.true':'True','ix.tf.false':'False',
         'ix.badge.sb':'Step Builder','ix.sb.hintPrefix':'Hint: ','ix.sb.checkAnswers':'Check Answers','ix.sb.showAnswers':'Show answers','ix.sb.allCorrect':'✓ All {n} steps correct!','ix.sb.someCorrect':'{ok}/{total} correct. Hints: ','ix.sb.stepN':'Step {n}: ',
         'ix.badge.num':'Numeric Entry','ix.num.check':'Check Answer','ix.num.showSol':'Show Solution','ix.num.hintPrefix':'Hint: ','ix.num.correct':'✓ Correct!','ix.num.incorrect':'✗ Incorrect. ','ix.num.close':'Almost! Check precision or rounding. ',
@@ -27,15 +27,15 @@
         'ix.se.correctFlaw':'✓ Correct! You spotted the flaw in Step {n}.',
         'ix.se.incorrect':'✗ Not quite. The selected step is valid. Check again!',
         'ix.se.whyPrompt':'Why is this step invalid?',
-        'ix.badge.ms':'Examiner Mode','ix.ms.openRubric':'📋 Open Official Mark Scheme & Rubric','ix.ms.hideRubric':'Hide Mark Scheme',
+        'ix.badge.ms':'Examiner Mode','ix.ms.openRubric':'Open Official Mark Scheme & Rubric','ix.ms.hideRubric':'Hide Mark Scheme',
         'ix.ms.totalMarks':'Total: {n} marks','ix.ms.score':'Earned: {earned} / {total} marks ({pct}%)','ix.ms.grade':'Projected: {grade}',
-        'ix.ms.examinerTip':'💡 Examiner Report & Common Mistakes:',
-        'mistake.empty':'🎉 No mistakes yet! Keep it up.',
-        'mistake.quiz-me':'🔁 Quiz Me On Mistakes','mistake.clear':'🗑 Clear All',
-        'mistake.explain':'🤖 Explain this',
-        'daily.goal-met':'✓ Goal met!','daily.streak':'{n} day streak',
-        'weak.heading':'⚠ Focus areas','weak.quiz-all':'🔁 Quiz me on mistakes',
-        'teacher.on':'📐 Teacher Mode ON','teacher.pdf':'📄 PDF','teacher.word':'📝 Word','teacher.off':'✕ Off',
+        'ix.ms.examinerTip':'Examiner Report & Common Mistakes:',
+        'mistake.empty':'No mistakes yet — keep it up.',
+        'mistake.quiz-me':'Quiz Me On Mistakes','mistake.clear':'Clear All',
+        'mistake.explain':'Explain this',
+        'daily.goal-met':'Goal met!','daily.streak':'{n} day streak',
+        'weak.heading':'Focus areas','weak.quiz-all':'Quiz me on mistakes',
+        'teacher.on':'Teacher Mode ON','teacher.pdf':'PDF','teacher.word':'Word','teacher.off':'Off',
         'solution.show':'Show solution','solution.hide':'Hide solution',
         'fc.title':'Active Recall Deck','fc.btnText':'Cards','fc.scopeChapter':'Current Lesson',
         'fc.scopeAll':'All Lessons','fc.modeDue':'Due Only','fc.modePractice':'Practice All',
@@ -56,20 +56,20 @@
         'fc.tagSelect':'Category:','fc.tagFormula':'Formula','fc.tagDef':'Definition',
         'fc.tagThm':'Theorem / Rule','fc.tagCustom':'Custom',
         'fc.saveBtn':'Save Card','fc.cancelBtn':'Cancel','fc.deleteCustom':'Delete custom card',
-        'fc.currentLessonOpt':'📍 Current Lesson','fc.allLessonsOpt':'🌐 All Lessons in Track',
-        'fc.starredOpt':'⭐ Starred Cards Only',
+        'fc.currentLessonOpt':'Current Lesson','fc.allLessonsOpt':'All Lessons in Track',
+        'fc.starredOpt':'Starred Cards Only',
         'fc.textSizeToggle':'Toggle Text Size',
         /* Site chrome — Pillar 4 Scale-phase pilot (see below). Deliberately
            NOT extended to chapter prose/proofs/question banks: that's
            exam-critical mathematical content needing a subject-matter
            reviewer, not a bulk pass — matches the roadmap's "don't dilute
            the proof-and-explorer bar" rule. */
-        'cookie.banner.text':'We use essential browser storage for your math progress and settings. With your consent, we also load cookies for advertising and analytics to keep ClipSAT 100% free.',
+        'cookie.banner.text':'We use essential browser storage for your study progress and settings. With your consent, we also load cookies for non-personalized ads and analytics to keep ClipSAT’s core curriculum free forever.',
         'cookie.banner.privacyLink':'Privacy Policy',
         'cookie.banner.accept':'Accept All',
         'cookie.banner.essential':'Essential Only',
         'foot.cookieSettings':'Cookie Settings',
-        'foot.tagline':'Comprehensive Math, Sciences &amp; Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.',
+        'foot.tagline':'Comprehensive Math, Sciences & Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.',
         'search.placeholder':'Search topics…',
         'nav.progress':'Progress','nav.teacher':'Teacher','nav.support':'Support',
         'nav.calculator':'Calculator','nav.more':'More','nav.whiteboard':'Whiteboard',
@@ -86,11 +86,11 @@
         'diagnostic.whatsappCta':'Discuss Plan on WhatsApp with Mr. Mohamed',
         'diagnostic.reviewSolutions':'Review Questions & Solutions',
         'hero.h1':'STEM &amp; Verbal you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.',
-        'hero.lede':'ClipSAT turns every topic into something you can watch move: 55 tracks, 506 chapters (1,012 pages), 85,019 verified questions, 5,064 interactive activities, 769 topic worksheets, and 1,538 printable PDFs — all free and live now.',
-        'hero.cta-calc':'Start with Calculus <span class="arr">→</span>',
-        'hero.cta-algebra':'Explore Algebra',
+        'hero.lede':'ClipSAT turns every topic into something you can watch move: {tracks} tracks, {chapters} chapters ({pages} pages), {questions} verified questions, {activities} interactive activities, {worksheets} topic worksheets, and {pdfs} printable PDFs. Core curriculum free forever · Optional ClipSAT Plus (cloud sync & 200 daily AI Tutor credits).',
+        'hero.cta-calc':'Find My Pathway <span class="arr">→</span>',
+        'hero.cta-algebra':'Explore Tracks',
         'hero.fig-title':'Calculus preview · drag the point',
-        'hero.chip-slope':'slope','hero.chip-area':'area',
+        'hero.chip-slope':'Slope:','hero.chip-area':'Area:',
         'hero.toggle-area':'Show area','hero.toggle-tan':'Show tangent',
         'hero.fig-hint':'Indigo tangent = the derivative · amber region = the integral',
 
@@ -120,7 +120,7 @@
         'home.about.p3':'That breadth across curricula is the real asset: the algebra mistake that trips up a Digital SAT student is the same one that trips up an AP Calculus student a year later, and teaching every level at once makes those patterns hard to miss.',
         'home.about.p4':'ClipSAT grew directly out of that classroom experience. Every explorer on this site exists because a verbal explanation of "the tangent line\'s slope approaches the derivative" wasn\'t landing — but dragging a point and watching it happen always did. The same philosophy shapes every track: read the idea in plain language, watch it move, practice it until it\'s automatic, then keep a clean copy for review before the exam.',
         'home.about.stat-years':'Years teaching','home.about.stat-tracks':'Curriculum tracks',
-        'home.about.stat-chapters':'Chapters (1,012 pages)','home.about.stat-questions':'Verified & CBT questions',
+        'home.about.stat-chapters':'Chapters ({pages} pages)','home.about.stat-questions':'Verified & CBT questions',
         'home.about.stat-explorers':'Topic worksheets','home.about.stat-activities':'Interactive activities',
         'home.about.stat-pdfs':'Printable PDFs & books','home.about.stat-exams':'Full-length exam papers',
         'home.about.credentials':'B.Sc. Mathematics &amp; Education, Alexandria University · Diploma in Math Education, UMBC (USA) · Google Certified Educator · Microsoft Certified Innovator. Curricula ClipSAT covers: IGCSE · Edexcel · Cambridge A-Level · IB (MYP/AA/AI) · AP · Digital SAT &amp; ACT · GMAT Focus · EST II · Qudrat (Quant &amp; Verbal), PGAT (Quant &amp; Verbal) &amp; Tahsili · Olympiad (NSMO &amp; KAUST) · university-track math (Linear Algebra, ODEs, Multivariable Calculus, Math for AI). <a href="https://wa.me/966597688647" target="_blank" rel="noopener">1:1 tutoring on WhatsApp →</a>',
@@ -141,7 +141,7 @@
         'home.testi.p3':'We highly recommend Mr. Mohamed Abdallah for any student aiming for excellence in IGCSE, AP, or ACT mathematics. He is truly one of the best math tutors in Jeddah!',
         'home.testi.attr':'— Satisfied Parents & Students, Jeddah International Schools',
         'home.catalog.eyebrow':'Course catalog','home.catalog.h2':'Every track ClipSAT covers.',
-        'home.catalog.p':'All 55 curriculum tracks (506 chapters, 85,019 verified questions, 5,064 interactive activities, and 1,538 printable PDFs) share the same structure — notes, square-lattice visual explorers, CBT & adaptive practice, and printable worksheets.',
+        'home.catalog.p':'All {tracks} curriculum tracks ({chapters} chapters, {questions} verified questions, {activities} interactive activities, and {pdfs} printable PDFs) share the same structure — notes, visual explorers, CBT & adaptive practice, and printable worksheets.',
         'home.cat.calculus.ct':'MATH · DIFFERENTIAL & INTEGRAL','home.cat.calculus.h3':'Calculus',        'home.cat.calculus.p':'Limits, derivatives, integrals, and the Fundamental Theorem — with interactive tangent and area explorers.',
         'home.cat.algebra.ct':'MATH · FOUNDATIONS','home.cat.algebra.h3':'Algebra',
         'home.cat.algebra.p':'Linear equations, quadratics, exponents and polynomials — with live line and parabola explorers.',
@@ -183,14 +183,14 @@
         'home.cat.asbio.ct':'CAMBRIDGE ONLY · AS 9700','home.cat.asbio.h3':'Cambridge AS Biology (9700)','home.cat.asbio.p':'CAIE 9700 AS ONLY (Topics 1–11): TEM cells, enzymes, membranes, DNA & immunity — 1,280 items.',
         'home.cat.a2bio.ct':'CAMBRIDGE ONLY · A2 9700','home.cat.a2bio.h3':'Cambridge A2 Biology (9700)','home.cat.a2bio.p':'CAIE 9700 A2 ONLY (Topics 12–19): respiration, kidney, synapses, HWE & CRISPR — 1,280 items.',
         'home.cat.aslevel.ct':'A.S. · CAMBRIDGE 9709 & EDEXCEL IAL','home.cat.aslevel.h3':'AS Level Math (P1, P2, M, S1)',
-        'home.cat.aslevel.p':'Pure 1, Pure 2, Mechanics (WME01) & Statistics 1 (WST01) — 21 chapters and 2,995 verified questions.',
+        'home.cat.aslevel.p':'Pure 1, Pure 2, Mechanics (WME01) & Statistics 1 (WST01) — 21 chapters and 3,205 verified questions.',
         'home.cat.a2level.ct':'AL2 · CAMBRIDGE 9709 & EDEXCEL IAL','home.cat.a2level.h3':'A2 Level Math (P3, P4, M, S2)',
-        'home.cat.a2level.p':'Pure 3 & IAL P3/P4, Mechanics (M2) & Statistics 2 (WST02) — 17 chapters and 2,887 verified questions.',        'home.cat.ibsl.ct':'IB · MATHEMATICS SL','home.cat.ibsl.h3':'IB Math SL (AA/AI)',
+        'home.cat.a2level.p':'Pure 3 & IAL P3/P4, Mechanics (M2) & Statistics 2 (WST02) — 17 chapters and 2,949 verified questions.',        'home.cat.ibsl.ct':'IB · MATHEMATICS SL','home.cat.ibsl.h3':'IB Math SL (AA/AI)',
         'home.cat.ibsl.p':'IB Mathematics Standard Level covering algebra, functions, trigonometry, statistics and calculus for both Analysis & Approaches and Applications & Interpretation.',        'home.cat.ibhl.ct':'IB · MATHEMATICS HL','home.cat.ibhl.h3':'IB Math HL (AA/AI)',
         'home.cat.ibhl.p':'IB Mathematics Higher Level — all SL topics plus complex numbers, proof, 3D vectors, advanced calculus, differential equations and (AI HL) matrices and graph theory.',
         'home.cat.sat.ct':'COLLEGE BOARD · DIGITAL SAT','home.cat.sat.h3':'Digital SAT Math',
         'home.cat.sat.p':'The four math domains with Desmos tactics — 11 chapters, 18 explorers, 3,700 questions (1,605 adaptive bank + 2,095 SAT Suite CBT items), and 6 printable practice books.',        'home.cat.act.ct':'ACT · MATHEMATICS','home.cat.act.h3':'ACT Math',
-        'home.cat.act.p':'All 45 questions in 50 minutes of the enhanced ACT — pre-algebra through trigonometry across 9 chapters, 14 explorers, and 1,247 verified questions.',
+        'home.cat.act.p':'All 45 questions in 50 minutes of the enhanced ACT — pre-algebra through trigonometry across 9 chapters, 14 explorers, and 1,397 verified questions.',
         'home.cat.act2.ct':'ACT · SUBJECT TEST','home.cat.act2.h3':'ACT 2 Math Level 1',
         'home.cat.act2.p':'Deep-dive ACT practice — advanced algebra, functions, coordinate geometry and trigonometry with timed section strategy and full-length drills.',
         'home.cat.act2l2.ct':'ACT · SUBJECT TEST','home.cat.act2l2.h3':'ACT 2 Math Level 2',
@@ -226,7 +226,7 @@
         'home.cat.estlw.ct':'EST I · LITERACY (R&W)','home.cat.estlw.h3':'EST I Literacy (Reading & Writing)',
         'home.cat.estlw.p':'EST Literacy I (52 Qs) & Literacy II (44 Qs) — Coupled evidence, quantitative graphs, rhetoric, concord & punctuation across 8 chapters & 1,280 items.',
         'home.cat.qudrat.ct':'QIYAS · GAT (QUDRAT)','home.cat.qudrat.h3':'GAT Qudrat Math',
-        'home.cat.qudrat.p':'The quantitative section of the General Aptitude Test — ratios, algebra, geometry, data, and quantitative comparisons across 9 chapters, 11 explorers, and 1,900 bilingual questions.',
+        'home.cat.qudrat.p':'The quantitative section of the General Aptitude Test — ratios, algebra, geometry, data, and quantitative comparisons across 9 chapters, 11 explorers, and 2,040 bilingual questions.',
         'home.cat.qudratv.ct':'QIYAS · GAT VERBAL','home.cat.qudratv.h3':'GAT Qudrat Verbal',
         'home.cat.qudratv.p':'Saudi ETEC / Qiyas GAT Verbal section — Analogies, Sentence Completion, Contextual Error, Odd-One-Out, Passages & Hijri Centuries across 8 chapters and 1,280 bilingual items.',
         'home.cat.step.ct':'QIYAS · STEP ENGLISH PROFICIENCY','home.cat.step.h3':'STEP — English Proficiency (Qiyas)',
@@ -236,7 +236,7 @@
         'home.cat.pgatv.ct':'QIYAS · PGAT VERBAL & CRITICAL','home.cat.pgatv.h3':'PGAT Verbal & Critical Reasoning',
         'home.cat.pgatv.p':'Graduate ETEC / Qiyas Verbal & Logic — Epistemic Analogies, Scholarly Context Error, Research Passages, Negation Test & Syllogisms across 8 chapters and 1,280 items.',
         'home.cat.tahsili.ct':'QIYAS · SAAT (TAHSILI)','home.cat.tahsili.h3':'SAAT Tahsili Math',
-        'home.cat.tahsili.p':'Achievement-test mathematics — high-school algebra, functions, sequences, trigonometry, vectors, and calculus across 10 chapters, 16 explorers, and 2,000 bilingual questions.',
+        'home.cat.tahsili.p':'Achievement-test mathematics — high-school algebra, functions, sequences, trigonometry, vectors, and calculus across 10 chapters, 16 explorers, and 2,087 bilingual questions.',
         'home.cat.tahphys.ct':'QIYAS · SAAT PHYSICS','home.cat.tahphys.h3':'SAAT Tahsili Physics',
         'home.cat.tahphys.p':'Saudi ETEC / Qiyas SAAT Physics — Mechanics, Energy, Thermodynamics, Waves & Optics, Electrostatics, Circuits & Nuclear across 8 chapters and 1,280 bilingual items.',
         'home.cat.tahchem.ct':'QIYAS · SAAT CHEMISTRY','home.cat.tahchem.h3':'SAAT Tahsili Chemistry',
@@ -246,19 +246,19 @@
 
         'home.explorers.eyebrow':'See it before you solve it','home.explorers.h2':'Two instruments, not two pictures.',
         'home.explorers.p':"These aren't screenshots — drag them, type into them, break them. Pick a function, then watch the definitions from the textbook stop being definitions.",
-        'home.deriv.title':'📐 Derivative & Tangent Explorer',        'home.deriv.canvas-aria':'A curve with a draggable point, its tangent line, and a secant line that converges to the tangent as h approaches zero',
+        'home.deriv.title':'Derivative & Tangent Explorer',        'home.deriv.canvas-aria':'A curve with a draggable point, its tangent line, and a secant line that converges to the tangent as h approaches zero',
         'home.deriv.caption':'Sampled points across the current view: the curve, its tangent line at a, and the secant line through a and a+h',
         'home.deriv.th-tangent':'tangent y','home.deriv.th-secant':'secant y',
-        'home.deriv.lbl-point':'point','home.deriv.aria-a':'Value of a',
-        'home.deriv.lbl-secant':'secant offset','home.deriv.aria-h':'Secant offset h',
+        'home.deriv.lbl-point':'Point','home.deriv.aria-a':'Value of a',
+        'home.deriv.lbl-secant':'Secant offset','home.deriv.aria-h':'Secant offset h',
         'home.deriv.hint-secant':'(drag to 0 to watch the secant become the tangent)',
         'home.deriv.readout-secant':'secant slope (h ≠ 0)','home.deriv.readout-deriv':'f′(a) — exact derivative',
-        'home.riemann.title':'∫ Riemann Sum & Definite Integral Explorer',        'home.riemann.canvas-aria':'A curve over an interval, approximated by rectangles or trapezoids whose count and rule can be changed',
+        'home.riemann.title':'Riemann Sum & Definite Integral Explorer',        'home.riemann.canvas-aria':'A curve over an interval, approximated by rectangles or trapezoids whose count and rule can be changed',
         'home.riemann.caption':"Every subinterval of the current partition: its bounds, the sample point the current rule uses, the height sampled there, and that shape's area",
         'home.riemann.th-sample':'sample x*','home.riemann.th-area':'area',
-        'home.riemann.lbl-interval':'interval','home.riemann.hint-interval':'(drag the handles on the plot, or type below)',
+        'home.riemann.lbl-interval':'Interval','home.riemann.hint-interval':'(drag the handles on the plot, or type below)',
         'home.riemann.aria-a':'Left endpoint a','home.riemann.aria-b':'Right endpoint b',
-        'home.riemann.lbl-partitions':'partitions','home.riemann.aria-n':'Number of partitions n',
+        'home.riemann.lbl-partitions':'Partitions','home.riemann.aria-n':'Number of partitions n',
         'home.riemann.ctrl-rule':'rule','home.riemann.rule-aria':'Choose a Riemann sum rule',
         'home.riemann.rule-left':'Left','home.riemann.rule-right':'Right','home.riemann.rule-mid':'Midpoint','home.riemann.rule-trap':'Trapezoidal',
         'home.riemann.readout-approx':'approximation','home.riemann.readout-exact':'exact value ∫ f(x) dx',
@@ -270,20 +270,20 @@
         'home.tools.n3':'03 · Practice','home.tools.h3-3':'Problems & solutions','home.tools.p3':'Graded problem sets with full worked solutions hidden until you want them.',        'home.tools.n4':'04 · Keep','home.tools.h3-4':'Downloads','home.tools.p4':'Print a clean PDF packet, or request a native Word version with editable equations.',
 
         'home.res.eyebrow':'Resources & downloads','home.res.h2':'Take it with you.',        'home.res.p':'Everything below is real and working today — not a roadmap.',
-        'home.res.h3-1':'Printable PDF packets','home.res.p1':'Download 1,538 print-ready PDFs across 769 topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.',
+        'home.res.h3-1':'Printable PDF packets','home.res.p1':'Download {pdfs} print-ready PDFs across {worksheets} topic worksheets with answer keys plus preparation books, formatted cleanly with the ClipSAT letterhead.',
         'home.res.h3-2':'Native Word exports','home.res.p2':'Download a .docx version with real, editable equations — not images or plain-text LaTeX.',
         'home.res.h3-3':'Formula quick-reference','home.res.p3':'A collapsible sidebar surfaces the formulas for whichever chapter is open, so you never lose your place.',
-        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from 1,173 printable exam papers and 59+ official CBT exam modes against the built-in countdown timer, same as test day.',
+        'home.res.h3-4':'Timed practice sets','home.res.p4':'Launch from {exams} printable exam papers and {tracks} official CBT exam modes against the built-in countdown timer, same as test day.',
         'home.visitors.eyebrow':'Community',
         'home.visitors.h2':'Growing every day.',
         'home.visitors.p':'A live, public tally of visits to ClipSAT — privacy-first visit count, no tracking cookies required.',
         'home.visitors.note':'Counts one visit per browser tab, site-wide — see the <a href="/cookies/">Cookie Policy</a> for details.',
 
-        'foot.explore':'Explore','foot.all-courses':'All courses',
-        'foot.legal':'About &amp; Legal','foot.about':'About','foot.trust':'Trust &amp; Safety','foot.contact':'Contact','foot.pricing':'Plans &amp; Pricing','foot.privacy':'Privacy Policy','foot.terms':'Terms of Service',
+        'foot.explore':'Explore','foot.all-courses':'All courses','foot.curricula':'Curricula','foot.tools':'Study & Tools',
+        'foot.legal':'About & Legal','foot.about':'About','foot.trust':'Trust & Safety','foot.contact':'Contact','foot.pricing':'Plans & Pricing','foot.privacy':'Privacy Policy','foot.terms':'Terms of Service',
         'foot.cookies':'Cookie Policy','foot.rigor':'Rigor Standard','foot.free-tier':'Free-Tier Promise',
-        'foot.report':'🐛 Report an error or suggestion',
-        'foot.note':'© 2026 ClipSAT · Independent educator platform by Mr. Mohamed Abdallah (Math, Sciences & Standardized Test Prep). Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.',
+        'foot.report':'Report an error or suggestion',
+        'foot.note':'© 2026 ClipSAT · Independent educator platform by Mr. Mohamed Abdallah (Math, Sciences & Language Prep). Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.',
         'nav.about':'About','nav.trust':'Trust & Safety',
         /* Static legal/contact prose (contact.*, privacy.*, terms.*, cookies.*) is
            already rendered verbatim in English HTML (and reloaded from /ar/ on switch);
@@ -300,7 +300,7 @@
         'calc.presets.cat.all':'All','calc.presets.cat.stats_regression':'Stats & Regression','calc.presets.cat.calculus':'Calculus',
         'calc.presets.cat.solid_3d':'3D Solid','calc.presets.cat.statics_dynamics':'Applied',
         'calc.presets.cat.scientific':'Scientific',
-        'exp.interactive':'interactive','exp.viewAsData':'📊 View as data (non-visual equivalent)',
+        'exp.interactive':'interactive','exp.viewAsData':'View as data (non-visual equivalent)',
         'exp.quantity':'quantity','exp.value':'value',
         'rail.chapters':'Chapters','rail.practiceSet':'Practice set','rail.testGenerator':'Test generator','rail.downloads':'Downloads',
         'nav.overview':'Overview','nav.signIn':'Sign in','nav.studyTools':'Study Tools',
@@ -334,7 +334,7 @@
       if(_pending[loc]) return _pending[loc];
       _pending[loc] = new Promise(function(resolve){
         var s = document.createElement('script');
-        s.src = '/js/i18n-' + loc + '.js?v=20261214a';
+        s.src = '/js/i18n-' + loc + '.js?v=20261222a';
         s.onload = function(){ resolve(); };
         s.onerror = function(){ _pending[loc] = null; resolve(); }; // stay in English text; a later toggle retries
         document.head.appendChild(s);
@@ -343,6 +343,27 @@
     }
     if(_locale !== 'en') _ensureStrings(_locale); // start early for a saved Arabic locale
 
+    function _injectPlatformStats(str){
+      if(typeof str !== 'string' || str.indexOf('{') === -1) return str;
+      var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : null;
+      if(!st) return str;
+      var src = (_locale === 'ar' && st.ar) ? st.ar : st;
+      var map = {
+        tracks: src.tracks != null ? String(src.tracks) : String(st.tracks || 59),
+        hubs: src.hubs != null ? String(src.hubs) : String(st.hubs || 76),
+        chapters: src.chapters != null ? String(src.chapters) : String(st.chapters || 538),
+        pages: (_locale === 'ar' && st.ar && st.ar.pages) ? st.ar.pages : String(st.pagesFmt || st.pages || '1,076'),
+        questions: String(src.questions || st.questions || '90,139'),
+        activities: String(src.activities || st.activities || '5,384'),
+        worksheets: String(src.worksheets != null ? src.worksheets : (st.worksheets || 833)),
+        pdfs: String(src.pdfs || st.pdfs || '1,666'),
+        exams: String(src.exams || st.exams || '1,173'),
+        explorers: String(src.explorers != null ? src.explorers : (st.explorers || '')),
+        updated: _locale === 'ar' ? (st.updatedAr || '22 ديسمبر 2026') : (st.updatedEn || 'December 22, 2026')
+      };
+      return str.replace(/\{(tracks|hubs|chapters|pages|questions|activities|worksheets|pdfs|exams|explorers|updated)\}/g, function(_, k){ return map[k]; });
+    }
+
     function t(key, vars){
       var d = _strings[_locale];
       var str = (d && Object.prototype.hasOwnProperty.call(d, key))
@@ -350,17 +371,12 @@
         : (Object.prototype.hasOwnProperty.call(_strings.en, key)
           ? _strings.en[key]
           : (typeof vars === 'string' ? vars : key));
+      str = _injectPlatformStats(str);
       if(vars && typeof vars === 'object') Object.keys(vars).forEach(function(k){ str=str.replace('{'+k+'}',vars[k]); });
       return str;
     }
 
-    /* Containers actually translated so far — must stay in exact sync with
-       the `body.rtl ...{direction:rtl}` selectors in the CSS block above
-       ("RTL / ARABIC" comment). Setting `dir` here (not just CSS `direction`)
-       matters for the Unicode Bidi Algorithm on real Arabic text runs, not
-       just visual alignment. Deliberately NOT html/body-level — the rest of
-       each track's chapter content is untranslated English and must stay LTR. */
-    var RTL_SCOPE_SELECTOR = 'header.site, .hero, footer.site, #qud-arithmetic .i18n-content, #qud-about .i18n-content, #qud-ratio .i18n-content, #qud-algebra .i18n-content, #qud-geometry .i18n-content, #qud-compare .i18n-content, #view-contact, #view-privacy, #view-terms, #view-cookies, #view-calculator, #view-pricing, #view-trust, #view-about, #view-home';
+    var RTL_SCOPE_SELECTOR = 'header.site, .hero, footer.site, #cs-breadcrumb, #flashcards-sidebar, #mock-exam-overlay, #chatPanel, .ch-quiz-wrap, #cs-quiz-modal, .downloads-block, .tg-wrap, #qud-arithmetic .i18n-content, #qud-about .i18n-content, #qud-ratio .i18n-content, #qud-algebra .i18n-content, #qud-geometry .i18n-content, #qud-compare .i18n-content, #view-contact, #view-privacy, #view-terms, #view-cookies, #view-calculator, #view-pricing, #view-trust, #view-about, #view-home';
 
     function setLocale(loc, _isBoot){
       var prevLoc = _locale;
@@ -375,15 +391,14 @@
         }
       }
       document.documentElement.lang = loc;
-      if(window.CLIPSAT_LOCALE === 'ar'){
-        document.documentElement.dir = (loc === 'ar') ? 'rtl' : 'ltr';
-      }
+      document.documentElement.dir = (loc === 'ar') ? 'rtl' : 'ltr';
       document.body.classList.toggle('rtl', loc==='ar');
       document.querySelectorAll(RTL_SCOPE_SELECTOR).forEach(function(el){
         el.dir = loc==='ar' ? 'rtl' : 'ltr';
       });
       if(btn){
-        btn.textContent = loc==='ar' ? '🌐 EN' : '🌐 عربي';
+        var ico = window.csIcon ? window.csIcon('globe', 15) : '';
+        btn.innerHTML = ico + '<span>' + (loc==='ar' ? 'EN' : 'عربي') + '</span>';
         btn.title = loc==='ar' ? 'Switch to English' : 'Switch to Arabic';
         btn.setAttribute('aria-label', loc==='ar' ? 'EN — Switch to English' : 'عربي — Switch to Arabic');
       }

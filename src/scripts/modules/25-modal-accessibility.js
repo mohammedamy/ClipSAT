@@ -60,17 +60,38 @@
 (function(){
   var MODALS=[
     'mistake-overlay','progress-overlay','legal-overlay','cloud-auth-modal',
-    'cookieConsentBanner','teacher-view-modal','google-auth-modal','gform-panel-modal',
+    'teacher-view-modal','google-auth-modal','gform-panel-modal',
     'glossaryOverlay','formulaOverlay','flashcards-sidebar','mock-exam-overlay',
-    'pq-overlay','mq-review-overlay'
+    'pq-overlay','mq-review-overlay','cs-pathway-modal','cs-quiz-modal','cs-kbd-help-modal'
   ];
+  var BG_SELS = ['header.site', '#main-content', 'footer.site', '#cs-tv-rail', '.cs-mobile-tabbar'];
+  function _anyModalOpen(){
+    for(var i=0;i<MODALS.length;i++){
+      var n=document.getElementById(MODALS[i]);
+      if(n && isOverlayVisible(n)) return true;
+    }
+    var cp=document.getElementById('chatPanel');
+    if(cp && cp.classList.contains('open')) return true;
+    return false;
+  }
+  window.CSSetBackgroundInert = function(force){
+    var active = (typeof force === 'boolean') ? (force || _anyModalOpen()) : _anyModalOpen();
+    BG_SELS.forEach(function(sel){
+      var el = document.querySelector(sel);
+      if(!el) return;
+      el.inert = active;
+      if(active) el.setAttribute('aria-hidden','true');
+      else el.removeAttribute('aria-hidden');
+    });
+  };
   var FOCUSABLE_SEL='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   function isOverlayVisible(el){
     if(!el) return false;
+    if(el.tagName==='DIALOG') return Boolean(el.open);
     var cs=getComputedStyle(el);
     if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity||'1')<=0.02) return false;
     if(el.id==='flashcards-sidebar') return el.classList.contains('open');
-    if(el.classList.contains('glossary-overlay')||el.classList.contains('formula-overlay')||el.classList.contains('legal-overlay')){
+    if(el.classList.contains('glossary-overlay')||el.classList.contains('formula-overlay')||el.classList.contains('legal-overlay')||el.classList.contains('cs-pw-modal-overlay')){
       return el.classList.contains('open')||el.classList.contains('show')||el.classList.contains('active');
     }
     return true;
@@ -97,6 +118,7 @@
     function onShown(){
       el.inert=false;
       el.setAttribute('aria-hidden','false');
+      if(typeof window.CSSetBackgroundInert==='function') window.CSSetBackgroundInert(true);
       lastFocus=document.activeElement;
       setTimeout(function(){
         var f=focusables();
@@ -120,6 +142,7 @@
     function onHidden(){
       el.inert=true;
       el.setAttribute('aria-hidden','true');
+      if(typeof window.CSSetBackgroundInert==='function') window.CSSetBackgroundInert(false);
       if(keyHandler){ el.removeEventListener('keydown',keyHandler); keyHandler=null; }
       if(lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true});
       lastFocus=null;
@@ -135,10 +158,14 @@
   }
   bindModals();
   document.addEventListener('clipsat:modals-mounted', bindModals);
+  document.addEventListener('clipsat:mock-mounted', bindModals);
+  document.addEventListener('clipsat:chat-mounted', bindModals);
 
   /* #chatPanel Escape & focus return to #chatFab (WP-29) */
-  var chatPanel=document.getElementById('chatPanel');
-  if(chatPanel){
+  function bindChatEscape(){
+    var chatPanel=document.getElementById('chatPanel');
+    if(!chatPanel || chatPanel._csEscBound) return;
+    chatPanel._csEscBound=1;
     chatPanel.addEventListener('keydown',function(e){
       if(e.key==='Escape' && chatPanel.classList.contains('open')){
         e.stopPropagation();
@@ -149,4 +176,6 @@
       }
     });
   }
+  bindChatEscape();
+  document.addEventListener('clipsat:chat-mounted', bindChatEscape);
 })();

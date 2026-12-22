@@ -16,15 +16,15 @@
     var cs = getComputedStyle(document.body);
     var dark = document.body && document.body.classList && document.body.classList.contains('dark');
     function v(name, fallback){ var x = cs.getPropertyValue(name); return x && x.trim() ? x.trim() : fallback; }
-    INK    = v('--fig-ink', v('--ink', dark ? '#F1F5F9' : '#0F172A'));
-    INDIGO = v('--fig-indigo', v('--indigo', dark ? '#60A5FA' : '#1D4ED8'));
-    INDIGO2= v('--fig-indigo-2', v('--indigo-2', dark ? '#38BDF8' : '#2563EB'));
-    AMBER  = v('--fig-amber-text', v('--amber-text', dark ? '#FCD34D' : '#B45309'));
-    AMBER2 = v('--fig-amber', v('--amber-2', dark ? '#FBBF24' : '#F59E0B'));
-    LINE   = v('--fig-border', v('--line', dark ? '#334155' : '#CBD5E1'));
-    GRID   = v('--fig-grid', v('--grid', dark ? '#1E293B' : '#E2E8F0'));
-    MUTED  = v('--fig-muted', v('--muted', dark ? '#94A3B8' : '#475569'));
-    PAPER  = v('--fig-bg', v('--paper', dark ? '#0F172A' : '#FFFFFF'));
+    INK    = v('--ink', v('--fig-ink', dark ? '#F1F5F9' : '#0F172A'));
+    INDIGO = v('--indigo', v('--fig-indigo', dark ? '#60A5FA' : '#1D4ED8'));
+    INDIGO2= v('--indigo-2', v('--fig-indigo-2', dark ? '#38BDF8' : '#2563EB'));
+    AMBER  = v('--amber-text', v('--fig-amber-text', dark ? '#FCD34D' : '#B45309'));
+    AMBER2 = v('--amber-2', v('--fig-amber', dark ? '#FBBF24' : '#F59E0B'));
+    LINE   = v('--line', v('--fig-border', dark ? '#334155' : '#CBD5E1'));
+    GRID   = v('--grid', v('--fig-grid', dark ? '#1E293B' : '#E2E8F0'));
+    MUTED  = v('--muted', v('--fig-muted', dark ? '#94A3B8' : '#475569'));
+    PAPER  = v('--paper', v('--fig-bg', dark ? '#0F172A' : '#FFFFFF'));
     WHITE  = PAPER;
     AXIS   = v('--faint', dark ? '#64748B' : '#94A3B8');
     TEAL   = v('--fig-teal', dark ? '#2DD4BF' : '#0D9488');
@@ -484,9 +484,8 @@
   var _SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₊':'+','₋':'-','₌':'=','₍':'(','₎':')','ₐ':'a','ₑ':'e','ₕ':'h','ᵢ':'i','ⱼ':'j','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₒ':'o','ₚ':'p','ᵣ':'r','ₛ':'s','ₜ':'t','ᵤ':'u','ᵥ':'v','ₓ':'x'};
   var _GREEK_MAP = {
     'α':'\\alpha','β':'\\beta','γ':'\\gamma','δ':'\\delta','ε':'\\varepsilon','ζ':'\\zeta','η':'\\eta','θ':'\\theta','κ':'\\kappa','λ':'\\lambda','μ':'\\mu','ν':'\\nu','ξ':'\\xi','π':'\\pi','ρ':'\\rho','σ':'\\sigma','τ':'\\tau','φ':'\\varphi','χ':'\\chi','ψ':'\\psi','ω':'\\omega',
-    'Γ':'\\Gamma','Δ':'\\Delta','Θ':'\\Theta','Λ':'\\Lambda','Π':'\\Pi','Σ':'\\Sigma','Φ':'\\Phi','Ψ':'\\Ψ','Ω':'\\Omega'
+    'Γ':'\\Gamma','Δ':'\\Delta','Θ':'\\Theta','Λ':'\\Lambda','Π':'\\Pi','Σ':'\\Sigma','Φ':'\\Phi','Ψ':'\\Psi','Ω':'\\Omega'
   };
-  _GREEK_MAP['Ψ'] = '\\Psi';
   var _VULGAR_FRACS = {
     '½':'\\tfrac{1}{2}','⅓':'\\tfrac{1}{3}','⅔':'\\tfrac{2}{3}','¼':'\\tfrac{1}{4}','¾':'\\tfrac{3}{4}',
     '⅕':'\\tfrac{1}{5}','⅖':'\\tfrac{2}{5}','⅗':'\\tfrac{3}{5}','⅘':'\\tfrac{4}{5}','⅙':'\\tfrac{1}{6}',
@@ -610,10 +609,13 @@
         if(allPure){
           var res = '';
           for(var k=0;k<sepParts.length;k++){
-            if(k % 2 === 0) res += '\\(' + _exprToLatex(sepParts[k]) + '\\)';
+            if(k % 2 === 0){
+              var lx = _exprToLatex(sepParts[k]);
+              if(lx) res += '\\(' + lx + '\\)';
+            }
             else res += (sepParts[k] === '|' ? ' | ' : ' & ');
           }
-          return res;
+          return res || rawChunk;
         }
       }
     }
@@ -717,7 +719,10 @@
       });
     } while(s !== prev);
 
-    s = s.replace(/\uE000(\d+)\uE001/g, function(_, idx){ return '\\(' + _exprToLatex(saved[Number(idx)]) + '\\)'; });
+    s = s.replace(/\uE000(\d+)\uE001/g, function(_, idx){
+      var lx = _exprToLatex(saved[Number(idx)]);
+      return lx ? ('\\(' + lx + '\\)') : saved[Number(idx)];
+    });
     s = s.replace(/\uE002(\d+)\uE003/g, function(_, idx){ return protectedWords[Number(idx)]; });
     return s;
   }
@@ -754,9 +759,9 @@
 
   function renderExplorerContainer(ex){
     if(!ex || !ex.querySelectorAll || !window.katex || typeof window.CSRenderMathString !== 'function') return;
-    var vals = ex.querySelectorAll('.readrow .v, .ex-controls > .mono, .ctrl label .mono, .ex-data-panel td');
+    var vals = ex.querySelectorAll('.readrow .v, .ex-controls > .mono, .ctrl label .mono, .ex-data-panel td, .explorer-a11y-data td');
     for(var i=0;i<vals.length;i++) renderExplorerEl(vals[i], true);
-    var prose = ex.querySelectorAll('.readrow > span:first-child, .ex-data-panel p[id], .callout.note p, .ex-ch-prompt');
+    var prose = ex.querySelectorAll('.readrow > span:first-child, .ex-data-panel p[id], .explorer-a11y-data p[id], .callout.note p, .ex-ch-prompt');
     for(var j=0;j<prose.length;j++) renderExplorerEl(prose[j], false);
   }
 
@@ -857,27 +862,59 @@
       descEl.textContent = (ar ? 'ملخص القيم الحالية — ' : 'Live values — ') + parts.join(' · ');
     }
   }
+  function _showExplorerLiveHud(canvas, target){
+    if(!canvas || !target) return;
+    var wrap = canvas.closest && canvas.closest('.canvas-wrap');
+    if(!wrap) return;
+    var hud = wrap.querySelector('.ex-live-hud');
+    if(!hud){
+      hud = document.createElement('div');
+      hud.className = 'ex-live-hud';
+      hud.setAttribute('aria-live', 'polite');
+      wrap.appendChild(hud);
+    }
+    var ctrl = target.closest && target.closest('.ctrl');
+    var lblEl = ctrl && ctrl.querySelector('label, .ctrl-label');
+    var lblTxt = lblEl ? (lblEl.textContent || '').replace(/\s+/g, ' ').trim() : (target.getAttribute('aria-label') || 'Parameter');
+    hud.textContent = lblTxt.indexOf(target.value) !== -1 ? lblTxt : (lblTxt + ': ' + target.value);
+    hud.classList.add('is-visible');
+    clearTimeout(hud._csHudTimer);
+    hud._csHudTimer = setTimeout(function(){ hud.classList.remove('is-visible'); }, 2200);
+  }
   function _wireCanvasKeyboard(canvas){
     if(!canvas || canvas._csKeyWired) return;
     canvas._csKeyWired = true;
     if(!canvas.hasAttribute('tabindex')) canvas.setAttribute('tabindex', '0');
     if(!canvas.hasAttribute('role')) canvas.setAttribute('role', 'img');
+    var activeSliderIdx = 0;
     canvas.addEventListener('keydown', function(e){
       var ex = canvas.closest && canvas.closest('.explorer');
       if(!ex) return;
       var ranges = ex.querySelectorAll('.ex-controls input[type="range"]');
       if(!ranges.length) return;
-      var km = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], Home: [0, -9999], End: [0, 9999] }[e.key];
+      if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){
+        if(ranges.length > 1){
+          e.preventDefault();
+          e.stopPropagation();
+          activeSliderIdx = (activeSliderIdx + (e.key === 'ArrowDown' ? 1 : ranges.length - 1)) % ranges.length;
+          _showExplorerLiveHud(canvas, ranges[activeSliderIdx]);
+          return;
+        }
+      }
+      var km = { ArrowRight: 1, ArrowLeft: -1, Home: -9999, End: 9999 }[e.key];
       if(!km) return;
-      var target = ranges[km[0]] || ranges[0], dir = km[1];
+      var target = ranges[activeSliderIdx] || ranges[0];
       e.preventDefault();
-      var step = parseFloat(target.step) || 1;
+      e.stopPropagation();
+      var baseStep = parseFloat(target.step) || 1;
+      var step = e.shiftKey ? baseStep * 5 : baseStep;
       var min = target.min !== '' ? parseFloat(target.min) : -Infinity;
       var max = target.max !== '' ? parseFloat(target.max) : Infinity;
       var cur = parseFloat(target.value) || 0;
-      var next = dir === -9999 ? (isFinite(min) ? min : cur) : (dir === 9999 ? (isFinite(max) ? max : cur) : Math.min(max, Math.max(min, Math.round((cur + dir * step) * 1e6) / 1e6)));
+      var next = km === -9999 ? (isFinite(min) ? min : cur) : (km === 9999 ? (isFinite(max) ? max : cur) : Math.min(max, Math.max(min, Math.round((cur + km * step) * 1e6) / 1e6)));
       target.value = String(next);
       _fireIC(target);
+      _showExplorerLiveHud(canvas, target);
     });
   }
   function _isLowRamPool(){
@@ -1408,7 +1445,28 @@
     });
   }
   function wireDataToggle(btn,panel){
-    if(!btn||!panel) return;
+    if(!btn) return;
+    var det = (btn.closest && btn.closest('details.explorer-a11y-data')) || (panel && panel.closest && panel.closest('details.explorer-a11y-data'));
+    if(det){
+      if(det._csDataWired) return;
+      det._csDataWired = true;
+      btn.addEventListener('click', function(){
+        if(!det.open){
+          drawExplorerOf(det);
+          var ex = det.closest && det.closest('.explorer');
+          if(ex) renderExplorerContainer(ex);
+        }
+      });
+      det.addEventListener('toggle', function(){
+        if(det.open){
+          drawExplorerOf(det);
+          var ex = det.closest && det.closest('.explorer');
+          if(ex) renderExplorerContainer(ex);
+        }
+      });
+      return;
+    }
+    if(!panel) return;
     btn.addEventListener('click',function(){
       var opening=panel.hasAttribute('hidden');
       if(opening){ drawExplorerOf(btn); panel.removeAttribute('hidden'); } else panel.setAttribute('hidden','');
@@ -1417,11 +1475,25 @@
   }
   function renderDataRows(rowsEl,rows){
     if(!rowsEl) return;
+    var allRows = Array.isArray(rows) ? rows.slice() : [];
+    if(allRows.length > 0 && Array.isArray(allRows[0]) && allRows[0].length === 2){
+      var ex = rowsEl.closest && rowsEl.closest('.explorer');
+      if(ex){
+        Array.prototype.forEach.call(ex.querySelectorAll('input[type="range"]'), function(inp){
+          var lbl = (inp.id && ex.querySelector('label[for="' + inp.id + '"]')) || null;
+          var mono = lbl && lbl.querySelector('.mono');
+          var cleanLbl = (lbl ? lbl.textContent.replace(mono ? mono.textContent : '', '') : (inp.getAttribute('aria-label') || inp.id || 'Parameter')).replace(/[:\s]+$/, '').trim() || 'Parameter';
+          var valTxt = (mono && mono.textContent && mono.textContent.trim()) ? (mono.textContent.trim() + ' (' + inp.value + ')') : String(inp.value);
+          var exists = allRows.some(function(r){ return String(r[0] || '').trim().toLowerCase() === cleanLbl.toLowerCase(); });
+          if(!exists) allRows.push([cleanLbl, valTxt]);
+        });
+      }
+    }
     var html='',i,j;
-    for(i=0;i<rows.length;i++){
+    for(i=0;i<allRows.length;i++){
       html+='<tr>';
-      for(j=0;j<rows[i].length;j++){
-        var cell = String(rows[i][j]==null ? '' : rows[i][j]);
+      for(j=0;j<allRows[i].length;j++){
+        var cell = String(allRows[i][j]==null ? '' : allRows[i][j]);
         var fmtCell = CSFormatExplorerMath(cell, true);
         var outCell = (window.katex && typeof window.CSRenderMathString === 'function' && fmtCell.indexOf('\\(') !== -1)
           ? _renderSafeMath(fmtCell)

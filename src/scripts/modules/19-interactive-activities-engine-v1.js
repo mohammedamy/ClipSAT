@@ -105,7 +105,7 @@ var _IX_EN_FALLBACK={'ix.badge.qc':'Quick Check','ix.badge.sr':'Worked Example',
   'ix.correct':'✓ Correct! ','ix.incorrect':'✗ Not quite. ','ix.head':'Interactive Practice',
   'ix.sr.showFirst':'Show first step ▸','ix.sr.showNext':'Show next step ▸ ({n}/{m})','ix.sr.restart':'↺ Restart','ix.sr.showAll':'Reveal all steps',
   'ix.sr.predictPrompt':'Think: what is the next step?',
-  'ix.mt.allMatched':'🎉 All pairs matched!',
+  'ix.mt.allMatched':'All pairs matched!',
   'ix.badge.tf':'True / False','ix.tf.trueCorrect':'✓ True — ','ix.tf.falseCorrect':'✓ False — ','ix.tf.true':'True','ix.tf.false':'False',
   'ix.badge.sb':'Step Builder','ix.sb.hintPrefix':'Hint: ','ix.sb.checkAnswers':'Check Answers','ix.sb.showAnswers':'Show answers',
   'ix.sb.allCorrect':'✓ All {n} steps correct!','ix.sb.someCorrect':'{ok}/{total} correct. Hints: ','ix.sb.stepN':'Step {n}: ',
@@ -125,9 +125,9 @@ var _IX_EN_FALLBACK={'ix.badge.qc':'Quick Check','ix.badge.sr':'Worked Example',
   'ix.se.correctFlaw':'✓ Correct! You spotted the flaw in Step {n}.',
   'ix.se.incorrect':'✗ Not quite. The selected step is valid. Check again!',
   'ix.se.whyPrompt':'Why is this step invalid?',
-  'ix.badge.ms':'Examiner Mode','ix.ms.openRubric':'📋 Open Official Mark Scheme & Rubric','ix.ms.hideRubric':'Hide Mark Scheme',
+  'ix.badge.ms':'Examiner Mode','ix.ms.openRubric':'Open Official Mark Scheme & Rubric','ix.ms.hideRubric':'Hide Mark Scheme',
   'ix.ms.totalMarks':'Total: {n} marks','ix.ms.score':'Earned: {earned} / {total} marks ({pct}%)','ix.ms.grade':'Projected: {grade}',
-  'ix.ms.examinerTip':'💡 Examiner Report & Common Mistakes:'};
+  'ix.ms.examinerTip':'Examiner Report & Common Mistakes:'};
 function _t(key,vars){
   if(window.i18n){
     var r=window.i18n.t(key,vars);
@@ -471,7 +471,7 @@ function _attachMathPalette(container, getTargetInp, opts){
 
   var toggleRow=document.createElement('div');toggleRow.className='ix-mp-toggle-row';
   var toggleBtn=document.createElement('button');toggleBtn.type='button';toggleBtn.className='ix-mp-toggle-btn';
-  toggleBtn.innerHTML='<span class="ix-mp-icon">⌨️</span> <span>'+_t('ix.mp.toggle')+'</span>';
+  toggleBtn.innerHTML='<span class="ix-mp-icon" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15"><use href="#i-keyboard"/></svg></span> <span>'+_t('ix.mp.toggle')+'</span>';
   toggleBtn.setAttribute('aria-expanded','false');
   toggleRow.appendChild(toggleBtn);
   pal.appendChild(toggleRow);
@@ -790,6 +790,23 @@ function _attachMathPalette(container, getTargetInp, opts){
     updatePreview(target.value);
   }
 
+  var _vvSyncFn = null;
+  function _syncViewportDock(){
+    if(typeof window === 'undefined') return;
+    var vv = window.visualViewport;
+    var inset = 0;
+    if(vv){
+      inset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    }
+    if(pal.style && typeof pal.style.setProperty === 'function'){
+      pal.style.setProperty('--cs-vv-offset', inset + 'px');
+    }
+    var pad = Math.min(360, (pal.offsetHeight || 220) + inset + 24);
+    if(document.body && document.body.style && (window.innerWidth || 1024) <= 1024){
+      document.body.style.paddingBottom = pad + 'px';
+    }
+  }
+
   function openKeypad(){
     body.style.display='block';
     pal.classList.add('open');
@@ -797,7 +814,23 @@ function _attachMathPalette(container, getTargetInp, opts){
     var labelEl=toggleBtn.querySelector('span:last-child');
     if(labelEl)labelEl.textContent=_t('ix.mp.hide');
     var target=typeof getTargetInp==='function'?getTargetInp():getTargetInp;
-    if(target)updatePreview(target.value);
+    if(target){
+      updatePreview(target.value);
+      if((window.innerWidth || 1024) <= 1024){
+        if(target.dataset && !target.dataset.csOrigInputmode) target.dataset.csOrigInputmode = (typeof target.getAttribute === 'function' && target.getAttribute('inputmode')) || '';
+        if(typeof target.setAttribute === 'function') target.setAttribute('inputmode','none');
+      }
+      setTimeout(function(){
+        _syncViewportDock();
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(_e) {}
+      }, 40);
+    }
+    if(!_vvSyncFn && typeof window !== 'undefined' && window.visualViewport){
+      _vvSyncFn = _syncViewportDock;
+      window.visualViewport.addEventListener('resize', _vvSyncFn);
+      window.visualViewport.addEventListener('scroll', _vvSyncFn);
+    }
+    _syncViewportDock();
   }
 
   function closeKeypad(){
@@ -806,6 +839,19 @@ function _attachMathPalette(container, getTargetInp, opts){
     toggleBtn.setAttribute('aria-expanded','false');
     var labelEl=toggleBtn.querySelector('span:last-child');
     if(labelEl)labelEl.textContent=_t('ix.mp.toggle');
+    var target=typeof getTargetInp==='function'?getTargetInp():getTargetInp;
+    if(target && target.dataset && target.dataset.csOrigInputmode != null){
+      if(target.dataset.csOrigInputmode && typeof target.setAttribute === 'function') target.setAttribute('inputmode', target.dataset.csOrigInputmode);
+      else if(typeof target.removeAttribute === 'function') target.removeAttribute('inputmode');
+    }
+    if(_vvSyncFn && typeof window !== 'undefined' && window.visualViewport){
+      window.visualViewport.removeEventListener('resize', _vvSyncFn);
+      window.visualViewport.removeEventListener('scroll', _vvSyncFn);
+      _vvSyncFn = null;
+    }
+    if(document.body && document.body.style && typeof document.querySelector === 'function' && !document.querySelector('.ix-math-palette.open')){
+      document.body.style.paddingBottom = '';
+    }
   }
 
   toggleBtn.addEventListener('click',function(e){
@@ -2890,7 +2936,8 @@ function _inject(chId){
     var nextBtn=document.createElement('button');nextBtn.type='button';nextBtn.className='ix-deck-nav ix-deck-next';
     nextBtn.textContent=(loc==='ar'?'التالي ←':'Next →');
     var allBtn=document.createElement('button');allBtn.type='button';allBtn.className='ix-deck-all-btn';
-    var showAll=false;
+    var _isTvDeck=typeof document!=='undefined'&&document.documentElement&&(document.documentElement.getAttribute('data-platform')==='tv'||document.documentElement.classList.contains('device-tv'));
+    var showAll=(typeof window!=='undefined'&&(window.innerWidth||1024)>768)&&!_isTvDeck;
     var stepButtons=[];
 
     function syncDeck(){
@@ -2910,16 +2957,23 @@ function _inject(chId){
       nextBtn.disabled=showAll||(activeIdx>=list.length-1);
       allBtn.textContent=showAll?(loc==='ar'?'بطاقة واحدة':'Deck View'):(loc==='ar'?'عرض الكل':'Show All');
       allBtn.setAttribute('aria-pressed',showAll?'true':'false');
-      var curBox=boxes[activeIdx];
-      if(curBox){
-        if(curBox._ixRedraw){
-          curBox._ixRedraw();
-          if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ curBox._ixRedraw(); });
-        }
-        _mjax(curBox);
-      }
       if(showAll){
-        boxes.forEach(function(bx){ if(bx._ixRedraw) bx._ixRedraw(); });
+        boxes.forEach(function(bx){
+          if(bx._ixRedraw){
+            bx._ixRedraw();
+            if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ bx._ixRedraw(); });
+          }
+          _mjax(bx);
+        });
+      } else {
+        var curBox=boxes[activeIdx];
+        if(curBox){
+          if(curBox._ixRedraw){
+            curBox._ixRedraw();
+            if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ curBox._ixRedraw(); });
+          }
+          _mjax(curBox);
+        }
       }
     }
 

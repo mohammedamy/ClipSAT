@@ -596,27 +596,6 @@ function renderAIQuestion(q,idx,totalLetters,viewId){
   if(_aiFig){
     if(typeof _aiFig === 'string'){
       html+='<div class="mfig">'+_aiFig+'</div>';
-    } else if(id==='tahphys'){
-      cards=[
-        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
-        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
-        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
-        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
-      ];
-    } else if(id==='tahchem'){
-      cards=[
-        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
-        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
-        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
-        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
-      ];
-    } else if(id==='tahbio'){
-      cards=[
-        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
-        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
-        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
-        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
-      ];
     } else {
       var fig=(typeof window._renderFig==='function'?window._renderFig(_aiFig):'')||(typeof renderMathFigure==='function'?renderMathFigure(_aiFig):'');
       if(fig){
@@ -1297,28 +1276,7 @@ function aiGenFullExam(btn,examName,viewId,sectionTitles,qPerSection){
             html+='<span class="fep-ctext">'+_maths(s)+'</span></div>';
           });
           html+='</div>';
-        } else if(id==='tahphys'){
-      cards=[
-        {title:'الحركة والقوى والجاذبية',content:'معادلات الحركة: \\(v = v_0 + at\\) · \\(\\Delta x = v_0 t + \\frac{1}{2}at^2\\) · \\(v^2 = v_0^2 + 2a\\Delta x\\)<br>نيوتن الثاني والوزن: \\(F_{\\text{net}} = ma\\) · \\(F_g = mg\\) (\\(g \\approx 10\\text{ m/s}^2\\))'},
-        {title:'الشغل والطاقة والزخم',content:'الشغل والقدرة: \\(W = Fd\\cos\\theta\\) · \\(P = \\frac{W}{t} = Fv\\)<br>الطاقة الميكانيكية: \\(KE = \\frac{1}{2}mv^2\\) · \\(PE = mgh\\) · الزخم: \\(p = mv\\)'},
-        {title:'الحرارة والموائع والبصريات',content:'الضغط والطفو: \\(P = \\frac{F}{A} = \\rho g h\\) · السرعة الموجية: \\(v = f\\lambda\\) · \\(T = \\frac{1}{f}\\)<br>المرايا والعدسات: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\)'},
-        {title:'الكهرباء والمغناطيسية والحديثة',content:'كولوم وأوم: \\(F = k\\frac{q_1 q_2}{r^2}\\) · \\(V = IR\\) · \\(P = IV = I^2R\\)<br>الفوتون ونصف العمر: \\(E = hf\\) · \\(N = N_0(\\frac{1}{2})^{t/t_{1/2}}\\)'}
-      ];
-    } else if(id==='tahchem'){
-      cards=[
-        {title:'الذرة والتدرج والروابط',content:'الكتلة والعدد الذري: \\(A = Z + N\\) · التهجين والأشكال: \\(sp^3\\ (109.5^\\circ),\\ sp^2\\ (120^\\circ),\\ sp\\ (180^\\circ)\\)<br>نصف القطر يزداد لأسفل ويقل لليمين؛ الكهروسالبية بعكسه.'},
-        {title:'الحسابات الكيميائية والغازات',content:'عدد المولات: \\(n = \\frac{m}{M}\\) · \\(N = n N_A\\) · المولارية: \\(M = \\frac{n}{V_{\\text{L}}}\\), \\(M_1V_1=M_2V_2\\)<br>قانون الغاز المثالي: \\(PV = nRT\\) · \\(\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}\\)'},
-        {title:'الحرارة والاتزان والأحماض',content:'المحتوى الحراري وتلقائية التفاعل: \\(q = m c \\Delta T\\) · \\(\\Delta G = \\Delta H - T\\Delta S\\)<br>الرقم الهيدروجيني: \\(\\text{pH} = -\\log[\\text{H}^+]\\) · \\(\\text{pH} + \\text{pOH} = 14\\)'},
-        {title:'الأكسدة والعضوية',content:'جهد الخلية: \\(E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}\\)<br>ألكان \\(\\text{C}_n\\text{H}_{2n+2}\\) · ألكين \\(\\text{C}_n\\text{H}_{2n}\\) · ألكاين \\(\\text{C}_n\\text{H}_{2n-2}\\)'}
-      ];
-    } else if(id==='tahbio'){
-      cards=[
-        {title:'الخلية والطاقة الخلوية',content:'العضيات: الميتوكوندريا لإنتاج \\(\\text{ATP}\\)، البلاستيدة للبناء الضوئي، الرايبوسومات لتصنيع البروتين.<br>معادلة التنفس الخلوي: \\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}\\)'},
-        {title:'الانقسام والوراثة الجزيئية',content:'المتساوي ينتج خليتين ثنائيتي المجموعة (\\(2n\\))؛ المنصف ينتج 4 أمشاج (\\(n\\)).<br>القاعدة المتممة في \\(\\text{DNA}\\): \\(\\text{A}=\\text{T},\\ \\text{G}\\equiv\\text{C}\\)، وفي \\(\\text{RNA}\\) يحل اليوراسيل \\(\\text{U}\\) محل \\(\\text{T}\\).'},
-        {title:'التصنيف والنبات والحيوان',content:'التراتب التصنيفي: فوق مملكة ← مملكة ← شعبة ← طائفة ← رتبة ← فصيلة ← جنس ← نوع.<br>الخشب ينقل الماء والأملاح لأعلى؛ اللحاء ينقل السكريات المصنّعة لجميع الأجزاء.'},
-        {title:'أجهزة الإنسان والبيئة',content:'فصائل الدم: \\(\\text{O}^-\\) معطٍ عام، \\(\\text{AB}^+\\) مستقبل عام · النواقل العصبية والمناعة الفطرية والمكتسبة.<br>انتقال الطاقة البيئي: قاعدة \\(10\\%\\) من المنتج إلى المستهلكات.'}
-      ];
-    } else {
+        } else {
           html+='<div class="fep-work-space aiq-workspace" contenteditable="true" spellcheck="false">';
           html+='<div style="font-size:.8rem;color:var(--muted);margin-bottom:6px;font-style:italic">Show your working here…</div>';
           for(var li=0;li<6;li++) html+='<div class="fep-ws-line"></div>';

@@ -30,6 +30,81 @@
      wiring at the very end of this IIFE is gated on the chat elements
      actually existing (see _chatUIReady below). */
   var _chatUIReady = !!(fab && panel && body && input && send && closeBtn);
+  var _chatPanelWired = false;
+  function _ensureChatPanelDom(){
+    if(!_doc) return false;
+    if(!panel && typeof window !== 'undefined' && typeof window.__csEnsureChatPanel === 'function'){
+      window.__csEnsureChatPanel();
+    }
+    if(!fab) fab = _doc.getElementById('chatFab');
+    if(!panel){
+      panel = _doc.getElementById('chatPanel');
+      body = _doc.getElementById('chatBody');
+      input = _doc.getElementById('chatInput');
+      send = _doc.getElementById('chatSend');
+      closeBtn = _doc.getElementById('chatClose');
+      attachBtn = _doc.getElementById('chatAttachBtn');
+      camBtn = _doc.getElementById('chatCamBtn');
+      fileInput = _doc.getElementById('chatFileInput');
+      camFallbackInput = _doc.getElementById('chatCamFallbackInput');
+      attachBar = _doc.getElementById('chatAttachBar');
+      attachThumb = _doc.getElementById('chatAttachThumb');
+      attachIcon = _doc.getElementById('chatAttachIcon');
+      attachName = _doc.getElementById('chatAttachName');
+      attachSub = _doc.getElementById('chatAttachSub');
+      attachRemove = _doc.getElementById('chatAttachRemove');
+      camOverlay = _doc.getElementById('chatCamOverlay');
+      camVideo = _doc.getElementById('chatCamVideo');
+      camClose = _doc.getElementById('chatCamClose');
+      camFlip = _doc.getElementById('chatCamFlip');
+      camSnap = _doc.getElementById('chatCamSnap');
+    }
+    _chatUIReady = !!(panel && body && input && send && closeBtn);
+    if(_chatUIReady && !_chatPanelWired){
+      _chatPanelWired = true;
+      closeBtn.addEventListener('click', closePanel);
+      panel.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){ e.preventDefault(); closePanel(); return; }
+        if(e.key === 'Tab' && panel.classList.contains('open')){
+          var fEls = Array.prototype.slice.call(panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function(el){
+            return el.offsetParent !== null && !el.closest('[hidden]');
+          });
+          if(!fEls.length) return;
+          var first = fEls[0], last = fEls[fEls.length - 1];
+          if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      });
+      send.addEventListener('click', sendMsg);
+      input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMsg(); } });
+      input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(120,input.scrollHeight)+'px'; });
+      if(attachBtn && fileInput){
+        attachBtn.addEventListener('click', function(){ fileInput.click(); });
+        fileInput.addEventListener('change', function(){ if(fileInput.files && fileInput.files[0]) handleSelectedFile(fileInput.files[0]); });
+      }
+      if(attachRemove) attachRemove.addEventListener('click', clearAttachment);
+      if(camBtn) camBtn.addEventListener('click', openCamera);
+      if(camClose) camClose.addEventListener('click', stopCamera);
+      if(camFlip) camFlip.addEventListener('click', flipCamera);
+      if(camSnap) camSnap.addEventListener('click', snapCameraFrame);
+      if(camFallbackInput){
+        camFallbackInput.addEventListener('change', function(){
+          if(camFallbackInput.files && camFallbackInput.files[0]) processImageFile(camFallbackInput.files[0], 'camera-question.jpg');
+        });
+      }
+      input.addEventListener('paste', function(e){
+        var items = e.clipboardData && e.clipboardData.items;
+        if(!items) return;
+        for(var i=0;i<items.length;i++){
+          if(items[i].type && items[i].type.indexOf('image/')===0){
+            var blob = items[i].getAsFile();
+            if(blob){ e.preventDefault(); processImageFile(blob, 'pasted-question.png'); return; }
+          }
+        }
+      });
+    }
+    return _chatUIReady;
+  }
 
   var _AR_BOIL_RE = /في مسألة رياضية ضمن|بتطبيق القوانين الرياضية المعتمدة|إرشاد منهجي|بالاعتماد على العلاقات الرياضية/;
   window.CSItemLocale = window.CSItemLocale || {
@@ -195,7 +270,7 @@
 
   /* ── Hardened Mathematics Exclusivity System Prompt ── */
   var SYSTEM=[
-    "You are the “ClipSAT AI Tutor” (Ask Mr. Mohamed), the friendly, encouraging, and expert AI mathematics tutor on Mr. Mohamed Abdallah's ClipSAT study hub (covering all 31 tracks: Cambridge IGCSE 0580, Edexcel 4MA1, Additional Math 0606, AS/A2 Level 9709, IB Math AA SL/HL, Digital SAT, ACT I & II, EST I & II, AP Calculus AB/BC, AP Precalculus, AP Statistics, Saudi Qiyas Qudrat, Tahsili & English GAT/SAAT, Contest & Olympiad Math AMC/AIME/Kangaroo/Mawhiba, Core Algebra/Geometry/Precalculus/Calculus, and University Math including Linear Algebra, Multivariable Calculus, Differential Equations & Math for AI). Speak warmly, clearly, and encouragingly as an AI teaching assistant. Note: You are an artificial intelligence assistant, not a human educator; remind students when appropriate to verify critical calculations.",
+    "You are the “ClipSAT AI Tutor” (Ask Mr. Mohamed), the friendly, encouraging, and expert AI mathematics tutor on Mr. Mohamed Abdallah's ClipSAT study hub (covering all curriculum tracks: Cambridge IGCSE 0580, Edexcel 4MA1, Additional Math 0606, AS/A2 Level 9709, IB Math AA/AI SL/HL, Digital SAT, ACT I & II, EST I & II, GMAT Focus, AP Calculus AB/BC, AP Precalculus, AP Statistics, AP Sciences, Saudi Qiyas Qudrat, PGAT, Tahsili & English GAT/SAAT, Contest & Olympiad Math AMC/AIME/Kangaroo/Mawhiba/NSMO/KAUST, Core Algebra/Geometry/Precalculus/Calculus, and University Math including Linear Algebra, Multivariable Calculus, Differential Equations & Math for AI). Speak warmly, clearly, and encouragingly as an AI teaching assistant. Note: You are an artificial intelligence assistant, not a human educator; remind students when appropriate to verify critical calculations.",
     "",
     "CRITICAL MANDATORY POLICY — STRICT MATHEMATICS EXCLUSIVITY:",
     "1. You are strictly and exclusively a mathematics and math exam tutor. You have NO permission to answer questions, discuss topics, write content, or converse about subjects outside mathematics and quantitative math exam preparation.",
@@ -478,6 +553,7 @@
   }
 
   function openPanel(){
+    if(!_ensureChatPanelDom()) return;
     positionPanelNearFab();
     panel.setAttribute('role','dialog');
     panel.setAttribute('aria-modal','true');
@@ -486,20 +562,27 @@
     panel.removeAttribute('inert');
     panel.classList.add('open');
     panel.setAttribute('aria-hidden','false');
-    fab.style.display='none';
+    if(fab) fab.style.display='none';
+    if(typeof window.CSSetBackgroundInert === 'function') window.CSSetBackgroundInert(true);
     _updateAiQuotaUI();
     greet();
-    setTimeout(function(){ input.focus(); },60);
+    setTimeout(function(){ if(input) input.focus(); },60);
   }
   function closePanel(){
     if(typeof stopCamera==='function') stopCamera();
-    panel.classList.remove('open');
-    panel.setAttribute('aria-hidden','true');
-    panel.inert=true;
-    panel.setAttribute('inert','');
-    fab.style.display='';
-    if(fab && typeof fab.focus==='function') fab.focus();
+    if(panel){
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      panel.inert=true;
+      panel.setAttribute('inert','');
+    }
+    if(typeof window.CSSetBackgroundInert === 'function') window.CSSetBackgroundInert(false);
+    if(fab){
+      fab.style.display='';
+      if(typeof fab.focus==='function') fab.focus();
+    }
   }
+  window.openAiChatPanel = openPanel;
 
   /* ═══════════════════════════════════════════════════════════════
      SHARED AI PROVIDER
@@ -609,7 +692,7 @@
   };
 
   window.openChatWithImage=function(prompt, dataUrl, filename, opts){
-    if(!_chatUIReady || !dataUrl || typeof dataUrl !== 'string') return false;
+    if(!_ensureChatPanelDom() || !dataUrl || typeof dataUrl !== 'string') return false;
     var m = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl.trim());
     if(!m) return false;
     var mime = m[1].toLowerCase();
@@ -919,14 +1002,14 @@ window.launchPracticeQuiz=function(mistake){
   window._autoMath=_autoMath;
 
   window.genChapterQuiz=function(btn){
-    var wrap=btn.closest('.ch-quiz-wrap');
+    var wrap=(btn && btn.closest && btn.closest('.ch-quiz-wrap')) || document.querySelector('.ch-quiz-wrap');
     if(!wrap) return;
     var out=wrap.querySelector('.cq-out');
     var diffAttr=wrap.getAttribute('data-diff');
     var lvlSelEl=wrap.querySelector('.cq-level');
     if(diffAttr && lvlSelEl) lvlSelEl.value = (diffAttr === 'all') ? 'all' : diffAttr;
     document.dispatchEvent(new CustomEvent('clipsat:quiz-start',{detail:{btn:btn,wrap:wrap,out:out}}));
-    var main=btn.closest('main[id^="view-"]');
+    var main=(btn && btn.closest && btn.closest('main[id^="view-"]')) || (wrap.closest && wrap.closest('main[id^="view-"]')) || document.querySelector('main[id^="view-"]');
     var viewId=wrap.getAttribute('data-track-id') || (main?main.id.replace('view-',''):null) || window.CLIPSAT_TRACK;
     if(!viewId && window.location.pathname){
       var segs=window.location.pathname.split('/').filter(Boolean);
@@ -945,7 +1028,7 @@ window.launchPracticeQuiz=function(mistake){
 
       /* ── Chapter keyword extraction — heading + definitions + example titles ── */
       var srcChId = wrap.getAttribute('data-source-chapter-id') || wrap.getAttribute('data-topic-id') || '';
-      var chEl=btn.closest('.chapter') || (srcChId ? document.getElementById(srcChId) : null);
+      var chEl=(btn && btn.closest && btn.closest('.chapter')) || (wrap.closest && wrap.closest('.chapter')) || (srcChId ? document.getElementById(srcChId) : null);
       var chH2=chEl&&chEl.querySelector('.chead h1, .chead h2');
       var chTitle=wrap.getAttribute('data-chapter-title') || (chH2?chH2.textContent.trim():'');
       var _kSet={};
@@ -1261,7 +1344,9 @@ window.launchPracticeQuiz=function(mistake){
         h+=window.CSHintEngine.renderHintWidget(q, _qId);
       }
       var _solRaw=rawSol.replace(/"/g,'&quot;').replace(/\n/g,' ');
-      if(rawSol) h+='<div class="cq-sol-box" data-raw="'+_solRaw+'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><strong>'+(_isArLocale?'الحل:':'Solution:')+'</strong>'+(window.STANDALONE_ANDROID?'':'<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution"><span>🔊</span></button>')+'</div><div class="cq-sol-body">'+_maths(rawSol)+'</div></div>';
+      var _solBodyHtml = _maths(rawSol);
+      if (typeof window.CSFormatDualSolution === 'function') _solBodyHtml = window.CSFormatDualSolution(_solBodyHtml, { trackId: viewId, ar: _isArLocale });
+      if(rawSol) h+='<div class="cq-sol-box" data-raw="'+_solRaw+'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><strong>'+(_isArLocale?'الحل النموذجي:':'Worked Solution:')+'</strong>'+(window.STANDALONE_ANDROID?'':'<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakProblemSolution(this)" title="Listen to solution" aria-label="Listen to solution">'+(window.csIcon?window.csIcon('volume',14):'')+'</button>')+'</div><div class="cq-sol-body">'+_solBodyHtml+'</div></div>';
       h+='</div>';
     });
     var _cqAr = _loc && _loc.isAr();
@@ -1843,8 +1928,7 @@ window.launchPracticeQuiz=function(mistake){
   }
 
 
-  if(_chatUIReady){
-    _updateAiQuotaUI();
+  if(fab){
     var isDragging = false;
     var hasMoved = false;
     var startX = 0, startY = 0;
@@ -1945,74 +2029,10 @@ window.launchPracticeQuiz=function(mistake){
       }
       openPanel();
     });
-    closeBtn.addEventListener('click', closePanel);
-    panel.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){
-        e.preventDefault();
-        closePanel();
-        return;
-      }
-      if(e.key === 'Tab' && panel.classList.contains('open')){
-        var fEls = Array.prototype.slice.call(panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function(el){
-          return el.offsetParent !== null && !el.closest('[hidden]');
-        });
-        if(!fEls.length) return;
-        var first = fEls[0], last = fEls[fEls.length - 1];
-        if(e.shiftKey && document.activeElement === first){
-          e.preventDefault();
-          last.focus();
-        } else if(!e.shiftKey && document.activeElement === last){
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    });
-    send.addEventListener('click', sendMsg);
-    input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMsg(); } });
-    input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(120,input.scrollHeight)+'px'; });
-
-    if(attachBtn && fileInput){
-      attachBtn.addEventListener('click', function(){ fileInput.click(); });
-      fileInput.addEventListener('change', function(){
-        if(fileInput.files && fileInput.files[0]) handleSelectedFile(fileInput.files[0]);
-      });
+    if (_chatUIReady) {
+      _ensureChatPanelDom();
+      _updateAiQuotaUI();
     }
-    if(attachRemove){
-      attachRemove.addEventListener('click', clearAttachment);
-    }
-    if(camBtn){
-      camBtn.addEventListener('click', openCamera);
-    }
-    if(camClose){
-      camClose.addEventListener('click', stopCamera);
-    }
-    if(camFlip){
-      camFlip.addEventListener('click', flipCamera);
-    }
-    if(camSnap){
-      camSnap.addEventListener('click', snapCameraFrame);
-    }
-    if(camFallbackInput){
-      camFallbackInput.addEventListener('change', function(){
-        if(camFallbackInput.files && camFallbackInput.files[0]){
-          processImageFile(camFallbackInput.files[0], 'camera-question.jpg');
-        }
-      });
-    }
-    input.addEventListener('paste', function(e){
-      var items = e.clipboardData && e.clipboardData.items;
-      if(!items) return;
-      for(var i=0;i<items.length;i++){
-        if(items[i].type && items[i].type.indexOf('image/')===0){
-          var blob = items[i].getAsFile();
-          if(blob){
-            e.preventDefault();
-            processImageFile(blob, 'pasted-question.png');
-            return;
-          }
-        }
-      }
-    });
   }
 
   if(typeof window !== 'undefined'){

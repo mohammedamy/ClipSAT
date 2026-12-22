@@ -210,14 +210,17 @@
     _fitTablesZeroOverflow(scope);
   }
 
-  /* ── Fit Wide KaTeX Equations Without Horizontal Scrollbars ── */
+  /* ── Smooth Horizontal Scroll Wrappers for Wide Display Equations (Zero Micro-Shrinking) ── */
   function _fitWideMath(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var displays = scope.querySelectorAll('.katex-display');
     for (var i = 0; i < displays.length; i++) {
       var el = displays[i];
       if (!el || (el.closest && el.closest('[hidden]'))) continue;
-      el.style.overflowX = 'hidden';
+      el.style.maxWidth = '100%';
+      el.style.overflowX = 'auto';
+      el.style.overflowY = 'hidden';
+      el.style.webkitOverflowScrolling = 'touch';
       el.style.fontSize = '';
       var inner = el.querySelector('.katex');
       if (!inner) continue;
@@ -227,15 +230,14 @@
       inner.style.display = '';
       var avail = el.clientWidth - 2;
       if (avail <= 40) continue;
-      var need = Math.max(inner.scrollWidth, el.scrollWidth);
-      if (need > avail) {
-        var baseFs = parseFloat(window.getComputedStyle(inner).fontSize) || 18;
-        var ratio = Math.max(0.45, (avail / need) * 0.96);
-        inner.style.fontSize = Math.max(8.5, baseFs * ratio).toFixed(2) + 'px';
-        var afterW = Math.max(inner.scrollWidth, el.scrollWidth);
-        if (afterW > el.clientWidth) {
-          var s2 = Math.max(0.35, ((el.clientWidth - 2) / afterW) * 0.96);
-          inner.style.zoom = s2.toFixed(3);
+      var need = inner.scrollWidth;
+      if (need > avail + 4) {
+        var baseFs = parseFloat(window.getComputedStyle(inner).fontSize) || 17;
+        var gentle = Math.max(14, baseFs * Math.max(0.88, (avail / need) * 0.98));
+        inner.style.fontSize = gentle.toFixed(2) + 'px';
+        if (!el.hasAttribute('tabindex') && inner.scrollWidth > avail + 4) {
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', _isAr() ? 'معادلة رياضية قابلة للتمرير' : 'Scrollable equation');
         }
       }
     }
@@ -255,15 +257,11 @@
       var kw = k.getBoundingClientRect().width;
       if (kw > boxAvail + 1) {
         var kBase = parseFloat(window.getComputedStyle(k).fontSize) || 16;
-        var r2 = Math.max(0.50, (boxAvail / kw) * 0.96);
-        k.style.fontSize = Math.max(9, kBase * r2).toFixed(2) + 'px';
+        var r2 = Math.max(0.75, (boxAvail / kw) * 0.96);
+        k.style.fontSize = Math.max(12.5, kBase * r2).toFixed(2) + 'px';
         k.style.maxWidth = '100%';
-        k.style.overflowX = 'hidden';
+        k.style.overflowX = 'auto';
         k.style.verticalAlign = 'middle';
-        var kw2 = k.getBoundingClientRect().width;
-        if (kw2 > boxAvail + 1) {
-          k.style.zoom = Math.max(0.40, (boxAvail / kw2) * 0.96).toFixed(3);
-        }
       }
     }
   }
@@ -328,7 +326,7 @@
     function syncLabel() {
       var open = fold.getAttribute('data-open') === '1';
       var ar = _isAr();
-      btn.textContent = (ar ? '📊 أهداف الدراسة والعد التنازلي' : '📊 Study Goals & Countdown') + (open ? ' ▴' : ' ▾');
+      btn.textContent = (ar ? 'أهداف الدراسة والعد التنازلي' : 'Study Goals & Countdown') + (open ? ' ▴' : ' ▾');
     }
     syncLabel();
 
@@ -484,6 +482,9 @@
         var hcOn = hcSrc ? hcSrc.getAttribute('aria-pressed') === 'true' : document.body.classList.contains('hc');
         var hasAuth = Boolean(document.querySelector('.mobile-signin-btn'));
 
+        function ico(id) {
+          return '<svg class="cs-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+        }
         sheet.setAttribute('aria-label', ar ? 'أدوات الدراسة والعرض' : 'Study & Display Tools');
         sheet.innerHTML = ''
           + '<div class="cs-mtools-card">'
@@ -492,16 +493,17 @@
           +     '<button type="button" class="cs-mtools-close" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">✕</button>'
           +   '</div>'
           +   '<div class="cs-mtools-grid">'
-          +     '<button type="button" data-tool="calc">🧮 <span>' + (ar ? 'حاسبة سريعة' : 'Quick Calculator') + '</span></button>'
-          +     '<a class="cs-mtools-link" href="' + calcHref + '">📈 <span>' + (ar ? 'الحاسبة البيانية' : 'Graphing Suite') + '</span></a>'
-          +     '<button type="button" data-tool="formulas">📐 <span>' + (ar ? 'أوراق القوانين' : 'Formula Sheets') + '</span></button>'
-          +     '<button type="button" data-tool="glossary">📖 <span>' + (ar ? 'القاموس الرياضي' : 'Math Glossary') + '</span></button>'
-          +     '<button type="button" data-tool="whiteboard">✏️ <span>' + (ar ? 'السبورة التفاعلية' : 'Whiteboard') + '</span></button>'
-          +     '<button type="button" data-tool="mistakes">📋 <span>' + (ar ? 'سجل الأخطاء' : 'Mistake Log') + '</span></button>'
-          +     '<button type="button" data-tool="progress">📊 <span>' + (ar ? 'تقرير التقدم' : 'Progress') + '</span></button>'
-          +     '<button type="button" data-tool="textsize">🔤 <span>' + (ar ? 'حجم الخط: ' : 'Text Size: ') + _esc(fsTxt) + '</span></button>'
-          +     '<button type="button" data-tool="contrast">◐ <span>' + (ar ? 'تباين عالٍ' : 'High Contrast') + (hcOn ? ' ✓' : '') + '</span></button>'
-          +     (hasAuth ? '<button type="button" data-tool="auth">☁️ <span>' + (ar ? 'المزامنة والحساب' : 'Sync & Account') + '</span></button>' : '')
+          +     '<button type="button" data-tool="calc">' + ico('calc') + ' <span>' + (ar ? 'حاسبة سريعة' : 'Quick Calculator') + '</span></button>'
+          +     '<a class="cs-mtools-link" href="' + calcHref + '">' + ico('sliders') + ' <span>' + (ar ? 'الحاسبة البيانية' : 'Graphing Suite') + '</span></a>'
+          +     '<button type="button" data-tool="flashcards">' + ico('cards') + ' <span>' + (ar ? 'البطاقات التعليمية' : 'Flashcards') + '</span></button>'
+          +     '<button type="button" data-tool="formulas">' + ico('sigma') + ' <span>' + (ar ? 'أوراق القوانين' : 'Formula Sheets') + '</span></button>'
+          +     '<button type="button" data-tool="glossary">' + ico('book') + ' <span>' + (ar ? 'القاموس الرياضي' : 'Math Glossary') + '</span></button>'
+          +     '<button type="button" data-tool="whiteboard">' + ico('edit') + ' <span>' + (ar ? 'السبورة التفاعلية' : 'Whiteboard') + '</span></button>'
+          +     '<button type="button" data-tool="mistakes">' + ico('check-square') + ' <span>' + (ar ? 'سجل الأخطاء' : 'Mistake Log') + '</span></button>'
+          +     '<button type="button" data-tool="progress">' + ico('bar-chart') + ' <span>' + (ar ? 'تقرير التقدم' : 'Progress') + '</span></button>'
+          +     '<button type="button" data-tool="textsize">' + ico('tool') + ' <span>' + (ar ? 'حجم الخط: ' : 'Text Size: ') + _esc(fsTxt) + '</span></button>'
+          +     '<button type="button" data-tool="contrast">' + ico('contrast') + ' <span>' + (ar ? 'تباين عالٍ' : 'High Contrast') + (hcOn ? ' ✓' : '') + '</span></button>'
+          +     (hasAuth ? '<button type="button" data-tool="auth">' + ico('user') + ' <span>' + (ar ? 'المزامنة والحساب' : 'Sync & Account') + '</span></button>' : '')
           +   '</div>'
           + '</div>';
       }
@@ -538,6 +540,7 @@
         }
         closeSheet();
         if (tool === 'calc' && window.toggleFloatingCalc) window.toggleFloatingCalc();
+        else if (tool === 'flashcards' && window.CSGamify && typeof window.CSGamify.toggleFlashcards === 'function') window.CSGamify.toggleFlashcards();
         else if (tool === 'formulas' && window.openFormulaModal) window.openFormulaModal();
         else if (tool === 'glossary' && window.openGlossaryModal) window.openGlossaryModal();
         else if (tool === 'whiteboard') {
@@ -588,26 +591,28 @@
 
   function _mountWebMobileBottomNav() {
     if (window.STANDALONE_ANDROID) return;
+    var trkNow = window.CLIPSAT_TRACK || 'home';
+    if (trkNow === 'privacy' || trkNow === 'terms' || trkNow === 'cookies') return;
     if (!document.body || document.getElementById('cs-mobile-bottom-nav')) return;
 
     var bar = document.createElement('nav');
     bar.id = 'cs-mobile-bottom-nav';
-    bar.className = 'cs-mobile-bnav cs-web-bnav no-print';
+    bar.className = 'cs-mobile-bnav cs-web-bnav cs-mobile-tabbar no-print';
+
+    function bIco(id) {
+      return '<svg class="cs-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+    }
 
     function renderBar() {
       var ar = _isAr();
-      var hasRail = Boolean(document.getElementById('rail-toggle-btn') || document.querySelector('aside.rail'));
-      var hasChat = Boolean(document.getElementById('chatFab'));
       var trk = window.CLIPSAT_TRACK || 'home';
       bar.setAttribute('aria-label', ar ? 'التنقل السريع' : 'Quick navigation');
       bar.innerHTML = ''
-        + '<button type="button" class="cs-bnav-btn' + (trk === 'home' ? ' is-active' : '') + '" data-tab="home"><span class="cs-bnav-ico">🏠</span><span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>'
-        + '<button type="button" class="cs-bnav-btn' + (trk !== 'home' ? ' is-active' : '') + '" data-tab="' + (hasRail ? 'chapters' : 'tracks') + '"><span class="cs-bnav-ico">' + (hasRail ? '📑' : '📚') + '</span><span>' + (hasRail ? (ar ? 'الفصول' : 'Chapters') : (ar ? 'المسارات' : 'Tracks')) + '</span></button>'
-        + '<button type="button" class="cs-bnav-btn" data-tab="flashcards"><span class="cs-bnav-ico">🃏</span><span>' + (ar ? 'البطاقات' : 'Cards') + '</span></button>'
-        + '<button type="button" class="cs-bnav-btn" data-tab="tools"><span class="cs-bnav-ico">🧮</span><span>' + (ar ? 'الأدوات' : 'Tools') + '</span></button>'
-        + (hasChat
-            ? '<button type="button" class="cs-bnav-btn" data-tab="tutor"><span class="cs-bnav-ico">💬</span><span>' + (ar ? 'المساعد' : 'Helper') + '</span></button>'
-            : '<button type="button" class="cs-bnav-btn" data-tab="progress"><span class="cs-bnav-ico">📊</span><span>' + (ar ? 'التقدم' : 'Progress') + '</span></button>');
+        + '<button type="button" class="cs-bnav-btn' + (trk === 'home' ? ' is-active' : '') + '" data-tab="home"><span class="cs-bnav-ico">' + bIco('home') + '</span><span>' + (ar ? 'الرئيسية' : 'Home') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn' + (trk !== 'home' ? ' is-active' : '') + '" data-tab="tracks"><span class="cs-bnav-ico">' + bIco('compass') + '</span><span>' + (ar ? 'المسارات' : 'Tracks') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn" data-tab="practice"><span class="cs-bnav-ico">' + bIco('check-square') + '</span><span>' + (ar ? 'التدريب' : 'Practice') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn" data-tab="tools"><span class="cs-bnav-ico">' + bIco('sliders') + '</span><span>' + (ar ? 'الأدوات' : 'Tools') + '</span></button>'
+        + '<button type="button" class="cs-bnav-btn" data-tab="tutor"><span class="cs-bnav-ico">' + bIco('message') + '</span><span>' + (ar ? 'المساعد' : 'AI Helper') + '</span></button>';
     }
 
     bar.addEventListener('click', function (ev) {
@@ -621,22 +626,25 @@
       if (tab === 'home') {
         if (window.showView) window.showView('home');
         else window.location.href = ar ? '/ar/' : '/';
-      } else if (tab === 'chapters') {
-        var rtb = document.getElementById('rail-toggle-btn');
-        if (rtb) rtb.click();
-        else _openMobileTracksTree();
       } else if (tab === 'tracks') {
-        _openMobileTracksTree();
-      } else if (tab === 'flashcards') {
-        if (window.CSGamify && typeof window.CSGamify.toggleFlashcards === 'function') window.CSGamify.toggleFlashcards();
+        var rtb = document.getElementById('rail-toggle-btn');
+        if (rtb && (window.CLIPSAT_TRACK || 'home') !== 'home') rtb.click();
+        else _openMobileTracksTree();
+      } else if (tab === 'practice') {
+        if (typeof window.openChapterQuizModal === 'function' && (window.CLIPSAT_TRACK || 'home') !== 'home') {
+          window.openChapterQuizModal(btn);
+        } else {
+          var tg = document.querySelector('.testgen, #catalog');
+          if (tg && tg.scrollIntoView) tg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       } else if (tab === 'tools') {
         _openWebToolsSheet();
       } else if (tab === 'tutor') {
-        var fab = document.getElementById('chatFab');
-        if (fab) fab.click();
-        else if (typeof window.openProgress === 'function') window.openProgress();
-      } else if (tab === 'progress') {
-        if (typeof window.openProgress === 'function') window.openProgress();
+        if (typeof window.openAiChatPanel === 'function') window.openAiChatPanel();
+        else {
+          var fab = document.getElementById('chatFab');
+          if (fab) fab.click();
+        }
       }
     });
 
@@ -644,6 +652,315 @@
     document.body.appendChild(bar);
     document.addEventListener('clipsat:locale-changed', renderBar);
     setTimeout(renderBar, 120);
+  }
+
+  /* ── Desktop Settings Popover (#csSettingsBtn / #csSettingsPanel) ── */
+  function _wireSettingsPopover() {
+    var btn = document.getElementById('csSettingsBtn');
+    var panel = document.getElementById('csSettingsPanel');
+    if (!btn || !panel || btn._csSetWired || btn.dataset.csSetWired === '1') return;
+    btn._csSetWired = true;
+    btn.dataset.csSetWired = '1';
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var first = panel.querySelector('button, [href]');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      }
+    }
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    document.addEventListener('click', function (ev) {
+      if (!panel.hidden && !panel.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        btn.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  /* ── Global Cmd/Ctrl+K Search & Keyboard Shortcuts Legend (?) ── */
+  window.CSSearchOpen = function () {
+    var inp = document.getElementById('topic-search');
+    if (!inp) return;
+    var nl = document.getElementById('navlinks');
+    if (nl && getComputedStyle(nl).display === 'none') {
+      var mb = document.getElementById('menuBtn');
+      if (mb) mb.click();
+    }
+    inp.focus();
+    if (inp.select) inp.select();
+  };
+
+  window.CSOpenKbdHelp = function () {
+    var dlg = document.getElementById('cs-kbd-help-modal');
+    var ar = _isAr();
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'cs-kbd-help-modal';
+      dlg.className = 'cs-kbd-modal no-print';
+      dlg.setAttribute('aria-labelledby', 'cs-kbd-title');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function (ev) {
+        if (ev.target === dlg) dlg.close();
+      });
+      dlg.addEventListener('close', function () {
+        if (typeof window.CSSetBackgroundInert === 'function') window.CSSetBackgroundInert(false);
+      });
+    }
+    var rows = [
+      ['⌘K / Ctrl+K', ar ? 'البحث السريع في المسارات والمواضيع' : 'Instant search across tracks & topics'],
+      ['J / K', ar ? 'الانتقال إلى الفصل أو القسم التالي / السابق' : 'Next / Previous chapter or section'],
+      ['Q', ar ? 'فتح اختبار الفصل الفوري' : 'Open Chapter Quiz dialog'],
+      ['F', ar ? 'فتح أوراق القوانين والصيغ' : 'Open Formula Sheets'],
+      ['C', ar ? 'تشغيل أو إغلاق الآلة الحاسبة' : 'Toggle Floating Calculator'],
+      ['A – D / أ – د', ar ? 'اختيار إجابة في محاكي الاختبار CBT' : 'Select answer choice in CBT exam'],
+      ['← / →', ar ? 'تغيير معاملات المستكشف التفاعلي عند التركيز' : 'Step focused Explorer parameters'],
+      ['?', ar ? 'عرض اختصارات لوحة المفاتيح' : 'Show keyboard shortcuts legend'],
+      ['Esc', ar ? 'إغلاق النافذة المفتوحة' : 'Close active modal or popover']
+    ];
+    dlg.innerHTML = ''
+      + '<div class="cs-kbd-card">'
+      +   '<div class="cs-kbd-head">'
+      +     '<h2 id="cs-kbd-title">' + (ar ? 'اختصارات لوحة المفاتيح' : 'Keyboard Shortcuts') + '</h2>'
+      +     '<button type="button" class="cs-kbd-close" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">✕</button>'
+      +   '</div>'
+      +   '<dl class="cs-kbd-list">'
+      +     rows.map(function (r) {
+              return '<div class="cs-kbd-row"><dt><kbd>' + _esc(r[0]) + '</kbd></dt><dd>' + _esc(r[1]) + '</dd></div>';
+            }).join('')
+      +   '</dl>'
+      + '</div>';
+    var cls = dlg.querySelector('.cs-kbd-close');
+    if (cls) cls.addEventListener('click', function () { dlg.close(); });
+    var sp = document.getElementById('csSettingsPanel');
+    if (sp && !sp.hidden) {
+      sp.hidden = true;
+      var sb = document.getElementById('csSettingsBtn');
+      if (sb) sb.setAttribute('aria-expanded', 'false');
+    }
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+    if (typeof window.CSSetBackgroundInert === 'function') window.CSSetBackgroundInert(true);
+  };
+
+  function _wireGlobalShortcuts() {
+    if (window.__csGlobalKeysWired) return;
+    window.__csGlobalKeysWired = true;
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key || '').toLowerCase() === 'k') {
+        e.preventDefault();
+        window.CSSearchOpen();
+        return;
+      }
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      var act = document.activeElement;
+      if (act && (/^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) || act.isContentEditable)) return;
+      var mockOv = document.getElementById('mock-exam-overlay');
+      if (mockOv && mockOv.classList.contains('show')) return;
+      if (e.key === '?') {
+        e.preventDefault();
+        window.CSOpenKbdHelp();
+        return;
+      }
+      var k = String(e.key || '').toLowerCase();
+      if (k === 'q' && typeof window.openChapterQuizModal === 'function') {
+        var hqb = document.getElementById('headerQuizBtn') || document.querySelector('.cq-launch-modal-btn');
+        if (hqb) { e.preventDefault(); window.openChapterQuizModal(hqb); }
+      } else if (k === 'f' && typeof window.openFormulaModal === 'function') {
+        e.preventDefault(); window.openFormulaModal();
+      } else if (k === 'c' && typeof window.toggleFloatingCalc === 'function') {
+        e.preventDefault(); window.toggleFloatingCalc();
+      } else if (k === 'j' || k === 'k') {
+        var pagerSel = k === 'j' ? '.cs-pager-next' : '.cs-pager-prev';
+        var link = document.querySelector(pagerSel);
+        if (link && link.href) { e.preventDefault(); window.location.href = link.href; }
+      }
+    });
+  }
+
+  /* ── Fallback Explorer Canvas D-Pad Stepping (Covers Home Explorers Too) ── */
+  function _wireExtraExplorerCanvases() {
+    var canvases = document.querySelectorAll('.explorer canvas');
+    for (var i = 0; i < canvases.length; i++) {
+      var c = canvases[i];
+      if (!c.hasAttribute('tabindex')) c.setAttribute('tabindex', '0');
+      if (c._csKeyWired) continue;
+      c._csKeyWired = true;
+      (function (canvas) {
+        var sliderIdx = 0;
+        canvas.addEventListener('keydown', function (e) {
+          var ex = canvas.closest && canvas.closest('.explorer');
+          if (!ex) return;
+          var ranges = ex.querySelectorAll('.ex-controls input[type="range"]');
+          if (!ranges.length) return;
+          if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && ranges.length > 1) {
+            e.preventDefault();
+            e.stopPropagation();
+            sliderIdx = (sliderIdx + (e.key === 'ArrowDown' ? 1 : ranges.length - 1)) % ranges.length;
+            return;
+          }
+          var dir = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+          if (!dir) return;
+          var rng = ranges[sliderIdx] || ranges[0];
+          e.preventDefault();
+          e.stopPropagation();
+          var baseStep = parseFloat(rng.step) || 0.1;
+          var step = e.shiftKey ? baseStep * 5 : baseStep;
+          var min = rng.min !== '' ? parseFloat(rng.min) : -Infinity;
+          var max = rng.max !== '' ? parseFloat(rng.max) : Infinity;
+          var next = Math.min(max, Math.max(min, Math.round(((parseFloat(rng.value) || 0) + dir * step) * 1e6) / 1e6));
+          rng.value = String(next);
+          rng.dispatchEvent(new Event('input', { bubbles: true }));
+          rng.dispatchEvent(new Event('change', { bubbles: true }));
+          var wrap = canvas.closest && canvas.closest('.canvas-wrap');
+          if (wrap) {
+            var hud = wrap.querySelector('.ex-live-hud');
+            if (!hud) {
+              hud = document.createElement('div');
+              hud.className = 'ex-live-hud';
+              hud.setAttribute('aria-live', 'polite');
+              wrap.appendChild(hud);
+            }
+            var ctrl = rng.closest && rng.closest('.ctrl');
+            var lblEl = ctrl && ctrl.querySelector('label, .ctrl-label');
+            var lblTxt = lblEl ? (lblEl.textContent || '').replace(/\s+/g, ' ').trim() : (rng.getAttribute('aria-label') || 'Value');
+            hud.textContent = lblTxt;
+            hud.classList.add('is-visible');
+            clearTimeout(hud._csHudTimer);
+            hud._csHudTimer = setTimeout(function () { hud.classList.remove('is-visible'); }, 2200);
+          }
+        });
+      })(c);
+    }
+  }
+
+  /* ── Smart TV / Google TV Left Navigation Rail, Roving Tabindex & Web D-Pad Support ── */
+  function _isTvPlatform() {
+    var de = document.documentElement;
+    if (!de) return false;
+    return de.getAttribute('data-platform') === 'tv' || de.classList.contains('device-tv');
+  }
+
+  function _syncTvRail() {
+    var existing = document.getElementById('cs-tv-rail');
+    if (!_isTvPlatform()) {
+      if (existing) existing.hidden = true;
+      return;
+    }
+    if (!document.body) return;
+    if (!existing) {
+      existing = document.createElement('nav');
+      existing.id = 'cs-tv-rail';
+      existing.className = 'cs-tv-rail no-print';
+      existing.setAttribute('aria-label', _isAr() ? 'شريط تنقل التلفاز' : 'TV navigation rail');
+      function tIco(id) {
+        return '<svg class="cs-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+      }
+      function renderRail() {
+        var ar = _isAr();
+        var items = [
+          { id: 'home', ico: 'home', lbl: ar ? 'الرئيسية' : 'Home' },
+          { id: 'tracks', ico: 'compass', lbl: ar ? 'المسارات' : 'Tracks' },
+          { id: 'quiz', ico: 'check-square', lbl: ar ? 'اختبار الفصل' : 'Chapter Quiz' },
+          { id: 'formulas', ico: 'sigma', lbl: ar ? 'القوانين' : 'Formulas' },
+          { id: 'calc', ico: 'calc', lbl: ar ? 'الحاسبة' : 'Calculator' },
+          { id: 'settings', ico: 'settings', lbl: ar ? 'الإعدادات' : 'Settings' }
+        ];
+        existing.innerHTML = items.map(function (it, idx) {
+          return '<button type="button" class="cs-tv-rail-btn" data-tv-act="' + it.id + '" tabindex="' + (idx === 0 ? '0' : '-1') + '">'
+            + tIco(it.ico) + '<span>' + _esc(it.lbl) + '</span></button>';
+        }).join('');
+      }
+      renderRail();
+      document.addEventListener('clipsat:locale-changed', renderRail);
+
+      existing.addEventListener('click', function (ev) {
+        var btn = ev.target.closest && ev.target.closest('.cs-tv-rail-btn');
+        if (!btn) return;
+        var act = btn.getAttribute('data-tv-act');
+        if (act === 'home') { if (window.showView) window.showView('home'); else window.location.href = _isAr() ? '/ar/' : '/'; }
+        else if (act === 'tracks') { var tb = document.getElementById('navTreeBtn'); if (tb) tb.click(); }
+        else if (act === 'quiz') {
+          var qbtn = document.getElementById('headerQuizBtn') || document.querySelector('.cq-launch-modal-btn');
+          if (typeof window.openChapterQuizModal === 'function') window.openChapterQuizModal(qbtn || btn);
+        } else if (act === 'formulas' && typeof window.openFormulaModal === 'function') window.openFormulaModal();
+        else if (act === 'calc' && typeof window.toggleFloatingCalc === 'function') window.toggleFloatingCalc();
+        else if (act === 'settings') { var sb = document.getElementById('csSettingsBtn'); if (sb) sb.click(); }
+      });
+
+      existing.addEventListener('keydown', function (ev) {
+        var btns = Array.prototype.slice.call(existing.querySelectorAll('.cs-tv-rail-btn'));
+        var idx = btns.indexOf(document.activeElement);
+        if (idx < 0) return;
+        var rtl = _isAr();
+        var enterMainKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var nextIdx = ev.key === 'ArrowDown' ? (idx + 1) % btns.length : (idx - 1 + btns.length) % btns.length;
+          btns.forEach(function (b, bi) { b.tabIndex = bi === nextIdx ? 0 : -1; });
+          btns[nextIdx].focus({ preventScroll: true });
+        } else if (ev.key === enterMainKey) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var target = document.getElementById('headerQuizBtn') || document.querySelector('#main-content a[href], #main-content button:not([disabled]), #main-content canvas[tabindex="0"]');
+          if (target && target.focus) target.focus({ preventScroll: false });
+        }
+      });
+
+      document.body.insertBefore(existing, document.body.firstChild);
+    }
+    existing.hidden = false;
+
+    if (!window.__csWebTvDpadBound && !window.CSTvNav) {
+      window.__csWebTvDpadBound = true;
+      document.addEventListener('keydown', function (ev) {
+        if (!_isTvPlatform()) return;
+        if (ev.defaultPrevented) return;
+        if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp' && ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        var ae = document.activeElement;
+        if (ae && (ae.closest('#cs-tv-rail') || (ae.tagName === 'CANVAS' && ae.closest('.explorer')) || /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
+        var modal = document.querySelector('#cs-quiz-modal.show, #mock-exam-overlay.show, dialog[open], #csSettingsPanel:not([hidden]), #navTreePanel:not([hidden])');
+        var scope = modal || document.getElementById('main-content') || document.body;
+        if (!scope) return;
+        var focusables = Array.prototype.slice.call(scope.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), canvas[tabindex="0"], summary, [tabindex="0"]'))
+          .filter(function (n) {
+            if (n.closest('[hidden]') || n.closest('[inert]')) return false;
+            var r = n.getBoundingClientRect();
+            return r.width > 4 && r.height > 4;
+          });
+        if (!focusables.length) return;
+        var rtl = _isAr();
+        var backToRailKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+        var curIdx = focusables.indexOf(ae);
+        if (!modal && ev.key === backToRailKey && curIdx <= 0) {
+          var railActive = document.querySelector('#cs-tv-rail .cs-tv-rail-btn[tabindex="0"]') || document.querySelector('#cs-tv-rail .cs-tv-rail-btn');
+          if (railActive) { ev.preventDefault(); railActive.focus({ preventScroll: true }); return; }
+        }
+        var step = (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ? 1 : -1;
+        var next = curIdx < 0 ? 0 : (curIdx + step + focusables.length) % focusables.length;
+        ev.preventDefault();
+        focusables[next].focus({ preventScroll: false });
+      });
+    }
+  }
+
+  function _watchTvPlatformAttr() {
+    if (typeof MutationObserver === 'undefined' || !document.documentElement || document.documentElement._csTvAttrObs) return;
+    document.documentElement._csTvAttrObs = true;
+    var attrMo = new MutationObserver(function () { _syncTvRail(); });
+    attrMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-platform', 'class'] });
   }
 
   var _wrapRo = null;
@@ -678,6 +995,11 @@
     _wireTabletRailCollapse();
     _mountDrawerDisplayControls();
     _mountWebMobileBottomNav();
+    _wireSettingsPopover();
+    _wireGlobalShortcuts();
+    _wireExtraExplorerCanvases();
+    _syncTvRail();
+    _watchTvPlatformAttr();
     _wireExplorerContainerResize();
 
     // Deferred passes so async/late-mounted chapter widgets & KaTeX hydration are caught cleanly
@@ -686,6 +1008,8 @@
       _fitWideMath(document);
       _wireTabletRailCollapse();
       _syncStudyBannersState();
+      _wireExtraExplorerCanvases();
+      _syncTvRail();
       _wireExplorerContainerResize();
     }, 250);
     setTimeout(function () { _fitWideMath(document); }, 900);

@@ -5,49 +5,49 @@
   <section id="cs-ah-cats" class="cs-ah-stage cs-ah-cats-stage" aria-label="{{ 'التصنيفات الرئيسية' if _isAr else 'Main Categories' }}">
     <div class="cs-ah-grid">
       <button type="button" class="cs-ah-cat-card cs-ah-c-us" data-cat="us">
-        <span class="cs-ah-cat-icon" aria-hidden="true">🎯</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-compass"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'SAT و ACT و EST و GMAT' if _isAr else 'SAT · ACT · EST · GMAT' }}</span>
         <span class="cs-ah-cat-badge">{{ '١٩ مساراً' if _isAr else '19 Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-saudi" data-cat="saudi">
-        <span class="cs-ah-cat-icon" aria-hidden="true">🇸🇦</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-award"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'قياس السعودية' if _isAr else 'Saudi Qiyas' }}</span>
-        <span class="cs-ah-cat-badge">{{ '٩ مسارات' if _isAr else '9 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ platformManifest.categoryCounts.national + ' مسارات' if _isAr else platformManifest.categoryCounts.national + ' Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-ap" data-cat="ap">
-        <span class="cs-ah-cat-icon" aria-hidden="true">🎓</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-book"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'اختبارات AP' if _isAr else 'AP Exams' }}</span>
-        <span class="cs-ah-cat-badge">{{ '١٠ مسارات' if _isAr else '10 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ platformManifest.categoryCounts.ap + ' مسارات' if _isAr else platformManifest.categoryCounts.ap + ' Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-uk" data-cat="uk">
-        <span class="cs-ah-cat-icon" aria-hidden="true">📘</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-layers"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'IGCSE و A-Level' if _isAr else 'IGCSE & A-Level' }}</span>
-        <span class="cs-ah-cat-badge">{{ '٥ مسارات' if _isAr else '5 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ platformManifest.categoryCounts.igcseEdexcel + ' مسارات' if _isAr else platformManifest.categoryCounts.igcseEdexcel + ' Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-ib" data-cat="ib">
-        <span class="cs-ah-cat-icon" aria-hidden="true">🌐</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-globe"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'البكالوريا IB' if _isAr else 'IB Math' }}</span>
-        <span class="cs-ah-cat-badge">{{ 'مساران' if _isAr else '2 Tracks' }}</span>
+        <span class="cs-ah-cat-badge">{{ 'مساران' if _isAr else platformManifest.categoryCounts.ib + ' Tracks' }}</span>
       </button>
 
       <a class="cs-ah-cat-card cs-ah-c-olympiad" href="{{ _pfx }}/olympiad/">
-        <span class="cs-ah-cat-icon" aria-hidden="true">🏆</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'الأولمبياد' if _isAr else 'Olympiad' }}</span>
-        <span class="cs-ah-cat-badge">{{ tracksManifest.tracksById.olympiad.chapters + ' فصول' if _isAr else tracksManifest.tracksById.olympiad.chapters + ' Chapters' }}</span>
+        <span class="cs-ah-cat-badge">{{ platformManifest.tracksById.olympiad.chapters + ' فصول' if _isAr else platformManifest.tracksById.olympiad.chapters + ' Chapters' }}</span>
       </a>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-school" data-cat="school">
-        <span class="cs-ah-cat-icon" aria-hidden="true">📐</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-ruler"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'الرياضيات المدرسية' if _isAr else 'School Math' }}</span>
         <span class="cs-ah-cat-badge">{{ '٤ مسارات' if _isAr else '4 Tracks' }}</span>
       </button>
 
       <button type="button" class="cs-ah-cat-card cs-ah-c-uni" data-cat="uni">
-        <span class="cs-ah-cat-icon" aria-hidden="true">∫</span>
+        <span class="cs-ah-cat-icon" aria-hidden="true"><svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-graph"/></svg></span>
         <span class="cs-ah-cat-title">{{ 'الرياضيات الجامعية' if _isAr else 'University STEM' }}</span>
         <span class="cs-ah-cat-badge">{{ '٥ مسارات' if _isAr else '5 Tracks' }}</span>
       </button>

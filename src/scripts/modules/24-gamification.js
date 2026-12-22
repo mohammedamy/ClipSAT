@@ -54,7 +54,7 @@
         if (typeof document !== 'undefined' && document.body) {
           var t = document.createElement('div');
           t.className = 'level-up-toast';
-          t.textContent = '🏅 Badge Unlocked: ' + newly[0];
+          t.textContent = 'Badge Unlocked: ' + newly[0];
           document.body.appendChild(t);
           setTimeout(function() { t.classList.add('show'); }, 80);
           setTimeout(function() { t.classList.remove('show'); setTimeout(function() { t.remove(); }, 500); }, 3200);
@@ -68,12 +68,21 @@
       var streakEl = document.getElementById('nav-streak');
       if (xpEl) xpEl.textContent = xp;
       if (streakEl) streakEl.textContent = streak;
+      var wrap = document.getElementById('nav-gamification') || (xpEl && xpEl.closest ? xpEl.closest('.nav-gamification') : null);
+      if (wrap) {
+        var hasActivity = (xp > 0 || streak > 0);
+        wrap.hidden = !hasActivity;
+        var sb = wrap.querySelector('.streak-badge');
+        var xb = wrap.querySelector('.xp-badge');
+        if (sb) sb.hidden = !(streak > 0);
+        if (xb) xb.hidden = !(xp > 0);
+      }
     },
 
     triggerLevelUp: function() {
       var toast = document.createElement('div');
       toast.className = 'level-up-toast';
-      toast.innerHTML = '🎉 <span>LEVEL UP! You are now Level ' + level + '!</span>';
+      toast.innerHTML = '<span>LEVEL UP! You are now Level ' + level + '!</span>';
       document.body.appendChild(toast);
       setTimeout(function() { toast.classList.add('show'); }, 100);
       setTimeout(function() {

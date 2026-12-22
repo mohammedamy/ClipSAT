@@ -11,7 +11,7 @@ Live at: **[https://clipsat.org](https://clipsat.org)** (and **[https://mohammed
 <!-- @AUTOGEN:STATS_START -->
 - **Curriculum Tracks:** **59** tracks (`content/{track}/_meta.json`)
 - **Chapters & Locale-Split SSG Routes:** **538** chapters → **1,076** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **90,139** items (**59,622** executable SymPy certificates + **30,517** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Verified Question Bank (Schema v2):** **90,139** items (**59,613** executable SymPy certificates + **30,526** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
 - **Interactive Learning & Exports:** **5,384** bilingual interactive activities, **2,950** chapter practice-set items, **833** topic worksheets, and **1666** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 

@@ -302,7 +302,7 @@
       '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">' +
       '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>' +
       '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>' +
-      '<style>' + CSS + '<\/style>' +
+      '<style>' + CSS + '.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;pointer-events:none!important;user-select:none!important}<\/style>' +
       '<\/head><body dir="' + dir + '">' +
       '<div id="print-brand"><span class="pb-left">' + brandLogoTag + '<span><strong>ClipSAT<\/strong> &middot; Mr. Mohamed Abdallah<\/span><\/span><span>' + today + '<\/span><\/div>' +
       '<div class="content-wrap">' + examHTML + '<\/div>' +

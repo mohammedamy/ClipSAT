@@ -9,7 +9,7 @@ ClipSAT (`https://clipsat.org`) is a free, bilingual (English LTR + Arabic RTL) 
 <!-- @AUTOGEN:STATS_START -->
 - **Curriculum Tracks:** **59** tracks (`content/{track}/_meta.json`)
 - **Chapters & Locale-Split SSG Routes:** **538** chapters → **1,076** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **90,139** items (**59,622** executable SymPy certificates + **30,517** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Verified Question Bank (Schema v2):** **90,139** items (**59,613** executable SymPy certificates + **30,526** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
 - **Interactive Learning & Exports:** **5,384** bilingual interactive activities, **2,950** chapter practice-set items, **833** topic worksheets, and **1666** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
@@ -30,12 +30,12 @@ ClipSAT (`https://clipsat.org`) is a free, bilingual (English LTR + Arabic RTL) 
 
 ## Current Architecture (ClipSAT 2.0)
 
-All **32 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapter Locale-Split SSG architecture (zero legacy inline track HTML):
+All **59 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapter Locale-Split SSG architecture (zero legacy inline track HTML):
 
 1. **Curriculum Store (`content/{track}/`):**
    - `content/{track}/_meta.json` defines `chapterOrder`, bilingual titles/subtitles, `examBoard`, `officialLinks`, `scopeNotice`, and `testGenerator` settings.
    - `content/{track}/{chapter-slug}.json` stores structured `blocks[]` (`callout`, `workedExampleCard`, `practiceProblem`, `table`, `cards`, `text`, `figure`, `explorer`, `syllabusMap`, `seeAlso`) validated against `course_schema.json`.
-   - `src/_data/chapterPages.js` + `src/_includes/layouts/chapter-page.njk` generate **630 single-chapter routes** (`/{track}/{chapter}/` in English LTR and `/ar/{track}/{chapter}/` in Arabic RTL, each `< 95 KB` HTML and `< 3,500` DOM nodes), plus lightweight track syllabus hubs (`/{track}/` and `/ar/{track}/`).
+   - `src/_data/chapterPages.js` + `src/chapter-pages.njk` generate **1,076 single-chapter routes** (`/{track}/{chapter}/` in English LTR and `/ar/{track}/{chapter}/` in Arabic RTL, each `< 95 KB` HTML and `< 3,500` DOM nodes), plus lightweight track syllabus hubs (`/{track}/` and `/ar/{track}/`).
 2. **Question Banks & Topic Shards (`bank-data/{track}.json` → `public/bank-shards/{track}/`):**
    - Every bank uses **Canonical Schema v2** (`{ schemaVersion: 2, track, pool }`), validated by `scripts/validate-banks.js` and `scripts/quality_engine/verify_bank_sympy.py`.
    - Every item carries an executable SymPy proof certificate (`sympy_cert`) or signed SHA-256 `educator_review_hash`, calibrated 3PL IRT parameters (`irt: { a, b, c }`), and `calc: boolean`.
@@ -53,7 +53,7 @@ All **32 curriculum tracks** are 100% unified on the canonical JSON + Per-Chapte
 npm run build        # Full validation + shard/bundle build + Eleventy SSG (_site/ < 70 MiB)
 npm run test:unit    # All 28 unit, psychometric, security & Wave 0–4 verification suites
 npm run test:e2e     # Playwright Desktop / Mobile / RTL + axe-core WCAG 2.2 AA suite
-npm run docs:sync    # Sync @AUTOGEN stats & 32-track table in README/AGENTS/ARCHITECTURE
+npm run docs:sync    # Sync @AUTOGEN stats & 59-track table in README/AGENTS/ARCHITECTURE
 npm run studio       # Educator Studio CLI (stats | scaffold-item | validate-item | add-item | scaffold-chapter)
 npm run item:add     # Shortcut for `node scripts/studio-cli.js add-item`
 ```
@@ -65,7 +65,7 @@ npm run item:add     # Shortcut for `node scripts/studio-cli.js add-item`
 - **Bilingual AST Parity:** Protect all `\(...\)`, `\[...\]`, and HTML tags as immutable `__MATH_k__` tokens when authoring or translating `.ar` strings (`scripts/quality_engine/ast_arabic_translator.py`). Keep Arabic prose outside KaTeX `\text{...}`.
 - **Build & Performance Budgets:** `_site/ < 70 MiB`, individual HTML `< 95 KB` & `< 3,500` DOM nodes, `public/js/engine.js < 350,000` bytes, and `src/scripts/modules/02-core-app.js < 350` lines.
 - **Documentation Sync:** After adding a track, chapter, or bank item, run `npm run docs:sync`; CI Gate 1 (`scripts/ci/validate-schema-v2.mjs`) fails closed if `README.md`, `AGENTS.md`, or `docs/ARCHITECTURE.md` drift from `content/*/_meta.json`.
-- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 34` / `4.7.13`, so the next Android release must be set to `versionCode = 35` / `4.7.14`).
+- **Android Release Versioning (Google Play Console):** Every Android deploy / Play Console `.aab` build MUST increment `versionCode` by `+1` (never reuse an uploaded `versionCode`) and bump `versionName` in lockstep across `android/app/build.gradle.kts`, `src/scripts/standalone/device-ux.js`, and `PLAY_CONSOLE_PUBLISH_GUIDE.md` before running `bundleRelease` (current release is `versionCode = 35` / `4.7.14`, so the next Android release must be set to `versionCode = 36` / `4.7.15`).
 - **English-Track Listening & Speaking Architecture:** For all current and future English-related tracks (`step`, etc.): (1) **Listening** items MUST use pre-generated, multi-speaker neural AI `.mp3` files under `public/audio/<track>/` (`scripts/generate_english_listening_audio.py`) rendered through `window.CSListeningAudio` (`02f-listening-audio.js`) with Android `LocalAssetWebViewClient.kt` `206 Partial Content` Range streaming and `noCompress` APK storage so playback works identically across Android TV (D-pad), Phone, Tablet, and Web (never rely on browser `speechSynthesis` as the primary audio source); (2) **Speaking** tasks (`kind: "speakingTask"`, `type: "speaking"`) MUST run **exclusively on the Website** (`!window.STANDALONE_ANDROID`) through `window.CSSpeakingTutor` (`03f-english-speaking-tutor.js`) -> `supabase/functions/ai-proxy` multimodal audio API, and MUST be 100% excluded from Android standalone builds (`EXCLUDED_STUDY_HUB_SOURCES`, `siteConfig.standaloneAndroid` Nunjucks gate, and `BANNED_APP_UI_RE`).
 
 ## Where to Look Next

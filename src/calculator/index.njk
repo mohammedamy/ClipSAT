@@ -20,15 +20,15 @@ isRtl: false
 
     <div class="calc-mode-bar">
       <div class="calc-mode-row" role="tablist" aria-label="Calculator mode">
-        <button type="button" class="calc-mode-btn" data-mode="graphing" role="tab" aria-selected="true">📈 <span data-i18n="calc.mode.graphing">Graphing</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="threeD" role="tab" aria-selected="false">🧊 <span data-i18n="calc.mode.3d">3D</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="scientific" role="tab" aria-selected="false">🔢 <span data-i18n="calc.mode.scientific">Scientific</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="geometry" role="tab" aria-selected="false">🧭 <span data-i18n="calc.mode.geometry">Geometry</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="exam" role="tab" aria-selected="false">🎓 <span data-i18n="calc.mode.exam">Exam Mode</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="distributions" role="tab" aria-selected="false">📊 <span data-i18n="calc.mode.distributions">Distributions</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="graphing" role="tab" aria-selected="true"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-bar-chart"/></svg> <span data-i18n="calc.mode.graphing">Graphing</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="threeD" role="tab" aria-selected="false"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-layers"/></svg> <span data-i18n="calc.mode.3d">3D</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="scientific" role="tab" aria-selected="false"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-calc"/></svg> <span data-i18n="calc.mode.scientific">Scientific</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="geometry" role="tab" aria-selected="false"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-compass"/></svg> <span data-i18n="calc.mode.geometry">Geometry</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="exam" role="tab" aria-selected="false"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-graduation"/></svg> <span data-i18n="calc.mode.exam">Exam Mode</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="distributions" role="tab" aria-selected="false"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-sliders"/></svg> <span data-i18n="calc.mode.distributions">Distributions</span></button>
       </div>
       <div class="calc-bar-actions">
-        <button type="button" id="calc-presets-toggle" aria-expanded="false" aria-controls="calc-presets-panel">✨ <span data-i18n="calc.presets.toggle">Presets</span> <span class="calc-presets-count"></span></button>
+        <button type="button" id="calc-presets-toggle" aria-expanded="false" aria-controls="calc-presets-panel"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-sparkles"/></svg> <span data-i18n="calc.presets.toggle">Presets</span> <span class="calc-presets-count"></span></button>
         {% if not (siteConfig and siteConfig.standaloneAndroid) %}<a id="calc-external-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" title="Open this calculator in its own browser tab">↗ <span data-i18n="calc.openExternal">Open in a tab</span></a>{% endif %}
       </div>
     </div>
@@ -39,11 +39,11 @@ isRtl: false
       <!-- Curated expression presets drawer -->
       <aside id="calc-presets-panel" hidden aria-label="Curriculum presets">
         <div class="calc-presets-head">
-          <h3>✨ <span data-i18n="calc.presets.heading">Curriculum Presets</span></h3>
+          <h3><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-sparkles"/></svg> <span data-i18n="calc.presets.heading">Curriculum Presets</span></h3>
           <button type="button" id="calc-presets-close" aria-label="Close presets" data-i18n-attr="aria-label:calc.presets.close">✕</button>
         </div>
         <div class="calc-presets-cats" id="calc-presets-cats"></div>
-        <div class="calc-presets-note">ℹ️ <span data-i18n="calc.presets.info">Select any preset to auto-switch mode and copy its equations ready to paste.</span></div>
+        <div class="calc-presets-note"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-help"/></svg> <span data-i18n="calc.presets.info">Select any preset to auto-switch mode and copy its equations ready to paste.</span></div>
         <div class="calc-presets-list" id="calc-presets-list"></div>
       </aside>
     </div>

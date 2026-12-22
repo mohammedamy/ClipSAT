@@ -1,0 +1,65 @@
+{%- set _wTrack = trackId -%}
+{%- set _wMeta = platformManifest.tracksById[_wTrack] -%}
+{%- set _wItems = _wTrack | trackWorksheets -%}
+{%- set _isArPage = (pageLocale == 'ar') or isRtl -%}
+{%- set _hasAr = _wMeta and _wMeta.hasArWorksheets -%}
+{%- set _initLang = 'ar' if (_hasAr and _isArPage) else 'en' -%}
+{%- set _isAndroid = siteConfig and siteConfig.standaloneAndroid -%}
+{%- set _maxSsrRows = 22 -%}
+{%- set _langTotal = 0 -%}
+{%- for d in _wItems -%}{%- if (d.lang or 'en') == _initLang -%}{%- set _langTotal = _langTotal + 1 -%}{%- endif -%}{%- endfor -%}
+{%- set _isTruncated = _langTotal > _maxSsrRows -%}
+{%- set _initCount = _langTotal or ((_wMeta.manifestArCount if _initLang == 'ar' else _wMeta.manifestEnCount) if _wMeta else 0) -%}
+{%- set _wsCnt = (_wMeta.worksheetsAr if _initLang == 'ar' else _wMeta.worksheetsEn) if _wMeta else 0 -%}
+{%- set _exCnt = (_wMeta.examsAr if _initLang == 'ar' else _wMeta.examsEn) if _wMeta else 0 -%}
+{%- if _wItems | length > 0 -%}
+<div class="worksheet-library" data-track="{{ _wTrack }}" data-wl-ssr="1" data-wl-lang="{{ _initLang }}" data-wl-has-ar="{{ '1' if _hasAr else '0' }}" data-wl-both="0" data-wl-truncated="{{ '1' if _isTruncated else '0' }}">
+  {%- if _hasAr -%}
+  <div class="fightoggle wl-langtoggle"><span class="seg"><button type="button"{% if _initLang == 'en' %} class="on"{% endif %} data-lang="en">English</button><button type="button"{% if _initLang == 'ar' %} class="on"{% endif %} data-lang="ar">العربية</button></span></div>
+  {%- endif -%}
+  <input type="search" class="wl-search" placeholder="{{ 'ابحث في أوراق العمل والاختبارات الكاملة…' if _initLang == 'ar' else 'Search worksheets & full exams…' }}" aria-label="{{ 'ابحث في أوراق العمل والاختبارات الكاملة…' if _initLang == 'ar' else 'Search worksheets & full exams…' }}">
+  <div class="wl-count">{%- if _initLang == 'ar' -%}{{ _initCount }} من {{ _initCount }} عنصرًا{%- if _wsCnt > 0 or _exCnt > 0 %} ({% if _wsCnt > 0 %}{{ _wsCnt }} أوراق عمل{% endif %}{% if _wsCnt > 0 and _exCnt > 0 %} · {% endif %}{% if _exCnt > 0 %}{{ _exCnt }} اختبارات كاملة{% endif %}){%- endif -%}{%- else -%}{{ _initCount }} of {{ _initCount }} items{%- if _wsCnt > 0 or _exCnt > 0 %} ({% if _wsCnt > 0 %}{{ _wsCnt }} worksheets{% endif %}{% if _wsCnt > 0 and _exCnt > 0 %} · {% endif %}{% if _exCnt > 0 %}{{ _exCnt }} full exams{% endif %}){%- endif -%}{%- endif -%}</div>
+  <div class="wl-list" dir="{{ 'rtl' if _initLang == 'ar' else 'ltr' }}">
+    {%- set _lng = _initLang -%}
+    {%- set _lastSub = '' -%}
+    {%- set _lastGrp = '' -%}
+    {%- set _openUnit = false -%}
+    {%- set _shown = 0 -%}
+    {%- set _tUnit = 'الوحدة ' if _lng == 'ar' else 'Unit ' -%}
+    {%- set _tWs = 'ورقة العمل' if _lng == 'ar' else 'Worksheet' -%}
+    {%- set _tAk = 'مفتاح الإجابة' if _lng == 'ar' else 'Answer Key' -%}
+    {%- set _tEx = 'الاختبار الكامل' if _lng == 'ar' else 'Full Exam' -%}
+    {%- set _tExAk = 'مفتاح الإجابة والحلول' if _lng == 'ar' else 'Answer Key & Solutions' -%}
+    {%- set _tCbt = 'حل في المحاكي (CBT)' if _lng == 'ar' else 'Solve in CBT' -%}
+    {%- set _tStudio = 'تخصيص / واجب' if _lng == 'ar' else 'Customize / Assign' -%}
+    <div class="wl-lang-pane" data-wl-pane="{{ _lng }}">
+    {%- for d in _wItems -%}
+      {%- set _dLang = d.lang or 'en' -%}
+      {%- if _dLang == _lng and _shown < _maxSsrRows -%}
+        {%- set _shown = _shown + 1 -%}
+        {%- set _subVal = d.sub or '' -%}
+        {%- set _grpKey = _subVal ~ '|' ~ (d.unitTitle or d.unit) -%}
+        {%- if _grpKey != _lastGrp -%}
+          {%- if _openUnit %}</div>{% endif -%}
+          {%- if _subVal and _subVal != _lastSub -%}<div class="wl-sub-title">{{ _subVal }}</div>{%- set _lastSub = _subVal -%}{%- endif -%}
+          <div class="wl-unit"><div class="wl-unit-title">{{ d.unitTitle or (_tUnit ~ d.unit) }}</div>
+          {%- set _lastGrp = _grpKey -%}
+          {%- set _openUnit = true -%}
+        {%- endif -%}
+        {%- set _wsLbl = d.wsLabel or (_tEx if d.isFullExam else _tWs) -%}
+        {%- set _akLbl = d.akLabel or (_tExAk if d.isFullExam else _tAk) -%}
+        <div class="wl-row{% if d.isFullExam %} wl-row-exam{% endif %}"><span class="wl-num">{{ d.num }}</span><span class="wl-title">{{ d.title }}</span><span class="wl-links">{%- if d.cbtBankTier -%}<button type="button" class="wl-link cbt" data-tier="{{ d.cbtBankTier }}">{{ _tCbt }}</button>{%- elif d.isFullExam -%}<button type="button" class="wl-link cbt" data-ws="{{ d.worksheet }}">{{ _tCbt }}</button>{%- endif -%}<a class="wl-link ws" href="/downloads/{{ _wTrack }}/{{ d.worksheet }}" target="_blank" rel="noopener nofollow">{{ _wsLbl }}</a>{%- if d.answerkey -%}<a class="wl-link ak" href="/downloads/{{ _wTrack }}/{{ d.answerkey }}" target="_blank" rel="noopener nofollow">{{ _akLbl }}</a>{%- endif -%}{%- if not _isAndroid -%}<button type="button" class="wl-link studio" data-ws="{{ d.worksheet }}">{{ _tStudio }}</button>{%- endif -%}</span></div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if _openUnit %}</div>{% endif -%}
+    {%- if _isTruncated -%}
+    <div class="wl-more-wrap" style="padding:10px 14px;text-align:center"><button type="button" class="btn ghost wl-show-all-btn">{{ ('عرض جميع العناصر (' ~ _langTotal ~ ')') if _initLang == 'ar' else ('Show all ' ~ _langTotal ~ ' worksheets &amp; full exams') }}</button></div>
+    {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- else -%}
+<div class="worksheet-library" data-track="{{ _wTrack }}" data-wl-ssr="1" data-wl-empty="1">
+  <div class="wl-empty">{{ 'لا توجد أوراق عمل قابلة للتنزيل لهذا المسار حاليًا.' if _isArPage else 'No downloadable worksheets are listed for this track yet.' }}</div>
+</div>
+{%- endif -%}

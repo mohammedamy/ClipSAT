@@ -177,10 +177,10 @@ check('KaTeX HTML-Only SSR strips duplicate MathML trees while preserving data-t
   assert.ok(rendered.includes('<span class="sr-only">x^2 + 1 = 0</span>'), 'SSR inline math must carry .sr-only text');
   assert.ok(rendered.includes('data-tex="\\frac{a}{b}"'), 'SSR display math must carry data-tex');
 
-  // Verify compiled _site/olympiad/index.html has zero <math> tags from KaTeX MathML
-  const olympiadBody = fs.readFileSync(path.join(ROOT, '_site', 'olympiad', 'index.html'), 'utf8').split('<body')[1];
-  assert.strictEqual(olympiadBody.includes('class="katex-mathml"'), false, '_site/olympiad body must have 0 .katex-mathml nodes');
-  assert.ok(olympiadBody.includes('class="katex" data-tex='), '_site/olympiad body must have SSR data-tex attributes');
+  // Verify compiled Olympiad chapter HTML has zero <math> tags from KaTeX MathML and preserves SSR data-tex
+  const olympiadBody = fs.readFileSync(path.join(ROOT, '_site', 'olympiad', 'ol-algebraic-techniques', 'index.html'), 'utf8').split('<body')[1];
+  assert.strictEqual(olympiadBody.includes('class="katex-mathml"'), false, '_site/olympiad chapter body must have 0 .katex-mathml nodes');
+  assert.ok(olympiadBody.includes('class="katex" data-tex='), '_site/olympiad chapter body must have SSR data-tex attributes');
 
   // Verify 04-docx-export.js restores SSR data-tex equations without duplicating .sr-only / .katex-html
   const docxSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'modules', '04-docx-export.js'), 'utf8');

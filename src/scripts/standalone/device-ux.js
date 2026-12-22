@@ -122,7 +122,7 @@
       '</div>'
     ].join('') : [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.13</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.14</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 59 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -168,7 +168,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.13</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.14</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -377,14 +377,15 @@
       document.body.appendChild(sheet);
     }
 
+    var trackCount = (window.CLIPSAT_STATS && window.CLIPSAT_STATS.tracks) || 59;
     var hd = sheet.querySelector('#cs-mtracks-heading');
-    if (hd) hd.textContent = ar ? '📚 جميع المسارات (55)' : '📚 All Tracks (55)';
+    if (hd) hd.textContent = ar ? ('جميع المسارات (' + trackCount + ')') : ('All Tracks (' + trackCount + ')');
     sheet.setAttribute('aria-label', ar ? 'اختيار المسار' : 'Select Track');
     var flt = sheet.querySelector('#cs-mtracks-filter');
     if (flt) {
       flt.value = '';
       filterQuery = '';
-      flt.setAttribute('placeholder', ar ? 'ابحث في المسارات… (مثل SAT أو ACT أو قدرات)' : 'Filter 55 tracks… (e.g. SAT, ACT, AP)');
+      flt.setAttribute('placeholder', ar ? ('ابحث في ' + trackCount + ' مسارًا… (مثل SAT أو ACT أو قدرات)') : ('Filter ' + trackCount + ' tracks… (e.g. SAT, ACT, AP)'));
     }
     var ts = document.getElementById('cs-mobile-tools-sheet');
     if (ts) ts.classList.remove('show');

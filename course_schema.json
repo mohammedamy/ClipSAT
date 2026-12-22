@@ -190,7 +190,9 @@
                 "required": ["examTitle", "examButtonLabel"],
                 "properties": {
                   "examTitle": { "type": "string", "description": "Not translated — passed as a literal JS string argument to genFullExam(), same as the top-level examTitle." },
-                  "examButtonLabel": { "$ref": "#/definitions/bilingualText", "description": "Plain button content, safe to translate — see the top-level examButtonLabel." }
+                  "examButtonLabel": { "$ref": "#/definitions/bilingualText", "description": "Plain button content, safe to translate — see the top-level examButtonLabel." },
+                  "sections": { "type": "array", "items": { "type": "string" }, "description": "Optional per-exam override for genFullExam() sections." },
+                  "examMinutesArg": { "type": "integer", "description": "Optional per-exam override for genFullExam() minutes." }
                 },
                 "additionalProperties": false
               },

@@ -297,8 +297,8 @@ audit(`All 59 tracks are wired into CBT Mock Exam Simulator (17-mock-exam-mode.j
     assert.ok(new RegExp(`(?:'${t}'|\\b${t})\\s*:\\s*\\{\\s*source`).test(bpCode), `05c-exam-blueprints.js must define explicit blueprint for ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*\\[`).test(datesCode), `15-pwa-and-exam-dates-data.js DATES must define ${t}`);
     assert.ok(new RegExp(`\\b${t}\\s*:\\s*'`).test(datesCode), `15-pwa-and-exam-dates-data.js LABEL must define ${t}`);
-    assert.ok(builtHomeHtml.includes(`/${t}/"`), `compiled footer must include link to /${t}/`);
-    assert.ok(homeHtml.includes(`showView('${t}')`), `home.html must include catalog card for ${t}`);
+    assert.ok(builtHomeHtml.includes(`/${t}/"`), `compiled homepage must include link to /${t}/`);
+    assert.ok(homeHtml.includes(`showView('${t}')`) || builtHomeHtml.includes(`showView('${t}')`), `homepage catalog must include card for ${t}`);
     assert.ok(i18nEn.includes(`'home.cat.${t}.h3':`), `20c-i18n.js must include home.cat.${t}.h3`);
     assert.ok(i18nAr.includes(`'home.cat.${t}.h3':`), `20e-i18n-ar.js must include home.cat.${t}.h3`);
   });

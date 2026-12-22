@@ -78,7 +78,7 @@
   }
 
   var _calcEl = null;
-  var _activeMode = 'scientific';
+  var _activeMode = 'graphing';
   var _isDocked = false;
   var _isMinimized = false;
   var _isMaximized = false;
@@ -3196,6 +3196,9 @@
       _showCalcLockedToast(_calcLockReason);
       return;
     }
+    if(!mode && !_calcEl && document.documentElement && (document.documentElement.classList.contains('device-tv') || document.documentElement.getAttribute('data-platform') === 'tv')){
+      _activeMode = 'scientific';
+    }
     var el = _buildCalcDOM();
     el.classList.toggle('is-dark', _isDarkMode());
     _syncCalcChromeLocale();
@@ -3208,6 +3211,13 @@
     if(!_isMinimized) _applyPlatformCalcLayout(el);
     el.style.display = 'flex';
     el.classList.add('cs-fcalc-open');
+    if (document.body && document.body.classList.contains('cbt-open')) {
+      var vw = window.innerWidth || 0;
+      var vh = window.innerHeight || 0;
+      if (vw >= 768 && vw <= 1180 && vw > vh) {
+        document.body.classList.add('cbt-calc-docked');
+      }
+    }
     if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     setTimeout(function(){
       if(_apiCalc && typeof _apiCalc.resize === 'function') _apiCalc.resize();
@@ -3225,6 +3235,7 @@
 
   window.closeFloatingCalc = function(){
     if(_isDocked && document.body && document.body.classList) document.body.classList.remove('cs-fcalc-docked');
+    if(document.body && document.body.classList) document.body.classList.remove('cbt-calc-docked');
     if(_calcEl){
       _calcEl.style.display = 'none';
       _calcEl.classList.remove('cs-fcalc-open');
@@ -3242,6 +3253,9 @@
     if(_calcLocked){
       _showCalcLockedToast(_calcLockReason);
       return;
+    }
+    if(!mode && !_calcEl && document.documentElement && (document.documentElement.classList.contains('device-tv') || document.documentElement.getAttribute('data-platform') === 'tv')){
+      _activeMode = 'scientific';
     }
     var el = _buildCalcDOM();
     if(el.style.display === 'flex'){

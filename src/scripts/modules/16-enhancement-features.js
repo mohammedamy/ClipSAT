@@ -1,6 +1,74 @@
 (function () {
   'use strict';
 
+  /* ── Dual-Layer Worked Solutions (Exam-Day Strategy + Full Derivation) ── */
+  function _dsIsAr() {
+    try {
+      if (typeof window !== 'undefined') {
+        if (window.CLIPSAT_LOCALE) return String(window.CLIPSAT_LOCALE) === 'ar';
+        if (window.i18n && typeof window.i18n.getLocale === 'function') return window.i18n.getLocale() === 'ar';
+      }
+      if (typeof document !== 'undefined' && document.documentElement) {
+        if (document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') return true;
+      }
+      if (typeof localStorage !== 'undefined') return localStorage.getItem('clipsat_locale') === 'ar';
+    } catch (_e) {}
+    return false;
+  }
+  window.CSFormatDualSolution = function (bodyHtml, opts) {
+    var raw = String(bodyHtml || '').trim();
+    if (!raw || raw.indexOf('cs-sol-strategy') !== -1) return raw;
+    var o = opts || {};
+    var ar = Boolean(o.ar);
+    var t = String(o.trackId || (typeof window !== 'undefined' && window.CLIPSAT_TRACK) || '').toLowerCase();
+    var badge = ar ? 'استراتيجية يوم الامتحان' : 'Exam-Day Strategy';
+    var tip = ar ? 'حدّد البنية الرياضية أولاً وتحقق بالتعويض السريع.' : 'Identify the core structure first, then verify by quick substitution.';
+    if (t === 'sat' || t === 'satrw') {
+      badge = ar ? 'تكتيك Desmos' : 'Desmos Graph / Regression Move';
+      tip = ar ? 'تحقق سريعًا بالرسم أو الانحدار على حاسبة Desmos قبل الجبر المطوّل.' : 'Verify via Desmos graph/regression or back-substitution before long algebra.';
+    } else if (t === 'qudrat' || t === 'pgat' || t === 'gaten') {
+      badge = ar ? 'قياس ٤٠ ثانية · أ/ب/ج/د' : '40s Qiyas Shortcut · أ/ب/ج/د';
+      tip = ar ? 'عوّض بأرقام بسيطة (0، 1، -1) أو استبعد البدائل المتطرفة للحل خلال ٤٠ ثانية.' : 'Plug simple test values (0, 1, −1) or eliminate extreme options for 40s pacing.';
+    } else if (/^tah/.test(t)) {
+      badge = ar ? 'قسم قياس المغلق ٢٥ د' : '25-Min Qiyas Section Recall';
+      tip = ar ? 'استدعِ القانون المباشر واستبعد الخيارات المخالفة للإشارة أو الوحدة سريعًا.' : 'Recall the direct law and eliminate sign/unit mismatches within 45s.';
+    } else if (/^(igcse|edexcel|addmath|aslevel|a2level|ib|alevel-)/.test(t)) {
+      badge = ar ? 'درجات التصحيح [M1] [A1] [B1]' : 'Markscheme [M1] [A1] [B1]';
+      tip = ar ? 'اكتب خطوة الطريقة [M1] صراحةً قبل التبسيط لضمان درجات الطريقة والنتيجة.' : 'Show explicit method steps [M1] before simplifying to lock in method & accuracy marks.';
+    } else if (/^ap/.test(t)) {
+      badge = ar ? 'مهارة College Board CED' : 'AP CED Skill Tag';
+      tip = ar ? 'اذكر شروط المبرهنة والوحدات وقرّب النتيجة النهائية إلى ٣ منازل عشرية.' : 'State hypotheses & units explicitly; retain full precision until final 3-decimal rounding.';
+    } else if (/^act/.test(t)) {
+      badge = ar ? 'إيقاع ACT المطوّر (٤ خيارات)' : 'Enhanced ACT 4-Choice Pacing';
+      tip = ar ? 'قدّر الناتج أو جرّب الخيار الأوسط للحفاظ على وتيرة ٦٧ ثانية/سؤال.' : 'Estimate or back-solve from a middle option across the 4 choices (67s/Q pace).';
+    }
+    var decorated = raw.replace(/\[((?:M|A|B|G|R|E|FT)\d+(?:\s*or\s*(?:M|A|B|G|R)\d+)?)\]/g, '<span class="cs-ms-tag">[$1]</span>');
+    var sHead = ar ? 'استراتيجية يوم الامتحان' : 'Exam-Day Strategy';
+    var dHead = ar ? 'الحل التفصيلي خطوة بخطوة' : 'Full Step-by-Step Derivation';
+    var zap = typeof window.csIcon === 'function' ? window.csIcon('zap', 14) : '';
+    return '<div class="cs-dual-sol"><div class="cs-sol-tier cs-sol-strategy"><div class="cs-sol-tier-hd">' + zap + '<span>' + sHead + '</span><span class="cs-sol-pill">' + badge + '</span></div><p class="cs-sol-strat-text">' + tip + '</p></div><div class="cs-sol-tier cs-sol-derivation"><div class="cs-sol-tier-hd">' + dHead + '</div><div class="cs-sol-deriv-body">' + decorated + '</div></div></div>';
+  };
+  window.CSHydrateDualSolutions = function (root) {
+    if (typeof document === 'undefined') return;
+    var scope = (root && typeof root.querySelectorAll === 'function') ? root : document;
+    var nodes = scope.querySelectorAll('.cs-dual-sol[data-cs-dual]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var tid = el.getAttribute('data-cs-dual') || '';
+      el.removeAttribute('data-cs-dual');
+      if (el.querySelector('.cs-sol-strategy')) continue;
+      el.outerHTML = window.CSFormatDualSolution(el.innerHTML, { trackId: tid, ar: _dsIsAr() });
+    }
+  };
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { window.CSHydrateDualSolutions(document); });
+    } else {
+      window.CSHydrateDualSolutions(document);
+    }
+    document.addEventListener('clipsat:view-change', function () { window.CSHydrateDualSolutions(document); });
+  }
+
   /* ── 60: EXAM DATE COUNTDOWN ── */
   var EXAM_KEY = 'clipsat_exam_date';
   function _daysTo(d) { if (!d) return null; var dt = new Date(d), now = new Date(); now.setHours(0, 0, 0, 0); return Math.ceil((dt - now) / 86400000); }

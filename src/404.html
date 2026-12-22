@@ -33,7 +33,7 @@ eleventyExcludeFromCollections: true
   <main class="card" id="nfCard">
     <div class="code" id="nfCode">404</div>
     <h1 id="nfTitle">Page not found · الصفحة غير موجودة</h1>
-    <p id="nfDesc">The page you requested could not be found, or its link may have moved to one of ClipSAT's 52 curriculum routes.</p>
+    <p id="nfDesc">The page you requested could not be found, or its link may have moved to one of ClipSAT's {{ platformManifest.totalTracks }} curriculum tracks.</p>
     <div class="actions" id="nfActions">
       <a class="btn primary" href="/">ClipSAT Home · الرئيسية</a>
       <a class="btn secondary" href="/calculator/">Calculator · الحاسبة</a>
@@ -166,7 +166,7 @@ eleventyExcludeFromCollections: true
       }).catch(function(){
         if (codeEl) codeEl.textContent = '404';
         if (titleEl) titleEl.textContent = 'Page not found · الصفحة غير موجودة';
-        if (descEl) descEl.textContent = 'The requested document could not be loaded. Use ClipSAT Home below to browse all 52 curriculum routes.';
+        if (descEl) descEl.textContent = 'The requested document could not be loaded. Use ClipSAT Home below to browse all {{ platformManifest.totalTracks }} curriculum tracks.';
       });
       {% endif %}
     })();

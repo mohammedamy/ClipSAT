@@ -20,14 +20,14 @@
     {% endif %}
     {% if testGeneratorId %}
     <button type="button" class="cs-android-ch-row cs-android-ch-tool cs-android-ch-testgen" data-cs-hub-panel="{{ testGeneratorId }}">
-      <span class="cs-android-ch-num">📝</span>
+      <span class="cs-android-ch-num" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16"><use href="#i-check-square"/></svg></span>
       <span class="cs-android-ch-title">{% if pageLocale == 'ar' %}مولّد الاختبارات والمحاكي (CBT){% else %}Test Generator &amp; Mock Exam{% endif %}</span>
       <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
     </button>
     {% endif %}
     {% if downloadsId %}
     <button type="button" class="cs-android-ch-row cs-android-ch-tool cs-android-ch-dl" data-cs-hub-panel="{{ downloadsId }}">
-      <span class="cs-android-ch-num">📥</span>
+      <span class="cs-android-ch-num" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16"><use href="#i-download"/></svg></span>
       <span class="cs-android-ch-title">{% if pageLocale == 'ar' %}التحميلات وأوراق العمل (PDF){% else %}Downloads &amp; Worksheets (PDF){% endif %}</span>
       <span class="cs-android-ch-arrow" aria-hidden="true">{{ '‹' if pageLocale == 'ar' else '›' }}</span>
     </button>
@@ -90,7 +90,7 @@
   {% include "partials/ib-pathways.njk" %}
   {% endif %}
   <div class="chead">
-    <span class="cn">\( \Sigma \)</span>
+    <span class="cn" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="18" height="18"><use href="#i-layers"/></svg></span>
     <h2>{% if pageLocale == 'ar' %}الفصول التفاعلية وخارطة المنهج ({{ chapters | length }} فصول){% else %}Course Syllabus &amp; Interactive Chapters ({{ chapters | length }} Chapters){% endif %}</h2>
   </div>
   <p class="cs-hub-lede">
@@ -122,19 +122,22 @@
       {% set _quizCh = ch %}
     {% endif %}
   {% endfor %}
+  {% set _psSpec = (platformManifest.tracksById[trackId] and platformManifest.tracksById[trackId].practiceSetSpec) or null %}
   {% if _quizCh %}
   <div class="ch-quiz-wrap ch-quiz-launch-wrap no-print" data-topic-id="{{ _quizCh.id }}"{% if _quizCh.quizWidget.domains %} data-quiz-domains="{{ _quizCh.quizWidget.domains | join('|') }}"{% endif %}>
-    <button type="button" class="btn cq-launch-modal-btn" onclick="window.openChapterQuizModal&&window.openChapterQuizModal(this)">📝 <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}ابدأ اختبار الفصل{% else %}Take Chapter Quiz{% endif %}</span></button>
+    <button type="button" class="btn cq-btn cq-launch-modal-btn" onclick="window.openChapterQuizModal&&window.openChapterQuizModal(this)"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-check-square"/></svg> <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}ابدأ اختبار الفصل{% else %}Take Chapter Quiz{% endif %}</span></button>
+    <select class="cq-count" hidden aria-hidden="true"><option value="10" selected>10</option><option value="5">5</option></select>
+    <div class="cq-out"></div>
   </div>
   {% endif %}
 
   {% if practiceSetId %}
   <div class="callout note" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
     <div>
-      <span class="lab">{% if pageLocale == 'ar' %}مجموعة تدريبية شاملة (50 مسألة){% else %}Full 50-Problem Practice Set{% endif %}</span>
-      <p style="margin:4px 0 0">{% if pageLocale == 'ar' %}تدرّب على 50 مسألة متدرجة الصعوبة مع الرسوم التوضيحية والحلول الكاملة خطوة بخطوة.{% else %}Work through 50 exam-style problems with SVG diagrams and step-by-step worked solutions.{% endif %}</p>
+      <span class="lab">{% if pageLocale == 'ar' %}{{ (_psSpec and _psSpec.badgeAr) or 'تدريب امتحاني موقوت مع الحلول' }}{% else %}{{ (_psSpec and _psSpec.badgeEn) or 'Timed Practice Paper & Worked Solutions' }}{% endif %}</span>
+      <p style="margin:4px 0 0">{% if pageLocale == 'ar' %}{{ (_psSpec and _psSpec.descAr) or 'مسائل متدرجة الصعوبة بأسلوب الاختبار مع استراتيجية يوم الامتحان والحل الكامل خطوة بخطوة.' }}{% else %}{{ (_psSpec and _psSpec.descEn) or 'Exam-aligned problems with SVG diagrams, exam-day tactics, and step-by-step worked derivations.' }}{% endif %}</p>
     </div>
-    <a class="btn primary" href="{{ _locPrefix }}/{{ trackId }}/practice/" data-prefetch="1">{% if pageLocale == 'ar' %}ابدأ التدريب (50 سؤالًا) ←{% else %}Open Practice Set (50 Qs) →{% endif %}</a>
+    <a class="btn primary" href="{{ _locPrefix }}/{{ trackId }}/practice/" data-prefetch="1">{% if pageLocale == 'ar' %}{{ (_psSpec and _psSpec.ctaAr) or 'افتح التدريب ←' }}{% else %}{{ (_psSpec and _psSpec.ctaEn) or 'Open Practice Set →' }}{% endif %}</a>
   </div>
   {% endif %}
   {% if not (siteConfig and siteConfig.standaloneAndroid) and trackFaqs and trackFaqs[trackId] %}

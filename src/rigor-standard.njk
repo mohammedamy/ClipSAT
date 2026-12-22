@@ -5,7 +5,8 @@ permalink: rigor-standard.html
 canonicalPath: "/rigor-standard.html"
 enAltPath: "/rigor-standard.html"
 title: "The Rigor Standard — ClipSAT"
-description: "The Rigor Standard — ClipSAT's public authoring rubric for every theorem, worked example, interactive explorer, and question bank across all 55 curriculum tracks."
+eleventyComputed:
+  description: "The Rigor Standard — ClipSAT's public authoring rubric for every theorem, worked example, interactive explorer, and question bank across all {{ platformManifest.totalTracks }} curriculum tracks."
 isRtl: false
 ---
 {% import "partials/_bilingual.njk" as bl with context %}
@@ -51,7 +52,7 @@ isRtl: false
 <main class="rs-page view active" id="view-rigor-standard">
   <h1 class="rs-title">{{ bl.text({"en": "The Rigor Standard", "ar": "معيار الدقة والصرامة العلمية"}) }}</h1>
   <p class="rs-subtitle">{{ bl.text({"en": "The authoring bar every piece of content on ClipSAT — across all " + tracksManifest.totalTracks + " curriculum tracks, " + tracksManifest.totalChapters + " chapters, and " + tracksManifest.totalBankQuestionsFmt + " verified bank items — is verified against before it publishes.", "ar": "المعيار العلمي الذي يُفحص وفقَه كل محتوى في ClipSAT — عبر جميع المسارات الـ " + tracksManifest.totalTracks + " والـ " + tracksManifest.totalChapters + " فصلًا و" + tracksManifest.totalBankQuestionsFmt + " سؤالًا موثقًا في بنك الأسئلة — قبل نشره."}) }}</p>
-  <p class="rs-updated">{{ bl.text({"en": "v2.1 · Updated December 2026 · Revisions are dated, never silent", "ar": "الإصدار 2.1 · آخر تحديث ديسمبر 2026 · كل تعديل مؤرَّخ ولا يمر بصمت"}) }}</p>
+  <p class="rs-updated">{{ bl.text({"en": "v2.2 · Updated " + platformManifest.lastUpdatedEn + " · Revisions are dated, never silent", "ar": "الإصدار 2.2 · آخر تحديث " + platformManifest.lastUpdatedAr + " · كل تعديل مؤرَّخ ولا يمر بصمت"}) }}</p>
 
   <div class="rs-thesis">
     <span class="rs-label">{{ bl.text({"en": "The one rule everything below exists to protect", "ar": "القاعدة الوحيدة التي يحميها كل ما يلي"}) }}</span>

@@ -35,7 +35,7 @@ test.describe('ClipSAT Live Web Audit (Worksheets, Wizard, Arabic Modals & Overf
 
     await expect(page.locator('#csPwStepCounter')).toContainText('Step 1 of 4');
 
-    // Featured filter shows 6 cards by default, expand button expands all 66 hubs
+    // Featured filter shows 6 cards by default, expand button expands all 59 canonical suites
     const featuredVisible = await page.locator('#catalog .cards .card').evaluateAll(
       (cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length
     );
@@ -45,7 +45,7 @@ test.describe('ClipSAT Live Web Audit (Worksheets, Wizard, Arabic Modals & Overf
     const expandedVisible = await page.locator('#catalog .cards .card').evaluateAll(
       (cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length
     );
-    expect(expandedVisible).toBe(66);
+    expect(expandedVisible).toBe(59);
 
     // EN sections must stay pure English without inline Arabic duplication
     const enPurity = await page.evaluate(() => {

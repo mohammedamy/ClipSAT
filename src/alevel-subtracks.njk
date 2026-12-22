@@ -32,7 +32,7 @@ permalink: "{{ st.permalink }}"
         </div>
 
         <div class="chead">
-          <span class="cn">💻</span>
+          <span class="cn" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="18" height="18"><use href="#i-monitor"/></svg></span>
           <h2>{% if _isAr %}ابدأ اختبار المحاكاة الفوري (CBT) لوحدة {{ st.code }}{% else %}Launch Timed {{ st.code }} CBT Papers &amp; Official Exam Generator{% endif %}</h2>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
@@ -43,7 +43,7 @@ permalink: "{{ st.permalink }}"
         </div>
 
         <div class="chead">
-          <span class="cn">\( \Sigma \)</span>
+          <span class="cn" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="18" height="18"><use href="#i-layers"/></svg></span>
           <h2>{% if _isAr %}الفصول الأساسية لوحدة {{ st.code }} ({{ st.chapters | length }} فصول){% else %}Aligned Chapters &amp; Interactive Labs ({{ st.chapters | length }} Chapters){% endif %}</h2>
         </div>
         <div class="cs-hub-grid">
@@ -90,16 +90,16 @@ permalink: "{{ st.permalink }}"
             <div class="di">PDF · {{ st.code }}</div>
             <h4>{% if _isAr %}{{ st.featuredPdf.ar }}{% else %}{{ st.featuredPdf.en }}{% endif %}</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <a class="btn primary" href="{{ st.featuredPdf.ws }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Worksheet PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 ورقة العمل PDF{% else %}📄 Worksheet PDF{% endif %}</a>
-              <a class="btn amber" href="{{ st.featuredPdf.ak }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Answer Key PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ مفتاح الحل PDF{% else %}✓ Answer Key PDF{% endif %}</a>
+              <a class="btn primary" href="{{ st.featuredPdf.ws }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Worksheet PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}ورقة العمل PDF{% else %}Worksheet PDF{% endif %}</a>
+              <a class="btn amber" href="{{ st.featuredPdf.ak }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ st.code }} — Answer Key PDF" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}مفتاح الحل PDF{% else %}Answer Key PDF{% endif %}</a>
             </div>
           </div>
           <div class="dl">
             <div class="di">A-LEVEL HUB</div>
-            <h4>{% if _isAr %}تصفح جميع ملفات A.S. و AL2 أو مجموعة التدريب{% else %}Browse Full A.S. / AL2 Download Library &amp; 50-Q Practice{% endif %}</h4>
+            <h4>{% if _isAr %}تصفح جميع ملفات A.S. و AL2 ومجموعة التدريب{% else %}Browse Full A.S. / AL2 Download Library &amp; Structured Papers{% endif %}</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
               <a class="btn primary" href="{{ _lp }}/{{ st.hostTrackId }}/#{{ st.downloadsId }}">{% if _isAr %}كل الملفات ←{% else %}Full Download Library →{% endif %}</a>
-              <a class="btn ghost" href="{{ _lp }}/{{ st.hostTrackId }}/practice/">{% if _isAr %}مجموعة الـ 50 سؤالًا{% else %}50-Question Practice Set{% endif %}</a>
+              <a class="btn ghost" href="{{ _lp }}/{{ st.hostTrackId }}/practice/">{% if _isAr %}مسائل 9709 / IAL المهيكلة{% else %}9709 / IAL Structured Practice{% endif %}</a>
             </div>
           </div>
         </div>
@@ -111,9 +111,9 @@ permalink: "{{ st.permalink }}"
             <div class="di">{{ ex.num }}</div>
             <h4 style="font-size:.9rem;margin:4px 0 8px">{{ ex.title }}</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn ghost" style="padding:6px 10px;font-size:.78rem" data-title="{{ ex.title }}" onclick="window.openDownloadExamCBT&&window.openDownloadExamCBT('{{ ex.track }}','{{ ex.worksheet }}',this.dataset.title,'en')">{% if _isAr %}💻 محاكي{% else %}💻 CBT{% endif %}</button>
-              <a class="btn primary" style="padding:6px 10px;font-size:.78rem" href="{{ ex.examHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Exam Paper" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}📄 الورقة{% else %}📄 Exam Paper{% endif %}</a>
-              <a class="btn amber" style="padding:6px 10px;font-size:.78rem" href="{{ ex.keyHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Answer Key" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}✓ الحل{% else %}✓ Answer Key{% endif %}</a>
+              <button type="button" class="btn ghost" style="padding:6px 10px;font-size:.78rem" data-title="{{ ex.title }}" onclick="window.openDownloadExamCBT&&window.openDownloadExamCBT('{{ ex.track }}','{{ ex.worksheet }}',this.dataset.title,'en')">{% if _isAr %}محاكي CBT{% else %}CBT{% endif %}</button>
+              <a class="btn primary" style="padding:6px 10px;font-size:.78rem" href="{{ ex.examHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Exam Paper" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}الورقة{% else %}Exam Paper{% endif %}</a>
+              <a class="btn amber" style="padding:6px 10px;font-size:.78rem" href="{{ ex.keyHref }}" target="_blank" rel="noopener nofollow" data-dl-title="{{ ex.title }} — Answer Key" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,this.getAttribute('data-dl-title')):true">{% if _isAr %}الحل{% else %}Answer Key{% endif %}</a>
             </div>
           </div>
           {% endfor %}

@@ -37,7 +37,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: 'Paper 1F (No-Calc) & Paper 2F (Calc)', ar: 'الورقة 1F والورقة 2F' } },
       { label: { en: 'Grades', ar: 'التقديرات' }, value: { en: 'Foundation Grades 1–5 (100 Marks each)', ar: 'الدرجات 1 إلى 5' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterIds: [
       'edx-foundation-core',
@@ -85,7 +85,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: 'Paper 1H (No-Calc) & Paper 2H (Calc)', ar: 'الورقة 1H والورقة 2H' } },
       { label: { en: 'Grades', ar: 'التقديرات' }, value: { en: 'Higher Grades 4–9 (100 Marks each)', ar: 'الدرجات 4 إلى 9' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterIds: [
       'edx-number-surds-sets',
@@ -189,7 +189,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Paper 1', ar: 'الورقة 1' }, value: { en: '90 min Compulsory Short Qs (No-Calc)', ar: '90 دقيقة أسئلة قصيرة إجبارية' } },
       { label: { en: 'Paper 2', ar: 'الورقة 2' }, value: { en: '2h 30m Extended Structured (Matrices & Cubics)', ar: 'ساعتان ونصف أسئلة مطوّلة والمصفوفات' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterIds: [
       'edx-matrices-factor-4mb1',
@@ -239,7 +239,7 @@ const SUBTRACK_DEFS = [
     stats: [
       { label: { en: 'Papers', ar: 'الأوراق' }, value: { en: '4PM1 Paper 1 & Paper 2 (2 hr each · 100 Marks)', ar: 'الورقة 1 والورقة 2 (ساعتان لكل ورقة)' } },
       { label: { en: 'Level', ar: 'المستوى' }, value: { en: 'Grades 9–4 · A-Level Bridge', ar: 'الدرجات 9–4 · جسر A-Level' } },
-      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + Unlimited CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
+      { label: { en: 'Full Exams', ar: 'الاختبارات' }, value: { en: '20 Printable + On-Demand CBT', ar: '20 اختبارًا للطباعة + محاكي CBT' } }
     ],
     chapterIds: null,
     cbtButtons: [

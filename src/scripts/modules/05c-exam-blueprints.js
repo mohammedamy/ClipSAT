@@ -256,7 +256,7 @@
        20% Year 1 (Logic, Parallel Lines, Triangles, Similar Polygons, Circle Theorems),
        30% Year 2 (Matrices, Complex Numbers, Functions, Sequences/Series, Trigonometry),
        50% Year 3 (Conic Sections, 3D Vectors & Polar, Exponentials & Logarithms, Limits & Derivatives, Definite Integrals, Normal Distribution & Probability). */
-    tahsili:{source:'ETEC / Qiyas Official SAAT Tahsili Mathematics Blueprint (Saudi Secondary Pathways نظام المسارات: 20% Year 1, 30% Year 2, 50% Year 3).',
+    tahsili:{source:'ETEC / Qiyas SAAT Tahsili Blueprint: 110 questions across Math, Physics, Chemistry & Biology in 5 × 25-min closed sections (strictly no calculator). Math section follows Saudi Secondary Pathways (نظام المسارات): 20% Year 1, 30% Year 2, 50% Year 3.',
       difficulty:MIX, order:'mixed',
       topics:[
         T('Year 1: Mathematical Logic & Euclidean/Circle Geometry',20,'truth tables, conditionals, contrapositive, parallel lines, triangle congruence/similarity, circle chords, tangents, inscribed angles',['Mathematical Logic & Reasoning','Geometry & Coordinate Geometry']),
@@ -265,7 +265,7 @@
         T('Year 3: Exponential & Logarithmic Functions',10,'exponential growth/decay, properties of logarithms, change of base, logarithmic equations',['Exponential & Logarithmic Functions','Exponentials & Logarithms']),
         T('Year 3: Limits, Differential & Integral Calculus',16,'limits at infinity, removable discontinuities, derivative rules, critical points, optimization, Riemann sums, Fundamental Theorem of Calculus, area between curves',['Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications']),
         T('Year 3: Probability & Normal Distribution',10,'conditional probability, Bayes, binomial distribution, normal distribution empirical rule (68-95-99.7%), Z-scores',['Probability & Normal Distribution','Statistics & Probability'])]},
-    qudrat:{source:'Education & Training Evaluation Commission (ETEC / Qiyas), GAT Qudrat Quantitative Section: Arithmetic 40%, Geometry 24%, Algebra 23%, Statistics & Data Analysis 13%, with Quantitative Comparisons across all domains.',
+    qudrat:{source:'ETEC / Qiyas GAT Qudrat Closed-Section Blueprint: Digital CBT 96 Qs (4 × 25-min sections ≈ 40s/Q) · Paper 120 Qs (5 × 25-min sections); strictly no calculator. Official ETEC Quantitative weights: Arithmetic 40%, Geometry 24%, Algebra 23%, Statistics & Data 13% (Quantitative Comparisons integrated across domains); ClipSAT practice drill allocates 32% Arith/Ratios, 24% Geometry, 20% Algebra, 12% Quantitative Comparisons, 12% Data.',
       difficulty:MIX, order:'mixed',
       topics:[
         T('Arithmetic, Ratios, Rates & Word Problems',32,'number sense, fractions, decimals, divisibility, percentages, ratios, direct/inverse proportion, speed/motion, work/pipes, ages, mixtures',['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','High-Speed Qiyas Shortcuts']),
@@ -882,6 +882,8 @@
       T('Calculus, Functions & Probability',25,'differentiation, kinematics, functions, conditional probability',['Differentiation, Stationary Points & Kinematics'])]};
   B['Edexcel IGCSE Math B (4MB1) — Paper 2'] = B['Edexcel IGCSE Math B (4MB1) — Paper 1'];
   B['GAT Qudrat — Quantitative Reasoning'] = B['qudrat'];
+  B['GAT Qudrat — Extended Quant Drill (52 Q · 52 min)'] = B['qudrat'];
+  B['40s/Q CBT Pacing Drill (24 Q · 16 min)'] = B['qudrat'];
   B['Qudrat Digital (CBT / المحوسب) — 4-Module Adaptive Simulation'] = B['qudrat'];
   B['Qudrat Paper-Based (الورقي) — Full Quantitative Booklet'] = B['qudrat'];
   B['ETEC / Qiyas PGAT — Post-Graduate General Aptitude Test'] = B['pgat'];
@@ -911,6 +913,8 @@
   B['PGAT Verbal (English Medium)'] = B['pgatv'];
   B['SAAT Tahsili Mathematics'] = B['tahsili'];
   B['SAAT Tahsili — Mathematics'] = B['tahsili'];
+  B['ClipSAT Extended Math Drill (50 Q · 50 min)'] = B['tahsili'];
+  B['25-Min Qiyas Section Sprint (22 Q · 25 min)'] = B['tahsili'];
   B['Tahsili Digital (CBT / المحوسب) — High-Yield Past Papers Simulation'] = B['tahsili'];
   B['SAAT Tahsili Physics (الفيزياء — التحصيلي العلمي)'] = B['tahphys'];
   B['SAAT Physics English Medium (Physics Paths 1–3)'] = B['tahphys'];

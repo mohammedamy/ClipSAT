@@ -1,50 +1,59 @@
+{% set _lPfx = '/ar' if _isAr else '' %}
+{% set _fEnAlt = enAltPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
+{% set _fSubjectTracks = platformManifest.subjectTrackIds %}
+{% set _fArAlt = arAltPath if arAltPath is defined else (('/ar/' + trackId + '/') if (trackId in _fSubjectTracks) else '') %}
   <footer class="site">
-    <div class="wrap foot-grid">
-      <div>
+    <div class="wrap foot-grid foot-grid-4">
+      <div class="foot-brand-col">
         <div class="brand">
           <img class="site-logo-img" src="/clipsat-mark-header.png" alt="ClipSAT Logo" width="128" height="144">
           <span class="name">ClipSAT</span>
         </div>
-        <p data-i18n="foot.tagline">{{ 'منصة تعليمية شاملة للرياضيات والعلوم واللغات ومطابقة لمعايير الاختبارات الوطنية السعودية (القدرات، التحصيلي) والمسارات الدولية (AP، كامبريدج، IB، SAT، ACT، EST، GMAT) — إعداد أ. محمد عبد الله.' if _isAr else 'Comprehensive Math, Sciences &amp; Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.' }}</p>
+        <p data-i18n="foot.tagline">{{ 'منصة تعليمية شاملة للرياضيات والعلوم واللغات ومطابقة لمعايير الاختبارات الوطنية السعودية (القدرات، التحصيلي) والمسارات الدولية (AP، كامبريدج، IB، SAT، ACT، EST، GMAT) — إعداد أ. محمد عبد الله.' if _isAr else 'Comprehensive Math, Sciences & Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.' }}</p>
       </div>
-      {% set _lPfx = '/ar' if _isAr else '' %}
-      {% set _fEnAlt = enAltPath or (('/' + trackId + '/') if trackId != 'home' else '/') %}
-      {% set _fSubjectTracks = ['calculus','algebra','apab','apbc','igcse','igcsebio','asbio','a2bio','alg2','geo','qudrat','qudratv','tahsili','tahphys','tahchem','tahbio','pgat','pgatv','step','sat','satrw','act','acter','aslevel','a2level','est','estlw','est2','est2l2','est2phys','est2chem','est2bio','act2','act2l2','act2phys','act2chem','act2bio','gmat','gmatdi','gmatvr','precalc','appc','apstats','apchem','apbio','apphys1','apphys2','apphyscm','apphyscem','ibsl','ibhl','ib-myp','ib-aa-sl','ib-ai-sl','ib-aa-hl','ib-ai-hl','ib-hl-p3','linalg','mvc','odes','addmath','mathai','edexcel','edexcel-4ma1-f','edexcel-4ma1-h','edexcel-4xma1','edexcel-4mb1','edexcel-4pm1','alevel-p1','alevel-p2','alevel-p3','alevel-m','alevel-s1','alevel-s2','gaten','olympiad'] %}
-      {% set _fArAlt = arAltPath if arAltPath is defined else (('/ar/' + trackId + '/') if (trackId in _fSubjectTracks) else '') %}
-      <div class="foot-links-col">
-        <div class="foot-col-head" data-i18n="foot.explore">{{ 'استكشف' if _isAr else 'Explore' }}</div>
-        {% if (trackId == 'home' or isSyllabusHub) and not (siteConfig and siteConfig.standaloneAndroid) %}
-        {% for cat in tracksManifest.navTree %}{% for grp in cat.groups %}{% for tr in grp.tracks %}<a href="{{ _lPfx }}/{{ tr.id }}/">{{ tr.ar if _isAr else tr.en }}</a> ·
-        {% endfor %}{% endfor %}{% endfor %}
-        {% endif %}
-        <a href="{{ _lPfx }}/" data-i18n="foot.all-courses">{{ 'كل المقررات' if _isAr else 'All courses' }}</a> ·
-        <a href="{{ _lPfx }}/calculator/" data-i18n="nav.calculator">{{ 'الآلة الحاسبة' if _isAr else 'Calculator' }}</a>{% if not noindex and not (siteConfig and siteConfig.standaloneAndroid) %}{% if _isAr and _fEnAlt %} ·
-        <a href="{{ _fEnAlt }}" hreflang="en" lang="en">🌐 English</a>{% elif (not _isAr) and _fArAlt %} ·
-        <a href="{{ _fArAlt }}" hreflang="ar" lang="ar">🌐 العربية</a>{% endif %}{% endif %}{% if not (siteConfig and siteConfig.standaloneAndroid) %} ·
-        <a href="https://wa.me/966597688647" target="_blank" rel="noopener">{{ 'واتساب' if _isAr else 'WhatsApp' }}</a> ·
-        <a href="https://t.me/ClipSAT22" target="_blank" rel="noopener">{{ 'تيليجرام' if _isAr else 'Telegram' }}</a> ·
-        <a href="mailto:admin@clipsat.org?subject=ClipSAT%20feedback" class="foot-report" data-i18n="foot.report">{{ '🐛 الإبلاغ عن خطأ أو اقتراح' if _isAr else '🐛 Report an error or suggestion' }}</a> ·
-        <a href="https://paypal.me/mohammedamy" target="_blank" rel="noopener" class="foot-paypal" data-i18n="foot.paypal">{{ '☕ ادعمنا عبر PayPal' if _isAr else '☕ Support via PayPal' }}</a>{% endif %}
+      <div class="foot-col">
+        <div class="foot-col-head" data-i18n="foot.curricula">{{ 'المناهج' if _isAr else 'Curricula' }}</div>
+        <ul class="foot-list">
+          <li><a href="{{ _lPfx }}/sat/">{{ 'SAT الرقمي' if _isAr else 'Digital SAT' }}</a></li>
+          <li><a href="{{ _lPfx }}/qudrat/">{{ 'القدرات والتحصيلي (قياس)' if _isAr else 'Saudi Qiyas (Qudrat & Tahsili)' }}</a></li>
+          <li><a href="{{ _lPfx }}/igcse/">{{ 'كامبريدج IGCSE و A-Level' if _isAr else 'Cambridge IGCSE & A-Level' }}</a></li>
+          <li><a href="{{ _lPfx }}/apab/">{{ 'مقررات AP و IB' if _isAr else 'AP & IB Diploma' }}</a></li>
+          <li><a href="{{ _lPfx }}/#catalog" data-i18n="foot.all-courses">{{ 'كل المقررات' if _isAr else 'All courses' }}</a></li>
+        </ul>
       </div>
-      <div class="foot-links-col">
-        <div class="foot-col-head" data-i18n="foot.legal">{{ 'حول المنصة والقانونية' if _isAr else 'About &amp; Legal' }}</div>
+      <div class="foot-col">
+        <div class="foot-col-head" data-i18n="foot.tools">{{ 'الدراسة والأدوات' if _isAr else 'Study & Tools' }}</div>
+        <ul class="foot-list">
+          <li><a href="{{ _lPfx }}/calculator/" data-i18n="nav.calculator">{{ 'الآلة الحاسبة' if _isAr else 'Calculator' }}</a></li>
+          {% if not (siteConfig and siteConfig.standaloneAndroid) %}
+          <li><a href="/changelog.html" data-i18n="nav.whats-new-label">{{ 'الجديد' if _isAr else "What's New" }}</a></li>
+          <li><a href="{{ _lPfx }}/pricing/" data-i18n="foot.pricing">{{ 'الباقات والأسعار' if _isAr else 'Plans & Pricing' }}</a></li>
+          <li><a href="/rigor-standard.html" data-i18n="foot.rigor">{{ 'معيار الدقة' if _isAr else 'Rigor Standard' }}</a></li>
+          {% if not noindex %}{% if _isAr and _fEnAlt %}<li><a href="{{ _fEnAlt }}" hreflang="en" lang="en">English</a></li>{% elif (not _isAr) and _fArAlt %}<li><a href="{{ _fArAlt }}" hreflang="ar" lang="ar">العربية</a></li>{% else %}<li><a href="mailto:admin@clipsat.org?subject=ClipSAT%20feedback" class="foot-report" data-i18n="foot.report">{{ 'الإبلاغ عن خطأ أو اقتراح' if _isAr else 'Report an error or suggestion' }}</a></li>{% endif %}{% endif %}
+          {% else %}
+          <li><a href="/rigor-standard.html" data-i18n="foot.rigor">{{ 'معيار الدقة' if _isAr else 'Rigor Standard' }}</a></li>
+          <li><span style="opacity:.85">{{ 'مجاني بالكامل · يعمل دون إنترنت' if _isAr else '100% Free & Offline' }}</span></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-head" data-i18n="foot.legal">{{ 'حول المنصة والقانونية' if _isAr else 'About & Legal' }}</div>
         {% if siteConfig and siteConfig.standaloneAndroid %}
-        <a href="#about-privacy" onclick="window.openAboutPrivacyModal&&window.openAboutPrivacyModal();return false;">{{ 'حول التطبيق والخصوصية (100% بدون إنترنت)' if _isAr else 'About &amp; Privacy (100% Offline)' }}</a> ·
-        <a href="/rigor-standard.html" data-i18n="foot.rigor">Rigor Standard</a> ·
-        <span style="opacity:.85">{{ 'مجاني بالكامل · يعمل دون إنترنت ولا يجمع أي بيانات' if _isAr else '100% Free &amp; Offline · Zero Data Collected' }}</span>
+        <ul class="foot-list">
+          <li><a href="#about-privacy" onclick="window.openAboutPrivacyModal&&window.openAboutPrivacyModal();return false;">{{ 'حول التطبيق والخصوصية (100% بدون إنترنت)' if _isAr else 'About & Privacy (100% Offline)' }}</a></li>
+          <li><span style="opacity:.85">{{ 'لا يجمع أي بيانات شخصية' if _isAr else 'Zero Data Collected' }}</span></li>
+        </ul>
         {% else %}
-        <a href="{{ _lPfx }}/about/" data-i18n="foot.about">About</a> ·
-        <a href="{{ _lPfx }}/trust/" data-i18n="foot.trust">Trust &amp; Safety</a> ·
-        <a href="{{ _lPfx }}/contact/" data-i18n="foot.contact">Contact</a> ·
-        <a href="{{ _lPfx }}/pricing/" data-i18n="foot.pricing">Plans &amp; Pricing</a> ·
-        <a href="{{ _lPfx }}/privacy/" data-i18n="foot.privacy">Privacy Policy</a> ·
-        <a href="{{ _lPfx }}/terms/" data-i18n="foot.terms">Terms of Service</a> ·
-        <a href="{{ _lPfx }}/cookies/" data-i18n="foot.cookies">Cookie Policy</a> ·
-        <button type="button" class="foot-cookie-btn" onclick="window.openCookieConsent&amp;&amp;window.openCookieConsent()" data-i18n="foot.cookieSettings">Cookie Settings</button> ·
-        <a href="/rigor-standard.html" data-i18n="foot.rigor">Rigor Standard</a> ·
-        <a href="/free-tier-promise.html" data-i18n="foot.free-tier">Free-Tier Promise</a>
+        <ul class="foot-list">
+          <li><a href="{{ _lPfx }}/about/" data-i18n="foot.about">{{ 'من نحن' if _isAr else 'About' }}</a></li>
+          <li><a href="{{ _lPfx }}/trust/" data-i18n="foot.trust">{{ 'الثقة والأمان' if _isAr else 'Trust & Safety' }}</a></li>
+          <li><a href="{{ _lPfx }}/contact/" data-i18n="foot.contact">{{ 'اتصل بنا' if _isAr else 'Contact' }}</a></li>
+          <li><a href="{{ _lPfx }}/privacy/" data-i18n="foot.privacy">{{ 'سياسة الخصوصية' if _isAr else 'Privacy Policy' }}</a></li>
+          <li><a href="{{ _lPfx }}/terms/" data-i18n="foot.terms">{{ 'شروط الخدمة' if _isAr else 'Terms of Service' }}</a></li>
+          <li><a href="{{ _lPfx }}/cookies/" data-i18n="foot.cookies">{{ 'سياسة ملفات تعريف الارتباط' if _isAr else 'Cookie Policy' }}</a> · <button type="button" class="foot-cookie-btn" onclick="window.openCookieConsent&&window.openCookieConsent()" data-i18n="foot.cookieSettings">{{ 'إعدادات الكوكيز' if _isAr else 'Cookie Settings' }}</button></li>
+        </ul>
         {% endif %}
       </div>
     </div>
-    <div class="wrap"><p class="foot-note" data-i18n="foot.note">© <span id="yr">2026</span> ClipSAT · Independent educator platform by Mr. Mohamed Abdallah. Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.</p></div>
+    <div class="wrap"><p class="foot-note" data-i18n="foot.note">© <span id="yr">2026</span> ClipSAT · Independent educator platform by Mr. Mohamed Abdallah (Math, Sciences &amp; Language Prep). Not affiliated with College Board (SAT®/AP®), ACT®, GMAC™, IBO®, Cambridge, Pearson Edexcel, or ETEC/Qiyas.</p></div>
   </footer>

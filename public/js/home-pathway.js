@@ -21,7 +21,7 @@ function refreshCatalogStats() {
     if (badge) badge.textContent = String(n);
   }
   var st = window.CLIPSAT_STATS || {};
-  window.__csCatalogStats = { tracks: st.tracks || 0, hubs: cards.length, featured: (function () { var f = 0; for (var k = 0; k < cards.length; k++) { if (cards[k].getAttribute('data-featured') === '1') f++; } return f; })() };
+  window.__csCatalogStats = { tracks: st.tracks || cards.length, hubs: st.hubs || cards.length, suites: cards.length, featured: (function () { var f = 0; for (var k = 0; k < cards.length; k++) { if (cards[k].getAttribute('data-featured') === '1') f++; } return f; })() };
 }
 
 function _catalogNum(n, ar) {
@@ -47,8 +47,8 @@ function filterCatalog(cat, btn) {
       expBtn.style.display = '';
       var cs = window.__csCatalogStats || {};
       expBtn.textContent = ar
-        ? ('عرض جميع المسارات (' + _catalogNum(cs.tracks, true) + ' مسارًا · ' + _catalogNum(cs.hubs, true) + ' بوابة امتحان) ↓')
-        : ('Explore All ' + cs.tracks + ' Tracks (' + cs.hubs + ' Exam Hubs) ↓');
+        ? ('عرض جميع المسارات (' + _catalogNum(cs.suites || cs.tracks, true) + ' مسارًا · ' + _catalogNum(cs.hubs, true) + ' بوابة امتحان) ↓')
+        : ('View All ' + (cs.suites || cs.tracks) + ' Suites (' + cs.hubs + ' Exam Hubs) ↓');
       expBtn.setAttribute('aria-expanded', 'false');
     } else if (cat === 'all') {
       expBtn.style.display = '';
@@ -230,12 +230,12 @@ function selectPathway(pathId, btn) {
   var pGrade = (ar && data.gradeAr) ? data.gradeAr : data.grade;
   var pDesc = (ar && data.descAr) ? data.descAr : data.desc;
   var pFeat = (ar && data.featuresAr) ? data.featuresAr : data.features;
-  var filterLbl = ar ? '⚡ تصفية المسارات حسب هذه الحزمة' : '⚡ Filter Catalog to This Track Bundle';
+  var filterLbl = ar ? 'تصفية المسارات حسب هذه الحزمة' : 'Filter Catalog to This Track Bundle';
   var featLbl = ar ? 'أبرز المزايا التعليمية:' : 'Key Pedagogical Features:';
 
   var h = '<div class="pathway-meta-row">'
     + '<div><h3 style="margin:0 0 4px;font-size:1.15rem;font-weight:750;color:var(--ink)">' + pName + '</h3>'
-    + '<span class="pathway-grade-badge">🎓 ' + pGrade + '</span></div>'
+    + '<span class="pathway-grade-badge">' + pGrade + '</span></div>'
     + '<button type="button" class="btn primary" onclick="filterCatalogToPathway(\'' + data.cat + '\')" style="padding:7px 14px;font-size:.82rem;border-radius:8px">' + filterLbl + '</button>'
     + '</div>'
     + '<p style="margin:8px 0;font-size:.88rem;color:var(--muted);line-height:1.5">' + pDesc + '</p>'
@@ -296,66 +296,66 @@ var wizardState = {
 };
 
 var TRACK_DESCRIPTORS = {
-  sat: { code: 'SAT', icon: '🧮', name: 'Digital SAT Math', desc: 'Algebra, Advanced Math, Problem-Solving & Desmos tactics' },
-  qudrat: { code: 'قدرات', icon: '⚡', name: 'GAT Qudrat (القدرات العامة)', desc: 'Speed tactics, quantitative reasoning, bilingual AR/EN modes' },
-  tahsili: { code: 'تحصيلي', icon: '🎯', name: 'SAAT Tahsili (التحصيلي)', desc: 'High school math mastery, non-calculator speed' },
-  apab: { code: 'AP-AB', icon: '∫', name: 'AP Calculus AB', desc: 'Limits, derivatives, integrals & Fundamental Theorem' },
+  sat: { code: 'SAT', icon: 'SAT', name: 'Digital SAT Math', desc: 'Algebra, Advanced Math, Problem-Solving & Desmos tactics' },
+  qudrat: { code: 'GAT', icon: 'GAT', name: 'GAT Qudrat (Quantitative)', desc: 'Speed tactics, quantitative reasoning, bilingual AR/EN modes' },
+  tahsili: { code: 'SAAT', icon: 'SAAT', name: 'SAAT Tahsili Math', desc: 'High school math mastery, non-calculator speed' },
+  apab: { code: 'AP-AB', icon: 'AB', name: 'AP Calculus AB', desc: 'Limits, derivatives, integrals & Fundamental Theorem' },
   apbc: { code: 'AP-BC', icon: 'BC', name: 'AP Calculus BC', desc: 'Series, parametric/polar, vector calculus & Taylor polynomials' },
-  appc: { code: 'AP-PC', icon: '📐', name: 'AP Precalculus', desc: 'Polynomial, rational, exponential & trigonometric models' },
-  apstats: { code: 'AP-STAT', icon: '📊', name: 'AP Statistics', desc: 'Distributions, regression, probability & inference' },
-  igcse: { code: '0580', icon: '📏', name: 'Cambridge & Edexcel IGCSE', desc: 'Core & Extended 0580 & 4MA1 Papers 1H & 2H' },
-  aslevel: { code: '9709-AS', icon: '📐', name: 'Cambridge AS / Edexcel P1-P2', desc: 'Pure 1, Pure 2, Mechanics 1 & Probability/Stats 1' },
-  a2level: { code: '9709-A2', icon: '∫²', name: 'Cambridge A2 / Edexcel P3-P4', desc: 'Pure 3, Mechanics 2 & Probability/Stats 2' },
-  ibsl: { code: 'IB-SL', icon: '🌐', name: 'IB Mathematics SL (AA/AI)', desc: 'Analysis & Approaches and Applications & Interpretation SL' },
-  ibhl: { code: 'IB-HL', icon: '🌐', name: 'IB Mathematics HL (AA/AI)', desc: 'Higher Level AA/AI with proof rigor & calculus depth' },
-  algebra: { code: 'ALG-1', icon: 'x²', name: 'Algebra 1', desc: 'Linear equations, quadratics & polynomials' },
-  geo: { code: 'GEOM', icon: '△', name: 'Euclidean Geometry', desc: 'Congruence, similarity, circles & trigonometry' },
-  alg2: { code: 'ALG-2', icon: 'f(x)', name: 'Algebra 2', desc: 'Rational, radical, exponential/logarithmic functions' },
-  precalc: { code: 'PRECALC', icon: 'sin', name: 'Pre-Calculus', desc: 'Unit circle, vectors, complex numbers & limits' },
+  appc: { code: 'AP-PC', icon: 'PC', name: 'AP Precalculus', desc: 'Polynomial, rational, exponential & trigonometric models' },
+  apstats: { code: 'AP-STAT', icon: 'STAT', name: 'AP Statistics', desc: 'Distributions, regression, probability & inference' },
+  igcse: { code: '0580', icon: '0580', name: 'Cambridge IGCSE 0580', desc: 'Core & Extended 0580 Papers 1–4' },
+  aslevel: { code: '9709-AS', icon: 'AS', name: 'Cambridge AS / Edexcel P1-P2', desc: 'Pure 1, Pure 2, Mechanics 1 & Probability/Stats 1' },
+  a2level: { code: '9709-A2', icon: 'A2', name: 'Cambridge A2 / Edexcel P3-P4', desc: 'Pure 3, Mechanics 2 & Probability/Stats 2' },
+  ibsl: { code: 'IB-SL', icon: 'SL', name: 'IB Mathematics SL (AA/AI)', desc: 'Analysis & Approaches and Applications & Interpretation SL' },
+  ibhl: { code: 'IB-HL', icon: 'HL', name: 'IB Mathematics HL (AA/AI)', desc: 'Higher Level AA/AI with proof rigor & calculus depth' },
+  algebra: { code: 'ALG-1', icon: 'A1', name: 'Algebra 1', desc: 'Linear equations, quadratics & polynomials' },
+  geo: { code: 'GEOM', icon: 'GEO', name: 'Euclidean Geometry', desc: 'Congruence, similarity, circles & trigonometry' },
+  alg2: { code: 'ALG-2', icon: 'A2', name: 'Algebra 2', desc: 'Rational, radical, exponential/logarithmic functions' },
+  precalc: { code: 'PRECALC', icon: 'PC', name: 'Pre-Calculus', desc: 'Unit circle, vectors, complex numbers & limits' },
   calculus: { code: 'CALC', icon: '∫', name: 'Calculus', desc: 'Differential & integral calculus foundations' },
-  act: { code: 'ACT', icon: '36', name: 'ACT Math', desc: '45 questions in 50 minutes pacing & strategies' },
-  est: { code: 'EST-1', icon: '🇪🇬', name: 'EST I Math', desc: 'Egyptian Scholastic Test Part 1 (Calc & Non-Calc)' },
-  est2: { code: 'EST-2', icon: 'EST²', name: 'EST II Math (Level 1 & 2)', desc: 'Advanced subject tests in Math 1 & Math 2' },
-  linalg: { code: '[A]', icon: ' матрицы', name: 'Linear Algebra', desc: 'Vectors, matrices, eigenvalues & linear maps' },
-  mvc: { code: '∇', icon: '∂/∂x', name: 'Multivariable Calculus', desc: 'Partial derivatives, multiple integrals & vector fields' },
-  odes: { code: 'dy/dx', icon: 'eˣ', name: 'Differential Equations', desc: 'First & second order ODEs, Laplace transforms & modeling' },
-  addmath: { code: '0606', icon: '📐', name: 'Additional Maths (0606/4PM1)', desc: 'Advanced pure math bridging IGCSE to A-Level & IB HL' },
-  mathai: { code: 'AI', icon: '🤖', name: 'Math for AI & Data Science', desc: 'Vectors, embeddings, gradient descent, Bayes & PCA' },
-  edexcel: { code: 'EDEXCEL', icon: '🇬🇧', name: 'Pearson Edexcel IGCSE Suite', desc: 'All Edexcel IGCSE exams: 4MA1 (1F/2F & 1H/2H), Modular 4XMA1, 4MB1 & 4PM1' },
-  'edexcel-4ma1-f': { code: '4MA1-F', icon: '🇬🇧', name: 'Edexcel 4MA1 Foundation (1F/2F)', desc: 'Grades 1–5 Foundation Tier: Paper 1F (No-Calc) & Paper 2F (Calc)' },
-  'edexcel-4ma1-h': { code: '4MA1-H', icon: '🇬🇧', name: 'Edexcel 4MA1 Higher (1H/2H)', desc: 'Grades 4–9 Higher Tier: Paper 1H (No-Calc) & Paper 2H (Calc)' },
-  'edexcel-4xma1': { code: '4XMA1', icon: '🇬🇧', name: 'Edexcel Modular (4WM1 & 4WM2)', desc: 'Unit-by-unit Foundation 1F/2F & Higher 1H/2H modular papers' },
-  'edexcel-4mb1': { code: '4MB1', icon: '🇬🇧', name: 'Edexcel Mathematics B (4MB1)', desc: '2×2 matrices, matrix transformations, factor theorem & Papers 1–2' },
-  'edexcel-4pm1': { code: '4PM1', icon: '⚡', name: 'Edexcel Further Pure (4PM1)', desc: 'Advanced pure algebra, calculus, logs & vectors (Papers 1 & 2)' },
-  'alevel-p1': { code: 'P1', icon: '📐', name: 'Pure Mathematics 1 (9709/1 · WMA11)', desc: 'Compulsory AS Pure: quadratics, functions, trig, binomial & calculus' },
-  'alevel-p2': { code: 'P2', icon: '📐', name: 'Pure Mathematics 2 (9709/2 · WMA12)', desc: 'Polynomials, modulus, exponentials/logs, trapezium rule & iteration' },
-  'alevel-p3': { code: 'P3', icon: '📐', name: 'Pure Mathematics 3 & 4 (WMA13/14)', desc: 'Partial fractions, integration by parts, 3D vectors, complex & ODEs' },
-  'alevel-m': { code: 'M', icon: '⚙️', name: 'Mechanics (Paper 4 · WME01/02)', desc: 'Kinematics, Newton’s laws, energy, momentum, projectiles & moments' },
-  'alevel-s1': { code: 'S1', icon: '📊', name: 'Statistics 1 (Paper 5 · WST01)', desc: 'Data coding, permutations, probability, Binomial & Normal Z-scores' },
-  'alevel-s2': { code: 'S2', icon: '📊', name: 'Statistics 2 (Paper 6 · WST02)', desc: 'Poisson distribution, continuous RVs, CLT estimation & hypothesis tests' },
-  'ib-myp': { code: 'MYP', icon: '🌐', name: 'IB MYP Math (Standard & Extended)', desc: 'Criteria A–D eAssessment: pattern rules, networks & real-life modeling' },
-  'ib-aa-sl': { code: 'AA-SL', icon: '🌐', name: 'IB AA SL (Paper 1 & Paper 2)', desc: 'Pure analysis, trig & calculus — P1 (No-GDC) & P2 (GDC) with Sec A/B' },
-  'ib-ai-sl': { code: 'AI-SL', icon: '🌐', name: 'IB AI SL (Paper 1 & Paper 2)', desc: 'GDC modeling: TVM finance, Voronoi diagrams, Spearman & Chi-square tests' },
-  'ib-aa-hl': { code: 'AA-HL', icon: '🔬', name: 'IB AA HL (Papers 1, 2 & 3)', desc: 'Induction, De Moivre, 3D planes, Maclaurin series, ODEs & Paper 3' },
-  'ib-ai-hl': { code: 'AI-HL', icon: '🔬', name: 'IB AI HL (Papers 1, 2 & 3)', desc: 'Matrices, Markov chains, graph theory, phase portraits & Paper 3' },
-  'ib-hl-p3': { code: 'HL-P3', icon: '🧩', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
-  satrw: { code: 'SAT-RW', icon: '✍️', name: 'Digital SAT Reading & Writing', desc: 'Craft & Structure, Information & Ideas, Standard English Conventions' },
-  acter: { code: 'ACT-ER', icon: '📖', name: 'ACT English & Reading', desc: 'Rhetoric, grammar, prose fiction, humanities & natural science passages' },
-  estlw: { code: 'EST-RW', icon: '📝', name: 'EST I Literacy (R&W)', desc: 'Coupled evidence, quantitative graphs, concord & punctuation' },
-  qudratv: { code: 'لفظي', icon: '🗣️', name: 'GAT Qudrat Verbal (اللفظي)', desc: 'Verbal analogies, sentence completion, contextual error & reading comprehension' },
-  pgat: { code: 'PGAT', icon: '🎓', name: 'Post-Graduate Qudrat (قدرات الجامعيين)', desc: 'Qiyas graduate exam: Quantitative Comparisons, Logic & Syllogisms, Sequences & 3D Nets' },
-  pgatv: { code: 'PGAT-V', icon: '🧠', name: 'PGAT Verbal & Critical Reasoning', desc: 'Critical assumptions, negation tests, syllogisms & research reading' },
-  gaten: { code: 'GAT-EN', icon: '🇸🇦', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
-  gmat: { code: 'GMAT-QR', icon: '💼', name: 'GMAT™ Focus Quantitative Reasoning', desc: '21 Problem Solving Qs · 45 min · Strictly No Calculator (60–90 Scale)' },
-  gmatdi: { code: 'GMAT-DI', icon: '📊', name: 'GMAT™ Focus Data Insights', desc: '20 Qs (DS, Table, Graphics, Two-Part, MSR) · 45 min · Calculator' },
-  gmatvr: { code: 'GMAT-VR', icon: '📖', name: 'GMAT™ Focus Verbal Reasoning', desc: '23 Critical Reasoning & Reading Qs · 45 min · No Sentence Correction' },
-  est2phys: { code: 'EST-PHY', icon: '⚡', name: 'EST II Physics', desc: '60 Qs · 60 min · 200–800 Scale · Scientific Calculator' },
-  est2chem: { code: 'EST-CHM', icon: '🧪', name: 'EST II Chemistry', desc: '60 Qs · 60 min · 200–800 Scale · Calc & Periodic Table' },
-  est2bio: { code: 'EST-BIO', icon: '🧬', name: 'EST II Biology', desc: '60 Qs · 60 min · 200–800 Scale · No Calculator' },
-  act2phys: { code: 'ACT-PHY', icon: '⚡', name: 'ACT 2 Physics', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calculator' },
-  act2chem: { code: 'ACT-CHM', icon: '🧪', name: 'ACT 2 Chemistry', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calc & Periodic Table' },
-  act2bio: { code: 'ACT-BIO', icon: '🧬', name: 'ACT 2 Biology', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · No Calculator' },
-  olympiad: { code: 'OLYMP', icon: '🏆', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
+  act: { code: 'ACT', icon: 'ACT', name: 'ACT Math', desc: '45 questions in 50 minutes pacing & strategies' },
+  est: { code: 'EST-1', icon: 'EST', name: 'EST I Math', desc: 'Egyptian Scholastic Test Part 1 (Calc & Non-Calc)' },
+  est2: { code: 'EST-2', icon: 'EST2', name: 'EST II Math (Level 1 & 2)', desc: 'Advanced subject tests in Math 1 & Math 2' },
+  linalg: { code: 'LINALG', icon: '[A]', name: 'Linear Algebra', desc: 'Vectors, matrices, eigenvalues & linear maps' },
+  mvc: { code: 'MVC', icon: '∇', name: 'Multivariable Calculus', desc: 'Partial derivatives, multiple integrals & vector fields' },
+  odes: { code: 'ODES', icon: 'ODE', name: 'Differential Equations', desc: 'First & second order ODEs, Laplace transforms & modeling' },
+  addmath: { code: '0606', icon: '0606', name: 'Additional Maths (0606/4PM1)', desc: 'Advanced pure math bridging IGCSE to A-Level & IB HL' },
+  mathai: { code: 'AI', icon: 'AI', name: 'Math for AI & Data Science', desc: 'Vectors, embeddings, gradient descent, Bayes & PCA' },
+  edexcel: { code: 'EDX', icon: 'EDX', name: 'Pearson Edexcel IGCSE Suite', desc: 'All Edexcel IGCSE exams: 4MA1 (1F/2F & 1H/2H), Modular 4XMA1, 4MB1 & 4PM1' },
+  'edexcel-4ma1-f': { code: '4MA1-F', icon: '1F', name: 'Edexcel 4MA1 Foundation (1F/2F)', desc: 'Grades 1–5 Foundation Tier: Paper 1F (No-Calc) & Paper 2F (Calc)' },
+  'edexcel-4ma1-h': { code: '4MA1-H', icon: '1H', name: 'Edexcel 4MA1 Higher (1H/2H)', desc: 'Grades 4–9 Higher Tier: Paper 1H (No-Calc) & Paper 2H (Calc)' },
+  'edexcel-4xma1': { code: '4XMA1', icon: 'MOD', name: 'Edexcel Modular (4WM1 & 4WM2)', desc: 'Unit-by-unit Foundation 1F/2F & Higher 1H/2H modular papers' },
+  'edexcel-4mb1': { code: '4MB1', icon: '4MB1', name: 'Edexcel Mathematics B (4MB1)', desc: '2×2 matrices, matrix transformations, factor theorem & Papers 1–2' },
+  'edexcel-4pm1': { code: '4PM1', icon: '4PM1', name: 'Edexcel Further Pure (4PM1)', desc: 'Advanced pure algebra, calculus, logs & vectors (Papers 1 & 2)' },
+  'alevel-p1': { code: 'P1', icon: 'P1', name: 'Pure Mathematics 1 (9709/1 · WMA11)', desc: 'Compulsory AS Pure: quadratics, functions, trig, binomial & calculus' },
+  'alevel-p2': { code: 'P2', icon: 'P2', name: 'Pure Mathematics 2 (9709/2 · WMA12)', desc: 'Polynomials, modulus, exponentials/logs, trapezium rule & iteration' },
+  'alevel-p3': { code: 'P3', icon: 'P3', name: 'Pure Mathematics 3 & 4 (WMA13/14)', desc: 'Partial fractions, integration by parts, 3D vectors, complex & ODEs' },
+  'alevel-m': { code: 'M', icon: 'M', name: 'Mechanics (Paper 4 · WME01/02)', desc: 'Kinematics, Newton’s laws, energy, momentum, projectiles & moments' },
+  'alevel-s1': { code: 'S1', icon: 'S1', name: 'Statistics 1 (Paper 5 · WST01)', desc: 'Data coding, permutations, probability, Binomial & Normal Z-scores' },
+  'alevel-s2': { code: 'S2', icon: 'S2', name: 'Statistics 2 (Paper 6 · WST02)', desc: 'Poisson distribution, continuous RVs, CLT estimation & hypothesis tests' },
+  'ib-myp': { code: 'MYP', icon: 'MYP', name: 'IB MYP Math (Standard & Extended)', desc: 'Criteria A–D eAssessment: pattern rules, networks & real-life modeling' },
+  'ib-aa-sl': { code: 'AA-SL', icon: 'AA', name: 'IB AA SL (Paper 1 & Paper 2)', desc: 'Pure analysis, trig & calculus — P1 (No-GDC) & P2 (GDC) with Sec A/B' },
+  'ib-ai-sl': { code: 'AI-SL', icon: 'AI', name: 'IB AI SL (Paper 1 & Paper 2)', desc: 'GDC modeling: TVM finance, Voronoi diagrams, Spearman & Chi-square tests' },
+  'ib-aa-hl': { code: 'AA-HL', icon: 'AA', name: 'IB AA HL (Papers 1, 2 & 3)', desc: 'Induction, De Moivre, 3D planes, Maclaurin series, ODEs & Paper 3' },
+  'ib-ai-hl': { code: 'AI-HL', icon: 'AI', name: 'IB AI HL (Papers 1, 2 & 3)', desc: 'Matrices, Markov chains, graph theory, phase portraits & Paper 3' },
+  'ib-hl-p3': { code: 'HL-P3', icon: 'P3', name: 'IB HL Paper 3 Investigations', desc: 'Dedicated 75-min · 55-mark Paper 3 training lab (AA HL & AI HL)' },
+  satrw: { code: 'SAT-RW', icon: 'R&W', name: 'Digital SAT Reading & Writing', desc: 'Craft & Structure, Information & Ideas, Standard English Conventions' },
+  acter: { code: 'ACT-ER', icon: 'E&R', name: 'ACT English & Reading', desc: 'Rhetoric, grammar, prose fiction, humanities & natural science passages' },
+  estlw: { code: 'EST-RW', icon: 'LIT', name: 'EST I Literacy (R&W)', desc: 'Coupled evidence, quantitative graphs, concord & punctuation' },
+  qudratv: { code: 'GAT-V', icon: 'GAT-V', name: 'GAT Qudrat Verbal', desc: 'Verbal analogies, sentence completion, contextual error & reading comprehension' },
+  pgat: { code: 'PGAT', icon: 'PGAT', name: 'Post-Graduate Qudrat (PGAT Quant)', desc: 'Qiyas graduate exam: Quantitative Comparisons, Logic & Syllogisms, Sequences & 3D Nets' },
+  pgatv: { code: 'PGAT-V', icon: 'PGAT-V', name: 'PGAT Verbal & Critical Reasoning', desc: 'Critical assumptions, negation tests, syllogisms & research reading' },
+  gaten: { code: 'GAT-EN', icon: 'GAT-EN', name: 'English GAT & SAAT (Qiyas)', desc: 'English-medium Quantitative Aptitude & Tahsili Math speed mastery' },
+  gmat: { code: 'GMAT-QR', icon: 'QR', name: 'GMAT™ Focus Quantitative Reasoning', desc: '21 Problem Solving Qs · 45 min · Strictly No Calculator (60–90 Scale)' },
+  gmatdi: { code: 'GMAT-DI', icon: 'DI', name: 'GMAT™ Focus Data Insights', desc: '20 Qs (DS, Table, Graphics, Two-Part, MSR) · 45 min · Calculator' },
+  gmatvr: { code: 'GMAT-VR', icon: 'VR', name: 'GMAT™ Focus Verbal Reasoning', desc: '23 Critical Reasoning & Reading Qs · 45 min · No Sentence Correction' },
+  est2phys: { code: 'EST-PHY', icon: 'PHY', name: 'EST II Physics', desc: '60 Qs · 60 min · 200–800 Scale · Scientific Calculator' },
+  est2chem: { code: 'EST-CHM', icon: 'CHM', name: 'EST II Chemistry', desc: '60 Qs · 60 min · 200–800 Scale · Calc & Periodic Table' },
+  est2bio: { code: 'EST-BIO', icon: 'BIO', name: 'EST II Biology', desc: '60 Qs · 60 min · 200–800 Scale · No Calculator' },
+  act2phys: { code: 'ACT-PHY', icon: 'PHY', name: 'ACT 2 Physics', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calculator' },
+  act2chem: { code: 'ACT-CHM', icon: 'CHM', name: 'ACT 2 Chemistry', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · Calc & Periodic Table' },
+  act2bio: { code: 'ACT-BIO', icon: 'BIO', name: 'ACT 2 Biology', desc: 'Two 45m Sessions (76 Qs) · 1–36 Scale · No Calculator' },
+  olympiad: { code: 'NSMO', icon: 'OLY', name: 'Olympiad Math · NSMO & KAUST', desc: 'Saudi NSMO (Mawhiba), KAUST KMC & Academy, AMC 10/12 & IMO pillars' }
 };
 
 function getRecommendedPathway(country, curriculum, grade) {
@@ -481,19 +481,19 @@ function renderWizardStep(step) {
       + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'اختر دولتك أو منطقتك لتخصيص الاختبارات المحلية ومتطلبات القبول الجامعي:' : 'Select your country or region to tailor local exam tracks and university requirements:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'saudi' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'saudi\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🇸🇦 المملكة العربية السعودية' : '🇸🇦 Saudi Arabia') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'المملكة العربية السعودية' : 'Saudi Arabia') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات قياس (القدرات والتحصيلي)، أولمبياد نسما (موهبة)، مسابقة كاوست، والمدارس الدولية.' : 'Qiyas Qudrat &amp; Tahsili, NSMO (Mawhiba), KAUST KMC, International Schools.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'gulf' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'gulf\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🇦🇪 الإمارات والخليج العربي' : '🇦🇪 UAE &amp; Gulf') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'الإمارات والخليج العربي' : 'UAE &amp; Gulf') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'المدارس الدولية في دبي وأبوظبي والدوحة والكويت (SAT، AP، IGCSE، IB).' : 'Dubai/Abu Dhabi/Doha/Kuwait International Schools (SAT, AP, IGCSE, IB).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'egypt' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'egypt\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🇪🇬 مصر وبلاد الشام' : '🇪🇬 Egypt &amp; Levant') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'مصر وبلاد الشام' : 'Egypt &amp; Levant') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات EST I و II وACT، والشهادة البريطانية IGCSE/A-Level، والاستعداد للجامعات.' : 'EST I &amp; II, ACT, British IGCSE / A-Levels, and university entrance prep.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.country === 'intl' ? ' selected' : '') + '" onclick="selectWizardOpt(\'country\', \'intl\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🌍 دول أخرى / مدارس دولية' : '🌍 Global / International') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'دول أخرى / مدارس دولية' : 'Global / International') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'الاختبارات المعيارية الدولية ومسارات القبول الجامعي حول العالم.' : 'Standardized college prep &amp; international university admissions worldwide.') + '</div>'
       + '  </div>'
       + '</div>';
@@ -502,19 +502,19 @@ function renderWizardStep(step) {
       + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'اختر المنهج المعتمد في مدرستك:' : 'Select the academic curriculum of your school:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'american' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'american\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🇺🇸 الدبلومة الأمريكية' : '🇺🇸 American Diploma') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'الدبلومة الأمريكية' : 'American Diploma') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبار SAT الرقمي، مسارات AP، اختبارات ACT، واختبارات EST I و II.' : 'Digital SAT, AP Calculus/Statistics, ACT Math &amp; English, EST I &amp; II.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'british' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'british\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🇬🇧 النظام البريطاني (IGCSE / A-Level)' : '🇬🇧 British System (IGCSE / A-Level)') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'النظام البريطاني (IGCSE / A-Level)' : 'British System (IGCSE / A-Level)') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'كامبريدج 0580 و9709، وإدكسل الدولية 4MA1 وIAL (P1–P4، M1، S1).' : 'Cambridge 0580 &amp; 9709, Pearson Edexcel 4MA1 &amp; IAL (P1–P4, M1, S1).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'ib' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'ib\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🌐 البكالوريا الدولية (IB)' : '🌐 International Baccalaureate (IB)') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'البكالوريا الدولية (IB)' : 'International Baccalaureate (IB)') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'برنامج السنوات المتوسطة MYP والدبلوما AA/AI للمستويين القياسي والعالي.' : 'IB Middle Years (MYP) &amp; Diploma (DP AA / AI Standard &amp; Higher Level).') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.curriculum === 'national' ? ' selected' : '') + '" onclick="selectWizardOpt(\'curriculum\', \'national\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🏛️ المنهج الوطني واختبارات قياس' : '🏛️ National Curriculum &amp; Qiyas') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'المنهج الوطني واختبارات قياس' : 'National Curriculum &amp; Qiyas') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'اختبارات قياس (القدرات العامة والتحصيلي والجامعيين)، والرياضيات التأسيسية.' : 'Saudi Qiyas (Qudrat, Tahsili &amp; PGAT), secondary tracks, and foundations.') + '</div>'
       + '  </div>'
       + '</div>';
@@ -523,36 +523,35 @@ function renderWizardStep(step) {
       + '<p style="margin:0 0 16px;font-size:.85rem;color:var(--muted)">' + (ar ? 'سنكيّف عمق المواد وأهداف الاختبارات حسب صفك الدراسي:' : 'We will tailor subject depth and exam targets to your academic stage:') + '</p>'
       + '<div class="cs-pw-options-grid">'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === '9-10' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'9-10\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '📐 الصفان 9–10 / المرحلة التأسيسية' : '📐 Grade 9–10 / Year 10–11 (Foundation)') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'الصفان 9–10 / المرحلة التأسيسية' : 'Grade 9–10 / Year 10–11 (Foundation)') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'IGCSE الأساسي والموسع، الجبر 1 و2، الهندسة، وبدايات التحضير للقدرات.' : 'IGCSE Core/Extended, Algebra 1/2, Geometry, early SAT &amp; Qudrat foundations.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === '11-12' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'11-12\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🎯 الصفان 11–12 / مرحلة القبول الجامعي' : '🎯 Grade 11–12 / Year 12–13 (Admissions)') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'الصفان 11–12 / مرحلة القبول الجامعي' : 'Grade 11–12 / Year 12–13 (Admissions)') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'SAT الرقمي، اختبارات AP، كامبريدج AS/A2، دبلوما IB، والقدرات والتحصيلي.' : 'Digital SAT, AP Exams, Cambridge AS/A2, IB DP, Qudrat &amp; Tahsili.') + '</div>'
       + '  </div>'
       + '  <div class="cs-pw-opt-btn' + (wizardState.grade === 'advanced' ? ' selected' : '') + '" onclick="selectWizardOpt(\'grade\', \'advanced\')">'
-      + '    <div class="cs-pw-opt-title">' + (ar ? '🚀 المسار الجامعي والأولمبياد المتقدم' : '🚀 Advanced STEM, Olympiad &amp; Graduate') + '</div>'
+      + '    <div class="cs-pw-opt-title">' + (ar ? 'المسار الجامعي والأولمبياد المتقدم' : 'Advanced STEM, Olympiad &amp; Graduate') + '</div>'
       + '    <div class="cs-pw-opt-desc">' + (ar ? 'أولمبياد نسما وكاوست، قدرات الجامعيين، الجبر الخطي، التفاضل المتعدد، والمعادلات التفاضلية.' : 'NSMO/KAUST Olympiad, GMAT Focus, PGAT, Linear Algebra, Multivariable Calculus &amp; ODEs.') + '</div>'
       + '  </div>'
       + '</div>';
   } else if (step === 4) {
     var rec = getRecommendedPathway(wizardState.country, wizardState.curriculum, wizardState.grade);
     var cardsHtml = rec.tracks.map(function(tId) {
-      var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum &amp; exam prep' };
+      var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: tId.toUpperCase(), name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum &amp; exam prep' };
       return '<div style="background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px">'
-        + '<span style="font-size:1.5rem">' + d.icon + '</span>'
-        + '<div style="flex:1"><b style="color:var(--ink)">[' + d.code + '] ' + d.name + '</b><div style="font-size:.76rem;color:var(--muted)">' + d.desc + '</div></div>'
+        + '<span class="track-code">' + d.code + '</span>'
+        + '<div style="flex:1"><b style="color:var(--ink)">' + d.name + '</b><div style="font-size:.76rem;color:var(--muted)">' + d.desc + '</div></div>'
         + '</div>';
     }).join('');
 
     body.innerHTML = '<div style="text-align:center;margin-bottom:14px">'
-      + '<div style="font-size:2rem">🎉</div>'
       + '<h3 style="margin:4px 0;font-size:1.25rem;font-weight:800;color:var(--ink)">' + rec.title + '</h3>'
       + '<p style="margin:0;font-size:.85rem;color:var(--muted)">' + rec.note + '</p>'
       + '</div>'
       + '<div style="margin-bottom:16px">' + cardsHtml + '</div>'
-      + '<button type="button" class="btn primary" onclick="saveAndApplyPathway()" style="width:100%;padding:12px;font-size:.95rem;font-weight:750;border-radius:10px;box-shadow:0 4px 14px rgba(79,70,229,0.25)">'
-      + (ar ? '⭐ حفظ وتثبيت مساري في الصفحة الرئيسية' : '⭐ Save &amp; Pin to My Dashboard')
+      + '<button type="button" class="btn primary" onclick="saveAndApplyPathway()" style="width:100%;padding:12px;font-size:.95rem;font-weight:750;border-radius:10px">'
+      + (ar ? 'حفظ وتثبيت مساري في الصفحة الرئيسية' : 'Save &amp; Pin to My Dashboard')
       + '</button>';
   }
 }
@@ -592,14 +591,24 @@ window.saveAndApplyPathway = function() {
   }
 };
 
+window.toggleSchoolSystemsStrip = function() {
+  var nav = document.getElementById('pathway-navigator');
+  if (!nav) return;
+  var showing = nav.style.display === 'none';
+  nav.style.display = showing ? '' : 'none';
+  if (showing && nav.scrollIntoView) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 function renderPinnedPathwayTray() {
   var raw = null;
   try { raw = localStorage.getItem('clipsat_user_pathway'); } catch(e) {}
   var tray = document.getElementById('my-pathway-tray');
+  var nav = document.getElementById('pathway-navigator');
   if (!tray) return;
 
   if (!raw) {
     tray.style.display = 'none';
+    if (nav) nav.style.display = '';
     return;
   }
 
@@ -607,6 +616,7 @@ function renderPinnedPathwayTray() {
     var data = JSON.parse(raw);
     if (!data || !data.tracks || !data.tracks.length) {
       tray.style.display = 'none';
+      if (nav) nav.style.display = '';
       return;
     }
 
@@ -617,15 +627,14 @@ function renderPinnedPathwayTray() {
     var tracksContainer = document.getElementById('mptTracks');
     if (tracksContainer) {
       tracksContainer.innerHTML = data.tracks.map(function(tId) {
-        var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: '📘', name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum & exam prep' };
+        var d = TRACK_DESCRIPTORS[tId] || { code: tId.toUpperCase(), icon: tId.toUpperCase(), name: tId, desc: ar ? 'منهج تفاعلي وبنوك أسئلة' : 'Interactive curriculum & exam prep' };
         var trackHref = (ar ? '/ar/' : '/') + encodeURIComponent(tId) + '/';
-        var openLbl = ar ? '📖 افتح المسار' : '📖 Open Subject';
-        var diagLbl = ar ? '🎯 اختبار تشخيصي' : '🎯 Diagnostic';
-        var cbtLbl = ar ? '💻 اختبار محاكي' : '💻 CBT Exam';
+        var openLbl = ar ? 'افتح المسار' : 'Open Track';
+        var diagLbl = ar ? 'تشخيصي' : 'Diagnostic';
+        var cbtLbl = ar ? 'محاكي CBT' : 'Launch CBT';
         return '<div class="mpt-track-card">'
           + '<div class="mpt-track-top">'
-          + '  <span class="mpt-track-code">[' + d.code + ']</span>'
-          + '  <span class="mpt-track-icon">' + d.icon + '</span>'
+          + '  <span class="mpt-track-code">' + d.code + '</span>'
           + '</div>'
           + '<h3 class="mpt-track-name">' + d.name + '</h3>'
           + '<p class="mpt-track-desc">' + d.desc + '</p>'
@@ -639,7 +648,9 @@ function renderPinnedPathwayTray() {
     }
 
     tray.style.display = 'block';
+    if (nav) nav.style.display = 'none';
   } catch(err) {
     tray.style.display = 'none';
+    if (nav) nav.style.display = '';
   }
 }

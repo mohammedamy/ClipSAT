@@ -62,7 +62,9 @@
 
   {% if chapter.quizWidget.enabled != false %}
   <div class="ch-quiz-wrap ch-quiz-launch-wrap no-print" data-topic-id="{{ chapter.id }}"{% if chapter.quizWidget.domains %} data-quiz-domains="{{ chapter.quizWidget.domains | join('|') }}"{% endif %}>
-    <button type="button" class="btn cq-launch-modal-btn" onclick="window.openChapterQuizModal&&window.openChapterQuizModal(this)">📝 <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}ابدأ اختبار الفصل{% else %}Take Chapter Quiz{% endif %}</span></button>
+    <button type="button" class="btn cq-btn cq-launch-modal-btn" onclick="window.openChapterQuizModal&&window.openChapterQuizModal(this)"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-check-square"/></svg> <span data-i18n="quiz.chapterQuiz">{% if pageLocale == 'ar' %}اختبار الفصل{% else %}Chapter Quiz{% endif %}</span></button>
+    <select class="cq-count" hidden aria-hidden="true"><option value="10" selected>10</option><option value="5">5</option></select>
+    <div class="cq-out"></div>
   </div>
   {% endif %}
 

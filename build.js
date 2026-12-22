@@ -66,7 +66,24 @@ function write(filePath, content) {
 console.log('\nClipSAT build.js\n');
 
 const _tracksManifest = computeTracksManifest(ROOT);
-write(path.join(ROOT, ASSET_ROOT, 'data', 'tracks-manifest.json'), JSON.stringify(_tracksManifest));
+const _publicTracksManifest = Object.assign({}, _tracksManifest, {
+  releases: undefined,
+  spotlightReleases: undefined,
+  recentReleases: IS_STANDALONE_ANDROID ? undefined : _tracksManifest.recentReleases,
+  latestRelease: IS_STANDALONE_ANDROID ? undefined : _tracksManifest.latestRelease,
+  tracksById: Object.fromEntries(
+    Object.entries(_tracksManifest.tracksById || {}).map(([k, v]) => {
+      const { worksheetItems: _ws, practiceSetSpec: _ps, ...slim } = v;
+      return [k, slim];
+    })
+  ),
+  tracksList: (_tracksManifest.tracksList || []).map(({ worksheetItems: _ws, practiceSetSpec: _ps, ...slim }) => slim),
+});
+const _manifestJson = JSON.stringify(_publicTracksManifest);
+write(
+  path.join(ROOT, ASSET_ROOT, 'data', 'tracks-manifest.json'),
+  standaloneHelpers ? standaloneHelpers.scrubPolicyLiterals(_manifestJson) : _manifestJson
+);
 
 // Clean _site/ before rebuild so stale pre-offload binaries or old paginated routes never accumulate
 const SITE_OUT_DIR = path.join(ROOT, process.env.CLIPSAT_OUT_DIR || (IS_STANDALONE_ANDROID ? '_site_android' : '_site'));
@@ -236,6 +253,18 @@ deferredManifest.forEach(({ source, sources, output }) => {
     defLine += lines;
     return part;
   });
+  if (output === 'study-hub-extras.js') {
+    const rawSprite = fs.readFileSync(path.join(INCLUDES_DIR, 'shell', 'svg-sprite.njk'), 'utf8')
+      .replace(/\n\s*/g, '')
+      .replace(/>\s+</g, '><')
+      .trim()
+      .replace(/^<svg\b/, '<svg id="cs-svg-sprite"');
+    const spriteBoot = `(function(){if(typeof document==='undefined')return;function m(){if(!document.getElementById('cs-svg-sprite')&&document.body){var d=document.createElement('div');d.innerHTML=${JSON.stringify(rawSprite)};var s=d.firstElementChild;if(s)document.body.insertBefore(s,document.body.firstChild);}var btn=document.getElementById('csSettingsBtn'),pnl=document.getElementById('csSettingsPanel');if(btn&&pnl&&!btn.dataset.csSetWired){btn.dataset.csSetWired='1';btn.addEventListener('click',function(e){e.stopPropagation();var o=pnl.hidden;pnl.hidden=!o;pnl.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(e){if(!pnl.hidden&&!pnl.contains(e.target)&&e.target!==btn&&!btn.contains(e.target)){pnl.hidden=true;pnl.classList.remove('open');btn.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pnl.hidden){pnl.hidden=true;pnl.classList.remove('open');btn.setAttribute('aria-expanded','false');}});}}if(document.body)m();else document.addEventListener('DOMContentLoaded',m);})();`;
+    defPieces.unshift(spriteBoot);
+    if (standaloneHelpers && typeof standaloneHelpers.getStandaloneExtrasTailScripts === 'function') {
+      defPieces.push(standaloneHelpers.getStandaloneExtrasTailScripts(SRC_DIR));
+    }
+  }
   let src = defPieces.join('\n');
   fs.writeFileSync(path.join(SOURCEMAP_DIR, `${output}.modules.json`), JSON.stringify(defOffsets, null, 2), 'utf8');
   source = srcList.join(' + ');
@@ -428,7 +457,23 @@ Object.keys(migratedContent).sort().forEach((view) => {
 console.log(`  ${searchIndex.length} entries (${keywordCount} keywords) across ${Object.keys(migratedContent).length} tracks`);
 const searchIndexJs = `window.SEARCH_CHAPTER_INDEX = ${JSON.stringify(searchIndex)};\n`;
 
-const ENGINE_PRELUDE = IS_STANDALONE_ANDROID ? "window['STANDALONE_ANDROID']=true;" : '';
+const _statsPayload = {
+  tracks: _tracksManifest.totalTracks,
+  hubs: _tracksManifest.totalPathways,
+  chapters: _tracksManifest.totalChapters,
+  pages: _tracksManifest.totalChapterRoutes,
+  pagesFmt: _tracksManifest.totalChapterRoutesFmt,
+  questions: _tracksManifest.totalBankQuestionsFmt,
+  activities: _tracksManifest.totalActivitiesFmt,
+  worksheets: _tracksManifest.totalWorksheets,
+  pdfs: _tracksManifest.totalPdfsFmt,
+  exams: _tracksManifest.totalExManifestAllFmt,
+  explorers: _tracksManifest.totalExplorers,
+  updatedEn: _tracksManifest.lastUpdatedEn,
+  updatedAr: _tracksManifest.lastUpdatedAr,
+  ar: _tracksManifest.ar,
+};
+const ENGINE_PRELUDE = (IS_STANDALONE_ANDROID ? "window['STANDALONE_ANDROID']=true;" : '') + `window.CLIPSAT_STATS=${JSON.stringify(_statsPayload)};`;
 if (jsMinified.error) {
   // Never ship broken JS: fall back to the unminified source and keep building.
   console.error('  ⚠  JS minification failed, shipping unminified engine.js:', jsMinified.error.message);
@@ -563,12 +608,16 @@ const combinedShellSrc = [
   let studyChromeHtml = extractSection('studyChrome');
   let navMoreHtml = extractSection('navMore');
   let overlaysHtml = extractSection('overlays');
+  let mockExamHtml = extractSection('mockExamShell');
+  let chatPanelHtml = extractSection('chatPanelShell');
   if (standaloneHelpers) {
-    ({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml } = standaloneHelpers.sanitizeShellModals({
+    ({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml, mockExamHtml, chatPanelHtml } = standaloneHelpers.sanitizeShellModals({
       modalsHtml,
       studyChromeHtml,
       navMoreHtml,
       overlaysHtml,
+      mockExamHtml,
+      chatPanelHtml,
     }));
   }
 
@@ -585,6 +634,34 @@ const combinedShellSrc = [
       try { window.i18n._applyToDOM(); } catch(e){}
     }
     try { document.dispatchEvent(new CustomEvent('clipsat:modals-mounted')); } catch(e){}
+  };
+  var _csMockHtml = ${JSON.stringify(mockExamHtml)};
+  var _csMockMounted = false;
+  window.__csEnsureMockExamShell = function(){
+    if (_csMockMounted || document.getElementById('mock-exam-overlay')) { _csMockMounted = true; return; }
+    if (!_csMockHtml || !document.body) return;
+    _csMockMounted = true;
+    var host = document.createElement('div');
+    host.innerHTML = _csMockHtml;
+    while (host.firstChild) document.body.appendChild(host.firstChild);
+    if (window.i18n && typeof window.i18n._applyToDOM === 'function') {
+      try { window.i18n._applyToDOM(); } catch(e){}
+    }
+    try { document.dispatchEvent(new CustomEvent('clipsat:mock-mounted')); } catch(e){}
+  };
+  var _csChatHtml = ${JSON.stringify(chatPanelHtml)};
+  var _csChatMounted = false;
+  window.__csEnsureChatPanel = function(){
+    if (_csChatMounted || document.getElementById('chatPanel')) { _csChatMounted = true; return; }
+    if (!_csChatHtml || !document.body) return;
+    _csChatMounted = true;
+    var host = document.createElement('div');
+    host.innerHTML = _csChatHtml;
+    while (host.firstChild) document.body.appendChild(host.firstChild);
+    if (window.i18n && typeof window.i18n._applyToDOM === 'function') {
+      try { window.i18n._applyToDOM(); } catch(e){}
+    }
+    try { document.dispatchEvent(new CustomEvent('clipsat:chat-mounted')); } catch(e){}
   };
   var sc = document.getElementById('cs-study-chrome-mount');
   if (sc && !sc.hasAttribute('hidden')) sc.outerHTML = ${JSON.stringify(studyChromeHtml)};
@@ -1225,7 +1302,8 @@ const combinedShellSrc = [
 const REQUIRED_SHELL_MARKERS = [
   'data-curriculum="olympiad"',
   'data-curriculum="univ"',
-  'tracksManifest.navTree',
+  'foot-grid-4',
+  'csSettingsPanel',
 ];
 REQUIRED_SHELL_MARKERS.forEach((marker) => {
   if (!combinedShellSrc.includes(marker)) {

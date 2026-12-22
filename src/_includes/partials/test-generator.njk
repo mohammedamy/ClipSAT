@@ -36,9 +36,9 @@
     <span style="font-size:.85rem;font-weight:600;color:var(--text-2,#475569)">{{ bl.text({"en":"Exam Language","ar":"لغة الاختبار"}) }}:</span>
     <div class="cs-lang-toggle-group" role="group" aria-label="Exam Language">
       {% set _vm = (trackId in ['qudratv','pgatv','satrw','acter','estlw','gmatvr','step']) %}
-      <button type="button" class="cs-lt-btn{% if _vm and pageLocale == 'ar' %} active{% endif %}" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">🇸🇦 عربي فقط</button>
-      <button type="button" class="cs-lt-btn{% if (_vm and pageLocale != 'ar') or (not _vm and pageLocale != 'ar' and trackId not in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat']) %} active{% endif %}" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">🇬🇧 English</button>
-      {% if not _vm %}<button type="button" class="cs-lt-btn{% if pageLocale == 'ar' or trackId in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat'] %} active{% endif %}" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">🌐 ثنائي اللغة</button>{% endif %}
+      <button type="button" class="cs-lt-btn{% if _vm and pageLocale == 'ar' %} active{% endif %}" data-lang="ar" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('ar',this)">عربي فقط</button>
+      <button type="button" class="cs-lt-btn{% if (_vm and pageLocale != 'ar') or (not _vm and pageLocale != 'ar' and trackId not in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat']) %} active{% endif %}" data-lang="en" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('en',this)">English</button>
+      {% if not _vm %}<button type="button" class="cs-lt-btn{% if pageLocale == 'ar' or trackId in ['qudrat','tahsili','tahphys','tahchem','tahbio','pgat'] %} active{% endif %}" data-lang="both" onclick="window.ClipSATSetExamLang&&window.ClipSATSetExamLang('both',this)">ثنائي اللغة</button>{% endif %}
     </div>
   </div>
   {% if ib %}
@@ -53,7 +53,7 @@
       {% endif %}
     </div>
     <button class="btn primary tg-go" onclick="genTest(this,'{{ trackId }}')">{{ bl.text({"en":"Generate Practice Test ↻","ar":"إنشاء اختبار تدريبي ↻"}) }}</button>
-    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.testgen,.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
+    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.testgen,.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-ans" onclick="tgReveal(this)">{{ bl.text({"en":"Show all answers","ar":"إظهار جميع الإجابات"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print test ↓","ar":"طباعة الاختبار ↓"}) }}</button>
     <div class="tg-out"></div>
@@ -63,9 +63,11 @@
   </div>
   <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap">
     {% for e in testGenerator.exams %}
-    <button class="btn amber" onclick="genFullExam(this,'{{ e.examTitle }}','{{ trackId }}',[{% for s in testGenerator.sections %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ testGenerator.examMinutesArg }})">{{ bl.text(e.examButtonLabel) }}</button>
+    {% set _eSecs = e.sections or testGenerator.sections %}
+    {% set _eMins = e.examMinutesArg or testGenerator.examMinutesArg %}
+    <button class="btn amber" onclick="genFullExam(this,'{{ e.examTitle }}','{{ trackId }}',[{% for s in _eSecs %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ _eMins }})">{{ bl.text(e.examButtonLabel) }}</button>
     {% endfor %}
-    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
+    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
   </div>
   <div class="tg-out" id="{{ trackId }}-exam-out"></div>
@@ -80,7 +82,7 @@
     <div class="ctrl"><label for="tg-{{ trackId }}-cmp-cbt">{{ bl.text({"en":"CBT Paper","ar":"ورقة المحاكاة"}) }}</label><select id="tg-{{ trackId }}-cmp-cbt" class="tg-cbt-paper" aria-label="Select CBT exam paper">{% for e in testGenerator.exams %}<option value="{{ loop.index0 }}">{{ e.examTitle }}</option>{% endfor %}</select></div>
     {% endif %}
     <button class="btn primary" onclick="genTest(this)">{{ bl.text({"en":"Generate test ↻","ar":"إنشاء اختبار ↻"}) }}</button>
-    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
+    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn ghost tg-ans" data-state="hidden" onclick="tgReveal(this)">{{ bl.text({"en":"Show all answers","ar":"إظهار جميع الإجابات"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print test ↓","ar":"طباعة الاختبار ↓"}) }}</button>
     {% else %}
@@ -92,7 +94,7 @@
     <div class="tg-field"><label for="tg-{{ trackId }}-std-cbt">{{ bl.text({"en":"CBT Paper","ar":"ورقة المحاكاة"}) }}</label><select id="tg-{{ trackId }}-std-cbt" class="tg-cbt-paper" aria-label="Select CBT exam paper">{% for e in testGenerator.exams %}<option value="{{ loop.index0 }}">{{ e.examTitle }}</option>{% endfor %}</select></div>
     {% endif %}
     <button class="btn primary tg-go" onclick="genTest(this)">{{ bl.text({"en":"Generate test ↻","ar":"إنشاء اختبار ↻"}) }}</button>
-    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
+    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-ans" onclick="tgReveal(this)">{{ bl.text({"en":"Show all answers","ar":"إظهار جميع الإجابات"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print test ↓","ar":"طباعة الاختبار ↓"}) }}</button>
     {% endif %}
@@ -110,7 +112,9 @@
   <div class="tg-controls" style="display:flex;gap:10px;flex-wrap:wrap">
     {% if testGenerator.exams %}
       {% for e in testGenerator.exams %}
-      <button class="btn amber" onclick="genFullExam(this,'{{ e.examTitle }}','{{ trackId }}',[{% for s in testGenerator.sections %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ testGenerator.examMinutesArg }})">{{ bl.text(e.examButtonLabel) }}</button>
+      {% set _eSecs = e.sections or testGenerator.sections %}
+      {% set _eMins = e.examMinutesArg or testGenerator.examMinutesArg %}
+      <button class="btn amber" onclick="genFullExam(this,'{{ e.examTitle }}','{{ trackId }}',[{% for s in _eSecs %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ _eMins }})">{{ bl.text(e.examButtonLabel) }}</button>
       {% endfor %}
     {% else %}
       <button class="btn amber" onclick="genFullExam(this,'{{ testGenerator.examTitle }}','{{ trackId }}',[{% for s in testGenerator.sections %}'{{ s }}'{% if not loop.last %},{% endif %}{% endfor %}],{{ testGenerator.examMinutesArg }})">{{ bl.text(testGenerator.examButtonLabel) }}</button>
@@ -127,23 +131,25 @@
     </select>
     {% elif trackId == 'qudrat' %}
     <select id="tg-qudrat-cbt-select" class="tg-cbt-paper" aria-label="Select Qudrat CBT Pack" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
-      <option value="0">{{ bl.text({"en": "Full Qudrat Quantitative CBT (24 Qs)", "ar": "اختبار القدرات الكمي المحوسب الكامل (24 سؤالًا)"}) }}</option>
-      <option value="1">{{ bl.text({"en": "Quantitative Comparisons CBT (20 Qs)", "ar": "قسم المقارنات الرياضية المحوسب (20 سؤالًا)"}) }}</option>
-      <option value="2">{{ bl.text({"en": "Book 1: Foundations & Algebra (1,313 Qs)", "ar": "الكتاب 1: التأسيس والحساب والجبر (1,313 سؤالًا)"}) }}</option>
-      <option value="3">{{ bl.text({"en": "Book 2: Standard Timed Bank (575 Qs)", "ar": "الكتاب 2: بنك الاختبارات القياسي (575 سؤالًا)"}) }}</option>
-      <option value="4">{{ bl.text({"en": "Book 3: Visual Charts & Graphs (370 Qs)", "ar": "الكتاب 3: الرسوم البيانية والجداول (370 سؤالًا)"}) }}</option>
-      <option value="5">{{ bl.text({"en": "Book 4: Complete Guide & Rules (2,162 Qs)", "ar": "الكتاب 4: الدليل الشامل والقوانين (2,162 سؤالًا)"}) }}</option>
-      <option value="6">{{ bl.text({"en": "Book 5: Mock Exam Models (604 Qs)", "ar": "الكتاب 5: نماذج المحوسب الحديثة (604 أسئلة)"}) }}</option>
-      <option value="7">{{ bl.text({"en": "Book 6: Extended Encyclopedia (2,572 Qs)", "ar": "الكتاب 6: الموسوعة الكاملة الموسّعة (2,572 سؤالًا)"}) }}</option>
-      <option value="8">{{ bl.text({"en": "Book 7: Intensive Final Drill (476 Qs)", "ar": "الكتاب 7: التجميعات المكثفة (476 سؤالًا)"}) }}</option>
+      <option value="0">{{ bl.text({"en": "Qudrat CBT Section (24 Qs · 25 min)", "ar": "قسم القدرات الكمي المحوسب (24 سؤالًا · 25 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "Quantitative Comparisons CBT (20 Qs · 20 min)", "ar": "قسم المقارنات الكمية المحوسب (20 سؤالًا · 20 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "40s/Q CBT Pacing Drill (24 Qs · 16 min)", "ar": "تمرين سرعة المحوسب 40 ث/سؤال (24 سؤالًا · 16 د)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "Book 1: Foundations & Algebra (1,313 Qs)", "ar": "الكتاب 1: التأسيس والحساب والجبر (1,313 سؤالًا)"}) }}</option>
+      <option value="4">{{ bl.text({"en": "Book 2: Standard Timed Bank (575 Qs)", "ar": "الكتاب 2: بنك الاختبارات القياسي (575 سؤالًا)"}) }}</option>
+      <option value="5">{{ bl.text({"en": "Book 3: Visual Charts & Graphs (370 Qs)", "ar": "الكتاب 3: الرسوم البيانية والجداول (370 سؤالًا)"}) }}</option>
+      <option value="6">{{ bl.text({"en": "Book 4: Complete Guide & Rules (2,162 Qs)", "ar": "الكتاب 4: الدليل الشامل والقوانين (2,162 سؤالًا)"}) }}</option>
+      <option value="7">{{ bl.text({"en": "Book 5: Mock Exam Models (604 Qs)", "ar": "الكتاب 5: نماذج المحوسب الحديثة (604 أسئلة)"}) }}</option>
+      <option value="8">{{ bl.text({"en": "Book 6: Extended Encyclopedia (2,572 Qs)", "ar": "الكتاب 6: الموسوعة الكاملة الموسّعة (2,572 سؤالًا)"}) }}</option>
+      <option value="9">{{ bl.text({"en": "Book 7: Intensive Final Drill (476 Qs)", "ar": "الكتاب 7: التجميعات المكثفة (476 سؤالًا)"}) }}</option>
     </select>
     {% elif trackId == 'tahsili' %}
     <select id="tg-tahsili-cbt-select" class="tg-cbt-paper" aria-label="Select Tahsili CBT Pack" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
-      <option value="0">{{ bl.text({"en": "Tahsili SAAT Full CBT Mock (22 Qs)", "ar": "اختبار التحصيلي المحوسب التجريبي (22 سؤالًا)"}) }}</option>
-      <option value="1">{{ bl.text({"en": "Part 1: Logic, Geometry & Algebra (1,427 Qs)", "ar": "الجزء 1: المنطق والهندسة والمصفوفات (1,427 سؤالًا)"}) }}</option>
-      <option value="2">{{ bl.text({"en": "Part 2: Functions, Trig & Calculus (1,322 Qs)", "ar": "الجزء 2: الدوال والتفاضل والتكامل (1,322 سؤالًا)"}) }}</option>
-      <option value="3">{{ bl.text({"en": "Part 3: Complete Timed Exam Papers (400 Qs)", "ar": "الجزء 3: بنوك الاختبارات الكاملة (400 سؤال)"}) }}</option>
-      <option value="4">{{ bl.text({"en": "Part 4: Intensive Final Review (250 Qs)", "ar": "الجزء 4: المراجعة النهائية الشاملة (250 سؤالًا)"}) }}</option>
+      <option value="0">{{ bl.text({"en": "25-Min Qiyas Section Sprint (22 Qs · 25 min)", "ar": "سباق قسم قياس الرسمي (22 سؤالًا · 25 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "ClipSAT Extended Math Drill (50 Qs · 50 min)", "ar": "تدريب ClipSAT الموسّع للرياضيات (50 سؤالًا · 50 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Part 1: Logic, Geometry & Algebra (1,427 Qs)", "ar": "الجزء 1: المنطق والهندسة والمصفوفات (1,427 سؤالًا)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "Part 2: Functions, Trig & Calculus (1,322 Qs)", "ar": "الجزء 2: الدوال والتفاضل والتكامل (1,322 سؤالًا)"}) }}</option>
+      <option value="4">{{ bl.text({"en": "Part 3: Complete Timed Exam Papers (400 Qs)", "ar": "الجزء 3: بنوك الاختبارات الكاملة (400 سؤال)"}) }}</option>
+      <option value="5">{{ bl.text({"en": "Part 4: Intensive Final Review (250 Qs)", "ar": "الجزء 4: المراجعة النهائية الشاملة (250 سؤالًا)"}) }}</option>
     </select>
     {% elif trackId == 'gaten' %}
     <select id="tg-gaten-cbt-select" class="tg-cbt-paper" aria-label="Select GATEN CBT Pack" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
@@ -182,9 +188,9 @@
     </select>
     {% elif trackId == 'act' %}
     <select id="tg-act-cbt-select" class="tg-cbt-paper" aria-label="Select ACT CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
-      <option value="0">{{ bl.text({"en": "ACT® Mathematics — Enhanced CBT (45 Qs · 50 min)", "ar": "ACT® الرياضيات — محاكاة كاملة (45 سؤالًا · 50 د)"}) }}</option>
+      <option value="0">{{ bl.text({"en": "ACT® Mathematics — Enhanced CBT (45 Qs [41 scored + 4 field-test] · 50 min)", "ar": "ACT® الرياضيات — محاكاة كاملة (45 سؤالًا [41 مُحتسبًا + 4 تجريبية] · 50 د)"}) }}</option>
       <option value="1">{{ bl.text({"en": "Prep Book CBT — All 9 Chapters (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فصول (225 سؤالًا)"}) }}</option>
-      <option value="2">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Book 2: 20 Timed 40-Q Drills (800 Qs · 50 min pacing)", "ar": "الكتاب 2: 20 نموذجًا موقّتًا (40 سؤالًا لكل نموذج · 800 سؤال)"}) }}</option>
     </select>
     {% elif trackId == 'act2' %}
     <select id="tg-act2-cbt-select" class="tg-cbt-paper" aria-label="Select ACT 2 Level 1 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
@@ -318,13 +324,13 @@
       <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Papers 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
     </select>
     {% endif %}
-    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"💻 Launch CBT Simulator ↗","ar":"💻 تشغيل محاكي الاختبار ↗"}) }}</button>
+    <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
   </div>
   {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'] %}
   <div class="callout info cs-books-jump-note" style="margin-top:12px">
-    <div class="callout-label">{{ bl.text({"en":"📚 Training Books & Full Paper Packs","ar":"📚 كتب التدريب وحزم الاختبارات الكاملة"}) }}</div>
-    <p>{{ bl.text({"en":"Looking for printable Training &amp; Practice Books? Jump straight to the downloads section below on this page.","ar":"هل تبحث عن كتب التدريب وحزم النماذج للطباعة؟ انتقل مباشرة إلى قسم التنزيلات أدناه في هذه الصفحة."}) }} <a class="btn ghost" style="margin-inline-start:8px" href="#{{ downloadsId or (trackId + '-downloads') }}">{{ bl.text({"en":"View Books & Downloads ↓","ar":"عرض الكتب والتنزيلات ↓"}) }}</a></p>
+    <div class="callout-label">{{ bl.text({"en":"Practice Books &amp; Full Paper Packs","ar":"كتب التدريب وحزم الاختبارات الكاملة"}) }}</div>
+    <p>{{ bl.text({"en":"Looking for printable Practice Books &amp; CBT packs? Jump straight to the downloads section below on this page.","ar":"هل تبحث عن كتب التدريب وحزم النماذج للطباعة؟ انتقل مباشرة إلى قسم التنزيلات أدناه في هذه الصفحة."}) }} <a class="btn ghost" style="margin-inline-start:8px" href="#{{ downloadsId or (trackId + '-downloads') }}">{{ bl.text({"en":"View Books &amp; Downloads ↓","ar":"عرض الكتب والتنزيلات ↓"}) }}</a></p>
   </div>
   {% endif %}
   <div class="tg-out" aria-live="polite"></div>

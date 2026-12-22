@@ -65,7 +65,7 @@ function sanitizeSafeInlineHtml(s){
     i++;
   }
   if(typeof window !== 'undefined' && window.DOMPurify && typeof window.DOMPurify.sanitize === 'function'){
-    out = window.DOMPurify.sanitize(out, { ALLOWED_TAGS: ['br','b','strong','i','em','u','sub','sup','code','p','ul','ol','li','table','thead','tbody','tr','th','td','hr','span'], ALLOWED_ATTR: ['class'] });
+    out = window.DOMPurify.sanitize(out, { ALLOWED_TAGS: ['br','b','strong','i','em','u','sub','sup','code','p','ul','ol','li','table','thead','tbody','tr','th','td','hr','span','bdi'], ALLOWED_ATTR: ['class','dir','role','aria-label'] });
   }
   return out;
 }

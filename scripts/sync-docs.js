@@ -14,7 +14,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
+const { computePlatformManifest } = require('../src/_data/platformManifest');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -30,118 +30,29 @@ const CATEGORY_RULES = [
 ];
 
 function collectRepoMetrics(rootDir = ROOT) {
-  const contentDir = path.join(rootDir, 'content');
-  const bankDir = path.join(rootDir, 'bank-data');
-  const ixDir = path.join(rootDir, 'src', 'scripts', 'ix-data');
-  const wsDir = path.join(rootDir, 'tools', 'worksheet_gen', 'topics');
-  const dlDir = path.join(rootDir, 'public', 'downloads');
-
-  const trackSlugs = fs
-    .readdirSync(contentDir)
-    .filter((d) => fs.statSync(path.join(contentDir, d)).isDirectory())
-    .sort();
-
-  const tracks = [];
-  let totalChapters = 0;
-  let totalPracticeItems = 0;
-
-  for (const slug of trackSlugs) {
-    const metaPath = path.join(contentDir, slug, '_meta.json');
-    const rawMeta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-    const meta = rawMeta.meta || {};
-    const chapters = Array.isArray(rawMeta.chapterOrder) ? rawMeta.chapterOrder : [];
-    totalChapters += chapters.length;
-
-    const psPath = path.join(contentDir, slug, '_practice-set.json');
-    if (fs.existsSync(psPath)) {
-      const ps = JSON.parse(fs.readFileSync(psPath, 'utf8'));
-      totalPracticeItems += Array.isArray(ps.items) ? ps.items.length : 0;
-    }
-
-    const bankPath = path.join(bankDir, `${slug}.json`);
-    let bankItems = 0;
-    let structuredItems = 0;
-    let sprItems = 0;
-    let bilingualBank = false;
-    if (fs.existsSync(bankPath)) {
-      const bank = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
-      const pool = Array.isArray(bank.pool) ? bank.pool : [];
-      bankItems = pool.length;
-      structuredItems = pool.filter((q) => q.type === 'structured' || q.type === 'proof').length;
-      sprItems = pool.filter((q) => q.type === 'spr').length;
-      bilingualBank = pool.length > 0 && pool.every((q) => typeof q.text_ar === 'string' && q.text_ar.length > 0);
-    }
-
-    tracks.push({
-      slug,
-      titleEn: (meta.title && meta.title.en) || slug,
-      titleAr: (meta.title && meta.title.ar) || '',
-      examBoard: meta.examBoard || '',
-      chapters: chapters.length,
-      bankItems,
-      structuredItems,
-      sprItems,
-      bilingualBank
-    });
-  }
-
-  let totalBankItems = 0;
-  let sympyCertCount = 0;
-  let reviewHashCount = 0;
-  for (const f of fs.readdirSync(bankDir).filter((x) => x.endsWith('.json')).sort()) {
-    const bank = JSON.parse(fs.readFileSync(path.join(bankDir, f), 'utf8'));
-    const pool = Array.isArray(bank.pool) ? bank.pool : [];
-    totalBankItems += pool.length;
-    for (const q of pool) {
-      if (q.sympy_cert) sympyCertCount++;
-      else if (q.educator_review_hash) reviewHashCount++;
-    }
-  }
-
-  let totalActivities = 0;
-  if (fs.existsSync(ixDir)) {
-    for (const f of fs.readdirSync(ixDir).filter((x) => x.endsWith('.js')).sort()) {
-      const code = fs.readFileSync(path.join(ixDir, f), 'utf8');
-      const win = {};
-      vm.runInNewContext(code, { window: win });
-      const store = {};
-      for (const fn of win.__ixData || []) fn(store);
-      for (const arr of Object.values(store)) {
-        if (Array.isArray(arr)) totalActivities += arr.length;
-      }
-    }
-  }
-
-  let totalWorksheets = 0;
-  if (fs.existsSync(wsDir)) {
-    for (const d of fs.readdirSync(wsDir).sort()) {
-      const dp = path.join(wsDir, d);
-      if (!fs.statSync(dp).isDirectory()) continue;
-      totalWorksheets += fs.readdirSync(dp).filter((x) => x.endsWith('.json')).length;
-    }
-  }
-
-  let totalPdfs = 0;
-  if (fs.existsSync(dlDir)) {
-    for (const d of fs.readdirSync(dlDir).sort()) {
-      const dp = path.join(dlDir, d);
-      if (!fs.statSync(dp).isDirectory()) continue;
-      totalPdfs += fs.readdirSync(dp).filter((x) => x.endsWith('.pdf')).length;
-    }
-  }
-
+  const pm = computePlatformManifest(rootDir);
   return {
-    trackCount: tracks.length,
-    chapterCount: totalChapters,
-    chapterRoutesCount: totalChapters * 2,
-    totalBankItems,
-    sympyCertCount,
-    reviewHashCount,
-    totalPracticeItems,
-    totalActivities,
-    totalWorksheets,
-    totalPdfs,
-    tracks
+    trackCount: pm.totalTracks,
+    chapterCount: pm.totalChapters,
+    chapterRoutesCount: pm.totalChapterRoutes,
+    totalBankItems: pm.totalBankQuestions,
+    sympyCertCount: pm.sympyCertCount,
+    reviewHashCount: pm.reviewHashCount,
+    totalPracticeItems: pm.totalPracticeItems,
+    totalActivities: pm.totalActivities,
+    totalWorksheets: pm.totalWorksheets,
+    totalPdfs: pm.totalPdfs,
+    tracks: pm.tracksList.map((t) => ({
+      slug: t.slug,
+      titleEn: t.titleEn,
+      titleAr: t.titleAr,
+      examBoard: t.examBoard,
+      chapters: t.chapters,
+      bankItems: t.bankQuestions,
+      structuredItems: t.structuredItems,
+      sprItems: t.sprItems,
+      bilingualBank: t.bilingualBank,
+    })),
   };
 }
 

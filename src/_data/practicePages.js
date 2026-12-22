@@ -15,6 +15,7 @@ const ITEMS_PER_PART = 17;
 
 module.exports = function () {
   const migrated = require('./migratedContent')();
+  const manifest = require('./platformManifest')();
   const pages = [];
 
   for (const trackId of Object.keys(migrated).sort()) {
@@ -25,6 +26,7 @@ module.exports = function () {
     const courseMeta = (track.meta && track.meta.meta) || {};
     const courseTitleEn = stripHtmlAndMath((courseMeta.title && courseMeta.title.en) || trackId.toUpperCase());
     const courseTitleAr = stripHtmlAndMath((courseMeta.title && courseMeta.title.ar) || courseTitleEn);
+    const pSpec = (manifest.tracksById[trackId] && manifest.tracksById[trackId].practiceSetSpec) || null;
     const utils = parseTrackUtilityIds(trackId);
     let totalFc = 0;
     for (const ch of track.chapters) totalFc += countChapterFlashcards(ch);
@@ -57,11 +59,12 @@ module.exports = function () {
         const enSub = pNum === 1 ? `/${trackId}/practice/` : `/${trackId}/practice/part-${pNum}/`;
         const arSub = pNum === 1 ? `/ar/${trackId}/practice/` : `/ar/${trackId}/practice/part-${pNum}/`;
         const cTitle = locale === 'ar' ? courseTitleAr : courseTitleEn;
-        const baseHeadEn = stripHtmlAndMath(track.practiceSet.heading || 'Practice Set');
+        const baseHeadEn = (pSpec && pSpec.titleEn) || stripHtmlAndMath(track.practiceSet.heading || 'Practice Set');
+        const baseHeadAr = (pSpec && pSpec.titleAr) || 'مجموعة تدريبية شاملة';
         const headEn = chunks.length > 1 ? `${baseHeadEn} — Part ${pNum} (Q${partInfo.firstN}–Q${partInfo.lastN})` : baseHeadEn;
         const headAr = chunks.length > 1
-          ? `مجموعة تدريبية — الجزء ${pNum} (الأسئلة ${partInfo.firstN}–${partInfo.lastN})`
-          : 'مجموعة تدريبية شاملة';
+          ? `${baseHeadAr} — الجزء ${pNum} (الأسئلة ${partInfo.firstN}–${partInfo.lastN})`
+          : baseHeadAr;
 
         pages.push({
           trackId,

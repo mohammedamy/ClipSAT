@@ -328,6 +328,9 @@ function _genTestOriginal(btn, optTrackId){
             ? window.CSHintEngine.renderHintWidget(q, 'tg-' + (idx + 1))
             : '';
 
+          var _tgSolMd = typeof window.CSFormatSolutionMarkdown === 'function' ? window.CSFormatSolutionMarkdown(solText) : solText;
+          var _tgSolMath = _isVerbal ? _autoMath(_tgSolMd) : _fmtBi(_autoMath(_tgSolMd));
+          var _tgSolDual = typeof window.CSFormatDualSolution === 'function' ? window.CSFormatDualSolution(_tgSolMath, { trackId: trackId, ar: _useAr }) : _tgSolMath;
           var probHtml='<div class="problem bank-problem" data-qid="'+(idx+1)+'">'
             + '<div class="problem-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px">'
             + '  <div style="display:flex;align-items:center;gap:6px"><span class="pn">'+(idx+1)+'</span>'
@@ -344,7 +347,7 @@ function _genTestOriginal(btn, optTrackId){
             + '</div>'
             + hintHtml
             + '<button type="button" class="sol-toggle" onclick="this.parentElement.classList.toggle(\'open\')"><span class="tw">▸</span> '+(isIBTrack?'Show Official IB Markscheme':(_useAr?'إظهار الحل':'Show solution'))+'</button>'
-            + '<div class="sol"><div class="sol-inner" style="padding:10px 14px;background:var(--paper-2,#f8fafc);color:var(--ink,#0f172a);border-radius:6px;border-inline-start:3px solid var(--indigo,#1e3e70);margin-top:8px;white-space:pre-line"><strong>'+(isIBTrack?'Official IB Markscheme ['+qMarks+' marks]':(_useAr?'الإجابة':'Answer'))+ansLabel+':</strong><br>'+(_isVerbal ? _autoMath(solText) : _fmtBi(_autoMath(solText)))+'</div></div>'
+            + '<div class="sol"><div class="sol-inner" style="padding:10px 14px;background:var(--paper-2,#f8fafc);color:var(--ink,#0f172a);border-radius:6px;border-inline-start:3px solid var(--indigo,#1e3e70);margin-top:8px"><strong>'+(isIBTrack?'Official IB Markscheme ['+qMarks+' marks]':(_useAr?'الإجابة':'Answer'))+ansLabel+':</strong>'+_tgSolDual+'</div></div>'
             + '</div>';
 
           out.insertAdjacentHTML('beforeend', probHtml);

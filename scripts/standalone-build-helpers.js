@@ -222,7 +222,7 @@ function transformModuleSource(name, src) {
 }
 
 function getStandaloneTailScripts(srcDir) {
-  const files = ['offline-worksheet-print.js', 'device-ux.js', 'android-ai-share.js', 'tv-dpad-nav.js', 'lesson-chunk-pager.js'];
+  const files = ['device-ux.js', 'android-ai-share.js', 'tv-dpad-nav.js'];
   const chunks = files.map((fn) => fs.readFileSync(path.join(srcDir, 'scripts', 'standalone', fn), 'utf8'));
   chunks.push(
     '(function(){' +
@@ -241,7 +241,12 @@ function getStandaloneTailScripts(srcDir) {
   return chunks.join('\n');
 }
 
-function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml }) {
+function getStandaloneExtrasTailScripts(srcDir) {
+  const files = ['offline-worksheet-print.js', 'lesson-chunk-pager.js'];
+  return files.map((fn) => fs.readFileSync(path.join(srcDir, 'scripts', 'standalone', fn), 'utf8')).join('\n');
+}
+
+function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml, mockExamHtml, chatPanelHtml }) {
   const removeIds = [
     '#cloud-auth-modal',
     '#teacher-view-modal',
@@ -273,11 +278,11 @@ function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlay
       const aboutBtn =
         '<div class="nav-more-section">' +
         '<button type="button" class="nav-more-item" id="moreAboutPrivacyBtn" onclick="window.openAboutPrivacyModal&&window.openAboutPrivacyModal();window.closeNavMorePanel&&window.closeNavMorePanel()" title="About &amp; Privacy">' +
-        '<span class="nav-more-item-icon">🔒</span>' +
+        '<span class="nav-more-item-icon" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16"><use href="#i-lock"/></svg></span>' +
         '<span class="nav-more-item-text" data-i18n="foot.about">About &amp; Privacy</span>' +
         '</button>' +
         '<a class="nav-more-item" href="/rigor-standard.html" title="Rigor Standard">' +
-        '<span class="nav-more-item-icon">📐</span>' +
+        '<span class="nav-more-item-icon" aria-hidden="true"><svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16"><use href="#i-shield"/></svg></span>' +
         '<span class="nav-more-item-text" data-i18n="foot.rigor">Rigor Standard</span>' +
         '</a>' +
         '</div>';
@@ -307,6 +312,8 @@ function sanitizeShellModals({ modalsHtml, studyChromeHtml, navMoreHtml, overlay
     studyChromeHtml: cleanFrag(studyChromeHtml),
     navMoreHtml: cleanFrag(navMoreHtml, { isNavMore: true }),
     overlaysHtml: cleanFrag(overlaysHtml, { injectAboutModal: true }),
+    mockExamHtml: mockExamHtml ? cleanFrag(mockExamHtml) : '',
+    chatPanelHtml: '',
   };
 }
 
@@ -318,5 +325,6 @@ module.exports = {
   transformModuleSource,
   scrubPolicyLiterals,
   getStandaloneTailScripts,
+  getStandaloneExtrasTailScripts,
   sanitizeShellModals,
 };
