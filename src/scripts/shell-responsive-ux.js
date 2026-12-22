@@ -663,11 +663,17 @@
     btn.dataset.csSetWired = '1';
     function setOpen(open) {
       panel.hidden = !open;
+      panel.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) {
-        var first = panel.querySelector('button, [href]');
-        if (first && first.focus) first.focus({ preventScroll: true });
+        if (window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function') {
+          setTimeout(function () { window.CSTvNav.focusFirstInScope(); }, 30);
+        } else {
+          var first = panel.querySelector('button, [href]');
+          if (first && first.focus) first.focus({ preventScroll: true });
+        }
       }
+      if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     }
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
@@ -854,7 +860,7 @@
 
   function _syncTvRail() {
     var existing = document.getElementById('cs-tv-rail');
-    if (!_isTvPlatform()) {
+    if (window.STANDALONE_ANDROID || !_isTvPlatform()) {
       if (existing) existing.hidden = true;
       return;
     }

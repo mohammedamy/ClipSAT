@@ -89,14 +89,19 @@ html.standalone-android .cs-flag-queue-pill,
 html.standalone-android .cs-voice-btn,
 html.device-mobile #fsb-toggle,
 html.device-mobile #fc-toggle-btn,
-html.device-mobile #fsToggle,
-html.device-mobile #hcToggle,
+html.device-mobile #fsToggle:not(.cs-sp-ctrl),
+html.device-mobile #hcToggle:not(.cs-sp-ctrl),
 html.device-mobile #menuBtn,
 html.device-tablet #fsb-toggle,
 html.device-tablet #fc-toggle-btn,
 html.device-tv #fsb-toggle,
 html.device-tv #fc-toggle-btn {
   display: none !important;
+}
+html.standalone-android #csSettingsPanel .cs-sp-ctrl {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 .cs-mobile-bnav {
   position: fixed;

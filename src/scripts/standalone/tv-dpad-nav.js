@@ -46,6 +46,8 @@
       '#cs-tv-osk.show',
       '#cs-cbt-exit-confirm.show',
       '#cbt-more-menu.show',
+      '#csSettingsPanel:not([hidden])',
+      '#cs-kbd-help-modal[open]',
       '#cs-floating-calc.cs-fcalc-open',
       '#cs-floating-calc[style*="flex"]',
       '#cbt-palette-modal.show',
@@ -868,7 +870,7 @@
       _oskTarget ||
       document.fullscreenElement ||
       document.webkitFullscreenElement ||
-      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #csSettingsPanel:not([hidden]), #cs-kbd-help-modal[open], #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -909,6 +911,27 @@
 
     if (window.CSGamify && window.CSGamify.wbActive && window.CSGamify.toggleWhiteboard) {
       window.CSGamify.toggleWhiteboard();
+      _syncNativeBackIntercept();
+      return true;
+    }
+
+    var kbdDlg = document.getElementById('cs-kbd-help-modal');
+    if (kbdDlg && kbdDlg.open) {
+      if (typeof kbdDlg.close === 'function') kbdDlg.close();
+      else kbdDlg.removeAttribute('open');
+      _syncNativeBackIntercept();
+      return true;
+    }
+
+    var setPnl = document.getElementById('csSettingsPanel');
+    if (setPnl && !setPnl.hidden) {
+      setPnl.hidden = true;
+      setPnl.classList.remove('open');
+      var setBtn = document.getElementById('csSettingsBtn');
+      if (setBtn) {
+        setBtn.setAttribute('aria-expanded', 'false');
+        if (_isTvMode()) _setFocus(setBtn, { noScroll: true });
+      }
       _syncNativeBackIntercept();
       return true;
     }

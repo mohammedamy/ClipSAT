@@ -2439,7 +2439,7 @@
         if (isFRQ) {
           h += '<div class="cbt-frq-select-lbl">Select your verified final analytical result for CBT auto-grading:</div>';
         }
-        var wide2x2Cls = _shouldUseWide2x2Choices(activeChoices) ? ' cbt-choices-grid-2x2' : '';
+        var wide2x2Cls = _shouldUseWide2x2Choices(activeChoices) ? ' cbt-choices-wide-2x2 cbt-choices-grid-2x2' : '';
         h += '<div class="mock-choices-list' + wide2x2Cls + '">';
         activeChoices.forEach(function (c, ci) {
           var letLabel = effLetters[ci] || String.fromCharCode(65 + ci);
@@ -3083,7 +3083,7 @@
     } else if (asset && Array.isArray(asset.choices)) {
       var letters = ['A', 'B', 'C', 'D'];
       var hasTallChoices = asset.choices.some(function (c) { return c && c.h >= 55 && c.w >= 100; });
-      h += '<div class="mock-choices-list cbt-choices-grid-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
+      h += '<div class="mock-choices-list cbt-choices-wide-2x2 cbt-choices-grid-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
       asset.choices.forEach(function (chObj, ci) {
         var letLabel = letters[ci] || String.fromCharCode(65 + ci);
         var isSel = (currentAns === ci);
@@ -4263,7 +4263,7 @@
     // 4-Choice MCQ List
     var choicesList = (itemData.choices || []);
     var choicesArList = (itemData.choices_ar || choicesList);
-    var wideBookCls = _shouldUseWide2x2Choices(lang === 'ar' ? choicesArList : choicesList) ? ' cbt-choices-grid-2x2' : '';
+    var wideBookCls = _shouldUseWide2x2Choices(lang === 'ar' ? choicesArList : choicesList) ? ' cbt-choices-wide-2x2 cbt-choices-grid-2x2' : '';
     var choicesHtml = '<div class="mock-choices-list' + wideBookCls + '" style="margin-top:12px">';
     var bookUseArLetters = Boolean(lang === 'ar' || isArOnly || (document.documentElement && document.documentElement.dir === 'rtl'));
     var bookLetters = bookUseArLetters ? ['أ', 'ب', 'ج', 'د', 'هـ'] : (letters || ['A', 'B', 'C', 'D', 'E']);
@@ -5826,8 +5826,11 @@
     }
     var mainEl = document.querySelector('main');
     if (mainEl) { mainEl.inert = false; mainEl.removeAttribute('inert'); }
-    var hdrEl = document.querySelector('header.site');
-    if (hdrEl) { hdrEl.inert = false; hdrEl.removeAttribute('inert'); }
+    ['#main-content', 'header.site', 'footer.site', '#cs-tv-rail', '.cs-mobile-tabbar', '#cs-mobile-bottom-nav'].forEach(function (sel) {
+      var n = document.querySelector(sel);
+      if (n) { n.inert = false; n.removeAttribute('inert'); n.removeAttribute('aria-hidden'); }
+    });
+    if (typeof window.CSSetBackgroundInert === 'function') window.CSSetBackgroundInert(false);
     _setAndroidCBTMode('off');
     try {
       if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();

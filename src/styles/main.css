@@ -11623,18 +11623,18 @@ body.dark .ch-note-area {
 }
 
 .btn.tg-cbt {
-  background: var(--indigo, #1e3a6e);
+  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
   color: #ffffff !important;
-  border: 1px solid var(--indigo, #1e3a6e);
+  border: 1px solid rgba(255, 255, 255, .22);
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, .14);
-  transition: transform .15s ease, box-shadow .15s ease, background .15s ease
+  box-shadow: 0 4px 12px rgba(124, 58, 237, .32);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease
 }
 
 .btn.tg-cbt:hover {
-  background: #172d57;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, .22);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, .4);
+  filter: brightness(1.08)
 }
 
 .mock-tools-wrap {
@@ -16633,9 +16633,9 @@ body.dark .nav-select optgroup {
   margin-left: 0;
 }
 
-/* Spacer: collapsed — dm-toggle's margin-left:auto does the pushing */
+/* Spacer: flex pushes right-side controls cleanly to the far end in LTR & RTL */
 .nav .spacer {
-  flex: 0 0 0;
+  flex: 1 1 auto;
 }
 
 /* Nav links row — never clip; dropdown is position:fixed so overflow:visible is safe */
@@ -30760,7 +30760,11 @@ body.dark .ix-deck-step.is-active { background: #2563eb !important; border-color
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-  color: var(--ink, #0f172a) !important;
+  color: #f8fafc !important;
+  --ink: #f8fafc !important;
+  --cs-ink: #f8fafc !important;
+  --muted: #cbd5e1 !important;
+  --indigo: #93c5fd !important;
 }
 #mock-exam-overlay table,
 #mock-exam-overlay table.mfig-table,
@@ -30787,7 +30791,7 @@ body.dark .ix-deck-step.is-active { background: #2563eb !important; border-color
 }
 #mock-exam-overlay table caption,
 #mock-exam-overlay .cs-cbt-tbl-cap {
-  color: var(--muted, #475569) !important;
+  color: #e9d5ff !important;
 }
 #mock-exam-overlay table .katex,
 #mock-exam-overlay table .katex *,
@@ -30809,7 +30813,7 @@ body.dark .ix-deck-step.is-active { background: #2563eb !important; border-color
 #mock-exam-overlay .cbt-rev-card .katex *,
 #mock-exam-overlay .mock-choice-text .katex,
 #mock-exam-overlay .mock-choice-text .katex * {
-  color: var(--ink, #0f172a) !important;
+  color: #f8fafc !important;
 }
 /* KaTeX SVGs (\sqrt, stretchy arrows, braces, wide hats) & rule lines inherit crisp light ink */
 #mock-exam-overlay .katex svg {
@@ -31959,458 +31963,91 @@ body.dark .cs-cbt-choice-img,
   }
 }
 
-/* 3. Clean Day / Night / High-Contrast #mock-exam-overlay Theme System (>= 4.5:1 WCAG AA) */
-#mock-exam-overlay {
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --muted: #475569;
-  --paper: #f8fafc;
-  --paper-2: #f1f5f9;
-  --panel: #ffffff;
-  --line: #cbd5e1;
-  --cbt-surface: #ffffff;
-  --cbt-backdrop: #f1f5f9;
-  --cbt-border: #cbd5e1;
-  --cbt-accent: #1e3a6e;
-  --cbt-err: #b91c1c;
-  --cbt-warn: #92400e;
-  color-scheme: light;
-  background: var(--cbt-backdrop) !important;
-  background-image: none !important;
-  color: var(--ink) !important;
-}
-#mock-exam-overlay #mock-exam-header,
-#mock-exam-overlay #mock-exam-footer {
-  background: #ffffff !important;
-  background-image: none !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
-}
-#mock-exam-overlay #mock-exam-title,
-#mock-exam-overlay #mock-exam-timer,
-#mock-exam-overlay .hdr-btn,
-#mock-exam-overlay .mock-hdr-btn,
-#mock-exam-overlay .cbt-flag-btn,
-#mock-exam-overlay .mock-exit-btn,
-#mock-exam-overlay .cbt-nav-btn,
-#mock-exam-overlay .mock-foot-btn,
-#mock-exam-overlay .cbt-tool-btn,
-#mock-exam-overlay .cbt-q-pill {
-  color: #0f172a !important;
-  background: #f8fafc !important;
-  background-image: none !important;
-  border: 1px solid #cbd5e1 !important;
-  text-shadow: none !important;
-  box-shadow: none !important;
-}
-#mock-exam-overlay .hdr-btn:hover,
-#mock-exam-overlay .cbt-flag-btn:hover,
-#mock-exam-overlay .mock-exit-btn:hover,
-#mock-exam-overlay .cbt-nav-btn:hover:not(:disabled),
-#mock-exam-overlay .cbt-q-pill:hover {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
-  border-color: #94a3b8 !important;
-}
-#mock-exam-overlay .cbt-flag-btn.flagged {
-  background: #fef3c7 !important;
-  color: #78350f !important;
-  border-color: #d97706 !important;
-}
-#mock-exam-overlay .cbt-q-pill-count {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
-  border: 1px solid #94a3b8 !important;
-}
-#mock-exam-overlay .cbt-arena-prog-pill {
-  background: #1e293b !important;
-  border: 1px solid #0f172a !important;
-  box-shadow: none !important;
-}
-#mock-exam-overlay .cbt-arena-prog-fill {
-  background: #1d4ed8 !important;
-  box-shadow: none !important;
-}
-#mock-exam-overlay .cbt-arena-prog-txt {
-  color: #ffffff !important;
-  text-shadow: none !important;
-}
-#mock-exam-overlay .cbt-arena-prog-frac,
-#mock-exam-overlay .cbt-remote-legend {
-  color: #334155 !important;
-  opacity: 1 !important;
-}
-#mock-exam-overlay .mock-submit-btn,
-#mock-exam-overlay .cbt-next-btn,
-#mock-exam-overlay .cbt-nav-btn.cbt-nav-primary,
-#mock-exam-overlay #cbt-mode-switch-btn.practice-on {
-  background: #1e3a6e !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border-color: #1e3a6e !important;
-  box-shadow: none !important;
-}
-#mock-exam-overlay .mock-q,
-#mock-exam-overlay .cbt-rev-card,
-#mock-exam-overlay #cbt-results-hero,
-#mock-exam-overlay .cbt-palette-card {
-  background: #ffffff !important;
-  background-image: none !important;
-  color: #0f172a !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
-}
-#mock-exam-overlay .mq-text,
-#mock-exam-overlay .mock-q-text,
-#mock-exam-overlay .mq-text strong,
-#mock-exam-overlay .mq-text b,
-#mock-exam-overlay .cbt-rev-title,
-#mock-exam-overlay .cbt-rev-qnum,
-#mock-exam-overlay .cbt-book-qnum,
-#mock-exam-overlay .cbt-qc-col-val {
-  color: #0f172a !important;
-}
-#mock-exam-overlay .cbt-rev-sub,
-#mock-exam-overlay .cbt-rev-dom,
-#mock-exam-overlay .cbt-book-code,
-#mock-exam-overlay .cbt-comp-sub,
-#mock-exam-overlay .cbt-loading-sub {
-  color: #475569 !important;
-}
-#mock-exam-overlay .cbt-book-pill {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
-  color: #1e3a8a;
-}
-#mock-exam-overlay .cbt-book-pill.is-sec {
-  background: #f0f9ff;
-  border-color: #bae6fd;
-  color: #075985;
-}
-#mock-exam-overlay .cbt-err-title { color: #b91c1c !important; }
-#mock-exam-overlay .cbt-warn-inline { color: #92400e !important; }
-#mock-exam-overlay .mock-choice-row {
-  background: #ffffff !important;
-  background-image: none !important;
-  color: #0f172a !important;
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
-}
-#mock-exam-overlay .mock-choice-row:hover {
-  background: #f8fafc !important;
-  border-color: #1e3a6e !important;
-}
-#mock-exam-overlay .mock-choice-let {
-  background: #f1f5f9 !important;
-  background-image: none !important;
-  color: #0f172a !important;
-  border: 1.5px solid #94a3b8 !important;
-  box-shadow: none !important;
-}
-#mock-exam-overlay .mock-choice-row,
-#mock-exam-overlay .mock-choice-text,
-#mock-exam-overlay .mock-choice-text .katex,
-#mock-exam-overlay .mock-choice-text *:not(svg):not(svg *):not(.cs-cbt-choice-img) {
-  color: #0f172a !important;
-}
-#mock-exam-overlay .mock-choice-row.is-selected {
-  background: #eff6ff !important;
-  background-image: none !important;
-  border-color: #1d4ed8 !important;
-  color: #0f172a !important;
-  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.28) !important;
-}
-#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-let {
-  background: #1d4ed8 !important;
-  border-color: #1d4ed8 !important;
-  color: #ffffff !important;
-}
-#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text,
-#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text .katex,
-#mock-exam-overlay .mock-choice-row.is-selected .mock-choice-text *:not(svg):not(svg *):not(.cs-cbt-choice-img) {
-  color: #0f172a !important;
-}
-#mock-exam-overlay .mock-choice-row.cbt-choice-correct,
-#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct {
-  background: #ecfdf5 !important;
-  background-image: none !important;
-  border-color: #047857 !important;
-  color: #064e3b !important;
-}
-#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text,
-#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex,
-#mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex * {
-  color: #064e3b !important;
-}
-#mock-exam-overlay .mock-choice-row.cbt-choice-wrong,
-#mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong {
-  background: #fef2f2 !important;
-  background-image: none !important;
-  border-color: #b91c1c !important;
-  color: #7f1d1d !important;
-}
-#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text,
-#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex,
-#mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex * {
-  color: #7f1d1d !important;
-}
-#mock-exam-overlay .mock-q-figure table,
-#mock-exam-overlay .mq-text table,
-#mock-exam-overlay table.cs-cbt-tbl,
-#mock-exam-overlay table.exam-table,
-#mock-exam-overlay table.mfig-table {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-#mock-exam-overlay table th {
-  background: #f1f5f9 !important;
-  background-image: none !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-#mock-exam-overlay table td {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #e2e8f0 !important;
-}
-#mock-exam-overlay table tbody tr:nth-child(even) td {
-  background: #f8fafc !important;
-}
-#mock-exam-overlay .mock-res-feedback.is-ok {
-  background: #ecfdf5 !important; border-color: #059669 !important; color: #064e3b !important;
-}
-#mock-exam-overlay .mock-res-feedback.is-bad {
-  background: #fef2f2 !important; border-color: #dc2626 !important; color: #7f1d1d !important;
-}
-#mock-exam-overlay .mock-res-feedback.is-info {
-  background: #eff6ff !important; border-color: #2563eb !important; color: #1e3a8a !important;
-}
-#mock-exam-overlay .mock-res-feedback.is-warn {
-  background: #fffbeb !important; border-color: #d97706 !important; color: #78350f !important;
-}
-#mock-exam-overlay .mock-res-expl,
-#mock-exam-overlay .mock-res-expl-card {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border-top-color: #cbd5e1 !important;
-}
-#mock-exam-overlay .mock-q-figure,
-#mock-exam-overlay .mq-fig {
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
-}
-#mock-exam-overlay .mock-qc-box,
-#mock-exam-overlay .cbt-rev-row,
-#mock-exam-overlay .cs-book-rule-box {
-  background: #f8fafc !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-
-/* Night Mode (#mock-exam-overlay under body.dark) */
-body.dark #mock-exam-overlay {
+/* 3. Vibrant Kahoot-Style Cosmic Arena CBT + WCAG AA Contrast Polish (Day & Dark) */
+body:not(.hc) #mock-exam-overlay {
   --ink: #f8fafc;
   --ink-2: #e2e8f0;
   --muted: #cbd5e1;
-  --paper: #0b1120;
-  --paper-2: #161f33;
-  --panel: #111827;
-  --line: #334155;
-  --cbt-surface: #111827;
-  --cbt-backdrop: #0b1120;
-  --cbt-border: #334155;
+  --paper: #1e0942;
+  --paper-2: #280e56;
+  --panel: #240b4e;
+  --line: rgba(192, 132, 252, 0.35);
+  --cbt-surface: #240b4e;
+  --cbt-backdrop: #1c063b;
+  --cbt-border: rgba(192, 132, 252, 0.42);
+  --cbt-accent: #fde047;
   --cbt-err: #fca5a5;
   --cbt-warn: #fde68a;
-  color-scheme: dark;
-  background: #0b1120 !important;
-  color: #f8fafc !important;
 }
-body.dark #mock-exam-overlay #mock-exam-header,
-body.dark #mock-exam-overlay #mock-exam-footer,
-body.dark #mock-exam-overlay .mock-q,
-body.dark #mock-exam-overlay .cbt-rev-card,
-body.dark #mock-exam-overlay #cbt-results-hero,
-body.dark #mock-exam-overlay .cbt-palette-card {
-  background: #111827 !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="0"] .mock-choice-let {
+  background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+  color: #ffffff;
 }
-body.dark #mock-exam-overlay #mock-exam-title,
-body.dark #mock-exam-overlay #mock-exam-timer,
-body.dark #mock-exam-overlay .hdr-btn,
-body.dark #mock-exam-overlay .mock-hdr-btn,
-body.dark #mock-exam-overlay .cbt-flag-btn,
-body.dark #mock-exam-overlay .mock-exit-btn,
-body.dark #mock-exam-overlay .cbt-nav-btn,
-body.dark #mock-exam-overlay .mock-foot-btn,
-body.dark #mock-exam-overlay .cbt-tool-btn,
-body.dark #mock-exam-overlay .cbt-q-pill {
-  background: #1e293b !important;
-  background-image: none !important;
-  color: #f8fafc !important;
-  border-color: #475569 !important;
-  text-shadow: none !important;
+body:not(.hc) #mock-exam-overlay .cbt-arena-prog-fill {
+  background: linear-gradient(90deg, #be185d 0%, #9333ea 100%);
 }
-body.dark #mock-exam-overlay .hdr-btn:hover,
-body.dark #mock-exam-overlay .cbt-flag-btn:hover,
-body.dark #mock-exam-overlay .mock-exit-btn:hover,
-body.dark #mock-exam-overlay .cbt-nav-btn:hover:not(:disabled),
-body.dark #mock-exam-overlay .cbt-q-pill:hover {
-  background: #334155 !important;
-  color: #ffffff !important;
-  border-color: #64748b !important;
+body:not(.hc) #mock-exam-overlay .cbt-q-counter {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #fde047;
 }
-body.dark #mock-exam-overlay .cbt-flag-btn.flagged {
-  background: #451a03 !important;
-  color: #fef3c7 !important;
-  border-color: #f59e0b !important;
+body:not(.hc) #mock-exam-overlay .cbt-domain-pill,
+body:not(.hc) #mock-exam-overlay .cbt-book-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #3b1775;
+  border: 1px solid rgba(216, 180, 254, 0.55);
+  color: #f8fafc;
 }
-body.dark #mock-exam-overlay .cbt-q-pill-count {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-  border-color: #475569 !important;
+body:not(.hc) #mock-exam-overlay .cbt-book-pill.is-sec {
+  background: #164e63;
+  border-color: rgba(103, 232, 249, 0.55);
+  color: #ecfeff;
 }
-body.dark #mock-exam-overlay .cbt-arena-prog-pill {
-  background: #1e293b !important;
-  border-color: #475569 !important;
-}
-body.dark #mock-exam-overlay .cbt-arena-prog-fill {
-  background: #1d4ed8 !important;
-}
-body.dark #mock-exam-overlay .cbt-arena-prog-txt {
-  color: #ffffff !important;
-}
-body.dark #mock-exam-overlay .cbt-arena-prog-frac,
-body.dark #mock-exam-overlay .cbt-remote-legend {
-  color: #e2e8f0 !important;
-  opacity: 1 !important;
-}
-body.dark #mock-exam-overlay .mock-submit-btn,
-body.dark #mock-exam-overlay .cbt-next-btn,
-body.dark #mock-exam-overlay .cbt-nav-btn.cbt-nav-primary,
-body.dark #mock-exam-overlay #cbt-mode-switch-btn.practice-on {
-  background: #1d4ed8 !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border-color: #3b82f6 !important;
-}
-body.dark #mock-exam-overlay .mq-text,
-body.dark #mock-exam-overlay .mock-q-text,
-body.dark #mock-exam-overlay .mq-text strong,
-body.dark #mock-exam-overlay .mq-text b,
-body.dark #mock-exam-overlay .cbt-rev-title,
-body.dark #mock-exam-overlay .cbt-rev-qnum,
-body.dark #mock-exam-overlay .cbt-book-qnum,
-body.dark #mock-exam-overlay .cbt-qc-col-val {
-  color: #f8fafc !important;
-}
-body.dark #mock-exam-overlay .cbt-rev-sub,
-body.dark #mock-exam-overlay .cbt-rev-dom,
-body.dark #mock-exam-overlay .cbt-book-code,
-body.dark #mock-exam-overlay .cbt-comp-sub,
-body.dark #mock-exam-overlay .cbt-loading-sub {
-  color: #cbd5e1 !important;
-}
-body.dark #mock-exam-overlay .cbt-book-pill {
-  background: #1e293b;
-  border-color: #475569;
+body:not(.hc) #mock-exam-overlay .cbt-rev-sub,
+body:not(.hc) #mock-exam-overlay .cbt-rev-dom,
+body:not(.hc) #mock-exam-overlay .cbt-book-code,
+body:not(.hc) #mock-exam-overlay .cbt-comp-sub,
+body:not(.hc) #mock-exam-overlay .cbt-loading-sub {
   color: #e2e8f0;
 }
-body.dark #mock-exam-overlay .cbt-err-title { color: #fca5a5 !important; }
-body.dark #mock-exam-overlay .cbt-warn-inline { color: #fde68a !important; }
-body.dark #mock-exam-overlay .mock-choice-row {
-  background: #161f33 !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
+body:not(.hc) #mock-exam-overlay .cbt-err-title { color: #fca5a5 !important; }
+body:not(.hc) #mock-exam-overlay .cbt-warn-inline { color: #fde68a !important; }
+body:not(.hc) #mock-exam-overlay .cs-sol-tier {
+  border-color: rgba(192, 132, 252, 0.4);
 }
-body.dark #mock-exam-overlay .mock-choice-row:hover {
-  background: #1e293b !important;
-  border-color: #60a5fa !important;
+body:not(.hc) #mock-exam-overlay .cs-sol-strategy {
+  background: rgba(120, 53, 15, 0.34);
+  border-inline-start-color: #fde047;
 }
-body.dark #mock-exam-overlay .mock-choice-let {
-  background: #0f172a !important;
-  border-color: #64748b !important;
-  color: #f8fafc !important;
+body:not(.hc) #mock-exam-overlay .cs-sol-derivation {
+  background: #1b073b;
+  border-inline-start-color: #38bdf8;
 }
-body.dark #mock-exam-overlay .mock-choice-row,
-body.dark #mock-exam-overlay .mock-choice-text,
-body.dark #mock-exam-overlay .mock-choice-text .katex,
-body.dark #mock-exam-overlay .mock-choice-text *:not(svg):not(svg *):not(.cs-cbt-choice-img) {
-  color: #f8fafc !important;
+body:not(.hc) #mock-exam-overlay .cs-sol-tier-hd,
+body:not(.hc) #mock-exam-overlay .cs-sol-deriv-body {
+  color: #f8fafc;
 }
-body.dark #mock-exam-overlay .mock-choice-row.is-selected {
-  background: #172554 !important;
-  border-color: #60a5fa !important;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35) !important;
+body:not(.hc) #mock-exam-overlay .cs-sol-strat-text {
+  color: #fef3c7;
 }
-body.dark #mock-exam-overlay .mock-choice-row.is-selected .mock-choice-let {
-  background: #3b82f6 !important;
-  border-color: #60a5fa !important;
-  color: #ffffff !important;
+body:not(.hc) #mock-exam-overlay .cs-sol-pill,
+body:not(.hc) #mock-exam-overlay .cs-ms-tag {
+  background: rgba(168, 85, 247, 0.32);
+  color: #f3e8ff;
 }
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-correct,
-body.dark #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-correct {
-  background: #064e3b !important;
-  border-color: #34d399 !important;
-  color: #ecfdf5 !important;
+body:not(.hc) #mock-exam-overlay .cbt-remote-legend {
+  color: #e2e8f0;
+  opacity: 0.95;
 }
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text,
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex,
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-correct .mock-choice-text .katex * {
-  color: #ecfdf5 !important;
-}
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-wrong,
-body.dark #mock-exam-overlay .mock-choice-row.is-selected.cbt-choice-wrong {
-  background: #7f1d1d !important;
-  border-color: #f87171 !important;
-  color: #fee2e2 !important;
-}
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text,
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex,
-body.dark #mock-exam-overlay .mock-choice-row.cbt-choice-wrong .mock-choice-text .katex * {
-  color: #fee2e2 !important;
-}
-body.dark #mock-exam-overlay table,
-body.dark #mock-exam-overlay table td {
-  background: #111827 !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
-}
-body.dark #mock-exam-overlay table th {
-  background: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #475569 !important;
-}
-body.dark #mock-exam-overlay table tbody tr:nth-child(even) td {
-  background: #161f33 !important;
-}
-body.dark #mock-exam-overlay .mock-res-feedback.is-ok {
-  background: #064e3b !important; border-color: #34d399 !important; color: #ecfdf5 !important;
-}
-body.dark #mock-exam-overlay .mock-res-feedback.is-bad {
-  background: #7f1d1d !important; border-color: #f87171 !important; color: #fee2e2 !important;
-}
-body.dark #mock-exam-overlay .mock-res-feedback.is-info {
-  background: #172554 !important; border-color: #60a5fa !important; color: #dbeafe !important;
-}
-body.dark #mock-exam-overlay .mock-res-feedback.is-warn {
-  background: #451a03 !important; border-color: #fbbf24 !important; color: #fef3c7 !important;
-}
-body.dark #mock-exam-overlay .mock-res-expl,
-body.dark #mock-exam-overlay .mock-res-expl-card,
-body.dark #mock-exam-overlay .mock-qc-box,
-body.dark #mock-exam-overlay .cbt-rev-row,
-body.dark #mock-exam-overlay .cs-book-rule-box {
-  background: #161f33 !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
+body.hc:not(.dark) #mock-exam-overlay .cbt-q-counter { color: #000000 !important; }
+body.hc:not(.dark) #mock-exam-overlay .cbt-domain-pill,
+body.hc:not(.dark) #mock-exam-overlay .cbt-book-pill {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
 }
 
 /* High-Contrast Mode (Light HC & Dark HC) — >= 10:1 AAA contrast */
@@ -32460,6 +32097,30 @@ body.hc:not(.dark) #mock-exam-overlay .cbt-arena-prog-pill {
 }
 body.hc:not(.dark) #mock-exam-overlay .cbt-arena-prog-fill {
   background: #1e3a8a !important;
+}
+body.hc:not(.dark) #mock-exam-overlay .mq-text,
+body.hc:not(.dark) #mock-exam-overlay .mock-q-text,
+body.hc:not(.dark) #mock-exam-overlay .mock-choice-text,
+body.hc:not(.dark) #mock-exam-overlay .mock-choice-text *:not(svg):not(svg *):not(.cs-cbt-choice-img),
+body.hc:not(.dark) #mock-exam-overlay .katex,
+body.hc:not(.dark) #mock-exam-overlay .katex *,
+body.hc:not(.dark) #mock-exam-overlay table caption,
+body.hc:not(.dark) #mock-exam-overlay .cs-cbt-tbl-cap,
+body.hc:not(.dark) #mock-exam-overlay table th,
+body.hc:not(.dark) #mock-exam-overlay table td {
+  color: #000000 !important;
+}
+body.hc:not(.dark) #mock-exam-overlay table th,
+body.hc:not(.dark) #mock-exam-overlay table td {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #000000 !important;
+}
+body.hc:not(.dark) #mock-exam-overlay .mock-choice-let {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
 }
 body.hc:not(.dark) #mock-exam-overlay .mock-choice-row.is-selected {
   background: #000000 !important;
@@ -32680,11 +32341,14 @@ header.site .nav {
   padding-block: 6px;
   gap: 8px;
 }
-.cs-header-quiz-btn {
-  display: inline-flex;
+.cs-header-quiz-btn,
+header.site .nav #headerQuizBtn.cs-header-quiz-btn {
+  display: inline-flex !important;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  width: auto !important;
+  min-width: 44px;
+  padding: 6px 12px !important;
   font-size: 0.84rem;
   font-weight: 650;
   white-space: nowrap;
@@ -32733,15 +32397,33 @@ header.site .nav {
   font-size: 0.86rem;
   font-weight: 600;
 }
-.cs-sp-ctrl {
+.cs-sp-ctrl,
+#csSettingsPanel #dmToggle,
+#csSettingsPanel #fsToggle,
+#csSettingsPanel #hcToggle,
+#csSettingsPanel #i18n-toggle-btn {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto !important;
   min-width: 44px;
-  min-height: 36px;
-  display: inline-flex;
+  min-height: 40px;
+  padding-inline: 10px;
   align-items: center;
   justify-content: center;
   gap: 5px;
 }
 .cs-sp-lang { padding-inline: 10px; font-size: 0.82rem; font-weight: 700; }
+html.device-mobile #csSettingsPanel #csKbdHelpBtn,
+html.device-mobile #csSettingsPanel .cs-sp-divider {
+  display: none !important;
+}
+@media (pointer: coarse) and (max-width: 768px) {
+  #csSettingsPanel #csKbdHelpBtn,
+  #csSettingsPanel .cs-sp-divider {
+    display: none !important;
+  }
+}
 .cs-sp-divider { height: 1px; background: var(--line, #e2e8f0); margin: 2px 0; }
 .cs-sp-kbd-btn {
   display: flex;
@@ -32874,28 +32556,20 @@ header.site .nav {
 }
 .ex-live-hud.is-visible { opacity: 1; }
 
-/* CBT Theme-Scoped Question Counter & Domain Pill (replaces hardcoded hex) */
-#mock-exam-overlay .cbt-q-counter {
-  font-weight: 800;
-  font-size: 0.92rem;
-  color: var(--cbt-accent, #1e3a6e);
-}
-body.dark #mock-exam-overlay .cbt-q-counter { color: #fde047; }
-#mock-exam-overlay .cbt-domain-pill {
-  font-size: 0.74rem;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-weight: 700;
-  background: var(--cbt-surface-2, #eef2ff);
-  border: 1px solid var(--cbt-border, #c7d2fe);
-  color: var(--cbt-ink, #1e293b);
-}
-
-/* Mobile Phone (320px–768px): 52px Header, No Duplicate AI FAB, >=44px Tap Targets, Docked Math Keyboard */
+/* Mobile Phone (320px–768px): 52px Header, Safe Settings Panel, No Duplicate AI FAB, >=44px Tap Targets, Docked Math Keyboard */
 @media (max-width: 768px) {
   html, body { overflow-x: clip; max-width: 100vw; }
   header.site .nav { min-height: 52px; padding-block: 4px; gap: 6px; }
+  header.site .nav #headerQuizBtn.cs-header-quiz-btn { width: 44px !important; padding-inline: 0 !important; justify-content: center; }
   .cs-header-quiz-btn .cs-hq-lbl { display: none; }
+  #csSettingsPanel {
+    position: fixed !important;
+    top: calc(56px + var(--safe-top, 0px)) !important;
+    inset-inline: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    z-index: 99800 !important;
+  }
   .cs-search-kbd { display: none; }
   #chatFab { display: none !important; }
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
@@ -32967,24 +32641,20 @@ body.dark #mock-exam-overlay .cbt-q-counter { color: #fde047; }
   }
 }
 
-/* Smart TV / Google TV (1920x1080 · data-platform="tv" & .device-tv): 10-Foot Leanback + D-Pad Rail */
+/* Smart TV / Google TV Web Mode (1920x1080 · data-platform="tv" on Web ONLY; Android TV uses standalone-devices.css + #cs-tv-top-tools) */
 .cs-tv-rail { display: none; }
-html[data-platform="tv"],
-html.device-tv {
+html[data-platform="tv"]:not(.standalone-android) {
   font-size: 21px;
 }
-html[data-platform="tv"] body,
-html.device-tv body {
+html[data-platform="tv"]:not(.standalone-android) body {
   font-size: 1rem;
   line-height: 1.65;
   padding-inline-start: calc(108px + 48px);
   padding-inline-end: 48px;
   padding-block: 27px;
 }
-html[data-platform="tv"] .katex,
-html.device-tv .katex { font-size: 1.08em; }
-html[data-platform="tv"] .cs-tv-rail,
-html.device-tv .cs-tv-rail {
+html[data-platform="tv"]:not(.standalone-android) .katex { font-size: 1.08em; }
+html[data-platform="tv"]:not(.standalone-android) .cs-tv-rail {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -33002,10 +32672,8 @@ html.device-tv .cs-tv-rail {
   justify-content: flex-start;
   align-items: stretch;
 }
-html[data-platform="tv"] .cs-tv-rail[hidden],
-html.device-tv .cs-tv-rail[hidden] { display: none; }
-html[data-platform="tv"] .cs-tv-rail-btn,
-html.device-tv .cs-tv-rail-btn {
+html[data-platform="tv"]:not(.standalone-android) .cs-tv-rail[hidden] { display: none; }
+html[data-platform="tv"]:not(.standalone-android) .cs-tv-rail-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -33022,29 +32690,23 @@ html.device-tv .cs-tv-rail-btn {
   text-align: center;
   cursor: pointer;
 }
-html[data-platform="tv"] .cs-tv-rail-btn:hover,
-html[data-platform="tv"] .cs-tv-rail-btn:focus-visible,
-html.device-tv .cs-tv-rail-btn:hover,
-html.device-tv .cs-tv-rail-btn:focus-visible {
+html[data-platform="tv"]:not(.standalone-android) .cs-tv-rail-btn:hover,
+html[data-platform="tv"]:not(.standalone-android) .cs-tv-rail-btn:focus-visible {
   background: var(--paper-2, #eef2ff);
   color: var(--brand, #1e3a6e);
 }
-html[data-platform="tv"] :focus-visible,
-html.device-tv :focus-visible {
+html[data-platform="tv"]:not(.standalone-android) :focus-visible {
   outline: 3px solid #f59e0b !important;
   outline-offset: 4px !important;
   box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.26) !important;
 }
-html[data-platform="tv"] header.site .nav-links,
-html[data-platform="tv"] .cs-mobile-bnav,
-html[data-platform="tv"] #chatFab,
-html.device-tv .cs-mobile-bnav {
+html[data-platform="tv"]:not(.standalone-android) header.site .nav-links,
+html[data-platform="tv"]:not(.standalone-android) .cs-mobile-bnav,
+html[data-platform="tv"]:not(.standalone-android) #chatFab {
   display: none !important;
 }
-html[data-platform="tv"] button,
-html[data-platform="tv"] .btn,
-html.device-tv button,
-html.device-tv .btn {
+html[data-platform="tv"]:not(.standalone-android) button,
+html[data-platform="tv"]:not(.standalone-android) .btn {
   min-height: 52px;
 }
 
