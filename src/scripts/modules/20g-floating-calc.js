@@ -62,6 +62,21 @@
            (document.body && document.body.classList.contains('dark'));
   }
 
+  function _isArCalc(){
+    if(typeof document !== 'undefined' && document.documentElement){
+      var dl = String(document.documentElement.lang || '').toLowerCase();
+      if(dl === 'ar' || dl.indexOf('ar-') === 0) return true;
+      if(dl === 'en' || dl.indexOf('en-') === 0) return false;
+    }
+    if(typeof window !== 'undefined' && window.CLIPSAT_LOCALE){
+      return window.CLIPSAT_LOCALE === 'ar';
+    }
+    if(typeof window !== 'undefined' && window.i18n && typeof window.i18n.getLocale === 'function'){
+      return window.i18n.getLocale() === 'ar';
+    }
+    return false;
+  }
+
   var _calcEl = null;
   var _activeMode = 'scientific';
   var _isDocked = false;
@@ -96,75 +111,95 @@
       'html.device-tv #cs-fcalc-dock-btn,html.device-tv #cs-fcalc-max-btn,html.device-tv #cs-fcalc-min-btn,html.device-mobile #cs-fcalc-max-btn,html.device-mobile #cs-fcalc-min-btn{display:none!important;}',
       '#cs-fcalc-body{flex:1 1 0;min-height:0;position:relative;background:transparent;width:100%;overflow:hidden;display:flex;flex-direction:column;}',
       '#cs-fcalc-api-box{position:relative;width:100%;height:100%;min-height:0;display:none;flex:1 1 0;}',
-      '.cs-sc-wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 10px 10px;gap:7px;box-sizing:border-box;background:#f8fafc;color:#0f172a;overflow:hidden;}',
+      '.cs-sc-wrap{display:flex;flex-direction:column;width:100%;height:100%;padding:8px 10px 10px;gap:8px;box-sizing:border-box;background:#f8fafc;color:#0f172a;overflow:hidden;}',
       '#cs-floating-calc.is-dark .cs-sc-wrap,.cs-sc-wrap.is-dark{background:#0f172a;color:#f8fafc;}',
-      '.cs-sc-main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:7px;}',
-      '.cs-sc-left{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}',
-      '.cs-sc-right{flex:1 1 0;min-height:0;display:flex;flex-direction:column;}',
+      '.cs-sc-screen{flex:1 1 0;min-height:190px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 0 2px 6px rgba(15,23,42,.07);}',
+      '#cs-floating-calc.is-dark .cs-sc-screen,.cs-sc-wrap.is-dark .cs-sc-screen{background:#070d1a;border-color:#334155;box-shadow:inset 0 3px 10px rgba(0,0,0,.55);}',
+      '.cs-sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid rgba(148,163,184,.2);font-size:.74rem;font-weight:700;color:#475569;flex-shrink:0;background:rgba(241,245,249,.65);}',
+      '#cs-floating-calc.is-dark .cs-sc-meta,.cs-sc-wrap.is-dark .cs-sc-meta{color:#94a3b8;background:rgba(15,23,42,.72);border-color:rgba(71,85,105,.45);}',
+      '.cs-sc-meta-group{display:inline-flex;align-items:center;gap:6px;min-width:0;}',
+      '.cs-sc-ans-btn{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:6px;padding:2px 8px;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;}',
+      '#cs-floating-calc.is-dark .cs-sc-ans-btn,.cs-sc-wrap.is-dark .cs-sc-ans-btn{background:#162238;border-color:#334155;color:#e2e8f0;}',
+      '.cs-sc-ans-btn:hover{border-color:#0284c7;color:#0284c7;}',
+      '.cs-sc-mode-lbl{font-size:.72rem;font-weight:800;color:#0369a1;background:rgba(2,132,199,.1);padding:2px 8px;border-radius:999px;white-space:nowrap;}',
+      '#cs-floating-calc.is-dark .cs-sc-mode-lbl,.cs-sc-wrap.is-dark .cs-sc-mode-lbl{color:#38bdf8;background:rgba(56,189,248,.14);}',
+      '.cs-sc-tape-clr{border:none;background:transparent;color:#94a3b8;font-size:.72rem;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:6px;white-space:nowrap;}',
+      '.cs-sc-tape-clr:hover{color:#dc2626;background:rgba(239,68,68,.1);}',
+      '.cs-sc-tape{flex:1 1 0;min-height:48px;overflow-y:auto;padding:6px 10px;display:flex;flex-direction:column;gap:4px;}',
+      '.cs-sc-tape-empty{margin:auto 0;font-size:.8rem;color:#94a3b8;text-align:center;padding:8px 6px;user-select:none;}',
+      '.cs-sc-hrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:rgba(148,163,184,.08);color:inherit;padding:6px 10px;border-radius:8px;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;text-align:left;direction:ltr;flex-shrink:0;}',
+      '#cs-floating-calc.is-dark .cs-sc-hrow,.cs-sc-wrap.is-dark .cs-sc-hrow{background:rgba(30,41,59,.55);}',
+      '.cs-sc-hrow:hover{border-color:#0284c7;background:rgba(2,132,199,.12);}',
+      '.cs-sc-hrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;}',
+      '.cs-sc-hrow strong{color:#0284c7;white-space:nowrap;flex-shrink:0;}',
+      '#cs-floating-calc.is-dark .cs-sc-hrow strong,.cs-sc-wrap.is-dark .cs-sc-hrow strong{color:#38bdf8;}',
+      '.cs-sc-current{flex-shrink:0;padding:8px 12px 10px;border-top:1px dashed rgba(148,163,184,.28);display:flex;flex-direction:column;gap:4px;background:rgba(248,250,252,.55);}',
+      '#cs-floating-calc.is-dark .cs-sc-current,.cs-sc-wrap.is-dark .cs-sc-current{background:rgba(15,23,42,.45);border-color:rgba(71,85,105,.45);}',
+      '.cs-sc-expr{width:100%;border:none;background:transparent;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(1.15rem,2vw,1.46rem);font-weight:700;line-height:1.32;text-align:right;outline:none;padding:2px 0;min-height:52px;max-height:112px;resize:none;overflow-y:auto;box-sizing:border-box;direction:ltr;}',
+      '#cs-floating-calc.is-dark .cs-sc-expr,.cs-sc-wrap.is-dark .cs-sc-expr{color:#f1f5f9;}',
+      '.cs-sc-res-row{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;flex-wrap:wrap;direction:ltr;}',
+      '.cs-sc-alt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;font-weight:700;padding:2px 9px;border-radius:7px;background:rgba(2,132,199,.12);color:#0369a1;white-space:nowrap;}',
+      '#cs-floating-calc.is-dark .cs-sc-alt,.cs-sc-wrap.is-dark .cs-sc-alt{background:rgba(56,189,248,.16);color:#7dd3fc;}',
+      '.cs-sc-alt[hidden]{display:none!important;}',
+      '.cs-sc-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(1.7rem,3.2vw,2.32rem);font-weight:800;text-align:right;color:#0369a1;line-height:1.15;min-height:34px;max-width:100%;overflow-x:auto;white-space:nowrap;}',
+      '#cs-floating-calc.is-dark .cs-sc-res,.cs-sc-wrap.is-dark .cs-sc-res{color:#38bdf8;}',
+      '.cs-sc-res.is-dim{opacity:.55;font-size:clamp(1.25rem,2.4vw,1.55rem);}',
       '.cs-sc-bar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}',
       '.cs-sc-bar::-webkit-scrollbar{display:none;}',
-      '.cs-sc-pill{border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;border-radius:8px;padding:4px 9px;min-height:32px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;}',
+      '.cs-sc-pill{border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;border-radius:8px;padding:4px 10px;min-height:32px;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;}',
       '#cs-floating-calc.is-dark .cs-sc-pill,.cs-sc-wrap.is-dark .cs-sc-pill{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
       '.cs-sc-pill.is-on{background:#0284c7;border-color:#0284c7;color:#ffffff;}',
       '#cs-floating-calc.is-dark .cs-sc-pill.is-on,.cs-sc-wrap.is-dark .cs-sc-pill.is-on{background:#0ea5e9;border-color:#38bdf8;color:#041827;}',
       '.cs-sc-pill.is-insert{margin-inline-start:auto;background:#059669;border-color:#059669;color:#ffffff;}',
       '#cs-floating-calc.is-dark .cs-sc-pill.is-insert,.cs-sc-wrap.is-dark .cs-sc-pill.is-insert{background:#10b981;border-color:#34d399;color:#022c22;}',
-      '.cs-sc-display{background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(15,23,42,.06);}',
-      '#cs-floating-calc.is-dark .cs-sc-display,.cs-sc-wrap.is-dark .cs-sc-display{background:#070d1a;border-color:#334155;box-shadow:inset 0 2px 6px rgba(0,0,0,.45);}',
-      '.cs-sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:700;color:#64748b;}',
-      '#cs-floating-calc.is-dark .cs-sc-meta,.cs-sc-wrap.is-dark .cs-sc-meta{color:#94a3b8;}',
-      '.cs-sc-expr{width:100%;border:none;background:transparent;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.12rem;font-weight:700;text-align:right;outline:none;padding:2px 0;min-height:26px;box-sizing:border-box;}',
-      '#cs-floating-calc.is-dark .cs-sc-expr,.cs-sc-wrap.is-dark .cs-sc-expr{color:#e2e8f0;}',
-      '.cs-sc-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:800;text-align:right;color:#0369a1;line-height:1.18;min-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
-      '#cs-floating-calc.is-dark .cs-sc-res,.cs-sc-wrap.is-dark .cs-sc-res{color:#38bdf8;}',
-      '.cs-sc-res.is-dim{opacity:.55;font-size:1.2rem;}',
-      '.cs-sc-hist{max-height:104px;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;}',
-      '#cs-floating-calc.is-dark .cs-sc-hist,.cs-sc-wrap.is-dark .cs-sc-hist{background:#111c32;border-color:#334155;}',
-      '.cs-sc-hist[hidden]{display:none!important;}',
-      '.cs-sc-hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:none;background:transparent;color:inherit;padding:6px 8px;border-radius:7px;cursor:pointer;font-family:ui-monospace,monospace;font-size:.78rem;text-align:left;}',
-      '.cs-sc-hrow:hover{background:rgba(2,132,199,.12);}',
-      '.cs-sc-hrow strong{color:#0284c7;}',
-      '#cs-floating-calc.is-dark .cs-sc-hrow strong,.cs-sc-wrap.is-dark .cs-sc-hrow strong{color:#38bdf8;}',
+      '.cs-sc-pad{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;direction:ltr;}',
+      '.cs-sc-wrap.is-tape-expanded .cs-sc-pad{display:none!important;}',
       '.cs-sc-fn-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex-shrink:0;}',
-      '.cs-sc-fn{border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;border-radius:9px;min-height:36px;padding:4px 2px;font-size:.8rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .06s,background .12s;}',
+      '.cs-sc-fn{border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;border-radius:9px;min-height:36px;padding:4px 2px;font-size:.82rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .06s,background .12s;}',
       '#cs-floating-calc.is-dark .cs-sc-fn,.cs-sc-wrap.is-dark .cs-sc-fn{background:#1e293b;border-color:#334155;color:#e2e8f0;}',
       '.cs-sc-fn:active{transform:scale(.96);}',
       '.cs-sc-fn:hover{background:#cbd5e1;}',
       '#cs-floating-calc.is-dark .cs-sc-fn:hover,.cs-sc-wrap.is-dark .cs-sc-fn:hover{background:#293952;color:#fff;}',
-      '.cs-sc-keys{flex:1 1 0;min-height:0;display:grid;gap:6px;}',
-      '.cs-sc-keys.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));}',
-      '.cs-sc-keys.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));}',
-      '.cs-sc-key{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:11px;min-height:42px;font-size:1.12rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:transform .06s,background .1s;}',
+      '.cs-sc-keys{display:grid;gap:6px;flex-shrink:0;}',
+      '.cs-sc-keys.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}',
+      '.cs-sc-keys.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}',
+      '.cs-sc-key{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:10px;min-height:43px;font-size:1.1rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:transform .06s,background .1s;}',
       '#cs-floating-calc.is-dark .cs-sc-key,.cs-sc-wrap.is-dark .cs-sc-key{background:#18243a;border-color:#334155;color:#f8fafc;box-shadow:0 1px 3px rgba(0,0,0,.35);}',
       '.cs-sc-key:active{transform:scale(.95);}',
       '.cs-sc-key:hover{background:#f1f5f9;}',
       '#cs-floating-calc.is-dark .cs-sc-key:hover,.cs-sc-wrap.is-dark .cs-sc-key:hover{background:#243450;}',
-      '.cs-sc-key.is-op{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;font-size:1.24rem;}',
+      '.cs-sc-key.is-op{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;font-size:1.22rem;}',
       '#cs-floating-calc.is-dark .cs-sc-key.is-op,.cs-sc-wrap.is-dark .cs-sc-key.is-op{background:#0c2d48;border-color:#0369a1;color:#7dd3fc;}',
-      '.cs-sc-key.is-fn{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-size:.94rem;}',
+      '.cs-sc-key.is-fn{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6;font-size:.9rem;}',
       '#cs-floating-calc.is-dark .cs-sc-key.is-fn,.cs-sc-wrap.is-dark .cs-sc-key.is-fn{background:#251a48;border-color:#5b21b6;color:#ddd6fe;}',
-      '.cs-sc-key.is-clr{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;font-size:.96rem;}',
+      '.cs-sc-key.is-clr{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;font-size:.92rem;}',
       '#cs-floating-calc.is-dark .cs-sc-key.is-clr,.cs-sc-wrap.is-dark .cs-sc-key.is-clr{background:#45121c;border-color:#991b1b;color:#fecaca;}',
-      '.cs-sc-key.is-eq{background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff;font-size:1.3rem;box-shadow:0 4px 12px rgba(37,99,235,.32);}',
+      '.cs-sc-key.is-eq{background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff;font-size:1.28rem;box-shadow:0 4px 12px rgba(37,99,235,.32);}',
       '.cs-sc-key.is-eq:hover{filter:brightness(1.08);}',
+      '.cs-sc-wrap.is-wide .cs-sc-screen,#calc-container .cs-sc-wrap .cs-sc-screen{min-height:220px;}',
+      '.cs-sc-wrap.is-wide:not(.is-quick) .cs-sc-pad,#calc-container .cs-sc-wrap:not(.is-quick) .cs-sc-pad{display:grid;grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);gap:10px;align-items:stretch;}',
+      '.cs-sc-wrap.is-wide:not(.is-quick) .cs-sc-fn-grid,#calc-container .cs-sc-wrap:not(.is-quick) .cs-sc-fn-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;}',
+      '.cs-sc-wrap.is-wide .cs-sc-fn,#calc-container .cs-sc-wrap .cs-sc-fn{min-height:44px;font-size:.88rem;}',
+      '.cs-sc-wrap.is-wide .cs-sc-key,#calc-container .cs-sc-wrap .cs-sc-key{min-height:44px;font-size:1.12rem;}',
       '#cs-fcalc-stats{background:#f8fafc!important;color:#0f172a!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats{background:#0f172a!important;color:#f1f5f9!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats input,#cs-floating-calc.is-dark #cs-fcalc-stats select{background:#1e293b!important;color:#f8fafc!important;border-color:#475569!important;}',
       '#cs-floating-calc.is-dark #cs-fcalc-stats > div > div,#cs-floating-calc.is-dark #cs-sdist-body > div{background:#172236!important;border-color:#334155!important;color:#e2e8f0!important;}',
       '#cs-floating-calc.is-dark #cs-sc-result,#cs-floating-calc.is-dark #cs-sc-in-res,#cs-floating-calc.is-dark #cs-sc-bn-res,#cs-floating-calc.is-dark #cs-sc-ps-res{background:#172554!important;border-color:#1d4ed8!important;color:#e0f2fe!important;}',
-      'html.device-tv .cs-sc-wrap{padding:10px 12px;gap:8px;}',
-      'html.device-tv .cs-sc-main{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:12px;align-items:stretch;}',
-      'html.device-tv .cs-sc-left{display:flex;flex-direction:column;gap:8px;min-height:0;}',
-      'html.device-tv .cs-sc-fn-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));flex:1 1 0;min-height:0;gap:6px;}',
-      'html.device-tv .cs-sc-fn{min-height:42px;font-size:.9rem;}',
-      'html.device-tv .cs-sc-keys{gap:8px;}',
-      'html.device-tv .cs-sc-key{min-height:50px;font-size:1.22rem;border-radius:12px;}',
+      'html.device-tv .cs-sc-wrap{padding:10px 14px;gap:9px;}',
+      'html.device-tv .cs-sc-screen{min-height:220px;}',
+      'html.device-tv .cs-sc-expr{font-size:1.5rem;min-height:58px;}',
+      'html.device-tv .cs-sc-res{font-size:2.25rem;}',
+      'html.device-tv .cs-sc-hrow{font-size:.96rem;padding:7px 12px;}',
+      'html.device-tv .cs-sc-wrap:not(.is-quick) .cs-sc-pad{display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);gap:12px;align-items:stretch;}',
+      'html.device-tv .cs-sc-wrap:not(.is-quick) .cs-sc-fn-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;}',
+      'html.device-tv .cs-sc-fn{min-height:46px;font-size:.94rem;}',
+      'html.device-tv .cs-sc-keys{gap:7px;}',
+      'html.device-tv .cs-sc-key{min-height:48px;font-size:1.2rem;border-radius:12px;}',
       'html.device-tv .cs-sc-pill[data-act="kb"]{display:none!important;}',
-      'html.device-tv .cs-sc-display{padding:10px 14px;}',
-      'html.device-tv .cs-sc-res{font-size:1.72rem;}',
-      'html.device-tv #cs-floating-calc .cs-sc-pill,html.device-tv #cs-floating-calc .cs-fcalc-tab{min-height:38px;font-size:.82rem;}',
+      'html.device-tv #cs-floating-calc .cs-sc-pill,html.device-tv #cs-floating-calc .cs-fcalc-tab{min-height:38px;font-size:.84rem;}',
       'html.device-tv #cs-floating-calc .tv-focused{transform:none!important;outline:3px solid #f59e0b!important;outline-offset:1px!important;z-index:5!important;}',
-      '@media (max-width:767px){#cs-floating-calc .cs-fcalc-title span{display:none;}.cs-sc-wrap{padding:6px 8px 8px;gap:5px;}.cs-sc-display{padding:6px 10px;}.cs-sc-res{font-size:1.35rem;}.cs-sc-fn{min-height:34px;font-size:.76rem;}.cs-sc-key{min-height:38px;font-size:1.06rem;}}'
+      '@media (max-width:767px){#cs-floating-calc .cs-fcalc-title span{display:none;}.cs-sc-wrap{padding:6px 8px 8px;gap:6px;}.cs-sc-screen{min-height:170px;}.cs-sc-current{padding:6px 10px 8px;}.cs-sc-expr{font-size:1.12rem;min-height:44px;}.cs-sc-res{font-size:1.68rem;}.cs-sc-fn{min-height:34px;font-size:.78rem;}.cs-sc-key{min-height:41px;font-size:1.06rem;}}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -185,9 +220,9 @@
       '.cs-gs-root.is-dark .cs-gs-btn.is-on,.cs-gs-root.is-dark .cs-gs-btn.is-primary{background:#2563eb;border-color:#3b82f6;color:#fff}',
       '.cs-gs-btn.is-danger{color:#b91c1c;border-color:#fca5a5}',
       '.cs-gs-root.is-dark .cs-gs-btn.is-danger{color:#fca5a5;border-color:#7f1d1d}',
-      '.cs-gs-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,36%) minmax(0,1fr);overflow:hidden}',
-      '@media (max-width:720px){.cs-gs-main{grid-template-columns:1fr;grid-template-rows:minmax(108px,36%) minmax(0,1fr)}}',
-      '.cs-gs-root.is-compact .cs-gs-main{grid-template-columns:1fr;grid-template-rows:minmax(96px,35%) minmax(0,1fr)}',
+      '.cs-gs-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);overflow:hidden}',
+      '@media (max-width:720px){.cs-gs-main{grid-template-columns:1fr;grid-template-rows:minmax(82px,28%) minmax(0,1fr)}}',
+      '.cs-gs-root.is-compact .cs-gs-main{grid-template-columns:1fr;grid-template-rows:minmax(82px,28%) minmax(0,1fr)}',
       '.cs-gs-exprs{display:flex;flex-direction:column;border-inline-end:1px solid var(--border,#cbd5e1);background:var(--paper-2,#f8fafc);overflow-y:auto;padding:6px;gap:6px;min-width:0}',
       '.cs-gs-root.is-dark .cs-gs-exprs{background:#111c32;border-color:#26344d}',
       '.cs-gs-root.is-compact .cs-gs-exprs,.cs-gs-exprs-top{border-inline-end:none;border-bottom:1px solid var(--border,#cbd5e1)}',
@@ -212,7 +247,8 @@
       '.cs-gs-tbl-in{width:100%;box-sizing:border-box;border:1px solid var(--border,#cbd5e1);border-radius:5px;padding:3px 5px;font-family:monospace;font-size:.76rem;background:transparent;color:inherit;direction:ltr}',
       '.cs-gs-plot-col{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;background:var(--panel,#ffffff)}',
       '.cs-gs-root.is-dark .cs-gs-plot-col{background:#0b1322}',
-      '.cs-gs-canvas-wrap{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:crosshair}',
+      '.cs-gs-canvas-wrap{flex:1;min-height:250px;position:relative;overflow:hidden;touch-action:none;cursor:crosshair}',
+      '@media (min-width:768px){.cs-gs-canvas-wrap{min-height:340px}}',
       '.cs-gs-canvas{display:block;width:100%;height:100%}',
       '.cs-gs-zoom-pad{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:4px;z-index:4}',
       '.cs-gs-zbtn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:rgba(255,255,255,.92);color:#0f172a;font-size:1rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}',
@@ -226,7 +262,7 @@
       '.cs-gs-keypad{border-top:1px solid var(--border,#cbd5e1);background:var(--paper-2,#f1f5f9);padding:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex-shrink:0;direction:ltr}',
       '.cs-gs-root.is-dark .cs-gs-keypad{background:#111c32;border-color:#26344d}',
       '.cs-gs-keypad[hidden]{display:none!important}',
-      '.cs-gs-kbtn{border:1px solid var(--border,#cbd5e1);background:var(--panel,#ffffff);color:inherit;border-radius:7px;min-height:36px;font-size:.82rem;font-weight:700;cursor:pointer;padding:2px}',
+      '.cs-gs-kbtn{border:1px solid var(--border,#cbd5e1);background:var(--panel,#ffffff);color:inherit;border-radius:7px;min-height:32px;font-size:.8rem;font-weight:700;cursor:pointer;padding:2px}',
       '.cs-gs-root.is-dark .cs-gs-kbtn{background:#1b2840;border-color:#334155;color:#f1f5f9}',
       '.cs-gs-kbtn.is-fn{background:rgba(79,70,229,.1);color:var(--indigo,#3730a3)}',
       '.cs-gs-root.is-dark .cs-gs-kbtn.is-fn{background:rgba(99,102,241,.22);color:#c7d2fe}',
@@ -254,6 +290,11 @@
       }
       function prep(str){
         var o = String(str || '')
+          .replace(/جا⁻¹\s*\(/g, 'asin(').replace(/جتا⁻¹\s*\(/g, 'acos(').replace(/ظا⁻¹\s*\(/g, 'atan(')
+          .replace(/جا\s*\(/g, 'sin(').replace(/جتا\s*\(/g, 'cos(').replace(/ظا\s*\(/g, 'tan(')
+          .replace(/جذر٣\s*\(/g, 'cbrt(').replace(/جذر\s*\(/g, 'sqrt(')
+          .replace(/لو\s*\(/g, 'log(').replace(/لط\s*\(/g, 'ln(').replace(/مطلق\s*\(/g, 'abs(').replace(/أس\s*\(/g, 'exp(')
+          .replace(/هـ/g, 'e').replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
           .replace(/\\(?:displaystyle|textstyle|tfrac|dfrac)/g, function(m){ return m.indexOf('frac') !== -1 ? '\\frac' : ''; })
           .replace(/\\left\|([\s\S]*?)\\right\|/g, 'abs($1)')
           .replace(/\|([^|]+)\|/g, 'abs($1)')
@@ -617,8 +658,7 @@
     function create(container, opts){
       opts = opts || {};
       _ensureStudioCss();
-      var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-        (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+      var ar = _isArCalc();
 
       var state = {
         cx: 0, cy: 0, scale: 36,
@@ -651,12 +691,12 @@
       }
 
       container.innerHTML = [
-        '<div class="cs-gs-root' + (state.dark ? ' is-dark' : '') + '">',
+        '<div class="cs-gs-root' + (state.dark ? ' is-dark' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">',
           '<div class="cs-gs-bar">',
             '<button type="button" class="cs-gs-btn is-primary" data-gs="add-eq">+ ' + (ar ? 'معادلة' : 'Equation') + '</button>',
             '<button type="button" class="cs-gs-btn" data-gs="add-tbl">+ ' + (ar ? 'جدول/انحدار' : 'Table & Fit') + '</button>',
-            '<button type="button" class="cs-gs-btn" data-gs="deg">RAD</button>',
-            '<button type="button" class="cs-gs-btn" data-gs="frac">a/b</button>',
+            '<button type="button" class="cs-gs-btn" data-gs="deg">' + (ar ? 'راديان' : 'RAD') + '</button>',
+            '<button type="button" class="cs-gs-btn" data-gs="frac">' + (ar ? 'كسر' : 'a/b') + '</button>',
             '<button type="button" class="cs-gs-btn" data-gs="keypad">⌨ ' + (ar ? 'لوحة' : 'Keypad') + '</button>',
             '<button type="button" class="cs-gs-btn is-danger" data-gs="clear" style="margin-inline-start:auto">' + (ar ? 'مسح' : 'Clear') + '</button>',
           '</div>',
@@ -666,24 +706,31 @@
               '<div class="cs-gs-canvas-wrap">',
                 '<canvas class="cs-gs-canvas"></canvas>',
                 '<div class="cs-gs-zoom-pad">',
-                  '<button type="button" class="cs-gs-zbtn" data-gs="zin" aria-label="Zoom in" title="' + (ar ? 'تكبير' : 'Zoom in') + '">+</button>',
-                  '<button type="button" class="cs-gs-zbtn" data-gs="zout" aria-label="Zoom out" title="' + (ar ? 'تصغير' : 'Zoom out') + '">−</button>',
-                  '<button type="button" class="cs-gs-zbtn" data-gs="home" aria-label="Reset view" title="' + (ar ? 'المركز 1:1' : 'Reset 1:1 View') + '">⟲</button>',
+                  '<button type="button" class="cs-gs-zbtn" data-gs="zin" aria-label="' + (ar ? 'تكبير' : 'Zoom in') + '" title="' + (ar ? 'تكبير' : 'Zoom in') + '">+</button>',
+                  '<button type="button" class="cs-gs-zbtn" data-gs="zout" aria-label="' + (ar ? 'تصغير' : 'Zoom out') + '" title="' + (ar ? 'تصغير' : 'Zoom out') + '">−</button>',
+                  '<button type="button" class="cs-gs-zbtn" data-gs="home" aria-label="' + (ar ? 'إعادة ضبط العرض' : 'Reset view') + '" title="' + (ar ? 'المركز ١:١' : 'Reset 1:1 View') + '">⟲</button>',
                 '</div>',
                 '<div class="cs-gs-tip"></div>',
               '</div>',
               '<div class="cs-gs-kpts" aria-label="' + (ar ? 'نقاط التقاطع والجذور' : 'Key Points') + '"></div>',
             '</div>',
           '</div>',
-          '<div class="cs-gs-keypad">',
-            [
-              { k:'x', l:'x', fn:1 }, { k:'y', l:'y', fn:1 }, { k:'^2', l:'x²', fn:1 }, { k:'^', l:'xⁿ', fn:1 }, { k:'sqrt(', l:'√', fn:1 }, { k:'|x|', l:'|x|', fn:1 },
+          '<div class="cs-gs-keypad" hidden>',
+            (ar ? [
+              { k:'x', l:'س', fn:1 }, { k:'y', l:'ص', fn:1 }, { k:'^2', l:'□²', fn:1 }, { k:'^', l:'□^□', fn:1 }, { k:'جذر(', l:'√', fn:1 }, { k:'مطلق(', l:'|□|', fn:1 },
+              { k:'7', l:'7' }, { k:'8', l:'8' }, { k:'9', l:'9' }, { k:'/', l:'÷', fn:1 }, { k:'(', l:'(', fn:1 }, { k:')', l:')', fn:1 },
+              { k:'4', l:'4' }, { k:'5', l:'5' }, { k:'6', l:'6' }, { k:'*', l:'×', fn:1 }, { k:'جا(', l:'جا', fn:1 }, { k:'جتا(', l:'جتا', fn:1 },
+              { k:'1', l:'1' }, { k:'2', l:'2' }, { k:'3', l:'3' }, { k:'-', l:'−', fn:1 }, { k:'ظا(', l:'ظا', fn:1 }, { k:'لط(', l:'لط', fn:1 },
+              { k:'0', l:'0' }, { k:'.', l:'.' }, { k:'π', l:'π', fn:1 }, { k:'+', l:'+', fn:1 }, { k:'<=', l:'≤', fn:1 }, { k:'=', l:'=', fn:1 },
+              { k:',', l:',', fn:1 }, { k:'لو(', l:'لو', fn:1 }, { k:'هـ', l:'هـ', fn:1 }, { k:'>=', l:'≥', fn:1 }, { k:'BKSP', l:'⌫', clr:1 }, { k:'AC', l:'مسح', clr:1 }
+            ] : [
+              { k:'x', l:'x', fn:1 }, { k:'y', l:'y', fn:1 }, { k:'^2', l:'x²', fn:1 }, { k:'^', l:'xⁿ', fn:1 }, { k:'sqrt(', l:'√', fn:1 }, { k:'abs(', l:'|x|', fn:1 },
               { k:'7', l:'7' }, { k:'8', l:'8' }, { k:'9', l:'9' }, { k:'/', l:'÷', fn:1 }, { k:'(', l:'(', fn:1 }, { k:')', l:')', fn:1 },
               { k:'4', l:'4' }, { k:'5', l:'5' }, { k:'6', l:'6' }, { k:'*', l:'×', fn:1 }, { k:'sin(', l:'sin', fn:1 }, { k:'cos(', l:'cos', fn:1 },
               { k:'1', l:'1' }, { k:'2', l:'2' }, { k:'3', l:'3' }, { k:'-', l:'−', fn:1 }, { k:'tan(', l:'tan', fn:1 }, { k:'ln(', l:'ln', fn:1 },
               { k:'0', l:'0' }, { k:'.', l:'.' }, { k:'pi', l:'π', fn:1 }, { k:'+', l:'+', fn:1 }, { k:'<=', l:'≤', fn:1 }, { k:'=', l:'=', fn:1 },
-              { k:',', l:',', fn:1 }, { k:'log(', l:'log', fn:1 }, { k:'abs(', l:'abs', fn:1 }, { k:'>=', l:'≥', fn:1 }, { k:'BKSP', l:'⌫', clr:1 }, { k:'AC', l:'AC', clr:1 }
-            ].map(function(b){ return '<button type="button" class="cs-gs-kbtn' + (b.fn ? ' is-fn' : (b.clr ? ' is-clr' : '')) + '" data-k="' + b.k + '">' + b.l + '</button>'; }).join(''),
+              { k:',', l:',', fn:1 }, { k:'log(', l:'log', fn:1 }, { k:'e', l:'e', fn:1 }, { k:'>=', l:'≥', fn:1 }, { k:'BKSP', l:'⌫', clr:1 }, { k:'AC', l:'AC', clr:1 }
+            ]).map(function(b){ return '<button type="button" class="cs-gs-kbtn' + (b.fn ? ' is-fn' : (b.clr ? ' is-clr' : '')) + '" data-k="' + b.k + '">' + b.l + '</button>'; }).join(''),
           '</div>',
         '</div>'
       ].join('');
@@ -727,7 +774,7 @@
           if(lm){
             var arr = lm[2].split(',').map(function(v){ return parseFloat(v.trim()); }).filter(function(v){ return Number.isFinite(v); });
             env.lists[lm[1]] = arr;
-            compiledMeta[i].valueText = '[' + arr.length + ' items]';
+            compiledMeta[i].valueText = ar ? ('[' + arr.length + ' عناصر]') : ('[' + arr.length + ' items]');
             continue;
           }
 
@@ -824,7 +871,9 @@
             if(arrB && arrB.length >= 2){
               var sr = arrB.slice().sort(function(a,b){ return a-b; });
               var q2 = sr[Math.floor(sr.length/2)];
-              meta.valueText = 'Min=' + sr[0] + ', Med=' + q2 + ', Max=' + sr[sr.length-1];
+              meta.valueText = ar
+              ? ('الأدنى=' + sr[0] + '، الوسيط=' + q2 + '، الأعلى=' + sr[sr.length-1])
+              : ('Min=' + sr[0] + ', Med=' + q2 + ', Max=' + sr[sr.length-1]);
               if(r.visible) curves.push({ kind: 'boxplot', sorted: sr, color: r.color, rowIdx: i });
             }
             continue;
@@ -1357,8 +1406,8 @@
           inp.type = 'text';
           inp.className = 'cs-gs-inp';
           inp.value = row.latex;
-          inp.placeholder = ar ? 'أدخل معادلة مثل y = 2x + 1' : 'Enter equation (e.g. y = 2x + 1)';
-          inp.setAttribute('aria-label', 'Expression ' + (idx + 1));
+          inp.placeholder = ar ? 'أدخل معادلة للرسم البياني' : 'Enter equation (e.g. y = 2x + 1)';
+          inp.setAttribute('aria-label', ar ? ('المعادلة ' + (idx + 1)) : ('Expression ' + (idx + 1)));
           inp.onfocus = function(){ state.focusIdx = idx; exprsEl.querySelectorAll('.cs-gs-row').forEach(function(rEl, ri){ rEl.classList.toggle('is-focused', ri === idx); }); };
           inp.oninput = function(){
             row.latex = this.value;
@@ -1385,7 +1434,7 @@
           del.type = 'button';
           del.className = 'cs-gs-del';
           del.innerHTML = '&times;';
-          del.setAttribute('aria-label', 'Delete expression');
+          del.setAttribute('aria-label', ar ? 'حذف المعادلة' : 'Delete expression');
           del.onclick = function(){
             state.rows.splice(idx, 1);
             if(!state.rows.length) state.rows.push(makeRow('', COLORS[0]));
@@ -1451,7 +1500,7 @@
             renderRows();
           } else if(act === 'deg'){
             state.deg = !state.deg;
-            this.textContent = state.deg ? 'DEG' : 'RAD';
+            this.textContent = ar ? (state.deg ? 'درجة' : 'راديان') : (state.deg ? 'DEG' : 'RAD');
             this.classList.toggle('is-on', state.deg);
             renderRows();
           } else if(act === 'frac'){
@@ -1707,31 +1756,103 @@
 
   var _statsDist = 'normCdf';
 
+  function _syncCalcChromeLocale(){
+    if(!_calcEl) return;
+    var ar = _isArCalc();
+    var langKey = ar ? 'ar' : 'en';
+    var changed = _calcEl._csLang !== langKey;
+    _calcEl._csLang = langKey;
+    _calcEl.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    _calcEl.setAttribute('aria-label', ar ? 'الآلة الحاسبة' : 'Floating Exam Calculator');
+
+    var titleSpan = _calcEl.querySelector('.cs-fcalc-title span');
+    if(titleSpan) titleSpan.textContent = ar ? 'الآلة الحاسبة' : 'Calculator';
+
+    var tabLabels = {
+      scientific: ar ? 'علمي' : 'Scientific',
+      graphing: ar ? 'بياني' : 'Graph',
+      distributions: '📊 ' + (ar ? 'إحصاء' : 'Stats')
+    };
+    _calcEl.querySelectorAll('.cs-fcalc-tab').forEach(function(btn){
+      var m = btn.getAttribute('data-mode');
+      if(tabLabels[m]) btn.textContent = tabLabels[m];
+    });
+
+    var dockBtn = _calcEl.querySelector('#cs-fcalc-dock-btn');
+    if(dockBtn){
+      dockBtn.title = ar ? 'تثبيت جانبي / تقسيم الشاشة' : 'Dock Side / Split Screen';
+      dockBtn.setAttribute('aria-label', ar ? 'تثبيت جانبي' : 'Dock side');
+    }
+    var maxBtn = _calcEl.querySelector('#cs-fcalc-max-btn');
+    if(maxBtn){
+      maxBtn.title = _isMaximized ? (ar ? 'استعادة' : 'Restore') : (ar ? 'توسيع / استعادة' : 'Expand / Restore');
+      maxBtn.setAttribute('aria-label', _isMaximized ? (ar ? 'استعادة' : 'Restore') : (ar ? 'توسيع' : 'Expand'));
+    }
+    var minBtn = _calcEl.querySelector('#cs-fcalc-min-btn');
+    if(minBtn){
+      minBtn.title = _isMinimized ? (ar ? 'استعادة' : 'Restore') : (ar ? 'تصغير' : 'Minimize');
+      minBtn.setAttribute('aria-label', _isMinimized ? (ar ? 'استعادة' : 'Restore') : (ar ? 'تصغير' : 'Minimize'));
+    }
+    var closeBtn = _calcEl.querySelector('#cs-fcalc-close-btn');
+    if(closeBtn){
+      closeBtn.title = ar ? 'إغلاق' : 'Close';
+      closeBtn.setAttribute('aria-label', ar ? 'إغلاق' : 'Close');
+    }
+
+    var presetLbl = _calcEl.querySelector('#cs-fcalc-presets-lbl');
+    if(presetLbl) presetLbl.textContent = '⚡ ' + (ar ? 'نماذج:' : 'Presets:');
+    var pMap = {
+      linear: ar ? 'خطي' : 'y=mx+b',
+      quadratic: ar ? 'تربيعي' : 'y=ax²+bx+c',
+      system: ar ? 'معادلتان' : 'System',
+      trig: ar ? 'جيبية' : 'sin(x)',
+      circle: ar ? 'دائرة' : 'Circle',
+      regression: ar ? 'انحدار' : 'Regression',
+      clear: ar ? 'مسح' : 'Clear'
+    };
+    _calcEl.querySelectorAll('.cs-fcalc-preset-btn').forEach(function(btn){
+      var pk = btn.getAttribute('data-preset');
+      if(pMap[pk]) btn.textContent = pMap[pk];
+    });
+    var extA = _calcEl.querySelector('#cs-fcalc-ext-link');
+    if(extA) extA.textContent = ar ? 'فتح خارجي ↗' : 'Desmos ↗';
+
+    if(changed && _calcEl.style.display === 'flex'){
+      if(_apiCalc && _apiMode === 'graphing' && typeof _apiCalc.destroy === 'function'){
+        try { _apiCalc.destroy(); } catch(_){}
+        _apiCalc = null;
+        _apiMode = null;
+      }
+      _switchMode(_activeMode);
+    }
+  }
+
   function _buildCalcDOM(){
-    if(_calcEl) return _calcEl;
+    if(_calcEl){
+      _syncCalcChromeLocale();
+      return _calcEl;
+    }
     _ensureCalcUiCss();
 
     _calcEl = document.createElement('div');
     _calcEl.id = 'cs-floating-calc';
     _calcEl.setAttribute('role', 'dialog');
-    _calcEl.setAttribute('aria-label', 'Floating Exam Calculator');
-    if(_isDarkMode()) _calcEl.classList.add('is-dark');
-    function _isArCalc(){
-      return (document.documentElement && document.documentElement.lang === 'ar') ||
-        (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
-    }
     var ar = _isArCalc();
+    _calcEl._csLang = ar ? 'ar' : 'en';
+    _calcEl.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    _calcEl.setAttribute('aria-label', ar ? 'الآلة الحاسبة' : 'Floating Exam Calculator');
+    if(_isDarkMode()) _calcEl.classList.add('is-dark');
 
     _calcEl.style.cssText = [
       'position:fixed',
-      'top:68px',
+      'top:64px',
       'right:12px',
-      'width:min(410px, calc(100vw - 20px))',
-      'height:min(540px, calc(100dvh - 88px))',
-      'min-width:min(300px, calc(100vw - 16px))',
-      'min-height:300px',
+      'width:min(540px, calc(100vw - 20px))',
+      'height:min(650px, calc(100dvh - 80px))',
+      'min-width:min(310px, calc(100vw - 16px))',
+      'min-height:360px',
       'max-width:96vw',
-      'max-height:92vh',
+      'max-height:94vh',
       'z-index:99995',
       'display:none',
       'flex-direction:column',
@@ -1747,25 +1868,25 @@
           '<button type="button" class="cs-fcalc-tab" data-mode="graphing" role="tab">' + (ar ? 'بياني' : 'Graph') + '</button>',
           '<button type="button" class="cs-fcalc-tab" data-mode="distributions" role="tab">📊 ' + (ar ? 'إحصاء' : 'Stats') + '</button>',
         '</div>',
-        '<button type="button" id="cs-fcalc-dock-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تثبيت على الجانب / نصف الشاشة' : 'Dock Side / Split Screen') + '" aria-label="' + (ar ? 'تثبيت جانبي' : 'Dock side') + '">◫</button>',
+        '<button type="button" id="cs-fcalc-dock-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تثبيت جانبي / تقسيم الشاشة' : 'Dock Side / Split Screen') + '" aria-label="' + (ar ? 'تثبيت جانبي' : 'Dock side') + '">◫</button>',
         '<button type="button" id="cs-fcalc-max-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'توسيع / استعادة' : 'Expand / Restore') + '" aria-label="' + (ar ? 'توسيع' : 'Expand') + '">⛶</button>',
         '<button type="button" id="cs-fcalc-min-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'تصغير' : 'Minimize') + '" aria-label="' + (ar ? 'تصغير' : 'Minimize') + '">_</button>',
         '<button type="button" id="cs-fcalc-close-btn" class="cs-fcalc-win-btn" title="' + (ar ? 'إغلاق' : 'Close') + '" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">&times;</button>',
       '</div>',
       '<div id="cs-fcalc-presets-bar" style="background:var(--subtle,#f1f5f9);border-bottom:1px solid var(--border,#e2e8f0);padding:4px 10px;display:none;align-items:center;gap:6px;font-size:.72rem;flex-shrink:0;overflow-x:auto">',
-        '<span style="font-weight:700;color:var(--text-muted,#64748b);display:flex;align-items:center;gap:3px;white-space:nowrap">⚡ ' + (ar ? 'نماذج:' : 'Presets:') + '</span>',
-        '<button type="button" class="cs-fcalc-preset-btn" data-preset="linear" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#1e40af;white-space:nowrap">y=mx+b</button>',
-        '<button type="button" class="cs-fcalc-preset-btn" data-preset="quadratic" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#6b21a8;white-space:nowrap">y=ax²+bx+c</button>',
+        '<span id="cs-fcalc-presets-lbl" style="font-weight:700;color:var(--text-muted,#64748b);display:flex;align-items:center;gap:3px;white-space:nowrap">⚡ ' + (ar ? 'نماذج:' : 'Presets:') + '</span>',
+        '<button type="button" class="cs-fcalc-preset-btn" data-preset="linear" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#1e40af;white-space:nowrap">' + (ar ? 'خطي' : 'y=mx+b') + '</button>',
+        '<button type="button" class="cs-fcalc-preset-btn" data-preset="quadratic" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#6b21a8;white-space:nowrap">' + (ar ? 'تربيعي' : 'y=ax²+bx+c') + '</button>',
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="system" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#047857;white-space:nowrap">' + (ar ? 'معادلتان' : 'System') + '</button>',
-        '<button type="button" class="cs-fcalc-preset-btn" data-preset="trig" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#c026d3;white-space:nowrap">sin(x)</button>',
+        '<button type="button" class="cs-fcalc-preset-btn" data-preset="trig" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#c026d3;white-space:nowrap">' + (ar ? 'جيبية' : 'sin(x)') + '</button>',
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="circle" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#b45309;white-space:nowrap">' + (ar ? 'دائرة' : 'Circle') + '</button>',
         '<button type="button" class="cs-fcalc-preset-btn" data-preset="regression" style="background:var(--panel,#fff);border:1px solid var(--border,#cbd5e1);border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem;font-weight:600;color:#0d9488;white-space:nowrap">' + (ar ? 'انحدار' : 'Regression') + '</button>',
-        '<button type="button" class="cs-fcalc-preset-btn" data-preset="clear" style="margin-left:auto;background:transparent;border:1px solid #fca5a5;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:.7rem;color:#b91c1c;font-weight:600;white-space:nowrap">' + (ar ? 'مسح' : 'Clear') + '</button>',
-        (!window.STANDALONE_ANDROID ? '<a href="https://www.desmos.com/calculator" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:700;color:var(--indigo,#2563eb);text-decoration:none;white-space:nowrap">Desmos ↗</a>' : ''),
+        '<button type="button" class="cs-fcalc-preset-btn" data-preset="clear" style="margin-inline-start:auto;background:transparent;border:1px solid #fca5a5;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:.7rem;color:#b91c1c;font-weight:600;white-space:nowrap">' + (ar ? 'مسح' : 'Clear') + '</button>',
+        (!window.STANDALONE_ANDROID ? '<a id="cs-fcalc-ext-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:700;color:var(--indigo,#2563eb);text-decoration:none;white-space:nowrap">' + (ar ? 'فتح خارجي ↗' : 'Desmos ↗') + '</a>' : ''),
       '</div>',
       '<div id="cs-fcalc-body">',
         '<div id="cs-fcalc-api-box"></div>',
-        '<iframe id="cs-fcalc-frame" title="Desmos Calculator" style="position:relative;width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>',
+        '<iframe id="cs-fcalc-frame" title="' + (ar ? 'الآلة الحاسبة البيانية' : 'Desmos Calculator') + '" style="position:relative;width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>',
         '<div id="cs-fcalc-stats" style="display:none;width:100%;height:100%;overflow-y:auto;padding:12px;box-sizing:border-box;font-size:.85rem"></div>',
         '<div id="cs-fcalc-shield" style="position:absolute;inset:0;z-index:9999;display:none;background:transparent;cursor:move"></div>',
       '</div>'
@@ -1832,8 +1953,8 @@
     var t = document.createElement('div');
     t.id = 'cs-fcalc-copy-toast';
     t.style.cssText = 'position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:6px 12px;border-radius:8px;font-size:.75rem;font-weight:600;z-index:10000;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap';
-    t.textContent = (document.documentElement.lang === 'ar')
-      ? '📋 تم نسخ المعادلة — اضغط Ctrl+V داخل الحاسبة'
+    t.textContent = _isArCalc()
+      ? '📋 تم نسخ المعادلة — الصقها داخل الآلة الحاسبة'
       : '📋 Copied — click inside Desmos & press Ctrl+V / ⌘V';
     var body = _calcEl && _calcEl.querySelector('#cs-fcalc-body');
     if(body){
@@ -1893,16 +2014,17 @@
   }
 
   function _renderStatsUI(container){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     var html = [
+      '<div dir="' + (ar ? 'rtl' : 'ltr') + '">',
       '<div style="display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:8px">',
-        '<button type="button" class="cs-sdist-btn" data-dist="normCdf" style="flex:1;padding:5px;border-radius:6px;font-size:.73rem;font-weight:600;cursor:pointer;border:1px solid '+(_statsDist==='normCdf'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='normCdf'?'#4f46e5':'#fff')+';color:'+(_statsDist==='normCdf'?'#fff':'#334155')+'">'+(ar?'طبيعي CDF':'Normal CDF')+'</button>',
-        '<button type="button" class="cs-sdist-btn" data-dist="invNorm" style="flex:1;padding:5px;border-radius:6px;font-size:.73rem;font-weight:600;cursor:pointer;border:1px solid '+(_statsDist==='invNorm'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='invNorm'?'#4f46e5':'#fff')+';color:'+(_statsDist==='invNorm'?'#fff':'#334155')+'">'+(ar?'عكسي invNorm':'invNorm')+'</button>',
-        '<button type="button" class="cs-sdist-btn" data-dist="binom" style="flex:1;padding:5px;border-radius:6px;font-size:.73rem;font-weight:600;cursor:pointer;border:1px solid '+(_statsDist==='binom'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='binom'?'#4f46e5':'#fff')+';color:'+(_statsDist==='binom'?'#fff':'#334155')+'">'+(ar?'ذو الحدين':'Binomial')+'</button>',
-        '<button type="button" class="cs-sdist-btn" data-dist="poisson" style="flex:1;padding:5px;border-radius:6px;font-size:.73rem;font-weight:600;cursor:pointer;border:1px solid '+(_statsDist==='poisson'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='poisson'?'#4f46e5':'#fff')+';color:'+(_statsDist==='poisson'?'#fff':'#334155')+'">'+(ar?'بواسون':'Poisson')+'</button>',
+        '<button type="button" class="cs-sdist-btn" data-dist="normCdf" style="flex:1;padding:6px 5px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer;border:1px solid '+(_statsDist==='normCdf'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='normCdf'?'#4f46e5':'#fff')+';color:'+(_statsDist==='normCdf'?'#fff':'#334155')+'">'+(ar?'الطبيعي التراكمي':'Normal CDF')+'</button>',
+        '<button type="button" class="cs-sdist-btn" data-dist="invNorm" style="flex:1;padding:6px 5px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer;border:1px solid '+(_statsDist==='invNorm'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='invNorm'?'#4f46e5':'#fff')+';color:'+(_statsDist==='invNorm'?'#fff':'#334155')+'">'+(ar?'الطبيعي العكسي':'invNorm')+'</button>',
+        '<button type="button" class="cs-sdist-btn" data-dist="binom" style="flex:1;padding:6px 5px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer;border:1px solid '+(_statsDist==='binom'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='binom'?'#4f46e5':'#fff')+';color:'+(_statsDist==='binom'?'#fff':'#334155')+'">'+(ar?'ذو الحدين':'Binomial')+'</button>',
+        '<button type="button" class="cs-sdist-btn" data-dist="poisson" style="flex:1;padding:6px 5px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer;border:1px solid '+(_statsDist==='poisson'?'#4f46e5':'#cbd5e1')+';background:'+(_statsDist==='poisson'?'#4f46e5':'#fff')+';color:'+(_statsDist==='poisson'?'#fff':'#334155')+'">'+(ar?'بواسون':'Poisson')+'</button>',
       '</div>',
-      '<div id="cs-sdist-body"></div>'
+      '<div id="cs-sdist-body"></div>',
+      '</div>'
     ].join('');
 
     container.innerHTML = html;
@@ -1923,21 +2045,20 @@
   }
 
   function _renderNormCdf(body){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     body.innerHTML = [
       '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:10px">',
-        '<div style="font-weight:700;font-size:.82rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'التوزيع الطبيعي: X ~ N(μ, σ²)' : 'Normal Distribution: X ~ N(μ, σ²)') + '</div>',
+        '<div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'التوزيع الطبيعي التراكمي (μ ، σ²)' : 'Normal Distribution: X ~ N(μ, σ²)') + '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">',
-          '<label for="cs-sc-mu" style="font-size:.75rem;color:#64748b">' + (ar ? 'المتوسط (μ):' : 'Mean (μ):') + '<br><input type="number" id="cs-sc-mu" value="0" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-sigma" style="font-size:.75rem;color:#64748b">' + (ar ? 'الانحراف المعياري (σ):' : 'Std Dev (σ):') + '<br><input type="number" id="cs-sc-sigma" value="1" min="0.0001" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-mu" style="font-size:.76rem;color:#64748b">' + (ar ? 'المتوسط (μ):' : 'Mean (μ):') + '<br><input type="number" id="cs-sc-mu" value="0" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-sigma" style="font-size:.76rem;color:#64748b">' + (ar ? 'الانحراف المعياري (σ):' : 'Std Dev (σ):') + '<br><input type="number" id="cs-sc-sigma" value="1" min="0.0001" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
         '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">',
-          '<label for="cs-sc-lower" style="font-size:.75rem;color:#64748b">' + (ar ? 'الحد الأدنى (a):' : 'Lower (a):') + '<br><input type="number" id="cs-sc-lower" value="-1.96" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-upper" style="font-size:.75rem;color:#64748b">' + (ar ? 'الحد الأعلى (b):' : 'Upper (b):') + '<br><input type="number" id="cs-sc-upper" value="1.96" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-lower" style="font-size:.76rem;color:#64748b">' + (ar ? 'الحد الأدنى:' : 'Lower (a):') + '<br><input type="number" id="cs-sc-lower" value="-1.96" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-upper" style="font-size:.76rem;color:#64748b">' + (ar ? 'الحد الأعلى:' : 'Upper (b):') + '<br><input type="number" id="cs-sc-upper" value="1.96" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
         '</div>',
       '</div>',
-      '<div id="cs-sc-result" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.9rem;font-weight:700;color:#1e1b4b;text-align:center"></div>',
+      '<div id="cs-sc-result" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.94rem;font-weight:700;color:#1e1b4b;text-align:center"></div>',
       '<div id="cs-sc-svg" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center"></div>'
     ].join('');
 
@@ -1963,7 +2084,9 @@
       var za = a === -Infinity ? '−∞' : ((a - mu) / sigma).toFixed(3);
       var zb = b === Infinity ? '+∞' : ((b - mu) / sigma).toFixed(3);
 
-      resEl.innerHTML = 'P(' + (a===-Infinity?'-∞':a) + ' ≤ X ≤ ' + (b===Infinity?'+∞':b) + ') = <span style="color:#4f46e5">' + prob.toFixed(5) + '</span><br><span style="font-size:.75rem;font-weight:normal;color:#475569">z-scores: z_a = ' + za + ', z_b = ' + zb + '</span>';
+      resEl.innerHTML = ar
+        ? ('الاحتمال بين ' + (a===-Infinity?'−∞':a) + ' و ' + (b===Infinity?'+∞':b) + ' = <span style="color:#4f46e5">' + prob.toFixed(5) + '</span><br><span style="font-size:.78rem;font-weight:normal;color:#475569">القيم المعيارية: الأدنى = ' + za + ' ، الأعلى = ' + zb + '</span>')
+        : ('P(' + (a===-Infinity?'-∞':a) + ' ≤ X ≤ ' + (b===Infinity?'+∞':b) + ') = <span style="color:#4f46e5">' + prob.toFixed(5) + '</span><br><span style="font-size:.75rem;font-weight:normal;color:#475569">z-scores: z_a = ' + za + ', z_b = ' + zb + '</span>');
 
       var W = 380, H = 140, pad = 24;
       var minX = mu - 3.5 * sigma, maxX = mu + 3.5 * sigma;
@@ -1995,7 +2118,7 @@
       }
       if(inShade) dShade += ' L' + sx(Math.min(maxX, b)).toFixed(1) + ',' + (H - pad);
 
-      var svg = '<svg class="cs-dist-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:32dvh">';
+      var svg = '<svg class="cs-dist-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;max-height:34dvh">';
       svg += '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#94a3b8" stroke-width="1.5"/>';
       if(dShade.length > 5) svg += '<path d="'+dShade+' Z" fill="rgba(79,70,229,0.25)"/>';
       svg += '<path d="'+d+'" fill="none" stroke="#4f46e5" stroke-width="2"/>';
@@ -2018,21 +2141,20 @@
   }
 
   function _renderInvNorm(body){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     body.innerHTML = [
       '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:10px">',
-        '<div style="font-weight:700;font-size:.82rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'التوزيع الطبيعي العكسي (invNorm)' : 'Inverse Normal (invNorm)') + '</div>',
+        '<div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'التوزيع الطبيعي العكسي' : 'Inverse Normal (invNorm)') + '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">',
-          '<label for="cs-sc-in-p" style="font-size:.75rem;color:#64748b">' + (ar ? 'المساحة / الاحتمال (p):' : 'Area / Prob (p):') + '<br><input type="number" id="cs-sc-in-p" value="0.95" min="0.0001" max="0.9999" step="0.01" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-in-tail" style="font-size:.75rem;color:#64748b">' + (ar ? 'اتجاه الذيل:' : 'Tail Position:') + '<br><select id="cs-sc-in-tail" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"><option value="left">' + (ar ? 'أيسر (X ≤ k)' : 'Left (X ≤ k)') + '</option><option value="right">' + (ar ? 'أيمن (X ≥ k)' : 'Right (X ≥ k)') + '</option></select></label>',
+          '<label for="cs-sc-in-p" style="font-size:.76rem;color:#64748b">' + (ar ? 'المساحة / الاحتمال:' : 'Area / Prob (p):') + '<br><input type="number" id="cs-sc-in-p" value="0.95" min="0.0001" max="0.9999" step="0.01" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-in-tail" style="font-size:.76rem;color:#64748b">' + (ar ? 'اتجاه الذيل:' : 'Tail Position:') + '<br><select id="cs-sc-in-tail" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"><option value="left">' + (ar ? 'الذيل الأيسر (أصغر أو يساوي)' : 'Left (X ≤ k)') + '</option><option value="right">' + (ar ? 'الذيل الأيمن (أكبر أو يساوي)' : 'Right (X ≥ k)') + '</option></select></label>',
         '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">',
-          '<label for="cs-sc-in-mu" style="font-size:.75rem;color:#64748b">' + (ar ? 'المتوسط (μ):' : 'Mean (μ):') + '<br><input type="number" id="cs-sc-in-mu" value="0" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-in-sigma" style="font-size:.75rem;color:#64748b">' + (ar ? 'الانحراف (σ):' : 'Std Dev (σ):') + '<br><input type="number" id="cs-sc-in-sigma" value="1" min="0.0001" step="any" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-in-mu" style="font-size:.76rem;color:#64748b">' + (ar ? 'المتوسط (μ):' : 'Mean (μ):') + '<br><input type="number" id="cs-sc-in-mu" value="0" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-in-sigma" style="font-size:.76rem;color:#64748b">' + (ar ? 'الانحراف المعياري (σ):' : 'Std Dev (σ):') + '<br><input type="number" id="cs-sc-in-sigma" value="1" min="0.0001" step="any" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
         '</div>',
       '</div>',
-      '<div id="cs-sc-in-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.9rem;font-weight:700;color:#1e1b4b;text-align:center"></div>'
+      '<div id="cs-sc-in-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.94rem;font-weight:700;color:#1e1b4b;text-align:center"></div>'
     ].join('');
 
     var pIn = body.querySelector('#cs-sc-in-p');
@@ -2051,7 +2173,9 @@
       var val = _invNorm(effP, mu, sigma);
       var z = (val - mu) / sigma;
 
-      resEl.innerHTML = 'Value k = <span style="color:#4f46e5">' + val.toFixed(4) + '</span><br><span style="font-size:.75rem;font-weight:normal;color:#475569">z-score: z = ' + z.toFixed(3) + '</span>';
+      resEl.innerHTML = ar
+        ? ('القيمة الحرجة = <span style="color:#4f46e5">' + val.toFixed(4) + '</span><br><span style="font-size:.78rem;font-weight:normal;color:#475569">الدرجة المعيارية = ' + z.toFixed(3) + '</span>')
+        : ('Value k = <span style="color:#4f46e5">' + val.toFixed(4) + '</span><br><span style="font-size:.75rem;font-weight:normal;color:#475569">z-score: z = ' + z.toFixed(3) + '</span>');
     }
 
     [pIn, tailIn, muIn, sigIn].forEach(function(inp){ inp.oninput = calc; inp.onchange = calc; });
@@ -2059,18 +2183,17 @@
   }
 
   function _renderBinom(body){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     body.innerHTML = [
       '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:10px">',
-        '<div style="font-weight:700;font-size:.82rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'توزيع ذو الحدين: X ~ B(n, p)' : 'Binomial Distribution: X ~ B(n, p)') + '</div>',
+        '<div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'توزيع ذو الحدين' : 'Binomial Distribution: X ~ B(n, p)') + '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">',
-          '<label for="cs-sc-bn-n" style="font-size:.75rem;color:#64748b">' + (ar ? 'المحاولات (n):' : 'Trials (n):') + '<br><input type="number" id="cs-sc-bn-n" value="10" min="1" max="500" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-bn-p" style="font-size:.75rem;color:#64748b">' + (ar ? 'الاحتمال (p):' : 'Prob (p):') + '<br><input type="number" id="cs-sc-bn-p" value="0.5" min="0" max="1" step="0.05" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-bn-k" style="font-size:.75rem;color:#64748b">' + (ar ? 'النجاحات (k):' : 'Successes (k):') + '<br><input type="number" id="cs-sc-bn-k" value="5" min="0" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-bn-n" style="font-size:.76rem;color:#64748b">' + (ar ? 'المحاولات:' : 'Trials (n):') + '<br><input type="number" id="cs-sc-bn-n" value="10" min="1" max="500" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-bn-p" style="font-size:.76rem;color:#64748b">' + (ar ? 'الاحتمال:' : 'Prob (p):') + '<br><input type="number" id="cs-sc-bn-p" value="0.5" min="0" max="1" step="0.05" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-bn-k" style="font-size:.76rem;color:#64748b">' + (ar ? 'النجاحات:' : 'Successes (k):') + '<br><input type="number" id="cs-sc-bn-k" value="5" min="0" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
         '</div>',
       '</div>',
-      '<div id="cs-sc-bn-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.85rem;color:#1e1b4b;line-height:1.6"></div>'
+      '<div id="cs-sc-bn-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.88rem;color:#1e1b4b;line-height:1.65"></div>'
     ].join('');
 
     var nIn = body.querySelector('#cs-sc-bn-n');
@@ -2092,10 +2215,15 @@
       var mu = n * p;
       var variance = n * p * (1 - p);
 
-      resEl.innerHTML = '<strong>P(X = ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
-        '<strong>P(X ≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
-        '<strong>P(X ≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
-        '<span style="font-size:.75rem;color:#475569">Mean μ = ' + mu.toFixed(2) + ' · Var σ² = ' + variance.toFixed(2) + ' · SD σ = ' + Math.sqrt(variance).toFixed(2) + '</span>';
+      resEl.innerHTML = ar
+        ? ('<strong>احتمال (= ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
+           '<strong>احتمال (≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
+           '<strong>احتمال (≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
+           '<span style="font-size:.78rem;color:#475569">المتوسط μ = ' + mu.toFixed(2) + ' · التباين σ² = ' + variance.toFixed(2) + ' · الانحراف σ = ' + Math.sqrt(variance).toFixed(2) + '</span>')
+        : ('<strong>P(X = ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
+           '<strong>P(X ≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
+           '<strong>P(X ≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
+           '<span style="font-size:.75rem;color:#475569">Mean μ = ' + mu.toFixed(2) + ' · Var σ² = ' + variance.toFixed(2) + ' · SD σ = ' + Math.sqrt(variance).toFixed(2) + '</span>');
     }
 
     [nIn, pIn, kIn].forEach(function(inp){ inp.oninput = calc; });
@@ -2103,17 +2231,16 @@
   }
 
   function _renderPoisson(body){
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     body.innerHTML = [
       '<div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:10px">',
-        '<div style="font-weight:700;font-size:.82rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'توزيع بواسون: X ~ Po(λ)' : 'Poisson Distribution: X ~ Po(λ)') + '</div>',
+        '<div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:#1e3a8a">' + (ar ? 'توزيع بواسون (λ)' : 'Poisson Distribution: X ~ Po(λ)') + '</div>',
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">',
-          '<label for="cs-sc-ps-lam" style="font-size:.75rem;color:#64748b">' + (ar ? 'المعدل (λ):' : 'Rate (λ):') + '<br><input type="number" id="cs-sc-ps-lam" value="2.5" min="0.0001" step="0.5" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
-          '<label for="cs-sc-ps-k" style="font-size:.75rem;color:#64748b">' + (ar ? 'التكرار (k):' : 'Occurrences (k):') + '<br><input type="number" id="cs-sc-ps-k" value="2" min="0" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.8rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-ps-lam" style="font-size:.76rem;color:#64748b">' + (ar ? 'المعدل (λ):' : 'Rate (λ):') + '<br><input type="number" id="cs-sc-ps-lam" value="2.5" min="0.0001" step="0.5" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
+          '<label for="cs-sc-ps-k" style="font-size:.76rem;color:#64748b">' + (ar ? 'التكرار:' : 'Occurrences (k):') + '<br><input type="number" id="cs-sc-ps-k" value="2" min="0" style="width:100%;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:.82rem;box-sizing:border-box"></label>',
         '</div>',
       '</div>',
-      '<div id="cs-sc-ps-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.85rem;color:#1e1b4b;line-height:1.6"></div>'
+      '<div id="cs-sc-ps-res" style="background:#e0e7ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;margin-bottom:10px;font-family:monospace;font-size:.88rem;color:#1e1b4b;line-height:1.65"></div>'
     ].join('');
 
     var lamIn = body.querySelector('#cs-sc-ps-lam');
@@ -2130,10 +2257,15 @@
       for(var i = 0; i <= k; i++) cdfLe += _poissonPdf(lambda, i);
       var cdfGe = 1 - cdfLe + pdf;
 
-      resEl.innerHTML = '<strong>P(X = ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
-        '<strong>P(X ≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
-        '<strong>P(X ≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
-        '<span style="font-size:.75rem;color:#475569">Mean μ = ' + lambda + ' · Var σ² = ' + lambda + ' · SD σ = ' + Math.sqrt(lambda).toFixed(2) + '</span>';
+      resEl.innerHTML = ar
+        ? ('<strong>احتمال (= ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
+           '<strong>احتمال (≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
+           '<strong>احتمال (≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
+           '<span style="font-size:.78rem;color:#475569">المتوسط μ = ' + lambda + ' · التباين σ² = ' + lambda + ' · الانحراف σ = ' + Math.sqrt(lambda).toFixed(2) + '</span>')
+        : ('<strong>P(X = ' + k + ')</strong> = <span style="color:#4f46e5;font-weight:bold">' + pdf.toFixed(5) + '</span><br>' +
+           '<strong>P(X ≤ ' + k + ')</strong> = ' + Math.min(1, cdfLe).toFixed(5) + '<br>' +
+           '<strong>P(X ≥ ' + k + ')</strong> = ' + Math.max(0, cdfGe).toFixed(5) + '<br>' +
+           '<span style="font-size:.75rem;color:#475569">Mean μ = ' + lambda + ' · Var σ² = ' + lambda + ' · SD σ = ' + Math.sqrt(lambda).toFixed(2) + '</span>');
     }
 
     [lamIn, kIn].forEach(function(inp){ inp.oninput = calc; });
@@ -2145,14 +2277,19 @@
     try {
       _themeObserver = new MutationObserver(function(){
         var dark = _isDarkMode();
-        if(_calcEl) _calcEl.classList.toggle('is-dark', dark);
+        if(_calcEl){
+          _calcEl.classList.toggle('is-dark', dark);
+          var scWrap = _calcEl.querySelector('.cs-sc-wrap');
+          if(scWrap) scWrap.classList.toggle('is-dark', dark);
+          _syncCalcChromeLocale();
+        }
         if(_apiCalc && typeof _apiCalc.updateSettings === 'function'){
           _apiCalc.updateSettings({ invertedColors: dark });
         }
       });
       _themeObserver.observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ['data-theme', 'class']
+        attributeFilter: ['data-theme', 'class', 'lang', 'dir']
       });
       if(document.body){
         _themeObserver.observe(document.body, {
@@ -2164,11 +2301,26 @@
   }
 
   function _evalFloatingMath(expr, degMode, ansVal){
-    var s = String(expr || '');
+    var s = String(expr || '')
+      .replace(/السابق/g, 'Ans')
+      .replace(/جذر٣\s*\(/g, 'cbrt(')
+      .replace(/جذر\s*\(/g, 'sqrt(')
+      .replace(/جا⁻¹\s*\(/g, 'asin(')
+      .replace(/جتا⁻¹\s*\(/g, 'acos(')
+      .replace(/ظا⁻¹\s*\(/g, 'atan(')
+      .replace(/جا\s*\(/g, 'sin(')
+      .replace(/جتا\s*\(/g, 'cos(')
+      .replace(/ظا\s*\(/g, 'tan(')
+      .replace(/لو\s*\(/g, 'log(')
+      .replace(/لط\s*\(/g, 'ln(')
+      .replace(/مطلق\s*\(/g, 'abs(')
+      .replace(/أس\s*\(/g, 'exp(')
+      .replace(/هـ/g, 'e')
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
     var tokens = [], i = 0;
     while(i < s.length){
       var ch = s[i];
-      if(ch === ' ' || ch === '\t'){ i++; continue; }
+      if(ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r'){ i++; continue; }
       if((ch >= '0' && ch <= '9') || ch === '.'){
         var num = '';
         while(i < s.length && ((s[i] >= '0' && s[i] <= '9') || s[i] === '.')) num += s[i++];
@@ -2298,8 +2450,7 @@
 
   function _renderBuiltInSciCalc(container, mode){
     _ensureCalcUiCss();
-    var ar = (document.documentElement && document.documentElement.lang === 'ar') ||
-      (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var ar = _isArCalc();
     var st = _calcSession;
     var isQuick = mode === 'fourFunction';
     var isTouchOrTv = Boolean(
@@ -2309,23 +2460,31 @@
     var kbUnlocked = !isTouchOrTv;
     var lastValidOut = '';
 
-    var fnPrimary = [
+    var fnPrimary = ar ? [
+      { k: 'جا(', lbl: 'جا' }, { k: 'جتا(', lbl: 'جتا' }, { k: 'ظا(', lbl: 'ظا' }, { k: 'لو(', lbl: 'لو' }, { k: 'لط(', lbl: 'لط' }, { k: 'π', lbl: 'π' },
+      { k: '^2', lbl: 'س²' }, { k: '^', lbl: 'س^ص' }, { k: 'جذر(', lbl: '√' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: 'هـ', lbl: 'هـ' }
+    ] : [
       { k: 'sin(', lbl: 'sin' }, { k: 'cos(', lbl: 'cos' }, { k: 'tan(', lbl: 'tan' }, { k: 'log(', lbl: 'log' }, { k: 'ln(', lbl: 'ln' }, { k: 'π', lbl: 'π' },
       { k: '^2', lbl: 'x²' }, { k: '^', lbl: 'xʸ' }, { k: 'sqrt(', lbl: '√' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: 'e', lbl: 'e' }
     ];
-    var fnShift = [
+    var fnShift = ar ? [
+      { k: 'جا⁻¹(', lbl: 'جا⁻¹' }, { k: 'جتا⁻¹(', lbl: 'جتا⁻¹' }, { k: 'ظا⁻¹(', lbl: 'ظا⁻¹' }, { k: '10^(', lbl: '١٠^س' }, { k: 'أس(', lbl: 'هـ^س' }, { k: '!', lbl: 'ن!' },
+      { k: '^3', lbl: 'س³' }, { k: 'جذر٣(', lbl: '∛' }, { k: 'مطلق(', lbl: '|س|' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: '%', lbl: '%' }
+    ] : [
       { k: 'asin(', lbl: 'sin⁻¹' }, { k: 'acos(', lbl: 'cos⁻¹' }, { k: 'atan(', lbl: 'tan⁻¹' }, { k: '10^(', lbl: '10ˣ' }, { k: 'exp(', lbl: 'eˣ' }, { k: '!', lbl: 'n!' },
       { k: '^3', lbl: 'x³' }, { k: 'cbrt(', lbl: '∛' }, { k: 'abs(', lbl: '|x|' }, { k: '(', lbl: '(' }, { k: ')', lbl: ')' }, { k: '%', lbl: '%' }
     ];
 
+    var ansTok = ar ? 'السابق' : 'Ans';
+    var acLbl = ar ? 'مسح' : 'AC';
     var sciKeys = [
       { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '÷', lbl: '÷', cls: 'is-op' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' },
-      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '×', lbl: '×', cls: 'is-op' }, { k: 'AC', lbl: 'AC', cls: 'is-clr' },
-      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '−', lbl: '−', cls: 'is-op' }, { k: 'Ans', lbl: 'Ans', cls: 'is-fn' },
+      { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '×', lbl: '×', cls: 'is-op' }, { k: 'AC', lbl: acLbl, cls: 'is-clr' },
+      { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '−', lbl: '−', cls: 'is-op' }, { k: ansTok, lbl: ansTok, cls: 'is-fn' },
       { k: '0', lbl: '0' }, { k: '.', lbl: '.' }, { k: 'NEG', lbl: '±', cls: 'is-fn' }, { k: '+', lbl: '+', cls: 'is-op' }, { k: '=', lbl: '=', cls: 'is-eq' }
     ];
     var quickKeys = [
-      { k: 'AC', lbl: 'AC', cls: 'is-clr' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' }, { k: '%', lbl: '%', cls: 'is-fn' }, { k: '÷', lbl: '÷', cls: 'is-op' },
+      { k: 'AC', lbl: acLbl, cls: 'is-clr' }, { k: 'BKSP', lbl: '⌫', cls: 'is-clr' }, { k: '%', lbl: '%', cls: 'is-fn' }, { k: '÷', lbl: '÷', cls: 'is-op' },
       { k: '7', lbl: '7' }, { k: '8', lbl: '8' }, { k: '9', lbl: '9' }, { k: '×', lbl: '×', cls: 'is-op' },
       { k: '4', lbl: '4' }, { k: '5', lbl: '5' }, { k: '6', lbl: '6' }, { k: '−', lbl: '−', cls: 'is-op' },
       { k: '1', lbl: '1' }, { k: '2', lbl: '2' }, { k: '3', lbl: '3' }, { k: '+', lbl: '+', cls: 'is-op' },
@@ -2335,43 +2494,68 @@
     var activeKeys = isQuick ? quickKeys : sciKeys;
     var hasAnsTarget = Boolean(_findActiveAnswerTarget());
     var isTvDevice = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
+    var degLbl = ar ? (st.degMode ? 'درجة' : 'راديان') : (st.degMode ? 'DEG' : 'RAD');
+    var fracLbl = ar ? 'كسر' : 'a/b';
 
     container.innerHTML = [
-      '<div class="cs-sc-wrap' + (_isDarkMode() ? ' is-dark' : '') + '" dir="ltr">',
-        '<div class="cs-sc-bar">',
-          '<button type="button" class="cs-sc-pill' + (st.degMode ? ' is-on' : '') + '" data-act="deg" title="Degrees / Radians">' + (st.degMode ? 'DEG' : 'RAD') + '</button>',
-          (!isQuick ? '<button type="button" class="cs-sc-pill' + (st.secondMode ? ' is-on' : '') + '" data-act="2nd" title="Inverse & extra functions">2nd</button>' : ''),
-          '<button type="button" class="cs-sc-pill' + (st.fracMode ? ' is-on' : '') + '" data-act="frac" title="Exact fraction toggle">a/b</button>',
-          '<button type="button" class="cs-sc-pill" data-act="hist" title="' + (ar ? 'السجل' : 'History') + '">🕒</button>',
-          (!isTvDevice ? '<button type="button" class="cs-sc-pill' + (kbUnlocked ? ' is-on' : '') + '" data-act="kb" title="' + (ar ? 'لوحة المفاتيح' : 'Keyboard input') + '">⌨</button>' : ''),
-          '<button type="button" class="cs-sc-pill is-insert" data-act="insert" title="' + (ar ? 'إدراج أو نسخ الناتج' : 'Insert into answer or copy') + '">' + (hasAnsTarget ? (ar ? '→ إدراج' : '→ Insert') : (ar ? '📋 نسخ' : '📋 Copy')) + '</button>',
-        '</div>',
-        '<div class="cs-sc-hist" hidden></div>',
-        '<div class="cs-sc-main">',
-          '<div class="cs-sc-left">',
-            '<div class="cs-sc-display">',
-              '<div class="cs-sc-meta"><span class="cs-sc-ans">Ans = ' + _escCalcHtml(_formatFloatingNum(st.ansVal, false)) + '</span><span class="cs-sc-mode-lbl">' + (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '') + '</span></div>',
-              '<input type="text" class="cs-sc-expr"' + (isTouchOrTv ? ' readonly' : '') + (isTvDevice ? ' tabindex="-1"' : '') + ' inputmode="' + (kbUnlocked ? 'text' : 'none') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + _escCalcHtml(st.expr || '') + '" placeholder="0" aria-label="Calculator expression">',
+      '<div class="cs-sc-wrap' + (_isDarkMode() ? ' is-dark' : '') + (isQuick ? ' is-quick' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">',
+        '<div class="cs-sc-screen">',
+          '<div class="cs-sc-meta">',
+            '<div class="cs-sc-meta-group">',
+              '<button type="button" class="cs-sc-ans-btn" title="' + (ar ? 'إدراج الناتج السابق' : 'Insert previous answer') + '">' + _escCalcHtml(ansTok + ' = ' + _formatFloatingNum(st.ansVal, false)) + '</button>',
+              '<span class="cs-sc-mode-lbl">' + _escCalcHtml(degLbl + (st.fracMode ? (' · ' + fracLbl) : '')) + '</span>',
+            '</div>',
+            '<button type="button" class="cs-sc-tape-clr" title="' + (ar ? 'مسح سجل العمليات' : 'Clear calculation history') + '"' + (st.hist.length ? '' : ' hidden') + '>' + (ar ? 'مسح السجل' : 'Clear tape') + '</button>',
+          '</div>',
+          '<div class="cs-sc-tape" aria-label="' + (ar ? 'سجل العمليات' : 'Calculation history') + '"></div>',
+          '<div class="cs-sc-current">',
+            '<textarea class="cs-sc-expr" rows="2"' + (isTouchOrTv ? ' readonly' : '') + (isTvDevice ? ' tabindex="-1"' : '') + ' inputmode="' + (kbUnlocked ? 'text' : 'none') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="0" aria-label="' + (ar ? 'العبارة الرياضية' : 'Calculator expression') + '">' + _escCalcHtml(st.expr || '') + '</textarea>',
+            '<div class="cs-sc-res-row">',
+              '<span class="cs-sc-alt" hidden></span>',
               '<div class="cs-sc-res" aria-live="polite">= 0</div>',
             '</div>',
-            (!isQuick ? '<div class="cs-sc-fn-grid"></div>' : ''),
           '</div>',
-          '<div class="cs-sc-right">',
-            '<div class="cs-sc-keys ' + (isQuick ? 'cols-4' : 'cols-5') + '">' + activeKeys.map(function(b){
-              return '<button type="button" class="cs-sc-key ' + (b.cls || '') + '" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
-            }).join('') + '</div>',
-          '</div>',
+        '</div>',
+        '<div class="cs-sc-bar">',
+          '<button type="button" class="cs-sc-pill' + (st.degMode ? ' is-on' : '') + '" data-act="deg" title="' + (ar ? 'التبديل بين الدرجات والراديان' : 'Degrees / Radians') + '">' + _escCalcHtml(degLbl) + '</button>',
+          (!isQuick ? '<button type="button" class="cs-sc-pill' + (st.secondMode ? ' is-on' : '') + '" data-act="2nd" title="' + (ar ? 'الدوال العكسية والإضافية' : 'Inverse & extra functions') + '">' + (ar ? 'ثانوي' : '2nd') + '</button>' : ''),
+          '<button type="button" class="cs-sc-pill' + (st.fracMode ? ' is-on' : '') + '" data-act="frac" title="' + (ar ? 'عرض الكسر الدقيق' : 'Exact fraction toggle') + '">' + _escCalcHtml(fracLbl) + '</button>',
+          '<button type="button" class="cs-sc-pill" data-act="hist" title="' + (ar ? 'توسيع شاشة السجل' : 'Expand history screen') + '">🕒 ' + (ar ? 'الشاشة' : 'Screen') + '</button>',
+          (!isTvDevice ? '<button type="button" class="cs-sc-pill' + (kbUnlocked ? ' is-on' : '') + '" data-act="kb" title="' + (ar ? 'الكتابة بلوحة المفاتيح' : 'Keyboard input') + '">⌨</button>' : ''),
+          '<button type="button" class="cs-sc-pill is-insert" data-act="insert" title="' + (ar ? 'إدراج أو نسخ الناتج' : 'Insert into answer or copy') + '">' + (hasAnsTarget ? (ar ? '← إدراج' : '→ Insert') : (ar ? '📋 نسخ' : '📋 Copy')) + '</button>',
+        '</div>',
+        '<div class="cs-sc-pad">',
+          (!isQuick ? '<div class="cs-sc-fn-grid"></div>' : ''),
+          '<div class="cs-sc-keys ' + (isQuick ? 'cols-4' : 'cols-5') + '">' + activeKeys.map(function(b){
+            return '<button type="button" class="cs-sc-key ' + (b.cls || '') + '" data-k="' + _escCalcHtml(b.k) + '">' + _escCalcHtml(b.lbl) + '</button>';
+          }).join('') + '</div>',
         '</div>',
       '</div>'
     ].join('');
 
+    var wrapEl = container.querySelector('.cs-sc-wrap');
     var inp = container.querySelector('.cs-sc-expr');
     var resEl = container.querySelector('.cs-sc-res');
-    var ansEl = container.querySelector('.cs-sc-ans');
+    var altEl = container.querySelector('.cs-sc-alt');
+    var ansBtn = container.querySelector('.cs-sc-ans-btn');
     var modeEl = container.querySelector('.cs-sc-mode-lbl');
-    var histEl = container.querySelector('.cs-sc-hist');
+    var tapeEl = container.querySelector('.cs-sc-tape');
+    var tapeClrBtn = container.querySelector('.cs-sc-tape-clr');
     var fnGrid = container.querySelector('.cs-sc-fn-grid');
     var insBtn = container.querySelector('[data-act="insert"]');
+
+    function syncWideMode(){
+      if(!wrapEl) return;
+      var w = wrapEl.clientWidth || (container && container.clientWidth) || 0;
+      wrapEl.classList.toggle('is-wide', w >= 620);
+    }
+    syncWideMode();
+    if(typeof ResizeObserver === 'function' && wrapEl){
+      try {
+        var roSc = new ResizeObserver(syncWideMode);
+        roSc.observe(wrapEl);
+      } catch(_){}
+    }
 
     function renderFnStrip(){
       if(!fnGrid) return;
@@ -2386,19 +2570,25 @@
     renderFnStrip();
 
     function renderHistory(){
-      if(!histEl) return;
+      if(!tapeEl) return;
+      if(tapeClrBtn) tapeClrBtn.hidden = !st.hist.length;
       if(!st.hist.length){
-        histEl.innerHTML = '<div style="padding:6px 8px;font-size:.76rem;opacity:.68;text-align:center">' + (ar ? 'لا توجد عمليات بعد' : 'No history yet') + '</div>';
+        tapeEl.innerHTML = '<div class="cs-sc-tape-empty">' + (ar ? 'تظهر خطوات الحل هنا للمراجعة والدراسة' : 'Step-by-step calculations appear here for review') + '</div>';
         return;
       }
-      histEl.innerHTML = st.hist.map(function(it, ix){
-        return '<button type="button" class="cs-sc-hrow" data-hi="' + ix + '"><span>' + _escCalcHtml(it.expr) + '</span><strong>= ' + _escCalcHtml(it.out) + '</strong></button>';
+      var list = st.hist.slice().reverse();
+      tapeEl.innerHTML = list.map(function(it, revIdx){
+        var origIdx = st.hist.length - 1 - revIdx;
+        return '<button type="button" class="cs-sc-hrow" data-hi="' + origIdx + '"><span>' + _escCalcHtml(it.expr) + '</span><strong>= ' + _escCalcHtml(it.out) + '</strong></button>';
       }).join('');
+      tapeEl.scrollTop = tapeEl.scrollHeight;
     }
+    renderHistory();
 
     function syncMeta(){
-      if(ansEl) ansEl.textContent = 'Ans = ' + _formatFloatingNum(st.ansVal, false);
-      if(modeEl) modeEl.textContent = (st.degMode ? 'DEG' : 'RAD') + (st.fracMode ? ' · a/b' : '');
+      var curDeg = ar ? (st.degMode ? 'درجة' : 'راديان') : (st.degMode ? 'DEG' : 'RAD');
+      if(ansBtn) ansBtn.textContent = ansTok + ' = ' + _formatFloatingNum(st.ansVal, false);
+      if(modeEl) modeEl.textContent = curDeg + (st.fracMode ? (' · ' + fracLbl) : '');
     }
 
     function update(commit){
@@ -2408,24 +2598,37 @@
         lastValidOut = '0';
         resEl.textContent = '= 0';
         resEl.classList.remove('is-dim');
+        if(altEl){ altEl.textContent = ''; altEl.hidden = true; }
         return;
       }
       var n = _evalFloatingMath(v, st.degMode, st.ansVal);
       if(Number.isFinite(n)){
-        var out = _formatFloatingNum(n, st.fracMode);
+        var decOut = _formatFloatingNum(n, false);
+        var fracOut = _formatFloatingNum(n, true);
+        var out = st.fracMode ? fracOut : decOut;
         lastValidOut = out;
         resEl.textContent = '= ' + out;
         resEl.classList.remove('is-dim');
+        if(altEl){
+          if(fracOut !== decOut){
+            altEl.textContent = st.fracMode ? ('≈ ' + decOut) : ('= ' + fracOut);
+            altEl.hidden = false;
+          } else {
+            altEl.textContent = '';
+            altEl.hidden = true;
+          }
+        }
         if(commit){
           st.ansVal = n;
           syncMeta();
-          if(!st.hist.length || st.hist[0].expr !== v){
+          if(!st.hist.length || st.hist[0].expr !== v || st.hist[0].out !== out){
             st.hist.unshift({ expr: v, out: out });
-            if(st.hist.length > 10) st.hist.pop();
-            if(histEl && !histEl.hidden) renderHistory();
+            if(st.hist.length > 20) st.hist.pop();
+            renderHistory();
           }
         }
       } else {
+        if(altEl){ altEl.textContent = ''; altEl.hidden = true; }
         if(lastValidOut){
           resEl.textContent = '= ' + lastValidOut;
           resEl.classList.add('is-dim');
@@ -2446,7 +2649,7 @@
       if(useCaret && typeof inp.setSelectionRange === 'function'){
         try { inp.setSelectionRange(nextPos, nextPos); } catch(_){}
       }
-      inp.scrollLeft = inp.scrollWidth;
+      inp.scrollTop = inp.scrollHeight;
       update(false);
     }
 
@@ -2457,6 +2660,7 @@
         lastValidOut = '0';
         resEl.textContent = '= 0';
         resEl.classList.remove('is-dim');
+        if(altEl){ altEl.textContent = ''; altEl.hidden = true; }
         return;
       }
       if(k === 'BKSP'){
@@ -2466,7 +2670,7 @@
         var cut = useCaret ? inp.selectionStart : s.length;
         var head = s.slice(0, cut);
         var tail = s.slice(cut);
-        var m = head.match(/(?:asin|acos|atan|sqrt|cbrt|sin|cos|tan|abs|exp|log|ln|10\^|Ans|pi|π)\(?$|\^[23]$|[\s\S]$/i);
+        var m = head.match(/(?:جا⁻¹|جتا⁻¹|ظا⁻¹|جذر٣|جذر|مطلق|السابق|جا|جتا|ظا|لو|لط|أس|هـ|asin|acos|atan|sqrt|cbrt|sin|cos|tan|abs|exp|log|ln|10\^|Ans|pi|π)\(?$|\^[23]$|[\s\S]$/i);
         var delLen = m ? m[0].length : 1;
         inp.value = head.slice(0, head.length - delLen) + tail;
         if(useCaret && typeof inp.setSelectionRange === 'function'){
@@ -2491,6 +2695,16 @@
       insertToken(k);
     }
 
+    if(ansBtn){
+      ansBtn.onclick = function(){ handleKey(ansTok); };
+    }
+    if(tapeClrBtn){
+      tapeClrBtn.onclick = function(){
+        st.hist = [];
+        renderHistory();
+      };
+    }
+
     inp.oninput = function(){ update(false); };
     inp.onkeydown = function(ev){
       if(ev.key === 'Enter'){ ev.preventDefault(); update(true); }
@@ -2502,7 +2716,7 @@
         var a = b.getAttribute('data-act');
         if(a === 'deg'){
           st.degMode = !st.degMode;
-          b.textContent = st.degMode ? 'DEG' : 'RAD';
+          b.textContent = ar ? (st.degMode ? 'درجة' : 'راديان') : (st.degMode ? 'DEG' : 'RAD');
           b.classList.toggle('is-on', st.degMode);
           syncMeta();
           update(false);
@@ -2522,9 +2736,11 @@
           inp.setAttribute('inputmode', kbUnlocked ? 'text' : 'none');
           if(kbUnlocked) inp.focus();
         } else if(a === 'hist'){
-          histEl.hidden = !histEl.hidden;
-          b.classList.toggle('is-on', !histEl.hidden);
-          if(!histEl.hidden) renderHistory();
+          if(wrapEl){
+            var expanded = wrapEl.classList.toggle('is-tape-expanded');
+            b.classList.toggle('is-on', expanded);
+            if(tapeEl) tapeEl.scrollTop = tapeEl.scrollHeight;
+          }
         } else if(a === 'insert'){
           update(true);
           var valToSend = lastValidOut || _formatFloatingNum(st.ansVal, st.fracMode);
@@ -2553,12 +2769,20 @@
       };
     });
 
-    if(histEl){
-      histEl.onclick = function(ev){
+    if(tapeEl){
+      tapeEl.onclick = function(ev){
         var r = ev.target && ev.target.closest ? ev.target.closest('.cs-sc-hrow') : null;
         if(!r) return;
         var it = st.hist[parseInt(r.getAttribute('data-hi'), 10)];
-        if(it){ inp.value = it.expr; update(false); histEl.hidden = true; }
+        if(it){
+          inp.value = it.expr;
+          update(false);
+          if(wrapEl && wrapEl.classList.contains('is-tape-expanded')){
+            wrapEl.classList.remove('is-tape-expanded');
+            var hb = container.querySelector('[data-act="hist"]');
+            if(hb) hb.classList.remove('is-on');
+          }
+        }
       };
     }
 
@@ -2741,20 +2965,20 @@
         _calcEl.style.right = _savedBounds.right;
         _calcEl.style.bottom = _savedBounds.bottom || '';
       }
-      if(maxBtn) { maxBtn.textContent = '⛶'; maxBtn.title = 'Expand'; }
+      if(maxBtn) { maxBtn.textContent = '⛶'; maxBtn.title = _isArCalc() ? 'توسيع / استعادة' : 'Expand / Restore'; }
       _isMaximized = false;
     } else {
       // Maximize / Expand
       _savedBounds = {
         width: _calcEl.style.width || '560px',
-        height: _calcEl.style.height || '600px',
+        height: _calcEl.style.height || '640px',
         left: _calcEl.style.left || '',
         top: _calcEl.style.top || '',
         right: _calcEl.style.right || '24px',
         bottom: _calcEl.style.bottom || ''
       };
-      var maxW = Math.min(880, Math.floor(window.innerWidth * 0.94));
-      var maxH = Math.min(720, Math.floor(window.innerHeight * 0.88));
+      var maxW = Math.min(920, Math.floor(window.innerWidth * 0.94));
+      var maxH = Math.min(760, Math.floor(window.innerHeight * 0.90));
       var left = Math.max(12, Math.floor((window.innerWidth - maxW) / 2));
       var top = Math.max(20, Math.floor((window.innerHeight - maxH) / 2));
       _calcEl.style.right = 'auto';
@@ -2763,7 +2987,7 @@
       _calcEl.style.top = top + 'px';
       _calcEl.style.width = maxW + 'px';
       _calcEl.style.height = maxH + 'px';
-      if(maxBtn) { maxBtn.textContent = '❐'; maxBtn.title = 'Restore'; }
+      if(maxBtn) { maxBtn.textContent = '❐'; maxBtn.title = _isArCalc() ? 'استعادة' : 'Restore'; }
       _isMaximized = true;
     }
     setTimeout(function(){
@@ -2776,7 +3000,7 @@
     var vw = window.innerWidth || 360;
     var docEl = document.documentElement;
     var isTv = Boolean(docEl && docEl.classList && docEl.classList.contains('device-tv'));
-    var isRtl = Boolean(docEl && docEl.dir === 'rtl');
+    var isRtl = _isArCalc() || Boolean(docEl && docEl.dir === 'rtl');
     var isSmall = !isTv && (vw <= 767 || (docEl && docEl.classList && docEl.classList.contains('device-mobile')));
     var isGraph = _activeMode === 'graphing';
 
@@ -2786,10 +3010,10 @@
       el.style.left = '50%';
       el.style.right = 'auto';
       el.style.transform = 'translate(-50%, -50%)';
-      el.style.width = isGraph ? 'min(820px, calc(100vw - 44px))' : 'min(780px, calc(100vw - 48px))';
-      el.style.height = 'min(460px, calc(100dvh - 64px))';
-      el.style.maxHeight = 'calc(100dvh - 56px)';
-      el.style.minHeight = '340px';
+      el.style.width = isGraph ? 'min(960px, calc(100vw - 44px))' : 'min(940px, calc(100vw - 48px))';
+      el.style.height = 'min(620px, calc(100dvh - 48px))';
+      el.style.maxHeight = 'calc(100dvh - 44px)';
+      el.style.minHeight = '420px';
       el.style.borderRadius = '18px';
       el.style.resize = 'none';
       return;
@@ -2810,7 +3034,7 @@
       el.style.maxWidth = 'calc(100vw - 16px)';
       el.style.height = 'auto';
       el.style.maxHeight = 'calc(100dvh - ' + (bottomOff + 16) + 'px - var(--safe-top, 0px) - var(--safe-bottom, 0px))';
-      el.style.minHeight = '320px';
+      el.style.minHeight = '360px';
       el.style.borderRadius = '16px';
       el.style.resize = 'none';
       return;
@@ -2818,9 +3042,9 @@
 
     if(!_hasMoved){
       var isTablet = vw < 1100;
-      var w = isGraph ? (isTablet ? 'min(580px, 68vw)' : 'min(640px, calc(100vw - 24px))')
-                      : (isTablet ? 'min(460px, 52vw)' : 'min(440px, calc(100vw - 24px))');
-      var h = isGraph ? 'min(600px, calc(100dvh - 84px))' : 'min(590px, calc(100dvh - 84px))';
+      var w = isGraph ? (isTablet ? 'min(700px, 78vw)' : 'min(740px, calc(100vw - 24px))')
+                      : (isTablet ? 'min(560px, 64vw)' : 'min(540px, calc(100vw - 24px))');
+      var h = isGraph ? 'min(660px, calc(100dvh - 80px))' : 'min(650px, calc(100dvh - 80px))';
       el.style.top = '64px';
       el.style.bottom = 'auto';
       el.style.left = isRtl ? '12px' : 'auto';
@@ -2848,18 +3072,18 @@
       _calcEl.style.height = 'auto';
       _calcEl.style.minHeight = '0';
       _calcEl.style.resize = 'none';
-      if(minBtn) { minBtn.textContent = '▢'; minBtn.title = 'Restore'; }
+      if(minBtn) { minBtn.textContent = '▢'; minBtn.title = _isArCalc() ? 'استعادة' : 'Restore'; }
     } else {
-      if(body) body.style.display = 'block';
+      if(body) body.style.display = 'flex';
       if(presetsBar && _activeMode === 'graphing' && !window.STANDALONE_ANDROID) presetsBar.style.display = 'flex';
       if(typeof window !== 'undefined' && (window.innerWidth <= 767 || (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-mobile'))) && !_hasMoved && !_isMaximized){
         _applyMobileCalcLayout(_calcEl);
       } else {
-        _calcEl.style.height = _isMaximized ? Math.min(720, Math.floor(window.innerHeight * 0.88)) + 'px' : '600px';
-        _calcEl.style.minHeight = '300px';
+        _calcEl.style.height = _isMaximized ? Math.min(760, Math.floor(window.innerHeight * 0.90)) + 'px' : '650px';
+        _calcEl.style.minHeight = '360px';
         _calcEl.style.resize = 'both';
       }
-      if(minBtn) { minBtn.textContent = '_'; minBtn.title = 'Minimize'; }
+      if(minBtn) { minBtn.textContent = '_'; minBtn.title = _isArCalc() ? 'تصغير' : 'Minimize'; }
       setTimeout(function(){
         if(_apiCalc && typeof _apiCalc.resize === 'function') _apiCalc.resize();
       }, 60);
@@ -2933,7 +3157,7 @@
   window.__csFloatingCalcLoaded = true;
 
   function _showCalcLockedToast(reason){
-    var isAr = document.documentElement.lang === 'ar';
+    var isAr = _isArCalc();
     var msg = isAr
       ? '🚫 الآلة الحاسبة مقفلة: غير مسموح بالآلة الحاسبة في هذا الاختبار.'
       : '🚫 Calculator Locked: No calculator permitted for this examination.';
@@ -2974,6 +3198,7 @@
     }
     var el = _buildCalcDOM();
     el.classList.toggle('is-dark', _isDarkMode());
+    _syncCalcChromeLocale();
     _setupThemeObserver();
     if(mode && MODES[mode]){
       _switchMode(mode);

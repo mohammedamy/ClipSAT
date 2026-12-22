@@ -2908,8 +2908,9 @@
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
 
+        var _cbtAr1 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = (paper.calc !== false)
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr1 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr1 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
 
         var langToggleHtml = '';
@@ -3601,7 +3602,8 @@
           var timerEl = document.getElementById('mock-exam-timer');
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
-        var calcBtnHtml = '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>';
+        var _cbtAr2 = document.documentElement && document.documentElement.lang === 'ar';
+        var calcBtnHtml = '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr2 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr2 ? 'الآلة الحاسبة' : 'Calculator') + '</button>';
         toolsDiv.innerHTML = _buildCBTToolsHtml('', calcBtnHtml);
       }
 
@@ -4589,8 +4591,9 @@
           var timerEl = document.getElementById('mock-exam-timer');
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
+        var _cbtAr3 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = hasCalc
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr3 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr3 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
         var langToggleHtml = '';
         if (trackMeta.bilingual) {
@@ -4797,8 +4800,9 @@
             if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
           }
 
+          var _cbtAr4 = document.documentElement && document.documentElement.lang === 'ar';
           var calcBtnHtml = hasAnyCalc
-            ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Open Desmos Graphing Calculator (Alt+C)">🧮 Calculator</button>'
+            ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr4 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">🧮 ' + (_cbtAr4 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
             : '';
 
           var printLinkHtml = window.STANDALONE_ANDROID ? '' : ('<a class="hdr-btn" href="' + examUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,document.title):true" style="text-decoration:none" title="Open Printable Exam Paper">🖨️ Paper</a>');
@@ -4962,8 +4966,9 @@
           var timerEl0 = document.getElementById('mock-exam-timer');
           if (timerEl0) hdr.insertBefore(toolsDiv, timerEl0);
         }
+        var _cbtAr5 = document.documentElement && document.documentElement.lang === 'ar';
         var calcBtnHtml = (_paper.calc !== false)
-          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="Calculator (Alt+C)">🧮 Calculator</button>'
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator (Alt+C)') + '">🧮 ' + (_cbtAr5 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
           : '';
         var langToggleHtml = '';
         if (MENA_BILINGUAL_TRACKS[trackId]) {

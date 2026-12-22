@@ -6,8 +6,8 @@ isRtl: true
 canonicalPath: "/ar/calculator/"
 enAltPath: "/calculator/"
 arAltPath: "/ar/calculator/"
-title: "الآلة الحاسبة البيانية والعلمية والهندسية ووضع الاختبار · ClipSAT"
-description: "آلة Desmos الحقيقية مدمجة بالكامل — الرسم البياني، ثلاثي الأبعاد 3D، العلمية، الهندسة، وضع الاختبار المقيّد، وحزمة التوزيعات الإحصائية."
+title: "الآلة الحاسبة البيانية والعلمية والهندسية ووضع الاختبار"
+description: "آلة حاسبة بيانية وعلمية وهندسية متكاملة — الرسم البياني، ثلاثي الأبعاد، العلمية، الهندسة، وضع الاختبار المقيّد، وحزمة التوزيعات الإحصائية."
 ---
 <main class="view active" id="view-calculator">
   <div class="wrap" style="max-width:1100px; margin:0 auto; padding:28px 20px 80px">
@@ -15,13 +15,13 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
     {% if siteConfig and siteConfig.standaloneAndroid %}
     <p class="lu" data-i18n="calc.page.lede">آلة حاسبة علمية وبيانية مدمجة وحزمة التوزيعات الإحصائية — تحسب القيم وترسم المنحنيات بالكامل على جهازك دون الحاجة إلى إنترنت.</p>
     {% else %}
-    <p class="lu" data-i18n="calc.page.lede">هذه هي حاسبة Desmos الحقيقية وليست مجرد محاكاة — نفس المحرك المعتمد في SAT الرقمي واختبارات AP. بدّل بين الأوضاع أدناه: الرسم البياني، ثلاثي الأبعاد 3D، الهندسة، العلمية، وضع الاختبار المقيّد، وحزمة التوزيعات الإحصائية.</p>
+    <p class="lu" data-i18n="calc.page.lede">آلة حاسبة بيانية وعلمية وهندسية متكاملة لاختبارات الرياضيات الدولية والوطنية. بدّل بين الأوضاع أدناه: الرسم البياني، ثلاثي الأبعاد، الهندسة، العلمية، وضع الاختبار المقيّد، وحزمة التوزيعات الإحصائية.</p>
     {% endif %}
 
     <div class="calc-mode-bar">
       <div class="calc-mode-row" role="tablist" aria-label="وضع الآلة الحاسبة">
         <button type="button" class="calc-mode-btn" data-mode="graphing" role="tab" aria-selected="true">📈 <span data-i18n="calc.mode.graphing">بياني</span></button>
-        <button type="button" class="calc-mode-btn" data-mode="threeD" role="tab" aria-selected="false">🧊 <span data-i18n="calc.mode.3d">ثلاثي الأبعاد 3D</span></button>
+        <button type="button" class="calc-mode-btn" data-mode="threeD" role="tab" aria-selected="false">🧊 <span data-i18n="calc.mode.3d">ثلاثي الأبعاد</span></button>
         <button type="button" class="calc-mode-btn" data-mode="scientific" role="tab" aria-selected="false">🔢 <span data-i18n="calc.mode.scientific">علمية</span></button>
         <button type="button" class="calc-mode-btn" data-mode="geometry" role="tab" aria-selected="false">🧭 <span data-i18n="calc.mode.geometry">هندسة</span></button>
         <button type="button" class="calc-mode-btn" data-mode="exam" role="tab" aria-selected="false">🎓 <span data-i18n="calc.mode.exam">وضع الاختبار</span></button>
@@ -34,7 +34,7 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
     </div>
 
     <div class="calc-body">
-      <div id="calc-container" role="tabpanel" aria-label="{{ 'الآلة الحاسبة التفاعلية' if (siteConfig and siteConfig.standaloneAndroid) else 'حاسبة Desmos' }}"></div>
+      <div id="calc-container" role="tabpanel" aria-label="الآلة الحاسبة التفاعلية"></div>
 
       <aside id="calc-presets-panel" hidden aria-label="نماذج المنهج الدراسي">
         <div class="calc-presets-head">
@@ -50,12 +50,12 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
     <div id="calc-toast" class="calc-toast" role="status" aria-live="polite" hidden></div>
 
     {% if siteConfig and siteConfig.standaloneAndroid %}
-    <p class="calc-attribution">آلة حاسبة علمية وبيانية مدمجة داخل ClipSAT تعمل بالكامل دون إنترنت على جهازك بدون أي اتصال خارجي.</p>
+    <p class="calc-attribution">آلة حاسبة علمية وبيانية مدمجة تعمل بالكامل دون إنترنت على جهازك بدون أي اتصال خارجي.</p>
     {% else %}
-    <p class="calc-attribution">مدعوم بالتطبيق الرسمي من <a href="https://www.desmos.com/" target="_blank" rel="noopener">Desmos</a>. أوضاع الرسم البياني وثلاثي الأبعاد والعلمية والهندسية تفتح حاسبة Desmos مباشرة، بينما يوفّر وضع الاختبار نفس الخيارات المقيّدة المعتمدة في يوم الاختبار.</p>
+    <p class="calc-attribution">آلة حاسبة بيانية وعلمية وهندسية متكاملة عبر <a href="https://www.desmos.com/" target="_blank" rel="noopener">محرك الرسم البياني التفاعلي</a>، مع وضع الاختبار المقيّد المطابق لما يتوفر للطلاب يوم الاختبار.</p>
 
     <section class="calc-guide" aria-label="دليل أوضاع الآلة الحاسبة وسياسات الاختبارات">
-      <h2>أوضاع الآلة الحاسبة المعتمدة للاختبارات والمناهج على ClipSAT</h2>
+      <h2>أوضاع الآلة الحاسبة المعتمدة للاختبارات والمناهج</h2>
       <p>تجمع هذه المساحة أدوات الرسم البياني التفاعلي والهندسة الفراغية والانحدار الإحصائي والتدريب بوضع الاختبار المقيّد، مع نماذج جاهزة مرتبطة مباشرة بدروس التفاضل والتكامل والإحصاء والقطوع والهندسة.</p>
 
       <div class="calc-guide-grid">
@@ -64,33 +64,33 @@ description: "آلة Desmos الحقيقية مدمجة بالكامل — ال�
           <p>ارسم الدوال الصريحة والضمنية والمتباينات والمنحنيات القطبية، وأدخل جداول البيانات لحساب الانحدار الخطي والتربيعي والأسي واكتشاف الجذور ونقاط التقاطع والقيم العظمى والصغرى مباشرة على الشاشة.</p>
         </article>
         <article class="calc-guide-card">
-          <h3>وضع الاختبار المقيّد (SAT الرقمي و AP)</h3>
-          <p>تدرّب في <strong>وضع الاختبار</strong> بنفس الإعدادات المقيّدة المعتمدة في منصة Bluebook لاختبار SAT الرقمي واختبارات AP Calculus و AP Precalculus مع تعطيل الصور والملاحظات وإبقاء الجداول والانحدار.</p>
+          <h3>وضع الاختبار المقيّد</h3>
+          <p>تدرّب في <strong>وضع الاختبار</strong> بنفس الإعدادات المقيّدة المعتمدة في الاختبارات الرقمية الحديثة مع تعطيل الصور والملاحظات وإبقاء الجداول والانحدار ونقاط التقاطع.</p>
         </article>
         <article class="calc-guide-card">
-          <h3>الهندسة الفراغية 3D والهندسة والعلمية</h3>
-          <p>استكشف المستويات والكرات والمخاريط والأسطح التربيعية في وضع <strong>3D</strong>، والإنشاءات الهندسية، أو احسب التوافيق والتباديل والمضروب واللوغاريتمات والنسب المثلثية بدقة عالية في الوضع <strong>العلمي</strong>.</p>
+          <h3>الهندسة الفراغية والهندسة والعلمية</h3>
+          <p>استكشف المستويات والكرات والمخاريط والأسطح التربيعية في الوضع <strong>ثلاثي الأبعاد</strong>، والإنشاءات الهندسية، أو احسب التوافيق والتباديل والمضروب واللوغاريتمات والنسب المثلثية بدقة عالية في الوضع <strong>العلمي</strong>.</p>
         </article>
         <article class="calc-guide-card">
-          <h3>حزمة التوزيعات الإحصائية (6 توزيعات)</h3>
-          <p>احسب الاحتمالات التراكمية والقيم الحرجة والمنحنيات المظللة للتوزيع الطبيعي <strong>Normal CDF</strong> والطبيعي العكسي <strong>invNorm</strong> وذو الحدين <strong>B(n, p)</strong> وبواسون <strong>Po(λ)</strong> وستيودنت <strong>t</strong> ومربع كاي <strong>χ²</strong> لمنهج AP Statistics و Cambridge 9709 و IB.</p>
+          <h3>حزمة التوزيعات الإحصائية (٦ توزيعات)</h3>
+          <p>احسب الاحتمالات التراكمية والقيم الحرجة والمنحنيات المظللة للتوزيع الطبيعي التراكمي والطبيعي العكسي وذو الحدين وبواسون وتوزيع ستيودنت ومربع كاي لمنهج الإحصاء الدولي والجامعي.</p>
         </article>
       </div>
 
-      <h2>سياسات الآلة الحاسبة عبر مسارات ClipSAT</h2>
+      <h2>سياسات الآلة الحاسبة عبر المسارات الدراسية</h2>
       <p>انتقل مباشرة إلى بوابة المسار المناسب للدروس التفاعلية وأوراق العمل واختبارات المحاكاة:</p>
       <div class="calc-track-links">
-        <a href="/ar/sat/">الرياضيات SAT الرقمي</a> ·
-        <a href="/ar/act/">الرياضيات ACT</a> ·
-        <a href="/ar/apab/">تفاضل وتكامل AP AB</a> ·
-        <a href="/ar/apbc/">تفاضل وتكامل AP BC</a> ·
-        <a href="/ar/appc/">ما قبل التفاضل AP</a> ·
-        <a href="/ar/apstats/">الإحصاء AP</a> ·
-        <a href="/ar/igcse/">كامبريدج IGCSE 0580</a> ·
+        <a href="/ar/sat/">الرياضيات الرقمية السات</a> ·
+        <a href="/ar/act/">الرياضيات الأمريكية</a> ·
+        <a href="/ar/apab/">تفاضل وتكامل متقدم أ</a> ·
+        <a href="/ar/apbc/">تفاضل وتكامل متقدم ب</a> ·
+        <a href="/ar/appc/">ما قبل التفاضل المتقدم</a> ·
+        <a href="/ar/apstats/">الإحصاء المتقدم</a> ·
+        <a href="/ar/igcse/">كامبريدج الدولية</a> ·
         <a href="/ar/edexcel/">إدكسل الدولية</a> ·
-        <a href="/ar/aslevel/">المستوى التكميلي AS</a> ·
-        <a href="/ar/a2level/">المستوى المتقدم A2</a> ·
-        <a href="/ar/ib-aa-hl/">البكالوريا الدولية IB</a> ·
+        <a href="/ar/aslevel/">المستوى التكميلي</a> ·
+        <a href="/ar/a2level/">المستوى المتقدم</a> ·
+        <a href="/ar/ib-aa-hl/">البكالوريا الدولية</a> ·
         <a href="/ar/odes/">المعادلات التفاضلية</a> ·
         <a href="/ar/qudrat/">القدرات العامة (بدون حاسبة)</a> ·
         <a href="/ar/tahsili/">التحصيلي (بدون حاسبة)</a>

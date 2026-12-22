@@ -77,39 +77,60 @@
   window.__csHapticTick = _haptic;
 
   function _isAr() {
+    if (ROOT_EL && ROOT_EL.lang) {
+      var dl = String(ROOT_EL.lang).toLowerCase();
+      if (dl === 'ar' || dl.indexOf('ar-') === 0) return true;
+      if (dl === 'en' || dl.indexOf('en-') === 0) return false;
+    }
+    if (window.CLIPSAT_LOCALE) return window.CLIPSAT_LOCALE === 'ar';
     return (window.i18n && typeof window.i18n.getLocale === 'function' && window.i18n.getLocale() === 'ar') ||
-      (ROOT_EL && (ROOT_EL.lang === 'ar' || ROOT_EL.dir === 'rtl')) ||
+      (ROOT_EL && ROOT_EL.dir === 'rtl') ||
       (document.body && document.body.classList && document.body.classList.contains('rtl'));
   }
 
   /* ── Offline About & Privacy Modal ── */
   function _ensureAboutPrivacyModal() {
+    var ar = _isAr();
+    var langKey = ar ? 'ar' : 'en';
     var modal = document.getElementById('about-privacy-modal');
-    if (modal) return modal;
+    if (modal && modal._csLang === langKey) return modal;
     if (!document.body) return null;
-    modal = document.createElement('div');
-    modal.id = 'about-privacy-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'About ClipSAT & Offline Privacy');
-    modal.innerHTML = [
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'about-privacy-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal && typeof window.closeAboutPrivacyModal === 'function') {
+          window.closeAboutPrivacyModal();
+        }
+      });
+      document.body.appendChild(modal);
+    }
+    modal._csLang = langKey;
+    modal.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    modal.setAttribute('aria-label', ar ? 'حول التطبيق والخصوصية' : 'About ClipSAT & Offline Privacy');
+    modal.innerHTML = ar ? [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.12</div>',
-      '  <h2>About ClipSAT &amp; Offline Privacy · حول التطبيق والخصوصية</h2>',
+      '  <div class="cs-ap-badge">يعمل دون إنترنت بالكامل · بلا جمع للبيانات · الإصدار ٤.٧.١٣</div>',
+      '  <h2>حول التطبيق والخصوصية</h2>',
+      '  <p>يعمل التطبيق <strong>محلياً بالكامل</strong> على جهازك في وضع الطيران عبر هواتف وأجهزة لوحية وتلفاز أندرويد، مع جميع المسارات الدراسية الـ ٥٩ والمختبرات التفاعلية والقاموس واختبارات المحاكاة مدمجة داخل التطبيق.</p>',
+      '  <p><strong>لا يتم جمع أو مشاركة أي بيانات شخصية:</strong> لا يطلب التطبيق أي أذونات، ولا توجد حسابات مستخدمين أو خوادم سحابية أو أدوات تتبع أو إعلانات، ويُحفظ تقدمك الدراسي وسجل الأخطاء محلياً على جهازك فقط.</p>',
+      '  <div style="display:flex;justify-content:flex-end;margin-top:16px">',
+      '    <button type="button" class="btn" onclick="window.closeAboutPrivacyModal&&window.closeAboutPrivacyModal()">إغلاق</button>',
+      '  </div>',
+      '</div>'
+    ].join('') : [
+      '<div class="cs-ap-card">',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.13</div>',
+      '  <h2>About ClipSAT &amp; Offline Privacy</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 59 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
-      '  <p dir="rtl" lang="ar">يعمل تطبيق ClipSAT بالكامل (100% محلياً) على جهازك دون الحاجة إلى اتصال بالإنترنت، ولا يطلب أي أذونات، ولا يجمع أو يرسل أو يشارك أي بيانات شخصية إطلاقاً.</p>',
       '  <div style="display:flex;justify-content:flex-end;margin-top:16px">',
-      '    <button type="button" class="btn" onclick="window.closeAboutPrivacyModal&&window.closeAboutPrivacyModal()">Close · إغلاق</button>',
+      '    <button type="button" class="btn" onclick="window.closeAboutPrivacyModal&&window.closeAboutPrivacyModal()">Close</button>',
       '  </div>',
       '</div>'
     ].join('');
-    modal.addEventListener('click', function (ev) {
-      if (ev.target === modal && typeof window.closeAboutPrivacyModal === 'function') {
-        window.closeAboutPrivacyModal();
-      }
-    });
-    document.body.appendChild(modal);
     return modal;
   }
 
@@ -147,7 +168,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.12</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.13</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
