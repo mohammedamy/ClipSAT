@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(__dirname, '..');
 const BANK_DIR = path.join(ROOT, 'bank-data');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const WS_DIR = path.join(ROOT, 'tools', 'worksheet_gen', 'topics');
@@ -351,7 +351,7 @@ try {
       ['node', ['scripts/validate-katex-strict.js']],
       ['node', ['scripts/ci/audit-placement-and-routing.mjs']],
       ...trackList.map((tr) => ['python3', ['scripts/quality_engine/audit_bank_integrity.py', '--track', tr]]),
-      ['python3', ['scripts/quality_engine/verify_bank_sympy.py', ...trackList.flatMap((t) => ['--track', t])]],
+      ...trackList.map((tr) => ['python3', ['scripts/quality_engine/verify_bank_sympy.py', '--track', tr]]),
     ];
     for (const [cmd, cmdArgs] of gates) {
       const r = spawnSync(cmd, cmdArgs, { cwd: ROOT, stdio: 'inherit' });
