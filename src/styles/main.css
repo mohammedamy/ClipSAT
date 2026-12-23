@@ -12622,7 +12622,7 @@ body.dark .ch-note-area {
   width: 100vw !important;
   height: 100dvh !important;
   max-height: 100dvh !important;
-  z-index: 2147483640 !important;
+  z-index: 97000 !important;
 }
 
 #mock-exam-overlay.show.cbt-active-q #mock-exam-body {
@@ -30957,12 +30957,58 @@ html.ix-arena-open .cookie-consent-bar {
   background: #f8fffe;
   color: #0f172a;
   border: 2px solid #2dd4bf;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-  padding: 16px 20px;
+  border-radius: 20px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.44);
+  padding: 26px 34px;
+  font-size: 1.22rem;
+  line-height: 1.55;
   box-sizing: border-box;
   overflow: visible !important;
   margin: 0;
+}
+.ix-arena-body .ix-box.ix-arena-active-box h3,
+.ix-arena-body .ix-box.ix-arena-active-box .ix-title,
+.ix-arena-body .ix-box.ix-arena-active-box .ix-prompt {
+  font-size: 1.32rem;
+  line-height: 1.48;
+}
+.ix-arena-body .ix-box.ix-arena-active-box button:not(.cs-hint-btn):not(.cs-and-ai-share-btn):not(.ix-mp-btn):not(.cs-flag-btn):not(.cs-voice-btn),
+.ix-arena-body .ix-box.ix-arena-active-box input[type="text"],
+.ix-arena-body .ix-box.ix-arena-active-box input[type="number"],
+.ix-arena-body .ix-box.ix-arena-active-box select {
+  min-height: 48px;
+  font-size: 1.12rem;
+  padding: 10px 20px;
+}
+.ix-arena-body .ix-box.ix-arena-active-box .ix-opt,
+.ix-arena-body .ix-box.ix-arena-active-box .ix-mt-item {
+  padding: 12px 18px;
+  font-size: 1.14rem;
+}
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box,
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box {
+  padding: 32px 42px;
+  font-size: 1.46rem;
+  line-height: 1.55;
+}
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box h3,
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box .ix-title,
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box .ix-prompt,
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box h3,
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box .ix-title,
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box .ix-prompt {
+  font-size: 1.6rem;
+}
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box button:not(.cs-hint-btn):not(.cs-and-ai-share-btn):not(.ix-mp-btn):not(.cs-flag-btn):not(.cs-voice-btn),
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box input[type="text"],
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box input[type="number"],
+html.device-tv .ix-arena-body .ix-box.ix-arena-active-box select,
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box button:not(.cs-hint-btn):not(.cs-and-ai-share-btn):not(.ix-mp-btn):not(.cs-flag-btn):not(.cs-voice-btn),
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box input[type="text"],
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box input[type="number"],
+html[data-platform="tv"] .ix-arena-body .ix-box.ix-arena-active-box select {
+  min-height: 56px;
+  font-size: 1.3rem;
 }
 body.dark .ix-arena-body .ix-box.ix-arena-active-box {
   background: #0b262b;
@@ -31046,7 +31092,11 @@ body.hc .ix-arena-body .ix-box.ix-arena-active-box {
   .ix-arena-pill { font-size: 0.68rem; padding: 2px 7px; }
   .ix-arena-close-btn { padding: 4px 9px; font-size: 0.76rem; }
   .ix-arena-body { padding: 4px 6px; }
-  .ix-arena-body .ix-box.ix-arena-active-box { padding: 12px 12px; }
+  .ix-arena-body .ix-box.ix-arena-active-box { padding: 16px 16px; font-size: 1.04rem; }
+  .ix-arena-body .ix-box.ix-arena-active-box button:not(.cs-hint-btn):not(.cs-and-ai-share-btn):not(.ix-mp-btn):not(.cs-flag-btn):not(.cs-voice-btn),
+  .ix-arena-body .ix-box.ix-arena-active-box input[type="text"],
+  .ix-arena-body .ix-box.ix-arena-active-box input[type="number"],
+  .ix-arena-body .ix-box.ix-arena-active-box select { min-height: 44px; font-size: 1rem; padding: 8px 14px; }
   .ix-arena-ftr { padding: 6px 8px; gap: 6px; }
   .ix-arena-steps { justify-content: flex-start; }
   .ix-arena-nav-btn { padding: 4px 10px; font-size: 0.76rem; min-height: 34px; }
@@ -32428,6 +32478,38 @@ body:not(.hc) #mock-exam-overlay .mock-choice-row.is-selected {
 body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="0"] .mock-choice-let {
   background: linear-gradient(135deg, #ff2e93 0%, #db2777 100%);
   color: #ffffff;
+}
+body:not(.hc) #mock-exam-overlay .cbt-footer-check-btn {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #7dd3fc !important;
+  font-weight: 800 !important;
+}
+body:not(.hc) #mock-exam-overlay .cbt-footer-check-btn:hover {
+  filter: brightness(1.08);
+}
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb {
+  justify-content: flex-start;
+}
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .cs-dual-sol {
+  gap: 6px;
+  margin-top: 6px;
+}
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .cs-sol-tier {
+  padding: 7px 10px;
+}
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .cs-sol-strat-text,
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .cs-sol-deriv-body {
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .mock-res-feedback,
+#mock-exam-overlay.cbt-active-q .mock-q.cbt-has-fb .cbt-check-feedback-slot .mock-res-expl {
+  padding: 8px 10px;
+  margin-top: 6px;
+}
+#mock-exam-overlay.cbt-active-q:has(.cbt-footer-check-btn) .cbt-practice-actions {
+  display: none !important;
 }
 body:not(.hc) #mock-exam-overlay .cbt-arena-prog-fill {
   background: linear-gradient(90deg, #be185d 0%, #9333ea 100%);

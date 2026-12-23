@@ -804,6 +804,15 @@
         };
         document.addEventListener('keydown', _glossaryEscHandler, true);
       }
+      if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+      if(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv')){
+        setTimeout(function(){
+          var tvPick = document.getElementById('glossaryDomainSelect') || overlay.querySelector('.glossary-close');
+          if(tvPick && window.CSTvNav && typeof window.CSTvNav.focusElement === 'function'){
+            window.CSTvNav.focusElement(tvPick);
+          }
+        }, 25);
+      }
     },
     close: function(){
       var overlay = document.getElementById('glossaryOverlay');
@@ -812,6 +821,7 @@
       overlay.setAttribute('aria-hidden', 'true');
       overlay.inert = true;
       overlay.setAttribute('inert', '');
+      if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
       if(_glossaryEscHandler){
         document.removeEventListener('keydown', _glossaryEscHandler, true);
         _glossaryEscHandler = null;

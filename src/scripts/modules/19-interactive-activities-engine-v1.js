@@ -3088,10 +3088,10 @@ function _inject(chId){
     var bodyEl = ov.querySelector('#ix-arena-body');
     var bx = _state.box;
     if(!bodyEl) return;
-    var availW = Math.max(240, bodyEl.clientWidth - 20);
-    var availH = Math.max(160, bodyEl.clientHeight - 16);
+    var availW = Math.max(240, bodyEl.clientWidth - 36);
+    var availH = Math.max(160, bodyEl.clientHeight - 24);
     var isTv = document.documentElement.classList.contains('device-tv') || document.documentElement.getAttribute('data-platform') === 'tv';
-    var stageW = Math.min(availW, isTv ? 1120 : 880);
+    var stageW = Math.min(availW, isTv ? 1660 : (availW >= 960 ? 1244 : availW));
     bx.style.transform = '';
     bx.style.transformOrigin = 'center center';
     bx.style.width = stageW + 'px';
@@ -3195,6 +3195,9 @@ function _inject(chId){
     ov.setAttribute('aria-hidden', 'false');
     ov.classList.add('show');
     document.documentElement.classList.add('ix-arena-open');
+    if(!window.STANDALONE_ANDROID && typeof window.__csTryWebCBTFullscreen === 'function'){
+      window.__csTryWebCBTFullscreen();
+    }
     if(_state.mo){ _state.mo.disconnect(); _state.mo = null; }
     if(window.MutationObserver){
       _state.mo = new MutationObserver(function(){ _scheduleRefit(60); });
@@ -3220,6 +3223,12 @@ function _inject(chId){
     ov.setAttribute('aria-hidden', 'true');
     ov.inert = true;
     document.documentElement.classList.remove('ix-arena-open');
+    if(!window.STANDALONE_ANDROID && (document.fullscreenElement || document.webkitFullscreenElement)){
+      try {
+        var exFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if(typeof exFs === 'function'){ var rFs = exFs.call(document); if(rFs && typeof rFs.catch === 'function') rFs.catch(function(){}); }
+      } catch(_e){}
+    }
     if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
     var trig = _state.triggerBtn;
     _state.triggerBtn = null;

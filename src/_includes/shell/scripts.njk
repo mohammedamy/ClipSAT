@@ -1,9 +1,9 @@
-  {% if trackId not in ['privacy','terms','cookies'] %}<script src="/js/shell-modals.js?v=20261223c"></script>{% endif %}
+  {% if trackId not in ['privacy','terms','cookies'] %}<script src="/js/shell-modals.js?v=20261223d"></script>{% endif %}
   {% if not (siteConfig and siteConfig.standaloneAndroid) %}
   <script src="/js/cloud-config.js?v=20261104w2"></script>
   <script defer src="/vendor/supabase/supabase.min.js?v=20261101c"></script>
   <script defer src="/js/cloud-sync.js?v=20261124a"></script>
-  {% if trackId not in ['privacy','terms','cookies'] %}<script defer src="/js/teacher-view.js?v=20261223c"></script>{% endif %}
+  {% if trackId not in ['privacy','terms','cookies'] %}<script defer src="/js/teacher-view.js?v=20261223d"></script>{% endif %}
   <script defer src="/js/error-logging.js"></script>
   <script defer src="/js/visit-counter.js"></script>
   <script defer src="/js/analytics.js"></script>
@@ -15,13 +15,13 @@
   <script defer src="/js/quiz-capture-ui.js?v=20261202a"></script>
   {% endif %}
   {% endif %}
-  {% if pageLocale == 'ar' or isRtl %}<script src="/js/i18n-ar.js?v=20261223c"></script>{% endif %}
-  <script src="/js/engine.js?v=20261223c"></script>
+  {% if pageLocale == 'ar' or isRtl %}<script src="/js/i18n-ar.js?v=20261223d"></script>{% endif %}
+  <script src="/js/engine.js?v=20261223d"></script>
   {% if not (siteConfig and siteConfig.standaloneAndroid) %}<script defer src="/sh.js"></script>{% endif %}
-  <script src="/js/study-hub-extras.js?v=20261223c"></script>
+  <script src="/js/study-hub-extras.js?v=20261223d"></script>
   {% if trackId == 'dev-content-preview' %}
-    <script src="/js/ix-engine.js?v=20261223c"></script><script src="/js/universal-graph-explorers.js?v=20261223c"></script>{% for t in explorerTracks %}<script src="/js/ex/{{ t }}.js?v=20261223c"></script>{% endfor %}
+    <script src="/js/ix-engine.js?v=20261223d"></script><script src="/js/universal-graph-explorers.js?v=20261223d"></script>{% for t in explorerTracks %}<script src="/js/ex/{{ t }}.js?v=20261223d"></script>{% endfor %}
   {% elif trackId in explorerTracks %}
-    {% if trackId != 'home' %}<script src="/js/ix-engine.js?v=20261223c"></script><script src="/js/universal-graph-explorers.js?v=20261223c"></script>{% endif %}{% if ((not isChapterPage) or chapterHasExplorer) and not (trackId == 'home' and siteConfig and siteConfig.standaloneAndroid) %}<script src="/js/ex/{{ trackId }}.js?v=20261223c"></script>{% endif %}
+    {% if trackId != 'home' %}<script src="/js/ix-engine.js?v=20261223d"></script><script src="/js/universal-graph-explorers.js?v=20261223d"></script>{% endif %}{% if ((not isChapterPage) or chapterHasExplorer) and not (trackId == 'home' and siteConfig and siteConfig.standaloneAndroid) %}<script src="/js/ex/{{ trackId }}.js?v=20261223d"></script>{% endif %}
   {% endif %}
   <script>(function(){var _origShowView = window.showView;if(window.__csInitRouteNav)window.__csInitRouteNav(_origShowView);var r=window.showView;if(r&&_origShowView)window.showView=function(n){return n&&n===window.CLIPSAT_TRACK?_origShowView(n):r(n)};var p={};function m(e){var a=e.target&&e.target.closest?e.target.closest('a[data-prefetch="1"]'):null;if(!a)return;var u=a.getAttribute('data-chapter-url')||a.getAttribute('href');if(!u||u.charAt(0)==='#'||p[u])return;p[u]=1;try{var link=document.createElement('link');link.rel = 'prefetch';link.href=u;link.as='document';document.head.appendChild(link)}catch(_){}}document.addEventListener('pointerenter',m,!0);document.addEventListener('focusin',m,!0)})();</script>

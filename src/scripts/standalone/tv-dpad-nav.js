@@ -130,14 +130,19 @@
     return { top: t, bottom: b, height: Math.max(120, b - t) };
   }
 
-  function _isPinnedChrome(el) {
-    /* Fixed/sticky header controls (language, theme, menu) sit above bounds.top but are always on screen */
-    return Boolean(el && el.closest && el.closest('header.site, .site-header, [data-tv-pinned]'));
+  function _isPinnedChrome(el, host) {
+    /* Fixed/sticky header controls and modal headers/pickers/footers outside the scrollable body are always on screen */
+    if (!el || !el.closest) return false;
+    if (el.closest('header.site, .site-header, [data-tv-pinned], .formula-header, .formula-picker-bar, .glossary-header, .glossary-search-wrap, .cs-offline-ws-head, .cs-qm-hdr, .cs-qm-pager, #mock-exam-header, #mock-exam-footer, .ix-arena-hdr, .ix-arena-ftr, .cs-fcalc-hdr')) {
+      return true;
+    }
+    if (host && !_isDocScrollHost(host) && !host.contains(el)) return true;
+    return false;
   }
 
-  function _isInCurrentScreen(el, bounds) {
+  function _isInCurrentScreen(el, bounds, host) {
     var r = el.getBoundingClientRect();
-    if (_isPinnedChrome(el)) {
+    if (_isPinnedChrome(el, host)) {
       return r.top >= -2 && r.bottom <= (window.innerHeight || 1080) + 2 && r.right > 0 && r.left < (window.innerWidth || 1920);
     }
     var cy = r.top + r.height / 2;
@@ -220,7 +225,7 @@
       var scope = _getActiveScopeRoot();
       var host = _getScrollHost(scope);
       var bounds = _getHostViewportBounds(host);
-      if (!_isInCurrentScreen(el, bounds)) {
+      if (!_isInCurrentScreen(el, bounds, host)) {
         var r = el.getBoundingClientRect();
         var curTop = _isDocScrollHost(host) ? (window.scrollY || host.scrollTop || 0) : host.scrollTop;
         var pageH = Math.max(180, Math.round((bounds.height - 24)));
@@ -409,7 +414,7 @@
     // Focus the most natural visible control on the newly revealed screen without re-scrolling
     var freshBounds = _getHostViewportBounds(host);
     var screenCands = _getFocusableCandidates(scope, false).filter(function (el) {
-      return _isInCurrentScreen(el, freshBounds);
+      return _isInCurrentScreen(el, freshBounds, host);
     });
     if (screenCands.length) {
       screenCands.sort(function (a, b) {
@@ -465,7 +470,7 @@
       var host = _getScrollHost(scope);
       var bounds = _getHostViewportBounds(host);
       var screenCandidates = allCandidates.filter(function (el) {
-        return _isInCurrentScreen(el, bounds);
+        return _isInCurrentScreen(el, bounds, host);
       });
 
       // If active element is the corner screen-pager button and user presses Down/Up, page screen-by-screen!
@@ -473,7 +478,7 @@
         if (_pageTvScreen(dir === 'down' ? 1 : -1, host)) return true;
       }
 
-      if (!_activeEl || !_isVisibleFocusable(_activeEl) || !_isInCurrentScreen(_activeEl, bounds)) {
+      if (!_activeEl || !_isVisibleFocusable(_activeEl) || !_isInCurrentScreen(_activeEl, bounds, host)) {
         if (screenCandidates.length) {
           _setFocus(screenCandidates[0], { noScroll: true });
           return true;
@@ -1120,9 +1125,10 @@
     if (key === 'Enter' || key === 'Center') {
       var target = _activeEl || document.activeElement;
       var curScope = _getActiveScopeRoot();
-      var curBounds = _getHostViewportBounds(_getScrollHost(curScope));
-      if (!target || target === document.body || target === document.documentElement || !curScope.contains(target) || !_isVisibleFocusable(target) || !_isInCurrentScreen(target, curBounds)) {
-        var autoCands = _getFocusableCandidates(curScope, false).filter(function (el) { return _isInCurrentScreen(el, curBounds); });
+      var curHost = _getScrollHost(curScope);
+      var curBounds = _getHostViewportBounds(curHost);
+      if (!target || target === document.body || target === document.documentElement || !curScope.contains(target) || !_isVisibleFocusable(target) || !_isInCurrentScreen(target, curBounds, curHost)) {
+        var autoCands = _getFocusableCandidates(curScope, false).filter(function (el) { return _isInCurrentScreen(el, curBounds, curHost); });
         if (autoCands.length) {
           target = autoCands[0];
           _setFocus(target, { noScroll: true });
@@ -1314,9 +1320,10 @@
         _updateTvLessonProgress();
         if (_focusPreferredContent()) return;
         var scope = _getActiveScopeRoot();
-        var bounds = _getHostViewportBounds(_getScrollHost(scope));
+        var initHost = _getScrollHost(scope);
+        var bounds = _getHostViewportBounds(initHost);
         var cands = _getFocusableCandidates(scope, false);
-        var inScreen = cands.filter(function (el) { return _isInCurrentScreen(el, bounds); });
+        var inScreen = cands.filter(function (el) { return _isInCurrentScreen(el, bounds, initHost); });
         var first = inScreen[0] || cands[0];
         if (first) _setFocus(first, { noScroll: true });
       }, 150);
@@ -1331,9 +1338,10 @@
     },
     focusFirstInScope: function () {
       var scope = _getActiveScopeRoot();
-      var bounds = _getHostViewportBounds(_getScrollHost(scope));
+      var fHost = _getScrollHost(scope);
+      var bounds = _getHostViewportBounds(fHost);
       var cands = _getFocusableCandidates(scope, false);
-      var first = cands.filter(function (el) { return _isInCurrentScreen(el, bounds); })[0] || cands[0];
+      var first = cands.filter(function (el) { return _isInCurrentScreen(el, bounds, fHost); })[0] || cands[0];
       if (first) _setFocus(first, { noScroll: true });
       return first || null;
     },

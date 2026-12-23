@@ -25,7 +25,7 @@
     if (_promise) return _promise;
     _promise = new Promise(function(resolve, reject){
       var s = document.createElement('script');
-      s.src = '/js/mock-exam.js?v=20261223c';
+      s.src = '/js/mock-exam.js?v=20261223d';
       s.onload = function(){
         window._mockExamLoaded = true;
         resolve();

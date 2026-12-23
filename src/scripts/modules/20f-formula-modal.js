@@ -727,6 +727,7 @@
       _typesetFormulaMath(body);
     },
     printActiveTab: function(opts){
+      if(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv')) return;
       opts = opts || {};
       var cur = FORMULA_DATA[CSFormula.activeTab] || FORMULA_DATA.sat;
       if(!cur) return;

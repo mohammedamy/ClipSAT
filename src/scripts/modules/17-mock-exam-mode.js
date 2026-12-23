@@ -1437,12 +1437,16 @@
     card.style.zoom = '';
     card.style.transform = '';
     card.style.transformOrigin = '';
-    card.style.maxHeight = '';
+    card.style.removeProperty('max-height');
+    card.style.removeProperty('overflow');
     card.style.flexShrink = '';
-    card.style.marginTop = '';
-    card.style.marginBottom = '';
-    card.style.marginLeft = '';
-    card.style.marginRight = '';
+    card.style.removeProperty('margin-top');
+    card.style.removeProperty('margin-bottom');
+    card.style.removeProperty('margin-left');
+    card.style.removeProperty('margin-right');
+    var fbSlot = card.querySelector('.cbt-check-feedback-slot');
+    var hasFb = Boolean(fbSlot && fbSlot.textContent && fbSlot.textContent.trim().length > 0);
+    card.classList.toggle('cbt-has-fb', hasFb);
     card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll', 'cbt-split-text', 'cbt-has-sfrq', 'cbt-sfrq-split');
     overlay.classList.remove('cbt-body-scroll');
     var figWrap = card.querySelector('.mock-q-figure');
@@ -1521,7 +1525,9 @@
       if (figSvg) figSvg.style.maxHeight = splitFigH + 'px';
       if (figImg) figImg.style.maxHeight = splitFigH + 'px';
     } else if (figWrap) {
-      var initFigH = Math.max(105, Math.min(220, Math.floor(availH * 0.34)));
+      var initFigH = hasFb
+        ? Math.max(86, Math.min(165, Math.floor(availH * 0.24)))
+        : Math.max(105, Math.min(220, Math.floor(availH * 0.34)));
       if (figSvg) figSvg.style.maxHeight = initFigH + 'px';
       if (figImg) figImg.style.maxHeight = initFigH + 'px';
     }
@@ -1616,7 +1622,8 @@
     }
 
     // Deterministic cross-browser exact-fit scaling (ZERO vertical & horizontal scrolling on all platforms)
-    card.style.maxHeight = 'none';
+    card.style.setProperty('max-height', 'none', 'important');
+    card.style.setProperty('overflow', 'visible', 'important');
     card.style.flexShrink = '0';
     var csBody = window.getComputedStyle ? window.getComputedStyle(body) : null;
     var padY = csBody ? ((parseFloat(csBody.paddingTop) || 0) + (parseFloat(csBody.paddingBottom) || 0)) : 16;
@@ -1631,15 +1638,15 @@
       var curH = Math.max(card.scrollHeight || 0, card.offsetHeight || 0, natH);
       var curW = Math.max(card.scrollWidth || 0, card.offsetWidth || 0, natW);
       var vTrim = Math.ceil((curH * (1 - s)) / 2) + 2;
-      card.style.marginTop = (-vTrim) + 'px';
-      card.style.marginBottom = (-vTrim) + 'px';
+      card.style.setProperty('margin-top', (-vTrim) + 'px', 'important');
+      card.style.setProperty('margin-bottom', (-vTrim) + 'px', 'important');
       if (curW > targetW + 1) {
         var hTrim = Math.ceil((curW * (1 - s)) / 2) + 2;
-        card.style.marginLeft = (-hTrim) + 'px';
-        card.style.marginRight = (-hTrim) + 'px';
+        card.style.setProperty('margin-left', (-hTrim) + 'px', 'important');
+        card.style.setProperty('margin-right', (-hTrim) + 'px', 'important');
       } else {
-        card.style.marginLeft = '';
-        card.style.marginRight = '';
+        card.style.removeProperty('margin-left');
+        card.style.removeProperty('margin-right');
       }
     };
     if (natH > targetH + 1 || natW > targetW + 1) {
@@ -1652,7 +1659,8 @@
         applyScale(scale);
       }
     } else {
-      card.style.maxHeight = '';
+      card.style.removeProperty('max-height');
+      card.style.removeProperty('overflow');
       card.style.flexShrink = '';
     }
     overlay.classList.remove('cbt-body-scroll');
