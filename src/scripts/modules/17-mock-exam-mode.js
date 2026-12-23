@@ -1988,6 +1988,20 @@
       modeMirror.innerHTML = isTestM ? (bookIcM + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode')) : (clkIcM + ' ' + (ar ? 'وضع الاختبار' : 'Testing Mode'));
       modeMirror.style.display = _isSubmitted ? 'none' : 'flex';
     }
+    var isTvHdr = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
+    if (!isAndroid && !isTvHdr && !document.getElementById('cbt-fs-btn')) {
+      var hdrEl = document.getElementById('mock-exam-header');
+      var timerEl = document.getElementById('mock-exam-timer');
+      if (hdrEl) {
+        var newFs = document.createElement('button');
+        newFs.id = 'cbt-fs-btn';
+        newFs.type = 'button';
+        newFs.className = 'hdr-btn cbt-fs-btn';
+        newFs.addEventListener('click', _toggleFullscreen);
+        if (timerEl && timerEl.parentNode === hdrEl) hdrEl.insertBefore(newFs, timerEl);
+        else hdrEl.appendChild(newFs);
+      }
+    }
     _syncFullscreenBtn();
     var curQ = _pool[_curIdx];
     var effCalc = (_paper && typeof _paper.calc === 'boolean') ? _paper.calc : (curQ && typeof curQ.calc === 'boolean' ? curQ.calc : null);
@@ -2873,6 +2887,7 @@
   };
 
   window.openMockExam = function (viewId, pidx, opts) {
+    if (typeof window.__csTryWebCBTFullscreen === 'function') window.__csTryWebCBTFullscreen();
     if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     opts = opts || {};
     var trackId = String(viewId || '').toLowerCase().trim();
@@ -5003,6 +5018,7 @@
 
   window.openCustomCBT = function (cfg) {
     if (!cfg || !Array.isArray(cfg.questions) || !cfg.questions.length) return;
+    if (typeof window.__csTryWebCBTFullscreen === 'function') window.__csTryWebCBTFullscreen();
     if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;

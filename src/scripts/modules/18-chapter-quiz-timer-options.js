@@ -447,10 +447,13 @@
       else window.print();
     });
     modal.querySelector('#cs-qm-start-btn').addEventListener('click', function () {
-      _startModalQuiz(Boolean(window.STANDALONE_ANDROID));
+      if (!window.STANDALONE_ANDROID && typeof window.__csTryWebCBTFullscreen === 'function') {
+        window.__csTryWebCBTFullscreen();
+      }
+      _startModalQuiz(true);
     });
     modal.querySelector('#cs-qm-cbt-btn').addEventListener('click', function () {
-      _startModalQuiz(true);
+      _startModalQuiz(false);
     });
     modal.querySelector('#cs-qm-prev-btn').addEventListener('click', function () {
       _goModalQuestion(_qmState.curQ - 1);
@@ -517,8 +520,8 @@
     modal.querySelector('#cs-qm-start-btn').textContent = ar ? '🚀 ابدأ الاختبار (CBT)' : '🚀 Start CBT Quiz';
     var cbtAltBtn = modal.querySelector('#cs-qm-cbt-btn');
     if (cbtAltBtn) {
-      cbtAltBtn.textContent = ar ? '💻 افتح في محاكي CBT الكامل' : '💻 Open in Full CBT Arena';
-      cbtAltBtn.hidden = true;
+      cbtAltBtn.textContent = ar ? '📄 عرض كورقة قابلة للطباعة' : '📄 Printable Sheet View';
+      cbtAltBtn.hidden = Boolean(window.STANDALONE_ANDROID);
     }
     modal.querySelector('#cs-qm-back-setup').textContent = ar ? '⚙ الإعداد' : '⚙ Setup';
     modal.querySelector('#cs-qm-back-setup').setAttribute('aria-label', ar ? 'العودة لإعداد الاختبار' : 'Quiz setup');

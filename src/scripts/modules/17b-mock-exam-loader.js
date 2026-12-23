@@ -4,13 +4,28 @@
 (function(){
   'use strict';
 
+  window.__csTryWebCBTFullscreen = function () {
+    if (window.STANDALONE_ANDROID) return;
+    if (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv')) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    if (!(typeof navigator !== 'undefined' && navigator.userActivation && navigator.userActivation.isActive)) return;
+    try {
+      var el = document.documentElement;
+      var req = el && (el.requestFullscreen || el.webkitRequestFullscreen);
+      if (typeof req === 'function') {
+        var res = req.call(el);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      }
+    } catch (_e) {}
+  };
+
   var _promise = null;
   function _ensureMockExam(){
     if (window._mockExamLoaded) return Promise.resolve();
     if (_promise) return _promise;
     _promise = new Promise(function(resolve, reject){
       var s = document.createElement('script');
-      s.src = '/js/mock-exam.js?v=20261223b';
+      s.src = '/js/mock-exam.js?v=20261223c';
       s.onload = function(){
         window._mockExamLoaded = true;
         resolve();
@@ -25,9 +40,22 @@
   }
   window._ensureMockExam = _ensureMockExam;
 
+  var _LAUNCH_METHODS = {
+    openMockExam: 1,
+    openCustomCBT: 1,
+    openDownloadExamCBT: 1,
+    openSatBankCBT: 1,
+    openQudratBankCBT: 1,
+    openTahsiliBankCBT: 1,
+    openBookPackCBT: 1
+  };
+
   function _forward(methodName){
     var stub = function(){
       var args = Array.prototype.slice.call(arguments);
+      if (_LAUNCH_METHODS[methodName] && typeof window.__csTryWebCBTFullscreen === 'function') {
+        window.__csTryWebCBTFullscreen();
+      }
       return _ensureMockExam().then(function(){
         if (typeof window[methodName] === 'function' && window[methodName] !== stub){
           return window[methodName].apply(window, args);

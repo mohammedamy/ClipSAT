@@ -181,9 +181,17 @@ for (const track of TRACKS) {
         await expect(modal).toBeVisible({ timeout: 10000 });
         await modal.locator('#cs-qm-start-btn').click();
         await page.waitForFunction(() => window.__quizReady === true, null, { timeout: 10000 });
-        const allBtn = modal.locator('#cs-qm-all-btn');
-        if (await allBtn.isVisible()) await allBtn.click();
-        out = modal.locator('#cs-qm-out');
+        const cbtOv = page.locator('#mock-exam-overlay.show');
+        await expect(cbtOv, `${track}: Chapter Quiz Start CBT button should open #mock-exam-overlay`).toBeVisible({ timeout: 10000 });
+        const qCount = await cbtOv.locator('.mock-q').count();
+        expect(qCount, `${track} CBT quiz generated 0 questions`).toBeGreaterThan(0);
+        const firstChoice = cbtOv.locator('.mock-choice-row:visible').first();
+        if ((await firstChoice.count()) > 0) {
+          await firstChoice.click();
+          await expect(firstChoice, `${track}: clicking CBT choice should select it`).toHaveClass(/is-selected/);
+        }
+        await page.evaluate(() => window.closeMockExam && window.closeMockExam(true));
+        return;
       } else {
         await page.waitForFunction(() => window.__quizReady === true, null, { timeout: 10000 });
         const wrap = quizBtn.locator('xpath=ancestor::*[contains(concat(" ", @class, " "), " ch-quiz-wrap ")]');

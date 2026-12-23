@@ -441,7 +441,7 @@ function _ensureSearchIndex(){
   if(_searchIdxPromise) return _searchIdxPromise;
   _searchIdxPromise=new Promise(function(resolve){
     var s=document.createElement('script');
-    s.src='/js/search-index.js?v=20261223b';
+    s.src='/js/search-index.js?v=20261223c';
     s.onload=function(){ if(_buildSearchIndex) _buildSearchIndex(); resolve(true); };
     s.onerror=function(){ _searchIdxPromise=null; resolve(false); };
     document.head.appendChild(s);
