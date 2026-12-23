@@ -118,9 +118,9 @@ function bankItemToWsItem(bq, asSatSpr) {
   return out;
 }
 
-// Token overlap scorer for matching bank items to worksheet title/filename
+// Token overlap scorer for matching bank items to worksheet title/filename (domain & topic_id ONLY — never stem prose)
 function scoreBankItemForWorksheet(bq, keywords) {
-  const hay = `${bq.domain || ''} ${bq.topic_id || ''} ${bq.text || ''}`.toLowerCase();
+  const hay = `${bq.domain || ''} ${bq.topic_id || ''}`.toLowerCase();
   let sc = 0;
   for (const kw of keywords) {
     if (kw.length >= 3 && hay.includes(kw)) sc += 2;
@@ -132,6 +132,7 @@ let purgedFigs = 0;
 let replacedDups = 0;
 let expandedStubs = 0;
 let addedQuestions = 0;
+let topicDeficits = 0;
 
 for (const track of fs.readdirSync(WS_DIR).sort()) {
   const trackWsDir = path.join(WS_DIR, track);
@@ -153,10 +154,11 @@ for (const track of fs.readdirSync(WS_DIR).sort()) {
       .split(/[^a-z0-9]+/)
       .filter((w) => w.length >= 3 && !['and', 'the', 'for', 'with', 'from', 'practice', 'diagnostic', 'strategy', 'exam'].includes(w));
 
-    // Rank bank items for this worksheet
+    // Rank bank items strictly matching this worksheet's domain/topic_id (sc > 0 only)
     const rankedMcq = bankPool
       .filter((q) => q.type === 'mcq' && Array.isArray(q.choices) && q.choices.length === 4)
       .map((q, idx) => ({ q, sc: scoreBankItemForWorksheet(q, keywords), idx }))
+      .filter((x) => x.sc > 0)
       .sort((a, b) => b.sc - a.sc || a.idx - b.idx)
       .map((x) => x.q);
 
@@ -164,7 +166,9 @@ for (const track of fs.readdirSync(WS_DIR).sort()) {
     const usedStems = new Set();
     let bankCursor = 0;
     const drawNextBankWsItem = (wantSpr = false) => {
-      const source = wantSpr ? bankPool.filter((q) => q.type === 'spr') : (rankedMcq.length ? rankedMcq : bankPool);
+      const source = wantSpr
+        ? bankPool.filter((q) => q.type === 'spr' && scoreBankItemForWorksheet(q, keywords) > 0)
+        : rankedMcq;
       while (bankCursor < source.length) {
         const cand = source[bankCursor++];
         const ns = normStem(cand.text);
@@ -173,6 +177,8 @@ for (const track of fs.readdirSync(WS_DIR).sort()) {
           return bankItemToWsItem(cand, wantSpr);
         }
       }
+      topicDeficits++;
+      console.warn(`  [DEFICIT] ${track}/${fn}: fewer than required strictly topic-matched bank items`);
       return null;
     };
 
@@ -312,7 +318,7 @@ walkDownloads(DL_DIR);
 console.log('═══════════════════════════════════════════════════════════════════════════════');
 console.log(`  Purged canned/invalid worksheet figures: ${purgedFigs}`);
 console.log(`  Replaced intra-worksheet duplicates:     ${replacedDups}`);
-console.log(`  Expanded <25-item stub worksheets:       ${expandedStubs} (+${addedQuestions} topic-matched Qs)`);
+console.log(`  Expanded <25-item stub worksheets:       ${expandedStubs} (+${addedQuestions} topic-matched Qs, ${topicDeficits} topic deficits)`);
 console.log(`  Pre-rendered raw LaTeX in download HTML: ${fixedHtmlFiles} file(s)`);
 console.log(`  Deleted stray .ipynb files in downloads: ${deletedIpynb}`);
 console.log('═══════════════════════════════════════════════════════════════════════════════');

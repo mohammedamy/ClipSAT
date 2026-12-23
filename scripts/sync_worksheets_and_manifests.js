@@ -216,7 +216,7 @@ for (const trk of OVERVIEW_TRACKS) {
     choices: q.choices || ['A', 'B', 'C', 'D'],
     answer: q.answer !== undefined ? q.answer : (q.correct !== undefined ? q.correct : 0),
     sol: q.sol || '',
-    figure: q.figure || q.fig || { type: 'fn', title: 'Diagnostic Function Check', xrange: [-4, 4], yrange: [-4, 8], fns: [{ fn: 'x^2 - 2', label: 'f(x)' }] }
+    figure: q.figure || q.fig || null
   }));
 
   const outDir = path.join(DOWNLOADS_DIR, trk.id);

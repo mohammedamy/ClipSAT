@@ -1724,15 +1724,22 @@ if (fs.existsSync(BANK_DATA_DIR)) {
         const ch = JSON.parse(fs.readFileSync(path.join(trackContentDir, chFile), 'utf8'));
         const cid = String(ch.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
         if (!cid || (byTopic[cid] && byTopic[cid].length)) return;
+        if (ch.quizWidget && ch.quizWidget.enabled === false) return;
+        const isOverviewAlias = /(?:-about|-overview)$/.test(cid) || (ch.quizWidget && ch.quizWidget.allowAlias === true);
         const domains = (ch.quizWidget && Array.isArray(ch.quizWidget.domains)) ? ch.quizWidget.domains : [];
         let matchedTopics = [];
-        if (domains.length) {
-          matchedTopics = canonicalTopics.filter((tid) =>
-            byTopic[tid].some((q) => q.domain && domains.includes(q.domain))
-          );
+        if (isOverviewAlias && domains.length) {
+          matchedTopics = canonicalTopics.filter((tid) => {
+            const counts = {};
+            for (const q of byTopic[tid]) {
+              if (q.domain) counts[q.domain] = (counts[q.domain] || 0) + 1;
+            }
+            const topDom = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+            return Boolean(topDom && domains.includes(topDom[0]));
+          });
         }
         if (!matchedTopics.length) {
-          matchedTopics = canonicalTopics.slice(0, 2);
+          throw new Error(`Unmapped chapter ${track}/${cid}: no bank items with topic_id="${cid}"`);
         }
         chapterAliases[cid] = matchedTopics;
       });

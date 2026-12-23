@@ -294,22 +294,18 @@
             if(!cand){
               cand=genPool.find(function(q){ return _fillOk(s,q); });
             }
-            if(!cand){
-              var otherTracks=Object.keys(banks).filter(function(k){ return k!==ctx.viewId; });
-              for(var oi=0;oi<otherTracks.length&&!cand;oi++){
-                var otherPool=(banks[otherTracks[oi]]&&banks[otherTracks[oi]].pool)||[];
-                cand=otherPool.find(function(q){
-                  if(!_fillOk(s,q)) return false;
-                  if(keep && !keep.accepts(q)) return false;
-                  return true;
-                });
-              }
-            }
             if(cand){
               used.add(cand);
               if(keep) keep.add(cand);
               var c={}; for(var k in cand) if(Object.prototype.hasOwnProperty.call(cand,k)) c[k]=cand[k];
-              c.domain=bp.topics[s.topic]?bp.topics[s.topic].name:(cand.domain||'General');
+              var _tp=bp.topics[s.topic];
+              var _inTopicBank=_tp && Array.isArray(_tp.bank) && _tp.bank.some(function(ref){ var m=/^([a-z0-9]+):(.*)$/.exec(ref); return (m?m[2]:ref)===cand.domain; });
+              if(_inTopicBank){
+                c.domain=_tp.name;
+              } else {
+                c.domain=cand.domain||'General';
+                c._fallbackGeneral=true;
+              }
               c._fromBank=true;
               c._bankDifficulty=String(cand.difficulty||'').toLowerCase();
               c.figure=cand.figure||cand.fig||null;
