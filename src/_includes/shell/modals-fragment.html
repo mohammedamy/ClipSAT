@@ -8,6 +8,19 @@
       </div>
       <div class="glossary-search-wrap">
         <input type="search" id="glossarySearchInput" class="glossary-search-input" placeholder="Search term in English or Arabic (e.g., slope, ميل, bearing, integral)..." oninput="window.CSGlossary&&window.CSGlossary.render(this.value)">
+        <label for="glossaryDomainSelect" class="sr-only">Glossary Category</label>
+        <select id="glossaryDomainSelect" class="glossary-domain-select" aria-label="Glossary Category" onchange="window.CSGlossary&&window.CSGlossary.filter(this.value)">
+          <option value="all">All / الكل</option>
+          <option value="algebra">Algebra / الجبر</option>
+          <option value="geometry">Geometry / الهندسة</option>
+          <option value="trig">Trigonometry / المثلثات</option>
+          <option value="statistics">Statistics / الإحصاء</option>
+          <option value="calculus">Calculus / التفاضل والتكامل</option>
+          <option value="vectors">Vectors / المتجهات والمصفوفات</option>
+          <option value="conics">Conics / القطوع والأعداد المركبة</option>
+          <option value="combinatorics">Combinatorics / التباديل والتوافيق</option>
+          <option value="englishrw">English R&amp;W / القراءة والكتابة</option>
+        </select>
         <div class="glossary-filters">
           <button type="button" class="glossary-filter-pill active" data-domain="all" onclick="window.CSGlossary&&window.CSGlossary.filter('all')">All / الكل</button>
           <button type="button" class="glossary-filter-pill" data-domain="algebra" onclick="window.CSGlossary&&window.CSGlossary.filter('algebra')">Algebra / الجبر</button>

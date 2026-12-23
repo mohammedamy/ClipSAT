@@ -33551,19 +33551,19 @@
       "type": "mcq",
       "domain": "Triple Integrals",
       "difficulty": "easy",
-      "text": "Find the volume of the tetrahedron bounded by the coordinate planes and \\( x + y + z = 3 \\).",
+      "text": "Find the volume of the tetrahedron bounded by the coordinate planes and \\( x + y + z = 6 \\).",
       "topic_id": "mvc-triple-integrals",
       "subskill_id": "mvc-triple-integrals-1",
       "educational_aim": "Demonstrate mastery of Triple Integrals through structured analytical problem solving (MVC).",
       "exam_archetype": "Triple Integrals — Direct Concept & Representation",
       "choices": [
-        "\\( \\frac{9}{2} \\)",
-        "\\( 9 \\)",
-        "\\( \\frac{9}{4} \\)",
-        "\\( \\frac{27}{2} \\)"
+        "\\( 36 \\)",
+        "\\( 72 \\)",
+        "\\( 18 \\)",
+        "\\( 108 \\)"
       ],
       "answer": 0,
-      "sol": "\\( \\int\\limits_{0}^{3}\\int\\limits_{0}^{3 - x}\\int\\limits_{0}^{- x - y + 3} 1\\, dz\\, dy\\, dx \\) \\( = \\) \\( \\frac{9}{2} \\).",
+      "sol": "\\( \\int\\limits_{0}^{6}\\int\\limits_{0}^{6 - x}\\int\\limits_{0}^{6 - x - y} 1\\, dz\\, dy\\, dx = \\frac{6^3}{6} = 36 \\).",
       "hints": [
         "Start from the given mathematical expression in the prompt: \\(x + y + z = 3\\).",
         "Write out the unsimplified expression: \\(\\int\\limits_{0}^{3}\\int\\limits_{0}^{3 - x}\\int\\limits_{0}^{- x - y + 3} 1\\, dz\\, dy\\, dx\\).",
@@ -33583,13 +33583,20 @@
         ]
       },
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('9/2')",
-      "sympy_verified": true,
       "irt": {
         "a": 1.07,
         "b": -1.64,
         "c": 0.25
-      }
+      },
+      "text_ar": "أوجد حجم رباعي الأوجه المحصور بين المستويات الإحداثية والمستوى \\( x + y + z = 6 \\).",
+      "choices_ar": [
+        "\\( 36 \\)",
+        "\\( 72 \\)",
+        "\\( 18 \\)",
+        "\\( 108 \\)"
+      ],
+      "sol_ar": "حجم رباعي الأوجه يساوي \\(\\frac{6^3}{6} = 36\\).",
+      "educator_review_hash": "92170892d4d412372b910ed0674048a7d060fac393b6ab25cd44d69c6c70049f"
     },
     {
       "id": "mvc-0677",
@@ -39946,31 +39953,39 @@
       "type": "mcq",
       "domain": "Vector Fields & Line Integrals",
       "difficulty": "medium",
-      "text": "Which is a potential function for \\( \\mathbf F=\\langle y z, x z, x y + 2 z \\rangle \\)?",
+      "text": "Which is a potential function for \\( \\mathbf F=\\langle y z, x z, x y + 4 z \\rangle \\)?",
       "topic_id": "mvc-vector-fields",
       "subskill_id": "mvc-vector-fields-2",
       "educational_aim": "Connect Vector Fields & Line Integrals concepts to solve standard-difficulty exam problems.",
       "exam_archetype": "Vector Fields & Line Integrals — Multi-Step Problem Solving",
       "choices": [
-        "\\( f=x y z + z^{2} \\)",
-        "\\( f=x^{2} y + x y z + z^{2} \\)",
-        "\\( f=x y + x z + y z + 2 z \\)",
-        "\\( f=2 x y z + 2 z^{2} \\)"
+        "\\( f=x y z + 2 z^{2} \\)",
+        "\\( f=x^{2} y + x y z + 2 z^{2} \\)",
+        "\\( f=x y + x z + y z + 4 z \\)",
+        "\\( f=2 x y z + 4 z^{2} \\)"
       ],
       "answer": 0,
-      "sol": "Check \\( \\nabla f=\\mathbf F \\): \\( f_x=y z \\), \\( f_y=x z \\), \\( f_z=x y + 2 z \\).",
+      "sol": "Check \\( \\nabla f=\\mathbf F \\): \\( f_x=y z \\), \\( f_y=x z \\), \\( f_z=x y + 4 z \\).",
       "hints": [
         "Check \\( \\nabla f=\\mathbf F \\).",
         "Rewrite and simplify to obtain: \\(f_x=y z\\), \\(f_y=x z\\), \\(f_z=x y + 2 z\\).",
         "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
       ],
       "calc": false,
-      "educator_review_hash": "67412e4325dcc648bad8dbc5ec9661cfeef3e3e2603ae72dd09e696c5f403958",
+      "educator_review_hash": "95605d622cfdb1dac45031a90f1fc189b85ddbc9138f0208475807c6c749d68f",
       "irt": {
         "a": 1.268,
         "b": -0.043,
         "c": 0.25
-      }
+      },
+      "text_ar": "أي مما يلي يمثل دالة جهد للحقل المتجهي \\( \\mathbf F=\\langle y z, x z, x y + 4 z \\rangle \\)؟",
+      "choices_ar": [
+        "\\( f=x y z + 2 z^{2} \\)",
+        "\\( f=x^{2} y + x y z + 2 z^{2} \\)",
+        "\\( f=x y + x z + y z + 4 z \\)",
+        "\\( f=2 x y z + 4 z^{2} \\)"
+      ],
+      "sol_ar": "بالتحقق من التدرج \\( \\nabla f=\\mathbf F \\): نجد \\( f_x=y z \\) و\\( f_y=x z \\) و\\( f_z=x y + 4 z \\)."
     },
     {
       "id": "mvc-0810",
@@ -53722,32 +53737,39 @@
       "type": "mcq",
       "domain": "Surface Integrals, Divergence & Stokes",
       "difficulty": "medium",
-      "text": "Use Stokes' theorem to find the circulation \\( \\oint_C\\mathbf F\\cdot d\\mathbf r \\) of \\( \\mathbf F=\\langle - y, x, z \\rangle \\) around the circle \\( x^{2} + y^{2} = 9 \\) in the plane \\( z=0 \\), oriented counterclockwise seen from above.",
+      "text": "Use Stokes' theorem to find the circulation \\( \\oint_C\\mathbf F\\cdot d\\mathbf r \\) of \\( \\mathbf F=\\langle - y, x, z \\rangle \\) around the circle \\( x^{2} + y^{2} = 16 \\) in the plane \\( z=0 \\), oriented counterclockwise seen from above.",
       "topic_id": "mvc-surface-divergence-stokes",
       "subskill_id": "mvc-surface-divergence-stokes-2",
       "educational_aim": "Demonstrate mastery of Surface Integrals, Divergence & Stokes through structured analytical problem solving (MVC).",
       "exam_archetype": "Surface Integrals, Divergence & Stokes — Multi-Step Problem Solving",
       "choices": [
-        "\\( 36 \\pi \\)",
-        "\\( - 18 \\pi \\)",
-        "\\( 18 \\pi \\)",
-        "\\( 9 \\pi \\)"
+        "\\( 64 \\pi \\)",
+        "\\( - 32 \\pi \\)",
+        "\\( 32 \\pi \\)",
+        "\\( 16 \\pi \\)"
       ],
       "answer": 2,
-      "sol": "\\( \\nabla\\times\\mathbf F=\\langle 0, 0, 2 \\rangle \\). Taking the flat surface inside \\( C \\) with \\( \\mathbf n=\\mathbf k \\), \\( \\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf k\\,dS=18 \\pi \\).",
+      "sol": "\\( \\nabla\\times\\mathbf F=\\langle 0, 0, 2 \\rangle \\). Taking the flat disk inside \\( C \\) (radius \\(4\\)) with \\( \\mathbf n=\\mathbf k \\), \\( \\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS = 2\\cdot\\pi(4)^2 = 32\\pi \\).",
       "hints": [
         "Set up the initial relation: \\( \\nabla\\times\\mathbf F=\\langle 0, 0, 2 \\rangle \\).",
         "Taking the flat surface inside \\( C \\) with \\( \\mathbf n=\\mathbf k \\). Set up the numerical expression: \\(\\iint_S( \\nabla\\times\\mathbf F)\\cdot\\mathbf k\\,dS\\).",
         "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
       ],
       "calc": false,
-      "sympy_cert": "EXPECTED = sp.sympify('18*pi')",
-      "sympy_verified": true,
       "irt": {
         "a": 1.248,
         "b": 0.179,
         "c": 0.25
-      }
+      },
+      "text_ar": "استخدم مبرهنة ستوكس لإيجاد الدوران \\( \\oint_C\\mathbf F\\cdot d\\mathbf r \\) للحقل \\( \\mathbf F=\\langle - y, x, z \\rangle \\) حول الدائرة \\( x^{2} + y^{2} = 16 \\) في المستوى \\( z=0 \\) عكس عقارب الساعة.",
+      "choices_ar": [
+        "\\( 64 \\pi \\)",
+        "\\( - 32 \\pi \\)",
+        "\\( 32 \\pi \\)",
+        "\\( 16 \\pi \\)"
+      ],
+      "sol_ar": "نحسب الدوران \\(\\nabla\\times\\mathbf F=\\langle 0, 0, 2 \\rangle\\) وبالتكامل على القرص الذي نصف قطره \\(4\\) نجد \\(2\\cdot 16\\pi = 32\\pi\\).",
+      "educator_review_hash": "6221367b9eeab93f581d8d6663b012513206032d20412197187ec64dc470ce51"
     },
     {
       "id": "mvc-1116",
@@ -55014,32 +55036,39 @@
       "type": "mcq",
       "domain": "Surface Integrals, Divergence & Stokes",
       "difficulty": "medium",
-      "text": "Find the flux \\( \\iint_S\\mathbf F\\cdot d\\mathbf S \\) of \\( \\mathbf F=\\langle 0, 0, z \\rangle \\) across the upper hemisphere \\( x^2+y^2+z^2=1,\\ z\\ge0 \\), with outward normal.",
+      "text": "Find the flux \\( \\iint_S\\mathbf F\\cdot d\\mathbf S \\) of \\( \\mathbf F=\\langle 0, 0, z \\rangle \\) across the upper hemisphere \\( x^2+y^2+z^2=4,\\ z\\ge0 \\), with outward normal.",
       "topic_id": "mvc-surface-divergence-stokes",
       "subskill_id": "mvc-surface-divergence-stokes-1",
       "educational_aim": "Demonstrate mastery of Surface Integrals, Divergence & Stokes through structured analytical problem solving (MVC).",
       "exam_archetype": "Surface Integrals, Divergence & Stokes — Multi-Step Problem Solving",
       "choices": [
-        "\\( \\frac{4 \\pi}{3} \\)",
-        "\\( - \\frac{2 \\pi}{3} \\)",
-        "\\( \\frac{2 \\pi}{3} \\)",
-        "\\( \\frac{\\pi}{3} \\)"
+        "\\( \\frac{32\\pi}{3} \\)",
+        "\\( -\\frac{16\\pi}{3} \\)",
+        "\\( \\frac{16\\pi}{3} \\)",
+        "\\( \\frac{8\\pi}{3} \\)"
       ],
       "answer": 2,
-      "sol": "With \\( \\mathbf F\\cdot\\mathbf n=z^2/1 \\) on the sphere, integrating in spherical coordinates gives \\( \\frac{2 \\pi}{3} \\) (equivalently, half the flux \\( \\tfrac43\\pi a^3 \\) through the whole sphere).",
+      "sol": "On the sphere of radius \\(a=2\\), \\(\\mathbf F\\cdot\\mathbf n = z^2/2\\), so in spherical coordinates \\(\\int_0^{2\\pi}\\int_0^{\\pi/2} (2\\cos\\phi)^2/2 \\cdot 4\\sin\\phi\\,d\\phi\\,d\\theta = 16\\pi\\cdot\\frac{1}{3} = \\frac{16\\pi}{3}\\) (equivalently half of \\(\\frac{4}{3}\\pi(2)^3\\)).",
       "hints": [
         "Concept & Formula (Surface Integrals, Divergence & Stokes): anchor your approach on the governing relation connecting \\(\\iint_S\\mathbf F\\cdot d\\mathbf S\\) to the requested unknown.",
         "Equation Setup: combine \\(\\iint_S\\mathbf F\\cdot d\\mathbf S\\) and \\(\\mathbf F=\\langle 0, 0, z \\rangle\\) into a single simplified equation in the unknown.",
         "Penultimate Step: carry out the final symbolic simplification in Surface Integrals, Divergence & Stokes and reduce any fraction or radical to simplest exact form."
       ],
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('2*pi/3')",
-      "sympy_verified": true,
       "irt": {
         "a": 1.243,
         "b": -0.075,
         "c": 0.25
-      }
+      },
+      "text_ar": "أوجد التدفق \\( \\iint_S\\mathbf F\\cdot d\\mathbf S \\) للحقل \\( \\mathbf F=\\langle 0, 0, z \\rangle \\) عبر نصف الكرة العلوي \\( x^2+y^2+z^2=4,\\ z\\ge0 \\) بالاتجاه العمودي للخارج.",
+      "choices_ar": [
+        "\\( \\frac{32\\pi}{3} \\)",
+        "\\( -\\frac{16\\pi}{3} \\)",
+        "\\( \\frac{16\\pi}{3} \\)",
+        "\\( \\frac{8\\pi}{3} \\)"
+      ],
+      "sol_ar": "على الكرة نصف قطرها \\(a=2\\) يكون \\(\\mathbf F\\cdot\\mathbf n = z^2/2\\)، وبالتكامل في الإحداثيات الكروية نحصل على \\(\\frac{16\\pi}{3}\\).",
+      "educator_review_hash": "9613a712d39aebbb51e2450b90b8ab67c91dd9dcf5ada9a4a8d93e867d4bbfd2"
     },
     {
       "id": "mvc-1155",

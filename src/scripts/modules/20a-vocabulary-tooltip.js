@@ -769,6 +769,27 @@
           try { inp.focus({ preventScroll: true }); } catch(_) { inp.focus(); }
         }
       }
+      var isAr = (window.CLIPSAT_LOCALE === 'ar') || (document.documentElement.dir === 'rtl') || (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+      var sel = document.getElementById('glossaryDomainSelect');
+      if(sel){
+        var DOM_LABELS = {
+          all: isAr ? 'الكل' : 'All Categories',
+          algebra: isAr ? 'الجبر' : 'Algebra',
+          geometry: isAr ? 'الهندسة' : 'Geometry',
+          trig: isAr ? 'المثلثات' : 'Trigonometry',
+          statistics: isAr ? 'الإحصاء' : 'Statistics',
+          calculus: isAr ? 'التفاضل والتكامل' : 'Calculus',
+          vectors: isAr ? 'المتجهات والمصفوفات' : 'Vectors & Matrices',
+          conics: isAr ? 'القطوع والأعداد المركبة' : 'Conics & Complex',
+          combinatorics: isAr ? 'التباديل والتوافيق' : 'Combinatorics',
+          englishrw: isAr ? 'القراءة والكتابة (إنجليزي)' : 'English R&W'
+        };
+        for(var oi=0;oi<sel.options.length;oi++){
+          var ov=sel.options[oi];
+          if(DOM_LABELS[ov.value]) ov.textContent = DOM_LABELS[ov.value];
+        }
+        sel.setAttribute('aria-label', isAr ? 'فئة المصطلحات' : 'Glossary Category');
+      }
       CSGlossary.filter('all');
       if(!_glossaryEscHandler){
         _glossaryEscHandler = function(e){
@@ -810,6 +831,8 @@
     },
     filter: function(domain){
       CSGlossary.activeDomain = domain || 'all';
+      var sel = document.getElementById('glossaryDomainSelect');
+      if(sel && sel.value !== CSGlossary.activeDomain) sel.value = CSGlossary.activeDomain;
       document.querySelectorAll('.glossary-filter-pill').forEach(function(p){
         p.classList.toggle('active', p.getAttribute('data-domain') === CSGlossary.activeDomain);
       });

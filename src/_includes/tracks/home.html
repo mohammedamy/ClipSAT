@@ -18,7 +18,7 @@
         <div class="hero-cta">
           <button type="button" class="btn primary hero-pathway-trigger" onclick="openPathwayWizard()"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-compass"/></svg> {% if pageLocale == 'ar' %}حدد مسارك الدراسي{% else %}Find My Pathway{% endif %} <span class="arr" aria-hidden="true">{{ '←' if pageLocale == 'ar' else '→' }}</span></button>
           <a class="btn ghost" href="#catalog">{% if pageLocale == 'ar' %}استكشف المسارات{% else %}Explore Tracks{% endif %}</a>
-          <button type="button" class="btn ghost hero-search-trigger" onclick="if(window.CSSearchOpen){window.CSSearchOpen();}else{var s=document.getElementById('topic-search');if(s){s.focus();s.scrollIntoView({behavior:'smooth',block:'center'});}}" aria-label="{{ 'ابحث في المواضيع والمسارات' if pageLocale == 'ar' else 'Instant search across tracks and topics' }}"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-search"/></svg> <span>{% if pageLocale == 'ar' %}بحث سريع{% else %}Search{% endif %}</span> <kbd class="cs-kbd-hint">⌘K</kbd></button>
+          <button type="button" class="btn ghost hero-search-trigger" onclick="if(window.CSSearchOpen){window.CSSearchOpen();}else{var s=document.getElementById('topic-search');if(s){s.focus();s.scrollIntoView({behavior:'smooth',block:'center'});}}" aria-label="{{ 'ابحث في المواضيع والمسارات' if pageLocale == 'ar' else 'Instant search across tracks and topics' }}"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-search"/></svg> <span>{% if pageLocale == 'ar' %}بحث سريع{% else %}Search{% endif %}</span> {% if not (siteConfig and siteConfig.standaloneAndroid) %}<kbd class="cs-kbd-hint">⌘K</kbd>{% endif %}</button>
         </div>
       </div>
 
@@ -546,7 +546,7 @@
   </section>
   {% endif %}
 
-  <script defer src="/js/home-pathway.js?v=20261222a"></script>
+  <script defer src="/js/home-pathway.js?v=20261223b"></script>
 
   <!-- 4-Step Pathway Matcher Modal -->
   <div id="cs-pathway-modal" class="cs-pw-modal-overlay" role="dialog" aria-modal="true"

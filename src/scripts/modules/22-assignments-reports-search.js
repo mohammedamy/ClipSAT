@@ -375,8 +375,9 @@ var SEARCH_INDEX = [];
     var idx=[], seen={};
     /* Precomputed, build-time-complete chapter index across all tracks */
     (window.SEARCH_CHAPTER_INDEX||[]).forEach(function(e){
-      if(seen[e.chapter]) return;
-      seen[e.chapter]=1;
+      var dk = e.view + ':' + e.chapter;
+      if(seen[dk]) return;
+      seen[dk]=1;
       var vm=(window.VIEW_META&&VIEW_META[e.view])||{};
       var tags=[e.view,vm.label||'',vm.board||'',e.title,e.titleAr||'',e.chapter].concat(e.keywords||[]).map(function(t){return String(t||'').toLowerCase();});
       idx.push({title:e.title,titleAr:e.titleAr||'',url:e.url||('/'+e.view+'/'+e.chapter+'/'),sub:vm.label||e.view,board:vm.board||'',view:e.view,chapter:e.chapter,
@@ -388,8 +389,8 @@ var SEARCH_INDEX = [];
       var vm=(window.VIEW_META&&VIEW_META[vid])||{};
       viewEl.querySelectorAll('a[data-target]').forEach(function(a){
         var chId=a.getAttribute('data-target');
-        if(!chId||seen[chId]) return;
-        seen[chId]=1;
+        if(!chId||seen[vid+':'+chId]) return;
+        seen[vid+':'+chId]=1;
         var clone=a.cloneNode(true);
         var ns=clone.querySelector('.num,.ch-num,.number,.accuracy-badge');
         if(ns) ns.remove();
@@ -433,10 +434,14 @@ var SEARCH_INDEX = [];
    course; once the file arrives the index is rebuilt and the current query re-run. */
 var _buildSearchIndex, _searchIdxPromise=null; /* _buildSearchIndex is set by _buildIdx above */
 function _ensureSearchIndex(){
+  if(window.SEARCH_CHAPTER_INDEX && window.SEARCH_CHAPTER_INDEX.length){
+    if(_buildSearchIndex && SEARCH_INDEX.length < window.SEARCH_CHAPTER_INDEX.length) _buildSearchIndex();
+    return Promise.resolve(true);
+  }
   if(_searchIdxPromise) return _searchIdxPromise;
   _searchIdxPromise=new Promise(function(resolve){
     var s=document.createElement('script');
-    s.src='/js/search-index.js';
+    s.src='/js/search-index.js?v=20261223b';
     s.onload=function(){ if(_buildSearchIndex) _buildSearchIndex(); resolve(true); };
     s.onerror=function(){ _searchIdxPromise=null; resolve(false); };
     document.head.appendChild(s);
@@ -463,7 +468,95 @@ window.CSSearch = {
      display text (item.title etc.) is untouched, still shows "L'Hôpital's
      Rule" properly accented in the results. */
   _norm:function(s){
-    return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').toLowerCase();
+    return String(s||'')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+      .replace(/[أإآ]/g,'ا')
+      .replace(/ة/g,'ه')
+      .replace(/ى/g,'ي')
+      .replace(/['’]/g,'')
+      .toLowerCase()
+      .replace(/\s+/g,' ')
+      .trim();
+  },
+  _stemEn:function(tok){
+    if(/^[a-z]{4,}ies$/.test(tok)) return tok.slice(0,-3)+'y';
+    if(/^[a-z]{4,}(ch|sh|x|z|s)es$/.test(tok)) return tok.slice(0,-2);
+    if(/^[a-z]{4,}s$/.test(tok) && !/ss$/.test(tok)) return tok.slice(0,-1);
+    return tok;
+  },
+  _tokens:function(s){
+    var self=this;
+    return this._norm(s).split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean).map(function(t){
+      if(/^[\u0627][\u0644].{2,}$/.test(t)) return t.slice(2);
+      return self._stemEn(t);
+    });
+  },
+  ensureIndex:function(){ return _ensureSearchIndex(); },
+  search:function(val, limit){
+    var self=this, norm=this._norm;
+    var q=norm(val);
+    if(!q||q.length<2) return {items:[],total:0,fuzzy:false};
+    var qToks=this._tokens(q);
+    var qStem=qToks.join(' ');
+    var qRe;
+    try { qRe = new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); } catch(e) { qRe = null; }
+    function score(item){
+      var title = norm(item.title), titleAr = norm(item.titleAr||''), s = 0;
+      if (title === q || (titleAr && titleAr === q)) s = 120;
+      else if (title.indexOf(q) === 0 || (titleAr && titleAr.indexOf(q) === 0)) s = 95;
+      else if (qRe && qRe.test(title)) s = 78;
+      else if (title.indexOf(q) !== -1 || (titleAr && titleAr.indexOf(q) !== -1)) s = 62;
+      var kws = item.keywords||[];
+      for(var ki=0;ki<kws.length;ki++){
+        var kn=norm(kws[ki]);
+        if(kn===q) s=Math.max(s,68);
+        else if(kn.indexOf(q)===0) s=Math.max(s,56);
+        else if(kn.indexOf(q)!==-1) s=Math.max(s,40);
+      }
+      if (qStem && qStem !== q) {
+        if (title.indexOf(qStem) !== -1) s = Math.max(s, 58);
+        else if (kws.some(function(k){ return norm(k).indexOf(qStem) !== -1; })) s = Math.max(s, 36);
+      }
+      if (item.sub && norm(item.sub).indexOf(q) !== -1) s = Math.max(s, 22);
+      if (!s && item.tags && item.tags.some(function(t){ return norm(t).indexOf(q) !== -1; })) s = 14;
+      if (qToks.length > 1) {
+        var hay = norm([item.title, item.titleAr||'', item.sub||'', item.board||'', (kws||[]).join(' ')].join(' '));
+        var hayStem = self._tokens(hay).join(' ');
+        var allHit = qToks.every(function(tk){ return hay.indexOf(tk) !== -1 || hayStem.indexOf(tk) !== -1; });
+        if (allHit) s = Math.max(s, 52 + Math.min(20, qToks.length * 4));
+      }
+      return s;
+    }
+    var ranked = SEARCH_INDEX.map(function(item){ return {item:item, score:score(item)}; })
+      .filter(function(x){ return x.score > 0; });
+    var vocab = window.CSGlossary && window.CSGlossary.vocab;
+    if(vocab && q.length >= 2){
+      Object.keys(vocab).forEach(function(k){
+        var v = vocab[k];
+        var kn = norm(k), an = norm(v.ar||'');
+        var gs = 0;
+        if(kn===q||an===q) gs=50;
+        else if(kn.indexOf(q)===0||(an&&an.indexOf(q)===0)) gs=38;
+        else if(kn.indexOf(q)!==-1||(an&&an.indexOf(q)!==-1)) gs=26;
+        else if(qStem && kn.indexOf(qStem)!==-1) gs=24;
+        if(gs>0){
+          ranked.push({score:gs, item:{title:k, titleAr:v.ar||'', sub:'Glossary', board:'DICT', view:'__glossary__', chapter:k, url:'', keywords:[]}});
+        }
+      });
+    }
+    ranked.sort(function(a,b){ return b.score - a.score; });
+    var total = ranked.length;
+    var cap = limit || 40;
+    var items = ranked.slice(0, cap).map(function(x){ return x.item; });
+    var fuzzy = false;
+    if (!items.length) {
+      items = this._fuzzyMatches(q);
+      total = items.length;
+      fuzzy = items.length > 0;
+    }
+    return {items:items, total:total, fuzzy:fuzzy};
   },
   /* Plain iterative Levenshtein (single-row DP) -- short strings only
      (index words, not whole titles), so the O(len_a*len_b) cost per
@@ -515,65 +608,46 @@ window.CSSearch = {
     return results.sort(function(a,b){ return a.dist-b.dist; }).slice(0,5).map(function(x){ return x.item; });
   },
   onInput:function(val){
-    if(!_searchIdxPromise){
-      var self=this;
+    var self=this;
+    if(!window.SEARCH_CHAPTER_INDEX || !window.SEARCH_CHAPTER_INDEX.length){
       _ensureSearchIndex().then(function(ok){
         var inp=document.getElementById('topic-search');
-        if(ok&&inp&&document.activeElement===inp&&inp.value.trim().length>=2) self.onInput(inp.value);
+        if(ok&&inp&&inp.value.trim().length>=2) self.onInput(inp.value);
       });
     }
     this._active=-1;
     this._q = this._norm((val||'').trim());
     var res = document.getElementById('topic-search-results'); if (!res) return;
     if (!this._q || this._q.length < 2) { this.close(); return; }
-    var q = this._q, norm = this._norm;
-    /* Score + rank instead of taking matches in arbitrary index order — an
-       exact/prefix title match should always outrank one buried mid-string,
-       and a title match should always outrank a match that only hit a
-       keyword or a tag like the view id/board name. */
-    var qRe;
-    try { qRe = new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); } catch(e) { qRe = null; }
-    function score(item){
-      var title = norm(item.title), titleAr = norm(item.titleAr||''), s = 0;
-      if (title === q || (titleAr && titleAr === q)) s = 100;
-      else if (title.indexOf(q) === 0 || (titleAr && titleAr.indexOf(q) === 0)) s = 80;
-      else if (qRe && qRe.test(title)) s = 60;
-      else if (title.indexOf(q) !== -1 || (titleAr && titleAr.indexOf(q) !== -1)) s = 45;
-      (item.keywords||[]).forEach(function(k){
-        k = norm(k);
-        if (k === q) s = Math.max(s, 55);
-        else if (k.indexOf(q) === 0) s = Math.max(s, 45);
-        else if (k.indexOf(q) !== -1) s = Math.max(s, 30);
-      });
-      if (item.sub && norm(item.sub).indexOf(q) !== -1) s = Math.max(s, 15);
-      if (!s && item.tags.some(function(t){ return norm(t).indexOf(q) !== -1; })) s = 10;
-      return s;
-    }
-    var matches = SEARCH_INDEX.map(function(item){ return {item:item, score:score(item)}; })
-      .filter(function(x){ return x.score > 0; })
-      .sort(function(a,b){ return b.score - a.score; })
-      .slice(0,8)
-      .map(function(x){ return x.item; });
-    var fuzzy = false;
-    if (!matches.length) {
-      matches = this._fuzzyMatches(q);
-      fuzzy = matches.length > 0;
-    }
-    var isArUi = (window.CLIPSAT_LOCALE === 'ar') || (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+    var out = this.search(val, 40);
+    var matches = out.items, total = out.total, fuzzy = out.fuzzy;
+    var isArUi = (window.CLIPSAT_LOCALE === 'ar') || (document.documentElement.dir === 'rtl') || (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
     if (!matches.length) {
       res.innerHTML = '<div class="ts-item"><span class="ts-item-title" style="color:var(--text-3)">' + (isArUi ? 'لا توجد نتائج — جرّب مصطلحاً آخر' : 'No results — try another term') + '</span></div>';
     } else {
-      res.innerHTML = (fuzzy ? '<div class="ts-fuzzy-hint" style="padding:6px 12px;font-size:.76rem;font-style:italic;color:var(--text-3)">Showing close matches for “'+_esc(val)+'”</div>' : '')
+      var hdr = fuzzy
+        ? '<div class="ts-fuzzy-hint" style="padding:6px 12px;font-size:.76rem;font-style:italic;color:var(--text-3)">' + (isArUi ? 'نتائج قريبة لـ “'+_esc(val)+'”' : 'Showing close matches for “'+_esc(val)+'”') + '</div>'
+        : '<div class="ts-count-hdr" style="padding:6px 12px;font-size:.74rem;font-weight:700;color:var(--muted,#64748b);border-bottom:1px solid var(--border,#e2e8f0)">' + (isArUi ? (total + ' نتيجة' + (total > matches.length ? ' (عرض أول ' + matches.length + ')' : '')) : (total + ' match' + (total === 1 ? '' : 'es') + (total > matches.length ? ' (showing top ' + matches.length + ')' : ''))) + '</div>';
+      res.innerHTML = hdr
         + matches.map(function(m){
         var dispTitle = (isArUi && m.titleAr) ? m.titleAr : m.title;
-        return '<div class="ts-item" onclick="window.CSSearch.go(\''+m.view+'\',\''+m.chapter+'\',\''+(m.url||'')+'\')" role="option" tabindex="0">' +
+        var safeCh = String(m.chapter||'').replace(/'/g,"\\'");
+        var safeUrl = String(m.url||'').replace(/'/g,"\\'");
+        var subLbl = m.view==='__glossary__' ? (isArUi ? 'القاموس الرياضي' : 'Math Glossary') : m.sub;
+        return '<div class="ts-item" onclick="window.CSSearch.go(\''+m.view+'\',\''+safeCh+'\',\''+safeUrl+'\')" role="option" tabindex="0">' +
           '<span class="ts-item-title"><span class="ts-item-tag">'+_esc(m.board||m.view)+'</span>'+_esc(dispTitle)+'</span>' +
-          '<span class="ts-item-meta">'+_esc(m.sub)+'</span></div>';
+          '<span class="ts-item-meta">'+_esc(subLbl)+'</span></div>';
       }).join('');
     }
-    /* Position as fixed so nav overflow:hidden can't clip it */
+    /* Position as fixed so nav overflow:hidden can't clip it, clamped inside viewport */
     var _inp=document.getElementById('topic-search');
-    if(_inp){var _r=_inp.getBoundingClientRect();res.style.cssText='position:fixed!important;top:'+(Math.round(_r.bottom)+4)+'px;left:'+Math.round(_r.left)+'px;width:'+Math.max(280,Math.round(_r.width))+'px;z-index:9999';}
+    if(_inp){
+      var _r=_inp.getBoundingClientRect();
+      var _w=Math.min(460, Math.max(280, Math.round(_r.width + 120)), Math.max(240, window.innerWidth - 24));
+      var _left=isArUi ? Math.round(_r.right - _w) : Math.round(_r.left);
+      _left=Math.max(12, Math.min(_left, window.innerWidth - _w - 12));
+      res.style.cssText='position:fixed!important;top:'+(Math.round(_r.bottom)+4)+'px;left:'+_left+'px;width:'+_w+'px;max-height:min(68vh,520px);overflow-y:auto;overscroll-behavior:contain;z-index:9999';
+    }
     res.classList.add('open');
   },
   onKey:function(e){
@@ -605,6 +679,12 @@ window.CSSearch = {
   go:function(viewId, chapterId, itemUrl){
     this.close();
     var inp=document.getElementById('topic-search'); if(inp) inp.value='';
+    if(viewId === '__glossary__'){
+      if(window.openGlossaryModal) window.openGlossaryModal();
+      var gInp=document.getElementById('glossarySearchInput');
+      if(gInp && chapterId){ gInp.value=chapterId; if(window.CSGlossary) window.CSGlossary.render(chapterId); }
+      return;
+    }
     var isAr = (window.CLIPSAT_LOCALE === 'ar');
     if(chapterId && document.getElementById(chapterId) && window.goChapter){
       window.goChapter(chapterId, viewId);

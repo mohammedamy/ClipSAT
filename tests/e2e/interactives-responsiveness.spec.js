@@ -99,14 +99,23 @@ test.describe('interactives: High-DPR drag, hidden chapters, relevance & mobile 
     const satMainFnVal = await page.locator('#uge_satquad_mainfnFn').inputValue();
     expect(satMainFnVal).toBe('quadratic');
 
-    // Check all IX canvases inside #sat-quad have non-zero clientWidth/width after becoming visible
-    await expect.poll(() => page.locator('#sat-quad .ix-box canvas').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    // Check all IX canvases inside #sat-quad Arena launch cleanly and have non-zero clientWidth/width
+    await expect.poll(() => page.locator('#sat-quad .ix-arena-launch-btn').count(), { timeout: 10000 }).toBeGreaterThan(0);
     const satIxCanvases = await page.evaluate(async () => {
       const sec = document.getElementById('sat-quad');
-      const cvs = Array.from(sec.querySelectorAll('.ix-box canvas'));
-      for (const c of cvs) c.scrollIntoView({ block: 'center' });
+      const btn = sec.querySelector('.ix-arena-launch-btn');
+      btn.click();
       await new Promise((r) => setTimeout(r, 250));
-      return cvs.map((c) => ({ cw: c.clientWidth, ch: c.clientHeight, w: c.width, h: c.height }));
+      const ov = document.getElementById('ix-arena-overlay');
+      const steps = Array.from(ov.querySelectorAll('.ix-arena-step'));
+      const out = [];
+      for (const st of steps) {
+        st.click();
+        await new Promise((r) => setTimeout(r, 120));
+        ov.querySelectorAll('canvas').forEach((c) => out.push({ cw: c.clientWidth, ch: c.clientHeight, w: c.width, h: c.height }));
+      }
+      if (window.CSIxArena) window.CSIxArena.close();
+      return out;
     });
     expect(satIxCanvases.length).toBeGreaterThan(0);
     for (const dim of satIxCanvases) {
@@ -124,21 +133,31 @@ test.describe('interactives: High-DPR drag, hidden chapters, relevance & mobile 
     const alg2MainFnVal = await page.locator('#uge_a2rational_mainfnFn').inputValue();
     expect(alg2MainFnVal).toBe('rational');
 
-    // 3. AP Precalculus -> navigate to appc-u4 and verify Parametric Projectile Trajectory FN activity renders
+    // 3. AP Precalculus -> navigate to appc-u4 and verify Parametric Projectile Trajectory FN activity renders inside Arena
     await page.goto('/appc/', { waitUntil: 'load' });
     await Promise.all([
       page.waitForURL('**/appc/appc-u4/', { waitUntil: 'load' }),
       page.locator('aside.rail a[data-target="appc-u4"]').click()
     ]);
-    await expect.poll(() => page.locator('#appc-u4 .ix-box canvas').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    await expect.poll(() => page.locator('#appc-u4 .ix-arena-launch-btn').count(), { timeout: 10000 }).toBeGreaterThan(0);
     const hasParametricFn = await page.evaluate(async () => {
       const sec = document.getElementById('appc-u4');
-      const cvs = Array.from(sec.querySelectorAll('.ix-box canvas'));
-      for (const c of cvs) c.scrollIntoView({ block: 'center' });
+      sec.querySelector('.ix-arena-launch-btn').click();
       await new Promise((r) => setTimeout(r, 250));
+      const ov = document.getElementById('ix-arena-overlay');
+      const steps = Array.from(ov.querySelectorAll('.ix-arena-step'));
+      let textMatch = false;
+      const cvsList = [];
+      for (const st of steps) {
+        st.click();
+        await new Promise((r) => setTimeout(r, 120));
+        if (/Parametric Projectile Trajectory/i.test(ov.textContent || '')) textMatch = true;
+        ov.querySelectorAll('canvas').forEach((c) => cvsList.push({ w: c.width, h: c.height }));
+      }
+      if (window.CSIxArena) window.CSIxArena.close();
       return {
-        textMatch: /Parametric Projectile Trajectory/i.test(sec.textContent || ''),
-        canvasesReady: cvs.every((c) => c.width > 120 && c.height > 100)
+        textMatch,
+        canvasesReady: cvsList.length > 0 && cvsList.every((c) => c.w > 120 && c.h > 100)
       };
     });
     expect(hasParametricFn.textMatch).toBe(true);

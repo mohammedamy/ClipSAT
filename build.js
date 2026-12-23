@@ -379,9 +379,16 @@ function collectKeywords(chapter) {
   function push(label) {
     const s = conceptFromLabel(label);
     const key = s.toLowerCase();
-    if (!s || s.length < 3 || s.length > 60 || seen[key]) return;
+    if (!s || s.length < 3 || s.length > 68 || seen[key]) return;
     seen[key] = 1;
     out.push(s);
+  }
+  if (chapter.subtitle) {
+    if (typeof chapter.subtitle === 'string') push(chapter.subtitle);
+    else {
+      if (chapter.subtitle.en) push(chapter.subtitle.en);
+      if (chapter.subtitle.ar) push(chapter.subtitle.ar);
+    }
   }
   (function walk(node) {
     if (!node || typeof node !== 'object') return;
@@ -389,6 +396,25 @@ function collectKeywords(chapter) {
     if (node.kind === 'callout' && node.label) {
       if (node.label.en) push(node.label.en);
       if (node.label.ar) push(node.label.ar);
+    }
+    if ((node.kind === 'workedExampleCard' || node.kind === 'explorer') && node.title) {
+      if (typeof node.title === 'string') push(node.title);
+      else {
+        if (node.title.en) push(node.title.en);
+        if (node.title.ar) push(node.title.ar);
+      }
+    }
+    if (node.kind === 'syllabusMap') {
+      const rows = Array.isArray(node.rows) ? node.rows : (Array.isArray(node.items) ? node.items : []);
+      rows.forEach((r) => {
+        if (!r || typeof r !== 'object') return;
+        ['heading', 'topic', 'title', 'label'].forEach((fk) => {
+          const fv = r[fk];
+          if (!fv) return;
+          if (typeof fv === 'string') push(fv);
+          else { if (fv.en) push(fv.en); if (fv.ar) push(fv.ar); }
+        });
+      });
     }
     if (node.kind === 'cards' && Array.isArray(node.items)) {
       node.items.forEach((it) => {
@@ -399,7 +425,7 @@ function collectKeywords(chapter) {
     if (node.kind === 'text' && typeof node.heading === 'string') push(node.heading);
     Object.keys(node).forEach((k) => walk(node[k]));
   }(chapter.content));
-  return out.slice(0, 18); // cap bilingual payload per chapter
+  return out.slice(0, 36); // richer bilingual payload per chapter
 }
 
 const UTILITY_CHAPTERS = [

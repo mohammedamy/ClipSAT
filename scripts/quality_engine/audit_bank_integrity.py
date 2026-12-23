@@ -28,8 +28,19 @@ BIO_TRACKS = {"apbio", "igcsebio", "asbio", "a2bio", "act2bio", "est2bio", "tahb
 RE_HINT_BAD_PH = re.compile(
     r"\{gap\}|\{[a-zA-Z_]+:[+0-9.dfgs]+\}|"
     r"\\\(\{a\}\\\)|\\\(\{d\}\\\)|\\\(\{a1\}\\\)|"
-    r"\(\{b\}\)\^\{n-k\}|x\s*=\s*\{p\}"
+    r"\(\{b\}\)\^\{n-k\}|x\s*=\s*\{p\}|\$\{[A-Za-z_][A-Za-z0-9_.]*\}"
 )
+RE_JS_TEMPLATE_PH = re.compile(r"\$\{[A-Za-z_][A-Za-z0-9_.]*\}")
+RE_SELF_VENN = re.compile(r"Venn comparison of ([^,]+?) and \1,", re.I)
+RE_BIO_CAT_ERROR = re.compile(
+    r"(?:RNA interference silences (?:Michaelis Constant|Pyrimidines|Character Displacement|Binary Fission Origin|Proton Lumen|Expressivity))|"
+    r"(?:selective inhibitor blocks Down Syndrome)|"
+    r"(?:conditional knockout of Insight Cognition)|"
+    r"(?:Abyssal Chemosynthesis operating inside Coastal Estuary)",
+    re.I,
+)
+RE_BRACKET_SPAN = re.compile(r"\[\[(.*?)\]\]")
+RE_CAP_PROMPT = re.compile(r"\b(?:capitaliz\w*|punctuat\w*|title\s+case|quotation|apostrophe)\b", re.I)
 RE_SOL_WRONG_LETTER = re.compile(
     r"\b(?:Choice|Option)\s+([A-D])\s+(?:is\s+(?:the\s+)?correct|captures|correctly|supplies|maintains)\b"
 )
@@ -462,6 +473,39 @@ def audit_bank(path):
         if RE_SIN_P6_WRONG.search(sol):
             errors.append((tr, qid, "sinusoid_p6_sin_pi3_eq_1", "sol claims sin(2pi*1/6)=1"))
 
+        # 25. Uninterpolated JS template placeholders ${var} anywhere in text/choices/hints/sol
+        m_js = RE_JS_TEMPLATE_PH.search(blob + "\n" + "\n".join(str(h) for h in list(q.get("hints") or []) + list(q.get("hints_ar") or [])))
+        if m_js:
+            errors.append((tr, qid, "placeholder:js_template", m_js.group(0)))
+
+        # 26. Case-insensitive duplicate choices (excluding explicit capitalization/punctuation test items)
+        if len(choices) >= 2 and not (tr in LANGUAGE_TRACKS and RE_CAP_PROMPT.search(en)):
+            norm_ch = [re.sub(r"\s+", " ", str(c).strip()).lower() for c in choices]
+            if len(set(norm_ch)) < len(norm_ch):
+                errors.append((tr, qid, "dup_choice_ci", str(choices)[:90]))
+
+        # 27. Bracketed [[span]] identical to a non-'NO CHANGE' choice when 'NO CHANGE' is present
+        if "NO CHANGE" in choices:
+            m_bs = RE_BRACKET_SPAN.search(en)
+            if m_bs:
+                span_txt = m_bs.group(1).strip()
+                if any(str(c).strip() == span_txt for c in choices if c != "NO CHANGE"):
+                    errors.append((tr, qid, "no_change_dup_span", span_txt[:70]))
+
+        # 28. Self-comparing Venn stems & biological category-error templates
+        if RE_SELF_VENN.search(en):
+            errors.append((tr, qid, "self_comparing_venn", en[:80]))
+        if tr in BIO_TRACKS and RE_BIO_CAT_ERROR.search(en):
+            errors.append((tr, qid, "bio_category_error_stem", en[:90]))
+
+        # 29. Batch 45-47 physics/chemistry factual regression guards
+        if qid == "est2phys-1270" and "1.3 MeV" in blob:
+            errors.append((tr, qid, "neutron_mass_excess_wrong", "1.3 MeV instead of 0.78 MeV"))
+        if qid == "est2chem-1210" and "2-methylhexane" in en.lower():
+            errors.append((tr, qid, "achiral_2methylhexane", "2-methylhexane is achiral"))
+        if qid == "est2chem-0831" and "butanoic acid" in en.lower() and "10^{-7}" in en:
+            errors.append((tr, qid, "butanoic_false_ka", "butanoic acid Ka != 1e-7"))
+
     # 17. Bank-level deterministic non-QC MCQ answer-position cycle / long same-key block check
     elig_ans = [
         q["answer"]
@@ -514,6 +558,7 @@ def main():
     total_items = 0
     all_errors = []
     by_kind = Counter()
+    global_stems = {}
 
     for p in paths:
         n, errs = audit_bank(p)
@@ -521,6 +566,19 @@ def main():
         for e in errs:
             all_errors.append(e)
             by_kind[e[2]] += 1
+        if not args.track:
+            tr = os.path.basename(p).replace(".json", "")
+            with open(p, encoding="utf-8") as bf:
+                bpool = json.load(bf).get("pool", [])
+            for q in bpool:
+                st = re.sub(r"\s+", " ", (q.get("text") or "").strip())
+                if len(st) > 25:
+                    if st in global_stems:
+                        e = (tr, q.get("id", "?"), "cross_bank_exact_dup_stem", f"dup of {global_stems[st]}: {st[:60]}")
+                        all_errors.append(e)
+                        by_kind[e[2]] += 1
+                    else:
+                        global_stems[st] = f"{tr}:{q.get('id', '?')}"
 
     if all_errors:
         print(f"❌ Bank-Integrity Audit FAILED: {len(all_errors)} issue(s) across {len(paths)} bank(s) ({total_items:,} items):")
@@ -531,7 +589,7 @@ def main():
             print(f"  [{tr}] {qid} ({kind}): {detail}")
         return 1
 
-    print(f"✅ Bank-Integrity Audit PASSED: 0 issues across {len(paths)} bank(s) ({total_items:,} items, 24 integrity classes checked).")
+    print(f"✅ Bank-Integrity Audit PASSED: 0 issues across {len(paths)} bank(s) ({total_items:,} items, 29 integrity classes checked).")
     return 0
 
 

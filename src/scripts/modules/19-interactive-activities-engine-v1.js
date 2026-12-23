@@ -145,7 +145,7 @@ function _isArLocale(){
 }
 function _syncSectionProgress(secWrap){
   if(!secWrap||!secWrap.querySelectorAll)return;
-  var boxes=secWrap.querySelectorAll('.ix-box');
+  var boxes=secWrap._ixBoxes || secWrap.querySelectorAll('.ix-box');
   var total=boxes.length;
   if(!total)return;
   var stepBtns=secWrap.querySelectorAll('.ix-deck-step');
@@ -169,6 +169,9 @@ function _syncSectionProgress(secWrap){
   if(fill){
     fill.style.width=Math.round((doneCount/total)*100)+'%';
   }
+  if(window.CSIxArena && typeof window.CSIxArena.syncIfActive==='function'){
+    window.CSIxArena.syncIfActive(secWrap, doneCount, total);
+  }
 }
 function _stripHtml(s){
   return String(s==null?'':s)
@@ -189,9 +192,12 @@ function _markDone(box){
   if(!box||!box.classList)return;
   var already=box.classList.contains('ix-done');
   box.classList.add('ix-done');
-  var p=box.parentNode;
-  while(p&&(!p.classList||!p.classList.contains('ix-section'))){
-    p=p.parentNode;
+  var p=box._ixSecWrap || null;
+  if(!p){
+    p=box.parentNode;
+    while(p&&(!p.classList||!p.classList.contains('ix-section'))){
+      p=p.parentNode;
+    }
   }
   if(p)_syncSectionProgress(p);
   if(!already && box.dataset && box.dataset.ixKey){
@@ -1952,6 +1958,7 @@ function _buildFN(cfg,box){
   function redraw(){_drawFnPlot(canvas,cfg,params,hoverState);}
   canvas.setAttribute('tabindex','0');
   canvas.addEventListener('keydown',function(e){
+    if(document.documentElement&&document.documentElement.classList&&document.documentElement.classList.contains('device-tv')&&!canvas.classList.contains('tv-adjust-mode')&&/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key))return;
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
     var fb=canvas._ixFnBounds;
     var x0=fb?fb.xmin:cfg.xrange[0], x1=fb?fb.xmax:cfg.xrange[1];
@@ -2373,6 +2380,7 @@ function _buildGP(cfg,box){
   // Keyboard accessible point cursor (Arrow keys move cursor, Enter/Space toggles point)
   canvas.addEventListener('keydown',function(e){
     if(isFinished)return;
+    if(document.documentElement&&document.documentElement.classList&&document.documentElement.classList.contains('device-tv')&&!canvas.classList.contains('tv-adjust-mode')&&/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key))return;
     var step=e.shiftKey?0.5:1;
     if(e.key==='ArrowRight'){kbCursor[0]=Math.min(xrange[1],kbCursor[0]+step);e.preventDefault();kbActive=true;hud.textContent='('+_ixFmtAxisNum(kbCursor[0],1)+', '+_ixFmtAxisNum(kbCursor[1],1)+')';redraw();}
     else if(e.key==='ArrowLeft'){kbCursor[0]=Math.max(xrange[0],kbCursor[0]-step);e.preventDefault();kbActive=true;hud.textContent='('+_ixFmtAxisNum(kbCursor[0],1)+', '+_ixFmtAxisNum(kbCursor[1],1)+')';redraw();}
@@ -2897,11 +2905,15 @@ function _inject(chId){
   var boxes=[];
   var savedDone=_loadIxDone();
   var activeIdx=-1;
+  var host=document.createElement('div');
+  host.className='ix-arena-host';
   list.forEach(function(c,idx){
     var box=document.createElement('div');box.className='ix-box';
     var ixKey=chId+':'+idx;
     box.dataset.ixKey=ixKey;
     box.dataset.ixChapter=chId;
+    box._ixSecWrap=wrap;
+    box._ixHost=host;
     box._csDecorate=function(){ _decorateIxBox(box, window.i18n?window.i18n.getLocale():loc); };
     if(c.t==='qc')_buildQC(c,box);
     else if(c.t==='mt')_buildMT(c,box);
@@ -2919,114 +2931,318 @@ function _inject(chId){
     else if(activeIdx<0) activeIdx=idx;
     _decorateIxBox(box,loc);
     boxes.push(box);
-    wrap.appendChild(box);
+    host.appendChild(box);
   });
   if(activeIdx<0) activeIdx=0;
+  wrap._ixBoxes=boxes;
+  wrap._ixHost=host;
+  wrap._ixActiveIdx=activeIdx;
+  wrap.classList.add('ix-arena-mode');
 
-  if(list.length>1){
-    wrap.classList.add('ix-deck-mode');
-    var deckBar=document.createElement('div');deckBar.className='ix-deck-bar no-print';
-    var stepsRow=document.createElement('div');stepsRow.className='ix-deck-steps';
-    stepsRow.setAttribute('role','navigation');
-    stepsRow.setAttribute('aria-label',loc==='ar'?'خطوات التدريب التفاعلي':'Interactive activity steps');
-    var ctrlsRow=document.createElement('div');ctrlsRow.className='ix-deck-controls';
-    var prevBtn=document.createElement('button');prevBtn.type='button';prevBtn.className='ix-deck-nav ix-deck-prev';
-    prevBtn.textContent=(loc==='ar'?'→ السابق':'← Prev');
-    var counterEl=document.createElement('span');counterEl.className='ix-deck-counter';
-    var nextBtn=document.createElement('button');nextBtn.type='button';nextBtn.className='ix-deck-nav ix-deck-next';
-    nextBtn.textContent=(loc==='ar'?'التالي ←':'Next →');
-    var allBtn=document.createElement('button');allBtn.type='button';allBtn.className='ix-deck-all-btn';
-    var _isTvDeck=typeof document!=='undefined'&&document.documentElement&&(document.documentElement.getAttribute('data-platform')==='tv'||document.documentElement.classList.contains('device-tv'));
-    var showAll=(typeof window!=='undefined'&&(window.innerWidth||1024)>768)&&!_isTvDeck;
-    var stepButtons=[];
-
-    function syncDeck(){
-      wrap.classList.toggle('is-show-all', showAll);
-      boxes.forEach(function(bx,bi){
-        var vis=showAll||(bi===activeIdx);
-        bx.classList.toggle('is-deck-hidden',!vis);
-      });
-      stepButtons.forEach(function(sb,si){
-        var isCur=!showAll&&(si===activeIdx);
-        sb.classList.toggle('is-active',isCur);
-        if(isCur) sb.setAttribute('aria-current','step');
-        else sb.removeAttribute('aria-current');
-      });
-      counterEl.textContent=(activeIdx+1)+' / '+list.length;
-      prevBtn.disabled=showAll||(activeIdx<=0);
-      nextBtn.disabled=showAll||(activeIdx>=list.length-1);
-      allBtn.textContent=showAll?(loc==='ar'?'بطاقة واحدة':'Deck View'):(loc==='ar'?'عرض الكل':'Show All');
-      allBtn.setAttribute('aria-pressed',showAll?'true':'false');
-      if(showAll){
-        boxes.forEach(function(bx){
-          if(bx._ixRedraw){
-            bx._ixRedraw();
-            if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ bx._ixRedraw(); });
-          }
-          _mjax(bx);
-        });
-      } else {
-        var curBox=boxes[activeIdx];
-        if(curBox){
-          if(curBox._ixRedraw){
-            curBox._ixRedraw();
-            if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ curBox._ixRedraw(); });
-          }
-          _mjax(curBox);
-        }
-      }
+  var launchCard=document.createElement('div');
+  launchCard.className='ix-arena-launch-card no-print';
+  var launchInfo=document.createElement('div');
+  launchInfo.className='ix-arena-launch-info';
+  var launchSub=document.createElement('p');
+  launchSub.className='ix-arena-launch-sub';
+  launchSub.textContent=(loc==='ar')
+    ?('حل جميع الأنشطة التفاعلية ('+list.length+') في شاشة واحدة مركزة بدون تمرير.')
+    :('Solve all '+list.length+' interactive activities in a focused zero-scroll lab.');
+  launchInfo.appendChild(launchSub);
+  var launchBtn=document.createElement('button');
+  launchBtn.type='button';
+  launchBtn.className='ix-arena-launch-btn';
+  launchBtn.innerHTML='<span class="ix-alb-ico" aria-hidden="true">▶</span> <span>'+(loc==='ar'?'ابدأ التدريب التفاعلي ('+list.length+')':'Open Interactive Lab ('+list.length+')')+'</span>';
+  launchBtn.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(window.CSIxArena && typeof window.CSIxArena.open==='function'){
+      window.CSIxArena.open(wrap, wrap._ixActiveIdx || 0, launchBtn);
     }
+  });
+  launchCard.appendChild(launchInfo);
+  launchCard.appendChild(launchBtn);
+  wrap.appendChild(launchCard);
+  wrap.appendChild(host);
 
-    list.forEach(function(_,si){
-      var sb=document.createElement('button');sb.type='button';sb.className='ix-deck-step';
-      sb.textContent=String(si+1);
-      sb.setAttribute('aria-label',(loc==='ar'?'النشاط ':'Activity ')+(si+1));
-      sb.addEventListener('click',function(){
-        showAll=false;
-        wrap.querySelectorAll('.ix-math-palette.open').forEach(function(mp){ if(mp.close) mp.close(); });
-        activeIdx=si;
-        syncDeck();
-      });
-      stepsRow.appendChild(sb);
-      stepButtons.push(sb);
-    });
-
-    prevBtn.addEventListener('click',function(){
-      if(activeIdx>0){
-        wrap.querySelectorAll('.ix-math-palette.open').forEach(function(mp){ if(mp.close) mp.close(); });
-        activeIdx--;
-        syncDeck();
-      }
-    });
-    nextBtn.addEventListener('click',function(){
-      if(activeIdx<list.length-1){
-        wrap.querySelectorAll('.ix-math-palette.open').forEach(function(mp){ if(mp.close) mp.close(); });
-        activeIdx++;
-        syncDeck();
-      }
-    });
-    allBtn.addEventListener('click',function(){
-      showAll=!showAll;
-      syncDeck();
-    });
-
-    ctrlsRow.appendChild(prevBtn);ctrlsRow.appendChild(counterEl);ctrlsRow.appendChild(nextBtn);ctrlsRow.appendChild(allBtn);
-    deckBar.appendChild(stepsRow);deckBar.appendChild(ctrlsRow);
-    hd.appendChild(deckBar);
-    syncDeck();
-  }
   _syncSectionProgress(wrap);
   var qWrap = sec.querySelector('.ch-quiz-wrap');
   if (qWrap) sec.insertBefore(wrap, qWrap);
   else sec.appendChild(wrap);
-  var _flushIxCanvases = function(){
-    var boxes = wrap.querySelectorAll('.ix-box');
-    for(var bi=0; bi<boxes.length; bi++){ if(boxes[bi]._ixRedraw) boxes[bi]._ixRedraw(); }
-  };
-  _flushIxCanvases();
-  if(typeof requestAnimationFrame==='function') requestAnimationFrame(_flushIxCanvases);
-  _mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);setTimeout(function(){_flushIxCanvases();_mjax(wrap);if(window.CS_syncScrollFocus)window.CS_syncScrollFocus(wrap);},900);
+  _mjax(host);
 }
+
+/* ── Zero-Scroll Emerald-Teal Interactive Practice Lab Arena (#ix-arena-overlay) ── */
+(function _initIxArena(){
+  var _state = { secWrap: null, idx: 0, box: null, triggerBtn: null, mo: null, fitTimer: 0 };
+
+  function _ar(){
+    return (window.CLIPSAT_LOCALE==='ar') || _isArLocale();
+  }
+
+  function _ensureArena(){
+    var ov = document.getElementById('ix-arena-overlay');
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'ix-arena-overlay';
+    ov.className = 'ix-arena-overlay no-print';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-hidden', 'true');
+    ov.inert = true;
+
+    var fsBtnHtml = window.STANDALONE_ANDROID ? '' :
+      '<button type="button" id="ix-arena-fs-btn" class="ix-arena-hbtn" aria-label="Full screen" title="Full screen">'
+      + '<svg class="cs-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-maximize"/></svg>'
+      + '</button>';
+
+    ov.innerHTML = ''
+      + '<div class="ix-arena-hdr">'
+      +   '<div class="ix-arena-title-grp">'
+      +     '<span class="ix-arena-brand">✦ <span id="ix-arena-title">Interactive Lab</span></span>'
+      +     '<span id="ix-arena-counter" class="ix-arena-pill">1 / 1</span>'
+      +     '<span id="ix-arena-done" class="ix-arena-pill is-done-pill">0 / 1</span>'
+      +   '</div>'
+      +   '<div class="ix-arena-hacts">'
+      +     fsBtnHtml
+      +     '<button type="button" id="ix-arena-close" class="ix-arena-close-btn">✕ <span>Exit</span></button>'
+      +   '</div>'
+      + '</div>'
+      + '<div id="ix-arena-body" class="ix-arena-body"></div>'
+      + '<div class="ix-arena-ftr">'
+      +   '<button type="button" id="ix-arena-prev" class="ix-arena-nav-btn">← Prev</button>'
+      +   '<div id="ix-arena-steps" class="ix-arena-steps" role="navigation"></div>'
+      +   '<button type="button" id="ix-arena-next" class="ix-arena-nav-btn">Next →</button>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.querySelector('#ix-arena-close').addEventListener('click', closeArena);
+    ov.querySelector('#ix-arena-prev').addEventListener('click', function(){ go(_state.idx - 1); });
+    ov.querySelector('#ix-arena-next').addEventListener('click', function(){ go(_state.idx + 1); });
+    var fsBtn = ov.querySelector('#ix-arena-fs-btn');
+    if(fsBtn){
+      fsBtn.addEventListener('click', function(){
+        var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if(fsEl){
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if(typeof ex === 'function'){ try { var p1 = ex.call(document); if(p1 && p1.catch) p1.catch(function(){}); } catch(_){} }
+        } else {
+          var rq = ov.requestFullscreen || ov.webkitRequestFullscreen;
+          if(typeof rq === 'function'){ try { var p2 = rq.call(ov); if(p2 && p2.catch) p2.catch(function(){}); } catch(_){} }
+        }
+      });
+    }
+    var bodyEl = ov.querySelector('#ix-arena-body');
+    bodyEl.addEventListener('click', function(){ _scheduleRefit(80); });
+    bodyEl.addEventListener('change', function(){ _scheduleRefit(60); });
+    bodyEl.addEventListener('input', function(){ _scheduleRefit(120); });
+
+    document.addEventListener('keydown', function(e){
+      if(!ov.classList.contains('show')) return;
+      if(e.key === 'Escape'){
+        if(document.documentElement.classList.contains('device-tv')) return;
+        var openMp = ov.querySelector('.ix-math-palette.open');
+        if(openMp && typeof openMp._csCloseToCheck === 'function'){ openMp._csCloseToCheck(); return; }
+        e.preventDefault();
+        closeArena();
+      }
+    });
+    window.addEventListener('resize', function(){ if(ov.classList.contains('show')) _scheduleRefit(50); });
+    window.addEventListener('orientationchange', function(){ if(ov.classList.contains('show')) _scheduleRefit(140); });
+    document.addEventListener('fullscreenchange', function(){
+      var btn = ov.querySelector('#ix-arena-fs-btn');
+      if(btn){
+        var isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        var use = btn.querySelector('use');
+        if(use) use.setAttribute('href', isFs ? '#i-minimize' : '#i-maximize');
+        btn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+      }
+      if(ov.classList.contains('show')) _scheduleRefit(80);
+    });
+    return ov;
+  }
+
+  function _restoreBox(){
+    var bx = _state.box;
+    if(!bx) return;
+    bx.style.transform = '';
+    bx.style.transformOrigin = '';
+    bx.style.width = '';
+    bx.style.maxWidth = '';
+    bx.style.maxHeight = '';
+    bx.style.flexShrink = '';
+    bx.style.margin = '';
+    bx.classList.remove('ix-arena-active-box');
+    var host = bx._ixHost || (_state.secWrap && _state.secWrap._ixHost);
+    if(host && bx.parentNode !== host) host.appendChild(bx);
+    _state.box = null;
+  }
+
+  function _scheduleRefit(ms){
+    clearTimeout(_state.fitTimer);
+    _state.fitTimer = setTimeout(refit, ms || 40);
+  }
+
+  function refit(){
+    var ov = document.getElementById('ix-arena-overlay');
+    if(!ov || !ov.classList.contains('show') || !_state.box) return;
+    var bodyEl = ov.querySelector('#ix-arena-body');
+    var bx = _state.box;
+    if(!bodyEl) return;
+    var availW = Math.max(240, bodyEl.clientWidth - 20);
+    var availH = Math.max(160, bodyEl.clientHeight - 16);
+    var isTv = document.documentElement.classList.contains('device-tv') || document.documentElement.getAttribute('data-platform') === 'tv';
+    var stageW = Math.min(availW, isTv ? 1120 : 880);
+    bx.style.transform = '';
+    bx.style.transformOrigin = 'center center';
+    bx.style.width = stageW + 'px';
+    bx.style.maxWidth = stageW + 'px';
+    bx.style.maxHeight = 'none';
+    bx.style.flexShrink = '0';
+    bx.style.margin = '0';
+    var natW = Math.max(bx.scrollWidth || 0, bx.offsetWidth || stageW);
+    var natH = Math.max(bx.scrollHeight || 0, bx.offsetHeight || 0);
+    if(natW > 0 && natH > 0){
+      var sc = Math.min(1, availW / natW, availH / natH);
+      if(sc < 0.999){
+        sc = Math.max(0.36, sc);
+        bx.style.transform = 'scale(' + sc.toFixed(4) + ')';
+        var vTrim = Math.ceil((natH * (1 - sc)) / 2);
+        var hTrim = Math.ceil((natW * (1 - sc)) / 2);
+        bx.style.margin = (-vTrim) + 'px ' + (-hTrim) + 'px';
+      }
+    }
+  }
+
+  function _syncArenaChrome(){
+    var ov = document.getElementById('ix-arena-overlay');
+    var sw = _state.secWrap;
+    if(!ov || !sw || !sw._ixBoxes) return;
+    var boxes = sw._ixBoxes;
+    var total = boxes.length;
+    var ar = _ar();
+    var doneCount = 0;
+    for(var i=0; i<total; i++){
+      if(boxes[i].classList.contains('ix-done')) doneCount++;
+    }
+    ov.querySelector('#ix-arena-title').textContent = ar ? 'مختبر التدريب التفاعلي' : 'Interactive Lab';
+    ov.querySelector('#ix-arena-counter').textContent = (ar ? 'النشاط ' : 'Activity ') + (_state.idx + 1) + ' / ' + total;
+    var dp = ov.querySelector('#ix-arena-done');
+    dp.textContent = doneCount + ' / ' + total + ' ✓';
+    dp.classList.toggle('is-complete', doneCount === total);
+    var closeSpan = ov.querySelector('#ix-arena-close span');
+    if(closeSpan) closeSpan.textContent = ar ? 'خروج' : 'Exit';
+    var prevBtn = ov.querySelector('#ix-arena-prev');
+    var nextBtn = ov.querySelector('#ix-arena-next');
+    prevBtn.textContent = ar ? '→ السابق' : '← Prev';
+    nextBtn.textContent = ar ? 'التالي ←' : 'Next →';
+    prevBtn.disabled = _state.idx <= 0;
+    nextBtn.disabled = _state.idx >= total - 1;
+    var stepsEl = ov.querySelector('#ix-arena-steps');
+    stepsEl.querySelectorAll('.ix-arena-step').forEach(function(sb, si){
+      var d = boxes[si].classList.contains('ix-done');
+      sb.classList.toggle('is-active', si === _state.idx);
+      sb.classList.toggle('is-done', d);
+      sb.textContent = d ? (String(si+1) + ' ✓') : String(si+1);
+      if(si === _state.idx) sb.setAttribute('aria-current', 'step');
+      else sb.removeAttribute('aria-current');
+    });
+  }
+
+  function go(idx){
+    var ov = _ensureArena();
+    var sw = _state.secWrap;
+    if(!sw || !sw._ixBoxes || !sw._ixBoxes.length) return;
+    var total = sw._ixBoxes.length;
+    idx = Math.max(0, Math.min(total - 1, idx));
+    ov.querySelectorAll('.ix-math-palette.open').forEach(function(mp){ if(mp.close) mp.close(); });
+    _restoreBox();
+    _state.idx = idx;
+    sw._ixActiveIdx = idx;
+    var bx = sw._ixBoxes[idx];
+    _state.box = bx;
+    bx.classList.remove('is-deck-hidden');
+    bx.classList.add('ix-arena-active-box');
+    var bodyEl = ov.querySelector('#ix-arena-body');
+    bodyEl.innerHTML = '';
+    bodyEl.appendChild(bx);
+    _syncArenaChrome();
+    if(bx._ixRedraw){
+      bx._ixRedraw();
+      if(typeof requestAnimationFrame==='function') requestAnimationFrame(function(){ bx._ixRedraw(); refit(); });
+    }
+    _mjax(bx);
+    refit();
+    setTimeout(function(){ if(bx._ixRedraw) bx._ixRedraw(); refit(); }, 180);
+  }
+
+  function openArena(secWrap, startIdx, triggerBtn){
+    if(!secWrap || !secWrap._ixBoxes || !secWrap._ixBoxes.length) return;
+    var ov = _ensureArena();
+    _state.secWrap = secWrap;
+    _state.triggerBtn = triggerBtn || document.activeElement;
+    var stepsEl = ov.querySelector('#ix-arena-steps');
+    stepsEl.innerHTML = '';
+    secWrap._ixBoxes.forEach(function(_, si){
+      var sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'ix-arena-step';
+      sb.setAttribute('aria-label', (_ar() ? 'النشاط ' : 'Activity ') + (si + 1));
+      sb.addEventListener('click', function(){ go(si); });
+      stepsEl.appendChild(sb);
+    });
+    ov.inert = false;
+    ov.removeAttribute('inert');
+    ov.setAttribute('aria-hidden', 'false');
+    ov.classList.add('show');
+    document.documentElement.classList.add('ix-arena-open');
+    if(_state.mo){ _state.mo.disconnect(); _state.mo = null; }
+    if(window.MutationObserver){
+      _state.mo = new MutationObserver(function(){ _scheduleRefit(60); });
+      _state.mo.observe(ov.querySelector('#ix-arena-body'), { childList: true, subtree: true });
+    }
+    go(typeof startIdx === 'number' ? startIdx : (secWrap._ixActiveIdx || 0));
+    if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    if(document.documentElement.classList.contains('device-tv') && window.CSTvNav && typeof window.CSTvNav.focusFirstInScope === 'function'){
+      setTimeout(function(){ window.CSTvNav.focusFirstInScope(); }, 80);
+    }
+  }
+
+  function closeArena(){
+    var ov = document.getElementById('ix-arena-overlay');
+    if(!ov) return;
+    if(_state.mo){ _state.mo.disconnect(); _state.mo = null; }
+    clearTimeout(_state.fitTimer);
+    ov.querySelectorAll('.ix-math-palette.open').forEach(function(mp){ if(mp.close) mp.close(); });
+    _restoreBox();
+    var sw = _state.secWrap;
+    if(sw) _syncSectionProgress(sw);
+    ov.classList.remove('show');
+    ov.setAttribute('aria-hidden', 'true');
+    ov.inert = true;
+    document.documentElement.classList.remove('ix-arena-open');
+    if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+    var trig = _state.triggerBtn;
+    _state.triggerBtn = null;
+    if(trig && typeof trig.focus === 'function' && document.body.contains(trig)){
+      try { trig.focus({ preventScroll: true }); } catch(_){}
+    }
+  }
+
+  function syncIfActive(secWrap){
+    if(_state.secWrap === secWrap){
+      var ov = document.getElementById('ix-arena-overlay');
+      if(ov && ov.classList.contains('show')) _syncArenaChrome();
+    }
+  }
+
+  window.CSIxArena = {
+    open: openArena,
+    close: closeArena,
+    go: go,
+    refit: refit,
+    syncIfActive: syncIfActive
+  };
+}());
 
 /* Inject every chapter on this page that has data */
 function _injectAll(){

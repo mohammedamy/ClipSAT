@@ -646,6 +646,30 @@ html.device-tv #csReadingProgress.cs-tv-prog-visible #csReadingProgressBar {
 }
 
 /* ── TV Top-Bar Study Toolbar & Non-Touch Screen Pager / Pickers / Remote Keypad ── */
+/* Deduplicate Chapter Quiz button on Android TV: keep single #cs-tv-top-tools quiz pill */
+html.standalone-android.device-tv header.site .nav #headerQuizBtn,
+html.standalone-android.device-tv header.site .nav #headerQuizBtn.cs-header-quiz-btn {
+  display: none !important;
+}
+html.standalone-android.device-tv .cs-tv-top-tools {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* Hide Keyboard Shortcuts UI on Standalone Android, Mobile, Tablet, and TV */
+html.standalone-android #csKbdHelpBtn,
+html.standalone-android #csSettingsPanel .cs-sp-divider,
+html.standalone-android .cs-kbd-hint,
+html.device-mobile #csKbdHelpBtn,
+html.device-mobile .cs-kbd-hint,
+html.device-tablet #csKbdHelpBtn,
+html.device-tablet .cs-kbd-hint,
+html.device-tv #csKbdHelpBtn,
+html.device-tv .cs-kbd-hint,
+html[data-platform="tv"] #csKbdHelpBtn,
+html[data-platform="tv"] .cs-kbd-hint {
+  display: none !important;
+}
 .cs-tv-top-tools {
   display: flex;
   align-items: center;
@@ -1796,11 +1820,23 @@ html.standalone-android .formula-close {
 
 html.standalone-android .glossary-search-wrap,
 html.standalone-android .formula-tabs-wrap {
-  padding: 8px 12px;
+  padding: 6px 10px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
-html.standalone-android .glossary-filters,
+html.standalone-android .glossary-domain-select {
+  display: block !important;
+  width: 100%;
+  min-height: 38px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+html.standalone-android .glossary-filters {
+  display: none !important;
+}
+
 html.standalone-android .formula-tabs {
   flex-wrap: wrap !important;
   overflow-x: hidden !important;
@@ -2151,33 +2187,28 @@ html.standalone-android .cbt-more-lang .cs-lt-btn.active {
 }
 
 /* Full-bleed ZERO-SCROLL question body during active question */
+html.standalone-android #mock-exam-overlay.cbt-active-q {
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+}
 html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body {
   flex: 1 1 0 !important;
   min-height: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
-  padding: 8px calc(12px + var(--safe-right)) 8px calc(12px + var(--safe-left)) !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  padding: 6px calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left)) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
   background: transparent !important;
-}
-html.standalone-android #mock-exam-overlay.cbt-active-q #mock-exam-body:has(.mock-q.cbt-allow-y-scroll),
-html.standalone-android #mock-exam-overlay.cbt-active-q.cbt-body-scroll #mock-exam-body {
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  justify-content: flex-start !important;
-  -webkit-overflow-scrolling: touch;
-}
-html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
-  max-height: none !important;
-  overflow: visible !important;
-  justify-content: flex-start !important;
-  margin-top: 4px !important;
-  margin-bottom: 12px !important;
 }
 /* Review & Results screens scroll vertically as normal */
 html.standalone-android #mock-exam-overlay.cbt-review-mode #mock-exam-body,
@@ -2220,15 +2251,9 @@ html.standalone-android.device-mobile #mock-exam-overlay.cbt-active-q .mock-choi
   gap: 10px !important;
 }
 html.standalone-android.device-mobile #mock-exam-overlay.cbt-active-q .mock-choice-row {
-  min-height: 52px !important;
-  padding: 10px 14px !important;
+  min-height: 50px !important;
+  padding: 9px 13px !important;
   border-radius: 999px !important;
-}
-html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
-  justify-content: flex-start !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  -webkit-overflow-scrolling: touch;
 }
 
 html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q-layout {
@@ -2690,6 +2715,26 @@ html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"
   font-size: 0.82rem !important;
 }
 
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] {
+  padding: 8px 10px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-q-layout,
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-q-main {
+  gap: 2px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mq-text {
+  font-size: 0.78rem !important;
+  line-height: 1.26 !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-choices-list {
+  gap: 2px !important;
+}
+html.standalone-android #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-choice-row {
+  padding: 4px 8px !important;
+  min-height: 30px !important;
+  font-size: 0.78rem !important;
+}
+
 /* Minimal single-row 48px Cosmic Arena footer */
 html.standalone-android #mock-exam-footer {
   flex: 0 0 auto !important;
@@ -2956,18 +3001,41 @@ body:has(#mock-exam-overlay.show, #cs-quiz-modal.show, #cs-diag-overlay.show, #c
 .cs-chunk-steps button:focus-visible { outline: 3px solid var(--cs-secondary, #22D3EE); outline-offset: 2px; }
 html.device-tv .cs-chunk-steps { display: none !important; }
 
-/* ── Android Phone & Tablet "Ask in AI App" Share Pill (Strictly Hidden on TV) ── */
+/* ── Android Phone & Tablet "AI" Compact Pill (Strictly Hidden on TV) ── */
 html.device-tv .cs-and-ai-share-btn,
 html.device-tv .cs-and-ai-bar,
-html.device-tv #cs-and-ai-toast {
+html.device-tv #cs-and-ai-toast,
+html[data-platform="tv"] .cs-and-ai-share-btn,
+html[data-platform="tv"] .cs-and-ai-bar,
+html[data-platform="tv"] #cs-and-ai-toast {
   display: none !important;
 }
+html.standalone-android .cs-hint-btn {
+  min-height: 28px !important;
+  padding: 3px 9px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.15 !important;
+}
+html.standalone-android.device-tv .cs-hint-btn {
+  min-height: 36px !important;
+  padding: 4px 12px !important;
+  font-size: 0.86rem !important;
+}
+html.standalone-android.device-tv .ix-arena-overlay button.tv-focused,
+html.standalone-android.device-tv .ix-arena-launch-btn.tv-focused {
+  outline: 3px solid #fbbf24 !important;
+  outline-offset: 2px !important;
+}
+html.standalone-android.device-tv .ix-arena-hdr { padding-inline: max(24px, 3vw); }
+html.standalone-android.device-tv .ix-arena-ftr { padding-inline: max(24px, 3vw); }
+html.standalone-android .ix-arena-hdr { padding-top: calc(8px + var(--safe-top, 0px)); }
+html.standalone-android .ix-arena-ftr { padding-bottom: calc(8px + var(--safe-bottom, 0px)); }
 .cs-and-ai-bar {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 4px;
   flex-wrap: nowrap;
 }
 .cs-and-ai-bar.is-cbt {
@@ -2977,16 +3045,16 @@ html.device-tv #cs-and-ai-toast {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 32px;
-  padding: 4px 10px;
+  gap: 3px;
+  min-height: 28px;
+  padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.5);
+  border: 1px solid rgba(56, 189, 248, 0.55);
   background: rgba(14, 116, 144, 0.14);
   color: var(--cs-secondary, #0e7490);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;

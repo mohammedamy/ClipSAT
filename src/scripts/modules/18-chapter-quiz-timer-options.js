@@ -181,10 +181,12 @@
   window.csLaunchRegisteredCBT = function (regId) {
     var cfg = window.__csCBTQuizRegistry && window.__csCBTQuizRegistry[regId];
     if (!cfg || !Array.isArray(cfg.questions) || !cfg.questions.length) return;
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     if (typeof window.openCustomCBT === 'function') {
       window.openCustomCBT(cfg);
     } else if (typeof window._ensureMockExam === 'function') {
       window._ensureMockExam().then(function () {
+        if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
         if (typeof window.openCustomCBT === 'function') window.openCustomCBT(cfg);
       });
     }

@@ -213,14 +213,15 @@
   /* ── Smooth Horizontal Scroll Wrappers for Wide Display Equations (Zero Micro-Shrinking) ── */
   function _fitWideMath(root) {
     var scope = root && root.querySelectorAll ? root : document;
+    var isApp = _isStandaloneApp();
     var displays = scope.querySelectorAll('.katex-display');
     for (var i = 0; i < displays.length; i++) {
       var el = displays[i];
       if (!el || (el.closest && el.closest('[hidden]'))) continue;
       el.style.maxWidth = '100%';
-      el.style.overflowX = 'auto';
+      el.style.overflowX = isApp ? 'hidden' : 'auto';
       el.style.overflowY = 'hidden';
-      el.style.webkitOverflowScrolling = 'touch';
+      el.style.webkitOverflowScrolling = isApp ? '' : 'touch';
       el.style.fontSize = '';
       var inner = el.querySelector('.katex');
       if (!inner) continue;
@@ -230,14 +231,25 @@
       inner.style.display = '';
       var avail = el.clientWidth - 2;
       if (avail <= 40) continue;
-      var need = inner.scrollWidth;
-      if (need > avail + 4) {
+      var dkh = inner.querySelector('.katex-html') || inner;
+      var need = Math.max(inner.scrollWidth || 0, el.scrollWidth || 0, Math.ceil(dkh.getBoundingClientRect().width));
+      if (need > avail + (isApp ? 1 : 4)) {
         var baseFs = parseFloat(window.getComputedStyle(inner).fontSize) || 17;
-        var gentle = Math.max(14, baseFs * Math.max(0.88, (avail / need) * 0.98));
-        inner.style.fontSize = gentle.toFixed(2) + 'px';
-        if (!el.hasAttribute('tabindex') && inner.scrollWidth > avail + 4) {
-          el.setAttribute('tabindex', '0');
-          el.setAttribute('aria-label', _isAr() ? 'معادلة رياضية قابلة للتمرير' : 'Scrollable equation');
+        if (isApp) {
+          var appFs = Math.max(9.5, baseFs * Math.max(0.55, ((avail - 2) / need) * 0.96));
+          inner.style.fontSize = appFs.toFixed(2) + 'px';
+          var rem = Math.max(inner.scrollWidth || 0, el.scrollWidth || 0, Math.ceil(dkh.getBoundingClientRect().width));
+          if (rem > avail + 1) {
+            inner.style.display = 'inline-block';
+            inner.style.zoom = Math.max(0.50, ((avail - 2) / rem) * 0.96).toFixed(3);
+          }
+        } else {
+          var gentle = Math.max(14, baseFs * Math.max(0.88, (avail / need) * 0.98));
+          inner.style.fontSize = gentle.toFixed(2) + 'px';
+          if (!el.hasAttribute('tabindex') && inner.scrollWidth > avail + 4) {
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('aria-label', _isAr() ? 'معادلة رياضية قابلة للتمرير' : 'Scrollable equation');
+          }
         }
       }
     }
@@ -248,20 +260,34 @@
     for (var j = 0; j < inlines.length; j++) {
       var k = inlines[j];
       if (!k || (k.closest && (k.closest('.katex-display') || k.closest('[hidden]')))) continue;
+      var kh = k.querySelector('.katex-html') || k;
       k.style.fontSize = '';
       k.style.zoom = '';
+      kh.style.zoom = '';
+      kh.style.display = '';
       var box = k.closest(boxSel);
       if (!box) continue;
-      var boxAvail = box.clientWidth - 6;
+      var bcs = window.getComputedStyle(box);
+      var padX = (parseFloat(bcs.paddingLeft) || 0) + (parseFloat(bcs.paddingRight) || 0);
+      var boxAvail = (box.clientWidth - padX) - 4;
       if (boxAvail <= 40) continue;
-      var kw = k.getBoundingClientRect().width;
+      var kw = Math.max(k.getBoundingClientRect().width, kh.getBoundingClientRect().width);
       if (kw > boxAvail + 1) {
         var kBase = parseFloat(window.getComputedStyle(k).fontSize) || 16;
-        var r2 = Math.max(0.75, (boxAvail / kw) * 0.96);
-        k.style.fontSize = Math.max(12.5, kBase * r2).toFixed(2) + 'px';
+        var minRatio = isApp ? 0.56 : 0.75;
+        var minPx = isApp ? 9.5 : 12.5;
+        var r2 = Math.max(minRatio, (boxAvail / kw) * 0.96);
+        k.style.fontSize = Math.max(minPx, kBase * r2).toFixed(2) + 'px';
         k.style.maxWidth = '100%';
-        k.style.overflowX = 'auto';
+        k.style.overflowX = isApp ? 'hidden' : 'auto';
         k.style.verticalAlign = 'middle';
+        if (isApp) {
+          var kwAfter = Math.max(k.getBoundingClientRect().width, kh.getBoundingClientRect().width);
+          if (kwAfter > boxAvail + 0.5) {
+            kh.style.display = 'inline-block';
+            kh.style.zoom = Math.max(0.50, (boxAvail / kwAfter) * 0.96).toFixed(3);
+          }
+        }
       }
     }
   }
@@ -705,7 +731,17 @@
     if (inp.select) inp.select();
   };
 
+  function _isTvOrCompactNoKbd() {
+    var r = document.documentElement;
+    return Boolean(
+      window.STANDALONE_ANDROID ||
+      (r && (r.classList.contains('standalone-android') || r.classList.contains('device-mobile') || r.classList.contains('device-tablet') || r.classList.contains('device-tv') || r.getAttribute('data-platform') === 'tv')) ||
+      (window.innerWidth || 1280) <= 1024
+    );
+  }
+
   window.CSOpenKbdHelp = function () {
+    if (_isTvOrCompactNoKbd()) return;
     var dlg = document.getElementById('cs-kbd-help-modal');
     var ar = _isAr();
     if (!dlg) {
@@ -775,6 +811,7 @@
       var mockOv = document.getElementById('mock-exam-overlay');
       if (mockOv && mockOv.classList.contains('show')) return;
       if (e.key === '?') {
+        if (_isTvOrCompactNoKbd()) return;
         e.preventDefault();
         window.CSOpenKbdHelp();
         return;
@@ -806,6 +843,7 @@
       (function (canvas) {
         var sliderIdx = 0;
         canvas.addEventListener('keydown', function (e) {
+          if (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv') && !canvas.classList.contains('tv-adjust-mode') && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key)) return;
           var ex = canvas.closest && canvas.closest('.explorer');
           if (!ex) return;
           var ranges = ex.querySelectorAll('.ex-controls input[type="range"]');
@@ -1023,6 +1061,7 @@
     document.addEventListener('toggle', function (ev) {
       if (ev && ev.target && ev.target.tagName === 'DETAILS') {
         _fitWideMath(ev.target);
+        _fitTablesZeroOverflow(ev.target);
       }
     }, true);
     document.addEventListener('clipsat:quiz-ready', function () {

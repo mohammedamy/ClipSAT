@@ -178,79 +178,59 @@
       : function(s){ return s; };
 
     var idAttr = uid ? (' data-hint-uid="' + String(uid).replace(/"/g, '&quot;') + '"') : '';
-    var tierVoice = '', voiceBtn = '', flagBtnHtml = '';
+    var voiceBtn = '', flagBtnHtml = '';
     if(!window.STANDALONE_ANDROID){
-      var tierVoiceLbl = isAr ? 'استمع إلى التلميح' : 'Listen to this hint';
       var hintVoiceLbl = isAr ? 'استمع إلى التلميح صوتياً' : 'Listen to hint aloud';
       var flagLbl = isAr ? 'إبلاغ عن خطأ' : 'Report Error';
-      tierVoice = '<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakTier(this,event)" title="' + tierVoiceLbl + '" aria-label="' + tierVoiceLbl + '"><span>🔊</span></button>';
-      voiceBtn = '<button type="button" class="cs-voice-btn no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakCurrentHint(this)" title="' + hintVoiceLbl + '" aria-label="' + hintVoiceLbl + '"><span>🔊</span><span>' + (isAr ? 'استمع' : 'Listen') + '</span></button>';
+      voiceBtn = '<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakCurrentHint(this)" title="' + hintVoiceLbl + '" aria-label="' + hintVoiceLbl + '"><span>🔊</span></button>';
       flagBtnHtml = (window.CSErrorFlagManager && typeof window.CSErrorFlagManager.renderFlagButton === 'function')
         ? window.CSErrorFlagManager.renderFlagButton(uid || (q && q.id) || '')
-        : '<button type="button" class="cs-flag-btn no-print" onclick="window.CSErrorFlagManager&&window.CSErrorFlagManager.openReportPopover(this,event)" title="' + (isAr ? 'الإبلاغ عن خطأ في هذا السؤال' : 'Report an error in this question') + '" aria-label="' + flagLbl + '"><span>🚩</span><span class="cs-flag-lbl">' + flagLbl + '</span></button>';
+        : '<button type="button" class="cs-flag-btn cs-flag-btn-sm no-print" onclick="window.CSErrorFlagManager&&window.CSErrorFlagManager.openReportPopover(this,event)" title="' + (isAr ? 'الإبلاغ عن خطأ في هذا السؤال' : 'Report an error in this question') + '" aria-label="' + flagLbl + '"><span>🚩</span></button>';
     }
-    var hDot = '<span class="cs-hdot"></span>';
     var tiersHtml = hints.map(function(hText, idx){
       return '<div class="cs-hint-tier" data-tier="' + (idx + 1) + '" style="display:none">'
-        + '<div class="cs-hint-tier-hd">'
-        + '<span class="cs-hint-tier-lbl">' + labels[idx] + '</span>'
-        + tierVoice
-        + '</div>'
         + '<div class="cs-hint-body">' + fmtBi(fmtMath(hText)) + '</div>'
         + '</div>';
     }).join('');
 
     return '<div class="cs-hint-wrap no-print"' + idAttr + ' data-hint-step="0">'
       + '<div class="cs-hint-bar">'
-      + '<button type="button" class="cs-hint-btn" onclick="window.CSHintEngine.revealNext(this)">'
-      + '<span>💡</span><span class="cs-hint-btn-lbl">' + (isAr ? 'تلميح تدريجي (١/٣)' : 'Get Hint (1/3)') + '</span>'
+      + '<button type="button" class="cs-hint-btn" onclick="window.CSHintEngine.revealNext(this)" title="' + (isAr ? 'اضغط لإظهار سطر تلميح جديد' : 'Click to reveal one hint line') + '">'
+      + '<span class="cs-hint-ico" aria-hidden="true">💡</span><span class="cs-hint-btn-lbl">' + (isAr ? 'تلميح' : 'Hint') + '</span>'
       + '</button>'
       + voiceBtn
       + flagBtnHtml
-      + '<span class="cs-hint-dots" aria-hidden="true">'
-      + hDot + hDot + hDot
-      + '</span>'
       + '</div>'
       + '<div class="cs-hint-list">' + tiersHtml + '</div>'
       + '</div>';
   }
 
-  /* Reveal the next hint tier (1 -> 2 -> 3) when the student clicks the Hint button */
+  /* Reveal one hint line per click (1 -> 2 -> 3); clicking again after all lines collapses */
   function revealNext(btn){
     if(!btn) return;
     var wrap = btn.closest('.cs-hint-wrap');
     if(!wrap) return;
     var step = parseInt(wrap.getAttribute('data-hint-step') || '0', 10);
-    var nextStep = step + 1;
     var tiers = wrap.querySelectorAll('.cs-hint-tier');
-    var dots = wrap.querySelectorAll('.cs-hdot');
-    if(nextStep > tiers.length) return;
+    if(!tiers.length) return;
+    if(step >= tiers.length){
+      wrap.setAttribute('data-hint-step', '0');
+      for(var i = 0; i < tiers.length; i++){ tiers[i].style.display = 'none'; }
+      btn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    var nextStep = step + 1;
 
     wrap.setAttribute('data-hint-step', String(nextStep));
     var targetTier = wrap.querySelector('.cs-hint-tier[data-tier="' + nextStep + '"]');
     if(targetTier){
       targetTier.style.display = 'block';
     }
-    if(dots[nextStep - 1]){
-      dots[nextStep - 1].style.background = '#f59e0b';
-    }
+    btn.setAttribute('aria-expanded', 'true');
 
     /* Mark parent question card as having used hints (feeds Adaptive Mistake Deck SRS grading) */
     var qCard = wrap.closest('.cq-item, .bank-problem, .m-deck-card, #pq-overlay');
     if(qCard) qCard.setAttribute('data-hints-used', String(nextStep));
-
-    var lblEl = btn.querySelector('.cs-hint-btn-lbl') || btn;
-    var isAr = _isArabicText(targetTier ? targetTier.textContent : '');
-    if(nextStep < tiers.length){
-      var nextNum = nextStep + 1;
-      lblEl.textContent = isAr
-        ? ('تلميح تدريجي (' + nextNum + '/٣)')
-        : ('Next Hint (' + nextNum + '/' + tiers.length + ')');
-    } else {
-      lblEl.textContent = isAr ? '✓ تم إظهار جميع التلميحات (٣/٣)' : '✓ All 3 Hints Revealed';
-      btn.style.opacity = '0.72';
-      btn.style.cursor = 'default';
-    }
 
     if(targetTier && typeof window.CSRenderMathIn === 'function'){
       window.CSRenderMathIn(targetTier);

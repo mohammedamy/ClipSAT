@@ -29,7 +29,7 @@
         <span id="topic-search-wrap">
           <svg id="topic-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3a6 6 0 100 12A6 6 0 009 3zM1 9a8 8 0 1114.32 4.906l3.387 3.387a1 1 0 01-1.414 1.414l-3.387-3.387A8 8 0 011 9z" clip-rule="evenodd"/></svg>
           <input id="topic-search" type="search" placeholder="{{ 'ابحث عن موضوع…' if _isAr else 'Search topics…' }}" data-i18n-attr="placeholder:search.placeholder" autocomplete="off" aria-label="{{ 'ابحث عن موضوع' if _isAr else 'Search topics' }}" oninput="window.CSSearch&&window.CSSearch.onInput(this.value)" onkeydown="window.CSSearch&&window.CSSearch.onKey(event)" onfocus="window.CSSearch&&window.CSSearch.onInput(this.value)" onblur="setTimeout(function(){window.CSSearch&&window.CSSearch.close()},200)">
-          <kbd class="cs-kbd-hint cs-search-kbd" aria-hidden="true">⌘K</kbd>
+        {% if not (siteConfig and siteConfig.standaloneAndroid) %}<kbd class="cs-kbd-hint cs-search-kbd" aria-hidden="true">⌘K</kbd>{% endif %}
           <div id="topic-search-results" role="listbox"></div>
         </span>
         <div class="nav-more-wrap">
@@ -62,7 +62,7 @@
             <button type="button" class="dm-toggle cs-sp-ctrl cs-sp-lang" id="i18n-toggle-btn" title="Switch to Arabic" aria-label="عربي — Switch language" data-en-url="{{ enAltPath or (('/' + trackId + '/') if trackId != 'home' else '/') }}"{% if arAltPath %} data-ar-url="{{ arAltPath }}"{% endif %} onclick="i18n.setLocale(i18n.getLocale()==='ar'?'en':'ar')"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-globe"/></svg> <span>عربي</span></button>
             {% endif %}
           </div>
-          {% if not _isLegalPage %}
+          {% if not _isLegalPage and not (siteConfig and siteConfig.standaloneAndroid) %}
           <div class="cs-sp-divider"></div>
           <button type="button" class="cs-sp-kbd-btn" id="csKbdHelpBtn" onclick="window.CSOpenKbdHelp&&window.CSOpenKbdHelp()"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-keyboard"/></svg> <span>{{ 'اختصارات لوحة المفاتيح' if _isAr else 'Keyboard Shortcuts' }}</span> <kbd class="cs-kbd-hint">?</kbd></button>
           {% endif %}

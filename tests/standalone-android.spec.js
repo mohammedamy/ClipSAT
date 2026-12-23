@@ -120,7 +120,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     // Footer Tracks button must open All-Tracks picker sheet cleanly, dismiss via Back, and support filtering/opening tracks
     await page.locator('#cs-mobile-bottom-nav [data-tab="tracks"]').click();
     await expect(page.locator('#cs-mobile-tracks-sheet')).toBeVisible();
-    await expect(page.locator('#cs-mobile-tracks-sheet .cs-mtracks-leaf.is-rw')).toHaveCount(4);
+    await expect(page.locator('#cs-mobile-tracks-sheet .cs-mtracks-leaf.is-rw')).toHaveCount(5);
     const closedTracksViaBack = await page.evaluate(() => window.__csHandleAndroidBack && window.__csHandleAndroidBack());
     expect(closedTracksViaBack).toBe(true);
     await expect(page.locator('#cs-mobile-tracks-sheet')).not.toHaveClass(/\bshow\b/);
@@ -276,8 +276,9 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
 
     // Touch-free <select> option picker via D-pad Enter + Back
     const openedSelect = await page.evaluate(() => {
-      const sel = document.querySelector('select.cq-count');
+      const sel = document.getElementById('tanFn') || Array.from(document.querySelectorAll('main select')).find((s) => s.offsetParent !== null);
       if (!sel || !window.CSTvNav) return false;
+      sel.scrollIntoView({ block: 'center' });
       window.CSTvNav.focusElement(sel);
       return window.__csHandleTvKey('Enter');
     });
@@ -310,7 +311,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await page.goto('https://appassets.androidplatform.net/calculator/', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(400);
     expect(await page.locator('iframe[src*="desmos"]').count()).toBe(0);
-    await expect(page.locator('#calc-container .cs-ocalc-wrap, #calc-container .cs-gs-root').first()).toBeVisible();
+    await expect(page.locator('#calc-container .cs-sc-wrap, #calc-container .cs-ocalc-wrap, #calc-container .cs-gs-root').first()).toBeVisible();
 
     await context.close();
   });
@@ -840,9 +841,9 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await page.locator('#cs-floating-calc [data-k="÷"]').click();
     await page.locator('#cs-floating-calc [data-k="4"]').click();
     await page.locator('#cs-floating-calc [data-k="="]').click();
-    await expect(page.locator('#cs-floating-calc .cs-ocalc-result')).toContainText('0.75');
+    await expect(page.locator('#cs-floating-calc .cs-sc-res')).toContainText('0.75');
     await page.locator('#cs-floating-calc [data-act="frac"]').click();
-    await expect(page.locator('#cs-floating-calc .cs-ocalc-result')).toContainText('3/4');
+    await expect(page.locator('#cs-floating-calc .cs-sc-res')).toContainText('3/4');
     await context.close();
   });
 

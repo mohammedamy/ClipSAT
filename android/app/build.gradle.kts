@@ -13,8 +13,8 @@ android {
         applicationId = "org.clipsat.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 36
-        versionName = "4.7.15"
+        versionCode = 37
+        versionName = "4.7.16"
 
         ndk {
             debugSymbolLevel = "FULL"

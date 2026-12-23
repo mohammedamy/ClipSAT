@@ -14,6 +14,7 @@
   var _selectTarget = null;
   var _oskTarget = null;
   var _backInterceptArmed = true;
+  var _dispatchingCanvasKey = false;
 
   function _isTvMode() {
     return typeof document !== 'undefined' && document.documentElement && document.documentElement.classList.contains('device-tv');
@@ -57,6 +58,7 @@
       '#about-privacy-modal.show',
       '#mq-review-overlay',
       '#mistake-quiz-overlay',
+      '#ix-arena-overlay.show',
       '#mock-exam-overlay.show',
       '#cs-diag-overlay.show',
       '#formulaOverlay.open, #formulaOverlay.show',
@@ -355,18 +357,22 @@
   function _nextChunkStop(delta, curTop, bounds, maxScroll) {
     var stops = _computeChunkStops(bounds);
     if (!stops || !stops.length) return null;
+    var step = Math.max(180, Math.round(bounds.height - 24));
+    var minAdvance = Math.max(180, Math.round(step * 0.55));
     var best = null;
     var i;
     if (delta > 0) {
       for (i = 0; i < stops.length; i++) {
-        if (stops[i] > curTop + 6) { best = stops[i]; break; }
+        if (stops[i] >= curTop + minAdvance) { best = stops[i]; break; }
       }
       if (best === null) best = maxScroll;
+      else if (best > curTop + step) best = Math.min(maxScroll, curTop + step);
     } else {
       for (i = stops.length - 1; i >= 0; i--) {
-        if (stops[i] < curTop - 6) { best = stops[i]; break; }
+        if (stops[i] <= curTop - minAdvance) { best = stops[i]; break; }
       }
       if (best === null) best = 0;
+      else if (best < curTop - step) best = Math.max(0, curTop - step);
     }
     return Math.max(0, Math.min(maxScroll, best));
   }
@@ -415,12 +421,7 @@
       var pick = deltaScreens > 0 ? screenCands[0] : screenCands[screenCands.length - 1];
       _setFocus(pick, { noScroll: true });
     } else if (isDoc) {
-      // Pure reading screen with 0 buttons: anchor .tv-focused on the tiny screen-pager button
-      var fallbackBtn = document.getElementById(deltaScreens > 0 && nextTop < maxScroll - 6 ? 'cs-tv-page-next' : 'cs-tv-page-prev')
-        || document.getElementById('cs-tv-page-next');
-      if (fallbackBtn && !fallbackBtn.disabled && _isVisibleFocusable(fallbackBtn)) {
-        _setFocus(fallbackBtn, { noScroll: true });
-      }
+      if (_activeEl) { _activeEl.classList.remove('tv-focused'); _activeEl = null; }
     }
     return true;
   }
@@ -870,7 +871,7 @@
       _oskTarget ||
       document.fullscreenElement ||
       document.webkitFullscreenElement ||
-      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #csSettingsPanel:not([hidden]), #cs-kbd-help-modal[open], #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
+      document.querySelector('#cs-tv-select-modal.show, #cs-tv-osk.show, #cs-cbt-exit-confirm.show, #cbt-more-menu.show, #csSettingsPanel:not([hidden]), #cs-kbd-help-modal[open], #cs-floating-calc.cs-fcalc-open, #cs-offline-ws-modal.show, #about-privacy-modal.show, #ix-arena-overlay.show, #mock-exam-overlay.show, #cs-quiz-modal.show, #formulaOverlay.open, #formulaOverlay.show, #glossaryOverlay.open, #glossaryOverlay.show, #mistake-overlay.open, #mistake-overlay.show, #progress-overlay.open, #progress-overlay.show, #cs-diag-overlay.show, #mq-review-overlay, #cs-mobile-tools-sheet.show, #cs-mobile-tracks-sheet.show, #navTreePanel:not([hidden]), #navMorePanel:not([hidden])') ||
       (window.CSGamify && window.CSGamify.wbActive) ||
       (window.CLIPSAT_TRACK && window.CLIPSAT_TRACK !== 'home')
     );
@@ -986,6 +987,13 @@
       return true;
     }
 
+    var ixArena = document.getElementById('ix-arena-overlay');
+    if (ixArena && ixArena.classList.contains('show') && window.CSIxArena && typeof window.CSIxArena.close === 'function') {
+      window.CSIxArena.close();
+      _syncNativeBackIntercept();
+      return true;
+    }
+
     var mockOv = document.getElementById('mock-exam-overlay');
     if (mockOv && mockOv.classList.contains('show')) {
       return _autosaveAndPromptCbtExit();
@@ -1064,11 +1072,21 @@
 
     if (_adjustCanvas) {
       if (/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(key)) {
-        _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
+        try {
+          _dispatchingCanvasKey = true;
+          _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
+        } finally {
+          _dispatchingCanvasKey = false;
+        }
         return true;
       }
       if (key === 'Enter' || key === ' ' || key === 'Center') {
-        _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        try {
+          _dispatchingCanvasKey = true;
+          _adjustCanvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        } finally {
+          _dispatchingCanvasKey = false;
+        }
         return true;
       }
       return true;
@@ -1101,7 +1119,17 @@
 
     if (key === 'Enter' || key === 'Center') {
       var target = _activeEl || document.activeElement;
-      if (!target) return false;
+      var curScope = _getActiveScopeRoot();
+      var curBounds = _getHostViewportBounds(_getScrollHost(curScope));
+      if (!target || target === document.body || target === document.documentElement || !curScope.contains(target) || !_isVisibleFocusable(target) || !_isInCurrentScreen(target, curBounds)) {
+        var autoCands = _getFocusableCandidates(curScope, false).filter(function (el) { return _isInCurrentScreen(el, curBounds); });
+        if (autoCands.length) {
+          target = autoCands[0];
+          _setFocus(target, { noScroll: true });
+        } else {
+          return false;
+        }
+      }
       if (target.tagName === 'INPUT' && target.type === 'range') {
         return _enterAdjustMode(target);
       }
@@ -1210,26 +1238,27 @@
     document.addEventListener('clipsat:modals-mounted', _syncNativeBackIntercept);
 
     document.addEventListener('keydown', function (e) {
+      if (_dispatchingCanvasKey) return;
       if (!_isTvMode() && e.key !== 'Escape') return;
       var isTextTarget = Boolean(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/^(range|radio|checkbox|button|submit)$/i.test(e.target.type || 'text'));
       if (isTextTarget) {
-        if (e.key === 'Escape') { e.preventDefault(); window.__csHandleAndroidBack(); return; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); window.__csHandleAndroidBack(); return; }
         // Keep typing keys working natively for external keyboards; let D-Pad navigate if OSK is open or move focus out on Up/Down
         if (_oskTarget && document.getElementById('cs-tv-osk') && document.getElementById('cs-tv-osk').classList.contains('show')) {
           var livePrev = document.getElementById('cs-tv-osk-preview');
           if (livePrev) setTimeout(function () { if (_oskTarget) livePrev.textContent = _oskTarget.value || '—'; }, 0);
         }
         if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-          if (window.__csHandleTvKey(e.key)) e.preventDefault();
+          if (window.__csHandleTvKey(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); }
         }
         return;
       }
-      if (_isTvMode() && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|PageUp|PageDown|Enter|Escape)$/.test(e.key)) {
-        if (window.__csHandleTvKey(e.key)) e.preventDefault();
+      if (_isTvMode() && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|PageUp|PageDown|Enter|Center|Escape|Back)$/.test(e.key)) {
+        if (window.__csHandleTvKey(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); }
       } else if (e.key === 'Escape') {
         if (window.__csHandleAndroidBack()) e.preventDefault();
       }
-    });
+    }, true);
 
     if (_isTvMode()) {
       // Sync .tv-focused seamlessly when optional external mouse clicks or keyboard Tabs

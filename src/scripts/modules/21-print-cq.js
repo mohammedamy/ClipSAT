@@ -73,6 +73,15 @@
       if (qWrap && qWrap.getAttribute('data-chapter-title')) chapterName = qWrap.getAttribute('data-chapter-title').trim();
     }
 
+    function _cleanQuizHtml(el) {
+      if (!el) return '';
+      var cl = el.cloneNode(true);
+      cl.querySelectorAll('.katex-mathml, .no-print, .cs-hint-wrap, button, script, style').forEach(function (n) {
+        if (n.parentNode) n.parentNode.removeChild(n);
+      });
+      return cl.innerHTML;
+    }
+
     /* On Web, route through Live Split-Pane Print Preview Studio when teacher-mode is available */
     if (!opts.directPopup && !window.STANDALONE_ANDROID && typeof window._ensureTeacherMode === 'function') {
       var structuredQs = Array.prototype.map.call(items, function (item) {
@@ -82,18 +91,18 @@
         var optEls = item.querySelectorAll('.cq-opt .cq-ct');
         var ansAttr = item.getAttribute('data-ans');
         return {
-          text: stemEl ? stemEl.innerHTML : '',
-          choices: Array.prototype.map.call(optEls, function (o) { return o.innerHTML; }),
+          text: _cleanQuizHtml(stemEl),
+          choices: Array.prototype.map.call(optEls, function (o) { return _cleanQuizHtml(o); }),
           answer: (ansAttr != null && ansAttr !== '') ? parseInt(ansAttr, 10) : null,
-          sol: solEl ? solEl.innerHTML.replace(/^<strong>[^<]*<\/strong>\s*/i, '') : '',
-          figureHtml: figEl ? figEl.innerHTML : null
+          sol: _cleanQuizHtml(solEl).replace(/^<strong>[^<]*<\/strong>\s*/i, ''),
+          figureHtml: figEl ? _cleanQuizHtml(figEl) : null
         };
       });
       window._ensureTeacherMode().then(function () {
         if (window.CSPrintStudio && typeof window.CSPrintStudio.openQuestionSet === 'function') {
           window.CSPrintStudio.openQuestionSet({
             trackId: window.CLIPSAT_TRACK || 'sat',
-            title: courseLabel + (chapterName ? ' — ' + chapterName : ''),
+            title: courseLabel + (chapterName && courseLabel.indexOf(chapterName) === -1 ? ' — ' + chapterName : ''),
             subtitle: structuredQs.length + ' Questions',
             questions: structuredQs
           });
@@ -121,7 +130,7 @@
     var qHTML = '';
     items.forEach(function (item, qi) {
       var stemEl = item.querySelector('.cq-qt');
-      var stem = stemEl ? stemEl.innerHTML : '';
+      var stem = _cleanQuizHtml(stemEl);
       /* If a table exists inside item/row outside cq-qt/cq-figure, capture it */
       var extraTbls = item.querySelectorAll('table');
       extraTbls.forEach(function (tbl) {
@@ -130,12 +139,12 @@
         }
       });
       var fig = item.querySelector('.cq-figure');
-      var figH = fig ? '<div class="pq-fig">' + fig.innerHTML + '</div>' : '';
+      var figH = fig ? '<div class="pq-fig">' + _cleanQuizHtml(fig) + '</div>' : '';
       var opts = item.querySelectorAll('.cq-opt .cq-ct');
 
       var optsH = '';
       opts.forEach(function (o, ci) {
-        optsH += '<div class="pq-opt"><span class="pq-lt">(' + LTR[ci] + ')</span><span class="pq-ct">' + o.innerHTML + '</span></div>';
+        optsH += '<div class="pq-opt"><span class="pq-lt">(' + LTR[ci] + ')</span><span class="pq-ct">' + _cleanQuizHtml(o) + '</span></div>';
       });
 
       qHTML +=
@@ -162,13 +171,15 @@
   var _cqHtml = '<!DOCTYPE html><html lang="' + lang + '" dir="' + dir + '"><head>' +
     '<meta charset="utf-8">' +
     '<title>ClipSAT Quiz — ' + courseLabel + '</title>' +
-    '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css">' +
+    '<link rel="stylesheet" href="' + _origin + '/vendor/katex/katex.min.css?v=20261206b">' +
     '<script defer src="' + _origin + '/vendor/katex/katex.min.js"><\/script>' +
-    '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false})"><\/script>' +
+    '<script defer src="' + _origin + '/vendor/katex/contrib/auto-render.min.js"><\/script>' +
     '<style>' +
     ':root{--fig-bg:#ffffff;--fig-border:#cbd5e1;--fig-ink:#0E1726;--fig-muted:#475569;--fig-grid:#cbd5e1;--fig-indigo:#1E3A6E;--fig-indigo-2:#2B5BA8;--fig-indigo-soft:rgba(30,58,110,.09);--fig-indigo-fill2:rgba(30,62,112,.14);--fig-amber:#B8801F;--fig-amber-text:#784F08;--fig-amber-soft:rgba(184,128,31,.12);--fig-teal:#0e7490;--fig-purple:#7C3AED;--fig-rose:#D94656}' +
     '@page{margin:18mm 18mm 22mm 18mm}' +
     'body{margin:0;padding:0;font-family:Georgia,"Times New Roman",serif;font-size:11pt;line-height:1.6;color:#000;background:#fff}' +
+    '.cs-math-bdi{direction:ltr!important;unicode-bidi:isolate!important;display:inline!important}' +
+    '.katex,.katex *{color:#000!important}.katex svg{fill:currentColor!important;stroke:currentColor!important}.katex svg path{fill:currentColor!important;stroke:none!important}' +
     '.sr-only,.katex-mathml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;pointer-events:none!important;user-select:none!important}' +
     'body[dir="rtl"]{direction:rtl;text-align:right;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
     'body[dir="rtl"] .ph{direction:rtl}' +
@@ -256,7 +267,7 @@
       '<span>ClipSAT · clipsat.org · ' + (isRtl ? 'الأستاذ محمد عبدالله' : 'Mr. Mohamed Abdallah') + '</span>' +
       '<span>' + courseLabel + ' · ' + today + '</span>' +
       '</div>' +
-      '<script>window.addEventListener("load",function(){setTimeout(window.print,350);});<\/script>' +
+      '<script>(function(){var fired=false;function go(){if(fired)return;fired=true;try{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}],ignoredClasses:[\'katex\',\'katex-display\',\'katex-html\',\'katex-mathml\',\'sr-only\'],output:\'html\',throwOnError:false});}catch(e){}var r=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();r.then(function(){setTimeout(function(){try{window.print();}catch(_){}},120);});}window.addEventListener("load",function(){setTimeout(go,200);});})();<\/script>' +
       '</body>' +
       '</html>';
     if (window.ClipSATNative && typeof window.ClipSATNative.printHtmlDocument === 'function') {

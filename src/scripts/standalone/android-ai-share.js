@@ -11,8 +11,10 @@
 
   function _isTv() {
     if (typeof document === 'undefined' || !document.documentElement) return true;
-    if (document.documentElement.classList.contains('device-tv')) return true;
-    if (window.CSDeviceProfile && (window.CSDeviceProfile.isTv || window.CSDeviceProfile.formFactor === 'tv')) return true;
+    var root = document.documentElement;
+    if (root.classList.contains('device-tv') || root.getAttribute('data-platform') === 'tv') return true;
+    var p = window.__csDeviceProfile || window.CSDeviceProfile;
+    if (p && (p.isTv || p.formFactor === 'tv')) return true;
     return false;
   }
 
@@ -246,7 +248,7 @@
     btn.className = 'cs-and-ai-share-btn no-print';
     btn.setAttribute('aria-label', ar ? 'إرسال السؤال إلى تطبيق ذكاء اصطناعي' : 'Send question to an AI app');
     btn.setAttribute('title', ar ? 'إرسال السؤال إلى تطبيق ذكاء اصطناعي (مشاركة + نسخ)' : 'Send question to your AI app (Share + Copy)');
-    btn.innerHTML = '<span class="cs-ai-ico" aria-hidden="true">✨</span><span>' + (ar ? 'اسأل AI' : 'Ask AI App') + '</span>';
+    btn.innerHTML = '<span class="cs-ai-ico" aria-hidden="true">✨</span><span>AI</span>';
     btn.addEventListener('click', function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
@@ -256,13 +258,33 @@
   }
 
   function _attachToCard(cardEl) {
-    if (!cardEl || cardEl.getAttribute('data-cs-ai-bound') === '1') return;
-    if (cardEl.querySelector('.cs-and-ai-share-btn')) {
+    if (!cardEl) return;
+    var hintBar = cardEl.querySelector('.cs-hint-bar');
+    var existing = cardEl.querySelector('.cs-and-ai-share-btn');
+    if (existing) {
+      if (hintBar && existing.parentNode !== hintBar) {
+        var oldParent = existing.parentNode;
+        var hbRef = hintBar.querySelector('.cs-hint-btn');
+        if (hbRef && hbRef.nextSibling) hintBar.insertBefore(existing, hbRef.nextSibling);
+        else hintBar.appendChild(existing);
+        if (oldParent && oldParent.classList && oldParent.classList.contains('cs-and-ai-bar') && !oldParent.children.length) {
+          oldParent.remove();
+        }
+      }
       cardEl.setAttribute('data-cs-ai-bound', '1');
       return;
     }
+    if (cardEl.getAttribute('data-cs-ai-bound') === '1') return;
     var btn = _makeShareBtn(cardEl);
     var host = null;
+
+    if (hintBar) {
+      var hBtn = hintBar.querySelector('.cs-hint-btn');
+      if (hBtn && hBtn.nextSibling) hintBar.insertBefore(btn, hBtn.nextSibling);
+      else hintBar.appendChild(btn);
+      cardEl.setAttribute('data-cs-ai-bound', '1');
+      return;
+    }
 
     if (cardEl.classList.contains('problem')) {
       host = cardEl.querySelector('.ps-item-actions') || cardEl.querySelector('.problem-actions');

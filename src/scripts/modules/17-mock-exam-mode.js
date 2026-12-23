@@ -1435,6 +1435,14 @@
     // Reset previous dynamic adjustments before measuring
     card.removeAttribute('data-cbt-fit');
     card.style.zoom = '';
+    card.style.transform = '';
+    card.style.transformOrigin = '';
+    card.style.maxHeight = '';
+    card.style.flexShrink = '';
+    card.style.marginTop = '';
+    card.style.marginBottom = '';
+    card.style.marginLeft = '';
+    card.style.marginRight = '';
     card.classList.remove('cbt-split-fig', 'cbt-allow-y-scroll', 'cbt-split-text', 'cbt-has-sfrq', 'cbt-sfrq-split');
     overlay.classList.remove('cbt-body-scroll');
     var figWrap = card.querySelector('.mock-q-figure');
@@ -1456,16 +1464,16 @@
     var availW = body.clientWidth;
     if (!availH || !availW) return;
 
-    // Adaptive 2x2 choice grid: only use 2x2 for genuinely short, single-line choices;
-    // on TV or split-figure screens, force 1-column full-width whenever choices are long or wrap tall
+    // Adaptive 2x2 choice grid: only use 2x2 for genuinely short choices;
+    // on TV or split-figure screens, force 1-column full-width whenever choices are long
     var isTv = Boolean(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv'));
-    var useSplit = Boolean(figWrap) && availW >= 580 && availW > availH * 1.12;
+    var useSplit = Boolean(figWrap) && availW >= 540 && availW > availH * 1.05;
     var chList = card.querySelector('.mock-choices-list');
     var canShort2x2 = false;
     if (chList) {
       chList.classList.remove('cbt-choices-grid-2x2');
       var choiceTexts = chList.querySelectorAll('.mock-choice-text');
-      var wideLimit = isTv ? 36 : 44;
+      var wideLimit = isTv ? 40 : 48;
       var anyTooLongFor2x2 = useSplit;
       if (choiceTexts.length >= 2 && choiceTexts.length <= 4) {
         var allShort = true;
@@ -1473,21 +1481,21 @@
         for (var ci = 0; ci < choiceTexts.length; ci++) {
           var ct = choiceTexts[ci];
           var plain = (ct.textContent || '').replace(/\s+/g, ' ').trim();
-          var hasComplex = Boolean(ct.querySelector('table, svg.mfig-svg, img, br, .katex-display, .mfrac'));
+          var hasComplex = Boolean(ct.querySelector('table, svg.mfig-svg, img, br, .katex-display'));
           if (plain.length > wideLimit || hasComplex) {
             anyTooLongFor2x2 = true;
           }
-          if (plain.length > 24 || hasComplex || ct.querySelector('svg')) {
+          if (plain.length > 28 || hasComplex || ct.querySelector('svg.mfig-svg')) {
             allShort = false;
             allCompactMobile = false;
           }
-          if (plain.length > 18) allCompactMobile = false;
+          if (plain.length > 20) allCompactMobile = false;
         }
         if (anyTooLongFor2x2) {
           chList.classList.remove('cbt-choices-wide-2x2');
         }
         canShort2x2 = allShort && !anyTooLongFor2x2;
-        if (canShort2x2 && (availW >= 640 || (allCompactMobile && availW >= 340))) chList.classList.add('cbt-choices-grid-2x2');
+        if (canShort2x2 && (availW >= 620 || (allCompactMobile && availW >= 340))) chList.classList.add('cbt-choices-grid-2x2');
       } else {
         chList.classList.remove('cbt-choices-wide-2x2');
       }
@@ -1501,19 +1509,19 @@
       }
     }
 
-    // Short landscape screens (phone sideways): put question text left and choices right when no diagram or structured FRQ
-    if (!figWrap && !hasSfrq && availW >= 640 && availH < 520 && !isTv) {
+    // Short landscape screens: put question text left and choices right when no diagram or structured FRQ
+    if (!figWrap && !hasSfrq && availW >= 620 && availH < 560 && !isTv) {
       card.classList.add('cbt-split-text');
     }
 
-    // Side-by-side layout on landscape phones, tablets, and TV when a diagram or table is present
+    // Side-by-side layout on landscape phones, tablets, desktops, and TV when a diagram or table is present
     if (useSplit) {
       card.classList.add('cbt-split-fig');
-      var splitFigH = Math.max(120, Math.floor(availH - 20));
+      var splitFigH = Math.max(110, Math.floor(availH - 24));
       if (figSvg) figSvg.style.maxHeight = splitFigH + 'px';
       if (figImg) figImg.style.maxHeight = splitFigH + 'px';
     } else if (figWrap) {
-      var initFigH = Math.max(115, Math.min(230, Math.floor(availH * 0.35)));
+      var initFigH = Math.max(105, Math.min(220, Math.floor(availH * 0.34)));
       if (figSvg) figSvg.style.maxHeight = initFigH + 'px';
       if (figImg) figImg.style.maxHeight = initFigH + 'px';
     }
@@ -1521,7 +1529,7 @@
     // Enforce zero horizontal overflow on wide display math or 2D tables
     if (typeof window.CSFitWideMath === 'function') window.CSFitWideMath(card);
     if (typeof window.CSFitTables === 'function') window.CSFitTables(card);
-    var innerW = Math.max(200, (useSplit ? Math.floor(availW * 0.54) : availW) - 24);
+    var innerW = Math.max(180, (useSplit ? Math.floor(availW * 0.54) : availW) - 24);
     card.querySelectorAll('.katex-display, table').forEach(function (el) {
       var hostW = el.parentElement ? el.parentElement.clientWidth : innerW;
       var limW = Math.max(120, Math.min(hostW || innerW, innerW));
@@ -1532,13 +1540,16 @@
       }
     });
 
-    // Progressive vertical fit so standard questions + tables fit 100% on one screen with zero scrolling
+    // Progressive vertical fit so EVERY question + figure + table + choices fits 100% on one screen with zero scrolling
     function overflowsY() {
-      return body.scrollHeight > body.clientHeight + 2 || card.scrollHeight > card.clientHeight + 2;
+      return body.scrollHeight > body.clientHeight + 1 || card.scrollHeight > card.clientHeight + 1;
     }
 
     if (overflowsY() && canShort2x2 && chList && !chList.classList.contains('cbt-choices-grid-2x2')) {
       chList.classList.add('cbt-choices-grid-2x2');
+    }
+    if (overflowsY() && !figWrap && !hasSfrq && availW >= 620 && !isTv && !card.classList.contains('cbt-split-text')) {
+      card.classList.add('cbt-split-text');
     }
 
     var cbtTables = card.querySelectorAll('table');
@@ -1546,30 +1557,35 @@
       cbtTables.forEach(function (t) { t.classList.add('cs-tbl-compact'); });
     }
     if (overflowsY() && figWrap && !useSplit) {
-      var figSteps = [0.30, 0.25, 0.21];
+      var figSteps = [0.28, 0.23, 0.19, 0.15];
       for (var fi = 0; fi < figSteps.length && overflowsY(); fi++) {
-        var hCap = Math.max(88, Math.floor(availH * figSteps[fi]));
+        var hCap = Math.max(72, Math.floor(availH * figSteps[fi]));
         if (figSvg) figSvg.style.maxHeight = hCap + 'px';
         if (figImg) figImg.style.maxHeight = hCap + 'px';
       }
     }
 
-    for (var tier = 1; tier <= 3 && overflowsY(); tier++) {
+    for (var tier = 1; tier <= 4 && overflowsY(); tier++) {
       card.setAttribute('data-cbt-fit', String(tier));
       if (tier === 2 && cbtTables.length) {
         cbtTables.forEach(function (t) { t.classList.add('cs-tbl-tight'); });
       }
       if (tier === 2 && figWrap && !useSplit) {
-        var compactH = Math.max(82, Math.floor(availH * 0.19));
+        var compactH = Math.max(72, Math.floor(availH * 0.17));
         if (figSvg) figSvg.style.maxHeight = compactH + 'px';
         if (figImg) figImg.style.maxHeight = compactH + 'px';
+      }
+      if (tier === 3 && figWrap && useSplit) {
+        var splitCap = Math.max(96, Math.floor(availH * 0.72));
+        if (figSvg) figSvg.style.maxHeight = splitCap + 'px';
+        if (figImg) figImg.style.maxHeight = splitCap + 'px';
       }
     }
 
     if (overflowsY() && cbtTables.length && !useSplit) {
       cbtTables.forEach(function (t) {
         var curZ = parseFloat(t.style.zoom) || 1;
-        if (curZ > 0.84) t.style.zoom = '0.84';
+        if (curZ > 0.78) t.style.zoom = '0.78';
       });
     }
 
@@ -1586,34 +1602,60 @@
       }
     });
 
-    // After layout, verify no 2x2 choice is cramped, wrapping tall, or horizontally overflowing; if so, stack full-width
+    // After layout, verify no 2x2 choice overflows horizontally or wraps excessively tall
     if (chList && (chList.classList.contains('cbt-choices-wide-2x2') || chList.classList.contains('cbt-choices-grid-2x2'))) {
       var rows2x2 = chList.querySelectorAll('.mock-choice-row');
       for (var ri = 0; ri < rows2x2.length; ri++) {
         var rw = rows2x2[ri];
         var txtNode = rw.querySelector('.mock-choice-text');
-        if (rw.scrollHeight > 74 || (txtNode && txtNode.scrollWidth > txtNode.clientWidth + 4)) {
+        if (rw.scrollHeight > 118 || (txtNode && txtNode.scrollWidth > txtNode.clientWidth + 4)) {
           chList.classList.remove('cbt-choices-wide-2x2', 'cbt-choices-grid-2x2');
           break;
         }
       }
     }
 
-    // Gentle uniform zoom down to readable minimum (0.82), then guarantee vertical scroll so choices C/D/E never clip
-    if (overflowsY()) {
-      var zoomSteps = [0.95, 0.90, 0.85, 0.82];
-      for (var zi = 0; zi < zoomSteps.length && overflowsY(); zi++) {
-        card.style.zoom = String(zoomSteps[zi]);
+    // Deterministic cross-browser exact-fit scaling (ZERO vertical & horizontal scrolling on all platforms)
+    card.style.maxHeight = 'none';
+    card.style.flexShrink = '0';
+    var csBody = window.getComputedStyle ? window.getComputedStyle(body) : null;
+    var padY = csBody ? ((parseFloat(csBody.paddingTop) || 0) + (parseFloat(csBody.paddingBottom) || 0)) : 16;
+    var padX = csBody ? ((parseFloat(csBody.paddingLeft) || 0) + (parseFloat(csBody.paddingRight) || 0)) : 16;
+    var targetH = Math.max(100, body.clientHeight - padY - 6);
+    var targetW = Math.max(180, body.clientWidth - padX - 6);
+    var natH = Math.max(card.scrollHeight || 0, card.offsetHeight || 0);
+    var natW = Math.max(card.scrollWidth || 0, card.offsetWidth || 0);
+    var applyScale = function (s) {
+      card.style.transform = 'scale(' + s.toFixed(4) + ')';
+      card.style.transformOrigin = 'center center';
+      var curH = Math.max(card.scrollHeight || 0, card.offsetHeight || 0, natH);
+      var curW = Math.max(card.scrollWidth || 0, card.offsetWidth || 0, natW);
+      var vTrim = Math.ceil((curH * (1 - s)) / 2) + 2;
+      card.style.marginTop = (-vTrim) + 'px';
+      card.style.marginBottom = (-vTrim) + 'px';
+      if (curW > targetW + 1) {
+        var hTrim = Math.ceil((curW * (1 - s)) / 2) + 2;
+        card.style.marginLeft = (-hTrim) + 'px';
+        card.style.marginRight = (-hTrim) + 'px';
+      } else {
+        card.style.marginLeft = '';
+        card.style.marginRight = '';
       }
-    }
-    var needsScroll = overflowsY() || card.scrollHeight > card.clientHeight + 1 || body.scrollHeight > body.clientHeight + 1;
-    if (needsScroll) {
-      card.style.zoom = '';
-      card.classList.add('cbt-allow-y-scroll');
-      overlay.classList.add('cbt-body-scroll');
+    };
+    if (natH > targetH + 1 || natW > targetW + 1) {
+      var scale = Math.max(0.42, Math.min(targetH / natH, targetW / natW) * 0.98);
+      applyScale(scale);
+      if (body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1) {
+        var extraY = body.scrollHeight > body.clientHeight ? ((body.clientHeight - padY - 4) / Math.max(1, body.scrollHeight - padY)) : 1;
+        var extraX = body.scrollWidth > body.clientWidth ? ((body.clientWidth - padX - 4) / Math.max(1, body.scrollWidth - padX)) : 1;
+        scale = Math.max(0.38, scale * Math.min(extraY, extraX) * 0.97);
+        applyScale(scale);
+      }
     } else {
-      overlay.classList.remove('cbt-body-scroll');
+      card.style.maxHeight = '';
+      card.style.flexShrink = '';
     }
+    overlay.classList.remove('cbt-body-scroll');
     body.scrollTop = 0;
     body.scrollLeft = 0;
   }
@@ -1644,6 +1686,14 @@
       window.addEventListener('resize', _onWinResize);
       window.addEventListener('orientationchange', function () {
         _cbtFitTimers.push(setTimeout(_scheduleAndroidCBTFit, 120));
+      });
+      document.addEventListener('fullscreenchange', function () {
+        _syncFullscreenBtn();
+        _scheduleAndroidCBTFit();
+      });
+      document.addEventListener('webkitfullscreenchange', function () {
+        _syncFullscreenBtn();
+        _scheduleAndroidCBTFit();
       });
       document.addEventListener('click', function (ev) {
         var menu = document.getElementById('cbt-more-menu');
@@ -1823,38 +1873,86 @@
     _goToQuestion(_curIdx);
   }
 
+  function _isFullscreenActive() {
+    var ov = document.getElementById('mock-exam-overlay');
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement || (ov && ov.classList.contains('cbt-pseudo-fs')));
+  }
+
+  function _syncFullscreenBtn() {
+    var fsBtn = document.getElementById('cbt-fs-btn');
+    if (!fsBtn) return;
+    var ar = _cbtIsAr();
+    var active = _isFullscreenActive();
+    var ic = typeof window.csIcon === 'function' ? window.csIcon(active ? 'minimize' : 'maximize', 14) : (active ? '⤢' : '⛶');
+    var lbl = active ? (ar ? 'إنهاء' : 'Exit Full') : (ar ? 'ملء الشاشة' : 'Full Screen');
+    fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    fsBtn.setAttribute('aria-label', active ? (ar ? 'إنهاء ملء الشاشة' : 'Exit Full Screen') : (ar ? 'ملء الشاشة' : 'Full Screen'));
+    fsBtn.title = active ? (ar ? 'إنهاء ملء الشاشة (Esc)' : 'Exit Full Screen (Esc)') : (ar ? 'ملء الشاشة' : 'Full Screen');
+    fsBtn.classList.toggle('is-fs-active', active);
+    fsBtn.innerHTML = ic + ' <span class="cbt-fs-lbl">' + lbl + '</span>';
+  }
+
   function _exitFullscreenSafe() {
+    var ov = document.getElementById('mock-exam-overlay');
+    var hadPseudo = Boolean(ov && ov.classList.contains('cbt-pseudo-fs'));
+    if (ov) ov.classList.remove('cbt-pseudo-fs');
     try {
       var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-      if (!fsEl) return false;
+      if (!fsEl) {
+        if (hadPseudo) { _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
+        return hadPseudo;
+      }
       var ex = document.exitFullscreen || document.webkitExitFullscreen;
       if (typeof ex === 'function') {
         var res = ex.call(document);
         if (res && typeof res.catch === 'function') res.catch(function () {});
       }
+      _syncFullscreenBtn();
       return true;
     } catch (_fsE) {
-      return false;
+      _syncFullscreenBtn();
+      return hadPseudo;
     }
   }
 
   function _toggleFullscreen() {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-    if (fsEl) {
+    if (_isFullscreenActive()) {
       _exitFullscreenSafe();
       return;
     }
     if (document.documentElement && document.documentElement.classList.contains('device-tv')) {
       return;
     }
+    var ov = document.getElementById('mock-exam-overlay');
+    var fallbackPseudo = function () {
+      if (ov) {
+        ov.classList.add('cbt-pseudo-fs');
+        _syncFullscreenBtn();
+        _scheduleAndroidCBTFit();
+      }
+    };
     try {
-      var target = document.documentElement || document.getElementById('mock-exam-overlay');
+      var target = document.documentElement || ov;
       var req = target && (target.requestFullscreen || target.webkitRequestFullscreen);
       if (typeof req === 'function') {
         var res = req.call(target);
-        if (res && typeof res.catch === 'function') res.catch(function () {});
+        if (res && typeof res.then === 'function') {
+          res.then(function () {
+            _syncFullscreenBtn();
+            _scheduleAndroidCBTFit();
+          }).catch(fallbackPseudo);
+        } else {
+          setTimeout(function () {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) fallbackPseudo();
+            else { _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
+          }, 80);
+        }
+      } else {
+        fallbackPseudo();
       }
-    } catch (_fsReq) {}
+    } catch (_fsReq) {
+      fallbackPseudo();
+    }
   }
 
   function _updateHeaderTools() {
@@ -1882,6 +1980,15 @@
         : 'Switch to timed Testing Mode (no answer checking until submit)';
       modeBtn.style.display = _isSubmitted ? 'none' : (isAndroid ? 'flex' : 'inline-flex');
     }
+    var modeMirror = document.querySelector('#cbt-more-menu [data-cbt-mode-mirror="1"]');
+    if (modeMirror) {
+      var isTestM = _isTestingMode();
+      var bookIcM = typeof window.csIcon === 'function' ? window.csIcon('book', 14) : '';
+      var clkIcM = typeof window.csIcon === 'function' ? window.csIcon('clock', 14) : '';
+      modeMirror.innerHTML = isTestM ? (bookIcM + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode')) : (clkIcM + ' ' + (ar ? 'وضع الاختبار' : 'Testing Mode'));
+      modeMirror.style.display = _isSubmitted ? 'none' : 'flex';
+    }
+    _syncFullscreenBtn();
     var curQ = _pool[_curIdx];
     var effCalc = (_paper && typeof _paper.calc === 'boolean') ? _paper.calc : (curQ && typeof curQ.calc === 'boolean' ? curQ.calc : null);
     if (typeof effCalc === 'boolean' && !_isSubmitted) {
@@ -2701,18 +2808,42 @@
         + '</div>'
         + '</div>';
     }
-    return (prefixHtml || '')
+    var isChem = (_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem');
+    var webMorePt = isChem
+      ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal(\'periodic\')">' + ic('grid') + ' ' + (ar ? 'الجدول الدوري' : 'Periodic Table') + '</button>'
+      : '';
+    var webMoreCalc = calcBtnHtml
+      ? '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleFloatingCalc&&window.toggleFloatingCalc()">' + ic('calc') + ' ' + (ar ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+      : '';
+    var fsActive = _isFullscreenActive();
+    var fsLabel = fsActive ? (ar ? 'إنهاء' : 'Exit Full') : (ar ? 'ملء الشاشة' : 'Full Screen');
+    return '<div class="cbt-web-inline-tools">'
+      + (prefixHtml || '')
       + '<button type="button" class="hdr-btn" id="cbt-mode-switch-btn" onclick="window.cbtTogglePracticeMode()" title="' + (ar ? 'التبديل بين وضع الاختبار المؤقت ووضع التدريب' : 'Switch between timed Testing Mode and untimed Practice Mode') + '">' + ic('book') + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode') + '</button>'
       + (calcBtnHtml || '')
       + '<button type="button" class="hdr-btn" id="cbt-hl-btn" onclick="window.cbtHighlightSelection()" title="' + (ar ? 'تظليل النص المحدد' : 'Highlight selected question text') + '">' + ic('edit') + ' ' + (ar ? 'تظليل' : 'Highlight') + '</button>'
       + '<button type="button" class="hdr-btn" id="cbt-hl-clear-btn" onclick="window.cbtClearHighlights()" title="' + (ar ? 'مسح التظليل' : 'Clear highlights') + '">' + (ar ? 'مسح' : 'Clear') + '</button>'
-      + ((_trackId === 'est2chem' || _trackId === 'act2chem' || _trackId === 'tahchem')
+      + (isChem
         ? '<button type="button" class="hdr-btn" id="cbt-pt-btn" onclick="window.openFormulaModal&&window.openFormulaModal(\'periodic\')" title="' + (ar ? 'الجدول الدوري للعناصر (IUPAC)' : 'IUPAC Periodic Table of Elements') + '">' + ic('grid') + ' ' + (ar ? 'الجدول الدوري' : 'Periodic Table') + '</button>'
         : '')
       + '<button type="button" class="hdr-btn" onclick="window.openFormulaModal&&window.openFormulaModal()" title="' + (ar ? 'ورقة القوانين المرجعية' : 'Reference Formulas') + '">' + ic('sigma') + ' ' + (ar ? 'القوانين' : 'Formulas') + '</button>'
-      + (window.STANDALONE_ANDROID ? '' : '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="' + (ar ? 'فتح لوح المسودة (Alt+S)' : 'Open Scratchpad (Alt+S)') + '">' + ic('edit') + ' ' + (ar ? 'مسودة' : 'Scratchpad') + '</button>')
+      + '<button type="button" class="hdr-btn" id="cbt-scratchpad-btn" onclick="window.toggleWhiteboard&&window.toggleWhiteboard()" title="' + (ar ? 'فتح لوح المسودة (Alt+S)' : 'Open Scratchpad (Alt+S)') + '">' + ic('edit') + ' ' + (ar ? 'مسودة' : 'Scratchpad') + '</button>'
+      + '</div>'
       + '<button type="button" class="cbt-flag-btn" id="cbt-flag-btn" onclick="window.cbtToggleFlagCurrent()">' + ic('flag') + ' ' + (ar ? 'تمييز' : 'Flag') + '</button>'
-      + '<button type="button" class="hdr-btn" id="cbt-fs-btn" onclick="window.cbtToggleFullscreen()" title="' + (ar ? 'ملء الشاشة' : 'Toggle Fullscreen') + '">⛶</button>';
+      + '<button type="button" class="hdr-btn cbt-fs-btn" id="cbt-fs-btn" aria-pressed="' + (fsActive ? 'true' : 'false') + '" aria-label="' + fsLabel + '" onclick="window.cbtToggleFullscreen()" title="' + fsLabel + '">' + ic(fsActive ? 'minimize' : 'maximize') + ' <span class="cbt-fs-lbl">' + fsLabel + '</span></button>'
+      + '<div class="cbt-more-wrap cbt-web-more-wrap">'
+      + '<button type="button" class="hdr-btn cbt-and-icon-btn" id="cbt-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + (ar ? 'أدوات إضافية' : 'More tools') + '" onclick="window.cbtToggleAndroidMoreMenu(event)">⋯</button>'
+      + '<div id="cbt-more-menu" class="cbt-more-menu" role="menu">'
+      + '<button type="button" class="cbt-more-item" data-cbt-mode-mirror="1" onclick="window.cbtToggleAndroidMoreMenu();window.cbtTogglePracticeMode()">' + ic('book') + ' ' + (ar ? 'وضع التدريب' : 'Practice Mode') + '</button>'
+      + webMoreCalc
+      + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.openFormulaModal&&window.openFormulaModal()">' + ic('sigma') + ' ' + (ar ? 'ورقة القوانين' : 'Formulas') + '</button>'
+      + webMorePt
+      + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.toggleWhiteboard&&window.toggleWhiteboard()">' + ic('edit') + ' ' + (ar ? 'مسودة' : 'Scratchpad') + '</button>'
+      + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.cbtHighlightSelection()">' + ic('edit') + ' ' + (ar ? 'تظليل' : 'Highlight') + '</button>'
+      + '<button type="button" class="cbt-more-item" onclick="window.cbtToggleAndroidMoreMenu();window.cbtClearHighlights()">' + ic('x') + ' ' + (ar ? 'مسح التظليل' : 'Clear Highlights') + '</button>'
+      + (prefixHtml ? '<div class="cbt-more-lang">' + prefixHtml + '</div>' : '')
+      + '</div>'
+      + '</div>';
   }
 
   window.cbtToggleFlagCurrent = function (idx) {
@@ -3560,6 +3691,7 @@
     _bookBankState = null;
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
 
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
     _poolMeta = [];
@@ -4544,6 +4676,7 @@
     _satBankState = null;
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
 
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
     _poolMeta = [];
@@ -4870,6 +5003,7 @@
 
   window.openCustomCBT = function (cfg) {
     if (!cfg || !Array.isArray(cfg.questions) || !cfg.questions.length) return;
+    if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
     var overlay = document.getElementById('mock-exam-overlay');
     if (!overlay) return;
 

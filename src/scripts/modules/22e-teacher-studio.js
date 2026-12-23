@@ -128,9 +128,66 @@
     return out;
   }
 
+  function _sanitizeAndRenderExistingHtml(s) {
+    if (typeof document === 'undefined') return s;
+    var tmp = document.createElement('div');
+    tmp.innerHTML = s;
+    tmp.querySelectorAll('script, style, iframe, object, embed, .katex-mathml, .no-print, .cs-hint-wrap, .cs-flag-btn, .cs-voice-btn').forEach(function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    tmp.querySelectorAll('*').forEach(function (el) {
+      var attrs = Array.prototype.slice.call(el.attributes || []);
+      attrs.forEach(function (a) {
+        var name = String(a.name || '').toLowerCase();
+        var val = String(a.value || '').trim();
+        if (name.indexOf('on') === 0 || ((name === 'href' || name === 'src' || name === 'xlink:href') && /^javascript:/i.test(val))) {
+          el.removeAttribute(a.name);
+        }
+      });
+    });
+    if (window.katex && typeof window.katex.renderToString === 'function') {
+      var walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT, null);
+      var textNodes = [];
+      var tn;
+      while ((tn = walker.nextNode())) {
+        if (!tn.nodeValue || !/(\\\(|\\\[|\$\$)/.test(tn.nodeValue)) continue;
+        if (tn.parentElement && tn.parentElement.closest('.katex, .katex-display, .katex-html, svg')) continue;
+        textNodes.push(tn);
+      }
+      textNodes.forEach(function (node) {
+        var rawTxt = node.nodeValue;
+        var escTxt = rawTxt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var rendered = escTxt
+          .replace(/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g, function (m, g1, g2) {
+            try {
+              var tex = (g1 != null ? g1 : g2).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+              return window.katex.renderToString(tex, { displayMode: true, output: 'html', throwOnError: false });
+            } catch (_) { return m; }
+          })
+          .replace(/\\\(([\s\S]*?)\\\)/g, function (m, g1) {
+            try {
+              var tex = g1.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+              return window.katex.renderToString(tex, { displayMode: false, output: 'html', throwOnError: false });
+            } catch (_) { return m; }
+          });
+        if (rendered !== escTxt && node.parentNode) {
+          var span = document.createElement('span');
+          span.innerHTML = rendered;
+          while (span.firstChild) node.parentNode.insertBefore(span.firstChild, node);
+          node.parentNode.removeChild(node);
+        }
+      });
+    }
+    return tmp.innerHTML;
+  }
+
   function renderMathHtml(raw) {
     var s = raw == null ? '' : String(raw);
     if (!s) return '';
+    /* Preserve already-rendered KaTeX DOM (e.g. from printCQ) instead of HTML-escaping <bdi>/<span style=...> via CSQuizMath */
+    if (/class=["'][^"']*\b(?:katex|katex-html|cs-math-bdi)\b/i.test(s)) {
+      return _sanitizeAndRenderExistingHtml(s);
+    }
     var html = s;
     if (typeof window.CSQuizMath === 'function') {
       html = window.CSQuizMath(s);
@@ -232,7 +289,11 @@
         + '.no-print,.ix-section,.ix-box,.ix-opts,.ix-fb,.ix-again,.we-actions,.problem-actions,.ps-item-actions,.sol-btn,.copy-eq-btn,.btn-intuition-ar,.btn-twin-prob,.btn-ex-graph,.cs-flag-btn,.cs-voice-btn,.cs-teacher-print-bar,.cs-practice-pager,.ai-disclosure,.cs-gform-toolbar,.btn,.explorer,.see-also,.chapter-objectives{display:none!important}'
         + 'body{margin:0;padding:12pt 16pt;background:#fff;color:#0f172a;font-family:Georgia,"Times New Roman",serif;font-size:' + esc(p.fontSize || '10.5pt') + ';line-height:1.55}'
         + 'body[dir="rtl"]{direction:rtl;text-align:right;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}'
+        + '.cs-math-bdi{direction:ltr!important;unicode-bidi:isolate!important;display:inline!important}'
         + '.katex{display:inline!important;direction:ltr!important;unicode-bidi:isolate!important;color:#000!important}'
+        + '.katex *{color:#000!important}'
+        + '.katex svg{fill:currentColor!important;stroke:currentColor!important}'
+        + '.katex svg path{fill:currentColor!important;stroke:none!important}'
         + '.katex-display{display:block!important;direction:ltr!important;unicode-bidi:isolate!important;max-width:100%!important;overflow:visible!important;margin:6pt 0!important;break-inside:avoid;page-break-inside:avoid}'
         + 'table.cs-print-shell{width:100%;border-collapse:collapse;border:none!important;margin:0!important}'
         + 'table.cs-print-shell>thead>tr>th,table.cs-print-shell>thead>tr>td,table.cs-print-shell>tbody>tr>td{border:none!important;padding:0!important;text-align:inherit!important;background:transparent!important;vertical-align:top}'
@@ -358,7 +419,7 @@
 
       return '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + dir + '"><head><meta charset="utf-8">'
         + '<title>' + esc(s.title || 'ClipSAT Print Preview') + '</title>'
-        + '<link rel="stylesheet" href="' + origin + '/vendor/katex/katex.min.css">'
+        + '<link rel="stylesheet" href="' + origin + '/vendor/katex/katex.min.css?v=20261206b">'
         + '<style>' + _basePrintCss(s) + (s.extraCss || '') + '</style>'
         + '</head><body dir="' + dir + '">'
         + '<table class="cs-print-shell"><thead><tr><th>' + hdrHtml + '</th></tr></thead>'

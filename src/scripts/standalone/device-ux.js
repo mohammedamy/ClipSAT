@@ -112,7 +112,7 @@
     modal.setAttribute('aria-label', ar ? 'حول التطبيق والخصوصية' : 'About ClipSAT & Offline Privacy');
     modal.innerHTML = ar ? [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">يعمل دون إنترنت بالكامل · بلا جمع للبيانات · الإصدار ٤.٧.١٥</div>',
+      '  <div class="cs-ap-badge">يعمل دون إنترنت بالكامل · بلا جمع للبيانات · الإصدار ٤.٧.١٦</div>',
       '  <h2>حول التطبيق والخصوصية</h2>',
       '  <p>يعمل التطبيق <strong>محلياً بالكامل</strong> على جهازك في وضع الطيران عبر هواتف وأجهزة لوحية وتلفاز أندرويد، مع جميع المسارات الدراسية الـ ٥٩ والمختبرات التفاعلية والقاموس واختبارات المحاكاة مدمجة داخل التطبيق.</p>',
       '  <p><strong>لا يتم جمع أو مشاركة أي بيانات شخصية:</strong> لا يطلب التطبيق أي أذونات، ولا توجد حسابات مستخدمين أو خوادم سحابية أو أدوات تتبع أو إعلانات، ويُحفظ تقدمك الدراسي وسجل الأخطاء محلياً على جهازك فقط.</p>',
@@ -122,7 +122,7 @@
       '</div>'
     ].join('') : [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.15</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.16</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All 59 curriculum tracks, interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -168,7 +168,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.15</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.16</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -235,6 +235,9 @@
   }
 
   function _closeMobileSheets() {
+    if (window.CSSearch && typeof window.CSSearch.ensureIndex === 'function') {
+      window.CSSearch.ensureIndex();
+    }
     var ts = document.getElementById('cs-mobile-tools-sheet');
     if (ts) ts.classList.remove('show');
     var trs = document.getElementById('cs-mobile-tracks-sheet');
@@ -319,9 +322,30 @@
           + '</div>';
       }
       if (!matchCount) {
-        html = '<p class="cs-mtracks-empty">' + _esc(ar ? 'لا توجد مسارات مطابقة للبحث.' : 'No matching tracks found.') + '</p>';
+        html = '';
       }
-      listEl.innerHTML = html;
+      var topicHtml = '';
+      if (q.length >= 2 && window.CSSearch && typeof window.CSSearch.search === 'function') {
+        var sr = window.CSSearch.search(filterQuery, 30);
+        if (sr && sr.items && sr.items.length) {
+          topicHtml = '<div class="cs-mtracks-grp cs-mtracks-search-grp">'
+            + '<div class="cs-mtracks-grp-title">' + _esc(ar ? ('الدروس والمواضيع (' + sr.total + ')') : ('Lessons & Topics (' + sr.total + ')')) + '</div>'
+            + '<div class="cs-mtracks-grid cs-mtracks-topic-results">'
+            + sr.items.map(function (m) {
+                var t = (ar && m.titleAr) ? m.titleAr : m.title;
+                var sub = m.view === '__glossary__' ? (ar ? 'القاموس' : 'Glossary') : (m.sub || m.board || m.view);
+                return '<button type="button" class="cs-mtracks-leaf cs-mtracks-topic" data-sview="' + _esc(m.view) + '" data-sch="' + _esc(m.chapter || '') + '" data-surl="' + _esc(m.url || '') + '">'
+                  + '<span class="cs-mtracks-code">' + _esc(m.board || m.view) + '</span>'
+                  + '<span class="cs-mtracks-name">' + _esc(t) + '<small style="display:block;opacity:.7;font-weight:500">' + _esc(sub) + '</small></span>'
+                  + '</button>';
+              }).join('')
+            + '</div></div>';
+        }
+      }
+      if (!matchCount && !topicHtml) {
+        html = '<p class="cs-mtracks-empty">' + _esc(ar ? 'لا توجد مسارات أو مواضيع مطابقة للبحث.' : 'No matching tracks or topics found.') + '</p>';
+      }
+      listEl.innerHTML = topicHtml + html;
     }
 
     if (!sheet) {
@@ -355,6 +379,21 @@
           renderList();
           return;
         }
+        var srBtn = ev.target.closest('button[data-sview]');
+        if (srBtn) {
+          var sv = srBtn.getAttribute('data-sview');
+          var sc = srBtn.getAttribute('data-sch') || '';
+          var su = srBtn.getAttribute('data-surl') || '';
+          _haptic('light');
+          sheet.classList.remove('show');
+          if (typeof window.__csSyncBackState === 'function') window.__csSyncBackState();
+          if (window.CSSearch && typeof window.CSSearch.go === 'function') {
+            window.CSSearch.go(sv, sc, su);
+          } else if (su) {
+            window.location.href = ar ? ('/ar' + su) : su;
+          }
+          return;
+        }
         var trBtn = ev.target.closest('button[data-track]');
         if (trBtn) {
           var tid = trBtn.getAttribute('data-track');
@@ -371,6 +410,11 @@
       if (fltInput) {
         fltInput.addEventListener('input', function () {
           filterQuery = fltInput.value || '';
+          if (filterQuery.trim().length >= 2 && window.CSSearch && typeof window.CSSearch.ensureIndex === 'function' && (!window.SEARCH_CHAPTER_INDEX || !window.SEARCH_CHAPTER_INDEX.length)) {
+            window.CSSearch.ensureIndex().then(function () {
+              if (sheet.classList.contains('show') && filterQuery.trim().length >= 2) renderList();
+            });
+          }
           renderList();
         });
       }
@@ -386,6 +430,9 @@
       flt.value = '';
       filterQuery = '';
       flt.setAttribute('placeholder', ar ? ('ابحث في ' + trackCount + ' مسارًا… (مثل SAT أو ACT أو قدرات)') : ('Filter ' + trackCount + ' tracks… (e.g. SAT, ACT, AP)'));
+    }
+    if (window.CSSearch && typeof window.CSSearch.ensureIndex === 'function') {
+      window.CSSearch.ensureIndex();
     }
     var ts = document.getElementById('cs-mobile-tools-sheet');
     if (ts) ts.classList.remove('show');

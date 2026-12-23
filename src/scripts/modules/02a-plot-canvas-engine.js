@@ -888,6 +888,7 @@
     if(!canvas.hasAttribute('role')) canvas.setAttribute('role', 'img');
     var activeSliderIdx = 0;
     canvas.addEventListener('keydown', function(e){
+      if (document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('device-tv') && !canvas.classList.contains('tv-adjust-mode') && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key)) return;
       var ex = canvas.closest && canvas.closest('.explorer');
       if(!ex) return;
       var ranges = ex.querySelectorAll('.ex-controls input[type="range"]');

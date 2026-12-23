@@ -12609,14 +12609,29 @@ body.dark .ch-note-area {
    The JS fitter (_fitAndroidCBTQuestion) tightens density tiers, splits diagram|text on wide screens,
    then uniformly scales the card so the question, diagram and all choices always fit one viewport. */
 #mock-exam-overlay.show.cbt-active-q {
-  overflow: hidden
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+#mock-exam-overlay.cbt-pseudo-fs {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  z-index: 2147483640 !important;
 }
 
 #mock-exam-overlay.show.cbt-active-q #mock-exam-body {
   flex: 1 1 0;
   min-height: 0;
-  overflow: hidden;
-  padding: 8px 16px;
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  padding: 6px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12627,27 +12642,12 @@ body.dark .ch-note-area {
   margin: auto;
   width: 100%;
   max-height: 100%;
-  overflow: hidden;
+  overflow: hidden !important;
   box-sizing: border-box;
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
   justify-content: center
-}
-
-#mock-exam-overlay.cbt-active-q .mock-q.cbt-allow-y-scroll {
-  overflow: visible;
-  justify-content: flex-start;
-  max-height: none;
-  margin: 4px auto 14px;
-}
-
-#mock-exam-overlay.show.cbt-active-q #mock-exam-body:has(.mock-q.cbt-allow-y-scroll),
-#mock-exam-overlay.show.cbt-active-q.cbt-body-scroll #mock-exam-body {
-  overflow-y: auto;
-  overflow-x: hidden;
-  justify-content: flex-start;
-  -webkit-overflow-scrolling: touch;
 }
 
 #mock-exam-overlay.cbt-active-q .mock-q-layout,
@@ -12714,6 +12714,14 @@ body.dark .ch-note-area {
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mock-choice-row { padding-block: 5px; min-height: 0; font-size: .94rem }
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mq-text { font-size: .86rem; line-height: 1.36 }
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mock-choice-row { padding-block: 4px; min-height: 0; font-size: .88rem }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] { padding: 8px 12px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-q-layout,
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-q-main { gap: 4px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mq-num { margin-bottom: 3px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mq-text { font-size: .8rem; line-height: 1.28; margin-bottom: 4px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-choice-row { padding-block: 3px; min-height: 0; font-size: .82rem }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-choices-list { gap: 4px }
+#mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="4"] .mock-choice-let { width: 26px; height: 26px; font-size: .78rem }
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="1"] .mock-choices-list,
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="2"] .mock-choices-list,
 #mock-exam-overlay.cbt-active-q .mock-q[data-cbt-fit="3"] .mock-choices-list { gap: 6px }
@@ -15449,6 +15457,23 @@ body.dark .glossary-header {
   box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
 }
 
+.glossary-domain-select {
+  display: none;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border, #cbd5e1);
+  background: var(--panel, #fff);
+  color: var(--ink, #1e293b);
+  font-size: .88rem;
+  font-weight: 600;
+}
+body.dark .glossary-domain-select {
+  background: var(--surface-2, #192132);
+  border-color: var(--border-strong, #2A3650);
+  color: var(--text-1, #f8fafc);
+}
 .glossary-filters {
   display: flex;
   gap: 6px;
@@ -16071,10 +16096,18 @@ body.dark .formula-print-btn {
 
   .glossary-search-wrap,
   .formula-tabs-wrap {
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
 
-  .glossary-filters,
+  .glossary-domain-select {
+    display: block !important;
+    margin-top: 2px;
+  }
+
+  .glossary-filters {
+    display: none !important;
+  }
+
   .formula-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -22826,53 +22859,50 @@ body.dark .cs-voice-btn.is-speaking {
 }
 
 .cs-hint-wrap {
-  margin: 10px 0 8px;
+  margin: 6px 0 6px;
 }
 
 .cs-hint-bar {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .cs-hint-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 1.5px solid #f59e0b;
+  border: 1.5px solid #d97706;
   background: var(--amber-bg, #fffbeb);
-  color: #b45309;
-  font-size: .79rem;
+  color: #92400e;
+  font-size: .74rem;
   font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
   cursor: pointer;
   transition: all .15s;
 }
-
-.cs-hint-dots {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.cs-hdot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #cbd5e1;
-  display: inline-block;
+.cs-hint-ico { font-size: .8rem; line-height: 1; }
+.cs-voice-btn-sm,
+.cs-flag-btn-sm {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 2px 6px !important;
+  font-size: .74rem !important;
 }
 
 .cs-hint-tier {
-  margin-top: 8px;
-  padding: 9px 13px;
-  border-radius: 8px;
+  margin-top: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
   background: var(--amber-bg, #fffbeb);
-  border-inline-start: 3.5px solid #d97706;
-  font-size: .86rem;
-  line-height: 1.55;
+  border-inline-start: 3px solid #d97706;
+  font-size: .82rem;
+  line-height: 1.45;
   color: var(--ink, #1e293b);
 }
 
@@ -26422,57 +26452,131 @@ body.dark .cs-tpb-sub {
   color: #93c5fd;
 }
 
+/* Web CBT Header: zero horizontal overflow & Full Screen button always visible across all viewports */
+.cbt-web-inline-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.cbt-web-more-wrap {
+  display: none;
+}
+#mock-exam-header #cbt-fs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+#mock-exam-header #cbt-fs-btn.is-fs-active {
+  background: rgba(34, 211, 238, 0.28);
+  border-color: #22d3ee;
+  color: #ecfeff;
+}
+html.standalone-android #cbt-fs-btn,
+html.device-tv #cbt-fs-btn {
+  display: none !important;
+}
+
+@media (max-width: 1240px) {
+  #mock-exam-header {
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    gap: 5px 6px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  #mock-exam-header .mock-tools-wrap {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-inline-start: auto;
+    margin-inline-end: 4px;
+  }
+  .cbt-web-inline-tools {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mock-tools-wrap .hdr-btn,
+  #mock-exam-header .cbt-flag-btn {
+    padding: 4px 8px;
+    font-size: .74rem;
+  }
+}
+
 /* ── Mobile & Tablet Optimization for CBT Simulator ── */
 @media (max-width: 768px) {
   #mock-exam-header {
-    flex-wrap: wrap;
-    padding: max(6px, env(safe-area-inset-top)) 10px 6px;
-    gap: 4px 6px;
+    flex-wrap: nowrap;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    gap: 5px;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   #mock-exam-title {
     order: 1;
     flex: 1 1 0;
     min-width: 0;
-    font-size: .82rem;
-  }
-
-  #mock-exam-timer {
-    order: 2;
-    font-size: .8rem;
-    padding: 2px 7px;
-  }
-
-  #mock-exam-header .mock-exit-btn {
-    order: 3;
-    padding: 3px 8px !important;
-    font-size: .73rem !important;
+    font-size: .78rem;
+    padding: 4px 8px;
   }
 
   #mock-exam-header .mock-tools-wrap {
-    order: 4;
-    flex: 1 1 100%;
-    width: 100%;
+    order: 2;
+    flex: 0 0 auto;
+    width: auto;
     margin: 0 !important;
     flex-wrap: nowrap !important;
     overflow: visible !important;
-    gap: 5px;
-    padding-bottom: 1px;
+    gap: 4px;
+    padding-bottom: 0;
   }
 
-  #mock-exam-header .mock-tools-wrap::-webkit-scrollbar {
-    display: none;
+  .cbt-web-inline-tools {
+    display: none !important;
+  }
+
+  .cbt-web-more-wrap {
+    display: inline-flex !important;
+  }
+
+  #mock-exam-timer {
+    order: 3;
+    font-size: .76rem;
+    padding: 3px 7px;
+  }
+
+  #mock-exam-header .mock-exit-btn {
+    order: 4;
+    padding: 3px 8px !important;
+    font-size: .72rem !important;
   }
 
   .mock-tools-wrap .hdr-btn,
   #mock-exam-header .cbt-flag-btn {
-    padding: 4px 8px;
-    font-size: .73rem;
+    padding: 4px 7px;
+    font-size: .72rem;
     flex-shrink: 0;
   }
 
-  #cbt-fs-btn {
-    display: none !important;
+  #mock-exam-header #cbt-fs-btn {
+    display: inline-flex !important;
+    padding: 4px 7px;
+  }
+
+  #mock-exam-header #cbt-fs-btn .cbt-fs-lbl {
+    font-size: .7rem;
+  }
+}
+
+@media (max-width: 440px) {
+  #mock-exam-header #cbt-fs-btn .cbt-fs-lbl {
+    display: none;
+  }
+  #mock-exam-header #cbt-fs-btn {
+    min-width: 32px;
+    justify-content: center;
+    padding: 4px 6px;
   }
 }
 
@@ -26511,21 +26615,20 @@ body.dark .cs-tpb-sub {
   }
 
   #mock-exam-body {
-    padding: 8px 8px 14px;
+    padding: 6px 8px;
   }
 
   .mock-q {
-    padding: 12px;
+    padding: 10px;
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
 
   .mq-text {
     font-size: 1rem;
-    line-height: 1.58;
-    margin-bottom: 12px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    line-height: 1.54;
+    margin-bottom: 8px;
+    overflow-x: hidden;
   }
 
   .mock-spr-input {
@@ -26541,9 +26644,9 @@ body.dark .cs-tpb-sub {
   }
 
   .mock-choice-row {
-    padding: 10px 12px !important;
-    min-height: 44px;
-    font-size: .96rem;
+    padding: 8px 11px;
+    min-height: 40px;
+    font-size: .94rem;
     gap: 8px;
   }
 
@@ -30691,6 +30794,272 @@ body.dark .cs-qm-finish-btn { background: #2563eb; border-color: #60a5fa; }
 body.hc #cs-quiz-modal .cs-qm-pill.is-active,
 body.hc #cs-quiz-modal .cs-qm-qpill.is-cur { outline: 2px solid currentColor; }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   Zero-Scroll Emerald-Teal Interactive Practice Lab Arena (#ix-arena-overlay)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ix-arena-host {
+  display: none !important;
+}
+.ix-arena-launch-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  margin-top: 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #063c3a 0%, #0b524d 58%, #07313b 100%);
+  border: 1.5px solid rgba(45, 212, 191, 0.45);
+  box-shadow: 0 10px 26px rgba(4, 35, 38, 0.22);
+  color: #f0fdfa;
+}
+.ix-arena-launch-sub {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #ccfbf1;
+  line-height: 1.45;
+}
+.ix-arena-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #5eead4;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #03201e;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+}
+.ix-arena-launch-btn:hover { filter: brightness(1.07); }
+.ix-arena-launch-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+
+html.ix-arena-open,
+html.ix-arena-open body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+html.ix-arena-open #chatFab,
+html.ix-arena-open #chatPanel,
+html.ix-arena-open #chat-fab,
+html.ix-arena-open #chat-panel,
+html.ix-arena-open #cookieConsentBanner,
+html.ix-arena-open .cookie-consent-bar {
+  display: none !important;
+}
+.ix-arena-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden !important;
+  background: radial-gradient(circle at 18% 10%, #0b4f4a 0%, #052c30 50%, #031a21 100%);
+  color: #f0fdfa;
+  box-sizing: border-box;
+}
+.ix-arena-overlay.show { display: flex !important; }
+.ix-arena-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(3, 27, 31, 0.94);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.28);
+  flex-shrink: 0;
+  min-height: 48px;
+}
+.ix-arena-title-grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.ix-arena-brand {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #5eead4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ix-arena-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(20, 184, 166, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.42);
+  color: #ccfbf1;
+  white-space: nowrap;
+}
+.ix-arena-pill.is-done-pill {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+.ix-arena-pill.is-complete {
+  background: #10b981;
+  border-color: #6ee7b7;
+  color: #022c22;
+}
+.ix-arena-hacts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.ix-arena-hbtn,
+.ix-arena-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(94, 234, 212, 0.42);
+  background: rgba(15, 118, 110, 0.25);
+  color: #f0fdfa;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ix-arena-close-btn:hover,
+.ix-arena-hbtn:hover { background: rgba(20, 184, 166, 0.42); }
+.ix-arena-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  position: relative;
+}
+.ix-arena-body .ix-box.ix-arena-active-box {
+  background: #f8fffe;
+  color: #0f172a;
+  border: 2px solid #2dd4bf;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  padding: 16px 20px;
+  box-sizing: border-box;
+  overflow: visible !important;
+  margin: 0;
+}
+body.dark .ix-arena-body .ix-box.ix-arena-active-box {
+  background: #0b262b;
+  color: #f0fdfa;
+  border-color: #2dd4bf;
+}
+body.hc .ix-arena-overlay {
+  background: #000000;
+}
+body.hc .ix-arena-body .ix-box.ix-arena-active-box {
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #facc15;
+}
+.ix-arena-ftr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(3, 27, 31, 0.94);
+  border-top: 1px solid rgba(45, 212, 191, 0.28);
+  flex-shrink: 0;
+  min-height: 50px;
+}
+.ix-arena-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #2dd4bf;
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ix-arena-nav-btn:disabled { opacity: 0.38; cursor: default; }
+.ix-arena-steps {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-block: 2px;
+}
+.ix-arena-steps::-webkit-scrollbar { display: none; }
+.ix-arena-step {
+  flex: 0 0 auto;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(94, 234, 212, 0.35);
+  background: rgba(15, 118, 110, 0.2);
+  color: #ccfbf1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ix-arena-step.is-done {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
+}
+.ix-arena-step.is-active {
+  border-color: #fbbf24;
+  background: #fbbf24;
+  color: #1c1917;
+}
+@media (max-width: 600px) {
+  .ix-arena-hdr { padding: 6px 10px; gap: 6px; }
+  .ix-arena-brand { font-size: 0.82rem; }
+  .ix-arena-pill { font-size: 0.68rem; padding: 2px 7px; }
+  .ix-arena-close-btn { padding: 4px 9px; font-size: 0.76rem; }
+  .ix-arena-body { padding: 4px 6px; }
+  .ix-arena-body .ix-box.ix-arena-active-box { padding: 12px 12px; }
+  .ix-arena-ftr { padding: 6px 8px; gap: 6px; }
+  .ix-arena-steps { justify-content: flex-start; }
+  .ix-arena-nav-btn { padding: 4px 10px; font-size: 0.76rem; min-height: 34px; }
+  .ix-arena-step { min-width: 28px; height: 28px; font-size: 0.72rem; padding: 0 6px; }
+  .ix-arena-launch-card { flex-direction: column; align-items: stretch; padding: 14px; }
+  .ix-arena-launch-btn { justify-content: center; }
+}
+@media print {
+  .ix-arena-host { display: block !important; }
+  .ix-arena-launch-card,
+  .ix-arena-overlay { display: none !important; }
+}
+
 /* Single-Activity Interactive Practice Stepper Deck (.ix-deck-mode) */
 .ix-box.is-deck-hidden { display: none !important; }
 .ix-section.is-show-all .ix-box.is-deck-hidden { display: block !important; }
@@ -31979,6 +32348,46 @@ body:not(.hc) #mock-exam-overlay {
   --cbt-err: #fca5a5;
   --cbt-warn: #fde68a;
 }
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="0"] {
+  background: linear-gradient(135deg, #4a0e3f 0%, #2a0836 100%);
+  border-color: rgba(244, 114, 182, 0.62);
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="0"]:hover {
+  background: linear-gradient(135deg, #5e1350 0%, #370b47 100%);
+  border-color: #f472b6;
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="1"] {
+  background: linear-gradient(135deg, #0b3354 0%, #091f3e 100%);
+  border-color: rgba(34, 211, 238, 0.62);
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="1"]:hover {
+  background: linear-gradient(135deg, #0e436d 0%, #0c2b54 100%);
+  border-color: #22d3ee;
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="2"] {
+  background: linear-gradient(135deg, #422b08 0%, #28160b 100%);
+  border-color: rgba(250, 204, 21, 0.62);
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="2"]:hover {
+  background: linear-gradient(135deg, #57390c 0%, #361e0f 100%);
+  border-color: #fde047;
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="3"] {
+  background: linear-gradient(135deg, #47200b 0%, #2b1114 100%);
+  border-color: rgba(251, 146, 60, 0.62);
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="3"]:hover {
+  background: linear-gradient(135deg, #5c2a0f 0%, #3a171b 100%);
+  border-color: #fb923c;
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="4"] {
+  background: linear-gradient(135deg, #083b2e 0%, #062225 100%);
+  border-color: rgba(52, 211, 153, 0.62);
+}
+body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="4"]:hover {
+  background: linear-gradient(135deg, #0b4f3e 0%, #093034 100%);
+  border-color: #34d399;
+}
 body:not(.hc) #mock-exam-overlay .mock-choice-row[data-choice-idx="0"] .mock-choice-let {
   background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
   color: #ffffff;
@@ -32414,13 +32823,27 @@ header.site .nav #headerQuizBtn.cs-header-quiz-btn {
   gap: 5px;
 }
 .cs-sp-lang { padding-inline: 10px; font-size: 0.82rem; font-weight: 700; }
+html.standalone-android #csKbdHelpBtn,
+html.standalone-android #csSettingsPanel .cs-sp-divider,
+html.standalone-android .cs-kbd-hint,
 html.device-mobile #csSettingsPanel #csKbdHelpBtn,
-html.device-mobile #csSettingsPanel .cs-sp-divider {
+html.device-mobile #csSettingsPanel .cs-sp-divider,
+html.device-mobile .cs-kbd-hint,
+html.device-tablet #csSettingsPanel #csKbdHelpBtn,
+html.device-tablet #csSettingsPanel .cs-sp-divider,
+html.device-tablet .cs-kbd-hint,
+html.device-tv #csSettingsPanel #csKbdHelpBtn,
+html.device-tv #csSettingsPanel .cs-sp-divider,
+html.device-tv .cs-kbd-hint,
+html[data-platform="tv"] #csSettingsPanel #csKbdHelpBtn,
+html[data-platform="tv"] #csSettingsPanel .cs-sp-divider,
+html[data-platform="tv"] .cs-kbd-hint {
   display: none !important;
 }
-@media (pointer: coarse) and (max-width: 768px) {
+@media (max-width: 1024px), (pointer: coarse) {
   #csSettingsPanel #csKbdHelpBtn,
-  #csSettingsPanel .cs-sp-divider {
+  #csSettingsPanel .cs-sp-divider,
+  .cs-kbd-hint {
     display: none !important;
   }
 }
@@ -32747,4 +33170,114 @@ body.dark #mock-exam-overlay table td *,
 body.dark #mock-exam-overlay .mock-q-figure table .katex,
 body.dark #mock-exam-overlay .mock-q-figure table .katex * {
   color: #f8fafc !important;
+}
+
+/* Crisp Black-on-White Print Override for CBT Overlay (Save PDF / window.print) */
+@media print {
+  #mock-exam-overlay.show {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    --ink: #000000 !important;
+    --muted: #334155 !important;
+  }
+  #mock-exam-overlay #mock-exam-header,
+  #mock-exam-overlay #mock-exam-footer,
+  #mock-exam-overlay .cbt-arena-progress,
+  #mock-exam-overlay .cbt-nav-btn,
+  #mock-exam-overlay .mock-exit-btn,
+  #mock-exam-overlay .cbt-strike-btn,
+  #mock-exam-overlay .cbt-flag-btn,
+  #mock-exam-overlay .cbt-more-wrap,
+  #mock-exam-overlay .cbt-remote-legend {
+    display: none !important;
+  }
+  #mock-exam-overlay #mock-exam-body {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #mock-exam-overlay .mock-q,
+  #mock-exam-overlay .mock-choice-row,
+  #mock-exam-overlay #cbt-results-hero,
+  #mock-exam-overlay .cbt-rev-card,
+  #mock-exam-overlay .cbt-rev-row,
+  #mock-exam-overlay .mock-res-feedback,
+  #mock-exam-overlay .mock-res-expl,
+  #mock-exam-overlay .mock-res-expl-card,
+  #mock-exam-overlay .cs-sol-tier,
+  #mock-exam-overlay .cs-sol-strategy,
+  #mock-exam-overlay .cs-sol-derivation,
+  #mock-exam-overlay .mock-qc-context,
+  #mock-exam-overlay .mock-qc-box {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #94a3b8 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 0 12pt !important;
+    max-height: none !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body #mock-exam-overlay .mq-text,
+  body #mock-exam-overlay .mock-q-text,
+  body #mock-exam-overlay .mock-choice-text,
+  body #mock-exam-overlay .mock-choice-text *,
+  body #mock-exam-overlay .mq-text .katex,
+  body #mock-exam-overlay .mq-text .katex *,
+  body #mock-exam-overlay .mock-q-text .katex,
+  body #mock-exam-overlay .mock-q-text .katex *,
+  body #mock-exam-overlay .mock-choice-text .katex,
+  body #mock-exam-overlay .mock-choice-text .katex *,
+  body #mock-exam-overlay .mock-qc-box .katex,
+  body #mock-exam-overlay .mock-qc-box .katex *,
+  body #mock-exam-overlay .mock-qc-context .katex,
+  body #mock-exam-overlay .mock-qc-context .katex *,
+  body #mock-exam-overlay .cbt-rev-card .katex,
+  body #mock-exam-overlay .cbt-rev-card .katex *,
+  body #mock-exam-overlay table .katex,
+  body #mock-exam-overlay table .katex *,
+  body #mock-exam-overlay .katex,
+  body #mock-exam-overlay .katex *,
+  body #mock-exam-overlay .cbt-q-counter,
+  body #mock-exam-overlay .cbt-domain-pill,
+  body #mock-exam-overlay .cbt-book-pill,
+  body #mock-exam-overlay .cs-sol-tier-hd,
+  body #mock-exam-overlay .cs-sol-strat-text,
+  body #mock-exam-overlay .cs-sol-deriv-body,
+  body #mock-exam-overlay table th,
+  body #mock-exam-overlay table td,
+  body #mock-exam-overlay table caption {
+    color: #000000 !important;
+  }
+  #mock-exam-overlay table,
+  #mock-exam-overlay table td,
+  #mock-exam-overlay table tbody tr:nth-child(even) td {
+    background: #ffffff !important;
+    border-color: #64748b !important;
+  }
+  #mock-exam-overlay table th {
+    background: #e2e8f0 !important;
+    border-color: #64748b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #mock-exam-overlay .mock-choice-let {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+    border: 1pt solid #000000 !important;
+    box-shadow: none !important;
+  }
 }
