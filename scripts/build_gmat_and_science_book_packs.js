@@ -194,6 +194,17 @@ const TRACK_CONFIGS = {
     minutesPerExam: 80,
     qPerExam: 40,
   },
+  apush: {
+    prefix: 'AP_US_History',
+    brandTitle: 'AP® U.S. History (APUSH)',
+    prepSub: 'Complete College Board 9-Period CED Preparation Textbook (1491–Present · AP 1–5 Scale)',
+    prepSub2: '9 Periods · Indigenous Americas, Colonial World, Revolution, Market Reform, Civil War, Gilded Age, New Deal, Cold War, Modern Era & 225 Qs',
+    examsSub: 'Twenty Disjoint Timed AP U.S. History Practice Exams (40 Core MCQs · 45 min · Strictly No Calculator)',
+    examsSub2: 'Model Tests 1–20 · 800 Unique APUSH Questions · Full Answer Keys & Historical Rationales',
+    calcNote: 'Strictly No Calculator permitted (Official College Board AP U.S. History policy · 1491–Present CED).',
+    minutesPerExam: 45,
+    qPerExam: 40,
+  },
 };
 
 function escHtml(s) {

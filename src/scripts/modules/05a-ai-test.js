@@ -108,6 +108,7 @@ function examSystemPrompt(examId){
     apstats:{name:'AP Statistics',letters:'A B C D',desc:'College Board AP Statistics, revised five-unit course (May 2027 exam): exploring one-variable data and collecting data, probability, random variables and distributions, inference for proportions, inference for means, regression analysis. Four answer choices per MCQ. NOT assessed: transformations to achieve linearity, combining random variables, the geometric distribution, chi-square goodness of fit, inference for regression slopes.'},
     apchem:{name:'AP Chemistry',letters:'A B C D',desc:'College Board AP Chemistry (9 CED units): atomic structure & PES, VSEPR & bonding, IMFs & gas laws, stoichiometry & redox, kinetics, thermochemistry, equilibrium & Ksp, acids/bases/buffers, Gibbs free energy & electrochemistry. 60 MCQ + 7 FRQs; scientific/graphing calculator & periodic table allowed.'},
     apbio:{name:'AP Biology',letters:'A B C D',desc:'College Board AP Biology (8 CED units): chemistry of life, cell structure & water potential, enzymes & cellular energetics, signaling & cell cycle, Mendelian heredity & chi-square, gene expression & operons, natural selection & Hardy-Weinberg, ecology & logistic growth. 60 MCQ + 6 FRQs.'},
+    apush:{name:'AP U.S. History (APUSH)',letters:'A B C D',desc:'College Board AP United States History (9 CED Periods, 1491–Present): Indigenous Americas & Columbian Exchange, Colonial North America, Revolution & Constitution, Market Revolution & Jacksonian Democracy, Manifest Destiny/Civil War/Reconstruction, Gilded Age & Populism, Progressivism/New Deal/World Wars, Cold War & Civil Rights, Conservative Ascendancy & Globalization. 55 stimulus MCQ + 3 SAQ + 1 DBQ + 1 LEQ; strictly no calculator; focus on HIPP sourcing, causation, comparison, and CCOT.'},
     igcsebio:{name:'Cambridge IGCSE Biology (0610)',letters:'A B C D',desc:'Cambridge International IGCSE Biology 0610 ONLY (Core & Extended): cells & microscopy, molecules & enzymes, plant/human nutrition, gas exchange, circulation, coordination, genetics & ecology. Calculator permitted.'},
     asbio:{name:'Cambridge AS Level Biology (9700)',letters:'A B C D',desc:'Cambridge International AS Level Biology 9700 ONLY (Papers 1–3 · Topics 1–11): TEM microscopy, biomolecules, Michaelis-Menten kinetics, fluid mosaic & water potential, mitosis, DNA, transport & immunity.'},
     a2bio:{name:'Cambridge A2 Level Biology (9700)',letters:'A B C D',desc:'Cambridge International A2 Level Biology 9700 ONLY (Papers 4–5 · Topics 12–19): respiration, photosynthesis, kidney/ADH homeostasis, synapses, dihybrid chi-square, Hardy-Weinberg, biodiversity & CRISPR.'},
@@ -283,14 +284,23 @@ function examRefSheet(viewId){
   var isArabic=/^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv|gaten|step|satrw|acter|estlw)/.test(id);
   var isIB=/^(ibsl|ibhl|ib)/.test(id);
   var isAP=/^(apab|apbc|calculus|apstats|appc|precalc|mvc|linalg|odes|mathai)/.test(id);
+  var isAPUSH=(id==='apush');
 
-  if(!isSatEst&&!isScience&&!isCambridge&&!isArabic&&!isIB&&!isAP) return '';
+  if(!isSatEst&&!isScience&&!isCambridge&&!isArabic&&!isIB&&!isAP&&!isAPUSH) return '';
 
   var title='Official Reference & Formula Sheet';
   var subtitle='Authorized formulas and geometric reference for this examination';
   var cards=[];
 
-  if(isIB){
+  if(isAPUSH){
+    title='AP® U.S. History (APUSH) — Historical Reasoning & Rubric Reference';
+    subtitle='College Board 9-Period Chronology (1491–Present), HIPP Sourcing & SAQ/DBQ/LEQ Scoring Guide (No Calculator)';
+    cards=[
+      {title:'9 Official CED Periods',content:'P1 (1491–1607): Contact · P2 (1607–1754): Colonies · P3 (1754–1800): Revolution & Constitution · P4 (1800–1848): Market & Reform · P5 (1844–1877): Civil War & Reconstruction · P6 (1865–1898): Gilded Age · P7 (1890–1945): Progressivism, New Deal & World Wars · P8 (1945–1980): Cold War & Civil Rights · P9 (1980–Present): Modern Era'},
+      {title:'HIPP Primary-Source Sourcing',content:'<strong>H</strong>istorical Situation · <strong>I</strong>ntended Audience · <strong>P</strong>urpose · <strong>P</strong>oint of View (always tie sourcing explicitly back to your thesis claim)'},
+      {title:'Rubric Totals (No Calculator)',content:'<strong>SAQ:</strong> 3 pts (ACE: Answer, Cite, Explain) · <strong>DBQ:</strong> 7 pts (Thesis 1, Context 1, Evidence 3, Analysis/HIPP/Complexity 2) · <strong>LEQ:</strong> 6 pts (Thesis 1, Context 1, Evidence 2, Reasoning/Complexity 2)'}
+    ];
+  } else if(isIB){
     var isIBHL=(id.indexOf('hl')!==-1);
     title=isIBHL?'Official IB DP Mathematics HL Formula Booklet (v1.3 — SL & HL Complete Reference)':'Official IB DP Mathematics SL Formula Booklet (v1.3 — Core Reference)';
     subtitle='Authorized International Baccalaureate formula reference for Paper 1, Paper 2'+(isIBHL?', and Paper 3':'');

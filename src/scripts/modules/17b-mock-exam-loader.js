@@ -25,7 +25,7 @@
     if (_promise) return _promise;
     _promise = new Promise(function(resolve, reject){
       var s = document.createElement('script');
-      s.src = '/js/mock-exam.js?v=20261223d';
+      s.src = '/js/mock-exam.js?v=20261223e';
       s.onload = function(){
         window._mockExamLoaded = true;
         resolve();
@@ -45,6 +45,7 @@
     openCustomCBT: 1,
     openDownloadExamCBT: 1,
     openSatBankCBT: 1,
+    openSatrwBankCBT: 1,
     openQudratBankCBT: 1,
     openTahsiliBankCBT: 1,
     openBookPackCBT: 1
@@ -69,6 +70,7 @@
   _forward('openCustomCBT');
   _forward('openDownloadExamCBT');
   _forward('openSatBankCBT');
+  _forward('openSatrwBankCBT');
   _forward('openQudratBankCBT');
   _forward('openTahsiliBankCBT');
   _forward('openBookPackCBT');

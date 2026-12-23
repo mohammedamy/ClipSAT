@@ -209,7 +209,7 @@ it('window.CSVoiceTutor converts LaTeX math to natural speech in English & Arabi
   const expNjk = fs.readFileSync(path.join(partialsDir, 'blocks', 'explorer.njk'), 'utf8');
   const ixEngine = fs.readFileSync(path.join(modulesDir, '19-interactive-activities-engine-v1.js'), 'utf8');
 
-  assert.ok(probNjk.includes('CSVoiceTutor.speakTier') && probNjk.includes('CSVoiceTutor.speakProblemSolution'), 'practice-problem.njk must wire CSVoiceTutor on hints and solutions');
+  assert.ok((probNjk.includes('CSVoiceTutor.speakCurrentHint') || probNjk.includes('CSVoiceTutor.speakTier')) && probNjk.includes('CSVoiceTutor.speakProblemSolution'), 'practice-problem.njk must wire CSVoiceTutor on hints and solutions');
   assert.ok(psetNjk.includes('CSVoiceTutor.speakProblemSolution'), 'practice-set.njk must wire CSVoiceTutor on solutions');
   assert.ok(expNjk.includes('CSVoiceTutor.explainExplorer'), 'explorer.njk must wire CSVoiceTutor.explainExplorer');
   assert.ok(ixEngine.includes('CSVoiceTutor.explainIxBox'), '19-interactive-activities-engine-v1.js must wire CSVoiceTutor.explainIxBox');

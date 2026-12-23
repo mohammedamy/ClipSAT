@@ -190,6 +190,17 @@ META = {
         "examsSub": "20 Disjoint Exams (40 MCQs · 80 min Revised CED · Calculator & Equation Sheet · AP 1–5)",
         "examsSubAr": "٢٠ نموذجاً فريداً (٤٠ سؤالاً · ٨٠ دقيقة · الحاسبة وورقة القوانين · مقياس AP ١–٥)",
     },
+    "apush": {
+        "prefix": "AP_US_History",
+        "prepTitle": "AP® U.S. History (APUSH) — Complete CED Preparation Book (225 Qs)",
+        "prepTitleAr": "تاريخ الولايات المتحدة AP® — كتاب التأسيس والشرح الشامل (٢٢٥ سؤالاً)",
+        "prepSub": "All 9 College Board CED Periods (1491–Present) with HIPP Sourcing, Chronology & 225 Unique Qs",
+        "prepSubAr": "الفترات التسع المعتمدة من College Board (1491–الحاضر) مع تحليل HIPP و ٢٢٥ سؤالاً فريداً",
+        "examsTitle": "AP® U.S. History (APUSH) — 20 Timed Practice Exams (800 Qs)",
+        "examsTitleAr": "تاريخ الولايات المتحدة AP® — ٢٠ اختباراً موقّتاً (٨٠٠ سؤال)",
+        "examsSub": "20 Disjoint Exams (40 Core MCQs · 45 min · Strictly No Calculator · AP 1–5)",
+        "examsSubAr": "٢٠ نموذجاً فريداً (٤٠ سؤالاً · ٤٥ دقيقة · بدون آلة حاسبة · مقياس AP ١–٥)",
+    },
 }
 
 

@@ -4,13 +4,18 @@
   <div class="problem-q">{{ bl.text(block.question, 'div') }}</div>
   {% if block.figure %}<div class="lesson-figure-svg" data-lazy-fig='{{ block.figure | jsonAttr | safe }}'></div>{% endif %}
   {% if block.hints and block.hints.length %}
-  <div class="problem-hints">
-    {% for h in block.hints %}
-    <details class="hint-tier">
-      <summary class="hint-tier-sum"><span>{% if pageLocale == 'ar' %}💡 تلميح {{ loop.index }} من {{ block.hints.length }}{% elif pageLocale == 'en' %}💡 Hint {{ loop.index }} of {{ block.hints.length }}{% else %}<span data-bilingual><span class="i18n-en">💡 Hint {{ loop.index }} of {{ block.hints.length }}</span><span class="i18n-ar" dir="rtl" hidden>💡 تلميح {{ loop.index }} من {{ block.hints.length }}</span></span>{% endif %}</span></summary>
-      <div class="hint-tier-row"><div class="cs-hint-body">{{ bl.sol(h, 'div') }}</div>{% if not (siteConfig and siteConfig.standaloneAndroid) %}<button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakTier(this,event)" title="Listen to this hint" aria-label="Listen to Hint {{ loop.index }}"><span>🔊</span></button>{% endif %}</div>
-    </details>
-    {% endfor %}
+  <div class="cs-hint-wrap no-print" data-hint-step="0">
+    <div class="cs-hint-bar">
+      <button type="button" class="cs-hint-btn cs-hint-icon-btn" onclick="window.CSHintEngine&&window.CSHintEngine.revealNext(this)" aria-expanded="false" title="{{ 'تلميح' if pageLocale == 'ar' else 'Show hint' }}" aria-label="{{ 'تلميح' if pageLocale == 'ar' else 'Show hint' }}"><svg class="cs-icon cs-hint-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></button>
+      {% if not (siteConfig and siteConfig.standaloneAndroid) %}
+      <button type="button" class="cs-voice-btn cs-voice-btn-sm no-print" onclick="window.CSVoiceTutor&&window.CSVoiceTutor.speakCurrentHint(this)" title="{{ 'استمع إلى التلميح' if pageLocale == 'ar' else 'Listen to hint' }}" aria-label="{{ 'استمع إلى التلميح' if pageLocale == 'ar' else 'Listen to hint' }}"><span>🔊</span></button>
+      {% endif %}
+    </div>
+    <div class="cs-hint-list">
+      {% for h in block.hints %}
+      <div class="cs-hint-tier" data-tier="{{ loop.index }}" style="display:none"><div class="cs-hint-body">{{ bl.sol(h, 'div') }}</div></div>
+      {% endfor %}
+    </div>
   </div>
   {% endif %}
   <div class="problem-actions">

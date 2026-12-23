@@ -191,7 +191,7 @@ test('All 32 curriculum tracks include the Main Functions interactive explorer (
     fs.statSync(path.join(CONTENT_DIR, d)).isDirectory() &&
     fs.existsSync(path.join(CONTENT_DIR, d, '_meta.json'))
   ).sort();
-  assert.strictEqual(allTracks.length, 59, `Expected 59 tracks, found ${allTracks.length}`);
+  assert.strictEqual(allTracks.length, 60, `Expected 60 tracks, found ${allTracks.length}`);
 
   const nineFamilies = [
     'constant', 'linear', 'quadratic', 'cubic', 'absolute',
@@ -204,7 +204,7 @@ test('All 32 curriculum tracks include the Main Functions interactive explorer (
 
   let totalMainFnExplorers = 0;
   for (const t of allTracks) {
-    if (['qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(t)) continue;
+    if (['qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(t)) continue;
     const meta = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, t, '_meta.json'), 'utf8'));
     const exJs = fs.readFileSync(path.join(EX_DIR, `${t}.js`), 'utf8');
     const expectedFamilies = t === 'sat' ? dsatFamilies : nineFamilies;

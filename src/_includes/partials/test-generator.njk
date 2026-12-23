@@ -129,6 +129,16 @@
       <option value="5">{{ bl.text({"en": "2. ALL MEDIUM Bank CBT (680 Qs)", "ar": "2. بنك أسئلة SAT متوسط كامل CBT (680 سؤال)"}) }}</option>
       <option value="6">{{ bl.text({"en": "3. ALL HARD Bank CBT (645 Qs)", "ar": "3. بنك أسئلة SAT صعب كامل CBT (645 سؤال)"}) }}</option>
     </select>
+    {% elif trackId == 'satrw' %}
+    <select id="tg-satrw-cbt-select" class="tg-cbt-paper" aria-label="Select Digital SAT Reading and Writing CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "SAT R&W Module 1 (Adaptive Routing · 27 Qs · 32 min)", "ar": "SAT قراءة وكتابة — الوحدة 1 (27 سؤالًا · 32 د)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "SAT R&W Module 2 (Upper Tier · 27 Qs · 32 min)", "ar": "SAT قراءة وكتابة — الوحدة 2 (27 سؤالًا · 32 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Book 1: Complete Preparation Textbook (200 Qs)", "ar": "الكتاب 1: كتاب الشرح والتأسيس (200 سؤال)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "Book 2: 20 Timed Simulation Modules (540 Qs)", "ar": "الكتاب 2: 20 اختبارًا موقّتًا (540 سؤالًا)"}) }}</option>
+      <option value="4">{{ bl.text({"en": "1. ALL EASY R&W Bank CBT (701 Qs)", "ar": "1. بنك أسئلة SAT قراءة وكتابة سهل كامل CBT (701 سؤال)"}) }}</option>
+      <option value="5">{{ bl.text({"en": "2. ALL MEDIUM R&W Bank CBT (676 Qs)", "ar": "2. بنك أسئلة SAT قراءة وكتابة متوسط كامل CBT (676 سؤالًا)"}) }}</option>
+      <option value="6">{{ bl.text({"en": "3. ALL HARD R&W Bank CBT (653 Qs)", "ar": "3. بنك أسئلة SAT قراءة وكتابة صعب كامل CBT (653 سؤالًا)"}) }}</option>
+    </select>
     {% elif trackId == 'qudrat' %}
     <select id="tg-qudrat-cbt-select" class="tg-cbt-paper" aria-label="Select Qudrat CBT Pack" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
       <option value="0">{{ bl.text({"en": "Qudrat CBT Section (24 Qs · 25 min)", "ar": "قسم القدرات الكمي المحوسب (24 سؤالًا · 25 د)"}) }}</option>
@@ -302,6 +312,13 @@
       <option value="2">{{ bl.text({"en": "Prep Book CBT — All 8 Maxwell Chapters (200 Qs)", "ar": "كتاب التأسيس CBT — 8 فصول ماكسويل (200 سؤال)"}) }}</option>
       <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
     </select>
+    {% elif trackId == 'apush' %}
+    <select id="tg-apush-cbt-select" class="tg-cbt-paper" aria-label="Select AP U.S. History CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
+      <option value="0">{{ bl.text({"en": "APUSH — Section I Part A MCQ (55 Qs · 55 min · No Calculator)", "ar": "تاريخ أمريكا AP — القسم الأول MCQ (55 سؤالًا · 55 د · بدون حاسبة)"}) }}</option>
+      <option value="1">{{ bl.text({"en": "APUSH — Section I-B & II Structured FRQs (3 SAQ + 1 DBQ + 1 LEQ · 140 min)", "ar": "تاريخ أمريكا AP — الأسئلة المقالية المهيكلة (3 SAQ + DBQ + LEQ · 140 د)"}) }}</option>
+      <option value="2">{{ bl.text({"en": "Prep Book CBT — All 9 CED Periods (225 Qs)", "ar": "كتاب التأسيس CBT — 9 فترات تاريخية (225 سؤالًا)"}) }}</option>
+      <option value="3">{{ bl.text({"en": "20 Practice Exams CBT — Model Tests 1–20 (800 Qs)", "ar": "20 نموذج اختبار CBT — النماذج 1–20 (800 سؤال)"}) }}</option>
+    </select>
     {% elif trackId == 'igcsebio' %}
     <select id="tg-igcsebio-cbt-select" class="tg-cbt-paper" aria-label="Select Cambridge IGCSE Biology 0610 CBT Paper" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#0f172a);font-weight:600;font-size:.86rem">
       <option value="0">{{ bl.text({"en": "Cambridge 0610 — Paper 2 Extended MCQ (40 Qs · 45 min)", "ar": "كامبريدج 0610 — الورقة 2 اختيار متعدد ممتد (40 سؤالاً · 45 د)"}) }}</option>
@@ -327,7 +344,7 @@
     <button class="btn tg-cbt" type="button" onclick="var p=this.closest('.chapter');var s=p&&p.querySelector('.tg-cbt-paper');openMockExam('{{ trackId }}',s?parseInt(s.value,10)||0:0)">{{ bl.text({"en":"Launch CBT Simulator ↗","ar":"تشغيل محاكي الاختبار ↗"}) }}</button>
     <button class="btn tg-print" onclick="tgPrint(this)">{{ bl.text({"en":"Print paper ↓","ar":"طباعة الورقة ↓"}) }}</button>
   </div>
-  {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'] %}
+  {% if trackId in ['sat', 'qudrat', 'tahsili', 'gaten', 'est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'] %}
   <div class="callout info cs-books-jump-note" style="margin-top:12px">
     <div class="callout-label">{{ bl.text({"en":"Practice Books &amp; Full Paper Packs","ar":"كتب التدريب وحزم الاختبارات الكاملة"}) }}</div>
     <p>{{ bl.text({"en":"Looking for printable Practice Books &amp; CBT packs? Jump straight to the downloads section below on this page.","ar":"هل تبحث عن كتب التدريب وحزم النماذج للطباعة؟ انتقل مباشرة إلى قسم التنزيلات أدناه في هذه الصفحة."}) }} <a class="btn ghost" style="margin-inline-start:8px" href="#{{ downloadsId or (trackId + '-downloads') }}">{{ bl.text({"en":"View Books &amp; Downloads ↓","ar":"عرض الكتب والتنزيلات ↓"}) }}</a></p>

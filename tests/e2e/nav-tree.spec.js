@@ -4,13 +4,25 @@ import AxeBuilder from '@axe-core/playwright';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-test.describe('Header Collapsible Curriculum Menu Tree', () => {
-  test('renders 49 tracks in 3-level tree on /sat/, auto-expands active branch, filters, and navigates', async ({ page }) => {
+test.describe('Header Cascading Side-Menu & Mobile Drawer Curriculum Tree', () => {
+  test('renders 60 tracks (77 hubs) in 3-column side-menu flyout on /sat/, shows unified stats in search & menu, filters, and navigates', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/sat/', { waitUntil: 'load' });
+
+    // Empty search box placeholder & focused empty-search overview match canonical stats (60 / 547 / 91,615)
+    const searchInput = page.locator('#topic-search');
+    await expect(searchInput).toHaveAttribute('placeholder', /60 tracks.*91,615/);
+    await searchInput.focus();
+    const searchDrop = page.locator('#topic-search-results');
+    await expect(searchDrop).toBeVisible();
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('60 Tracks');
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('547 Chapters');
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('91,615 Verified Questions');
+    await searchInput.press('Escape');
+    await expect(searchDrop).toBeHidden();
 
     const btn = page.locator('#navTreeBtn');
     await expect(btn).toBeVisible();
@@ -20,9 +32,29 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await btn.click();
     const panel = page.locator('#navTreePanel');
     await expect(panel).toBeVisible();
+    await expect(panel).toHaveClass(/nav-tree-flyout/);
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
 
-    // All 49 tracks (66 leaves) present when Expand All is toggled, and active branch starts open
+    // Unified stats inside menu overview and filter placeholder, plus category counts summing to 60
+    await expect(panel.locator('.nav-tree-overview')).toContainText('60 Tracks · 547 Chapters · 91,615 Questions');
+    await expect(panel.locator('#navTreeFilter')).toHaveAttribute('placeholder', /60 tracks · 547 chapters · 91,615/);
+    const catCountSum = await panel.locator('.nav-tree-col-cats .nav-tree-count').evaluateAll((els) =>
+      els.reduce((sum, el) => sum + Number(el.textContent.trim()), 0)
+    );
+    expect(catCountSum).toBe(60);
+
+    // 3 side-by-side columns rendered horizontally (Categories -> Sub-groups -> Tracks)
+    const colRects = await panel.evaluate((p) => {
+      const c1 = p.querySelector('.nav-tree-col-cats')?.getBoundingClientRect();
+      const c2 = p.querySelector('.nav-tree-col-grps')?.getBoundingClientRect();
+      const c3 = p.querySelector('.nav-tree-col-leaves')?.getBoundingClientRect();
+      return { c1: c1 ? c1.left : -1, c2: c2 ? c2.left : -1, c3: c3 ? c3.left : -1 };
+    });
+    expect(colRects.c1).toBeGreaterThanOrEqual(0);
+    expect(colRects.c2).toBeGreaterThan(colRects.c1);
+    expect(colRects.c3).toBeGreaterThan(colRects.c2);
+
+    // Active branch starts open in side columns
     const examsBtn = panel.locator('[data-cat="exams"]');
     const satGrpBtn = panel.locator('[data-grp="us-exams"]');
     const intlBtn = panel.locator('[data-cat="intl"]');
@@ -31,10 +63,11 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-track="sat"]')).toHaveAttribute('aria-current', 'page');
 
-    // Expand all shows all 76 leaves; clicking Collapse restores only the active branch
+    // Expand all shows all 77 leaves (60 canonical tracks incl. APUSH + 17 exam-paper hubs); Collapse restores side columns
     await panel.locator('.nav-tree-expall').click();
-    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(76);
+    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(77);
     await panel.locator('.nav-tree-expall').click();
+    await expect(panel.locator('.nav-tree-cascade')).toBeVisible();
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-cat="university"]')).toHaveAttribute('aria-expanded', 'false');
 
@@ -58,6 +91,9 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await filter.fill('SAT R&W');
     await expect(panel.locator('[data-track="satrw"]')).toBeVisible();
 
+    await filter.fill('APUSH');
+    await expect(panel.locator('[data-track="apush"]')).toBeVisible();
+
     // First Escape clears active filter; second Escape closes panel
     await filter.press('Escape');
     await expect(filter).toHaveValue('');
@@ -66,9 +102,10 @@ test.describe('Header Collapsible Curriculum Menu Tree', () => {
     await expect(panel).toBeHidden();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
 
-    // Reopen, expand University -> Calculus, click Multivariable Calculus leaf
+    // Reopen, switch side column to University -> Calculus, click Multivariable Calculus leaf
     await btn.click();
     await panel.locator('[data-cat="university"]').click();
+    await expect(panel.locator('[data-cat="university"]')).toHaveAttribute('aria-expanded', 'true');
     await panel.locator('[data-grp="univ-calc"]').click();
     await Promise.all([
       page.waitForURL(/\/mvc\/$/),

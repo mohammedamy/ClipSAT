@@ -16,7 +16,7 @@ const ASSETS_WWW_DIR = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets'
 const VERIFY_ONLY = process.argv.includes('--verify-only');
 
 const BANNED_POLICY_RE =
-  /(?:https?:\/\/|\/\/)(?:wa\.me|t\.me)\b|paypal|buymeacoffee|adsense|adsbygoogle|googlesyndication|supabase|ai-proxy|tts-proxy|whatsapp|telegram|EGBaccalaureate|ClipSAT\s+Plus|AI\s+Tutor|cloudSignIn|forms-api|TeacherMode|cookieConsentBanner|mailto:|openChatWith|raw\.githubusercontent\.com|desmos\.com/gi;
+  /(?:https?:\/\/|\/\/)(?:wa\.me|t\.me)\b|paypal|buymeacoffee|adsense|adsbygoogle|googlesyndication|supabase|ai-proxy|tts-proxy|whatsapp|(?<!Long\s)(?<!Zimmermann\s)\btelegram\b|EGBaccalaureate|ClipSAT\s+Plus|AI\s+Tutor|cloudSignIn|forms-api|TeacherMode|cookieConsentBanner|mailto:|openChatWith|raw\.githubusercontent\.com|desmos\.com/gi;
 
 const FORBIDDEN_PATHS = [
   'about',

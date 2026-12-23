@@ -69,7 +69,7 @@
   {% endif %}
 
   <div class="dl-grid">
-    <div class="dl">
+    <div class="dl dl-print-card">
       <div class="di">{{ bl.text({"en": "PDF · ready now", "ar": "ملف PDF · جاهز الآن"}) }}</div>
       <h4>{% if info.pdfCardTitle %}{{ bl.text(info.pdfCardTitle) }}{% else %}{{ bl.text({"en": "Course Notes &amp; Practice PDF", "ar": "ملخصات وتدريبات المسار بصيغة PDF"}) }}{% endif %}</h4>
       <p>{% if info.pdfCardDescription %}{{ bl.text(info.pdfCardDescription) }}{% else %}{{ bl.text({"en": "Print clean ClipSAT-branded lessons, formulas, and worked examples for classroom handouts or offline review.", "ar": "اطبع الدروس والقوانين والأمثلة المحلولة بتنسيق ClipSAT المعتمد للمراجعة الصفية أو المنزلية."}) }}{% endif %}</p>
@@ -85,7 +85,7 @@
       <button class="btn" style="background:#1a1a2e;color:#fff" onclick="window._ensureCSExport().then(function(){window.CSExport.printActiveChapter()}).catch(function(){window.print()})">{{ bl.text({"en": "Print Chapter", "ar": "طباعة الفصل"}) }}</button>
     </div>
     {% else %}
-    <div class="dl">
+    <div class="dl dl-print-card">
       <div class="di">{{ bl.text({"en": "Offline Print · Ready", "ar": "الطباعة المحلية · جاهز"}) }}</div>
       <h4>{{ bl.text({"en": "Print Current Chapter", "ar": "طباعة الفصل الحالي"}) }}</h4>
       <p>{{ bl.text({"en": "Print clean formatted notes and practice problems directly from your device without internet access.", "ar": "اطبع الملخصات والمسائل التدريبية مباشرة من جهازك دون اتصال بالإنترنت."}) }}</p>
@@ -194,7 +194,58 @@
   <h3 style="margin-top:26px">{{ bl.text({"en": "Practice Books &amp; Full Mock Exams — English GAT &amp; SAAT (11,471 Qs)", "ar": "كتب التدريب والاختبارات الكاملة — القدرات والتحصيلي بالإنجليزية (11,471 سؤالًا)"}) }}</h3>
   <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Full interactive CBT access and downloadable PDF/DOCX packs for Qudrat GAT Books 1–7 (8,072 Qs) and Tahsili SAAT Parts 1–4 (3,399 Qs).", "ar": "وصول كامل إلى جميع كتب القدرات (1–7) والتحصيلي (1–4) عبر محاكي CBT وملفات PDF و Word."}) }}</p>
   {% include "partials/book-packs-grid.njk" %}
-  {% elif trackId in ['est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'satrw', 'acter', 'estlw', 'step', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'] %}
+  {% elif trackId == 'satrw' %}
+  <h3 style="margin-top:26px">{{ bl.text({"en": "Official-Format Tiered Banks &amp; Practice Books — Digital SAT® Reading &amp; Writing", "ar": "بنوك الأسئلة المتدرجة وكتب التدريب — SAT® الرقمي للقراءة والكتابة"}) }}</h3>
+  <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Launch any tiered Reading &amp; Writing bank (Easy 701 Qs, Medium 676 Qs, Hard 653 Qs — 2,030 total MCQs · Strictly No Calculator) in the CBT simulator or download ClipSAT-branded Practice &amp; Answer Key PDFs.", "ar": "شغّل أي مستوى في بنك القراءة والكتابة (سهل 701، متوسط 676، صعب 653 — بإجمالي 2,030 سؤالًا بدون حاسبة) في محاكي CBT أو نزّل ملفات PDF المنسّقة ومفاتيح الحلول."}) }}</p>
+  <div class="cs-sat-packs-grid" style="margin-bottom:16px">
+    <div class="cs-sat-pack-card">
+      <span class="cs-sat-pack-badge easy">{{ bl.text({"en": "1 · All Easy", "ar": "1 · المستوى السهل"}) }}</span>
+      <h4>{{ bl.text({"en": "Digital SAT® R&amp;W — ALL EASY (701 Qs)", "ar": "القراءة والكتابة SAT® — المستوى السهل (701 سؤال)"}) }}</h4>
+      <p>{{ bl.text({"en": "701 Official-Format MCQs · All 4 R&amp;W Domains · ClipSAT branded Practice PDF + full worked rationales key.", "ar": "701 سؤال اختيار من متعدد · جميع مجالات القراءة والكتابة الأربعة · ملف تدريب PDF + مفتاح الشروح."}) }}</p>
+      <div class="cs-sat-pack-actions">
+        <button type="button" class="btn primary" onclick="openSatrwBankCBT('easy')"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+        <details class="cs-pack-dl-menu">
+          <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (Practice / Key PDF)", "ar": "تنزيل (التدريب / الحلول PDF)"}) }}</summary>
+          <div class="cs-pack-dl-list">
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-easy-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Easy Practice PDF'):true">{{ bl.text({"en": "Practice PDF", "ar": "ملف التدريب PDF"}) }}</a>
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-easy-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Easy Solutions PDF'):true">{{ bl.text({"en": "Answer Key PDF", "ar": "مفتاح الحلول PDF"}) }}</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="cs-sat-pack-card">
+      <span class="cs-sat-pack-badge medium">{{ bl.text({"en": "2 · All Medium", "ar": "2 · المستوى المتوسط"}) }}</span>
+      <h4>{{ bl.text({"en": "Digital SAT® R&amp;W — ALL MEDIUM (676 Qs)", "ar": "القراءة والكتابة SAT® — المستوى المتوسط (676 سؤالًا)"}) }}</h4>
+      <p>{{ bl.text({"en": "676 Official-Format MCQs · All 4 R&amp;W Domains · ClipSAT branded Practice PDF + full worked rationales key.", "ar": "676 سؤال اختيار من متعدد · جميع مجالات القراءة والكتابة الأربعة · ملف تدريب PDF + مفتاح الشروح."}) }}</p>
+      <div class="cs-sat-pack-actions">
+        <button type="button" class="btn primary" onclick="openSatrwBankCBT('medium')"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+        <details class="cs-pack-dl-menu">
+          <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (Practice / Key PDF)", "ar": "تنزيل (التدريب / الحلول PDF)"}) }}</summary>
+          <div class="cs-pack-dl-list">
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-medium-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Medium Practice PDF'):true">{{ bl.text({"en": "Practice PDF", "ar": "ملف التدريب PDF"}) }}</a>
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-medium-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Medium Solutions PDF'):true">{{ bl.text({"en": "Answer Key PDF", "ar": "مفتاح الحلول PDF"}) }}</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="cs-sat-pack-card">
+      <span class="cs-sat-pack-badge hard">{{ bl.text({"en": "3 · All Hard", "ar": "3 · المستوى الصعب"}) }}</span>
+      <h4>{{ bl.text({"en": "Digital SAT® R&amp;W — ALL HARD (653 Qs)", "ar": "القراءة والكتابة SAT® — المستوى الصعب (653 سؤالًا)"}) }}</h4>
+      <p>{{ bl.text({"en": "653 Official-Format MCQs · All 4 R&amp;W Domains · ClipSAT branded Practice PDF + full worked rationales key.", "ar": "653 سؤال اختيار من متعدد · جميع مجالات القراءة والكتابة الأربعة · ملف تدريب PDF + مفتاح الشروح."}) }}</p>
+      <div class="cs-sat-pack-actions">
+        <button type="button" class="btn primary" onclick="openSatrwBankCBT('hard')"><svg class="cs-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg> {{ bl.text({"en": "Launch CBT", "ar": "تشغيل CBT"}) }}</button>
+        <details class="cs-pack-dl-menu">
+          <summary class="btn ghost"><svg class="cs-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#i-download"/></svg> {{ bl.text({"en": "Download (Practice / Key PDF)", "ar": "تنزيل (التدريب / الحلول PDF)"}) }}</summary>
+          <div class="cs-pack-dl-list">
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-hard-practice.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Hard Practice PDF'):true">{{ bl.text({"en": "Practice PDF", "ar": "ملف التدريب PDF"}) }}</a>
+            <a href="/downloads/satrw/bank-packs/clipsat-satrw-all-hard-answerkey.pdf" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,'Digital SAT R&W — All Hard Solutions PDF'):true">{{ bl.text({"en": "Answer Key PDF", "ar": "مفتاح الحلول PDF"}) }}</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  {% include "partials/book-packs-grid.njk" %}
+  {% elif trackId in ['est', 'est2', 'est2l2', 'act', 'act2', 'act2l2', 'gmat', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'acter', 'estlw', 'step', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'] %}
   <h3 style="margin-top:26px">{{ bl.text({"en": "Practice Books &amp; Full Mock Exams (CBT + PDF / Word)", "ar": "كتب التدريب والاختبارات الكاملة (محاكي CBT + PDF و Word)"}) }}</h3>
   <p style="font-size:.88rem;color:var(--muted)">{{ bl.text({"en": "Solve every chapter practice question and all 20 full-length Model Tests interactively inside the CBT simulator or download the printable ClipSAT PDF &amp; editable Word (.docx) editions.", "ar": "تدرّب على جميع أسئلة الفصول والنماذج الـ 20 الكاملة داخل محاكي الاختبار CBT أو نزّل النسخ المطبوعة بصيغتي PDF و Word القابلة للتعديل."}) }}</p>
   {% include "partials/book-packs-grid.njk" %}

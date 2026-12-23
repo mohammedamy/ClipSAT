@@ -83,17 +83,18 @@
     return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) };
   }
 
-  function _satBankBaseUrls() {
+  function _satBankBaseUrls(bankTrack) {
+    var tr = bankTrack === 'satrw' ? 'satrw' : 'sat';
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/sat/bank-packs/') : '/downloads/sat/bank-packs/');
+    var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
     if (window.STANDALONE_ANDROID) return [localBase];
     var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
-    var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/sat/bank-packs/';
+    var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
     return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
   }
 
-  function _fetchSatBankJson(relPath) {
-    var urls = _satBankBaseUrls();
+  function _fetchSatBankJson(relPath, bankTrack) {
+    var urls = _satBankBaseUrls(bankTrack);
     function tryIdx(idx) {
       return fetch(urls[idx] + relPath).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -106,19 +107,22 @@
     return tryIdx(0);
   }
 
-  function _loadSatBankIndex(tier) {
-    if (_satBankIndexCache[tier]) return Promise.resolve(_satBankIndexCache[tier]);
-    return _fetchSatBankJson('cbt/' + tier + '-index.json').then(function (data) {
-      _satBankIndexCache[tier] = data;
+  function _loadSatBankIndex(tier, bankTrack) {
+    var tr = bankTrack === 'satrw' ? 'satrw' : 'sat';
+    var key = tr + ':' + tier;
+    if (_satBankIndexCache[key]) return Promise.resolve(_satBankIndexCache[key]);
+    return _fetchSatBankJson('cbt/' + tier + '-index.json', tr).then(function (data) {
+      _satBankIndexCache[key] = data;
       return data;
     });
   }
 
-  function _loadSatBankShard(tier, shardId) {
+  function _loadSatBankShard(tier, shardId, bankTrack) {
+    var tr = bankTrack === 'satrw' ? 'satrw' : 'sat';
     var pad = shardId < 10 ? ('0' + shardId) : String(shardId);
-    var key = tier + '-' + pad;
+    var key = tr + ':' + tier + '-' + pad;
     if (_satBankShardCache[key]) return Promise.resolve(_satBankShardCache[key]);
-    return _fetchSatBankJson('cbt/' + key + '.json').then(function (data) {
+    return _fetchSatBankJson('cbt/' + tier + '-' + pad + '.json', tr).then(function (data) {
       _satBankShardCache[key] = data;
       return data;
     });
@@ -126,8 +130,9 @@
 
   function _saveSatBankProgress() {
     if (!_satBankState || _satBankState.mode !== 'full') return;
+    var tr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
     try {
-      localStorage.setItem('clipsat_sat_bank_v1_' + _satBankState.tier, JSON.stringify({
+      localStorage.setItem('clipsat_' + tr + '_bank_v1_' + _satBankState.tier, JSON.stringify({
         answers: _satBankState.fullAnswers || {},
         checked: _satBankState.fullChecked || {},
         flags: _satBankState.fullFlags || {},
@@ -137,9 +142,10 @@
     } catch (_e) { }
   }
 
-  function _loadSatBankProgress(tier) {
+  function _loadSatBankProgress(tier, bankTrack) {
+    var tr = bankTrack === 'satrw' ? 'satrw' : 'sat';
     try {
-      var raw = localStorage.getItem('clipsat_sat_bank_v1_' + tier);
+      var raw = localStorage.getItem('clipsat_' + tr + '_bank_v1_' + tier);
       if (raw) return JSON.parse(raw);
     } catch (_e) { }
     return null;
@@ -680,7 +686,12 @@
     ],
     satrw: [
       { name: 'Digital SAT® Reading & Writing — Module 1 (Adaptive Routing)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] },
-      { name: 'Digital SAT® Reading & Writing — Module 2 (Upper Tier)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] }
+      { name: 'Digital SAT® Reading & Writing — Module 2 (Upper Tier)', minutes: 32, qCount: 27, calc: false, domains: ['Craft', 'Information', 'Conventions', 'Expression'] },
+      { name: 'Digital SAT® R&W Book 1 — Complete Preparation Textbook (200 Qs)', minutes: 0, qCount: 200, calc: false, bookTrack: 'satrw', bookPackId: 'prep' },
+      { name: 'Digital SAT® R&W Book 2 — 20 Timed Simulation Modules (540 Qs)', minutes: 0, qCount: 540, calc: false, bookTrack: 'satrw', bookPackId: 'exams' },
+      { name: 'Digital SAT® Reading & Writing Bank — ALL EASY (701 Questions)', minutes: 32, qCount: 701, calc: false, satBankTier: 'easy', satBankTrack: 'satrw' },
+      { name: 'Digital SAT® Reading & Writing Bank — ALL MEDIUM (676 Questions)', minutes: 32, qCount: 676, calc: false, satBankTier: 'medium', satBankTrack: 'satrw' },
+      { name: 'Digital SAT® Reading & Writing Bank — ALL HARD (653 Questions)', minutes: 32, qCount: 653, calc: false, satBankTier: 'hard', satBankTrack: 'satrw' }
     ],
     acter: [
       { name: 'ACT® English — Mechanics, Style & Organization (50 Qs)', minutes: 35, qCount: 50, calc: false, domains: ['Conventions', 'Knowledge of Language', 'Production of Writing'] },
@@ -764,6 +775,12 @@
       { name: 'AP® Biology — Section II Structured Free Response (6 FRQs · 90 min)', minutes: 90, qCount: 6, calc: true, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
       { name: 'AP® Biology Book 1 — Complete CED Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'apbio', bookPackId: 'prep' },
       { name: 'AP® Biology Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'apbio', bookPackId: 'exams' }
+    ],
+    apush: [
+      { name: 'AP® U.S. History — Section I Part A Multiple Choice (55 Qs · 55 min · No Calculator)', minutes: 55, qCount: 55, calc: false, typeFilter: 'mcq' },
+      { name: 'AP® U.S. History — Section I-B & II Structured FRQs (3 SAQ + 1 DBQ + 1 LEQ · 140 min)', minutes: 140, qCount: 5, calc: false, structuredOnly: true, diffProfile: 'extended_frq_sec_b' },
+      { name: 'AP® U.S. History Book 1 — Complete CED Preparation Book (225 Qs)', minutes: 0, qCount: 225, calc: false, bookTrack: 'apush', bookPackId: 'prep' },
+      { name: 'AP® U.S. History Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: false, bookTrack: 'apush', bookPackId: 'exams' }
     ],
     igcsebio: [
       { name: 'Cambridge IGCSE Biology 0610 — Paper 2 Extended MCQ (40 Qs · 45 min)', minutes: 45, qCount: 40, calc: true },
@@ -2911,6 +2928,9 @@
     if (!trackId) trackId = 'sat';
 
     pidx = parseInt(pidx, 10) || 0;
+    if (trackId === 'satrw' && PAPERS.satrw && PAPERS.satrw[pidx] && PAPERS.satrw[pidx].satBankTier) {
+      return window.openSatrwBankCBT(PAPERS.satrw[pidx].satBankTier, opts);
+    }
     if (!window.STANDALONE_ANDROID && trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
       return window.openSatBankCBT(PAPERS.sat[pidx].satBankTier, opts);
     }
@@ -3138,31 +3158,39 @@
   function _buildSatBankControlBarHtml() {
     if (!_satBankState) return '';
     var tier = _satBankState.tier;
+    var tr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
+    var isRw = tr === 'satrw';
     var idxData = _satBankState.indexData;
     var mode = _satBankState.mode;
     var domFilter = _satBankState.domainFilter || 'all';
-    var doms = ['Algebra', 'Advanced Math', 'Problem-Solving and Data Analysis', 'Geometry and Trigonometry'];
+    var doms = isRw
+      ? ['Information and Ideas', 'Craft and Structure', 'Expression of Ideas', 'Standard English Conventions']
+      : ['Algebra', 'Advanced Math', 'Problem-Solving and Data Analysis', 'Geometry and Trigonometry'];
     var domOpts = '<option value="all"' + (domFilter === 'all' ? ' selected' : '') + '>All Domains (' + idxData.total + ' Qs)</option>';
     doms.forEach(function (dn) {
       var cnt = idxData.items.filter(function (x) { return x.domain === dn; }).length;
       domOpts += '<option value="' + dn + '"' + (domFilter === dn ? ' selected' : '') + '>' + dn + ' (' + cnt + ')</option>';
     });
-    var pracPdfUrl = '/downloads/sat/bank-packs/clipsat-sat-all-' + tier + '-practice.pdf';
-    var akPdfUrl = '/downloads/sat/bank-packs/clipsat-sat-all-' + tier + '-answerkey.pdf';
+    var pracPdfUrl = '/downloads/' + tr + '/bank-packs/clipsat-' + tr + '-all-' + tier + '-practice.pdf';
+    var akPdfUrl = '/downloads/' + tr + '/bank-packs/clipsat-' + tr + '-all-' + tier + '-answerkey.pdf';
+    var pdfTitlePrefix = isRw ? 'Digital SAT R&W All ' : 'Digital SAT All ';
+    var modLabel = isRw ? 'Testing Mode (27-Q Timed · 32 min)' : 'Testing Mode (22-Q Timed · 35 min)';
     return '<div id="cs-sat-bank-bar" class="cs-sat-bank-bar">'
       + '<div class="cs-sat-bar-primary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
       + '  <span class="cbt-hide-sm" style="font-weight:800;color:var(--indigo,#1e3a6e)">Mode:</span>'
       + '  <select aria-label="Practice mode" onchange="window.cbtSetSatBankMode(this.value)">'
       + '    <option value="full"' + (mode === 'full' ? ' selected' : '') + '>Practice Mode (Untimed · Check Answer)</option>'
-      + '    <option value="module"' + (mode === 'module' ? ' selected' : '') + '>Testing Mode (22-Q Timed · 35 min)</option>'
+      + '    <option value="module"' + (mode === 'module' ? ' selected' : '') + '>' + modLabel + '</option>'
       + '  </select>'
       + (mode === 'full'
         ? ('  <select aria-label="Filter by SAT domain" onchange="window.cbtSetSatBankDomain(this.value)">' + domOpts + '</select>')
         : '')
       + '</div>'
       + '<div class="cs-sat-bar-secondary" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-      + '  <a class="cs-sat-bar-pdf-link" href="' + pracPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Practice PDF\'):true" title="Open ClipSAT Branded Practice PDF">📄<span class="cbt-hide-sm"> Practice PDF</span><span class="cbt-show-sm"> PDF</span></a>'
-      + '  <a class="cs-sat-bar-pdf-link" href="' + akPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'Digital SAT All ' + tier + ' Answer Key PDF\'):true" title="Open Answer Key & Solutions PDF">✓<span class="cbt-hide-sm"> Key PDF</span><span class="cbt-show-sm"> Key</span></a>'
+      + (window.STANDALONE_ANDROID ? '' : (
+          '  <a class="cs-sat-bar-pdf-link" href="' + pracPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + pdfTitlePrefix + tier + ' Practice PDF\'):true" title="Open ClipSAT Branded Practice PDF">📄<span class="cbt-hide-sm"> Practice PDF</span><span class="cbt-show-sm"> PDF</span></a>'
+        + '  <a class="cs-sat-bar-pdf-link" href="' + akPdfUrl + '" target="_blank" rel="noopener nofollow" onclick="return window._openDownloadInBrowser?window._openDownloadInBrowser(event,this.href,\'' + pdfTitlePrefix + tier + ' Answer Key PDF\'):true" title="Open Answer Key & Solutions PDF">✓<span class="cbt-hide-sm"> Key PDF</span><span class="cbt-show-sm"> Key</span></a>'
+      ))
       + '  <span style="display:inline-flex;align-items:center;gap:4px">'
       + '    <label class="cbt-hide-sm" style="font-size:.76rem;font-weight:700;margin-left:4px">Jump Q#</label>'
       + '    <input type="number" id="cs-sat-jump-inp" min="1" max="' + _pool.length + '" value="' + (_curIdx + 1) + '" aria-label="Jump to question number" style="width:60px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.cbtJumpSatBankInput();}">'
@@ -3207,7 +3235,9 @@
       : '';
     var stemHtml = asset && asset.stem
       ? (stemZoomBtn + '<img class="cs-cbt-crop-img" src="' + asset.stem.src + '" width="' + stemSz.w + '" height="' + stemSz.h + '" style="width:' + stemSz.w + 'px;max-width:100%;height:auto" onclick="if(window.innerWidth<=680&&window.cbtToggleMobileCropZoom)window.cbtToggleMobileCropZoom(this)" alt="SAT Question ' + (i + 1) + '">')
-      : '<div class="cbt-loading-box">Loading question…</div>';
+      : (asset && asset.stemHtml
+        ? ('<div class="cs-satrw-stem-prose">' + _bookHtml(asset.stemHtml) + '</div>')
+        : '<div class="cbt-loading-box">Loading question…</div>');
 
     var h = '<div class="mock-q' + (isVisible ? '' : ' cbt-hidden') + '" id="mock-q-' + i + '" dir="ltr">';
     if (!isAndClean) {
@@ -3234,11 +3264,13 @@
         + '<label class="cbt-frq-lbl">Student-Produced Response (Grid-in):</label>'
         + '<input type="text" class="mock-spr-input" name="mq' + i + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + (currentAns != null && typeof currentAns !== 'object' ? String(currentAns).replace(/"/g, '&quot;') : '') + '" placeholder="e.g. 7/4 or 1.75" oninput="window.cbtRecordAnswer(' + i + ', this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if(window.cbtCheckCurrentAnswer)window.cbtCheckCurrentAnswer();}">'
         + '</div>';
-    } else if (asset && Array.isArray(asset.choices)) {
+    } else if (asset && (Array.isArray(asset.choices) || Array.isArray(asset.choicesHtml))) {
       var letters = ['A', 'B', 'C', 'D'];
-      var hasTallChoices = asset.choices.some(function (c) { return c && c.h >= 55 && c.w >= 100; });
+      var isTextChoices = Array.isArray(asset.choicesHtml) && asset.choicesHtml.length === 4 && !Array.isArray(asset.choices);
+      var chList = isTextChoices ? asset.choicesHtml : asset.choices;
+      var hasTallChoices = !isTextChoices && asset.choices.some(function (c) { return c && c.h >= 55 && c.w >= 100; });
       h += '<div class="mock-choices-list cbt-choices-wide-2x2 cbt-choices-grid-2x2' + (hasTallChoices ? ' mock-choices-grid-2' : '') + '">';
-      asset.choices.forEach(function (chObj, ci) {
+      chList.forEach(function (chObj, ci) {
         var letLabel = letters[ci] || String.fromCharCode(65 + ci);
         var isSel = (currentAns === ci);
         var rowCls = isSel ? ' is-selected' : '';
@@ -3246,12 +3278,17 @@
           if (ci === q.answer) rowCls += ' cbt-choice-correct';
           else if (isSel && ci !== q.answer) rowCls += ' cbt-choice-wrong';
         }
-        var chSz = _cbtScaleCrop(chObj, 'choice');
+        var chInner = isTextChoices
+          ? _bookHtml(chObj)
+          : (function () {
+            var chSz = _cbtScaleCrop(chObj, 'choice');
+            return '<img class="cs-cbt-choice-img" src="' + chObj.src + '" width="' + chSz.w + '" height="' + chSz.h + '" style="width:' + chSz.w + 'px;max-width:100%;height:auto" alt="Choice ' + letLabel + '">';
+          })();
         h += '<div class="mock-choice-wrap">'
           + '<label class="mock-choice-row' + rowCls + '" data-choice-idx="' + (ci % 5) + '">'
           + '<input type="radio" name="mq' + i + '" value="' + ci + '" aria-label="Choice ' + letLabel + '" ' + (isSel ? 'checked' : '') + ' onchange="window.cbtRecordAnswer(' + i + ', ' + ci + ')">'
           + '<span class="mock-choice-let">' + letLabel + '</span>'
-          + '<span class="mock-choice-text"><img class="cs-cbt-choice-img" src="' + chObj.src + '" width="' + chSz.w + '" height="' + chSz.h + '" style="width:' + chSz.w + 'px;max-width:100%;height:auto" alt="Choice ' + letLabel + '"></span>'
+          + '<span class="mock-choice-text">' + chInner + '</span>'
           + '<span class="mock-choice-check" aria-hidden="true">✓</span>'
           + '</label>'
           + (isAndClean ? '' : '<button type="button" class="cbt-strike-btn" title="Cross out / eliminate option" aria-label="Cross out option ' + letLabel + '" aria-pressed="false" onclick="window.cbtToggleStrike(' + i + ',' + ci + ',this)"><span style="text-decoration:line-through">' + letLabel + '</span></button>')
@@ -3270,13 +3307,18 @@
       h += '</div>';
     }
 
-    if (isChecked && asset && asset.sol) {
+    if (isChecked && asset && (asset.sol || asset.ratHtml)) {
       var wasAnswered = _isQuestionAnswered(i);
       var okNow = wasAnswered && _gradeSingleItemQuick(q, currentAns);
       var ansDisplay = q.type === 'mcq'
         ? ('Choice ' + ['A', 'B', 'C', 'D'][q.answer])
         : (Array.isArray(q.sprAnswers) && q.sprAnswers.length ? q.sprAnswers.join(' or ') : q.sprAnswer);
-      var solSz = _cbtScaleCrop(asset.sol, 'sol');
+      var solBodyHtml = asset.sol
+        ? (function () {
+          var solSz = _cbtScaleCrop(asset.sol, 'sol');
+          return '<img class="cs-cbt-crop-img" src="' + asset.sol.src + '" width="' + solSz.w + '" height="' + solSz.h + '" style="width:' + solSz.w + 'px;max-width:100%;height:auto" alt="Official Rationale">';
+        })()
+        : ('<div class="cs-satrw-rat-prose">' + _bookHtml(asset.ratHtml) + '</div>');
       var fbCls = !wasAnswered ? 'is-info' : (okNow ? 'is-ok' : 'is-bad');
       var fbHeadline = !wasAnswered
         ? ('📖 Official Answer: <code>' + ansDisplay + '</code>')
@@ -3285,7 +3327,7 @@
         + '<div class="mock-res-head">' + fbHeadline + '</div>'
         + '<div class="mock-res-expl-card">'
         + '<div class="mock-res-expl-title">Official Explanation:</div>'
-        + '<img class="cs-cbt-crop-img" src="' + asset.sol.src + '" width="' + solSz.w + '" height="' + solSz.h + '" style="width:' + solSz.w + 'px;max-width:100%;height:auto" alt="Official Rationale">'
+        + solBodyHtml
         + '</div></div>';
     }
 
@@ -3295,16 +3337,18 @@
 
   function _getCachedSatBankAsset(q) {
     if (!_satBankState) return null;
+    var tr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
     var shSize = _satBankState.indexData.shardSize || 25;
     var shId = Math.floor(q.origIdx / shSize);
     var pad = shId < 10 ? ('0' + shId) : String(shId);
-    var shard = _satBankShardCache[_satBankState.tier + '-' + pad];
+    var shard = _satBankShardCache[tr + ':' + _satBankState.tier + '-' + pad];
     return shard && shard.items ? shard.items[String(q.origIdx)] : null;
   }
 
   function _renderSatBankActiveQuestion() {
     var body = document.getElementById('mock-exam-body');
     if (!body || !_satBankState || !_pool.length) return;
+    var tr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
     var q = _pool[_curIdx];
     var shSize = _satBankState.indexData.shardSize || 25;
     var shId = Math.floor(q.origIdx / shSize);
@@ -3316,7 +3360,7 @@
       // Prefetch next question's shard
       if (_curIdx + 1 < _pool.length) {
         var nextSh = Math.floor(_pool[_curIdx + 1].origIdx / shSize);
-        _loadSatBankShard(_satBankState.tier, nextSh).catch(function () { });
+        _loadSatBankShard(_satBankState.tier, nextSh, tr).catch(function () { });
       }
       return;
     }
@@ -3325,14 +3369,14 @@
       + '<div class="cbt-loading-box"><div class="ai-spinner" style="margin:0 auto 12px"></div><p>Loading Question ' + (_curIdx + 1) + '…</p></div>';
 
     var renderIdx = _curIdx;
-    _loadSatBankShard(_satBankState.tier, shId).then(function () {
+    _loadSatBankShard(_satBankState.tier, shId, tr).then(function () {
       if (_curIdx !== renderIdx || _isSubmitted || !_satBankState) return;
       var asset = _getCachedSatBankAsset(q);
       body.innerHTML = _buildSatBankControlBarHtml() + _buildSatBankQCardHtml(q, renderIdx, asset, true);
       _scheduleAndroidCBTFit();
       if (renderIdx + 1 < _pool.length) {
         var nextSh = Math.floor(_pool[renderIdx + 1].origIdx / shSize);
-        _loadSatBankShard(_satBankState.tier, nextSh).catch(function () { });
+        _loadSatBankShard(_satBankState.tier, nextSh, tr).catch(function () { });
       }
     }).catch(function (err) {
       body.innerHTML = _buildSatBankControlBarHtml()
@@ -3342,6 +3386,7 @@
 
   function _hydrateSatBankItems(indices) {
     if (!_satBankState) return Promise.resolve();
+    var tr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
     var shSize = _satBankState.indexData.shardSize || 25;
     var needed = {};
     indices.forEach(function (i) {
@@ -3351,14 +3396,50 @@
       needed[shId] = true;
     });
     return Promise.all(Object.keys(needed).map(function (shId) {
-      return _loadSatBankShard(_satBankState.tier, parseInt(shId, 10));
+      return _loadSatBankShard(_satBankState.tier, parseInt(shId, 10), tr);
     }));
+  }
+
+  function _drawSatrwTimedModule(allItems) {
+    var quotas = [
+      ['Craft and Structure', 7],
+      ['Information and Ideas', 7],
+      ['Standard English Conventions', 7],
+      ['Expression of Ideas', 6]
+    ];
+    function shuf(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    var used = {};
+    var picked = [];
+    quotas.forEach(function (pair) {
+      var domPool = shuf(allItems.filter(function (q) { return q.domain === pair[0]; }));
+      for (var k = 0; k < domPool.length && k < pair[1]; k++) {
+        used[domPool[k].origIdx] = true;
+        picked.push(domPool[k]);
+      }
+    });
+    if (picked.length < 27) {
+      shuf(allItems).forEach(function (q) {
+        if (picked.length < 27 && !used[q.origIdx]) {
+          used[q.origIdx] = true;
+          picked.push(q);
+        }
+      });
+    }
+    return picked.slice(0, 27);
   }
 
   function _applySatBankPool(mode, domainFilter) {
     if (!_satBankState) return;
     _syncFullStateFromActive();
     var idxData = _satBankState.indexData;
+    var isRw = _satBankState.bankTrack === 'satrw';
     _satBankState.mode = mode;
     _satBankState.domainFilter = domainFilter || 'all';
     if (_tmr) { clearInterval(_tmr); _tmr = null; }
@@ -3372,15 +3453,17 @@
     });
 
     if (mode === 'module') {
-      _paper = Object.assign({}, _paper, { satBankMode: 'module', minutes: 35, qCount: 22 });
-      _pool = _drawSatAdaptiveModule(allWrapped, { stage: 1, sprCount: 5 });
+      var modMins = isRw ? 32 : 35;
+      var modQs = isRw ? 27 : 22;
+      _paper = Object.assign({}, _paper, { satBankMode: 'module', minutes: modMins, qCount: modQs });
+      _pool = isRw ? _drawSatrwTimedModule(allWrapped) : _drawSatAdaptiveModule(allWrapped, { stage: 1, sprCount: 5 });
       _answers = {};
       _flags = {};
       _checkedItems = {};
       _curIdx = 0;
       _viewMode = 'cbt';
       _isSubmitted = false;
-      _secs = 35 * 60;
+      _secs = modMins * 60;
       _totalSecs = _secs;
       _hydrateSatBankItems(_pool.map(function (_q, idx) { return idx; })).then(function () {
         _renderSatBankActiveQuestion();
@@ -3684,22 +3767,25 @@
     _satBankState.fullChecked = {};
     _satBankState.fullFlags = {};
     _satBankState.lastOrigIdx = 0;
-    try { localStorage.removeItem('clipsat_sat_bank_v1_' + _satBankState.tier); } catch (_e) { }
+    var resetTr = _satBankState.bankTrack === 'satrw' ? 'satrw' : 'sat';
+    try { localStorage.removeItem('clipsat_' + resetTr + '_bank_v1_' + _satBankState.tier); } catch (_e) { }
     _applySatBankPool('full', _satBankState.domainFilter || 'all');
   };
 
   window.openSatBankCBT = function (tier, opts) {
     if (typeof window.__csEnsureMockExamShell === 'function') window.__csEnsureMockExamShell();
+    opts = opts || {};
+    var bankTrack = (opts.bankTrack === 'satrw' || opts.track === 'satrw') ? 'satrw' : 'sat';
+    var isRw = bankTrack === 'satrw';
     var normTier = String(tier || 'easy').toLowerCase().trim();
     if (normTier !== 'easy' && normTier !== 'medium' && normTier !== 'hard') normTier = 'easy';
-    if (window.STANDALONE_ANDROID) {
+    if (window.STANDALONE_ANDROID && !isRw) {
       var fallbackIdx = normTier === 'medium' ? 5 : (normTier === 'hard' ? 6 : 4);
       var satIdx = _findPaperIndex('sat', function (p) { return p && p.satBankTier === normTier; }, fallbackIdx);
       return window.openMockExam('sat', satIdx, Object.assign({ practice: true }, opts));
     }
     tier = normTier;
-    opts = opts || {};
-    _trackId = 'sat';
+    _trackId = bankTrack;
     _pidx = tier === 'easy' ? 4 : (tier === 'medium' ? 5 : 6);
     _curIdx = 0;
     _answers = {};
@@ -3722,19 +3808,20 @@
     if (body) {
       body.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)">'
         + '<div class="ai-spinner" style="margin:0 auto 16px"></div>'
-        + '<p style="font-size:1.05rem;font-weight:600;margin-bottom:6px">Preparing Digital SAT® ' + tier.toUpperCase() + ' CBT Bank…</p>'
+        + '<p style="font-size:1.05rem;font-weight:600;margin-bottom:6px">Preparing Digital SAT® ' + (isRw ? 'Reading &amp; Writing ' : '') + tier.toUpperCase() + ' CBT Bank…</p>'
         + '<p style="font-size:.85rem;color:var(--muted,#64748b)">Loading question index and ClipSAT practice pack</p>'
         + '</div>';
     }
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Digital SAT Question Bank CBT Simulator');
+    overlay.setAttribute('aria-label', isRw ? 'Digital SAT Reading and Writing Question Bank CBT Simulator' : 'Digital SAT Question Bank CBT Simulator');
     overlay.classList.add('show');
     _enterCBTModalLock();
 
-    return _loadSatBankIndex(tier).then(function (idxData) {
-      var saved = _loadSatBankProgress(tier) || {};
+    return _loadSatBankIndex(tier, bankTrack).then(function (idxData) {
+      var saved = _loadSatBankProgress(tier, bankTrack) || {};
       _satBankState = {
+        bankTrack: bankTrack,
         tier: tier,
         indexData: idxData,
         mode: opts.mode === 'module' ? 'module' : 'full',
@@ -3744,22 +3831,27 @@
         fullFlags: saved.flags || {},
         lastOrigIdx: saved.lastOrigIdx || 0
       };
+      var hasCalc = !isRw;
       _paper = {
         name: idxData.title,
         minutes: 0,
         qCount: idxData.total,
-        calc: true,
+        calc: hasCalc,
         isSatBank: true,
+        satBankTrack: bankTrack,
         satBankTier: tier,
         satBankMode: _satBankState.mode
       };
 
       var titleEl = document.getElementById('mock-exam-title');
       if (titleEl) {
-        titleEl.innerHTML = '<span>' + _paper.name + '</span> <span style="background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600;white-space:nowrap;flex-shrink:0">🖩 Calc</span>';
+        var badgeHtml = hasCalc
+          ? '<span style="background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600;white-space:nowrap;flex-shrink:0">🖩 Calc</span>'
+          : '<span style="background:#b91c1c;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0">🚫 No Calc</span>';
+        titleEl.innerHTML = '<span>' + _paper.name + '</span> ' + badgeHtml;
       }
       if (typeof window.setFloatingCalcLocked === 'function') {
-        window.setFloatingCalcLocked(false, _paper.name);
+        window.setFloatingCalcLocked(!hasCalc, _paper.name);
       }
       var hdr = document.getElementById('mock-exam-header');
       if (hdr) {
@@ -3772,7 +3864,9 @@
           if (timerEl) hdr.insertBefore(toolsDiv, timerEl);
         }
         var _cbtAr2 = document.documentElement && document.documentElement.lang === 'ar';
-        var calcBtnHtml = '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr2 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr2 ? 'الآلة الحاسبة' : 'Calculator') + '</button>';
+        var calcBtnHtml = hasCalc
+          ? '<button type="button" class="hdr-btn" onclick="window.toggleFloatingCalc&&window.toggleFloatingCalc()" title="' + (_cbtAr2 ? 'فتح الآلة الحاسبة' : 'Open Graphing Calculator (Alt+C)') + '">' + (window.csIcon ? window.csIcon('calc', 14) : '') + ' ' + (_cbtAr2 ? 'الآلة الحاسبة' : 'Calculator') + '</button>'
+          : '';
         toolsDiv.innerHTML = _buildCBTToolsHtml('', calcBtnHtml);
       }
 
@@ -3780,12 +3874,16 @@
     }).catch(function (err) {
       if (body) {
         body.innerHTML = '<div style="text-align:center;padding:60px 20px">'
-          + '<h3 class="cbt-err-title">Unable to Load SAT ' + tier.toUpperCase() + ' Bank</h3>'
+          + '<h3 class="cbt-err-title">Unable to Load SAT ' + (isRw ? 'R&amp;W ' : '') + tier.toUpperCase() + ' Bank</h3>'
           + '<p style="color:var(--muted)">' + String((err && err.message) || err) + '</p>'
           + '<button type="button" class="cbt-nav-btn" onclick="window.closeMockExam()">✕ Close</button>'
           + '</div>';
       }
     });
+  };
+
+  window.openSatrwBankCBT = function (tier, opts) {
+    return window.openSatBankCBT(tier, Object.assign({}, opts, { bankTrack: 'satrw' }));
   };
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -4067,6 +4165,17 @@
       timedMin: 60,
       packs: [
         ['prep', 'CED Preparation Book (200 Qs)', 'كتاب التأسيس والشرح (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
+      ]
+    },
+    apush: {
+      label: 'AP® U.S. History',
+      bilingual: true,
+      calc: false,
+      timedQs: 40,
+      timedMin: 45,
+      packs: [
+        ['prep', 'CED Preparation Book (225 Qs)', 'كتاب التأسيس والشرح (225 س)'],
         ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار (800 س)']
       ]
     },
@@ -5197,6 +5306,8 @@
     if (_paper && _paper.isSatBank && _satBankState) {
       if (_satBankState.mode === 'module') {
         _applySatBankPool('module', _satBankState.domainFilter || 'all');
+      } else if (_satBankState.bankTrack === 'satrw') {
+        window.openSatrwBankCBT(_satBankState.tier);
       } else {
         window.openSatBankCBT(_satBankState.tier);
       }
@@ -5344,7 +5455,7 @@
       var caieG = p >= 0.85 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A*') : p >= 0.72 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A') : p >= 0.60 ? 'Grade B' : p >= 0.48 ? 'Grade C' : p >= 0.36 ? 'Grade D' : 'Grade E';
       return { label: 'Projected Cambridge CAIE Grade', value: caieG, badge: p >= 0.72 ? 'Distinction Band' : 'Pass Band' };
     }
-    if (baseTrack === 'apab' || baseTrack === 'apbc' || baseTrack === 'appc' || baseTrack === 'apstats' || baseTrack === 'apchem' || baseTrack === 'apbio' || baseTrack === 'apphys1' || baseTrack === 'apphys2' || baseTrack === 'apphyscm' || baseTrack === 'apphyscem') {
+    if (baseTrack === 'apab' || baseTrack === 'apbc' || baseTrack === 'appc' || baseTrack === 'apstats' || baseTrack === 'apchem' || baseTrack === 'apbio' || baseTrack === 'apphys1' || baseTrack === 'apphys2' || baseTrack === 'apphyscm' || baseTrack === 'apphyscem' || baseTrack === 'apush') {
       var apScore = p >= 0.75 ? 5 : p >= 0.60 ? 4 : p >= 0.45 ? 3 : p >= 0.30 ? 2 : 1;
       return { label: 'Projected College Board AP Score', value: apScore + ' / 5', badge: apScore >= 4 ? 'Well Qualified' : apScore === 3 ? 'Qualified' : 'Needs Review' };
     }
@@ -5456,7 +5567,9 @@
           type: qObj.type || 'mcq',
           marks: 1,
           domain: qObj.domain || 'Math',
-          sol: asset && asset.sol ? (function () { var sc = _cbtScaleCrop(asset.sol, 'sol'); return '<img class="cs-cbt-crop-img" src="' + asset.sol.src + '" width="' + sc.w + '" height="' + sc.h + '" style="width:' + sc.w + 'px;max-width:100%;height:auto" alt="Official Rationale">'; })() : ''
+          sol: asset && asset.sol
+            ? (function () { var sc = _cbtScaleCrop(asset.sol, 'sol'); return '<img class="cs-cbt-crop-img" src="' + asset.sol.src + '" width="' + sc.w + '" height="' + sc.h + '" style="width:' + sc.w + 'px;max-width:100%;height:auto" alt="Official Rationale">'; })()
+            : (asset && asset.ratHtml ? ('<div class="cs-satrw-rat-prose">' + _bookHtml(asset.ratHtml) + '</div>') : '')
         });
       });
       _pool = sbSubPool;
@@ -5794,7 +5907,7 @@
       '<button type="button" class="cbt-nav-btn" onclick="window.cbtFilterReview(\'flagged\', this)">Flagged</button>',
       '</div>',
       '<div style="display:flex;gap:8px;flex-wrap:wrap">',
-      '<button type="button" class="cbt-nav-btn" onclick="window.print()">' + (window.csIcon ? window.csIcon('print', 14) : '') + ' Save PDF</button>',
+      '<button type="button" class="cbt-nav-btn cbt-print-btn" onclick="window.print()">' + (window.csIcon ? window.csIcon('print', 14) : '') + ' Save PDF</button>',
       '<button type="button" class="cbt-nav-btn" onclick="window.retakeCurrentCBTExam()">' + (window.csIcon ? window.csIcon('refresh', 14) : '') + ' Retake</button>',
       '</div>',
       '</div>',

@@ -107,6 +107,16 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await expect(page.locator('#fsToggle')).toBeHidden();
     await expect(page.locator('#hcToggle')).toBeHidden();
 
+    // AP U.S. History (APUSH) MUST ship offline inside Android standalone apps (all 60 tracks)
+    const apushStatus = await page.evaluate(async () => {
+      const r = await fetch('/apush/');
+      return r.status;
+    });
+    expect(apushStatus, 'APUSH /apush/ route must return 200 in Android standalone assets').toBe(200);
+    await page.locator('.cs-ah-cat-card[data-cat="ap"]').click();
+    await expect(page.locator('#cs-ah-sub-list a[href="/apush/"]')).toBeVisible();
+    await page.locator('#cs-ah-back').click();
+
     // Tools sheet must omit Whiteboard and Calculator while surfacing Text Size & High Contrast
     await page.locator('#cs-mobile-bottom-nav [data-tab="tools"]').click();
     await expect(page.locator('#cs-mobile-tools-sheet')).toBeVisible();

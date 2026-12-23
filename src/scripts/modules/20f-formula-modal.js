@@ -2,7 +2,7 @@
   /* ── Official Formula & Reference Sheets Engine (100% EN / 100% AR Pure Mode + Dropdown) ── */
   var FORMULA_ORDER = [
     'sat', 'gmat', 'cambridge', 'addmath', 'alevel', 'bio_cambridge',
-    'qudrat', 'step', 'ap', 'science', 'periodic', 'rw', 'olympiad', 'univ', 'mathai'
+    'qudrat', 'step', 'ap', 'apush', 'science', 'periodic', 'rw', 'olympiad', 'univ', 'mathai'
   ];
 
   var FORMULA_DATA = {
@@ -450,6 +450,40 @@
           bodyAr: 'النزول الاشتقاقي: \\(\\theta \\leftarrow \\theta - \\eta\\nabla_\\theta L(\\theta)\\)<br>متوسط مربع الخطأ: \\(L_{\\text{MSE}} = \\frac{1}{2n}\\sum (y_i - \\hat{y}_i)^2\\) · السيغمويد: \\(\\sigma(z) = \\frac{1}{1+e^{-z}}\\)<br>سوفت ماكس: \\(\\frac{e^{z_i}}{\\sum_j e^{z_j}}\\) · مبرهنة بيز: \\(P(A|B) = \\frac{P(B|A)P(A)}{P(B)}\\)<br>مصفوفة التغاير (PCA): \\(\\Sigma = \\frac{1}{n-1}X^T X\\)، والإسقاط \\(Z = X V_k\\).'
         }
       ]
+    },
+    'apush': {
+      labelEn: 'AP U.S. History (APUSH)',
+      labelAr: 'تاريخ الولايات المتحدة AP (APUSH)',
+      title: 'AP® U.S. History (APUSH) — Periodization, HIPP & Rubric Reference',
+      titleAr: 'مرجع تاريخ الولايات المتحدة AP — الفترات التسع وتحليل HIPP ومعايير التصحيح',
+      desc: 'College Board 9-Period CED timeline (1491–Present), HIPP primary-source sourcing framework, landmark Amendments & Supreme Court rulings, and SAQ/DBQ/LEQ scoring guide (No Calculator).',
+      descAr: 'الجدول الزمني للفترات التسع المعتمدة من College Board (1491–الحاضر)، وإطار تحليل المصادر الأولية HIPP، وأبرز التعديلات الدستورية وأحكام المحكمة العليا ومعايير SAQ/DBQ/LEQ.',
+      cards: [
+        {
+          title: 'Periods 1–5 Chronology (1491–1877)',
+          titleAr: 'الفترات 1–5 (1491–1877)',
+          body: '<strong>P1 (1491–1607 · 4–6%):</strong> Indigenous adaptation, Columbian Exchange, encomienda, Valladolid.<br><strong>P2 (1607–1754 · 6–8%):</strong> Jamestown, colonial regionalism, Bacon’s Rebellion, chattel slavery, First Great Awakening.<br><strong>P3 (1754–1800 · 10–17%):</strong> Seven Years’ War, Independence, Articles vs. 1787 Constitution, First Party System.<br><strong>P4 (1800–1848 · 10–17%):</strong> Louisiana Purchase, Marshall Court, Market Revolution, Jacksonian Democracy, Abolition & Seneca Falls.<br><strong>P5 (1844–1877 · 10–17%):</strong> Manifest Destiny, Mexican Cession, 1850s sectional crisis, Civil War, 13th–15th Amendments, Reconstruction.',
+          bodyAr: '<strong>الفترة 1 (1491–1607 · 4–6%):</strong> أمريكا الأصلية، التبادل الكولومبي، الإنكوميندا، مناظرة بلد الوليد.<br><strong>الفترة 2 (1607–1754 · 6–8%):</strong> جيمستاون، التمايز الإقليمي، تمرد بيكون، الرق الوراثي، الصحوة الكبرى الأولى.<br><strong>الفترة 3 (1754–1800 · 10–17%):</strong> حرب السنوات السبع، الاستقلال، دستور 1787، النظام الحزبي الأول.<br><strong>الفترة 4 (1800–1848 · 10–17%):</strong> صفقة لويزيانا، محكمة مارشال، ثورة السوق، ديمقراطية جاكسون، حركات الإصلاح.<br><strong>الفترة 5 (1844–1877 · 10–17%):</strong> القدر المتجلي، الحرب مع المكسيك، الأزمة الإقليمية، الحرب الأهلية، التعديلات 13–15 وإعادة الإعمار.'
+        },
+        {
+          title: 'Periods 6–9 Chronology (1865–Present)',
+          titleAr: 'الفترات 6–9 (1865–الحاضر)',
+          body: '<strong>P6 (1865–1898 · 10–17%):</strong> Transcontinental rail, Carnegie/Rockefeller trusts, New Immigration, Dawes Act, Plessy (1896), Populism.<br><strong>P7 (1890–1945 · 10–17%):</strong> 1898 Imperialism, Progressive Amendments (16th–19th), WWI, 1920s, Great Depression & New Deal, WWII.<br><strong>P8 (1945–1980 · 10–17%):</strong> Cold War Containment, Brown (1954), Civil Rights (1964) & Voting Rights (1965), Great Society, Vietnam, Watergate.<br><strong>P9 (1980–Present · 4–6%):</strong> Reaganomics, end of Cold War (1989–1991), NAFTA/globalization, 9/11 & War on Terror, digital economy.',
+          bodyAr: '<strong>الفترة 6 (1865–1898 · 10–17%):</strong> السكك العابرة للقارة، احتكارات كارنيغي وروكفلر، الهجرة الجديدة، بليسي (1896)، الشعبوية.<br><strong>الفترة 7 (1890–1945 · 10–17%):</strong> التوسع 1898، التعديلات التقدمية (16–19)، الحرب الأولى، الكساد والصفقة الجديدة، الحرب الثانية.<br><strong>الفترة 8 (1945–1980 · 10–17%):</strong> احتواء الحرب الباردة، براون (1954)، قانونا الحقوق المدنية والتصويت، فيتنام، ووترغيت.<br><strong>الفترة 9 (1980–الحاضر · 4–6%):</strong> ريغانوميكس، نهاية الحرب الباردة، العولمة ونافتا، 11 سبتمبر، الاقتصاد الرقمي.'
+        },
+        {
+          title: 'HIPP Sourcing & Landmark Cases / Amendments',
+          titleAr: 'تحليل المصادر HIPP وأبرز الأحكام والتعديلات',
+          body: '<strong>HIPP Sourcing:</strong> <em>H</em>istorical Situation · <em>I</em>ntended Audience · <em>P</em>urpose · <em>P</em>oint of View — always explain <em>how</em> sourcing shapes the document’s claim.<br><strong>Supreme Court Anchors:</strong> <em>Marbury</em> (1803, judicial review) · <em>McCulloch</em> (1819, supremacy) · <em>Dred Scott</em> (1857) · <em>Plessy</em> (1896) · <em>Schenck</em> (1919) · <em>Korematsu</em> (1944) · <em>Brown</em> (1954) · <em>Miranda</em> (1966).<br><strong>Key Amendments:</strong> 1st–10th (Bill of Rights) · 13th/14th/15th (Reconstruction) · 16th–19th (Progressive Era) · 24th/26th (Voting expansion).',
+          bodyAr: '<strong>تحليل HIPP:</strong> السياق التاريخي (H) · الجمهور المستهدف (I) · الغرض (P) · وجهة النظر (P) مع ربطها المباشر بأطروحتك.<br><strong>أحكام المحكمة العليا:</strong> ماربوري (1803) · ماكولوك (1819) · دريد سكوت (1857) · بليسي (1896) · براون (1954) · ميراندا (1966).<br><strong>تعديلات دستورية محورية:</strong> وثيقة الحقوق (1–10) · إعادة الإعمار (13 و 14 و 15) · العصر التقدمي (16–19) · توسيع الاقتراع (24 و 26).'
+        },
+        {
+          title: 'College Board Exam Format & Scoring Rubrics',
+          titleAr: 'بنية الاختبار ومعايير التصحيح الرسمية',
+          body: '<strong>Total Time:</strong> 3 hr 15 min (Strictly No Calculator).<br><strong>Sec I-A MCQ (40%):</strong> 55 stimulus-based Qs · 55 min.<br><strong>Sec I-B SAQ (20%):</strong> 3 SAQs · 40 min · 3 pts each using <strong>ACE</strong> (Answer, Cite specific evidence, Explain).<br><strong>Sec II-A DBQ (25%):</strong> 60 min · <strong>7 pts</strong> (Thesis 1, Context 1, Doc Evidence 2, Outside Evidence 1, HIPP Sourcing 1, Complexity 1).<br><strong>Sec II-B LEQ (15%):</strong> 40 min · <strong>6 pts</strong> (Thesis 1, Context 1, Specific Evidence 2, Reasoning & Complexity 2).',
+          bodyAr: '<strong>المدة الكلية:</strong> 3 ساعات و 15 دقيقة (بدون آلة حاسبة نهائياً).<br><strong>القسم I-A (40%):</strong> 55 سؤال اختيار متعدد مبني على مصادر · 55 دقيقة.<br><strong>القسم I-B (20%):</strong> 3 أسئلة إجابة قصيرة SAQ · 40 دقيقة بمنهجية <strong>ACE</strong>.<br><strong>المقال الوثائقي DBQ (25%):</strong> 60 دقيقة · <strong>7 نقاط</strong> (أطروحة، سياق، أدلة الوثائق، دليل خارجي، HIPP، تعقيد).<br><strong>المقال الطويل LEQ (15%):</strong> 40 دقيقة · <strong>6 نقاط</strong> (أطروحة، سياق، أدلة محددة، استدلال وتعقيد).'
+        }
+      ]
     }
   };
 
@@ -471,7 +505,7 @@
     'ib-aa-hl': 'alevel', 'ib-ai-hl': 'alevel', 'ib-hl-p3': 'alevel',
     qudrat: 'qudrat', qudratv: 'qudrat', tahsili: 'qudrat', tahphys: 'qudrat', tahchem: 'qudrat', tahbio: 'qudrat', pgat: 'qudrat', pgatv: 'qudrat', gaten: 'qudrat',
     apab: 'ap', apbc: 'ap', appc: 'ap', apstats: 'ap', calculus: 'ap',
-    apchem: 'periodic', apbio: 'science', apphys1: 'science', apphys2: 'science', apphyscm: 'science', apphyscem: 'science',
+    apchem: 'periodic', apbio: 'science', apphys1: 'science', apphys2: 'science', apphyscm: 'science', apphyscem: 'science', apush: 'apush',
     mathai: 'mathai',
     olympiad: 'olympiad',
     linalg: 'univ', mvc: 'univ', odes: 'univ'
@@ -624,7 +658,7 @@
       overlay.setAttribute('aria-hidden', 'false');
       overlay.setAttribute('aria-modal', 'true');
       if(!tab){
-        var bodyTrack = document.body && document.body.getAttribute('data-track');
+        var bodyTrack = (document.body && document.body.getAttribute('data-track')) || window.CLIPSAT_TRACK;
         if(bodyTrack && TRACK_TO_FORMULA_TAB[bodyTrack]) tab = TRACK_TO_FORMULA_TAB[bodyTrack];
       }
       CSFormula.setTab(tab || CSFormula.activeTab || 'sat');

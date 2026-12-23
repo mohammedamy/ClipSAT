@@ -148,6 +148,18 @@ function _monoWrap(ar,en){
         {title:'Section I — Multiple Choice',time:'1 hr 30 min',note:'60 questions. 50% of score.',parts:[{label:'',q:60,time:'90 min',calc:true,type:'mcq',note:''}]},
         {title:'Section II — Free Response',time:'1 hr 30 min',note:'6 structured FRQs (2 long, 4 short). 50% of score.',parts:[{label:'',q:6,time:'90 min',calc:true,type:'frq',note:''}]}]},
 
+    apush:{
+      title:'AP® United States History (APUSH)',totalTime:'3 hr 15 min',
+      logo:'AP® U.S. History',org:'College Board',letters:['A','B','C','D'],
+      instructions:['Official 9-Period College Board CED (1491–Present). Strictly NO calculator permitted.',
+        'Section I Part A: 55 stimulus-based multiple-choice questions (55 min, 40% of score).',
+        'Section I Part B: 3 Short-Answer Questions / SAQs (40 min, 20% of score).',
+        'Section II: 1 Document-Based Question / DBQ (60 min, 25%) + 1 Long Essay Question / LEQ (40 min, 15%).'],
+      sections:[
+        {title:'Section I, Part A — Multiple Choice',time:'55 min',note:'55 questions (40% of score). Strictly no calculator.',parts:[{label:'',q:55,time:'55 min',calc:false,type:'mcq',note:''}]},
+        {title:'Section I, Part B — Short-Answer Questions (SAQ)',time:'40 min',note:'3 SAQs (20% of score).',parts:[{label:'',q:3,time:'40 min',calc:false,type:'frq',note:''}]},
+        {title:'Section II — Document-Based & Long Essay (DBQ + LEQ)',time:'1 hr 40 min',note:'1 DBQ (60 min, 25%) + 1 LEQ (40 min, 15%).',parts:[{label:'',q:2,time:'100 min',calc:false,type:'frq',note:''}]}]},
+
     apphys1:{
       title:'AP® Physics 1 (Algebra-Based)',totalTime:'3 hr',
       logo:'AP® Physics 1',org:'College Board',letters:['A','B','C','D'],
@@ -3233,7 +3245,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, igcsebio:1, asbio:1, a2bio:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, igcsebio:1, asbio:1, a2bio:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1, apush:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}

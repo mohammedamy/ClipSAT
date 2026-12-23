@@ -140,6 +140,11 @@
       T('Units 3-4: Potential, Conductors & Dielectrics',24,'E=-dV/dr, electrostatic shielding, capacitors & dielectric insertion',['Unit 3 · Electric Potential and Conductors','Unit 4 · Capacitors and Dielectrics']),
       T('Units 5-6: RC ODEs, Biot-Savart & Ampere',28,'RC differential equations, magnetic field integration, Ampere law',['Unit 5 · Electric Circuits and RC Differential Equations','Unit 6 · Magnetic Fields, Biot-Savart, and Ampere Law']),
       T('Units 7-8: Faraday, RL/LC ODEs & Maxwell',20,'Faraday flux derivative, RL growth/decay, LC harmonic tank, Maxwell equations',['Unit 7 · Electromagnetic Induction and RL Circuits','Unit 8 · LC Oscillations and Maxwell Equations'])]},
+    apush:{source:'College Board AP U.S. History CED (9 Periods 1491–Present: 55 MCQ + 3 SAQ + 1 DBQ + 1 LEQ, No Calculator)',difficulty:MIX,order:'mixed',topics:[
+      T('Periods 1–2: Indigenous Americas & Colonial Societies (1491–1754)',12,'Columbian Exchange, regional colonies, slavery, Great Awakening',['Period 1 (1491–1607) · Indigenous Americas & Contact','Period 2 (1607–1754) · Colonial Societies & Atlantic World']),
+      T('Periods 3–5: Revolution, Market Reform, Civil War & Reconstruction (1754–1877)',36,'Constitution, First/Second Party Systems, Market Revolution, sectional crisis, Reconstruction Amendments',['Period 3 (1754–1800) · Revolution & Constitution','Period 4 (1800–1848) · Democracy, Market & Reform','Period 5 (1844–1877) · Civil War & Reconstruction']),
+      T('Periods 6–7: Gilded Age, Progressivism, New Deal & World Wars (1865–1945)',30,'Industrial trusts, Populism, imperialism, Progressive Amendments, Great Depression, WWII',['Period 6 (1865–1898) · Gilded Age & Industrialization','Period 7 (1890–1945) · Progressivism, Depression & World Wars']),
+      T('Periods 8–9: Cold War, Civil Rights & Modern Era (1945–Present)',22,'Containment, Civil Rights/Voting Rights Acts, Vietnam, Reaganomics, globalization',['Period 8 (1945–1980) · Cold War & Civil Rights','Period 9 (1980–Present) · Conservative Shift & Globalization'])]},
     igcse:{source:'Cambridge IGCSE Mathematics 0580 syllabus 2025–2027 (unchanged for 2028–2030), Extended tier. Cambridge publishes no topic weighting, so each topic is weighted by its share of the Extended learning outcomes (31/22/7/13/5/6/8/5/9 of 106). Assessment objectives follow the published component weighting: AO1 40–50%, AO2 50–60%.',
       difficulty:MIX, order:'mixed',
       ao:{AO1:{weight:45,desc:'Knowledge and understanding of mathematical techniques: recall and apply techniques, carry out routine procedures, calculate with and without a calculator'},
@@ -1004,6 +1009,7 @@
     'apphys2':'apphys2','ap physics 2':'apphys2',
     'apphyscm':'apphyscm','ap physics c: mechanics':'apphyscm','ap physics c mechanics':'apphyscm',
     'apphyscem':'apphyscem','ap physics c: electricity and magnetism':'apphyscem','ap physics c e&m':'apphyscem',
+    'apush':'apush','ap u.s. history':'apush','ap us history':'apush','ap united states history':'apush',
     'est':'est',
     'est i — mathematics':'est',
     'est i mathematics':'est',
@@ -1171,6 +1177,7 @@
     if(/stats|apstats/.test(norm)) return 'apstats';
     if(/apchem|ap.*chem/.test(norm)) return 'apchem';
     if(/apbio|ap.*bio/.test(norm)) return 'apbio';
+    if(/apush|ap.*u\.?s\.?\s*hist|ap.*united\s*states\s*hist/.test(norm)) return 'apush';
     if(/apphyscem|physics\s*c.*(e&m|electr|mag)/.test(norm)) return 'apphyscem';
     if(/apphyscm|physics\s*c.*mech/.test(norm)) return 'apphyscm';
     if(/apphys2|ap\s*physics\s*2/.test(norm)) return 'apphys2';

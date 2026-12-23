@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: apush
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/apush/"
+enAltPath: "/apush/"
+arAltPath: "/ar/apush/"
+title: "AP U.S. History (APUSH) · 9-Period College Board CED Syllabus & Question Bank · ClipSAT"
+description: "Master AP U.S. History across all 9 College Board CED periods (1491–Present) with bilingual lessons, interactive historical data explorers, 1,476 verified MCQs & SAQ/DBQ/LEQ rubrics, worksheets, and 20 full practice exams."
+keywords: "AP U.S. History, APUSH, College Board CED, DBQ, LEQ, SAQ, HIPP sourcing, Columbian Exchange, Constitution, Civil War, Reconstruction, Gilded Age, New Deal, Cold War, APUSH practice exams"
+---
+{% set trackData = migratedContent.apush %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'apush-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '🏛️' %}
+{% set testGeneratorId = 'apush-testgen' %}
+{% set downloadsId = 'apush-downloads' %}
+<main id="view-apush" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'apush-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'apush-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

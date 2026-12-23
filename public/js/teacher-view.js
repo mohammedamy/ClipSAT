@@ -122,7 +122,7 @@
   }
 
   // Track id -> display label, for the "assign to this class" track picker.
-  // Synchronized with all 31 curriculum tracks in content/*/_meta.json.
+  // Synchronized with all 60 curriculum tracks in content/*/_meta.json.
   var TRACK_LABELS = {
     a2level: 'A2 Level Mathematics',
     act: 'ACT Math',

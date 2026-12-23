@@ -134,6 +134,17 @@
       {id:'apbio-u7', label:'Natural Selection & HWE', tags:['evolution','hwe'], examWeight:16, chapterId:'apbio-u7'},
       {id:'apbio-u8', label:'Ecology & Populations', tags:['logistic','trophic'], examWeight:12, chapterId:'apbio-u8'}
     ]});
+    R({viewId:'apush', name:'AP U.S. History', topics:[
+      {id:'apush-u1', label:'Period 1 (1491–1607): Indigenous Americas & Contact', tags:['columbian-exchange','encomienda'], examWeight:5, chapterId:'apush-u1'},
+      {id:'apush-u2', label:'Period 2 (1607–1754): Colonial Societies', tags:['mercantilism','great-awakening'], examWeight:7, chapterId:'apush-u2'},
+      {id:'apush-u3', label:'Period 3 (1754–1800): Revolution & Constitution', tags:['constitution','federalism'], examWeight:12, chapterId:'apush-u3'},
+      {id:'apush-u4', label:'Period 4 (1800–1848): Democracy, Market & Reform', tags:['market-revolution','jacksonian'], examWeight:13, chapterId:'apush-u4'},
+      {id:'apush-u5', label:'Period 5 (1844–1877): Civil War & Reconstruction', tags:['civil-war','reconstruction'], examWeight:13, chapterId:'apush-u5'},
+      {id:'apush-u6', label:'Period 6 (1865–1898): Gilded Age & Industrialization', tags:['gilded-age','populism'], examWeight:13, chapterId:'apush-u6'},
+      {id:'apush-u7', label:'Period 7 (1890–1945): Progressivism, New Deal & World Wars', tags:['progressivism','new-deal','wwii'], examWeight:15, chapterId:'apush-u7'},
+      {id:'apush-u8', label:'Period 8 (1945–1980): Cold War & Civil Rights', tags:['cold-war','civil-rights'], examWeight:15, chapterId:'apush-u8'},
+      {id:'apush-u9', label:'Period 9 (1980–Present): Conservative Shift & Globalization', tags:['reaganomics','globalization'], examWeight:7, chapterId:'apush-u9'}
+    ]});
     R({viewId:'apphys1', name:'AP Physics 1', topics:[
       {id:'apphys1-u1', label:'Kinematics', tags:['projectile','motion'], examWeight:12, chapterId:'apphys1-u1'},
       {id:'apphys1-u2', label:'Force & Translational Dynamics', tags:['newton','friction'], examWeight:20, chapterId:'apphys1-u2'},

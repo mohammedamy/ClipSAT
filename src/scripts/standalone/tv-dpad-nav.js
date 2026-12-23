@@ -88,6 +88,7 @@
         '.glossary-list',
         '.formula-body',
         '.cs-qm-body',
+        '#ix-arena-body',
         '#mock-exam-body',
         '.cs-ap-card'
       ];

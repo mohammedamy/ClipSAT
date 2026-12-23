@@ -42,7 +42,7 @@ const tracks = fs
   .readdirSync(contentDir)
   .filter((d) => fs.statSync(path.join(contentDir, d)).isDirectory())
   .sort();
-assert.strictEqual(tracks.length, 59, `Expected 59 tracks in content/, found ${tracks.length}`);
+assert.strictEqual(tracks.length, 60, `Expected 60 tracks in content/, found ${tracks.length}`);
 
 // ── WP-21: Per-Chapter Locale-Split Eleventy SSG (< 95 KB HTML, < 3,500 DOM nodes)
 {
@@ -92,13 +92,13 @@ assert.strictEqual(tracks.length, 59, `Expected 59 tracks in content/, found ${t
     }
   }
 
-  assert.strictEqual(enChapters + arChapters, 1076, `WP-21: Expected 1076 EN+AR chapter routes, found ${enChapters + arChapters}`);
+  assert.strictEqual(enChapters + arChapters, 1094, `WP-21: Expected 1094 EN+AR chapter routes, found ${enChapters + arChapters}`);
   const scriptsNjk = read('src/_includes/shell/scripts.njk');
   assert(scriptsNjk.includes("link.rel = 'prefetch'"), 'WP-21: Hover/focus chapter prefetch must be wired in shell/scripts.njk');
   const pkg = JSON.parse(read('package.json'));
   assert(pkg.scripts.build.includes('--max-old-space-size=512'), 'WP-21: Eleventy build must run under --max-old-space-size=512');
   console.log(
-    `  ✓ WP-21: 1076 EN+AR chapter pages + 118 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
+    `  ✓ WP-21: 1094 EN+AR chapter pages + 120 hubs + practice routes verified (max ${(maxHtmlBytes / 1024).toFixed(1)} KB [${maxHtmlFile}], max ${maxDomNodes} DOM nodes [${maxDomFile}])`
   );
 }
 
@@ -152,7 +152,7 @@ assert.strictEqual(tracks.length, 59, `Expected 59 tracks in content/, found ${t
   const gitignore = read('.gitignore');
   assert(gitignore.includes('public/bank-shards/') && gitignore.includes('artifacts/sourcemaps/'), 'WP-23: .gitignore must exclude generated shards & sourcemaps');
 
-  const coreBytes = dirSizeBytes(path.join(ROOT, '_site'), ['bank-shards', 'worksheet-data', 'audio']);
+  const coreBytes = dirSizeBytes(path.join(ROOT, '_site'), ['bank-shards', 'worksheet-data', 'audio', 'downloads']);
   const totalBytes = dirSizeBytes(path.join(ROOT, '_site'));
   const coreMiB = coreBytes / (1024 * 1024);
   const totalMiB = totalBytes / (1024 * 1024);

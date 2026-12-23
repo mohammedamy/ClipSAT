@@ -1,5 +1,6 @@
 const { renderChapterMath, clearRenderCache } = require("./scripts/katex-ssr.js");
 const { stampSwVersion } = require("./scripts/stamp-sw-version.js");
+const { WEB_ONLY_TRACKS, shouldIncludeTrackInCurrentBuild } = require("./src/_data/webOnlyTracks.js");
 const UglifyJS = require("uglify-js");
 
 module.exports = function (eleventyConfig) {
@@ -32,6 +33,7 @@ module.exports = function (eleventyConfig) {
       "src/sitemap.xml.njk",
       "src/legacy-redirects.njk",
       "src/changelog.njk",
+      ...Array.from(WEB_ONLY_TRACKS, (slug) => `src/${slug}/**`),
     ].forEach((pat) => eleventyConfig.ignores.add(pat));
   }
 
@@ -205,7 +207,7 @@ module.exports = function (eleventyConfig) {
     const dlSrc = pathMod.join(__dirname, "public", "downloads");
     if (process.env.CLIPSAT_INCLUDE_LOCAL_DOWNLOADS !== "1" && fsMod.existsSync(dlSrc)) {
       for (const ent of fsMod.readdirSync(dlSrc, { withFileTypes: true })) {
-        if (!ent.isDirectory()) continue;
+        if (!ent.isDirectory() || !shouldIncludeTrackInCurrentBuild(ent.name)) continue;
         const mf = pathMod.join(dlSrc, ent.name, "manifest.json");
         if (fsMod.existsSync(mf)) {
           const destDir = pathMod.join(dir.output, "downloads", ent.name);
@@ -238,6 +240,18 @@ module.exports = function (eleventyConfig) {
           fsMod.copyFileSync(apbcPdf, pathMod.join(apbcDestDir, "2.01-euler-s-method-and-logistic-growth-answerkey.pdf"));
         }
       }
+      if (IS_STANDALONE_ANDROID) {
+        const satrwLiteSrc = pathMod.join(dlSrc, "satrw", "bank-packs", "cbt-lite");
+        if (fsMod.existsSync(satrwLiteSrc)) {
+          const satrwDest = pathMod.join(dir.output, "downloads", "satrw", "bank-packs", "cbt");
+          fsMod.mkdirSync(satrwDest, { recursive: true });
+          for (const lf of fsMod.readdirSync(satrwLiteSrc)) {
+            if (lf.endsWith(".json")) {
+              fsMod.copyFileSync(pathMod.join(satrwLiteSrc, lf), pathMod.join(satrwDest, lf));
+            }
+          }
+        }
+      }
     }
     // Compact copied JSON under _site/data & unminified standalone scripts under _site/js/ (leaving public/ untouched)
     const walkCompact = (root, fn) => {
@@ -267,6 +281,22 @@ module.exports = function (eleventyConfig) {
         }
       } catch (_e) {}
     });
+    if (IS_STANDALONE_ANDROID) {
+      for (const slug of WEB_ONLY_TRACKS) {
+        for (const rel of [
+          slug,
+          pathMod.join("ar", slug),
+          pathMod.join("bank-shards", slug),
+          pathMod.join("worksheet-data", slug),
+          pathMod.join("downloads", slug),
+          pathMod.join("data", "flashcards", `${slug}.json`),
+          pathMod.join("js", "ix", `${slug}.js`),
+          pathMod.join("js", "ex", `${slug}.js`),
+        ]) {
+          fsMod.rmSync(pathMod.join(dir.output, rel), { recursive: true, force: true });
+        }
+      }
+    }
     if (!IS_STANDALONE_ANDROID) {
       stampSwVersion(dir.output);
     }
@@ -338,6 +368,12 @@ module.exports = function (eleventyConfig) {
       return {
         badge: ar ? "توزيع درجات التصحيح [M1] [A1] [B1]" : "Markscheme Allocation [M1] [A1] [B1]",
         tip: ar ? "اكتب خطوة الطريقة [M1] بوضوح قبل التبسيط لضمان درجات الطريقة حتى مع خطأ حسابي." : "Write explicit method steps [M1] before simplifying to lock in method marks alongside final accuracy [A1]/[B1]."
+      };
+    }
+    if (t === "apush") {
+      return {
+        badge: ar ? "مهارة التحليل التاريخي College Board CED · HIPP" : "APUSH CED Historical Thinking · HIPP Sourcing",
+        tip: ar ? "اربط المصدر بسياقه التاريخي أو جمهوره أو غرضه أو وجهة نظره (HIPP)، وادعم حجتك بدليل تاريخي محدد خارج الوثائق." : "Anchor the stimulus in Historical Context, Intended Audience, Purpose, or Point of View (HIPP) and cite specific outside factual evidence."
       };
     }
     if (/^ap/.test(t)) {

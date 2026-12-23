@@ -22,7 +22,7 @@ ALL_TRACKS = [
     "qudrat", "qudratv", "tahsili", "tahphys", "tahchem", "tahbio", "pgat", "pgatv", "step", "gmat", "gmatdi", "gmatvr", "satrw", "acter", "estlw",
     "est2phys", "est2chem", "est2bio", "act2phys", "act2chem", "act2bio",
     "apab", "apbc", "appc", "apstats",
-    "apchem", "apbio", "apphys1", "apphys2", "apphyscm", "apphyscem",
+    "apchem", "apbio", "apphys1", "apphys2", "apphyscm", "apphyscem", "apush",
     "calculus", "precalc", "linalg", "mvc", "odes",
     "aslevel", "a2level", "addmath", "ibhl", "ibsl", "igcse", "igcsebio", "asbio", "a2bio", "mathai",
     "algebra", "alg2", "geo",

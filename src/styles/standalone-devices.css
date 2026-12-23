@@ -608,7 +608,7 @@ html.device-tv .katex {
 }
 html.device-tv .katex-display,
 html.device-mobile .katex-display { font-size: 1.14em; line-height: 1.6; }
-/* Hide touch/print-only controls on TV */
+/* Hide touch/print-only controls on TV AND erase ALL print options on TV & Phone apps */
 html.standalone-android a[href$=".docx"],
 html.standalone-android a[href$=".docx?"],
 html.device-tv .wb-fab,
@@ -617,15 +617,94 @@ html.device-tv [onclick*="toggleWhiteboard"],
 html.device-tv .cs-sfrq-scratch-wrap,
 html.device-tv .cs-sfrq-scratch-btn,
 html.device-tv #cbt-scratchpad-btn,
+html.device-tv .dl-grid,
 html.device-tv .tg-print,
 html.device-tv .cq-print-btn,
+html.device-tv .fep-print-btn,
+html.device-tv .ps-print-btn,
 html.device-tv .formula-print-btn,
 html.device-tv #cs-qm-print-btn,
 html.device-tv #cs-ows-print-btn,
+html.device-tv .cbt-print-btn,
+html.device-tv #cbt-print-btn,
+html.device-tv .mock-print-btn,
+html.device-tv .cs-diag-print-btn,
+html.device-tv .dl-print-card,
+html.device-tv .cs-sat-bar-pdf-link,
 html.device-tv [onclick*="window.print"],
+html.device-tv [onclick*="tgPrint"],
+html.device-tv [onclick*="printActiveTab"],
+html.device-tv [onclick*="printChapter"],
+html.device-tv [onclick*="printActiveChapter"],
+html.device-tv [onclick*="printLessonPlan"],
+html.device-tv [onclick*="printMockExam"],
+html.device-tv [onclick*="printCQ"],
+html.device-tv [onclick*="printDiagReport"],
+html.device-tv #mock-exam-overlay [onclick*="print"],
+html.device-tv #mock-exam-overlay a[title*="Printable"],
 html.device-tv .cs-diag-report-actions [onclick*="print"],
-html.device-tv .dl-grid {
+html.device-mobile .tg-print,
+html.device-mobile .cq-print-btn,
+html.device-mobile .fep-print-btn,
+html.device-mobile .ps-print-btn,
+html.device-mobile .formula-print-btn,
+html.device-mobile #cs-qm-print-btn,
+html.device-mobile #cs-ows-print-btn,
+html.device-mobile .cbt-print-btn,
+html.device-mobile #cbt-print-btn,
+html.device-mobile .mock-print-btn,
+html.device-mobile .cs-diag-print-btn,
+html.device-mobile .dl-print-card,
+html.device-mobile [onclick*="window.print"],
+html.device-mobile [onclick*="tgPrint"],
+html.device-mobile [onclick*="printActiveTab"],
+html.device-mobile [onclick*="printChapter"],
+html.device-mobile [onclick*="printActiveChapter"],
+html.device-mobile [onclick*="printLessonPlan"],
+html.device-mobile [onclick*="printMockExam"],
+html.device-mobile [onclick*="printCQ"],
+html.device-mobile [onclick*="printDiagReport"],
+html.device-mobile #mock-exam-overlay [onclick*="print"],
+html.device-mobile #mock-exam-overlay a[title*="Printable"],
+html.device-mobile .cs-diag-report-actions [onclick*="print"],
+html[data-platform="tv"] .formula-print-btn,
+html[data-platform="tv"] .tg-print,
+html[data-platform="tv"] .cq-print-btn,
+html[data-platform="tv"] #cs-qm-print-btn,
+html[data-platform="tv"] #cs-ows-print-btn,
+html[data-platform="tv"] .dl-print-card,
+html[data-platform="tv"] [onclick*="window.print"],
+html[data-platform="tv"] [onclick*="printDiagReport"],
+html[data-platform="phone"] .formula-print-btn,
+html[data-platform="phone"] .tg-print,
+html[data-platform="phone"] .cq-print-btn,
+html[data-platform="phone"] #cs-qm-print-btn,
+html[data-platform="phone"] #cs-ows-print-btn,
+html[data-platform="phone"] .dl-print-card,
+html[data-platform="phone"] [onclick*="window.print"],
+html[data-platform="phone"] [onclick*="printDiagReport"] {
   display: none !important;
+}
+@media (max-width: 767px) {
+  html.standalone-android .formula-print-btn,
+  html.standalone-android .tg-print,
+  html.standalone-android .cq-print-btn,
+  html.standalone-android .fep-print-btn,
+  html.standalone-android .ps-print-btn,
+  html.standalone-android #cs-qm-print-btn,
+  html.standalone-android #cs-ows-print-btn,
+  html.standalone-android .cbt-print-btn,
+  html.standalone-android #cbt-print-btn,
+  html.standalone-android .cs-diag-print-btn,
+  html.standalone-android .dl-print-card,
+  html.standalone-android [onclick*="window.print"],
+  html.standalone-android [onclick*="tgPrint"],
+  html.standalone-android [onclick*="printActiveTab"],
+  html.standalone-android [onclick*="printChapter"],
+  html.standalone-android [onclick*="printCQ"],
+  html.standalone-android [onclick*="printDiagReport"] {
+    display: none !important;
+  }
 }
 
 /* ── TV Very Small Horizontal Lesson Content Progress Bar ── */
@@ -3018,15 +3097,32 @@ html.standalone-android .cs-hint-btn {
   font-size: 0.74rem !important;
   line-height: 1.15 !important;
 }
+html.standalone-android .cs-hint-btn.cs-hint-icon-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+}
 html.standalone-android.device-tv .cs-hint-btn {
   min-height: 36px !important;
   padding: 4px 12px !important;
   font-size: 0.86rem !important;
 }
+html.standalone-android.device-tv .cs-hint-btn.cs-hint-icon-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+}
 html.standalone-android.device-tv .ix-arena-overlay button.tv-focused,
+html.standalone-android.device-tv .ix-arena-overlay input.tv-focused,
+html.standalone-android.device-tv .ix-arena-overlay select.tv-focused,
+html.standalone-android.device-tv .ix-arena-overlay :focus-visible,
 html.standalone-android.device-tv .ix-arena-launch-btn.tv-focused {
-  outline: 3px solid #fbbf24 !important;
-  outline-offset: 2px !important;
+  outline: 3.5px solid #fbbf24 !important;
+  outline-offset: 3px !important;
 }
 html.standalone-android.device-tv .ix-arena-hdr { padding-inline: max(24px, 3vw); }
 html.standalone-android.device-tv .ix-arena-ftr { padding-inline: max(24px, 3vw); }

@@ -94,6 +94,7 @@ const NAV_TREE_DATA = [
           { id: 'apphys2', code: 'AP-PH2', en: 'AP Physics 2 (Algebra)', ar: 'فيزياء AP 2 (جبري)' },
           { id: 'apphyscm', code: 'AP-PCM', en: 'AP Physics C: Mechanics', ar: 'فيزياء AP C: الميكانيكا' },
           { id: 'apphyscem', code: 'AP-PCEM', en: 'AP Physics C: E&M', ar: 'فيزياء AP C: الكهرباء والمغناطيسية' },
+          { id: 'apush', code: 'APUSH', en: 'AP U.S. History', ar: 'تاريخ الولايات المتحدة AP' },
         ],
       },
       {
@@ -207,9 +208,24 @@ const NAV_TREE_DATA = [
   },
 ];
 
+const { isStandaloneAndroidBuild, shouldIncludeTrackInCurrentBuild } = require('./webOnlyTracks');
+
+function getNavTreeData() {
+  if (!isStandaloneAndroidBuild()) return NAV_TREE_DATA;
+  return NAV_TREE_DATA.map((cat) => ({
+    ...cat,
+    groups: cat.groups
+      .map((grp) => ({
+        ...grp,
+        tracks: grp.tracks.filter((tr) => !tr.webOnly && shouldIncludeTrackInCurrentBuild(tr.id)),
+      }))
+      .filter((grp) => grp.tracks.length > 0),
+  })).filter((cat) => cat.groups.length > 0);
+}
+
 function getAllNavLeaves() {
   const out = [];
-  for (const cat of NAV_TREE_DATA) {
+  for (const cat of getNavTreeData()) {
     for (const grp of cat.groups) {
       for (const tr of grp.tracks) {
         out.push({ catId: cat.id, grpId: grp.id, ...tr });
@@ -229,6 +245,7 @@ function getRouteUrlMap() {
 
 module.exports = {
   NAV_TREE_DATA,
+  getNavTreeData,
   getAllNavLeaves,
   getRouteUrlMap,
 };

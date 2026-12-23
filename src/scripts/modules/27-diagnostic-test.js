@@ -45,7 +45,7 @@
     alg2: 'Algebra 2', algebra: 'Algebra 1', apab: 'AP Calculus AB',
     apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     apchem: 'AP Chemistry', apbio: 'AP Biology', apphys1: 'AP Physics 1', apphys2: 'AP Physics 2',
-    apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism',
+    apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism', apush: 'AP U.S. History (APUSH)',
     aslevel: 'AS Level Mathematics (A.S.)', calculus: 'Calculus',
     edexcel: 'Edexcel IGCSE Math (4MA1 · 4XMA1 · 4MB1)',
     'edexcel-4ma1-f': 'Edexcel 4MA1 Foundation', 'edexcel-4ma1-h': 'Edexcel 4MA1 Higher',
@@ -79,7 +79,7 @@
     alg2: 'الجبر 2 (المستوى المتقدم)', algebra: 'الجبر 1 (التأسيسي)', apab: 'تفاضل وتكامل AP Calculus AB',
     apbc: 'تفاضل وتكامل AP Calculus BC', appc: 'الرياضيات التمهيدية AP Precalculus', apstats: 'الإحصاء AP Statistics',
     apchem: 'الكيمياء المتقدمة AP Chemistry', apbio: 'الأحياء المتقدمة AP Biology', apphys1: 'الفيزياء AP Physics 1',
-    apphys2: 'الفيزياء AP Physics 2', apphyscm: 'فيزياء AP C: الميكانيكا', apphyscem: 'فيزياء AP C: الكهرباء والمغناطيسية',
+    apphys2: 'الفيزياء AP Physics 2', apphyscm: 'فيزياء AP C: الميكانيكا', apphyscem: 'فيزياء AP C: الكهرباء والمغناطيسية', apush: 'تاريخ الولايات المتحدة AP (APUSH)',
     aslevel: 'الرياضيات المستوى التكميلي A.S.', calculus: 'حساب التفاضل والتكامل',
     edexcel: 'رياضيات إدكسل الدولية IGCSE (4MA1 · 4XMA1 · 4MB1)',
     'edexcel-4ma1-f': 'إدكسل 4MA1 التأسيسي', 'edexcel-4ma1-h': 'إدكسل 4MA1 المتقدم',
@@ -315,6 +315,10 @@
     apbio: [
       { domain: /chem|cell|energ|signal|cycle/i, title: 'AP Biology — Biochemistry, Water Potential & Energetics', titleAr: 'الكيمياء الحيوية والخلية والطاقة (AP Bio)', url: '/apbio/', ix: 'Osmosis & Enzyme Labs' },
       { domain: /hered|gene|select|evol|ecol/i, title: 'AP Biology — Heredity, Gene Regulation, Evolution & Ecology', titleAr: 'الوراثة والتعبير الجيني والتطور والبيئة (AP Bio)', url: '/apbio/', ix: 'Hardy-Weinberg & Logistic Labs' }
+    ],
+    apush: [
+      { domain: /period\s*[1-5]|indigenous|colonial|revolution|constit|market|reform|civil war|reconst/i, title: 'AP U.S. History — Periods 1–5 (1491–1877)', titleAr: 'تاريخ الولايات المتحدة AP — الفترات 1–5 (1491–1877)', url: '/apush/', ix: 'Colonial, Constitutional & Civil War Labs' },
+      { domain: /period\s*[6-9]|gilded|industr|progress|depress|world war|cold war|civil right|conserv|global/i, title: 'AP U.S. History — Periods 6–9 (1865–Present)', titleAr: 'تاريخ الولايات المتحدة AP — الفترات 6–9 (1865–الحاضر)', url: '/apush/', ix: 'Gilded Age, New Deal & Cold War Labs' }
     ],
     igcsebio: [
       { domain: /cell|molec|enzym|plant|human/i, title: 'Cambridge 0610 — Cells, Enzymes, Plants & Human Systems', titleAr: 'الخلية والإنزيمات والنبات والإنسان (كامبريدج 0610)', url: '/igcsebio/', ix: 'Magnification & Enzyme Labs' },
@@ -892,7 +896,7 @@
       var g = Math.min(7, Math.max(2, Math.round(1 + (pct / 100) * 6)));
       return 'Grade ' + g + ' of 7';
     }
-    if (trackId === 'apab' || trackId === 'apbc' || trackId === 'appc' || trackId === 'apstats' || trackId === 'apchem' || trackId === 'apbio' || trackId === 'apphys1' || trackId === 'apphys2' || trackId === 'apphyscm' || trackId === 'apphyscem') {
+    if (trackId === 'apab' || trackId === 'apbc' || trackId === 'appc' || trackId === 'apstats' || trackId === 'apchem' || trackId === 'apbio' || trackId === 'apphys1' || trackId === 'apphys2' || trackId === 'apphyscm' || trackId === 'apphyscem' || trackId === 'apush') {
       var ap = pct >= 80 ? 5 : (pct >= 65 ? 4 : (pct >= 50 ? 3 : (pct >= 35 ? 2 : 1)));
       return 'Score ' + ap + ' on AP';
     }
@@ -1216,7 +1220,7 @@
       + '  <div class="cs-diag-schedule-list">' + planItemsHtml + '</div>'
       + (window.STANDALONE_ANDROID ? (
           '  <div class="cs-diag-report-actions" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'
-        + '    <button type="button" class="btn cs-diag-nav-btn" onclick="window.printDiagReport()" style="display:inline-flex;align-items:center;gap:6px">'
+        + '    <button type="button" class="btn cs-diag-nav-btn cs-diag-print-btn" onclick="window.printDiagReport()" style="align-items:center;gap:6px">'
         + '      <span>📄 ' + (isArabic ? 'طباعة / حفظ التقرير (PDF)' : 'Print / Save PDF') + '</span>'
         + '    </button>'
         + '  </div>'
@@ -1234,7 +1238,7 @@
         + '      <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn cs-diag-wa-action" onclick="if(window.ClipSATAnalytics)window.ClipSATAnalytics.track(\'whatsapp_click\',{source:\'diagnostic\',track:\'' + state.trackId + '\'})">'
         + '        <span>💬 ' + (isArabic ? 'مراسلة عبر واتساب (+966 59 768 8647)' : 'Chat on WhatsApp (+966 59 768 8647)') + '</span> ↗'
         + '      </a>'
-        + '      <button type="button" class="btn cs-diag-nav-btn" onclick="window.printDiagReport()" style="display:inline-flex;align-items:center;gap:6px">'
+        + '      <button type="button" class="btn cs-diag-nav-btn cs-diag-print-btn" onclick="window.printDiagReport()" style="align-items:center;gap:6px">'
         + '        <span>📄 ' + (isArabic ? 'طباعة / حفظ التقرير (PDF)' : 'Print / Save PDF') + '</span>'
         + '      </button>'
         + '    </div>'

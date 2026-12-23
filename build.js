@@ -34,7 +34,8 @@ const csso = require('csso');
 const IS_STANDALONE_ANDROID = process.env.CLIPSAT_STANDALONE_ANDROID === '1';
 const ASSET_ROOT = IS_STANDALONE_ANDROID ? '_android_public' : 'public';
 const standaloneHelpers = IS_STANDALONE_ANDROID ? require('./scripts/standalone-build-helpers') : null;
-const { NAV_TREE_DATA, getRouteUrlMap } = require('./src/_data/navTreeData');
+const { getNavTreeData, getRouteUrlMap } = require('./src/_data/navTreeData');
+const { shouldIncludeTrackInCurrentBuild } = require('./src/_data/webOnlyTracks');
 const { computeTracksManifest } = require('./src/_data/tracksManifest');
 
 // ─── Site config ──────────────────────────────────────────────────────────────
@@ -178,7 +179,11 @@ const moduleManifest = standaloneHelpers
 // data file that doesn't exist.
 const IX_DATA_DIR = path.join(SRC_DIR, 'scripts', 'ix-data');
 const ixTracks = fs.existsSync(IX_DATA_DIR)
-  ? fs.readdirSync(IX_DATA_DIR).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort()
+  ? fs.readdirSync(IX_DATA_DIR)
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => f.replace(/\.js$/, ''))
+      .filter((slug) => shouldIncludeTrackInCurrentBuild(slug))
+      .sort()
   : [];
 const IX_PLACEHOLDER = '/*@IX_TRACKS@*/[]';
 const SOURCEMAP_DIR = IS_STANDALONE_ANDROID
@@ -313,7 +318,11 @@ if (ixTracks.length && !ixInjected) {
   const exDir = path.join(SRC_DIR, 'scripts', 'explorers');
   const outDir = path.join(ROOT, ASSET_ROOT, 'js', 'ex');
   const exTracks = fs.existsSync(exDir)
-    ? fs.readdirSync(exDir).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort()
+    ? fs.readdirSync(exDir)
+        .filter((f) => f.endsWith('.js'))
+        .map((f) => f.replace(/\.js$/, ''))
+        .filter((slug) => shouldIncludeTrackInCurrentBuild(slug))
+        .sort()
     : [];
   fs.mkdirSync(outDir, { recursive: true });
   fs.readdirSync(outDir).filter((f) => f.endsWith('.js') && !exTracks.includes(f.replace(/\.js$/, '')))
@@ -528,6 +537,11 @@ if (IS_STANDALONE_ANDROID) {
 // so Flashcards work on both Track Syllabus Hubs and single-chapter SSG routes ("All Lessons").
 const FLASHCARDS_DIR = path.join(ROOT, ASSET_ROOT, 'data', 'flashcards');
 fs.mkdirSync(FLASHCARDS_DIR, { recursive: true });
+for (const existingFc of fs.readdirSync(FLASHCARDS_DIR)) {
+  if (existingFc.endsWith('.json') && !shouldIncludeTrackInCurrentBuild(existingFc.replace(/\.json$/, ''))) {
+    fs.unlinkSync(path.join(FLASHCARDS_DIR, existingFc));
+  }
+}
 let fcTrackCount = 0, fcCardTotal = 0;
 const _metaFrontRe = /^(?:format|calculator|delivery|questions|duration|scoring|sections|time|papers?|marks?|grade|exam\s*code|المدة|الأسئلة|الآلة\s*الحاسبة|التسليم|التصحيح|الأقسام|النمط|نظام\s*الاختبار)\b/i;
 Object.keys(migratedContent).sort().forEach((view) => {
@@ -637,6 +651,10 @@ const combinedShellSrc = [
   let mockExamHtml = extractSection('mockExamShell');
   let chatPanelHtml = extractSection('chatPanelShell');
   if (standaloneHelpers) {
+    // Strip web-only options/buttons (e.g., APUSH) from Android standalone modals HTML
+    modalsHtml = modalsHtml
+      .replace(/<option\b[^>]*\bdata-web-only="1"[^>]*>[\s\S]*?<\/option>/gi, '')
+      .replace(/<button\b[^>]*\bdata-web-only="1"[^>]*>[\s\S]*?<\/button>/gi, '');
     ({ modalsHtml, studyChromeHtml, navMoreHtml, overlaysHtml, mockExamHtml, chatPanelHtml } = standaloneHelpers.sanitizeShellModals({
       modalsHtml,
       studyChromeHtml,
@@ -700,9 +718,17 @@ const combinedShellSrc = [
     totalTracks: _tracksManifest.totalTracks,
     totalPathways: _tracksManifest.totalPathways,
     totalChapters: _tracksManifest.totalChapters,
-    totalQuestions: _tracksManifest.totalBankQuestionsFmt
+    totalPages: _tracksManifest.totalChapterRoutesFmt,
+    totalQuestions: _tracksManifest.totalBankQuestionsFmt,
+    totalActivities: _tracksManifest.totalActivitiesFmt,
+    canonicalIds: Object.keys(_tracksManifest.tracksById)
   })};
-  var TREE_DATA = ${JSON.stringify(NAV_TREE_DATA)};
+  var CANONICAL_SET = {};
+  (function(){
+    var ids = TM.canonicalIds || [];
+    for (var i = 0; i < ids.length; i++) CANONICAL_SET[ids[i]] = true;
+  })();
+  var TREE_DATA = ${JSON.stringify(getNavTreeData())};
   var TRACK_IDX = {};
   (function(){
     for (var ci = 0; ci < TREE_DATA.length; ci++) {
@@ -746,23 +772,63 @@ const combinedShellSrc = [
 
     var state = {
       activeTrack: window.CLIPSAT_TRACK || 'home',
+      activeCat: 'exams',
+      activeGrp: 'us-exams',
       expCats: {},
       expGrps: {},
       allExpanded: false,
       query: ''
     };
 
-    function seedExpansion(trackId){
+    function _findCat(cid){
+      for (var i = 0; i < TREE_DATA.length; i++) {
+        if (TREE_DATA[i].id === cid) return TREE_DATA[i];
+      }
+      return TREE_DATA[0];
+    }
+
+    function _catCanonicalCount(cat){
+      var seen = {};
+      var n = 0;
+      for (var gi = 0; gi < cat.groups.length; gi++) {
+        var trs = cat.groups[gi].tracks;
+        for (var ti = 0; ti < trs.length; ti++) {
+          var id = trs[ti].id;
+          if (CANONICAL_SET[id] && !seen[id]) { seen[id] = true; n++; }
+        }
+      }
+      return n;
+    }
+
+    function setActiveBranch(catId, grpId){
+      var cat = _findCat(catId);
+      if (!cat) return;
+      var chosenGrp = null;
+      if (grpId) {
+        for (var gi = 0; gi < cat.groups.length; gi++) {
+          if (cat.groups[gi].id === grpId) { chosenGrp = grpId; break; }
+        }
+      }
+      if (!chosenGrp) {
+        var curMeta = TRACK_IDX[state.activeTrack];
+        if (curMeta && curMeta.catId === cat.id) chosenGrp = curMeta.grpId;
+        else if (cat.groups.length) chosenGrp = cat.groups[0].id;
+      }
+      state.activeCat = cat.id;
+      state.activeGrp = chosenGrp || '';
       state.expCats = {};
       state.expGrps = {};
+      state.expCats[cat.id] = true;
+      if (chosenGrp) state.expGrps[chosenGrp] = true;
       state.allExpanded = false;
+    }
+
+    function seedExpansion(trackId){
       var meta = TRACK_IDX[trackId];
       if (meta) {
-        state.expCats[meta.catId] = true;
-        state.expGrps[meta.grpId] = true;
+        setActiveBranch(meta.catId, meta.grpId);
       } else {
-        state.expCats.exams = true;
-        state.expGrps['us-exams'] = true;
+        setActiveBranch('exams', 'us-exams');
       }
     }
     function expandAllBranches(){
@@ -821,10 +887,16 @@ const combinedShellSrc = [
       }
     }
 
+    function _filterPlaceholder(ar){
+      return ar
+        ? ('تصفية ' + TM.totalTracks + ' مسارًا · ' + TM.totalChapters + ' فصلًا · ' + TM.totalQuestions + ' سؤالًا…')
+        : ('Filter ' + TM.totalTracks + ' tracks · ' + TM.totalChapters + ' chapters · ' + TM.totalQuestions + ' Qs…');
+    }
+
     function buildTreeShell(prefix, filterId){
       var ar = _isArLocale();
       var filterLbl = ar ? 'تصفية المسارات في الشجرة' : 'Filter courses in menu tree';
-      var filterPh = ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…');
+      var filterPh = _filterPlaceholder(ar);
       var expText = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
       return ''
         + '<div class="nav-tree-toolbar">'
@@ -847,12 +919,30 @@ const combinedShellSrc = [
       return false;
     }
 
+    function _isWebCascadeContainer(container){
+      return !window.STANDALONE_ANDROID && container && container.getAttribute('data-tree-prefix') === 'desk';
+    }
+
+    function _renderLeafItem(tr, ar){
+      var isCur = state.activeTrack === tr.id;
+      return '<li class="nav-tree-item">'
+        + '<a href="' + _escHtml(trackUrl(tr.id)) + '" data-track="' + _escHtml(tr.id) + '" data-prefetch="1" class="nav-tree-leaf' + (tr.rw ? ' nav-tree-leaf-rw' : '') + '"'
+        + (isCur ? ' aria-current="page"' : '') + '>'
+        + '<span class="nav-tree-leaf-code">' + _escHtml(tr.code) + '</span>'
+        + '<span class="nav-tree-leaf-title">' + _escHtml(ar ? tr.ar : tr.en) + '</span>'
+        + '</a>'
+        + '</li>';
+    }
+
     function renderTreeBody(container){
       if (!container) return;
       var ar = _isArLocale();
       var q = String(state.query || '').trim().toLowerCase();
       var isHome = !TRACK_IDX[state.activeTrack];
-      var homeLabel = ar ? ('الصفحة الرئيسية · نظرة عامة (' + TM.totalTracks + ' مسارًا)') : ('Overview · All ' + TM.totalTracks + ' Tracks');
+      var isCascade = _isWebCascadeContainer(container);
+      var homeLabel = ar
+        ? ('نظرة عامة · ' + TM.totalTracks + ' مسارًا · ' + TM.totalChapters + ' فصلًا · ' + TM.totalQuestions + ' سؤالًا')
+        : ('Overview · ' + TM.totalTracks + ' Tracks · ' + TM.totalChapters + ' Chapters · ' + TM.totalQuestions + ' Questions');
 
       var html = '<a href="' + _escHtml(trackUrl('home')) + '" data-track="home" class="nav-tree-overview"'
         + (isHome ? ' aria-current="page"' : '') + '>'
@@ -860,19 +950,75 @@ const combinedShellSrc = [
         + '<span>' + _escHtml(homeLabel) + '</span>'
         + '</a>';
 
-      html += '<ul class="nav-tree-root">';
+      if (isCascade && !q && !state.allExpanded) {
+        var activeCatObj = _findCat(state.activeCat);
+        var activeGrpObj = activeCatObj && activeCatObj.groups[0];
+        if (activeCatObj) {
+          for (var gCheck = 0; gCheck < activeCatObj.groups.length; gCheck++) {
+            if (activeCatObj.groups[gCheck].id === state.activeGrp) {
+              activeGrpObj = activeCatObj.groups[gCheck];
+              break;
+            }
+          }
+          if (activeGrpObj) state.activeGrp = activeGrpObj.id;
+        }
+        var col1 = '<div class="nav-tree-col nav-tree-col-cats" data-col="cats">'
+          + '<div class="nav-tree-col-hdr">' + _escHtml(ar ? 'الفئات الرئيسية' : 'Categories') + '</div>';
+        for (var c1 = 0; c1 < TREE_DATA.length; c1++) {
+          var cat1 = TREE_DATA[c1];
+          var isActC = activeCatObj && cat1.id === activeCatObj.id;
+          col1 += '<button type="button" class="nav-tree-cat-btn' + (isActC ? ' is-active' : '') + '" data-cat="' + _escHtml(cat1.id) + '" aria-expanded="' + (isActC ? 'true' : 'false') + '">'
+            + '<span class="nav-tree-cat-title">' + _escHtml(ar ? cat1.ar : cat1.en) + '</span>'
+            + '<span class="nav-tree-count">' + _catCanonicalCount(cat1) + '</span>'
+            + _chevSvg()
+            + '</button>';
+        }
+        col1 += '</div>';
+
+        var col2 = '<div class="nav-tree-col nav-tree-col-grps" data-col="grps">'
+          + '<div class="nav-tree-col-hdr">' + _escHtml(activeCatObj ? (ar ? activeCatObj.ar : activeCatObj.en) : '') + '</div>';
+        if (activeCatObj) {
+          for (var g2 = 0; g2 < activeCatObj.groups.length; g2++) {
+            var grp2 = activeCatObj.groups[g2];
+            var isActG = activeGrpObj && grp2.id === activeGrpObj.id;
+            col2 += '<button type="button" class="nav-tree-sub-btn' + (isActG ? ' is-active' : '') + '" data-grp="' + _escHtml(grp2.id) + '" aria-expanded="' + (isActG ? 'true' : 'false') + '">'
+              + '<span class="nav-tree-sub-title">' + _escHtml(ar ? grp2.ar : grp2.en) + '</span>'
+              + '<span class="nav-tree-count">' + grp2.tracks.length + '</span>'
+              + _chevSvg()
+              + '</button>';
+          }
+        }
+        col2 += '</div>';
+
+        var col3 = '<div class="nav-tree-col nav-tree-col-leaves" data-col="leaves">'
+          + '<div class="nav-tree-col-hdr">' + _escHtml(activeGrpObj ? (ar ? activeGrpObj.ar : activeGrpObj.en) : '') + '</div>';
+        if (activeGrpObj) {
+          col3 += '<ul class="nav-tree-side-leaves' + (activeGrpObj.tracks.length > 7 ? ' is-two-col' : '') + '">';
+          for (var t3 = 0; t3 < activeGrpObj.tracks.length; t3++) {
+            col3 += _renderLeafItem(activeGrpObj.tracks[t3], ar);
+          }
+          col3 += '</ul>';
+        }
+        col3 += '</div>';
+
+        container.classList.add('is-cascade');
+        container.innerHTML = html + '<div class="nav-tree-cascade">' + col1 + col2 + col3 + '</div>';
+        return;
+      }
+
+      container.classList.remove('is-cascade');
+      html += '<ul class="nav-tree-root' + (isCascade ? ' nav-tree-megagrid' : '') + '">';
       var totalMatches = 0;
 
       for (var ci = 0; ci < TREE_DATA.length; ci++) {
         var cat = TREE_DATA[ci];
         var catMatchesDirect = matchesQuery(q, [cat.en, cat.ar, cat.id]);
         var catHtml = '';
-        var catTrackCount = 0;
+        var catCanonCount = _catCanonicalCount(cat);
         var catVisTracks = 0;
 
         for (var gi = 0; gi < cat.groups.length; gi++) {
           var grp = cat.groups[gi];
-          catTrackCount += grp.tracks.length;
           var grpMatchesDirect = catMatchesDirect || matchesQuery(q, [grp.en, grp.ar, grp.id]);
           var leavesHtml = '';
           var visLeaves = 0;
@@ -884,14 +1030,7 @@ const combinedShellSrc = [
             visLeaves++;
             catVisTracks++;
             totalMatches++;
-            var isCur = state.activeTrack === tr.id;
-            leavesHtml += '<li class="nav-tree-item">'
-              + '<a href="' + _escHtml(trackUrl(tr.id)) + '" data-track="' + _escHtml(tr.id) + '" data-prefetch="1" class="nav-tree-leaf' + (tr.rw ? ' nav-tree-leaf-rw' : '') + '"'
-              + (isCur ? ' aria-current="page"' : '') + '>'
-              + '<span class="nav-tree-leaf-code">' + _escHtml(tr.code) + '</span>'
-              + '<span class="nav-tree-leaf-title">' + _escHtml(ar ? tr.ar : tr.en) + '</span>'
-              + '</a>'
-              + '</li>';
+            leavesHtml += _renderLeafItem(tr, ar);
           }
 
           if (!visLeaves) continue;
@@ -902,7 +1041,7 @@ const combinedShellSrc = [
             + '<span class="nav-tree-sub-title">' + _escHtml(ar ? grp.ar : grp.en) + '</span>'
             + '<span class="nav-tree-count">' + visLeaves + '</span>'
             + '</button>'
-            + '<ul class="nav-tree-leaves' + (grp.paired && !q ? ' nav-tree-leaves-paired' : '') + '"' + (grpExpanded ? '' : ' hidden') + '>'
+            + '<ul class="nav-tree-leaves' + (grp.paired && !q && !isCascade ? ' nav-tree-leaves-paired' : '') + '"' + (grpExpanded ? '' : ' hidden') + '>'
             + leavesHtml
             + '</ul>'
             + '</li>';
@@ -914,7 +1053,7 @@ const combinedShellSrc = [
           + '<button type="button" class="nav-tree-cat-btn" data-cat="' + _escHtml(cat.id) + '" aria-expanded="' + (catExpanded ? 'true' : 'false') + '">'
           + _chevSvg()
           + '<span class="nav-tree-cat-title">' + _escHtml(ar ? cat.ar : cat.en) + '</span>'
-          + '<span class="nav-tree-count">' + (q ? catVisTracks : catTrackCount) + '</span>'
+          + '<span class="nav-tree-count">' + (q ? catVisTracks : catCanonCount) + '</span>'
           + '</button>'
           + '<ul class="nav-tree-sublist"' + (catExpanded ? '' : ' hidden') + '>'
           + catHtml
@@ -930,6 +1069,7 @@ const combinedShellSrc = [
     }
 
     function renderPanel(){
+      panel.classList.toggle('nav-tree-flyout', !window.STANDALONE_ANDROID);
       var hadScroll = panel.querySelector('.nav-tree-scroll');
       if (!hadScroll) {
         panel.innerHTML = buildTreeShell('desk', 'navTreeFilter');
@@ -939,7 +1079,7 @@ const combinedShellSrc = [
         if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
         var flt = panel.querySelector('.nav-tree-filter');
         if (flt) {
-          flt.setAttribute('placeholder', ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…'));
+          flt.setAttribute('placeholder', _filterPlaceholder(ar));
         }
       }
       renderTreeBody(panel.querySelector('.nav-tree-scroll'));
@@ -972,7 +1112,7 @@ const combinedShellSrc = [
           var expBtn = mobPanel.querySelector('.nav-tree-expall');
           if (expBtn) expBtn.textContent = state.allExpanded ? (ar ? 'طي الكل' : 'Collapse') : (ar ? 'توسيع الكل' : 'Expand all');
           var flt = mobPanel.querySelector('.nav-tree-filter');
-          if (flt) flt.setAttribute('placeholder', ar ? ('تصفية جميع المسارات (' + TM.totalTracks + ')…') : ('Filter all ' + TM.totalTracks + ' tracks…'));
+          if (flt) flt.setAttribute('placeholder', _filterPlaceholder(ar));
         }
         renderTreeBody(mobPanel.querySelector('.nav-tree-scroll'));
       }
@@ -1005,8 +1145,18 @@ const combinedShellSrc = [
         if (mobBtn) mobBtn.setAttribute('aria-expanded', 'false');
       }
       renderPanel();
+      panel.style.insetInlineStart = '0px';
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
+      if (!window.STANDALONE_ANDROID && window.innerWidth > 760) {
+        var rect = panel.getBoundingClientRect();
+        var arDir = _isArLocale() || document.documentElement.dir === 'rtl';
+        if (!arDir && rect.right > window.innerWidth - 12) {
+          panel.style.insetInlineStart = Math.round(window.innerWidth - 12 - rect.right) + 'px';
+        } else if (arDir && rect.left < 12) {
+          panel.style.insetInlineStart = Math.round(rect.left - 12) + 'px';
+        }
+      }
       var curLeaf = panel.querySelector('[aria-current="page"]');
       if (curLeaf && typeof curLeaf.scrollIntoView === 'function') {
         try { curLeaf.scrollIntoView({ block: 'nearest' }); } catch(e){}
@@ -1018,9 +1168,49 @@ const combinedShellSrc = [
     }
 
     function handleTreeInteraction(rootEl, isMobile){
+      var hoverTimer = null;
+      function _isCascadeMode(){
+        return !isMobile && !window.STANDALONE_ANDROID && !state.query && !state.allExpanded;
+      }
+
+      if (!isMobile && !window.STANDALONE_ANDROID) {
+        rootEl.addEventListener('pointerover', function(e){
+          if (e.pointerType === 'touch' || !_isCascadeMode()) return;
+          var catBtn = e.target.closest && e.target.closest('.nav-tree-cat-btn');
+          if (catBtn) {
+            var cid = catBtn.getAttribute('data-cat');
+            if (cid && cid !== state.activeCat) {
+              clearTimeout(hoverTimer);
+              hoverTimer = setTimeout(function(){
+                if (!_isCascadeMode() || state.activeCat === cid) return;
+                setActiveBranch(cid, null);
+                renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+              }, 35);
+            }
+            return;
+          }
+          var subBtn = e.target.closest && e.target.closest('.nav-tree-sub-btn');
+          if (subBtn) {
+            var gid = subBtn.getAttribute('data-grp');
+            if (gid && gid !== state.activeGrp) {
+              clearTimeout(hoverTimer);
+              hoverTimer = setTimeout(function(){
+                if (!_isCascadeMode() || state.activeGrp === gid) return;
+                setActiveBranch(state.activeCat, gid);
+                renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+              }, 35);
+            }
+          }
+        });
+        rootEl.addEventListener('pointerleave', function(){
+          clearTimeout(hoverTimer);
+        });
+      }
+
       rootEl.addEventListener('input', function(e){
         var flt = e.target.closest && e.target.closest('.nav-tree-filter');
         if (!flt) return;
+        clearTimeout(hoverTimer);
         state.query = flt.value || '';
         var clr = flt.parentElement && flt.parentElement.querySelector('.nav-tree-clear');
         if (clr) clr.hidden = !state.query;
@@ -1031,6 +1221,7 @@ const combinedShellSrc = [
         var clrBtn = e.target.closest && e.target.closest('.nav-tree-clear');
         if (clrBtn) {
           e.stopPropagation();
+          clearTimeout(hoverTimer);
           state.query = '';
           var fltIn = clrBtn.parentElement && clrBtn.parentElement.querySelector('.nav-tree-filter');
           if (fltIn) { fltIn.value = ''; fltIn.focus(); }
@@ -1041,6 +1232,7 @@ const combinedShellSrc = [
         var expAll = e.target.closest && e.target.closest('.nav-tree-expall');
         if (expAll) {
           e.stopPropagation();
+          clearTimeout(hoverTimer);
           if (state.allExpanded) seedExpansion(state.activeTrack);
           else expandAllBranches();
           renderAll();
@@ -1049,7 +1241,15 @@ const combinedShellSrc = [
         var catBtn = e.target.closest && e.target.closest('.nav-tree-cat-btn');
         if (catBtn) {
           e.stopPropagation();
+          clearTimeout(hoverTimer);
           var cid = catBtn.getAttribute('data-cat');
+          if (_isCascadeMode()) {
+            setActiveBranch(cid, null);
+            renderAll();
+            var fCat = rootEl.querySelector('[data-cat="' + cid + '"]');
+            if (fCat) fCat.focus();
+            return;
+          }
           var nextCat = catBtn.getAttribute('aria-expanded') !== 'true';
           state.expCats[cid] = nextCat;
           _syncAllExpandedFlag();
@@ -1059,7 +1259,15 @@ const combinedShellSrc = [
         var subBtn = e.target.closest && e.target.closest('.nav-tree-sub-btn');
         if (subBtn) {
           e.stopPropagation();
+          clearTimeout(hoverTimer);
           var gid = subBtn.getAttribute('data-grp');
+          if (_isCascadeMode()) {
+            setActiveBranch(state.activeCat, gid);
+            renderAll();
+            var fSub = rootEl.querySelector('[data-grp="' + gid + '"]');
+            if (fSub) fSub.focus();
+            return;
+          }
           var nextGrp = subBtn.getAttribute('aria-expanded') !== 'true';
           state.expGrps[gid] = nextGrp;
           _syncAllExpandedFlag();
@@ -1085,11 +1293,7 @@ const combinedShellSrc = [
       });
 
       rootEl.addEventListener('keydown', function(e){
-        var focusables = Array.prototype.slice.call(
-          rootEl.querySelectorAll('input.nav-tree-filter, button.nav-tree-expall, a.nav-tree-overview, button.nav-tree-cat-btn, button.nav-tree-sub-btn, a.nav-tree-leaf')
-        ).filter(function(el){ return el.offsetParent !== null; });
         var cur = document.activeElement;
-        var idx = focusables.indexOf(cur);
         if (e.key === 'Escape') {
           var flt = rootEl.querySelector('.nav-tree-filter');
           if (flt && flt.value) {
@@ -1097,6 +1301,8 @@ const combinedShellSrc = [
             e.stopPropagation();
             state.query = '';
             flt.value = '';
+            var clr = flt.parentElement && flt.parentElement.querySelector('.nav-tree-clear');
+            if (clr) clr.hidden = true;
             renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
             return;
           }
@@ -1107,6 +1313,86 @@ const combinedShellSrc = [
           }
           return;
         }
+
+        if (_isCascadeMode()) {
+          var arC = _isArLocale();
+          var fwdKey = arC ? 'ArrowLeft' : 'ArrowRight';
+          var backKey = arC ? 'ArrowRight' : 'ArrowLeft';
+          var curCol = cur && cur.closest ? cur.closest('.nav-tree-col') : null;
+
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && curCol) {
+            var colItems = Array.prototype.slice.call(curCol.querySelectorAll('button.nav-tree-cat-btn, button.nav-tree-sub-btn, a.nav-tree-leaf'));
+            var ciIdx = colItems.indexOf(cur);
+            if (colItems.length && ciIdx !== -1) {
+              e.preventDefault();
+              var nextItem = colItems[(ciIdx + (e.key === 'ArrowDown' ? 1 : -1) + colItems.length) % colItems.length];
+              var nCat = nextItem.getAttribute('data-cat');
+              var nGrp = nextItem.getAttribute('data-grp');
+              if (nCat) {
+                setActiveBranch(nCat, null);
+                renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+                var reCat = rootEl.querySelector('[data-cat="' + nCat + '"]');
+                if (reCat) reCat.focus();
+              } else if (nGrp) {
+                setActiveBranch(state.activeCat, nGrp);
+                renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+                var reGrp = rootEl.querySelector('[data-grp="' + nGrp + '"]');
+                if (reGrp) reGrp.focus();
+              } else {
+                nextItem.focus();
+              }
+              return;
+            }
+          }
+
+          if (e.key === 'ArrowDown' && cur && (cur.matches('.nav-tree-filter') || cur.matches('.nav-tree-overview') || cur.matches('.nav-tree-expall'))) {
+            var actCatEl = rootEl.querySelector('.nav-tree-col-cats .nav-tree-cat-btn.is-active') || rootEl.querySelector('.nav-tree-col-cats .nav-tree-cat-btn');
+            if (actCatEl) { e.preventDefault(); actCatEl.focus(); return; }
+          }
+
+          if (e.key === fwdKey && cur && cur.matches && cur.matches('.nav-tree-cat-btn')) {
+            e.preventDefault();
+            var fCid = cur.getAttribute('data-cat');
+            if (fCid && fCid !== state.activeCat) {
+              setActiveBranch(fCid, null);
+              renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+            }
+            var targetGrp = rootEl.querySelector('.nav-tree-col-grps .nav-tree-sub-btn.is-active') || rootEl.querySelector('.nav-tree-col-grps .nav-tree-sub-btn');
+            if (targetGrp) targetGrp.focus();
+            return;
+          }
+
+          if (e.key === fwdKey && cur && cur.matches && cur.matches('.nav-tree-sub-btn')) {
+            e.preventDefault();
+            var fGid = cur.getAttribute('data-grp');
+            if (fGid && fGid !== state.activeGrp) {
+              setActiveBranch(state.activeCat, fGid);
+              renderTreeBody(rootEl.querySelector('.nav-tree-scroll'));
+            }
+            var targetLeaf = rootEl.querySelector('.nav-tree-col-leaves .nav-tree-leaf[aria-current="page"]') || rootEl.querySelector('.nav-tree-col-leaves .nav-tree-leaf');
+            if (targetLeaf) targetLeaf.focus();
+            return;
+          }
+
+          if (e.key === backKey && cur && cur.matches && cur.matches('.nav-tree-leaf')) {
+            e.preventDefault();
+            var backGrp = rootEl.querySelector('.nav-tree-col-grps .nav-tree-sub-btn.is-active') || rootEl.querySelector('.nav-tree-col-grps .nav-tree-sub-btn');
+            if (backGrp) backGrp.focus();
+            return;
+          }
+
+          if (e.key === backKey && cur && cur.matches && cur.matches('.nav-tree-sub-btn')) {
+            e.preventDefault();
+            var backCat = rootEl.querySelector('.nav-tree-col-cats .nav-tree-cat-btn.is-active') || rootEl.querySelector('.nav-tree-col-cats .nav-tree-cat-btn');
+            if (backCat) backCat.focus();
+            return;
+          }
+        }
+
+        var focusables = Array.prototype.slice.call(
+          rootEl.querySelectorAll('input.nav-tree-filter, button.nav-tree-expall, a.nav-tree-overview, button.nav-tree-cat-btn, button.nav-tree-sub-btn, a.nav-tree-leaf')
+        ).filter(function(el){ return el.offsetParent !== null; });
+        var idx = focusables.indexOf(cur);
         if (e.key === 'ArrowDown' && focusables.length) {
           e.preventDefault();
           focusables[(idx + 1) % focusables.length].focus();

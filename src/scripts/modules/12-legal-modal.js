@@ -73,7 +73,7 @@
           var wsLabel = d.wsLabel || (isExam ? t.exam : t.ws);
           var akLabel = d.akLabel || (isExam ? t.examAk : t.ak);
           var cbtBtn = isSatBank
-            ? '<button type="button" class="wl-link cbt" data-tier="' + _esc(d.cbtBankTier) + '" onclick="window.openSatBankCBT&amp;&amp;window.openSatBankCBT(this.dataset.tier)">' + _esc(t.cbt) + '</button>'
+            ? '<button type="button" class="wl-link cbt" data-tier="' + _esc(d.cbtBankTier) + '" data-bank-track="' + _esc(d.cbtBankTrack || safeTrack) + '" onclick="if(this.dataset.bankTrack===\'satrw\'&amp;&amp;window.openSatrwBankCBT){window.openSatrwBankCBT(this.dataset.tier);}else if(window.openSatBankCBT){window.openSatBankCBT(this.dataset.tier);}">' + _esc(t.cbt) + '</button>'
             : (isExam
               ? '<button type="button" class="wl-link cbt" data-track="' + _esc(safeTrack) + '" data-ws="' + _esc(safeWs) + '" data-title="' + _esc(d.title) + '" data-lang="' + safeLang + '" onclick="window.openDownloadExamCBT&amp;&amp;window.openDownloadExamCBT(this.dataset.track,this.dataset.ws,this.dataset.title,this.dataset.lang)">' + _esc(t.cbt) + '</button>'
               : '');
@@ -214,6 +214,8 @@
       var cbtBtn = ev.target && ev.target.closest ? ev.target.closest('button.wl-link.cbt') : null;
       if(cbtBtn){
         var tier = cbtBtn.getAttribute('data-tier');
+        var bankTrack = cbtBtn.getAttribute('data-bank-track') || trackId;
+        if(tier && bankTrack === 'satrw' && window.openSatrwBankCBT){ window.openSatrwBankCBT(tier); return; }
         if(tier && window.openSatBankCBT){ window.openSatBankCBT(tier); return; }
         var row = cbtBtn.closest('.wl-row');
         var ws = cbtBtn.getAttribute('data-ws') || '';

@@ -1701,8 +1701,8 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
   }
 
   /* Axes (x=0 and y=0, or clamped to edge if 0 is out of range) + crisp arrowheads */
-  ctx.strokeStyle=isDark?'#64748b':'#94a3b8';
-  ctx.fillStyle=isDark?'#64748b':'#94a3b8';
+  ctx.strokeStyle=isDark?'#94a3b8':'#64748b';
+  ctx.fillStyle=isDark?'#cbd5e1':'#475569';
   ctx.lineWidth=1.5;
   var axisY=(0>=ymin-1e-9&&0<=ymax+1e-9)?Y(0):(h-pad.b);
   ctx.beginPath();ctx.moveTo(pad.l,axisY);ctx.lineTo(w-pad.r,axisY);ctx.stroke();
@@ -1717,7 +1717,7 @@ function _drawFnPlot(canvas,cfg,params,hoverState){
 
   /* Ticks and numeric labels with symmetric stride around 0 */
   ctx.font='12px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillStyle=isDark?'#94a3b8':'#64748b';
+  ctx.fillStyle=isDark?'#cbd5e1':'#475569';
   var mults=[1,2,5,10,20,50,100];
   var unitPxX=Math.abs(X(xmin+xStep)-X(xmin)), minPxX=w<380?36:26, mX=1;
   for(var mix=0;mix<mults.length;mix++){mX=mults[mix];if(unitPxX*mX>=minPxX)break;}
@@ -2169,8 +2169,8 @@ function _buildGP(cfg,box){
     }
 
     // Axes + arrowheads
-    ctx.strokeStyle=isDark?'#64748b':'#94a3b8';
-    ctx.fillStyle=isDark?'#64748b':'#94a3b8';
+    ctx.strokeStyle=isDark?'#94a3b8':'#64748b';
+    ctx.fillStyle=isDark?'#cbd5e1':'#475569';
     ctx.lineWidth=1.5;
     var axisY=(0>=ymin-1e-9&&0<=ymax+1e-9)?Y(0):(h-pad.b);
     ctx.beginPath();ctx.moveTo(pad.l,axisY);ctx.lineTo(w-pad.r,axisY);ctx.stroke();
@@ -2185,7 +2185,7 @@ function _buildGP(cfg,box){
 
     // Axis numbers with symmetric stride around 0 + typographic minus
     ctx.font='12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillStyle=isDark?'#94a3b8':'#64748b';
+    ctx.fillStyle=isDark?'#cbd5e1':'#475569';
     var multsGp=[1,2,5,10,20,50,100];
     var unitPxGpX=Math.abs(X(xmin+xStep)-X(xmin)), minPxX=w<380?34:24, mGpX=1;
     for(var mix=0;mix<multsGp.length;mix++){mGpX=multsGp[mix];if(unitPxGpX*mGpX>=minPxX)break;}
@@ -3088,27 +3088,38 @@ function _inject(chId){
     var bodyEl = ov.querySelector('#ix-arena-body');
     var bx = _state.box;
     if(!bodyEl) return;
-    var availW = Math.max(240, bodyEl.clientWidth - 36);
-    var availH = Math.max(160, bodyEl.clientHeight - 24);
     var isTv = document.documentElement.classList.contains('device-tv') || document.documentElement.getAttribute('data-platform') === 'tv';
-    var stageW = Math.min(availW, isTv ? 1660 : (availW >= 960 ? 1244 : availW));
+    var isMobile = !isTv && (window.innerWidth <= 767 || document.documentElement.classList.contains('device-mobile'));
+    var hasCanvas = Boolean(bx.querySelector('canvas'));
+    var availW = Math.max(240, bodyEl.clientWidth - (isMobile ? 16 : 36));
+    var availH = Math.max(160, bodyEl.clientHeight - (isMobile ? 16 : 24));
+    var stageW = isMobile ? availW : Math.min(availW, isTv ? 1660 : (availW >= 960 ? 1244 : availW));
     bx.style.transform = '';
     bx.style.transformOrigin = 'center center';
-    bx.style.width = stageW + 'px';
-    bx.style.maxWidth = stageW + 'px';
+    bx.style.width = isMobile ? '100%' : (stageW + 'px');
+    bx.style.maxWidth = isMobile ? '100%' : (stageW + 'px');
     bx.style.maxHeight = 'none';
     bx.style.flexShrink = '0';
-    bx.style.margin = '0';
+    bx.style.margin = '0 auto';
     var natW = Math.max(bx.scrollWidth || 0, bx.offsetWidth || stageW);
     var natH = Math.max(bx.scrollHeight || 0, bx.offsetHeight || 0);
+    if(isMobile || hasCanvas){
+      bodyEl.classList.toggle('is-scrollable', isMobile || natH > availH);
+      return;
+    }
     if(natW > 0 && natH > 0){
       var sc = Math.min(1, availW / natW, availH / natH);
-      if(sc < 0.999){
-        sc = Math.max(0.36, sc);
+      if(sc >= 0.86 && sc < 0.999){
+        bodyEl.classList.remove('is-scrollable');
         bx.style.transform = 'scale(' + sc.toFixed(4) + ')';
         var vTrim = Math.ceil((natH * (1 - sc)) / 2);
         var hTrim = Math.ceil((natW * (1 - sc)) / 2);
         bx.style.margin = (-vTrim) + 'px ' + (-hTrim) + 'px';
+      } else if(sc < 0.86){
+        /* Never crush typography below 86% — keep full legible 100% size and scroll cleanly */
+        bodyEl.classList.add('is-scrollable');
+      } else {
+        bodyEl.classList.remove('is-scrollable');
       }
     }
   }
@@ -3201,7 +3212,7 @@ function _inject(chId){
     if(_state.mo){ _state.mo.disconnect(); _state.mo = null; }
     if(window.MutationObserver){
       _state.mo = new MutationObserver(function(){ _scheduleRefit(60); });
-      _state.mo.observe(ov.querySelector('#ix-arena-body'), { childList: true, subtree: true });
+      _state.mo.observe(ov.querySelector('#ix-arena-body'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
     }
     go(typeof startIdx === 'number' ? startIdx : (secWrap._ixActiveIdx || 0));
     if(typeof window.__csSyncBackState === 'function') window.__csSyncBackState();

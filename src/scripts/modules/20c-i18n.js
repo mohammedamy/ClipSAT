@@ -70,7 +70,7 @@
         'cookie.banner.essential':'Essential Only',
         'foot.cookieSettings':'Cookie Settings',
         'foot.tagline':'Comprehensive Math, Sciences & Language prep aligned with Saudi national exams (Qudrat, Tahsili) and international tracks (AP, Cambridge, IB, SAT, ACT, EST, GMAT) — by Mr. Mohamed Abdallah.',
-        'search.placeholder':'Search topics…',
+        'search.placeholder':'Search {tracks} tracks · {questions} Qs…',
         'nav.progress':'Progress','nav.teacher':'Teacher','nav.support':'Support',
         'nav.calculator':'Calculator','nav.more':'More','nav.whiteboard':'Whiteboard',
         'nav.whats-new-label':"What's New",'nav.share-classroom':'Share to Classroom',
@@ -86,7 +86,7 @@
         'diagnostic.whatsappCta':'Discuss Plan on WhatsApp with Mr. Mohamed',
         'diagnostic.reviewSolutions':'Review Questions & Solutions',
         'hero.h1':'STEM &amp; Verbal you can <span class="q1">see</span> —<br>built for the <span class="q2">exam</span>.',
-        'hero.lede':'ClipSAT turns every topic into something you can watch move: {tracks} tracks, {chapters} chapters ({pages} pages), {questions} verified questions, {activities} interactive activities, {worksheets} topic worksheets, and {pdfs} printable PDFs. Core curriculum free forever · Optional ClipSAT Plus (cloud sync & 200 daily AI Tutor credits).',
+        'hero.lede':'ClipSAT turns Math, Sciences, English R&W & Qiyas Verbal into something you can watch move: {tracks} tracks, {chapters} chapters ({pages} EN & AR pages), {questions} verified questions, {activities} interactive activities, {worksheets} topic worksheets, {pdfs} printable PDFs & {exams} timed exam papers. Core curriculum free forever · Optional ClipSAT Plus (cloud sync & 200 daily AI Tutor credits).',
         'hero.cta-calc':'Find My Pathway <span class="arr">→</span>',
         'hero.cta-algebra':'Explore Tracks',
         'hero.fig-title':'Calculus preview · drag the point',
@@ -177,6 +177,8 @@
         'home.cat.apphyscm.p':'Calculus-based Mechanics (2025–2026 CED): Differential Kinematics, Drag ODEs, Potential Wells, Continuous Center of Mass, Rotational Inertia, Physical Pendulums & Orbits — 1,344 items.',
         'home.cat.apphyscem.ct':'AP · PHYSICS C: E&M','home.cat.apphyscem.h3':'AP Physics C: Electricity & Magnetism',
         'home.cat.apphyscem.p':'Calculus-based E&M (2025–2026 CED): Continuous Charge Integration, Gauss’s Law, Conductors & Dielectrics, RC/RL/LC ODEs, Biot-Savart, Ampère & Maxwell’s Equations — 1,344 items.',
+        'home.cat.apush.ct':'AP · U.S. HISTORY','home.cat.apush.h3':'AP U.S. History (APUSH)',
+        'home.cat.apush.p':'All 9 College Board CED Periods (1491–Present): Indigenous Americas, Revolution & Constitution, Civil War, Gilded Age, New Deal, Cold War & Globalization — 1,476 items + 72 SAQ/DBQ/LEQ FRQs.',
         'home.cat.igcse.ct':'CAMBRIDGE · IGCSE 0580','home.cat.igcse.h3':'IGCSE 0580',
         'home.cat.igcse.p':'Cambridge IGCSE Mathematics (0580) — Core and Extended across 10 chapters, 15 explorers, and a 1,511-question paper-style bank.',
         'home.cat.igcsebio.ct':'CAMBRIDGE ONLY · IGCSE 0610','home.cat.igcsebio.h3':'Cambridge IGCSE Biology (0610)','home.cat.igcsebio.p':'CAIE 0610 ONLY — 8 chapters, 4K scientific micrographs, 8 labs & 1,280 verified items.',
@@ -334,7 +336,7 @@
       if(_pending[loc]) return _pending[loc];
       _pending[loc] = new Promise(function(resolve){
         var s = document.createElement('script');
-        s.src = '/js/i18n-' + loc + '.js?v=20261223d';
+        s.src = '/js/i18n-' + loc + '.js?v=20261223e';
         s.onload = function(){ resolve(); };
         s.onerror = function(){ _pending[loc] = null; resolve(); }; // stay in English text; a later toggle retries
         document.head.appendChild(s);
@@ -347,18 +349,17 @@
       if(typeof str !== 'string' || str.indexOf('{') === -1) return str;
       var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : null;
       if(!st) return str;
-      var src = (_locale === 'ar' && st.ar) ? st.ar : st;
       var map = {
-        tracks: src.tracks != null ? String(src.tracks) : String(st.tracks || 59),
-        hubs: src.hubs != null ? String(src.hubs) : String(st.hubs || 76),
-        chapters: src.chapters != null ? String(src.chapters) : String(st.chapters || 538),
-        pages: (_locale === 'ar' && st.ar && st.ar.pages) ? st.ar.pages : String(st.pagesFmt || st.pages || '1,076'),
-        questions: String(src.questions || st.questions || '90,139'),
-        activities: String(src.activities || st.activities || '5,384'),
-        worksheets: String(src.worksheets != null ? src.worksheets : (st.worksheets || 833)),
-        pdfs: String(src.pdfs || st.pdfs || '1,666'),
-        exams: String(src.exams || st.exams || '1,173'),
-        explorers: String(src.explorers != null ? src.explorers : (st.explorers || '')),
+        tracks: String(st.tracks != null ? st.tracks : 60),
+        hubs: String(st.hubs != null ? st.hubs : 77),
+        chapters: String(st.chapters != null ? st.chapters : 547),
+        pages: String(st.pagesFmt || st.pages || '1,094'),
+        questions: String(st.questions || '91,615'),
+        activities: String(st.activities || '5,474'),
+        worksheets: String(st.worksheets != null ? st.worksheets : 851),
+        pdfs: String(st.pdfs || '1,708'),
+        exams: String(st.exams || '1,379'),
+        explorers: String(st.explorers != null ? st.explorers : ''),
         updated: _locale === 'ar' ? (st.updatedAr || '22 ديسمبر 2026') : (st.updatedEn || 'December 22, 2026')
       };
       return str.replace(/\{(tracks|hubs|chapters|pages|questions|activities|worksheets|pdfs|exams|explorers|updated)\}/g, function(_, k){ return map[k]; });

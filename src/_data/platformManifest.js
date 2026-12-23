@@ -13,7 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { NAV_TREE_DATA, getAllNavLeaves } = require('./navTreeData');
+const { NAV_TREE_DATA, getNavTreeData, getAllNavLeaves } = require('./navTreeData');
+const { isStandaloneAndroidBuild, shouldIncludeTrackInCurrentBuild } = require('./webOnlyTracks');
 
 const ROOT_DEFAULT = path.resolve(__dirname, '..', '..');
 
@@ -37,7 +38,7 @@ const CATEGORY_META = {
     id: 'ap',
     tracks: [
       'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio',
-      'apphys1', 'apphys2', 'apphyscm', 'apphyscem',
+      'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush',
     ],
   },
   ukCamEdx: {
@@ -73,7 +74,7 @@ const CATEGORY_META = {
 const CATALOG_ORDER = [
   'calculus', 'algebra', 'alg2', 'geo', 'precalc',
   'linalg', 'mvc', 'odes', 'mathai',
-  'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem',
+  'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush',
   'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'igcsebio', 'asbio', 'a2bio', 'ibsl', 'ibhl',
   'sat', 'satrw', 'act', 'acter', 'est', 'estlw', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio',
   'gmat', 'gmatdi', 'gmatvr', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
@@ -101,6 +102,7 @@ const CATALOG_SPECS = {
   apphys2: { code: 'AP P2', cat: 'ap', outcomeEn: 'Thermodynamics, electrostatics, RC circuits, magnetism, optics, and modern physics.', outcomeAr: 'الديناميكا الحرارية والكهرباء الساكنة ودوائر RC والمغناطيسية والبصريات.' },
   apphyscm: { code: 'AP C:M', cat: 'ap', outcomeEn: 'Calculus-based mechanics: drag ODEs, potential wells, rotation, and gravitation.', outcomeAr: 'الميكانيكا بالتفاضل والتكامل: معادلات المقاومة والجهد والدوران والجاذبية.' },
   apphyscem: { code: 'AP C:EM', cat: 'ap', outcomeEn: 'Calculus-based E&M: Gauss, Biot-Savart, Faraday, RC/RL/LC ODEs, and Maxwell.', outcomeAr: 'الكهرباء والمغناطيسية بالتفاضل: غاوس وبيو سافار وفاراداي وماكسويل.' },
+  apush: { code: 'APUSH', cat: 'ap', outcomeEn: 'College Board Periods 1–9 (1491–Present): primary sources, SAQ, DBQ, and LEQ.', outcomeAr: 'تاريخ الولايات المتحدة AP للفترات 1–9 (1491–الحاضر): المصادر وSAQ وDBQ وLEQ.' },
   igcse: { code: '0580', cat: 'intl', igcse: true, featured: true, outcomeEn: 'Cambridge 0580 Core (P1/P3) & Extended (P2/P4) with markscheme steps.', outcomeAr: 'كامبريدج 0580 الأساسي والممتد (أوراق 1–4) مع توزيع درجات التصحيح.' },
   edexcel: { code: '4MA1 · 4PM1', cat: 'intl', igcse: true, outcomeEn: 'Edexcel IGCSE Suite: 4MA1-F/H, 4XMA1 modular, 4MB1, and 4PM1 papers.', outcomeAr: 'منظومة إدكسل الدولية: 4MA1 و4XMA1 المعياري و4MB1 و4PM1.' },
   addmath: { code: '0606', cat: 'intl', igcse: true, outcomeEn: 'Cambridge 0606 Additional Maths: surds, circular measure, calculus, and kinematics.', outcomeAr: 'الرياضيات الإضافية 0606: الجذور والقياس الدائري والتفاضل والتكامل والحركة.' },
@@ -161,6 +163,7 @@ const PRACTICE_SET_SPECS = {
   ibhl: { badgeEn: 'IB Math HL (AA & AI) Papers 1–3 Set (50 Items · 120 min)', badgeAr: 'مجموعة IB HL للأوراق 1–3 (50 مسألة · 120 د)', descEn: 'Work through 50 IB Diploma HL proofs, GDC modeling, and Paper 3 investigation problems with markscheme tags.', descAr: 'تدرّب على 50 مسألة للبكالوريا الدولية HL مع البراهين وتوزيع الدرجات.', ctaEn: 'Open IB Math HL Set (50 Items) →', ctaAr: 'افتح تدريبات IB HL ←' },
   gmat: { badgeEn: 'GMAT™ Focus QR Graded Set (50 Items · ~105 min No-Calc)', badgeAr: 'مجموعة GMAT™ Focus الكمي (50 مسألة · 105 د بدون حاسبة)', descEn: 'Work through 50 GMAC Problem Solving items with no-calculator number-sense strategies and full derivations.', descAr: 'تدرّب على 50 مسألة كمية لـ GMAT Focus بدون حاسبة مع استراتيجيات الحل السريع.', ctaEn: 'Open GMAT QR Set (50 Items) →', ctaAr: 'افتح تدريبات GMAT الكمي ←' },
   step: { badgeEn: 'Qiyas STEP 4-Skill Graded Set (50 Items · ~75 min)', badgeAr: 'مجموعة كفايات الإنجليزية STEP (50 سؤالًا · 75 د)', descEn: 'Work through 50 Reading, Grammar, Listening & Compositional Analysis items matching ETEC 40/30/20/10 weights.', descAr: 'تدرّب على 50 سؤالًا في القراءة والتراكيب والاستماع والتحليل الكتابي وفق أوزان قياس.', ctaEn: 'Open STEP Practice Set (50 Items) →', ctaAr: 'افتح تدريبات STEP ←' },
+  apush: { badgeEn: 'College Board APUSH Periods 1–9 Graded Set (50 Items · ~60 min)', badgeAr: 'مجموعة AP U.S. History للفترات 1–9 (50 سؤالًا · 60 د)', descEn: 'Work through 50 stimulus-based U.S. History questions across 1491–Present with HIPP sourcing strategies and full historical rationales.', descAr: 'تدرّب على 50 سؤالًا تحليليًا في تاريخ الولايات المتحدة (1491–الحاضر) مع استراتيجيات تحليل المصادر HIPP والشروح الكاملة.', ctaEn: 'Open APUSH Practice Set (50 Items) →', ctaAr: 'افتح تدريبات APUSH (50 سؤالًا) ←' },
 };
 
 function buildPracticeSetSpec(slug, titleEn, titleAr, itemCount) {
@@ -216,7 +219,7 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
   const dlDir = path.join(rootDir, 'public', 'downloads');
 
   const trackSlugs = fs.existsSync(contentDir)
-    ? fs.readdirSync(contentDir).filter((d) => fs.existsSync(path.join(contentDir, d, '_meta.json'))).sort()
+    ? fs.readdirSync(contentDir).filter((d) => shouldIncludeTrackInCurrentBuild(d) && fs.existsSync(path.join(contentDir, d, '_meta.json'))).sort()
     : [];
 
   const tracksById = {};
@@ -238,7 +241,7 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
   // Preload interactive activities counts
   const ixStore = {};
   if (fs.existsSync(ixDir)) {
-    for (const f of fs.readdirSync(ixDir).filter((x) => x.endsWith('.js')).sort()) {
+    for (const f of fs.readdirSync(ixDir).filter((x) => x.endsWith('.js') && shouldIncludeTrackInCurrentBuild(x.replace(/\.js$/, ''))).sort()) {
       const code = fs.readFileSync(path.join(ixDir, f), 'utf8');
       const win = {};
       vm.runInNewContext(code, { window: win });
@@ -359,6 +362,7 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
   }
   if (fs.existsSync(wsDir)) {
     for (const d of fs.readdirSync(wsDir).sort()) {
+      if (!shouldIncludeTrackInCurrentBuild(d)) continue;
       const dp = path.join(wsDir, d);
       if (fs.statSync(dp).isDirectory()) {
         totalWorksheets += fs.readdirSync(dp).filter((x) => x.endsWith('.json')).length;
@@ -366,9 +370,10 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
     }
   }
 
+  const activeNavTree = getNavTreeData();
   const navLeaves = getAllNavLeaves();
   const navTreeCounts = {};
-  for (const cat of NAV_TREE_DATA) {
+  for (const cat of activeNavTree) {
     navTreeCounts[cat.id] = cat.groups.reduce((s, g) => s + g.tracks.length, 0);
   }
 
@@ -502,7 +507,7 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
       ap: apCount,
       intl: intlCount,
     },
-    navTree: NAV_TREE_DATA,
+    navTree: activeNavTree,
     subjectTrackIds: navLeaves.map((l) => l.id),
     tracksById,
     tracksList,
@@ -535,10 +540,11 @@ function getTrackWorksheets(slug, rootDir = ROOT_DEFAULT) {
   return items;
 }
 
-let _cached = null;
+const _cachedByMode = { web: null, android: null };
 module.exports = function () {
-  if (!_cached) _cached = computePlatformManifest(ROOT_DEFAULT);
-  return _cached;
+  const mode = isStandaloneAndroidBuild() ? 'android' : 'web';
+  if (!_cachedByMode[mode]) _cachedByMode[mode] = computePlatformManifest(ROOT_DEFAULT);
+  return _cachedByMode[mode];
 };
 module.exports.computePlatformManifest = computePlatformManifest;
 module.exports.computeTracksManifest = computePlatformManifest;

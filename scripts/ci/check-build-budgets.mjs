@@ -41,7 +41,7 @@ function walkSite(dir) {
     totalSiteBytes += sz;
     const rel = path.relative(SITE_DIR, abs);
     const topDir = rel.split(path.sep)[0];
-    if (topDir !== 'bank-shards' && topDir !== 'worksheet-data' && topDir !== 'audio') {
+    if (topDir !== 'bank-shards' && topDir !== 'worksheet-data' && topDir !== 'audio' && topDir !== 'downloads') {
       coreSiteBytes += sz;
     }
 

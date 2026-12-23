@@ -217,7 +217,7 @@
 
     function quizArea(domain) {
       /* Navigate to the chapter that covers this domain using SM */
-      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'gmat', 'gmatdi', 'gmatvr', 'igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
+      var allViews = ['sat', 'satrw', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'gmat', 'gmatdi', 'gmatvr', 'igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio', 'ibsl', 'ibhl', 'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'precalc', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'gaten', 'olympiad', 'calculus', 'algebra', 'geo', 'alg2', 'linalg', 'mvc', 'odes', 'mathai'];
       for (var i = 0; i < allViews.length; i++) {
         var map = window.SM && window.SM.get(allViews[i]); if (!map) continue;
         for (var j = 0; j < map.topics.length; j++) {
@@ -703,7 +703,7 @@
         + '<span style="font-size:.72rem;padding:2px 7px;border-radius:99px;background:#e0e7ff;color:#3730a3;font-weight:700">' + _esc(diff) + '</span>'
         + '</div>'
         + '<div style="display:flex;gap:6px;align-items:center">'
-        + '<button type="button" class="cs-twin-hint-btn" onclick="window.CSTwinProblem.showHint(\'' + uid + '\')" id="' + uid + '-hint-btn">💡 ' + (ar ? 'تلميح (0/3)' : 'Hint (0/3)') + '</button>'
+        + '<button type="button" class="cs-twin-hint-btn cs-hint-btn cs-hint-icon-btn" onclick="window.CSTwinProblem.showHint(\'' + uid + '\')" id="' + uid + '-hint-btn" aria-expanded="false" aria-label="' + (ar ? 'تلميح' : 'Hint') + '" title="' + (ar ? 'تلميح' : 'Show hint') + '"><svg class="cs-icon cs-hint-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></button>'
         + '<button type="button" onclick="window.CSTwinProblem.next(\'' + uid + '\')" style="background:var(--panel,#fff);color:var(--ink,#0f172a);border:1px solid var(--border,#cbd5e1);border-radius:6px;padding:3px 9px;font-size:.76rem;font-weight:600;cursor:pointer">↻ ' + (ar ? 'مسألة أخرى' : 'Another') + '</button>'
         + '<button type="button" onclick="window.CSTwinProblem.close(\'' + uid + '\')" aria-label="Close" style="background:none;border:none;font-size:1rem;cursor:pointer;color:var(--muted,#64748b);padding:0 4px">✕</button>'
         + '</div></div>'
@@ -773,13 +773,16 @@
       var hBtn = document.getElementById(uid + '-hint-btn');
       if (!hBox) return;
       hBox.style.display = 'block';
-      var tier = st.hintIdx + 1;
       var item = document.createElement('div');
       item.className = 'cs-twin-hint-item';
-      item.innerHTML = '<strong>' + (ar ? 'تلميح ' : 'Hint ') + tier + ':</strong> ' + _fmtMath(st.hints[st.hintIdx]);
+      item.innerHTML = _fmtMath(st.hints[st.hintIdx]);
       hBox.appendChild(item);
       st.hintIdx++;
-      if (hBtn) hBtn.textContent = '💡 ' + (ar ? 'تلميح (' : 'Hint (') + st.hintIdx + '/' + st.hints.length + ')';
+      if (hBtn) {
+        hBtn.setAttribute('aria-expanded', 'true');
+        hBtn.classList.add('is-open');
+        if (st.hintIdx >= st.hints.length) hBtn.setAttribute('data-hints-done', '1');
+      }
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([item]).catch(function () { });
     }
 

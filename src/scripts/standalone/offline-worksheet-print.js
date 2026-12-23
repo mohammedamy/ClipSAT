@@ -300,7 +300,8 @@
     }
 
     toggleBtn.onclick = function () { showKey = !showKey; redraw(); };
-    printBtn.style.display = _isTv() ? 'none' : '';
+    var isPrintHidden = _isTv() || document.documentElement.classList.contains('device-mobile') || (typeof window !== 'undefined' && window.innerWidth <= 767 && !document.documentElement.classList.contains('device-tablet'));
+    printBtn.style.display = isPrintHidden ? 'none' : '';
     printBtn.onclick = function () {
       _triggerNativeOrBrowserPrint(docTitle, _buildPrintableDoc(docTitle, bodyEl.innerHTML, dir));
     };
@@ -334,6 +335,12 @@
         ov.removeAttribute('inert');
         ov.classList.add('show');
       });
+      return false;
+    }
+
+    var mSatrw = url.match(/clipsat-satrw-all-(easy|medium|hard)-/i);
+    if (mSatrw && typeof window.openSatrwBankCBT === 'function') {
+      window.openSatrwBankCBT(mSatrw[1].toLowerCase());
       return false;
     }
 

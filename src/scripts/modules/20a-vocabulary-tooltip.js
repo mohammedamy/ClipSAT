@@ -594,6 +594,82 @@
     }
   };
 
+  var APUSH_VOCAB = {
+      'columbian exchange': {
+        en: 'Post-1492 transatlantic biological transfer of crops (maize, potatoes), livestock (horses, cattle), and Old World pathogens (smallpox) between the Americas and Afro-Eurasia.',
+        ar: 'التبادل الكولومبي (Columbian Exchange)',
+        arDef: 'التبادل البيولوجي عبر الأطلسي بعد 1492 للمحاصيل والماشية والأوبئة بين الأمريكتين والعالم القديم.',
+        domain: 'history'
+      },
+      'encomienda': {
+        en: 'Spanish colonial labor grant entitling conquistadors to coerce Indigenous tribute and mine/farm work in exchange for nominal Catholic instruction.',
+        ar: 'نظام الإنكوميندا (Encomienda)',
+        arDef: 'منحة إسبانية استعمارية تفرض السخرة والجزية على السكان الأصليين مقابل التنصير الاسمي.',
+        domain: 'history'
+      },
+      'salutary neglect': {
+        en: 'Unofficial pre-1763 British policy of lax Navigation Act enforcement that nurtured colonial legislative self-government before post-Seven Years’ War taxes ended it.',
+        ar: 'الإهمال الحميد (Salutary Neglect)',
+        arDef: 'سياسة بريطانية غير رسمية قبل 1763 تراخت في تطبيق قوانين الملاحة فسمحت بنمو الحكم الذاتي للمستعمرات.',
+        domain: 'history'
+      },
+      'judicial review': {
+        en: 'Constitutional authority established in Marbury v. Madison (1803) empowering the U.S. Supreme Court to strike down laws violating the Constitution.',
+        ar: 'المراجعة القضائية (Judicial Review)',
+        arDef: 'سلطة المحكمة العليا الأمريكية التي أرستها قضية ماربوري ضد ماديسون (1803) لإبطال القوانين المخالفة للدستور.',
+        domain: 'history'
+      },
+      'manifest destiny': {
+        en: '1840s expansionist ideology claiming the United States was destined to stretch to the Pacific, intensifying sectional conflict over slavery in newly acquired territories.',
+        ar: 'القدر المتجلي (Manifest Destiny)',
+        arDef: 'عقيدة توسعية في أربعينيات القرن التاسع عشر بررت الامتداد للمحيط الهادئ وأشعلت الصراع حول الرق غرباً.',
+        domain: 'history'
+      },
+      'popular sovereignty': {
+        en: 'Antebellum doctrine (championed by Stephen Douglas in 1854) letting territorial voters decide slavery’s legality, sparking violent conflict in Bleeding Kansas.',
+        ar: 'السيادة الشعبية (Popular Sovereignty)',
+        arDef: 'مبدأ ترك مسألة السماح بالرق أو حظره لتصويت سكان الإقليم، ما فجّر أحداث كانساس الدامية عام 1854.',
+        domain: 'history'
+      },
+      'sharecropping': {
+        en: 'Post-Civil War Southern agricultural system where freedpeople and poor whites farmed rented plots for a crop share, often trapped in perpetual crop-lien debt.',
+        ar: 'المزارعة بالمحاصصة (Sharecropping)',
+        arDef: 'نظام زراعي جنوبي بعد الحرب الأهلية عمل فيه المحررون مقابل حصة من المحصول، ما أبقاهم في دائرة الديون.',
+        domain: 'history'
+      },
+      'vertical integration': {
+        en: 'Industrial strategy (pioneered by Andrew Carnegie in steel) of owning every supply-chain stage from raw mines and railroads to finishing mills.',
+        ar: 'التكامل الرأسي (Vertical Integration)',
+        arDef: 'استراتيجية صناعية طبّقها كارنيغي بامتلاك جميع مراحل الإنتاج من المناجم والسكك حتى مصانع الصلب.',
+        domain: 'history'
+      },
+      'populism': {
+        en: '1890s agrarian protest movement (People’s Party, Omaha Platform) uniting indebted Western and Southern farmers behind Free Silver, railroad regulation, and graduated income taxes.',
+        ar: 'الحركة الشعبوية (Populism)',
+        arDef: 'حركة احتجاجية زراعية في تسعينيات القرن التاسع عشر طالبت بسك الفضة الحر وتنظيم السكك وضريبة الدخل.',
+        domain: 'history'
+      },
+      'containment': {
+        en: 'Cold War U.S. grand strategy articulated by George Kennan (1947) aiming to halt Soviet geopolitical expansion via the Truman Doctrine, Marshall Plan, and NATO.',
+        ar: 'سياسة الاحتواء (Containment)',
+        arDef: 'الاستراتيجية الأمريكية في الحرب الباردة لوقف التوسع السوفيتي عبر مبدأ ترومان ومشروع مارشال وحلف الناتو.',
+        domain: 'history'
+      },
+      'hipp sourcing': {
+        en: 'APUSH DBQ framework analyzing a primary document’s Historical situation, Intended audience, Purpose, and Point of view to deepen historical argumentation.',
+        ar: 'تحليل المصادر HIPP',
+        arDef: 'إطار تحليل الوثائق الأولية في APUSH عبر السياق التاريخي والجمهور المستهدف والغرض ووجهة النظر.',
+        domain: 'history'
+      },
+      'reaganomics': {
+        en: '1980s supply-side economic program combining steep marginal tax cuts, federal deregulation, and elevated defense outlays to stimulate private investment.',
+        ar: 'ريغانوميكس (اقتصاد جانب العرض)',
+        arDef: 'البرنامج الاقتصادي لإدارة ريغان القائم على خفض الضرائب وتقليص القيود التنظيمية ورفع الإنفاق الدفاعي.',
+        domain: 'history'
+      }
+    };
+    Object.keys(APUSH_VOCAB).forEach(function(k){ VOCAB[k] = APUSH_VOCAB[k]; });
+
   /* Sort keys longest-first so multi-word terms match before their sub-words */
   var KEYS = Object.keys(VOCAB).sort(function(a,b){ return b.length - a.length; });
   /* Build a single regex — word-boundary aware, case-insensitive */
@@ -782,7 +858,8 @@
           vectors: isAr ? 'المتجهات والمصفوفات' : 'Vectors & Matrices',
           conics: isAr ? 'القطوع والأعداد المركبة' : 'Conics & Complex',
           combinatorics: isAr ? 'التباديل والتوافيق' : 'Combinatorics',
-          englishrw: isAr ? 'القراءة والكتابة (إنجليزي)' : 'English R&W'
+          englishrw: isAr ? 'القراءة والكتابة (إنجليزي)' : 'English R&W',
+          history: isAr ? 'التاريخ الأمريكي (APUSH)' : 'U.S. History (APUSH)'
         };
         for(var oi=0;oi<sel.options.length;oi++){
           var ov=sel.options[oi];

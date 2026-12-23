@@ -106,6 +106,7 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
     apphys2: ['2027-05-12'],
     apphyscm:['2027-05-13'],
     apphyscem:['2027-05-14'],
+    apush:   ['2027-05-07'],
     // ── Cambridge International & Pearson Edexcel (Oct/Nov session & next May/Jun)
     igcse:   ['2026-10-28','2027-05-05','2027-11-03'],
     igcsebio:['2026-10-28','2027-05-05','2027-11-03'],
@@ -154,7 +155,7 @@ if(!window.STANDALONE_ANDROID && 'serviceWorker' in navigator){
   /* Label shown beside the number */
   var LABEL = {
     sat:'Digital SAT', satrw:'SAT Reading & Writing', act:'ACT', acter:'ACT English & Reading', act2:'ACT Subject', act2l2:'ACT Math 2', act2phys:'ACT 2 Physics', act2chem:'ACT 2 Chemistry', act2bio:'ACT 2 Biology', gmat:'GMAT Focus QR', gmatdi:'GMAT Focus DI', gmatvr:'GMAT Focus VR',
-    apab:'AP Calc AB', apbc:'AP Calc BC', appc:'AP Precalc', apstats:'AP Stats', apchem:'AP Chem', apbio:'AP Bio', apphys1:'AP Phys 1', apphys2:'AP Phys 2', apphyscm:'AP Phys C: Mech', apphyscem:'AP Phys C: E&M',
+    apab:'AP Calc AB', apbc:'AP Calc BC', appc:'AP Precalc', apstats:'AP Stats', apchem:'AP Chem', apbio:'AP Bio', apphys1:'AP Phys 1', apphys2:'AP Phys 2', apphyscm:'AP Phys C: Mech', apphyscem:'AP Phys C: E&M', apush:'AP U.S. History',
     igcse:'Cambridge IGCSE', igcsebio:'Cambridge IGCSE Bio 0610', asbio:'Cambridge AS Bio 9700', a2bio:'Cambridge A2 Bio 9700', edexcel:'Edexcel 4MA1', addmath:'Add Math 0606',
     aslevel:'AS Level', a2level:'A2 Level',
     ibsl:'IB May/Nov', ibhl:'IB May/Nov',

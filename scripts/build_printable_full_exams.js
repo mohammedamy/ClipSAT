@@ -469,6 +469,25 @@ function renderOfficialFormulaSheet(trackId, spec, langMode) {
       </div>`, 'en');
   }
 
+  if (trackId === 'apush') {
+    const items = langMode === 'ar' ? [
+      '<strong>١. الفترات ١–٥ (1491–1877):</strong> أمريكا الأصلية والتبادل الكولومبي · المستعمرات البريطانية · الثورة ودستور ١٧٨٧ · ثورة السوق وديمقراطية جاكسون · الحرب الأهلية والتعديلات ١٣–١٥.',
+      '<strong>٢. الفترات ٦–٩ (1865–الحاضر):</strong> العصر المذهب والشعبوية · التقدمية والصفقة الجديدة والحربان العالميتان · الحرب الباردة والحقوق المدنية · صعود المحافظين والعولمة.',
+      '<strong>٣. تحليل المصادر HIPP:</strong> السياق التاريخي (H) · الجمهور المستهدف (I) · الغرض (P) · وجهة النظر (P) مع ربط مباشر بالأطروحة.',
+      '<strong>٤. معايير التصحيح (بدون آلة حاسبة):</strong> SAQ (٣ نقاط بمنهجية ACE) · DBQ (٧ نقاط: أطروحة ١، سياق ١، أدلة الوثائق ٢، دليل خارجي ١، HIPP ١، تعقيد ١) · LEQ (٦ نقاط).',
+    ] : [
+      '<strong>1. Periods 1–5 (1491–1877):</strong> Indigenous Americas & Columbian Exchange · Colonial Regions · Revolution & 1787 Constitution · Market Revolution & Reform · Civil War & Reconstruction (13th–15th).',
+      '<strong>2. Periods 6–9 (1865–Present):</strong> Gilded Age & Populism · Progressivism, New Deal & World Wars · Cold War Containment & Civil Rights (1964/1965) · Conservative Shift & Globalization.',
+      '<strong>3. HIPP Primary-Source Sourcing:</strong> Historical situation · Intended audience · Purpose · Point of view — explain HOW sourcing shapes the author’s claim.',
+      '<strong>4. College Board Rubrics (No Calculator):</strong> SAQ (3 pts, ACE) · DBQ (7 pts: Thesis 1, Context 1, Docs 2, Outside Evidence 1, HIPP 1, Complexity 1) · LEQ (6 pts).',
+    ];
+    return formatMarkdownAndMath(`
+      <div class="fep-ref-sheet qiyas-formula-sheet" dir="${langMode === 'ar' ? 'rtl' : 'ltr'}">
+        <div class="fep-ref-title">${langMode === 'ar' ? '📘 مرجع تاريخ الولايات المتحدة AP® (الفترات التسع وتحليل HIPP · بدون آلة حاسبة)' : '📘 AP® U.S. History (APUSH) — Chronology, HIPP & Rubric Reference (No Calculator)'}</div>
+        <div class="fep-ref-grid">${items.map(c => `<div class="fep-ref-card">${c}</div>`).join('')}</div>
+      </div>`);
+  }
+
   if (['tahphys', 'tahchem', 'tahbio', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)) {
     const _baseSci = /phys/.test(trackId) ? 'tahphys' : (/chem/.test(trackId) ? 'tahchem' : 'tahbio');
     const CARDS = {
@@ -1031,7 +1050,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2084,7 +2103,7 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
+        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
           `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^(ap(chem|bio|phys)|igcsebio|asbio|a2bio)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة العلمية المعتمدة مع ورقة القوانين الرسمية.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
@@ -2710,6 +2729,14 @@ const EXAM_CATALOG = [
       { specKey: 'apphyscem', slug: 'apphyscem-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — فيزياء AP C الكهرباء والمغناطيسية (٤٠ اختيارياً + ٤ مقالية · ٣ ساعات)', shortTitle: 'اختبار فيزياء AP C الكهرباء والمغناطيسية — الكامل' }
     ]
   },
+  {
+    trackId: 'apush',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'apush', slug: 'apush-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — AP U.S. History (55 MCQ + 3 SAQ + 1 DBQ + 1 LEQ · 3 hr 15 min · No Calc)', shortTitle: 'AP U.S. History — Full Practice Exam' },
+      { specKey: 'apush', slug: 'apush-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — تاريخ الولايات المتحدة AP (55 اختياراً + 3 SAQ + DBQ + LEQ · ٣ س ١٥ د)', shortTitle: 'اختبار تاريخ الولايات المتحدة AP — الاختبار الكامل' }
+    ]
+  },
 
   // ── IGCSE 0580 (Core & Extended) + Edexcel IGCSE Showcase (Every Paper — 10 Full Exams per paper) ──
   {
@@ -3226,7 +3253,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

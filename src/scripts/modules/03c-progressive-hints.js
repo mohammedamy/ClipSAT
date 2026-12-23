@@ -193,10 +193,14 @@
         + '</div>';
     }).join('');
 
+    var hintLabel = isAr ? 'تلميح' : 'Hint';
+    var hintTitle = isAr ? 'اضغط لإظهار سطر تلميح جديد' : 'Click to reveal one hint line';
+    var bulbSvg = '<svg class="cs-icon cs-hint-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>';
+
     return '<div class="cs-hint-wrap no-print"' + idAttr + ' data-hint-step="0">'
       + '<div class="cs-hint-bar">'
-      + '<button type="button" class="cs-hint-btn" onclick="window.CSHintEngine.revealNext(this)" title="' + (isAr ? 'اضغط لإظهار سطر تلميح جديد' : 'Click to reveal one hint line') + '">'
-      + '<span class="cs-hint-ico" aria-hidden="true">💡</span><span class="cs-hint-btn-lbl">' + (isAr ? 'تلميح' : 'Hint') + '</span>'
+      + '<button type="button" class="cs-hint-btn cs-hint-icon-btn" onclick="window.CSHintEngine.revealNext(this)" aria-expanded="false" aria-label="' + hintLabel + '" title="' + hintTitle + '">'
+      + bulbSvg
       + '</button>'
       + voiceBtn
       + flagBtnHtml
@@ -229,8 +233,9 @@
     btn.setAttribute('aria-expanded', 'true');
 
     /* Mark parent question card as having used hints (feeds Adaptive Mistake Deck SRS grading) */
-    var qCard = wrap.closest('.cq-item, .bank-problem, .m-deck-card, #pq-overlay');
+    var qCard = wrap.closest('.problem, .cq-item, .bank-problem, .m-deck-card, #pq-overlay');
     if(qCard) qCard.setAttribute('data-hints-used', String(nextStep));
+    btn.classList.toggle('is-open', nextStep > 0);
 
     if(targetTier && typeof window.CSRenderMathIn === 'function'){
       window.CSRenderMathIn(targetTier);

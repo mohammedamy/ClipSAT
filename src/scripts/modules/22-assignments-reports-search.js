@@ -79,6 +79,7 @@ var VIEW_META = {
   apphys2:{label:'AP Physics 2',board:'College Board'},
   apphyscm:{label:'AP Physics C: Mechanics',board:'College Board'},
   apphyscem:{label:'AP Physics C: E&M',board:'College Board'},
+  apush:{label:'AP U.S. History',board:'College Board'},
   olympiad:{label:'Olympiad Math (NSMO & KAUST)',board:'Olympiad · NSMO · KAUST'}
 };
 window.CSViewMeta = window.VIEW_META = VIEW_META;
@@ -441,7 +442,7 @@ function _ensureSearchIndex(){
   if(_searchIdxPromise) return _searchIdxPromise;
   _searchIdxPromise=new Promise(function(resolve){
     var s=document.createElement('script');
-    s.src='/js/search-index.js?v=20261223d';
+    s.src='/js/search-index.js?v=20261223e';
     s.onload=function(){ if(_buildSearchIndex) _buildSearchIndex(); resolve(true); };
     s.onerror=function(){ _searchIdxPromise=null; resolve(false); };
     document.head.appendChild(s);
@@ -607,6 +608,72 @@ window.CSSearch = {
     });
     return results.sort(function(a,b){ return a.dist-b.dist; }).slice(0,5).map(function(x){ return x.item; });
   },
+  _isArUi:function(){
+    return (window.CLIPSAT_LOCALE === 'ar') || (document.documentElement.dir === 'rtl') || (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
+  },
+  _positionDropdown:function(res, isArUi){
+    /* Position as fixed so nav overflow:hidden can't clip it, clamped inside viewport */
+    var _inp=document.getElementById('topic-search');
+    if(_inp){
+      var _r=_inp.getBoundingClientRect();
+      var _w=Math.min(460, Math.max(300, Math.round(_r.width + 120)), Math.max(240, window.innerWidth - 24));
+      var _left=isArUi ? Math.round(_r.right - _w) : Math.round(_r.left);
+      _left=Math.max(12, Math.min(_left, window.innerWidth - _w - 12));
+      res.style.cssText='position:fixed!important;top:'+(Math.round(_r.bottom)+4)+'px;left:'+_left+'px;width:'+_w+'px;max-height:min(68vh,520px);overflow-y:auto;overscroll-behavior:contain;z-index:9999';
+    }
+    res.classList.add('open');
+  },
+  _renderEmptyOverview:function(res, isArUi){
+    var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : {};
+    var nTrk = st.tracks != null ? st.tracks : 60;
+    var nCh = st.chapters != null ? st.chapters : 547;
+    var nQ = st.questions || '91,615';
+    var nAct = st.activities || '5,474';
+    var statsHtml = isArUi
+      ? ('<strong>' + _esc(nTrk) + '</strong> مسارًا · <strong>' + _esc(nCh) + '</strong> فصلًا · <strong>' + _esc(nQ) + '</strong> سؤالًا موثقًا · <strong>' + _esc(nAct) + '</strong> نشاطًا')
+      : ('<strong>' + _esc(nTrk) + '</strong> Tracks · <strong>' + _esc(nCh) + '</strong> Chapters · <strong>' + _esc(nQ) + '</strong> Verified Questions · <strong>' + _esc(nAct) + '</strong> Activities');
+    var hintHtml = isArUi
+      ? 'اكتب حرفين على الأقل للبحث في الدروس والقوانين والقاموس، أو انتقل مباشرة:'
+      : 'Type 2+ characters to search lessons, formulas &amp; glossary, or jump directly:';
+    var quick = [
+      { id: 'sat', code: 'SAT', en: 'Digital SAT Math', ar: 'SAT الرقمي — رياضيات', subEn: '11 chapters · Desmos & SPR', subAr: '11 فصلًا · Desmos ومسائل حرة' },
+      { id: 'satrw', code: 'SAT-RW', en: 'Digital SAT Reading & Writing', ar: 'SAT الرقمي — قراءة وكتابة', subEn: '8 chapters · Easy / Medium / Hard CBT', subAr: '8 فصول · اختبارات CBT متدرجة' },
+      { id: 'qudrat', code: 'QUDRAT', en: 'GAT Qudrat (Quantitative)', ar: 'القدرات العامة (كمي)', subEn: '9 chapters · 7 Books & 40s/Q CBT', subAr: '9 فصول · 7 كتب وسباقات 40 ث/سؤال' },
+      { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili Math', ar: 'التحصيلي — رياضيات', subEn: '10 chapters · 4 Parts & 25-Min Sprint', subAr: '10 فصول · 4 أجزاء وسباق 25 دقيقة' },
+      { id: 'apush', code: 'APUSH', en: 'AP U.S. History', ar: 'تاريخ الولايات المتحدة AP', subEn: '9 periods (1491–Present) · SAQ/DBQ/LEQ', subAr: '9 فترات تاريخية (1491–الحاضر)' },
+      { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580', subEn: '10 chapters · Core & Extended P1–P4', subAr: '10 فصول · الأساسي والممتد P1–P4' },
+      { id: 'calculus', code: 'CALC', en: 'Calculus', ar: 'التفاضل والتكامل', subEn: '16 chapters · Interactive Explorers', subAr: '16 فصلًا · مستكشفات تفاعلية' }
+    ];
+    res.innerHTML = ''
+      + '<div class="ts-stats-hdr">'
+      +   '<div class="ts-stats-line">' + statsHtml + '</div>'
+      +   '<div class="ts-stats-sub">' + hintHtml + '</div>'
+      + '</div>'
+      + quick.map(function(q){
+          return '<div class="ts-item" onclick="window.CSSearch.go(\'' + q.id + '\',\'\',\'/' + q.id + '/\')" role="option" tabindex="0">'
+            + '<span class="ts-item-title"><span class="ts-item-tag">' + _esc(q.code) + '</span>' + _esc(isArUi ? q.ar : q.en) + '</span>'
+            + '<span class="ts-item-meta">' + _esc(isArUi ? q.subAr : q.subEn) + '</span>'
+            + '</div>';
+        }).join('');
+    this._positionDropdown(res, isArUi);
+  },
+  onFocus:function(val){
+    var self=this;
+    if(!window.SEARCH_CHAPTER_INDEX || !window.SEARCH_CHAPTER_INDEX.length){
+      _ensureSearchIndex().then(function(ok){
+        var inp=document.getElementById('topic-search');
+        if(ok&&inp&&inp.value.trim().length>=2) self.onInput(inp.value);
+      });
+    }
+    var trimmed = (val || '').trim();
+    if (trimmed.length >= 2) {
+      this.onInput(val);
+      return;
+    }
+    this._active = -1;
+    var res = document.getElementById('topic-search-results'); if (!res) return;
+    this._renderEmptyOverview(res, this._isArUi());
+  },
   onInput:function(val){
     var self=this;
     if(!window.SEARCH_CHAPTER_INDEX || !window.SEARCH_CHAPTER_INDEX.length){
@@ -618,10 +685,18 @@ window.CSSearch = {
     this._active=-1;
     this._q = this._norm((val||'').trim());
     var res = document.getElementById('topic-search-results'); if (!res) return;
-    if (!this._q || this._q.length < 2) { this.close(); return; }
+    var isArUi = this._isArUi();
+    if (!this._q || this._q.length < 2) {
+      var inpEl = document.getElementById('topic-search');
+      if (inpEl && document.activeElement === inpEl) {
+        this._renderEmptyOverview(res, isArUi);
+      } else {
+        this.close();
+      }
+      return;
+    }
     var out = this.search(val, 40);
     var matches = out.items, total = out.total, fuzzy = out.fuzzy;
-    var isArUi = (window.CLIPSAT_LOCALE === 'ar') || (document.documentElement.dir === 'rtl') || (window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar');
     if (!matches.length) {
       res.innerHTML = '<div class="ts-item"><span class="ts-item-title" style="color:var(--text-3)">' + (isArUi ? 'لا توجد نتائج — جرّب مصطلحاً آخر' : 'No results — try another term') + '</span></div>';
     } else {
@@ -639,16 +714,7 @@ window.CSSearch = {
           '<span class="ts-item-meta">'+_esc(subLbl)+'</span></div>';
       }).join('');
     }
-    /* Position as fixed so nav overflow:hidden can't clip it, clamped inside viewport */
-    var _inp=document.getElementById('topic-search');
-    if(_inp){
-      var _r=_inp.getBoundingClientRect();
-      var _w=Math.min(460, Math.max(280, Math.round(_r.width + 120)), Math.max(240, window.innerWidth - 24));
-      var _left=isArUi ? Math.round(_r.right - _w) : Math.round(_r.left);
-      _left=Math.max(12, Math.min(_left, window.innerWidth - _w - 12));
-      res.style.cssText='position:fixed!important;top:'+(Math.round(_r.bottom)+4)+'px;left:'+_left+'px;width:'+_w+'px;max-height:min(68vh,520px);overflow-y:auto;overscroll-behavior:contain;z-index:9999';
-    }
-    res.classList.add('open');
+    this._positionDropdown(res, isArUi);
   },
   onKey:function(e){
     if(e.key==='Escape'){this.close();var inp=document.getElementById('topic-search');if(inp)inp.blur();return;}

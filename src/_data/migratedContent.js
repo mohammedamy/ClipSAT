@@ -6,23 +6,26 @@
 
 const fs = require('fs');
 const path = require('path');
+const { isStandaloneAndroidBuild, shouldIncludeTrackInCurrentBuild } = require('./webOnlyTracks');
 
 class MigratedContentStore {}
 
-let _cachedStore = null;
+const _cachedStores = { web: null, android: null };
 
 module.exports = function () {
-  if (_cachedStore) return _cachedStore;
+  const mode = isStandaloneAndroidBuild() ? 'android' : 'web';
+  if (_cachedStores[mode]) return _cachedStores[mode];
 
   const contentRoot = path.join(__dirname, '..', '..', 'content');
   const store = new MigratedContentStore();
   if (!fs.existsSync(contentRoot)) {
-    _cachedStore = store;
+    _cachedStores[mode] = store;
     return store;
   }
 
   const trackDirs = fs.readdirSync(contentRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
   for (const track of trackDirs) {
+    if (!shouldIncludeTrackInCurrentBuild(track.name)) continue;
     const dir = path.join(contentRoot, track.name);
     const metaPath = path.join(dir, '_meta.json');
     if (!fs.existsSync(metaPath)) continue;
@@ -46,6 +49,6 @@ module.exports = function () {
     store[track.name] = { meta, chapters, chaptersById, practiceSet };
   }
 
-  _cachedStore = store;
+  _cachedStores[mode] = store;
   return store;
 };
