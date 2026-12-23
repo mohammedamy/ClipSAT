@@ -1441,7 +1441,22 @@
     }
   };
 
+  function _syncCBTViewportHeight() {
+    var ov = document.getElementById('mock-exam-overlay');
+    if (!ov || !ov.classList.contains('show')) return;
+    var ih = window.innerHeight || 0;
+    var vvh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : ih;
+    var h = Math.round(vvh > 120 && ih > 120 ? Math.min(ih, vvh) : (ih || vvh));
+    if (h > 120) {
+      ov.style.setProperty('--cbt-vh', h + 'px');
+    } else {
+      ov.style.removeProperty('--cbt-vh');
+    }
+    ov.scrollTop = 0;
+  }
+
   function _fitAndroidCBTQuestion() {
+    _syncCBTViewportHeight();
     var overlay = document.getElementById('mock-exam-overlay');
     var body = document.getElementById('mock-exam-body');
     if (!overlay || !body || !overlay.classList.contains('show') || !overlay.classList.contains('cbt-active-q')) return;
@@ -1645,7 +1660,16 @@
     var csBody = window.getComputedStyle ? window.getComputedStyle(body) : null;
     var padY = csBody ? ((parseFloat(csBody.paddingTop) || 0) + (parseFloat(csBody.paddingBottom) || 0)) : 16;
     var padX = csBody ? ((parseFloat(csBody.paddingLeft) || 0) + (parseFloat(csBody.paddingRight) || 0)) : 16;
-    var targetH = Math.max(100, body.clientHeight - padY - 6);
+    var topBarsH = 0;
+    for (var bi = 0; bi < body.children.length; bi++) {
+      var ch = body.children[bi];
+      if (ch === card || (ch.classList && ch.classList.contains('cbt-hidden'))) continue;
+      var chCs = window.getComputedStyle ? window.getComputedStyle(ch) : null;
+      if (chCs && chCs.display === 'none') continue;
+      var chMb = chCs ? ((parseFloat(chCs.marginTop) || 0) + (parseFloat(chCs.marginBottom) || 0)) : 0;
+      topBarsH += (ch.offsetHeight || 0) + chMb;
+    }
+    var targetH = Math.max(100, body.clientHeight - padY - topBarsH - 8);
     var targetW = Math.max(180, body.clientWidth - padX - 6);
     var natH = Math.max(card.scrollHeight || 0, card.offsetHeight || 0);
     var natW = Math.max(card.scrollWidth || 0, card.offsetWidth || 0);
@@ -1701,23 +1725,30 @@
         }
       });
     }
-    // Re-fit after async KaTeX typesetting and diagram/image loads settle (tracked & canceled on exit)
-    [120, 320, 750, 1400].forEach(function (ms) {
+    // Re-fit after async KaTeX typesetting, diagram/image loads, and macOS Fullscreen Space animation (~650ms) settle
+    [120, 320, 750, 950, 1400].forEach(function (ms) {
       _cbtFitTimers.push(setTimeout(function () { _fitAndroidCBTQuestion(); }, ms));
     });
     if (!_cbtFitResizeBound) {
       _cbtFitResizeBound = true;
-      var _onWinResize = function () { _scheduleAndroidCBTFit(); };
+      var _onWinResize = function () { _syncCBTViewportHeight(); _scheduleAndroidCBTFit(); };
       window.addEventListener('resize', _onWinResize);
+      if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+        window.visualViewport.addEventListener('resize', _onWinResize);
+      }
       window.addEventListener('orientationchange', function () {
-        _cbtFitTimers.push(setTimeout(_scheduleAndroidCBTFit, 120));
+        _cbtFitTimers.push(setTimeout(function () { _syncCBTViewportHeight(); _scheduleAndroidCBTFit(); }, 120));
       });
       document.addEventListener('fullscreenchange', function () {
+        _syncCBTViewportHeight();
         _syncFullscreenBtn();
+        _updateFooterNav();
         _scheduleAndroidCBTFit();
       });
       document.addEventListener('webkitfullscreenchange', function () {
+        _syncCBTViewportHeight();
         _syncFullscreenBtn();
+        _updateFooterNav();
         _scheduleAndroidCBTFit();
       });
       document.addEventListener('click', function (ev) {
@@ -1878,6 +1909,9 @@
 
   function _toggleViewMode() {
     _viewMode = (_viewMode === 'cbt' ? 'all' : 'cbt');
+    var ovMode = document.getElementById('mock-exam-overlay');
+    if (ovMode) ovMode.classList.toggle('cbt-active-q', _viewMode === 'cbt');
+    _syncCBTViewportHeight();
     if (_paper && _paper.isSatBank && _viewMode === 'all') {
       var body = document.getElementById('mock-exam-body');
       if (body) {
@@ -1924,7 +1958,7 @@
     try {
       var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
       if (!fsEl) {
-        if (hadPseudo) { _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
+        if (hadPseudo) { _syncCBTViewportHeight(); _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
         return hadPseudo;
       }
       var ex = document.exitFullscreen || document.webkitExitFullscreen;
@@ -1932,9 +1966,11 @@
         var res = ex.call(document);
         if (res && typeof res.catch === 'function') res.catch(function () {});
       }
+      _syncCBTViewportHeight();
       _syncFullscreenBtn();
       return true;
     } catch (_fsE) {
+      _syncCBTViewportHeight();
       _syncFullscreenBtn();
       return hadPseudo;
     }
@@ -1952,6 +1988,7 @@
     var fallbackPseudo = function () {
       if (ov) {
         ov.classList.add('cbt-pseudo-fs');
+        _syncCBTViewportHeight();
         _syncFullscreenBtn();
         _scheduleAndroidCBTFit();
       }
@@ -1963,13 +2000,14 @@
         var res = req.call(target);
         if (res && typeof res.then === 'function') {
           res.then(function () {
+            _syncCBTViewportHeight();
             _syncFullscreenBtn();
             _scheduleAndroidCBTFit();
           }).catch(fallbackPseudo);
         } else {
           setTimeout(function () {
             if (!document.fullscreenElement && !document.webkitFullscreenElement) fallbackPseudo();
-            else { _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
+            else { _syncCBTViewportHeight(); _syncFullscreenBtn(); _scheduleAndroidCBTFit(); }
           }, 80);
         }
       } else {
@@ -2748,6 +2786,7 @@
     }
     document.body.classList.add('cbt-open');
     _setAndroidCBTMode('active');
+    _syncCBTViewportHeight();
     var cp = document.getElementById('chatPanel');
     if(cp){
       cp.classList.remove('open');
@@ -6081,7 +6120,8 @@
       if (document.activeElement && overlay.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
         try { document.activeElement.blur(); } catch (_b0) {}
       }
-      overlay.classList.remove('show', 'cbt-body-scroll', 'cbt-active-q', 'cbt-review-mode', 'cbt-results-mode');
+      overlay.classList.remove('show', 'cbt-body-scroll', 'cbt-active-q', 'cbt-review-mode', 'cbt-results-mode', 'cbt-pseudo-fs');
+      overlay.style.removeProperty('--cbt-vh');
       overlay.style.display = '';
       overlay.inert = true;
       overlay.setAttribute('aria-hidden', 'true');

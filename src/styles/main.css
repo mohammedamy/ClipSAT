@@ -11216,13 +11216,14 @@ body.dark .ch-note-area {
 #mock-exam-overlay {
   display: none;
   position: fixed;
+  inset: 0;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   width: 100%;
-  height: 100%;
-  height: 100dvh;
+  height: var(--cbt-vh, 100%);
+  max-height: var(--cbt-vh, 100%);
   overscroll-behavior: contain;
   background-color: #1c063b;
   background-image:
@@ -11586,6 +11587,9 @@ body.dark .ch-note-area {
 }
 
 #mock-exam-footer {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 100%;
   padding: 8px 18px max(8px, env(safe-area-inset-bottom));
   border-top: 1px solid rgba(216, 180, 254, .22);
   display: flex;
@@ -11594,7 +11598,7 @@ body.dark .ch-note-area {
   background: linear-gradient(90deg, rgba(20, 5, 44, .96) 0%, rgba(36, 10, 76, .96) 50%, rgba(20, 5, 44, .96) 100%);
   position: sticky;
   bottom: 0;
-  z-index: 3;
+  z-index: 20;
   box-sizing: border-box;
   box-shadow: 0 -8px 24px rgba(7, 2, 20, .4)
 }
@@ -12616,22 +12620,24 @@ body.dark .ch-note-area {
   overflow: hidden !important;
   overflow-x: hidden !important;
   overflow-y: hidden !important;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: var(--cbt-vh, 100%);
+  max-height: var(--cbt-vh, 100%);
 }
 
 #mock-exam-overlay.cbt-pseudo-fs {
   position: fixed !important;
   inset: 0 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
+  width: 100% !important;
+  height: var(--cbt-vh, 100%) !important;
+  max-height: var(--cbt-vh, 100%) !important;
   z-index: 97000 !important;
 }
 
 #mock-exam-overlay.show.cbt-active-q #mock-exam-body {
   flex: 1 1 0;
   min-height: 0;
+  position: relative;
+  z-index: 1;
   overflow: hidden !important;
   overflow-x: hidden !important;
   overflow-y: hidden !important;
@@ -12640,6 +12646,16 @@ body.dark .ch-note-area {
   flex-direction: column;
   align-items: center;
   justify-content: center
+}
+
+#mock-exam-overlay.show.cbt-active-q #mock-exam-body:has(> #cs-sat-bank-bar) {
+  justify-content: flex-start
+}
+
+#mock-exam-overlay.show.cbt-active-q #cs-sat-bank-bar {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 100%
 }
 
 #mock-exam-overlay.cbt-active-q .mock-q {
@@ -31144,9 +31160,8 @@ html.ix-arena-open .cookie-consent-bar {
   inset: 0;
   z-index: 10050;
   flex-direction: column;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: 100%;
+  height: 100%;
   overflow: hidden !important;
   background: radial-gradient(circle at 18% 10%, #0b4f4a 0%, #052c30 50%, #031a21 100%);
   color: #f0fdfa;

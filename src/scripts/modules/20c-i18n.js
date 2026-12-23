@@ -336,7 +336,7 @@
       if(_pending[loc]) return _pending[loc];
       _pending[loc] = new Promise(function(resolve){
         var s = document.createElement('script');
-        s.src = '/js/i18n-' + loc + '.js?v=20261223e';
+        s.src = '/js/i18n-' + loc + '.js?v=20261223f';
         s.onload = function(){ resolve(); };
         s.onerror = function(){ _pending[loc] = null; resolve(); }; // stay in English text; a later toggle retries
         document.head.appendChild(s);
