@@ -89,6 +89,10 @@ def norm_stem(s: str) -> str:
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
+def raw_stem(s: str) -> str:
+    return re.sub(r"\s+", " ", str(s or "").strip())
+
+
 def strip_wrappers(text: str, track: str) -> str:
     out = str(text or "").strip()
     out = LEAD_MID_RE.sub("", out)
@@ -114,6 +118,23 @@ def clean_track(track: str, dry_run: bool = False) -> dict:
         ns = norm_stem(q.get("text", ""))
         norm_counts[ns] = norm_counts.get(ns, 0) + 1
 
+    other_norm_stems: set[str] = set()
+    other_raw_stems: set[str] = set()
+    for other_fp in glob.glob(os.path.join(BANK_DIR, "*.json")):
+        if os.path.abspath(other_fp) == os.path.abspath(fp):
+            continue
+        try:
+            other_pool = json.load(open(other_fp, encoding="utf-8")).get("pool") or []
+        except Exception:
+            continue
+        for oq in other_pool:
+            ot = oq.get("text", "")
+            if ot:
+                other_norm_stems.add(norm_stem(ot))
+                rs = raw_stem(ot)
+                if len(rs) > 25:
+                    other_raw_stems.add(rs)
+
     modified = 0
     flagged_dups = []
     rolled_back = 0
@@ -125,8 +146,11 @@ def clean_track(track: str, dry_run: bool = False) -> dict:
             continue
         old_ns = norm_stem(orig_text)
         new_ns = norm_stem(cand)
-        if new_ns != old_ns and norm_counts.get(new_ns, 0) > 0:
-            # Unwrapping would create a duplicate stem — flag for GPU REPLACE
+        new_rs = raw_stem(cand)
+        if (new_ns != old_ns and norm_counts.get(new_ns, 0) > 0) or (
+            len(new_rs) > 25 and (new_rs in other_raw_stems or new_ns in other_norm_stems)
+        ):
+            # Unwrapping would create an intra-bank or cross-bank duplicate stem — flag for GPU REPLACE
             flagged_dups.append(q.get("id"))
             continue
 
