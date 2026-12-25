@@ -41456,26 +41456,26 @@
       "type": "mcq",
       "domain": "Vector Fields & Line Integrals",
       "difficulty": "hard",
-      "text": "Per design documentation, work through this prompt: Evaluate \\( \\int_C\\mathbf F\\cdot d\\mathbf r \\) for \\( \\mathbf F=\\langle x^{2}, y^{2} \\rangle \\) along the parabola \\( y = x^{2} \\) from \\( \\left( 0, \\  0\\right) \\) to \\( \\left( 1, \\  1\\right) \\). Apply exact identities rather than estimation.",
+      "text": "Evaluate \\( \\int_C \\mathbf{F} \\cdot d\\mathbf{r} \\) for \\( \\mathbf{F} = \\langle 2x^2, y^3 \\rangle \\) along the parabola \\( y = x^2 \\) from \\( (0, 0) \\) to \\( (1, 1) \\).",
       "topic_id": "mvc-vector-fields",
       "subskill_id": "mvc-vector-fields-3",
       "educational_aim": "Demonstrate mastery of Vector Fields & Line Integrals through structured analytical problem solving (MVC).",
       "exam_archetype": "Vector Fields & Line Integrals — Synthesis & Complex Application",
       "choices": [
-        "\\( \\frac{5}{3} \\)",
-        "\\( \\frac{2}{3} \\)",
-        "\\( - \\frac{2}{3} \\)",
-        "\\( \\frac{4}{3} \\)"
+        "\\( \\frac{7}{12} \\)",
+        "\\( \\frac{11}{12} \\)",
+        "\\( -\\frac{11}{12} \\)",
+        "\\( \\frac{5}{6} \\)"
       ],
       "answer": 1,
-      "sol": "Substitute the parametrization: \\( \\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)=2 t^{5} + t^{2} \\). Integrating over \\( [0,1] \\) gives \\( \\frac{2}{3} \\).",
+      "sol": "Parametrize by \\( \\mathbf{r}(t) = \\langle t, t^2 \\rangle \\) for \\( 0 \\le t \\le 1 \\), so \\( \\mathbf{r}'(t) = \\langle 1, 2t \\rangle \\). Then \\( \\mathbf{F}(\\mathbf{r}(t)) \\cdot \\mathbf{r}'(t) = 2t^2 + 2t^7 \\), and \\( \\int_0^1 (2t^2 + 2t^7)\\,dt = \\frac{2}{3} + \\frac{1}{4} = \\frac{11}{12} \\).",
       "hints": [
-        "Set up the calculation for: Substitute the parametrization.",
-        "Write out the unsimplified expression: \\(\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\). Perform the arithmetic in \\(\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\) to find the final value.",
-        "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
+        "Parametrize the parabola with \\( x = t \\) and \\( y = t^2 \\) for \\( 0 \\le t \\le 1 \\).",
+        "Compute \\( \\mathbf{F}(\\mathbf{r}(t)) \\cdot \\mathbf{r}'(t) = 2t^2 + t^6(2t) = 2t^2 + 2t^7 \\).",
+        "Integrate term by term from \\( t = 0 \\) to \\( t = 1 \\) and combine the fractions."
       ],
       "calc": false,
-      "sympy_cert": "EXPECTED = sp.sympify('2/3')",
+      "sympy_cert": "EXPECTED = sp.sympify('11/12')",
       "sympy_verified": true,
       "irt": {
         "a": 1.361,
@@ -42571,26 +42571,26 @@
       "type": "mcq",
       "domain": "Vector Fields & Line Integrals",
       "difficulty": "hard",
-      "text": "Across a comparative modeling review, observe the conditions stated: Which is a potential function for \\( \\mathbf F=\\langle 2 x y, x^{2} - 3 \\rangle \\)? Simplify rational coefficients completely.",
+      "text": "Which of the following is a potential function for the conservative vector field \\( \\mathbf{F} = \\langle 3x^2 y, x^3 - 5 \\rangle \\)?",
       "topic_id": "mvc-vector-fields",
       "subskill_id": "mvc-vector-fields-3",
       "educational_aim": "Demonstrate mastery of Vector Fields & Line Integrals through structured analytical problem solving (MVC).",
       "exam_archetype": "Vector Fields & Line Integrals — Synthesis & Complex Application",
       "choices": [
-        "\\( f=x^{2} y + x y - 3 y \\)",
-        "\\( f=x^{2} + 2 x y - 3 \\)",
-        "\\( f=2 x^{2} y - 6 y \\)",
-        "\\( f=x^{2} y - 3 y \\)"
+        "\\( f(x,y) = x^3 y + xy - 5y \\)",
+        "\\( f(x,y) = x^3 + 3x^2 y - 5 \\)",
+        "\\( f(x,y) = 3x^3 y - 10y \\)",
+        "\\( f(x,y) = x^3 y - 5y \\)"
       ],
       "answer": 3,
-      "sol": "Check \\( \\nabla f=\\mathbf F \\): \\( f_x=2 x y \\), \\( f_y=x^{2} - 3 \\).",
+      "sol": "Integrate \\( f_x = 3x^2 y \\) with respect to \\( x \\) to get \\( f(x,y) = x^3 y + g(y) \\). Differentiating with respect to \\( y \\) yields \\( f_y = x^3 + g'(y) = x^3 - 5 \\), so \\( g(y) = -5y \\) (up to a constant). Thus \\( f(x,y) = x^3 y - 5y \\).",
       "hints": [
-        "Check \\( \\nabla f=\\mathbf F \\).",
-        "Rewrite and simplify to obtain: \\(f_x=2 x y\\), \\(f_y=x^{2} - 3\\).",
-        "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
+        "A potential function satisfies \\( f_x = 3x^2 y \\) and \\( f_y = x^3 - 5 \\).",
+        "Integrate \\( 3x^2 y \\) with respect to \\( x \\), adding an arbitrary function \\( g(y) \\).",
+        "Differentiate with respect to \\( y \\) and match with \\( x^3 - 5 \\) to determine \\( g(y) \\)."
       ],
       "calc": false,
-      "educator_review_hash": "aa234c009fa499a4ba4abe3edb4374da589f5f318c2cee23426d07dce81f930a",
+      "educator_review_hash": "5ce223aefd3ecb52724c59d79ad89bd333ac560984769906f5e909a3253f527b",
       "irt": {
         "a": 1.429,
         "b": 2.04,
@@ -47459,34 +47459,33 @@
       "type": "mcq",
       "domain": "Green's Theorem",
       "difficulty": "easy",
-      "text": "Under calibrated laboratory conditions, track the stated constraints: Use Green's theorem to evaluate \\( \\oint_C - y\\,dx+x\\,dy \\), where \\( C \\) is the circle \\( x^{2} + y^{2} = 1 \\), oriented counterclockwise. Keep all given constants unchanged.",
+      "text": "Use Green's theorem to evaluate \\( \\oint_C (-2y\\,dx + 3x\\,dy) \\), where \\( C \\) is the circle \\( x^2 + y^2 = 4 \\), oriented counterclockwise.",
       "topic_id": "mvc-greens-theorem",
       "subskill_id": "mvc-greens-theorem-1",
       "educational_aim": "Demonstrate mastery of Green's Theorem through structured analytical problem solving (MVC).",
       "exam_archetype": "Green's Theorem — Direct Concept & Representation",
       "choices": [
-        "\\( 2 \\pi \\)",
-        "\\( 4 \\pi \\)",
-        "\\( \\pi \\)",
-        "\\( - 2 \\pi \\)"
+        "\\( 20\\pi \\)",
+        "\\( 10\\pi \\)",
+        "\\( 4\\pi \\)",
+        "\\( -20\\pi \\)"
       ],
       "answer": 0,
-      "sol": "\\( \\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA \\) with \\( Q_x-P_y=2 \\). In polar coordinates this equals \\( 2 \\pi \\).",
+      "sol": "By Green's theorem, \\( \\oint_C (P\\,dx + Q\\,dy) = \\iint_D (Q_x - P_y)\\,dA \\). Here \\( Q_x - P_y = 3 - (-2) = 5 \\). Over the disk of radius \\( r = 2 \\) (area \\( 4\\pi \\)), the integral equals \\( 5 \\cdot 4\\pi = 20\\pi \\).",
       "hints": [
-        "Concept & Formula (Green's Theorem): anchor your approach on the governing relation connecting \\(\\oint_C - y\\,dx+x\\,dy\\) to the requested unknown.",
-        "Equation Setup: combine \\(\\oint_C - y\\,dx+x\\,dy\\) and \\(C\\) into a single simplified equation in the unknown.",
-        "Penultimate Step: carry out the final symbolic simplification in Green's Theorem and reduce any fraction or radical to simplest exact form."
+        "Identify \\( P = -2y \\) and \\( Q = 3x \\).",
+        "Compute \\( \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} \\).",
+        "Multiply the constant curl by the area of the disk \\( x^2 + y^2 \\le 4 \\)."
       ],
       "figure": {
         "type": "circle",
-        "r": 4,
+        "r": 2,
         "center": "(0,0)",
-        "chord": true,
-        "sectorAngle": 90,
-        "label": "r = 4"
+        "chord": false,
+        "label": "r = 2"
       },
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('2*pi')",
+      "sympy_cert": "EXPECTED = sp.sympify('20*pi')",
       "sympy_verified": true,
       "irt": {
         "a": 1.225,
@@ -47877,26 +47876,26 @@
       "type": "mcq",
       "domain": "Green's Theorem",
       "difficulty": "medium",
-      "text": "Within an accredited assessment benchmark, interpret these specifications carefully: Use Green's theorem to evaluate \\( \\oint_C y^{2}\\,dx+x y\\,dy \\), where \\( C \\) is the boundary of the rectangle \\( [0,3]\\times[0,1] \\), oriented counterclockwise. Retain exact symbolic accuracy until conclusion.",
+      "text": "Use Green's theorem to evaluate \\( \\oint_C (2y^2\\,dx + 5xy\\,dy) \\), where \\( C \\) is the positively oriented boundary of the rectangle \\( [0, 2] \\times [0, 3] \\).",
       "topic_id": "mvc-greens-theorem",
       "subskill_id": "mvc-greens-theorem-2",
       "educational_aim": "Demonstrate mastery of Green's Theorem through structured analytical problem solving (MVC).",
       "exam_archetype": "Green's Theorem — Multi-Step Problem Solving",
       "choices": [
-        "\\( - \\frac{3}{2} \\)",
-        "\\( \\frac{3}{2} \\)",
-        "\\( - \\frac{3}{4} \\)",
-        "\\( -3 \\)"
+        "\\( 9 \\)",
+        "\\( 18 \\)",
+        "\\( -9 \\)",
+        "\\( \\frac{9}{2} \\)"
       ],
       "answer": 0,
-      "sol": "\\( \\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA \\) with \\( Q_x-P_y=- y \\). \\( \\int\\limits_{0}^{1}\\int\\limits_{0}^{3} \\left(- y\\right)\\, dx\\, dy \\) \\( = \\) \\( - \\frac{3}{2} \\).",
+      "sol": "With \\( P = 2y^2 \\) and \\( Q = 5xy \\), we have \\( Q_x - P_y = 5y - 4y = y \\). Integrating over the rectangle gives \\( \\int_0^3 \\int_0^2 y\\,dx\\,dy = \\int_0^3 2y\\,dy = \\left[y^2\\right]_0^3 = 9 \\).",
       "hints": [
-        "Set up the initial relation: \\( \\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA \\) with \\( Q_x-P_y=- y \\).",
-        "Start from the given mathematical expression in the prompt: \\(\\oint_C y^{2}\\,dx+x y\\,dy\\). Write out the unsimplified expression: \\(\\int\\limits_{0}^{1}\\int\\limits_{0}^{3} \\left(- y\\right)\\, dx\\, dy\\).",
-        "Perform the arithmetic in \\(\\int\\limits_{0}^{1}\\int\\limits_{0}^{3} \\left(- y\\right)\\, dx\\, dy\\) to find the final value."
+        "Compute \\( Q_x = \\frac{\\partial}{\\partial x}(5xy) \\) and \\( P_y = \\frac{\\partial}{\\partial y}(2y^2) \\).",
+        "Set up the double integral \\( \\int_0^3 \\int_0^2 (Q_x - P_y)\\,dx\\,dy \\).",
+        "Evaluate the inner \\( x \\)-integral first, then integrate with respect to \\( y \\) from \\( 0 \\) to \\( 3 \\)."
       ],
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('-3/2')",
+      "sympy_cert": "EXPECTED = sp.sympify('9')",
       "sympy_verified": true,
       "irt": {
         "a": 1.275,
@@ -48133,34 +48132,33 @@
       "type": "mcq",
       "domain": "Green's Theorem",
       "difficulty": "hard",
-      "text": "During engineering benchmarking, assess the relationship below: Use Green's theorem to evaluate \\( \\oint_C - y\\,dx+x\\,dy \\), where \\( C \\) is the circle \\( x^{2} + y^{2} = 9 \\), oriented counterclockwise. Maintain consistent orientation across terms.",
+      "text": "Use Green's theorem to evaluate \\( \\oint_C (-3y\\,dx + 2x\\,dy) \\), where \\( C \\) is the circle \\( x^2 + y^2 = 16 \\), oriented counterclockwise.",
       "topic_id": "mvc-greens-theorem",
       "subskill_id": "mvc-greens-theorem-3",
       "educational_aim": "Demonstrate mastery of Green's Theorem through structured analytical problem solving (MVC).",
       "exam_archetype": "Green's Theorem — Synthesis & Complex Application",
       "choices": [
-        "\\( 18 \\pi \\)",
-        "\\( 36 \\pi \\)",
-        "\\( - 18 \\pi \\)",
-        "\\( 9 \\pi \\)"
+        "\\( 80\\pi \\)",
+        "\\( 40\\pi \\)",
+        "\\( -80\\pi \\)",
+        "\\( 16\\pi \\)"
       ],
       "answer": 0,
-      "sol": "\\( \\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA \\) with \\( Q_x-P_y=2 \\). In polar coordinates this equals \\( 18 \\pi \\).",
+      "sol": "With \\( P = -3y \\) and \\( Q = 2x \\), we have \\( Q_x - P_y = 2 - (-3) = 5 \\). Over the disk of radius \\( r = 4 \\) (area \\( 16\\pi \\)), Green's theorem yields \\( 5 \\cdot 16\\pi = 80\\pi \\).",
       "hints": [
-        "Concept & Formula (Green's Theorem): anchor your approach on the governing relation connecting \\(\\oint_C - y\\,dx+x\\,dy\\) to the requested unknown.",
-        "Equation Setup: combine \\(\\oint_C - y\\,dx+x\\,dy\\) and \\(C\\) into a single simplified equation in the unknown.",
-        "Penultimate Step: carry out the final symbolic simplification in Green's Theorem and reduce any fraction or radical to simplest exact form."
+        "Set \\( P = -3y \\) and \\( Q = 2x \\), then compute \\( Q_x - P_y \\).",
+        "Determine the area enclosed by \\( x^2 + y^2 = 16 \\).",
+        "Evaluate \\( \\iint_D (Q_x - P_y)\\,dA \\)."
       ],
       "figure": {
         "type": "circle",
         "r": 4,
         "center": "(0,0)",
-        "chord": true,
-        "sectorAngle": 60,
+        "chord": false,
         "label": "r = 4"
       },
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('18*pi')",
+      "sympy_cert": "EXPECTED = sp.sympify('80*pi')",
       "sympy_verified": true,
       "irt": {
         "a": 1.591,
@@ -54074,26 +54072,26 @@
       "type": "mcq",
       "domain": "Surface Integrals, Divergence & Stokes",
       "difficulty": "medium",
-      "text": "According to certified specification sheets, examine the following relationship: Use the Divergence Theorem to find the outward flux of \\( \\mathbf F=\\langle x z, 0, z^{2} \\rangle \\) across the closed cylinder \\( x^2+y^2\\le 1,\\ 0\\le z\\le 1 \\). Confirm domain constraints prior to concluding.",
+      "text": "Use the Divergence Theorem to find the outward flux of \\( \\mathbf{F} = \\langle 2xz, y, z^2 \\rangle \\) across the closed cylinder \\( x^2 + y^2 \\le 4,\\ 0 \\le z \\le 2 \\).",
       "topic_id": "mvc-surface-divergence-stokes",
       "subskill_id": "mvc-surface-divergence-stokes-3",
       "educational_aim": "Demonstrate mastery of Surface Integrals, Divergence & Stokes through structured analytical problem solving (MVC).",
       "exam_archetype": "Surface Integrals, Divergence & Stokes — Multi-Step Problem Solving",
       "choices": [
-        "\\( 3 \\pi \\)",
-        "\\( \\frac{3 \\pi}{4} \\)",
-        "\\( \\frac{3 \\pi}{2} \\)",
-        "\\( - \\frac{3 \\pi}{2} \\)"
+        "\\( 32\\pi \\)",
+        "\\( 20\\pi \\)",
+        "\\( 40\\pi \\)",
+        "\\( -40\\pi \\)"
       ],
       "answer": 2,
-      "sol": "\\( \\nabla\\cdot\\mathbf F=3 z \\). The flux equals \\( \\iiint_E\\nabla\\cdot\\mathbf F\\,dV=\\frac{3 \\pi}{2} \\).",
+      "sol": "The divergence is \\( \\nabla \\cdot \\mathbf{F} = 2z + 1 + 2z = 4z + 1 \\). Using cylindrical coordinates, the flux is \\( \\int_0^{2\\pi} \\int_0^2 \\int_0^2 (4z + 1)r\\,dz\\,dr\\,d\\theta = 4\\pi \\left[2z^2 + z\\right]_0^2 = 4\\pi(10) = 40\\pi \\).",
       "hints": [
-        "Set up the initial relation: \\( \\nabla\\cdot\\mathbf F=3 z \\).",
-        "The flux equals \\(\\iiint_E \\nabla\\cdot\\mathbf F\\,dV\\).",
-        "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
+        "Compute \\( \\nabla \\cdot \\mathbf{F} = \\frac{\\partial}{\\partial x}(2xz) + \\frac{\\partial}{\\partial y}(y) + \\frac{\\partial}{\\partial z}(z^2) \\).",
+        "Since \\( \\nabla \\cdot \\mathbf{F} \\) depends only on \\( z \\), factor out the disk area \\( \\pi r^2 \\) with \\( r = 2 \\).",
+        "Evaluate \\( \\int_0^2 (4z + 1)\\,dz \\) and multiply by the disk area."
       ],
       "calc": false,
-      "sympy_cert": "EXPECTED = sp.sympify('3*pi/2')",
+      "sympy_cert": "EXPECTED = sp.sympify('40*pi')",
       "sympy_verified": true,
       "irt": {
         "a": 0.934,
@@ -55179,26 +55177,26 @@
       "type": "mcq",
       "domain": "Surface Integrals, Divergence & Stokes",
       "difficulty": "hard",
-      "text": "Using independent field measurements, use exact symbolic steps: Use the Divergence Theorem to find the outward flux of \\( \\mathbf F=\\langle x, y, z \\rangle \\) across the closed cylinder \\( x^2+y^2\\le 4,\\ 0\\le z\\le 3 \\). Simplify rational coefficients completely.",
+      "text": "Use the Divergence Theorem to find the outward flux of \\( \\mathbf{F} = \\langle 2x, 3y, z \\rangle \\) across the closed cylinder \\( x^2 + y^2 \\le 9,\\ 0 \\le z \\le 2 \\).",
       "topic_id": "mvc-surface-divergence-stokes",
       "subskill_id": "mvc-surface-divergence-stokes-1",
       "educational_aim": "Demonstrate foundational mastery of Surface Integrals, the Divergence Theorem & Stokes' Theorem by solving direct algebraic, graphical, or geometric formulations tested on MVC past papers.",
       "exam_archetype": "Surface Integrals, the Divergence Theorem & Stokes' Theorem — Direct Concept & Representation",
       "choices": [
-        "\\( 18 \\pi \\)",
-        "\\( 72 \\pi \\)",
-        "\\( 36 \\pi \\)",
-        "\\( - 36 \\pi \\)"
+        "\\( 54\\pi \\)",
+        "\\( 72\\pi \\)",
+        "\\( 108\\pi \\)",
+        "\\( -108\\pi \\)"
       ],
       "answer": 2,
-      "sol": "\\( \\nabla\\cdot\\mathbf F=3 \\). The flux equals \\( \\iiint_E\\nabla\\cdot\\mathbf F\\,dV=36 \\pi \\).",
+      "sol": "Here \\( \\nabla \\cdot \\mathbf{F} = 2 + 3 + 1 = 6 \\). The cylinder has radius \\( r = 3 \\) and height \\( h = 2 \\), giving volume \\( \\pi(3^2)(2) = 18\\pi \\). Thus the outward flux is \\( 6 \\cdot 18\\pi = 108\\pi \\).",
       "hints": [
-        "Set up the initial relation: \\( \\nabla\\cdot\\mathbf F=3 \\).",
-        "The flux equals \\(\\iiint_E \\nabla\\cdot\\mathbf F\\,dV\\).",
-        "Evaluate at the upper and lower bounds carefully, subtracting the lower-bound value from the upper-bound value."
+        "Find the divergence \\( \\nabla \\cdot \\mathbf{F} \\).",
+        "Calculate the volume of the cylinder \\( V = \\pi r^2 h \\).",
+        "Multiply the constant divergence by the volume."
       ],
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('36*pi')",
+      "sympy_cert": "EXPECTED = sp.sympify('108*pi')",
       "sympy_verified": true,
       "irt": {
         "a": 1.299,
@@ -55923,26 +55921,26 @@
       "type": "mcq",
       "domain": "Surface Integrals, Divergence & Stokes",
       "difficulty": "hard",
-      "text": "Given project modeling parameters, work through this prompt: Use the Divergence Theorem to find the outward flux of \\( \\mathbf F=\\langle x, y, z \\rangle \\) across the cube \\( [0,1]^3 \\). Confirm domain constraints prior to concluding.",
+      "text": "Use the Divergence Theorem to find the outward flux of \\( \\mathbf{F} = \\langle 2x, y, 3z \\rangle \\) across the boundary of the cube \\( [0, 2]^3 \\).",
       "topic_id": "mvc-surface-divergence-stokes",
       "subskill_id": "mvc-surface-divergence-stokes-1",
       "educational_aim": "Demonstrate mastery of Surface Integrals, Divergence & Stokes through structured analytical problem solving (MVC).",
       "exam_archetype": "Surface Integrals, Divergence & Stokes — Synthesis & Complex Application",
       "choices": [
-        "\\( -3 \\)",
-        "\\( 6 \\)",
-        "\\( 3 \\)",
-        "\\( \\frac{3}{2} \\)"
+        "\\( -48 \\)",
+        "\\( 24 \\)",
+        "\\( 48 \\)",
+        "\\( 16 \\)"
       ],
       "answer": 2,
-      "sol": "\\( \\nabla\\cdot\\mathbf F=3 \\). The flux equals \\( \\iiint_E\\nabla\\cdot\\mathbf F\\,dV=3 \\).",
+      "sol": "The divergence is \\( \\nabla \\cdot \\mathbf{F} = 2 + 1 + 3 = 6 \\). The cube \\( [0, 2]^3 \\) has volume \\( 2^3 = 8 \\), so the outward flux equals \\( \\iiint_{[0,2]^3} 6\\,dV = 6 \\times 8 = 48 \\).",
       "hints": [
-        "Concept & Formula (Surface Integrals, Divergence & Stokes): anchor your approach on the governing relation connecting \\(\\mathbf F=\\langle x, y, z \\rangle\\) to the requested unknown.",
-        "Equation Setup: combine \\(\\mathbf F=\\langle x, y, z \\rangle\\) and \\([0,1]^3\\) into a single simplified equation in the unknown.",
-        "Penultimate Step: carry out the final symbolic simplification in Surface Integrals, Divergence & Stokes and reduce any fraction or radical to simplest exact form."
+        "Compute \\( \\nabla \\cdot \\mathbf{F} = P_x + Q_y + R_z \\).",
+        "Find the volume of the cube with side length \\( 2 \\).",
+        "Multiply the constant divergence by the volume of the cube."
       ],
       "calc": true,
-      "sympy_cert": "EXPECTED = sp.sympify('3')",
+      "sympy_cert": "EXPECTED = sp.sympify('48')",
       "sympy_verified": true,
       "irt": {
         "a": 1.196,
