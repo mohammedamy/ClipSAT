@@ -175,6 +175,15 @@ for (let i = 0; i < actions.length; i++) {
         const next = Object.assign({}, pool[idx], a.patch || {});
         const bad = checkIncomingTextSafety(next, a.track, label);
         if (bad) throw new Error(bad);
+        if (next.exam_archetype && next.domain && next.domain !== pool[idx].domain && (!a.patch || !a.patch.exam_archetype)) {
+          const tier = next.exam_archetype.includes(' — ')
+            ? next.exam_archetype.split(' — ').slice(1).join(' — ')
+            : (next.exam_archetype.includes(' - ') ? next.exam_archetype.split(' - ').slice(1).join(' - ') : 'Direct Concept & Representation');
+          next.exam_archetype = `${next.domain} — ${tier}`;
+        }
+        if (next.educational_aim && pool[idx].domain && next.domain && next.domain !== pool[idx].domain && (!a.patch || !a.patch.educational_aim)) {
+          next.educational_aim = next.educational_aim.replace(pool[idx].domain, next.domain);
+        }
         if (next.topic_id && (!next.subskill_id || !String(next.subskill_id).startsWith(`${next.topic_id}-`))) {
           next.subskill_id = `${next.topic_id}-1`;
         }
@@ -185,6 +194,15 @@ for (let i = 0; i < actions.length; i++) {
       } else if (act === 'RETAG') {
         const nextTid = a.target_topic_id || pool[idx].topic_id;
         const nextDom = a.target_domain || pool[idx].domain;
+        if (pool[idx].exam_archetype && nextDom && nextDom !== pool[idx].domain) {
+          const tier = pool[idx].exam_archetype.includes(' — ')
+            ? pool[idx].exam_archetype.split(' — ').slice(1).join(' — ')
+            : (pool[idx].exam_archetype.includes(' - ') ? pool[idx].exam_archetype.split(' - ').slice(1).join(' - ') : 'Direct Concept & Representation');
+          pool[idx].exam_archetype = `${nextDom} — ${tier}`;
+        }
+        if (pool[idx].educational_aim && pool[idx].domain && nextDom && nextDom !== pool[idx].domain) {
+          pool[idx].educational_aim = pool[idx].educational_aim.replace(pool[idx].domain, nextDom);
+        }
         pool[idx].topic_id = nextTid;
         pool[idx].domain = nextDom;
         if (!pool[idx].subskill_id || !String(pool[idx].subskill_id).startsWith(`${nextTid}-`)) {
@@ -214,7 +232,17 @@ for (let i = 0; i < actions.length; i++) {
         if (bad) throw new Error(bad);
         item.id = nextUniqueId(tgtBank.data.pool, tgtTrack);
         item.topic_id = a.target_topic_id || item.topic_id;
-        item.domain = a.target_domain || item.domain;
+        const nextRelocDom = a.target_domain || item.domain;
+        if (item.exam_archetype && nextRelocDom && nextRelocDom !== item.domain) {
+          const tier = item.exam_archetype.includes(' — ')
+            ? item.exam_archetype.split(' — ').slice(1).join(' — ')
+            : (item.exam_archetype.includes(' - ') ? item.exam_archetype.split(' - ').slice(1).join(' - ') : 'Direct Concept & Representation');
+          item.exam_archetype = `${nextRelocDom} — ${tier}`;
+        }
+        if (item.educational_aim && item.domain && nextRelocDom && nextRelocDom !== item.domain) {
+          item.educational_aim = item.educational_aim.replace(item.domain, nextRelocDom);
+        }
+        item.domain = nextRelocDom;
         item.subskill_id = `${item.topic_id}-1`;
         pool.splice(idx, 1);
         tgtBank.data.pool.push(item);
