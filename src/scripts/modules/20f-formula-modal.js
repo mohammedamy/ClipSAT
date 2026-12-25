@@ -1,7 +1,7 @@
 (function(){
   /* ── Official Formula & Reference Sheets Engine (100% EN / 100% AR Pure Mode + Dropdown) ── */
   var FORMULA_ORDER = [
-    'sat', 'gmat', 'cambridge', 'addmath', 'alevel', 'bio_cambridge',
+    'sat', 'gmat', 'cambridge', 'addmath', 'alevel', 'aqa', 'bio_cambridge',
     'qudrat', 'step', 'ap', 'apush', 'science', 'periodic', 'rw', 'olympiad', 'univ', 'mathai'
   ];
 
@@ -484,6 +484,40 @@
           bodyAr: '<strong>المدة الكلية:</strong> 3 ساعات و 15 دقيقة (بدون آلة حاسبة نهائياً).<br><strong>القسم I-A (40%):</strong> 55 سؤال اختيار متعدد مبني على مصادر · 55 دقيقة.<br><strong>القسم I-B (20%):</strong> 3 أسئلة إجابة قصيرة SAQ · 40 دقيقة بمنهجية <strong>ACE</strong>.<br><strong>المقال الوثائقي DBQ (25%):</strong> 60 دقيقة · <strong>7 نقاط</strong> (أطروحة، سياق، أدلة الوثائق، دليل خارجي، HIPP، تعقيد).<br><strong>المقال الطويل LEQ (15%):</strong> 40 دقيقة · <strong>6 نقاط</strong> (أطروحة، سياق، أدلة محددة، استدلال وتعقيد).'
         }
       ]
+    },
+    'aqa': {
+      labelEn: 'AQA & OxfordAQA Math (O · AS · A2)',
+      labelAr: 'رياضيات AQA وأوكسفورد AQA (O · AS · A2)',
+      title: 'GCE AQA & OxfordAQA Mathematics Formula Sheet (8300 · 9260 · 9233 · 7356/7357 · 9660/9760)',
+      titleAr: 'ورقة القوانين الرسمية لرياضيات AQA وأوكسفورد AQA (8300 · 9260 · 9233 · 7356/7357 · 9660/9760)',
+      desc: 'Unified reference sheet for UK AQA GCSE (8300), AS (7356), A-level (7357), and OxfordAQA International (9260, revised 9233, 9660, revised 9760).',
+      descAr: 'مرجع موحد لاختبارات AQA البريطانية GCSE وAS وA-level وأوكسفورد AQA الدولية (9260 و9233 و9660 و9760).',
+      cards: [
+        {
+          title: 'GCSE 8300 & IGCSE 9260/9233 (Higher & Extension)',
+          titleAr: 'المستوى العادي GCSE 8300 و IGCSE 9260/9233',
+          body: 'Quadratic Formula: \\(x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}\\)<br>Sine &amp; Cosine Rules: \\(\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}\\), \\(a^2 = b^2 + c^2 - 2bc\\cos A\\)<br>Triangle Area: \\(\\frac{1}{2}ab\\sin C\\) · Cone Volume: \\(\\frac{1}{3}\\pi r^2 h\\) · Sphere: \\(\\frac{4}{3}\\pi r^3\\)<br>2×2 Matrix Inverse: \\(M^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix}d & -b\\\\-c & a\\end{pmatrix}\\)',
+          bodyAr: 'القانون العام: \\(x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}\\)<br>قانونا الجيب وجيب التمام: \\(\\frac{a}{\\sin A} = \\frac{b}{\\sin B}\\)، \\(a^2 = b^2 + c^2 - 2bc\\cos A\\)<br>مساحة المثلث: \\(\\frac{1}{2}ab\\sin C\\) · حجم المخروط: \\(\\frac{1}{3}\\pi r^2 h\\) · الكرة: \\(\\frac{4}{3}\\pi r^3\\)<br>معكوس المصفوفة \\(2\\times 2\\): \\(M^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix}d & -b\\\\-c & a\\end{pmatrix}\\)'
+        },
+        {
+          title: 'AS & A2 Pure (7356/7357 · 9660/9760)',
+          titleAr: 'الرياضيات البحتة AS و A2',
+          body: 'Binomial: \\((1+x)^n = 1 + nx + \\frac{n(n-1)}{2!}x^2 + \\cdots\\) (valid \\(|x|<1\\))<br>Small Angles (rad): \\(\\sin\\theta\\approx\\theta\\), \\(\\cos\\theta\\approx 1-\\frac{\\theta^2}{2}\\), \\(\\tan\\theta\\approx\\theta\\)<br>Trapezium Rule: \\(\\int_a^b y\\,dx \\approx \\frac{h}{2}[y_0 + y_n + 2(y_1+\\cdots+y_{n-1})]\\)<br>By Parts: \\(\\int u\\frac{dv}{dx}\\,dx = uv - \\int v\\frac{du}{dx}\\,dx\\)',
+          bodyAr: 'ذات الحدين: \\((1+x)^n = 1 + nx + \\frac{n(n-1)}{2!}x^2 + \\cdots\\) (\\(|x|<1\\))<br>الزوايا الصغيرة بالراديان: \\(\\sin\\theta\\approx\\theta\\)، \\(\\cos\\theta\\approx 1-\\frac{\\theta^2}{2}\\)<br>قاعدة شبه المنحرف: \\(\\frac{h}{2}[y_0 + y_n + 2(y_1+\\cdots+y_{n-1})]\\)<br>التكامل بالتجزئة: \\(\\int u\\,dv = uv - \\int v\\,du\\)'
+        },
+        {
+          title: 'Mechanics & Kinematics (M1/M2 · Papers 1/2)',
+          titleAr: 'الميكانيكا والحركة (M1/M2)',
+          body: 'SUVAT: \\(v = u + at\\), \\(s = ut + \\frac{1}{2}at^2\\), \\(v^2 = u^2 + 2as\\)<br>Newton &amp; Friction: \\(F_{\\text{net}} = ma\\), \\(F_{\\max} = \\mu R\\)<br>Projectiles: \\(R = \\frac{u^2\\sin 2\\alpha}{g}\\), \\(H = \\frac{u^2\\sin^2\\alpha}{2g}\\) (\\(g = 9.8\\,\\text{m s}^{-2}\\))',
+          bodyAr: 'معادلات الحركة: \\(v = u + at\\)، \\(s = ut + \\frac{1}{2}at^2\\)، \\(v^2 = u^2 + 2as\\)<br>نيوتن والاحتكاك: \\(F_{\\text{net}} = ma\\)، \\(F_{\\max} = \\mu R\\)<br>المقذوفات: المدى \\(\\frac{u^2\\sin 2\\alpha}{g}\\) وأقصى ارتفاع \\(\\frac{u^2\\sin^2\\alpha}{2g}\\)'
+        },
+        {
+          title: 'Statistics & Inference (S1/S2 · Paper 3)',
+          titleAr: 'الإحصاء والاستدلال (S1/S2)',
+          body: 'Binomial: \\(X\\sim B(n,p)\\), \\(\\mu=np\\), \\(\\sigma^2=np(1-p)\\)<br>Normal Standardisation: \\(Z = \\frac{X-\\mu}{\\sigma}\\) · Sample Mean: \\(\\bar{X}\\sim N(\\mu, \\sigma^2/n)\\)<br>Conditional Prob: \\(P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\)',
+          bodyAr: 'ذو الحدين: \\(X\\sim B(n,p)\\)، المتوسط \\(np\\)، التباين \\(np(1-p)\\)<br>التوزيع الطبيعي المعياري: \\(Z = \\frac{X-\\mu}{\\sigma}\\) · متوسط العينة: \\(\\bar{X}\\sim N(\\mu,\\sigma^2/n)\\)<br>الاحتمال الشرطي: \\(P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\)'
+        }
+      ]
     }
   };
 
@@ -497,6 +531,7 @@
     igcsebio: 'bio_cambridge', asbio: 'bio_cambridge', a2bio: 'bio_cambridge',
     'edexcel-4ma1-f': 'cambridge', 'edexcel-4ma1-h': 'cambridge', 'edexcel-4xma1': 'cambridge', 'edexcel-4mb1': 'cambridge',
     addmath: 'addmath', 'edexcel-4pm1': 'addmath',
+    aqao: 'aqa', aqaas: 'aqa', aqaa2: 'aqa',
     aslevel: 'alevel', a2level: 'alevel',
     'alevel-p1': 'alevel', 'alevel-p2': 'alevel', 'alevel-p3': 'alevel',
     'alevel-m': 'alevel', 'alevel-s1': 'alevel', 'alevel-s2': 'alevel',

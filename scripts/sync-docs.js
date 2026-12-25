@@ -22,7 +22,7 @@ const CATEGORY_RULES = [
   { label: 'US & Regional Standardized Testing', tracks: ['sat', 'satrw', 'act', 'acter', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'estlw', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio', 'gmat', 'gmatdi', 'gmatvr'] },
   { label: 'Saudi National Exams (ETEC / Qiyas)', tracks: ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'step'] },
   { label: 'Advanced Placement (College Board AP)', tracks: ['apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush'] },
-  { label: 'Cambridge & Pearson Edexcel (IGCSE / A-Level)', tracks: ['igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio'] },
+  { label: 'UK & International Boards — Cambridge, Edexcel & AQA (GCSE / IGCSE / A-Level)', tracks: ['igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2'] },
   { label: 'International Baccalaureate (IBO)', tracks: ['ibsl', 'ibhl'] },
   { label: 'Mathematical Olympiad & Competitions', tracks: ['olympiad'] },
   { label: 'Secondary Mathematics Foundations', tracks: ['algebra', 'alg2', 'geo', 'precalc'] },

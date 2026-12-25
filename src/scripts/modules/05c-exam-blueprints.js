@@ -115,6 +115,21 @@
       T('Homeostasis & Nervous Control',24,'nephron Loop of Henle, ADH, action potential, cholinergic synapse, sarcomere',['Homeostasis, Kidney & ADH','Nervous, Synapse & Muscular Control']),
       T('Inheritance, Selection & Biodiversity',26,'dihybrid epistasis, χ², Hardy-Weinberg, Simpson index D',['Inheritance, Linkage & Chi-Squared','Selection, Hardy-Weinberg & Speciation','Classification & Biodiversity']),
       T('Genetic Technology & Bioinformatics',24,'PCR, electrophoresis, recombinant DNA, microarrays, CRISPR-Cas9',['Genetic Technology & Bioinformatics'])]},
+    aqao:{source:'UK AQA GCSE 8300 (P1 Non-Calc, P2/P3 Calc) & OxfordAQA IGCSE 9260 / Revised 9233',difficulty:MIX,order:'mixed',topics:[
+      T('Number, Surds, Bounds & Proportion',25,'surds, rationalising, error intervals, recurring decimals, proportion',['Number & Bounds','Ratio & Proportion']),
+      T('Algebra, Quadratics, Graphs & Sequences',28,'completing the square, algebraic fractions, sequences, functions',['Algebra & Proof','Functions & Graphs']),
+      T('Geometry, Circles, Trig & Vectors',25,'circle theorems, sectors, 3D solids, sine/cosine rules, bearings, vectors',['Geometry & Circles','Trig & Vectors']),
+      T('Matrices, Intro Calculus & Probability/Stats',22,'2x2 matrices, differentiation, histograms, cumulative frequency, probability',['Matrices & Calculus','Probability & Stats'])]},
+    aqaas:{source:'UK GCE AQA AS 7356 (P1/P2) & OxfordAQA 9660 / Revised 9760 Units 1–3',difficulty:MIX,order:'mixed',topics:[
+      T('Proof, Quadratics, Polynomials & Coordinate Geo',28,'discriminant, factor theorem, graph transforms, circles, tangents',['Proof & Quadratics','Polynomials & Graphs','Coordinate Geometry']),
+      T('Binomial, Series, Trig & Logs',26,'binomial expansion, radians, trig identities, exponentials & logs',['Binomial & Series','Trigonometry & Radians','Exponentials & Logs']),
+      T('AS Differentiation & Integration',23,'derivatives, stationary points, tangent/normal, definite area',['AS Calculus']),
+      T('AS Statistics & Mechanics',23,'binomial distribution, hypothesis tests, SUVAT, Newton laws',['AS Stats & Mech'])]},
+    aqaa2:{source:'UK GCE AQA A-level 7357 (P1/P2/P3) & OxfordAQA 9660 / Revised 9760 Units 4–6',difficulty:MIX,order:'mixed',topics:[
+      T('Functions, Partial Fractions, Parametrics & Series',24,'partial fractions, modulus, generalised binomial, parametric curves',['Functions & Partial Fractions','Parametrics & Series']),
+      T('Advanced Trig & Differentiation',25,'harmonic form, small angles, implicit/parametric/quotient diff',['Advanced Trigonometry','Advanced Differentiation']),
+      T('Advanced Integration, ODEs & 3D Vectors',25,'integration by parts/substitution, trapezium, separable ODEs, 3D vectors',['Advanced Integration','3D Vectors']),
+      T('A2 Normal Inference & Mechanics',26,'normal distribution, sample means, projectiles, moments, inclined planes',['A2 Probability & Stats','A2 Mechanics & Dynamics'])]},
     apbio:{source:'College Board AP Biology CED (8 units, 60 MCQ + 6 FRQ)',difficulty:MIX,order:'mixed',topics:[
       T('Units 1-2: Biochemistry & Cell Transport',22,'macromolecules, membrane transport, water potential',['Unit 1 · Chemistry of Life','Unit 2 · Cell Structure and Function']),
       T('Units 3-4: Energetics, Signaling & Cell Cycle',26,'enzymes, respiration, photosynthesis, signal cascades, mitosis',['Unit 3 · Cellular Energetics','Unit 4 · Cell Communication and Cell Cycle']),
@@ -1005,6 +1020,9 @@
     'igcsebio':'igcsebio','igcse biology':'igcsebio','cambridge 0610':'igcsebio',
     'asbio':'asbio','as biology':'asbio','cambridge 9700 as':'asbio',
     'a2bio':'a2bio','a2 biology':'a2bio','cambridge 9700 a2':'a2bio',
+    'aqao':'aqao','aqa gcse':'aqao','aqa 8300':'aqao','oxfordaqa 9260':'aqao','oxfordaqa 9233':'aqao',
+    'aqaas':'aqaas','aqa as':'aqaas','aqa 7356':'aqaas','oxfordaqa 9660 as':'aqaas','oxfordaqa 9760 as':'aqaas',
+    'aqaa2':'aqaa2','aqa a2':'aqaa2','aqa a-level':'aqaa2','aqa 7357':'aqaa2','oxfordaqa 9660 a2':'aqaa2','oxfordaqa 9760 a2':'aqaa2',
     'apphys1':'apphys1','ap physics 1':'apphys1',
     'apphys2':'apphys2','ap physics 2':'apphys2',
     'apphyscm':'apphyscm','ap physics c: mechanics':'apphyscm','ap physics c mechanics':'apphyscm',
@@ -1158,6 +1176,9 @@
     if(/0610|igcse.*bio/.test(norm)) return 'igcsebio';
     if(/9700.*a2|a2.*bio/.test(norm)) return 'a2bio';
     if(/9700|as.*bio/.test(norm)) return 'asbio';
+    if(/8300|9260|9233|aqa.*(?:gcse|o-?level|igcse)/.test(norm)) return 'aqao';
+    if(/7356|9660.*as|9760.*as|aqa.*as\b/.test(norm)) return 'aqaas';
+    if(/7357|9660.*a2|9760.*a2|aqa.*(?:a2|a-?level)/.test(norm)) return 'aqaa2';
     if(/0580|igcse/.test(norm)) return 'igcse';
     if(/satrw|sat.*reading|sat.*writing|sat.*r&w/.test(norm)) return 'satrw';
     if(/sat/.test(norm)) return 'sat';

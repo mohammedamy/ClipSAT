@@ -121,6 +121,16 @@ const NAV_TREE_DATA = [
         ],
       },
       {
+        id: 'uk-aqa',
+        en: 'GCE AQA & OxfordAQA Math',
+        ar: 'رياضيات AQA وأوكسفورد AQA',
+        tracks: [
+          { id: 'aqao', code: 'AQA-O', en: 'AQA O / GCSE Math (8300 · 9260 · 9233)', ar: 'رياضيات AQA GCSE / IGCSE (8300 · 9260 · 9233)' },
+          { id: 'aqaas', code: 'AQA-AS', en: 'AQA AS Math (7356 · 9660 · 9760)', ar: 'رياضيات AQA المستوى التكميلي AS' },
+          { id: 'aqaa2', code: 'AQA-A2', en: 'AQA A2 Math (7357 · 9660 · 9760)', ar: 'رياضيات AQA المستوى المتقدم A2' },
+        ],
+      },
+      {
         id: 'uk-alevel',
         en: 'A-Level · AS & AL2 (P1–P3, M, S1–S2)',
         ar: 'المستوى المتقدم A-Level (A.S. و AL2)',

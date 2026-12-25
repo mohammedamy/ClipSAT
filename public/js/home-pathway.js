@@ -150,7 +150,10 @@ var PATHWAYS = {
       { id: 'igcse', code: '0580', name: 'Cambridge IGCSE Math', nameAr: 'كامبريدج IGCSE 0580', tag: 'Core & Extended', tagAr: 'عادي ومتقدم' },
       { id: 'addmath', code: '0606', name: 'Cambridge Additional Maths', nameAr: 'الرياضيات الإضافية 0606', tag: '0606 / 4PM1', tagAr: '0606 / 4PM1' },
       { id: 'aslevel', code: 'A.S.', name: 'AS Level Math (9709 / IAL)', nameAr: 'المستوى التكميلي AS', tag: 'P1, P2, M, S1', tagAr: 'P1, P2, M, S1' },
-      { id: 'a2level', code: 'AL2', name: 'A2 Level Math (9709 / IAL)', nameAr: 'المستوى المتقدم A2', tag: 'P3, P4, M, S2', tagAr: 'P3, P4, M, S2' }
+      { id: 'a2level', code: 'AL2', name: 'A2 Level Math (9709 / IAL)', nameAr: 'المستوى المتقدم A2', tag: 'P3, P4, M, S2', tagAr: 'P3, P4, M, S2' },
+      { id: 'aqao', code: 'AQA-O', name: 'GCE AQA O / GCSE Math', nameAr: 'رياضيات AQA GCSE / IGCSE', tag: '8300 · 9260 · 9233', tagAr: '8300 · 9260 · 9233' },
+      { id: 'aqaas', code: 'AQA-AS', name: 'GCE AQA AS Math', nameAr: 'رياضيات AQA AS', tag: '7356 · 9660 · 9760', tagAr: '7356 · 9660 · 9760' },
+      { id: 'aqaa2', code: 'AQA-A2', name: 'GCE AQA A2 Math', nameAr: 'رياضيات AQA A2', tag: '7357 · 9660 · 9760', tagAr: '7357 · 9660 · 9760' }
     ],
     features: 'Multi-part structured questions (a, b, c), official [M1/A1/B1] mark schemes, Paper 1 non-calculator vs. Paper 2 calculator guidance, 120 printable papers & CBT simulators.',
     featuresAr: 'مسائل متعددة الفقرات مع نماذج التصحيح الرسمية [M1/A1/B1] وتمييز أوراق الحاسبة من غير الحاسبة.',
@@ -327,6 +330,9 @@ var TRACK_DESCRIPTORS = {
   'edexcel-4xma1': { code: '4XMA1', icon: 'MOD', name: 'Edexcel Modular (4WM1 & 4WM2)', desc: 'Unit-by-unit Foundation 1F/2F & Higher 1H/2H modular papers' },
   'edexcel-4mb1': { code: '4MB1', icon: '4MB1', name: 'Edexcel Mathematics B (4MB1)', desc: '2×2 matrices, matrix transformations, factor theorem & Papers 1–2' },
   'edexcel-4pm1': { code: '4PM1', icon: '4PM1', name: 'Edexcel Further Pure (4PM1)', desc: 'Advanced pure algebra, calculus, logs & vectors (Papers 1 & 2)' },
+  aqao: { code: 'AQA-O', icon: 'AQA', name: 'GCE AQA O / GCSE & OxfordAQA Math', desc: 'UK 8300 (P1 Non-Calc, P2/P3 Calc) + OxfordAQA 9260 & revised 9233' },
+  aqaas: { code: 'AQA-AS', icon: 'AS', name: 'GCE AQA AS & OxfordAQA AS Math', desc: 'UK 7356 + OxfordAQA 9660 & revised 9760 Units 1–3 (Pure, Mech & Stats)' },
+  aqaa2: { code: 'AQA-A2', icon: 'A2', name: 'GCE AQA A2 & OxfordAQA A2 Math', desc: 'UK 7357 + OxfordAQA 9660 & revised 9760 Units 4–6 (Pure, Mech & Stats)' },
   'alevel-p1': { code: 'P1', icon: 'P1', name: 'Pure Mathematics 1 (9709/1 · WMA11)', desc: 'Compulsory AS Pure: quadratics, functions, trig, binomial & calculus' },
   'alevel-p2': { code: 'P2', icon: 'P2', name: 'Pure Mathematics 2 (9709/2 · WMA12)', desc: 'Polynomials, modulus, exponentials/logs, trapezium rule & iteration' },
   'alevel-p3': { code: 'P3', icon: 'P3', name: 'Pure Mathematics 3 & 4 (WMA13/14)', desc: 'Partial fractions, integration by parts, 3D vectors, complex & ODEs' },

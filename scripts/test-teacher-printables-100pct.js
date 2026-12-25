@@ -20,7 +20,7 @@ const tracks = fs.readdirSync(path.join(ROOT, 'content'))
   .filter((d) => fs.existsSync(path.join(ROOT, 'content', d, '_meta.json')))
   .sort();
 
-assert.strictEqual(tracks.length, 60, `Expected 60 tracks, found ${tracks.length}`);
+assert.strictEqual(tracks.length, 63, `Expected 63 tracks, found ${tracks.length}`);
 
 const formulaJs = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/20f-formula-modal.js'), 'utf8');
 const printCqJs = fs.readFileSync(path.join(ROOT, 'src/scripts/modules/21-print-cq.js'), 'utf8');
@@ -74,6 +74,9 @@ const RW_BOOKS = {
   acter: { prefix: 'ACT_ER', examsQs: 800 },
   estlw: { prefix: 'EST_Literacy', examsQs: 800 },
   step: { prefix: 'STEP', examsQs: 800 },
+  aqao: { prefix: 'AQA_GCSE_Math', examsQs: 800 },
+  aqaas: { prefix: 'AQA_AS_Math', examsQs: 800 },
+  aqaa2: { prefix: 'AQA_A2_Math', examsQs: 800 },
 };
 
 for (const [tr, cfg] of Object.entries(RW_BOOKS)) {
@@ -101,4 +104,4 @@ for (const [tr, cfg] of Object.entries(RW_BOOKS)) {
   assert.strictEqual(pm.totalQuestions, 200 + cfg.examsQs, `${tr} packs-manifest totalQuestions mismatch`);
 }
 
-console.log(`✅ Teacher Printables 100% Verified: 60/60 EN+AR tracks, ${totalManifestItems} verified download assets, 4 R&W/STEP + APUSH + 3 Cambridge Biology book/CBT suites & printable formulas.`);
+console.log(`✅ Teacher Printables 100% Verified: 63/63 EN+AR tracks, ${totalManifestItems} verified download assets, 4 R&W/STEP + APUSH + 3 Cambridge Biology + 3 GCE AQA Math book/CBT suites & printable formulas.`);

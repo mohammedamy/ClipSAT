@@ -35,7 +35,7 @@ const EST2BIO_LINKS = [
   },
   {
     label: b('EST II Biology Exam Specifications', 'مواصفات اختبار EST II الأحياء'),
-    url: 'https://estests.com/Tests/',
+    url: 'https://www.estests.com/#practice-guides',
     note: b('60-minute No-Calculator Biology subject test covering cell biology, genetics, evolution, physiology & ecology', 'اختبار تخصصي في الأحياء مدته ٦٠ دقيقة دون آلة حاسبة'),
   },
 ];

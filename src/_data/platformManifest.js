@@ -43,11 +43,11 @@ const CATEGORY_META = {
   },
   ukCamEdx: {
     id: 'igcse-edexcel',
-    tracks: ['igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio'],
+    tracks: ['igcse', 'igcsebio', 'edexcel', 'addmath', 'aslevel', 'a2level', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2'],
   },
   alevel: {
     id: 'alevel',
-    tracks: ['aslevel', 'a2level', 'asbio', 'a2bio'],
+    tracks: ['aslevel', 'a2level', 'asbio', 'a2bio', 'aqaas', 'aqaa2'],
   },
   ib: {
     id: 'ib',
@@ -75,7 +75,7 @@ const CATALOG_ORDER = [
   'calculus', 'algebra', 'alg2', 'geo', 'precalc',
   'linalg', 'mvc', 'odes', 'mathai',
   'apab', 'apbc', 'appc', 'apstats', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush',
-  'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'igcsebio', 'asbio', 'a2bio', 'ibsl', 'ibhl',
+  'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'igcsebio', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2', 'ibsl', 'ibhl',
   'sat', 'satrw', 'act', 'acter', 'est', 'estlw', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio',
   'gmat', 'gmatdi', 'gmatvr', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
   'qudrat', 'qudratv', 'pgat', 'pgatv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'gaten', 'step',
@@ -111,6 +111,9 @@ const CATALOG_SPECS = {
   igcsebio: { code: '0610', cat: 'intl', igcse: true, outcomeEn: 'Cambridge IGCSE Biology 0610: cells, enzymes, physiology, genetics, and ecology.', outcomeAr: 'أحياء كامبريدج IGCSE 0610: الخلايا والإنزيمات والوراثة والبيئة.' },
   asbio: { code: '9700 AS', cat: 'intl', igcse: true, alevel: true, outcomeEn: 'Cambridge 9700 AS Biology: microscopy, biomolecules, membranes, mitosis, and immunity.', outcomeAr: 'أحياء كامبريدج 9700 AS: المجهر والجزيئات والأغشية والانقسام والمناعة.' },
   a2bio: { code: '9700 A2', cat: 'intl', igcse: true, alevel: true, outcomeEn: 'Cambridge 9700 A2 Biology: respiration, photosynthesis, homeostasis, genetics, and CRISPR.', outcomeAr: 'أحياء كامبريدج 9700 A2: التنفس والبناء الضوئي والاتزان والوراثة.' },
+  aqao: { code: '8300 · 9233', cat: 'intl', igcse: true, outcomeEn: 'UK AQA GCSE 8300 (P1 Non-Calc, P2/P3 Calc) plus OxfordAQA 9260 & revised 9233 IGCSE.', outcomeAr: 'AQA البريطانية 8300 وأوكسفورد AQA الدولية 9260 و9233 المعدّل مع مصفوفات وتفاضل تمهيدي.' },
+  aqaas: { code: '7356 · 9760 AS', cat: 'intl', igcse: true, alevel: true, outcomeEn: 'UK GCE AQA AS 7356 plus OxfordAQA 9660 & revised 9760 Units 1–3 (Pure, Mech & Stats).', outcomeAr: 'AQA البريطانية AS 7356 وأوكسفورد AQA 9660 و9760 المعدّل (الوحدات 1–3).' },
+  aqaa2: { code: '7357 · 9760 A2', cat: 'intl', igcse: true, alevel: true, outcomeEn: 'UK GCE AQA A-level 7357 plus OxfordAQA 9660 & revised 9760 Units 4–6 (Pure, Mech & Stats).', outcomeAr: 'AQA البريطانية A2 7357 وأوكسفورد AQA 9660 و9760 المعدّل (الوحدات 4–6).' },
   ibsl: { code: 'IB SL', cat: 'intl', ib: true, outcomeEn: 'IB Suite for MYP, AA SL & AI SL Papers 1–2 with GDC workflows.', outcomeAr: 'منظومة البكالوريا الدولية MYP وAA SL وAI SL مع مهارات حاسبة GDC.' },
   ibhl: { code: 'IB HL', cat: 'intl', ib: true, outcomeEn: 'IB Higher Level AA HL, AI HL, and 75-minute Paper 3 investigations.', outcomeAr: 'البكالوريا الدولية HL لمساري AA وAI ومختبر الورقة الثالثة الاستقصائية.' },
   sat: { code: 'SAT', cat: 'tests', featured: true, outcomeEn: 'Digital SAT Math adaptive modules with Desmos tactics and SPR drills.', outcomeAr: 'رياضيات SAT الرقمي التكيفي مع استراتيجيات Desmos ومسائل الإجابة الحرة.' },
@@ -164,6 +167,9 @@ const PRACTICE_SET_SPECS = {
   gmat: { badgeEn: 'GMAT™ Focus QR Graded Set (50 Items · ~105 min No-Calc)', badgeAr: 'مجموعة GMAT™ Focus الكمي (50 مسألة · 105 د بدون حاسبة)', descEn: 'Work through 50 GMAC Problem Solving items with no-calculator number-sense strategies and full derivations.', descAr: 'تدرّب على 50 مسألة كمية لـ GMAT Focus بدون حاسبة مع استراتيجيات الحل السريع.', ctaEn: 'Open GMAT QR Set (50 Items) →', ctaAr: 'افتح تدريبات GMAT الكمي ←' },
   step: { badgeEn: 'Qiyas STEP 4-Skill Graded Set (50 Items · ~75 min)', badgeAr: 'مجموعة كفايات الإنجليزية STEP (50 سؤالًا · 75 د)', descEn: 'Work through 50 Reading, Grammar, Listening & Compositional Analysis items matching ETEC 40/30/20/10 weights.', descAr: 'تدرّب على 50 سؤالًا في القراءة والتراكيب والاستماع والتحليل الكتابي وفق أوزان قياس.', ctaEn: 'Open STEP Practice Set (50 Items) →', ctaAr: 'افتح تدريبات STEP ←' },
   apush: { badgeEn: 'College Board APUSH Periods 1–9 Graded Set (50 Items · ~60 min)', badgeAr: 'مجموعة AP U.S. History للفترات 1–9 (50 سؤالًا · 60 د)', descEn: 'Work through 50 stimulus-based U.S. History questions across 1491–Present with HIPP sourcing strategies and full historical rationales.', descAr: 'تدرّب على 50 سؤالًا تحليليًا في تاريخ الولايات المتحدة (1491–الحاضر) مع استراتيجيات تحليل المصادر HIPP والشروح الكاملة.', ctaEn: 'Open APUSH Practice Set (50 Items) →', ctaAr: 'افتح تدريبات APUSH (50 سؤالًا) ←' },
+  aqao: { badgeEn: 'AQA 8300 & OxfordAQA 9260/9233 Set (50 Items · ~75 min)', badgeAr: 'مجموعة AQA GCSE / IGCSE (50 سؤالًا · 75 د)', descEn: 'Work through 50 UK AQA 8300 & OxfordAQA 9260/9233 questions including matrices, intro calculus, surds, and M1/A1 derivations.', descAr: 'تدرّب على 50 مسألة لمواصفات AQA 8300 وأوكسفورد AQA 9260 و9233 مع المصفوفات والتفاضل التمهيدي.', ctaEn: 'Open AQA O/GCSE Set (50 Items) →', ctaAr: 'افتح تدريبات AQA O/GCSE ←' },
+  aqaas: { badgeEn: 'AQA AS 7356 & OxfordAQA 9660/9760 Set (50 Items · ~90 min)', badgeAr: 'مجموعة AQA AS (50 سؤالًا · 90 د)', descEn: 'Work through 50 Pure, Mechanics & Statistics AS problems with full diagrams and M1/A1 method-mark solutions.', descAr: 'تدرّب على 50 مسألة AS في البحتة والميكانيكا والإحصاء مع الرسوم البيانية وخطوات التصحيح.', ctaEn: 'Open AQA AS Set (50 Items) →', ctaAr: 'افتح تدريبات AQA AS ←' },
+  aqaa2: { badgeEn: 'AQA A2 7357 & OxfordAQA 9660/9760 Set (50 Items · ~105 min)', badgeAr: 'مجموعة AQA A2 (50 سؤالًا · 105 د)', descEn: 'Work through 50 A-level Pure, Mechanics & Statistics problems including partial fractions, ODEs, 3D vectors, and inference.', descAr: 'تدرّب على 50 مسألة A2 في الكسور الجزئية والمعادلات التفاضلية والمتجهات ثلاثية الأبعاد والاستدلال.', ctaEn: 'Open AQA A2 Set (50 Items) →', ctaAr: 'افتح تدريبات AQA A2 ←' },
 };
 
 function buildPracticeSetSpec(slug, titleEn, titleAr, itemCount) {
@@ -446,8 +452,8 @@ function computePlatformManifest(rootDir = ROOT_DEFAULT) {
 
   return {
     schemaVersion: 2,
-    lastUpdatedEn: 'December 22, 2026',
-    lastUpdatedAr: '22 ديسمبر 2026',
+    lastUpdatedEn: 'December 25, 2026',
+    lastUpdatedAr: '25 ديسمبر 2026',
     totalTracks: tracksList.length,
     totalSuites: tracksList.length,
     totalPathways: navLeaves.length,

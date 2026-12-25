@@ -1,0 +1,645 @@
+{
+  "id": "aqaa2-u7",
+  "chapterNumber": "7",
+  "title": {
+    "en": "A2 Probability & Statistical Inference",
+    "ar": "الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2"
+  },
+  "railLabel": {
+    "en": "7. A2 Stats & Normal",
+    "ar": "7. إحصاء A2 الطبيعي"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ig-tag",
+    "badgeClassName": "ig-wt",
+    "trackLabel": "AQA A2",
+    "badges": [
+      "Ch 7",
+      "AQA A2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>This chapter covers <strong>A2 Probability & Statistical Inference</strong> across both UK AQA and OxfordAQA International specifications (7357 · 9660 · 9760), combining structured M1/A1 derivations, visual models, worked examples, and interactive Canvas labs.</p>",
+          "ar": "<p>يغطي هذا الفصل محور <strong>الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2</strong> وفق مواصفات AQA البريطانية وأوكسفورد AQA الدولية (7357 · 9660 · 9760)، جامعاً بين الإثباتات والرسوم البيانية والأمثلة المحلولة والمختبرات التفاعلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Core Definition · A2 Stats & Normal",
+          "ar": "تعريف أساسي · إحصاء A2 الطبيعي"
+        },
+        "body": {
+          "en": "<p>A2 Statistics assesses conditional probability (Venn &amp; two-way), continuous Normal distributions (forward, inverse, finding unknown \\(\\mu\\) and \\(\\sigma\\)), Binomial-to-Normal approximation, sample-mean Z hypothesis testing, and PMCC correlation hypothesis tests (UK 7357 P3 / OxfordAQA S2).</p>",
+          "ar": "<p>يتناول إحصاء A2 الاحتمال الشرطي والتوزيع الطبيعي (الأمامي والعكسي وإيجاد \\(\\mu, \\sigma\\)) وتقريب ذي الحدين واختبار فرضيات متوسط العينة Z ومعامل ارتباط بيرسون.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "normal",
+          "mu": 40,
+          "sigma": 4,
+          "shade": [
+            40,
+            44
+          ],
+          "title": "Normal N(40, 4²) x=44",
+          "caption": "Shaded normal tail for z-score"
+        },
+        "caption": {
+          "en": "Illustrative model for A2 Probability & Statistical Inference (7357 · 9660 · 9760).",
+          "ar": "نموذج رياضي توضيحي لمحور الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "Conditional Probability",
+              "ar": "الاحتمال الشرطي"
+            },
+            "value": {
+              "en": "\\(P(A\\mid B) = \\frac{P(A \\cap B)}{P(B)}\\); independent iff \\(P(A\\cap B)=P(A)P(B)\\).",
+              "ar": "\\(P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\)؛ مستقلان إذا تساوى \\(P(A\\cap B)\\) بحاصل الضرب."
+            }
+          },
+          {
+            "label": {
+              "en": "Normal Standardisation",
+              "ar": "التحويل المعياري الطبيعي"
+            },
+            "value": {
+              "en": "If \\(X \\sim N(\\mu, \\sigma^2)\\), then \\(Z = \\frac{X-\\mu}{\\sigma} \\sim N(0, 1)\\).",
+              "ar": "إذا كان \\(X\\sim N(\\mu,\\sigma^2)\\) فإن \\(Z=\\frac{X-\\mu}{\\sigma}\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Sample Mean Distribution",
+              "ar": "توزيع متوسط العينة"
+            },
+            "value": {
+              "en": "\\(\\bar{X} \\sim N\\!\\left(\\mu,\\, \\frac{\\sigma^2}{n}\\right)\\) with standard error \\(\\frac{\\sigma}{\\sqrt{n}}\\).",
+              "ar": "\\(\\bar{X}\\sim N(\\mu,\\sigma^2/n)\\) بخطأ معياري \\(\\frac{\\sigma}{\\sqrt{n}}\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Normal Approx to Binomial",
+              "ar": "تقريب ذي الحدين بالطبيعي"
+            },
+            "value": {
+              "en": "For large \\(n\\): \\(N(np,\\, npq)\\) with continuity correction \\(\\pm 0.5\\).",
+              "ar": "لتقريب ذي الحدين بالطبيعي استخدم تصحيح الاستمرارية \\(\\pm 0.5\\)."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Theorem & Method · A2 Stats & Normal",
+          "ar": "نظرية ومنهجية · إحصاء A2 الطبيعي"
+        },
+        "body": {
+          "en": "<p><strong>Simultaneous \\(\\mu\\) and \\(\\sigma\\) Recovery:</strong> Given two quantile probabilities \\(P(X < a) = p_1\\) and \\(P(X < b) = p_2\\), convert both to \\(z_1, z_2\\) from the inverse Normal table and solve the linear pair \\(a - \\mu = z_1\\sigma\\), \\(b - \\mu = z_2\\sigma\\).</p>",
+          "ar": "<p><strong>إيجاد \\(\\mu\\) و \\(\\sigma\\) معاً:</strong> حوّل الاحتمالين إلى قيم معيارية \\(z_1, z_2\\) ثم حل المعادلتين الخطيتين لإيجاد المتوسط والانحراف المعياري.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Mark-Scheme Verification (7357 · 9660 · 9760)",
+          "ar": "بروتوكول التحقق لنموذج التصحيح (7357 · 9660 · 9760)"
+        },
+        "body": {
+          "en": "<p><strong>Examiner Checklist:</strong> Write every algebraic line clearly for M1 method marks, verify domain constraints and calculator mode (RAD/DEG), and state units for final A1 accuracy.</p>",
+          "ar": "<p><strong>قائمة المصحح:</strong> اعرض كل خطوة جبرية بوضوح لضمان درجات الطريقة، وتحقق من المجال ووضع الآلة الحاسبة والوحدات في الناتج النهائي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Formulas & Identities Matrix — A2 Probability & Statistical Inference",
+          "ar": "مصفوفة القوانين الأساسية — الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2"
+        },
+        "columns": [
+          {
+            "en": "Concept / Skill",
+            "ar": "المفهوم الرياضي"
+          },
+          {
+            "en": "Exact Formula / Rule",
+            "ar": "القانون / القاعدة الدقيقة"
+          },
+          {
+            "en": "Paper Coverage",
+            "ar": "الورقة / المواصفة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Conditional Probability",
+              "ar": "الاحتمال الشرطي"
+            },
+            {
+              "en": "\\(P(A\\mid B) = \\frac{P(A \\cap B)}{P(B)}\\); independent iff \\(P(A\\cap B)=P(A)P(B)\\).",
+              "ar": "\\(P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\)؛ مستقلان إذا تساوى \\(P(A\\cap B)\\) بحاصل الضرب."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Normal Standardisation",
+              "ar": "التحويل المعياري الطبيعي"
+            },
+            {
+              "en": "If \\(X \\sim N(\\mu, \\sigma^2)\\), then \\(Z = \\frac{X-\\mu}{\\sigma} \\sim N(0, 1)\\).",
+              "ar": "إذا كان \\(X\\sim N(\\mu,\\sigma^2)\\) فإن \\(Z=\\frac{X-\\mu}{\\sigma}\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Sample Mean Distribution",
+              "ar": "توزيع متوسط العينة"
+            },
+            {
+              "en": "\\(\\bar{X} \\sim N\\!\\left(\\mu,\\, \\frac{\\sigma^2}{n}\\right)\\) with standard error \\(\\frac{\\sigma}{\\sqrt{n}}\\).",
+              "ar": "\\(\\bar{X}\\sim N(\\mu,\\sigma^2/n)\\) بخطأ معياري \\(\\frac{\\sigma}{\\sqrt{n}}\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Normal Approx to Binomial",
+              "ar": "تقريب ذي الحدين بالطبيعي"
+            },
+            {
+              "en": "For large \\(n\\): \\(N(np,\\, npq)\\) with continuity correction \\(\\pm 0.5\\).",
+              "ar": "لتقريب ذي الحدين بالطبيعي استخدم تصحيح الاستمرارية \\(\\pm 0.5\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Interactive Lab · Normal Distribution & Sample-Mean Z-Test Lab",
+          "ar": "⊙ مختبر تفاعلي · مختبر التوزيع الطبيعي واختبار Z للمتوسط"
+        },
+        "canvasId": "aqaa2U7ExCanvas",
+        "ariaLabel": {
+          "en": "Interactive mathematical simulation for A2 Probability & Statistical Inference",
+          "ar": "محاكاة رياضية تفاعلية لمحور الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2"
+        },
+        "dataPanel": {
+          "btnId": "aqaa2U7ExDataBtn",
+          "panelId": "aqaa2U7ExDataPanel",
+          "descId": "aqaa2U7ExDataDesc",
+          "rowsId": "aqaa2U7ExDataRows",
+          "caption": {
+            "en": "Live quantitative readings for A2 Stats & Normal.",
+            "ar": "قراءات كمية مباشرة لمحور إحصاء A2 الطبيعي."
+          },
+          "columns": [
+            {
+              "en": "Parameter / Quantity",
+              "ar": "الكمية الرياضية"
+            },
+            {
+              "en": "Live Value",
+              "ar": "القيمة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "aqaa2U7ExS0",
+            "label": {
+              "en": "Sample Mean z",
+              "ar": "القيمة المعيارية z"
+            },
+            "min": -3.2,
+            "max": 3.2,
+            "value": 1.96,
+            "step": 0.04,
+            "valueDisplayId": "aqaa2U7ExV0",
+            "valueDisplay": "1.96",
+            "ariaLabel": {
+              "en": "Sample Mean z",
+              "ar": "القيمة المعيارية z"
+            }
+          },
+          {
+            "id": "aqaa2U7ExS1",
+            "label": {
+              "en": "Significance α (%)",
+              "ar": "مستوى المعنوية α"
+            },
+            "min": 1,
+            "max": 10,
+            "value": 5,
+            "step": 1,
+            "valueDisplayId": "aqaa2U7ExV1",
+            "valueDisplay": "5",
+            "ariaLabel": {
+              "en": "Significance α (%)",
+              "ar": "مستوى المعنوية α"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "aqaa2U7ExR0",
+            "label": {
+              "en": "P(Z > |z|)",
+              "ar": "احتمال الذيل"
+            },
+            "colorClass": "indigo",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U7ExR1",
+            "label": {
+              "en": "Two-Tail p",
+              "ar": "القيمة الاحتمالية"
+            },
+            "colorClass": "amber",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U7ExR2",
+            "label": {
+              "en": "Decision",
+              "ar": "القرار الإحصائي"
+            },
+            "value": "—"
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · A2 Stats & Normal",
+          "ar": "استراتيجية الاختبار · إحصاء A2 الطبيعي"
+        },
+        "body": {
+          "en": "<p>When writing the variance of a sample mean \\(\\bar{X}\\), divide \\(\\sigma^2\\) by \\(n\\) — which means dividing the standard deviation \\(\\sigma\\) by \\(\\sqrt{n}\\).</p>",
+          "ar": "<p>عند حساب الانحراف المعياري لمتوسط العينة اقسم \\(\\sigma\\) على \\(\\sqrt{n}\\) وليس على \\(n\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "Common Trap to Avoid · A2 Stats & Normal",
+          "ar": "خطأ شائع يجب تجنبه · إحصاء A2 الطبيعي"
+        },
+        "body": {
+          "en": "<p>Never confuse variance \\(\\sigma^2\\) with standard deviation \\(\\sigma\\) inside \\(N(\\mu, \\sigma^2)\\) notation, and always apply \\(\\pm 0.5\\) continuity correction for Binomial approximations.</p>",
+          "ar": "<p>لا تخلط بين التباين \\(\\sigma^2\\) والانحراف المعياري \\(\\sigma\\)، ولا تنسَ تصحيح الاستمرارية \\(\\pm 0.5\\).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "normal",
+          "mu": 85,
+          "sigma": 5,
+          "shade": [
+            80,
+            85
+          ],
+          "title": "Normal N(85, 5²) x=80",
+          "caption": "Shaded normal tail for z-score"
+        },
+        "caption": {
+          "en": "Exam-style diagram for A2 Probability & Statistical Inference (7357 · 9660 · 9760).",
+          "ar": "رسم بياني تطبيقي لمحور الاحتمالات والتوزيع الطبيعي واختبارات الفرضيات A2."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.1 · A2 Stats & Normal",
+          "ar": "مثال محلول 7.1 · إحصاء A2 الطبيعي"
+        },
+        "problem": {
+          "en": "A surveyor in Leeds studies a normal z-score case inside a sixth-form college: Standardise \\(x = 44\\) for \\(X \\sim N(40, 4^2)\\) plotted above. Choose the matching answer.",
+          "ar": "يدرس مهندس مساحة في ليدز حالة في القيمة المعيارية داخل كلية التعليم الثانوي: احسب القيمة المعيارية \\(z\\) لـ \\(x=44\\) بالتوزيع الموضح. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "normal",
+          "mu": 40,
+          "sigma": 4,
+          "shade": [
+            40,
+            44
+          ],
+          "title": "Normal N(40, 4²) x=44",
+          "caption": "Shaded normal tail for z-score"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(z=1\\)</strong></p><p>\\(z=(44-40)/4=1\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(z=1\\)</strong></p><p>القيمة \\(z=1\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.2 · A2 Stats & Normal",
+          "ar": "مثال محلول 7.2 · إحصاء A2 الطبيعي"
+        },
+        "problem": {
+          "en": "An engineer in Bristol studies a standard error case inside a laboratory: Compute the standard error of \\(\\bar{X}\\) using the table above. Choose the matching answer.",
+          "ar": "يدرس مهندس في بريستول حالة في الخطأ المعياري داخل المختبر الهندسي: احسب الخطأ المعياري لمتوسط العينة من الجدول. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Stat",
+            "Value"
+          ],
+          "rows": [
+            [
+              "σ",
+              "12"
+            ],
+            [
+              "n",
+              "4"
+            ]
+          ],
+          "title": "Sample Mean SE (n=4, σ=12)",
+          "caption": "Parameters for standard error"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(6\\)</strong></p><p>\\(12/\\sqrt{4}=6\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(6\\)</strong></p><p>الخطأ المعياري 6.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.3 · A2 Stats & Normal",
+          "ar": "مثال محلول 7.3 · إحصاء A2 الطبيعي"
+        },
+        "problem": {
+          "en": "Technical briefing for divers analysing a sensor buoy setup: Compute the standard error of \\(\\bar{X}\\) using the table above. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ الغواصين حول إعداد عوامة قياس: احسب الخطأ المعياري لمتوسط العينة من الجدول. أعطِ القيمة الدقيقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Stat",
+            "Value"
+          ],
+          "rows": [
+            [
+              "σ",
+              "96"
+            ],
+            [
+              "n",
+              "16"
+            ]
+          ],
+          "title": "Sample Mean SE (n=16, σ=96)",
+          "caption": "Parameters for standard error"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(24\\)</strong></p><p>\\(96/\\sqrt{16}=24\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(24\\)</strong></p><p>الخطأ المعياري 24.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 7.4 · A2 Stats & Normal",
+          "ar": "مثال محلول 7.4 · إحصاء A2 الطبيعي"
+        },
+        "problem": {
+          "en": "Technical briefing for drivers analysing a cargo crate setup: Given \\(P(A\\cap B)=0.47\\) and \\(P(B)=0.77\\), find \\(P(A\\mid B)\\). Supply the exact value.",
+          "ar": "مذكرة تقنية لـ السائقين حول إعداد صندوق شحن: احسب الاحتمال الشرطي \\(P(A\\mid B)\\). أعطِ القيمة الدقيقة."
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{47}{77}\\)</strong></p><p>\\(0.47/0.77=\\frac{47}{77}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{47}{77}\\)</strong></p><p>الاحتمال \\(\\frac{47}{77}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an official AQA A-level 7357 paper benchmark, a botanist in kew checks whether you can resolve this task: Given \\(P(A\\cap B)=0.34\\) and \\(P(B)=0.64\\), find \\(P(A\\mid B)\\).",
+          "ar": "في معيار ورقة AQA A-level 7357 الرسمية، يتحقق باحث نبات في كيو من حل هذه المسألة: احسب الاحتمال الشرطي \\(P(A\\mid B)\\)."
+        },
+        "hints": [
+          {
+            "en": "Use P(AnB)/P(B).",
+            "ar": "استخدم قانون الاحتمال الشرطي."
+          },
+          {
+            "en": "Place 0.34 in numerator.",
+            "ar": "اقسم التقاطع على الشرط."
+          },
+          {
+            "en": "Simplify to a reduced value.",
+            "ar": "بسّط الكسر الناتج."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{17}{32}\\)</strong> — \\(0.34/0.64=\\frac{17}{32}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{17}{32}\\)</strong> — الاحتمال \\(\\frac{17}{32}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on normal z-score under OxfordAQA 9660/9760 rules: Standardise \\(x = 161.5\\) for \\(X \\sim N(169, 5^2)\\) plotted above. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم القيمة المعيارية وفق قواعد OxfordAQA 9660/9760: احسب القيمة المعيارية \\(z\\) لـ \\(x=161.5\\) بالتوزيع الموضح. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "normal",
+          "mu": 169,
+          "sigma": 5,
+          "shade": [
+            161.5,
+            169
+          ],
+          "title": "Normal N(169, 5²) x=161.5",
+          "caption": "Shaded normal tail for z-score"
+        },
+        "hints": [
+          {
+            "en": "Subtract mean 169.",
+            "ar": "اطرح المتوسط الحسابي."
+          },
+          {
+            "en": "Divide by SD 5.",
+            "ar": "اقسم على الانحراف المعياري."
+          },
+          {
+            "en": "Keep the sign of z.",
+            "ar": "احتفظ بإشارة الدرجة."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(z=-1.5\\)</strong> — \\(z=(161.5-169)/5=-1.5\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(z=-1.5\\)</strong> — القيمة \\(z=-1.5\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on standard error under AQA A-level 7357 rules: Compute the standard error of \\(\\bar{X}\\) using the table above. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم الخطأ المعياري وفق قواعد AQA A-level 7357: احسب الخطأ المعياري لمتوسط العينة من الجدول. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Stat",
+            "Value"
+          ],
+          "rows": [
+            [
+              "σ",
+              "98"
+            ],
+            [
+              "n",
+              "25"
+            ]
+          ],
+          "title": "Sample Mean SE (n=25, σ=98)",
+          "caption": "Parameters for standard error"
+        },
+        "hints": [
+          {
+            "en": "Take sqrt(25).",
+            "ar": "احسب الجذر التربيعي لـ n."
+          },
+          {
+            "en": "Divide σ by sqrt(n).",
+            "ar": "اقسم σ على الجذر."
+          },
+          {
+            "en": "Simplify the standard error.",
+            "ar": "بسّط الخطأ المعياري."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(19.6\\)</strong> — \\(98/\\sqrt{25}=19.6\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(19.6\\)</strong> — الخطأ المعياري 19.6.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on conditional probability under OxfordAQA 9660/9760 rules: Given \\(P(A\\cap B)=0.48\\) and \\(P(B)=0.78\\), find \\(P(A\\mid B)\\). One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم الاحتمال الشرطي وفق قواعد OxfordAQA 9660/9760: احسب الاحتمال الشرطي \\(P(A\\mid B)\\). بديل واحد فقط صحيح رياضياً."
+        },
+        "hints": [
+          {
+            "en": "Use P(AnB)/P(B).",
+            "ar": "استخدم قانون الاحتمال الشرطي."
+          },
+          {
+            "en": "Place 0.48 in numerator.",
+            "ar": "اقسم التقاطع على الشرط."
+          },
+          {
+            "en": "Simplify to a reduced value.",
+            "ar": "بسّط الكسر الناتج."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{8}{13}\\)</strong> — \\(0.48/0.78=\\frac{8}{13}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{8}{13}\\)</strong> — الاحتمال \\(\\frac{8}{13}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Consider a steel beam investigated by students. Standardise \\(x = 58\\) for \\(X \\sim N(46, 6^2)\\) plotted above.",
+          "ar": "تأمل نموذج عارضة فولاذية الذي يبحثه الطلاب. احسب القيمة المعيارية \\(z\\) لـ \\(x=58\\) بالتوزيع الموضح."
+        },
+        "figure": {
+          "type": "normal",
+          "mu": 46,
+          "sigma": 6,
+          "shade": [
+            46,
+            58
+          ],
+          "title": "Normal N(46, 6²) x=58",
+          "caption": "Shaded normal tail for z-score"
+        },
+        "hints": [
+          {
+            "en": "Subtract mean 46.",
+            "ar": "اطرح المتوسط الحسابي."
+          },
+          {
+            "en": "Divide by SD 6.",
+            "ar": "اقسم على الانحراف المعياري."
+          },
+          {
+            "en": "Keep the sign of z.",
+            "ar": "احتفظ بإشارة الدرجة."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(z=2\\)</strong> — \\(z=(58-46)/6=2\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(z=2\\)</strong> — القيمة \\(z=2\\).</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "A2 Mechanics & Dynamics",
+            "chapterId": "aqaa2-u8",
+            "trackId": "aqaa2"
+          },
+          {
+            "label": "2D & 3D Vectors",
+            "chapterId": "aqaa2-u6",
+            "trackId": "aqaa2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "A2 Probability & Stats"
+    ],
+    "enabled": true
+  }
+}

@@ -18,7 +18,7 @@
     apab: 'AP Calculus AB', apbc: 'AP Calculus BC', appc: 'AP Precalculus', apstats: 'AP Statistics',
     apchem: 'AP Chemistry', apbio: 'AP Biology', apphys1: 'AP Physics 1', apphys2: 'AP Physics 2',
     apphyscm: 'AP Physics C: Mechanics', apphyscem: 'AP Physics C: Electricity & Magnetism', apush: 'AP U.S. History',
-    igcse: 'Cambridge IGCSE 0580', igcsebio: 'Cambridge IGCSE Biology (0610)', asbio: 'Cambridge AS Biology (9700)', a2bio: 'Cambridge A2 Biology (9700)', edexcel: 'Pearson Edexcel IGCSE Math', addmath: 'Additional Mathematics (0606/4PM1)',
+    igcse: 'Cambridge IGCSE 0580', igcsebio: 'Cambridge IGCSE Biology (0610)', asbio: 'Cambridge AS Biology (9700)', a2bio: 'Cambridge A2 Biology (9700)', edexcel: 'Pearson Edexcel IGCSE Math', addmath: 'Additional Mathematics (0606/4PM1)', aqao: 'GCE AQA O/GCSE Math (8300 · 9260 · 9233)', aqaas: 'GCE AQA AS Math (7356 · 9660 · 9760)', aqaa2: 'GCE AQA A2 Math (7357 · 9660 · 9760)',
     aslevel: 'AS Level Mathematics', a2level: 'A2 Level Mathematics',
     ibsl: 'IB Math SL (AA/AI)', ibhl: 'IB Math HL (AA/AI)',
     olympiad: 'Mathematical Olympiad (NSMO & KAUST)',

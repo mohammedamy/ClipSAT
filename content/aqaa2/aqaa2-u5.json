@@ -1,0 +1,700 @@
+{
+  "id": "aqaa2-u5",
+  "chapterNumber": "5",
+  "title": {
+    "en": "Advanced Integration & Numerical Methods",
+    "ar": "التكامل المتقدم والطرق العددية والمعادلات التفاضلية"
+  },
+  "railLabel": {
+    "en": "5. Integration & ODEs",
+    "ar": "5. التكامل والمعادلات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ig-tag",
+    "badgeClassName": "ig-wt",
+    "trackLabel": "AQA A2",
+    "badges": [
+      "Ch 5",
+      "AQA A2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>This chapter covers <strong>Advanced Integration & Numerical Methods</strong> across both UK AQA and OxfordAQA International specifications (7357 · 9660 · 9760), combining structured M1/A1 derivations, visual models, worked examples, and interactive Canvas labs.</p>",
+          "ar": "<p>يغطي هذا الفصل محور <strong>التكامل المتقدم والطرق العددية والمعادلات التفاضلية</strong> وفق مواصفات AQA البريطانية وأوكسفورد AQA الدولية (7357 · 9660 · 9760)، جامعاً بين الإثباتات والرسوم البيانية والأمثلة المحلولة والمختبرات التفاعلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Core Definition · Integration & ODEs",
+          "ar": "تعريف أساسي · التكامل والمعادلات"
+        },
+        "body": {
+          "en": "<p>A2 Integration develops substitution, integration by parts, partial fractions, parametric area (\\(\\int y\\,\\frac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t\\)), separable first-order ODEs, plus numerical techniques: sign-change bracketing, trapezium rule, fixed-point iteration, and Newton–Raphson root finding.</p>",
+          "ar": "<p>يتناول التكامل المتقدم التعويض والتجزئة والكسور الجزئية والمساحات البارامترية والمعادلات التفاضلية القابلة للفصل، إضافة إلى الطرق العددية مثل قاعدة شبه المنحرف والتكرار ونيوتن-رافسون.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "xl": [
+            0,
+            4
+          ],
+          "yl": [
+            -2,
+            14
+          ],
+          "xStep": 1,
+          "yStep": 3,
+          "fns": [
+            {
+              "fn": "x*x - 2",
+              "label": "x²−2"
+            }
+          ],
+          "pts": [],
+          "title": "Newton-Raphson x²−2 at 2",
+          "caption": "Root iteration tangent curve"
+        },
+        "caption": {
+          "en": "Illustrative model for Advanced Integration & Numerical Methods (7357 · 9660 · 9760).",
+          "ar": "نموذج رياضي توضيحي لمحور التكامل المتقدم والطرق العددية والمعادلات التفاضلية."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "Integration by Parts",
+              "ar": "التكامل بالتجزئة"
+            },
+            "value": {
+              "en": "\\(\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x\\) (choose \\(u\\) via LIATE).",
+              "ar": "\\(\\int u\\,dv = uv - \\int v\\,du\\) باختيار \\(u\\) وفق أولوية LIATE."
+            }
+          },
+          {
+            "label": {
+              "en": "Reverse Chain Log Form",
+              "ar": "صورة اللوغاريتم العكسية"
+            },
+            "value": {
+              "en": "\\(\\int \\frac{f'(x)}{f(x)}\\,\\mathrm{d}x = \\ln|f(x)| + c\\).",
+              "ar": "\\(\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + c\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Newton–Raphson Method",
+              "ar": "طريقة نيوتن-رافسون"
+            },
+            "value": {
+              "en": "\\(x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\\); fails at stationary points where \\(f'(x_n)=0\\).",
+              "ar": "\\(x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\\) وتفشل عندما \\(f'(x_n)=0\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Separable ODEs",
+              "ar": "المعادلات التفاضلية القابلة للفصل"
+            },
+            "value": {
+              "en": "Separate \\(\\int \\frac{1}{g(y)}\\,\\mathrm{d}y = \\int f(x)\\,\\mathrm{d}x\\) and solve for \\(+c\\) immediately from initial data.",
+              "ar": "افصل المتغيرات وكامل كل طرف ثم عوّض الشرط الابتدائي لإيجاد الثابت."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Theorem & Method · Integration & ODEs",
+          "ar": "نظرية ومنهجية · التكامل والمعادلات"
+        },
+        "body": {
+          "en": "<p><strong>Trapezium Over/Underestimate Test:</strong> On a concave-up curve (\\(f''(x) > 0\\)), chords sit above the curve so the trapezium rule yields an <em>overestimate</em>. On a concave-down curve (\\(f''(x) < 0\\)), chords sit below, giving an <em>underestimate</em>.</p>",
+          "ar": "<p><strong>اتجاه خطأ شبه المنحرف:</strong> عند التقعر لأعلى (\\(f''>0\\)) يعطي التقدير قيمة أكبر من الدقيقة، وعند التقعر لأسفل (\\(f''<0\\)) يعطي قيمة أصغر.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Mark-Scheme Verification (7357 · 9660 · 9760)",
+          "ar": "بروتوكول التحقق لنموذج التصحيح (7357 · 9660 · 9760)"
+        },
+        "body": {
+          "en": "<p><strong>Examiner Checklist:</strong> Write every algebraic line clearly for M1 method marks, verify domain constraints and calculator mode (RAD/DEG), and state units for final A1 accuracy.</p>",
+          "ar": "<p><strong>قائمة المصحح:</strong> اعرض كل خطوة جبرية بوضوح لضمان درجات الطريقة، وتحقق من المجال ووضع الآلة الحاسبة والوحدات في الناتج النهائي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Formulas & Identities Matrix — Advanced Integration & Numerical Methods",
+          "ar": "مصفوفة القوانين الأساسية — التكامل المتقدم والطرق العددية والمعادلات التفاضلية"
+        },
+        "columns": [
+          {
+            "en": "Concept / Skill",
+            "ar": "المفهوم الرياضي"
+          },
+          {
+            "en": "Exact Formula / Rule",
+            "ar": "القانون / القاعدة الدقيقة"
+          },
+          {
+            "en": "Paper Coverage",
+            "ar": "الورقة / المواصفة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Integration by Parts",
+              "ar": "التكامل بالتجزئة"
+            },
+            {
+              "en": "\\(\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x\\) (choose \\(u\\) via LIATE).",
+              "ar": "\\(\\int u\\,dv = uv - \\int v\\,du\\) باختيار \\(u\\) وفق أولوية LIATE."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Reverse Chain Log Form",
+              "ar": "صورة اللوغاريتم العكسية"
+            },
+            {
+              "en": "\\(\\int \\frac{f'(x)}{f(x)}\\,\\mathrm{d}x = \\ln|f(x)| + c\\).",
+              "ar": "\\(\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + c\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Newton–Raphson Method",
+              "ar": "طريقة نيوتن-رافسون"
+            },
+            {
+              "en": "\\(x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\\); fails at stationary points where \\(f'(x_n)=0\\).",
+              "ar": "\\(x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\\) وتفشل عندما \\(f'(x_n)=0\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Separable ODEs",
+              "ar": "المعادلات التفاضلية القابلة للفصل"
+            },
+            {
+              "en": "Separate \\(\\int \\frac{1}{g(y)}\\,\\mathrm{d}y = \\int f(x)\\,\\mathrm{d}x\\) and solve for \\(+c\\) immediately from initial data.",
+              "ar": "افصل المتغيرات وكامل كل طرف ثم عوّض الشرط الابتدائي لإيجاد الثابت."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Interactive Lab · Trapezium Rule Quadrature & Concavity Error Lab",
+          "ar": "⊙ مختبر تفاعلي · مختبر قاعدة شبه المنحرف وخطأ التقعر"
+        },
+        "canvasId": "aqaa2U5ExCanvas",
+        "ariaLabel": {
+          "en": "Interactive mathematical simulation for Advanced Integration & Numerical Methods",
+          "ar": "محاكاة رياضية تفاعلية لمحور التكامل المتقدم والطرق العددية والمعادلات التفاضلية"
+        },
+        "dataPanel": {
+          "btnId": "aqaa2U5ExDataBtn",
+          "panelId": "aqaa2U5ExDataPanel",
+          "descId": "aqaa2U5ExDataDesc",
+          "rowsId": "aqaa2U5ExDataRows",
+          "caption": {
+            "en": "Live quantitative readings for Integration & ODEs.",
+            "ar": "قراءات كمية مباشرة لمحور التكامل والمعادلات."
+          },
+          "columns": [
+            {
+              "en": "Parameter / Quantity",
+              "ar": "الكمية الرياضية"
+            },
+            {
+              "en": "Live Value",
+              "ar": "القيمة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "aqaa2U5ExS0",
+            "label": {
+              "en": "Subintervals n",
+              "ar": "عدد الفترات n"
+            },
+            "min": 2,
+            "max": 12,
+            "value": 4,
+            "step": 1,
+            "valueDisplayId": "aqaa2U5ExV0",
+            "valueDisplay": "4",
+            "ariaLabel": {
+              "en": "Subintervals n",
+              "ar": "عدد الفترات n"
+            }
+          },
+          {
+            "id": "aqaa2U5ExS1",
+            "label": {
+              "en": "Curve Steepness",
+              "ar": "انحناء الدالة"
+            },
+            "min": 0.4,
+            "max": 1.6,
+            "value": 1,
+            "step": 0.2,
+            "valueDisplayId": "aqaa2U5ExV1",
+            "valueDisplay": "1",
+            "ariaLabel": {
+              "en": "Curve Steepness",
+              "ar": "انحناء الدالة"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "aqaa2U5ExR0",
+            "label": {
+              "en": "Trapezium Tn",
+              "ar": "قيمة شبه المنحرف"
+            },
+            "colorClass": "indigo",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U5ExR1",
+            "label": {
+              "en": "Exact Integral",
+              "ar": "التكامل الدقيق"
+            },
+            "colorClass": "amber",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U5ExR2",
+            "label": {
+              "en": "Error Sign",
+              "ar": "اتجاه الخطأ"
+            },
+            "value": "—"
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Integration & ODEs",
+          "ar": "استراتيجية الاختبار · التكامل والمعادلات"
+        },
+        "body": {
+          "en": "<p>When integrating \\(\\int \\ln x\\,\\mathrm{d}x\\), set \\(u = \\ln x\\) and \\(\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1\\) to get \\(x\\ln x - x + c\\).</p>",
+          "ar": "<p>لمكاملة \\(\\int \\ln x\\,dx\\) ضع \\(u=\\ln x\\) و \\(dv=1\\,dx\\) فتنتج \\(x\\ln x - x + c\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "Common Trap to Avoid · Integration & ODEs",
+          "ar": "خطأ شائع يجب تجنبه · التكامل والمعادلات"
+        },
+        "body": {
+          "en": "<p>When performing u-substitution on a definite integral, ALWAYS transform the limits \\(x \\to u\\) before evaluating; mixing old \\(x\\)-limits with \\(u\\) loses accuracy marks.</p>",
+          "ar": "<p>عند التكامل المحدد بالتعويض حوّل حدي التكامل إلى المتغير الجديد \\(u\\) قبل التعويض.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "xl": [
+            0,
+            7
+          ],
+          "yl": [
+            -17,
+            32
+          ],
+          "xStep": 1,
+          "yStep": 8,
+          "fns": [
+            {
+              "fn": "x*x - 17",
+              "label": "x²−17"
+            }
+          ],
+          "pts": [],
+          "title": "Newton-Raphson x²−17 at 5",
+          "caption": "Root iteration tangent curve"
+        },
+        "caption": {
+          "en": "Exam-style diagram for Advanced Integration & Numerical Methods (7357 · 9660 · 9760).",
+          "ar": "رسم بياني تطبيقي لمحور التكامل المتقدم والطرق العددية والمعادلات التفاضلية."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.1 · Integration & ODEs",
+          "ar": "مثال محلول 5.1 · التكامل والمعادلات"
+        },
+        "problem": {
+          "en": "A technician in Oxford studies a trapezium rule case inside a rail station: Estimate the integral using the trapezium rule table (\\(h=1\\)). Choose the matching answer.",
+          "ar": "يدرس فني في أكسفورد حالة في شبه المنحرف داخل محطة القطار: قدّر التكامل بقاعدة شبه المنحرف من الجدول. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "0",
+            "1",
+            "2"
+          ],
+          "rows": [
+            [
+              "y",
+              "2",
+              "4",
+              "6"
+            ]
+          ],
+          "title": "Trapezium Table h=1, y0=2",
+          "caption": "Ordinates for trapezium quadrature"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(8\\)</strong></p><p>\\(T = \\frac{1}{2}[2+2(4)+6] = 8\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(8\\)</strong></p><p>التقدير هو 8.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.2 · Integration & ODEs",
+          "ar": "مثال محلول 5.2 · التكامل والمعادلات"
+        },
+        "problem": {
+          "en": "An architect in Bath studies a Newton-Raphson case inside a museum gallery: Apply one Newton-Raphson step from \\(x_0=2\\) to \\(f(x)=x^2-2\\) shown. Choose the matching answer.",
+          "ar": "يدرس مهندس معماري في باث حالة في نيوتن-رافسون داخل قاعة المتحف: طبّق خطوة نيوتن-رافسون للمنحنى البياني عند \\(x_0=2\\). اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            0,
+            4
+          ],
+          "yl": [
+            -2,
+            14
+          ],
+          "xStep": 1,
+          "yStep": 3,
+          "fns": [
+            {
+              "fn": "x*x - 2",
+              "label": "x²−2"
+            }
+          ],
+          "pts": [],
+          "title": "Newton-Raphson x²−2 at 2",
+          "caption": "Root iteration tangent curve"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{3}{2}\\)</strong></p><p>\\(x_1 = 2 - \\frac{2}{4} = \\frac{3}{2}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{3}{2}\\)</strong></p><p>التقريب التالي \\(\\frac{3}{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.3 · Integration & ODEs",
+          "ar": "مثال محلول 5.3 · التكامل والمعادلات"
+        },
+        "problem": {
+          "en": "Technical briefing for athletes analysing a polymer rod setup: Apply one Newton-Raphson step from \\(x_0=2\\) to \\(f(x)=x^2-44\\) shown. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ الرياضيين حول إعداد قضيب بوليمر: طبّق خطوة نيوتن-رافسون للمنحنى البياني عند \\(x_0=2\\). أعطِ القيمة الدقيقة."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            0,
+            4
+          ],
+          "yl": [
+            -44,
+            -28
+          ],
+          "xStep": 1,
+          "yStep": 3,
+          "fns": [
+            {
+              "fn": "x*x - 44",
+              "label": "x²−44"
+            }
+          ],
+          "pts": [],
+          "title": "Newton-Raphson x²−44 at 2",
+          "caption": "Root iteration tangent curve"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(12\\)</strong></p><p>\\(x_1 = 2 - \\frac{-40}{4} = 12\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(12\\)</strong></p><p>التقريب التالي \\(12\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 5.4 · Integration & ODEs",
+          "ar": "مثال محلول 5.4 · التكامل والمعادلات"
+        },
+        "problem": {
+          "en": "Technical briefing for members analysing a glass prism setup: Integrate \\(\\displaystyle\\int \\frac{44}{44x+7}\\,\\mathrm{d}x\\) completely. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ الأعضاء حول إعداد منشور زجاجي: أوجد التكامل \\(\\int \\frac{44}{44x+7}\\,dx\\). أعطِ القيمة الدقيقة."
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\ln|44x+7|+C\\)</strong></p><p>Exact \\(f'(x)/f(x)\\) gives \\(\\ln|44x+7|+C\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\ln|44x+7|+C\\)</strong></p><p>الناتج \\(\\ln|44x+7|+C\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an official AQA A-level 7357 paper benchmark, a surveyor in leeds checks whether you can resolve this task: Integrate \\(\\displaystyle\\int \\frac{31}{31x+3}\\,\\mathrm{d}x\\) completely.",
+          "ar": "في معيار ورقة AQA A-level 7357 الرسمية، يتحقق مهندس مساحة في ليدز من حل هذه المسألة: أوجد التكامل \\(\\int \\frac{31}{31x+3}\\,dx\\)."
+        },
+        "hints": [
+          {
+            "en": "Differentiate denominator.",
+            "ar": "اشتق المقام للتحقق."
+          },
+          {
+            "en": "Matches numerator exactly.",
+            "ar": "تجد أنه يطابق البسط."
+          },
+          {
+            "en": "Include constant of integration +C.",
+            "ar": "أضف ثابت التكامل +C."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\ln|31x+3|+C\\)</strong> — Exact \\(f'(x)/f(x)\\) gives \\(\\ln|31x+3|+C\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\ln|31x+3|+C\\)</strong> — الناتج \\(\\ln|31x+3|+C\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on trapezium rule under OxfordAQA 9660/9760 rules: Estimate the integral using the trapezium rule table (\\(h=4\\)). One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم شبه المنحرف وفق قواعد OxfordAQA 9660/9760: قدّر التكامل بقاعدة شبه المنحرف من الجدول. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "0",
+            "4",
+            "8"
+          ],
+          "rows": [
+            [
+              "y",
+              "45",
+              "90",
+              "135"
+            ]
+          ],
+          "title": "Trapezium Table h=4, y0=45",
+          "caption": "Ordinates for trapezium quadrature"
+        },
+        "hints": [
+          {
+            "en": "Double interior ordinate.",
+            "ar": "اضرب الوسطى في 2."
+          },
+          {
+            "en": "Multiply sum by h/2.",
+            "ar": "اضرب في h/2."
+          },
+          {
+            "en": "Check arithmetic.",
+            "ar": "تحقق."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(720\\)</strong> — \\(T = \\frac{4}{2}[45+2(90)+135] = 720\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(720\\)</strong> — التقدير هو 720.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on Newton-Raphson under AQA A-level 7357 rules: Apply one Newton-Raphson step from \\(x_0=3\\) to \\(f(x)=x^2-45\\) shown. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم نيوتن-رافسون وفق قواعد AQA A-level 7357: طبّق خطوة نيوتن-رافسون للمنحنى البياني عند \\(x_0=3\\). بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            0,
+            5
+          ],
+          "yl": [
+            -45,
+            -20
+          ],
+          "xStep": 1,
+          "yStep": 4,
+          "fns": [
+            {
+              "fn": "x*x - 45",
+              "label": "x²−45"
+            }
+          ],
+          "pts": [],
+          "title": "Newton-Raphson x²−45 at 3",
+          "caption": "Root iteration tangent curve"
+        },
+        "hints": [
+          {
+            "en": "Evaluate f(x0) and f'(x0).",
+            "ar": "احسب الدالة ومشتقتها."
+          },
+          {
+            "en": "Compute x0 - f(x0)/f'(x0).",
+            "ar": "طبّق صيغة نيوتن-رافسون."
+          },
+          {
+            "en": "Simplify to an exact fraction.",
+            "ar": "بسّط الكسر الناتج."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(9\\)</strong> — \\(x_1 = 3 - \\frac{-36}{6} = 9\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(9\\)</strong> — التقريب التالي \\(9\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on reverse chain integral under OxfordAQA 9660/9760 rules: Integrate \\(\\displaystyle\\int \\frac{45}{45x+8}\\,\\mathrm{d}x\\) completely. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم تكامل اللوغاريتم وفق قواعد OxfordAQA 9660/9760: أوجد التكامل \\(\\int \\frac{45}{45x+8}\\,dx\\). بديل واحد فقط صحيح رياضياً."
+        },
+        "hints": [
+          {
+            "en": "Differentiate denominator.",
+            "ar": "اشتق المقام للتحقق."
+          },
+          {
+            "en": "Matches numerator exactly.",
+            "ar": "تجد أنه يطابق البسط."
+          },
+          {
+            "en": "Include constant of integration +C.",
+            "ar": "أضف ثابت التكامل +C."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\ln|45x+8|+C\\)</strong> — Exact \\(f'(x)/f(x)\\) gives \\(\\ln|45x+8|+C\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\ln|45x+8|+C\\)</strong> — الناتج \\(\\ln|45x+8|+C\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Consider a copper plate investigated by passengers. Estimate the integral using the trapezium rule table (\\(h=3\\)).",
+          "ar": "تأمل نموذج لوح نحاسي الذي يبحثه المسافرين. قدّر التكامل بقاعدة شبه المنحرف من الجدول."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "0",
+            "3",
+            "6"
+          ],
+          "rows": [
+            [
+              "y",
+              "4",
+              "8",
+              "12"
+            ]
+          ],
+          "title": "Trapezium Table h=3, y0=4",
+          "caption": "Ordinates for trapezium quadrature"
+        },
+        "hints": [
+          {
+            "en": "Double interior ordinate.",
+            "ar": "اضرب الوسطى في 2."
+          },
+          {
+            "en": "Multiply sum by h/2.",
+            "ar": "اضرب في h/2."
+          },
+          {
+            "en": "Check arithmetic.",
+            "ar": "تحقق."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(48\\)</strong> — \\(T = \\frac{3}{2}[4+2(8)+12] = 48\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(48\\)</strong> — التقدير هو 48.</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "2D & 3D Vectors",
+            "chapterId": "aqaa2-u6",
+            "trackId": "aqaa2"
+          },
+          {
+            "label": "Advanced Differentiation",
+            "chapterId": "aqaa2-u4",
+            "trackId": "aqaa2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Advanced Integration"
+    ],
+    "enabled": true
+  }
+}

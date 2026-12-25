@@ -80,6 +80,9 @@ var VIEW_META = {
   apphyscm:{label:'AP Physics C: Mechanics',board:'College Board'},
   apphyscem:{label:'AP Physics C: E&M',board:'College Board'},
   apush:{label:'AP U.S. History',board:'College Board'},
+  aqao:{label:'GCE AQA O/GCSE Math',board:'AQA & OxfordAQA'},
+  aqaas:{label:'GCE AQA AS Math',board:'AQA & OxfordAQA'},
+  aqaa2:{label:'GCE AQA A2 Math',board:'AQA & OxfordAQA'},
   olympiad:{label:'Olympiad Math (NSMO & KAUST)',board:'Olympiad · NSMO · KAUST'}
 };
 window.CSViewMeta = window.VIEW_META = VIEW_META;
@@ -625,10 +628,10 @@ window.CSSearch = {
   },
   _renderEmptyOverview:function(res, isArUi){
     var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : {};
-    var nTrk = st.tracks != null ? st.tracks : 60;
-    var nCh = st.chapters != null ? st.chapters : 547;
-    var nQ = st.questions || '91,615';
-    var nAct = st.activities || '5,474';
+    var nTrk = st.tracks != null ? st.tracks : 63;
+    var nCh = st.chapters != null ? st.chapters : 571;
+    var nQ = st.questions || '95,935';
+    var nAct = st.activities || '5,714';
     var statsHtml = isArUi
       ? ('<strong>' + _esc(nTrk) + '</strong> مسارًا · <strong>' + _esc(nCh) + '</strong> فصلًا · <strong>' + _esc(nQ) + '</strong> سؤالًا موثقًا · <strong>' + _esc(nAct) + '</strong> نشاطًا')
       : ('<strong>' + _esc(nTrk) + '</strong> Tracks · <strong>' + _esc(nCh) + '</strong> Chapters · <strong>' + _esc(nQ) + '</strong> Verified Questions · <strong>' + _esc(nAct) + '</strong> Activities');
@@ -642,6 +645,9 @@ window.CSSearch = {
       { id: 'tahsili', code: 'TAHSILI', en: 'SAAT Tahsili Math', ar: 'التحصيلي — رياضيات', subEn: '10 chapters · 4 Parts & 25-Min Sprint', subAr: '10 فصول · 4 أجزاء وسباق 25 دقيقة' },
       { id: 'apush', code: 'APUSH', en: 'AP U.S. History', ar: 'تاريخ الولايات المتحدة AP', subEn: '9 periods (1491–Present) · SAQ/DBQ/LEQ', subAr: '9 فترات تاريخية (1491–الحاضر)' },
       { id: 'igcse', code: '0580', en: 'Cambridge IGCSE 0580', ar: 'كامبريدج IGCSE 0580', subEn: '10 chapters · Core & Extended P1–P4', subAr: '10 فصول · الأساسي والممتد P1–P4' },
+      { id: 'aqao', code: 'AQA-O', en: 'GCE AQA O/GCSE Math', ar: 'رياضيات AQA GCSE / IGCSE', subEn: '8300 · 9260 · 9233', subAr: '8300 و9260 و9233' },
+      { id: 'aqaas', code: 'AQA-AS', en: 'GCE AQA AS Math', ar: 'رياضيات AQA AS', subEn: '7356 · 9660 · 9760 AS', subAr: '7356 و9660 و9760 AS' },
+      { id: 'aqaa2', code: 'AQA-A2', en: 'GCE AQA A2 Math', ar: 'رياضيات AQA A2', subEn: '7357 · 9660 · 9760 A2', subAr: '7357 و9660 و9760 A2' },
       { id: 'calculus', code: 'CALC', en: 'Calculus', ar: 'التفاضل والتكامل', subEn: '16 chapters · Interactive Explorers', subAr: '16 فصلًا · مستكشفات تفاعلية' }
     ];
     res.innerHTML = ''

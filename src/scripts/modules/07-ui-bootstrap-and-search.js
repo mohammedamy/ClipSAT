@@ -131,7 +131,7 @@ document.addEventListener('click',function(e){
     calculus:1,algebra:1,apab:1,apbc:1,igcse:1,igcsebio:1,asbio:1,a2bio:1,alg2:1,geo:1,qudrat:1,tahsili:1,tahphys:1,tahchem:1,tahbio:1,
     sat:1,satrw:1,act:1,acter:1,aslevel:1,a2level:1,est:1,estlw:1,est2:1,est2l2:1,est2phys:1,est2chem:1,est2bio:1,act2:1,act2l2:1,act2phys:1,act2chem:1,act2bio:1,gmat:1,gmatdi:1,gmatvr:1,
     precalc:1,appc:1,apstats:1,apchem:1,apbio:1,apphys1:1,apphys2:1,apphyscm:1,apphyscem:1,apush:1,ibsl:1,ibhl:1,linalg:1,mvc:1,odes:1,
-    addmath:1,mathai:1,edexcel:1,pgat:1,pgatv:1,qudratv:1,step:1,gaten:1,olympiad:1
+    addmath:1,mathai:1,edexcel:1,pgat:1,pgatv:1,qudratv:1,step:1,gaten:1,olympiad:1,aqao:1,aqaas:1,aqaa2:1
   };
   window.CLIPSAT_CANONICAL_TRACKS = CANONICAL_TRACKS;
   function _realProgressMap(){
@@ -203,7 +203,7 @@ document.addEventListener('click',function(e){
     'precalc':'Pre-Calculus','appc':'AP Precalculus','apstats':'AP Statistics','apchem':'AP Chemistry','apbio':'AP Biology','apphys1':'AP Physics 1','apphys2':'AP Physics 2','apphyscm':'AP Physics C: Mechanics','apphyscem':'AP Physics C: E&M','apush':'AP U.S. History',
     'ibsl':'IB SL Math','ibhl':'IB HL Math','linalg':'Linear Algebra','mvc':'Multivariable Calculus','odes':'Differential Equations',
     'addmath':'Additional Mathematics (0606/4PM1)','mathai':'Math for AI & Data Science',
-    'edexcel':'Pearson Edexcel IGCSE (4MA1)','pgat':'Post-Graduate Qudrat (PGAT Quant)','pgatv':'PGAT Verbal & Critical','qudratv':'GAT Qudrat Verbal','step':'STEP — English Proficiency (Qiyas)','gaten':'English GAT & SAAT (Qiyas)','olympiad':'Olympiad Math (NSMO & KAUST)'
+    'edexcel':'Pearson Edexcel IGCSE (4MA1)','pgat':'Post-Graduate Qudrat (PGAT Quant)','pgatv':'PGAT Verbal & Critical','qudratv':'GAT Qudrat Verbal','step':'STEP — English Proficiency (Qiyas)','gaten':'English GAT & SAAT (Qiyas)','olympiad':'Olympiad Math (NSMO & KAUST)','aqao':'GCE AQA O/GCSE Math','aqaas':'GCE AQA AS Math','aqaa2':'GCE AQA A2 Math'
   };
   window.VIEW_NAMES = VIEW_NAMES;
 })();

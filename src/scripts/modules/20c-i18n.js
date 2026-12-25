@@ -184,6 +184,9 @@
         'home.cat.igcsebio.ct':'CAMBRIDGE ONLY · IGCSE 0610','home.cat.igcsebio.h3':'Cambridge IGCSE Biology (0610)','home.cat.igcsebio.p':'CAIE 0610 ONLY — 8 chapters, 4K scientific micrographs, 8 labs & 1,280 verified items.',
         'home.cat.asbio.ct':'CAMBRIDGE ONLY · AS 9700','home.cat.asbio.h3':'Cambridge AS Biology (9700)','home.cat.asbio.p':'CAIE 9700 AS ONLY (Topics 1–11): TEM cells, enzymes, membranes, DNA & immunity — 1,280 items.',
         'home.cat.a2bio.ct':'CAMBRIDGE ONLY · A2 9700','home.cat.a2bio.h3':'Cambridge A2 Biology (9700)','home.cat.a2bio.p':'CAIE 9700 A2 ONLY (Topics 12–19): respiration, kidney, synapses, HWE & CRISPR — 1,280 items.',
+        'home.cat.aqao.ct':'AQA · 8300 · 9260 · 9233','home.cat.aqao.h3':'GCE AQA O-Level / GCSE Math','home.cat.aqao.p':'UK GCSE 8300 (P1 No-Calc, P2/P3 Calc) + OxfordAQA 9260 & revised 9233 — 8 ch, 9 labs, 1,440 items.',
+        'home.cat.aqaas.ct':'AQA · 7356 · 9660 · 9760 AS','home.cat.aqaas.h3':'GCE AQA AS Level Math','home.cat.aqaas.p':'UK AQA AS 7356 + OxfordAQA 9660 & revised 9760 Units 1–3 — Pure, Mech & Stats, 1,440 items.',
+        'home.cat.aqaa2.ct':'AQA · 7357 · 9660 · 9760 A2','home.cat.aqaa2.h3':'GCE AQA A2 Level Math','home.cat.aqaa2.p':'UK AQA A-level 7357 + OxfordAQA 9660 & revised 9760 Units 4–6 — 8 ch, 9 labs, 1,440 items.',
         'home.cat.aslevel.ct':'A.S. · CAMBRIDGE 9709 & EDEXCEL IAL','home.cat.aslevel.h3':'AS Level Math (P1, P2, M, S1)',
         'home.cat.aslevel.p':'Pure 1, Pure 2, Mechanics (WME01) & Statistics 1 (WST01) — 21 chapters and 3,205 verified questions.',
         'home.cat.a2level.ct':'AL2 · CAMBRIDGE 9709 & EDEXCEL IAL','home.cat.a2level.h3':'A2 Level Math (P3, P4, M, S2)',
@@ -350,17 +353,17 @@
       var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : null;
       if(!st) return str;
       var map = {
-        tracks: String(st.tracks != null ? st.tracks : 60),
-        hubs: String(st.hubs != null ? st.hubs : 77),
-        chapters: String(st.chapters != null ? st.chapters : 547),
-        pages: String(st.pagesFmt || st.pages || '1,094'),
-        questions: String(st.questions || '91,615'),
-        activities: String(st.activities || '5,474'),
-        worksheets: String(st.worksheets != null ? st.worksheets : 851),
-        pdfs: String(st.pdfs || '1,708'),
-        exams: String(st.exams || '1,379'),
+        tracks: String(st.tracks != null ? st.tracks : 63),
+        hubs: String(st.hubs != null ? st.hubs : 80),
+        chapters: String(st.chapters != null ? st.chapters : 571),
+        pages: String(st.pagesFmt || st.pages || '1,142'),
+        questions: String(st.questions || '95,935'),
+        activities: String(st.activities || '5,714'),
+        worksheets: String(st.worksheets != null ? st.worksheets : 899),
+        pdfs: String(st.pdfs || '1,798'),
+        exams: String(st.exams || '1,439'),
         explorers: String(st.explorers != null ? st.explorers : ''),
-        updated: _locale === 'ar' ? (st.updatedAr || '22 ديسمبر 2026') : (st.updatedEn || 'December 22, 2026')
+        updated: _locale === 'ar' ? (st.updatedAr || '25 ديسمبر 2026') : (st.updatedEn || 'December 25, 2026')
       };
       return str.replace(/\{(tracks|hubs|chapters|pages|questions|activities|worksheets|pdfs|exams|explorers|updated)\}/g, function(_, k){ return map[k]; });
     }

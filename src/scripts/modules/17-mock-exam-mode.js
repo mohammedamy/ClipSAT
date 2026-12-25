@@ -88,7 +88,7 @@
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
     var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
     if (window.STANDALONE_ANDROID) return [localBase];
-    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)(?:clipsat\.org|github\.io)$/i.test(location.hostname || '');
     var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
     return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
   }
@@ -552,7 +552,7 @@
     qudrat: 1, qudratv: 1, tahsili: 1, pgat: 1, pgatv: 1, gaten: 1, 'gat-en': 1, 'saat-en': 1, step: 1,
     sat: 1, satrw: 1, acter: 1, est: 1, estlw: 1, est2: 1, est2l2: 1,
     est2phys: 1, est2chem: 1, est2bio: 1, act2phys: 1, act2chem: 1, act2bio: 1,
-    igcse: 1, igcsebio: 1, asbio: 1, a2bio: 1, gmat: 1, gmatdi: 1, gmatvr: 1
+    igcse: 1, igcsebio: 1, asbio: 1, a2bio: 1, aqao: 1, aqaas: 1, aqaa2: 1, gmat: 1, gmatdi: 1, gmatvr: 1
   };
 
   function _resolveBankTrack(viewId) {
@@ -799,6 +799,30 @@
       { name: 'Cambridge A2 Biology 9700 — Paper 5 Planning & Analysis (25 Qs · 75 min)', minutes: 75, qCount: 25, calc: true },
       { name: 'Cambridge 9700 A2 Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'a2bio', bookPackId: 'prep' },
       { name: 'Cambridge 9700 A2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'a2bio', bookPackId: 'exams' }
+    ],
+    aqao: [
+      { name: 'AQA GCSE 8300 — Paper 1H Higher Non-Calc (40 Qs · 90 min)', minutes: 90, qCount: 40, calc: false },
+      { name: 'AQA GCSE 8300 — Paper 2H/3H Higher Calc (40 Qs · 90 min)', minutes: 90, qCount: 40, calc: true },
+      { name: 'OxfordAQA 9260 — Extension 1E/2E (45 Qs · 120 min)', minutes: 120, qCount: 45, calc: true },
+      { name: 'OxfordAQA 9233 (2029) — Extension P1/P2 (40 Qs · 90 min)', minutes: 90, qCount: 40, calc: true },
+      { name: 'AQA O/GCSE Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'aqao', bookPackId: 'prep' },
+      { name: 'AQA O/GCSE Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'aqao', bookPackId: 'exams' }
+    ],
+    aqaas: [
+      { name: 'AQA AS 7356 — Paper 1 Pure & Mechanics (35 Qs · 90 min)', minutes: 90, qCount: 35, calc: true },
+      { name: 'AQA AS 7356 — Paper 2 Pure & Statistics (35 Qs · 90 min)', minutes: 90, qCount: 35, calc: true },
+      { name: 'OxfordAQA 9660 — Unit P1 / PSM1 (35 Qs · 90 min)', minutes: 90, qCount: 35, calc: true },
+      { name: 'OxfordAQA 9760 (2028) — Units 1–3 (30 Qs · 75 min)', minutes: 75, qCount: 30, calc: true },
+      { name: 'AQA AS Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'aqaas', bookPackId: 'prep' },
+      { name: 'AQA AS Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'aqaas', bookPackId: 'exams' }
+    ],
+    aqaa2: [
+      { name: 'AQA A-level 7357 — Paper 1 Pure (40 Qs · 120 min)', minutes: 120, qCount: 40, calc: true },
+      { name: 'AQA A-level 7357 — Paper 2 Pure & Mech (40 Qs · 120 min)', minutes: 120, qCount: 40, calc: true },
+      { name: 'AQA A-level 7357 — Paper 3 Pure & Stats (40 Qs · 120 min)', minutes: 120, qCount: 40, calc: true },
+      { name: 'OxfordAQA 9660 P2 / 9760 Units 4–6 (30–45 Qs)', minutes: 150, qCount: 45, calc: true },
+      { name: 'AQA A2 Book 1 — Complete Preparation Book (200 Qs)', minutes: 0, qCount: 200, calc: true, bookTrack: 'aqaa2', bookPackId: 'prep' },
+      { name: 'AQA A2 Book 2 — 20 Timed Practice Exams (800 Qs)', minutes: 0, qCount: 800, calc: true, bookTrack: 'aqaa2', bookPackId: 'exams' }
     ],
     apphys1: [
       { name: 'AP® Physics 1 — Section I Multiple Choice (40 Qs · 80 min · 2025–26 CED)', minutes: 80, qCount: 40, calc: true, typeFilter: 'mcq' },
@@ -2967,13 +2991,13 @@
     if (!trackId) trackId = 'sat';
 
     pidx = parseInt(pidx, 10) || 0;
-    if (trackId === 'satrw' && PAPERS.satrw && PAPERS.satrw[pidx] && PAPERS.satrw[pidx].satBankTier) {
+    if (!opts._skipPackRedirect && trackId === 'satrw' && PAPERS.satrw && PAPERS.satrw[pidx] && PAPERS.satrw[pidx].satBankTier) {
       return window.openSatrwBankCBT(PAPERS.satrw[pidx].satBankTier, opts);
     }
-    if (!window.STANDALONE_ANDROID && trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
+    if (!opts._skipPackRedirect && !window.STANDALONE_ANDROID && trackId === 'sat' && PAPERS.sat && PAPERS.sat[pidx] && PAPERS.sat[pidx].satBankTier) {
       return window.openSatBankCBT(PAPERS.sat[pidx].satBankTier, opts);
     }
-    if (!window.STANDALONE_ANDROID && PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
+    if (!opts._skipPackRedirect && !window.STANDALONE_ANDROID && PAPERS[trackId] && PAPERS[trackId][pidx] && PAPERS[trackId][pidx].bookPackId) {
       var bp = PAPERS[trackId][pidx];
       if (typeof window.openBookPackCBT === 'function') {
         return window.openBookPackCBT(bp.bookTrack || trackId, bp.bookPackId, Object.assign({}, opts, { hostTrack: trackId }));
@@ -3910,14 +3934,10 @@
       }
 
       _applySatBankPool(_satBankState.mode, _satBankState.domainFilter);
-    }).catch(function (err) {
-      if (body) {
-        body.innerHTML = '<div style="text-align:center;padding:60px 20px">'
-          + '<h3 class="cbt-err-title">Unable to Load SAT ' + (isRw ? 'R&amp;W ' : '') + tier.toUpperCase() + ' Bank</h3>'
-          + '<p style="color:var(--muted)">' + String((err && err.message) || err) + '</p>'
-          + '<button type="button" class="cbt-nav-btn" onclick="window.closeMockExam()">✕ Close</button>'
-          + '</div>';
-      }
+    }).catch(function () {
+      var fbIdx = tier === 'medium' ? 5 : (tier === 'hard' ? 6 : 4);
+      var sIdx = _findPaperIndex(bankTrack, function (p) { return p && p.satBankTier === tier; }, fbIdx);
+      return window.openMockExam(bankTrack, sIdx, Object.assign({ practice: true, _skipPackRedirect: true }, opts));
     });
   };
 
@@ -4251,6 +4271,39 @@
         ['exams', '20 Paper 4 Exams (800 Qs)', '20 نموذج ورقة رابعة (800 س)']
       ]
     },
+    aqao: {
+      label: 'GCE AQA O/GCSE Math (8300 · 9260 · 9233)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 90,
+      packs: [
+        ['prep', 'AQA O/GCSE Prep Book (200 Qs)', 'كتاب التأسيس AQA O/GCSE (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار موقّت (800 س)']
+      ]
+    },
+    aqaas: {
+      label: 'GCE AQA AS Math (7356 · 9660 · 9760)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 90,
+      packs: [
+        ['prep', 'AQA AS Prep Book (200 Qs)', 'كتاب التأسيس AQA AS (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار موقّت (800 س)']
+      ]
+    },
+    aqaa2: {
+      label: 'GCE AQA A2 Math (7357 · 9660 · 9760)',
+      bilingual: true,
+      calc: true,
+      timedQs: 40,
+      timedMin: 120,
+      packs: [
+        ['prep', 'AQA A2 Prep Book (200 Qs)', 'كتاب التأسيس AQA A2 (200 س)'],
+        ['exams', '20 Timed Practice Exams (800 Qs)', '20 نموذج اختبار موقّت (800 س)']
+      ]
+    },
     apphys1: {
       label: 'AP® Physics 1 (Algebra-Based)',
       bilingual: true,
@@ -4302,7 +4355,7 @@
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
     var localBase = (cdnPrefix ? (cdnPrefix + '/downloads/' + tr + '/bank-packs/') : ('/downloads/' + tr + '/bank-packs/'));
     if (window.STANDALONE_ANDROID) return [localBase];
-    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var isProdNoCdn = !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)(?:clipsat\.org|github\.io)$/i.test(location.hostname || '');
     var rawBase = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + tr + '/bank-packs/';
     return isProdNoCdn ? [rawBase, localBase] : [localBase, rawBase];
   }
@@ -4927,14 +4980,9 @@
         toolsDiv.innerHTML = _buildCBTToolsHtml(langToggleHtml, calcBtnHtml);
       }
       _applyBookBankPool(_bookBankState.mode, _bookBankState.chapterFilter, _bookBankState.sectionFilter);
-    }).catch(function (err) {
-      if (body) {
-        body.innerHTML = '<div class="cbt-loading-box">'
-          + '<h3 class="cbt-err-title">Unable to Load ' + _bookEsc(packId.toUpperCase()) + ' Book CBT Pack</h3>'
-          + '<p class="cbt-loading-sub">' + _bookEsc((err && err.message) || err) + '</p>'
-          + '<button type="button" class="cbt-nav-btn" onclick="window.closeMockExam()">✕ Close</button>'
-          + '</div>';
-      }
+    }).catch(function () {
+      var bpIdx = _findPaperIndex(_trackId, function (p) { return p && p.bookPackId === packId && (!p.bookTrack || p.bookTrack === bookTrack); }, 0);
+      return window.openMockExam(_trackId, bpIdx, Object.assign({ practice: true, _skipPackRedirect: true }, opts));
     });
   }
 
@@ -5004,7 +5052,7 @@
     _lastDownloadArgs = [trackId, examFilename, examTitle, lang];
 
     var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
-    var isProdNoCdn = !window.STANDALONE_ANDROID && !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)clipsat\.org$/i.test(location.hostname || '');
+    var isProdNoCdn = !window.STANDALONE_ANDROID && !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)(?:clipsat\.org|github\.io)$/i.test(location.hostname || '');
     var rawGhExamUrl = window.STANDALONE_ANDROID ? ('/downloads/' + trackId + '/' + examFilename) : ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + trackId + '/' + examFilename);
     var examUrl = (isProdNoCdn ? rawGhExamUrl : (cdnPrefix + '/downloads/' + trackId + '/' + examFilename));
     var overlay = document.getElementById('mock-exam-overlay');
@@ -5162,13 +5210,13 @@
           }, 1000);
         }
       })
-      .catch(function (err) {
-        console.error('CBT Download Exam load error:', err);
-        if (typeof window._openDownloadInBrowser === 'function') {
-          window._openDownloadInBrowser(null, examUrl, examTitle || examFilename);
-        } else {
-          window.open(examUrl + '?cbt=1', '_blank');
-        }
+      .catch(function () {
+        var dlMatch = String(examFilename || '').match(/(\d+)/);
+        var rawNum = dlMatch ? Math.max(0, parseInt(dlMatch[1], 10) - 1) : 0;
+        var tKey = trackId || 'sat';
+        var regList = (PAPERS[tKey] || []).map(function (p, i) { return (p && !p.bookPackId && !p.satBankTier) ? i : -1; }).filter(function (i) { return i >= 0; });
+        var dlIdx = regList.length ? regList[rawNum % regList.length] : 0;
+        return window.openMockExam(tKey, dlIdx, Object.assign({ _skipPackRedirect: true }, opts));
       });
   };
 
@@ -5493,6 +5541,18 @@
     if (baseTrack === 'igcsebio' || baseTrack === 'asbio' || baseTrack === 'a2bio') {
       var caieG = p >= 0.85 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A*') : p >= 0.72 ? (baseTrack === 'asbio' ? 'Grade a' : 'Grade A') : p >= 0.60 ? 'Grade B' : p >= 0.48 ? 'Grade C' : p >= 0.36 ? 'Grade D' : 'Grade E';
       return { label: 'Projected Cambridge CAIE Grade', value: caieG, badge: p >= 0.72 ? 'Distinction Band' : 'Pass Band' };
+    }
+    if (baseTrack === 'aqao') {
+      var g91 = p >= 0.88 ? 'Grade 9' : p >= 0.78 ? 'Grade 8' : p >= 0.68 ? 'Grade 7' : p >= 0.58 ? 'Grade 6' : p >= 0.48 ? 'Grade 5' : p >= 0.38 ? 'Grade 4' : 'Grade 3';
+      return { label: 'Projected AQA GCSE / OxfordAQA Grade', value: g91, badge: p >= 0.68 ? 'Top Band (7–9)' : p >= 0.38 ? 'Standard Pass (4–6)' : 'Below Pass' };
+    }
+    if (baseTrack === 'aqaas') {
+      var asG = p >= 0.78 ? 'Grade A' : p >= 0.66 ? 'Grade B' : p >= 0.54 ? 'Grade C' : p >= 0.42 ? 'Grade D' : 'Grade E';
+      return { label: 'Projected AQA AS / OxfordAQA Grade', value: asG, badge: p >= 0.66 ? 'High Pass' : 'Pass Band' };
+    }
+    if (baseTrack === 'aqaa2') {
+      var a2G = p >= 0.86 ? 'Grade A*' : p >= 0.76 ? 'Grade A' : p >= 0.64 ? 'Grade B' : p >= 0.52 ? 'Grade C' : p >= 0.40 ? 'Grade D' : 'Grade E';
+      return { label: 'Projected AQA A-level / OxfordAQA Grade', value: a2G, badge: p >= 0.76 ? 'Distinction (A/A*)' : 'Pass Band' };
     }
     if (baseTrack === 'apab' || baseTrack === 'apbc' || baseTrack === 'appc' || baseTrack === 'apstats' || baseTrack === 'apchem' || baseTrack === 'apbio' || baseTrack === 'apphys1' || baseTrack === 'apphys2' || baseTrack === 'apphyscm' || baseTrack === 'apphyscem' || baseTrack === 'apush') {
       var apScore = p >= 0.75 ? 5 : p >= 0.60 ? 4 : p >= 0.45 ? 3 : p >= 0.30 ? 2 : 1;

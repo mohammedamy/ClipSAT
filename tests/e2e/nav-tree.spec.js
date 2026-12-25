@@ -5,22 +5,22 @@ import AxeBuilder from '@axe-core/playwright';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.describe('Header Cascading Side-Menu & Mobile Drawer Curriculum Tree', () => {
-  test('renders 60 tracks (77 hubs) in 3-column side-menu flyout on /sat/, shows unified stats in search & menu, filters, and navigates', async ({ page }) => {
+  test('renders 63 tracks (80 hubs) in 3-column side-menu flyout on /sat/, shows unified stats in search & menu, filters, and navigates', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/sat/', { waitUntil: 'load' });
 
-    // Empty search box placeholder & focused empty-search overview match canonical stats (60 / 547 / 91,615)
+    // Empty search box placeholder & focused empty-search overview match canonical stats (63 / 571 / 95,935)
     const searchInput = page.locator('#topic-search');
-    await expect(searchInput).toHaveAttribute('placeholder', /60 tracks.*91,615/);
+    await expect(searchInput).toHaveAttribute('placeholder', /63 tracks.*95,935/);
     await searchInput.focus();
     const searchDrop = page.locator('#topic-search-results');
     await expect(searchDrop).toBeVisible();
-    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('60 Tracks');
-    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('547 Chapters');
-    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('91,615 Verified Questions');
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('63 Tracks');
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('571 Chapters');
+    await expect(searchDrop.locator('.ts-stats-hdr')).toContainText('95,935 Verified Questions');
     await searchInput.press('Escape');
     await expect(searchDrop).toBeHidden();
 
@@ -35,13 +35,13 @@ test.describe('Header Cascading Side-Menu & Mobile Drawer Curriculum Tree', () =
     await expect(panel).toHaveClass(/nav-tree-flyout/);
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
 
-    // Unified stats inside menu overview and filter placeholder, plus category counts summing to 60
-    await expect(panel.locator('.nav-tree-overview')).toContainText('60 Tracks · 547 Chapters · 91,615 Questions');
-    await expect(panel.locator('#navTreeFilter')).toHaveAttribute('placeholder', /60 tracks · 547 chapters · 91,615/);
+    // Unified stats inside menu overview and filter placeholder, plus category counts summing to 63
+    await expect(panel.locator('.nav-tree-overview')).toContainText('63 Tracks · 571 Chapters · 95,935 Questions');
+    await expect(panel.locator('#navTreeFilter')).toHaveAttribute('placeholder', /63 tracks · 571 chapters · 95,935/);
     const catCountSum = await panel.locator('.nav-tree-col-cats .nav-tree-count').evaluateAll((els) =>
       els.reduce((sum, el) => sum + Number(el.textContent.trim()), 0)
     );
-    expect(catCountSum).toBe(60);
+    expect(catCountSum).toBe(63);
 
     // 3 side-by-side columns rendered horizontally (Categories -> Sub-groups -> Tracks)
     const colRects = await panel.evaluate((p) => {
@@ -63,9 +63,9 @@ test.describe('Header Cascading Side-Menu & Mobile Drawer Curriculum Tree', () =
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(panel.locator('[data-track="sat"]')).toHaveAttribute('aria-current', 'page');
 
-    // Expand all shows all 77 leaves (60 canonical tracks incl. APUSH + 17 exam-paper hubs); Collapse restores side columns
+    // Expand all shows all 80 leaves (63 canonical tracks incl. APUSH & AQA O/AS/A2 + 17 exam-paper hubs); Collapse restores side columns
     await panel.locator('.nav-tree-expall').click();
-    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(77);
+    await expect(panel.locator('.nav-tree-leaf')).toHaveCount(80);
     await panel.locator('.nav-tree-expall').click();
     await expect(panel.locator('.nav-tree-cascade')).toBeVisible();
     await expect(intlBtn).toHaveAttribute('aria-expanded', 'false');
@@ -93,6 +93,11 @@ test.describe('Header Cascading Side-Menu & Mobile Drawer Curriculum Tree', () =
 
     await filter.fill('APUSH');
     await expect(panel.locator('[data-track="apush"]')).toBeVisible();
+
+    await filter.fill('AQA');
+    await expect(panel.locator('[data-track="aqao"]')).toBeVisible();
+    await expect(panel.locator('[data-track="aqaas"]')).toBeVisible();
+    await expect(panel.locator('[data-track="aqaa2"]')).toBeVisible();
 
     // First Escape clears active filter; second Escape closes panel
     await filter.press('Escape');

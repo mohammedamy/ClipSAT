@@ -125,10 +125,13 @@
     }
     var m = String(rawUrl || '').match(/\/downloads\/([^?#]+)$/i);
     var rel = m ? m[1] : '';
+    var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+    var isProdNoCdn = !window.STANDALONE_ANDROID && !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)(?:clipsat\.org|github\.io)$/i.test(location.hostname || '');
+    var localOrCdn = (rel && cdnPrefix) ? (cdnPrefix + '/downloads/' + rel) : rawUrl;
     var rawGh = rel ? ('https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + rel) : rawUrl;
-    var urls = (rawUrl.indexOf('raw.githubusercontent.com') !== -1 || rawGh === rawUrl)
+    var urls = (rawUrl.indexOf('raw.githubusercontent.com') !== -1 || rawGh === localOrCdn)
       ? [rawUrl]
-      : [rawUrl, rawGh];
+      : (isProdNoCdn ? [rawGh, localOrCdn] : [localOrCdn, rawGh]);
     function fetchFirst(idx){
       return fetch(urls[idx]).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status);
@@ -200,6 +203,25 @@
         }
       });
     }).catch(function(){
+      var mWs = rel.match(/^([a-z0-9_-]+)\/([0-9]+\.[0-9]+)-[^/]*?(-ar)?-(worksheet|answerkey)\.pdf$/i);
+      if(mWs && win && !win.closed){
+        fetch('/worksheet-data/' + mWs[1] + '/' + mWs[2] + (mWs[3] || '') + '.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+          if(!d || win.closed) throw 0;
+          var isKey = mWs[4].toLowerCase() === 'answerkey';
+          var out = '<!doctype html><html' + (mWs[3] ? ' lang="ar" dir="rtl"' : '') + '><head><meta charset="utf-8"><title>' + _esc(docTitle || d.title || 'Worksheet') + '</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px;color:#0f172a}h2{font-size:1rem;margin-top:18px;border-bottom:1px solid #cbd5e1}.q{margin:10px 0;padding:10px;border:1px solid #e2e8f0;border-radius:8px}@media print{.np{display:none}}</style></head><body><div class="np" style="text-align:right"><button onclick="window.print()">Print</button></div><h1>' + _esc(d.title || docTitle || '') + '</h1>';
+          (d.sections || []).forEach(function(sec){
+            out += '<h2>' + _esc(sec.title || '') + '</h2>';
+            (sec.questions || []).forEach(function(q, i){
+              out += '<div class="q"><strong>' + (i + 1) + '.</strong> ' + _esc(q.q || q.text || '');
+              if(Array.isArray(q.choices) && q.choices.length) out += '<ol type="A">' + q.choices.map(function(c){ return '<li>' + _esc(c) + '</li>'; }).join('') + '</ol>';
+              if(isKey) out += '<div style="margin-top:6px;color:#0f766e"><strong>Ans:</strong> ' + _esc(q.answer != null ? q.answer : '') + (q.explanation ? ' — ' + _esc(q.explanation) : '') + '</div>';
+              out += '</div>';
+            });
+          });
+          win.document.open(); win.document.write(out + '</body></html>'); win.document.close();
+        }).catch(function(){ if(!win.closed) win.location.href = rawGh; });
+        return;
+      }
       if(win && !win.closed) win.location.href = rawGh;
       else window.open(rawGh, '_blank', 'noopener');
     });

@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: aqaa2
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/aqaa2/"
+enAltPath: "/aqaa2/"
+arAltPath: "/ar/aqaa2/"
+title: "GCE AQA A2 / A-Level Math (7357 · 9660 · 9760) · Official Syllabus, Interactive Labs & Question Bank | ClipSAT"
+description: "Master GCE AQA A2 / A-Level Math (7357 · 9660 · 9760) covering both UK AQA & OxfordAQA International specifications with 8 bilingual chapters, 9 interactive Canvas labs, 1,440 verified questions, worksheets, and 20 full exams."
+keywords: "GCE AQA A2 / A-Level Math (7357 · 9660 · 9760), AQA Mathematics, OxfordAQA, 7357 · 9660 · 9760, ClipSAT"
+---
+{% set trackData = migratedContent.aqaa2 %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'aqaa2-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '∫' %}
+{% set testGeneratorId = 'aqaa2-testgen' %}
+{% set downloadsId = 'aqaa2-downloads' %}
+<main id="view-aqaa2" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'aqaa2-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'aqaa2-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

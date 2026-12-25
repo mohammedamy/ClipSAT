@@ -56,7 +56,7 @@
     ibhl: 'IB Math HL (AA/AI)', ibsl: 'IB Math SL (AA/AI)',
     'ib-myp': 'IB MYP Mathematics (Std & Ext)', 'ib-aa-sl': 'IB DP AA SL', 'ib-ai-sl': 'IB DP AI SL',
     'ib-aa-hl': 'IB DP AA HL', 'ib-ai-hl': 'IB DP AI HL', 'ib-hl-p3': 'IB DP HL Paper 3 Investigations',
-    igcse: 'IGCSE 0580 & 4MA1', igcsebio: 'Cambridge IGCSE Biology (0610)', asbio: 'Cambridge AS Biology (9700)', a2bio: 'Cambridge A2 Biology (9700)', linalg: 'Linear Algebra',
+    igcse: 'IGCSE 0580 & 4MA1', igcsebio: 'Cambridge IGCSE Biology (0610)', asbio: 'Cambridge AS Biology (9700)', a2bio: 'Cambridge A2 Biology (9700)', aqao: 'GCE AQA O/GCSE Math (8300 · 9260 · 9233)', aqaas: 'GCE AQA AS Math (7356 · 9660 · 9760)', aqaa2: 'GCE AQA A2 Math (7357 · 9660 · 9760)', linalg: 'Linear Algebra',
     mathai: 'Math for AI & Data Science', mvc: 'Multivariable Calculus',
     odes: 'Differential Equations', olympiad: 'Olympiad Math (NSMO · KAUST · AMC)',
     pgat: 'Post-Graduate Qudrat (قدرات الجامعيين · PGAT)',
@@ -90,7 +90,7 @@
     ibhl: 'رياضيات البكالوريا الدولية المستوى العالي IB HL',
     ibsl: 'رياضيات البكالوريا الدولية المستوى القياسي IB SL',
     'ib-myp': 'IB MYP (عادي ومتقدم)', 'ib-aa-sl': 'التحليل والطرق AA SL', 'ib-ai-sl': 'التطبيقات والتفسير AI SL',
-    'ib-aa-hl': 'التحليل والطرق AA HL', 'ib-ai-hl': 'التطبيقات والتفسير AI HL', 'ib-hl-p3': 'الورقة الثالثة HL Paper 3', igcse: 'كامبريدج IGCSE 0580', igcsebio: 'أحياء IGCSE كامبريدج (0610)', asbio: 'أحياء AS Level كامبريدج (9700)', a2bio: 'أحياء A2 Level كامبريدج (9700)',
+    'ib-aa-hl': 'التحليل والطرق AA HL', 'ib-ai-hl': 'التطبيقات والتفسير AI HL', 'ib-hl-p3': 'الورقة الثالثة HL Paper 3', igcse: 'كامبريدج IGCSE 0580', igcsebio: 'أحياء IGCSE كامبريدج (0610)', asbio: 'أحياء AS Level كامبريدج (9700)', a2bio: 'أحياء A2 Level كامبريدج (9700)', aqao: 'رياضيات AQA للمستوى العادي GCSE/IGCSE', aqaas: 'رياضيات AQA المستوى AS', aqaa2: 'رياضيات AQA المستوى A2',
     linalg: 'الجبر الخطي والمصفوفات', mathai: 'رياضيات الذكاء الاصطناعي وعلوم البيانات',
     mvc: 'حساب التفاضل والتكامل متعدد المتغيرات', odes: 'المعادلات التفاضلية',
     olympiad: 'أولمبياد الرياضيات (نسما NSMO · مسابقة كاوست KMC · AMC)',
@@ -331,6 +331,18 @@
     a2bio: [
       { domain: /respir|photo|homeo|kidney|nerv|synap/i, title: 'Cambridge 9700 A2 — Respiration, Photosynthesis, Kidney & Synapses', titleAr: 'التنفس والبناء الضوئي والكلية والأعصاب (A2 9700)', url: '/a2bio/', ix: 'RQ & Nephron Labs' },
       { domain: /inherit|select|hardy|class|biodiv|genet|crispr/i, title: 'Cambridge 9700 A2 — Genetics, Hardy-Weinberg, Biodiversity & CRISPR', titleAr: 'الوراثة وهاردي-واينبرغ والتنوع وتقنيات CRISPR (A2 9700)', url: '/a2bio/', ix: 'Hardy-Weinberg & Lincoln Labs' }
+    ],
+    aqao: [
+      { domain: /number|surd|bound|algebra|ratio|function/i, title: 'AQA GCSE/IGCSE — Number, Surds, Algebra, Proportion & Functions', titleAr: 'الأعداد والجذور والجبر والتناسب والدوال (AQA O/GCSE)', url: '/aqao/', ix: 'Surds & 9-Family Functions Labs' },
+      { domain: /geom|circle|trig|vector|matri|calc|prob|stat/i, title: 'AQA GCSE/IGCSE — Geometry, Trig, Matrices, Intro Calculus & Stats', titleAr: 'الهندسة والمثلثات والمصفوفات والتفاضل والإحصاء (AQA O/GCSE)', url: '/aqao/', ix: 'Circle, Matrix & Histogram Labs' }
+    ],
+    aqaas: [
+      { domain: /proof|quad|poly|coord|binom|trig|exp|log/i, title: 'AQA AS — Pure Algebra, Graphs, Circles, Binomial, Trig & Logs', titleAr: 'البحتة والجبر والمنحنيات وذات الحدين والمثلثات واللوغاريتمات (AS)', url: '/aqaas/', ix: '9-Family Functions & Circle Labs' },
+      { domain: /calc|diff|int|stat|mech/i, title: 'AQA AS — Differentiation, Integration, Statistics & Mechanics', titleAr: 'التفاضل والتكامل والإحصاء والميكانيكا للمستوى AS', url: '/aqaas/', ix: 'Calculus & SUVAT Labs' }
+    ],
+    aqaa2: [
+      { domain: /partial|func|param|series|trig|diff/i, title: 'AQA A2 — Partial Fractions, Parametrics, Series, Trig & Differentiation', titleAr: 'الكسور الجزئية والبارامترية والمثلثات والاشتقاق المتقدم (A2)', url: '/aqaa2/', ix: '9-Family Functions & Harmonic Labs' },
+      { domain: /int|ode|vector|prob|stat|mech|dynam/i, title: 'AQA A2 — Integration, ODEs, 3D Vectors, Inference & Mechanics', titleAr: 'التكامل والمعادلات التفاضلية والمتجهات والاستدلال والميكانيكا (A2)', url: '/aqaa2/', ix: 'Normal & Projectile Labs' }
     ],
     apphys1: [
       { domain: /kinem|force|dynam|work|energ|moment/i, title: 'AP Physics 1 — Kinematics, Dynamics, Energy & Momentum', titleAr: 'الحركة والقوى والطاقة والزخم (AP Phys 1)', url: '/apphys1/', ix: 'Mechanics & Collision Labs' },
@@ -875,7 +887,7 @@
       var qScore = Math.round(55 + (pct / 100) * 44);
       return qScore + '%+ (Percentile)';
     }
-    if (trackId === 'igcse' || trackId === 'igcsebio' || trackId === 'asbio' || trackId === 'a2bio' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath' || (DIAG_BANK_MAP && DIAG_BANK_MAP[trackId])) {
+    if (trackId === 'igcse' || trackId === 'igcsebio' || trackId === 'asbio' || trackId === 'a2bio' || trackId === 'aqao' || trackId === 'aqaas' || trackId === 'aqaa2' || trackId === 'edexcel' || trackId === 'aslevel' || trackId === 'a2level' || trackId === 'addmath' || (DIAG_BANK_MAP && DIAG_BANK_MAP[trackId])) {
       if (pct >= 85) return '9 / A* (Distinction)';
       if (pct >= 72) return '8 / A (Merit)';
       if (pct >= 58) return '6–7 / B (Proficient)';

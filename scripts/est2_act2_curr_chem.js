@@ -20,7 +20,7 @@ const EST2CHEM_LINKS = [
   },
   {
     label: b('EST II Chemistry Reference Policy', 'سياسة المراجع والحاسبة في كيمياء EST II'),
-    url: 'https://estests.com/Tests/',
+    url: 'https://www.estests.com/#practice-guides',
     note: b('Periodic Table supplied on exam; non-programmable scientific calculator allowed', 'يتاح الجدول الدوري والآلة الحاسبة العلمية في الاختبار'),
   },
 ];

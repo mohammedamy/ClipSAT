@@ -1,0 +1,39 @@
+---
+layout: base.njk
+trackId: aqao
+pageLocale: "en"
+isRtl: false
+isSyllabusHub: true
+canonicalPath: "/aqao/"
+enAltPath: "/aqao/"
+arAltPath: "/ar/aqao/"
+title: "GCE AQA O-Level / GCSE Math (8300 · 9260 · 9233) · Official Syllabus, Interactive Labs & Question Bank | ClipSAT"
+description: "Master GCE AQA O-Level / GCSE Math (8300 · 9260 · 9233) covering both UK AQA & OxfordAQA International specifications with 8 bilingual chapters, 9 interactive Canvas labs, 1,440 verified questions, worksheets, and 20 full exams."
+keywords: "GCE AQA O-Level / GCSE Math (8300 · 9260 · 9233), AQA Mathematics, OxfordAQA, 8300 · 9260 · 9233, ClipSAT"
+---
+{% set trackData = migratedContent.aqao %}
+{% set pageHeader = trackData.meta.meta.pageHeader %}
+{% set chapters = trackData.chapters %}
+{% set practiceSetId = 'aqao-practice' %}
+{% set practiceSetIcon = (trackData.practiceSet and trackData.practiceSet.icon) or '📐' %}
+{% set testGeneratorId = 'aqao-testgen' %}
+{% set downloadsId = 'aqao-downloads' %}
+<main id="view-aqao" class="view active" data-syllabus-hub="1">
+  {% include "partials/subject-head.njk" %}
+
+  <div class="wrap calc-body">
+    {% include "partials/rail.njk" %}
+
+    <div class="content">
+      {% include "partials/syllabus-hub.njk" %}
+
+      {% set sectionId = 'aqao-testgen' %}
+      {% set testGenerator = trackData.meta.meta.testGenerator %}
+      {% include "partials/test-generator.njk" %}
+
+      {% set sectionId = 'aqao-downloads' %}
+      {% set courseMeta = trackData.meta.meta %}
+      {% include "partials/downloads-block.njk" %}
+    </div>
+  </div>
+</main>

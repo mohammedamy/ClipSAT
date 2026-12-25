@@ -545,8 +545,8 @@ const ESTLW_META = {
     ),
     tags: ['EST', 'EST I', 'EST Literacy', 'Literacy I', 'Literacy II', 'Reading', 'Writing'],
     officialLinks: [
-      { label: bi('EST Board Official Portal', 'البوابة الرسمية لاختبارات EST'), url: 'https://est-board.org/', note: bi('Official EST I Literacy I & II test specifications and regional university scoring', 'مواصفات اختباري Literacy I و II ومقياس ٢٠٠–٨٠٠ الرسمي') },
-      { label: bi('EST I Literacy Sample Blueprint', 'دليل هيكلة EST I Literacy'), url: 'https://est-board.org/about-est/', note: bi('96 total questions (52 Reading + 44 Writing) over 100 minutes', 'تفاصيل ٩٦ سؤالاً في ١٠٠ دقيقة دون خصم على الأخطاء') },
+      { label: bi('EST Board Official Portal', 'البوابة الرسمية لاختبارات EST'), url: 'https://www.estests.com/', note: bi('Official EST I Literacy I & II test specifications and regional university scoring', 'مواصفات اختباري Literacy I و II ومقياس ٢٠٠–٨٠٠ الرسمي') },
+      { label: bi('EST I Literacy Sample Blueprint', 'دليل هيكلة EST I Literacy'), url: 'https://www.estests.com/#practice-guides', note: bi('96 total questions (52 Reading + 44 Writing) over 100 minutes', 'تفاصيل ٩٦ سؤالاً في ١٠٠ دقيقة دون خصم على الأخطاء') },
     ],
     downloadsInfo: {
       introText: bi('Download 8 focused EST I Literacy unit worksheets (with solutions) plus 10 printable full-length 96-question EST Literacy I & II simulation exams.', 'نزّل ٨ أوراق عمل متخصصة لوحدات القراءة والكتابة في EST I مع حلولها، إضافة إلى ١٠ اختبارات محاكاة كاملة من ٩٦ سؤالاً للطباعة.'),

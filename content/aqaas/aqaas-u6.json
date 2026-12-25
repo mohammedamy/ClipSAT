@@ -1,0 +1,712 @@
+{
+  "id": "aqaas-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "Exponentials & Logarithms",
+    "ar": "الدوال الأسية واللوغاريتمات"
+  },
+  "railLabel": {
+    "en": "6. Logs & Exponentials",
+    "ar": "6. الأسية واللوغاريتمات"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ig-tag",
+    "badgeClassName": "ig-wt",
+    "trackLabel": "AQA AS",
+    "badges": [
+      "Ch 6",
+      "AQA AS"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>This chapter covers <strong>Exponentials & Logarithms</strong> across both UK AQA and OxfordAQA International specifications (7356 · 9660 · 9760), combining structured M1/A1 derivations, visual models, worked examples, and interactive Canvas labs.</p>",
+          "ar": "<p>يغطي هذا الفصل محور <strong>الدوال الأسية واللوغاريتمات</strong> وفق مواصفات AQA البريطانية وأوكسفورد AQA الدولية (7356 · 9660 · 9760)، جامعاً بين الإثباتات والرسوم البيانية والأمثلة المحلولة والمختبرات التفاعلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Core Definition · Logs & Exponentials",
+          "ar": "تعريف أساسي · الأسية واللوغاريتمات"
+        },
+        "body": {
+          "en": "<p>The natural exponential \\(y = e^x\\) and natural logarithm \\(y = \\ln x\\) are inverse functions (\\(e^{\\ln x} = x\\) for \\(x>0\\), \\(\\ln(e^x)=x\\)). Logarithms linearise experimental data obeying power laws or exponential growth/decay so gradient and intercept recover exact parameters.</p>",
+          "ar": "<p>تمثّل الدالة الأسية الطبيعية \\(e^x\\) واللوغاريتم الطبيعي \\(\\ln x\\) دالتين عكسيتين. وتُستخدم اللوغاريتمات لتحويل العلاقات الأسية وعلاقات القوة إلى خطوط مستقيمة لاستخلاص الثوابت من الميل والمقطع.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "xl": [
+            -1,
+            4
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "fns": [
+            {
+              "fn": "exp(0.050*x)",
+              "label": "e^(2x)"
+            }
+          ],
+          "pts": [],
+          "title": "Exponential e^(2x) vs 3",
+          "caption": "Natural log solution plot"
+        },
+        "caption": {
+          "en": "Illustrative model for Exponentials & Logarithms (7356 · 9660 · 9760).",
+          "ar": "نموذج رياضي توضيحي لمحور الدوال الأسية واللوغاريتمات."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "Logarithm Laws",
+              "ar": "قوانين اللوغاريتمات"
+            },
+            "value": {
+              "en": "\\(\\log(xy)=\\log x+\\log y\\), \\(\\log(x/y)=\\log x-\\log y\\), \\(\\log(x^k)=k\\log x\\).",
+              "ar": "\\(\\log(xy)=\\log x+\\log y\\)، \\(\\log(x/y)=\\log x-\\log y\\)، \\(\\log(x^k)=k\\log x\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Derivative of e^(kx)",
+              "ar": "مشتقة الدالة الأسية"
+            },
+            "value": {
+              "en": "\\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(Ae^{kx}) = kAe^{kx}\\) — rate is proportional to current value.",
+              "ar": "\\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(Ae^{kx}) = kAe^{kx}\\) حيث المعدل يتناسب طردياً مع القيمة."
+            }
+          },
+          {
+            "label": {
+              "en": "Power Law Linearisation",
+              "ar": "الخطي لقانون القوة"
+            },
+            "value": {
+              "en": "\\(y = ax^n \\implies \\log y = n\\log x + \\log a\\) (slope \\(n\\), intercept \\(\\log a\\)).",
+              "ar": "\\(y=ax^n \\implies \\log y = n\\log x + \\log a\\) بميل \\(n\\) ومقطع \\(\\log a\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Exponential Linearisation",
+              "ar": "الخطي للدالة الأسية"
+            },
+            "value": {
+              "en": "\\(y = ab^x \\implies \\log y = (\\log b)x + \\log a\\) (slope \\(\\log b\\), intercept \\(\\log a\\)).",
+              "ar": "\\(y=ab^x \\implies \\log y = (\\log b)x + \\log a\\) بميل \\(\\log b\\) ومقطع \\(\\log a\\)."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Theorem & Method · Logs & Exponentials",
+          "ar": "نظرية ومنهجية · الأسية واللوغاريتمات"
+        },
+        "body": {
+          "en": "<p><strong>Domain Filtering for Log Equations:</strong> Always substitute candidate roots back into the <em>original</em> logarithmic equation before combining logs; any root making an argument \\(\\le 0\\) is extraneous and must be rejected explicitly.</p>",
+          "ar": "<p><strong>التحقق من مجال اللوغاريتم:</strong> عوّض الحلول الناتجة في المعادلة الأصلية دائماً، وارفض أي قيمة تجعل ما داخل اللوغاريتم سالباً أو صفراً.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Mark-Scheme Verification (7356 · 9660 · 9760)",
+          "ar": "بروتوكول التحقق لنموذج التصحيح (7356 · 9660 · 9760)"
+        },
+        "body": {
+          "en": "<p><strong>Examiner Checklist:</strong> Write every algebraic line clearly for M1 method marks, verify domain constraints and calculator mode (RAD/DEG), and state units for final A1 accuracy.</p>",
+          "ar": "<p><strong>قائمة المصحح:</strong> اعرض كل خطوة جبرية بوضوح لضمان درجات الطريقة، وتحقق من المجال ووضع الآلة الحاسبة والوحدات في الناتج النهائي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Formulas & Identities Matrix — Exponentials & Logarithms",
+          "ar": "مصفوفة القوانين الأساسية — الدوال الأسية واللوغاريتمات"
+        },
+        "columns": [
+          {
+            "en": "Concept / Skill",
+            "ar": "المفهوم الرياضي"
+          },
+          {
+            "en": "Exact Formula / Rule",
+            "ar": "القانون / القاعدة الدقيقة"
+          },
+          {
+            "en": "Paper Coverage",
+            "ar": "الورقة / المواصفة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Logarithm Laws",
+              "ar": "قوانين اللوغاريتمات"
+            },
+            {
+              "en": "\\(\\log(xy)=\\log x+\\log y\\), \\(\\log(x/y)=\\log x-\\log y\\), \\(\\log(x^k)=k\\log x\\).",
+              "ar": "\\(\\log(xy)=\\log x+\\log y\\)، \\(\\log(x/y)=\\log x-\\log y\\)، \\(\\log(x^k)=k\\log x\\)."
+            },
+            {
+              "en": "7356 · 9660 · 9760",
+              "ar": "7356 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Derivative of e^(kx)",
+              "ar": "مشتقة الدالة الأسية"
+            },
+            {
+              "en": "\\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(Ae^{kx}) = kAe^{kx}\\) — rate is proportional to current value.",
+              "ar": "\\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(Ae^{kx}) = kAe^{kx}\\) حيث المعدل يتناسب طردياً مع القيمة."
+            },
+            {
+              "en": "7356 · 9660 · 9760",
+              "ar": "7356 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Power Law Linearisation",
+              "ar": "الخطي لقانون القوة"
+            },
+            {
+              "en": "\\(y = ax^n \\implies \\log y = n\\log x + \\log a\\) (slope \\(n\\), intercept \\(\\log a\\)).",
+              "ar": "\\(y=ax^n \\implies \\log y = n\\log x + \\log a\\) بميل \\(n\\) ومقطع \\(\\log a\\)."
+            },
+            {
+              "en": "7356 · 9660 · 9760",
+              "ar": "7356 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Exponential Linearisation",
+              "ar": "الخطي للدالة الأسية"
+            },
+            {
+              "en": "\\(y = ab^x \\implies \\log y = (\\log b)x + \\log a\\) (slope \\(\\log b\\), intercept \\(\\log a\\)).",
+              "ar": "\\(y=ab^x \\implies \\log y = (\\log b)x + \\log a\\) بميل \\(\\log b\\) ومقطع \\(\\log a\\)."
+            },
+            {
+              "en": "7356 · 9660 · 9760",
+              "ar": "7356 · 9660 · 9760"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Interactive Lab · Logarithmic Linearisation & Decay Lab",
+          "ar": "⊙ مختبر تفاعلي · مختبر التحويل الخطي اللوغاريتمي والنمو الأسي"
+        },
+        "canvasId": "aqaasU6ExCanvas",
+        "ariaLabel": {
+          "en": "Interactive mathematical simulation for Exponentials & Logarithms",
+          "ar": "محاكاة رياضية تفاعلية لمحور الدوال الأسية واللوغاريتمات"
+        },
+        "dataPanel": {
+          "btnId": "aqaasU6ExDataBtn",
+          "panelId": "aqaasU6ExDataPanel",
+          "descId": "aqaasU6ExDataDesc",
+          "rowsId": "aqaasU6ExDataRows",
+          "caption": {
+            "en": "Live quantitative readings for Logs & Exponentials.",
+            "ar": "قراءات كمية مباشرة لمحور الأسية واللوغاريتمات."
+          },
+          "columns": [
+            {
+              "en": "Parameter / Quantity",
+              "ar": "الكمية الرياضية"
+            },
+            {
+              "en": "Live Value",
+              "ar": "القيمة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "aqaasU6ExS0",
+            "label": {
+              "en": "Initial Value A",
+              "ar": "القيمة الابتدائية A"
+            },
+            "min": 1,
+            "max": 5,
+            "value": 2,
+            "step": 0.5,
+            "valueDisplayId": "aqaasU6ExV0",
+            "valueDisplay": "2",
+            "ariaLabel": {
+              "en": "Initial Value A",
+              "ar": "القيمة الابتدائية A"
+            }
+          },
+          {
+            "id": "aqaasU6ExS1",
+            "label": {
+              "en": "Growth Rate k",
+              "ar": "معدل النمو k"
+            },
+            "min": -0.6,
+            "max": 0.8,
+            "value": 0.4,
+            "step": 0.1,
+            "valueDisplayId": "aqaasU6ExV1",
+            "valueDisplay": "0.4",
+            "ariaLabel": {
+              "en": "Growth Rate k",
+              "ar": "معدل النمو k"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "aqaasU6ExR0",
+            "label": {
+              "en": "ln(A) Intercept",
+              "ar": "المقطع ln(A)"
+            },
+            "colorClass": "indigo",
+            "value": "—"
+          },
+          {
+            "id": "aqaasU6ExR1",
+            "label": {
+              "en": "Slope k",
+              "ar": "الميل k"
+            },
+            "colorClass": "amber",
+            "value": "—"
+          },
+          {
+            "id": "aqaasU6ExR2",
+            "label": {
+              "en": "Behavior",
+              "ar": "السلوك"
+            },
+            "value": "—"
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · Logs & Exponentials",
+          "ar": "استراتيجية الاختبار · الأسية واللوغاريتمات"
+        },
+        "body": {
+          "en": "<p>When converting a vertical intercept \\(c = \\log_{10} a\\) back to \\(a\\), compute \\(a = 10^c\\) (or \\(e^c\\) when using \\(\\ln\\)).</p>",
+          "ar": "<p>عند إيجاد الثابت \\(a\\) من المقطع الرأسي \\(c = \\log_{10} a\\) احسب \\(a = 10^c\\) (أو \\(e^c\\) للوغاريتم الطبيعي).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "Common Trap to Avoid · Logs & Exponentials",
+          "ar": "خطأ شائع يجب تجنبه · الأسية واللوغاريتمات"
+        },
+        "body": {
+          "en": "<p>Never rewrite \\(\\log(x + y)\\) as \\(\\log x + \\log y\\) — and do not confuse \\((\\ln x)^2\\) with \\(2\\ln x = \\ln(x^2)\\).</p>",
+          "ar": "<p>لا تفك \\(\\log(x+y)\\) إلى \\(\\log x + \\log y\\)، ولا تخلط بين \\((\\ln x)^2\\) و \\(2\\ln x\\).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "fn",
+          "xl": [
+            -1,
+            4
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "fns": [
+            {
+              "fn": "exp(0.275*x)",
+              "label": "e^(5x)"
+            }
+          ],
+          "pts": [],
+          "title": "Exponential e^(5x) vs 18",
+          "caption": "Natural log solution plot"
+        },
+        "caption": {
+          "en": "Exam-style diagram for Exponentials & Logarithms (7356 · 9660 · 9760).",
+          "ar": "رسم بياني تطبيقي لمحور الدوال الأسية واللوغاريتمات."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · Logs & Exponentials",
+          "ar": "مثال محلول 6.1 · الأسية واللوغاريتمات"
+        },
+        "problem": {
+          "en": "An engineer in Bristol studies a log linearisation case inside a laboratory: Convert the linearised \\(\\ln y\\) vs \\(x\\) table back into exponential form \\(y = A e^{kx}\\). Choose the matching answer.",
+          "ar": "يدرس مهندس في بريستول حالة في الخطي اللوغاريتمي داخل المختبر الهندسي: حوّل جدول اللوغاريتم الخطي إلى صيغة أسية. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "ln y"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "5"
+            ]
+          ],
+          "title": "Log Linearisation Table (A=e^1, k=2)",
+          "caption": "Straight-line log-data table"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(y = e^{1}e^{2x}\\)</strong></p><p>Slope \\(k=2\\), intercept \\(\\ln A = 1\\), so \\(y = e^{1}e^{2x}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(y = e^{1}e^{2x}\\)</strong></p><p>المعادلة \\(y = e^{1}e^{2x}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · Logs & Exponentials",
+          "ar": "مثال محلول 6.2 · الأسية واللوغاريتمات"
+        },
+        "problem": {
+          "en": "A researcher in York studies a exponential equation case inside a field trial: Solve \\(e^{2x} = 3\\) graphed above in exact logarithmic form. Choose the matching answer.",
+          "ar": "يدرس باحث في يورك حالة في المعادلة الأسية داخل تجربة ميدانية: حل \\(e^{2x} = 3\\) من المنحنى البياني بدلالة اللوغاريتم الطبيعي. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            -1,
+            4
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "fns": [
+            {
+              "fn": "exp(0.050*x)",
+              "label": "e^(2x)"
+            }
+          ],
+          "pts": [],
+          "title": "Exponential e^(2x) vs 3",
+          "caption": "Natural log solution plot"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{\\ln 3}{2}\\)</strong></p><p>Take ln: \\(x = \\frac{\\ln 3}{2}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{\\ln 3}{2}\\)</strong></p><p>الناتج \\(\\frac{\\ln 3}{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · Logs & Exponentials",
+          "ar": "مثال محلول 6.3 · الأسية واللوغاريتمات"
+        },
+        "problem": {
+          "en": "Technical briefing for drivers analysing a cargo crate setup: Solve \\(e^{2x} = 45\\) graphed above in exact logarithmic form. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ السائقين حول إعداد صندوق شحن: حل \\(e^{2x} = 45\\) من المنحنى البياني بدلالة اللوغاريتم الطبيعي. أعطِ القيمة الدقيقة."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            -1,
+            4
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "fns": [
+            {
+              "fn": "exp(0.680*x)",
+              "label": "e^(2x)"
+            }
+          ],
+          "pts": [],
+          "title": "Exponential e^(2x) vs 45",
+          "caption": "Natural log solution plot"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{\\ln 45}{2}\\)</strong></p><p>Take ln: \\(x = \\frac{\\ln 45}{2}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{\\ln 45}{2}\\)</strong></p><p>الناتج \\(\\frac{\\ln 45}{2}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · Logs & Exponentials",
+          "ar": "مثال محلول 6.4 · الأسية واللوغاريتمات"
+        },
+        "problem": {
+          "en": "Technical briefing for students analysing a steel beam setup: Evaluate \\(\\log_{2}(8) + \\log_{2}(4096)\\) without a calculator. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ الطلاب حول إعداد عارضة فولاذية: أوجد \\(\\log_{2}(8) + \\log_{2}(4096)\\). أعطِ القيمة الدقيقة."
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(15\\)</strong></p><p>\\(3 + 12 = 15\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(15\\)</strong></p><p>المجموع يساوي 15.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an official AQA AS 7356 paper benchmark, a cartographer in durham checks whether you can resolve this task: Evaluate \\(\\log_{5}(25) + \\log_{5}(1953125)\\) without a calculator.",
+          "ar": "في معيار ورقة AQA AS 7356 الرسمية، يتحقق راسم خرائط في دورهام من حل هذه المسألة: أوجد \\(\\log_{5}(25) + \\log_{5}(1953125)\\)."
+        },
+        "hints": [
+          {
+            "en": "Simplify each log separately.",
+            "ar": "بسّط كل لوغاريتم."
+          },
+          {
+            "en": "Use log_b(b^k)=k.",
+            "ar": "استخدم قانون الأس."
+          },
+          {
+            "en": "Add exponents.",
+            "ar": "اجمع."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(11\\)</strong> — \\(2 + 9 = 11\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(11\\)</strong> — المجموع يساوي 11.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on log linearisation under OxfordAQA 9660/9760 rules: Convert the linearised \\(\\ln y\\) vs \\(x\\) table back into exponential form \\(y = A e^{kx}\\). One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم الخطي اللوغاريتمي وفق قواعد OxfordAQA 9660/9760: حوّل جدول اللوغاريتم الخطي إلى صيغة أسية. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "ln y"
+          ],
+          "rows": [
+            [
+              "0",
+              "44"
+            ],
+            [
+              "1",
+              "47"
+            ],
+            [
+              "2",
+              "50"
+            ]
+          ],
+          "title": "Log Linearisation Table (A=e^44, k=3)",
+          "caption": "Straight-line log-data table"
+        },
+        "hints": [
+          {
+            "en": "Slope equals k.",
+            "ar": "الميل هو k."
+          },
+          {
+            "en": "Exponentiate the y-intercept.",
+            "ar": "ارفع e للمقطع."
+          },
+          {
+            "en": "Assemble Ae^(kx).",
+            "ar": "كوّن المعادلة."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(y = e^{44}e^{3x}\\)</strong> — Slope \\(k=3\\), intercept \\(\\ln A = 44\\), so \\(y = e^{44}e^{3x}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(y = e^{44}e^{3x}\\)</strong> — المعادلة \\(y = e^{44}e^{3x}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on exponential equation under AQA AS 7356 rules: Solve \\(e^{3x} = 46\\) graphed above in exact logarithmic form. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم المعادلة الأسية وفق قواعد AQA AS 7356: حل \\(e^{3x} = 46\\) من المنحنى البياني بدلالة اللوغاريتم الطبيعي. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "fn",
+          "xl": [
+            -1,
+            4
+          ],
+          "yl": [
+            0,
+            12
+          ],
+          "xStep": 1,
+          "yStep": 2,
+          "fns": [
+            {
+              "fn": "exp(0.695*x)",
+              "label": "e^(3x)"
+            }
+          ],
+          "pts": [],
+          "title": "Exponential e^(3x) vs 46",
+          "caption": "Natural log solution plot"
+        },
+        "hints": [
+          {
+            "en": "Take ln of both sides.",
+            "ar": "خذ ln."
+          },
+          {
+            "en": "Divide by 3.",
+            "ar": "اقسم على 3."
+          },
+          {
+            "en": "Keep exact log form.",
+            "ar": "اترك الناتج دقيقاً."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\frac{\\ln 46}{3}\\)</strong> — Take ln: \\(x = \\frac{\\ln 46}{3}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\frac{\\ln 46}{3}\\)</strong> — الناتج \\(\\frac{\\ln 46}{3}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on log laws under OxfordAQA 9660/9760 rules: Evaluate \\(\\log_{3}(81) + \\log_{3}(531441)\\) without a calculator. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم قوانين اللوغاريتمات وفق قواعد OxfordAQA 9660/9760: أوجد \\(\\log_{3}(81) + \\log_{3}(531441)\\). بديل واحد فقط صحيح رياضياً."
+        },
+        "hints": [
+          {
+            "en": "Simplify each log separately.",
+            "ar": "بسّط كل لوغاريتم."
+          },
+          {
+            "en": "Use log_b(b^k)=k.",
+            "ar": "استخدم قانون الأس."
+          },
+          {
+            "en": "Add exponents.",
+            "ar": "اجمع."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(16\\)</strong> — \\(4 + 12 = 16\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(16\\)</strong> — المجموع يساوي 16.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Consider a cable section investigated by apprentices. Convert the linearised \\(\\ln y\\) vs \\(x\\) table back into exponential form \\(y = A e^{kx}\\).",
+          "ar": "تأمل نموذج كابل قياس الذي يبحثه المتدربين. حوّل جدول اللوغاريتم الخطي إلى صيغة أسية."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "x",
+            "ln y"
+          ],
+          "rows": [
+            [
+              "0",
+              "3"
+            ],
+            [
+              "1",
+              "7"
+            ],
+            [
+              "2",
+              "11"
+            ]
+          ],
+          "title": "Log Linearisation Table (A=e^3, k=4)",
+          "caption": "Straight-line log-data table"
+        },
+        "hints": [
+          {
+            "en": "Slope equals k.",
+            "ar": "الميل هو k."
+          },
+          {
+            "en": "Exponentiate the y-intercept.",
+            "ar": "ارفع e للمقطع."
+          },
+          {
+            "en": "Assemble Ae^(kx).",
+            "ar": "كوّن المعادلة."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(y = e^{3}e^{4x}\\)</strong> — Slope \\(k=4\\), intercept \\(\\ln A = 3\\), so \\(y = e^{3}e^{4x}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(y = e^{3}e^{4x}\\)</strong> — المعادلة \\(y = e^{3}e^{4x}\\).</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "AS Differentiation & Integration",
+            "chapterId": "aqaas-u7",
+            "trackId": "aqaas"
+          },
+          {
+            "label": "Trigonometry & Circular Measure",
+            "chapterId": "aqaas-u5",
+            "trackId": "aqaas"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "Exponentials & Logs"
+    ],
+    "enabled": true
+  }
+}

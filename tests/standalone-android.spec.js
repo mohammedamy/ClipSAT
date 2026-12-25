@@ -107,7 +107,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     await expect(page.locator('#fsToggle')).toBeHidden();
     await expect(page.locator('#hcToggle')).toBeHidden();
 
-    // AP U.S. History (APUSH) MUST ship offline inside Android standalone apps (all 60 tracks)
+    // AP U.S. History (APUSH) MUST ship offline inside Android standalone apps (all 63 tracks)
     const apushStatus = await page.evaluate(async () => {
       const r = await fetch('/apush/');
       return r.status;
@@ -115,6 +115,18 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
     expect(apushStatus, 'APUSH /apush/ route must return 200 in Android standalone assets').toBe(200);
     await page.locator('.cs-ah-cat-card[data-cat="ap"]').click();
     await expect(page.locator('#cs-ah-sub-list a[href="/apush/"]')).toBeVisible();
+    await page.locator('#cs-ah-back').click();
+
+    // GCE AQA & OxfordAQA Math (aqao, aqaas, aqaa2) MUST ship offline inside Android standalone apps
+    const aqaStatuses = await page.evaluate(async () => {
+      const rs = await Promise.all(['/aqao/', '/aqaas/', '/aqaa2/'].map((u) => fetch(u).then((r) => [u, r.status])));
+      return Object.fromEntries(rs);
+    });
+    expect(aqaStatuses, 'AQA O/AS/A2 routes must return 200 in Android standalone assets').toEqual({ '/aqao/': 200, '/aqaas/': 200, '/aqaa2/': 200 });
+    await page.locator('.cs-ah-cat-card[data-cat="uk"]').click();
+    await expect(page.locator('#cs-ah-sub-list a[href="/aqao/"]')).toBeVisible();
+    await expect(page.locator('#cs-ah-sub-list a[href="/aqaas/"]')).toBeVisible();
+    await expect(page.locator('#cs-ah-sub-list a[href="/aqaa2/"]')).toBeVisible();
     await page.locator('#cs-ah-back').click();
 
     // Tools sheet must omit Whiteboard and Calculator while surfacing Text Size & High Contrast
@@ -629,7 +641,7 @@ test.describe('ClipSAT Standalone Android Offline Verification', () => {
   });
 
   test('Zero Horizontal Scroll & Interactive Canvas Audit (320px · 360px · 412px, EN & AR + all 41 tracks)', async ({ browser }) => {
-    test.setTimeout(180000);
+    test.setTimeout(300000);
     const primaryRoutes = [
       '/', '/ar/', '/sat/', '/ar/sat/', '/sat/sat-quad/', '/ar/sat/sat-quad/',
       '/qudrat/', '/ar/qudrat/', '/calculus/', '/calculus/ch-derivatives/',

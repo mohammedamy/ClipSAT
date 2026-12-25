@@ -111,12 +111,12 @@
     modal.setAttribute('dir', ar ? 'rtl' : 'ltr');
     modal.setAttribute('aria-label', ar ? 'حول التطبيق والخصوصية' : 'About ClipSAT & Offline Privacy');
     var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : {};
-    var nTrk = st.tracks != null ? st.tracks : 60;
-    var nCh = st.chapters != null ? st.chapters : 547;
-    var nQ = st.questions || '91,615';
+    var nTrk = st.tracks != null ? st.tracks : 63;
+    var nCh = st.chapters != null ? st.chapters : 571;
+    var nQ = st.questions || '95,935';
     modal.innerHTML = ar ? [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">يعمل دون إنترنت بالكامل · بلا جمع للبيانات · الإصدار 4.7.18</div>',
+      '  <div class="cs-ap-badge">يعمل دون إنترنت بالكامل · بلا جمع للبيانات · الإصدار 4.7.19</div>',
       '  <h2>حول التطبيق والخصوصية</h2>',
       '  <p>يعمل التطبيق <strong>محلياً بالكامل</strong> على جهازك في وضع الطيران عبر هواتف وأجهزة لوحية وتلفاز أندرويد، مع جميع المسارات الدراسية الـ ' + nTrk + ' (' + nCh + ' فصلًا و' + nQ + ' سؤالًا موثقًا) والمختبرات التفاعلية والقاموس واختبارات المحاكاة مدمجة داخل التطبيق.</p>',
       '  <p><strong>لا يتم جمع أو مشاركة أي بيانات شخصية:</strong> لا يطلب التطبيق أي أذونات، ولا توجد حسابات مستخدمين أو خوادم سحابية أو أدوات تتبع أو إعلانات، ويُحفظ تقدمك الدراسي وسجل الأخطاء محلياً على جهازك فقط.</p>',
@@ -126,7 +126,7 @@
       '</div>'
     ].join('') : [
       '<div class="cs-ap-card">',
-      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.18</div>',
+      '  <div class="cs-ap-badge">100% OFFLINE · ZERO DATA COLLECTION · v4.7.19</div>',
       '  <h2>About ClipSAT &amp; Offline Privacy</h2>',
       '  <p>ClipSAT runs <strong>100% locally on your device</strong> in Airplane Mode across Android Phones, Tablets, and Google TV. All ' + nTrk + ' curriculum tracks (' + nCh + ' chapters and ' + nQ + ' verified questions), interactive Canvas explorers, bilingual glossary terms, and CBT practice exams are bundled directly inside the app.</p>',
       '  <p><strong>Zero Personal Data Collected or Shared:</strong> ClipSAT requires zero Android permissions, has no user accounts, no cloud servers, no analytics trackers, no advertising SDKs, and transmits zero data off your device. Study progress, streaks, and mistakes are stored solely in your local on-device storage.</p>',
@@ -172,7 +172,7 @@
       sheet.innerHTML = [
         '<div class="cs-mtools-card">',
         '  <div class="cs-mtools-head">',
-        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.18</small></strong>',
+        '    <strong>' + (ar ? 'أدوات الدراسة' : 'Study Tools') + '<small style="opacity:.65;font-weight:600;margin-inline-start:6px">v4.7.19</small></strong>',
         '    <button type="button" class="cs-mtools-close" aria-label="Close">✕</button>',
         '  </div>',
         '  <div class="cs-mtools-grid">',
@@ -426,9 +426,9 @@
     }
 
     var st = (typeof window !== 'undefined' && window.CLIPSAT_STATS) ? window.CLIPSAT_STATS : {};
-    var trackCount = st.tracks != null ? st.tracks : 60;
-    var chCount = st.chapters != null ? st.chapters : 547;
-    var qCount = st.questions || '91,615';
+    var trackCount = st.tracks != null ? st.tracks : 63;
+    var chCount = st.chapters != null ? st.chapters : 571;
+    var qCount = st.questions || '95,935';
     var hd = sheet.querySelector('#cs-mtracks-heading');
     if (hd) hd.textContent = ar ? ('جميع المسارات (' + trackCount + ' مسارًا · ' + qCount + ' سؤالًا)') : ('All ' + trackCount + ' Tracks · ' + qCount + ' Qs');
     sheet.setAttribute('aria-label', ar ? 'اختيار المسار' : 'Select Track');

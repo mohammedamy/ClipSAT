@@ -26,7 +26,7 @@ const TARGET_TRACKS = [
   'sat', 'qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'gaten', 'apab', 'apbc', 'precalc', 'appc',
   'act', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
   'gmat', 'gmatdi', 'gmatvr',
-  'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
+  'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'aqao', 'aqaas', 'aqaa2', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
 ];
 
@@ -49,7 +49,7 @@ const TABLE_TYPES = new Set(['table', 'two_way_table', 'twoWayTable', 'twowaytab
 const NEW_ROLLOUT_SET = new Set([
   'act', 'act2', 'act2l2', 'act2phys', 'act2chem', 'act2bio', 'est', 'est2', 'est2l2', 'est2phys', 'est2chem', 'est2bio',
   'gmat', 'gmatdi', 'gmatvr',
-  'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'ibsl', 'ibhl',
+  'apstats', 'igcse', 'edexcel', 'addmath', 'aslevel', 'a2level', 'aqao', 'aqaas', 'aqaa2', 'ibsl', 'ibhl',
   'olympiad', 'algebra', 'alg2', 'geo', 'calculus', 'mvc', 'linalg', 'odes', 'mathai',
 ]);
 const BANNED_GENERIC_FIG_RE = /Reference Pattern Table|Reference Summary Table|Selected Values Table \(#|Component & Basis Table \(#|Reference graph y = f\(x\)|Real-Line Scale \(#|Discrete Term Plot \(#|Discrete Sequence Profile \(#|Quantity Comparison Chart \(#|Coordinate Sample Plot \(#|Unit Circle Reference \(#|Periodic Model \(#|Set Relationship Diagram \(#|Planar Region Schematic \(#|Number Line Interval \(#|Recorded Sample Observations \(#|Normal Distribution Model \(#|Distribution Box Plot \(#|Scatterplot Data \(#|Histogram Summary \(#|Dot Plot Distribution \(#|Conic Section \(#|(?:Cylinder|Cone|Sphere|Pyramid|Prism) Schematic \(#|Linear Transformation Action \(#|Complex Plane z \(#|Probability Tree \(#|Component Triangle \(not drawn to scale\)|Slope field dy\/dx = .* \(#\d+\)|Polar Curve \(#/i;
@@ -426,7 +426,7 @@ function auditTrack(track) {
   }
 
 const STRUCT_MINS = {
-  apstats: 66, igcse: 98, edexcel: 120, addmath: 96, aslevel: 88, a2level: 60,
+  apstats: 66, igcse: 98, edexcel: 120, addmath: 96, aslevel: 88, a2level: 60, aqao: 96, aqaas: 96, aqaa2: 96,
   ibsl: 157, ibhl: 150, olympiad: 120, mathai: 58, calculus: 32, mvc: 24, linalg: 24, odes: 27,
 };
 if (NEW_ROLLOUT_SET.has(track)) {

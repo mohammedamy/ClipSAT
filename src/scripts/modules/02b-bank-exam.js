@@ -138,6 +138,33 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 4 — A-Level Theory & Analysis',time:'2 hr',note:'40 items · Topics 12–19 (A2 Level 9700).',parts:[{label:'',q:40,time:'120 min',calc:true,type:'mcq',note:''}]}]},
 
+    aqao:{
+      title:'GCE AQA O-Level / GCSE Math (8300 · 9260 · 9233)',totalTime:'1 hr 30 min',bankId:'aqao',
+      logo:'AQA 8300 / 9233',org:'AQA & OxfordAQA International',letters:['A','B','C','D'],
+      instructions:['Covers UK AQA GCSE 8300 (P1 Non-Calc, P2/P3 Calc) & OxfordAQA 9260/9233 IGCSE.',
+        'Show all working clearly for method marks (M1/A1/B1).'],
+      sections:[
+        {title:'Section A — Multiple Choice',time:'50 min',note:'32 MCQ items across all 8 chapters.',parts:[{label:'',q:32,time:'50 min',calc:false,type:'mcq',note:''}]},
+        {title:'Section B — Structured Questions',time:'40 min',note:'8 multi-part M1/A1 items.',parts:[{label:'',q:8,time:'40 min',calc:false,type:'frq',note:''}]}]},
+
+    aqaas:{
+      title:'GCE AQA AS Math (7356 · 9660 · 9760)',totalTime:'1 hr 30 min',bankId:'aqaas',
+      logo:'AQA AS 7356 / 9760',org:'AQA & OxfordAQA International',letters:['A','B','C','D'],
+      instructions:['Covers UK GCE AQA AS 7356 (P1/P2) & OxfordAQA 9660/9760 AS Units 1–3.',
+        'Scientific or graphical calculator permitted. Give exact answers unless instructed otherwise.'],
+      sections:[
+        {title:'Section A — Multiple Choice',time:'45 min',note:'28 MCQ items.',parts:[{label:'',q:28,time:'45 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section B — Structured Questions',time:'45 min',note:'7 multi-part M1/A1 items.',parts:[{label:'',q:7,time:'45 min',calc:true,type:'frq',note:''}]}]},
+
+    aqaa2:{
+      title:'GCE AQA A2 Math (7357 · 9660 · 9760)',totalTime:'2 hr',bankId:'aqaa2',
+      logo:'AQA A2 7357 / 9760',org:'AQA & OxfordAQA International',letters:['A','B','C','D'],
+      instructions:['Covers UK GCE AQA A-level 7357 (P1/P2/P3) & OxfordAQA 9660/9760 A2 Units 4–6.',
+        'Scientific or graphical calculator permitted. Show full M1/A1 working.'],
+      sections:[
+        {title:'Section A — Multiple Choice',time:'60 min',note:'32 MCQ items.',parts:[{label:'',q:32,time:'60 min',calc:true,type:'mcq',note:''}]},
+        {title:'Section B — Structured Questions',time:'60 min',note:'8 multi-part M1/A1 items.',parts:[{label:'',q:8,time:'60 min',calc:true,type:'frq',note:''}]}]},
+
     apbio:{
       title:'AP® Biology',totalTime:'3 hr',
       logo:'AP® Biology',org:'College Board',letters:['A','B','C','D'],
@@ -2355,6 +2382,53 @@ function _monoWrap(ar,en){
   window.examSpecs['ib-ai-sl'] = Object.assign({}, window.examSpecs['IB Math SL (AI)'], { ibCourseSlug: 'ib-ai-sl' });
   window.examSpecs['ib-aa-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AA)'], { ibCourseSlug: 'ib-aa-hl' });
   window.examSpecs['ib-ai-hl'] = Object.assign({}, window.examSpecs['IB Math HL (AI)'], { ibCourseSlug: 'ib-ai-hl' });
+  (function(){
+    function _aqa(bankId, title, mins, mcqQ, frqQ, calc, org) {
+      var mMin = Math.round(mins * 0.55), fMin = mins - mMin;
+      window.examSpecs[title] = {
+        title: title,
+        totalTime: mins + ' min',
+        bankId: bankId,
+        logo: bankId === 'aqao' ? 'AQA 8300 / 9233' : (bankId === 'aqaas' ? 'AQA AS 7356 / 9760' : 'AQA A2 7357 / 9760'),
+        org: org || 'AQA & OxfordAQA International',
+        letters: ['A','B','C','D'],
+        instructions: [
+          title + ' — ' + (calc ? 'Calculator permitted.' : 'STRICTLY NO CALCULATOR permitted.'),
+          'Show all mathematical working clearly for M1/A1/B1 method and accuracy marks.'
+        ],
+        sections: [
+          { title: 'Section A — Multiple Choice', time: mMin + ' min', note: mcqQ + ' MCQs', parts: [{ label: '', q: mcqQ, time: mMin + ' min', calc: calc, type: 'mcq', note: '' }] },
+          { title: 'Section B — Structured Questions', time: fMin + ' min', note: frqQ + ' multi-part FRQs', parts: [{ label: '', q: frqQ, time: fMin + ' min', calc: calc, type: 'frq', note: '' }] }
+        ]
+      };
+    }
+    _aqa('aqao', 'AQA GCSE 8300 — Paper 1F (Foundation Non-Calc)', 90, 32, 8, false, 'AQA (UK)');
+    _aqa('aqao', 'AQA GCSE 8300 — Paper 2F/3F (Foundation Calc)', 90, 32, 8, true, 'AQA (UK)');
+    _aqa('aqao', 'AQA GCSE 8300 — Paper 1H (Higher Non-Calc)', 90, 32, 8, false, 'AQA (UK)');
+    _aqa('aqao', 'AQA GCSE 8300 — Paper 2H (Higher Calc)', 90, 32, 8, true, 'AQA (UK)');
+    _aqa('aqao', 'AQA GCSE 8300 — Paper 3H (Higher Calc)', 90, 32, 8, true, 'AQA (UK)');
+    _aqa('aqao', 'OxfordAQA 9260 — Core Paper 1C/2C (Calc)', 90, 32, 8, true, 'OxfordAQA International');
+    _aqa('aqao', 'OxfordAQA 9260 — Extension Paper 1E (Calc)', 120, 36, 9, true, 'OxfordAQA International');
+    _aqa('aqao', 'OxfordAQA 9260 — Extension Paper 2E (Calc)', 120, 36, 9, true, 'OxfordAQA International');
+    _aqa('aqao', 'OxfordAQA 9233 (2029) — Core P1/P2 (Calc)', 90, 32, 8, true, 'OxfordAQA International');
+    _aqa('aqao', 'OxfordAQA 9233 (2029) — Extension P1 (Calc)', 90, 32, 8, true, 'OxfordAQA International');
+    _aqa('aqao', 'OxfordAQA 9233 (2029) — Extension P2 (Calc)', 90, 32, 8, true, 'OxfordAQA International');
+    _aqa('aqaas', 'AQA AS 7356 — Paper 1 (Pure & Mechanics)', 90, 28, 7, true, 'AQA (UK)');
+    _aqa('aqaas', 'AQA AS 7356 — Paper 2 (Pure & Statistics)', 90, 28, 7, true, 'AQA (UK)');
+    _aqa('aqaas', 'OxfordAQA 9660 — Unit P1 Pure (90m · 80m)', 90, 28, 7, true, 'OxfordAQA International');
+    _aqa('aqaas', 'OxfordAQA 9660 — Unit PSM1 (90m · 80m)', 90, 28, 7, true, 'OxfordAQA International');
+    _aqa('aqaas', 'OxfordAQA 9760 (2028) — Unit 1 Pure 1 (75m)', 75, 24, 6, true, 'OxfordAQA International');
+    _aqa('aqaas', 'OxfordAQA 9760 (2028) — Unit 2 Pure 2 (75m)', 75, 24, 6, true, 'OxfordAQA International');
+    _aqa('aqaas', 'OxfordAQA 9760 (2028) — Unit 3 M1/S1 (75m)', 75, 24, 6, true, 'OxfordAQA International');
+    _aqa('aqaa2', 'AQA A-level 7357 — Paper 1 (Pure)', 120, 32, 8, true, 'AQA (UK)');
+    _aqa('aqaa2', 'AQA A-level 7357 — Paper 2 (Pure & Mech)', 120, 32, 8, true, 'AQA (UK)');
+    _aqa('aqaa2', 'AQA A-level 7357 — Paper 3 (Pure & Stats)', 120, 32, 8, true, 'AQA (UK)');
+    _aqa('aqaa2', 'OxfordAQA 9660 — Unit P2 Pure (150m)', 150, 36, 9, true, 'OxfordAQA International');
+    _aqa('aqaa2', 'OxfordAQA 9660 — Unit S2/M2 (90m)', 90, 28, 7, true, 'OxfordAQA International');
+    _aqa('aqaa2', 'OxfordAQA 9760 (2029) — Unit 4 Pure 3 (75m)', 75, 24, 6, true, 'OxfordAQA International');
+    _aqa('aqaa2', 'OxfordAQA 9760 (2029) — Unit 5 Pure 4 (75m)', 75, 24, 6, true, 'OxfordAQA International');
+    _aqa('aqaa2', 'OxfordAQA 9760 (2029) — Unit 6 Opt (75m)', 75, 24, 6, true, 'OxfordAQA International');
+  })();
 
   (function _registerIBExtraSpecs() {
     var DOM_MYP = ['IB MYP — Standard & Extended eAssessment'];
@@ -3245,7 +3319,7 @@ function _monoWrap(ar,en){
     var formBadgeHtmlSpec = formCode ? (' <span class="fep-badge fep-form-badge" style="margin-inline-start:6px;background:var(--indigo,#1e3a8a);color:#fff">Form '+esc(formCode)+'</span>') : '';
     h+='<div class="fep-top-bar"><span class="fep-exam-logo">'+esc(spec.logo||spec.title)+'</span><span class="fep-badge">'+(isIBExam?'IB DP Official Format Examination':'Practice Examination')+'</span>'+formBadgeHtmlSpec+'</div>';
     h+='<h1 class="fep-title">'+esc(spec.title)+'</h1>';
-    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, igcsebio:1, asbio:1, a2bio:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1, apush:1 };
+    var _menaBiPrint = { qudrat:1, qudratv:1, tahsili:1, tahphys:1, tahchem:1, tahbio:1, pgat:1, pgatv:1, gaten:1, 'gat-en':1, 'saat-en':1, sat:1, satrw:1, acter:1, est:1, estlw:1, est2:1, est2l2:1, est2phys:1, est2chem:1, est2bio:1, act2phys:1, act2chem:1, act2bio:1, gmatdi:1, gmatvr:1, igcse:1, igcsebio:1, asbio:1, a2bio:1, aqao:1, aqaas:1, aqaa2:1, apchem:1, apbio:1, apphys1:1, apphys2:1, apphyscm:1, apphyscem:1, apush:1 };
     if(_menaBiPrint[viewId]){
       var curLang = /^(qudrat|qudratv|tahsili|tahphys|tahchem|tahbio|pgat|pgatv)$/.test(viewId) ? 'both' : 'en';
       try{ curLang = localStorage.getItem('clipsat_exam_lang') || curLang; }catch(e){}

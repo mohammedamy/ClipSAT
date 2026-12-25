@@ -1050,7 +1050,7 @@ function loadTrackPool(bankId, langFilter) {
   const raw = JSON.parse(fs.readFileSync(path.join(BANK_DIR, `${bankId}.json`), 'utf8'));
   let pool = [];
   if (Array.isArray(raw.pool)) {
-    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(bankId) && langFilter === 'ar');
+    const isArSchema = (['pgat', 'qudratv', 'pgatv', 'step', 'tahphys', 'tahchem', 'tahbio', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2'].includes(bankId) && langFilter === 'ar');
     pool = raw.pool.map(q => Object.assign({}, q, {
       type: q.type || 'mcq',
       difficulty: (q.difficulty || 'medium').toLowerCase(),
@@ -2103,10 +2103,10 @@ function renderPrintableDocument({
           'في أسئلة المقارنات الكمية: (أ) القيمة الأولى أكبر، (ب) القيمة الثانية أكبر، (ج) القيمتان متساويتان، (د) المعطيات غير كافية.',
           'ظلّل دائرة الإجابة الصحيحة في ورقة الإجابة المرفقة؛ لا توجد درجات سالبة للإجابات الخاطئة.'
         ]
-        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
+        : (['qudratv', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatvr', 'gmatdi', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2'].includes(trackId)
         ? [
           `يتكون هذا الاختبار من (${totalQ}) سؤالاً عبر زمن مخصص (${spec.totalTime}) وفق نظام الخيارات الأربعة.`,
-          `${trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^(ap(chem|bio|phys)|igcsebio|asbio|a2bio)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة العلمية المعتمدة مع ورقة القوانين الرسمية.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))}`,
+          `${trackId === 'aqao' ? 'ورقة AQA 8300 الأولى (1F/1H) بدون آلة حاسبة؛ الأوراق 2/3 وأوكسفورد AQA 9260/9233 يُسمح فيها بالحاسبة.' : (trackId === 'aqaas' || trackId === 'aqaa2' ? 'يُسمح باستخدام الآلة الحاسبة العلمية أو البيانية المعتمدة مع ورقة القوانين الرسمية.' : (trackId === 'gmatdi' ? 'يُسمح باستخدام الآلة الحاسبة على الشاشة.' : (/^(ap(chem|bio|phys)|igcsebio|asbio|a2bio)/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة العلمية المعتمدة مع ورقة القوانين الرسمية.' : (/(phys|chem)$/.test(trackId) ? 'يُسمح باستخدام الآلة الحاسبة المعتمدة في هذا الاختبار التخصصي' + (trackId.endsWith('chem') ? ' مع الجدول الدوري للعناصر.' : '.') : 'يُمنع استخدام الآلة الحاسبة تماماً.'))))}`,
           'لا توجد درجات سالبة للإجابات الخاطئة؛ احرص على الإجابة عن جميع الأسئلة قبل انتهاء الوقت.'
         ]
         : [
@@ -2974,6 +2974,31 @@ const EXAM_CATALOG = [
       { specKey: 'a2bio', slug: 'a2bio-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — أحياء كامبريدج A2 9700 الورقة الرابعة (40 سؤالاً · 120 دقيقة)', shortTitle: 'أحياء كامبريدج A2 9700 — الاختبار الكامل' }
     ]
   },
+  // ── GCE AQA & OxfordAQA Mathematics: O/GCSE, AS & A2 (10 EN + 10 AR Full Exams each) ──
+  {
+    trackId: 'aqao',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'aqao', slug: 'aqao-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — GCE AQA & OxfordAQA O/GCSE Math (8300 · 9260 · 9233)', shortTitle: 'GCE AQA O/GCSE Math — Full Exam' },
+      { specKey: 'aqao', slug: 'aqao-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — رياضيات AQA وOxfordAQA GCSE / IGCSE (8300 · 9260 · 9233)', shortTitle: 'رياضيات AQA GCSE — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'aqaas',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'aqaas', slug: 'aqaas-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — GCE AQA & OxfordAQA AS Math (7356 · 9660 · 9760 AS)', shortTitle: 'GCE AQA AS Math — Full Exam' },
+      { specKey: 'aqaas', slug: 'aqaas-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — رياضيات AQA وOxfordAQA AS (7356 · 9660 · 9760 AS)', shortTitle: 'رياضيات AQA AS — الاختبار الكامل' }
+    ]
+  },
+  {
+    trackId: 'aqaa2',
+    bilingualArEn: true,
+    papers: [
+      { specKey: 'aqaa2', slug: 'aqaa2-full-exam', lang: 'en', langMode: 'en', unitTitle: 'Official Full Practice Exams — GCE AQA & OxfordAQA A2 Math (7357 · 9660 · 9760 A2)', shortTitle: 'GCE AQA A2 Math — Full Exam' },
+      { specKey: 'aqaa2', slug: 'aqaa2-ar-full-exam', lang: 'ar', langMode: 'ar', unitTitle: 'الاختبارات الكاملة الرسمية — رياضيات AQA وOxfordAQA A2 (7357 · 9660 · 9760 A2)', shortTitle: 'رياضيات AQA A2 — الاختبار الكامل' }
+    ]
+  },
 
   // ── SAAT Tahsili Scientific: Physics, Chemistry & Biology (10 EN + 10 AR Full Exams each) ──
   {
@@ -3253,7 +3278,7 @@ for (const trackEntry of EXAM_CATALOG) {
   const practiceBanks = existingManifest.filter(item => item.isPracticeBank);
   const baseWorksheets = existingManifest.filter(item => !item.isFullExam && !item.isPracticeBank);
   // Enforce that only Qiyas/Arabic tracks retain lang: 'ar'
-  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio'].includes(trackId)
+  const cleanedWorksheets = ['qudrat', 'qudratv', 'tahsili', 'tahphys', 'tahchem', 'tahbio', 'pgat', 'pgatv', 'step', 'satrw', 'acter', 'estlw', 'gmatdi', 'gmatvr', 'est2phys', 'est2chem', 'est2bio', 'act2phys', 'act2chem', 'act2bio', 'apchem', 'apbio', 'apphys1', 'apphys2', 'apphyscm', 'apphyscem', 'apush', 'igcsebio', 'asbio', 'a2bio', 'aqao', 'aqaas', 'aqaa2'].includes(trackId)
     ? baseWorksheets
     : baseWorksheets.filter(item => (item.lang || 'en') === 'en');
 

@@ -1866,8 +1866,22 @@
         var examIdx = parseInt(String(num || '1').replace(/^EX\./i, ''), 10) || 1;
         var padIdx = String(examIdx).padStart(2, '0');
         var examFile = worksheetFile || (trackId + '-full-exam-' + padIdx + (lang === 'ar' ? '-ar' : '') + '-exam.html');
-        fetch('/downloads/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile))
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        var cdnPrefix = String(window.CLIPSAT_CDN_BASE || '').replace(/\/+$/, '');
+        var isProdNoCdn = !window.STANDALONE_ANDROID && !cdnPrefix && typeof location !== 'undefined' && /(?:^|\.)(?:clipsat\.org|github\.io)$/i.test(location.hostname || '');
+        var relExam = encodeURIComponent(trackId) + '/' + encodeURIComponent(examFile);
+        var localUrl = cdnPrefix + '/downloads/' + relExam;
+        var rawGhUrl = 'https://raw.githubusercontent.com/mohammedamy/ClipSAT/main/public/downloads/' + relExam;
+        var examUrls = isProdNoCdn ? [rawGhUrl, localUrl] : [localUrl, rawGhUrl];
+        var fetchExam = function (idx) {
+          return fetch(examUrls[idx]).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          }).catch(function (err) {
+            if (idx + 1 < examUrls.length) return fetchExam(idx + 1);
+            throw err;
+          });
+        };
+        fetchExam(0)
           .then(function (htmlText) {
             var doc = new DOMParser().parseFromString(htmlText, 'text/html');
             var payloadEl = doc.getElementById('clipsat-cbt-payload');
@@ -1895,7 +1909,7 @@
             }
             if (qs.length) window.CSPrintStudio.openQuestionSet({ trackId: trackId, title: title || 'ClipSAT Full Exam', questions: qs });
           })
-          .catch(function () { alert('Could not load exam paper for customization.'); });
+          .catch(function () { open({ trackId: trackId, title: title }); });
         return;
       }
       var file = '/worksheet-data/' + encodeURIComponent(trackId) + '/' + encodeURIComponent(num) + (lang === 'ar' ? '-ar' : '') + '.json';

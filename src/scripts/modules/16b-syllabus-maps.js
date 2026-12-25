@@ -61,6 +61,39 @@
       {id:'a2b-biotech', label:'Biodiversity & CRISPR', tags:['simpson','crispr'], examWeight:25, chapterId:'a2b-biotech'}
     ]});
 
+    R({viewId:'aqao', name:'GCE AQA O/GCSE & OxfordAQA Math (8300 · 9260 · 9233)', topics:[
+      {id:'aqao-u1', label:'Number, Surds & Bounds', tags:['surds','bounds'], examWeight:13, chapterId:'aqao-u1'},
+      {id:'aqao-u2', label:'Algebra, Quadratics & Proof', tags:['algebra','quadratics'], examWeight:15, chapterId:'aqao-u2'},
+      {id:'aqao-u3', label:'Ratio, Proportion & Rates', tags:['ratio','proportion'], examWeight:12, chapterId:'aqao-u3'},
+      {id:'aqao-u4', label:'Functions, Sequences & Graphs', tags:['functions','sequences'], examWeight:13, chapterId:'aqao-u4'},
+      {id:'aqao-u5', label:'Geometry, Circles & Mensuration', tags:['circles','mensuration'], examWeight:13, chapterId:'aqao-u5'},
+      {id:'aqao-u6', label:'Trig, Bearings & Vectors', tags:['trigonometry','vectors'], examWeight:12, chapterId:'aqao-u6'},
+      {id:'aqao-u7', label:'Matrices & Intro Calculus', tags:['matrices','calculus'], examWeight:10, chapterId:'aqao-u7'},
+      {id:'aqao-u8', label:'Probability & Stats Diagrams', tags:['probability','histograms'], examWeight:12, chapterId:'aqao-u8'}
+    ]});
+
+    R({viewId:'aqaas', name:'GCE AQA AS & OxfordAQA AS Math (7356 · 9660 · 9760)', topics:[
+      {id:'aqaas-u1', label:'Proof, Algebra & Quadratics', tags:['proof','quadratics'], examWeight:12, chapterId:'aqaas-u1'},
+      {id:'aqaas-u2', label:'Polynomials & Graphs', tags:['polynomials','transformations'], examWeight:12, chapterId:'aqaas-u2'},
+      {id:'aqaas-u3', label:'Coordinate Geometry & Circles', tags:['circles','lines'], examWeight:12, chapterId:'aqaas-u3'},
+      {id:'aqaas-u4', label:'Binomial & Series', tags:['binomial','series'], examWeight:12, chapterId:'aqaas-u4'},
+      {id:'aqaas-u5', label:'Trigonometry & Radians', tags:['trigonometry','radians'], examWeight:13, chapterId:'aqaas-u5'},
+      {id:'aqaas-u6', label:'Exponentials & Logarithms', tags:['exponentials','logs'], examWeight:12, chapterId:'aqaas-u6'},
+      {id:'aqaas-u7', label:'AS Calculus', tags:['differentiation','integration'], examWeight:14, chapterId:'aqaas-u7'},
+      {id:'aqaas-u8', label:'AS Stats & Mechanics', tags:['statistics','mechanics'], examWeight:13, chapterId:'aqaas-u8'}
+    ]});
+
+    R({viewId:'aqaa2', name:'GCE AQA A2 & OxfordAQA A2 Math (7357 · 9660 · 9760)', topics:[
+      {id:'aqaa2-u1', label:'Proof, Partial Fractions & Functions', tags:['partial-fractions','modulus'], examWeight:12, chapterId:'aqaa2-u1'},
+      {id:'aqaa2-u2', label:'Parametrics & Series', tags:['parametric','binomial'], examWeight:12, chapterId:'aqaa2-u2'},
+      {id:'aqaa2-u3', label:'Advanced Trigonometry', tags:['harmonic','identities'], examWeight:12, chapterId:'aqaa2-u3'},
+      {id:'aqaa2-u4', label:'Advanced Differentiation', tags:['implicit','chain-rule'], examWeight:13, chapterId:'aqaa2-u4'},
+      {id:'aqaa2-u5', label:'Advanced Integration & ODEs', tags:['integration','odes'], examWeight:14, chapterId:'aqaa2-u5'},
+      {id:'aqaa2-u6', label:'2D & 3D Vectors', tags:['vectors','3d'], examWeight:11, chapterId:'aqaa2-u6'},
+      {id:'aqaa2-u7', label:'A2 Probability & Inference', tags:['normal','hypothesis'], examWeight:13, chapterId:'aqaa2-u7'},
+      {id:'aqaa2-u8', label:'A2 Mechanics & Dynamics', tags:['projectiles','moments'], examWeight:13, chapterId:'aqaa2-u8'}
+    ]});
+
     R({viewId:'aslevel', name:'Cambridge AS Level 9709', topics:[
       {id:'as-pure1',      label:'Pure Mathematics 1',         tags:['functions','coordinate','sequence','trig','calculus'],  examWeight:40, chapterId:'as-algebra'},
       {id:'as-mech',       label:'Mechanics',                  tags:['forces','kinematics','newton','energy'],               examWeight:30, chapterId:'as-mechanics'},

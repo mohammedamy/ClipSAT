@@ -1,0 +1,728 @@
+{
+  "id": "aqaa2-u6",
+  "chapterNumber": "6",
+  "title": {
+    "en": "2D & 3D Vectors",
+    "ar": "المتجهات في الفضاء ثنائي وثلاثي الأبعاد"
+  },
+  "railLabel": {
+    "en": "6. 3D Vectors",
+    "ar": "6. المتجهات ثلاثية الأبعاد"
+  },
+  "chapterTag": {
+    "variant": "pill",
+    "className": "ig-tag",
+    "badgeClassName": "ig-wt",
+    "trackLabel": "AQA A2",
+    "badges": [
+      "Ch 6",
+      "AQA A2"
+    ]
+  },
+  "content": {
+    "blocks": [
+      {
+        "kind": "text",
+        "body": {
+          "en": "<p>This chapter covers <strong>2D & 3D Vectors</strong> across both UK AQA and OxfordAQA International specifications (7357 · 9660 · 9760), combining structured M1/A1 derivations, visual models, worked examples, and interactive Canvas labs.</p>",
+          "ar": "<p>يغطي هذا الفصل محور <strong>المتجهات في الفضاء ثنائي وثلاثي الأبعاد</strong> وفق مواصفات AQA البريطانية وأوكسفورد AQA الدولية (7357 · 9660 · 9760)، جامعاً بين الإثباتات والرسوم البيانية والأمثلة المحلولة والمختبرات التفاعلية.</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "def",
+        "label": {
+          "en": "Core Definition · 3D Vectors",
+          "ar": "تعريف أساسي · المتجهات ثلاثية الأبعاد"
+        },
+        "body": {
+          "en": "<p>A2 Vectors extends displacement and velocity into three dimensions using \\(\\mathbf{i}, \\mathbf{j}, \\mathbf{k}\\), direction cosines, vector equations of 3D lines (skew vs intersecting vs parallel — OxfordAQA 9660/9760), dot product angles, and 2D/3D particle mechanics equilibrium.</p>",
+          "ar": "<p>توسّع المتجهات في A2 مفاهيم الإزاحة والسرعة إلى الفضاء ثلاثي الأبعاد \\(\\mathbf{i}, \\mathbf{j}, \\mathbf{k}\\)، مع الضرب القياسي والزاوية بين متجهين ومعادلات المستقيمات المتقاطعة والمتوازية والمتخالفة في أوكسفورد 9660 و9760.</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "geometry_3d",
+          "solid": "cuboid",
+          "title": "3D Box Diagonal (1, 2, 2)",
+          "caption": "Cuboid showing 3D space diagonal vector",
+          "length": 1,
+          "width": 2,
+          "height": 2
+        },
+        "caption": {
+          "en": "Illustrative model for 2D & 3D Vectors (7357 · 9660 · 9760).",
+          "ar": "نموذج رياضي توضيحي لمحور المتجهات في الفضاء ثنائي وثلاثي الأبعاد."
+        }
+      },
+      {
+        "kind": "cards",
+        "items": [
+          {
+            "label": {
+              "en": "3D Magnitude & Unit Vector",
+              "ar": "المقدار ومتجه الوحدة"
+            },
+            "value": {
+              "en": "\\(|\\mathbf{r}| = \\sqrt{x^2+y^2+z^2}\\); \\(\\hat{\\mathbf{r}} = \\mathbf{r}/|\\mathbf{r}|\\).",
+              "ar": "\\(|\\mathbf{r}| = \\sqrt{x^2+y^2+z^2}\\) و \\(\\hat{\\mathbf{r}} = \\mathbf{r}/|\\mathbf{r}|\\)."
+            }
+          },
+          {
+            "label": {
+              "en": "Scalar (Dot) Product",
+              "ar": "الضرب القياسي"
+            },
+            "value": {
+              "en": "\\(\\mathbf{a}\\cdot\\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta\\).",
+              "ar": "\\(\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta\\) وينعدم عند التعامد."
+            }
+          },
+          {
+            "label": {
+              "en": "3D Line Equation",
+              "ar": "معادلة المستقيم في الفضاء"
+            },
+            "value": {
+              "en": "\\(\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{d}\\) (OxfordAQA 9660/9760 P2/P4).",
+              "ar": "\\(\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{d}\\) (أوكسفورد 9660 و9760)."
+            }
+          },
+          {
+            "label": {
+              "en": "Force Equilibrium",
+              "ar": "اتزان القوى بالمتجهات"
+            },
+            "value": {
+              "en": "Sum all force vectors to zero: \\(\\sum \\mathbf{F}_i = \\mathbf{0}\\), or \\(\\mathbf{F}=m\\mathbf{a}\\) componentwise.",
+              "ar": "مجموع متجهات القوى يساوي الصفر في حالة الاتزان."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "thm",
+        "label": {
+          "en": "Key Theorem & Method · 3D Vectors",
+          "ar": "نظرية ومنهجية · المتجهات ثلاثية الأبعاد"
+        },
+        "body": {
+          "en": "<p><strong>Testing 3D Line Intersection vs Skewness:</strong> Equate \\(\\mathbf{r}_1(\\lambda) = \\mathbf{r}_2(\\mu)\\). Solve any two coordinate equations for \\(\\lambda, \\mu\\), then substitute into the THIRD coordinate equation. Agreement proves intersection; contradiction (without parallel direction vectors) proves the lines are <em>skew</em>.</p>",
+          "ar": "<p><strong>اختبار تقاطع مستقيمين في الفضاء:</strong> حل معادلتين لإيجاد \\(\\lambda, \\mu\\) ثم تحقق في المعادلة الثالثة؛ فإن تساوى الطرفان تقاطعا وإلا فهما متخالفان (إن لم يتوازيا).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "pf",
+        "label": {
+          "en": "Mark-Scheme Verification (7357 · 9660 · 9760)",
+          "ar": "بروتوكول التحقق لنموذج التصحيح (7357 · 9660 · 9760)"
+        },
+        "body": {
+          "en": "<p><strong>Examiner Checklist:</strong> Write every algebraic line clearly for M1 method marks, verify domain constraints and calculator mode (RAD/DEG), and state units for final A1 accuracy.</p>",
+          "ar": "<p><strong>قائمة المصحح:</strong> اعرض كل خطوة جبرية بوضوح لضمان درجات الطريقة، وتحقق من المجال ووضع الآلة الحاسبة والوحدات في الناتج النهائي.</p>"
+        }
+      },
+      {
+        "kind": "table",
+        "caption": {
+          "en": "Key Formulas & Identities Matrix — 2D & 3D Vectors",
+          "ar": "مصفوفة القوانين الأساسية — المتجهات في الفضاء ثنائي وثلاثي الأبعاد"
+        },
+        "columns": [
+          {
+            "en": "Concept / Skill",
+            "ar": "المفهوم الرياضي"
+          },
+          {
+            "en": "Exact Formula / Rule",
+            "ar": "القانون / القاعدة الدقيقة"
+          },
+          {
+            "en": "Paper Coverage",
+            "ar": "الورقة / المواصفة"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "3D Magnitude & Unit Vector",
+              "ar": "المقدار ومتجه الوحدة"
+            },
+            {
+              "en": "\\(|\\mathbf{r}| = \\sqrt{x^2+y^2+z^2}\\); \\(\\hat{\\mathbf{r}} = \\mathbf{r}/|\\mathbf{r}|\\).",
+              "ar": "\\(|\\mathbf{r}| = \\sqrt{x^2+y^2+z^2}\\) و \\(\\hat{\\mathbf{r}} = \\mathbf{r}/|\\mathbf{r}|\\)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Scalar (Dot) Product",
+              "ar": "الضرب القياسي"
+            },
+            {
+              "en": "\\(\\mathbf{a}\\cdot\\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta\\).",
+              "ar": "\\(\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta\\) وينعدم عند التعامد."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "3D Line Equation",
+              "ar": "معادلة المستقيم في الفضاء"
+            },
+            {
+              "en": "\\(\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{d}\\) (OxfordAQA 9660/9760 P2/P4).",
+              "ar": "\\(\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{d}\\) (أوكسفورد 9660 و9760)."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ],
+          [
+            {
+              "en": "Force Equilibrium",
+              "ar": "اتزان القوى بالمتجهات"
+            },
+            {
+              "en": "Sum all force vectors to zero: \\(\\sum \\mathbf{F}_i = \\mathbf{0}\\), or \\(\\mathbf{F}=m\\mathbf{a}\\) componentwise.",
+              "ar": "مجموع متجهات القوى يساوي الصفر في حالة الاتزان."
+            },
+            {
+              "en": "7357 · 9660 · 9760",
+              "ar": "7357 · 9660 · 9760"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "explorer",
+        "title": {
+          "en": "⊙ Interactive Lab · Dot Product, Projection & Vector Angle Lab",
+          "ar": "⊙ مختبر تفاعلي · مختبر الضرب القياسي والزاوية بين متجهين"
+        },
+        "canvasId": "aqaa2U6ExCanvas",
+        "ariaLabel": {
+          "en": "Interactive mathematical simulation for 2D & 3D Vectors",
+          "ar": "محاكاة رياضية تفاعلية لمحور المتجهات في الفضاء ثنائي وثلاثي الأبعاد"
+        },
+        "dataPanel": {
+          "btnId": "aqaa2U6ExDataBtn",
+          "panelId": "aqaa2U6ExDataPanel",
+          "descId": "aqaa2U6ExDataDesc",
+          "rowsId": "aqaa2U6ExDataRows",
+          "caption": {
+            "en": "Live quantitative readings for 3D Vectors.",
+            "ar": "قراءات كمية مباشرة لمحور المتجهات ثلاثية الأبعاد."
+          },
+          "columns": [
+            {
+              "en": "Parameter / Quantity",
+              "ar": "الكمية الرياضية"
+            },
+            {
+              "en": "Live Value",
+              "ar": "القيمة المباشرة"
+            }
+          ]
+        },
+        "controls": [
+          {
+            "id": "aqaa2U6ExS0",
+            "label": {
+              "en": "Angle θ₁ (°)",
+              "ar": "زاوية المتجه الأول"
+            },
+            "min": 0,
+            "max": 180,
+            "value": 25,
+            "step": 5,
+            "valueDisplayId": "aqaa2U6ExV0",
+            "valueDisplay": "25",
+            "ariaLabel": {
+              "en": "Angle θ₁ (°)",
+              "ar": "زاوية المتجه الأول"
+            }
+          },
+          {
+            "id": "aqaa2U6ExS1",
+            "label": {
+              "en": "Angle θ₂ (°)",
+              "ar": "زاوية المتجه الثاني"
+            },
+            "min": 0,
+            "max": 180,
+            "value": 115,
+            "step": 5,
+            "valueDisplayId": "aqaa2U6ExV1",
+            "valueDisplay": "115",
+            "ariaLabel": {
+              "en": "Angle θ₂ (°)",
+              "ar": "زاوية المتجه الثاني"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "id": "aqaa2U6ExR0",
+            "label": {
+              "en": "cos θ",
+              "ar": "جيب التمام"
+            },
+            "colorClass": "indigo",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U6ExR1",
+            "label": {
+              "en": "Δθ (°)",
+              "ar": "الزاوية بينهما"
+            },
+            "colorClass": "amber",
+            "value": "—"
+          },
+          {
+            "id": "aqaa2U6ExR2",
+            "label": {
+              "en": "Orthogonality",
+              "ar": "التعامد"
+            },
+            "value": "—"
+          }
+        ]
+      },
+      {
+        "kind": "callout",
+        "style": "tip",
+        "label": {
+          "en": "Exam Strategy · 3D Vectors",
+          "ar": "استراتيجية الاختبار · المتجهات ثلاثية الأبعاد"
+        },
+        "body": {
+          "en": "<p>For the angle between two vectors emanating FROM vertex \\(A\\), compute \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) (both pointing outward from \\(A\\)) to avoid finding the supplementary angle.</p>",
+          "ar": "<p>لإيجاد الزاوية الداخلية عند الرأس \\(A\\) اجعل المتجهين \\(\\overrightarrow{AB}\\) و \\(\\overrightarrow{AC}\\) خارجين من \\(A\\).</p>"
+        }
+      },
+      {
+        "kind": "callout",
+        "style": "warn",
+        "label": {
+          "en": "Common Trap to Avoid · 3D Vectors",
+          "ar": "خطأ شائع يجب تجنبه · المتجهات ثلاثية الأبعاد"
+        },
+        "body": {
+          "en": "<p>Two lines in 3D that are neither parallel nor intersecting are SKEW — never conclude they intersect after solving only the \\(x\\) and \\(y\\) components.</p>",
+          "ar": "<p>لا تستنتج تقاطع مستقيمين في الفضاء من حل مركبتي \\(x, y\\) فقط؛ بل تحقق حتماً من المركبة الثالثة \\(z\\).</p>"
+        }
+      },
+      {
+        "kind": "figure",
+        "figure": {
+          "type": "geometry_3d",
+          "solid": "cuboid",
+          "title": "3D Box Diagonal (16, 6, 8)",
+          "caption": "Cuboid showing 3D space diagonal vector",
+          "length": 16,
+          "width": 6,
+          "height": 8
+        },
+        "caption": {
+          "en": "Exam-style diagram for 2D & 3D Vectors (7357 · 9660 · 9760).",
+          "ar": "رسم بياني تطبيقي لمحور المتجهات في الفضاء ثنائي وثلاثي الأبعاد."
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.1 · 3D Vectors",
+          "ar": "مثال محلول 6.1 · المتجهات ثلاثية الأبعاد"
+        },
+        "problem": {
+          "en": "A botanist in Kew studies a 3D dot product case inside a greenhouse: Compute the 3D dot product \\(\\mathbf{a}\\cdot\\mathbf{b}\\) from the table. Choose the matching answer.",
+          "ar": "يدرس باحث نبات في كيو حالة في الضرب القياسي داخل البيت الزجاجي: احسب الضرب القياسي \\(\\mathbf{a}\\cdot\\mathbf{b}\\) من الجدول. اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vec",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "2",
+              "-1",
+              "1"
+            ],
+            [
+              "b",
+              "1",
+              "3",
+              "-2"
+            ]
+          ],
+          "title": "3D Vector Dot Table (2,-1,1)",
+          "caption": "3D i,j,k vector components"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(-3\\)</strong></p><p>\\(-3\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(-3\\)</strong></p><p>الناتج -3.</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.2 · 3D Vectors",
+          "ar": "مثال محلول 6.2 · المتجهات ثلاثية الأبعاد"
+        },
+        "problem": {
+          "en": "A cartographer in Durham studies a 3D vector magnitude case inside a coastal path: Find exact length of the 3D vector \\(1\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k}\\) across the box shown. Choose the matching answer.",
+          "ar": "يدرس راسم خرائط في دورهام حالة في طول المتجه الفراغي داخل المسار الساحلي: احسب طول المتجه ثلاثي الأبعاد \\(1\\mathbf{i}-2\\mathbf{j}+2\\mathbf{k}\\). اختر الإجابة المطابقة."
+        },
+        "figure": {
+          "type": "geometry_3d",
+          "solid": "cuboid",
+          "title": "3D Box Diagonal (1, 2, 2)",
+          "caption": "Cuboid showing 3D space diagonal vector",
+          "length": 1,
+          "width": 2,
+          "height": 2
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\sqrt{9}\\)</strong></p><p>\\(\\sqrt{9}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\sqrt{9}\\)</strong></p><p>الطول \\(\\sqrt{9}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.3 · 3D Vectors",
+          "ar": "مثال محلول 6.3 · المتجهات ثلاثية الأبعاد"
+        },
+        "problem": {
+          "en": "Technical briefing for commuters analysing a barometer mast setup: Find exact length of the 3D vector \\(43\\mathbf{i} - 11\\mathbf{j} + 8\\mathbf{k}\\) across the box shown. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ الركاب حول إعداد منطاد طقس: احسب طول المتجه ثلاثي الأبعاد \\(43\\mathbf{i}-11\\mathbf{j}+8\\mathbf{k}\\). أعطِ القيمة الدقيقة."
+        },
+        "figure": {
+          "type": "geometry_3d",
+          "solid": "cuboid",
+          "title": "3D Box Diagonal (43, 11, 8)",
+          "caption": "Cuboid showing 3D space diagonal vector",
+          "length": 43,
+          "width": 11,
+          "height": 8
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\sqrt{2034}\\)</strong></p><p>\\(\\sqrt{2034}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\sqrt{2034}\\)</strong></p><p>الطول \\(\\sqrt{2034}\\).</p>"
+        }
+      },
+      {
+        "kind": "workedExampleCard",
+        "label": {
+          "en": "Worked Example 6.4 · 3D Vectors",
+          "ar": "مثال محلول 6.4 · المتجهات ثلاثية الأبعاد"
+        },
+        "problem": {
+          "en": "Technical briefing for customers analysing a solar panel setup: Using the component table shown, find \\(k\\) so \\((44,9,1)\\) and \\((3,4,k)\\) are orthogonal. Supply the exact value.",
+          "ar": "مذكرة تقنية لـ العملاء حول إعداد لوح شمسي: من جدول المركبات، أوجد \\(k\\) لتعامد المتجهين. أعطِ القيمة الدقيقة."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vector",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "44",
+              "9",
+              "1"
+            ],
+            [
+              "b",
+              "3",
+              "4",
+              "k"
+            ]
+          ],
+          "title": "Orthogonal Vectors (44, 9, 1) · (3, 4, k)",
+          "caption": "3D vector components table for dot product"
+        },
+        "solution": {
+          "en": "<p><strong>Answer: \\(-168\\)</strong></p><p>\\(k=-168\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(-168\\)</strong></p><p>قيمة \\(k=-168\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "In an official AQA A-level 7357 paper benchmark, a technician in oxford checks whether you can resolve this task: Using the component table shown, find \\(k\\) so \\((31,5,1)\\) and \\((5,3,k)\\) are orthogonal.",
+          "ar": "في معيار ورقة AQA A-level 7357 الرسمية، يتحقق فني في أكسفورد من حل هذه المسألة: من جدول المركبات، أوجد \\(k\\) لتعامد المتجهين."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vector",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "31",
+              "5",
+              "1"
+            ],
+            [
+              "b",
+              "5",
+              "3",
+              "k"
+            ]
+          ],
+          "title": "Orthogonal Vectors (31, 5, 1) · (5, 3, k)",
+          "caption": "3D vector components table for dot product"
+        },
+        "hints": [
+          {
+            "en": "Dot product equals 0.",
+            "ar": "الضرب القياسي صفر."
+          },
+          {
+            "en": "Compute first two products.",
+            "ar": "احسب أول حدين."
+          },
+          {
+            "en": "Solve for k.",
+            "ar": "اعزل k."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(-170\\)</strong> — \\(k=-170\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(-170\\)</strong> — قيمة \\(k=-170\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on 3D dot product under OxfordAQA 9660/9760 rules: Compute the 3D dot product \\(\\mathbf{a}\\cdot\\mathbf{b}\\) from the table. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم الضرب القياسي وفق قواعد OxfordAQA 9660/9760: احسب الضرب القياسي \\(\\mathbf{a}\\cdot\\mathbf{b}\\) من الجدول. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vec",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "45",
+              "0",
+              "4"
+            ],
+            [
+              "b",
+              "4",
+              "6",
+              "1"
+            ]
+          ],
+          "title": "3D Vector Dot Table (45,0,4)",
+          "caption": "3D i,j,k vector components"
+        },
+        "hints": [
+          {
+            "en": "Multiply matching components.",
+            "ar": "اضرب المتناظرات."
+          },
+          {
+            "en": "Respect negative signs.",
+            "ar": "راعِ الإشارات."
+          },
+          {
+            "en": "Sum all three.",
+            "ar": "اجمع."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(184\\)</strong> — \\(184\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(184\\)</strong> — الناتج 184.</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on 3D vector magnitude under AQA A-level 7357 rules: Find exact length of the 3D vector \\(44\\mathbf{i} - 12\\mathbf{j} + 9\\mathbf{k}\\) across the box shown. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم طول المتجه الفراغي وفق قواعد AQA A-level 7357: احسب طول المتجه ثلاثي الأبعاد \\(44\\mathbf{i}-12\\mathbf{j}+9\\mathbf{k}\\). بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "geometry_3d",
+          "solid": "cuboid",
+          "title": "3D Box Diagonal (44, 12, 9)",
+          "caption": "Cuboid showing 3D space diagonal vector",
+          "length": 44,
+          "width": 12,
+          "height": 9
+        },
+        "hints": [
+          {
+            "en": "Square all three components.",
+            "ar": "ربّع المركبات."
+          },
+          {
+            "en": "Sum squares.",
+            "ar": "اجمع."
+          },
+          {
+            "en": "Keep radical exact.",
+            "ar": "اترك الجذر."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(\\sqrt{2161}\\)</strong> — \\(\\sqrt{2161}\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(\\sqrt{2161}\\)</strong> — الطول \\(\\sqrt{2161}\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Quick-fire recall on orthogonal vectors under OxfordAQA 9660/9760 rules: Using the component table shown, find \\(k\\) so \\((45,10,1)\\) and \\((4,5,k)\\) are orthogonal. One choice alone is mathematically sound.",
+          "ar": "تقييم سريع لمفاهيم تعامد المتجهات وفق قواعد OxfordAQA 9660/9760: من جدول المركبات، أوجد \\(k\\) لتعامد المتجهين. بديل واحد فقط صحيح رياضياً."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vector",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "45",
+              "10",
+              "1"
+            ],
+            [
+              "b",
+              "4",
+              "5",
+              "k"
+            ]
+          ],
+          "title": "Orthogonal Vectors (45, 10, 1) · (4, 5, k)",
+          "caption": "3D vector components table for dot product"
+        },
+        "hints": [
+          {
+            "en": "Dot product equals 0.",
+            "ar": "الضرب القياسي صفر."
+          },
+          {
+            "en": "Compute first two products.",
+            "ar": "احسب أول حدين."
+          },
+          {
+            "en": "Solve for k.",
+            "ar": "اعزل k."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(-230\\)</strong> — \\(k=-230\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(-230\\)</strong> — قيمة \\(k=-230\\).</p>"
+        }
+      },
+      {
+        "kind": "practiceProblem",
+        "question": {
+          "en": "Consider a seedling tray investigated by participants. Compute the 3D dot product \\(\\mathbf{a}\\cdot\\mathbf{b}\\) from the table.",
+          "ar": "تأمل نموذج صينية شتلات الذي يبحثه المشاركين. احسب الضرب القياسي \\(\\mathbf{a}\\cdot\\mathbf{b}\\) من الجدول."
+        },
+        "figure": {
+          "type": "table",
+          "headers": [
+            "Vec",
+            "i",
+            "j",
+            "k"
+          ],
+          "rows": [
+            [
+              "a",
+              "4",
+              "1",
+              "3"
+            ],
+            [
+              "b",
+              "3",
+              "5",
+              "0"
+            ]
+          ],
+          "title": "3D Vector Dot Table (4,1,3)",
+          "caption": "3D i,j,k vector components"
+        },
+        "hints": [
+          {
+            "en": "Multiply matching components.",
+            "ar": "اضرب المتناظرات."
+          },
+          {
+            "en": "Respect negative signs.",
+            "ar": "راعِ الإشارات."
+          },
+          {
+            "en": "Sum all three.",
+            "ar": "اجمع."
+          }
+        ],
+        "solution": {
+          "en": "<p><strong>Answer: \\(17\\)</strong> — \\(17\\).</p>",
+          "ar": "<p><strong>الإجابة: \\(17\\)</strong> — الناتج 17.</p>"
+        }
+      },
+      {
+        "kind": "seeAlso",
+        "links": [
+          {
+            "label": "A2 Probability & Statistical Inference",
+            "chapterId": "aqaa2-u7",
+            "trackId": "aqaa2"
+          },
+          {
+            "label": "Advanced Integration & Numerical Methods",
+            "chapterId": "aqaa2-u5",
+            "trackId": "aqaa2"
+          }
+        ]
+      }
+    ]
+  },
+  "quizWidget": {
+    "domains": [
+      "3D Vectors"
+    ],
+    "enabled": true
+  }
+}

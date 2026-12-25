@@ -40,7 +40,7 @@ const EST2PHYS_LINKS = [
   },
   {
     label: b('EST II Subject Tests Specifications', 'مواصفات اختبارات EST II التخصصية'),
-    url: 'https://estests.com/Tests/',
+    url: 'https://www.estests.com/#practice-guides',
     note: b('60-minute subject tests in Physics, Chemistry, Biology & Mathematics', 'اختبارات تخصصية مدتها ٦٠ دقيقة في الفيزياء والكيمياء والأحياء والرياضيات'),
   },
 ];
