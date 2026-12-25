@@ -73596,16 +73596,16 @@
       "type": "structured",
       "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
       "difficulty": "hard",
-      "text": "IB DP AI HL Paper 3 Extended Investigation [27 marks]: Customer arrivals follow Poisson distribution \\(X \\sim \\text{Po}(4.5)\\) per hour with hypothesis test \\(H_0: \\lambda = 4.5\\) vs \\(H_1: \\lambda > 4.5\\).",
+      "text": "IB DP AA HL Paper 3 Extended Investigation [27 marks]: Consider the Maclaurin series and differential equation \\( \\frac{dy}{dx} - 2y = e^{2x} \\) with initial condition \\( y(0) = 3 \\).",
       "topic_id": "ibhl-paper3",
       "subskill_id": "ibhl-paper3-2",
       "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
       "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
-      "sol": "Var=4.5; p=0.0866; e^-9*10^4=1.23; z=1.17.",
+      "sol": "Integrating factor e^(-2x); y=(x+3)e^(2x); y(1)=4e^2≈29.6; y'(0)=7; Maclaurin x^2 coeff=8.",
       "hints": [
-        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
-        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
-        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+        "Multiply the linear ODE by the integrating factor \\( \\mu(x) = e^{\\int -2\\,dx} = e^{-2x} \\).",
+        "Apply the initial condition \\( y(0) = 3 \\) immediately after integrating to find the constant \\( C \\).",
+        "Expand \\( e^{2x} = 1 + 2x + \\frac{(2x)^2}{2!} + \\cdots \\) and collect the \\( x^2 \\) term carefully."
       ],
       "marks": 27,
       "paper": "P3",
@@ -73615,80 +73615,80 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Compute the variance \\(\\operatorname{Var}(X)\\) under \\(H_0\\).",
+          "prompt": "Find the constant \\( k \\) in the integrating factor \\( \\mu(x) = e^{kx} \\) for the differential equation.",
           "marks": 5,
-          "answer": "4.5",
+          "answer": "-2",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M2",
-              "criterion": "Uses Poisson property variance equals mean",
+              "criterion": "Identifies P(x) = -2 in dy/dx + P(x)y = Q(x)",
               "marks": 2
             },
             {
               "code": "A3",
-              "criterion": "States 4.5",
+              "criterion": "States k = -2",
               "marks": 3
             }
           ]
         },
         {
           "label": "(b)",
-          "prompt": "Given \\(P(X \\le 7 \\mid \\lambda=4.5) = 0.9134\\), compute the \\(p\\)-value for observing \\(X \\ge 8\\).",
+          "prompt": "Using the particular solution \\( y(x) = (x + C)e^{2x} \\) and \\( y(0) = 3 \\), determine the value of \\( C \\).",
           "marks": 7,
-          "answer": "0.0866",
+          "answer": "3",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M3",
-              "criterion": "Evaluates 1 - 0.9134",
+              "criterion": "Substitutes x = 0, y = 3 into (x + C)e^(2x)",
               "marks": 3
             },
             {
               "code": "A4",
-              "criterion": "Gets 0.0866",
+              "criterion": "Obtains C = 3",
               "marks": 4
             }
           ]
         },
         {
           "label": "(c)",
-          "prompt": "In a 2-hour window, Poisson parameter becomes \\(9\\). Compute probability \\(P(Y = 0) = e^{-9}\\) to 2 significant figures multiplied by \\(10^4\\) (approx \\(1.23\\)).",
+          "prompt": "Evaluate \\( y'(0) \\) directly from the differential equation.",
           "marks": 8,
-          "answer": "1.23",
+          "answer": "7",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M4",
-              "criterion": "Evaluates e^(-9) * 10000 = 1.234",
+              "criterion": "Evaluates y'(0) = 2y(0) + e^0 = 2(3) + 1",
               "marks": 4
             },
             {
               "code": "A4",
-              "criterion": "Rounds to 1.23",
+              "criterion": "States y'(0) = 7",
               "marks": 4
             }
           ]
         },
         {
           "label": "(d)",
-          "prompt": "Using Normal approximation \\(N(9, 9)\\) with continuity correction for \\(Y \\ge 13\\), compute standardized \\(z\\) for \\(12.5\\) to 3 s.f.",
+          "prompt": "Find the coefficient of \\( x^2 \\) in the Maclaurin series of \\( y(x) = (x + 3)e^{2x} \\).",
           "marks": 7,
-          "answer": "1.17",
+          "answer": "8",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M3",
-              "criterion": "Evaluates (12.5 - 9)/3 = 3.5/3",
+              "criterion": "Expands (x+3)(1 + 2x + 2x^2 + ...) and extracts 3(2) + 1(2)",
               "marks": 3
             },
             {
               "code": "A4",
-              "criterion": "Rounds to 1.17",
+              "criterion": "Obtains 8",
               "marks": 4
             }
           ]
@@ -73699,7 +73699,7 @@
         "b": 1.28,
         "c": 0
       },
-      "educator_review_hash": "6c30beb1e9c4890f9c388e99080b1a4872c6bc48f7cf5ab20842b7d6cf045301"
+      "educator_review_hash": "565b617e71b052844c20e5111a243dbed73cf7597570ba78b5e3d3ffe5d1ca87"
     },
     {
       "id": "ibhl-1269",
@@ -74146,16 +74146,16 @@
       "type": "structured",
       "domain": "HL Paper 3 — Extended Investigations (AA & AI)",
       "difficulty": "hard",
-      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: Hypothesis test on sample mean \\(\\bar{X}\\) with \\(n = 25\\), unknown \\(\\sigma\\), sample SD \\(s_{n-1} = 10\\), \\(\\mu_0 = 50\\), observed \\(\\bar{x} = 54.5\\).",
+      "text": "IB DP AI HL Paper 3 Extended Investigation [28 marks]: A coupled linear system is governed by matrix \\( A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix} \\) representing state transition rates \\( \\frac{d\\mathbf{x}}{dt} = A\\mathbf{x} \\).",
       "topic_id": "ibhl-paper3",
       "subskill_id": "ibhl-paper3-2",
       "educational_aim": "Execute multi-stage extended analytical reasoning in HL Paper 3 — Extended Investigations (AA & AI) under official IB Paper criteria.",
       "exam_archetype": "HL Paper 3 — Extended Investigations (AA & AI) — Multi-Part Structured Investigation",
-      "sol": "df=24; SE=2; t=2.25; n=100.",
+      "sol": "tr(A)=7; det(A)=10; eigenvalues=5 and 2; larger eigenvalue=5; trace(A^2)=29.",
       "hints": [
-        "On AI HL Paper 3, clearly state model assumptions, matrix traces/determinants, or test distributions.",
-        "Retain unrounded intermediate GDC quantities before rounding final subparts to 3 s.f.",
-        "Interpret stability, bounds, or Type I/II error significance explicitly in context."
+        "Recall \\( \\operatorname{tr}(A) = a_{11} + a_{22} \\) and \\( \\det(A) = a_{11}a_{22} - a_{12}a_{21} \\).",
+        "Form the characteristic equation \\( \\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0 \\).",
+        "Use the fact that eigenvalues of \\( A^2 \\) are \\( \\lambda_1^2 \\) and \\( \\lambda_2^2 \\) to compute \\( \\operatorname{tr}(A^2) \\)."
       ],
       "marks": 28,
       "paper": "P3",
@@ -74165,80 +74165,80 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "State degrees of freedom \\(\\nu = n - 1\\) for the \\(t\\)-test.",
+          "prompt": "Calculate the trace \\( \\operatorname{tr}(A) \\) of matrix \\( A \\).",
           "marks": 5,
-          "answer": "24",
+          "answer": "7",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M2",
-              "criterion": "Subtracts 1 from n = 25",
+              "criterion": "Sums main diagonal entries 4 + 3",
               "marks": 2
             },
             {
               "code": "A3",
-              "criterion": "States df = 24",
+              "criterion": "States 7",
               "marks": 3
             }
           ]
         },
         {
           "label": "(b)",
-          "prompt": "Calculate the exact estimated standard error \\(s_{n-1}/\\sqrt{n}\\).",
+          "prompt": "Calculate the determinant \\( \\det(A) \\).",
           "marks": 7,
-          "answer": "2",
+          "answer": "10",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M3",
-              "criterion": "Divides 10 by sqrt(25) = 5",
+              "criterion": "Computes 4(3) - 1(2)",
               "marks": 3
             },
             {
               "code": "A4",
-              "criterion": "Obtains 2",
+              "criterion": "Obtains 10",
               "marks": 4
             }
           ]
         },
         {
           "label": "(c)",
-          "prompt": "Compute the \\(t\\)-test statistic \\(t = \\frac{\\bar{x} - \\mu_0}{SE}\\).",
+          "prompt": "Find the larger eigenvalue of \\( A \\).",
           "marks": 8,
-          "answer": "2.25",
+          "answer": "5",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M4",
-              "criterion": "Evaluates (54.5 - 50)/2",
+              "criterion": "Factors lambda^2 - 7lambda + 10 = (lambda - 5)(lambda - 2) = 0",
               "marks": 4
             },
             {
               "code": "A4",
-              "criterion": "Obtains t = 2.25",
+              "criterion": "Identifies larger eigenvalue 5",
               "marks": 4
             }
           ]
         },
         {
           "label": "(d)",
-          "prompt": "With unbiased variance estimate \\(s^2 = 100\\), evaluate minimum sample size \\(n\\) required to halve the standard error from \\(2\\) to \\(1\\).",
+          "prompt": "Evaluate \\( \\operatorname{tr}(A^2) \\) using the eigenvalues of \\( A \\).",
           "marks": 8,
-          "answer": "100",
+          "answer": "29",
           "tolerances": 0.02,
           "inputType": "numeric",
           "markScheme": [
             {
               "code": "M4",
-              "criterion": "Sets 10/sqrt(n) = 1 => n = 100",
+              "criterion": "Computes 5^2 + 2^2",
               "marks": 4
             },
             {
               "code": "A4",
-              "criterion": "States n = 100",
+              "criterion": "States 29",
               "marks": 4
             }
           ]
@@ -74249,7 +74249,7 @@
         "b": 1.92,
         "c": 0
       },
-      "educator_review_hash": "157050335c5910aea8fafe631762ebce6c89f45b7fa1dbe4fdc6659c7d8ed12b"
+      "educator_review_hash": "ac69311bd7d4ce6298bd545e9586e6ed56c7ea547a0bbe3f00a1dc6599300a71"
     },
     {
       "id": "ibhl-1274",

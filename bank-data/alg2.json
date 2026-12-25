@@ -40532,62 +40532,45 @@
       "type": "mcq",
       "domain": "Exponential & Logarithmic Functions",
       "difficulty": "medium",
-      "text": "Find the derivative of \\(f(x)=x^x\\).",
+      "text": "Solve the exponential equation \\( 2^{x+1} = 32 \\) for \\( x \\).",
       "topic_id": "a2-exponential",
       "subskill_id": "a2-exponential-3",
       "educational_aim": "Demonstrate mastery of Exponential & Logarithmic Functions through structured analytical problem solving (ALG2).",
       "exam_archetype": "Exponential & Logarithmic Functions — Multi-Step Problem Solving",
       "choices": [
-        "\\(x^x(1+\\ln x)\\)",
-        "\\(x^{x+1}\\)",
-        "\\(x^x\\ln x\\)",
-        "\\(x\\cdot x^{x-1}\\)"
+        "\\(4\\)",
+        "\\(5\\)",
+        "\\(3\\)",
+        "\\(6\\)"
       ],
       "answer": 0,
-      "sol": "Logarithmic differentiation: \\(\\ln y=x\\ln x\\Rightarrow y'/y=1+\\ln x\\Rightarrow y'=x^x(1+\\ln x)\\).",
+      "sol": "Rewrite \\( 32 = 2^5 \\). Then \\( 2^{x+1} = 2^5 \\implies x + 1 = 5 \\implies x = 4 \\).",
       "hints": [
-        "Logarithmic differentiation: \\(\\ln y=x\\ln x\\).",
-        "Apply the next algebraic step: \\(y'/y=1+\\ln x\\).",
-        "Evaluate the simplified derivative expression at the specified input and verify all algebraic signs."
+        "Express \\( 32 \\) as a power of \\( 2 \\).",
+        "Set the exponents equal: \\( x + 1 = 5 \\).",
+        "Solve the resulting linear equation."
       ],
-      "figure": {
-        "type": "fn",
-        "xrange": [
-          -5,
-          5
-        ],
-        "yrange": [
-          -3,
-          35
-        ],
-        "fns": [
-          {
-            "fn": "x^x",
-            "color": "var(--fig-indigo)",
-            "label": "y = x^x"
-          }
-        ]
-      },
       "calc": false,
-      "educator_review_hash": "2cafab6eefb6f0c881e474de6463dd65d38ccfc316103834f25f9f69195bf5a1",
       "irt": {
         "a": 1.2,
         "b": 0.329,
         "c": 0.25
       },
-      "text_ar": "أوجد المشتقة من \\(f(x)=x^x\\).",
-      "sol_ar": "اللوغاريتمية الاشتقاق: \\(\\ln y=x\\ln x\\Rightarrow y'/y=1+\\ln x\\Rightarrow y'=x^x(1+\\ln x)\\).",
+      "text_ar": "حل المعادلة الأسية \\( 2^{x+1} = 32 \\) لإيجاد قيمة \\( x \\).",
+      "sol_ar": "نكتب \\( 32 = 2^5 \\)، إذن \\( x + 1 = 5 \\implies x = 4 \\).",
       "choices_ar": [
-        "\\(x^x(1+\\ln x)\\)",
-        "\\(x^{x+1}\\)",
-        "\\(x^x\\ln x\\)",
-        "\\(x\\cdot x^{x-1}\\)"
+        "\\(4\\)",
+        "\\(5\\)",
+        "\\(3\\)",
+        "\\(6\\)"
       ],
       "hints_ar": [
-        "اللوغاريتمية الاشتقاق: \\(\\ln y=x\\ln x\\).",
-        "طبّق التالي الجبري الخطوة: \\(y'/y=1+\\ln x\\).",
-        "أوجد قيمة مبسّط مشتقة عبارة عند محدد مدخل و تحقق من جميع الجبري الإشارات."
-      ]
+        "اكتب \\( 32 \\) كقوة للعدد \\( 2 \\).",
+        "ساوِ الأسس: \\( x + 1 = 5 \\).",
+        "أوجد قيمة \\( x \\)."
+      ],
+      "sympy_cert": "EXPECTED = sp.sympify('4')",
+      "sympy_verified": true
     },
     {
       "id": "alg2-0692",
@@ -73684,26 +73667,26 @@
       "type": "mcq",
       "domain": "Trigonometric Functions",
       "difficulty": "hard",
-      "text": "State and prove De Moivre's theorem: \\((\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta\\).",
+      "text": "Simplify the trigonometric expression \\( \\frac{\\sin^2\\theta}{1 - \\cos\\theta} \\) for \\( \\cos\\theta \\neq 1 \\).",
       "topic_id": "a2-trig",
       "subskill_id": "a2-trig-3",
       "educational_aim": "Demonstrate mastery of Trigonometric Functions through structured analytical problem solving (ALG2).",
       "exam_archetype": "Trigonometric Functions — Synthesis & Complex Application",
       "choices": [
-        "Not provable by induction",
-        "Use Euler's formula directly",
-        "Only for \\(n\\in\\mathbb{Z}^+\\)",
-        "By induction: base trivial; step uses \\((\\cos\\theta+i\\sin\\theta)^{n+1}=(\\cos n\\theta+i\\sin n\\theta)(\\cos\\theta+i\\sin\\theta)=\\cos(n+1)\\theta+i\\sin(n+1)\\theta\\)."
+        "\\(1 - \\cos\\theta\\)",
+        "\\(\\sin\\theta + \\cos\\theta\\)",
+        "\\(\\cos\\theta\\)",
+        "\\(1 + \\cos\\theta\\)"
       ],
       "answer": 3,
-      "sol": "Applying Trigonometric Functions principles, Standard proof by induction. Therefore, the verified correct option is By induction: base trivial; step uses \\((\\cos\\theta+i\\sin\\theta)^{n+1}=(\\cos n\\theta+i\\sin n\\theta)(\\cos\\theta+i\\sin\\theta)=\\cos(n+1)\\theta+i\\sin(n+1)\\theta\\). ✓.",
+      "sol": "Use the Pythagorean identity \\( \\sin^2\\theta = 1 - \\cos^2\\theta = (1 - \\cos\\theta)(1 + \\cos\\theta) \\). Canceling \\( 1 - \\cos\\theta \\) yields \\( 1 + \\cos\\theta \\).",
       "hints": [
-        "Identify the known quantities and governing identity in the problem: \\((\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta\\).",
-        "Standard proof by induction.",
-        "Substitute your simplified expression into the target condition and verify signs and domain restrictions."
+        "Substitute \\( \\sin^2\\theta = 1 - \\cos^2\\theta \\).",
+        "Factor the numerator as a difference of squares.",
+        "Cancel the common factor \\( 1 - \\cos\\theta \\)."
       ],
       "calc": true,
-      "educator_review_hash": "2b1dce59e59f1926c498dec9035697c472001672b3c090ccfc98a554b421bd6a",
+      "educator_review_hash": "2f739017b88a85d6038b917e0dc013bc829ea0932f262f96a5ed3a8b973d34eb",
       "irt": {
         "a": 1.299,
         "b": 0.915,
@@ -73715,26 +73698,26 @@
       "type": "mcq",
       "domain": "Trigonometric Functions",
       "difficulty": "easy",
-      "text": "Use De Moivre's theorem to express \\(\\cos 4\\theta\\) in terms of \\(\\cos\\theta\\).",
+      "text": "Using the double-angle identity for cosine, express \\( \\cos 2\\theta \\) solely in terms of \\( \\cos\\theta \\).",
       "topic_id": "a2-trig",
       "subskill_id": "a2-trig-1",
       "educational_aim": "Apply core Trigonometric Functions principles to solve foundational problems accurately.",
       "exam_archetype": "Trigonometric Functions — Core Procedural Application",
       "choices": [
-        "\\(\\cos^4\\theta\\)",
-        "\\(4\\cos^2\\theta-3\\)",
-        "\\(8\\cos^4\\theta-8\\cos^2\\theta+1\\)",
-        "\\(4\\cos^4\\theta-3\\cos^2\\theta\\)"
+        "\\(\\cos^2\\theta - 1\\)",
+        "\\(1 - 2\\cos^2\\theta\\)",
+        "\\(2\\cos^2\\theta - 1\\)",
+        "\\(2\\cos^2\\theta + 1\\)"
       ],
       "answer": 2,
-      "sol": "Expand \\((\\cos\\theta+i\\sin\\theta)^4\\) and take real part.",
+      "sol": "From \\( \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta \\) and \\( \\sin^2\\theta = 1 - \\cos^2\\theta \\), we get \\( \\cos 2\\theta = 2\\cos^2\\theta - 1 \\).",
       "hints": [
-        "Identify the known quantities and governing identity in the problem: \\(\\cos 4\\theta\\).",
-        "Expand \\((\\cos\\theta+i\\sin\\theta)^4\\) and take real part.",
-        "Substitute your simplified expression into the target condition and verify signs and domain restrictions."
+        "Start with \\( \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta \\).",
+        "Replace \\( \\sin^2\\theta \\) with \\( 1 - \\cos^2\\theta \\).",
+        "Combine like terms carefully."
       ],
       "calc": false,
-      "educator_review_hash": "8f2a1b8107442b39e4c19c9817653d0718478667986a69d47b1e4f7609a9ca01",
+      "educator_review_hash": "03e124ae94a77df02efd56bcfb8871c175327aa53fb80941d46291157e30815c",
       "irt": {
         "a": 1.247,
         "b": -1.31,
