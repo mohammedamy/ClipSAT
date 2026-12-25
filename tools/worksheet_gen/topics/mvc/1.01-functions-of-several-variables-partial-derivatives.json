@@ -347,47 +347,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the function \\( z = f(x,y) = x^2 + y^2 \\). Let \\( x = 2t \\) and \\( y = 3t \\). Use the Multivariable Chain Rule to find \\( \\frac{dz}{dt} \\) when \\( t=1 \\).",
-          "answer": "**Answer:** A. We are given \\( z = f(x,y) = x^2 + y^2 \\), with \\( x = 2t \\) and \\( y = 3t \\). We need to find \\( \\frac{dz}{dt} \\) using the Multivariable Chain Rule: \\( \\frac{dz}{dt} = \\frac{\\partial z}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial z}{\\partial y} \\frac{dy}{dt} \\).\n\nFirst, find the partial derivatives of \\( z \\) with respect to \\( x \\) and \\( y \\):\n\\( \\frac{\\partial z}{\\partial x} = 2x \\)\n\\( \\frac{\\partial z}{\\partial y} = 2y \\)\n\nNext, find the derivatives of \\( x \\) and \\( y \\) with respect to \\( t \\):\n\\( \\frac{dx}{dt} = 2 \\)\n\\( \\frac{dy}{dt} = 3 \\)\n\nNow, substitute these into the chain rule formula:\n\\( \\frac{dz}{dt} = (2x)(2) + (2y)(3) = 4x + 6y \\).\n\nWe are asked to find \\( \\frac{dz}{dt} \\) when \\( t=1 \\). First, find the values of \\( x \\) and \\( y \\) when \\( t=1 \\):\n\\( x = 2(1) = 2 \\)\n\\( y = 3(1) = 3 \\)\n\nFinally, substitute these values of \\( x \\) and \\( y \\) into the expression for \\( \\frac{dz}{dt} \\):\n\\( \\frac{dz}{dt} \\bigg|_{t=1} = 4(2) + 6(3) = 8 + 18 = 26 \\).",
-          "explanation": "We are given \\( z = f(x,y) = x^2 + y^2 \\), with \\( x = 2t \\) and \\( y = 3t \\). We need to find \\( \\frac{dz}{dt} \\) using the Multivariable Chain Rule: \\( \\frac{dz}{dt} = \\frac{\\partial z}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial z}{\\partial y} \\frac{dy}{dt} \\).\n\nFirst, find the partial derivatives of \\( z \\) with respect to \\( x \\) and \\( y \\):\n\\( \\frac{\\partial z}{\\partial x} = 2x \\)\n\\( \\frac{\\partial z}{\\partial y} = 2y \\)\n\nNext, find the derivatives of \\( x \\) and \\( y \\) with respect to \\( t \\):\n\\( \\frac{dx}{dt} = 2 \\)\n\\( \\frac{dy}{dt} = 3 \\)\n\nNow, substitute these into the chain rule formula:\n\\( \\frac{dz}{dt} = (2x)(2) + (2y)(3) = 4x + 6y \\).\n\nWe are asked to find \\( \\frac{dz}{dt} \\) when \\( t=1 \\). First, find the values of \\( x \\) and \\( y \\) when \\( t=1 \\):\n\\( x = 2(1) = 2 \\)\n\\( y = 3(1) = 3 \\)\n\nFinally, substitute these values of \\( x \\) and \\( y \\) into the expression for \\( \\frac{dz}{dt} \\):\n\\( \\frac{dz}{dt} \\bigg|_{t=1} = 4(2) + 6(3) = 8 + 18 = 26 \\).",
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -5,
-              7
-            ],
-            "fns": [
-              {
-                "fn": "(x - (-1))*(x - (-1)) + (-1)",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              },
-              {
-                "fn": "1*x - 1",
-                "color": "var(--fig-amber)",
-                "dash": "4,4",
-                "label": "y = g(x)"
-              }
-            ],
-            "points": [
-              {
-                "x": -1,
-                "y": -1,
-                "label": "V(-1, -1)"
-              }
-            ]
-          },
+          "q": "For \\( z=3 x y \\) with \\( x=t^2 \\), \\( y=t \\), find \\( dz/dt \\) at \\( t=1 \\) using the chain rule.",
+          "answer": "\\( z_x=3 y \\), \\( z_y=3 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=9 t^{2} \\), so at \\( t=1 \\): \\( dz/dt=9 \\).",
+          "explanation": "\\( z_x=3 y \\), \\( z_y=3 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=9 t^{2} \\), so at \\( t=1 \\): \\( dz/dt=9 \\).",
           "choices": [
-            "26",
+            "3",
+            "-9",
             "10",
-            "13",
-            "52"
+            "9"
           ],
-          "correct": 0
+          "correct": 3
         },
         {
           "q": "Evaluate the non-elementary integral \\(\\int_0^1 \\int_y^1 e^{x^2} dx\\,dy\\) by reversing the order of integration.",
@@ -423,36 +392,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Evaluate the double integral of the function \\( f(x,y) = 2xy \\) over the rectangular region \\( R = [0, 2] \\times [0, 3] \\) using Fubini's Theorem. Set up the iterated integral by integrating with respect to \\( y \\) first, then \\( x \\).",
-          "answer": "**Answer:** A. To evaluate the double integral \\( \\iint_R 2xy \\, dA \\) where \\( R = [0, 2] \\times [0, 3] \\), we can use Fubini's Theorem. We will set up the iterated integral by integrating with respect to \\( y \\) first, then \\( x \\):\n\n\\[ \\int_{0}^{2} \\int_{0}^{3} 2xy \\, dy \\, dx \\] \n\nFirst, integrate with respect to \\( y \\), treating \\( x \\) as a constant:\n\n\\[ \\int_{0}^{3} 2xy \\, dy = \\left[ xy^2 \\right]_{y=0}^{y=3} = x(3^2) - x(0^2) = 9x \\] \n\nNow, integrate the result with respect to \\( x \\):\n\n\\[ \\int_{0}^{2} 9x \\, dx = \\left[ \\frac{9x^2}{2} \\right]_{x=0}^{x=2} = \\frac{9(2^2)}{2} - \\frac{9(0^2)}{2} = \\frac{9(4)}{2} = \\frac{36}{2} = 18 \\] \n\nTherefore, the value of the double integral is 18.",
-          "explanation": "To evaluate the double integral \\( \\iint_R 2xy \\, dA \\) where \\( R = [0, 2] \\times [0, 3] \\), we can use Fubini's Theorem. We will set up the iterated integral by integrating with respect to \\( y \\) first, then \\( x \\):\n\n\\[ \\int_{0}^{2} \\int_{0}^{3} 2xy \\, dy \\, dx \\] \n\nFirst, integrate with respect to \\( y \\), treating \\( x \\) as a constant:\n\n\\[ \\int_{0}^{3} 2xy \\, dy = \\left[ xy^2 \\right]_{y=0}^{y=3} = x(3^2) - x(0^2) = 9x \\] \n\nNow, integrate the result with respect to \\( x \\):\n\n\\[ \\int_{0}^{2} 9x \\, dx = \\left[ \\frac{9x^2}{2} \\right]_{x=0}^{x=2} = \\frac{9(2^2)}{2} - \\frac{9(0^2)}{2} = \\frac{9(4)}{2} = \\frac{36}{2} = 18 \\] \n\nTherefore, the value of the double integral is 18.",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "0",
-                "0",
-                "2"
-              ]
-            ]
-          },
+          "q": "For \\( f(x,y)=5 x - 12 y \\), find the maximum possible value of the directional derivative \\( D_{\\mathbf{u}}f \\) at any point, over all unit vectors \\( \\mathbf{u} \\).",
+          "answer": "\\( \\nabla f=(5,-12) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(5)^2+(-12)^2}=13 \\).",
+          "explanation": "\\( \\nabla f=(5,-12) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(5)^2+(-12)^2}=13 \\).",
           "choices": [
-            "18",
+            "17",
             "12",
-            "6",
-            "24"
+            "14",
+            "13"
           ],
-          "correct": 0
+          "correct": 3
         }
       ]
     },
@@ -479,36 +428,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "For \\( f(x,y)=7 x^{2} + 4 y^{2} \\), find \\( f_y(-3,1) \\).",
-          "answer": "**Answer:** C. Applying Partial Derivatives principles, \\( f_y=8 y \\), so \\( f_y(-3,1)=8(1)=8 \\). Therefore, the verified correct option is 8.",
-          "explanation": "Applying Partial Derivatives principles, \\( f_y=8 y \\), so \\( f_y(-3,1)=8(1)=8 \\). Therefore, the verified correct option is 8.",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "7",
-                "4",
-                "11"
-              ]
-            ]
-          },
+          "q": "For \\( f(x,y)=20 x - 21 y \\), find the maximum possible value of the directional derivative \\( D_{\\mathbf{u}}f \\) at any point, over all unit vectors \\( \\mathbf{u} \\).",
+          "answer": "\\( \\nabla f=(20,-21) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(20)^2+(-21)^2}=29 \\).",
+          "explanation": "\\( \\nabla f=(20,-21) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(20)^2+(-21)^2}=29 \\).",
           "choices": [
-            "-24",
-            "4",
-            "8",
-            "-42"
+            "29",
+            "41",
+            "28",
+            "30"
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "q": "Use Green's Theorem to evaluate the circulation \\(\\oint_C (3y - e^{\\sin x})\\,dx + (7x + \\sqrt{y^4+1})\\,dy\\), where \\(C\\) is the circle \\(x^2 + y^2 = 9\\) oriented counterclockwise.",
@@ -544,14 +473,14 @@
       "questions": [
         {
           "qtype": "MCQ",
-          "q": "Let the linear scalar potential be \\( h(u, y) = 15u + 8y - 16 \\). Compute the squared gradient norm \\( \\|\\nabla h\\|^2 \\).",
-          "answer": "**Answer:** D. Since \\( \\nabla h = \\langle 15, 8 \\rangle \\), \\( \\|\\nabla h\\|^2 = 15^2 + 8^2 = 289 \\).",
-          "explanation": "Since \\( \\nabla h = \\langle 15, 8 \\rangle \\), \\( \\|\\nabla h\\|^2 = 15^2 + 8^2 = 289 \\).",
+          "q": "For \\( f(x,y)=- 6 x + 8 y \\), find the maximum possible value of the directional derivative \\( D_{\\mathbf{u}}f \\) at any point, over all unit vectors \\( \\mathbf{u} \\).",
+          "answer": "\\( \\nabla f=(-6,8) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-6)^2+(8)^2}=10 \\).",
+          "explanation": "\\( \\nabla f=(-6,8) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-6)^2+(8)^2}=10 \\).",
           "choices": [
-            "293",
-            "281",
-            "304",
-            "289"
+            "14",
+            "9",
+            "11",
+            "10"
           ],
           "correct": 3
         },
@@ -770,36 +699,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "For \\( f(x,y)=5 x^{2} + y^{2} \\), find \\( f_y(2,-1) \\).",
-          "answer": "**Answer:** A. \\( f_y=2 y \\), so \\( f_y(2,-1)=2(-1)=-2 \\).",
-          "explanation": "\\( f_y=2 y \\), so \\( f_y(2,-1)=2(-1)=-2 \\).",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "5",
-                "1",
-                "6"
-              ]
-            ]
-          },
+          "q": "For \\( f(x,y)=- 15 x - 8 y \\), find the maximum possible value of the directional derivative \\( D_{\\mathbf{u}}f \\) at any point, over all unit vectors \\( \\mathbf{u} \\).",
+          "answer": "\\( \\nabla f=(-15,-8) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-15)^2+(-8)^2}=17 \\).",
+          "explanation": "\\( \\nabla f=(-15,-8) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-15)^2+(-8)^2}=17 \\).",
           "choices": [
-            "-2",
-            "-1",
-            "20",
-            "4"
+            "16",
+            "18",
+            "17",
+            "23"
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "q": "Let the scalar field be given by \\(f(x, y) = 3x^2 - 5y\\). Compute the value of \\(f_x(2, -3)\\).",
@@ -837,35 +746,35 @@
       "heading": "Part VI — Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
       "questions": [
         {
-          "q": "Euler's theorem for homogeneous functions: if \\(f(tx,ty)=t^n f(x,y)\\), then \\(xf_x+yf_y=\\)",
+          "q": "For \\( z=4 x y \\) with \\( x=t^2 \\), \\( y=t \\), find \\( dz/dt \\) at \\( t=-1 \\) using the chain rule.",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
           "choices": [
-            "\\(f\\)",
-            "\\(nf\\)",
-            "\\(n(n-1)f\\)",
-            "\\(0\\)"
+            "12",
+            "-12",
+            "11",
+            "4"
           ],
-          "correct": 1,
-          "answer": "Applying Partial Derivatives and Gradient principles, Euler: \\(xf_x+yf_y=nf\\). Therefore, the verified correct option is \\(nf\\).",
-          "explanation": "Applying Partial Derivatives and Gradient principles, Euler: \\(xf_x+yf_y=nf\\). Therefore, the verified correct option is \\(nf\\).",
+          "correct": 0,
+          "answer": "\\( z_x=4 y \\), \\( z_y=4 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=12 t^{2} \\), so at \\( t=-1 \\): \\( dz/dt=12 \\).",
+          "explanation": "\\( z_x=4 y \\), \\( z_y=4 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=12 t^{2} \\), so at \\( t=-1 \\): \\( dz/dt=12 \\).",
           "cross_lesson": "4.01 Double Integrals"
         },
         {
-          "q": "Gradient descent step: \\(\\mathbf{x}_{n+1}=\\mathbf{x}_n-\\alpha abla f(\\mathbf{x}_n)\\). For \\(f=x^2+y^2\\) at \\((1,1)\\), \\(\\alpha=0.5\\):",
+          "q": "Consider the vector field \\( \\mathbf{F}(x, y) = \\langle 2x, 3y \\rangle \\). Which of the following options best represents the vector field at the point (1, 1)?",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Foundational Fluency (1–7)",
           "choices": [
-            "\\((0.5,0.5)\\)",
-            "\\((0,0)\\)",
-            "\\((-1,-1)\\)",
-            "\\((1.5,1.5)\\)"
+            "\\(\\langle 1, 1 \\rangle\\)",
+            "\\(\\langle 2, 3 \\rangle\\)",
+            "\\(\\langle 2, 6 \\rangle\\)",
+            "\\(\\langle 4, 6 \\rangle\\)"
           ],
           "correct": 1,
-          "answer": "\\(abla f=(2,2)\\); step: \\((1,1)-0.5(2,2)=(0,0)\\).",
-          "explanation": "\\(abla f=(2,2)\\); step: \\((1,1)-0.5(2,2)=(0,0)\\).",
+          "answer": "Evaluating \\(\\mathbf{F}(x, y) = \\langle 2x, 3y \\rangle\\) at \\((1, 1)\\) gives \\(\\mathbf{F}(1, 1) = \\langle 2(1), 3(1) \\rangle = \\langle 2, 3 \\rangle\\).",
+          "explanation": "Evaluating \\(\\mathbf{F}(x, y) = \\langle 2x, 3y \\rangle\\) at \\((1, 1)\\) gives \\(\\mathbf{F}(1, 1) = \\langle 2(1), 3(1) \\rangle = \\langle 2, 3 \\rangle\\).",
           "cross_lesson": "2.01 The Chain Rule & Directional Derivatives"
         },
         {
@@ -921,102 +830,42 @@
         },
         {
           "qtype": "MCQ",
-          "q": "For \\( f(x,y)=3 x^{2} + 6 y^{2} \\), find \\( f_x(-6,1) \\).",
-          "answer": "**Answer:** B. \\( f_x=6 x \\), so \\( f_x(-6,1)=6(-6)=-36 \\).",
-          "explanation": "\\( f_x=6 x \\), so \\( f_x(-6,1)=6(-6)=-36 \\).",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "3",
-                "6",
-                "9"
-              ]
-            ]
-          },
+          "q": "For \\( f(x,y)=- 9 x + 12 y \\), find the maximum possible value of the directional derivative \\( D_{\\mathbf{u}}f \\) at any point, over all unit vectors \\( \\mathbf{u} \\).",
+          "answer": "\\( \\nabla f=(-9,12) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-9)^2+(12)^2}=15 \\).",
+          "explanation": "\\( \\nabla f=(-9,12) \\) everywhere. By Theorem 2.1, the maximum directional derivative equals \\( \\lVert\\nabla f\\rVert=\\sqrt{(-9)^2+(12)^2}=15 \\).",
           "choices": [
-            "6",
+            "21",
+            "14",
+            "15",
+            "16"
+          ],
+          "correct": 2
+        },
+        {
+          "qtype": "MCQ",
+          "q": "For \\( z=4 x y \\) with \\( x=t^2 \\), \\( y=t \\), find \\( dz/dt \\) at \\( t=2 \\) using the chain rule.",
+          "answer": "\\( z_x=4 y \\), \\( z_y=4 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=12 t^{2} \\), so at \\( t=2 \\): \\( dz/dt=48 \\).",
+          "explanation": "\\( z_x=4 y \\), \\( z_y=4 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=12 t^{2} \\), so at \\( t=2 \\): \\( dz/dt=48 \\).",
+          "choices": [
+            "-48",
+            "48",
+            "16",
+            "50"
+          ],
+          "correct": 1
+        },
+        {
+          "qtype": "MCQ",
+          "q": "For \\( z=- 3 x y \\) with \\( x=t^2 \\), \\( y=t \\), find \\( dz/dt \\) at \\( t=-2 \\) using the chain rule.",
+          "answer": "\\( z_x=- 3 y \\), \\( z_y=- 3 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=- 9 t^{2} \\), so at \\( t=-2 \\): \\( dz/dt=-36 \\).",
+          "explanation": "\\( z_x=- 3 y \\), \\( z_y=- 3 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=- 9 t^{2} \\), so at \\( t=-2 \\): \\( dz/dt=-36 \\).",
+          "choices": [
             "-36",
-            "-18",
-            "12"
+            "-38",
+            "-12",
+            "36"
           ],
-          "correct": 1
-        },
-        {
-          "qtype": "MCQ",
-          "q": "For \\( f(x,y)=8 x^{2} + 4 y^{2} \\), find \\( f_y(-5,5) \\).",
-          "answer": "**Answer:** B. \\( f_y=8 y \\), so \\( f_y(-5,5)=8(5)=40 \\).",
-          "explanation": "\\( f_y=8 y \\), so \\( f_y(-5,5)=8(5)=40 \\).",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "8",
-                "4",
-                "12"
-              ]
-            ]
-          },
-          "choices": [
-            "-40",
-            "40",
-            "20",
-            "-80"
-          ],
-          "correct": 1
-        },
-        {
-          "qtype": "MCQ",
-          "q": "For \\( f(x,y)=5 x^{2} + 7 y^{2} \\), find \\( f_y(-5,5) \\).",
-          "answer": "**Answer:** B. \\( f_y=14 y \\), so \\( f_y(-5,5)=14(5)=70 \\).",
-          "explanation": "\\( f_y=14 y \\), so \\( f_y(-5,5)=14(5)=70 \\).",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "0",
-                "5",
-                "7",
-                "12"
-              ]
-            ]
-          },
-          "choices": [
-            "-70",
-            "70",
-            "35",
-            "-50"
-          ],
-          "correct": 1
+          "correct": 0
         }
       ]
     }

@@ -386,46 +386,16 @@
           }
         },
         {
-          "q": "Consider the function \\( z = f(x,y) = x^2 + y^2 \\). Let \\( x = 2t \\) and \\( y = 3t \\). Use the Multivariable Chain Rule to find \\( \\frac{dz}{dt} \\) when \\( t=1 \\).",
-          "answer": "We are given \\( z = f(x,y) = x^2 + y^2 \\), with \\( x = 2t \\) and \\( y = 3t \\). We need to find \\( \\frac{dz}{dt} \\) using the Multivariable Chain Rule: \\( \\frac{dz}{dt} = \\frac{\\partial z}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial z}{\\partial y} \\frac{dy}{dt} \\).\n\nFirst, find the partial derivatives of \\( z \\) with respect to \\( x \\) and \\( y \\):\n\\( \\frac{\\partial z}{\\partial x} = 2x \\)\n\\( \\frac{\\partial z}{\\partial y} = 2y \\)\n\nNext, find the derivatives of \\( x \\) and \\( y \\) with respect to \\( t \\):\n\\( \\frac{dx}{dt} = 2 \\)\n\\( \\frac{dy}{dt} = 3 \\)\n\nNow, substitute these into the chain rule formula:\n\\( \\frac{dz}{dt} = (2x)(2) + (2y)(3) = 4x + 6y \\).\n\nWe are asked to find \\( \\frac{dz}{dt} \\) when \\( t=1 \\). First, find the values of \\( x \\) and \\( y \\) when \\( t=1 \\):\n\\( x = 2(1) = 2 \\)\n\\( y = 3(1) = 3 \\)\n\nFinally, substitute these values of \\( x \\) and \\( y \\) into the expression for \\( \\frac{dz}{dt} \\):\n\\( \\frac{dz}{dt} \\bigg|_{t=1} = 4(2) + 6(3) = 8 + 18 = 26 \\).",
+          "q": "For \\( z=5 x y \\) with \\( x=t^2 \\), \\( y=t \\), find \\( dz/dt \\) at \\( t=-4 \\) using the chain rule.",
+          "answer": "\\( z_x=5 y \\), \\( z_y=5 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=15 t^{2} \\), so at \\( t=-4 \\): \\( dz/dt=240 \\).",
           "choices": [
-            "26",
-            "10",
-            "13",
-            "52"
+            "-240",
+            "80",
+            "240",
+            "236"
           ],
-          "correct": 0,
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -5,
-              7
-            ],
-            "fns": [
-              {
-                "fn": "(x - (-1))*(x - (-1)) + (-1)",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              },
-              {
-                "fn": "1*x - 1",
-                "color": "var(--fig-amber)",
-                "dash": "4,4",
-                "label": "y = g(x)"
-              }
-            ],
-            "points": [
-              {
-                "x": -1,
-                "y": -1,
-                "label": "V(-1, -1)"
-              }
-            ]
-          }
+          "correct": 2,
+          "explanation": "\\( z_x=5 y \\), \\( z_y=5 x \\), \\( x'(t)=2t \\), \\( y'(t)=1 \\). \\( dz/dt=z_x x'+z_y y'=15 t^{2} \\), so at \\( t=-4 \\): \\( dz/dt=240 \\)."
         },
         {
           "q": "Consider the vector field \\( \\mathbf{f}(x, y, z) = \\langle 12x,\\, 20y,\\, 11z \\rangle \\) on \\( \\mathbb{R}^3 \\). Determine the scalar divergence \\( \\nabla \\cdot \\mathbf{f} \\).",

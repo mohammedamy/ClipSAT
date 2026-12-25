@@ -50,37 +50,16 @@
           }
         },
         {
-          "q": "The diagram shows part of the curve with equation \\( y = x^2 - 4x + 5 \\) and the point \\( P(3, 2) \\) lying on the curve.\n\nFind the gradient of the tangent to the curve at the point \\( P \\).",
-          "answer": "**Mark Scheme (CAIE / Edexcel Grading Steps):**\n- **Step 1 (Method & Formulation):** Identify the required geometric/algebraic relationship from the diagram and substitute the given values. **[M1]**\n- **Step 2 (Derivation & Calculation):** To find the gradient of the tangent to the curve at \\( P(3, 2) \\), we determine the derivative \\( \\dfrac{\\mathrm{d}y}{\\mathrm{d}x} \\) and evaluate it at \\( x = 3 \\).\n\n1. Differentiate \\( y = x^2 - 4x + 5 \\) with respect to \\( x \\) using the power rule:\n\\[ \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - 4 \\]\n\n2. Substitute \\( x = 3 \\) into the derivative:\n\\[ \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=3} = 2(3) - 4 = 6 - 4 = 2 \\]\n\nCommon errors:\n- \\( 6 \\) occurs if only the first term is differentiated (giving \\( 2x \\)) and evaluated at \\( x = 3 \\), omitting the derivative of \\( -4x \\).\n- \\( -4 \\) incorrectly takes the linear coefficient without differentiating the quadratic term.\n- \\( \\dfrac{2}{3} \\) confuses the instantaneous gradient of the tangent with the gradient of the line from the origin to \\( P \\), \\( \\dfrac{y}{x} = \\dfrac{2}{3} \\). **[M1]**\n- **Step 3 (Final Accuracy):** Verified exact result: \\( 2 \\). **[A1]**",
+          "q": "Calculate \\( \\dfrac{dy}{dx} \\) given \\( y=2x^{3}+4x^{2}-4x+6 \\).",
+          "answer": "Differentiating term by term: \\( \\dfrac{dy}{dx}=6x^{2}+8x-4 \\) [M1][A1]",
           "choices": [
-            "\\( 6 \\)",
-            "\\( -4 \\)",
-            "\\( \\dfrac{2}{3} \\)",
-            "\\( 2 \\)"
+            "\\(-6x^{2}-8x+4\\)",
+            "\\(6x^{3}+8x^{2}-4x\\)",
+            "\\(6x^{2}+8x-4\\)",
+            "\\(2x^{2}+4x-4\\)"
           ],
-          "correct": 3,
-          "figure": {
-            "type": "fn",
-            "fns": [
-              "x*x - 4*x + 5"
-            ],
-            "xlim": [
-              0,
-              5
-            ],
-            "ylim": [
-              0,
-              8
-            ],
-            "points": [
-              {
-                "x": 3,
-                "y": 2,
-                "label": "P(3, 2)"
-              }
-            ],
-            "tikz": "\\begin{tikzpicture}[scale=0.55, >=stealth]\n  \\draw[very thin, gray!30] (0,0) grid (5,8);\n  \\draw[->, thick] (0,0) -- (5,0) node[right] {\\(x\\)};\n  \\draw[->, thick] (0,0) -- (0,8) node[above] {\\(y\\)};\n  \\node[below left] at (0,0) {\\(O\\)};\n  \\draw[very thick, domain=0:5, samples=120] plot (\\x, {x*x - 4*x + 5});\n  \\fill (3,2) circle (1.8pt) node[above right] {\\(P(3, 2)\\)};\n\\end{tikzpicture}"
-          }
+          "correct": 2,
+          "explanation": "Differentiating term by term: \\( \\dfrac{dy}{dx}=6x^{2}+8x-4 \\) [M1][A1]"
         },
         {
           "q": "Based on the turbine profile visual model shown (ASLEVEL-G631413039) displaying the slope field for \\(\\dfrac{dy}{dx} = 1(x - y)\\) and highlighted point \\(P\\). Evaluate the segment slope at \\(P\\).",
@@ -926,19 +905,19 @@
           "correct": 3
         },
         {
-          "q": "The curve \\(C\\) has equation \\(y = \\frac{\\ln x}{x^2}, \\quad x > 0.\\) The point \\(M\\) is the stationary point of \\(C\\), and the line \\(L\\) is the tangent to \\(C\\) at \\(M\\). The finite region \\(R\\) is bounded by the curve \\(C\\), the tangent line \\(L\\), and the vertical line \\(x = 1\\). Find the exact area of \\(R\\).",
+          "q": "Determine the numerical value of \\( \\displaystyle\\int_{2}^{4} \\left(6x^{2}\\right)\\,dx \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Multiple-Choice Questions (MCQs): Foundational Concept Mastery (21–28)",
           "choices": [
-            "\\(\\frac{4\\sqrt{e} - 2e - 1}{2e}\\)",
-            "\\(\\frac{4\\sqrt{e} - 2e + 1}{2e}\\)",
-            "\\(\\frac{2e - 3\\sqrt{e}}{2e}\\)",
-            "\\(\\frac{2\\sqrt{e} - 2e - 1}{2e}\\)"
+            "112",
+            "224",
+            "144",
+            "-112"
           ],
           "correct": 0,
-          "answer": "1. **Find the stationary point \\(M\\):** Using the quotient rule to differentiate \\(y = \\frac{\\ln x}{x^2}\\): \\(\\frac{dy}{dx} = \\frac{\\frac{1}{x} \\cdot x^2 - (\\ln x)(2x)}{x^4} = \\frac{x(1 - 2\\ln x)}{x^4} = \\frac{1 - 2\\ln x}{x^3}.\\) Setting \\(\\frac{dy}{dx} = 0\\): $1 - 2\\ln x = 0 \\Rightarrow \\ln x = \\frac{1}{2} \\Rightarrow x = e^{1/2} = \\sqrt{e}.\\( The \\)y\\(-coordinate at \\)M\\( is: \\)y = \\frac{\\ln(\\sqrt{e})}{(\\sqrt{e})^2} = \\frac{\\frac{1}{2}}{e} = \\frac{1}{2e}.\\( Since \\)M\\( is a stationary point, the tangent line \\)L\\( is horizontal with equation \\)y = \\frac{1}{2e}\\(. 2. **Set up the integral for the area:** For \\)1 \\leq x \\leq \\sqrt{e}\\(, the tangent line \\)L\\( lies above the curve \\)C\\(. The region \\)R\\( is bounded on the left by \\)x = 1\\( and on the right by \\)x = \\sqrt{e}\\( where \\)C\\( touches \\)L\\(: \\)\\mathrm{Area} = \\int_{1}^{\\sqrt{e}} \\left( \\frac{1}{2e} - \\frac{\\ln x}{x^2} \\right) dx.\\( 3. **Integrate \\)\\int \\frac{\\ln x}{x^2} \\, dx\\( by parts:** Let \\)u = \\ln x \\Rightarrow du = \\frac{1}{x} \\, dx\\(, and \\)dv = x^{-2} \\, dx \\Rightarrow v = -\\frac{1}{x}\\(. \\)\\int \\frac{\\ln x}{x^2} \\, dx = -\\frac{\\ln x}{x} - \\int \\left(-\\frac{1}{x^2}\\right) dx = -\\frac{\\ln x}{x} - \\frac{1}{x} = -\\frac{\\ln x + 1}{x}.\\( Thus, the antiderivative of the integrand is: \\)F(x) = \\frac{x}{2e} + \\frac{\\ln x + 1}{x}.\\( 4. **Evaluate between limits \\)1\\( and \\)\\sqrt{e}\\(:** At \\)x = \\sqrt{e}\\(: \\)F(\\sqrt{e}) = \\frac{\\sqrt{e}}{2e} + \\frac{\\frac{1}{2} + 1}{\\sqrt{e}} = \\frac{1}{2\\sqrt{e}} + \\frac{3}{2\\sqrt{e}} = \\frac{2}{\\sqrt{e}} = \\frac{4\\sqrt{e}}{2e}.\\( At \\)x = 1\\(: \\)F(1) = \\frac{1}{2e} + \\frac{0 + 1}{1} = \\frac{1}{2e} + 1 = \\frac{2e + 1}{2e}.\\( Subtracting the two values: \\)\\mathrm{Area} = F(\\sqrt{e}) - F(1) = \\frac{4\\sqrt{e}}{2e} - \\frac{2e + 1}{2e} = \\frac{4\\sqrt{e} - 2e - 1}{2e}.$",
-          "explanation": "1. **Find the stationary point \\(M\\):** Using the quotient rule to differentiate \\(y = \\frac{\\ln x}{x^2}\\): \\(\\frac{dy}{dx} = \\frac{\\frac{1}{x} \\cdot x^2 - (\\ln x)(2x)}{x^4} = \\frac{x(1 - 2\\ln x)}{x^4} = \\frac{1 - 2\\ln x}{x^3}.\\) Setting \\(\\frac{dy}{dx} = 0\\): $1 - 2\\ln x = 0 \\Rightarrow \\ln x = \\frac{1}{2} \\Rightarrow x = e^{1/2} = \\sqrt{e}.\\( The \\)y\\(-coordinate at \\)M\\( is: \\)y = \\frac{\\ln(\\sqrt{e})}{(\\sqrt{e})^2} = \\frac{\\frac{1}{2}}{e} = \\frac{1}{2e}.\\( Since \\)M\\( is a stationary point, the tangent line \\)L\\( is horizontal with equation \\)y = \\frac{1}{2e}\\(. 2. **Set up the integral for the area:** For \\)1 \\leq x \\leq \\sqrt{e}\\(, the tangent line \\)L\\( lies above the curve \\)C\\(. The region \\)R\\( is bounded on the left by \\)x = 1\\( and on the right by \\)x = \\sqrt{e}\\( where \\)C\\( touches \\)L\\(: \\)\\mathrm{Area} = \\int_{1}^{\\sqrt{e}} \\left( \\frac{1}{2e} - \\frac{\\ln x}{x^2} \\right) dx.\\( 3. **Integrate \\)\\int \\frac{\\ln x}{x^2} \\, dx\\( by parts:** Let \\)u = \\ln x \\Rightarrow du = \\frac{1}{x} \\, dx\\(, and \\)dv = x^{-2} \\, dx \\Rightarrow v = -\\frac{1}{x}\\(. \\)\\int \\frac{\\ln x}{x^2} \\, dx = -\\frac{\\ln x}{x} - \\int \\left(-\\frac{1}{x^2}\\right) dx = -\\frac{\\ln x}{x} - \\frac{1}{x} = -\\frac{\\ln x + 1}{x}.\\( Thus, the antiderivative of the integrand is: \\)F(x) = \\frac{x}{2e} + \\frac{\\ln x + 1}{x}.\\( 4. **Evaluate between limits \\)1\\( and \\)\\sqrt{e}\\(:** At \\)x = \\sqrt{e}\\(: \\)F(\\sqrt{e}) = \\frac{\\sqrt{e}}{2e} + \\frac{\\frac{1}{2} + 1}{\\sqrt{e}} = \\frac{1}{2\\sqrt{e}} + \\frac{3}{2\\sqrt{e}} = \\frac{2}{\\sqrt{e}} = \\frac{4\\sqrt{e}}{2e}.\\( At \\)x = 1\\(: \\)F(1) = \\frac{1}{2e} + \\frac{0 + 1}{1} = \\frac{1}{2e} + 1 = \\frac{2e + 1}{2e}.\\( Subtracting the two values: \\)\\mathrm{Area} = F(\\sqrt{e}) - F(1) = \\frac{4\\sqrt{e}}{2e} - \\frac{2e + 1}{2e} = \\frac{4\\sqrt{e} - 2e - 1}{2e}.$"
+          "answer": "\\( \\displaystyle\\int \\left(6x^{2}\\right)dx=2x^{3} \\). Evaluating from \\( 2 \\) to \\( 4 \\): \\( \\left[2x^{3}\\right]_{2}^{4}=112 \\) [M1][A1]",
+          "explanation": "\\( \\displaystyle\\int \\left(6x^{2}\\right)dx=2x^{3} \\). Evaluating from \\( 2 \\) to \\( 4 \\): \\( \\left[2x^{3}\\right]_{2}^{4}=112 \\) [M1][A1]"
         },
         {
           "q": "The variables \\(x\\) and \\(y\\) are connected by the equation \\(y = \\sqrt{2x + 5}\\). Given that \\(x\\) increases at a constant rate of \\(6\\mathrm{\\ units\\ per\\ second}\\), find the rate of change of \\(y\\) with respect to time when \\(x = 2\\).",
@@ -961,19 +940,19 @@
       "heading": "Part VI — Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
       "questions": [
         {
-          "q": "The curve \\(C\\) has equation \\(y = \\frac{a x + 6}{x^2 + 3}\\) where \\(a\\) is a constant. Given that \\(C\\) has a stationary point at \\(x = 1\\), find the coordinates of the other stationary point of \\(C\\).",
+          "q": "Calculate the area enclosed between the curve \\( y=3x^{2} \\), the \\( x \\)-axis, and the lines \\( x=0 \\) and \\( x=3 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
           "choices": [
-            "\\((-3, -1)\\)",
-            "\\((-3, 1)\\)",
-            "\\((3, 1)\\)",
-            "\\((-3, -2)\\)"
+            "32",
+            "54",
+            "27",
+            "26"
           ],
-          "correct": 0,
-          "answer": "To find the unknown parameter \\(a\\), differentiate \\(y\\) with respect to \\(x\\) using the quotient rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{a(x^2 + 3) - (ax + 6)(2x)}{(x^2 + 3)^2} = \\frac{3a - 12x - ax^2}{(x^2 + 3)^2}\\) At a stationary point, \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0\\), which requires the numerator to be zero: \\(3a - 12x - ax^2 = 0\\) Given that \\(x = 1\\) is a stationary point: \\(3a - 12(1) - a(1)^2 = 0 \\Rightarrow 2a - 12 = 0 \\Rightarrow a = 6\\) Substitute \\(a = 6\\) back into the numerator of the derivative: \\(3(6) - 12x - 6x^2 = 18 - 12x - 6x^2 = -6(x^2 + 2x - 3) = 0\\) Factoring the quadratic gives: \\(-6(x + 3)(x - 1) = 0\\) Thus, the other stationary point occurs at \\(x = -3\\). Finally, calculate the corresponding \\(y\\)-coordinate by substituting \\(x = -3\\) and \\(a = 6\\) into the original equation: \\(y = \\frac{6(-3) + 6}{(-3)^2 + 3} = \\frac{-18 + 6}{9 + 3} = \\frac{-12}{12} = -1\\) Hence, the coordinates of the other stationary point are \\((-3, -1)\\). Common traps: - Factoring error: incorrectly writing \\((x - 3)(x + 1) = 0\\) leads to \\(x = 3\\). - Denominator evaluation error: computing \\((-3)^2 + 3 = -9 + 3 = -6\\) or forgetting to square the negative sign.",
-          "explanation": "To find the unknown parameter \\(a\\), differentiate \\(y\\) with respect to \\(x\\) using the quotient rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{a(x^2 + 3) - (ax + 6)(2x)}{(x^2 + 3)^2} = \\frac{3a - 12x - ax^2}{(x^2 + 3)^2}\\) At a stationary point, \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0\\), which requires the numerator to be zero: \\(3a - 12x - ax^2 = 0\\) Given that \\(x = 1\\) is a stationary point: \\(3a - 12(1) - a(1)^2 = 0 \\Rightarrow 2a - 12 = 0 \\Rightarrow a = 6\\) Substitute \\(a = 6\\) back into the numerator of the derivative: \\(3(6) - 12x - 6x^2 = 18 - 12x - 6x^2 = -6(x^2 + 2x - 3) = 0\\) Factoring the quadratic gives: \\(-6(x + 3)(x - 1) = 0\\) Thus, the other stationary point occurs at \\(x = -3\\). Finally, calculate the corresponding \\(y\\)-coordinate by substituting \\(x = -3\\) and \\(a = 6\\) into the original equation: \\(y = \\frac{6(-3) + 6}{(-3)^2 + 3} = \\frac{-18 + 6}{9 + 3} = \\frac{-12}{12} = -1\\) Hence, the coordinates of the other stationary point are \\((-3, -1)\\). Common traps: - Factoring error: incorrectly writing \\((x - 3)(x + 1) = 0\\) leads to \\(x = 3\\). - Denominator evaluation error: computing \\((-3)^2 + 3 = -9 + 3 = -6\\) or forgetting to square the negative sign.",
+          "correct": 2,
+          "answer": "Area \\( =\\displaystyle\\int_{0}^{3}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{3}=27 \\) [M1][A1]",
+          "explanation": "Area \\( =\\displaystyle\\int_{0}^{3}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{3}=27 \\) [M1][A1]",
           "cross_lesson": "5.01 Trigonometry"
         },
         {
@@ -990,35 +969,35 @@
           "correct": 3
         },
         {
-          "q": "A curve has equation \\(y = \\ln(2x^3 + 1)\\). What is the gradient of the tangent to the curve at the point where \\(x = 1\\)?",
+          "q": "Find the \\( x \\)-coordinate of the stationary point of \\( y=x^{2}+x+8 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Intermediate Multi-Step Application (8–14)",
           "choices": [
-            "\\(2\\)",
-            "\\(6\\)",
-            "\\(\\frac{2}{3}\\)",
-            "\\(\\ln 3\\)"
+            "-3/2",
+            "-1/2",
+            "1/2",
+            "5/2"
           ],
-          "correct": 0,
-          "answer": "To find the gradient of the tangent to the curve \\(y = \\ln(2x^3 + 1)\\) at \\(x = 1\\), we differentiate \\(y\\) with respect to \\(x\\) using the chain rule. Let \\(u = 2x^3 + 1\\), so \\(y = \\ln(u)\\). Then: \\(\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 6x^2 \\quad \\mathrm{and} \\quad \\frac{\\mathrm{d}y}{\\mathrm{d}u} = \\frac{1}{u}\\) Applying the chain rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u} \\cdot \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{6x^2}{2x^3 + 1}\\) Now evaluate the derivative at \\(x = 1\\): \\(\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=1} = \\frac{6(1)^2}{2(1)^3 + 1} = \\frac{6}{3} = 2\\) Misconception Analysis: - Choice B (\\(6\\)) occurs if one differentiates only the inner function \\(2x^3 + 1\\) to get \\(6x^2\\) and evaluates it at \\(x = 1\\), neglecting the outer logarithmic derivative. - Choice C (\\(\\frac{2}{3}\\)) arises from an incorrect derivative of the inner polynomial, such as differentiating \\(2x^3\\) incorrectly as \\(2x\\). - Choice D (\\(\\ln 3\\)) confuses the gradient of the tangent with the \\(y\\)-coordinate of the point on the curve, \\(y(1) = \\ln(2(1)^3 + 1) = \\ln 3\\).",
-          "explanation": "To find the gradient of the tangent to the curve \\(y = \\ln(2x^3 + 1)\\) at \\(x = 1\\), we differentiate \\(y\\) with respect to \\(x\\) using the chain rule. Let \\(u = 2x^3 + 1\\), so \\(y = \\ln(u)\\). Then: \\(\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 6x^2 \\quad \\mathrm{and} \\quad \\frac{\\mathrm{d}y}{\\mathrm{d}u} = \\frac{1}{u}\\) Applying the chain rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u} \\cdot \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{6x^2}{2x^3 + 1}\\) Now evaluate the derivative at \\(x = 1\\): \\(\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=1} = \\frac{6(1)^2}{2(1)^3 + 1} = \\frac{6}{3} = 2\\) Misconception Analysis: - Choice B (\\(6\\)) occurs if one differentiates only the inner function \\(2x^3 + 1\\) to get \\(6x^2\\) and evaluates it at \\(x = 1\\), neglecting the outer logarithmic derivative. - Choice C (\\(\\frac{2}{3}\\)) arises from an incorrect derivative of the inner polynomial, such as differentiating \\(2x^3\\) incorrectly as \\(2x\\). - Choice D (\\(\\ln 3\\)) confuses the gradient of the tangent with the \\(y\\)-coordinate of the point on the curve, \\(y(1) = \\ln(2(1)^3 + 1) = \\ln 3\\).",
+          "correct": 1,
+          "answer": "\\( \\dfrac{dy}{dx}=2x+1=0 \\Rightarrow x=-1/2 \\) [M1][A1]",
+          "explanation": "\\( \\dfrac{dy}{dx}=2x+1=0 \\Rightarrow x=-1/2 \\) [M1][A1]",
           "cross_lesson": "8.01 Functions: Composite & Inverse"
         },
         {
-          "q": "A curve has equation \\(y = x^2 e^{3x}\\). Find the gradient of the curve at the point where \\(x = 1\\).",
+          "q": "Compute the area enclosed between the curve \\( y=3x^{2} \\), the \\( x \\)-axis, and the lines \\( x=0 \\) and \\( x=2 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Challenging & Cross-Lesson Synthesis (15–20)",
           "choices": [
-            "\\(5e^3\\)",
-            "\\(6e^3\\)",
-            "\\(3e^3\\)",
-            "\\(2e^3\\)"
+            "16",
+            "8",
+            "13",
+            "7"
           ],
-          "correct": 0,
-          "answer": "To find the gradient of the curve, differentiate \\(y = x^2 e^{3x}\\) with respect to \\(x\\) using the product rule: \\(\\frac{\\mathrm{d}}{\\mathrm{d}x}[u v] = u \\frac{\\mathrm{d}v}{\\mathrm{d}x} + v \\frac{\\mathrm{d}u}{\\mathrm{d}x}\\) Let \\(u = x^2\\) and \\(v = e^{3x}\\). Then \\(\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x\\) and, by the chain rule, \\(\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 3e^{3x}\\). Applying the product rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2(3e^{3x}) + 2x(e^{3x}) = (3x^2 + 2x)e^{3x}\\) Substitute \\(x = 1\\): \\(\\left. \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\right|_{x=1} = (3(1)^2 + 2(1))e^{3(1)} = (3 + 2)e^3 = 5e^3\\) Common misconceptions: - \\(6e^3\\) arises from mistakenly differentiating a product by multiplying the individual derivatives: \\((2x)(3e^{3x}) = 6x e^{3x} \\rightarrow 6e^3\\). - \\(3e^3\\) arises from forgetting the chain rule factor when differentiating \\(e^{3x}\\), treating \\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(e^{3x})\\) as \\(e^{3x}\\). - \\(2e^3\\) arises from differentiating only \\(x^2\\) while treating \\(e^{3x}\\) as a constant.",
-          "explanation": "To find the gradient of the curve, differentiate \\(y = x^2 e^{3x}\\) with respect to \\(x\\) using the product rule: \\(\\frac{\\mathrm{d}}{\\mathrm{d}x}[u v] = u \\frac{\\mathrm{d}v}{\\mathrm{d}x} + v \\frac{\\mathrm{d}u}{\\mathrm{d}x}\\) Let \\(u = x^2\\) and \\(v = e^{3x}\\). Then \\(\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x\\) and, by the chain rule, \\(\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 3e^{3x}\\). Applying the product rule: \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2(3e^{3x}) + 2x(e^{3x}) = (3x^2 + 2x)e^{3x}\\) Substitute \\(x = 1\\): \\(\\left. \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\right|_{x=1} = (3(1)^2 + 2(1))e^{3(1)} = (3 + 2)e^3 = 5e^3\\) Common misconceptions: - \\(6e^3\\) arises from mistakenly differentiating a product by multiplying the individual derivatives: \\((2x)(3e^{3x}) = 6x e^{3x} \\rightarrow 6e^3\\). - \\(3e^3\\) arises from forgetting the chain rule factor when differentiating \\(e^{3x}\\), treating \\(\\frac{\\mathrm{d}}{\\mathrm{d}x}(e^{3x})\\) as \\(e^{3x}\\). - \\(2e^3\\) arises from differentiating only \\(x^2\\) while treating \\(e^{3x}\\) as a constant.",
+          "correct": 1,
+          "answer": "Area \\( =\\displaystyle\\int_{0}^{2}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{2}=8 \\) [M1][A1]",
+          "explanation": "Area \\( =\\displaystyle\\int_{0}^{2}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{2}=8 \\) [M1][A1]",
           "cross_lesson": "9.01 Circular Measure"
         },
         {
@@ -1067,19 +1046,19 @@
           "correct": 1
         },
         {
-          "q": "Find the exact value of the definite integral \\(\\int_{0}^{\\ln 2} \\mathrm{e}^{2x} \\, \\mathrm{d}x.\\)",
+          "q": "Deduce the area enclosed between the curve \\( y=3x^{2} \\), the \\( x \\)-axis, and the lines \\( x=0 \\) and \\( x=5 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Foundational Fluency (1–7)",
           "choices": [
-            "\\(\\frac{3}{2}\\)",
-            "\\(3\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{7}{2}\\)"
+            "125",
+            "124",
+            "130",
+            "250"
           ],
           "correct": 0,
-          "answer": "To evaluate the definite integral: 1. Find the antiderivative using the standard standard result \\(\\int \\mathrm{e}^{kx} \\, \\mathrm{d}x = \\frac{1}{k}\\mathrm{e}^{kx} + C\\): \\(\\int \\mathrm{e}^{2x} \\, \\mathrm{d}x = \\frac{1}{2}\\mathrm{e}^{2x}\\) 2. Apply the limits from \\(x = 0\\) to \\(x = \\ln 2\\): \\(\\left[ \\frac{1}{2}\\mathrm{e}^{2x} \\right]_{0}^{\\ln 2} = \\frac{1}{2}\\mathrm{e}^{2\\ln 2} - \\frac{1}{2}\\mathrm{e}^{2(0)}\\) 3. Simplify the exponential terms using the power law of logarithms, \\(2\\ln 2 = \\ln(2^2) = \\ln 4\\): \\(\\mathrm{e}^{2\\ln 2} = \\mathrm{e}^{\\ln 4} = 4\\) and \\(\\mathrm{e}^{0} = 1\\) 4. Compute the final value: \\(\\frac{1}{2}(4) - \\frac{1}{2}(1) = 2 - \\frac{1}{2} = \\frac{3}{2}\\)",
-          "explanation": "To evaluate the definite integral: 1. Find the antiderivative using the standard standard result \\(\\int \\mathrm{e}^{kx} \\, \\mathrm{d}x = \\frac{1}{k}\\mathrm{e}^{kx} + C\\): \\(\\int \\mathrm{e}^{2x} \\, \\mathrm{d}x = \\frac{1}{2}\\mathrm{e}^{2x}\\) 2. Apply the limits from \\(x = 0\\) to \\(x = \\ln 2\\): \\(\\left[ \\frac{1}{2}\\mathrm{e}^{2x} \\right]_{0}^{\\ln 2} = \\frac{1}{2}\\mathrm{e}^{2\\ln 2} - \\frac{1}{2}\\mathrm{e}^{2(0)}\\) 3. Simplify the exponential terms using the power law of logarithms, \\(2\\ln 2 = \\ln(2^2) = \\ln 4\\): \\(\\mathrm{e}^{2\\ln 2} = \\mathrm{e}^{\\ln 4} = 4\\) and \\(\\mathrm{e}^{0} = 1\\) 4. Compute the final value: \\(\\frac{1}{2}(4) - \\frac{1}{2}(1) = 2 - \\frac{1}{2} = \\frac{3}{2}\\)",
+          "answer": "Area \\( =\\displaystyle\\int_{0}^{5}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{5}=125 \\) [M1][A1]",
+          "explanation": "Area \\( =\\displaystyle\\int_{0}^{5}\\left(3x^{2}\\right)dx=\\left[x^{3}\\right]_{0}^{5}=125 \\) [M1][A1]",
           "cross_lesson": "12.01 Forces & Equilibrium"
         }
       ]

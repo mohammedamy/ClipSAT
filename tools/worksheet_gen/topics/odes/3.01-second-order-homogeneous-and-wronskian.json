@@ -8,23 +8,16 @@
       "heading": "Second-Order Linear Homogeneous ODEs & Wronskian Practice Exercises",
       "questions": [
         {
-          "q": "The second-order linear homogeneous ODE \\( f''(x) - 39f'(x) + 350f(x) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "q": "Find the root(s) satisfying \\( y''+10y'+24y=0 \\), \\( y(0)=1 \\), \\( y'(0)=0 \\). Find \\( y(2) \\).",
           "choices": [
-            "39",
-            "24",
-            "42",
-            "53"
+            "\\( -\\frac{3}{e^{8}}-\\frac{2}{e^{12}} \\)",
+            "\\( -\\frac{2}{e^{8}}+\\frac{3}{e^{12}} \\)",
+            "\\( -\\frac{2}{e^{12}}+\\frac{3}{e^{8}} \\)",
+            "\\( -\\frac{3}{e^{8}}+\\frac{2}{e^{12}} \\)"
           ],
-          "correct": 0,
-          "answer": "From \\( \\lambda^2 - 39\\lambda + 350 = 0 \\), the sum of roots is \\( 39 \\).",
-          "figure": {
-            "type": "sinusoid",
-            "title": "Oscillatory Differential Response",
-            "amp": 2,
-            "period": 6.28,
-            "midline": 0,
-            "fnType": "cos"
-          }
+          "correct": 2,
+          "answer": "Auxiliary equation \\( r^2+10r+24=0 \\) has roots \\( r=-6,-4 \\), so \\( y=C_1e^{-6x}+C_2e^{-4x} \\). Solving \\( y(0)=C_1+C_2=1 \\) and \\( y'(0)=-6C_1-4C_2=0 \\) gives \\( C_1=-2 \\), \\( C_2=3 \\). So \\( y=-2e^{-6x}+3e^{-4x} \\), and \\( y(2) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2+10r+24=0 \\) has roots \\( r=-6,-4 \\), so \\( y=C_1e^{-6x}+C_2e^{-4x} \\). Solving \\( y(0)=C_1+C_2=1 \\) and \\( y'(0)=-6C_1-4C_2=0 \\) gives \\( C_1=-2 \\), \\( C_2=3 \\). So \\( y=-2e^{-6x}+3e^{-4x} \\), and \\( y(2) \\) follows by substitution."
         },
         {
           "q": "In the optical bench record (ODES-149910115), using the table values, modeling exponential growth \\(E(x) = a \\cdot b^x\\). Determine the next output \\(E(3)\\).",
@@ -60,108 +53,76 @@
           }
         },
         {
-          "q": "Consider the differential equation \\( \\dfrac{dy}{dx} = x + y \\) with the initial condition \\( y(0) = 1 \\). Use the Euler method with a step size of \\( h = 0.1 \\) to approximate \\( y(0.2) \\).",
+          "q": "Solve \\( y''+5y'-6y=0 \\), \\( y(0)=3 \\), \\( y'(0)=10 \\). Find \\( y(1) \\).",
           "choices": [
-            "1.200",
-            "1.210",
-            "1.230",
-            "1.220"
+            "\\( e^{-6}+4e \\)",
+            "\\( -\\frac{1}{e^{6}}+4e \\)",
+            "\\( -4e+e^{-6} \\)",
+            "\\( -e+\\frac{4}{e^{6}} \\)"
+          ],
+          "correct": 1,
+          "answer": "Auxiliary equation \\( r^2+5r-6=0 \\) has roots \\( r=1,-6 \\), so \\( y=C_1e^{x}+C_2e^{-6x} \\). Solving \\( y(0)=C_1+C_2=3 \\) and \\( y'(0)=C_1-6C_2=10 \\) gives \\( C_1=4 \\), \\( C_2=-1 \\). So \\( y=4e^{x}-e^{-6x} \\), and \\( y(1) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2+5r-6=0 \\) has roots \\( r=1,-6 \\), so \\( y=C_1e^{x}+C_2e^{-6x} \\). Solving \\( y(0)=C_1+C_2=3 \\) and \\( y'(0)=C_1-6C_2=10 \\) gives \\( C_1=4 \\), \\( C_2=-1 \\). So \\( y=4e^{x}-e^{-6x} \\), and \\( y(1) \\) follows by substitution."
+        },
+        {
+          "q": "Solve \\( y''+2y'+y=0 \\), \\( y(0)=-4 \\), \\( y'(0)=3 \\). Find \\( y(2) \\).",
+          "choices": [
+            "\\( -\\frac{2}{e^{2}} \\)",
+            "\\( -\\frac{6}{e^{2}} \\)",
+            "\\( \\frac{6}{e^{2}} \\)",
+            "\\( -\\frac{9}{e^{2}} \\)"
+          ],
+          "correct": 1,
+          "answer": "Auxiliary equation \\( r^2+2r+1=0\\Rightarrow(r+1)^2=0\\Rightarrow r=-1 \\) (repeated), so \\( y=(C_1+C_2x)e^{-x} \\). \\( y(0)=C_1=-4 \\); \\( y'(0)=C_2-C_1=3\\Rightarrow C_2=-1 \\). So \\( y=(-4-x)e^{-x} \\), and \\( y(2) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2+2r+1=0\\Rightarrow(r+1)^2=0\\Rightarrow r=-1 \\) (repeated), so \\( y=(C_1+C_2x)e^{-x} \\). \\( y(0)=C_1=-4 \\); \\( y'(0)=C_2-C_1=3\\Rightarrow C_2=-1 \\). So \\( y=(-4-x)e^{-x} \\), and \\( y(2) \\) follows by substitution."
+        },
+        {
+          "q": "Find the root(s) satisfying \\( y''-8y'+16y=0 \\), \\( y(0)=-1 \\), \\( y'(0)=-7 \\). Find \\( y(2) \\).",
+          "choices": [
+            "\\( 5e^{8} \\)",
+            "\\( -7e^{8} \\)",
+            "\\( -5e^{8} \\)",
+            "\\( 7e^{8} \\)"
+          ],
+          "correct": 1,
+          "answer": "Auxiliary equation \\( r^2-8r+16=0\\Rightarrow(r-4)^2=0\\Rightarrow r=4 \\) (repeated), so \\( y=(C_1+C_2x)e^{4x} \\). \\( y(0)=C_1=-1 \\); \\( y'(0)=C_2+4C_1=-7\\Rightarrow C_2=-3 \\). So \\( y=(-1-3x)e^{4x} \\), and \\( y(2) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2-8r+16=0\\Rightarrow(r-4)^2=0\\Rightarrow r=4 \\) (repeated), so \\( y=(C_1+C_2x)e^{4x} \\). \\( y(0)=C_1=-1 \\); \\( y'(0)=C_2+4C_1=-7\\Rightarrow C_2=-3 \\). So \\( y=(-1-3x)e^{4x} \\), and \\( y(2) \\) follows by substitution."
+        },
+        {
+          "q": "Solve \\( y''-2y'+y=0 \\), \\( y(0)=3 \\), \\( y'(0)=-1 \\). Find \\( y(1) \\).",
+          "choices": [
+            "\\( -e \\)",
+            "\\( e \\)",
+            "\\( 7e \\)",
+            "\\( -\\frac{1}{e} \\)"
+          ],
+          "correct": 0,
+          "answer": "Auxiliary equation \\( r^2-2r+1=0\\Rightarrow(r-1)^2=0\\Rightarrow r=1 \\) (repeated), so \\( y=(C_1+C_2x)e^{x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2+C_1=-1\\Rightarrow C_2=-4 \\). So \\( y=(3-4x)e^{x} \\), and \\( y(1) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2-2r+1=0\\Rightarrow(r-1)^2=0\\Rightarrow r=1 \\) (repeated), so \\( y=(C_1+C_2x)e^{x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2+C_1=-1\\Rightarrow C_2=-4 \\). So \\( y=(3-4x)e^{x} \\), and \\( y(1) \\) follows by substitution."
+        },
+        {
+          "q": "Work out the solution to \\( y''-6y'+9y=0 \\), \\( y(0)=1 \\), \\( y'(0)=2 \\). Find \\( y(2) \\).",
+          "choices": [
+            "\\( 3e^{6} \\)",
+            "\\( -e^{6} \\)",
+            "\\( e^{6} \\)",
+            "\\( -\\frac{1}{e^{6}} \\)"
+          ],
+          "correct": 1,
+          "answer": "Auxiliary equation \\( r^2-6r+9=0\\Rightarrow(r-3)^2=0\\Rightarrow r=3 \\) (repeated), so \\( y=(C_1+C_2x)e^{3x} \\). \\( y(0)=C_1=1 \\); \\( y'(0)=C_2+3C_1=2\\Rightarrow C_2=-1 \\). So \\( y=(1-x)e^{3x} \\), and \\( y(2) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2-6r+9=0\\Rightarrow(r-3)^2=0\\Rightarrow r=3 \\) (repeated), so \\( y=(C_1+C_2x)e^{3x} \\). \\( y(0)=C_1=1 \\); \\( y'(0)=C_2+3C_1=2\\Rightarrow C_2=-1 \\). So \\( y=(1-x)e^{3x} \\), and \\( y(2) \\) follows by substitution."
+        },
+        {
+          "q": "Work out the solution to \\( y''+6y'+9y=0 \\), \\( y(0)=3 \\), \\( y'(0)=-7 \\). Find \\( y(1) \\).",
+          "choices": [
+            "\\( e^{-3} \\)",
+            "\\( 5e^{3} \\)",
+            "\\( -\\frac{5}{e^{3}} \\)",
+            "\\( \\frac{5}{e^{3}} \\)"
           ],
           "correct": 3,
-          "answer": "Using Euler's method \\( y_{n+1} = y_n + h(x_n + y_n) \\) with \\( x_0 = 0, y_0 = 1, h = 0.1 \\):\n1. \\( y_1 = 1 + 0.1(0 + 1) = 1.100 \\) at \\( x_1 = 0.1 \\).\n2. \\( y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.12 = 1.220 \\) at \\( x_2 = 0.2 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 2,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the second-order linear homogeneous differential equation \\( y'' - 5y' + 6y = 0 \\). If the auxiliary equation has roots \\( r_1 \\) and \\( r_2 \\), find the value of \\( r_1 + r_2 \\).",
-          "choices": [
-            "5",
-            "-5",
-            "6",
-            "-6"
-          ],
-          "correct": 0,
-          "answer": "The given differential equation is \\( y'' - 5y' + 6y = 0 \\). The auxiliary equation for a second-order linear homogeneous differential equation of the form \\( ay'' + by' + cy = 0 \\) is \\( ar^2 + br + c = 0 \\). In this case, \\( a=1 \\), \\( b=-5 \\), and \\( c=6 \\). So the auxiliary equation is \\( r^2 - 5r + 6 = 0 \\). Let the roots of this quadratic equation be \\( r_1 \\) and \\( r_2 \\). According to Vieta's formulas, for a quadratic equation \\( ar^2 + br + c = 0 \\), the sum of the roots \\( r_1 + r_2 \\) is equal to \\( -\\frac{b}{a} \\). In our auxiliary equation \\( r^2 - 5r + 6 = 0 \\), \\( a=1 \\) and \\( b=-5 \\). Therefore, the sum of the roots is \\( r_1 + r_2 = - \\frac{-5}{1} = 5 \\)."
-        },
-        {
-          "q": "Consider the separable differential equation \\( \\dfrac{dy}{dx} = 2x \\) with the initial condition \\( y(0) = 3 \\). Find the value of \\( y(2) \\).",
-          "choices": [
-            "7",
-            "6",
-            "8",
-            "5"
-          ],
-          "correct": 0,
-          "answer": "The differential equation is \\( \\dfrac{dy}{dx} = 2x \\). This is a separable equation. We can rewrite it as \\( dy = 2x \\, dx \\). Integrating both sides gives \\( \\int dy = \\int 2x \\, dx \\), which results in \\( y = x^2 + C \\), where C is the constant of integration. We are given the initial condition \\( y(0) = 3 \\). Substituting these values into the general solution, we get \\( 3 = (0)^2 + C \\), so \\( C = 3 \\). Therefore, the particular solution is \\( y = x^2 + 3 \\). We need to find the value of \\( y(2) \\). Substituting \\( x = 2 \\) into the particular solution, we have \\( y(2) = (2)^2 + 3 = 4 + 3 = 7 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 0,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the differential equation \\( y'' - xy = 0 \\). The point \\( x=0 \\) is an ordinary point. If we assume a power series solution of the form \\( y(x) = \\sum_{n=0}^{\\infty} c_n x^n \\), find the recurrence relation for the coefficients \\( c_n \\).",
-          "choices": [
-            "\\( c_{n+2} = \\frac{c_{n-1}}{ (n+2)(n+1) } \\) for \\( n \\geq 1 \\)",
-            "\\( c_{n+2} = \\frac{c_n}{ (n+2)(n+1) } \\) for \\( n \\geq 0 \\)",
-            "\\( c_{n+2} = -\\frac{c_{n-1}}{ (n+2)(n+1) } \\) for \\( n \\geq 1 \\)",
-            "\\( c_{n+2} = -\\frac{c_n}{ (n+2)(n+1) } \\) for \\( n \\geq 0 \\)"
-          ],
-          "correct": 0,
-          "answer": "We are given the differential equation \\( y'' - xy = 0 \\) and assume a power series solution of the form \\( y(x) = \\sum_{n=0}^{\\infty} c_n x^n \\). \\newline Differentiating twice with respect to \\( x \\), we get: \\( y'(x) = \\sum_{n=1}^{\\infty} n c_n x^{n-1} \\) and \\( y''(x) = \\sum_{n=2}^{\\infty} n(n-1) c_n x^{n-2} \\). \\newline Substituting these into the differential equation: \\( \\sum_{n=2}^{\\infty} n(n-1) c_n x^{n-2} - x \\sum_{n=0}^{\\infty} c_n x^n = 0 \\). \\newline We can rewrite the second term as \\( \\sum_{n=0}^{\\infty} c_n x^{n+1} \\). To combine the series, we need the powers of \\( x \\) to be the same. Let \\( k = n-2 \\) in the first series, so \\( n = k+2 \\). When \\( n=2, k=0 \\). The first series becomes \\( \\sum_{k=0}^{\\infty} (k+2)(k+1) c_{k+2} x^k \\). \\newline Let \\( k = n+1 \\) in the second series, so \\( n = k-1 \\). When \\( n=0, k=1 \\). The second series becomes \\( \\sum_{k=1}^{\\infty} c_{k-1} x^k \\). \\newline So the equation is \\( \\sum_{k=0}^{\\infty} (k+2)(k+1) c_{k+2} x^k - \\sum_{k=1}^{\\infty} c_{k-1} x^k = 0 \\). \\newline We can separate the \\( k=0 \\) term from the first sum: \\( 2(1)c_2 + \\sum_{k=1}^{\\infty} (k+2)(k+1) c_{k+2} x^k - \\sum_{k=1}^{\\infty} c_{k-1} x^k = 0 \\). \\newline For this equation to hold for all \\( x \\), the coefficients of each power of \\( x \\) must be zero. \\newline For \\( k=0 \\): \\( 2c_2 = 0 \\) implies \\( c_2 = 0 \\). \\newline For \\( k \\geq 1 \\): \\( (k+2)(k+1) c_{k+2} - c_{k-1} = 0 \\). \\newline Thus, the recurrence relation is \\( c_{k+2} = \\frac{c_{k-1}}{(k+2)(k+1)} \\) for \\( k \\geq 1 \\). Replacing \\( k \\) with \\( n \\), we get \\( c_{n+2} = \\frac{c_{n-1}}{(n+2)(n+1)} \\) for \\( n \\geq 1 \\)."
-        },
-        {
-          "q": "The second-order linear homogeneous ODE \\( u''(s) - 40u'(s) + 144u(s) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "choices": [
-            "44",
-            "43",
-            "24",
-            "40"
-          ],
-          "correct": 3,
-          "answer": "From \\( \\lambda^2 - 40\\lambda + 144 = 0 \\), the sum of roots is \\( 40 \\)."
-        },
-        {
-          "q": "The Laplace transform of \\( u(s) = 170e^{19s} \\) is \\( v(s) = \\dfrac{170}{s - 19} \\) for \\( s > 19 \\). Determine the evaluated transform \\( v(20) \\).",
-          "choices": [
-            "170",
-            "151",
-            "173",
-            "187"
-          ],
-          "correct": 0,
-          "answer": "Substituting \\( s = 20 \\) gives \\( \\frac{170}{20 - 19} = 170 \\)."
+          "answer": "Auxiliary equation \\( r^2+6r+9=0\\Rightarrow(r+3)^2=0\\Rightarrow r=-3 \\) (repeated), so \\( y=(C_1+C_2x)e^{-3x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2-3C_1=-7\\Rightarrow C_2=2 \\). So \\( y=(3+2x)e^{-3x} \\), and \\( y(1) \\) follows by substitution.",
+          "explanation": "Auxiliary equation \\( r^2+6r+9=0\\Rightarrow(r+3)^2=0\\Rightarrow r=-3 \\) (repeated), so \\( y=(C_1+C_2x)e^{-3x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2-3C_1=-7\\Rightarrow C_2=2 \\). So \\( y=(3+2x)e^{-3x} \\), and \\( y(1) \\) follows by substitution."
         },
         {
           "q": "The second-order linear homogeneous ODE \\( F''(w) - 50F'(w) + 621F(w) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
@@ -175,45 +136,28 @@
           "correct": 2
         },
         {
-          "q": "Consider the second-order linear homogeneous differential equation \\( y'' - 2y' + y = 0 \\). \\\\\nIf one of the fundamental solutions is \\( y_1(x) = e^x \\), and the Wronskian of two linearly independent solutions \\( y_1(x) \\) and \\( y_2(x) \\) is given by \\( W(y_1, y_2)(x) = 5e^{2x} \\), find the unknown parameter \\( k \\) in \\( y_2(x) = kxe^x \\).",
-          "answer": "The given differential equation is \\( y'' - 2y' + y = 0 \\). The characteristic equation is \\( r^2 - 2r + 1 = 0 \\), which factors as \\( (r-1)^2 = 0 \\). Thus, the roots are repeated: \\( r_1 = r_2 = 1 \\). \\\\\nOne fundamental solution is given as \\( y_1(x) = e^x \\). For a second-order linear homogeneous equation \\( y'' + p(x)y' + q(x)y = 0 \\) with a known solution \\( y_1(x) \\), the Wronskian is given by \\( W(y_1, y_2)(x) = y_1(x)y_2'(x) - y_1'(x)y_2(x) = C e^{-\\int p(x) dx} \\). \\\\\nIn our equation, \\( p(x) = -2 \\). So, \\( -\\int p(x) dx = -\\int (-2) dx = 2x \\). Therefore, \\( W(y_1, y_2)(x) = C e^{2x} \\). \\\\\nWe are given that \\( W(y_1, y_2)(x) = 5e^{2x} \\), which means \\( C = 5 \\). \\\\\nWe are also given \\( y_1(x) = e^x \\) and \\( y_2(x) = kxe^x \\). \\\\\nLet's compute the Wronskian using these forms: \\\\\n\\( y_1'(x) = e^x \\) \\\\\n\\( y_2'(x) = \\frac{d}{dx}(kxe^x) = k(1 \\cdot e^x + x \\cdot e^x) = ke^x(1+x) \\)\n\\\\\nNow, substitute into the Wronskian formula: \\\\\n\\( W(y_1, y_2)(x) = y_1(x)y_2'(x) - y_1'(x)y_2(x) \\)\n\\( W(y_1, y_2)(x) = e^x \\cdot [ke^x(1+x)] - e^x \\cdot [kxe^x] \\)\n\\( W(y_1, y_2)(x) = ke^{2x}(1+x) - kxe^{2x} \\)\n\\( W(y_1, y_2)(x) = ke^{2x} + kxe^{2x} - kxe^{2x} \\)\n\\( W(y_1, y_2)(x) = ke^{2x} \\)\n\\\\\nWe equate this to the given Wronskian: \\\\\n\\( ke^{2x} = 5e^{2x} \\)\n\\\\\nTherefore, \\( k = 5 \\).",
+          "q": "Determine the solution to \\( y''+10y'+25y=0 \\), \\( y(0)=3 \\), \\( y'(0)=-11 \\). Find \\( y(2) \\).",
+          "answer": "Auxiliary equation \\( r^2+10r+25=0\\Rightarrow(r+5)^2=0\\Rightarrow r=-5 \\) (repeated), so \\( y=(C_1+C_2x)e^{-5x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2-5C_1=-11\\Rightarrow C_2=4 \\). So \\( y=(3+4x)e^{-5x} \\), and \\( y(2) \\) follows by substitution.",
           "choices": [
-            "\\( k = -5 \\)",
-            "\\( k = 1 \\)",
-            "\\( k = 5 \\)",
-            "\\( k = -1 \\)"
+            "\\( \\frac{11}{e^{10}} \\)",
+            "\\( -\\frac{5}{e^{10}} \\)",
+            "\\( \\frac{10}{e^{10}} \\)",
+            "\\( -\\frac{11}{e^{10}} \\)"
           ],
-          "correct": 2
+          "correct": 0,
+          "explanation": "Auxiliary equation \\( r^2+10r+25=0\\Rightarrow(r+5)^2=0\\Rightarrow r=-5 \\) (repeated), so \\( y=(C_1+C_2x)e^{-5x} \\). \\( y(0)=C_1=3 \\); \\( y'(0)=C_2-5C_1=-11\\Rightarrow C_2=4 \\). So \\( y=(3+4x)e^{-5x} \\), and \\( y(2) \\) follows by substitution."
         },
         {
-          "q": "Consider the second-order linear homogeneous differential equation \\[ y'' - 3y' + 2y = 0. \\] Find the general solution to this equation.",
-          "answer": "The characteristic equation for the differential equation \\(y'' - 3y' + 2y = 0\\) is \\(r^2 - 3r + 2 = 0\\). Factoring this quadratic equation gives \\((r-1)(r-2) = 0\\). The roots are \\(r_1 = 1\\) and \\(r_2 = 2\\). Since the roots are real and distinct, the general solution is of the form \\(y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}\\). Substituting the roots, we get \\(y(x) = c_1 e^x + c_2 e^{2x}\\).\n\nChoice B is incorrect because it uses negative roots.\nChoice C is incorrect because it corresponds to complex roots.\nChoice D is incorrect because it corresponds to a repeated root.",
+          "q": "Solve \\( y''+2y'+10y=0 \\), \\( y(0)=-3 \\), \\( y'(0)=-3 \\). Find \\( y(\\frac{\\pi}{9}) \\).",
+          "answer": "Auxiliary equation \\( r^2+2r+10=0 \\) has roots \\( r=-1\\pm3i \\), so \\( y=e^{-x}(C_1\\cos3x+C_2\\sin3x) \\). \\( y(0)=C_1=-3 \\); \\( y'(0)=-C_1+3C_2=-3\\Rightarrow C_2=-2 \\). Evaluating at \\( x=\\frac{\\pi}{9} \\) (where \\( 3x=\\frac{\\pi}{3} \\)) gives the result.",
           "choices": [
-            "\\[ y(x) = c_1 e^{-x} + c_2 e^{-2x} \\]",
-            "\\[ y(x) = c_1 e^x + c_2 e^{2x} \\]",
-            "\\[ y(x) = c_1 \\cos(x) + c_2 \\sin(x) \\]",
-            "\\[ y(x) = c_1 x e^x + c_2 e^x \\]"
+            "\\( -\\frac{3}{2e^{\\frac{\\pi}{9}}}+\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{9}}} \\)",
+            "\\( -\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{9}}}-\\frac{3}{2e^{\\frac{\\pi}{9}}} \\)",
+            "\\( \\frac{3}{2e^{\\frac{\\pi}{9}}}+\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{9}}} \\)",
+            "\\( -\\frac{3\\sqrt{3}}{2e^{\\frac{\\pi}{9}}}-e^{-\\frac{\\pi}{9}} \\)"
           ],
           "correct": 1,
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 1,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
+          "explanation": "Auxiliary equation \\( r^2+2r+10=0 \\) has roots \\( r=-1\\pm3i \\), so \\( y=e^{-x}(C_1\\cos3x+C_2\\sin3x) \\). \\( y(0)=C_1=-3 \\); \\( y'(0)=-C_1+3C_2=-3\\Rightarrow C_2=-2 \\). Evaluating at \\( x=\\frac{\\pi}{9} \\) (where \\( 3x=\\frac{\\pi}{3} \\)) gives the result."
         },
         {
           "q": "Consider the second-order linear nonhomogeneous differential equation \\( y'' - y = \\sin x \\). If \\( y_p(x) = A \\cos x + B \\sin x \\) is a particular solution, find the values of the constants \\( A \\) and \\( B \\).",
@@ -246,26 +190,28 @@
           }
         },
         {
-          "q": "Consider the second-order linear homogeneous differential equation \\(y'' - 2y' + ky = 0\\). We are given that \\(y_1(x) = e^{3x}\\) is a solution to this equation. \\\\\n(a) Find the value of the parameter \\(k\\). \\\\\n(b) Find the general solution to the differential equation.",
-          "answer": "Part (a): \\\\\nIf \\(y_1(x) = e^{3x}\\) is a solution, then its derivatives must satisfy the equation.\\\\\n\\(y_1'(x) = 3e^{3x}\\)\\\\\n\\(y_1''(x) = 9e^{3x}\\)\\\\\nSubstitute these into the differential equation \\(y'' - 2y' + ky = 0\\):\\\\\n\\(9e^{3x} - 2(3e^{3x}) + k(e^{3x}) = 0\\)\\\\\n\\(9e^{3x} - 6e^{3x} + ke^{3x} = 0\\)\\\\\nFactor out \\(e^{3x}\\) (which is never zero):\\\\\n\\(e^{3x}(9 - 6 + k) = 0\\)\\\\\n\\(3 + k = 0\\)\\\\\nSo, \\(k = -3\\).\\\\\n\\\\\nPart (b): \\\\\nNow that we know \\(k = -3\\), the differential equation is \\(y'' - 2y' - 3y = 0\\).\\\\\nThe auxiliary (characteristic) equation is \\(r^2 - 2r - 3 = 0\\).\\\\\nFactor the quadratic equation: \\((r - 3)(r + 1) = 0\\).\\\\\nThe roots are \\(r_1 = 3\\) and \\(r_2 = -1\\).\\\\\nSince the roots are real and distinct, the general solution is of the form \\(y(x) = c_1e^{r_1x} + c_2e^{r_2x}\\).\\\\\nTherefore, the general solution is \\(y(x) = c_1e^{3x} + c_2e^{-x}\\). \\\\\nThis matches choice D.",
+          "q": "Find the root(s) satisfying \\( y''+4y'+13y=0 \\), \\( y(0)=2 \\), \\( y'(0)=2 \\). Find \\( y(\\frac{\\pi}{9}) \\).",
+          "answer": "Auxiliary equation \\( r^2+4r+13=0 \\) has roots \\( r=-2\\pm3i \\), so \\( y=e^{-2x}(C_1\\cos3x+C_2\\sin3x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=-2C_1+3C_2=2\\Rightarrow C_2=2 \\). Evaluating at \\( x=\\frac{\\pi}{9} \\) (where \\( 3x=\\frac{\\pi}{3} \\)) gives the result.",
           "choices": [
-            "\\(k = 3, y(x) = c_1e^{3x} + c_2xe^{3x}\\)",
-            "\\(k = -3, y(x) = c_1e^{3x} + c_2e^{x}\\)",
-            "\\(k = 9, y(x) = c_1e^{3x} + c_2e^{-3x}\\)",
-            "\\(k = -3, y(x) = c_1e^{3x} + c_2e^{-x}\\)"
+            "\\( -\\frac{\\sqrt{3}}{e^{\\frac{2\\pi}{9}}}+e^{-\\frac{2\\pi}{9}} \\)",
+            "\\( -\\frac{\\sqrt{3}}{e^{\\frac{2\\pi}{9}}}-e^{-\\frac{2\\pi}{9}} \\)",
+            "\\( e^{-\\frac{2\\pi}{9}}+\\frac{\\sqrt{3}}{e^{\\frac{2\\pi}{9}}} \\)",
+            "\\( e^{\\frac{2\\pi}{9}}+\\sqrt{3}e^{\\frac{2\\pi}{9}} \\)"
           ],
-          "correct": 3
+          "correct": 2,
+          "explanation": "Auxiliary equation \\( r^2+4r+13=0 \\) has roots \\( r=-2\\pm3i \\), so \\( y=e^{-2x}(C_1\\cos3x+C_2\\sin3x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=-2C_1+3C_2=2\\Rightarrow C_2=2 \\). Evaluating at \\( x=\\frac{\\pi}{9} \\) (where \\( 3x=\\frac{\\pi}{3} \\)) gives the result."
         },
         {
-          "q": "Consider the second-order linear non-homogeneous differential equation: \\(\\frac{d^2y}{dx^2} + 4y = \\sec(2x)\\). Suppose a particular solution is found using the method of variation of parameters. Let the fundamental set of solutions for the associated homogeneous equation be \\(y_1(x) = \\cos(2x)\\) and \\(y_2(x) = \\sin(2x)\\). If the particular solution is expressed in the form \\(y_p(x) = u_1(x)y_1(x) + u_2(x)y_2(x)\\), determine the value of \\(u_2'(x)\\).",
-          "answer": "The given differential equation is \\(\\frac{d^2y}{dx^2} + 4y = \\sec(2x)\\). The associated homogeneous equation is \\(\\frac{d^2y}{dx^2} + 4y = 0\\). The characteristic equation is \\(r^2 + 4 = 0\\), which has roots \\(r = \\pm 2i\\). Thus, the fundamental set of solutions for the homogeneous equation is \\(y_1(x) = \\cos(2x)\\) and \\(y_2(x) = \\sin(2x)\\).\n\nWe use the method of variation of parameters to find a particular solution of the form \\(y_p(x) = u_1(x)y_1(x) + u_2(x)y_2(x)\\).\n\nThe Wronskian of \\(y_1\\) and \\(y_2\\) is:\n\\(W(y_1, y_2)(x) = y_1y_2' - y_1'y_2 = \\cos(2x)(2\\cos(2x)) - (-\\sin(2x))(2\\sin(2x))\\)\n\\(W(y_1, y_2)(x) = 2\\cos^2(2x) + 2\\sin^2(2x) = 2(\\cos^2(2x) + \\sin^2(2x)) = 2\\).\n\nThe non-homogeneous term is \\(g(x) = \\sec(2x)\\).\n\nThe formulas for \\(u_1'(x)\\) and \\(u_2'(x)\\) are:\n\\(u_1'(x) = -\\frac{y_2(x)g(x)}{W(x)}\\)\n\\(u_2'(x) = \\frac{y_1(x)g(x)}{W(x)}\\)\n\nSubstituting the given functions:\n\\(u_2'(x) = \\frac{\\cos(2x) \\cdot \\sec(2x)}{2}\\)\n\\(u_2'(x) = \\frac{\\cos(2x)}{2\\cos(2x)}\\)\n\\(u_2'(x) = \\frac{1}{2}\\).\n\nThe value of \\(u_2'(x)\\) is \\(\\frac{1}{2}\\).",
+          "q": "Solve \\( y''+4y'+8y=0 \\), \\( y(0)=2 \\), \\( y'(0)=-2 \\). Find \\( y(\\frac{\\pi}{12}) \\).",
+          "answer": "Auxiliary equation \\( r^2+4r+8=0 \\) has roots \\( r=-2\\pm2i \\), so \\( y=e^{-2x}(C_1\\cos2x+C_2\\sin2x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=-2C_1+2C_2=-2\\Rightarrow C_2=1 \\). Evaluating at \\( x=\\frac{\\pi}{12} \\) (where \\( 2x=\\frac{\\pi}{6} \\)) gives the result.",
           "choices": [
-            "\\(\\frac{1}{4}\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{1}{2}\\sin(2x)\\)",
-            "\\(\\frac{1}{4}\\cos(2x)\\)"
+            "\\( \\frac{\\sqrt{3}}{2e^{\\frac{\\pi}{6}}}+e^{-\\frac{\\pi}{6}} \\)",
+            "\\( -\\frac{1}{2e^{\\frac{\\pi}{6}}}+\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{6}}} \\)",
+            "\\( -\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{6}}}-\\frac{1}{2e^{\\frac{\\pi}{6}}} \\)",
+            "\\( \\frac{1}{2e^{\\frac{\\pi}{6}}}+\\frac{\\sqrt{3}}{e^{\\frac{\\pi}{6}}} \\)"
           ],
-          "correct": 1
+          "correct": 3,
+          "explanation": "Auxiliary equation \\( r^2+4r+8=0 \\) has roots \\( r=-2\\pm2i \\), so \\( y=e^{-2x}(C_1\\cos2x+C_2\\sin2x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=-2C_1+2C_2=-2\\Rightarrow C_2=1 \\). Evaluating at \\( x=\\frac{\\pi}{12} \\) (where \\( 2x=\\frac{\\pi}{6} \\)) gives the result."
         },
         {
           "q": "Consider the second-order linear homogeneous differential equation \\(y''(x) + 5y'(x) + 6y(x) = 0\\). If the auxiliary equation has roots \\(r_1\\) and \\(r_2\\), what is the value of \\(r_1 + r_2\\)?",
@@ -320,44 +266,28 @@
           "correct": 1
         },
         {
-          "q": "Consider the nonhomogeneous second-order linear differential equation \\( y'' - 5y' + 6y = 12x + 8 \\). \\( y_h(x) = c_1e^{2x} + c_2e^{3x} \\) is the general solution to the corresponding homogeneous equation. Find the particular solution \\( y_p(x) \\) using the method of undetermined coefficients, and then determine the value of the constant \\( A \\) such that \\( y_p(x) = Ax + B \\) for some constant \\( B \\).",
-          "answer": "The given nonhomogeneous differential equation is \\( y'' - 5y' + 6y = 12x + 8 \\). \\nThe form of the nonhomogeneous term is \\( g(x) = 12x + 8 \\), which is a polynomial of degree 1.  Thus, we assume a particular solution of the form \\( y_p(x) = Ax + B \\).\n\nWe need to find the first and second derivatives of \\( y_p(x) \\):\n\\( y_p'(x) = A \\)\n\\( y_p''(x) = 0 \\)\n\nSubstitute these into the differential equation:\n\\( 0 - 5(A) + 6(Ax + B) = 12x + 8 \\)\n\\( -5A + 6Ax + 6B = 12x + 8 \\)\n\\( 6Ax + (6B - 5A) = 12x + 8 \\)\n\nEquating the coefficients of like powers of \\( x \\):\nFor the \\( x \\) term: \\( 6A = 12 \\) \\(\\Rightarrow\\) \\( A = 2 \\).\nFor the constant term: \\( 6B - 5A = 8 \\).\nSubstitute \\( A = 2 \\) into the second equation:\n\\( 6B - 5(2) = 8 \\)\n\\( 6B - 10 = 8 \\)\n\\( 6B = 18 \\)\n\\( B = 3 \\)\n\nTherefore, the particular solution is \\( y_p(x) = 2x + 3 \\). The value of the constant \\( A \\) is 2.",
+          "q": "Obtain the value(s) satisfying \\( y''-4y'+4y=0 \\), \\( y(0)=-1 \\), \\( y'(0)=-4 \\). Find \\( y(2) \\).",
+          "answer": "Auxiliary equation \\( r^2-4r+4=0\\Rightarrow(r-2)^2=0\\Rightarrow r=2 \\) (repeated), so \\( y=(C_1+C_2x)e^{2x} \\). \\( y(0)=C_1=-1 \\); \\( y'(0)=C_2+2C_1=-4\\Rightarrow C_2=-2 \\). So \\( y=(-1-2x)e^{2x} \\), and \\( y(2) \\) follows by substitution.",
           "choices": [
-            "\\( A = 3 \\)",
-            "\\( A = 2 \\)",
-            "\\( A = 6 \\)",
-            "\\( A = 12 \\)"
+            "\\( 5e^{4} \\)",
+            "\\( 3e^{4} \\)",
+            "\\( -4e^{4} \\)",
+            "\\( -5e^{4} \\)"
           ],
-          "correct": 1,
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -25,
-              35
-            ],
-            "fns": [
-              {
-                "fn": "12*x + 8",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              }
-            ]
-          }
+          "correct": 3,
+          "explanation": "Auxiliary equation \\( r^2-4r+4=0\\Rightarrow(r-2)^2=0\\Rightarrow r=2 \\) (repeated), so \\( y=(C_1+C_2x)e^{2x} \\). \\( y(0)=C_1=-1 \\); \\( y'(0)=C_2+2C_1=-4\\Rightarrow C_2=-2 \\). So \\( y=(-1-2x)e^{2x} \\), and \\( y(2) \\) follows by substitution."
         },
         {
-          "q": "The second-order linear homogeneous ODE \\( h''(u) - 42h'(u) + 272h(u) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "From \\( \\lambda^2 - 42\\lambda + 272 = 0 \\), the sum of roots is \\( 42 \\).",
+          "q": "Find the root(s) satisfying \\( y''-2y'+y=0 \\), \\( y(0)=-3 \\), \\( y'(0)=1 \\). Find \\( y(2) \\).",
+          "answer": "Auxiliary equation \\( r^2-2r+1=0\\Rightarrow(r-1)^2=0\\Rightarrow r=1 \\) (repeated), so \\( y=(C_1+C_2x)e^{x} \\). \\( y(0)=C_1=-3 \\); \\( y'(0)=C_2+C_1=1\\Rightarrow C_2=4 \\). So \\( y=(-3+4x)e^{x} \\), and \\( y(2) \\) follows by substitution.",
           "choices": [
-            "45",
-            "50",
-            "23",
-            "42"
+            "\\( -5e^{2} \\)",
+            "\\( 5e^{2} \\)",
+            "\\( -2e^{2} \\)",
+            "\\( -11e^{2} \\)"
           ],
-          "correct": 3
+          "correct": 1,
+          "explanation": "Auxiliary equation \\( r^2-2r+1=0\\Rightarrow(r-1)^2=0\\Rightarrow r=1 \\) (repeated), so \\( y=(C_1+C_2x)e^{x} \\). \\( y(0)=C_1=-3 \\); \\( y'(0)=C_2+C_1=1\\Rightarrow C_2=4 \\). So \\( y=(-3+4x)e^{x} \\), and \\( y(2) \\) follows by substitution."
         },
         {
           "q": "Consider the second-order linear homogeneous differential equation: \\( x^2 y'' + x y' + (x^2 - \\nu^2) y = 0 \\), where \\(\\nu\\) is a constant. This is Bessel's equation of order \\(\\nu\\). Assume \\(\\nu = 1/2\\) and that \\(x > 0\\). \\(\\textbf{Part 1: Ordinary Point Analysis}\\\\. x=0\\) is a regular singular point. Determine the indicial equation for this differential equation and find its roots.",
@@ -371,55 +301,40 @@
           "correct": 3
         },
         {
-          "q": "The second-order linear homogeneous ODE \\( u''(s) - 43u'(s) + 460u(s) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Compute the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "From \\( \\lambda^2 - 43\\lambda + 460 = 0 \\), the sum of roots is \\( 43 \\).",
+          "q": "Find the root(s) satisfying \\( y''+2y'+5y=0 \\), \\( y(0)=1 \\), \\( y'(0)=-7 \\). Find \\( y(\\frac{\\pi}{8}) \\).",
+          "answer": "Auxiliary equation \\( r^2+2r+5=0 \\) has roots \\( r=-1\\pm2i \\), so \\( y=e^{-x}(C_1\\cos2x+C_2\\sin2x) \\). \\( y(0)=C_1=1 \\); \\( y'(0)=-C_1+2C_2=-7\\Rightarrow C_2=-3 \\). Evaluating at \\( x=\\frac{\\pi}{8} \\) (where \\( 2x=\\frac{\\pi}{4} \\)) gives the result.",
           "choices": [
-            "32",
-            "46",
-            "66",
-            "43"
+            "\\( \\frac{2\\sqrt{2}}{e^{\\frac{\\pi}{8}}} \\)",
+            "\\( \\frac{\\sqrt{2}}{e^{\\frac{\\pi}{8}}} \\)",
+            "\\( -\\frac{\\sqrt{2}}{e^{\\frac{\\pi}{8}}} \\)",
+            "\\( -\\sqrt{2}e^{\\frac{\\pi}{8}} \\)"
           ],
-          "correct": 3
+          "correct": 2,
+          "explanation": "Auxiliary equation \\( r^2+2r+5=0 \\) has roots \\( r=-1\\pm2i \\), so \\( y=e^{-x}(C_1\\cos2x+C_2\\sin2x) \\). \\( y(0)=C_1=1 \\); \\( y'(0)=-C_1+2C_2=-7\\Rightarrow C_2=-3 \\). Evaluating at \\( x=\\frac{\\pi}{8} \\) (where \\( 2x=\\frac{\\pi}{4} \\)) gives the result."
         },
         {
-          "q": "Consider the nonhomogeneous second-order linear differential equation \\( y'' + 4y = 8 \\). What is the particular solution, \\(y_p(x)\\), to this equation?",
-          "answer": "The given differential equation is \\( y'' + 4y = 8 \\). This is a nonhomogeneous second-order linear differential equation. We use the method of undetermined coefficients to find a particular solution, \\(y_p(x)\\). The nonhomogeneous term is a constant, 8.  We guess a particular solution of the form \\(y_p(x) = A\\), where A is a constant. Then, \\(y_p'(x) = 0\\) and \\(y_p''(x) = 0\\). Substituting these into the differential equation: \\(0 + 4(A) = 8\\). Solving for A, we get \\(4A = 8\\), which means \\(A = 2\\). Therefore, the particular solution is \\(y_p(x) = 2\\).",
+          "q": "Solve \\( y''-4y'+5y=0 \\), \\( y(0)=2 \\), \\( y'(0)=5 \\). Find \\( y(\\frac{\\pi}{4}) \\).",
+          "answer": "Auxiliary equation \\( r^2-4r+5=0 \\) has roots \\( r=2\\pm1i \\), so \\( y=e^{2x}(C_1\\cos x+C_2\\sin x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=2C_1+C_2=5\\Rightarrow C_2=1 \\). Evaluating at \\( x=\\frac{\\pi}{4} \\) gives the result.",
           "choices": [
-            "\\(2\\)",
-            "\\(2x\\)",
-            "\\(2\\sin(2x)\\)",
-            "\\(2\\cos(2x)\\)"
+            "\\( \\frac{\\sqrt{2}e^{\\frac{\\pi}{2}}}{2} \\)",
+            "\\( -\\frac{3\\sqrt{2}e^{\\frac{\\pi}{2}}}{2} \\)",
+            "\\( \\frac{3\\sqrt{2}e^{\\frac{\\pi}{2}}}{2} \\)",
+            "\\( \\frac{3\\sqrt{2}}{2e^{\\frac{\\pi}{2}}} \\)"
           ],
-          "correct": 0
+          "correct": 2,
+          "explanation": "Auxiliary equation \\( r^2-4r+5=0 \\) has roots \\( r=2\\pm1i \\), so \\( y=e^{2x}(C_1\\cos x+C_2\\sin x) \\). \\( y(0)=C_1=2 \\); \\( y'(0)=2C_1+C_2=5\\Rightarrow C_2=1 \\). Evaluating at \\( x=\\frac{\\pi}{4} \\) gives the result."
         },
         {
-          "q": "Consider the second-order nonhomogeneous linear differential equation \\(y'' - 5y' + 6y = 12x + 4\\). If a particular solution is of the form \\(y_p(x) = Ax + B\\) and the general solution is \\(y(x) = C_1e^{2x} + C_2e^{3x} + Ax + B\\), find the value of \\(A\\).",
-          "answer": "The given differential equation is \\(y'' - 5y' + 6y = 12x + 4\\). \\\\ We are given that a particular solution is of the form \\(y_p(x) = Ax + B\\). \\\\ To find the coefficients \\(A\\) and \\(B\\), we substitute \\(y_p(x)\\) and its derivatives into the differential equation. \\\\ The first derivative is \\(y_p'(x) = A\\). \\\\ The second derivative is \\(y_p''(x) = 0\\). \\\\ Substituting these into the differential equation: \\\\ \\(0 - 5(A) + 6(Ax + B) = 12x + 4\\\\ -5A + 6Ax + 6B = 12x + 4\\\\ 6Ax + (6B - 5A) = 12x + 4\\\\ \\)By comparing the coefficients of \\(x\\) on both sides, we get: \\\\ \\(6A = 12 \\implies A = 2\\\\ \\)By comparing the constant terms on both sides, we get: \\\\ \\(6B - 5A = 4\\\\ 6B - 5(2) = 4\\\\ 6B - 10 = 4\\\\ 6B = 14 \\implies B = \\frac{14}{6} = \\frac{7}{3}\\\\ \\)The question asks for the value of \\(A\\). Therefore, \\(A = 2\\).",
+          "q": "Solve \\( y''+2y'+2y=0 \\), \\( y(0)=1 \\), \\( y'(0)=2 \\). Find \\( y(\\frac{\\pi}{3}) \\).",
+          "answer": "Auxiliary equation \\( r^2+2r+2=0 \\) has roots \\( r=-1\\pm1i \\), so \\( y=e^{-x}(C_1\\cos x+C_2\\sin x) \\). \\( y(0)=C_1=1 \\); \\( y'(0)=-C_1+C_2=2\\Rightarrow C_2=3 \\). Evaluating at \\( x=\\frac{\\pi}{3} \\) gives the result.",
           "choices": [
-            "1",
-            "6",
-            "12",
-            "2"
+            "\\( \\frac{1}{2e^{\\frac{\\pi}{3}}}+\\frac{3\\sqrt{3}}{2e^{\\frac{\\pi}{3}}} \\)",
+            "\\( \\frac{\\sqrt{3}}{2e^{\\frac{\\pi}{3}}}+\\frac{3}{2e^{\\frac{\\pi}{3}}} \\)",
+            "\\( -\\frac{3\\sqrt{3}}{2e^{\\frac{\\pi}{3}}}+\\frac{1}{2e^{\\frac{\\pi}{3}}} \\)",
+            "\\( -\\frac{3\\sqrt{3}}{2e^{\\frac{\\pi}{3}}}-\\frac{1}{2e^{\\frac{\\pi}{3}}} \\)"
           ],
-          "correct": 3,
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -25,
-              35
-            ],
-            "fns": [
-              {
-                "fn": "12*x + 4",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              }
-            ]
-          }
+          "correct": 0,
+          "explanation": "Auxiliary equation \\( r^2+2r+2=0 \\) has roots \\( r=-1\\pm1i \\), so \\( y=e^{-x}(C_1\\cos x+C_2\\sin x) \\). \\( y(0)=C_1=1 \\); \\( y'(0)=-C_1+C_2=2\\Rightarrow C_2=3 \\). Evaluating at \\( x=\\frac{\\pi}{3} \\) gives the result."
         },
         {
           "q": "The second-order linear homogeneous ODE \\( M''(z) - 49M'(z) + 510M(z) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Compute the trace sum \\( \\lambda_1 + \\lambda_2 \\).",

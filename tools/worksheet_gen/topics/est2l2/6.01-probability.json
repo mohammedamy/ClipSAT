@@ -75,46 +75,16 @@
           }
         },
         {
-          "q": "Consider the function \\( f(x) = x^2 - 4x + 3 \\). What are the x-intercepts of the graph of this function?",
+          "q": "A jar contains \\(4\\) red marbles and \\(7\\) blue marbles. Two marbles are drawn at random without replacement. Compute the value of the probability that both selected marbles are red.",
           "choices": [
-            "(1, 0) and (3, 0)",
-            "(0, 1) and (0, 3)",
-            "(-1, 0) and (-3, 0)",
-            "(1, 0) and (-3, 0)"
+            "\\(\\dfrac{6}{55}\\)",
+            "\\(\\dfrac{16}{121}\\)",
+            "\\(\\dfrac{97}{385}\\)",
+            "\\(\\dfrac{1}{55}\\)"
           ],
           "correct": 0,
-          "answer": "The x-intercepts of a function occur where the function's value is zero, i.e., \\( f(x) = 0 \\). \\nWe need to solve the quadratic equation \\( x^2 - 4x + 3 = 0 \\). \\nThis equation can be factored as \\( (x-1)(x-3) = 0 \\). \\nTherefore, the solutions are \\( x=1 \\) and \\( x=3 \\). \\nThis means the x-intercepts are \\( (1, 0) \\) and \\( (3, 0) \\).",
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -5,
-              7
-            ],
-            "fns": [
-              {
-                "fn": "(x - (-1))*(x - (-1)) + (1)",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              },
-              {
-                "fn": "4*x - 5",
-                "color": "var(--fig-amber)",
-                "dash": "4,4",
-                "label": "y = g(x)"
-              }
-            ],
-            "points": [
-              {
-                "x": -1,
-                "y": 1,
-                "label": "(-1, 1)"
-              }
-            ]
-          }
+          "answer": "Without replacement: \\(P = \\frac{4}{11} \\cdot \\frac{3}{10} = \\dfrac{6}{55}\\).",
+          "explanation": "Without replacement: \\(P = \\frac{4}{11} \\cdot \\frac{3}{10} = \\dfrac{6}{55}\\)."
         },
         {
           "q": "Referring to the cad blueprint figure (EST2L2-G948862168) depicting a symmetric normal distribution \\(\\mathcal{N}(\\mu = 80, \\sigma = 4)\\) with tick marks spaced one standard deviation apart. What data value lies two standard deviations above the mean?",
@@ -142,53 +112,16 @@
           }
         },
         {
-          "q": "A bag contains 12 red marbles and 8 blue marbles. If one marble is drawn at random, what is the probability that the marble is red?",
+          "q": "A jar contains \\(3\\) red marbles and \\(4\\) blue marbles. Two marbles are drawn at random without replacement. Which of the following gives the exact value of the probability that both selected marbles are red?",
           "choices": [
-            "\\(\\frac{3}{5}\\)",
-            "\\(\\frac{2}{5}\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{3}{4}\\)"
+            "\\(\\dfrac{9}{49}\\)",
+            "\\(\\dfrac{1}{7}\\)",
+            "\\(\\dfrac{2}{7}\\)",
+            "\\(\\dfrac{4}{77}\\)"
           ],
-          "correct": 0,
-          "answer": "The total number of marbles in the bag is the sum of red and blue marbles: \\( 12 + 8 = 20 \\) marbles. The number of favorable outcomes (drawing a red marble) is 12. The probability of an event is calculated as the ratio of the number of favorable outcomes to the total number of possible outcomes. Therefore, the probability of drawing a red marble is \\( P(\\text{red}) = \\frac{\\text{Number of red marbles}}{\\text{Total number of marbles}} = \\frac{12}{20} \\). This fraction can be simplified by dividing both the numerator and the denominator by their greatest common divisor, which is 4: \\( \\frac{12 \\div 4}{20 \\div 4} = \\frac{3}{5} \\). Thus, the probability of drawing a red marble is \\( \\frac{3}{5} \\).",
-          "figure": {
-            "type": "tree_diagram",
-            "title": "Two-Stage Conditional Probability Tree",
-            "branches": [
-              {
-                "label": "E₁",
-                "prob": "p₁",
-                "branches": [
-                  {
-                    "label": "B | E₁",
-                    "prob": "q₁",
-                    "outcome": "E₁ ∩ B"
-                  },
-                  {
-                    "label": "B' | E₁",
-                    "prob": "1−q₁",
-                    "outcome": "E₁ ∩ B'"
-                  }
-                ]
-              },
-              {
-                "label": "E₂",
-                "prob": "p₂",
-                "branches": [
-                  {
-                    "label": "B | E₂",
-                    "prob": "q₂",
-                    "outcome": "E₂ ∩ B"
-                  },
-                  {
-                    "label": "B' | E₂",
-                    "prob": "1−q₂",
-                    "outcome": "E₂ ∩ B'"
-                  }
-                ]
-              }
-            ]
-          }
+          "correct": 1,
+          "answer": "Without replacement: \\(P = \\frac{3}{7} \\cdot \\frac{2}{6} = \\dfrac{1}{7}\\).",
+          "explanation": "Without replacement: \\(P = \\frac{3}{7} \\cdot \\frac{2}{6} = \\dfrac{1}{7}\\)."
         },
         {
           "q": "Inspect the robotics values listed across the table (EST2L2-915305923); showing recorded frequency counts. Compute the arithmetic mean of the dataset.",
@@ -384,15 +317,16 @@
           "correct": 2
         },
         {
-          "q": "A fair six-sided die is rolled. What is the probability of rolling a number greater than 4?",
-          "answer": "The possible outcomes when rolling a fair six-sided die are {1, 2, 3, 4, 5, 6}. The total number of possible outcomes is 6.\nWe are interested in the event of rolling a number greater than 4. The numbers in the set of outcomes that are greater than 4 are {5, 6}.\nThere are 2 favorable outcomes.\nThe probability of an event is calculated as the ratio of the number of favorable outcomes to the total number of possible outcomes.\nProbability (rolling > 4) = (Number of favorable outcomes) / (Total number of possible outcomes) = 2 / 6 = 1/3.",
+          "q": "A jar contains \\(3\\) red marbles and \\(9\\) blue marbles. Two marbles are drawn at random without replacement. Calculate the probability that both selected marbles are red.",
+          "answer": "Without replacement: \\(P = \\frac{3}{12} \\cdot \\frac{2}{11} = \\dfrac{1}{22}\\).",
           "choices": [
-            "1/3",
-            "1/6",
-            "1/2",
-            "2/3"
+            "\\(\\dfrac{29}{154}\\)",
+            "\\(\\dfrac{1}{16}\\)",
+            "\\(\\dfrac{1}{22}\\)",
+            "\\(\\dfrac{-1}{22}\\)"
           ],
-          "correct": 0
+          "correct": 2,
+          "explanation": "Without replacement: \\(P = \\frac{3}{12} \\cdot \\frac{2}{11} = \\dfrac{1}{22}\\)."
         },
         {
           "q": "A fair six-sided die is rolled. Find \\( P(\\text{rolling a }3) \\).",

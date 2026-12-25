@@ -151,53 +151,28 @@
           "answer": "Substitute \\( u = 9x + 1 \\implies du = 9\\,dx \\). Integral: \\( \\frac{1}{9}\\left[\\frac{u^4}{4}\\right]_1^{10} = \\frac{(10)^4 - 1^{4}}{36} = \\frac{9999}{36} \\). [M1][A1]"
         },
         {
-          "q": "The diagram shows part of the curve \\( y = 6x - x^2 \\), which intersects the \\( x \\)-axis at \\( (0, 0) \\) and \\( (6, 0) \\).\n\nFind the area of the region enclosed between the curve and the \\( x \\)-axis.",
-          "answer": "**Mark Scheme (CAIE / Edexcel Grading Steps):**\n- **Step 1 (Method & Formulation):** Identify the required geometric/algebraic relationship from the diagram and substitute the given values. **[M1]**\n- **Step 2 (Derivation & Calculation):** To find the area enclosed between the curve and the \\( x \\)-axis, integrate \\( y \\) with respect to \\( x \\) from \\( x = 0 \\) to \\( x = 6 \\):\n\n\\[\n\\text{Area} = \\int_{0}^{6} (6x - x^2) \\, \\mathrm{d}x\n\\]\n\nIntegrate term by term:\n\n\\[\n\\int (6x - x^2) \\, \\mathrm{d}x = \\left[ \\frac{6x^2}{2} - \\frac{x^3}{3} \\right]_{0}^{6} = \\left[ 3x^2 - \\frac{x^3}{3} \\right]_{0}^{6}\n\\]\n\nSubstitute the limits:\n\n\\[\n\\left( 3(6)^2 - \\frac{6^3}{3} \\right) - 0 = 3(36) - \\frac{216}{3} = 108 - 72 = 36\n\\]\n\nCommon errors:\n- Estimating the region as a triangle with base \\( 6 \\) and maximum height \\( 9 \\) yields \\( \\frac{1}{2} \\times 6 \\times 9 = 27 \\).\n- Taking the bounding rectangle gives \\( 6 \\times 9 = 54 \\).\n- Integrating \\( 6x \\) as \\( 6x^2 \\) without dividing by \\( 2 \\) gives \\( 216 - 72 = 144 \\), or subtracting \\( 108 - 36 = 72 \\). **[M1]**\n- **Step 3 (Final Accuracy):** Verified exact result: 36. **[A1]**",
+          "q": "Quantitative Problem: Evaluate the limit at infinity \\(\\lim_{x \\to \\infty} \\frac{2x^2 + 10x - 7}{3x^2 - 5x + 4}\\).",
+          "answer": "**Method:** Divide numerator and denominator by \\(x^2\\); lower-degree terms vanish leaving \\(\\frac{2}{3} = \\frac{2}{3}\\).",
           "choices": [
-            "36",
-            "27",
-            "54",
-            "72"
+            "\\(-2\\)",
+            "\\(0\\)",
+            "\\(\\frac{2}{3}\\)",
+            "\\(\\frac{5}{3}\\)"
           ],
-          "correct": 0,
-          "figure": {
-            "type": "fn",
-            "fns": [
-              "6*x - x*x"
-            ],
-            "xlim": [
-              -1,
-              7
-            ],
-            "ylim": [
-              -2,
-              11
-            ],
-            "points": [
-              {
-                "x": 0,
-                "y": 0,
-                "label": "(0, 0)"
-              },
-              {
-                "x": 6,
-                "y": 0,
-                "label": "(6, 0)"
-              }
-            ],
-            "tikz": "\\begin{tikzpicture}[scale=0.55, >=stealth]\n  \\draw[very thin, gray!30] (-1,-2) grid (7,11);\n  \\draw[->, thick] (-1,0) -- (7,0) node[right] {\\(x\\)};\n  \\draw[->, thick] (0,-2) -- (0,11) node[above] {\\(y\\)};\n  \\node[below left] at (0,0) {\\(O\\)};\n  \\draw[very thick, domain=-1:7, samples=120] plot (\\x, {6*x - x*x});\n  \\fill (0,0) circle (1.8pt) node[above right] {\\((0, 0)\\)};\n  \\fill (6,0) circle (1.8pt) node[above right] {\\((6, 0)\\)};\n\\end{tikzpicture}"
-          }
+          "correct": 2,
+          "explanation": "**Method:** Divide numerator and denominator by \\(x^2\\); lower-degree terms vanish leaving \\(\\frac{2}{3} = \\frac{2}{3}\\)."
         },
         {
-          "q": "A particle moves in a straight line such that its velocity, \\( v\\text{ m s}^{-1} \\), at time \\( t \\) seconds is given by \\( v = 6t^2 - 18t + k \\), where \\( k \\) is a constant.\\n\\nGiven that the particle is momentarily at rest when \\( t = 2 \\), find the total distance traveled by the particle in the first \\( 2 \\) seconds.",
-          "answer": "Step 1: Determine the unknown parameter \\( k \\).\\nThe particle is momentarily at rest when \\( t = 2 \\), so \\( v(2) = 0 \\):\\n\\[ 6(2)^2 - 18(2) + k = 0 \\implies 24 - 36 + k = 0 \\implies k = 12 \\]\n\nStep 2: Find all times when the particle is at rest to check for direction changes.\\n\\[ v(t) = 6t^2 - 18t + 12 = 6(t^2 - 3t + 2) = 6(t - 1)(t - 2) = 0 \\]\nThe particle is at rest at \\( t = 1 \\) and \\( t = 2 \\). In the interval \\( 0 \\le t < 1 \\), \\( v(t) > 0 \\); in the interval \\( 1 < t < 2 \\), \\( v(t) < 0 \\).\\n\nStep 3: Calculate the total distance traveled by integrating over each interval.\\nFor \\( 0 \\le t \\le 1 \\):\\n\\[ s_1 = \\int_0^1 (6t^2 - 18t + 12)\\,dt = \\left[ 2t^3 - 9t^2 + 12t \\right]_0^1 = 2(1)^3 - 9(1)^2 + 12(1) - 0 = 5\\text{ m} \\]\n\nFor \\( 1 \\le t \\le 2 \\):\\n\\[ s_2 = \\int_1^2 (6t^2 - 18t + 12)\\,dt = \\left[ 2t^3 - 9t^2 + 12t \\right]_1^2 = (2(8) - 9(4) + 12(2)) - 5 = 4 - 5 = -1\\text{ m} \\]\nThe distance traveled in this interval is \\( |-1| = 1\\text{ m} \\).\\n\nStep 4: Sum the distances.\\n\\[ \\text{Total distance} = 5 + 1 = 6\\text{ m} \\]\n\nCommon Trap: Evaluating simply the net displacement \\( \\int_0^2 v\\,dt = 4\\text{ m} \\) neglects the reversal of direction at \\( t = 1 \\). [M1][A1]",
+          "q": "Let \\(f(x) = (1x^2 +0)^{3}\\). Compute the derivative \\(f'(1)\\).",
+          "answer": "**Method:** By the chain rule, \\(f'(x) = 3(1x^2 +0)^{2}\\cdot(2x)\\). At \\(x = 1\\), \\(f'(1) = 3(1)^{2}(2) = 6\\).",
           "choices": [
-            "\\( 6\\text{ m} \\)",
-            "\\( 4\\text{ m} \\)",
-            "\\( 5\\text{ m} \\)",
-            "\\( 8\\text{ m} \\)"
+            "\\(3\\)",
+            "\\(8\\)",
+            "\\(6\\)",
+            "\\(2\\)"
           ],
-          "correct": 0
+          "correct": 2,
+          "explanation": "**Method:** By the chain rule, \\(f'(x) = 3(1x^2 +0)^{2}\\cdot(2x)\\). At \\(x = 1\\), \\(f'(1) = 3(1)^{2}(2) = 6\\)."
         },
         {
           "q": "The curve \\( C \\) has equation \\( y = x^3 - 3x + 2 \\). The tangent to \\( C \\) at the point \\( P(2, 4) \\) intersects the curve again at point \\( Q \\). Find the area of the finite region completely enclosed between the curve \\( C \\) and the tangent line.",
@@ -352,79 +327,52 @@
           }
         },
         {
-          "q": "Calculate the solution set for the exponential equation \\( 2^{x+4} = 5^x \\), giving \\( x \\) in terms of common logarithms.",
-          "answer": "Take natural logs of both sides: \\( (x + 4)\\ln 2 = x\\ln 5 \\implies x\\ln 2 + 4\\ln 2 = x\\ln 5 \\implies x(\\ln 5 - \\ln 2) = 4\\ln 2 \\implies x = \\frac{4\\ln 2}{\\ln 5 - \\ln 2} \\). [M1][A1]",
+          "q": "Find the local maximum value of \\(f(x) = x^3 - 3x + 12\\).",
+          "answer": "**Method:** \\(f'(x) = 3x^2 - 3 = 0 \\implies x = \\pm 1\\). Since \\(f''(-1) = -6 < 0\\), the local maximum is \\(f(-1) = 14\\).",
           "choices": [
-            "\\( x = \\frac{4\\ln 2}{\\ln 5 - \\ln 2} \\)",
-            "\\( x = \\frac{\\ln 2}{4(\\ln 5 - \\ln 2)} \\)",
-            "\\( x = \\frac{4\\ln 5}{\\ln 5 - \\ln 2} \\)",
-            "\\( x = \\frac{4}{\\ln 5 - \\ln 2} \\)"
+            "\\(12\\)",
+            "\\(10\\)",
+            "\\(-1\\)",
+            "\\(14\\)"
           ],
-          "correct": 0
+          "correct": 3,
+          "explanation": "**Method:** \\(f'(x) = 3x^2 - 3 = 0 \\implies x = \\pm 1\\). Since \\(f''(-1) = -6 < 0\\), the local maximum is \\(f(-1) = 14\\)."
         },
         {
-          "q": "Suppose a sector of a circle of radius \\( r = 14 \\text{ cm} \\) has central angle \\( \\theta = 1.2 \\text{ rad} \\). What is the area of the sector?",
-          "answer": "Sector area formula: \\( A = \\frac{1}{2}r^2\\theta = \\frac{1}{2}(14)^2(1.2) = 117.6 \\text{ cm}^2 \\). [M1][A1]",
+          "q": "A circular ripple expands so its radius increases at \\(3\\text{ cm/s}\\). How fast is its area increasing (in \\(\\text{cm}^2/\\text{s}\\)) when the radius is \\(6\\text{ cm}\\)?",
+          "answer": "**Method:** Differentiating \\(A = \\pi r^2\\) gives \\(\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(6)(3) = 36 \\pi\\).",
           "choices": [
-            "\\( 16.8 \\text{ cm}^2 \\)",
-            "\\( 235.2 \\text{ cm}^2 \\)",
-            "\\( 117.6 \\text{ cm}^2 \\)",
-            "\\( 122.6 \\text{ cm}^2 \\)"
+            "\\(6 \\pi\\)",
+            "\\(18 \\pi\\)",
+            "\\(108 \\pi\\)",
+            "\\(36 \\pi\\)"
           ],
-          "correct": 2,
-          "figure": {
-            "type": "circle",
-            "radius": "14",
-            "sector_angle": "69°",
-            "title": "Sector Area: r = 14 cm, θ = 1.2 rad"
-          }
+          "correct": 3,
+          "explanation": "**Method:** Differentiating \\(A = \\pi r^2\\) gives \\(\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(6)(3) = 36 \\pi\\)."
         },
         {
-          "q": "Identify the equation of the tangent line to the curve \\( y = (7x + 1)^3 \\) at the point where \\( x = 0 \\).",
-          "answer": "At \\( x = 0 \\), \\( y = 1^3 = 1 \\). Derivative: \\( \\frac{dy}{dx} = 3(7x+1)^2 \\cdot (7) = 21(7x+1)^2 \\). At \\( x = 0 \\), slope \\( m = 21 \\). Equation: \\( y - 1 = 21(x - 0) \\implies y = 21x + 1 \\). [M1][A1]",
+          "q": "A farmer has \\(60\\text{ m}\\) of fencing to enclose a rectangular plot. What is the maximum possible area (in \\(\\text{m}^2\\))?",
+          "answer": "**Method:** With \\(x + y = 30\\), maximize \\(A(x) = x(30 - x)\\). Setting \\(A'(x) = 0\\) gives \\(x = 15\\), so maximum area is \\(15^2 = 225\\).",
           "choices": [
-            "\\( y = 21x + 1 \\)",
-            "\\( y = 21x + 3 \\)",
-            "\\( y = 21x - 1 \\)",
-            "\\( y = 7x + 1 \\)"
+            "\\(225\\)",
+            "\\(900\\)",
+            "\\(233\\)",
+            "\\(221\\)"
           ],
           "correct": 0,
-          "figure": {
-            "type": "fn",
-            "fns": [
-              {
-                "fn": "(7*x + 1)**3",
-                "label": "y = f(x)"
-              },
-              {
-                "fn": "21*x + 1",
-                "label": "Tangent"
-              }
-            ],
-            "points": [
-              {
-                "x": 0,
-                "y": 1,
-                "label": "(0,1)"
-              }
-            ],
-            "xmin": -1,
-            "xmax": 1,
-            "ymin": -2,
-            "ymax": 5,
-            "title": "Tangent at (0, 1): y = 21x + 1"
-          }
+          "explanation": "**Method:** With \\(x + y = 30\\), maximize \\(A(x) = x(30 - x)\\). Setting \\(A'(x) = 0\\) gives \\(x = 15\\), so maximum area is \\(15^2 = 225\\)."
         },
         {
-          "q": "Determine the numerical value of the definite integral: \\( \\int_0^1 (3x + 1)^3 \\, dx \\).",
-          "answer": "Substitute \\( u = 3x + 1 \\implies du = 3\\,dx \\). Integral: \\( \\frac{1}{3}\\left[\\frac{u^4}{4}\\right]_1^{4} = \\frac{(4)^4 - 1^{4}}{12} = \\frac{255}{12} \\). [M1][A1]",
+          "q": "Find the slope of the tangent to \\(y = \\frac{5x + 3}{x + 2}\\) at \\(x = 2\\).",
+          "answer": "**Method:** Using quotient rule, \\(y' = \\frac{5(x+2) - (5x+3)}{(x+2)^2} = \\frac{7}{(x+2)^2}\\). At \\(x = 2\\), \\(y' = \\frac{7}{16}\\).",
           "choices": [
-            "\\( \\frac{255}{12} \\)",
-            "\\( \\frac{255}{4} \\)",
-            "\\( \\frac{255}{3} \\)",
-            "\\( \\frac{259}{12} \\)"
+            "\\(\\frac{7}{4}\\)",
+            "\\(\\frac{7}{16}\\)",
+            "\\(5\\)",
+            "\\(\\frac{13}{16}\\)"
           ],
-          "correct": 0
+          "correct": 1,
+          "explanation": "**Method:** Using quotient rule, \\(y' = \\frac{5(x+2) - (5x+3)}{(x+2)^2} = \\frac{7}{(x+2)^2}\\). At \\(x = 2\\), \\(y' = \\frac{7}{16}\\)."
         },
         {
           "q": "Calculate the simplified result of the definite integral: \\( \\int_0^1 (4x + 1)^3 \\, dx \\).",

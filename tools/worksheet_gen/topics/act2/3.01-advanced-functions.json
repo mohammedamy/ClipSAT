@@ -561,34 +561,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "In the standard \\((x, y)\\) coordinate plane, the line \\( y = 2x - 3 \\) intersects the parabola \\( y = x^2 - 6x + c \\) at two distinct points, \\( P \\) and \\( Q \\). If the distance between \\( P \\) and \\( Q \\) is \\( 4\\sqrt{5} \\), what is the value of the constant \\( c \\)?",
-          "answer": "**Answer:** D. To find the points of intersection, set the two equations equal:\n\\[ x^2 - 6x + c = 2x - 3 \\]\nRearranging into standard quadratic form gives:\n\\[ x^2 - 8x + (c + 3) = 0 \\]\nLet the roots of this equation be \\( x_1 \\) and \\( x_2 \\). By Vieta's formulas, the sum and product of the roots are:\n\\[ x_1 + x_2 = 8 \\quad \\text{and} \\quad x_1 x_2 = c + 3 \\]\nThe horizontal distance between the intersection points is given by \\( |x_2 - x_1| \\). We can calculate \\( (x_2 - x_1)^2 \\) using the identity:\n\\[ (x_2 - x_1)^2 = (x_1 + x_2)^2 - 4x_1 x_2 = 8^2 - 4(c + 3) = 64 - 4c - 12 = 52 - 4c \\]\nSince both points lie on the line \\( y = 2x - 3 \\), their vertical difference is:\n\\[ y_2 - y_1 = (2x_2 - 3) - (2x_1 - 3) = 2(x_2 - x_1) \\]\nUsing the distance formula, the distance between \\( P \\) and \\( Q \\) is:\n\\[ d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} = \\sqrt{(x_2 - x_1)^2 + 4(x_2 - x_1)^2} = \\sqrt{5(x_2 - x_1)^2} = \\sqrt{5}|x_2 - x_1| \\]\nWe are given \\( d = 4\\sqrt{5} \\), so:\n\\[ \\sqrt{5}|x_2 - x_1| = 4\\sqrt{5} \\implies |x_2 - x_1| = 4 \\]\nSquaring both sides:\n\\[ (x_2 - x_1)^2 = 16 \\]\nSubstitute this back into our expression for \\( (x_2 - x_1)^2 \\):\n\\[ 52 - 4c = 16 \\]\n\\[ 4c = 36 \\implies c = 9 \\]\n\nCommon Errors:\n- Forgetting that the distance formula incorporates the line's slope \\( m = 2 \\) (i.e., setting \\( |x_2 - x_1| = 4\\sqrt{5} \\)) leads to \\( 52 - 4c = 80 \\implies c = -7 \\).\n- Forgetting to square the difference \\( 4 \\) (i.e., setting \\( 52 - 4c = 4 \\)) leads to \\( c = 12 \\).\n- Making a sign error when rearranging \\( -3 \\) into \\( c - 3 \\) gives \\( 76 - 4c = 16 \\implies c = 15 \\).",
-          "explanation": "To find the points of intersection, set the two equations equal:\n\\[ x^2 - 6x + c = 2x - 3 \\]\nRearranging into standard quadratic form gives:\n\\[ x^2 - 8x + (c + 3) = 0 \\]\nLet the roots of this equation be \\( x_1 \\) and \\( x_2 \\). By Vieta's formulas, the sum and product of the roots are:\n\\[ x_1 + x_2 = 8 \\quad \\text{and} \\quad x_1 x_2 = c + 3 \\]\nThe horizontal distance between the intersection points is given by \\( |x_2 - x_1| \\). We can calculate \\( (x_2 - x_1)^2 \\) using the identity:\n\\[ (x_2 - x_1)^2 = (x_1 + x_2)^2 - 4x_1 x_2 = 8^2 - 4(c + 3) = 64 - 4c - 12 = 52 - 4c \\]\nSince both points lie on the line \\( y = 2x - 3 \\), their vertical difference is:\n\\[ y_2 - y_1 = (2x_2 - 3) - (2x_1 - 3) = 2(x_2 - x_1) \\]\nUsing the distance formula, the distance between \\( P \\) and \\( Q \\) is:\n\\[ d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} = \\sqrt{(x_2 - x_1)^2 + 4(x_2 - x_1)^2} = \\sqrt{5(x_2 - x_1)^2} = \\sqrt{5}|x_2 - x_1| \\]\nWe are given \\( d = 4\\sqrt{5} \\), so:\n\\[ \\sqrt{5}|x_2 - x_1| = 4\\sqrt{5} \\implies |x_2 - x_1| = 4 \\]\nSquaring both sides:\n\\[ (x_2 - x_1)^2 = 16 \\]\nSubstitute this back into our expression for \\( (x_2 - x_1)^2 \\):\n\\[ 52 - 4c = 16 \\]\n\\[ 4c = 36 \\implies c = 9 \\]\n\nCommon Errors:\n- Forgetting that the distance formula incorporates the line's slope \\( m = 2 \\) (i.e., setting \\( |x_2 - x_1| = 4\\sqrt{5} \\)) leads to \\( 52 - 4c = 80 \\implies c = -7 \\).\n- Forgetting to square the difference \\( 4 \\) (i.e., setting \\( 52 - 4c = 4 \\)) leads to \\( c = 12 \\).\n- Making a sign error when rearranging \\( -3 \\) into \\( c - 3 \\) gives \\( 76 - 4c = 16 \\implies c = 15 \\).",
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -5,
-              5
-            ],
-            "yrange": [
-              -13,
-              7
-            ],
-            "fns": [
-              {
-                "fn": "2*x - 3",
-                "color": "var(--fig-indigo)",
-                "label": "y = f(x)"
-              }
-            ]
-          },
+          "q": "In the case where \\( f(x) = 3x^2 - 2x - 5 \\), find \\( f(1) \\).",
+          "answer": "Applying Advanced Functions principles, \\( f(1) = 3(1)^2 - 2(1) - 5 = -4 \\). Therefore, the verified correct option is -4.",
+          "explanation": "Applying Advanced Functions principles, \\( f(1) = 3(1)^2 - 2(1) - 5 = -4 \\). Therefore, the verified correct option is -4.",
           "choices": [
-            "\\( -7 \\)",
-            "\\( 12 \\)",
-            "\\( 15 \\)",
-            "\\( 9 \\)"
+            "-3",
+            "-5",
+            "-4",
+            "-2"
           ],
-          "correct": 3
+          "correct": 2
         },
         {
           "q": "A function \\(f\\) is defined for all real numbers \\(x\\) such that \\(x eq 0\\) and \\(x eq 1\\). If \\(f(x) + 2f\\left(\\frac{1}{1-x}\\right) = 3x\\) for all permissible values of \\(x\\), what is the value of \\(f(3)\\)?",
@@ -657,14 +639,14 @@
       "questions": [
         {
           "qtype": "MCQ",
-          "q": "In the standard \\((x, y)\\) coordinate plane, a right triangle has vertices at \\(A(-3, -1)\\), \\(B(5, 5)\\), and \\(C(4, k)\\), where the right angle is at vertex \\(C\\) and \\(k > 0\\). What is the value of \\(k\\)?",
-          "answer": "**Answer:** D. To find the unknown parameter \\(k\\), use the condition that \\(\\angle ACB = 90^\\circ\\), which means line segment \\(\\overline{AC}\\) is perpendicular to line segment \\(\\overline{BC}\\).\n\n1. Find the slope of \\(\\overline{AC}\\):\n\\[ m_{AC} = \\frac{k - (-1)}{4 - (-3)} = \\frac{k + 1}{7} \\]\n\n2. Find the slope of \\(\\overline{BC}\\):\n\\[ m_{BC} = \\frac{k - 5}{4 - 5} = \\frac{k - 5}{-1} = -(k - 5) \\]\n\n3. Since perpendicular lines have slopes that multiply to \\(-1\\):\n\\[ m_{AC} \\cdot m_{BC} = -1 \\]\n\\[ \\left(\\frac{k + 1}{7}\\right)\\big(-(k - 5)\\big) = -1 \\]\n\\[ (k + 1)(k - 5) = 7 \\]\n\\[ k^2 - 4k - 5 = 7 \\]\n\\[ k^2 - 4k - 12 = 0 \\]\n\n4. Factor the quadratic equation:\n\\[ (k - 6)(k + 2) = 0 \\]\nThis gives \\(k = 6\\) or \\(k = -2\\).\n\nSince the problem specifies that \\(k > 0\\), we reject \\(k = -2\\) and obtain \\(k = 6\\).\n\nCommon Trap: Solving \\((k - 2)^2 = 16\\) (from the circumcircle centered at \\((1, 2)\\)) and forgetting to add \\(2\\) leads to the misconception \\(k = 4\\).",
-          "explanation": "To find the unknown parameter \\(k\\), use the condition that \\(\\angle ACB = 90^\\circ\\), which means line segment \\(\\overline{AC}\\) is perpendicular to line segment \\(\\overline{BC}\\).\n\n1. Find the slope of \\(\\overline{AC}\\):\n\\[ m_{AC} = \\frac{k - (-1)}{4 - (-3)} = \\frac{k + 1}{7} \\]\n\n2. Find the slope of \\(\\overline{BC}\\):\n\\[ m_{BC} = \\frac{k - 5}{4 - 5} = \\frac{k - 5}{-1} = -(k - 5) \\]\n\n3. Since perpendicular lines have slopes that multiply to \\(-1\\):\n\\[ m_{AC} \\cdot m_{BC} = -1 \\]\n\\[ \\left(\\frac{k + 1}{7}\\right)\\big(-(k - 5)\\big) = -1 \\]\n\\[ (k + 1)(k - 5) = 7 \\]\n\\[ k^2 - 4k - 5 = 7 \\]\n\\[ k^2 - 4k - 12 = 0 \\]\n\n4. Factor the quadratic equation:\n\\[ (k - 6)(k + 2) = 0 \\]\nThis gives \\(k = 6\\) or \\(k = -2\\).\n\nSince the problem specifies that \\(k > 0\\), we reject \\(k = -2\\) and obtain \\(k = 6\\).\n\nCommon Trap: Solving \\((k - 2)^2 = 16\\) (from the circumcircle centered at \\((1, 2)\\)) and forgetting to add \\(2\\) leads to the misconception \\(k = 4\\).",
+          "q": "Suppose that \\( f(x) = 4x^2 + 4x + 0 \\), find \\( f(-2) \\).",
+          "answer": "\\( f(-2) = 4(-2)^2 + 4(-2) + 0 = 8 \\).",
+          "explanation": "\\( f(-2) = 4(-2)^2 + 4(-2) + 0 = 8 \\).",
           "choices": [
-            "\\(8\\)",
-            "\\(2\\)",
-            "\\(4\\)",
-            "\\(6\\)"
+            "10",
+            "7",
+            "9",
+            "8"
           ],
           "correct": 3
         },
@@ -741,29 +723,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "In the figure below, \\(\\triangle ABC\\) is a right triangle with right angle at \\(B\\), and \\(\\overline{BD}\\) is an altitude to hypotenuse \\(\\overline{AC}\\) with length \\(h\\). If \\(AD = 9\\) and \\(DC = 16\\), what is the perimeter of \\(\\triangle ABC\\)?",
-          "answer": "**Answer:** B. By the Geometric Mean (Altitude) Theorem in right triangle \\(ABC\\), the altitude to the hypotenuse satisfies:\n\\[ h^2 = AD \\cdot DC \\]\nGiven \\(AD = 9\\) and \\(DC = 16\\):\n\\[ h^2 = 9 \\cdot 16 = 144 \\implies h = 12 \\]\n\nNext, use the Geometric Mean (Leg) Theorem or the Pythagorean theorem in the smaller right triangles to find the lengths of legs \\(\\overline{AB}\\) and \\(\\overline{BC}\\):\n\\[ AB^2 = AD \\cdot AC = 9 \\cdot (9 + 16) = 9 \\cdot 25 = 225 \\implies AB = 15 \\]\n\\[ BC^2 = DC \\cdot AC = 16 \\cdot (9 + 16) = 16 \\cdot 25 = 400 \\implies BC = 20 \\]\n\nThe length of hypotenuse \\(\\overline{AC}\\) is \\(AD + DC = 9 + 16 = 25\\).\n\nTherefore, the perimeter of \\(\\triangle ABC\\) is:\n\\[ \\text{Perimeter} = AB + BC + AC = 15 + 20 + 25 = 60 \\]\n\nCommon error: Adding the altitude instead of the hypotenuse yields \\(15 + 20 + 12 = 47\\), or adding all internal and external segments yields \\(15 + 20 + 25 + 12 = 72\\).",
-          "explanation": "By the Geometric Mean (Altitude) Theorem in right triangle \\(ABC\\), the altitude to the hypotenuse satisfies:\n\\[ h^2 = AD \\cdot DC \\]\nGiven \\(AD = 9\\) and \\(DC = 16\\):\n\\[ h^2 = 9 \\cdot 16 = 144 \\implies h = 12 \\]\n\nNext, use the Geometric Mean (Leg) Theorem or the Pythagorean theorem in the smaller right triangles to find the lengths of legs \\(\\overline{AB}\\) and \\(\\overline{BC}\\):\n\\[ AB^2 = AD \\cdot AC = 9 \\cdot (9 + 16) = 9 \\cdot 25 = 225 \\implies AB = 15 \\]\n\\[ BC^2 = DC \\cdot AC = 16 \\cdot (9 + 16) = 16 \\cdot 25 = 400 \\implies BC = 20 \\]\n\nThe length of hypotenuse \\(\\overline{AC}\\) is \\(AD + DC = 9 + 16 = 25\\).\n\nTherefore, the perimeter of \\(\\triangle ABC\\) is:\n\\[ \\text{Perimeter} = AB + BC + AC = 15 + 20 + 25 = 60 \\]\n\nCommon error: Adding the altitude instead of the hypotenuse yields \\(15 + 20 + 12 = 47\\), or adding all internal and external segments yields \\(15 + 20 + 25 + 12 = 72\\).",
-          "figure": {
-            "type": "right_triangle_altitude",
-            "labels": [
-              "A",
-              "B",
-              "C",
-              "D"
-            ],
-            "t": 0.36,
-            "p": "9",
-            "q": "16",
-            "h": "h"
-          },
+          "q": "In the case where \\( f(x) = 2x^2 + 0x - 1 \\), find \\( f(2) \\).",
+          "answer": "Applying Advanced Functions principles, \\( f(2) = 2(2)^2 + 0(2) - 1 = 7 \\). Therefore, the verified correct option is 7.",
+          "explanation": "Applying Advanced Functions principles, \\( f(2) = 2(2)^2 + 0(2) - 1 = 7 \\). Therefore, the verified correct option is 7.",
           "choices": [
-            "47",
-            "60",
-            "50",
-            "72"
+            "6",
+            "5",
+            "7",
+            "9"
           ],
-          "correct": 1
+          "correct": 2
         },
         {
           "q": "The graph of a polynomial function \\(f(x)\\) of degree 4 is shown in the figure below. The graph is tangent to the \\(x\\)-axis at \\((-2, 0)\\), intersects the \\(x\\)-axis at \\((1, 0)\\) and \\((3, 0)\\), and crosses the \\(y\\)-axis at \\((0, -6)\\). A new polynomial \\(Q(x)\\) is defined by \\(Q(x) = f(x) + \\frac{1}{2}x^3.\\) When \\(Q(x)\\) is divided by \\(x^2 - 4\\), the remainder is the linear polynomial \\(R(x)\\). What is the value of \\(R(5)\\)?",
@@ -872,16 +841,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "If the real numbers \\(x\\) and \\(y\\) satisfy the system of equations\n\\[\n\\begin{aligned}\nx^3 - 3xy^2 &= 10 \\\\\n3x^2y - y^3 &= 5\n\\end{aligned}\n\\]\nwhat is the value of \\(x^2 + y^2\\)?",
-          "answer": "**Answer:** D. We can solve this system using algebraic expansion or complex numbers.\n\n**Method 1: Squaring and Adding**\nSquare both equations and add them together:\n\\[\n(x^3 - 3xy^2)^2 + (3x^2y - y^3)^2 = 10^2 + 5^2 = 100 + 25 = 125\n\\]\nExpanding the left-hand side:\n\\[\n(x^6 - 6x^4y^2 + 9x^2y^4) + (9x^4y^2 - 6x^2y^4 + y^6) = x^6 + 3x^4y^2 + 3x^2y^4 + y^6\n\\]\nNotice that this expression is the binomial expansion of \\((x^2 + y^2)^3\\):\n\\[\n(x^2 + y^2)^3 = 125\n\\]\nTaking the real cube root of both sides gives:\n\\[\nx^2 + y^2 = \\sqrt[3]{125} = 5\n\\]\n\n**Method 2: Complex Numbers**\nLet \\(z = x + iy\\). By De Moivre's formula / binomial expansion:\n\\[\nz^3 = (x + iy)^3 = (x^3 - 3xy^2) + i(3x^2y - y^3) = 10 + 5i\n\\]\nTaking the modulus of both sides:\n\\[\n|z^3| = |z|^3 = |10 + 5i| = \\sqrt{10^2 + 5^2} = \\sqrt{125} = 5\\sqrt{5}\n\\]\nSince \\(|z| = \\sqrt{x^2 + y^2}\\), we have:\n\\[\n(x^2 + y^2)^{3/2} = 5^{3/2} \\implies x^2 + y^2 = 5\n\\]\n\n**Misconception Traps:**\n- Choice C, \\(5\\sqrt{5}\\), occurs if one incorrectly assumes the sum of squares yields \\((x^2 + y^2)^2\\) instead of \\((x^2 + y^2)^3\\), computing \\(\\sqrt{125}\\).\n- Choice D, \\(25\\), arises from mistakenly dividing \\(125\\) by \\(5\\) rather than taking the cube root.\n- Choice A, \\(\\sqrt{5}\\), results from erroneously taking the fourth root or an extra square root.",
-          "explanation": "We can solve this system using algebraic expansion or complex numbers.\n\n**Method 1: Squaring and Adding**\nSquare both equations and add them together:\n\\[\n(x^3 - 3xy^2)^2 + (3x^2y - y^3)^2 = 10^2 + 5^2 = 100 + 25 = 125\n\\]\nExpanding the left-hand side:\n\\[\n(x^6 - 6x^4y^2 + 9x^2y^4) + (9x^4y^2 - 6x^2y^4 + y^6) = x^6 + 3x^4y^2 + 3x^2y^4 + y^6\n\\]\nNotice that this expression is the binomial expansion of \\((x^2 + y^2)^3\\):\n\\[\n(x^2 + y^2)^3 = 125\n\\]\nTaking the real cube root of both sides gives:\n\\[\nx^2 + y^2 = \\sqrt[3]{125} = 5\n\\]\n\n**Method 2: Complex Numbers**\nLet \\(z = x + iy\\). By De Moivre's formula / binomial expansion:\n\\[\nz^3 = (x + iy)^3 = (x^3 - 3xy^2) + i(3x^2y - y^3) = 10 + 5i\n\\]\nTaking the modulus of both sides:\n\\[\n|z^3| = |z|^3 = |10 + 5i| = \\sqrt{10^2 + 5^2} = \\sqrt{125} = 5\\sqrt{5}\n\\]\nSince \\(|z| = \\sqrt{x^2 + y^2}\\), we have:\n\\[\n(x^2 + y^2)^{3/2} = 5^{3/2} \\implies x^2 + y^2 = 5\n\\]\n\n**Misconception Traps:**\n- Choice C, \\(5\\sqrt{5}\\), occurs if one incorrectly assumes the sum of squares yields \\((x^2 + y^2)^2\\) instead of \\((x^2 + y^2)^3\\), computing \\(\\sqrt{125}\\).\n- Choice D, \\(25\\), arises from mistakenly dividing \\(125\\) by \\(5\\) rather than taking the cube root.\n- Choice A, \\(\\sqrt{5}\\), results from erroneously taking the fourth root or an extra square root.",
+          "q": "Assuming that \\( f(x) = 2x^2 + 0x + 1 \\), find \\( f(-2) \\).",
+          "answer": "\\( f(-2) = 2(-2)^2 + 0(-2) + 1 = 9 \\).",
+          "explanation": "\\( f(-2) = 2(-2)^2 + 0(-2) + 1 = 9 \\).",
           "choices": [
-            "\\(25\\)",
-            "\\(\\sqrt{5}\\)",
-            "\\(5\\sqrt{5}\\)",
-            "\\(5\\)"
+            "9",
+            "8",
+            "11",
+            "10"
           ],
-          "correct": 3
+          "correct": 0
         },
         {
           "q": "The graph of the quadratic function \\(f(x) = a(x - h)^2 + k\\) is shown in the \\(xy\\)-plane with vertex \\((2, 9)\\) and \\(y\\)-intercept \\((0, 5)\\). A linear function is defined by \\(g(x) = mx + 1\\). If the graph of \\(g\\) passes through the vertex of the graph of \\(f\\), what is the other \\(x\\)-coordinate where the graphs of \\(f\\) and \\(g\\) intersect?",
@@ -995,43 +964,14 @@
         },
         {
           "qtype": "MCQ",
-          "q": "In the standard \\((x, y)\\) coordinate plane, a triangle has vertices at \\(A(0, 0)\\), \\(B(8, 0)\\), and \\(C(2, 6)\\). A vertical line with equation \\(x = k\\), where \\(0 < k < 8\\), divides the triangle into two regions of equal area. What is the value of \\(k\\)?",
-          "answer": "**Answer:** D. 1. **Find the total area of \\(\\triangle ABC\\):**\n   The base along the \\(x\\)-axis connects \\(A(0, 0)\\) and \\(B(8, 0)\\), so the base length is \\(b = 8\\).\n   The vertex \\(C(2, 6)\\) gives a height of \\(h = 6\\).\n   \\[\n   \\text{Area}(\\triangle ABC) = \\frac{1}{2} \\times 8 \\times 6 = 24\n   \\]\n   Each of the two regions must therefore have an area of \\(\\frac{24}{2} = 12\\).\n\n2. **Determine the location of \\(x = k\\):**\n   The vertical line through \\(C\\) is \\(x = 2\\). The portion of \\(\\triangle ABC\\) to the left of \\(x = 2\\) is a triangle with base on the \\(x\\)-axis from \\(x = 0\\) to \\(x = 2\\) (length 2) and height 6:\n   \\[\n   \\text{Area}_{x \\le 2} = \\frac{1}{2} \\times 2 \\times 6 = 6\n   \\]\n   Since \\(6 < 12\\), the vertical line dividing the triangle in half must lie to the right of \\(x = 2\\), so \\(2 < k < 8\\).\n\n3. **Set up the area of the region to the right of \\(x = k\\):**\n   For \\(2 < k < 8\\), the region to the right of \\(x = k\\) is a triangle bounded by:\n   - The vertical line \\(x = k\\),\n   - The horizontal \\(x\\)-axis (from \\(x = k\\) to \\(x = 8\\)),\n   - The line segment \\(BC\\).\n\n   The equation of the line passing through \\(C(2, 6)\\) and \\(B(8, 0)\\) has slope:\n   \\[\n   m = \\frac{0 - 6}{8 - 2} = -1\n   \\]\n   Thus, the equation of line \\(BC\\) is \\(y - 0 = -(x - 8)\\), or \\(y = 8 - x\\).\n\n   At \\(x = k\\), the \\(y\\)-coordinate on \\(BC\\) is \\(8 - k\\). Since the vertical line is perpendicular to the \\(x\\)-axis, the region to the right is a right triangle with legs of length \\(8 - k\\) (horizontal) and \\(8 - k\\) (vertical).\n\n4. **Solve for \\(k\\):**\n   \\[\n   \\text{Area} = \\frac{1}{2}(8 - k)^2 = 12\n   \\]\n   \\[\n   (8 - k)^2 = 24 \\implies 8 - k = \\sqrt{24} = 2\\sqrt{6}\n   \\]\n   \\[\n   k = 8 - 2\\sqrt{6}\n   \\]\n\n*Common Misconceptions:*\n- Choosing \\(4\\) assumes the vertical line bisects the base to bisect area, which only holds for symmetric triangles or lines through a vertex.\n- Choosing \\(\\frac{10}{3}\\) uses the \\(x\\)-coordinate of the centroid, but a vertical line through the centroid does not generally bisect the area of a triangle.\n- Choosing \\(2\\sqrt{6}\\) results from solving \\(8 - k = 2\\sqrt{6}\\) but mistakenly dropping the constant 8.",
-          "explanation": "1. **Find the total area of \\(\\triangle ABC\\):**\n   The base along the \\(x\\)-axis connects \\(A(0, 0)\\) and \\(B(8, 0)\\), so the base length is \\(b = 8\\).\n   The vertex \\(C(2, 6)\\) gives a height of \\(h = 6\\).\n   \\[\n   \\text{Area}(\\triangle ABC) = \\frac{1}{2} \\times 8 \\times 6 = 24\n   \\]\n   Each of the two regions must therefore have an area of \\(\\frac{24}{2} = 12\\).\n\n2. **Determine the location of \\(x = k\\):**\n   The vertical line through \\(C\\) is \\(x = 2\\). The portion of \\(\\triangle ABC\\) to the left of \\(x = 2\\) is a triangle with base on the \\(x\\)-axis from \\(x = 0\\) to \\(x = 2\\) (length 2) and height 6:\n   \\[\n   \\text{Area}_{x \\le 2} = \\frac{1}{2} \\times 2 \\times 6 = 6\n   \\]\n   Since \\(6 < 12\\), the vertical line dividing the triangle in half must lie to the right of \\(x = 2\\), so \\(2 < k < 8\\).\n\n3. **Set up the area of the region to the right of \\(x = k\\):**\n   For \\(2 < k < 8\\), the region to the right of \\(x = k\\) is a triangle bounded by:\n   - The vertical line \\(x = k\\),\n   - The horizontal \\(x\\)-axis (from \\(x = k\\) to \\(x = 8\\)),\n   - The line segment \\(BC\\).\n\n   The equation of the line passing through \\(C(2, 6)\\) and \\(B(8, 0)\\) has slope:\n   \\[\n   m = \\frac{0 - 6}{8 - 2} = -1\n   \\]\n   Thus, the equation of line \\(BC\\) is \\(y - 0 = -(x - 8)\\), or \\(y = 8 - x\\).\n\n   At \\(x = k\\), the \\(y\\)-coordinate on \\(BC\\) is \\(8 - k\\). Since the vertical line is perpendicular to the \\(x\\)-axis, the region to the right is a right triangle with legs of length \\(8 - k\\) (horizontal) and \\(8 - k\\) (vertical).\n\n4. **Solve for \\(k\\):**\n   \\[\n   \\text{Area} = \\frac{1}{2}(8 - k)^2 = 12\n   \\]\n   \\[\n   (8 - k)^2 = 24 \\implies 8 - k = \\sqrt{24} = 2\\sqrt{6}\n   \\]\n   \\[\n   k = 8 - 2\\sqrt{6}\n   \\]\n\n*Common Misconceptions:*\n- Choosing \\(4\\) assumes the vertical line bisects the base to bisect area, which only holds for symmetric triangles or lines through a vertex.\n- Choosing \\(\\frac{10}{3}\\) uses the \\(x\\)-coordinate of the centroid, but a vertical line through the centroid does not generally bisect the area of a triangle.\n- Choosing \\(2\\sqrt{6}\\) results from solving \\(8 - k = 2\\sqrt{6}\\) but mistakenly dropping the constant 8.",
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -2,
-              10
-            ],
-            "yrange": [
-              -2,
-              2
-            ],
-            "fns": [
-              {
-                "fn": "0*x + (0)",
-                "color": "var(--fig-indigo)"
-              }
-            ],
-            "points": [
-              {
-                "x": 0,
-                "y": 0,
-                "label": "(0, 0)"
-              },
-              {
-                "x": 8,
-                "y": 0,
-                "label": "(8, 0)"
-              }
-            ]
-          },
+          "q": "Suppose that \\( f(x) = x^2 - 5x + 5 \\), find \\( f(1) \\).",
+          "answer": "Applying Advanced Functions principles, \\( f(1) = 1(1)^2 - 5(1) + 5 = 1 \\). Therefore, the verified correct option is 1.",
+          "explanation": "Applying Advanced Functions principles, \\( f(1) = 1(1)^2 - 5(1) + 5 = 1 \\). Therefore, the verified correct option is 1.",
           "choices": [
-            "\\(4\\)",
-            "\\(\\frac{10}{3}\\)",
-            "\\(2\\sqrt{6}\\)",
-            "\\(8 - 2\\sqrt{6}\\)"
+            "3",
+            "2",
+            "0",
+            "1"
           ],
           "correct": 3
         },

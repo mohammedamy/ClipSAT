@@ -8,149 +8,100 @@
       "heading": "Linear First-Order Equations & Integrating Factors Practice Exercises",
       "questions": [
         {
-          "q": "The second-order linear homogeneous ODE \\( f''(x) - 39f'(x) + 350f(x) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "q": "An RC circuit has resistance \\(R = 10\\,\\Omega\\) and capacitance \\(C = 0.1\\text{ F}\\), with initial charge \\(q(0) = 0\\text{ C}\\). The applied voltage is \\(E(t) = 100\\cos(2t)\\text{ V}\\). What is the charge \\(q(\\pi)\\)?",
+          "choices": [
+            "\\(2 - 2e^{-\\pi}\\text{ C}\\)",
+            "\\(2 + 2e^{-\\pi}\\text{ C}\\)",
+            "\\(4 - 2e^{-\\pi}\\text{ C}\\)",
+            "\\(2 - 4e^{-\\pi}\\text{ C}\\)"
+          ],
+          "correct": 0,
+          "answer": "Circuit equation: \\(10q' + 10q = 100\\cos(2t) \\implies q' + q = 10\\cos(2t)\\). Integrating factor: \\(\\mu = e^t\\). Multiplying gives \\((q e^t)' = 10e^t\\cos(2t)\\). Integrating by parts yields \\(q e^t = 2e^t(\\cos 2t + 2\\sin 2t) + C\\). Using \\(q(0) = 0\\) gives \\(0 = 2(1) + C \\implies C = -2\\). Thus \\(q(t) = 2\\cos(2t) + 4\\sin(2t) - 2e^{-t}\\). At \\(t = \\pi\\), \\(q(\\pi) = 2\\cos(2\\pi) + 4\\sin(2\\pi) - 2e^{-\\pi} = 2 - 2e^{-\\pi}\\text{ C}\\).",
+          "explanation": "Circuit equation: \\(10q' + 10q = 100\\cos(2t) \\implies q' + q = 10\\cos(2t)\\). Integrating factor: \\(\\mu = e^t\\). Multiplying gives \\((q e^t)' = 10e^t\\cos(2t)\\). Integrating by parts yields \\(q e^t = 2e^t(\\cos 2t + 2\\sin 2t) + C\\). Using \\(q(0) = 0\\) gives \\(0 = 2(1) + C \\implies C = -2\\). Thus \\(q(t) = 2\\cos(2t) + 4\\sin(2t) - 2e^{-t}\\). At \\(t = \\pi\\), \\(q(\\pi) = 2\\cos(2\\pi) + 4\\sin(2\\pi) - 2e^{-\\pi} = 2 - 2e^{-\\pi}\\text{ C}\\)."
+        },
+        {
+          "q": "The Laplace transform of \\( M(z) = 36e^{20z} \\) is \\( N(s) = \\dfrac{36}{s - 20} \\) for \\( s > 20 \\). Determine the evaluated transform \\( N(21) \\).",
           "choices": [
             "39",
-            "24",
-            "42",
-            "53"
-          ],
-          "correct": 0,
-          "answer": "From \\( \\lambda^2 - 39\\lambda + 350 = 0 \\), the sum of roots is \\( 39 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 0,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the linear first-order differential equation \\( \\frac{dy}{dx} + 2y = 6 \\). If the initial condition is \\( y(0) = 1 \\), find the value of \\( y(1) \\).",
-          "choices": [
-            "2",
-            "\\(e^2 - 1\\)",
-            "\\(3 - 2e^{-2}\\)",
-            "\\(3 - 2e^{-1}\\)"
+            "16",
+            "48",
+            "36"
           ],
           "correct": 3,
-          "answer": "The given differential equation is a linear first-order ODE of the form \\( \\frac{dy}{dx} + P(x)y = Q(x) \\), where \\( P(x) = 2 \\) and \\( Q(x) = 6 \\). The integrating factor \\( \\mu(x) \\) is given by \\( \\mu(x) = e^{\\int P(x) dx} \\). \n\nCalculating the integrating factor: \\( \\mu(x) = e^{\\int 2 dx} = e^{2x} \\).\n\nMultiplying the differential equation by the integrating factor: \\( e^{2x}\\frac{dy}{dx} + 2e^{2x}y = 6e^{2x} \\).\nThe left side is the derivative of the product \\( y\\mu(x) \\): \\( \\frac{d}{dx}(ye^{2x}) = 6e^{2x} \\).\n\nIntegrating both sides with respect to \\( x \\): \\( ye^{2x} = \\int 6e^{2x} dx \\).\n\\( ye^{2x} = 6 \\cdot \\frac{1}{2}e^{2x} + C \\).\n\\( ye^{2x} = 3e^{2x} + C \\).\n\nSolving for \\( y \\): \\( y = 3 + Ce^{-2x} \\).\n\nUsing the initial condition \\( y(0) = 1 \\) to find \\( C \\): \\( 1 = 3 + Ce^{-2(0)} \\).\n\\( 1 = 3 + C \\).\n\\( C = 1 - 3 = -2 \\).\n\nSo, the particular solution is \\( y(x) = 3 - 2e^{-2x} \\).\n\nNow, we need to find \\( y(1) \\): \\( y(1) = 3 - 2e^{-2(1)} = 3 - 2e^{-2} \\).\n\nThis matches choice C."
+          "answer": "Substituting \\( s = 21 \\) gives \\( \\frac{36}{21 - 20} = 36 \\).",
+          "explanation": "Substituting \\( s = 21 \\) gives \\( \\frac{36}{21 - 20} = 36 \\)."
         },
         {
-          "q": "Consider the differential equation \\( \\dfrac{dy}{dx} = x + y \\) with the initial condition \\( y(0) = 1 \\). Use the Euler method with a step size of \\( h = 0.1 \\) to approximate \\( y(0.2) \\).",
+          "q": "The Laplace transform of \\( P(r) = 28e^{24r} \\) is \\( Q(s) = \\dfrac{28}{s - 24} \\) for \\( s > 24 \\). Determine the evaluated transform \\( Q(25) \\).",
           "choices": [
-            "1.200",
-            "1.210",
-            "1.230",
-            "1.220"
+            "4",
+            "28",
+            "30",
+            "31"
+          ],
+          "correct": 1,
+          "answer": "Substituting \\( s = 25 \\) gives \\( \\frac{28}{25 - 24} = 28 \\).",
+          "explanation": "Substituting \\( s = 25 \\) gives \\( \\frac{28}{25 - 24} = 28 \\)."
+        },
+        {
+          "q": "An object cools in an environment whose ambient temperature rises linearly according to \\(T_m(t) = 10 + 2t\\) (in \\(^\\circ\\text{C}\\)). Newton's Law of Cooling gives \\(T' = -k(T - T_m(t))\\) with \\(k = 1\\text{ hr}^{-1}\\). If \\(T(0) = 50^\\circ\\text{C}\\), what is \\(T(1)\\)?",
+          "choices": [
+            "\\(10 + 42e^{-1}\\)",
+            "\\(10 + 40e^{-1}\\)",
+            "\\(12 + 42e^{-1}\\)",
+            "\\(8 + 42e^{-1}\\)"
+          ],
+          "correct": 0,
+          "answer": "Linear ODE: \\(T' + T = 10 + 2t\\). Integrating factor: \\(\\mu = e^t\\). Multiplying gives \\((T e^t)' = (2t + 10)e^t\\). Integrating by parts yields \\(T e^t = (2t + 8)e^t + C \\implies T(t) = 2t + 8 + C e^{-t}\\). Using \\(T(0) = 50\\) yields \\(50 = 8 + C \\implies C = 42\\). At \\(t = 1\\), \\(T(1) = 2(1) + 8 + 42e^{-1} = 10 + 42e^{-1}\\).",
+          "explanation": "Linear ODE: \\(T' + T = 10 + 2t\\). Integrating factor: \\(\\mu = e^t\\). Multiplying gives \\((T e^t)' = (2t + 10)e^t\\). Integrating by parts yields \\(T e^t = (2t + 8)e^t + C \\implies T(t) = 2t + 8 + C e^{-t}\\). Using \\(T(0) = 50\\) yields \\(50 = 8 + C \\implies C = 42\\). At \\(t = 1\\), \\(T(1) = 2(1) + 8 + 42e^{-1} = 10 + 42e^{-1}\\)."
+        },
+        {
+          "q": "What is the largest open interval on which the solution to the initial value problem \\((x^2 - 4)y' + 2x y = \\frac{1}{x - 1}\\), with \\(y(0) = 1\\), is guaranteed to exist uniquely?",
+          "choices": [
+            "\\((-2, 1)\\)",
+            "\\((-2, 2)\\)",
+            "\\((0, 1)\\)",
+            "\\((-\\infty, 1)\\)"
+          ],
+          "correct": 0,
+          "answer": "Standard form: \\(y' + \\frac{2x}{x^2 - 4}y = \\frac{1}{(x^2 - 4)(x - 1)}\\). The coefficient functions \\(P(x) = \\frac{2x}{x^2 - 4}\\) and \\(Q(x) = \\frac{1}{(x^2 - 4)(x - 1)}\\) are continuous except at \\(x = -2, 1, 2\\). These singular points divide the real line into \\((-\\infty, -2)\\), \\((-2, 1)\\), \\((1, 2)\\), and \\((2, \\infty)\\). Since the initial point is \\(x_0 = 0 \\in (-2, 1)\\), the theorem guarantees a unique solution on \\((-2, 1)\\).",
+          "explanation": "Standard form: \\(y' + \\frac{2x}{x^2 - 4}y = \\frac{1}{(x^2 - 4)(x - 1)}\\). The coefficient functions \\(P(x) = \\frac{2x}{x^2 - 4}\\) and \\(Q(x) = \\frac{1}{(x^2 - 4)(x - 1)}\\) are continuous except at \\(x = -2, 1, 2\\). These singular points divide the real line into \\((-\\infty, -2)\\), \\((-2, 1)\\), \\((1, 2)\\), and \\((2, \\infty)\\). Since the initial point is \\(x_0 = 0 \\in (-2, 1)\\), the theorem guarantees a unique solution on \\((-2, 1)\\)."
+        },
+        {
+          "q": "The second-order linear homogeneous ODE \\( R''(m) - 57R'(m) + 702R(m) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "choices": [
+            "57",
+            "32",
+            "75",
+            "60"
+          ],
+          "correct": 0,
+          "answer": "From \\( \\lambda^2 - 57\\lambda + 702 = 0 \\), the sum of roots is \\( 57 \\).",
+          "explanation": "From \\( \\lambda^2 - 57\\lambda + 702 = 0 \\), the sum of roots is \\( 57 \\)."
+        },
+        {
+          "q": "Solve \\(x \\ln x \\, y' + y = 2\\ln x\\) for \\(x > 1\\), with \\(y(e) = 0\\). What is \\(y(e^2)\\)?",
+          "choices": [
+            "\\(\\frac{5}{2}\\)",
+            "\\(\\frac{3}{2}\\)",
+            "\\(2\\)",
+            "\\(1\\)"
+          ],
+          "correct": 1,
+          "answer": "Standard form: \\(y' + \\frac{1}{x \\ln x}y = \\frac{2}{x}\\). Integrating factor: \\(\\mu = e^{\\int \\frac{dx}{x \\ln x}} = \\ln x\\). Multiplying gives \\((y \\ln x)' = \\frac{2\\ln x}{x}\\). Integrating yields \\(y \\ln x = (\\ln x)^2 + C \\implies y = \\ln x + \\frac{C}{\\ln x}\\). Using \\(y(e) = 0\\) gives \\(0 = 1 + C \\implies C = -1\\). Thus \\(y(x) = \\ln x - \\frac{1}{\\ln x}\\). At \\(x = e^2\\), \\(\\ln(e^2) = 2\\), so \\(y(e^2) = 2 - \\frac{1}{2} = \\frac{3}{2}\\).",
+          "explanation": "Standard form: \\(y' + \\frac{1}{x \\ln x}y = \\frac{2}{x}\\). Integrating factor: \\(\\mu = e^{\\int \\frac{dx}{x \\ln x}} = \\ln x\\). Multiplying gives \\((y \\ln x)' = \\frac{2\\ln x}{x}\\). Integrating yields \\(y \\ln x = (\\ln x)^2 + C \\implies y = \\ln x + \\frac{C}{\\ln x}\\). Using \\(y(e) = 0\\) gives \\(0 = 1 + C \\implies C = -1\\). Thus \\(y(x) = \\ln x - \\frac{1}{\\ln x}\\). At \\(x = e^2\\), \\(\\ln(e^2) = 2\\), so \\(y(e^2) = 2 - \\frac{1}{2} = \\frac{3}{2}\\)."
+        },
+        {
+          "q": "The separable initial value problem \\( \\dfrac{dB}{da} = 4a \\) satisfies \\( B(0) = 16 \\). Determine the solution value \\( B(12) \\).",
+          "choices": [
+            "288",
+            "306",
+            "307",
+            "304"
           ],
           "correct": 3,
-          "answer": "Using Euler's method \\( y_{n+1} = y_n + h(x_n + y_n) \\) with \\( x_0 = 0, y_0 = 1, h = 0.1 \\):\n1. \\( y_1 = 1 + 0.1(0 + 1) = 1.100 \\) at \\( x_1 = 0.1 \\).\n2. \\( y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.12 = 1.220 \\) at \\( x_2 = 0.2 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 2,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the second-order linear homogeneous differential equation \\( y'' - 5y' + 6y = 0 \\). If the auxiliary equation has roots \\( r_1 \\) and \\( r_2 \\), find the value of \\( r_1 + r_2 \\).",
-          "choices": [
-            "5",
-            "-5",
-            "6",
-            "-6"
-          ],
-          "correct": 0,
-          "answer": "The given differential equation is \\( y'' - 5y' + 6y = 0 \\). The auxiliary equation for a second-order linear homogeneous differential equation of the form \\( ay'' + by' + cy = 0 \\) is \\( ar^2 + br + c = 0 \\). In this case, \\( a=1 \\), \\( b=-5 \\), and \\( c=6 \\). So the auxiliary equation is \\( r^2 - 5r + 6 = 0 \\). Let the roots of this quadratic equation be \\( r_1 \\) and \\( r_2 \\). According to Vieta's formulas, for a quadratic equation \\( ar^2 + br + c = 0 \\), the sum of the roots \\( r_1 + r_2 \\) is equal to \\( -\\frac{b}{a} \\). In our auxiliary equation \\( r^2 - 5r + 6 = 0 \\), \\( a=1 \\) and \\( b=-5 \\). Therefore, the sum of the roots is \\( r_1 + r_2 = - \\frac{-5}{1} = 5 \\)."
-        },
-        {
-          "q": "Consider the separable differential equation \\( \\dfrac{dy}{dx} = 2x \\) with the initial condition \\( y(0) = 3 \\). Find the value of \\( y(2) \\).",
-          "choices": [
-            "7",
-            "6",
-            "8",
-            "5"
-          ],
-          "correct": 0,
-          "answer": "The differential equation is \\( \\dfrac{dy}{dx} = 2x \\). This is a separable equation. We can rewrite it as \\( dy = 2x \\, dx \\). Integrating both sides gives \\( \\int dy = \\int 2x \\, dx \\), which results in \\( y = x^2 + C \\), where C is the constant of integration. We are given the initial condition \\( y(0) = 3 \\). Substituting these values into the general solution, we get \\( 3 = (0)^2 + C \\), so \\( C = 3 \\). Therefore, the particular solution is \\( y = x^2 + 3 \\). We need to find the value of \\( y(2) \\). Substituting \\( x = 2 \\) into the particular solution, we have \\( y(2) = (2)^2 + 3 = 4 + 3 = 7 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 0,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the differential equation \\( y'' - xy = 0 \\). The point \\( x=0 \\) is an ordinary point. If we assume a power series solution of the form \\( y(x) = \\sum_{n=0}^{\\infty} c_n x^n \\), find the recurrence relation for the coefficients \\( c_n \\).",
-          "choices": [
-            "\\( c_{n+2} = \\frac{c_{n-1}}{ (n+2)(n+1) } \\) for \\( n \\geq 1 \\)",
-            "\\( c_{n+2} = \\frac{c_n}{ (n+2)(n+1) } \\) for \\( n \\geq 0 \\)",
-            "\\( c_{n+2} = -\\frac{c_{n-1}}{ (n+2)(n+1) } \\) for \\( n \\geq 1 \\)",
-            "\\( c_{n+2} = -\\frac{c_n}{ (n+2)(n+1) } \\) for \\( n \\geq 0 \\)"
-          ],
-          "correct": 0,
-          "answer": "We are given the differential equation \\( y'' - xy = 0 \\) and assume a power series solution of the form \\( y(x) = \\sum_{n=0}^{\\infty} c_n x^n \\). \\newline Differentiating twice with respect to \\( x \\), we get: \\( y'(x) = \\sum_{n=1}^{\\infty} n c_n x^{n-1} \\) and \\( y''(x) = \\sum_{n=2}^{\\infty} n(n-1) c_n x^{n-2} \\). \\newline Substituting these into the differential equation: \\( \\sum_{n=2}^{\\infty} n(n-1) c_n x^{n-2} - x \\sum_{n=0}^{\\infty} c_n x^n = 0 \\). \\newline We can rewrite the second term as \\( \\sum_{n=0}^{\\infty} c_n x^{n+1} \\). To combine the series, we need the powers of \\( x \\) to be the same. Let \\( k = n-2 \\) in the first series, so \\( n = k+2 \\). When \\( n=2, k=0 \\). The first series becomes \\( \\sum_{k=0}^{\\infty} (k+2)(k+1) c_{k+2} x^k \\). \\newline Let \\( k = n+1 \\) in the second series, so \\( n = k-1 \\). When \\( n=0, k=1 \\). The second series becomes \\( \\sum_{k=1}^{\\infty} c_{k-1} x^k \\). \\newline So the equation is \\( \\sum_{k=0}^{\\infty} (k+2)(k+1) c_{k+2} x^k - \\sum_{k=1}^{\\infty} c_{k-1} x^k = 0 \\). \\newline We can separate the \\( k=0 \\) term from the first sum: \\( 2(1)c_2 + \\sum_{k=1}^{\\infty} (k+2)(k+1) c_{k+2} x^k - \\sum_{k=1}^{\\infty} c_{k-1} x^k = 0 \\). \\newline For this equation to hold for all \\( x \\), the coefficients of each power of \\( x \\) must be zero. \\newline For \\( k=0 \\): \\( 2c_2 = 0 \\) implies \\( c_2 = 0 \\). \\newline For \\( k \\geq 1 \\): \\( (k+2)(k+1) c_{k+2} - c_{k-1} = 0 \\). \\newline Thus, the recurrence relation is \\( c_{k+2} = \\frac{c_{k-1}}{(k+2)(k+1)} \\) for \\( k \\geq 1 \\). Replacing \\( k \\) with \\( n \\), we get \\( c_{n+2} = \\frac{c_{n-1}}{(n+2)(n+1)} \\) for \\( n \\geq 1 \\)."
-        },
-        {
-          "q": "The second-order linear homogeneous ODE \\( u''(s) - 40u'(s) + 144u(s) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "choices": [
-            "44",
-            "43",
-            "24",
-            "40"
-          ],
-          "correct": 3,
-          "answer": "From \\( \\lambda^2 - 40\\lambda + 144 = 0 \\), the sum of roots is \\( 40 \\)."
-        },
-        {
-          "q": "The Laplace transform of \\( u(s) = 170e^{19s} \\) is \\( v(s) = \\dfrac{170}{s - 19} \\) for \\( s > 19 \\). Determine the evaluated transform \\( v(20) \\).",
-          "choices": [
-            "170",
-            "151",
-            "173",
-            "187"
-          ],
-          "correct": 0,
-          "answer": "Substituting \\( s = 20 \\) gives \\( \\frac{170}{20 - 19} = 170 \\)."
+          "answer": "Integrating gives \\( B(a) = 2a^2 + 16 \\), so \\( B(12) = 304 \\).",
+          "explanation": "Integrating gives \\( B(a) = 2a^2 + 16 \\), so \\( B(12) = 304 \\)."
         },
         {
           "q": "The Laplace transform of \\( f(x) = 95e^{17x} \\) is \\( g(s) = \\dfrac{95}{s - 17} \\) for \\( s > 17 \\). Determine the evaluated transform \\( g(18) \\).",
@@ -175,67 +126,52 @@
           "correct": 1
         },
         {
-          "q": "The separable initial value problem \\( \\dfrac{dU}{dv} = 28v \\) satisfies \\( U(0) = 9 \\). Determine the solution value \\( U(16) \\).",
-          "answer": "Integrating gives \\( U(v) = 14v^2 + 9 \\), so \\( U(16) = 3593 \\).",
+          "q": "Solve \\(y' + 2y = 5\\sin x\\) with \\(y(0) = 1\\). What is the value of \\(y(\\pi)\\)?",
+          "answer": "\\(\\mu = e^{2x}\\). Multiplying gives \\((y e^{2x})' = 5e^{2x}\\sin x\\). Integrating yields \\(y e^{2x} = e^{2x}(2\\sin x - \\cos x) + C \\implies y(x) = 2\\sin x - \\cos x + C e^{-2x}\\). Using \\(y(0) = 1\\) gives \\(1 = -1 + C \\implies C = 2\\). Thus \\(y(x) = 2\\sin x - \\cos x + 2e^{-2x}\\). At \\(x = \\pi\\), \\(y(\\pi) = 0 - (-1) + 2e^{-2\\pi} = 1 + 2e^{-2\\pi}\\).",
           "choices": [
-            "3584",
-            "3607",
-            "3596",
-            "3593"
+            "\\(1 - 2e^{-2\\pi}\\)",
+            "\\(-1 + 2e^{-2\\pi}\\)",
+            "\\(2 + 2e^{-2\\pi}\\)",
+            "\\(1 + 2e^{-2\\pi}\\)"
           ],
-          "correct": 3
+          "correct": 3,
+          "explanation": "\\(\\mu = e^{2x}\\). Multiplying gives \\((y e^{2x})' = 5e^{2x}\\sin x\\). Integrating yields \\(y e^{2x} = e^{2x}(2\\sin x - \\cos x) + C \\implies y(x) = 2\\sin x - \\cos x + C e^{-2x}\\). Using \\(y(0) = 1\\) gives \\(1 = -1 + C \\implies C = 2\\). Thus \\(y(x) = 2\\sin x - \\cos x + 2e^{-2x}\\). At \\(x = \\pi\\), \\(y(\\pi) = 0 - (-1) + 2e^{-2\\pi} = 1 + 2e^{-2\\pi}\\)."
         },
         {
-          "q": "The separable initial value problem \\( \\dfrac{dP}{dr} = 34r \\) satisfies \\( P(0) = 8 \\). Determine the solution value \\( P(7) \\).",
-          "answer": "Integrating gives \\( P(r) = 17r^2 + 8 \\), so \\( P(7) = 841 \\).",
+          "q": "A tank contains 100 L of water in which 20 kg of salt is dissolved. Brine containing 0.3 kg/L of salt enters at 5 L/min, and the mixture leaves at 3 L/min. What is the mass of salt in the tank after 50 minutes?",
+          "answer": "\\(V(t) = 100 + 2t\\). Salt equation: \\(S' + \\frac{1.5}{t + 50}S = 1.5\\). Integrating factor: \\(\\mu = (t + 50)^{3/2}\\). Multiplying gives \\(((t + 50)^{3/2} S)' = 1.5(t + 50)^{3/2}\\). Integrating yields \\((t + 50)^{3/2} S = 0.6(t + 50)^{5/2} + C\\). Using \\(S(0) = 20\\) yields \\(20(50)^{3/2} = 0.6(50)^{5/2} + C = 30(50)^{3/2} + C \\implies C = -10(50)^{3/2}\\). At \\(t = 50\\), \\(t + 50 = 100\\), so \\(S(50) = 0.6(100) - 10(50/100)^{3/2} = 60 - \\frac{10}{2\\sqrt{2}} = 60 - \\frac{5\\sqrt{2}}{2}\\text{ kg}\\).",
           "choices": [
-            "858",
-            "844",
-            "841",
-            "833"
+            "\\(60 - \\frac{5}{2}\\text{ kg}\\)",
+            "\\(60 - \\frac{5\\sqrt{2}}{2}\\text{ kg}\\)",
+            "\\(30 - \\frac{5\\sqrt{2}}{2}\\text{ kg}\\)",
+            "\\(60 - 5\\sqrt{2}\\text{ kg}\\)"
           ],
-          "correct": 2,
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 1,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
+          "correct": 1,
+          "explanation": "\\(V(t) = 100 + 2t\\). Salt equation: \\(S' + \\frac{1.5}{t + 50}S = 1.5\\). Integrating factor: \\(\\mu = (t + 50)^{3/2}\\). Multiplying gives \\(((t + 50)^{3/2} S)' = 1.5(t + 50)^{3/2}\\). Integrating yields \\((t + 50)^{3/2} S = 0.6(t + 50)^{5/2} + C\\). Using \\(S(0) = 20\\) yields \\(20(50)^{3/2} = 0.6(50)^{5/2} + C = 30(50)^{3/2} + C \\implies C = -10(50)^{3/2}\\). At \\(t = 50\\), \\(t + 50 = 100\\), so \\(S(50) = 0.6(100) - 10(50/100)^{3/2} = 60 - \\frac{10}{2\\sqrt{2}} = 60 - \\frac{5\\sqrt{2}}{2}\\text{ kg}\\)."
         },
         {
-          "q": "The Laplace transform of \\( R(m) = 48e^{20m} \\) is \\( S(s) = \\dfrac{48}{s - 20} \\) for \\( s > 20 \\). Determine the evaluated transform \\( S(21) \\).",
-          "answer": "Substituting \\( s = 21 \\) gives \\( \\frac{48}{21 - 20} = 48 \\).",
-          "choices": [
-            "28",
-            "51",
-            "48",
-            "56"
-          ],
-          "correct": 2
-        },
-        {
-          "q": "The second-order linear homogeneous ODE \\( h''(u) - 42h'(u) + 272h(u) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "From \\( \\lambda^2 - 42\\lambda + 272 = 0 \\), the sum of roots is \\( 42 \\).",
+          "q": "The second-order linear homogeneous ODE \\( B''(a) - 27B'(a) + 162B(a) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "answer": "From \\( \\lambda^2 - 27\\lambda + 162 = 0 \\), the sum of roots is \\( 27 \\).",
           "choices": [
             "45",
-            "50",
-            "23",
-            "42"
+            "27",
+            "24",
+            "30"
           ],
-          "correct": 3
+          "correct": 1,
+          "explanation": "From \\( \\lambda^2 - 27\\lambda + 162 = 0 \\), the sum of roots is \\( 27 \\)."
+        },
+        {
+          "q": "The second-order linear homogeneous ODE \\( E''(p) - 40E'(p) + 400E(p) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "answer": "From \\( \\lambda^2 - 40\\lambda + 400 = 0 \\), the sum of roots is \\( 40 \\).",
+          "choices": [
+            "60",
+            "43",
+            "37",
+            "40"
+          ],
+          "correct": 3,
+          "explanation": "From \\( \\lambda^2 - 40\\lambda + 400 = 0 \\), the sum of roots is \\( 40 \\)."
         },
         {
           "q": "The separable initial value problem \\( \\dfrac{dC}{dq} = 12q \\) satisfies \\( C(0) = 14 \\). Determine the solution value \\( C(18) \\).",

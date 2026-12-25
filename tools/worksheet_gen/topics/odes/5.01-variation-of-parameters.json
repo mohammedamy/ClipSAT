@@ -770,35 +770,16 @@
       "questions": [
         {
           "qtype": "MCQ",
-          "q": "Find a particular solution of \\( y''-y=2 \\) using variation of parameters.",
-          "answer": "**Answer:** D. \\( y_1=e^{x} \\), \\( y_2=e^{-x} \\), \\( W=-2 \\). \\( u_1'=-\\dfrac{y_2(2)}{W}=e^{-x}\\Rightarrow u_1=-e^{-x} \\); \\( u_2'=\\dfrac{y_1(2)}{W}=-e^{x}\\Rightarrow u_2=-e^{x} \\). So \\( y_p=u_1y_1+u_2y_2=-e^{-x}e^{x}-e^{x}e^{-x}=-2 \\).",
-          "explanation": "\\( y_1=e^{x} \\), \\( y_2=e^{-x} \\), \\( W=-2 \\). \\( u_1'=-\\dfrac{y_2(2)}{W}=e^{-x}\\Rightarrow u_1=-e^{-x} \\); \\( u_2'=\\dfrac{y_1(2)}{W}=-e^{x}\\Rightarrow u_2=-e^{x} \\). So \\( y_p=u_1y_1+u_2y_2=-e^{-x}e^{x}-e^{x}e^{-x}=-2 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": -1,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          },
+          "q": "Deduce a particular solution of \\( y''+4y=4\\csc2x \\) (on an interval where \\( \\csc2x \\) is continuous) using variation of parameters.",
+          "answer": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-2x\\cos{\\left(2x\\right)}+\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)} \\).",
+          "explanation": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-2x\\cos{\\left(2x\\right)}+\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)} \\).",
           "choices": [
-            "\\( 2 \\)",
-            "\\( -1 \\)",
-            "\\( -\\tfrac12 \\)",
-            "\\( -2 \\)"
+            "\\( -x\\cos{\\left(2x\\right)}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{2} \\)",
+            "\\( -2x\\cos{\\left(2x\\right)}+\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)} \\)",
+            "\\( -4x\\cos{\\left(2x\\right)}+2\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)} \\)",
+            "\\( 2x\\cos{\\left(2x\\right)}-\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)} \\)"
           ],
-          "correct": 3
+          "correct": 1
         },
         {
           "q": "Consider the differential equation \\(\\frac{dy}{dx} = x + y\\) with the initial condition \\(y(0) = 1\\). Use the Euler method with a step size of \\(h = 0.1\\) to approximate \\(y(0.2)\\).",

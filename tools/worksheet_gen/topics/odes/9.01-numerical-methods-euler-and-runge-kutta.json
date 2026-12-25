@@ -8,23 +8,16 @@
       "heading": "Numerical Methods: Euler, RK2, RK4 & Stability Practice Exercises",
       "questions": [
         {
-          "q": "The second-order linear homogeneous ODE \\( f''(x) - 39f'(x) + 350f(x) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "q": "Use Euler's method with \\( h=\\frac{1}{2} \\) to approximate \\( y(1) \\) for \\( y'=2y \\), \\( y(0)=2 \\).",
           "choices": [
-            "39",
-            "24",
-            "42",
-            "53"
+            "\\( 18 \\)",
+            "\\( 4 \\)",
+            "\\( \\frac{25}{2} \\)",
+            "\\( 8 \\)"
           ],
-          "correct": 0,
-          "answer": "From \\( \\lambda^2 - 39\\lambda + 350 = 0 \\), the sum of roots is \\( 39 \\).",
-          "figure": {
-            "type": "sinusoid",
-            "title": "Oscillatory Differential Response",
-            "amp": 2,
-            "period": 6.28,
-            "midline": 0,
-            "fnType": "cos"
-          }
+          "correct": 3,
+          "answer": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 2 time(s) from \\( (0,2) \\), gives \\( 8 \\).",
+          "explanation": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 2 time(s) from \\( (0,2) \\), gives \\( 8 \\)."
         },
         {
           "q": "During grid assay experiment (ODES-516123658), observers compiled the following table; where \\(P(x) = f(x)g(x)\\). What is the value of \\(P'(2)\\)?",
@@ -73,34 +66,16 @@
           }
         },
         {
-          "q": "Consider the differential equation \\( \\dfrac{dy}{dx} = x + y \\) with the initial condition \\( y(0) = 1 \\). Use the Euler method with a step size of \\( h = 0.1 \\) to approximate \\( y(0.2) \\).",
+          "q": "Use the improved Euler (Heun) method with \\( h=\\frac{1}{10} \\) to approximate \\( y(\\frac{1}{10}) \\) for \\( y'=1+y \\), \\( y(0)=3 \\).",
           "choices": [
-            "1.200",
-            "1.210",
-            "1.230",
-            "1.220"
+            "\\( \\frac{17}{5} \\)",
+            "\\( 3 \\)",
+            "\\( \\frac{97}{25} \\)",
+            "\\( \\frac{171}{50} \\)"
           ],
           "correct": 3,
-          "answer": "Using Euler's method \\( y_{n+1} = y_n + h(x_n + y_n) \\) with \\( x_0 = 0, y_0 = 1, h = 0.1 \\):\n1. \\( y_1 = 1 + 0.1(0 + 1) = 1.100 \\) at \\( x_1 = 0.1 \\).\n2. \\( y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.12 = 1.220 \\) at \\( x_2 = 0.2 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 2,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
+          "answer": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,3) \\), gives \\( \\frac{171}{50} \\).",
+          "explanation": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,3) \\), gives \\( \\frac{171}{50} \\)."
         },
         {
           "q": "Given the measurements marked directly on the survey layout schematic (ODES-G415458958) showing \\(g(x) = a \\cdot 2^x + d\\) with horizontal asymptote and \\(y\\)-intercept labeled. Using the figure, evaluate \\(g(2)\\).",
@@ -154,34 +129,16 @@
           }
         },
         {
-          "q": "Consider the separable differential equation \\( \\dfrac{dy}{dx} = 2x \\) with the initial condition \\( y(0) = 3 \\). Find the value of \\( y(2) \\).",
+          "q": "Use Euler's method with \\( h=\\frac{1}{5} \\) to approximate \\( y(\\frac{8}{5}) \\) for \\( y'=y \\), \\( y(1)=1 \\).",
           "choices": [
-            "7",
-            "6",
-            "8",
-            "5"
+            "\\( \\frac{226981}{125000} \\)",
+            "\\( \\frac{36}{25} \\)",
+            "\\( \\frac{216}{125} \\)",
+            "\\( \\frac{343}{125} \\)"
           ],
-          "correct": 0,
-          "answer": "The differential equation is \\( \\dfrac{dy}{dx} = 2x \\). This is a separable equation. We can rewrite it as \\( dy = 2x \\, dx \\). Integrating both sides gives \\( \\int dy = \\int 2x \\, dx \\), which results in \\( y = x^2 + C \\), where C is the constant of integration. We are given the initial condition \\( y(0) = 3 \\). Substituting these values into the general solution, we get \\( 3 = (0)^2 + C \\), so \\( C = 3 \\). Therefore, the particular solution is \\( y = x^2 + 3 \\). We need to find the value of \\( y(2) \\). Substituting \\( x = 2 \\) into the particular solution, we have \\( y(2) = (2)^2 + 3 = 4 + 3 = 7 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 0,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
+          "correct": 2,
+          "answer": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 3 time(s) from \\( (1,1) \\), gives \\( \\frac{216}{125} \\).",
+          "explanation": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 3 time(s) from \\( (1,1) \\), gives \\( \\frac{216}{125} \\)."
         },
         {
           "q": "The accompanying figure illustrates a specimen plot configuration (ODES-G449014189); using it showing parabola \\(f(x) = a(x - h)^2 + k\\) with vertex and a second point marked. Evaluate \\(f(2)\\).",
@@ -233,26 +190,28 @@
           }
         },
         {
-          "q": "The second-order linear homogeneous ODE \\( u''(s) - 40u'(s) + 144u(s) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
+          "q": "On \\( [0,1] \\), the improved Euler method with \\( h=0.1 \\) gives an error of about \\( \\frac{1}{10} \\). Roughly how many steps are needed for an error of \\( \\frac{1}{250} \\)?",
           "choices": [
-            "44",
-            "43",
-            "24",
-            "40"
-          ],
-          "correct": 3,
-          "answer": "From \\( \\lambda^2 - 40\\lambda + 144 = 0 \\), the sum of roots is \\( 40 \\)."
-        },
-        {
-          "q": "The Laplace transform of \\( u(s) = 170e^{19s} \\) is \\( v(s) = \\dfrac{170}{s - 19} \\) for \\( s > 19 \\). Determine the evaluated transform \\( v(20) \\).",
-          "choices": [
-            "170",
-            "151",
-            "173",
-            "187"
+            "\\( 50 \\)",
+            "\\( 100 \\)",
+            "\\( 25 \\)",
+            "\\( 250 \\)"
           ],
           "correct": 0,
-          "answer": "Substituting \\( s = 20 \\) gives \\( \\frac{170}{20 - 19} = 170 \\)."
+          "answer": "The error scales like \\( h^{2} \\); reducing it by \\( 25 \\) needs \\( h \\) smaller by \\( 5 \\), i.e. \\( h=\\frac{1}{50} \\), which is 50 steps.",
+          "explanation": "The error scales like \\( h^{2} \\); reducing it by \\( 25 \\) needs \\( h \\) smaller by \\( 5 \\), i.e. \\( h=\\frac{1}{50} \\), which is 50 steps."
+        },
+        {
+          "q": "On \\( [0,1] \\), Euler's method with \\( h=0.1 \\) gives an error of about \\( \\frac{1}{50} \\). Roughly how many steps are needed for an error of \\( \\frac{1}{5000} \\)?",
+          "choices": [
+            "\\( 100000 \\)",
+            "\\( 2000 \\)",
+            "\\( 500 \\)",
+            "\\( 1000 \\)"
+          ],
+          "correct": 3,
+          "answer": "The error scales like \\( h^{1} \\); reducing it by \\( 100 \\) needs \\( h \\) smaller by \\( 100 \\), i.e. \\( h=\\frac{1}{1000} \\), which is 1000 steps.",
+          "explanation": "The error scales like \\( h^{1} \\); reducing it by \\( 100 \\) needs \\( h \\) smaller by \\( 100 \\), i.e. \\( h=\\frac{1}{1000} \\), which is 1000 steps."
         },
         {
           "q": "Consider the differential equation \\( \\dfrac{dy}{dx} = x + y \\) with the initial condition \\( y(0) = 1 \\). You are asked to approximate \\( y(0.2) \\) using Euler's method. If the step size \\( h = 0.1 \\) is used, and it is known that the exact solution at \\( x=0.2 \\) is \\( y(0.2) = 1.24 \\), determine the value of \\( k \\) such that \\( y(0.2)_{\\text{Euler}} = 1.24 - k \\).",
@@ -278,27 +237,16 @@
           }
         },
         {
-          "q": "Consider the differential equation \\(\\frac{dy}{dx} = x + y\\) with the initial condition \\(y(0) = 1\\). Use the Euler method with a step size \\(h = 0.1\\) to approximate the value of \\(y(0.2)\\).",
-          "answer": "The Euler method approximates the solution to an initial value problem \\(\\frac{dy}{dx} = f(x, y)\\), \\(y(x_0) = y_0\\) using the iterative formula \\(y_{n+1} = y_n + h f(x_n, y_n)\\), where \\(h\\) is the step size and \\(x_{n+1} = x_n + h\\).\n\nGiven \\(f(x, y) = x + y\\), \\(x_0 = 0\\), \\(y_0 = 1\\), and \\(h = 0.1\\).\n\nFor the first step (approximating y(0.1)):\n\\(x_1 = x_0 + h = 0 + 0.1 = 0.1\\)\n\\(y_1 = y_0 + h f(x_0, y_0) = 1 + 0.1 (0 + 1) = 1 + 0.1(1) = 1.1\\).\n\nFor the second step (approximating y(0.2)):\n\\(x_2 = x_1 + h = 0.1 + 0.1 = 0.2\\)\n\\(y_2 = y_1 + h f(x_1, y_1) = 1.1 + 0.1 (0.1 + 1.1) = 1.1 + 0.1 (1.2) = 1.1 + 0.12 = 1.22\\).\n\nTherefore, the approximate value of \\(y(0.2)\\) using the Euler method is 1.22.",
+          "q": "Use the improved Euler (Heun) method with \\( h=\\frac{1}{4} \\) to approximate \\( y(\\frac{1}{4}) \\) for \\( y'=y \\), \\( y(0)=1 \\).",
+          "answer": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,1) \\), gives \\( \\frac{41}{32} \\).",
           "choices": [
-            "1.23",
-            "1.24",
-            "1.20",
-            "1.21"
+            "\\( 1 \\)",
+            "\\( \\frac{41}{32} \\)",
+            "\\( \\frac{13}{8} \\)",
+            "\\( \\frac{5}{4} \\)"
           ],
-          "correct": 3,
-          "figure": {
-            "type": "slope_field",
-            "fn": "x + y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ]
-          }
+          "correct": 1,
+          "explanation": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,1) \\), gives \\( \\frac{41}{32} \\)."
         },
         {
           "q": "Consider the ordinary differential equation \\(\\frac{dy}{dx} = x + y\\), with the initial condition \\(y(0) = 1\\). We will use Euler's method to approximate the value of \\(y(0.2)\\) using a step size of \\(h = 0.1\\). Let \\(y_0 = y(x_0)\\), \\(y_1 = y(x_1)\\), and \\(y_2 = y(x_2)\\) be the approximations at \\(x_0 = 0\\), \\(x_1 = 0.1\\), and \\(x_2 = 0.2\\) respectively.\n\nWhich of the following statements is TRUE regarding these approximations?",
@@ -346,26 +294,28 @@
           "correct": 0
         },
         {
-          "q": "For Euler's method, dividing the step size \\( h \\) by 10 reduces the global error by roughly what factor?",
-          "answer": "Global error \\( \\propto h^{1} \\), so the error shrinks by about \\( 10^{1}=10 \\).",
+          "q": "Use Euler's method with \\( h=\\frac{1}{10} \\) to approximate \\( y(\\frac{1}{5}) \\) for \\( y'=2x+y \\), \\( y(0)=3 \\).",
+          "answer": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 2 time(s) from \\( (0,3) \\), gives \\( \\frac{73}{20} \\).",
           "choices": [
-            "\\( 100 \\)",
-            "\\( 10 \\)",
-            "\\( 10000 \\)",
-            "\\( 20 \\)"
+            "\\( \\frac{29641}{8000} \\)",
+            "\\( \\frac{33}{10} \\)",
+            "\\( \\frac{73}{20} \\)",
+            "\\( \\frac{22}{5} \\)"
           ],
-          "correct": 1
+          "correct": 2,
+          "explanation": "\\( y_{n+1}=y_n+hf(x_n,y_n) \\), applied 2 time(s) from \\( (0,3) \\), gives \\( \\frac{73}{20} \\)."
         },
         {
-          "q": "What is the global truncation error of the improved Euler (Heun) method?",
-          "answer": "The improved Euler (Heun) method is a method of order 2: its global error is \\( O(h^{2}) \\).",
+          "q": "Use the improved Euler (Heun) method with \\( h=\\frac{1}{2} \\) to approximate \\( y(\\frac{1}{2}) \\) for \\( y'=y-x \\), \\( y(0)=3 \\).",
+          "answer": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,3) \\), gives \\( \\frac{19}{4} \\).",
           "choices": [
-            "\\( O(h^{2}) \\)",
-            "\\( O(h) \\)",
-            "\\( O(h^{3}) \\)",
-            "\\( O(h^{4}) \\)"
+            "\\( 7 \\)",
+            "\\( \\frac{19}{4} \\)",
+            "\\( \\frac{9}{2} \\)",
+            "\\( 3 \\)"
           ],
-          "correct": 0
+          "correct": 1,
+          "explanation": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,3) \\), gives \\( \\frac{19}{4} \\)."
         },
         {
           "q": "Use Euler's method with \\( h=\\frac{1}{4} \\) to approximate \\( y(\\frac{1}{4}) \\) for \\( y'=-y \\), \\( y(0)=3 \\).",
@@ -379,15 +329,16 @@
           "correct": 3
         },
         {
-          "q": "For the improved Euler (Heun) method, dividing the step size \\( h \\) by 3 reduces the global error by roughly what factor?",
-          "answer": "Global error \\( \\propto h^{2} \\), so the error shrinks by about \\( 3^{2}=9 \\).",
+          "q": "Use the improved Euler (Heun) method with \\( h=\\frac{1}{10} \\) to approximate \\( y(\\frac{1}{10}) \\) for \\( y'=-y \\), \\( y(0)=2 \\).",
+          "answer": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,2) \\), gives \\( \\frac{181}{100} \\).",
           "choices": [
-            "\\( 3 \\)",
-            "\\( 27 \\)",
-            "\\( 81 \\)",
-            "\\( 9 \\)"
+            "\\( \\frac{41}{25} \\)",
+            "\\( \\frac{9}{5} \\)",
+            "\\( \\frac{181}{100} \\)",
+            "\\( 2 \\)"
           ],
-          "correct": 3
+          "correct": 2,
+          "explanation": "\\( y_{n+1}=y_n+\\tfrac h2\\left[f(x_n,y_n)+f(x_n+h,\\,y_n+hf(x_n,y_n))\\right] \\), applied 1 time(s) from \\( (0,2) \\), gives \\( \\frac{181}{100} \\)."
         },
         {
           "q": "Use Euler's method with \\( h=\\frac{1}{4} \\) to approximate \\( y(\\frac{1}{4}) \\) for \\( y'=3-y \\), \\( y(0)=1 \\).",

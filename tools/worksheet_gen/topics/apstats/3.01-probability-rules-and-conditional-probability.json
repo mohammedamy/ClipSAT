@@ -442,72 +442,42 @@
         },
         {
           "qtype": "MCQ",
-          "q": "A discrete random variable \\( X \\) can take on the values \\( 1, 2, 3, \\) and \\( 4 \\). The probability mass function \\( P(X=x) \\) is given by \\( P(X=x) = kx \\) for \\( x \\in \\{1, 2, 3, 4\\} \\). What is the value of \\( k \\)?",
-          "answer": "**Answer:** B. The sum of probabilities for all possible values of a discrete random variable must equal 1. Therefore, \\( \\sum_{x=1}^{4} P(X=x) = 1 \\).\nSubstituting the given probability mass function, we have:\n\\( P(X=1) + P(X=2) + P(X=3) + P(X=4) = 1 \\)\n\\( k(1) + k(2) + k(3) + k(4) = 1 \\)\nFactoring out \\( k \\):\n\\( k(1 + 2 + 3 + 4) = 1 \\)\n\\( k(10) = 1 \\)\nSolving for \\( k \\):\n\\( k = \\frac{1}{10} \\).\n\nCommon algebraic traps include incorrectly summing the values of \\( x \\) or forgetting to set the sum of probabilities to 1. For example, setting \\( k = 1 \\) or \\( k = 1/4 \\) would be incorrect.",
-          "explanation": "The sum of probabilities for all possible values of a discrete random variable must equal 1. Therefore, \\( \\sum_{x=1}^{4} P(X=x) = 1 \\).\nSubstituting the given probability mass function, we have:\n\\( P(X=1) + P(X=2) + P(X=3) + P(X=4) = 1 \\)\n\\( k(1) + k(2) + k(3) + k(4) = 1 \\)\nFactoring out \\( k \\):\n\\( k(1 + 2 + 3 + 4) = 1 \\)\n\\( k(10) = 1 \\)\nSolving for \\( k \\):\n\\( k = \\frac{1}{10} \\).\n\nCommon algebraic traps include incorrectly summing the values of \\( x \\) or forgetting to set the sum of probabilities to 1. For example, setting \\( k = 1 \\) or \\( k = 1/4 \\) would be incorrect.",
+          "q": "A binomial random variable has \\(n=12\\) and \\(p=0.41\\). Find its mean \\(\\mu = np\\).",
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = np = 12\\times0.41 = 4.92\\). Therefore, the verified correct option is 4.92.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = np = 12\\times0.41 = 4.92\\). Therefore, the verified correct option is 4.92.",
           "choices": [
-            "1/4",
-            "1/10",
-            "1/6",
-            "1/16"
+            "2.92",
+            "6.92",
+            "11.92",
+            "4.92"
           ],
-          "correct": 1
+          "correct": 3
         },
         {
           "qtype": "MCQ",
-          "q": "A quality control engineer is monitoring the number of defects produced by two different machines, Machine A and Machine B. Let \\( X \\) be the number of defects produced by Machine A in a given hour, and \\( Y \\) be the number of defects produced by Machine B in the same hour. The joint probability distribution of \\( X \\) and \\( Y \\) is given in the table below:\n\nWhat is the expected value of the total number of defects produced by both machines in a given hour, \\( E(X+Y) \\)?",
-          "answer": "**Answer:** A. To find the expected value of the total number of defects, \\( E(X+Y) \\), we can use the property of linearity of expectation: \\( E(X+Y) = E(X) + E(Y) \\).\n\nFirst, let's calculate the marginal probability distributions for \\( X \\) and \\( Y \\).\n\nFor \\( X \\):\n\\( P(X=0) = 0.10 + 0.15 + 0.05 = 0.30 \\)\n\\( P(X=1) = 0.20 + 0.30 + 0.10 = 0.60 \\)\n\\( P(X=2) = 0.05 + 0.05 + 0.00 = 0.10 \\)\n\nNow, calculate \\( E(X) \\):\n\\( E(X) = (0 \\times 0.30) + (1 \\times 0.60) + (2 \\times 0.10) = 0 + 0.60 + 0.20 = 0.80 \\)\n\nFor \\( Y \\):\n\\( P(Y=0) = 0.10 + 0.20 + 0.05 = 0.35 \\)\n\\( P(Y=1) = 0.15 + 0.30 + 0.05 = 0.50 \\)\n\\( P(Y=2) = 0.05 + 0.10 + 0.00 = 0.15 \\)\n\nNow, calculate \\( E(Y) \\):\n\\( E(Y) = (0 \\times 0.35) + (1 \\times 0.50) + (2 \\times 0.15) = 0 + 0.50 + 0.30 = 0.80 \\)\n\nFinally, calculate \\( E(X+Y) \\):\n\\( E(X+Y) = E(X) + E(Y) = 0.80 + 0.80 = 1.60 \\)\n\nAlternatively, we can directly compute \\( E(X+Y) \\) from the joint distribution:\n\\( E(X+Y) = \\sum_{x}\\sum_{y} (x+y) P(X=x, Y=y) \\)\n\n\\( E(X+Y) = (0+0)(0.10) + (0+1)(0.15) + (0+2)(0.05) \\)\n   \\( + (1+0)(0.20) + (1+1)(0.30) + (1+2)(0.10) \\)\n   \\( + (2+0)(0.05) + (2+1)(0.05) + (2+2)(0.00) \\)\n\n\\( E(X+Y) = 0 + 0.15 + 0.10 + 0.20 + 0.60 + 0.30 + 0.10 + 0.15 + 0 \\)\n\\( E(X+Y) = 1.60 \\)\n\nCommon misconceptions might arise from incorrectly calculating marginal probabilities or assuming independence when it is not stated, which would lead to incorrect calculations for \\( E(X) \\) or \\( E(Y) \\).",
-          "explanation": "To find the expected value of the total number of defects, \\( E(X+Y) \\), we can use the property of linearity of expectation: \\( E(X+Y) = E(X) + E(Y) \\).\n\nFirst, let's calculate the marginal probability distributions for \\( X \\) and \\( Y \\).\n\nFor \\( X \\):\n\\( P(X=0) = 0.10 + 0.15 + 0.05 = 0.30 \\)\n\\( P(X=1) = 0.20 + 0.30 + 0.10 = 0.60 \\)\n\\( P(X=2) = 0.05 + 0.05 + 0.00 = 0.10 \\)\n\nNow, calculate \\( E(X) \\):\n\\( E(X) = (0 \\times 0.30) + (1 \\times 0.60) + (2 \\times 0.10) = 0 + 0.60 + 0.20 = 0.80 \\)\n\nFor \\( Y \\):\n\\( P(Y=0) = 0.10 + 0.20 + 0.05 = 0.35 \\)\n\\( P(Y=1) = 0.15 + 0.30 + 0.05 = 0.50 \\)\n\\( P(Y=2) = 0.05 + 0.10 + 0.00 = 0.15 \\)\n\nNow, calculate \\( E(Y) \\):\n\\( E(Y) = (0 \\times 0.35) + (1 \\times 0.50) + (2 \\times 0.15) = 0 + 0.50 + 0.30 = 0.80 \\)\n\nFinally, calculate \\( E(X+Y) \\):\n\\( E(X+Y) = E(X) + E(Y) = 0.80 + 0.80 = 1.60 \\)\n\nAlternatively, we can directly compute \\( E(X+Y) \\) from the joint distribution:\n\\( E(X+Y) = \\sum_{x}\\sum_{y} (x+y) P(X=x, Y=y) \\)\n\n\\( E(X+Y) = (0+0)(0.10) + (0+1)(0.15) + (0+2)(0.05) \\)\n   \\( + (1+0)(0.20) + (1+1)(0.30) + (1+2)(0.10) \\)\n   \\( + (2+0)(0.05) + (2+1)(0.05) + (2+2)(0.00) \\)\n\n\\( E(X+Y) = 0 + 0.15 + 0.10 + 0.20 + 0.60 + 0.30 + 0.10 + 0.15 + 0 \\)\n\\( E(X+Y) = 1.60 \\)\n\nCommon misconceptions might arise from incorrectly calculating marginal probabilities or assuming independence when it is not stated, which would lead to incorrect calculations for \\( E(X) \\) or \\( E(Y) \\).",
-          "figure": {
-            "type": "two_way_table",
-            "row_labels": [
-              "x=0",
-              "x=1",
-              "x=2"
-            ],
-            "col_labels": [
-              "y=0",
-              "y=1",
-              "y=2"
-            ],
-            "data": [
-              [
-                0.1,
-                0.15,
-                0.05
-              ],
-              [
-                0.2,
-                0.3,
-                0.1
-              ],
-              [
-                0.05,
-                0.05,
-                0
-              ]
-            ]
-          },
+          "q": "In an applied problem, a binomial random variable has \\(n=8\\) trials and success probability \\(p=0.21\\). Find \\(P(X=7)\\).",
+          "answer": "\\(P(X=7)=\\binom{8}{7}(0.21)^{7}(1-0.21)^{1}=0.0001\\).",
+          "explanation": "\\(P(X=7)=\\binom{8}{7}(0.21)^{7}(1-0.21)^{1}=0.0001\\).",
           "choices": [
-            "1.60",
-            "1.15",
-            "1.30",
-            "1.45"
+            "0.0001",
+            "0.0113",
+            "0.0015",
+            "0.053"
           ],
           "correct": 0
         },
         {
           "qtype": "MCQ",
-          "q": "A discrete random variable X can take on the values 1, 2, 3, and 4. The probability distribution for X is given by P(X=x) = kx, where k is a constant. What is the value of P(X=2)?",
-          "answer": "**Answer:** D. The random variable X can take on the values 1, 2, and 3. The probability distribution is given by \\(P(X=x) = kx\\), where \\(k\\) is a constant.\n\nThe sum of the probabilities for all possible values of X must equal 1.\n\\[ P(X=1) + P(X=2) + P(X=3) = 1 \\] \nSubstituting the given formula for the probabilities:\n\\[ k(1) + k(2) + k(3) = 1 \\] \n\\[ k + 2k + 3k = 1 \\] \n\\[ 6k = 1 \\] \nSolving for \\(k\\):\n\\[ k = \\frac{1}{6} \\] \nNow we can find the probability \\(P(X=2)\\):\n\\[ P(X=2) = k(2) \\] \nSubstitute the value of \\(k\\) we found:\n\\[ P(X=2) = \\left(\\frac{1}{6}\\right)(2) \\] \n\\[ P(X=2) = \\frac{2}{6} \\] \n\\[ P(X=2) = \\frac{1}{3} \\]",
-          "explanation": "The random variable X can take on the values 1, 2, and 3. The probability distribution is given by \\(P(X=x) = kx\\), where \\(k\\) is a constant.\n\nThe sum of the probabilities for all possible values of X must equal 1.\n\\[ P(X=1) + P(X=2) + P(X=3) = 1 \\] \nSubstituting the given formula for the probabilities:\n\\[ k(1) + k(2) + k(3) = 1 \\] \n\\[ k + 2k + 3k = 1 \\] \n\\[ 6k = 1 \\] \nSolving for \\(k\\):\n\\[ k = \\frac{1}{6} \\] \nNow we can find the probability \\(P(X=2)\\):\n\\[ P(X=2) = k(2) \\] \nSubstitute the value of \\(k\\) we found:\n\\[ P(X=2) = \\left(\\frac{1}{6}\\right)(2) \\] \n\\[ P(X=2) = \\frac{2}{6} \\] \n\\[ P(X=2) = \\frac{1}{3} \\]",
+          "q": "In an applied problem, a geometric random variable has success probability \\(p=0.13\\). Find the mean (expected number of trials until first success), \\(\\mu = 1/p\\).",
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.13 = 7.69\\). Therefore, the verified correct option is 7.69.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.13 = 7.69\\). Therefore, the verified correct option is 7.69.",
           "choices": [
-            "\\(\\frac{5}{6}\\)",
-            "\\(\\frac{1}{6}\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{1}{3}\\)"
+            "13.69",
+            "7.69",
+            "9.69",
+            "11.69"
           ],
-          "correct": 3
+          "correct": 1
         },
         {
           "q": "Level 3 · AdvancedUsing the student prep table (Studied: 54 passed, 6 failed; Did not study: 18 passed, 22 failed; Total passed: 72 out of 100), are the events 'passed' and 'studied' independent?",
@@ -549,35 +519,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider a discrete random variable \\(X\\) that represents the number of heads obtained when a fair coin is tossed 3 times. The probability distribution of \\(X\\) is given by:\n\nWhat is the probability that \\(X\\) is less than 2, i.e., \\(P(X < 2)\\)?",
-          "answer": "**Answer:** D. The event \\( X < 2 \\) for the discrete random variable \\( X \\in \\{0, 1, 2, 3\\} \\) consists of the outcomes \\( X = 0 \\) and \\( X = 1 \\). Adding their probabilities from the table gives:\n\\[ P(X < 2) = P(X = 0) + P(X = 1) = \\frac{1}{8} + \\frac{3}{8} = \\frac{4}{8}. \\]",
-          "explanation": "The event \\( X < 2 \\) for the discrete random variable \\( X \\in \\{0, 1, 2, 3\\} \\) consists of the outcomes \\( X = 0 \\) and \\( X = 1 \\). Adding their probabilities from the table gives:\n\\[ P(X < 2) = P(X = 0) + P(X = 1) = \\frac{1}{8} + \\frac{3}{8} = \\frac{4}{8}. \\]",
-          "figure": {
-            "type": "table",
-            "headers": [
-              "\\(x\\)",
-              "0",
-              "1",
-              "2",
-              "3"
-            ],
-            "rows": [
-              [
-                "\\(P(X=x)\\)",
-                "\\(\\frac{1}{8}\\)",
-                "\\(\\frac{3}{8}\\)",
-                "\\(\\frac{3}{8}\\)",
-                "\\(\\frac{1}{8}\\)"
-              ]
-            ]
-          },
+          "q": "Suppose a geometric random variable has success probability \\(p=0.27\\). Find the mean (expected number of trials until first success), \\(\\mu = 1/p\\).",
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.27 = 3.7\\). Therefore, the verified correct option is 3.7.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.27 = 3.7\\). Therefore, the verified correct option is 3.7.",
           "choices": [
-            "\\(\\frac{3}{8}\\)",
-            "\\(\\frac{5}{8}\\)",
-            "\\(\\frac{6}{8}\\)",
-            "\\(\\frac{4}{8}\\)"
+            "3.7",
+            "5.7",
+            "9.7",
+            "1.7"
           ],
-          "correct": 3
+          "correct": 0
         },
         {
           "qtype": "MCQ",
@@ -886,19 +837,19 @@
           "cross_lesson": "3.02 Discrete Random Variables & Binomial Distributions"
         },
         {
-          "q": "A researcher is conducting a survey to understand the relationship between two categorical variables: preferred social media platform and year in school. The data collected is summarized in a two-way table. If the table has 4 rows and 3 columns, what is the degrees of freedom for a chi-square test of independence performed on this table?",
+          "q": "A binomial random variable has \\(n=9\\) trials and success probability \\(p=0.22\\). Find \\(P(X=2)\\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Applying probability rules to real contexts",
           "choices": [
-            "5",
-            "6",
-            "2",
-            "12"
+            "0.2014",
+            "0.3061",
+            "0.0852",
+            "0.024"
           ],
-          "correct": 0,
-          "answer": "For a chi-square test of independence performed on a two-way table with \\(r\\) rows and \\(c\\) columns, the degrees of freedom (df) is calculated using the formula: \\(\\mathrm{df} = (r - 1)(c - 1)\\). In this case, the table has \\(r = 4\\) rows and \\(c = 3\\) columns. Therefore, the degrees of freedom are: \\(\\mathrm{df} = (4 - 1)(3 - 1) = (3)(2) = 6\\).",
-          "explanation": "For a chi-square test of independence performed on a two-way table with \\(r\\) rows and \\(c\\) columns, the degrees of freedom (df) is calculated using the formula: \\(\\mathrm{df} = (r - 1)(c - 1)\\). In this case, the table has \\(r = 4\\) rows and \\(c = 3\\) columns. Therefore, the degrees of freedom are: \\(\\mathrm{df} = (4 - 1)(3 - 1) = (3)(2) = 6\\).",
+          "correct": 1,
+          "answer": "\\(P(X=2)=\\binom{9}{2}(0.22)^{2}(1-0.22)^{7}=0.3061\\).",
+          "explanation": "\\(P(X=2)=\\binom{9}{2}(0.22)^{2}(1-0.22)^{7}=0.3061\\).",
           "cross_lesson": "3.03 The Normal Distribution"
         },
         {

@@ -499,12 +499,12 @@
           }
         },
         {
-          "q": "(Paper 3 Extended Investigation) Consider the recursive Babylonian sequence defined by \\(x_0 = 3\\) and \\(x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{5}{x_n}\\right)\\) for \\(n \\geq 0\\). (a) Use the AM-GM inequality to prove that \\(x_n \\geq \\sqrt{5}\\) for all \\(n \\geq 1\\). (b) Show that the sequence is strictly decreasing for \\(n \\geq 1\\), and deduce that \\(\\lim_{n\\rightarrow\\infty} x_n = \\sqrt{5}\\). (c) Prove the quadratic error relationship \\(|x_{n+1} - \\sqrt{5}| = \\frac{(x_n - \\sqrt{5})^2}{2x_n}\\).",
+          "q": "Given \\( \\dfrac{-1}{(x + 2)(x + 1)} \\equiv \\dfrac{A}{x + 2} + \\dfrac{B}{x + 1} \\), find \\(A+B\\).",
           "difficulty": "Intermediate",
           "question_type": "FRQ",
           "target": "A closing check: identifying an invalid induction argument",
-          "answer": "(a) Lower bound via AM-GM: For any positive real number \\(x_n > 0\\), the Arithmetic Mean-Geometric Mean inequality states that \\(\\frac{a + b}{2} \\geq \\sqrt{ab}\\). With \\(a = x_n\\) and \\(b = \\frac{5}{x_n}\\): \\(x_{n+1} = \\frac{x_n + 5/x_n}{2} \\geq \\sqrt{x_n \\cdot \\frac{5}{x_n}} = \\sqrt{5}.\\) Thus \\(x_n \\geq \\sqrt{5}\\) for all \\(n \\geq 1\\). (b) Monotonicity & Convergence: Compute the difference: \\(x_{n+1} - x_n = \\frac{1}{2}x_n + \\frac{5}{2x_n} - x_n = \\frac{5 - x_n^2}{2x_n}.\\) Since \\(x_n \\geq \\sqrt{5}\\) for \\(n \\geq 1\\), \\(x_n^2 \\geq 5 \\Rightarrow 5 - x_n^2 \\leq 0\\). Therefore \\(x_{n+1} \\leq x_n\\), proving the sequence is non-increasing and bounded below by \\(\\sqrt{5}\\). By the Monotone Convergence Theorem, the limit \\(L = \\lim_{n\\rightarrow\\infty} x_n\\) exists and is positive. Taking limits on both sides of the recurrence: \\(L = \\frac{1}{2}\\left(L + \\frac{5}{L}\\right) \\Rightarrow 2L = L + \\frac{5}{L} \\Rightarrow L = \\frac{5}{L} \\Rightarrow L^2 = 5 \\Rightarrow L = \\sqrt{5}.\\) (c) Quadratic Error Law: Compute the error at step \\(n+1\\): \\(x_{n+1} - \\sqrt{5} = \\frac{x_n^2 + 5}{2x_n} - \\sqrt{5} = \\frac{x_n^2 - 2\\sqrt{5}x_n + 5}{2x_n} = \\frac{(x_n - \\sqrt{5})^2}{2x_n}. \\quad \\blacksquare\\) This proves that the number of correct significant figures approximately doubles at every iteration (quadratic convergence).",
-          "explanation": "(a) Lower bound via AM-GM: For any positive real number \\(x_n > 0\\), the Arithmetic Mean-Geometric Mean inequality states that \\(\\frac{a + b}{2} \\geq \\sqrt{ab}\\). With \\(a = x_n\\) and \\(b = \\frac{5}{x_n}\\): \\(x_{n+1} = \\frac{x_n + 5/x_n}{2} \\geq \\sqrt{x_n \\cdot \\frac{5}{x_n}} = \\sqrt{5}.\\) Thus \\(x_n \\geq \\sqrt{5}\\) for all \\(n \\geq 1\\). (b) Monotonicity & Convergence: Compute the difference: \\(x_{n+1} - x_n = \\frac{1}{2}x_n + \\frac{5}{2x_n} - x_n = \\frac{5 - x_n^2}{2x_n}.\\) Since \\(x_n \\geq \\sqrt{5}\\) for \\(n \\geq 1\\), \\(x_n^2 \\geq 5 \\Rightarrow 5 - x_n^2 \\leq 0\\). Therefore \\(x_{n+1} \\leq x_n\\), proving the sequence is non-increasing and bounded below by \\(\\sqrt{5}\\). By the Monotone Convergence Theorem, the limit \\(L = \\lim_{n\\rightarrow\\infty} x_n\\) exists and is positive. Taking limits on both sides of the recurrence: \\(L = \\frac{1}{2}\\left(L + \\frac{5}{L}\\right) \\Rightarrow 2L = L + \\frac{5}{L} \\Rightarrow L = \\frac{5}{L} \\Rightarrow L^2 = 5 \\Rightarrow L = \\sqrt{5}.\\) (c) Quadratic Error Law: Compute the error at step \\(n+1\\): \\(x_{n+1} - \\sqrt{5} = \\frac{x_n^2 + 5}{2x_n} - \\sqrt{5} = \\frac{x_n^2 - 2\\sqrt{5}x_n + 5}{2x_n} = \\frac{(x_n - \\sqrt{5})^2}{2x_n}. \\quad \\blacksquare\\) This proves that the number of correct significant figures approximately doubles at every iteration (quadratic convergence)."
+          "answer": "0 — Working through this complex-numbers step: \\( A=1,\\ B=-1\\text{ (found via cover-up rule at }x=-2\\text{ and }x=-1\\text{)} \\Rightarrow A+B=0 \\) [M1] [A1]",
+          "explanation": "0 — Working through this complex-numbers step: \\( A=1,\\ B=-1\\text{ (found via cover-up rule at }x=-2\\text{ and }x=-1\\text{)} \\Rightarrow A+B=0 \\) [M1] [A1]"
         }
       ]
     },
@@ -512,13 +512,13 @@
       "heading": "Part III — Free-Response Questions (FRQs): Challenging & Cross-Lesson Synthesis (15–20)",
       "questions": [
         {
-          "q": "Express \\(z = -1 + i\\sqrt{3}\\) in polar form \\(r(\\cos\\theta + i\\sin\\theta)\\) and exponential form \\(r e^{i\\theta}\\), with principal argument \\(-\\pi < \\theta \\leq \\pi\\). Hence find \\(z^6\\) and determine all three solutions to \\(w^3 = z\\).",
+          "q": "Given \\( \\dfrac{9x - 18}{(x - 1)(x - 4)} \\equiv \\dfrac{A}{x - 1} + \\dfrac{B}{x - 4} \\), find \\(A\\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Proving a sum-of-products formula by induction",
           "cross_lesson": "6.01 Matrices (AI HL)",
-          "answer": "1. Modulus: \\(r = |z| = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = \\sqrt{1 + 3} = 2\\). Argument: since \\(z\\) lies in Quadrant II, \\(\\theta = \\pi - \\arctan(\\sqrt{3}) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}\\). Polar form: \\(z = 2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right)\\); Exponential form: \\(z = 2e^{i 2\\pi/3}\\). 2. Compute \\(z^6\\) via De Moivre's Theorem: \\(z^6 = 2^6 e^{i \\cdot 6(2\\pi/3)} = 64 e^{i 4\\pi} = 64(\\cos 4\\pi + i\\sin 4\\pi) = 64(1 + 0i) = 64.\\) 3. Solve \\(w^3 = z = 2e^{i 2\\pi/3}\\): \\(w_k = 2^{1/3} \\exp\\left( i \\frac{2\\pi/3 + 2\\pi k}{3} \\right) = \\sqrt[3]{2} e^{i(2\\pi/9 + 2\\pi k/3)} \\quad \\mathrm{for\\ } k = 0, 1, 2.\\) For \\(k = 0\\): \\(w_0 = \\sqrt[3]{2} e^{i 2\\pi/9}\\). For \\(k = 1\\): \\(w_1 = \\sqrt[3]{2} e^{i 8\\pi/9}\\). For \\(k = 2\\): \\(w_2 = \\sqrt[3]{2} e^{i 14\\pi/9} = \\sqrt[3]{2} e^{-i 4\\pi/9}\\).",
-          "explanation": "1. Modulus: \\(r = |z| = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = \\sqrt{1 + 3} = 2\\). Argument: since \\(z\\) lies in Quadrant II, \\(\\theta = \\pi - \\arctan(\\sqrt{3}) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}\\). Polar form: \\(z = 2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right)\\); Exponential form: \\(z = 2e^{i 2\\pi/3}\\). 2. Compute \\(z^6\\) via De Moivre's Theorem: \\(z^6 = 2^6 e^{i \\cdot 6(2\\pi/3)} = 64 e^{i 4\\pi} = 64(\\cos 4\\pi + i\\sin 4\\pi) = 64(1 + 0i) = 64.\\) 3. Solve \\(w^3 = z = 2e^{i 2\\pi/3}\\): \\(w_k = 2^{1/3} \\exp\\left( i \\frac{2\\pi/3 + 2\\pi k}{3} \\right) = \\sqrt[3]{2} e^{i(2\\pi/9 + 2\\pi k/3)} \\quad \\mathrm{for\\ } k = 0, 1, 2.\\) For \\(k = 0\\): \\(w_0 = \\sqrt[3]{2} e^{i 2\\pi/9}\\). For \\(k = 1\\): \\(w_1 = \\sqrt[3]{2} e^{i 8\\pi/9}\\). For \\(k = 2\\): \\(w_2 = \\sqrt[3]{2} e^{i 14\\pi/9} = \\sqrt[3]{2} e^{-i 4\\pi/9}\\)."
+          "answer": "3 — Working through this complex-numbers step: \\( \\text{Setting }x=1: \\text{ numerator }=9(1)-18=A(-3) \\Rightarrow A=3 \\) [M1] [A1]",
+          "explanation": "3 — Working through this complex-numbers step: \\( \\text{Setting }x=1: \\text{ numerator }=9(1)-18=A(-3) \\Rightarrow A=3 \\) [M1] [A1]"
         },
         {
           "q": "Prove by mathematical induction that \\(5^n - 1\\) is divisible by 4 for all positive integers \\(n \\in \\mathbb{Z}^+\\).",
@@ -553,16 +553,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the complex number \\(z = 3 + 4i\\). What is the modulus of \\(z\\)?",
-          "answer": "**Answer:** A. The modulus of a complex number \\(z = a + bi\\) is given by \\(|z| = \\sqrt{a^2 + b^2}\\).\nFor the given complex number \\(z = 3 + 4i\\), we have \\(a = 3\\) and \\(b = 4\\).\nTherefore, the modulus of \\(z\\) is \\(|z| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\).\n\nCommon misconceptions:\n- Adding the real and imaginary parts: \\(3 + 4 = 7\\), which is incorrect.\n- Squaring the real and imaginary parts without taking the square root: \\(3^2 + 4^2 = 9 + 16 = 25\\), which is the square of the modulus.\n- Incorrectly calculating the square root: \\(\\sqrt{7}\\) is not the modulus. <strong>[M1] [A1]</strong>",
-          "explanation": "The modulus of a complex number \\(z = a + bi\\) is given by \\(|z| = \\sqrt{a^2 + b^2}\\).\nFor the given complex number \\(z = 3 + 4i\\), we have \\(a = 3\\) and \\(b = 4\\).\nTherefore, the modulus of \\(z\\) is \\(|z| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\).\n\nCommon misconceptions:\n- Adding the real and imaginary parts: \\(3 + 4 = 7\\), which is incorrect.\n- Squaring the real and imaginary parts without taking the square root: \\(3^2 + 4^2 = 9 + 16 = 25\\), which is the square of the modulus.\n- Incorrectly calculating the square root: \\(\\sqrt{7}\\) is not the modulus. <strong>[M1] [A1]</strong>",
+          "q": "How many distinct complex \\(n\\)th roots does the equation \\( z^{3} = 1 \\) have, and what is the angle (in degrees) between consecutive roots on the Argand diagram?",
+          "answer": "\\( z^{3}=1 \\text{ has exactly }3\\text{ roots, equally spaced by }\\dfrac{360^\\circ}{3}=120^\\circ. \\) [M1] [A1]",
+          "explanation": "\\( z^{3}=1 \\text{ has exactly }3\\text{ roots, equally spaced by }\\dfrac{360^\\circ}{3}=120^\\circ. \\) [M1] [A1]",
           "choices": [
-            "5",
-            "7",
-            "25",
-            "\\(\\sqrt{7}\\)"
+            "\\(2\\text{ roots, }120^\\circ\\text{ apart}\\)",
+            "\\(3\\text{ roots, }120^\\circ\\text{ apart}\\)",
+            "\\(3\\text{ roots, }90^\\circ\\text{ apart}\\)",
+            "\\(4\\text{ roots, }120^\\circ\\text{ apart}\\)"
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "qtype": "MCQ",
@@ -626,19 +626,19 @@
           "explanation": "\\(e^{x}\\approx 1+x+\\frac{(x)^2}{2}\\mathrm{,\\ at\\ }x=\\frac{1}{4}: 1+\\frac{1}{4}+\\frac{\\frac{1}{16}}{2}=\\frac{41}{32}\\)"
         },
         {
-          "q": "For \\(x^{3} - 19x - 30 = 0\\), find the product of the three roots.",
+          "q": "Find all cube roots of unity.",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Induction with inequalities",
           "choices": [
-            "30",
-            "43",
-            "27",
-            "20"
+            "\\( 1,i,-1 \\)",
+            "\\( 1,-1,i \\)",
+            "\\( 1,\\;\\tfrac{-1+i\\sqrt{3}}{2},\\;\\tfrac{-1-i\\sqrt{3}}{2} \\)",
+            "\\( 1,i\\sqrt{3},-i\\sqrt{3} \\)"
           ],
-          "correct": 0,
-          "answer": "Working through this complex-numbers step: \\(\\mathrm{Product\\ of\\ roots}=-\\frac{d}{a}=-(-30)=30\\)",
-          "explanation": "Working through this complex-numbers step: \\(\\mathrm{Product\\ of\\ roots}=-\\frac{d}{a}=-(-30)=30\\)"
+          "correct": 2,
+          "answer": "\\( z^3=1 \\Rightarrow z_k=e^{2\\pi ik/3} \\) for \\( k=0,1,2 \\): \\( 1,\\;\\tfrac{-1+i\\sqrt{3}}{2},\\;\\tfrac{-1-i\\sqrt{3}}{2} \\). [M1] [A1]",
+          "explanation": "\\( z^3=1 \\Rightarrow z_k=e^{2\\pi ik/3} \\) for \\( k=0,1,2 \\): \\( 1,\\;\\tfrac{-1+i\\sqrt{3}}{2},\\;\\tfrac{-1-i\\sqrt{3}}{2} \\). [M1] [A1]"
         },
         {
           "qtype": "MCQ",
@@ -654,72 +654,49 @@
           "correct": 1
         },
         {
-          "q": "A geometric sequence has its first term \\(a_1 = 5\\) and its common ratio \\(r = 2\\). If the sum of the first \\(n\\) terms of this sequence is \\(S_n = 315\\), find the value of \\(n\\).",
+          "q": "From the given relation \\( \\dfrac{8x - 20}{(x - 1)(x - 4)} \\equiv \\dfrac{A}{x - 1} + \\dfrac{B}{x - 4} \\), find \\(A\\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Induction with a recursively defined sequence",
           "choices": [
+            "0",
+            "3",
             "4",
-            "5",
-            "6",
-            "7"
+            "8"
           ],
-          "correct": 1,
-          "answer": "The sum of the first \\(n\\) terms of a geometric sequence is given by the formula \\(S_n = a_1 \\frac{r^n - 1}{r - 1}\\), where \\(a_1\\) is the first term and \\(r\\) is the common ratio. Given \\(a_1 = 5\\) and \\(r = 2\\), and \\(S_n = 315\\), we can substitute these values into the formula: $315 = 5 \\frac{2^n - 1}{2 - 1}\\( \\)315 = 5 \\frac{2^n - 1}{1}\\( \\)315 = 5 (2^n - 1)\\( Divide both sides by 5: \\)\\frac{315}{5} = 2^n - 1\\( \\)63 = 2^n - 1\\( Add 1 to both sides: \\)63 + 1 = 2^n\\( \\)64 = 2^n\\( Since \\)2^6 = 64\\(, we have \\)n = 6\\(. Let's check the choices: If \\)n=4\\(, \\)S_4 = 5 \\frac{2^4 - 1}{2-1} = 5(16-1) = 5(15) = 75 eq 315\\(. If \\)n=5\\(, \\)S_5 = 5 \\frac{2^5 - 1}{2-1} = 5(32-1) = 5(31) = 155 eq 315\\(. If \\)n=6\\(, \\)S_6 = 5 \\frac{2^6 - 1}{2-1} = 5(64-1) = 5(63) = 315\\(. This is the correct value. If \\)n=7\\(, \\)S_7 = 5 \\frac{2^7 - 1}{2-1} = 5(128-1) = 5(127) = 635 eq 315$.",
-          "explanation": "The sum of the first \\(n\\) terms of a geometric sequence is given by the formula \\(S_n = a_1 \\frac{r^n - 1}{r - 1}\\), where \\(a_1\\) is the first term and \\(r\\) is the common ratio. Given \\(a_1 = 5\\) and \\(r = 2\\), and \\(S_n = 315\\), we can substitute these values into the formula: $315 = 5 \\frac{2^n - 1}{2 - 1}\\( \\)315 = 5 \\frac{2^n - 1}{1}\\( \\)315 = 5 (2^n - 1)\\( Divide both sides by 5: \\)\\frac{315}{5} = 2^n - 1\\( \\)63 = 2^n - 1\\( Add 1 to both sides: \\)63 + 1 = 2^n\\( \\)64 = 2^n\\( Since \\)2^6 = 64\\(, we have \\)n = 6\\(. Let's check the choices: If \\)n=4\\(, \\)S_4 = 5 \\frac{2^4 - 1}{2-1} = 5(16-1) = 5(15) = 75 eq 315\\(. If \\)n=5\\(, \\)S_5 = 5 \\frac{2^5 - 1}{2-1} = 5(32-1) = 5(31) = 155 eq 315\\(. If \\)n=6\\(, \\)S_6 = 5 \\frac{2^6 - 1}{2-1} = 5(64-1) = 5(63) = 315\\(. This is the correct value. If \\)n=7\\(, \\)S_7 = 5 \\frac{2^7 - 1}{2-1} = 5(128-1) = 5(127) = 635 eq 315$."
+          "correct": 2,
+          "answer": "Working through this complex-numbers step: \\( \\text{Setting }x=1: \\text{ numerator }=8(1)-20=A(-3) \\Rightarrow A=4 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\text{Setting }x=1: \\text{ numerator }=8(1)-20=A(-3) \\Rightarrow A=4 \\) [M1] [A1]"
         },
         {
-          "q": "The graph of the function \\(f(x) = x^2 - 4x + 3\\) is shown below. Determine the sum of the x-intercepts.",
+          "q": "Deduce the coefficient of \\(x^{6}\\) in the expansion of \\( (2+2x)^{7} \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Proving a geometric-series-style summation",
           "choices": [
-            "4",
-            "3",
-            "1",
-            "-3"
+            "988",
+            "896",
+            "829",
+            "1122"
           ],
-          "correct": 0,
-          "answer": "The x-intercepts of a function are the values of x for which \\(f(x) = 0\\). For the quadratic function \\(f(x) = x^2 - 4x + 3\\), we can find the x-intercepts by solving the equation \\(x^2 - 4x + 3 = 0\\). This is a quadratic equation that can be factored. We are looking for two numbers that multiply to 3 and add to -4. These numbers are -1 and -3. Therefore, the equation can be factored as \\((x-1)(x-3) = 0\\). The solutions are \\(x=1\\) and \\(x=3\\). These are the x-intercepts. The sum of the x-intercepts is $1 + 3 = 4\\(. Alternatively, for a quadratic equation of the form \\)ax^2 + bx + c = 0\\(, the sum of the roots (which correspond to the x-intercepts when \\)f(x) = 0$) is given by \\(-\\frac{b}{a}\\). In this case, \\(a=1\\) and \\(b=-4\\), so the sum of the x-intercepts is \\(-\\frac{-4}{1} = 4\\).",
-          "explanation": "The x-intercepts of a function are the values of x for which \\(f(x) = 0\\). For the quadratic function \\(f(x) = x^2 - 4x + 3\\), we can find the x-intercepts by solving the equation \\(x^2 - 4x + 3 = 0\\). This is a quadratic equation that can be factored. We are looking for two numbers that multiply to 3 and add to -4. These numbers are -1 and -3. Therefore, the equation can be factored as \\((x-1)(x-3) = 0\\). The solutions are \\(x=1\\) and \\(x=3\\). These are the x-intercepts. The sum of the x-intercepts is $1 + 3 = 4\\(. Alternatively, for a quadratic equation of the form \\)ax^2 + bx + c = 0\\(, the sum of the roots (which correspond to the x-intercepts when \\)f(x) = 0$) is given by \\(-\\frac{b}{a}\\). In this case, \\(a=1\\) and \\(b=-4\\), so the sum of the x-intercepts is \\(-\\frac{-4}{1} = 4\\).",
-          "figure": {
-            "type": "plot",
-            "fns": [
-              "x*x - 4*x + 3"
-            ],
-            "xmin": -2,
-            "xmax": 6,
-            "ymin": -3,
-            "ymax": 6,
-            "width": 230,
-            "point_labels": [
-              {
-                "x": 1,
-                "y": 0,
-                "label": "(1, 0)"
-              },
-              {
-                "x": 3,
-                "y": 0,
-                "label": "(3, 0)"
-              }
-            ]
-          }
+          "correct": 1,
+          "answer": "Working through this complex-numbers step: \\( \\dbinom{7}{6}2^{1}2^{6} = 7\\times2\\times64 = 896 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\dbinom{7}{6}2^{1}2^{6} = 7\\times2\\times64 = 896 \\) [M1] [A1]"
         },
         {
-          "q": "A sequence is defined by the recurrence relation \\(a_{n+1} = a_n^2 - 2\\) for \\(n \\geq 1\\). If \\(a_1 = 2\\), find the value of \\(a_{2023}\\).",
+          "q": "For \\( x^{3} - 7x^{2} + 10x = 0 \\), find the product of the three roots.",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Proving an inequality involving factorials",
           "choices": [
-            "2",
+            "-3",
             "0",
-            "-2",
-            "1"
+            "-1",
+            "-4"
           ],
-          "correct": 0,
-          "answer": "Let's compute the first few terms of the sequence: \\(a_1 = 2\\) \\(a_2 = a_1^2 - 2 = 2^2 - 2 = 4 - 2 = 2\\) \\(a_3 = a_2^2 - 2 = 2^2 - 2 = 4 - 2 = 2\\) It appears that for \\(a_1 = 2\\), all subsequent terms of the sequence are also 2. We can prove this by induction. Base case: For \\(n=1\\), \\(a_1 = 2\\), which is true. Inductive step: Assume that for some integer \\(k \\geq 1\\), \\(a_k = 2\\). We need to show that \\(a_{k+1} = 2\\). From the recurrence relation, \\(a_{k+1} = a_k^2 - 2\\). By the inductive hypothesis, \\(a_k = 2\\). Substituting this into the relation: \\(a_{k+1} = 2^2 - 2 = 4 - 2 = 2\\). Thus, by induction, \\(a_n = 2\\) for all \\(n \\geq 1\\). Therefore, \\(a_{2023} = 2\\).",
-          "explanation": "Let's compute the first few terms of the sequence: \\(a_1 = 2\\) \\(a_2 = a_1^2 - 2 = 2^2 - 2 = 4 - 2 = 2\\) \\(a_3 = a_2^2 - 2 = 2^2 - 2 = 4 - 2 = 2\\) It appears that for \\(a_1 = 2\\), all subsequent terms of the sequence are also 2. We can prove this by induction. Base case: For \\(n=1\\), \\(a_1 = 2\\), which is true. Inductive step: Assume that for some integer \\(k \\geq 1\\), \\(a_k = 2\\). We need to show that \\(a_{k+1} = 2\\). From the recurrence relation, \\(a_{k+1} = a_k^2 - 2\\). By the inductive hypothesis, \\(a_k = 2\\). Substituting this into the relation: \\(a_{k+1} = 2^2 - 2 = 4 - 2 = 2\\). Thus, by induction, \\(a_n = 2\\) for all \\(n \\geq 1\\). Therefore, \\(a_{2023} = 2\\)."
+          "correct": 1,
+          "answer": "Working through this complex-numbers step: \\( \\text{Product of roots}=-\\dfrac{d}{a}=-(0)=0 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\text{Product of roots}=-\\dfrac{d}{a}=-(0)=0 \\) [M1] [A1]"
         }
       ]
     },
@@ -727,92 +704,92 @@
       "heading": "Part V — Multiple-Choice Questions (MCQs): Intermediate Exam Application (29–37)",
       "questions": [
         {
-          "q": "Product of roots of \\(2x^2-5x+3=0\\):",
+          "q": "Calculate the solution set for \\( x^{2} + 6x + 13 = 0 \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Proving a divisibility result with two variables",
           "choices": [
-            "\\(\\frac{3}{2}\\)",
-            "\\(\\frac{5}{2}\\)",
-            "\\(-\\frac{3}{2}\\)",
-            "3"
+            "\\(x=-5 + 4i\\text{ or }-5 - 4i\\)",
+            "\\(x=-2 + i\\text{ or }-2 - i\\)",
+            "\\(x=-3 + 2i\\text{ or }-3 - 2i\\)",
+            "\\(x=-6 + 5i\\text{ or }-6 - 5i\\)"
           ],
-          "correct": 0,
-          "answer": "Applying Algebra, Proof & Complex Numbers principles, Product = c/a = 3/2. Therefore, the verified correct option is \\(\\frac{3}{2}\\).",
-          "explanation": "Applying Algebra, Proof & Complex Numbers principles, Product = c/a = 3/2. Therefore, the verified correct option is \\(\\frac{3}{2}\\)."
+          "correct": 2,
+          "answer": "Working through this complex-numbers step: \\( x=\\dfrac{-(6)\\pm\\sqrt{(6)^2-4(13)}}{2} = -3\\pm 2i \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( x=\\dfrac{-(6)\\pm\\sqrt{(6)^2-4(13)}}{2} = -3\\pm 2i \\) [M1] [A1]"
         },
         {
-          "q": "For \\(x^{2} - x - 56 = 0\\), find the product of the roots.",
+          "q": "Solve the system \\( 2x+y=7, \\) \\( x-3y=-7 \\) for \\( x. \\)",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Induction with a recurrence relation for a sequence of sums",
           "choices": [
-            "-42",
-            "-47",
-            "-56",
-            "-51"
+            "3",
+            "1",
+            "4",
+            "2"
           ],
-          "correct": 2,
-          "answer": "Working through this complex-numbers step: \\(\\mathrm{Product\\ of\\ roots} = \\frac{c}{a} = -56 = -56\\)",
-          "explanation": "Working through this complex-numbers step: \\(\\mathrm{Product\\ of\\ roots} = \\frac{c}{a} = -56 = -56\\)"
+          "correct": 3,
+          "answer": "From the first equation, \\( y=7-2x. \\) Substituting: \\( x-3(7-2x)=-7\\Rightarrow7x=14\\Rightarrow x=2. \\) [M1] [A1]",
+          "explanation": "From the first equation, \\( y=7-2x. \\) Substituting: \\( x-3(7-2x)=-7\\Rightarrow7x=14\\Rightarrow x=2. \\) [M1] [A1]"
         },
         {
-          "q": "Simplify \\((1 + 2i)(5 + 5i)\\), giving your answer in the form \\(x+yi\\).",
+          "q": "Let \\(z_1\\) and \\(z_2\\) be complex numbers such that \\(z_1 = 2 + i\\) and \\(z_2 = 3 - 2i\\). \\newline Consider the complex number \\(w = \\frac{z_1^2}{z_2}\\). \\newline If \\(w = a + bi\\), where \\(a\\) and \\(b\\) are real numbers, find the value of \\(a^2 + b^2\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Induction with a strengthened hypothesis",
           "choices": [
-            "\\(-3 + 16i\\)",
-            "\\(-5 + 15i\\)",
-            "\\(-1 + 12i\\)",
-            "\\(-3 + 14i\\)"
+            "\\(\\frac{5}{13}\\)",
+            "\\(\\frac{25}{13}\\)",
+            "\\(\\frac{13}{5}\\)",
+            "\\(\\frac{169}{25}\\)"
           ],
           "correct": 1,
-          "answer": "Working through this complex-numbers step: \\((1 + 2i)(5 + 5i) = (5)+(5)i+2(5)i+2(5)i^2 = -5 + 15i\\)",
-          "explanation": "Working through this complex-numbers step: \\((1 + 2i)(5 + 5i) = (5)+(5)i+2(5)i+2(5)i^2 = -5 + 15i\\)"
+          "answer": "First, we calculate \\(z_1^2\\): \\( z_1^2 = (2 + i)^2 = 4 + 4i + i^2 = 4 + 4i - 1 = 3 + 4i \\). \\newline Next, we calculate \\(w = \\frac{z_1^2}{z_2} = \\frac{3 + 4i}{3 - 2i}\\). \\newline To simplify, we multiply the numerator and denominator by the conjugate of the denominator: \\( w = \\frac{(3 + 4i)(3 + 2i)}{(3 - 2i)(3 + 2i)} = \\frac{9 + 6i + 12i + 8i^2}{9 - 4i^2} = \\frac{9 + 18i - 8}{9 + 4} = \\frac{1 + 18i}{13} = \\frac{1}{13} + \\frac{18}{13}i \\). \\newline So, \\(a = \\frac{1}{13}\\) and \\(b = \\frac{18}{13}\\). \\newline We need to find \\(a^2 + b^2\\): \\( a^2 + b^2 = \\left(\\frac{1}{13}\\right)^2 + \\left(\\frac{18}{13}\\right)^2 = \\frac{1}{169} + \\frac{324}{169} = \\frac{325}{169} \\). \\newline Simplifying the fraction: \\( \\frac{325}{169} = \\frac{25 \\times 13}{13 \\times 13} = \\frac{25}{13} \\). \\newline Alternatively, we can use the property that \\(|w| = \\frac{|z_1|^2}{|z_2|}\\). Then \\(|w|^2 = \\left(\\frac{|z_1|^2}{|z_2|}\\right)^2 = \\frac{|z_1|^4}{|z_2|^2}\\). \\newline \\(|z_1|^2 = 2^2 + 1^2 = 4 + 1 = 5\\). \\(|z_2|^2 = 3^2 + (-2)^2 = 9 + 4 = 13\\). \\(a^2 + b^2 = |w|^2 = \\frac{5^2}{13} = \\frac{25}{13}\\). [M1] [A1]",
+          "explanation": "First, we calculate \\(z_1^2\\): \\( z_1^2 = (2 + i)^2 = 4 + 4i + i^2 = 4 + 4i - 1 = 3 + 4i \\). \\newline Next, we calculate \\(w = \\frac{z_1^2}{z_2} = \\frac{3 + 4i}{3 - 2i}\\). \\newline To simplify, we multiply the numerator and denominator by the conjugate of the denominator: \\( w = \\frac{(3 + 4i)(3 + 2i)}{(3 - 2i)(3 + 2i)} = \\frac{9 + 6i + 12i + 8i^2}{9 - 4i^2} = \\frac{9 + 18i - 8}{9 + 4} = \\frac{1 + 18i}{13} = \\frac{1}{13} + \\frac{18}{13}i \\). \\newline So, \\(a = \\frac{1}{13}\\) and \\(b = \\frac{18}{13}\\). \\newline We need to find \\(a^2 + b^2\\): \\( a^2 + b^2 = \\left(\\frac{1}{13}\\right)^2 + \\left(\\frac{18}{13}\\right)^2 = \\frac{1}{169} + \\frac{324}{169} = \\frac{325}{169} \\). \\newline Simplifying the fraction: \\( \\frac{325}{169} = \\frac{25 \\times 13}{13 \\times 13} = \\frac{25}{13} \\). \\newline Alternatively, we can use the property that \\(|w| = \\frac{|z_1|^2}{|z_2|}\\). Then \\(|w|^2 = \\left(\\frac{|z_1|^2}{|z_2|}\\right)^2 = \\frac{|z_1|^4}{|z_2|^2}\\). \\newline \\(|z_1|^2 = 2^2 + 1^2 = 4 + 1 = 5\\). \\(|z_2|^2 = 3^2 + (-2)^2 = 9 + 4 = 13\\). \\(a^2 + b^2 = |w|^2 = \\frac{5^2}{13} = \\frac{25}{13}\\). [M1] [A1]"
         },
         {
-          "q": "Write \\(z = 4\\left(\\cos 180^\\circ + i\\sin 180^\\circ\\right)\\) in the form \\(x+yi\\) (exact values).",
+          "q": "Given \\( \\dfrac{8x - 52}{(x - 5)(x - 8)} \\equiv \\dfrac{A}{x - 5} + \\dfrac{B}{x - 8} \\), find \\(A+B\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Induction to prove a formula for the sum of cubes",
           "choices": [
-            "\\(-4+1\\)",
-            "\\(4\\)",
-            "\\(-4\\)",
-            "\\(-4i\\)"
+            "8",
+            "-2",
+            "19",
+            "1"
           ],
-          "correct": 2,
-          "answer": "Working through this complex-numbers step: \\(z=4\\cos180^\\circ + 4\\sin180^\\circ\\, i = -4\\)",
-          "explanation": "Working through this complex-numbers step: \\(z=4\\cos180^\\circ + 4\\sin180^\\circ\\, i = -4\\)"
+          "correct": 0,
+          "answer": "Working through this complex-numbers step: \\( A=4,\\ B=4\\text{ (found via cover-up rule at }x=5\\text{ and }x=8\\text{)} \\Rightarrow A+B=8 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( A=4,\\ B=4\\text{ (found via cover-up rule at }x=5\\text{ and }x=8\\text{)} \\Rightarrow A+B=8 \\) [M1] [A1]"
         },
         {
-          "q": "The first three terms of a geometric progression are given by \\(u_1 = 3k - 2, \\quad u_2 = k + 2, \\quad u_3 = k - 2,\\) where \\(k\\) is a real constant. Given that the infinite geometric series \\(\\sum_{n=1}^\\infty u_n\\) converges, find the sum to infinity, \\(S_\\infty\\).",
+          "q": "Given \\( \\dfrac{8x - 28}{(x + 1)(x - 5)} \\equiv \\dfrac{A}{x + 1} + \\dfrac{B}{x - 5} \\), find \\(A\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Induction to prove a formula for a weighted geometric sum",
           "choices": [
-            "\\(32\\)",
-            "\\(-1\\)",
-            "\\(\\frac{32}{3}\\)",
-            "\\(16\\)"
+            "11",
+            "5",
+            "6",
+            "0"
           ],
-          "correct": 0,
-          "answer": "Step 1: Set up the common ratio property of a geometric sequence. Since the terms form a geometric progression, the ratio between consecutive terms must be equal: \\(\\frac{u_2}{u_1} = \\frac{u_3}{u_2} \\Rightarrow u_2^2 = u_1 u_3\\) Step 2: Substitute the expressions in terms of \\(k\\): \\((k + 2)^2 = (3k - 2)(k - 2)\\) \\(k^2 + 4k + 4 = 3k^2 - 8k + 4\\) Step 3: Solve the quadratic equation for \\(k\\): \\(2k^2 - 12k = 0 \\Rightarrow 2k(k - 6) = 0\\) Thus, \\(k = 0\\) or \\(k = 6\\). Step 4: Apply the convergence criterion \\(|r| < 1\\): - If \\(k = 0\\): \\(u_1 = -2\\), \\(u_2 = 2\\), and \\(r = \\frac{2}{-2} = -1\\). Since \\(|r| = |-1| = 1 ot< 1\\), the infinite series diverges. - If \\(k = 6\\): \\(u_1 = 3(6) - 2 = 16\\), \\(u_2 = 6 + 2 = 8\\), and \\(r = \\frac{8}{16} = \\frac{1}{2}\\). Since \\(|r| = \\frac{1}{2} < 1\\), the series converges. Step 5: Calculate the sum to infinity \\(S_\\infty\\): \\(S_\\infty = \\frac{a}{1 - r} = \\frac{16}{1 - \\frac{1}{2}} = \\frac{16}{\\frac{1}{2}} = 32\\) Common Misconceptions: - Choice B (\\(-1\\)) arises from incorrectly assuming the \\(k = 0\\) case converges and evaluating \\(\\frac{-2}{1 - (-1)} = -1\\). - Choice C (\\(\\frac{32}{3}\\)) arises from using the incorrect formula \\(S_\\infty = \\frac{a}{1 + r}\\). - Choice D (\\(16\\)) confuses the sum to infinity with the first term \\(a\\).",
-          "explanation": "Step 1: Set up the common ratio property of a geometric sequence. Since the terms form a geometric progression, the ratio between consecutive terms must be equal: \\(\\frac{u_2}{u_1} = \\frac{u_3}{u_2} \\Rightarrow u_2^2 = u_1 u_3\\) Step 2: Substitute the expressions in terms of \\(k\\): \\((k + 2)^2 = (3k - 2)(k - 2)\\) \\(k^2 + 4k + 4 = 3k^2 - 8k + 4\\) Step 3: Solve the quadratic equation for \\(k\\): \\(2k^2 - 12k = 0 \\Rightarrow 2k(k - 6) = 0\\) Thus, \\(k = 0\\) or \\(k = 6\\). Step 4: Apply the convergence criterion \\(|r| < 1\\): - If \\(k = 0\\): \\(u_1 = -2\\), \\(u_2 = 2\\), and \\(r = \\frac{2}{-2} = -1\\). Since \\(|r| = |-1| = 1 ot< 1\\), the infinite series diverges. - If \\(k = 6\\): \\(u_1 = 3(6) - 2 = 16\\), \\(u_2 = 6 + 2 = 8\\), and \\(r = \\frac{8}{16} = \\frac{1}{2}\\). Since \\(|r| = \\frac{1}{2} < 1\\), the series converges. Step 5: Calculate the sum to infinity \\(S_\\infty\\): \\(S_\\infty = \\frac{a}{1 - r} = \\frac{16}{1 - \\frac{1}{2}} = \\frac{16}{\\frac{1}{2}} = 32\\) Common Misconceptions: - Choice B (\\(-1\\)) arises from incorrectly assuming the \\(k = 0\\) case converges and evaluating \\(\\frac{-2}{1 - (-1)} = -1\\). - Choice C (\\(\\frac{32}{3}\\)) arises from using the incorrect formula \\(S_\\infty = \\frac{a}{1 + r}\\). - Choice D (\\(16\\)) confuses the sum to infinity with the first term \\(a\\)."
+          "correct": 2,
+          "answer": "Working through this complex-numbers step: \\( \\text{Setting }x=-1: \\text{ numerator }=8(-1)-28=A(-6) \\Rightarrow A=6 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\text{Setting }x=-1: \\text{ numerator }=8(-1)-28=A(-6) \\Rightarrow A=6 \\) [M1] [A1]"
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the complex number \\(z = -3 + 4i\\). Find the modulus of \\(z\\), denoted by \\(|z|\\).",
-          "answer": "**Answer:** D. The modulus of a complex number \\(z = a + bi\\) is given by the formula \\(|z| = \\sqrt{a^2 + b^2}\\). In this case, \\(a = -3\\) and \\(b = 4\\). Therefore, \\(|z| = \\sqrt{(-3)^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\). <strong>[M1] [A1]</strong>",
-          "explanation": "The modulus of a complex number \\(z = a + bi\\) is given by the formula \\(|z| = \\sqrt{a^2 + b^2}\\). In this case, \\(a = -3\\) and \\(b = 4\\). Therefore, \\(|z| = \\sqrt{(-3)^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\). <strong>[M1] [A1]</strong>",
+          "q": "Find the root(s) satisfying \\( x^{2} + 6x + 18 = 0 \\).",
+          "answer": "Working through this complex-numbers step: \\( x=\\dfrac{-(6)\\pm\\sqrt{(6)^2-4(18)}}{2} = -3\\pm 3i \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( x=\\dfrac{-(6)\\pm\\sqrt{(6)^2-4(18)}}{2} = -3\\pm 3i \\) [M1] [A1]",
           "choices": [
-            "7",
-            "25",
-            "16",
-            "5"
+            "\\(x=-3 + 3i\\text{ or }-3 - 3i\\)",
+            "\\(x=-2 + 5i\\text{ or }-2 - 5i\\)",
+            "\\(x=-2 + 3i\\text{ or }-2 - 3i\\)",
+            "\\(x=-5 + 4i\\text{ or }-5 - 4i\\)"
           ],
-          "correct": 3
+          "correct": 0
         },
         {
           "qtype": "MCQ",
@@ -841,42 +818,19 @@
           "correct": 2
         },
         {
-          "q": "The diagram shows the graph of the function \\(y = f(x)\\). The function is of the form \\(f(x) = x^2 + bx + c\\). The graph passes through the point \\((2, -3)\\) and has a minimum value of \\(-4\\) at \\(x = 1\\). Find the value of \\(b\\).",
+          "q": "In the expansion of \\( (1+x)^{7} \\), find the ratio of the coefficient of \\(x^{4}\\) to the coefficient of \\(x^{3}\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Proving a divisibility result by induction",
           "choices": [
-            "-2",
-            "1",
-            "2",
-            "-1"
+            "\\(2\\)",
+            "\\(1\\)",
+            "\\(3\\)",
+            "\\(6\\)"
           ],
-          "correct": 2,
-          "answer": "The function is given by \\(f(x) = x^2 + bx + c\\). The minimum value of a quadratic function in the form \\(ax^2 + bx + c\\) occurs at \\(x = -\\frac{b}{2a}\\). In this case, \\(a = 1\\), so the minimum occurs at \\(x = -\\frac{b}{2}\\). We are given that the minimum occurs at \\(x = 1\\). Therefore, $1 = -\\frac{b}{2}\\(, which implies \\)b = -2\\(. Alternatively, we know the vertex is at \\)(1, -4)\\(. The vertex form of a quadratic is \\)f(x) = a(x-h)^2 + k\\(. Given \\)a=1\\( and the vertex \\)(h, k) = (1, -4)\\(, we have \\)f(x) = 1(x-1)^2 - 4\\(. Expanding this, we get \\)f(x) = (x^2 - 2x + 1) - 4 = x^2 - 2x - 3\\(. Comparing this to \\)f(x) = x^2 + bx + c\\(, we find \\)b = -2\\( and \\)c = -3\\(. The question asks for the value of \\)b\\(, which is \\)-2$.",
-          "explanation": "The function is given by \\(f(x) = x^2 + bx + c\\). The minimum value of a quadratic function in the form \\(ax^2 + bx + c\\) occurs at \\(x = -\\frac{b}{2a}\\). In this case, \\(a = 1\\), so the minimum occurs at \\(x = -\\frac{b}{2}\\). We are given that the minimum occurs at \\(x = 1\\). Therefore, $1 = -\\frac{b}{2}\\(, which implies \\)b = -2\\(. Alternatively, we know the vertex is at \\)(1, -4)\\(. The vertex form of a quadratic is \\)f(x) = a(x-h)^2 + k\\(. Given \\)a=1\\( and the vertex \\)(h, k) = (1, -4)\\(, we have \\)f(x) = 1(x-1)^2 - 4\\(. Expanding this, we get \\)f(x) = (x^2 - 2x + 1) - 4 = x^2 - 2x - 3\\(. Comparing this to \\)f(x) = x^2 + bx + c\\(, we find \\)b = -2\\( and \\)c = -3\\(. The question asks for the value of \\)b\\(, which is \\)-2$.",
-          "figure": {
-            "type": "plot",
-            "fns": [
-              "x*x - 2*x - 3"
-            ],
-            "xmin": -3,
-            "xmax": 5,
-            "ymin": -5,
-            "ymax": 10,
-            "width": 230,
-            "point_labels": [
-              {
-                "x": 2,
-                "y": -3,
-                "label": "(2, -3)"
-              },
-              {
-                "x": 1,
-                "y": -4,
-                "label": "(1, -4)"
-              }
-            ]
-          }
+          "correct": 1,
+          "answer": "Working through this complex-numbers step: \\( \\dfrac{\\binom{7}{4}}{\\binom{7}{3}} = \\dfrac{7-3}{3+1} = 1 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\dfrac{\\binom{7}{4}}{\\binom{7}{3}} = \\dfrac{7-3}{3+1} = 1 \\) [M1] [A1]"
         }
       ]
     },
@@ -897,86 +851,51 @@
           "correct": 1
         },
         {
-          "q": "Consider the quadratic function \\(f(x) = x^2 - 4x + 3\\). Find the value of \\(x\\) where the graph of \\(f(x)\\) intersects the x-axis at the point \\((x, 0)\\), given that \\(x > 1\\).",
+          "q": "Find the coefficient of \\(x\\) in the expansion of \\( (3+2x)^{6} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "A second exponential inequality by induction",
           "choices": [
-            "2",
-            "3",
-            "4",
-            "5"
+            "2631",
+            "2916",
+            "2570",
+            "3020"
           ],
           "correct": 1,
-          "answer": "The graph of \\(f(x)\\) intersects the x-axis when \\(f(x) = 0\\). We set the function equal to zero and solve for \\(x\\): \\(x^2 - 4x + 3 = 0\\) Factoring the quadratic equation, we get: \\((x - 1)(x - 3) = 0\\) This gives two possible solutions for \\(x\\): \\(x = 1\\) or \\(x = 3\\). The question specifies that we need to find the value of \\(x\\) where \\(x > 1\\). Therefore, the correct value is \\(x = 3\\).",
-          "explanation": "The graph of \\(f(x)\\) intersects the x-axis when \\(f(x) = 0\\). We set the function equal to zero and solve for \\(x\\): \\(x^2 - 4x + 3 = 0\\) Factoring the quadratic equation, we get: \\((x - 1)(x - 3) = 0\\) This gives two possible solutions for \\(x\\): \\(x = 1\\) or \\(x = 3\\). The question specifies that we need to find the value of \\(x\\) where \\(x > 1\\). Therefore, the correct value is \\(x = 3\\).",
-          "cross_lesson": "1.03 Polar Form, De Moivre's Theorem & Roots of Unity",
-          "figure": {
-            "type": "plot",
-            "fns": [
-              "x*x - 4*x + 3",
-              "0"
-            ],
-            "xmin": -2,
-            "xmax": 6,
-            "ymin": -3,
-            "ymax": 6,
-            "width": 230
-          }
+          "answer": "Working through this complex-numbers step: \\( \\dbinom{6}{1}3^{5}2^{1} = 6\\times243\\times2 = 2916 \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\dbinom{6}{1}3^{5}2^{1} = 6\\times243\\times2 = 2916 \\) [M1] [A1]",
+          "cross_lesson": "1.03 Polar Form, De Moivre's Theorem & Roots of Unity"
         },
         {
-          "q": "The graph of the quadratic function \\(f(x) = x^2 - 4x + 3\\) is shown below. The graph intersects the x-axis at points where \\(f(x) = 0\\). Determine the sum of the x-coordinates of these intersection points.",
+          "q": "In proving by induction that \\( \\displaystyle\\sum_{i=1}^{n} i = \\dfrac{n(n+1)}{2} \\), assuming the result is true for \\(n=k\\), what must be added to \\( \\dfrac{k(k+1)}{2} \\) to obtain the sum for \\(n=k+1\\)?",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "A third inequality by induction",
           "choices": [
-            "1",
-            "3",
-            "4",
-            "-3"
+            "\\(2k+1\\)",
+            "\\(k+2\\)",
+            "\\(k\\)",
+            "\\(k+1\\)"
           ],
-          "correct": 2,
-          "answer": "The x-intercepts of the graph of \\(y = f(x)\\) are the roots of the equation \\(f(x) = 0\\). For a quadratic equation of the form \\(ax^2 + bx + c = 0\\), the sum of the roots is given by \\(-\\frac{b}{a}\\). In this case, \\(f(x) = x^2 - 4x + 3\\), so \\(a = 1\\), \\(b = -4\\), and \\(c = 3\\). The sum of the x-coordinates of the intersection points is \\(-\\frac{-4}{1} = 4\\).",
-          "explanation": "The x-intercepts of the graph of \\(y = f(x)\\) are the roots of the equation \\(f(x) = 0\\). For a quadratic equation of the form \\(ax^2 + bx + c = 0\\), the sum of the roots is given by \\(-\\frac{b}{a}\\). In this case, \\(f(x) = x^2 - 4x + 3\\), so \\(a = 1\\), \\(b = -4\\), and \\(c = 3\\). The sum of the x-coordinates of the intersection points is \\(-\\frac{-4}{1} = 4\\).",
-          "cross_lesson": "1.04 Partial Fractions",
-          "figure": {
-            "type": "plot",
-            "fns": [
-              "x*x - 4*x + 3"
-            ],
-            "xmin": -1,
-            "xmax": 5,
-            "ymin": -2,
-            "ymax": 4,
-            "width": 230,
-            "point_labels": [
-              {
-                "x": 1,
-                "y": 0,
-                "label": "(1, 0)"
-              },
-              {
-                "x": 3,
-                "y": 0,
-                "label": "(3, 0)"
-              }
-            ]
-          }
+          "correct": 3,
+          "answer": "\\( \\text{The }(k+1)\\text{th term of the sum is }k+1\\text{, so we add }k+1\\text{ to reach }\\dfrac{(k+1)(k+2)}{2}. \\) [M1] [A1]",
+          "explanation": "\\( \\text{The }(k+1)\\text{th term of the sum is }k+1\\text{, so we add }k+1\\text{ to reach }\\dfrac{(k+1)(k+2)}{2}. \\) [M1] [A1]",
+          "cross_lesson": "1.04 Partial Fractions"
         },
         {
-          "q": "A geometric sequence has first term \\(a=1\\) and common ratio \\(r=2\\). Find the sum of the first 5 terms.",
+          "q": "Simplify \\( \\dfrac{18 + i}{4 + 3i} \\), giving your answer in the form \\(x+yi\\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Induction in combinatorics: counting subsets",
           "choices": [
-            "31",
-            "-31",
-            "32",
-            "16"
+            "\\(1\\)",
+            "\\(4 - 4i\\)",
+            "\\(4 - 3i\\)",
+            "\\(3 - 2i\\)"
           ],
-          "correct": 0,
-          "answer": "\\(S_n=\\frac{a(r^n-1)}{r-1}\\Rightarrow S_{5}=\\frac{((2)^{5}-1)}{2-1}=31\\).",
-          "explanation": "\\(S_n=\\frac{a(r^n-1)}{r-1}\\Rightarrow S_{5}=\\frac{((2)^{5}-1)}{2-1}=31\\).",
+          "correct": 3,
+          "answer": "Working through this complex-numbers step: \\( \\dfrac{18 + i}{4 + 3i}\\times\\dfrac{4 - 3i}{4 - 3i} = 3 - 2i \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( \\dfrac{18 + i}{4 + 3i}\\times\\dfrac{4 - 3i}{4 - 3i} = 3 - 2i \\) [M1] [A1]",
           "cross_lesson": "1.05 Systems of Linear Equations (AA HL)"
         },
         {
@@ -1028,19 +947,19 @@
           "cross_lesson": "3.02 Lines and Planes in Three Dimensions"
         },
         {
-          "q": "Consider the complex number \\(w = 4 - 3i\\). Find the modulus of \\(w\\), denoted as \\(|w|\\).",
+          "q": "Write \\(z = 4\\left(\\cos 90^\\circ + i\\sin 90^\\circ\\right)\\) in the form \\(x+yi\\) (exact values).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Proving divisibility results",
           "choices": [
-            "5",
-            "6",
-            "7",
-            "25"
+            "\\(-4i\\)",
+            "\\(1+4i\\)",
+            "\\(4\\)",
+            "\\(4i\\)"
           ],
-          "correct": 0,
-          "answer": "The modulus of a complex number \\(z = x + yi\\) is given by \\(|z| = \\sqrt{x^2 + y^2}\\). For the complex number \\(w = 4 - 3i\\), we have \\(x=4\\) and \\(y=-3\\). Therefore, \\(|w| = \\sqrt{4^2 + (-3)^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5\\). Common errors include: - Forgetting to square the imaginary part: \\(\\sqrt{4 + (-3)} = \\sqrt{1} = 1\\) (Incorrect). - Forgetting to take the square root: \\(4^2 + (-3)^2 = 16 + 9 = 25\\) (Incorrect, as this is the square of the modulus). - Incorrectly handling the negative sign in the imaginary part: \\(4^2 + 3^2 = 16 + 9 = 25\\), and then incorrectly stating the modulus as 25 (Incorrect).",
-          "explanation": "The modulus of a complex number \\(z = x + yi\\) is given by \\(|z| = \\sqrt{x^2 + y^2}\\). For the complex number \\(w = 4 - 3i\\), we have \\(x=4\\) and \\(y=-3\\). Therefore, \\(|w| = \\sqrt{4^2 + (-3)^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5\\). Common errors include: - Forgetting to square the imaginary part: \\(\\sqrt{4 + (-3)} = \\sqrt{1} = 1\\) (Incorrect). - Forgetting to take the square root: \\(4^2 + (-3)^2 = 16 + 9 = 25\\) (Incorrect, as this is the square of the modulus). - Incorrectly handling the negative sign in the imaginary part: \\(4^2 + 3^2 = 16 + 9 = 25\\), and then incorrectly stating the modulus as 25 (Incorrect).",
+          "correct": 3,
+          "answer": "Working through this complex-numbers step: \\( z=4\\cos90^\\circ + 4\\sin90^\\circ\\, i = 4i \\) [M1] [A1]",
+          "explanation": "Working through this complex-numbers step: \\( z=4\\cos90^\\circ + 4\\sin90^\\circ\\, i = 4i \\) [M1] [A1]",
           "cross_lesson": "3.03 Compound Angle Identities & Reciprocal Trigonometric Functions (AA HL)"
         }
       ]

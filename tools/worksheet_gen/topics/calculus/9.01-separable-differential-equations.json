@@ -615,13 +615,13 @@
           }
         },
         {
-          "q": "Level 1 · FoundationsWhich of the following functions is a solution to the differential equation \\(y'' + 4y = 0\\)? (A) \\(y = e^{2x}\\) (B) \\(y = \\sin(2x) - 3\\cos(2x)\\) (C) \\(y = 4\\cos(4x)\\) (D) \\(y = x^2 - 4\\)",
+          "q": "Use Euler's method with step \\( \\frac{1}{5} \\) to approximate \\( y(\\frac{2}{5}) \\) for \\( y' = x - y \\), \\( y(0) = 1 \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Visualizing a logistic solution curve",
           "cross_lesson": "5.01 The Fundamental Theorem of Calculus",
-          "answer": "Test (B): \\(y = \\sin(2x) - 3\\cos(2x)\\). First derivative: \\(y' = 2\\cos(2x) + 6\\sin(2x)\\) Second derivative: \\(y'' = -4\\sin(2x) + 12\\cos(2x) = -4\\left(\\sin(2x) - 3\\cos(2x)\\right) = -4y\\) Substitute into the differential equation: \\(y'' + 4y = -4y + 4y = 0\\) The equation is satisfied identically. Correct answer is (B).",
-          "explanation": "Test (B): \\(y = \\sin(2x) - 3\\cos(2x)\\). First derivative: \\(y' = 2\\cos(2x) + 6\\sin(2x)\\) Second derivative: \\(y'' = -4\\sin(2x) + 12\\cos(2x) = -4\\left(\\sin(2x) - 3\\cos(2x)\\right) = -4y\\) Substitute into the differential equation: \\(y'' + 4y = -4y + 4y = 0\\) The equation is satisfied identically. Correct answer is (B)."
+          "answer": "\\( \\frac{17}{25} \\) — Apply \\( y_{n+1}=y_n+h\\,f(x_n,y_n) \\) 2 times starting from \\( (0,1) \\); the last value is \\( \\frac{17}{25} \\).",
+          "explanation": "\\( \\frac{17}{25} \\) — Apply \\( y_{n+1}=y_n+h\\,f(x_n,y_n) \\) 2 times starting from \\( (0,1) \\); the last value is \\( \\frac{17}{25} \\)."
         },
         {
           "qtype": "MCQ",
@@ -687,19 +687,19 @@
       "heading": "Part IV — Multiple-Choice Questions (MCQs): Foundational Concept Mastery (21–28)",
       "questions": [
         {
-          "q": "A population grows according to the logistic model \\(\\frac{dP}{dt} = 0.08 P \\left(1 - \\frac{P}{315}\\right)\\). Find the population \\(P\\) at the point of maximum growth.",
+          "q": "Solve \\( y'-2y=6 \\), \\( y(0) = 5 \\). Find \\( y(1) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Solving by separation of variables",
           "choices": [
-            "630",
-            "78.75",
-            "315",
-            "157.5"
+            "\\( -2 + 8 e^{2} \\)",
+            "\\( 2 + 3 e^{2} \\)",
+            "\\( -3 + 8 e^{2} \\)",
+            "\\( -6 + 16 e^{2} \\)"
           ],
-          "correct": 3,
-          "answer": "Logistic growth is maximal at the point of inflection, where \\(P = M/2 = 315/2 = 157.5\\).",
-          "explanation": "Logistic growth is maximal at the point of inflection, where \\(P = M/2 = 315/2 = 157.5\\)."
+          "correct": 2,
+          "answer": "Integrating factor \\( e^{- 2 x} \\): \\( \\dfrac{d}{dx}\\left(e^{- 2 x}y\\right)=6 e^{- 2 x} \\). Integrating and applying \\( y(0) = 5 \\) gives \\( y = 8 e^{2 x} - 3 \\), so \\( y(1) = -3 + 8 e^{2} \\).",
+          "explanation": "Integrating factor \\( e^{- 2 x} \\): \\( \\dfrac{d}{dx}\\left(e^{- 2 x}y\\right)=6 e^{- 2 x} \\). Integrating and applying \\( y(0) = 5 \\) gives \\( y = 8 e^{2 x} - 3 \\), so \\( y(1) = -3 + 8 e^{2} \\)."
         },
         {
           "qtype": "MCQ",
@@ -715,19 +715,19 @@
           "correct": 0
         },
         {
-          "q": "Exponential decay: \\(\\frac{dN}{dt}=-kN\\), \\(k>0\\). Solution:",
+          "q": "Coffee at 90°C is placed in a 22°C room and cools to 65°C in 20 min (Newton's law of cooling). How long (min) until it reaches 30°C?",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "More separable equations",
           "choices": [
-            "\\(N=N_0e^{kt}\\)",
-            "\\(N=N_0/(1+kt)\\)",
-            "\\(N=N_0-kt\\)",
-            "\\(N=N_0e^{-kt}\\)"
+            "\\( 48 \\)",
+            "\\( \\frac{40 \\ln{\\left(\\frac{17}{2} \\right)}}{\\ln{\\left(\\frac{68}{43} \\right)}} \\)",
+            "\\( \\frac{20 \\ln{\\left(3 \\right)}}{\\ln{\\left(\\frac{18}{13} \\right)}} \\)",
+            "\\( \\frac{20 \\ln{\\left(\\frac{17}{2} \\right)}}{\\ln{\\left(\\frac{68}{43} \\right)}} \\)"
           ],
           "correct": 3,
-          "answer": "Applying Differential Equations principles, \\(N=N_0e^{-kt}\\). Therefore, the verified correct option is \\(N=N_0e^{-kt}\\).",
-          "explanation": "Applying Differential Equations principles, \\(N=N_0e^{-kt}\\). Therefore, the verified correct option is \\(N=N_0e^{-kt}\\)."
+          "answer": "\\( T - 22 = 68 e^{- k t} \\) with \\( k = \\frac{\\ln{\\left(\\frac{68}{43} \\right)}}{20} \\). Solve \\( 68 e^{- k t} = 8 \\): \\( t = \\frac{20 \\ln{\\left(\\frac{17}{2} \\right)}}{\\ln{\\left(\\frac{68}{43} \\right)}} \\).",
+          "explanation": "\\( T - 22 = 68 e^{- k t} \\) with \\( k = \\frac{\\ln{\\left(\\frac{68}{43} \\right)}}{20} \\). Solve \\( 68 e^{- k t} = 8 \\): \\( t = \\frac{20 \\ln{\\left(\\frac{17}{2} \\right)}}{\\ln{\\left(\\frac{68}{43} \\right)}} \\)."
         },
         {
           "q": "Separable ODE \\(\\frac{dy}{dx}=xy\\). Solution:",
@@ -745,72 +745,62 @@
           "explanation": "\\(\\frac{dy}{y}=x\\,dx\\Rightarrow\\ln|y|=x^2/2+C\\)."
         },
         {
-          "q": "Separable ODE: \\(\\frac{dy}{dx}=\\frac{x}{y}\\). Solution (implicit):",
+          "q": "Solve \\( y''-2y'-3y=0 \\) with \\( y(0) = 2 \\), \\( y'(0) = 2 \\). Find \\( y(1) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Slope fields and qualitative behavior",
           "choices": [
-            "\\(x^2+y^2=C\\)",
-            "\\(y^2=x^2\\)",
-            "\\(y=x+C\\)",
-            "\\(y^2=x^2+C\\)"
+            "\\( \\frac{1 + e^{4}}{e^{3}} \\)",
+            "\\( e^{-1} + 1 + e^{3} \\)",
+            "\\( \\frac{1 + e^{4}}{e} \\)",
+            "\\( \\frac{2 \\left(1 + e^{4}\\right)}{e} \\)"
           ],
-          "correct": 3,
-          "answer": "\\(y\\,dy=x\\,dx\\Rightarrow y^2/2=x^2/2+C_1\\).",
-          "explanation": "\\(y\\,dy=x\\,dx\\Rightarrow y^2/2=x^2/2+C_1\\)."
+          "correct": 2,
+          "answer": "Characteristic roots \\( 3 \\), \\( -1 \\); fitting the initial conditions gives \\( y = e^{3 x} + e^{- x} \\), so \\( y(1) = \\frac{1 + e^{4}}{e} \\).",
+          "explanation": "Characteristic roots \\( 3 \\), \\( -1 \\); fitting the initial conditions gives \\( y = e^{3 x} + e^{- x} \\), so \\( y(1) = \\frac{1 + e^{4}}{e} \\)."
         },
         {
-          "q": "Logistic equation steady states (equilibria):",
+          "q": "Obtain the value(s) satisfying \\( \\dfrac{dy}{dx} = 2 x e^{- y} \\) with \\( y(0) = 5 \\). Find \\( y(1) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Visualizing a logistic solution curve",
           "choices": [
-            "\\(P=0\\) only",
-            "\\(P=K\\) only",
-            "\\(P=0\\) and \\(P=K\\)",
-            "\\(P=K/2\\)"
+            "\\( 2 \\ln{\\left(1 + e^{5} \\right)} \\)",
+            "\\( 1 + \\ln{\\left(1 + e^{5} \\right)} \\)",
+            "\\( \\ln{\\left(4 + e^{5} \\right)} \\)",
+            "\\( \\ln{\\left(1 + e^{5} \\right)} \\)"
           ],
-          "correct": 2,
-          "answer": "\\(rP(1-P/K)=0\\Rightarrow P=0\\) or \\(P=K\\).",
-          "explanation": "\\(rP(1-P/K)=0\\Rightarrow P=0\\) or \\(P=K\\)."
+          "correct": 3,
+          "answer": "The equation is separable; integrating both sides and using the initial condition gives \\( y = \\ln{\\left(x^{2} + e^{5} \\right)} \\), so \\( y(1) = \\ln{\\left(1 + e^{5} \\right)} \\).",
+          "explanation": "The equation is separable; integrating both sides and using the initial condition gives \\( y = \\ln{\\left(x^{2} + e^{5} \\right)} \\), so \\( y(1) = \\ln{\\left(1 + e^{5} \\right)} \\)."
         },
         {
           "qtype": "MCQ",
-          "q": "Logistic model: \\(\\frac{dP}{dt}=rP(1-P/K)\\). At \\(P=K/2\\), the growth rate is:",
-          "answer": "**Answer:** C. Applying Differential Equations principles, Maximum growth at \\(P=K/2\\). Therefore, the verified correct option is maximum.",
-          "explanation": "Applying Differential Equations principles, Maximum growth at \\(P=K/2\\). Therefore, the verified correct option is maximum.",
+          "q": "Solve \\( y'-y=4 \\), \\( y(0) = -1 \\). Find \\( y(1) \\).",
+          "answer": "Integrating factor \\( e^{- x} \\): \\( \\dfrac{d}{dx}\\left(e^{- x}y\\right)=4 e^{- x} \\). Integrating and applying \\( y(0) = -1 \\) gives \\( y = 3 e^{x} - 4 \\), so \\( y(1) = -4 + 3 e \\).",
+          "explanation": "Integrating factor \\( e^{- x} \\): \\( \\dfrac{d}{dx}\\left(e^{- x}y\\right)=4 e^{- x} \\). Integrating and applying \\( y(0) = -1 \\) gives \\( y = 3 e^{x} - 4 \\), so \\( y(1) = -4 + 3 e \\).",
           "choices": [
-            "zero",
-            "minimum",
-            "maximum",
-            "negative"
+            "\\( -8 + 6 e \\)",
+            "\\( -4 + 3 e \\)",
+            "\\( -5 + 4 e \\)",
+            "\\( -3 + 3 e \\)"
           ],
-          "correct": 2
+          "correct": 1
         },
         {
-          "q": "Consider the slope field shown below. Which of the following differential equations could represent this slope field, assuming the slopes are defined at all points except where division by zero occurs? \\(\\frac{dy}{dx} = \\frac{x}{y}\\)",
+          "q": "Solve \\( y''-y'-6y=0 \\) with \\( y(0) = 3 \\), \\( y'(0) = 4 \\). Find \\( y(1) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Separable equations with algebraic solutions",
           "choices": [
-            "\\(\\frac{dy}{dx} = \\frac{x}{y}\\)",
-            "\\(\\frac{dy}{dx} = \\frac{y}{x}\\)",
-            "\\(\\frac{dy}{dx} = x - y\\)",
-            "\\(\\frac{dy}{dx} = x + y\\)"
+            "\\( \\frac{3 + 4 e^{5}}{e^{2}} \\)",
+            "\\( e^{-2} + 1 + 2 e^{3} \\)",
+            "\\( \\frac{2 + e^{5}}{e^{3}} \\)",
+            "\\( \\frac{1 + 2 e^{5}}{e^{2}} \\)"
           ],
-          "correct": 0,
-          "answer": "The slope field shows that at points where \\(y=0\\) (the x-axis), the slopes are undefined (vertical lines). This is consistent with the differential equation \\(\\frac{dy}{dx} = \\frac{x}{y}\\), as division by zero occurs when \\(y=0\\). Additionally, observe the slopes in different quadrants. In the first quadrant (\\(x>0, y>0\\)), the slopes are positive, consistent with \\(\\frac{x}{y} > 0\\). In the second quadrant (\\(x0\\)), the slopes are negative, consistent with \\(\\frac{x}{y} 0\\). In the fourth quadrant (\\(x>0, y<0\\)), the slopes are negative, consistent with \\(\\frac{x}{y} < 0\\). Let's examine the other options: \\(\\frac{dy}{dx} = \\frac{y}{x}\\) would have undefined slopes when \\(x=0\\). This is not seen in the slope field. \\(\\frac{dy}{dx} = x - y\\) and \\(\\frac{dy}{dx} = x + y\\) do not exhibit the characteristic vertical slopes along the x-axis (\\(y=0\\)).",
-          "explanation": "The slope field shows that at points where \\(y=0\\) (the x-axis), the slopes are undefined (vertical lines). This is consistent with the differential equation \\(\\frac{dy}{dx} = \\frac{x}{y}\\), as division by zero occurs when \\(y=0\\). Additionally, observe the slopes in different quadrants. In the first quadrant (\\(x>0, y>0\\)), the slopes are positive, consistent with \\(\\frac{x}{y} > 0\\). In the second quadrant (\\(x0\\)), the slopes are negative, consistent with \\(\\frac{x}{y} 0\\). In the fourth quadrant (\\(x>0, y<0\\)), the slopes are negative, consistent with \\(\\frac{x}{y} < 0\\). Let's examine the other options: \\(\\frac{dy}{dx} = \\frac{y}{x}\\) would have undefined slopes when \\(x=0\\). This is not seen in the slope field. \\(\\frac{dy}{dx} = x - y\\) and \\(\\frac{dy}{dx} = x + y\\) do not exhibit the characteristic vertical slopes along the x-axis (\\(y=0\\)).",
-          "figure": {
-            "type": "slope_field",
-            "xmin": -4,
-            "xmax": 4,
-            "ymin": -4,
-            "ymax": 4,
-            "dx": 0.5,
-            "dy": 0.5,
-            "eq": "x/y"
-          }
+          "correct": 3,
+          "answer": "Characteristic roots \\( -2 \\), \\( 3 \\); fitting the initial conditions gives \\( y = 2 e^{3 x} + e^{- 2 x} \\), so \\( y(1) = \\frac{1 + 2 e^{5}}{e^{2}} \\).",
+          "explanation": "Characteristic roots \\( -2 \\), \\( 3 \\); fitting the initial conditions gives \\( y = 2 e^{3 x} + e^{- 2 x} \\), so \\( y(1) = \\frac{1 + 2 e^{5}}{e^{2}} \\)."
         }
       ]
     },
@@ -818,19 +808,19 @@
       "heading": "Part V — Multiple-Choice Questions (MCQs): Intermediate Exam Application (29–37)",
       "questions": [
         {
-          "q": "A population of bacteria follows a logistic growth model where \\(P(t)\\) is the population at time \\(t\\) (in hours). The differential equation governing the population growth is \\(\\frac{dP}{dt} = 0.05P \\left( 1 - \\frac{P}{1000} \\right)\\). If the initial population is \\(P(0) = 200\\), use Euler's method with a step size of \\(\\Delta t = 1\\) hour to approximate the population after 1 hour, \\(P(1)\\).",
+          "q": "For \\( \\dfrac{dP}{dt} = \\frac{P \\left(1 - \\frac{P}{100}\\right)}{2} \\), \\( P(0) = 20 \\), find \\( P(2) \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Verifying a solution to an applied model",
           "choices": [
-            "210",
-            "208",
-            "212",
-            "209"
+            "\\( \\frac{100}{1 + \\frac{4}{e}} \\)",
+            "\\( \\frac{100}{1 + 4 e} \\)",
+            "\\( \\frac{100}{e^{-1} + 1} \\)",
+            "\\( 20 e \\)"
           ],
-          "correct": 1,
-          "answer": "Euler's method approximates the next value \\(P(t + \\Delta t)\\) using the formula \\(P(t + \\Delta t) \\approx P(t) + \\frac{dP}{dt} |_{t} \\cdot \\Delta t\\). We are given \\(P(0) = 200\\) and \\(\\Delta t = 1\\). First, we find the rate of change at \\(t=0\\): \\(\\frac{dP}{dt} |_{t=0} = 0.05 \\cdot P(0) \\left( 1 - \\frac{P(0)}{1000} \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 0.05 \\cdot 200 \\left( 1 - \\frac{200}{1000} \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 10 \\left( 1 - 0.2 \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 10 \\cdot 0.8\\) \\(\\frac{dP}{dt} |_{t=0} = 8\\) Now, we use Euler's method to approximate \\(P(1)\\): \\(P(1) \\approx P(0) + \\frac{dP}{dt} |_{t=0} \\cdot \\Delta t\\) \\(P(1) \\approx 200 + 8 \\cdot 1\\) \\(P(1) \\approx 208\\)",
-          "explanation": "Euler's method approximates the next value \\(P(t + \\Delta t)\\) using the formula \\(P(t + \\Delta t) \\approx P(t) + \\frac{dP}{dt} |_{t} \\cdot \\Delta t\\). We are given \\(P(0) = 200\\) and \\(\\Delta t = 1\\). First, we find the rate of change at \\(t=0\\): \\(\\frac{dP}{dt} |_{t=0} = 0.05 \\cdot P(0) \\left( 1 - \\frac{P(0)}{1000} \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 0.05 \\cdot 200 \\left( 1 - \\frac{200}{1000} \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 10 \\left( 1 - 0.2 \\right)\\) \\(\\frac{dP}{dt} |_{t=0} = 10 \\cdot 0.8\\) \\(\\frac{dP}{dt} |_{t=0} = 8\\) Now, we use Euler's method to approximate \\(P(1)\\): \\(P(1) \\approx P(0) + \\frac{dP}{dt} |_{t=0} \\cdot \\Delta t\\) \\(P(1) \\approx 200 + 8 \\cdot 1\\) \\(P(1) \\approx 208\\)"
+          "correct": 0,
+          "answer": "The logistic solution is \\( P = \\frac{100}{1 + 4 e^{- \\frac{t}{2}}} \\) with \\( A = 4 \\) from \\( A=\\tfrac{K-P_0}{P_0} \\). At \\( t = 2 \\): \\( \\frac{100}{1 + \\frac{4}{e}} \\).",
+          "explanation": "The logistic solution is \\( P = \\frac{100}{1 + 4 e^{- \\frac{t}{2}}} \\) with \\( A = 4 \\) from \\( A=\\tfrac{K-P_0}{P_0} \\). At \\( t = 2 \\): \\( \\frac{100}{1 + \\frac{4}{e}} \\)."
         },
         {
           "q": "Identify the general solution to the first-order differential equation \\(\\frac{dy}{dx} = 3y\\).",
@@ -863,19 +853,19 @@
           "explanation": "Substitute \\(x=3\\), \\(y=2\\): \\(\\frac{dy}{dx} = 1(3) -5(2) = -7\\)."
         },
         {
-          "q": "A second-order ODE with repeated root \\(r=r_1\\) has general solution:",
+          "q": "Solve \\( y'-3y=e^{2 x} \\), \\( y(0) = -1 \\). Find \\( y(1) \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Growth, decay, and applications",
           "choices": [
-            "\\(y=C_1e^{r_1x}+C_2e^{-r_1x}\\)",
-            "\\(y=C_1e^{r_1x}\\)",
-            "\\(y=(C_1+C_2)e^{2r_1x}\\)",
-            "\\(y=(C_1+C_2x)e^{r_1x}\\)"
+            "\\( - e^{2} \\)",
+            "\\( - e^{2} - 1 + e^{3} \\)",
+            "\\( 1 - e^{2} \\)",
+            "\\( - 2 e^{2} \\)"
           ],
-          "correct": 3,
-          "answer": "Applying Differential Equations principles, Repeated root: multiply by \\(x\\). Therefore, the verified correct option is \\(y=(C_1+C_2x)e^{r_1x}\\).",
-          "explanation": "Applying Differential Equations principles, Repeated root: multiply by \\(x\\). Therefore, the verified correct option is \\(y=(C_1+C_2x)e^{r_1x}\\)."
+          "correct": 0,
+          "answer": "Integrating factor \\( e^{- 3 x} \\): \\( \\dfrac{d}{dx}\\left(e^{- 3 x}y\\right)=e^{- x} \\). Integrating and applying \\( y(0) = -1 \\) gives \\( y = - e^{2 x} \\), so \\( y(1) = - e^{2} \\).",
+          "explanation": "Integrating factor \\( e^{- 3 x} \\): \\( \\dfrac{d}{dx}\\left(e^{- 3 x}y\\right)=e^{- x} \\). Integrating and applying \\( y(0) = -1 \\) gives \\( y = - e^{2 x} \\), so \\( y(1) = - e^{2} \\)."
         },
         {
           "q": "For the autonomous equation \\(y' = - y^{2} - y\\), which equilibrium is unstable?",
@@ -974,35 +964,35 @@
           "cross_lesson": "6.02 Optimization and Curve Sketching"
         },
         {
-          "q": "Linear homogeneous 2nd-order ODE: if \\(y_1,y_2\\) are solutions, so is:",
+          "q": "Use Euler's method with step \\( \\frac{1}{2} \\) to approximate \\( y(\\frac{3}{2}) \\) for \\( y' = x + 2 y \\), \\( y(0) = 3 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Verifying a solution to an applied model",
           "choices": [
-            "\\(y_1^2\\)",
-            "\\(y_1y_2\\)",
-            "\\(y_1'\\)",
-            "\\(y_1+y_2\\)"
+            "\\( \\frac{49}{4} \\)",
+            "\\( \\frac{51}{2} \\)",
+            "\\( 86 \\)",
+            "\\( 25 \\)"
           ],
           "correct": 3,
-          "answer": "Applying Differential Equations principles, Superposition principle. Therefore, the verified correct option is \\(y_1+y_2\\).",
-          "explanation": "Applying Differential Equations principles, Superposition principle. Therefore, the verified correct option is \\(y_1+y_2\\).",
+          "answer": "Apply \\( y_{n+1}=y_n+h\\,f(x_n,y_n) \\) 3 times starting from \\( (0,3) \\); the last value is \\( 25 \\).",
+          "explanation": "Apply \\( y_{n+1}=y_n+h\\,f(x_n,y_n) \\) 3 times starting from \\( (0,3) \\); the last value is \\( 25 \\).",
           "cross_lesson": "7.01 Integration by Substitution"
         },
         {
-          "q": "First-order linear ODE solution structure: general solution = homogeneous solution \\(+\\)",
+          "q": "Calculate the solution set for \\( \\dfrac{dy}{dx} = 2 x e^{- y} \\) with \\( y(0) = 2 \\). Find \\( y(3) \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "A final applied separable model",
           "choices": [
-            "particular solution",
-            "another homogeneous solution",
-            "the initial condition",
-            "zero"
+            "\\( 2 \\ln{\\left(e^{2} + 9 \\right)} \\)",
+            "\\( \\ln{\\left(e^{2} + 9 \\right)} \\)",
+            "\\( \\ln{\\left(e^{2} + 16 \\right)} \\)",
+            "\\( 1 + \\ln{\\left(e^{2} + 9 \\right)} \\)"
           ],
-          "correct": 0,
-          "answer": "Applying Differential Equations principles, \\(y=y_h+y_p\\). Therefore, the verified correct option is particular solution.",
-          "explanation": "Applying Differential Equations principles, \\(y=y_h+y_p\\). Therefore, the verified correct option is particular solution.",
+          "correct": 1,
+          "answer": "The equation is separable; integrating both sides and using the initial condition gives \\( y = \\ln{\\left(x^{2} + e^{2} \\right)} \\), so \\( y(3) = \\ln{\\left(e^{2} + 9 \\right)} \\).",
+          "explanation": "The equation is separable; integrating both sides and using the initial condition gives \\( y = \\ln{\\left(x^{2} + e^{2} \\right)} \\), so \\( y(3) = \\ln{\\left(e^{2} + 9 \\right)} \\).",
           "cross_lesson": "7.02 Integration by Parts"
         },
         {
@@ -1022,19 +1012,19 @@
           "cross_lesson": "8.01 Area Between Curves"
         },
         {
-          "q": "Initial value problem: \\(y'=y\\), \\(y(0)=2\\). Solution:",
+          "q": "A population satisfies \\( \\dfrac{dP}{dt} = 2 P \\left(1 - \\frac{P}{200}\\right) \\) with \\( P(0) = 10 \\). When does it reach 100?",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Growth, decay, and applications",
           "choices": [
-            "\\(y=e^{2x}\\)",
-            "\\(y=2e^x\\)",
-            "\\(y=2x+2\\)",
-            "\\(y=xe^x\\)"
+            "\\( 2 \\ln{\\left(19 \\right)} \\)",
+            "\\( \\frac{19}{2} \\)",
+            "\\( \\frac{\\ln{\\left(19 \\right)}}{2} \\)",
+            "\\( \\frac{\\ln{\\left(2 \\right)}}{2} \\)"
           ],
-          "correct": 1,
-          "answer": "Applying Differential Equations principles, \\(y=Ce^x\\); \\(y(0)=C=2\\). Therefore, the verified correct option is \\(y=2e^x\\).",
-          "explanation": "Applying Differential Equations principles, \\(y=Ce^x\\); \\(y(0)=C=2\\). Therefore, the verified correct option is \\(y=2e^x\\).",
+          "correct": 2,
+          "answer": "\\( P = \\frac{200}{1 + 19 e^{- 2 t}} \\). Setting \\( P = 100 \\) gives \\( 19 e^{- 2 t} = 1 \\), so \\( t = \\frac{\\ln{\\left(19 \\right)}}{2} \\).",
+          "explanation": "\\( P = \\frac{200}{1 + 19 e^{- 2 t}} \\). Setting \\( P = 100 \\) gives \\( 19 e^{- 2 t} = 1 \\), so \\( t = \\frac{\\ln{\\left(19 \\right)}}{2} \\).",
           "cross_lesson": "8.02 Volumes of Revolution"
         },
         {

@@ -634,21 +634,13 @@
           }
         },
         {
-          "q": "Level 2 · MediumFind the derivative \\(\\frac{dy}{dx}\\) for the function: \\(y = \\int_{\\cos x}^{x^3} \\sqrt{1 - t^2}\\,dt.\\)",
+          "q": "Using L'Hôpital's rule: \\(\\lim_{x\\to0}\\frac{\\sin 3x}{5x}=\\)",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "The Extreme Value Theorem (a continuity consequence)",
           "cross_lesson": "11.01 Sequences and Series",
-          "answer": "Apply the Leibniz Rule with upper limit \\(u(x) = x^3 \\Rightarrow u'(x) = 3x^2\\) and lower limit \\(v(x) = \\cos x \\Rightarrow v'(x) = -\\sin x\\): \\(\\frac{dy}{dx} = \\sqrt{1 - (x^3)^2} \\cdot (3x^2) - \\sqrt{1 - (\\cos x)^2} \\cdot (-\\sin x).\\) Simplify trigonometric terms with \\(\\sqrt{1 - \\cos^2 x} = \\sqrt{\\sin^2 x} = |\\sin x|\\): \\(\\frac{dy}{dx} = \\mathbf{3x^2 \\sqrt{1 - x^6} + |\\sin x|\\sin x}.\\)",
-          "explanation": "Apply the Leibniz Rule with upper limit \\(u(x) = x^3 \\Rightarrow u'(x) = 3x^2\\) and lower limit \\(v(x) = \\cos x \\Rightarrow v'(x) = -\\sin x\\): \\(\\frac{dy}{dx} = \\sqrt{1 - (x^3)^2} \\cdot (3x^2) - \\sqrt{1 - (\\cos x)^2} \\cdot (-\\sin x).\\) Simplify trigonometric terms with \\(\\sqrt{1 - \\cos^2 x} = \\sqrt{\\sin^2 x} = |\\sin x|\\): \\(\\frac{dy}{dx} = \\mathbf{3x^2 \\sqrt{1 - x^6} + |\\sin x|\\sin x}.\\)",
-          "figure": {
-            "type": "sinusoid",
-            "a": 1,
-            "b": 1,
-            "c": 0,
-            "d": 0,
-            "label": "y = 1 sin(x)"
-          }
+          "answer": "\\(3/5\\) — Applying Limits and Continuity principles, \\(\\cos3x\\cdot3/(5)\\to3/5\\). Therefore, the verified correct option is \\(3/5\\).",
+          "explanation": "\\(3/5\\) — Applying Limits and Continuity principles, \\(\\cos3x\\cdot3/(5)\\to3/5\\). Therefore, the verified correct option is \\(3/5\\)."
         },
         {
           "q": "Given the measurements marked directly on the waveguide design schematic (CALCULUS-G558077315) displaying the slope field for \\(\\dfrac{dy}{dx} = 3(x - y)\\) and highlighted point \\(P\\). Evaluate the segment slope at \\(P\\).",
@@ -791,34 +783,34 @@
           "explanation": "\\(f(1)=-20\\); IVT guarantees \\(f(c)=0\\) for some \\(c\\in(1,2)\\)."
         },
         {
-          "q": "Global extrema on closed interval: Extreme Value Theorem guarantees max and min are attained. Find them by checking:",
+          "q": "Squeeze theorem: \\(-x^2\\le f(x)\\le x^2\\) near \\(x=0\\) implies \\(\\lim_{x\\to0}f(x)=\\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Continuity of composite and combined functions",
           "choices": [
-            "all critical points and endpoints",
-            "only critical points",
-            "only endpoints",
-            "only inflection points"
+            "\\(\\pm1\\)",
+            "\\(1\\)",
+            "DNE",
+            "\\(0\\)"
           ],
-          "correct": 0,
-          "answer": "EVT: critical points + endpoints.",
-          "explanation": "EVT: critical points + endpoints."
+          "correct": 3,
+          "answer": "Applying Limits and Continuity principles, Squeeze: both bounds \\(\\to0\\). Therefore, the verified correct option is \\(0\\).",
+          "explanation": "Applying Limits and Continuity principles, Squeeze: both bounds \\(\\to0\\). Therefore, the verified correct option is \\(0\\)."
         },
         {
-          "q": "If \\(f\\) has a jump discontinuity at \\(c\\in(a,b)\\), the accumulation function \\(F(x)=\\int_a^xf(t)dt\\) is still:",
+          "q": "\\(\\lim_{x\\to\\infty}\\left(1+\\frac{3}{x}\\right)^x=\\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Removable discontinuities and redefinition",
           "choices": [
-            "\\(\\mathrm{continuous\\ at\\ }c\\mathrm{\\ (though\\ not\\ differentiable\\ there)}\\)",
-            "discontinuous at \\(c\\)",
-            "differentiable at \\(c\\)",
-            "undefined at \\(c\\)"
+            "\\(1\\)",
+            "\\(e\\)",
+            "\\(e^3\\)",
+            "\\(3e\\)"
           ],
-          "correct": 0,
-          "answer": "Integrating a bounded (even discontinuous) function always yields a continuous accumulation function; differentiability can fail at the jump.",
-          "explanation": "Integrating a bounded (even discontinuous) function always yields a continuous accumulation function; differentiability can fail at the jump."
+          "correct": 2,
+          "answer": "Applying Limits and Continuity principles, Standard: \\((1+a/x)^x\\to e^a\\). Therefore, the verified correct option is \\(e^3\\).",
+          "explanation": "Applying Limits and Continuity principles, Standard: \\((1+a/x)^x\\to e^a\\). Therefore, the verified correct option is \\(e^3\\)."
         },
         {
           "q": "Extreme Value Theorem: continuous \\(f\\) on \\([a,b]\\) attains:",
@@ -1013,19 +1005,19 @@
           "cross_lesson": "13.01 Vectors and Vector-Valued Functions"
         },
         {
-          "q": "Mean Value Theorem guarantees \\(c\\) in open interval — this means the point is:",
+          "q": "One-sided limit: \\(f(x)=|x|/x\\). \\(\\lim_{x\\to0^-}f(x)=\\)",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Applying the Intermediate Value Theorem",
           "choices": [
-            "an endpoint",
-            "strictly interior",
-            "a maximum",
-            "undefined"
+            "\\(-1\\)",
+            "\\(1\\)",
+            "\\(0\\)",
+            "DNE"
           ],
-          "correct": 1,
-          "answer": "Open interval \\((a,b)\\): strictly interior.",
-          "explanation": "Open interval \\((a,b)\\): strictly interior.",
+          "correct": 0,
+          "answer": "Applying Limits and Continuity principles, For \\(x<0\\), \\(|x|/x=-1\\). Therefore, the verified correct option is \\(-1\\).",
+          "explanation": "Applying Limits and Continuity principles, For \\(x<0\\), \\(|x|/x=-1\\). Therefore, the verified correct option is \\(-1\\).",
           "cross_lesson": "14.01 Partial Derivatives and the Gradient"
         },
         {
@@ -1045,19 +1037,19 @@
           "cross_lesson": "15.01 Double Integrals"
         },
         {
-          "q": "IBP formula follows from FTC because \\(\\int_a^b fg'\\,dx=[fg]_a^b-\\int_a^b f'g\\,dx\\) derives from:",
+          "q": "\\(\\lim_{n\\to\\infty}\\left(1-\\frac{1}{n}\\right)^n=\\)",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Continuity of composite and combined functions",
           "choices": [
-            "Differentiating \\(fg\\) and applying FTC Part 2",
-            "L'Hôpital",
-            "Green's theorem",
-            "Cauchy-Schwarz"
+            "\\(0\\)",
+            "\\(e\\)",
+            "\\(e^{-1}\\)",
+            "\\(1\\)"
           ],
-          "correct": 0,
-          "answer": "Applying Fundamental Theorem principles, Product rule + FTC Part 2. Therefore, the verified correct option is Differentiating \\(fg\\) and applying FTC Part 2.",
-          "explanation": "Applying Fundamental Theorem principles, Product rule + FTC Part 2. Therefore, the verified correct option is Differentiating \\(fg\\) and applying FTC Part 2.",
+          "correct": 2,
+          "answer": "Applying Limits and Continuity principles, \\((1-1/n)^n\\to e^{-1}\\). Therefore, the verified correct option is \\(e^{-1}\\).",
+          "explanation": "Applying Limits and Continuity principles, \\((1-1/n)^n\\to e^{-1}\\). Therefore, the verified correct option is \\(e^{-1}\\).",
           "cross_lesson": "16.01 Vector Fields and Line Integrals"
         },
         {
@@ -1077,19 +1069,19 @@
           "cross_lesson": "2.01 Evaluating Limits"
         },
         {
-          "q": "Newton's law of cooling: \\(T(t)=T_e+(T_0-T_e)e^{-kt}\\). If room temp \\(T_e=20\\), initial \\(T_0=80\\), \\(k=0.1\\), \\(T(10)=\\)",
+          "q": "Find \\( k \\) so that \\( f(x)=\\begin{cases}kx-1 & x<-2\\\\x^2-3 & x\\ge -2\\end{cases} \\) is continuous at \\( x = -2 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "The Extreme Value Theorem (a continuity consequence)",
           "choices": [
-            "\\(20+60\\)",
-            "\\(60e^{-1}\\)",
-            "\\(80e^{-1}\\)",
-            "\\(20+60e^{-1}\\approx42.1\\)"
+            "\\( 1 \\)",
+            "\\( -4 \\)",
+            "\\( 0 \\)",
+            "\\( -1 \\)"
           ],
           "correct": 3,
-          "answer": "Applying Transcendental Functions principles, \\(T(10)=20+60e^{-1}\\approx42.1\\)°C. Therefore, the verified correct option is \\(20+60e^{-1}\\approx42.1\\).",
-          "explanation": "Applying Transcendental Functions principles, \\(T(10)=20+60e^{-1}\\approx42.1\\)°C. Therefore, the verified correct option is \\(20+60e^{-1}\\approx42.1\\).",
+          "answer": "Match the one-sided limits at \\( -2 \\): \\( - 2 k - 1 = 1 \\), so \\( k = -1 \\).",
+          "explanation": "Match the one-sided limits at \\( -2 \\): \\( - 2 k - 1 = 1 \\), so \\( k = -1 \\).",
           "cross_lesson": "3.01 The Derivative from First Principles"
         },
         {

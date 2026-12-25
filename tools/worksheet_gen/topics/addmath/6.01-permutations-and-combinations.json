@@ -364,43 +364,40 @@
           }
         },
         {
-          "q": "The polynomial \\( P(x) = 2x^2 + ax - 4 \\) is exactly divisible by \\( (x - 4) \\). What is the value of the constant \\( a \\)?",
-          "answer": "By the Factor Theorem, \\( P(4) = 0 \\implies 2(4)^2 + a(4) - 4 = 0 \\implies 32 + 4a - 4 = 0 \\implies a = -7.00 \\). [M1][A1]",
+          "q": "A bag contains \\(5\\) red marbles and \\(4\\) blue marbles. Two marbles are drawn consecutively without replacement. What is the probability that both are red?",
+          "answer": "**Method:** \\(P(\\text{both red}) = \\frac{5}{9} \\cdot \\frac{4}{8} = \\frac{5}{18}\\).",
           "choices": [
-            "-10.00",
-            "7.00",
-            "-7.00",
-            "-5.00"
+            "\\(\\frac{10}{9}\\)",
+            "\\(\\frac{25}{81}\\)",
+            "\\(\\frac{1}{6}\\)",
+            "\\(\\frac{5}{18}\\)"
           ],
-          "correct": 2
+          "correct": 3,
+          "explanation": "**Method:** \\(P(\\text{both red}) = \\frac{5}{9} \\cdot \\frac{4}{8} = \\frac{5}{18}\\)."
         },
         {
-          "q": "Work out the solution to the exponential equation \\( 2^{x+6} = 5^x \\), giving \\( x \\) in terms of common logarithms.",
-          "answer": "Take natural logs of both sides: \\( (x + 6)\\ln 2 = x\\ln 5 \\implies x\\ln 2 + 6\\ln 2 = x\\ln 5 \\implies x(\\ln 5 - \\ln 2) = 6\\ln 2 \\implies x = \\frac{6\\ln 2}{\\ln 5 - \\ln 2} \\). [M1][A1]",
+          "q": "A random variable follows \\(X \\sim \\operatorname{Bin}(40, \\frac{9}{10})\\). Compute the variance \\(\\operatorname{Var}(X)\\).",
+          "answer": "**Method:** Binomial variance is \\(np(1-p) = 40 \\cdot \\frac{9}{10} \\cdot \\frac{1}{10} = \\frac{18}{5}\\).",
           "choices": [
-            "\\( x = \\frac{6}{\\ln 5 - \\ln 2} \\)",
-            "\\( x = \\frac{\\ln 2}{6(\\ln 5 - \\ln 2)} \\)",
-            "\\( x = \\frac{6\\ln 5}{\\ln 5 - \\ln 2} \\)",
-            "\\( x = \\frac{6\\ln 2}{\\ln 5 - \\ln 2} \\)"
-          ],
-          "correct": 3
-        },
-        {
-          "q": "Consider a sector of a circle of radius \\( r = 18 \\text{ cm} \\) has central angle \\( \\theta = 1.4 \\text{ rad} \\). What is the area of the sector?",
-          "answer": "Sector area formula: \\( A = \\frac{1}{2}r^2\\theta = \\frac{1}{2}(18)^2(1.4) = 226.8 \\text{ cm}^2 \\). [M1][A1]",
-          "choices": [
-            "\\( 453.6 \\text{ cm}^2 \\)",
-            "\\( 226.8 \\text{ cm}^2 \\)",
-            "\\( 25.2 \\text{ cm}^2 \\)",
-            "\\( 231.8 \\text{ cm}^2 \\)"
+            "\\(\\frac{3 \\sqrt{10}}{5}\\)",
+            "\\(\\frac{18}{5}\\)",
+            "\\(4\\)",
+            "\\(36\\)"
           ],
           "correct": 1,
-          "figure": {
-            "type": "circle",
-            "radius": "18",
-            "sector_angle": "80°",
-            "title": "Sector Area: r = 18 cm, θ = 1.4 rad"
-          }
+          "explanation": "**Method:** Binomial variance is \\(np(1-p) = 40 \\cdot \\frac{9}{10} \\cdot \\frac{1}{10} = \\frac{18}{5}\\)."
+        },
+        {
+          "q": "Quantitative Problem: Every observation in a dataset with standard deviation \\(\\sigma = 7\\) is transformed via \\(y_i = 2x_i + 7\\). Find the new standard deviation.",
+          "answer": "**Method:** Shifting by \\(+7\\) does not change spread; scaling by \\(2\\) multiplies standard deviation by \\(|2|\\): \\(\\sigma_y = 2(7) = 14\\).",
+          "choices": [
+            "\\(21\\)",
+            "\\(14\\)",
+            "\\(7\\)",
+            "\\(28\\)"
+          ],
+          "correct": 1,
+          "explanation": "**Method:** Shifting by \\(+7\\) does not change spread; scaling by \\(2\\) multiplies standard deviation by \\(|2|\\): \\(\\sigma_y = 2(7) = 14\\)."
         },
         {
           "q": "A committee of 4 people is to be chosen from \\( 6 \\) men and \\( 5 \\) women. How many committees consist of exactly 2 men and 2 women?",
@@ -480,48 +477,52 @@
           "correct": 2
         },
         {
-          "q": "The function \\( f(x) = \\frac{3x + 1}{x - 2} \\) is defined for \\( x \\ne 2 \\). Find the inverse function \\( f^{-1}(x) \\).",
-          "answer": "Let \\( y = \\frac{3x + 1}{x - 2} \\implies y(x - 2) = 3x + 1 \\implies yx - 2y = 3x + 1 \\implies x(y - 3) = 2y + 1 \\implies x = \\frac{2y + 1}{y - 3} \\). Swap variables to obtain \\( f^{-1}(x) = \\frac{2x + 1}{x - 3} \\). [M1][A1]",
+          "q": "From a shortlist of \\(6\\) engineers and \\(7\\) mathematicians, how many distinct committees consisting of exactly \\(2\\) engineers and \\(3\\) mathematicians can be formed?",
+          "answer": "Choose \\(2\\) of \\(6\\) engineers in \\(\\binom{6}{2} = 15\\) ways and \\(3\\) of \\(7\\) mathematicians in \\(\\binom{7}{3} = 35\\) ways; multiplying gives \\(525\\).",
           "choices": [
-            "\\( f^{-1}(x) = \\frac{2x + 1}{x - 3} \\quad (x \\ne 3) \\)",
-            "\\( f^{-1}(x) = \\frac{3x - 2}{x + 1} \\)",
-            "\\( f^{-1}(x) = \\frac{2x - 1}{x - 3} \\)",
-            "\\( f^{-1}(x) = \\frac{x - 2}{3x + 1} \\)"
+            "\\(50\\)",
+            "\\(1287\\)",
+            "\\(1050\\)",
+            "\\(525\\)"
           ],
-          "correct": 0
+          "correct": 3,
+          "explanation": "Choose \\(2\\) of \\(6\\) engineers in \\(\\binom{6}{2} = 15\\) ways and \\(3\\) of \\(7\\) mathematicians in \\(\\binom{7}{3} = 35\\) ways; multiplying gives \\(525\\)."
         },
         {
-          "q": "Considering the expansion of \\( \\left(1 + \\frac{x}{3}\\right)^n \\), the coefficient of \\( x^2 \\) is twice the coefficient of \\( x \\). Given \\( n > 0 \\), what is the value of \\( n \\)?",
-          "answer": "Coeff of \\( x \\) is \\( \\frac{n}{3} \\). Coeff of \\( x^2 \\) is \\( \\frac{n(n-1)}{2(9)} \\). Given \\( \\frac{n(n-1)}{2\\cdot 9} = 2\\left(\\frac{n}{3}\\right) \\implies \\frac{n-1}{2\\cdot 3} = 2 \\implies n - 1 = 4(3) = 12 \\implies n = 13 \\). [M1][A1]",
+          "q": "Events \\(A\\) and \\(B\\) are independent with \\(P(A) = \\frac{2}{5}\\) and \\(P(B) = \\frac{1}{2}\\). Find \\(P(A \\cup B)\\).",
+          "answer": "**Method:** Independence gives \\(P(A \\cap B) = P(A)P(B) = \\frac{1}{5}\\), so \\(P(A \\cup B) = P(A) + P(B) - P(A)P(B) = \\frac{7}{10}\\).",
           "choices": [
-            "12",
-            "13",
-            "7",
-            "15"
+            "\\(\\frac{3}{10}\\)",
+            "\\(\\frac{7}{10}\\)",
+            "\\(\\frac{9}{10}\\)",
+            "\\(\\frac{1}{5}\\)"
           ],
-          "correct": 1
+          "correct": 1,
+          "explanation": "**Method:** Independence gives \\(P(A \\cap B) = P(A)P(B) = \\frac{1}{5}\\), so \\(P(A \\cup B) = P(A) + P(B) - P(A)P(B) = \\frac{7}{10}\\)."
         },
         {
-          "q": "Calculate the solution set for the simultaneous system: \\( \\log_2(x) - \\log_2(y) = 2 \\) and \\( x - 3y = 5 \\). What is the value of \\( x \\)?",
-          "answer": "From the first equation: \\( \\log_2(x/y) = 2 \\implies x/y = 2^2 = 4 \\implies x = 4y \\). Substitute into second: \\( 4y - 3y = 5 \\implies y = 5 \\). Thus \\( x = 4(5) = 20 \\). [M1][A1]",
+          "q": "From a shortlist of \\(8\\) engineers and \\(4\\) mathematicians, how many distinct committees consisting of exactly \\(2\\) engineers and \\(3\\) mathematicians can be formed?",
+          "answer": "Choose \\(2\\) of \\(8\\) engineers in \\(\\binom{8}{2} = 28\\) ways and \\(3\\) of \\(4\\) mathematicians in \\(\\binom{4}{3} = 4\\) ways; multiplying gives \\(112\\).",
           "choices": [
-            "5",
-            "22",
-            "10",
-            "20"
+            "\\(224\\)",
+            "\\(32\\)",
+            "\\(792\\)",
+            "\\(112\\)"
           ],
-          "correct": 3
+          "correct": 3,
+          "explanation": "Choose \\(2\\) of \\(8\\) engineers in \\(\\binom{8}{2} = 28\\) ways and \\(3\\) of \\(4\\) mathematicians in \\(\\binom{4}{3} = 4\\) ways; multiplying gives \\(112\\)."
         },
         {
-          "q": "Find all solutions of \\( 2\\sin^2 x - 3\\sin x + 1 = 0 \\) in the interval \\( 0 \\le x \\le 2\\pi \\).",
-          "answer": "Solving quadratic trig equation \\( 2\\sin^2 x - 3\\sin x + 1 = 0 \\) yields solutions \\( x = \\frac{\\pi}{6}, \\; \\frac{5\\pi}{6}, \\; \\frac{\\pi}{2} \\). [M1][A1]",
+          "q": "How many distinct committees of 3 students can be selected from a group of \\(9\\) candidates (order does not matter)?",
+          "answer": "Since order does not matter, use combinations: \\(\\binom{9}{3} = \\frac{9!}{3!(6)!} = 84\\).",
           "choices": [
-            "\\( x = \\frac{\\pi}{3}, \\; \\frac{2\\pi}{3} \\)",
-            "\\( x = \\frac{\\pi}{6}, \\; \\frac{5\\pi}{6}, \\; \\frac{\\pi}{2} \\)",
-            "\\( x = \\frac{3\\pi}{2} \\)",
-            "\\( x = \\frac{7\\pi}{6}, \\; \\frac{11\\pi}{6} \\)"
+            "\\(504\\)",
+            "\\(93\\)",
+            "\\(81\\)",
+            "\\(84\\)"
           ],
-          "correct": 1
+          "correct": 3,
+          "explanation": "Since order does not matter, use combinations: \\(\\binom{9}{3} = \\frac{9!}{3!(6)!} = 84\\)."
         },
         {
           "q": "Find the number of distinct permutations of all letters in \\( \\text{PARALLEL} \\) if all 3 'L's must stay together as a single block.",

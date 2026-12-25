@@ -722,13 +722,13 @@
           }
         },
         {
-          "q": "(IB AA/AI HL) Given the initial value problem \\(\\frac{dy}{dx} = x + y\\) with \\(y(0) = 1\\), use Euler's numerical method with step size \\(h = 0.1\\) to approximate \\(y(0.2)\\). Compare your numerical result with the exact analytical solution.",
+          "q": "Rolle's theorem requires \\(f(a)=f(b)\\), \\(f\\) continuous on \\([a,b]\\), differentiable on \\((a,b)\\). Conclusion:",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Volume of a solid with a hole (washer method practice)",
           "cross_lesson": "5.01 The Fundamental Theorem of Calculus",
-          "answer": "1. Step formula: \\(x_{n+1} = x_n + h\\), \\(y_{n+1} = y_n + h(x_n + y_n)\\) with \\(h = 0.1\\), \\(x_0 = 0, y_0 = 1\\). Step 1 (to \\(x_1 = 0.1\\)): \\(y_1 = y_0 + 0.1(x_0 + y_0) = 1 + 0.1(0 + 1) = 1 + 0.1 = 1.1.\\) Step 2 (to \\(x_2 = 0.2\\)): \\(y_2 = y_1 + 0.1(x_1 + y_1) = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.1(1.2) = 1.1 + 0.12 = 1.22.\\) Euler's approximation is \\(y(0.2) \\approx 1.22\\). 2. Exact analytical solution: Rewrite as \\(\\frac{dy}{dx} - y = x\\). Integrating factor \\(\\mu = e^{-x}\\): \\(\\frac{d}{dx}[e^{-x}y] = x e^{-x} \\Rightarrow e^{-x}y = -x e^{-x} - e^{-x} + C \\Rightarrow y = -x - 1 + C e^x.\\) Apply \\(y(0) = 1 \\Rightarrow 1 = -1 + C \\Rightarrow C = 2\\). So \\(y(x) = 2e^x - x - 1\\). At \\(x = 0.2\\): \\(y(0.2) = 2e^{0.2} - 0.2 - 1 = 2(1.22140) - 1.2 = 2.4428 - 1.2 = 1.2428.\\) The numerical error is \\(|1.2428 - 1.22| = 0.0228\\) (within the expected \\(O(h)\\) global error bound).",
-          "explanation": "1. Step formula: \\(x_{n+1} = x_n + h\\), \\(y_{n+1} = y_n + h(x_n + y_n)\\) with \\(h = 0.1\\), \\(x_0 = 0, y_0 = 1\\). Step 1 (to \\(x_1 = 0.1\\)): \\(y_1 = y_0 + 0.1(x_0 + y_0) = 1 + 0.1(0 + 1) = 1 + 0.1 = 1.1.\\) Step 2 (to \\(x_2 = 0.2\\)): \\(y_2 = y_1 + 0.1(x_1 + y_1) = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.1(1.2) = 1.1 + 0.12 = 1.22.\\) Euler's approximation is \\(y(0.2) \\approx 1.22\\). 2. Exact analytical solution: Rewrite as \\(\\frac{dy}{dx} - y = x\\). Integrating factor \\(\\mu = e^{-x}\\): \\(\\frac{d}{dx}[e^{-x}y] = x e^{-x} \\Rightarrow e^{-x}y = -x e^{-x} - e^{-x} + C \\Rightarrow y = -x - 1 + C e^x.\\) Apply \\(y(0) = 1 \\Rightarrow 1 = -1 + C \\Rightarrow C = 2\\). So \\(y(x) = 2e^x - x - 1\\). At \\(x = 0.2\\): \\(y(0.2) = 2e^{0.2} - 0.2 - 1 = 2(1.22140) - 1.2 = 2.4428 - 1.2 = 1.2428.\\) The numerical error is \\(|1.2428 - 1.22| = 0.0228\\) (within the expected \\(O(h)\\) global error bound)."
+          "answer": "\\(f'(c)=0\\) for some \\(c\\in(a,b)\\) — Applying Derivatives principles, Rolle: \\(\\exists c: f'(c)=0\\). Therefore, the verified correct option is \\(f'(c)=0\\) for some \\(c\\in(a,b)\\).",
+          "explanation": "\\(f'(c)=0\\) for some \\(c\\in(a,b)\\) — Applying Derivatives principles, Rolle: \\(\\exists c: f'(c)=0\\). Therefore, the verified correct option is \\(f'(c)=0\\) for some \\(c\\in(a,b)\\)."
         },
         {
           "q": "\\(y=2^x\\) passes through:",
@@ -754,19 +754,19 @@
       "heading": "Part IV — Multiple-Choice Questions (MCQs): Foundational Concept Mastery (21–28)",
       "questions": [
         {
-          "q": "Shell method for solid of revolution about \\(y\\)-axis: cylindrical shells have radius \\(=\\)",
+          "q": "Let \\( E(p) = \\dfrac{44p^2 + 22p - 20}{p^2 + 2} \\) for \\( p > 0 \\). Determine the limit at infinity \\( \\displaystyle\\lim_{p \\to \\infty} E(p) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "The disk and washer methods",
           "choices": [
-            "\\(f(x)\\)",
-            "\\(b-a\\)",
-            "\\(a\\)",
-            "\\(x\\)"
+            "66",
+            "47",
+            "42",
+            "44"
           ],
           "correct": 3,
-          "answer": "Applying Applications of Integration principles, Shell radius \\(=x\\). Therefore, the verified correct option is \\(x\\).",
-          "explanation": "Applying Applications of Integration principles, Shell radius \\(=x\\). Therefore, the verified correct option is \\(x\\)."
+          "answer": "Dividing numerator and denominator by \\( p^2 \\) gives \\( 44 \\).",
+          "explanation": "Dividing numerator and denominator by \\( p^2 \\) gives \\( 44 \\)."
         },
         {
           "q": "Volume of solid of revolution of \\(y=\\cos x\\) about x-axis from 0 to \\(\\pi/2\\):",
@@ -784,19 +784,19 @@
           "explanation": "\\(\\pi\\int_0^{\\pi/2}\\cos^2x\\,dx=\\pi\\cdot\\pi/4=\\pi^2/4\\)."
         },
         {
-          "q": "Volumes: for the same region rotated, which is larger: shell or washer?",
+          "q": "A smooth curve \\( A \\) is defined implicitly by \\( 17n^2 + y^2 = 5274 \\). Determine the quantity \\( -y\\dfrac{dy}{dn} \\) at \\( (17, 19) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Comparing methods",
           "choices": [
-            "Shell is always larger",
-            "They give the same volume",
-            "Washer is always larger",
-            "Depends on axis and region"
+            "270",
+            "292",
+            "289",
+            "306"
           ],
-          "correct": 1,
-          "answer": "Both methods give the same volume for the same solid.",
-          "explanation": "Both methods give the same volume for the same solid."
+          "correct": 2,
+          "answer": "Implicit differentiation gives \\( 34n + 2y\\frac{dy}{dn} = 0 \\implies -y\\frac{dy}{dn} = 17n = 289 \\).",
+          "explanation": "Implicit differentiation gives \\( 34n + 2y\\frac{dy}{dn} = 0 \\implies -y\\frac{dy}{dn} = 17n = 289 \\)."
         },
         {
           "q": "Which gives volume by the disk method about the y-axis?",
@@ -829,19 +829,19 @@
           "explanation": "\\(V=\\pi\\int_{-3}^3(9-x^2)dx=36\\pi\\)."
         },
         {
-          "q": "A region R is bounded by the curve \\(y = \\frac{1}{x^2+1}\\), the x-axis, and the vertical lines \\(x = 1\\) and \\(x = 3\\). A solid is formed by revolving this region R about the y-axis. Find the volume of this solid. \\\\ \\\\ \\\\ (Hint: Consider the shell method and use a substitution that relates to the derivative of the denominator of the integrand.)",
+          "q": "Higher-order implicit: \\(y^2=x\\). \\(d^2y/dx^2=\\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Setting up without evaluating",
           "choices": [
-            "\\(\\pi \\ln(10)\\)",
-            "\\(2\\pi \\ln(5)\\)",
-            "\\(\\pi \\ln(5)\\)",
-            "\\(2\\pi \\ln(10)\\)"
+            "\\(1/(2y)\\)",
+            "\\(1/(4y^3)\\)",
+            "\\(-y/x^2\\)",
+            "\\(-1/(4y^3)\\)"
           ],
-          "correct": 2,
-          "answer": "The volume of the solid generated by revolving the region bounded by \\(y = f(x)\\), the x-axis, and \\(x = a, x = b\\) about the y-axis can be found using the shell method. The formula for the volume is \\(V = \\int_{a}^{b} 2\\pi x f(x) \\, dx\\). \\\\ In this case, \\(f(x) = \\frac{1}{x^2+1}\\), \\(a = 1\\), and \\(b = 3\\). \\\\ So, the volume is \\(V = \\int_{1}^{3} 2\\pi x \\left( \\frac{1}{x^2+1} \\right) \\, dx\\). \\\\ We can pull out the constant \\(2\\pi\\): \\(V = 2\\pi \\int_{1}^{3} \\frac{x}{x^2+1} \\, dx\\). \\\\ To evaluate this integral, we use a substitution. Let \\(u = x^2+1\\). Then, \\(du = 2x \\, dx\\), which means \\(x \\, dx = \\frac{1}{2} du\\). \\\\ We also need to change the limits of integration: \\\\ When \\(x = 1\\), \\(u = 1^2 + 1 = 2\\). \\\\ When \\(x = 3\\), \\(u = 3^2 + 1 = 10\\). \\\\ Substituting into the integral: \\(V = 2\\pi \\int_{2}^{10} \\frac{1}{u} \\cdot \\frac{1}{2} du\\). \\\\ \\(V = \\pi \\int_{2}^{10} \\frac{1}{u} \\, du\\). \\\\ The integral of \\(\\frac{1}{u}\\) with respect to \\(u\\) is \\(\\ln|u|\\). \\\\ So, \\(V = \\pi [\\ln|u|]_{2}^{10}\\). \\\\ Evaluating at the limits: \\(V = \\pi (\\ln(10) - \\ln(2))\\). \\\\ Using the logarithm property \\(\\ln(a) - \\ln(b) = \\ln(\\frac{a}{b})\\): \\(V = \\pi \\ln(\\frac{10}{2})\\). \\\\ \\(V = \\pi \\ln(5)\\). \\\\ Therefore, the volume of the solid is \\(\\pi \\ln(5)\\). \\\\ Common misconception: Students might try to use the disk or washer method, which is more complex when revolving around the y-axis and integrating with respect to x. They might also forget the \\(2\\pi x\\) factor in the shell method or make errors in the u-substitution.",
-          "explanation": "The volume of the solid generated by revolving the region bounded by \\(y = f(x)\\), the x-axis, and \\(x = a, x = b\\) about the y-axis can be found using the shell method. The formula for the volume is \\(V = \\int_{a}^{b} 2\\pi x f(x) \\, dx\\). \\\\ In this case, \\(f(x) = \\frac{1}{x^2+1}\\), \\(a = 1\\), and \\(b = 3\\). \\\\ So, the volume is \\(V = \\int_{1}^{3} 2\\pi x \\left( \\frac{1}{x^2+1} \\right) \\, dx\\). \\\\ We can pull out the constant \\(2\\pi\\): \\(V = 2\\pi \\int_{1}^{3} \\frac{x}{x^2+1} \\, dx\\). \\\\ To evaluate this integral, we use a substitution. Let \\(u = x^2+1\\). Then, \\(du = 2x \\, dx\\), which means \\(x \\, dx = \\frac{1}{2} du\\). \\\\ We also need to change the limits of integration: \\\\ When \\(x = 1\\), \\(u = 1^2 + 1 = 2\\). \\\\ When \\(x = 3\\), \\(u = 3^2 + 1 = 10\\). \\\\ Substituting into the integral: \\(V = 2\\pi \\int_{2}^{10} \\frac{1}{u} \\cdot \\frac{1}{2} du\\). \\\\ \\(V = \\pi \\int_{2}^{10} \\frac{1}{u} \\, du\\). \\\\ The integral of \\(\\frac{1}{u}\\) with respect to \\(u\\) is \\(\\ln|u|\\). \\\\ So, \\(V = \\pi [\\ln|u|]_{2}^{10}\\). \\\\ Evaluating at the limits: \\(V = \\pi (\\ln(10) - \\ln(2))\\). \\\\ Using the logarithm property \\(\\ln(a) - \\ln(b) = \\ln(\\frac{a}{b})\\): \\(V = \\pi \\ln(\\frac{10}{2})\\). \\\\ \\(V = \\pi \\ln(5)\\). \\\\ Therefore, the volume of the solid is \\(\\pi \\ln(5)\\). \\\\ Common misconception: Students might try to use the disk or washer method, which is more complex when revolving around the y-axis and integrating with respect to x. They might also forget the \\(2\\pi x\\) factor in the shell method or make errors in the u-substitution."
+          "correct": 3,
+          "answer": "Differentiating \\(y^2=x\\) implicitly gives \\(2y y' = 1 \\implies y' = \\frac{1}{2y}\\). Differentiating again: \\(y'' = -\\frac{1}{2y^2}y' = -\\frac{1}{2y^2}\\cdot\\frac{1}{2y} = -\\frac{1}{4y^3}\\).",
+          "explanation": "Differentiating \\(y^2=x\\) implicitly gives \\(2y y' = 1 \\implies y' = \\frac{1}{2y}\\). Differentiating again: \\(y'' = -\\frac{1}{2y^2}y' = -\\frac{1}{2y^2}\\cdot\\frac{1}{2y} = -\\frac{1}{4y^3}\\)."
         },
         {
           "q": "Volume by shell about x-axis: shells have radius \\(=\\)",

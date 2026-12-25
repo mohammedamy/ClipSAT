@@ -768,13 +768,13 @@
           "explanation": "(a) \\(\\nabla\\cdot\\mathbf{F}=\\frac{\\partial}{\\partial x}(yz)+\\frac{\\partial}{\\partial y}(xz)+\\frac{\\partial}{\\partial z}(xy+2z)=0+0+2=2\\).; (b) \\(\\nabla\\times\\mathbf{F}=\\left\\langle\\frac{\\partial}{\\partial y}(xy+2z)-\\frac{\\partial}{\\partial z}(xz),\\ \\frac{\\partial}{\\partial z}(yz)-\\frac{\\partial}{\\partial x}(xy+2z),\\ \\frac{\\partial}{\\partial x}(xz)-\\frac{\\partial}{\\partial y}(yz)\\right\\rangle=\\langle x-x,\\ y-y,\\ z-z\\rangle=\\langle0,0,0\\rangle\\).; (c) Since \\(\\nabla\\times\\mathbf{F}=\\mathbf{0}\\) everywhere, \\(\\mathbf{F}\\) is conservative (irrotational) in 3D."
         },
         {
-          "q": "Level 3 · Advanced Use the Divergence Theorem to find the outward flux of \\(\\mathbf{F} = \\langle x^3, y^3, z^3 \\rangle\\) across the boundary sphere \\(S: x^2 + y^2 + z^2 = 1\\).",
+          "q": "Let the accumulation function \\( H(y) \\) be defined by \\( H(y) = \\displaystyle\\int_0^{y} (13t^2 + 11)\\,dt \\). Determine the derivative \\( H'(11) \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Line integrals over piecewise paths",
           "cross_lesson": "12.02 Power Series and Taylor Series",
-          "answer": "Compute the divergence: \\(abla \\cdot \\mathbf{F} = \\frac{\\partial}{\\partial x}(x^3) + \\frac{\\partial}{\\partial y}(y^3) + \\frac{\\partial}{\\partial z}(z^3) = 3x^2 + 3y^2 + 3z^2 = 3(x^2 + y^2 + z^2)\\) Apply the Divergence Theorem: \\(\\iint_S \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_E 3(x^2 + y^2 + z^2)\\,dV\\) Convert to spherical coordinates: \\(x^2 + y^2 + z^2 = \\rho^2\\), \\(dV = \\rho^2 \\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\): \\(= 3 \\int_0^{2\\pi} d\\theta \\int_0^{\\pi} \\sin\\phi\\,d\\phi \\int_0^1 \\rho^2 (\\rho^2\\,d\\rho) = 3(2\\pi)(2) \\int_0^1 \\rho^4\\,d\\rho = 12\\pi \\left[ \\frac{\\rho^5}{5} \\right]_0^1 = \\frac{12\\pi}{5}\\)",
-          "explanation": "Compute the divergence: \\(abla \\cdot \\mathbf{F} = \\frac{\\partial}{\\partial x}(x^3) + \\frac{\\partial}{\\partial y}(y^3) + \\frac{\\partial}{\\partial z}(z^3) = 3x^2 + 3y^2 + 3z^2 = 3(x^2 + y^2 + z^2)\\) Apply the Divergence Theorem: \\(\\iint_S \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_E 3(x^2 + y^2 + z^2)\\,dV\\) Convert to spherical coordinates: \\(x^2 + y^2 + z^2 = \\rho^2\\), \\(dV = \\rho^2 \\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\): \\(= 3 \\int_0^{2\\pi} d\\theta \\int_0^{\\pi} \\sin\\phi\\,d\\phi \\int_0^1 \\rho^2 (\\rho^2\\,d\\rho) = 3(2\\pi)(2) \\int_0^1 \\rho^4\\,d\\rho = 12\\pi \\left[ \\frac{\\rho^5}{5} \\right]_0^1 = \\frac{12\\pi}{5}\\)"
+          "answer": "1584 — By the Fundamental Theorem of Calculus, \\( H'(y) = 13y^2 + 11 \\), giving \\( H'(11) = 1584 \\).",
+          "explanation": "1584 — By the Fundamental Theorem of Calculus, \\( H'(y) = 13y^2 + 11 \\), giving \\( H'(11) = 1584 \\)."
         }
       ]
     },
@@ -857,19 +857,19 @@
           "explanation": "Applying Vectors and Vector-Valued Functions principles, Conservative ⟹ curl-free. Therefore, the verified correct option is \\(\\mathbf{0}\\)."
         },
         {
-          "q": "Line integral of scalar field: \\(\\int_C f\\,ds=\\int_a^b f(\\mathbf{r}(t))|\\mathbf{r}'(t)|dt\\). For \\(f=1\\), \\(\\int_C 1\\,ds=\\)",
+          "q": "Determine the numerical value of \\( \\displaystyle \\int\\limits_{1}^{e} \\frac{\\ln{\\left(x \\right)}^{2}}{x}\\, dx \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Work done by a force field",
           "choices": [
-            "area",
-            "volume",
-            "0",
-            "arc length"
+            "\\( \\frac{4}{3} \\)",
+            "\\( \\frac{1}{6} \\)",
+            "\\( \\frac{2}{3} \\)",
+            "\\( \\frac{1}{3} \\)"
           ],
           "correct": 3,
-          "answer": "Applying Vectors and Vector-Valued Functions principles, \\(\\int_C ds=L\\) (arc length). Therefore, the verified correct option is arc length.",
-          "explanation": "Applying Vectors and Vector-Valued Functions principles, \\(\\int_C ds=L\\) (arc length). Therefore, the verified correct option is arc length."
+          "answer": "Substitute \\( u=\\ln{\\left(x \\right)} \\), change the limits, and integrate: \\( \\frac{1}{3} \\).",
+          "explanation": "Substitute \\( u=\\ln{\\left(x \\right)} \\), change the limits, and integrate: \\( \\frac{1}{3} \\)."
         },
         {
           "q": "Normal line to \\(z=x^2+y^2\\) at \\((1,1,2)\\): direction:",
@@ -887,19 +887,19 @@
           "explanation": "Normal to surface \\(F=z-x^2-y^2=0\\): \\(abla F=(-2x,-2y,1)=(-2,-2,1)\\). Direction: \\((-2,-2,1)\\) or \\((2,2,-1)\\)."
         },
         {
-          "q": "Find the flux of \\(\\mathbf{F}=\\langle x,y,z\\rangle\\) through the closed unit sphere using the Divergence Theorem.",
+          "q": "Evaluate \\( \\displaystyle \\int\\limits_{0}^{2} \\sqrt{4 - x^{2}}\\, dx \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Applying Green's Theorem to circulation",
           "choices": [
-            "\\(2\\pi\\)",
-            "\\(\\frac{4\\pi}{3}\\)",
-            "\\(4\\pi\\)",
-            "\\(\\frac{8\\pi}{3}\\)"
+            "\\( 2 \\pi \\)",
+            "\\( \\frac{\\pi}{2} \\)",
+            "\\( \\frac{\\pi}{12} \\)",
+            "\\( \\pi \\)"
           ],
-          "correct": 2,
-          "answer": "\\(abla\\cdot\\mathbf{F}=3\\). Volume of unit sphere \\(=\\frac{4\\pi}{3}\\). Flux \\(=3\\cdot\\frac{4\\pi}{3}=4\\pi\\).",
-          "explanation": "\\(abla\\cdot\\mathbf{F}=3\\). Volume of unit sphere \\(=\\frac{4\\pi}{3}\\). Flux \\(=3\\cdot\\frac{4\\pi}{3}=4\\pi\\)."
+          "correct": 3,
+          "answer": "Use a trigonometric substitution (\\( x=2\\sin\\theta \\)). Converting the limits and integrating gives \\( \\pi \\).",
+          "explanation": "Use a trigonometric substitution (\\( x=2\\sin\\theta \\)). Converting the limits and integrating gives \\( \\pi \\)."
         }
       ]
     },
@@ -935,19 +935,19 @@
           "explanation": "\\(abla\\cdot\\mathbf{F}=3\\). The flux equals \\(\\iiint_E abla\\cdot\\mathbf{F}\\,dV=3\\)."
         },
         {
-          "q": "Stokes' theorem for \\(\\mathbf{F}=(y,-x,0)\\) over unit disk \\(z=0\\): \\(\\oint\\mathbf{F}\\cdot d\\mathbf{r}=\\)",
+          "q": "In the plane, region \\( H \\) is bounded by \\( U(v) = 3v^2 + 3 \\), the horizontal axis, \\( v = 0 \\), and \\( v = 12 \\). Determine the exact area of region \\( H \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "A capstone conservative-field application",
           "choices": [
-            "\\(0\\)",
-            "\\(2\\pi\\)",
-            "\\(-2\\pi\\)",
-            "\\(\\pi\\)"
+            "1761",
+            "1768",
+            "1764",
+            "1769"
           ],
           "correct": 2,
-          "answer": "\\(abla\\times\\mathbf{F}=(0,0,-2)\\Rightarrow\\iint(0,0,-2)\\cdot(0,0,1)dA=-2\\pi\\).",
-          "explanation": "\\(abla\\times\\mathbf{F}=(0,0,-2)\\Rightarrow\\iint(0,0,-2)\\cdot(0,0,1)dA=-2\\pi\\)."
+          "answer": "Integrating \\( \\int_0^{12} (3v^2 + 3)\\,dv = 12^3 + 3(12) = 1764 \\).",
+          "explanation": "Integrating \\( \\int_0^{12} (3v^2 + 3)\\,dv = 12^3 + 3(12) = 1764 \\)."
         },
         {
           "q": "Flux integral \\(\\iint_S\\mathbf{F}\\cdot d\\mathbf{S}=\\iint_D\\mathbf{F}\\cdot(\\mathbf{r}_u\\times\\mathbf{r}_v)\\,dA\\). For \\(\\mathbf{F}=(0,0,1)\\) over upward-facing plane \\(z=0\\), \\(D=\\{x^2+y^2\\leq1\\}\\):",
@@ -1011,16 +1011,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Volume under \\(z=f(x,y)\\) over region \\(D\\) equals:",
-          "answer": "**Answer:** C. Volume = double integral of height.",
-          "explanation": "Volume = double integral of height.",
+          "q": "Absolute convergence: \\(\\int_a^\\infty|f|<\\infty\\) implies:",
+          "answer": "Absolute convergence implies conditional convergence.",
+          "explanation": "Absolute convergence implies conditional convergence.",
           "choices": [
-            "\\(\\iint_D f^2\\,dA\\)",
-            "\\(\\oint_D f\\,ds\\)",
-            "\\(\\iint_D f\\,dA\\)",
-            "\\(\\iint_D\\nabla f\\,dA\\)"
+            "\\(\\int_a^\\infty f\\) converges",
+            "\\(f\\) is bounded",
+            "\\(\\int f=0\\)",
+            "\\(f=0\\)"
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "q": "Evaluate \\(\\oint_C (y\\,dx - x\\,dy)\\) around the circle \\(x^2+y^2=4\\) (counterclockwise) using Green's Theorem.",
@@ -1059,35 +1059,35 @@
           "cross_lesson": "11.01 Sequences and Series"
         },
         {
-          "q": "Mean Value Theorem for Integrals: if \\(f\\) is continuous on \\([a,b]\\), there exists \\(c\\in(a,b)\\) with \\(\\int_a^b f(x)\\,dx=\\)",
+          "q": "Reduction formula: \\(\\int\\sin^n x\\,dx=-\\frac{\\sin^{n-1}x\\cos x}{n}+\\frac{n-1}{n}\\int\\sin^{n-2}x\\,dx\\). For \\(n=4\\):",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Applying Green's Theorem to circulation",
           "choices": [
-            "\\(f(c)(b-a)\\)",
-            "\\(f'(c)(b-a)\\)",
-            "\\(f(b)-f(a)\\)",
-            "\\(f(c)\\)"
+            "\\(-\\cos x/4\\)",
+            "\\(\\sin^4x/4\\)",
+            "\\(-\\sin^3x\\cos x/4+3/4\\int\\sin^2x\\,dx\\)",
+            "\\(-\\sin^3x\\cos x\\)"
           ],
-          "correct": 0,
-          "answer": "This is the integral form of the MVT, closely tied to FTC Part 1: the average value \\(f(c)\\) times the interval length equals the integral.",
-          "explanation": "This is the integral form of the MVT, closely tied to FTC Part 1: the average value \\(f(c)\\) times the interval length equals the integral.",
+          "correct": 2,
+          "answer": "Applying Integrals principles, Standard reduction with \\(n=4\\). Therefore, the verified correct option is \\(-\\sin^3x\\cos x/4+3/4\\int\\sin^2x\\,dx\\).",
+          "explanation": "Applying Integrals principles, Standard reduction with \\(n=4\\). Therefore, the verified correct option is \\(-\\sin^3x\\cos x/4+3/4\\int\\sin^2x\\,dx\\).",
           "cross_lesson": "12.01 Convergence Tests"
         },
         {
-          "q": "For \\(F(x)=\\int_a^x f(t)dt\\) with \\(f\\) continuous, the proof of FTC Part 1 uses the Mean Value Theorem for Integrals to write \\(F(x+h)-F(x)\\) as:",
+          "q": "Evaluate the improper integral \\( \\displaystyle \\int\\limits_{0}^{\\infty} \\frac{1}{\\left(x + 4\\right)^{4}}\\, dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Line integrals over piecewise paths",
           "choices": [
-            "hf'(x)",
-            "\\(f(c)\\cdot h\\mathrm{\\ for\\ some\\ }c\\in[x,x+h]\\)",
-            "\\(f(x)\\cdot(x+h)\\)",
-            "f(x+h)-f(x)"
+            "\\( \\frac{1}{192} \\)",
+            "\\( \\infty \\)",
+            "\\( \\frac{1}{96} \\)",
+            "\\( \\frac{193}{192} \\)"
           ],
-          "correct": 1,
-          "answer": "MVT for integrals gives \\(\\int_x^{x+h}f(t)dt=f(c)h\\) for some \\(c\\) between \\(x\\) and \\(x+h\\); letting \\(h\\rightarrow0\\), \\(c\\rightarrow x\\).",
-          "explanation": "MVT for integrals gives \\(\\int_x^{x+h}f(t)dt=f(c)h\\) for some \\(c\\) between \\(x\\) and \\(x+h\\); letting \\(h\\rightarrow0\\), \\(c\\rightarrow x\\).",
+          "correct": 0,
+          "answer": "Write it as a limit, e.g. \\( \\lim_{b \\to \\infty} \\int\\limits_{0}^{b} \\frac{1}{\\left(x + 4\\right)^{4}}\\, dx \\), integrate, and take the limit. The integral converges to \\( \\frac{1}{192} \\).",
+          "explanation": "Write it as a limit, e.g. \\( \\lim_{b \\to \\infty} \\int\\limits_{0}^{b} \\frac{1}{\\left(x + 4\\right)^{4}}\\, dx \\), integrate, and take the limit. The integral converges to \\( \\frac{1}{192} \\).",
           "cross_lesson": "12.02 Power Series and Taylor Series"
         },
         {
@@ -1120,19 +1120,19 @@
           "cross_lesson": "14.01 Partial Derivatives and the Gradient"
         },
         {
-          "q": "Fubini's theorem allows interchanging iterated integrals when:",
+          "q": "Evaluate \\( \\displaystyle \\int\\limits_{0}^{\\frac{\\pi}{2}} \\sin^{4}{\\left(x \\right)} \\cos{\\left(x \\right)}\\, dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Vector fields and divergence",
           "choices": [
-            "both integrals converge",
-            "\\(f\\) is continuous",
-            "\\(\\iint|f|<\\infty\\)",
-            "\\(f\\geq0\\)"
+            "\\( \\frac{1}{5} \\)",
+            "\\( \\frac{1}{10} \\)",
+            "\\( \\frac{6}{5} \\)",
+            "\\( \\frac{2}{5} \\)"
           ],
-          "correct": 2,
-          "answer": "Applying Fundamental Theorem principles, Absolute integrability. Therefore, the verified correct option is \\(\\iint|f|<\\infty\\).",
-          "explanation": "Applying Fundamental Theorem principles, Absolute integrability. Therefore, the verified correct option is \\(\\iint|f|<\\infty\\).",
+          "correct": 0,
+          "answer": "Substitute \\( u=\\sin{\\left(x \\right)} \\), change the limits, and integrate: \\( \\frac{1}{5} \\).",
+          "explanation": "Substitute \\( u=\\sin{\\left(x \\right)} \\), change the limits, and integrate: \\( \\frac{1}{5} \\).",
           "cross_lesson": "15.01 Double Integrals"
         },
         {

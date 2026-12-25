@@ -86,36 +86,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the function \\( f(x, y) = x^2 + y^2 - 4x - 6y + 13 \\). Find the coordinates of the critical point for this function.",
-          "answer": "**Answer:** B. To find the critical point(s) of a function of two variables, we need to find where the gradient is zero. The gradient is given by \\( \\nabla f = \\left\\langle \\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y} \\right\\rangle \\).\n\nFirst, we compute the partial derivative with respect to x:\n\\( \\frac{\\partial f}{\\partial x} = \\frac{\\partial}{\\partial x}(x^2 + y^2 - 4x - 6y + 13) = 2x - 4 \\).\n\nNext, we compute the partial derivative with respect to y:\n\\( \\frac{\\partial f}{\\partial y} = \\frac{\\partial}{\\partial y}(x^2 + y^2 - 4x - 6y + 13) = 2y - 6 \\).\n\nTo find the critical point(s), we set both partial derivatives equal to zero and solve the resulting system of equations:\n1) \\( 2x - 4 = 0 \\)\n   \\( 2x = 4 \\)\n   \\( x = 2 \\)\n\n2) \\( 2y - 6 = 0 \\)\n   \\( 2y = 6 \\)\n   \\( y = 3 \\)\n\nTherefore, the critical point is \\( (2, 3) \\).\n\nAlternative method: Completing the square.\nWe can rewrite the function by completing the square for the x and y terms:\n\\( f(x, y) = (x^2 - 4x) + (y^2 - 6y) + 13 \\)\n\\( f(x, y) = (x^2 - 4x + 4) - 4 + (y^2 - 6y + 9) - 9 + 13 \\)\n\\( f(x, y) = (x - 2)^2 + (y - 3)^2 \\)\n\nThis is a paraboloid that opens upwards. The minimum value occurs when \\( (x - 2)^2 = 0 \\) and \\( (y - 3)^2 = 0 \\), which means \\( x = 2 \\) and \\( y = 3 \\). This minimum point is the critical point of the function.",
-          "explanation": "To find the critical point(s) of a function of two variables, we need to find where the gradient is zero. The gradient is given by \\( \\nabla f = \\left\\langle \\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y} \\right\\rangle \\).\n\nFirst, we compute the partial derivative with respect to x:\n\\( \\frac{\\partial f}{\\partial x} = \\frac{\\partial}{\\partial x}(x^2 + y^2 - 4x - 6y + 13) = 2x - 4 \\).\n\nNext, we compute the partial derivative with respect to y:\n\\( \\frac{\\partial f}{\\partial y} = \\frac{\\partial}{\\partial y}(x^2 + y^2 - 4x - 6y + 13) = 2y - 6 \\).\n\nTo find the critical point(s), we set both partial derivatives equal to zero and solve the resulting system of equations:\n1) \\( 2x - 4 = 0 \\)\n   \\( 2x = 4 \\)\n   \\( x = 2 \\)\n\n2) \\( 2y - 6 = 0 \\)\n   \\( 2y = 6 \\)\n   \\( y = 3 \\)\n\nTherefore, the critical point is \\( (2, 3) \\).\n\nAlternative method: Completing the square.\nWe can rewrite the function by completing the square for the x and y terms:\n\\( f(x, y) = (x^2 - 4x) + (y^2 - 6y) + 13 \\)\n\\( f(x, y) = (x^2 - 4x + 4) - 4 + (y^2 - 6y + 9) - 9 + 13 \\)\n\\( f(x, y) = (x - 2)^2 + (y - 3)^2 \\)\n\nThis is a paraboloid that opens upwards. The minimum value occurs when \\( (x - 2)^2 = 0 \\) and \\( (y - 3)^2 = 0 \\), which means \\( x = 2 \\) and \\( y = 3 \\). This minimum point is the critical point of the function.",
-          "figure": {
-            "type": "table",
-            "caption": "Sample Surface Values f(x, y)",
-            "headers": [
-              "(x, y)",
-              "(0, 0)",
-              "(1, 0)",
-              "(0, 1)",
-              "(1, 1)"
-            ],
-            "rows": [
-              [
-                "f(x, y)",
-                "13",
-                "10",
-                "8",
-                "5"
-              ]
-            ]
-          },
+          "q": "For \\( f(x,y)=4 x^{2} - 6 x y + y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
+          "answer": "\\( f_{xx}=8 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-6 \\), so \\( D=8(2)-(-6)^2=-20 \\).",
+          "explanation": "\\( f_{xx}=8 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-6 \\), so \\( D=8(2)-(-6)^2=-20 \\).",
           "choices": [
-            "(-2, -3)",
-            "(2, 3)",
-            "(4, 6)",
-            "(0, 0)"
+            "20",
+            "16",
+            "-32",
+            "-20"
           ],
-          "correct": 1
+          "correct": 3
         },
         {
           "q": "Use Green's theorem to evaluate \\(\\oint_C - y^{3}\\,dx+x^{3}\\,dy\\), where \\(C\\) is the triangle with vertices \\(\\left( 0, \\ 0\\right)\\), \\(\\left( 3, \\ 0\\right)\\), \\(\\left( 0, \\ 3\\right)\\), oriented counterclockwise.",
@@ -936,49 +916,49 @@
           "explanation": "Applying Optimization principles, \\(f_x=2x-6=0\\Rightarrow x=3\\). Therefore, the verified correct option is 3."
         },
         {
-          "q": "Implicit function theorem for optimization: constrained critical points satisfy \\(abla_{\\mathbf{x}}L=0\\) where \\(L=f-\\lambda g\\). Name of \\(\\lambda\\):",
+          "q": "For \\( f(x,y)=2 x^{2} - x y + 2 y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Foundational Fluency (1–7)",
           "choices": [
-            "Lagrange multiplier",
-            "eigenvalue",
-            "gradient",
-            "curvature"
+            "-15",
+            "16",
+            "15",
+            "13"
           ],
-          "correct": 0,
-          "answer": "Applying Application of Derivatives principles, \\(\\lambda\\) = Lagrange multiplier. Therefore, the verified correct option is Lagrange multiplier.",
-          "explanation": "Applying Application of Derivatives principles, \\(\\lambda\\) = Lagrange multiplier. Therefore, the verified correct option is Lagrange multiplier."
+          "correct": 2,
+          "answer": "\\( f_{xx}=4 \\), \\( f_{yy}=4 \\), \\( f_{xy}=-1 \\), so \\( D=4(4)-(-1)^2=15 \\).",
+          "explanation": "\\( f_{xx}=4 \\), \\( f_{yy}=4 \\), \\( f_{xy}=-1 \\), so \\( D=4(4)-(-1)^2=15 \\)."
         },
         {
-          "q": "To find candidates for the global max/min of \\(f\\) on \\([a,b]\\), you check critical points and:",
+          "q": "For \\( f(x,y)=3 x^{2} - 3 x y + 3 y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Intermediate Multi-Step Application (8–14)",
           "choices": [
-            "the endpoints \\(a,b\\)",
-            "inflection points only",
-            "only \\(x=0\\)",
-            "points where \\(f\\) is negative"
+            "21",
+            "36",
+            "27",
+            "-27"
           ],
-          "correct": 0,
-          "answer": "Global extrema on a closed interval occur at critical points or the endpoints.",
-          "explanation": "Global extrema on a closed interval occur at critical points or the endpoints."
+          "correct": 2,
+          "answer": "\\( f_{xx}=6 \\), \\( f_{yy}=6 \\), \\( f_{xy}=-3 \\), so \\( D=6(6)-(-3)^2=27 \\).",
+          "explanation": "\\( f_{xx}=6 \\), \\( f_{yy}=6 \\), \\( f_{xy}=-3 \\), so \\( D=6(6)-(-3)^2=27 \\)."
         },
         {
-          "q": "The method of Lagrange multipliers finds constrained extrema using multiplier \\(\\lambda\\). The critical value of \\(\\lambda\\) itself:",
+          "q": "For \\( f(x,y)=4 x^{2} - 4 x y + y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Challenging & Cross-Lesson Synthesis (15–20)",
           "choices": [
-            "is the rate of change of the optimal value w.r.t. the constraint constant",
-            "gives the extremum value",
-            "is always zero",
-            "equals \\(| abla f|\\)"
+            "-8",
+            "0",
+            "1",
+            "16"
           ],
-          "correct": 0,
-          "answer": "The Lagrange multiplier = sensitivity (shadow price).",
-          "explanation": "The Lagrange multiplier = sensitivity (shadow price)."
+          "correct": 1,
+          "answer": "\\( f_{xx}=8 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-4 \\), so \\( D=8(2)-(-4)^2=0 \\).",
+          "explanation": "\\( f_{xx}=8 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-4 \\), so \\( D=8(2)-(-4)^2=0 \\)."
         },
         {
           "q": "Optimization with constraint (Lagrange): extremise \\(f\\) s.t. \\(g=0\\) via \\(abla f=\\lambda abla g\\). Number of equations for \\(n\\) vars, \\(1\\) constraint:",
@@ -1014,19 +994,19 @@
       "heading": "Part VI — Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
       "questions": [
         {
-          "q": "Use spherical coordinates to find the volume of the first-octant part of the ball \\(x^{2} + y^{2} + z^{2} \\leq 16\\).",
+          "q": "For \\( f(x,y)=x^{2} - 6 x y + y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
           "choices": [
-            "\\(\\frac{256 \\pi}{3}\\)",
-            "\\(\\frac{64 \\pi}{3}\\)",
-            "\\(\\frac{32 \\pi}{3}\\)",
-            "\\(\\frac{16 \\pi}{3}\\)"
+            "32",
+            "4",
+            "-44",
+            "-32"
           ],
-          "correct": 2,
-          "answer": "\\(dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\); integrating over the region gives \\(\\frac{1}{8}\\cdot\\frac{4}{3}\\pi(4)^3=\\frac{32 \\pi}{3}\\).",
-          "explanation": "\\(dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\); integrating over the region gives \\(\\frac{1}{8}\\cdot\\frac{4}{3}\\pi(4)^3=\\frac{32 \\pi}{3}\\).",
+          "correct": 3,
+          "answer": "\\( f_{xx}=2 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-6 \\), so \\( D=2(2)-(-6)^2=-32 \\).",
+          "explanation": "\\( f_{xx}=2 \\), \\( f_{yy}=2 \\), \\( f_{xy}=-6 \\), so \\( D=2(2)-(-6)^2=-32 \\).",
           "cross_lesson": "2.01 The Chain Rule & Directional Derivatives"
         },
         {
@@ -1120,19 +1100,19 @@
           "cross_lesson": "2.01 The Chain Rule & Directional Derivatives"
         },
         {
-          "q": "Use Green's theorem to find the area enclosed by the astroid \\(x=1\\cos^3t,\\ y=1\\sin^3t\\).",
+          "q": "For \\( f(x,y)=2 x^{2} - 6 x y + 2 y^{2} \\), compute the second-derivative-test discriminant \\( D=f_{xx}f_{yy}-f_{xy}^2 \\) (the same at every point, since all second partials here are constant).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Foundational Fluency (1–7)",
           "choices": [
-            "\\(\\frac{3 \\pi}{8}\\)",
-            "\\(\\pi\\)",
-            "\\(\\frac{3 \\pi}{4}\\)",
-            "\\(\\frac{3 \\pi}{16}\\)"
+            "16",
+            "-20",
+            "-32",
+            "20"
           ],
-          "correct": 0,
-          "answer": "\\(x\\,dy-y\\,dx=3\\sin^2t\\cos^2t\\,dt\\). Then \\(A=\\frac{1}{2}\\int_0^{2\\pi}3\\sin^2t\\cos^2t\\,dt=\\frac{3 \\pi}{8}\\).",
-          "explanation": "\\(x\\,dy-y\\,dx=3\\sin^2t\\cos^2t\\,dt\\). Then \\(A=\\frac{1}{2}\\int_0^{2\\pi}3\\sin^2t\\cos^2t\\,dt=\\frac{3 \\pi}{8}\\).",
+          "correct": 1,
+          "answer": "\\( f_{xx}=4 \\), \\( f_{yy}=4 \\), \\( f_{xy}=-6 \\), so \\( D=4(4)-(-6)^2=-20 \\).",
+          "explanation": "\\( f_{xx}=4 \\), \\( f_{yy}=4 \\), \\( f_{xy}=-6 \\), so \\( D=4(4)-(-6)^2=-20 \\).",
           "cross_lesson": "4.01 Double Integrals"
         }
       ]

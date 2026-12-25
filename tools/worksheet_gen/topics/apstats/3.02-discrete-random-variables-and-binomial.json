@@ -620,13 +620,13 @@
           "explanation": "To find the expected value of the total number of defects, \\(E(X+Y)\\), we can use the property of linearity of expectation: \\(E(X+Y) = E(X) + E(Y)\\). First, let's calculate the marginal probability distributions for \\(X\\) and \\(Y\\). For \\(X\\): \\(P(X=0) = 0.10 + 0.15 + 0.05 = 0.30\\) \\(P(X=1) = 0.20 + 0.30 + 0.10 = 0.60\\) \\(P(X=2) = 0.05 + 0.05 + 0.00 = 0.10\\) Now, calculate \\(E(X)\\): \\(E(X) = (0 \\times 0.30) + (1 \\times 0.60) + (2 \\times 0.10) = 0 + 0.60 + 0.20 = 0.80\\) For \\(Y\\): \\(P(Y=0) = 0.10 + 0.20 + 0.05 = 0.35\\) \\(P(Y=1) = 0.15 + 0.30 + 0.05 = 0.50\\) \\(P(Y=2) = 0.05 + 0.10 + 0.00 = 0.15\\) Now, calculate \\(E(Y)\\): \\(E(Y) = (0 \\times 0.35) + (1 \\times 0.50) + (2 \\times 0.15) = 0 + 0.50 + 0.30 = 0.80\\) Finally, calculate \\(E(X+Y)\\): \\(E(X+Y) = E(X) + E(Y) = 0.80 + 0.80 = 1.60\\) Alternatively, we can directly compute \\(E(X+Y)\\) from the joint distribution: \\(E(X+Y) = \\sum_{x}\\sum_{y} (x+y) P(X=x, Y=y)\\) \\(E(X+Y) = (0+0)(0.10) + (0+1)(0.15) + (0+2)(0.05)\\) \\(+ (1+0)(0.20) + (1+1)(0.30) + (1+2)(0.10)\\) \\(+ (2+0)(0.05) + (2+1)(0.05) + (2+2)(0.00)\\) \\(E(X+Y) = 0 + 0.15 + 0.10 + 0.20 + 0.60 + 0.30 + 0.10 + 0.15 + 0\\) \\(E(X+Y) = 1.60\\) Common misconceptions might arise from incorrectly calculating marginal probabilities or assuming independence when it is not stated, which would lead to incorrect calculations for \\(E(X)\\) or \\(E(Y)\\)."
         },
         {
-          "q": "Cars arrive at a toll booth at an average rate of 3 per minute. Find the probability that (a) exactly 5 arrive in one minute, (b) at least 2 arrive in 30 seconds.",
+          "q": "An observed geometric random variable has success probability \\(p=0.29\\). Find the mean (expected number of trials until first success), \\(\\mu = 1/p\\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Binomial probability formula",
           "cross_lesson": "2.02 Experimental Design & Scope of Inference",
-          "answer": "(a) \\(P(X=5)=\\frac{e^{-3}\\cdot243}{120}\\approx0.1008\\). (b) \\(\\lambda=1.5\\): \\(P(X\\geq2)=1-P(0)-P(1)=1-e^{-1.5}-1.5e^{-1.5}=1-2.5e^{-1.5}\\approx0.4422\\).",
-          "explanation": "(a) \\(P(X=5)=\\frac{e^{-3}\\cdot243}{120}\\approx0.1008\\). (b) \\(\\lambda=1.5\\): \\(P(X\\geq2)=1-P(0)-P(1)=1-e^{-1.5}-1.5e^{-1.5}=1-2.5e^{-1.5}\\approx0.4422\\)."
+          "answer": "3.45 — Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.29 = 3.45\\). Therefore, the verified correct option is 3.45.",
+          "explanation": "3.45 — Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.29 = 3.45\\). Therefore, the verified correct option is 3.45."
         },
         {
           "q": "A diagnostic medical screening test is 95% sensitive (positive if disease present) and 90% specific (negative if disease absent). In a population, 2% of people have the disease. Find the probability that a person who tests positive actually has the disease.",
@@ -644,27 +644,27 @@
       "questions": [
         {
           "qtype": "MCQ",
-          "q": "If events A and B are mutually exclusive:",
-          "answer": "**Answer:** A. Mutually exclusive: can't both occur, so P(A∩B)=0.",
-          "explanation": "Mutually exclusive: can't both occur, so P(A∩B)=0.",
+          "q": "In an applied problem, a binomial random variable has \\(n=20\\) and \\(p=0.47\\). Find its standard deviation \\(\\sigma = \\sqrt{np(1-p)}\\).",
+          "answer": "\\(\\sigma = \\sqrt{20\\times0.47\\times0.53} = 2.232\\).",
+          "explanation": "\\(\\sigma = \\sqrt{20\\times0.47\\times0.53} = 2.232\\).",
           "choices": [
-            "\\(P(A\\cup B)=P(A)+P(B)\\)",
-            "\\(P(A\\cap B)=P(A)P(B)\\)",
-            "They are independent",
-            "\\(P(A\\cap B)>0\\)"
+            "3.232",
+            "1.732",
+            "0.232",
+            "2.232"
           ],
-          "correct": 0
+          "correct": 3
         },
         {
           "qtype": "MCQ",
-          "q": "If \\(P(A) = 0.56\\), find \\(P(A^c)\\) (the complement of A).",
-          "answer": "**Answer:** D. Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(P(A^c)=1-P(A)=1-0.56=0.44\\). Therefore, the verified correct option is 0.44.",
-          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(P(A^c)=1-P(A)=1-0.56=0.44\\). Therefore, the verified correct option is 0.44.",
+          "q": "A geometric random variable has success probability \\(p=0.17\\). Find the mean (expected number of trials until first success), \\(\\mu = 1/p\\).",
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.17 = 5.88\\). Therefore, the verified correct option is 5.88.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.17 = 5.88\\). Therefore, the verified correct option is 5.88.",
           "choices": [
-            "0.54",
-            "0.64",
-            "0.24",
-            "0.44"
+            "9.88",
+            "8.88",
+            "11.88",
+            "5.88"
           ],
           "correct": 3
         },
@@ -708,19 +708,19 @@
           "correct": 1
         },
         {
-          "q": "Binomial distribution requires:",
+          "q": "Consider a geometric random variable has success probability \\(p=0.19\\). Find the mean (expected number of trials until first success), \\(\\mu = 1/p\\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Applying the binomial distribution in context",
           "choices": [
-            "Continuous outcomes",
-            "Fixed n, two outcomes, constant p, independence",
-            "Normal data",
-            "Dependent trials"
+            "5.26",
+            "9.26",
+            "2.26",
+            "1.26"
           ],
-          "correct": 1,
-          "answer": "BINS: Binary, Independent, fixed N, same probability p.",
-          "explanation": "BINS: Binary, Independent, fixed N, same probability p."
+          "correct": 0,
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.19 = 5.26\\). Therefore, the verified correct option is 5.26.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = 1/p = 1/0.19 = 5.26\\). Therefore, the verified correct option is 5.26."
         },
         {
           "q": "A binomial random variable has \\(n=6\\) trials and success probability \\(p=0.25\\). Find \\(P(X=6)\\).",
@@ -773,19 +773,19 @@
           "explanation": "\\(\\sigma = \\sqrt{30\\times0.24\\times0.76} = 2.339\\)."
         },
         {
-          "q": "Normal distribution is symmetric about:",
+          "q": "In an applied problem, a binomial random variable has \\(n=44\\) and \\(p=0.22\\). Find its mean \\(\\mu = np\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Binomial setting and conditions",
           "choices": [
-            "Standard deviation",
-            "Median only",
-            "The mean",
-            "Zero"
+            "11.68",
+            "12.68",
+            "7.68",
+            "9.68"
           ],
-          "correct": 2,
-          "answer": "The normal curve is symmetric about its mean μ.",
-          "explanation": "The normal curve is symmetric about its mean μ."
+          "correct": 3,
+          "answer": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = np = 44\\times0.22 = 9.68\\). Therefore, the verified correct option is 9.68.",
+          "explanation": "Applying Unit 3 · Probability, Random Variables & Distributions principles, \\(\\mu = np = 44\\times0.22 = 9.68\\). Therefore, the verified correct option is 9.68."
         },
         {
           "q": "The Central Limit Theorem states that sample means are approximately Normal when:",
@@ -833,64 +833,64 @@
           "explanation": "\\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)=0.55+0.12-0.0=0.67\\)."
         },
         {
-          "q": "P(A and B) if A,B independent:",
+          "q": "Suppose a binomial random variable has \\(n=35\\) and \\(p=0.51\\). Find its mean \\(\\mu = np\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Applying the binomial distribution in context",
           "choices": [
-            "\\(P(A)+P(B)\\)",
-            "\\(P(A)\\cdot P(B)\\)",
-            "\\(P(A|B)\\)",
-            "\\(P(A)+P(B)-P(A\\cup B)\\)"
+            "17.85",
+            "12.85",
+            "14.85",
+            "22.85"
           ],
-          "correct": 1,
-          "answer": "Independence: multiply probabilities.",
-          "explanation": "Independence: multiply probabilities."
+          "correct": 0,
+          "answer": "\\(\\mu = np = 35\\times0.51 = 17.85\\).",
+          "explanation": "\\(\\mu = np = 35\\times0.51 = 17.85\\)."
         },
         {
-          "q": "In a standard Normal, what % of values fall within 1σ?",
+          "q": "Consider a geometric random variable counts trials until the first success, with success probability \\(p=0.24\\) each trial. Find \\(P(X=8)\\), the probability the first success occurs on trial 8.",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Binomial probability of at least one success",
           "choices": [
-            "~68%",
-            "~95%",
-            "~99.7%",
-            "~50%"
+            "0.0267",
+            "0.0801",
+            "0.0154",
+            "0.0351"
           ],
-          "correct": 0,
-          "answer": "68-95-99.7 rule: 68% within ±1σ.",
-          "explanation": "68-95-99.7 rule: 68% within ±1σ."
+          "correct": 3,
+          "answer": "\\(P(X=8)=(1-0.24)^{7}(0.24)=0.0351\\).",
+          "explanation": "\\(P(X=8)=(1-0.24)^{7}(0.24)=0.0351\\)."
         },
         {
-          "q": "A random variable \\(X\\) follows a binomial distribution \\(B(n, p)\\). The number of trials is \\(n=10\\) and the probability of success in a single trial is \\(p\\). If the mean of \\(X\\) is 4, find the variance of \\(X\\).",
+          "q": "An observed geometric random variable counts trials until the first success, with success probability \\(p=0.11\\) each trial. Find \\(P(X=2)\\), the probability the first success occurs on trial 2.",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Comparing binomial scenarios",
           "choices": [
-            "2.4",
-            "3.6",
-            "6.4",
-            "7.2"
+            "0.069",
+            "0.0979",
+            "0.11",
+            "0.0871"
           ],
-          "correct": 0,
-          "answer": "For a binomial distribution \\(X \\sim B(n, p)\\), the mean is given by \\(E(X) = np\\) and the variance is given by \\(Var(X) = np(1-p)\\). We are given that \\(n=10\\) and \\(E(X)=4\\). Using the formula for the mean, we have \\(10p = 4\\). Solving for \\(p\\), we get \\(p = \\frac{4}{10} = 0.4\\). Now we can find the variance using the formula \\(Var(X) = np(1-p)\\). Substituting the values of \\(n\\) and \\(p\\), we get \\(Var(X) = 10 \\times 0.4 \\times (1 - 0.4)\\). \\(Var(X) = 10 \\times 0.4 \\times 0.6\\). \\(Var(X) = 4 \\times 0.6\\). \\(Var(X) = 2.4\\).",
-          "explanation": "For a binomial distribution \\(X \\sim B(n, p)\\), the mean is given by \\(E(X) = np\\) and the variance is given by \\(Var(X) = np(1-p)\\). We are given that \\(n=10\\) and \\(E(X)=4\\). Using the formula for the mean, we have \\(10p = 4\\). Solving for \\(p\\), we get \\(p = \\frac{4}{10} = 0.4\\). Now we can find the variance using the formula \\(Var(X) = np(1-p)\\). Substituting the values of \\(n\\) and \\(p\\), we get \\(Var(X) = 10 \\times 0.4 \\times (1 - 0.4)\\). \\(Var(X) = 10 \\times 0.4 \\times 0.6\\). \\(Var(X) = 4 \\times 0.6\\). \\(Var(X) = 2.4\\)."
+          "correct": 1,
+          "answer": "\\(P(X=2)=(1-0.11)^{1}(0.11)=0.0979\\).",
+          "explanation": "\\(P(X=2)=(1-0.11)^{1}(0.11)=0.0979\\)."
         },
         {
-          "q": "A researcher is designing a survey to understand student preferences for extracurricular activities at a large university. The university has 4 distinct colleges: Arts & Sciences, Engineering, Business, and Health Sciences. The researcher decides to use stratified random sampling. If each college represents one stratum, and the researcher wants to survey 200 students in total, with the number of students surveyed from each college being proportional to the college's enrollment, which of the following represents a valid way to determine the sample size for each college?",
+          "q": "An observed binomial random variable has \\(n=14\\) trials and success probability \\(p=0.71\\). Find \\(P(X=10)\\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Probability distributions and expected value",
           "choices": [
-            "A simple random sample of 200 students from the entire university population.",
-            "A systematic sample of 200 students from an alphabetized list of all students.",
-            "A convenience sample of 200 students from the campus cafeteria.",
-            "Proportionally allocating the 200 students to each of the 4 colleges based on their enrollment figures."
+            "0.2305",
+            "0.1883",
+            "0.1256",
+            "0.0473"
           ],
-          "correct": 3,
-          "answer": "Stratified random sampling involves dividing the population into subgroups (strata) and then taking a random sample from each stratum. In this scenario, the 4 colleges are the strata. Proportional allocation means that the number of students sampled from each college is in proportion to that college's size relative to the total university enrollment. Therefore, allocating the 200 students proportionally to the enrollment of each of the 4 colleges is the correct approach for stratified random sampling.",
-          "explanation": "Stratified random sampling involves dividing the population into subgroups (strata) and then taking a random sample from each stratum. In this scenario, the 4 colleges are the strata. Proportional allocation means that the number of students sampled from each college is in proportion to that college's size relative to the total university enrollment. Therefore, allocating the 200 students proportionally to the enrollment of each of the 4 colleges is the correct approach for stratified random sampling."
+          "correct": 0,
+          "answer": "\\(P(X=10)=\\binom{14}{10}(0.71)^{10}(1-0.71)^{4}=0.2305\\).",
+          "explanation": "\\(P(X=10)=\\binom{14}{10}(0.71)^{10}(1-0.71)^{4}=0.2305\\)."
         }
       ]
     },
@@ -898,19 +898,19 @@
       "heading": "Part VI — Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
       "questions": [
         {
-          "q": "A histogram is used to display the distribution of the number of hours college students reported spending on social media per day. The bins for the histogram are as follows: 0-2 hours, 2-4 hours, 4-6 hours, 6-8 hours, and 8-10 hours. The heights of the bars are 5, 12, 15, 8, and 3, respectively. What is the total number of students represented by this histogram?",
+          "q": "A binomial random variable has \\(n=41\\) and \\(p=0.25\\). Find its standard deviation \\(\\sigma = \\sqrt{np(1-p)}\\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Binomial setting and conditions",
           "choices": [
-            "15",
-            "43",
-            "50",
-            "200"
+            "0.773",
+            "2.773",
+            "4.773",
+            "3.273"
           ],
-          "correct": 2,
-          "answer": "The heights of the bars in a histogram represent the frequencies (counts) of data points within each bin. To find the total number of students represented, we sum the heights of all the bars. Total students = Height of bar 1 + Height of bar 2 + Height of bar 3 + Height of bar 4 + Height of bar 5 Total students = 5 + 12 + 15 + 8 + 3 = 43. Therefore, 43 students are represented by this histogram.",
-          "explanation": "The heights of the bars in a histogram represent the frequencies (counts) of data points within each bin. To find the total number of students represented, we sum the heights of all the bars. Total students = Height of bar 1 + Height of bar 2 + Height of bar 3 + Height of bar 4 + Height of bar 5 Total students = 5 + 12 + 15 + 8 + 3 = 43. Therefore, 43 students are represented by this histogram.",
+          "correct": 1,
+          "answer": "\\(\\sigma = \\sqrt{41\\times0.25\\times0.75} = 2.773\\).",
+          "explanation": "\\(\\sigma = \\sqrt{41\\times0.25\\times0.75} = 2.773\\).",
           "cross_lesson": "2.01 Sampling Methods & Bias"
         },
         {
@@ -963,14 +963,14 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Events A and B are independent with \\(P(A) = 0.33\\) and \\(P(B) = 0.88\\). Find \\(P(A \\cap B)\\).",
-          "answer": "**Answer:** A. Independence: \\(P(A\\cap B)=P(A)\\cdot P(B)=0.33\\times0.88=0.2904\\).",
-          "explanation": "Independence: \\(P(A\\cap B)=P(A)\\cdot P(B)=0.33\\times0.88=0.2904\\).",
+          "q": "An observed binomial random variable has \\(n=35\\) and \\(p=0.75\\). Find its mean \\(\\mu = np\\).",
+          "answer": "\\(\\mu = np = 35\\times0.75 = 26.25\\).",
+          "explanation": "\\(\\mu = np = 35\\times0.75 = 26.25\\).",
           "choices": [
-            "0.2904",
-            "0.4904",
-            "0.2404",
-            "0.1904"
+            "26.25",
+            "23.25",
+            "29.25",
+            "33.25"
           ],
           "correct": 0
         },

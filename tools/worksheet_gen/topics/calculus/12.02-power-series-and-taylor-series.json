@@ -613,26 +613,13 @@
           }
         },
         {
-          "q": "Level 3 · Advanced Find the full interval of convergence (including endpoint behavior) for the power series \\(\\sum_{n=1}^\\infty \\frac{(2x - 1)^n}{n^2 \\cdot 4^n}\\).",
+          "q": "An arithmetic progression \\( (W_{k}) \\) has first term \\( W_1 = 22 \\) and common difference \\( d = 20 \\). Compute the term \\( W_{5} \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Visualizing a Taylor approximation",
           "cross_lesson": "8.01 Area Between Curves",
-          "answer": "Apply the Ratio Test: \\(L = \\lim_{n \\rightarrow \\infty} \\left| \\frac{(2x - 1)^{n+1}}{(n+1)^2 4^{n+1}} \\cdot \\frac{n^2 4^n}{(2x - 1)^n} \\right| = \\lim_{n \\rightarrow \\infty} \\left(\\frac{n}{n+1}\\right)^2 \\cdot \\frac{|2x - 1|}{4} = \\frac{|2x - 1|}{4}\\) Require \\(x\\): \\(2x - 1 = 4\\), giving \\(\\sum_{n=1}^\\infty \\frac{4^n}{n^2 4^n} = \\sum_{n=1}^\\infty \\frac{1}{n^2}\\), which converges by the \\(p\\)-series test (\\(p = 2 > 1\\)). Endpoint \\(x = -3/2\\): \\(2x - 1 = -4\\), giving \\(\\sum_{n=1}^\\infty \\frac{(-4)^n}{n^2 4^n} = \\sum_{n=1}^\\infty \\frac{(-1)^n}{n^2}\\), which converges absolutely (since \\(\\sum 1/n^2\\) converges). Therefore, the interval of convergence is \\(\\left[ -\\frac{3}{2}, \\frac{5}{2} \\right]\\).",
-          "explanation": "Apply the Ratio Test: \\(L = \\lim_{n \\rightarrow \\infty} \\left| \\frac{(2x - 1)^{n+1}}{(n+1)^2 4^{n+1}} \\cdot \\frac{n^2 4^n}{(2x - 1)^n} \\right| = \\lim_{n \\rightarrow \\infty} \\left(\\frac{n}{n+1}\\right)^2 \\cdot \\frac{|2x - 1|}{4} = \\frac{|2x - 1|}{4}\\) Require \\(x\\): \\(2x - 1 = 4\\), giving \\(\\sum_{n=1}^\\infty \\frac{4^n}{n^2 4^n} = \\sum_{n=1}^\\infty \\frac{1}{n^2}\\), which converges by the \\(p\\)-series test (\\(p = 2 > 1\\)). Endpoint \\(x = -3/2\\): \\(2x - 1 = -4\\), giving \\(\\sum_{n=1}^\\infty \\frac{(-4)^n}{n^2 4^n} = \\sum_{n=1}^\\infty \\frac{(-1)^n}{n^2}\\), which converges absolutely (since \\(\\sum 1/n^2\\) converges). Therefore, the interval of convergence is \\(\\left[ -\\frac{3}{2}, \\frac{5}{2} \\right]\\).",
-          "figure": {
-            "type": "numberline",
-            "min": -6,
-            "max": 6,
-            "intervals": [
-              {
-                "from": -1,
-                "to": 5,
-                "leftClosed": true,
-                "rightClosed": false
-              }
-            ]
-          }
+          "answer": "102 — Using \\( W_n = W_1 + (n - 1)d \\), we have \\( W_{5} = 22 + (5 - 1)(20) = 102 \\).",
+          "explanation": "102 — Using \\( W_n = W_1 + (n - 1)d \\), we have \\( W_{5} = 22 + (5 - 1)(20) = 102 \\)."
         },
         {
           "q": "Based on the waveguide design visual model shown (CALCULUS-G916005713) showing parabola \\(f(x) = a(x - h)^2 + k\\) with vertex and a second point marked. Evaluate \\(f(2)\\).",
@@ -682,31 +669,31 @@
           }
         },
         {
-          "q": "Using the binomial series for \\((1 - x^2)^{-1/2}\\), derive the Maclaurin series expansion for \\(f(x) = \\arcsin x\\) up to and including the \\(x^5\\) term. State its radius of convergence.",
+          "q": "The function \\(\\ln(1+x)=\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}x^n}{n}\\). At \\(x=-1/2\\):",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Using Taylor series to evaluate a limit",
           "cross_lesson": "8.03 Arc Length and Improper Integrals",
-          "answer": "1. Recall the general binomial expansion \\((1 + u)^p = 1 + pu + \\frac{p(p-1)}{2!}u^2 + \\dots\\). Here \\(u = -x^2\\) and \\(p = -1/2\\): \\((1 - x^2)^{-1/2} = 1 + \\left(-\\frac{1}{2}\\right)(-x^2) + \\frac{(-1/2)(-3/2)}{2}(-x^2)^2 + O(x^6) = 1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4 + O(x^6).\\) 2. Since \\(\\arcsin x = \\int_0^x \\frac{1}{\\sqrt{1-t^2}}\\,dt\\), integrate term-by-term: \\(\\arcsin x = \\int_0^x \\left( 1 + \\frac{1}{2}t^2 + \\frac{3}{8}t^4 + \\dots \\right) dt = x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5 + \\dots\\) 3. The binomial series converges for \\(|-x^2| < 1 \\Rightarrow |x| < 1\\), so the radius of convergence is \\(R = 1\\).",
-          "explanation": "1. Recall the general binomial expansion \\((1 + u)^p = 1 + pu + \\frac{p(p-1)}{2!}u^2 + \\dots\\). Here \\(u = -x^2\\) and \\(p = -1/2\\): \\((1 - x^2)^{-1/2} = 1 + \\left(-\\frac{1}{2}\\right)(-x^2) + \\frac{(-1/2)(-3/2)}{2}(-x^2)^2 + O(x^6) = 1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4 + O(x^6).\\) 2. Since \\(\\arcsin x = \\int_0^x \\frac{1}{\\sqrt{1-t^2}}\\,dt\\), integrate term-by-term: \\(\\arcsin x = \\int_0^x \\left( 1 + \\frac{1}{2}t^2 + \\frac{3}{8}t^4 + \\dots \\right) dt = x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5 + \\dots\\) 3. The binomial series converges for \\(|-x^2| < 1 \\Rightarrow |x| < 1\\), so the radius of convergence is \\(R = 1\\)."
+          "answer": "\\(-\\ln 2\\) — Evaluating at \\(x=-\\frac{1}{2}\\) gives \\(\\ln(1-\\frac{1}{2}) = \\ln(\\frac{1}{2}) = -\\ln 2\\).",
+          "explanation": "\\(-\\ln 2\\) — Evaluating at \\(x=-\\frac{1}{2}\\) gives \\(\\ln(1-\\frac{1}{2}) = \\ln(\\frac{1}{2}) = -\\ln 2\\)."
         },
         {
-          "q": "Level 1 · FoundationsFind the radius of convergence \\(R\\) for the power series \\(\\sum_{n=0}^\\infty n! (2x - 1)^n\\).",
+          "q": "Using power series, compute \\(\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}\\):",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Radius and interval of convergence",
           "cross_lesson": "9.01 Separable Differential Equations",
-          "answer": "Apply the Ratio Test: \\(L = \\lim_{n\\rightarrow\\infty} \\left| \\frac{(n+1)! (2x - 1)^{n+1}}{n! (2x - 1)^n} \\right| = |2x - 1| \\lim_{n\\rightarrow\\infty} (n+1).\\) For any \\(x eq \\frac{1}{2}\\), this limit is \\(\\infty\\). The series converges only at its center \\(x = \\frac{1}{2}\\). Thus, the radius of convergence is \\(\\mathbf{R = 0}\\).",
-          "explanation": "Apply the Ratio Test: \\(L = \\lim_{n\\rightarrow\\infty} \\left| \\frac{(n+1)! (2x - 1)^{n+1}}{n! (2x - 1)^n} \\right| = |2x - 1| \\lim_{n\\rightarrow\\infty} (n+1).\\) For any \\(x eq \\frac{1}{2}\\), this limit is \\(\\infty\\). The series converges only at its center \\(x = \\frac{1}{2}\\). Thus, the radius of convergence is \\(\\mathbf{R = 0}\\)."
+          "answer": "\\(1/2\\) — \\(1-\\cos x\\approx x^2/2\\Rightarrow (x^2/2)/x^2=1/2\\).",
+          "explanation": "\\(1/2\\) — \\(1-\\cos x\\approx x^2/2\\Rightarrow (x^2/2)/x^2=1/2\\)."
         },
         {
-          "q": "Level 1 · FoundationsExpress the infinite summation limit as a definite integral on the interval \\([0, 1]\\) and evaluate it: \\(\\lim_{n\\rightarrow\\infty} \\sum_{i=1}^n \\frac{i^3}{n^4}.\\)",
+          "q": "Deduce the radius of convergence of \\( \\displaystyle \\sum_{n=0}^{\\infty} 3^{- n} x^{n} n! \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Taylor and Maclaurin series",
           "cross_lesson": "1.01 Precalculus Review for Calculus",
-          "answer": "Factor \\(\\frac{1}{n} = \\Delta x\\): \\(\\sum_{i=1}^n \\frac{i^3}{n^4} = \\sum_{i=1}^n \\left(\\frac{i}{n}\\right)^3 \\cdot \\frac{1}{n}.\\) Here \\(x_i = \\frac{i}{n} = 0 + i\\Delta x\\) with \\(\\Delta x = \\frac{1}{n}\\), matching the right Riemann sum of \\(f(x) = x^3\\) on \\([0, 1]\\): \\(\\lim_{n\\rightarrow\\infty} \\sum_{i=1}^n \\left(\\frac{i}{n}\\right)^3 \\frac{1}{n} = \\int_0^1 x^3\\,dx = \\left[ \\frac{x^4}{4} \\right]_0^1 = \\frac{1^4}{4} - 0 = \\mathbf{\\frac{1}{4}}.\\)",
-          "explanation": "Factor \\(\\frac{1}{n} = \\Delta x\\): \\(\\sum_{i=1}^n \\frac{i^3}{n^4} = \\sum_{i=1}^n \\left(\\frac{i}{n}\\right)^3 \\cdot \\frac{1}{n}.\\) Here \\(x_i = \\frac{i}{n} = 0 + i\\Delta x\\) with \\(\\Delta x = \\frac{1}{n}\\), matching the right Riemann sum of \\(f(x) = x^3\\) on \\([0, 1]\\): \\(\\lim_{n\\rightarrow\\infty} \\sum_{i=1}^n \\left(\\frac{i}{n}\\right)^3 \\frac{1}{n} = \\int_0^1 x^3\\,dx = \\left[ \\frac{x^4}{4} \\right]_0^1 = \\frac{1^4}{4} - 0 = \\mathbf{\\frac{1}{4}}.\\)"
+          "answer": "\\( 0 \\) — \\( \\left|\\tfrac{a_{n+1}}{a_n}\\right|=\\tfrac{(n+1)|x|}{3}\\to\\infty \\) for \\( x\\ne0 \\), so \\( R=0 \\).",
+          "explanation": "\\( 0 \\) — \\( \\left|\\tfrac{a_{n+1}}{a_n}\\right|=\\tfrac{(n+1)|x|}{3}\\to\\infty \\) for \\( x\\ne0 \\), so \\( R=0 \\)."
         }
       ]
     },
@@ -744,19 +731,19 @@
           "explanation": "Series converges at its centre; if centred at 0, converges at \\(x=0\\)."
         },
         {
-          "q": "The error in using \\(T_n(x)\\) decreases as \\(n\\) increases (assuming convergence). This is because the remainder \\(R_n\\rightarrow\\)",
+          "q": "Find the coefficient of \\( x^{4} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = \\frac{\\cos{\\left(3 x \\right)}}{1 - x} \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Interval of convergence (including endpoints)",
           "choices": [
-            "\\(1\\)",
-            "\\(f(x)\\)",
-            "\\(n!\\)",
-            "\\(0\\)"
+            "\\( - \\frac{7}{2} \\)",
+            "\\( - \\frac{1}{8} \\)",
+            "\\( \\frac{1}{8} \\)",
+            "\\( -3 \\)"
           ],
-          "correct": 3,
-          "answer": "Remainder \\(R_n\\rightarrow0\\) for convergent Taylor series.",
-          "explanation": "Remainder \\(R_n\\rightarrow0\\) for convergent Taylor series."
+          "correct": 1,
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{4} \\): \\( f(x)=1 + x - \\frac{7}{2} x^{2} - \\frac{7}{2} x^{3} - \\frac{1}{8} x^{4}+\\cdot s \\). The coefficient is \\( - \\frac{1}{8} \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{4} \\): \\( f(x)=1 + x - \\frac{7}{2} x^{2} - \\frac{7}{2} x^{3} - \\frac{1}{8} x^{4}+\\cdot s \\). The coefficient is \\( - \\frac{1}{8} \\)."
         },
         {
           "qtype": "MCQ",
@@ -772,19 +759,19 @@
           "correct": 2
         },
         {
-          "q": "If \\(|f^{(4+1)}(c)|\\leq 1\\) on the relevant interval, bound the Lagrange error \\(|R_{4}(x)|\\) for approximating \\(f\\) at \\(x=0.1\\) using a Taylor polynomial centred at \\(a=1\\).",
+          "q": "Use alternating series estimation: \\(|\\cos1-1+1/2|\\le|{-1/4!}|=\\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Taylor series centered at a nonzero point",
           "choices": [
-            "0.0098415",
-            "0.00492075",
-            "0.00246038",
-            "0.0273375"
+            "\\(1/6\\)",
+            "\\(1/12\\)",
+            "\\(1/120\\)",
+            "\\(1/24\\)"
           ],
-          "correct": 1,
-          "answer": "Lagrange error bound: \\(|R_{4}(x)|\\leq\\frac{M|x-a|^{4+1}}{(4+1)!}=\\frac{1\\cdot0.9^{5}}{5!}\\approx0.00492075.\\)",
-          "explanation": "Lagrange error bound: \\(|R_{4}(x)|\\leq\\frac{M|x-a|^{4+1}}{(4+1)!}=\\frac{1\\cdot0.9^{5}}{5!}\\approx0.00492075.\\)"
+          "correct": 3,
+          "answer": "Applying Convergence Tests and Power Series principles, Error \\(\\le a_4=1/4!=1/24\\). Therefore, the verified correct option is \\(1/24\\).",
+          "explanation": "Applying Convergence Tests and Power Series principles, Error \\(\\le a_4=1/4!=1/24\\). Therefore, the verified correct option is \\(1/24\\)."
         },
         {
           "qtype": "MCQ",
@@ -800,34 +787,34 @@
           "correct": 0
         },
         {
-          "q": "Taylor series of \\(1/(1-x)\\) at \\(x=0\\):",
+          "q": "Find the interval of convergence of \\( \\displaystyle \\sum_{n=1}^{\\infty} \\frac{2^{- n} \\left(x - 1\\right)^{n}}{n^{2}} \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Visualizing a Taylor approximation",
           "choices": [
-            "\\(\\sum x^n/n!\\)",
-            "\\(\\sum(-1)^nx^n\\)",
-            "\\(\\sum x^{n+1}\\)",
-            "\\(\\sum x^n\\) for \\(|x|<1\\)"
+            "\\( \\left[-1, 3\\right] \\)",
+            "\\( \\left(-1, 3\\right) \\)",
+            "\\( \\left[-1, 3\\right) \\)",
+            "\\( \\left(-1, 3\\right] \\)"
           ],
-          "correct": 3,
-          "answer": "Applying Convergence Tests and Power Series principles, Geometric series. Therefore, the verified correct option is \\(\\sum x^n\\) for \\(|x|<1\\).",
-          "explanation": "Applying Convergence Tests and Power Series principles, Geometric series. Therefore, the verified correct option is \\(\\sum x^n\\) for \\(|x|<1\\)."
+          "correct": 0,
+          "answer": "The radius is 2 (ratio test). At \\( x = 3 \\) the series is \\( \\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\frac{\\left(-1\\right)^{n}}{n^{2}} \\). Checking each endpoint gives \\( \\left[-1, 3\\right] \\).",
+          "explanation": "The radius is 2 (ratio test). At \\( x = 3 \\) the series is \\( \\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\frac{\\left(-1\\right)^{n}}{n^{2}} \\). Checking each endpoint gives \\( \\left[-1, 3\\right] \\)."
         },
         {
-          "q": "Use alternating series estimation: \\(|\\cos1-1+1/2|\\leq|{-1/4!}|=\\)",
+          "q": "Taylor series for \\(e^{-x}\\) at \\(x=0\\):",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Differentiating and integrating power series",
           "choices": [
-            "\\(1/12\\)",
-            "\\(1/120\\)",
-            "\\(1/6\\)",
-            "\\(1/24\\)"
+            "\\(1-e^x\\)",
+            "\\(\\sum x^n/n!\\)",
+            "\\(\\sum(-x^n)/n!\\)",
+            "\\(\\sum(-1)^n x^n/n!\\)"
           ],
           "correct": 3,
-          "answer": "Applying Convergence Tests and Power Series principles, Error \\(\\leq a_4=1/4!=1/24\\). Therefore, the verified correct option is \\(1/24\\).",
-          "explanation": "Applying Convergence Tests and Power Series principles, Error \\(\\leq a_4=1/4!=1/24\\). Therefore, the verified correct option is \\(1/24\\)."
+          "answer": "\\(e^{-x}=\\sum_{n=0}^\\infty(-x)^n/n!=\\sum(-1)^nx^n/n!\\).",
+          "explanation": "\\(e^{-x}=\\sum_{n=0}^\\infty(-x)^n/n!=\\sum(-1)^nx^n/n!\\)."
         }
       ]
     },
@@ -848,19 +835,19 @@
           "correct": 1
         },
         {
-          "q": "Radius of convergence of \\(\\sum x^n/n\\) is \\(R=\\)",
+          "q": "Find the coefficient of \\( x^{4} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = e^{- x} \\cos{\\left(x \\right)} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Radius and interval of convergence",
           "choices": [
-            "\\(0\\)",
-            "\\(e\\)",
-            "\\(\\infty\\)",
-            "\\(1\\)"
+            "\\( - \\frac{1}{6} \\)",
+            "\\( -4 \\)",
+            "\\( \\frac{1}{3} \\)",
+            "\\( \\frac{1}{6} \\)"
           ],
-          "correct": 3,
-          "answer": "Applying Convergence Tests and Power Series principles, \\(R=\\lim n/(n+1)=1\\). Therefore, the verified correct option is \\(1\\).",
-          "explanation": "Applying Convergence Tests and Power Series principles, \\(R=\\lim n/(n+1)=1\\). Therefore, the verified correct option is \\(1\\)."
+          "correct": 0,
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{4} \\): \\( f(x)=1 - x + \\frac{1}{3} x^{3} - \\frac{1}{6} x^{4}+\\cdot s \\). The coefficient is \\( - \\frac{1}{6} \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{4} \\): \\( f(x)=1 - x + \\frac{1}{3} x^{3} - \\frac{1}{6} x^{4}+\\cdot s \\). The coefficient is \\( - \\frac{1}{6} \\)."
         },
         {
           "q": "A power series \\(\\sum c_n x^n\\) with radius of convergence \\(R\\) converges absolutely for:",
@@ -878,19 +865,19 @@
           "explanation": "By definition of the radius of convergence, the series converges absolutely inside \\((-R,R)\\) and diverges outside \\([-R,R]\\)."
         },
         {
-          "q": "The Maclaurin series for \\(\\sqrt{1+x}\\) is a special case of the binomial series with \\(\\alpha=\\)",
+          "q": "Find the coefficient of \\( x^{3} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = \\frac{1}{\\left(x + 1\\right)^{2}} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Interval of convergence (including endpoints)",
           "choices": [
-            "\\(2\\)",
-            "\\(1\\)",
-            "\\(-1/2\\)",
-            "\\(1/2\\)"
+            "\\( -24 \\)",
+            "\\( 4 \\)",
+            "\\( -4 \\)",
+            "\\( 3 \\)"
           ],
-          "correct": 3,
-          "answer": "Applying Convergence Tests and Power Series principles, \\((1+x)^{1/2}\\). Therefore, the verified correct option is \\(1/2\\).",
-          "explanation": "Applying Convergence Tests and Power Series principles, \\((1+x)^{1/2}\\). Therefore, the verified correct option is \\(1/2\\)."
+          "correct": 2,
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{3} \\): \\( f(x)=1 - 2x + 3x^{2} - 4x^{3}+\\cdot s \\). The coefficient is \\( -4 \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{3} \\): \\( f(x)=1 - 2x + 3x^{2} - 4x^{3}+\\cdot s \\). The coefficient is \\( -4 \\)."
         },
         {
           "q": "Term-by-term differentiation is valid inside the radius of convergence. The derivative of \\(\\sum_{n=0}^\\infty x^n/(n+1)\\) is:",
@@ -908,64 +895,64 @@
           "explanation": "Recognise \\(\\int\\frac{1}{1-x}dx=-\\ln(1-x)=\\sum x^n/(n+1)\\); differentiate \\(\\rightarrow1/(1-x)\\)."
         },
         {
-          "q": "Approximate \\(\\int_0^1\\frac{\\sin x}{x}dx\\) using power series (first three terms):",
+          "q": "Find the interval of convergence of \\( \\displaystyle \\sum_{n=1}^{\\infty} 2^{- n} \\left(x - 1\\right)^{n} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Taylor series centered at a nonzero point",
           "choices": [
-            "\\(1-1/3+1/10\\)",
-            "\\(1-1/18+1/600\\)",
-            "\\(1-1/6+1/20\\)",
-            "\\(1-1/18\\)"
+            "\\( \\left(-1, 3\\right) \\)",
+            "\\( \\left[-1, 3\\right) \\)",
+            "\\( \\left(-1, 3\\right] \\)",
+            "\\( \\left[-1, 3\\right] \\)"
           ],
-          "correct": 1,
-          "answer": "\\(\\sin x/x=\\sum(-1)^nx^{2n}/(2n+1)!\\); \\(\\int_0^1=\\sum(-1)^n/(2n+1)(2n+1)!=1-1/18+1/600-\\cdots\\).",
-          "explanation": "\\(\\sin x/x=\\sum(-1)^nx^{2n}/(2n+1)!\\); \\(\\int_0^1=\\sum(-1)^n/(2n+1)(2n+1)!=1-1/18+1/600-\\cdots\\)."
+          "correct": 0,
+          "answer": "The radius is 2 (ratio test). At \\( x = 3 \\) the series is \\( \\sum_{n=1}^{\\infty} 1 \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\left(-1\\right)^{n} \\). Checking each endpoint gives \\( \\left(-1, 3\\right) \\).",
+          "explanation": "The radius is 2 (ratio test). At \\( x = 3 \\) the series is \\( \\sum_{n=1}^{\\infty} 1 \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\left(-1\\right)^{n} \\). Checking each endpoint gives \\( \\left(-1, 3\\right) \\)."
         },
         {
-          "q": "Find radius of convergence: \\(\\sum_{n=1}^\\infty\\frac{(2n)!}{(n!)^2}x^n\\):",
+          "q": "A geometric progression \\( (P_{r}) \\) has initial term \\( P_1 = 23 \\) and common ratio \\( r = 2 \\). Compute the fifth term \\( P_5 \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Error estimation with Taylor polynomials",
           "choices": [
-            "\\(1/4\\)",
-            "\\(1/2\\)",
-            "\\(\\infty\\)",
-            "\\(4\\)"
+            "374",
+            "362",
+            "391",
+            "368"
           ],
-          "correct": 0,
-          "answer": "Central binomial: \\(\\binom{2n}{n}x^n\\); \\(|c_n|^{1/n}\\rightarrow4\\Rightarrow R=1/4\\).",
-          "explanation": "Central binomial: \\(\\binom{2n}{n}x^n\\); \\(|c_n|^{1/n}\\rightarrow4\\Rightarrow R=1/4\\)."
+          "correct": 3,
+          "answer": "Using \\( P_5 = P_1 r^4 \\), we get \\( 23 \\times 16 = 368 \\).",
+          "explanation": "Using \\( P_5 = P_1 r^4 \\), we get \\( 23 \\times 16 = 368 \\)."
         },
         {
-          "q": "If the radius of convergence of \\(\\sum a_nx^n\\) is \\(R\\), then the radius of \\(\\sum a_n x^{2n}\\):",
+          "q": "Calculate the radius of convergence of \\( \\displaystyle \\sum_{n=1}^{\\infty} 4^{- n} \\left(x + 1\\right)^{n} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Visualizing a Taylor approximation",
           "choices": [
-            "\\(R\\)",
-            "\\(R^2\\)",
-            "\\(\\sqrt{R}\\)",
-            "\\(2R\\)"
+            "\\( \\frac{1}{4} \\)",
+            "\\( \\infty \\)",
+            "\\( 8 \\)",
+            "\\( 4 \\)"
           ],
-          "correct": 2,
-          "answer": "Substitute \\(y=x^2\\): \\(|y|<R\\Rightarrow|x|^2<R\\Rightarrow|x|<\\sqrt{R}\\).",
-          "explanation": "Substitute \\(y=x^2\\): \\(|y|<R\\Rightarrow|x|^2<R\\Rightarrow|x|<\\sqrt{R}\\)."
+          "correct": 3,
+          "answer": "Ratio test: \\( \\left|\\tfrac{a_{n+1}}{a_n}\\right|\\to\\tfrac{|x--1|}{4} \\) (with \\( x-c \\) written for the shift), so \\( R = 4 \\).",
+          "explanation": "Ratio test: \\( \\left|\\tfrac{a_{n+1}}{a_n}\\right|\\to\\tfrac{|x--1|}{4} \\) (with \\( x-c \\) written for the shift), so \\( R = 4 \\)."
         },
         {
-          "q": "The Maclaurin series for \\(e^{-x^2}\\) (substitute \\(-x^2\\) for \\(x\\) in \\(e^x\\) series):",
+          "q": "Find the coefficient of \\( x^{2} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = x \\arctan{\\left(2 x \\right)} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Differentiating and integrating power series",
           "choices": [
-            "\\(\\sum\\frac{(-1)^nx^{2n}}{n!}\\)",
-            "\\(\\sum x^{2n}/n!\\)",
-            "\\(\\sum (-x)^n/n!\\)",
-            "\\(\\sum x^n/n!\\)"
+            "\\( 2 \\)",
+            "\\( 0 \\)",
+            "\\( -2 \\)",
+            "\\( 4 \\)"
           ],
           "correct": 0,
-          "answer": "\\(e^{-x^2}=\\sum\\frac{(-x^2)^n}{n!}=\\sum\\frac{(-1)^nx^{2n}}{n!}\\).",
-          "explanation": "\\(e^{-x^2}=\\sum\\frac{(-x^2)^n}{n!}=\\sum\\frac{(-1)^nx^{2n}}{n!}\\)."
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=2x^{2}+\\cdot s \\). The coefficient is \\( 2 \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=2x^{2}+\\cdot s \\). The coefficient is \\( 2 \\)."
         }
       ]
     },
@@ -973,67 +960,67 @@
       "heading": "Part VI — Multiple-Choice Questions (MCQs): Challenging & Cross-Lesson Synthesis (38–45)",
       "questions": [
         {
-          "q": "Sum \\(\\sum_{n=1}^\\infty n(n-1)x^n/(n!)\\) simplifies using \\(e^x\\) series to:",
+          "q": "Compute the coefficient of \\( x^{2} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = \\frac{1}{\\left(1 - 3 x\\right)^{2}} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Using Taylor series to evaluate a limit",
           "choices": [
-            "\\(e^x(x^2-x)\\)",
-            "\\(xe^x\\)",
-            "\\(x^2e^x\\)",
-            "\\(x^2e^x/2\\)"
+            "\\( 6 \\)",
+            "\\( 54 \\)",
+            "\\( 27 \\)",
+            "\\( -27 \\)"
           ],
           "correct": 2,
-          "answer": "\\(n(n-1)/n!=1/(n-2)!\\Rightarrow x^2\\sum x^{n-2}/(n-2)!=x^2e^x\\).",
-          "explanation": "\\(n(n-1)/n!=1/(n-2)!\\Rightarrow x^2\\sum x^{n-2}/(n-2)!=x^2e^x\\).",
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=1 + 6x + 27x^{2}+\\cdot s \\). The coefficient is \\( 27 \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=1 + 6x + 27x^{2}+\\cdot s \\). The coefficient is \\( 27 \\).",
           "cross_lesson": "8.03 Arc Length and Improper Integrals"
         },
         {
-          "q": "The power series \\(\\sum a_n x^n\\) represents a function that is \\(C^\\infty\\) (infinitely differentiable) inside its radius of convergence. This means all derivatives:",
+          "q": "Calculate the interval of convergence of \\( \\displaystyle \\sum_{n=1}^{\\infty} \\frac{4^{- n} \\left(x - 3\\right)^{n}}{n^{2}} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Radius and interval of convergence",
           "choices": [
-            "are polynomials",
-            "are zero",
-            "exist",
-            "diverge"
+            "\\( \\left(-1, 7\\right) \\)",
+            "\\( \\left[-1, 7\\right] \\)",
+            "\\( \\left[-1, 7\\right) \\)",
+            "\\( \\left(-1, 7\\right] \\)"
           ],
-          "correct": 2,
-          "answer": "Power series define smooth (\\(C^\\infty\\)) functions inside \\(R\\).",
-          "explanation": "Power series define smooth (\\(C^\\infty\\)) functions inside \\(R\\).",
+          "correct": 1,
+          "answer": "The radius is 4 (ratio test). At \\( x = 7 \\) the series is \\( \\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\frac{\\left(-1\\right)^{n}}{n^{2}} \\). Checking each endpoint gives \\( \\left[-1, 7\\right] \\).",
+          "explanation": "The radius is 4 (ratio test). At \\( x = 7 \\) the series is \\( \\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} \\); at \\( x = -1 \\) it is \\( \\sum_{n=1}^{\\infty} \\frac{\\left(-1\\right)^{n}}{n^{2}} \\). Checking each endpoint gives \\( \\left[-1, 7\\right] \\).",
           "cross_lesson": "9.01 Separable Differential Equations"
         },
         {
-          "q": "Power series \\(\\sum\\frac{(x-2)^n}{3^n}\\): centre and radius:",
+          "q": "Find the coefficient of \\( x^{2} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = e^{2 x} \\sin{\\left(x \\right)} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Taylor and Maclaurin series",
           "choices": [
-            "centre 0, \\(R=3\\)",
-            "centre 3, \\(R=2\\)",
-            "centre 2, \\(R=1/3\\)",
-            "centre 2, \\(R=3\\)"
+            "\\( 2 \\)",
+            "\\( 4 \\)",
+            "\\( 1 \\)",
+            "\\( -2 \\)"
           ],
-          "correct": 3,
-          "answer": "Centre \\(x=2\\), ratio \\(r=|(x-2)/3|<1\\Rightarrow R=3\\).",
-          "explanation": "Centre \\(x=2\\), ratio \\(r=|(x-2)/3|<1\\Rightarrow R=3\\).",
+          "correct": 0,
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=x + 2x^{2}+\\cdot s \\). The coefficient is \\( 2 \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=x + 2x^{2}+\\cdot s \\). The coefficient is \\( 2 \\).",
           "cross_lesson": "1.01 Precalculus Review for Calculus"
         },
         {
-          "q": "Using power series, compute \\(\\lim_{x\\rightarrow0}\\frac{1-\\cos x}{x^2}\\):",
+          "q": "Calculate the interval of convergence of \\( \\displaystyle \\sum_{n=1}^{\\infty} 3^{- n} \\left(x - 1\\right)^{n} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Interval of convergence (including endpoints)",
           "choices": [
-            "\\(1/2\\)",
-            "\\(1\\)",
-            "\\(0\\)",
-            "\\(2\\)"
+            "\\( \\left(-2, 4\\right) \\)",
+            "\\( \\left[-2, 4\\right) \\)",
+            "\\( \\left(-2, 4\\right] \\)",
+            "\\( \\left[-2, 4\\right] \\)"
           ],
           "correct": 0,
-          "answer": "\\(1-\\cos x\\approx x^2/2\\Rightarrow (x^2/2)/x^2=1/2\\).",
-          "explanation": "\\(1-\\cos x\\approx x^2/2\\Rightarrow (x^2/2)/x^2=1/2\\).",
+          "answer": "The radius is 3 (ratio test). At \\( x = 4 \\) the series is \\( \\sum_{n=1}^{\\infty} 1 \\); at \\( x = -2 \\) it is \\( \\sum_{n=1}^{\\infty} \\left(-1\\right)^{n} \\). Checking each endpoint gives \\( \\left(-2, 4\\right) \\).",
+          "explanation": "The radius is 3 (ratio test). At \\( x = 4 \\) the series is \\( \\sum_{n=1}^{\\infty} 1 \\); at \\( x = -2 \\) it is \\( \\sum_{n=1}^{\\infty} \\left(-1\\right)^{n} \\). Checking each endpoint gives \\( \\left(-2, 4\\right) \\).",
           "cross_lesson": "10.01 Calculus with Parametric and Polar Curves"
         },
         {
@@ -1069,19 +1056,19 @@
           "cross_lesson": "12.01 Convergence Tests"
         },
         {
-          "q": "Hypergeometric series \\({}_2F_1(a,b;c;x)=\\sum_{n=0}^\\infty\\frac{(a)_n(b)_n}{(c)_n n!}x^n\\) (Pochhammer symbol). Radius of convergence:",
+          "q": "Find the coefficient of \\( x^{2} \\) in the Maclaurin series of \\( f{\\left(x \\right)} = \\frac{1}{\\left(1 - x\\right)^{2}} \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Error estimation with Taylor polynomials",
           "choices": [
-            "depends on \\(a,b,c\\)",
-            "always \\(\\infty\\)",
-            "always 1",
-            "always 0"
+            "\\( 2 \\)",
+            "\\( 3 \\)",
+            "\\( -3 \\)",
+            "\\( 6 \\)"
           ],
-          "correct": 2,
-          "answer": "Gauss hypergeometric: radius of convergence 1.",
-          "explanation": "Gauss hypergeometric: radius of convergence 1.",
+          "correct": 1,
+          "answer": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=1 + 2x + 3x^{2}+\\cdot s \\). The coefficient is \\( 3 \\).",
+          "explanation": "Multiply/compose known series and collect terms up to \\( x^{2} \\): \\( f(x)=1 + 2x + 3x^{2}+\\cdot s \\). The coefficient is \\( 3 \\).",
           "cross_lesson": "13.01 Vectors and Vector-Valued Functions"
         },
         {

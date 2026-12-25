@@ -177,34 +177,28 @@
           "answer": "Use the table (and linearity): \\( \\mathcal L\\{t^{3}\\}=\\frac{6}{s^{4}} \\)."
         },
         {
-          "q": "Consider the differential equation \\(y''(t) + 4y(t) = u(t-2)\\), where \\(u(t)\\) is the Heaviside step function, with initial conditions \\(y(0) = 0\\) and \\(y'(0) = 0\\). Apply the Laplace Transform to both sides of the equation. If \\(Y(s) = \\mathcal{L}\\{y(t)\\}\\) and \\(\\mathcal{L}\\{u(t-a)\\} = \\frac{e^{-as}}{s}\\), which of the following expressions represents \\(Y(s)\\)?",
-          "answer": "Applying the Laplace Transform to the given differential equation: \\(\\mathcal{L}\\{y''(t)\\} + 4\\mathcal{L}\\{y(t)\\} = \\mathcal{L}\\{u(t-2)\\}\\). Using the properties of the Laplace Transform and the given initial conditions \\(y(0) = 0\\) and \\(y'(0) = 0\\), we have \\(\\mathcal{L}\\{y''(t)\\} = s^2 Y(s) - sy(0) - y'(0) = s^2 Y(s)\\). The Laplace Transform of \\(y(t)\\) is \\(Y(s)\\). The Laplace Transform of the Heaviside step function \\(u(t-2)\\) is \\(\\frac{e^{-2s}}{s}\\). Substituting these into the transformed equation gives: \\(s^2 Y(s) + 4 Y(s) = \\frac{e^{-2s}}{s}\\). Factoring out \\(Y(s)\\), we get \\(Y(s)(s^2 + 4) = \\frac{e^{-2s}}{s}\\). Solving for \\(Y(s)\\), we obtain \\(Y(s) = \\frac{e^{-2s}}{s(s^2 + 4)}\\).",
+          "q": "Find \\( \\mathcal L^{-1}\\left\\{\\frac{- s - 2}{s^{2} + 9}\\right\\} \\).",
+          "answer": "Invert term by term with the table: \\( - \\frac{2 \\sin{\\left(3 t \\right)}}{3} - \\cos{\\left(3 t \\right)} \\).",
           "choices": [
-            "\\(\\frac{1}{(s^2 + 4)}\\)",
-            "\\(\\frac{1}{s(s^2 + 4)}\\)",
-            "\\(\\frac{e^{-2s}}{s^2 + 4}\\)",
-            "\\(\\frac{e^{-2s}}{s(s^2 + 4)}\\)"
+            "\\( - \\frac{2 \\sin{\\left(6 t \\right)}}{3} - \\cos{\\left(6 t \\right)} \\)",
+            "\\( \\left(- \\frac{2 \\sin{\\left(3 t \\right)}}{3} - \\cos{\\left(3 t \\right)}\\right) e^{t} \\)",
+            "\\( \\frac{2 \\sin{\\left(3 t \\right)}}{3} + \\cos{\\left(3 t \\right)} \\)",
+            "\\( - \\frac{2 \\sin{\\left(3 t \\right)}}{3} - \\cos{\\left(3 t \\right)} \\)"
           ],
-          "correct": 3
+          "correct": 3,
+          "explanation": "Invert term by term with the table: \\( - \\frac{2 \\sin{\\left(3 t \\right)}}{3} - \\cos{\\left(3 t \\right)} \\)."
         },
         {
-          "q": "The second-order linear homogeneous ODE \\( f''(x) - 39f'(x) + 350f(x) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "From \\( \\lambda^2 - 39\\lambda + 350 = 0 \\), the sum of roots is \\( 39 \\).",
+          "q": "Deduce \\( \\mathcal L\\{u(t-2)(t-2)^{2}\\} \\).",
+          "answer": "Second shifting theorem: \\( \\mathcal L\\{u(t-a)f(t-a)\\}=e^{-as}F(s) \\) with \\( f(t)=t^{2} \\), giving \\( \\frac{2 e^{- 2 s}}{s^{3}} \\).",
           "choices": [
-            "24",
-            "39",
-            "42",
-            "53"
+            "\\( \\frac{2}{s^{3}} \\)",
+            "\\( \\frac{2 e^{- 2 s}}{s^{3}} \\)",
+            "\\( \\frac{2 e^{2 s}}{s^{3}} \\)",
+            "\\( \\frac{e^{- 2 s}}{s^{3}} \\)"
           ],
           "correct": 1,
-          "figure": {
-            "type": "sinusoid",
-            "title": "Oscillatory Differential Response",
-            "amp": 2,
-            "period": 6.28,
-            "midline": 0,
-            "fnType": "cos"
-          }
+          "explanation": "Second shifting theorem: \\( \\mathcal L\\{u(t-a)f(t-a)\\}=e^{-as}F(s) \\) with \\( f(t)=t^{2} \\), giving \\( \\frac{2 e^{- 2 s}}{s^{3}} \\)."
         },
         {
           "q": "Consider the initial value problem \\( y'' + 4y = \\delta(t- \\pi) \\) with \\( y(0) = 0 \\) and \\( y'(0) = 0 \\). Which of the following represents the Laplace Transform of the solution, \\(Y(s) = \\mathcal{L}\\{y(t)\\}\\)?",
@@ -240,34 +234,16 @@
           "correct": 1
         },
         {
-          "q": "Solve \\( y''+4y'+4y=e^{-2x} \\), \\( y(0)=0 \\), \\( y'(0)=0 \\). Find \\( y(2) \\).",
-          "answer": "Homogeneous: \\( r^2+4r+4=(r+2)^2=0\\Rightarrow r=-2 \\) (repeated), \\( y_c=(C_1+C_2x)e^{-2x} \\). The forcing \\( e^{-2x} \\) matches the repeated root, so the trial needs \\( x^2 \\): \\( y_p=Ax^2e^{-2x} \\). Substituting gives \\( 2Ae^{-2x}=e^{-2x}\\Rightarrow A=\\tfrac12 \\), so \\( y_p=\\tfrac12x^2e^{-2x} \\). With both conditions zero, \\( C_1=C_2=0 \\). So \\( y=\\tfrac12x^2e^{-2x} \\), and \\( y(2)=\\tfrac12(4)e^{-4}=2e^{-4} \\).",
+          "q": "Find \\( \\mathcal L^{-1}\\left\\{\\frac{2}{\\left(s - 3\\right)^{2} + 4}\\right\\} \\).",
+          "answer": "Invert term by term with the table and the shifting theorem: \\( e^{3 t} \\sin{\\left(2 t \\right)} \\).",
           "choices": [
-            "\\( 2e^{4} \\)",
-            "\\( e^{-4} \\)",
-            "\\( 4e^{-4} \\)",
-            "\\( 2e^{-4} \\)"
+            "\\( e^{4 t} \\sin{\\left(2 t \\right)} \\)",
+            "\\( e^{3 t} \\sin{\\left(2 t \\right)} \\)",
+            "\\( - e^{3 t} \\sin{\\left(2 t \\right)} \\)",
+            "\\( e^{6 t} \\sin{\\left(4 t \\right)} \\)"
           ],
-          "correct": 3,
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 2,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
+          "correct": 1,
+          "explanation": "Invert term by term with the table and the shifting theorem: \\( e^{3 t} \\sin{\\left(2 t \\right)} \\)."
         },
         {
           "q": "Calculate the solution set for \\( y''-7y'+12y=0 \\), \\( y(0)=0 \\), \\( y'(0)=3 \\). Find \\( y(1) \\).",
