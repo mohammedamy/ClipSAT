@@ -147,6 +147,97 @@ function getPs(tr) {
   return psCache.get(tr);
 }
 
+function normRawStem(s) {
+  return String(s || '').trim().replace(/\s+/g, ' ');
+}
+function normIntraStem(s) {
+  return String(s || '').replace(/\\[()[\]]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+const rawStemOwners = new Map(); // rawStem (len > 25) -> Set("track:id")
+const intraStemOwners = new Map(); // `${track}\0${normIntra}` -> Set(id)
+
+function addStemOwner(track, id, text) {
+  const rs = normRawStem(text);
+  if (rs.length > 25) {
+    let s = rawStemOwners.get(rs);
+    if (!s) { s = new Set(); rawStemOwners.set(rs, s); }
+    s.add(`${track}:${id}`);
+  }
+  const ns = normIntraStem(text);
+  if (ns) {
+    const key = `${track}\0${ns}`;
+    let s = intraStemOwners.get(key);
+    if (!s) { s = new Set(); intraStemOwners.set(key, s); }
+    s.add(id);
+  }
+}
+
+function removeStemOwner(track, id, text) {
+  const rs = normRawStem(text);
+  if (rs.length > 25) {
+    const s = rawStemOwners.get(rs);
+    if (s) {
+      s.delete(`${track}:${id}`);
+      if (!s.size) rawStemOwners.delete(rs);
+    }
+  }
+  const ns = normIntraStem(text);
+  if (ns) {
+    const key = `${track}\0${ns}`;
+    const s = intraStemOwners.get(key);
+    if (s) {
+      s.delete(id);
+      if (!s.size) intraStemOwners.delete(key);
+    }
+  }
+}
+
+function checkStemCollision(track, id, text) {
+  const ns = normIntraStem(text);
+  if (ns) {
+    const owners = intraStemOwners.get(`${track}\0${ns}`);
+    if (owners) {
+      for (const o of owners) {
+        if (o !== id) return `intra-bank stem collision with ${track}:${o}`;
+      }
+    }
+  }
+  const rs = normRawStem(text);
+  if (rs.length > 25) {
+    const owners = rawStemOwners.get(rs);
+    if (owners) {
+      const selfKey = `${track}:${id}`;
+      for (const o of owners) {
+        if (o !== selfKey) return `cross-bank stem collision with ${o}`;
+      }
+    }
+  }
+  return null;
+}
+
+if (fs.existsSync(BANK_DIR)) {
+  for (const fn of fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json') && !f.startsWith('_')).sort()) {
+    const tr = fn.slice(0, -5);
+    const data = JSON.parse(fs.readFileSync(path.join(BANK_DIR, fn), 'utf8'));
+    for (const q of data.pool || []) {
+      addStemOwner(tr, q.id, q.text);
+    }
+  }
+}
+
+function syncDomainMetadata(item, prevDom, nextDom) {
+  if (!nextDom || nextDom === prevDom) return;
+  if (item.exam_archetype) {
+    const ea = String(item.exam_archetype);
+    const dashIdx = ea.indexOf(' — ');
+    item.exam_archetype = dashIdx !== -1 ? `${nextDom}${ea.slice(dashIdx)}` : `${nextDom} — Standard Exam Practice`;
+  }
+  if (item.educational_aim && prevDom && String(item.educational_aim).includes(prevDom)) {
+    item.educational_aim = String(item.educational_aim).split(prevDom).join(nextDom);
+  }
+}
+
 const stats = { kept: 0, modified: 0, retagged: 0, relocated: 0, replaced: 0, deleted: 0, rejected: 0 };
 const errors = [];
 const affectedBankTracks = new Set();
@@ -172,21 +263,30 @@ for (let i = 0; i < actions.length; i++) {
       if (idx === -1) throw new Error(`${label}: item id not found`);
 
       if (act === 'MODIFY') {
+        const oldText = pool[idx].text;
         const next = Object.assign({}, pool[idx], a.patch || {});
         const bad = checkIncomingTextSafety(next, a.track, label);
         if (bad) throw new Error(bad);
+        if (next.text !== oldText) {
+          const col = checkStemCollision(a.track, pool[idx].id, next.text);
+          if (col) throw new Error(`${label} rejected: ${col}`);
+        }
         if (next.topic_id && (!next.subskill_id || !String(next.subskill_id).startsWith(`${next.topic_id}-`))) {
           next.subskill_id = `${next.topic_id}-1`;
         }
+        removeStemOwner(a.track, pool[idx].id, oldText);
+        addStemOwner(a.track, next.id, next.text);
         pool[idx] = next;
         bank.dirty = true;
         affectedBankTracks.add(a.track);
         stats.modified++;
       } else if (act === 'RETAG') {
+        const prevDom = pool[idx].domain;
         const nextTid = a.target_topic_id || pool[idx].topic_id;
         const nextDom = a.target_domain || pool[idx].domain;
         pool[idx].topic_id = nextTid;
         pool[idx].domain = nextDom;
+        syncDomainMetadata(pool[idx], prevDom, nextDom);
         if (!pool[idx].subskill_id || !String(pool[idx].subskill_id).startsWith(`${nextTid}-`)) {
           pool[idx].subskill_id = `${nextTid}-1`;
         }
@@ -194,13 +294,17 @@ for (let i = 0; i < actions.length; i++) {
         affectedBankTracks.add(a.track);
         stats.retagged++;
       } else if (act === 'REPLACE') {
+        const oldId = pool[idx].id;
+        const oldText = pool[idx].text;
         const replacement = Object.assign({}, a.new_item || a.patch || {});
-        if (!replacement.id) replacement.id = pool[idx].id;
+        if (!replacement.id) replacement.id = oldId;
         const bad = checkIncomingTextSafety(replacement, a.track, label);
         if (bad) throw new Error(bad);
         if (replacement.topic_id && (!replacement.subskill_id || !String(replacement.subskill_id).startsWith(`${replacement.topic_id}-`))) {
           replacement.subskill_id = `${replacement.topic_id}-1`;
         }
+        removeStemOwner(a.track, oldId, oldText);
+        addStemOwner(a.track, replacement.id, replacement.text);
         pool[idx] = replacement;
         bank.dirty = true;
         affectedBankTracks.add(a.track);
@@ -209,13 +313,19 @@ for (let i = 0; i < actions.length; i++) {
         const tgtTrack = a.target_track;
         if (!tgtTrack || tgtTrack === a.track) throw new Error(`${label}: invalid target_track`);
         const tgtBank = getBank(tgtTrack);
+        const oldId = pool[idx].id;
+        const oldText = pool[idx].text;
+        const prevDom = pool[idx].domain;
         const item = Object.assign({}, pool[idx], a.patch || {});
         const bad = checkIncomingTextSafety(item, tgtTrack, label);
         if (bad) throw new Error(bad);
         item.id = nextUniqueId(tgtBank.data.pool, tgtTrack);
         item.topic_id = a.target_topic_id || item.topic_id;
         item.domain = a.target_domain || item.domain;
+        syncDomainMetadata(item, prevDom, item.domain);
         item.subskill_id = `${item.topic_id}-1`;
+        removeStemOwner(a.track, oldId, oldText);
+        addStemOwner(tgtTrack, item.id, item.text);
         pool.splice(idx, 1);
         tgtBank.data.pool.push(item);
         bank.dirty = true;
@@ -226,6 +336,7 @@ for (let i = 0; i < actions.length; i++) {
         pinnedDeltas[tgtTrack] = (pinnedDeltas[tgtTrack] || 0) + 1;
         stats.relocated++;
       } else if (act === 'DELETE') {
+        removeStemOwner(a.track, pool[idx].id, pool[idx].text);
         pool.splice(idx, 1);
         bank.dirty = true;
         affectedBankTracks.add(a.track);

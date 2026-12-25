@@ -7,7 +7,7 @@ System design, data flow, runtime module boundaries, and security invariants. Me
 <!-- @AUTOGEN:STATS_START -->
 - **Curriculum Tracks:** **60** tracks (`content/{track}/_meta.json`)
 - **Chapters & Locale-Split SSG Routes:** **547** chapters → **1,094** indexable EN (`/{track}/{chapter}/`) & AR (`/ar/{track}/{chapter}/`) pages
-- **Verified Question Bank (Schema v2):** **91,615** items (**59,583** executable SymPy certificates + **32,032** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
+- **Verified Question Bank (Schema v2):** **91,615** items (**59,595** executable SymPy certificates + **32,020** SHA-256 educator review hashes; 100% 3PL IRT calibrated)
 - **Interactive Learning & Exports:** **5,474** bilingual interactive activities, **3,000** chapter practice-set items, **851** topic worksheets, and **1702** printable PDFs
 <!-- @AUTOGEN:STATS_END -->
 
