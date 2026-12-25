@@ -291,7 +291,7 @@ function processTrack(trackDef) {
     // Select questions matching domain (balanced across easy/medium/hard when available)
     let matched = pool.filter(q => q.domain === u.domain);
     if (!matched.length) {
-      matched = pool.slice(0, 12);
+      throw new Error(`No bank items matched domain "${u.domain}" for ${trackDef.id} unit ${u.num}`);
     }
     const perWorksheet = trackDef.id === 'olympiad' ? 12 : 8;
     const easyM = matched.filter(q => (q.difficulty || '').toLowerCase() === 'easy');

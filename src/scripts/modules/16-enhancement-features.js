@@ -619,7 +619,8 @@
           return q.domain && domains.indexOf(q.domain) !== -1;
         });
       }
-      if (!matches.length) matches = pool;
+      if (!matches.length && !chapterId && !(Array.isArray(domains) && domains.length)) matches = pool;
+      if (!matches.length) return null;
 
       var key = trackId + ':' + (chapterId || 'all');
       if (!_seenByTopic[key]) _seenByTopic[key] = [];

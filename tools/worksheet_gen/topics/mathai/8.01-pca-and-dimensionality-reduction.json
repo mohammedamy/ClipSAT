@@ -503,15 +503,16 @@
           "correct": 2
         },
         {
-          "q": "Suppose a 3D dataset has covariance matrix eigenvalues \\( \\lambda_1 = 68 \\), \\( \\lambda_2 = 21 \\), and \\( \\lambda_3 = 11 \\). What percentage of total variance is explained by the first principal component \\( PC_1 \\)?",
-          "answer": "Total variance is \\( \\sum \\lambda_i = 68 + 21 + 11 = 100 \\). The proportion explained by \\( PC_1 \\) is \\( \\frac{\\lambda_1}{\\sum \\lambda_i} = \\frac{68}{100} = 68.0\\% \\).",
+          "q": "A \\(3\\times 3\\) covariance matrix has ordered eigenvalues \\(\\lambda_1 = 20\\), \\(\\lambda_2 = 4\\), and \\(\\lambda_3 = 3\\). What fraction of total variance is captured by the first principal component?",
+          "answer": "**Method:** Total variance is \\(20 + 4 + 3 = 27\\), so PC1 captures \\(\\frac{20}{27} = \\frac{20}{27}\\).",
           "choices": [
-            "\\( 89.0\\% \\)",
-            "\\( 68.0\\% \\)",
-            "\\( 21.0\\% \\)",
-            "\\( 76.4\\% \\)"
+            "\\(\\frac{4}{27}\\)",
+            "\\(\\frac{8}{9}\\)",
+            "\\(\\frac{20}{7}\\)",
+            "\\(\\frac{20}{27}\\)"
           ],
-          "correct": 1
+          "correct": 3,
+          "explanation": "**Method:** Total variance is \\(20 + 4 + 3 = 27\\), so PC1 captures \\(\\frac{20}{27} = \\frac{20}{27}\\)."
         },
         {
           "q": "An observed 3D dataset has covariance matrix eigenvalues \\( \\lambda_1 = 70 \\), \\( \\lambda_2 = 20 \\), and \\( \\lambda_3 = 10 \\). What percentage of total variance is explained by the first principal component \\( PC_1 \\)?",
@@ -558,15 +559,16 @@
           "correct": 3
         },
         {
-          "q": "A centered feature matrix \\( \\mathbf{X} \\) has shape \\( N \\times 18 \\). What is the size and symmetry property of the sample covariance matrix \\( \\mathbf{\\Sigma} = \\frac{1}{N-1}\\mathbf{X}^T\\mathbf{X} \\)?",
-          "answer": "Since \\( \\mathbf{X} \\) has \\( 18 \\) columns, \\( \\mathbf{X}^T \\) is \\( 18 \\times N \\) and \\( \\mathbf{X}^T\\mathbf{X} \\) is \\( 18 \\times 18 \\). Furthermore, \\( (\\mathbf{X}^T\\mathbf{X})^T = \\mathbf{X}^T(\\mathbf{X}^T)^T = \\mathbf{X}^T\\mathbf{X} \\), proving it is always symmetric.",
+          "q": "An embedding matrix \\(X\\) yields covariance eigenvalues \\(\\lambda_1 = 18\\), \\(\\lambda_2 = 7\\), and \\(\\lambda_3 = 2\\). Find the discarded variance (squared reconstruction error) when projecting onto the top-1 principal component.",
+          "answer": "**Method:** Dropping the smaller components discards variance equal to \\(\\lambda_2 + \\lambda_3 = 7 + 2 = 9\\).",
           "choices": [
-            "\\( 18 \\times 18 \\) symmetric matrix",
-            "\\( N \\times N \\) symmetric matrix",
-            "\\( 18 \\times 18 \\) skew-symmetric matrix",
-            "\\( N \\times 18 \\) rectangular matrix"
+            "\\(27\\)",
+            "\\(9\\)",
+            "\\(18\\)",
+            "\\(2\\)"
           ],
-          "correct": 0
+          "correct": 1,
+          "explanation": "**Method:** Dropping the smaller components discards variance equal to \\(\\lambda_2 + \\lambda_3 = 7 + 2 = 9\\)."
         },
         {
           "q": "In an applied problem, a centered feature matrix \\( \\mathbf{X} \\) has shape \\( N \\times 22 \\). What is the size and symmetry property of the sample covariance matrix \\( \\mathbf{\\Sigma} = \\frac{1}{N-1}\\mathbf{X}^T\\mathbf{X} \\)?",

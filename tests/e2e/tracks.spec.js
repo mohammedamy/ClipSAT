@@ -788,23 +788,50 @@ test.describe('site-wide: per-track Interactive Practice data (Phase 5.015)', ()
     await page.goto('/calculus/ch-foundations/');
     await expect.poll(() => page.locator('.ix-section').count(), { timeout: 10000 }).toBe(1);
 
-    // Worked Example: verify "Reveal all steps" button exists
-    const revealAll = page.locator('.chapter:not([style*="display: none"]) .ix-sr-all-btn, .ix-sr-all-btn').first();
+    // Interactive Practice renders inside the zero-scroll Interactive Lab Arena (#ix-arena-overlay)
+    const launchBtn = page.locator('#ch-foundations .ix-arena-launch-btn').first();
+    await expect(launchBtn).toBeVisible();
+
+    const indices = await page.evaluate(() => {
+      const sec = document.querySelector('#ch-foundations .ix-section');
+      const boxes = (sec && sec._ixBoxes) || Array.from(document.querySelectorAll('#ch-foundations .ix-box'));
+      return {
+        sr: boxes.findIndex((b) => Boolean(b.querySelector('.ix-sr-all-btn'))),
+        sb: boxes.findIndex((b) => Boolean(b.querySelector('.ix-sb-step'))),
+        mt: boxes.findIndex((b) => Boolean(b.querySelector('.ix-mt-item'))),
+      };
+    });
+    expect(indices.sr).toBeGreaterThanOrEqual(0);
+
+    await launchBtn.click();
+    const overlay = page.locator('#ix-arena-overlay');
+    await expect(overlay).toBeVisible();
+
+    // Worked Example: verify "Reveal all steps" button is visible inside the active Arena step
+    await overlay.locator('.ix-arena-step').nth(indices.sr).click();
+    const revealAll = overlay.locator('#ix-arena-body .ix-sr-all-btn').first();
     await expect(revealAll).toBeVisible();
 
     // Step Builder: check inputs have aria-label and status icon exists
-    const sbStep = page.locator('.ix-sb-step').first();
-    if (await sbStep.count() > 0) {
-      await expect(sbStep.locator('.ix-sb-inp')).toHaveAttribute('aria-label');
+    if (indices.sb >= 0) {
+      await overlay.locator('.ix-arena-step').nth(indices.sb).click();
+      const sbStep = overlay.locator('#ix-arena-body .ix-sb-step').first();
+      await expect(sbStep).toBeVisible();
+      await expect(sbStep.locator('.ix-sb-inp')).toHaveAttribute('aria-label', /.+/);
       await expect(sbStep.locator('.ix-sb-status')).toHaveAttribute('aria-hidden', 'true');
     }
 
     // Matching: verify match items are accessible buttons with aria-pressed
-    const mtItem = page.locator('.ix-mt-item').first();
-    if (await mtItem.count() > 0) {
+    if (indices.mt >= 0) {
+      await overlay.locator('.ix-arena-step').nth(indices.mt).click();
+      const mtItem = overlay.locator('#ix-arena-body .ix-mt-item').first();
+      await expect(mtItem).toBeVisible();
       await expect(mtItem).toHaveAttribute('type', 'button');
-      await expect(mtItem).toHaveAttribute('aria-pressed');
+      await expect(mtItem).toHaveAttribute('aria-pressed', /^(true|false)$/);
     }
+
+    await overlay.locator('#ix-arena-close').click();
+    await expect(overlay).toBeHidden();
   });
 });
 

@@ -738,22 +738,22 @@
           "explanation": "Applying Fundamental Theorem of Calculus principles, FTC1: \\(G'(x)=\\sin(x^2)\\). Therefore, the verified correct option is \\(\\sin(x^2)\\)."
         },
         {
-          "q": "Level 3 · AdvancedEvaluate the definite integral using a substitution that transforms the limits: \\(\\int_0^{\\sqrt{\\pi/2}} x \\cos(x^2) e^{\\sin(x^2)}\\,dx\\)",
+          "q": "Evaluate \\( \\displaystyle\\int_{0}^{2} x^{2}\\,dx \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Visualizing the two parts of FTC together",
           "cross_lesson": "2.02 Continuity",
-          "answer": "Let \\(u = \\sin(x^2)\\). Differentiating gives \\(du = \\cos(x^2) \\cdot 2x\\,dx = 2x\\cos(x^2)\\,dx \\Rightarrow x\\cos(x^2)\\,dx = \\frac{1}{2}du\\). Transform the integration limits:Lower limit \\(x = 0 \\Rightarrow u = \\sin(0) = 0\\).Upper limit \\(x = \\sqrt{\\pi/2} \\Rightarrow u = \\sin((\\sqrt{\\pi/2})^2) = \\sin(\\pi/2) = 1\\).Substitute into the integral: \\(\\int_0^{\\sqrt{\\pi/2}} x\\cos(x^2) e^{\\sin(x^2)}\\,dx = \\frac{1}{2} \\int_0^1 e^u\\,du = \\frac{1}{2} \\left[ e^u \\right]_0^1 = \\frac{1}{2}(e^1 - e^0) = \\mathbf{\\frac{e - 1}{2}} \\approx 0.8591.\\)",
-          "explanation": "Let \\(u = \\sin(x^2)\\). Differentiating gives \\(du = \\cos(x^2) \\cdot 2x\\,dx = 2x\\cos(x^2)\\,dx \\Rightarrow x\\cos(x^2)\\,dx = \\frac{1}{2}du\\). Transform the integration limits:Lower limit \\(x = 0 \\Rightarrow u = \\sin(0) = 0\\).Upper limit \\(x = \\sqrt{\\pi/2} \\Rightarrow u = \\sin((\\sqrt{\\pi/2})^2) = \\sin(\\pi/2) = 1\\).Substitute into the integral: \\(\\int_0^{\\sqrt{\\pi/2}} x\\cos(x^2) e^{\\sin(x^2)}\\,dx = \\frac{1}{2} \\int_0^1 e^u\\,du = \\frac{1}{2} \\left[ e^u \\right]_0^1 = \\frac{1}{2}(e^1 - e^0) = \\mathbf{\\frac{e - 1}{2}} \\approx 0.8591.\\)"
+          "answer": "\\(\\dfrac{8}{3}\\) — Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{0}^{2}=\\frac{8}{3}\\).",
+          "explanation": "\\(\\dfrac{8}{3}\\) — Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{0}^{2}=\\frac{8}{3}\\)."
         },
         {
-          "q": "Use repeated integration by parts to evaluate the exact definite integral \\(\\int_0^{\\pi/2} x^2 \\cos x\\,dx\\).",
+          "q": "Evaluate \\( \\displaystyle\\int_{-2}^{2} x^{2}\\,dx \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "A capstone FTC application",
           "cross_lesson": "3.01 The Derivative from First Principles",
-          "answer": "1. First IBP: Let \\(u = x^2 \\Rightarrow du = 2x\\,dx\\). Let \\(dv = \\cos x\\,dx \\Rightarrow v = \\sin x\\). \\(\\int_0^{\\pi/2} x^2 \\cos x\\,dx = \\left[ x^2 \\sin x \\right]_0^{\\pi/2} - 2 \\int_0^{\\pi/2} x \\sin x\\,dx = \\left(\\left(\\frac{\\pi}{2}\\right)^2(1) - 0\\right) - 2 \\int_0^{\\pi/2} x \\sin x\\,dx = \\frac{\\pi^2}{4} - 2 J.\\) 2. Second IBP on \\(J = \\int_0^{\\pi/2} x \\sin x\\,dx\\): Let \\(u = x \\Rightarrow du = dx\\). Let \\(dv = \\sin x\\,dx \\Rightarrow v = -\\cos x\\). \\(J = \\left[ -x \\cos x \\right]_0^{\\pi/2} - \\int_0^{\\pi/2} (-\\cos x)\\,dx = (0 - 0) + \\int_0^{\\pi/2} \\cos x\\,dx = \\left[ \\sin x \\right]_0^{\\pi/2} = 1 - 0 = 1.\\) 3. Combine results: \\(\\int_0^{\\pi/2} x^2 \\cos x\\,dx = \\frac{\\pi^2}{4} - 2(1) = \\frac{\\pi^2}{4} - 2 = \\frac{\\pi^2 - 8}{4}.\\)",
-          "explanation": "1. First IBP: Let \\(u = x^2 \\Rightarrow du = 2x\\,dx\\). Let \\(dv = \\cos x\\,dx \\Rightarrow v = \\sin x\\). \\(\\int_0^{\\pi/2} x^2 \\cos x\\,dx = \\left[ x^2 \\sin x \\right]_0^{\\pi/2} - 2 \\int_0^{\\pi/2} x \\sin x\\,dx = \\left(\\left(\\frac{\\pi}{2}\\right)^2(1) - 0\\right) - 2 \\int_0^{\\pi/2} x \\sin x\\,dx = \\frac{\\pi^2}{4} - 2 J.\\) 2. Second IBP on \\(J = \\int_0^{\\pi/2} x \\sin x\\,dx\\): Let \\(u = x \\Rightarrow du = dx\\). Let \\(dv = \\sin x\\,dx \\Rightarrow v = -\\cos x\\). \\(J = \\left[ -x \\cos x \\right]_0^{\\pi/2} - \\int_0^{\\pi/2} (-\\cos x)\\,dx = (0 - 0) + \\int_0^{\\pi/2} \\cos x\\,dx = \\left[ \\sin x \\right]_0^{\\pi/2} = 1 - 0 = 1.\\) 3. Combine results: \\(\\int_0^{\\pi/2} x^2 \\cos x\\,dx = \\frac{\\pi^2}{4} - 2(1) = \\frac{\\pi^2}{4} - 2 = \\frac{\\pi^2 - 8}{4}.\\)"
+          "answer": "\\(\\dfrac{16}{3}\\) — Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{-2}^{2}=\\frac{16}{3}\\).",
+          "explanation": "\\(\\dfrac{16}{3}\\) — Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{-2}^{2}=\\frac{16}{3}\\)."
         }
       ]
     },
@@ -776,19 +776,19 @@
           "explanation": "Applying Fundamental Theorem of Calculus principles, \\([\\sin x]_0^\\pi=0-0=0\\). Therefore, the verified correct option is \\(0\\)."
         },
         {
-          "q": "If \\(f\\) is continuous on \\([a,b]\\) and \\(F\\) is any antiderivative, FTC Part 2 requires no assumption that \\(F\\) is:",
+          "q": "Evaluate \\( \\displaystyle\\int_{0}^{3} 2x+1\\,dx \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "differentiating an integral",
           "choices": [
-            "equal to \\(f\\)",
-            "\\(\\mathrm{unique\\ --\\ any\\ antiderivative\\ works,\\ since\\ they\\ differ\\ by\\ a\\ constant}\\)",
-            "bounded on \\([a,b]\\)",
-            "differentiable everywhere"
+            "-12",
+            "10",
+            "12",
+            "14"
           ],
-          "correct": 1,
-          "answer": "Any two antiderivatives of \\(f\\) differ by a constant \\(C\\), which cancels in \\(F(b)-F(a)\\).",
-          "explanation": "Any two antiderivatives of \\(f\\) differ by a constant \\(C\\), which cancels in \\(F(b)-F(a)\\)."
+          "correct": 2,
+          "answer": "Antiderivative \\(x^{2}+x\\). By FTC: \\(x^{2}+x\\big|_{0}^{3}=12\\).",
+          "explanation": "Antiderivative \\(x^{2}+x\\). By FTC: \\(x^{2}+x\\big|_{0}^{3}=12\\)."
         },
         {
           "q": "Mean value theorem for integrals: \\(\\int_a^b f\\,dx=f(c)(b-a)\\) for some \\(c\\in(a,b)\\). Requires \\(f\\) to be:",
@@ -821,19 +821,19 @@
           "explanation": "MVT for integrals gives \\(\\approx f(\\xi)\\cdot h\\rightarrow f(x)\\cdot h\\)."
         },
         {
-          "q": "FTC Part 1 is proved by constructing:",
+          "q": "Evaluate \\( \\displaystyle\\int_{-1}^{2} x^{2}+1\\,dx \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Mean Value Theorem for integrals",
           "choices": [
-            "any antiderivative",
-            "\\(G(x)=\\int_a^x f\\,dt\\) and showing \\(G'=f\\)",
-            "Taylor series",
-            "Riemann sums"
+            "4",
+            "8",
+            "-6",
+            "6"
           ],
-          "correct": 1,
-          "answer": "Key step: \\(\\lim_{h\\rightarrow0}\\frac{G(x+h)-G(x)}{h}=f(x)\\).",
-          "explanation": "Key step: \\(\\lim_{h\\rightarrow0}\\frac{G(x+h)-G(x)}{h}=f(x)\\)."
+          "correct": 3,
+          "answer": "Antiderivative \\(\\frac{x^{3}}{3}+x\\). By FTC: \\(\\frac{x^{3}}{3}+x\\big|_{-1}^{2}=6\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{3}}{3}+x\\). By FTC: \\(\\frac{x^{3}}{3}+x\\big|_{-1}^{2}=6\\)."
         },
         {
           "q": "Net Change Theorem states \\(\\int_a^b f'\\,dx=f(b)-f(a)\\). This is:",
@@ -851,19 +851,19 @@
           "explanation": "It is FTC Part 2, also called the Net Change Theorem."
         },
         {
-          "q": "FTC Part 1 shows every continuous function has an:",
+          "q": "Evaluate \\( \\displaystyle\\int_{1}^{4} x^{2}-1\\,dx \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Visualizing the two parts of FTC together",
           "choices": [
-            "antiderivative",
-            "derivative everywhere",
-            "limit",
-            "inflection point"
+            "16",
+            "18",
+            "-18",
+            "20"
           ],
-          "correct": 0,
-          "answer": "Constructs antiderivative \\(G(x)=\\int_a^xf\\,dt\\).",
-          "explanation": "Constructs antiderivative \\(G(x)=\\int_a^xf\\,dt\\)."
+          "correct": 1,
+          "answer": "Antiderivative \\(\\frac{x^{3}}{3}-x\\). By FTC: \\(\\frac{x^{3}}{3}-x\\big|_{1}^{4}=18\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{3}}{3}-x\\). By FTC: \\(\\frac{x^{3}}{3}-x\\big|_{1}^{4}=18\\)."
         },
         {
           "q": "A particle has velocity \\(v(t)=2t\\) m/s. Find its net displacement over \\([1,4]\\).",
@@ -901,19 +901,19 @@
           "explanation": "Intersections at \\(x = 0\\) and \\(x = 3\\). Area \\(= \\int_0^{3} (3x - x^2)\\,dx = \\left[\\frac{3}{2}x^2 - \\frac{x^3}{3}\\right]_0^{3} = \\frac{27}{6}\\)."
         },
         {
-          "q": "Evaluate the definite integral of the constant function: \\(\\int_{8}^{11} 21 \\, dx\\).",
+          "q": "Determine the numerical value of \\( \\displaystyle\\int_{1}^{3} x^{2}\\,dx \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Net change and the FTC",
           "choices": [
-            "21",
-            "84",
-            "42",
-            "63"
+            "\\(\\dfrac{20}{3}\\)",
+            "\\(\\dfrac{26}{3}\\)",
+            "\\(\\dfrac{32}{3}\\)",
+            "\\(-\\dfrac{26}{3}\\)"
           ],
-          "correct": 3,
-          "answer": "The antiderivative is \\(21x\\). Evaluating from \\(8\\) to \\(11\\) gives \\(21(11 - 8) = 63\\).",
-          "explanation": "The antiderivative is \\(21x\\). Evaluating from \\(8\\) to \\(11\\) gives \\(21(11 - 8) = 63\\)."
+          "correct": 1,
+          "answer": "Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{1}^{3}=\\frac{26}{3}\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{3}}{3}\\). By FTC: \\(\\frac{x^{3}}{3}\\big|_{1}^{3}=\\frac{26}{3}\\)."
         },
         {
           "q": "FTC allows computing \\(\\int_0^1 x^{100}\\,dx\\) via:",
@@ -931,19 +931,19 @@
           "explanation": "Applying Fundamental Theorem principles, Antiderivative \\(x^{101}/101\\). Therefore, the verified correct option is power rule antiderivative."
         },
         {
-          "q": "Average value of \\(f\\) on \\([a,b]\\):",
+          "q": "Evaluate \\( \\displaystyle\\int_{0}^{4} x\\,dx \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Combining FTC Part 1 and Part 2 in one problem",
           "choices": [
-            "\\(\\frac{f(a)+f(b)}{2}\\)",
-            "\\(\\frac{1}{b-a}\\int_a^b f\\,dx\\)",
-            "\\(\\int_a^b f\\,dx\\)",
-            "\\(f\\!\\left(\\frac{a+b}{2}\\right)\\)"
+            "8",
+            "10",
+            "-8",
+            "6"
           ],
-          "correct": 1,
-          "answer": "Applying Fundamental Theorem principles, Average value formula. Therefore, the verified correct option is \\(\\frac{1}{b-a}\\int_a^b f\\,dx\\).",
-          "explanation": "Applying Fundamental Theorem principles, Average value formula. Therefore, the verified correct option is \\(\\frac{1}{b-a}\\int_a^b f\\,dx\\)."
+          "correct": 0,
+          "answer": "Antiderivative \\(\\frac{x^{2}}{2}\\). By FTC: \\(\\frac{x^{2}}{2}\\big|_{0}^{4}=8\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{2}}{2}\\). By FTC: \\(\\frac{x^{2}}{2}\\big|_{0}^{4}=8\\)."
         },
         {
           "q": "Area under one arch of \\(y=\\sin x\\) (from 0 to \\(\\pi\\)):",
@@ -976,19 +976,19 @@
           "explanation": "Applying Fundamental Theorem principles, \\(n\\)-th derivative must exist. Therefore, the verified correct option is \\(C^n\\)."
         },
         {
-          "q": "Total area between \\(y=x\\) and \\(x\\)-axis on \\([-2,2]\\):",
+          "q": "Evaluate \\( \\displaystyle\\int_{0}^{3} x^{2}-x\\,dx \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Average value and applications",
           "choices": [
-            "\\(0\\)",
-            "\\(2\\)",
-            "\\(4\\)",
-            "\\(8\\)"
+            "\\(-\\dfrac{9}{2}\\)",
+            "\\(\\dfrac{13}{2}\\)",
+            "\\(\\dfrac{5}{2}\\)",
+            "\\(\\dfrac{9}{2}\\)"
           ],
-          "correct": 2,
-          "answer": "Applying Fundamental Theorem principles, \\(2\\int_0^2 x\\,dx=2\\cdot2=4\\). Therefore, the verified correct option is \\(4\\).",
-          "explanation": "Applying Fundamental Theorem principles, \\(2\\int_0^2 x\\,dx=2\\cdot2=4\\). Therefore, the verified correct option is \\(4\\)."
+          "correct": 3,
+          "answer": "Antiderivative \\(\\frac{x^{3}}{3}-\\frac{x^{2}}{2}\\). By FTC: \\(\\frac{x^{3}}{3}-\\frac{x^{2}}{2}\\big|_{0}^{3}=\\frac{9}{2}\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{3}}{3}-\\frac{x^{2}}{2}\\). By FTC: \\(\\frac{x^{3}}{3}-\\frac{x^{2}}{2}\\big|_{0}^{3}=\\frac{9}{2}\\)."
         },
         {
           "q": "Find the value of \\(c\\) guaranteed by the Mean Value Theorem for \\(f{\\left(x \\right)} = \\frac{1}{x}\\) on \\(\\left[1, 16\\right]\\).",
@@ -1074,35 +1074,35 @@
           "cross_lesson": "3.01 The Derivative from First Principles"
         },
         {
-          "q": "Stokes' theorem \\(\\iint_S( abla\\times\\mathbf{F})\\cdot d\\mathbf{S}=\\oint_C\\mathbf{F}\\cdot d\\mathbf{r}\\) generalises FTC to:",
+          "q": "Calculate the simplified result of \\( \\displaystyle\\int_{1}^{2} x^{3}\\,dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "FTC Part 1 with more complex upper limits",
           "choices": [
-            "\\(\\mathbb{R}^3\\) surfaces",
-            "scalar fields",
-            "differential forms on manifolds",
-            "\\(\\mathbb{R}^2\\) only"
+            "\\(-\\dfrac{15}{4}\\)",
+            "\\(\\dfrac{7}{4}\\)",
+            "\\(\\dfrac{23}{4}\\)",
+            "\\(\\dfrac{15}{4}\\)"
           ],
-          "correct": 2,
-          "answer": "Stokes/Green/Divergence are all cases of the general Stokes theorem for differential forms.",
-          "explanation": "Stokes/Green/Divergence are all cases of the general Stokes theorem for differential forms.",
+          "correct": 3,
+          "answer": "Antiderivative \\(\\frac{x^{4}}{4}\\). By FTC: \\(\\frac{x^{4}}{4}\\big|_{1}^{2}=\\frac{15}{4}\\).",
+          "explanation": "Antiderivative \\(\\frac{x^{4}}{4}\\). By FTC: \\(\\frac{x^{4}}{4}\\big|_{1}^{2}=\\frac{15}{4}\\).",
           "cross_lesson": "3.02 Differentiation Rules: Power, Product, Quotient, Chain"
         },
         {
-          "q": "For \\(f\\) continuous on \\([a,b]\\), the function \\(F(x)=\\int_a^x f(t)dt\\) is guaranteed to be:",
+          "q": "Evaluate \\( \\displaystyle\\int_{0}^{2} 3x^{2}\\,dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Net change and the FTC",
           "choices": [
-            "\\(\\mathrm{differentiable\\ on\\ }(a,b)\\mathrm{,\\ with\\ }F'=f\\)",
-            "only continuous, not differentiable",
-            "a polynomial",
-            "constant"
+            "6",
+            "-8",
+            "10",
+            "8"
           ],
-          "correct": 0,
-          "answer": "FTC Part 1 guarantees \\(F\\) is differentiable wherever \\(f\\) is continuous, with \\(F'(x)=f(x)\\).",
-          "explanation": "FTC Part 1 guarantees \\(F\\) is differentiable wherever \\(f\\) is continuous, with \\(F'(x)=f(x)\\).",
+          "correct": 3,
+          "answer": "Antiderivative \\(x^{3}\\). By FTC: \\(x^{3}\\big|_{0}^{2}=8\\).",
+          "explanation": "Antiderivative \\(x^{3}\\). By FTC: \\(x^{3}\\big|_{0}^{2}=8\\).",
           "cross_lesson": "4.01 Antiderivatives and Indefinite Integrals"
         },
         {
@@ -1138,19 +1138,19 @@
           "cross_lesson": "6.01 Related Rates"
         },
         {
-          "q": "MVT for integrals: \\(f(x)=x^2\\) on \\([0,3]\\). Value of \\(c\\):",
+          "q": "Determine the numerical value of \\( \\displaystyle\\int_{0}^{1} 4x^{3}\\,dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "evaluating definite integrals",
           "choices": [
-            "\\(\\sqrt{3}\\)",
-            "\\(3/\\sqrt{3}\\)",
-            "\\(3/2\\)",
-            "\\(\\sqrt{3}/3\\)"
+            "3",
+            "0",
+            "-1",
+            "1"
           ],
-          "correct": 0,
-          "answer": "\\(f(c)=\\mathrm{avg}=3\\Rightarrow c^2=3\\Rightarrow c=\\sqrt{3}\\).",
-          "explanation": "\\(f(c)=\\mathrm{avg}=3\\Rightarrow c^2=3\\Rightarrow c=\\sqrt{3}\\).",
+          "correct": 3,
+          "answer": "Antiderivative \\(x^{4}\\). By FTC: \\(x^{4}\\big|_{0}^{1}=1\\).",
+          "explanation": "Antiderivative \\(x^{4}\\). By FTC: \\(x^{4}\\big|_{0}^{1}=1\\).",
           "cross_lesson": "6.02 Optimization and Curve Sketching"
         }
       ]

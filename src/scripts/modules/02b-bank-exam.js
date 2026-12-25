@@ -617,7 +617,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'ClipSAT Extended Quant Drill · القسم الكمي الشامل',time:'52 min',
          note:'52 questions — ClipSAT Extended Quant Drill aligned with ETEC/Qiyas Quantitative domains & Quantitative Comparisons.',
-         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','Algebra Essentials','Sequences & Patterns','Number Patterns & Sequences','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Quantitative Comparisons','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts'],
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Algebra Essentials','Sequences & Patterns','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
          parts:[
            {label:'Problem Solving & Analytical Shortcuts',q:37,time:'37 min',calc:false,type:'mcq',excludeQC:true,note:'No calculator permitted.'},
            {label:'Quantitative Comparisons · المقارنات الكمية',q:15,time:'15 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed 4-option ETEC/Qiyas comparison format. No calculator permitted.'}
@@ -634,7 +634,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'40s/Q CBT Pacing Drill · تمرين سرعة المحوسب',time:'16 min',
          note:'24 questions · 40 seconds/question pacing · No calculator.',
-         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Algebra Essentials','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Quantitative Comparisons','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Algebra Essentials','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
          parts:[
            {label:'Rapid Problem Solving',q:17,time:'11 min',calc:false,type:'mcq',excludeQC:true,note:'40s/Q target pace. No calculator.'},
            {label:'Quantitative Comparisons · المقارنات الكمية',q:7,time:'5 min',calc:false,type:'mcq',qcOnly:true,note:'Fixed أ/ب/ج/د options.'}
@@ -652,7 +652,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Quantitative Reasoning · القسم الكمي الشامل',time:'52 min',
          note:'52 questions — one per minute on average.',
-         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','Algebra Essentials','Sequences & Patterns','Number Patterns & Sequences','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Quantitative Comparisons','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts'],
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Algebra Essentials','Sequences & Patterns','Geometry & Measurement','Geometry & Spatial Reasoning','Quantitative Comparison','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
          parts:[{label:'',q:52,time:'52 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     'Qudrat Digital (CBT / المحوسب) — 4-Module Adaptive Simulation':{
@@ -667,7 +667,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Module 1 · القسم الأول (Arithmetic, Ratios & Comparisons)',time:'12.5 min',
          note:'12 questions · Number Sense, Fractions, Percentages & Quantitative Comparisons',
-         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Quantitative Comparison','Quantitative Comparisons'],
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Quantitative Comparison'],
          parts:[{label:'Module 1',q:12,time:'12.5 min',calc:false,type:'mcq',note:'No calculator.'}]},
         {title:'Module 2 · القسم الثاني (Geometry, Shaded Areas & Clocks)',time:'12.5 min',
          note:'12 questions · Inscribed Circles/Squares, Parallel Lines, Polygons & Quantitative Comparisons',
@@ -675,11 +675,11 @@ function _monoWrap(ar,en){
          parts:[{label:'Module 2',q:12,time:'12.5 min',calc:false,type:'mcq',note:'No calculator.'}]},
         {title:'Module 3 · القسم الثالث (Algebra, Motion, Work & Word Problems)',time:'12.5 min',
          note:'12 questions · Exponents, Surds, Identities, Speed/Work Rates & Modeling',
-         domains:['Algebra Essentials','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling'],
+         domains:['Algebra Essentials','Motion, Speed & Work Rates','Word Problems & Reasoning'],
          parts:[{label:'Module 3',q:12,time:'12.5 min',calc:false,type:'mcq',note:'No calculator.'}]},
         {title:'Module 4 · القسم الرابع (Sequences, Statistics & Qiyas Shortcuts)',time:'12.5 min',
          note:'12 questions · Number Patterns, Sector/Bar Charts, Probability & High-Speed Shortcuts',
-         domains:['Sequences & Patterns','Number Patterns & Sequences','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts'],
+         domains:['Sequences & Patterns','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
          parts:[{label:'Module 4',q:12,time:'12.5 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Qudrat Paper-Based (الورقي) — Full Quantitative Booklet':{
@@ -697,7 +697,7 @@ function _monoWrap(ar,en){
          parts:[{label:'Section 1',q:26,time:'26 min',calc:false,type:'mcq',note:'No calculator.'}]},
         {title:'Booklet Section 2 · القسم الكمي الثاني',time:'26 min',
          note:'26 questions · Motion/Work, Word Problems, Sequences, Data Analysis & Comparisons',
-         domains:['Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','Sequences & Patterns','Number Patterns & Sequences','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts','Quantitative Comparison'],
+         domains:['Motion, Speed & Work Rates','Word Problems & Reasoning','Sequences & Patterns','Data Analysis & Probability','High-Speed Qiyas Shortcuts','Quantitative Comparison'],
          parts:[{label:'Section 2',q:26,time:'26 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Qudrat — Quantitative Comparisons & Shaded Geometry Drill':{
@@ -711,7 +711,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Part A · Quantitative Comparisons (المقارنات الكمية)',time:'15 min',
          note:'15 questions · Fixed 4-Option ETEC/Qiyas Comparisons & Sign/Variable Traps',
-         domains:['Quantitative Comparison','Quantitative Comparisons'],
+         domains:['Quantitative Comparison'],
          parts:[{label:'Quantitative Comparisons',q:15,time:'15 min',calc:false,type:'mcq',note:'Fixed A/B/C/D options.'}]},
         {title:'Part B · Shaded Areas, Circles, Clocks & Spatial Geometry (الهندسة المظللة)',time:'15 min',
          note:'15 questions · Inscribed Squares/Circles, Lunes, Parallel Lines & Clock Angles',
@@ -730,7 +730,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'ClipSAT Extended Math Drill · تدريب الرياضيات الموسّع للتحصيلي',time:'50 min',
          note:'50 questions · Saudi Secondary Pathways (20% Year 1 · 30% Year 2 · 50% Year 3).',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     '25-Min Qiyas Section Sprint (22 Q · 25 min)':{
@@ -744,7 +744,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'25-Min Qiyas Section Sprint · سباق القسم الرسمي (٢٢ سؤالاً)',time:'25 min',
          note:'22 questions · Official 25-minute Qiyas closed-section pacing · No calculator.',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:22,time:'25 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     'ClipSAT Extended Math Drill (50 Q · 50 min)':{
@@ -757,7 +757,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'ClipSAT Extended Math Drill · تدريب الرياضيات الموسّع للتحصيلي',time:'50 min',
          note:'50 questions · Year 1 (20%), Year 2 (30%), Year 3 (50%).',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     'SAAT Tahsili Mathematics':{
@@ -772,7 +772,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'SAAT Tahsili Mathematics · قسم الرياضيات الشامل',time:'50 min',
          note:'50 questions · Year 1 (20%), Year 2 (30%), Year 3 (50%).',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     'SAAT Tahsili — Mathematics':{
@@ -786,7 +786,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'SAAT Tahsili Mathematics · قسم الرياضيات الشامل',time:'50 min',
          note:'50 questions — answer all questions.',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator permitted.'}]}]},
 
     pgat:{
@@ -1168,11 +1168,11 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Part 1 · Year 1 & Year 2 Foundations (رياضيات ١ و ٢ — 50%)',time:'20 min',
          note:'20 questions · Logic, Geometry, Matrices, Complex Numbers, Functions, Sequences & Trig',
-         domains:['Mathematical Logic & Reasoning','Geometry & Coordinate Geometry','Algebra, Matrices & Complex Numbers','Algebra & Equations','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry'],
+         domains:['Mathematical Logic & Reasoning','Geometry & Coordinate Geometry','Algebra, Matrices & Complex Numbers','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities'],
          parts:[{label:'Year 1 & Year 2 Core',q:20,time:'20 min',calc:false,type:'mcq',note:'No calculator.'}]},
         {title:'Part 2 · Year 3 Advanced Pathways (رياضيات ٣ — 50%)',time:'20 min',
          note:'20 questions · Conics, Vectors, Polar, Exp/Log, Limits, Derivatives, Integrals & Normal Distribution',
-         domains:['Analytic Geometry, Conic Sections & Vectors','Vectors & Matrices','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Analytic Geometry, Conic Sections & Vectors','Vectors & Matrices','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'Year 3 Intensive',q:20,time:'20 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Tahsili — Year 3 Secondary Intensive (50% Exam Weight)':{
@@ -1186,7 +1186,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Year 3 Intensive · رياضيات الصف الثالث الثانوي',time:'35 min',
          note:'35 questions · Conics, Vectors, Logs, Calculus (Limits/Derivatives/Integrals) & Normal Distribution',
-         domains:['Analytic Geometry, Conic Sections & Vectors','Vectors & Matrices','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Analytic Geometry, Conic Sections & Vectors','Vectors & Matrices','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'Year 3 Mastery',q:35,time:'35 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
 
     'Tahsili — Year 1 & Year 2 Secondary Foundations (50% Exam Weight)':{
@@ -1200,7 +1200,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Year 1 & Year 2 Foundations · رياضيات الصف الأول والثاني الثانوي',time:'35 min',
          note:'35 questions · Logic, Euclidean/Circle Geometry, Matrices, Complex Numbers, Functions, Series & Trig',
-         domains:['Mathematical Logic & Reasoning','Geometry & Coordinate Geometry','Algebra, Matrices & Complex Numbers','Algebra & Equations','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry'],
+         domains:['Mathematical Logic & Reasoning','Geometry & Coordinate Geometry','Algebra, Matrices & Complex Numbers','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities'],
          parts:[{label:'Year 1 & Year 2 Mastery',q:35,time:'35 min',calc:false,type:'mcq',note:'No calculator.'}]}]},
     /* IB Mathematics: Analysis and Approaches (AA) & Applications and Interpretation (AI),
        official IB DP syllabus (first assessment 2021 through May 2028 + 2029 alignment).
@@ -1810,7 +1810,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Quantitative Reasoning (English Medium)',time:'52 min',
          note:'52 questions · Arithmetic, Geometry, Algebra, Data Interpretation · No calculator',
-         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Word Problems & Modeling','Quantitative Comparison','Quantitative Comparisons','Geometry & Measurement','Geometry & Spatial Reasoning','Algebra Essentials','Sequences & Patterns','Number Patterns & Sequences','Data Analysis & Probability','Statistics, Probability & Data','High-Speed Qiyas Shortcuts'],
+         domains:['Arithmetic & Number Sense','Ratios, Proportion & Percentages','Motion, Speed & Work Rates','Word Problems & Reasoning','Quantitative Comparison','Geometry & Measurement','Geometry & Spatial Reasoning','Algebra Essentials','Sequences & Patterns','Data Analysis & Probability','High-Speed Qiyas Shortcuts'],
          parts:[{label:'',q:52,time:'52 min',calc:false,type:'mcq',note:'No calculator allowed.'}]}]},
 
     'SAAT Mathematics (English Medium)':{
@@ -1826,7 +1826,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Mathematics Section (English Medium)',time:'50 min',
          note:'50 questions · Saudi Secondary School Mathematics Curriculum · No calculator',
-         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Algebra & Equations','Vectors & Matrices','Functions & Graphs','Functions','Sequences, Series & Binomial Theorem','Sequences & Series','Trigonometry','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponential & Logarithmic Functions','Exponentials & Logarithms','Limits & Differential Calculus','Limits & Derivatives','Integral Calculus & Area','Integration & Applications','Probability & Normal Distribution','Statistics & Probability'],
+         domains:['Mathematical Logic & Reasoning','Algebra, Matrices & Complex Numbers','Vectors & Matrices','Functions & Graphs','Sequences, Series & Mathematical Induction','Trigonometry & Identities','Analytic Geometry, Conic Sections & Vectors','Geometry & Coordinate Geometry','Exponentials & Logarithms','Limits & Differential Calculus','Integration & Applications','Statistics & Probability'],
          parts:[{label:'',q:50,time:'50 min',calc:false,type:'mcq',note:'No calculator allowed.'}]}]},
 
     'PGAT Quantitative (English Medium)':{
@@ -1977,7 +1977,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 1 — Pure Mathematics & Calculus',time:'2 hr',
          note:'80 marks. 10–12 structured questions. Calculator permitted.',
-         domains:['Functions, Modulus & Quadratics','Functions, Modulus & Quadratic Theory','Polynomials & Binomial Theorem','Polynomials, Remainder Theorem & Binomial Theorem','Logarithmic & Exponential Functions','Logarithms, Exponentials & Straight-Line Reduction','Differentiation & Rates of Change','Differentiation, Rules & Rates of Change','Integration & Kinematics','Integration, Areas & Kinematics'],
+         domains:['Functions, Modulus & Quadratics','Polynomials & Binomial Theorem','Logarithmic & Exponential Functions','Differentiation & Rates of Change','Integration & Kinematics'],
          parts:[{label:'',q:11,time:'120 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Cambridge IGCSE 0606 — Paper 1':{
@@ -1990,7 +1990,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 1 (0606/1)',time:'2 hr',
          note:'80 marks. Answer all questions. Calculator permitted.',
-         domains:['Functions, Modulus & Quadratics','Functions, Modulus & Quadratic Theory','Polynomials & Binomial Theorem','Polynomials, Remainder Theorem & Binomial Theorem','Logarithmic & Exponential Functions','Logarithms, Exponentials & Straight-Line Reduction','Differentiation & Rates of Change','Differentiation, Rules & Rates of Change','Integration & Kinematics','Integration, Areas & Kinematics'],
+         domains:['Functions, Modulus & Quadratics','Polynomials & Binomial Theorem','Logarithmic & Exponential Functions','Differentiation & Rates of Change','Integration & Kinematics'],
          parts:[{label:'',q:11,time:'120 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Cambridge IGCSE 0606 — Paper 2':{
@@ -2003,7 +2003,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 2 (0606/2)',time:'2 hr',
          note:'80 marks. Answer all questions. Calculator permitted.',
-         domains:['Trigonometry & Circular Measure','Trigonometric Functions & Circular Measure','Permutations & Combinations','Vectors in Two Dimensions','Vectors in Two Dimensions & Relative Motion','Integration & Kinematics','Integration, Areas & Kinematics','Differentiation & Rates of Change','Differentiation, Rules & Rates of Change'],
+         domains:['Trigonometry & Circular Measure','Permutations & Combinations','Vectors in Two Dimensions & Relative Motion','Integration & Kinematics','Differentiation & Rates of Change'],
          parts:[{label:'',q:11,time:'120 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Edexcel Further Pure 4PM1 — Paper 1':{
@@ -2016,7 +2016,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 1 (4PM1/01)',time:'2 hr',
          note:'100 marks. Answer all questions. Calculator permitted.',
-         domains:['Functions, Modulus & Quadratics','Functions, Modulus & Quadratic Theory','Polynomials & Binomial Theorem','Polynomials, Remainder Theorem & Binomial Theorem','Logarithmic & Exponential Functions','Logarithms, Exponentials & Straight-Line Reduction','Trigonometry & Circular Measure','Trigonometric Functions & Circular Measure','Differentiation & Rates of Change','Differentiation, Rules & Rates of Change'],
+         domains:['Functions, Modulus & Quadratics','Polynomials & Binomial Theorem','Logarithmic & Exponential Functions','Trigonometry & Circular Measure','Differentiation & Rates of Change'],
          parts:[{label:'',q:10,time:'120 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     'Edexcel Further Pure 4PM1 — Paper 2':{
@@ -2029,7 +2029,7 @@ function _monoWrap(ar,en){
       sections:[
         {title:'Paper 2 (4PM1/02)',time:'2 hr',
          note:'100 marks. Answer all questions. Calculator permitted.',
-         domains:['Permutations & Combinations','Vectors in Two Dimensions','Vectors in Two Dimensions & Relative Motion','Integration & Kinematics','Integration, Areas & Kinematics','Differentiation & Rates of Change','Differentiation, Rules & Rates of Change','Functions, Modulus & Quadratics','Functions, Modulus & Quadratic Theory'],
+         domains:['Permutations & Combinations','Vectors in Two Dimensions & Relative Motion','Integration & Kinematics','Differentiation & Rates of Change','Functions, Modulus & Quadratics'],
          parts:[{label:'',q:10,time:'120 min',calc:true,type:'frq',note:'Show all working.'}]}]},
 
     mathai:{
@@ -3195,13 +3195,31 @@ function _monoWrap(ar,en){
         var poolToUse = (partDomains && partDomains.length) ? strictPool.filter(function(q){
           return partDomains.indexOf(q.domain) !== -1;
         }) : strictPool;
-        if(poolToUse.length < part.q) poolToUse = strictPool;
+        if(partDomains && partDomains.length && poolToUse.length < part.q){
+          console.warn('genFullExam: insufficient items in partDomains', viewId, partDomains, poolToUse.length, part.q);
+          if(!poolToUse.length) poolToUse = strictPool;
+        } else if(!partDomains || !partDomains.length){
+          poolToUse = strictPool;
+        }
         var rawQs = drawForPart(poolToUse, part);
+        var entryMeta = {
+          type: part.type,
+          calc: part.calc,
+          difficulties: part.difficulties,
+          maxIrtB: part.maxIrtB,
+          domains: (partDomains && partDomains.length) ? partDomains : null,
+          subtrack: effSubtrack || null,
+          course: effCourseSlug || null,
+          ibSection: part.ibSection || null,
+          qcOnly: Boolean(part.qcOnly),
+          excludeQC: Boolean(part.excludeQC)
+        };
         rawQs.forEach(function(q){
           _allDrawnEntries.push({
             secIdx: si,
             partIdx: pi,
             part: part,
+            meta: entryMeta,
             sec: sec,
             q: Object.assign({}, q)
           });
@@ -3217,7 +3235,7 @@ function _monoWrap(ar,en){
             examName: spec.title || examName,
             isIB: isIBExam,
             ibCourse: spec.ibCourse || 'AA',
-            partMeta: _allDrawnEntries.map(function(e){ return e.part; }),
+            partMeta: _allDrawnEntries.map(function(e){ return e.meta || e.part; }),
             fallbackPool: bank.pool
           }
         )
@@ -3653,7 +3671,14 @@ function _monoWrap(ar,en){
           if(pass === 1 && !isStemOrFigDup) break;
           for(var k = 0; k < pool.length; k++){
             var alt = pool[k];
+            var altIsQC = Boolean((alt.qc_col_a && alt.qc_col_b) || alt.topic_id === 'qud-compare' || /Quantitative Comparison|المقارنات الكمية/i.test(alt.domain||'') || /قارن بين|القيمة الأولى|Quantity A/i.test(alt.text||alt.q||''));
             if(pMeta && pMeta.calc === false && alt.calc !== false) continue;
+            if(pMeta && Array.isArray(pMeta.domains) && pMeta.domains.length && pMeta.domains.indexOf(alt.domain) === -1) continue;
+            if(pMeta && pMeta.subtrack && alt.subtrack !== pMeta.subtrack) continue;
+            if(pMeta && pMeta.course && alt.course !== pMeta.course) continue;
+            if(pMeta && pMeta.ibSection && alt.ibSection !== pMeta.ibSection) continue;
+            if(pMeta && pMeta.qcOnly && !altIsQC) continue;
+            if(pMeta && pMeta.excludeQC && altIsQC) continue;
             if(pMeta && pMeta.difficulties && pMeta.difficulties.length && pMeta.difficulties.indexOf((alt.difficulty || 'medium').toLowerCase()) === -1) continue;
             if(pMeta && typeof pMeta.maxIrtB === 'number' && alt.irt && typeof alt.irt.b === 'number' && alt.irt.b > pMeta.maxIrtB) continue;
             if(isIB && alt.type !== 'frq' && alt.type !== 'structured' && alt.type !== 'proof' && k < pool.length - 20) continue;

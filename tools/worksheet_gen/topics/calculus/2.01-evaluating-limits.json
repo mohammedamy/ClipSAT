@@ -758,22 +758,22 @@
           "explanation": "Express as a limit of a definite integral: \\(\\int_0^\\infty x e^{-x/2}\\,dx = \\lim_{t \\rightarrow \\infty} \\int_0^t x e^{-x/2}\\,dx\\) Integrate by parts on \\([0, t]\\): Let \\(u = x \\Rightarrow du = dx\\), and \\(dv = e^{-x/2}dx \\Rightarrow v = -2e^{-x/2}\\). \\(\\int_0^t x e^{-x/2}\\,dx = \\left[ -2x e^{-x/2} \\right]_0^t - \\int_0^t (-2e^{-x/2})\\,dx = -2t e^{-t/2} + 0 + 2 \\left[ -2e^{-x/2} \\right]_0^t\\) \\(= -2t e^{-t/2} - 4(e^{-t/2} - 1) = 4 - e^{-t/2}(2t + 4)\\) Take the limit as \\(t \\rightarrow \\infty\\): By L'Hôpital's Rule, \\(\\lim_{t \\rightarrow \\infty} \\frac{2t+4}{e^{t/2}} = \\lim_{t \\rightarrow \\infty} \\frac{2}{\\frac{1}{2}e^{t/2}} = 0\\). Therefore: \\(\\lim_{t \\rightarrow \\infty} [4 - e^{-t/2}(2t + 4)] = 4 - 0 = 4\\)"
         },
         {
-          "q": "Level 2 · MediumFind the minimum number of subintervals \\(n\\) required to guarantee that the Trapezoidal approximation of \\(\\int_1^3 \\frac{1}{x}\\,dx\\) has an absolute error less than \\(10^{-4}\\).",
+          "q": "\\( \\lim_{x\\to 0}\\left(\\cos x+\\sin x\\right)^{\\cot x} \\) equals:",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Piecewise limits requiring a parameter",
           "cross_lesson": "12.02 Power Series and Taylor Series",
-          "answer": "Compute second derivative: \\(f(x) = x^{-1} \\Rightarrow f'(x) = -x^{-2} \\Rightarrow f''(x) = 2x^{-3} = \\frac{2}{x^3}\\). On \\([1, 3]\\), \\(|f''(x)| = \\frac{2}{x^3}\\) is decreasing, so its maximum occurs at \\(x = 1\\): \\(K = \\frac{2}{1^3} = 2\\). Using the Trapezoidal error bound with \\(a = 1, b = 3\\): \\(|E_T| \\leq \\frac{K(b-a)^3}{12n^2} = \\frac{2(3-1)^3}{12n^2} = \\frac{2(8)}{12n^2} = \\frac{16}{12n^2} = \\frac{4}{3n^2}.\\) Require: \\(\\frac{4}{3n^2} \\frac{4 \\times 10^4}{3} = \\frac{40000}{3} \\approx 13333.33 \\Rightarrow n > \\sqrt{13333.33} \\approx 115.47.\\) Since \\(n\\) must be an integer, we require at least \\(\\mathbf{n = 116}\\) subintervals.",
-          "explanation": "Compute second derivative: \\(f(x) = x^{-1} \\Rightarrow f'(x) = -x^{-2} \\Rightarrow f''(x) = 2x^{-3} = \\frac{2}{x^3}\\). On \\([1, 3]\\), \\(|f''(x)| = \\frac{2}{x^3}\\) is decreasing, so its maximum occurs at \\(x = 1\\): \\(K = \\frac{2}{1^3} = 2\\). Using the Trapezoidal error bound with \\(a = 1, b = 3\\): \\(|E_T| \\leq \\frac{K(b-a)^3}{12n^2} = \\frac{2(3-1)^3}{12n^2} = \\frac{2(8)}{12n^2} = \\frac{16}{12n^2} = \\frac{4}{3n^2}.\\) Require: \\(\\frac{4}{3n^2} \\frac{4 \\times 10^4}{3} = \\frac{40000}{3} \\approx 13333.33 \\Rightarrow n > \\sqrt{13333.33} \\approx 115.47.\\) Since \\(n\\) must be an integer, we require at least \\(\\mathbf{n = 116}\\) subintervals."
+          "answer": "\\(e\\) — \\(\\ln L=\\cot x\\cdot\\ln(\\cos x+\\sin x)\\approx(1/x)(x-x^2/2+x^2/2+\\cdot s)=(1/x)(x+O(x^2))\\to1\\). So \\(L=e\\).",
+          "explanation": "\\(e\\) — \\(\\ln L=\\cot x\\cdot\\ln(\\cos x+\\sin x)\\approx(1/x)(x-x^2/2+x^2/2+\\cdot s)=(1/x)(x+O(x^2))\\to1\\). So \\(L=e\\)."
         },
         {
-          "q": "Level 2 · Medium Evaluate the indefinite integral using partial fraction decomposition: \\(\\int \\frac{5x - 3}{x^2 - 2x - 3}\\,dx\\)",
+          "q": "\\( \\lim_{n\\to\\infty}\\left(\\dfrac{n+1}{n-1}\\right)^n \\) equals:",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Limits involving factorable higher-degree polynomials",
           "cross_lesson": "13.01 Vectors and Vector-Valued Functions",
-          "answer": "Factor the denominator: \\(x^2 - 2x - 3 = (x - 3)(x + 1)\\). Set up partial fractions: \\(\\frac{5x - 3}{(x - 3)(x + 1)} = \\frac{A}{x - 3} + \\frac{B}{x + 1} \\Rightarrow 5x - 3 = A(x + 1) + B(x - 3)\\) Using Heaviside cover-up: Set \\(x = 3\\): \\(5(3) - 3 = A(3 + 1) \\Rightarrow 12 = 4A \\Rightarrow A = 3\\). Set \\(x = -1\\): \\(5(-1) - 3 = B(-1 - 3) \\Rightarrow -8 = -4B \\Rightarrow B = 2\\). Integrate term-by-term: \\(\\int \\left( \\frac{3}{x - 3} + \\frac{2}{x + 1} \\right)dx = 3\\ln|x - 3| + 2\\ln|x + 1| + C = \\ln\\left(|x - 3|^3 (x + 1)^2\\right) + C\\)",
-          "explanation": "Factor the denominator: \\(x^2 - 2x - 3 = (x - 3)(x + 1)\\). Set up partial fractions: \\(\\frac{5x - 3}{(x - 3)(x + 1)} = \\frac{A}{x - 3} + \\frac{B}{x + 1} \\Rightarrow 5x - 3 = A(x + 1) + B(x - 3)\\) Using Heaviside cover-up: Set \\(x = 3\\): \\(5(3) - 3 = A(3 + 1) \\Rightarrow 12 = 4A \\Rightarrow A = 3\\). Set \\(x = -1\\): \\(5(-1) - 3 = B(-1 - 3) \\Rightarrow -8 = -4B \\Rightarrow B = 2\\). Integrate term-by-term: \\(\\int \\left( \\frac{3}{x - 3} + \\frac{2}{x + 1} \\right)dx = 3\\ln|x - 3| + 2\\ln|x + 1| + C = \\ln\\left(|x - 3|^3 (x + 1)^2\\right) + C\\)"
+          "answer": "\\(e^2\\) — \\(\\left(\\frac{n+1}{n-1}\\right)^n=\\left(1+\\frac{2}{n-1}\\right)^n\\approx\\left(1+\\frac{2}{n}\\right)^n\\to e^2\\).",
+          "explanation": "\\(e^2\\) — \\(\\left(\\frac{n+1}{n-1}\\right)^n=\\left(1+\\frac{2}{n-1}\\right)^n\\approx\\left(1+\\frac{2}{n}\\right)^n\\to e^2\\)."
         }
       ]
     },
@@ -839,19 +839,19 @@
           "explanation": "Applying Techniques of Integration principles, Geometric sum. Therefore, the verified correct option is \\(1+x+\\cdots+x^{n-1}\\)."
         },
         {
-          "q": "Continuity of piecewise: \\(f(x)=\\left\\{ kx, x<2 ; x^2-2, x\\geq2 \\right.\\) is continuous iff \\(k=\\)",
+          "q": "Consider the function \\( u(s) = \\dfrac{6(s^2 - 9)}{s - 3} \\) for \\( s \\neq 3 \\). Compute the limit \\( \\displaystyle\\lim_{s \\to 3} u(s) \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "More algebraic limit techniques",
           "choices": [
-            "\\(1\\)",
-            "\\(2\\)",
-            "\\(0\\)",
-            "\\(3\\)"
+            "39",
+            "55",
+            "13",
+            "36"
           ],
-          "correct": 0,
-          "answer": "Applying Limits and Continuity principles, \\(2k=4-2=2\\Rightarrow k=1\\). Therefore, the verified correct option is \\(1\\).",
-          "explanation": "Applying Limits and Continuity principles, \\(2k=4-2=2\\Rightarrow k=1\\). Therefore, the verified correct option is \\(1\\)."
+          "correct": 3,
+          "answer": "Factoring gives \\( \\lim_{s \\to 3} 6(s + 3) = 36 \\).",
+          "explanation": "Factoring gives \\( \\lim_{s \\to 3} 6(s + 3) = 36 \\)."
         },
         {
           "q": "Intermediate Value Theorem: If \\(f\\) is continuous on \\([1,4]\\), \\(f(1)=-2\\), \\(f(4)=5\\), must \\(f(c)=0\\) for some \\(c\\in(1,4)\\)?",
@@ -934,19 +934,19 @@
           "explanation": "Parabolas (degree 2) for each pair of subintervals."
         },
         {
-          "q": "FTC in higher dimensions: \\(\\int_a^b abla f\\cdot d\\mathbf{r}=f(b)-f(a)\\). This is valid for:",
+          "q": "Consider the function \\( F(w) = \\dfrac{9(w^2 - 81)}{w - 9} \\) for \\( w \\neq 9 \\). Compute the limit \\( \\displaystyle\\lim_{w \\to 9} F(w) \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Direct substitution and algebraic techniques",
           "choices": [
-            "any vector field",
-            "gradient fields (conservative) only",
-            "curl-free fields on simply-connected domains",
-            "divergence-free fields"
+            "165",
+            "162",
+            "160",
+            "178"
           ],
           "correct": 1,
-          "answer": "FTC for line integrals: valid for gradient fields.",
-          "explanation": "FTC for line integrals: valid for gradient fields."
+          "answer": "Factoring gives \\( \\lim_{w \\to 9} 9(w + 9) = 162 \\).",
+          "explanation": "Factoring gives \\( \\lim_{w \\to 9} 9(w + 9) = 162 \\)."
         },
         {
           "q": "The substitution \\(u=g(x)\\) in \\(\\int_a^b f(g(x))g'(x)\\,dx\\) requires \\(g\\) to be:",

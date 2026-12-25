@@ -1020,7 +1020,7 @@ window.launchPracticeQuiz=function(mistake){
     var n=parseInt(wrap.querySelector('.cq-count').value,10)||10;
     var lvl=lvlSelEl ? lvlSelEl.value : 'all';
 
-    function _execute(bank){
+    function _execute(bank, topicSlug){
       if(!bank){
         out.innerHTML='<p class="cq-msg">No question bank available for this course yet.</p>';
         return;
@@ -1028,7 +1028,9 @@ window.launchPracticeQuiz=function(mistake){
 
       /* ── Chapter keyword extraction — heading + definitions + example titles ── */
       var srcChId = wrap.getAttribute('data-source-chapter-id') || wrap.getAttribute('data-topic-id') || '';
+      topicSlug = topicSlug || wrap.getAttribute('data-topic-id') || '';
       var chEl=(btn && btn.closest && btn.closest('.chapter')) || (wrap.closest && wrap.closest('.chapter')) || (srcChId ? document.getElementById(srcChId) : null);
+      if(!topicSlug && chEl && chEl.id) topicSlug = chEl.id;
       var chH2=chEl&&chEl.querySelector('.chead h1, .chead h2');
       var chTitle=wrap.getAttribute('data-chapter-title') || (chH2?chH2.textContent.trim():'');
       var _kSet={};
@@ -1078,29 +1080,22 @@ window.launchPracticeQuiz=function(mistake){
 
       /* ── 1. Find Chapter Pool (before filtering by level) ── */
       var chPool=[];
+      var isStrictTopicLocked=false;
       var _qd=(wrap.getAttribute('data-quiz-domains')||'').split('|').filter(Boolean);
-      if(_qd.length){
-        chPool=coursePool.filter(function(q){ return _qd.indexOf(q.domain)!==-1; });
-        if(!chPool.length){
-          chPool=coursePool.filter(function(q){
-            var qd=(q.domain||'').toLowerCase();
-            return _qd.some(function(d){ return qd.indexOf(d.toLowerCase())!==-1; });
-          });
-        }
+      if(topicSlug){
+        chPool=coursePool.filter(function(q){ return q.topic_id===topicSlug; });
+        if(chPool.length) isStrictTopicLocked=true;
       }
-      if(!chPool.length && chWords.length){
-        chPool=coursePool.filter(function(q){
-          var haystack=[
-            (q.domain||'').toLowerCase(),
-            ((q.tags||[]).join(' ')).toLowerCase(),
-            (q.text||q.q||'').toLowerCase().slice(0,400),
-            (q.sol||'').toLowerCase().slice(0,100)
-          ].join(' ');
-          return chWords.some(function(w){ return w.length>3 && haystack.indexOf(w)!==-1; });
-        });
+      if(!chPool.length && _qd.length){
+        chPool=coursePool.filter(function(q){ return _qd.indexOf(q.domain)!==-1; });
+      }
+      if(!chPool.length && !topicSlug && !_qd.length){
+        chPool=coursePool.slice();
       }
       if(!chPool.length){
-        chPool=coursePool.slice();
+        var _isArEmpty = (window.CSItemLocale && window.CSItemLocale.isAr()) || ((window.i18n && window.i18n.getLocale && window.i18n.getLocale() === 'ar') || document.documentElement.dir === 'rtl');
+        out.innerHTML='<p class="cq-msg">'+(_isArEmpty?'لا توجد أسئلة مطابقة لهذا الفصل حالياً.':'No verified questions are mapped to this chapter yet.')+'</p>';
+        return;
       }
 
       /* ── 2. Split chapter pool into primary (matching requested level) and secondary ── */
@@ -1120,7 +1115,7 @@ window.launchPracticeQuiz=function(mistake){
 
       /* ── 3. No-repeat tracking (scoped per course + chapter + level) ── */
       if(!window._cqSeen) window._cqSeen={};
-      var chKey = (viewId||'course') + ':' + (_qd.join(',') || chTitle || 'ch') + ':' + lvl;
+      var chKey = (viewId||'course') + ':' + (topicSlug || _qd.join(',') || chTitle || 'ch') + ':' + lvl;
       if(!window._cqSeen[chKey]) window._cqSeen[chKey]=new Set();
       var seen=window._cqSeen[chKey];
 
@@ -1212,14 +1207,14 @@ window.launchPracticeQuiz=function(mistake){
         _tryPick(primary, true, targetFigs);
       }
 
-      // Pass 4: If chapter explicitly declared data-quiz-domains, stay strictly within chPool;
+      // Pass 4: If chapter explicitly declared topic_id or data-quiz-domains, stay strictly within chPool;
       // otherwise pull from the broader course pool with strict redundancy checking.
-      if(!_qd.length && pick.length < n && coursePool.length > pick.length){
+      if(!isStrictTopicLocked && !_qd.length && pick.length < n && coursePool.length > pick.length){
         _tryPick(coursePool, true, targetFigs);
       }
 
-      // Pass 5: If still under n (and no explicit domain lock), retry remaining coursePool items
-      if(!_qd.length && pick.length < n && coursePool.length > pick.length){
+      // Pass 5: If still under n (and no explicit topic/domain lock), retry remaining coursePool items
+      if(!isStrictTopicLocked && !_qd.length && pick.length < n && coursePool.length > pick.length){
         _tryPick(coursePool, true, 0);
       }
 
@@ -1398,15 +1393,16 @@ window.launchPracticeQuiz=function(mistake){
     document.dispatchEvent(new CustomEvent('clipsat:quiz-ready',{detail:{source:'genChapterQuiz',title:(chTitle||'Chapter Quiz'),trackId:viewId,minutes:_cqTimerMins,lang:_isArLocale?'ar':'en',questions:_csCaptureQ,outEl:out}}));
     }
 
+    var _chSec = btn.closest('.chapter');
+    var topicSlug = wrap.getAttribute('data-topic-id') || (_chSec && _chSec.id) || window.CLIPSAT_CHAPTER_ID || '';
+
     if(window.fullExamBank && window.fullExamBank[viewId]){
-      _execute(window.fullExamBank[viewId]);
+      _execute(window.fullExamBank[viewId], topicSlug);
       return;
     }
 
     out.innerHTML='<p class="cq-msg" style="opacity:0.7">Loading questions…</p>';
 
-    var _chSec = btn.closest('.chapter');
-    var topicSlug = wrap.getAttribute('data-topic-id') || (_chSec && _chSec.id) || window.CLIPSAT_CHAPTER_ID || '';
     var loadBank = (viewId && topicSlug && window.CS_loadTopicShard)
       ? window.CS_loadTopicShard(viewId, topicSlug)
       : ((window.CS_loadTrackBank && viewId) ? window.CS_loadTrackBank(viewId) : Promise.resolve(null));
@@ -1417,7 +1413,7 @@ window.launchPracticeQuiz=function(mistake){
         out.innerHTML='<p class="cq-msg">No question bank available for this course yet.</p>';
         return;
       }
-      _execute(bank);
+      _execute(bank, topicSlug);
     }).catch(function(){
       out.innerHTML='<p class="cq-msg">Unable to load question bank. Please check your connection.</p>';
     });

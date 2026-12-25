@@ -181,15 +181,16 @@
           "correct": 3
         },
         {
-          "q": "Consider the sigmoid activation function is \\( \\sigma(z) = \\frac{1}{1 + e^{-z}} \\). If \\( \\sigma(z_0) = 1.20 \\), what is the value of the derivative \\( \\sigma'(z_0) \\)?",
-          "answer": "The derivative of sigmoid satisfies \\( \\sigma'(z) = \\sigma(z)(1 - \\sigma(z)) \\). Substituting \\( \\sigma(z_0) = 1.20 \\): \\( \\sigma'(z_0) = (1.20)(1 - 1.20) = (1.20)(-0.20) = -0.2400 \\).",
+          "q": "A dense neural layer evaluates \\(\\mathbf{a} = \\operatorname{ReLU}(W\\mathbf{x} + \\mathbf{b})\\) with \\(W = \\begin{bmatrix} 3 & -1 \\\\ -2 & 4 \\end{bmatrix}\\), \\(\\mathbf{x} = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}\\), and \\(\\mathbf{b} = \\begin{bmatrix} -2 \\\\ 0 \\end{bmatrix}\\). Find \\(a_1 + a_2\\).",
+          "answer": "**Method:** Pre-activation is \\([5, 2]^\\top\\). Applying \\(\\operatorname{ReLU}(z) = \\max(0, z)\\) gives \\([5, 2]^\\top\\), summing to \\(7\\).",
           "choices": [
-            "\\( -0.2000 \\)",
-            "\\( 1.4400 \\)",
-            "\\( -0.2400 \\)",
-            "\\( 2.4000 \\)"
+            "\\(9\\)",
+            "\\(10\\)",
+            "\\(6\\)",
+            "\\(7\\)"
           ],
-          "correct": 2
+          "correct": 3,
+          "explanation": "**Method:** Pre-activation is \\([5, 2]^\\top\\). Applying \\(\\operatorname{ReLU}(z) = \\max(0, z)\\) gives \\([5, 2]^\\top\\), summing to \\(7\\)."
         },
         {
           "q": "A dense neural layer computes \\(\\mathbf{a} = \\operatorname{ReLU}(W\\mathbf{x} + \\mathbf{b})\\) where \\(\\operatorname{ReLU}(z) = \\max(0, z)\\), \\(W = \\begin{bmatrix} 1 & -2 \\\\ 2 & 1 \\end{bmatrix}\\), \\(\\mathbf{x} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}\\), and \\(\\mathbf{b} = \\begin{bmatrix} -3 \\\\ 4 \\end{bmatrix}\\). Find \\(\\mathbf{a}\\).",

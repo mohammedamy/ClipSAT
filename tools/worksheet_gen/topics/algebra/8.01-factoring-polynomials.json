@@ -292,46 +292,16 @@
           }
         },
         {
-          "q": "Consider the polynomial \\(P(x) = x^3 - 13x + 12\\). The graph of \\(y = P(x)\\) is shown below. The polynomial can be factored into the form \\(P(x) = (x-a)(x-b)(x-c)\\) where \\(a < b < c\\). Determine the value of \\(c-a\\).",
-          "answer": "The problem requires factoring a cubic polynomial and interpreting the roots from a graph to solve for a difference between roots. First, we identify possible rational roots of \\(P(x) = x^3 - 13x + 12\\) using the Rational Root Theorem. Possible rational roots are divisors of the constant term (12) divided by divisors of the leading coefficient (1), which are \\(\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12\\).\n\nFrom the graph, we can visually estimate the x-intercepts (roots) of the polynomial. The graph shows roots at \\(x = -4\\), \\(x = 1\\), and \\(x = 3\\).\n\nLet's verify these roots by substituting them into the polynomial:\nFor \\(x = -4\\): \\(P(-4) = (-4)^3 - 13(-4) + 12 = -64 + 52 + 12 = 0\\). So, \\((x+4)\\) is a factor.\nFor \\(x = 1\\): \\(P(1) = (1)^3 - 13(1) + 12 = 1 - 13 + 12 = 0\\). So, \\((x-1)\\) is a factor.\nFor \\(x = 3\\): \\(P(3) = (3)^3 - 13(3) + 12 = 27 - 39 + 12 = 0\\). So, \\((x-3)\\) is a factor.\n\nSince we have found three roots for a cubic polynomial, these are all the roots. Thus, the factored form is \\(P(x) = (x - (-4))(x - 1)(x - 3) = (x+4)(x-1)(x-3)\\).\n\nThe problem states that the polynomial can be factored into the form \\(P(x) = (x-a)(x-b)(x-c)\\) where \\(a < b < c\\). Comparing this with our factored form, we have:\n\\(a = -4\\)\n\\(b = 1\\)\n\\(c = 3\\)\n\nWe need to determine the value of \\(c-a\\).\n\\(c-a = 3 - (-4) = 3 + 4 = 7\\).",
+          "q": "Express in simplest algebraic form: \\( (x^2 + 4x + 2) + (5x^2 - 2x + 0) \\).",
+          "answer": "Add like terms: \\( (1+5)x^2 + (4 - 2)x + (2 + 0) = 6x^2 + 2x + 2 \\).",
           "choices": [
-            "5",
-            "7",
-            "6",
-            "4"
+            "\\( 6x^2 + 0x + 2 \\)",
+            "\\( 7x^2 + 2x + 2 \\)",
+            "\\( 6x^2 + 2x + 2 \\)",
+            "\\( 5x^2 + 2x + 2 \\)"
           ],
-          "correct": 1,
-          "figure": {
-            "type": "fn",
-            "fns": [
-              "x**3 - 13*x + 12"
-            ],
-            "xlim": [
-              -5,
-              5
-            ],
-            "ylim": [
-              -20,
-              20
-            ],
-            "points": [
-              {
-                "x": -4,
-                "y": 0,
-                "label": "(-4, 0)"
-              },
-              {
-                "x": 1,
-                "y": 0,
-                "label": "(1, 0)"
-              },
-              {
-                "x": 3,
-                "y": 0,
-                "label": "(3, 0)"
-              }
-            ]
-          }
+          "correct": 2,
+          "explanation": "Add like terms: \\( (1+5)x^2 + (4 - 2)x + (2 + 0) = 6x^2 + 2x + 2 \\)."
         }
       ]
     },
@@ -729,26 +699,28 @@
           "correct": 0
         },
         {
-          "q": "The polynomial \\(P(x) = x^3 + ax^2 - 5x + b\\) has roots \\(x = 1\\) and \\(x = -2\\). If \\(P(x)\\) is divided by \\((x-c)\\), the remainder is 0. What is the value of \\(c\\)?",
-          "answer": "Since \\(x=1\\) and \\(x=-2\\) are roots of \\(P(x)\\), by the Factor Theorem, \\((x-1)\\) and \\((x+2)\\) are factors of \\(P(x)\\). Therefore, \\(P(x)\\) can be written as \\((x-1)(x+2)(x-r)\\) for some third root \\(r\\). Expanding \\((x-1)(x+2)\\) gives \\(x^2 + x - 2\\). So, \\(P(x) = (x^2 + x - 2)(x-r) = x^3 - rx^2 + x^2 - rx - 2x + 2r = x^3 + (1-r)x^2 + (-r-2)x + 2r\\). \n\nComparing the coefficients with \\(P(x) = x^3 + ax^2 - 5x + b\\): \n1. The coefficient of \\(x^2\\): \\(a = 1-r\\). \n2. The coefficient of \\(x\\): \\(-5 = -r-2\\). From this equation, we can solve for \\(r\\): \\(-5+2 = -r\\), so \\(-3 = -r\\), which means \\(r=3\\). \n3. The constant term: \\(b = 2r\\). Substituting \\(r=3\\), we get \\(b = 2(3) = 6\\). \n\nNow we can find \\(a\\): \\(a = 1-r = 1-3 = -2\\). \nSo the polynomial is \\(P(x) = x^3 - 2x^2 - 5x + 6\\). \nWe are given that when \\(P(x)\\) is divided by \\((x-c)\\), the remainder is 0. This means \\((x-c)\\) is a factor of \\(P(x)\\), and therefore \\(c\\) is a root of \\(P(x)\\). \nSince we found the roots of \\(P(x)\\) are \\(1\\), \\(-2\\), and \\(3\\), the possible values for \\(c\\) are \\(1\\), \\(-2\\), or \\(3\\). The question asks for *the* value of \\(c\\). Looking at the options, only \\(3\\) is present. Therefore, \\(c=3\\).",
+          "q": "Express in simplest algebraic form: \\( (3x^2 + 3x + 6) + (5x^2 - 3x - 5) \\).",
+          "answer": "Add like terms: \\( (3+5)x^2 + (3 - 3)x + (6 - 5) = 8x^2 + 0x + 1 \\).",
           "choices": [
-            "\\(-3\\)",
-            "\\(3\\)",
-            "\\(-1\\)",
-            "\\(2\\)"
+            "\\( 8x^2 + 0x + 1 \\)",
+            "\\( 7x^2 + 0x + 1 \\)",
+            "\\( 9x^2 + 0x + 1 \\)",
+            "\\( 8x^2 + 0x + 3 \\)"
           ],
-          "correct": 1
+          "correct": 0,
+          "explanation": "Add like terms: \\( (3+5)x^2 + (3 - 3)x + (6 - 5) = 8x^2 + 0x + 1 \\)."
         },
         {
-          "q": "Which of the following is the correct factored form of the quadratic expression \\(x^2 - 5x + 6\\)?",
-          "answer": "To factor the quadratic expression \\(x^2 - 5x + 6\\), we need to find two numbers that multiply to 6 and add up to -5. These two numbers are -2 and -3. Therefore, the factored form of the expression is \\((x-2)(x-3)\\).",
+          "q": "Simplify: \\( (2x^2 + 0x + 6) + (x^2 + 8x - 1) \\).",
+          "answer": "Add like terms: \\( (2+1)x^2 + (0 + 8)x + (6 - 1) = 3x^2 + 8x + 5 \\).",
           "choices": [
-            "\\((x-2)(x-3)\\)",
-            "\\((x+2)(x+3)\\)",
-            "\\((x-1)(x-6)\\)",
-            "\\((x+1)(x+6)\\)"
+            "\\( 3x^2 + 8x + 5 \\)",
+            "\\( 4x^2 + 8x + 5 \\)",
+            "\\( 3x^2 + 8x + 7 \\)",
+            "\\( 3x^2 + 6x + 5 \\)"
           ],
-          "correct": 0
+          "correct": 0,
+          "explanation": "Add like terms: \\( (2+1)x^2 + (0 + 8)x + (6 - 1) = 3x^2 + 8x + 5 \\)."
         },
         {
           "qtype": "MCQ",

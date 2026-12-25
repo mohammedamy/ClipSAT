@@ -8,92 +8,100 @@
       "heading": "Determinants & Geometric Volume Practice Exercises",
       "questions": [
         {
-          "q": "Find \\( \\lVert\\mathbf{u}\\rVert \\) for \\( \\mathbf{u}=(-9,-12) \\).",
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}2 & -3 & -4\\\\-2 & -2 & 1\\\\1 & -1 & 4\\end{matrix}\\right] \\).",
           "choices": [
-            "21",
-            "14",
-            "15",
-            "225"
-          ],
-          "correct": 2,
-          "answer": "\\( \\lVert\\mathbf{u}\\rVert=\\sqrt{(-9)^2+(-12)^2}=\\sqrt{225}=15 \\)."
-        },
-        {
-          "q": "A \\( 3 \\times 3 \\) symmetric matrix \\( Q_{k} \\) has eigenvalues \\( \\lambda_1 = 12 \\), \\( \\lambda_2 = 3 \\), and \\( \\lambda_3 = 14 \\). Determine the trace \\( \\text{tr}(Q_{k}) \\).",
-          "choices": [
-            "26",
-            "32",
-            "29",
-            "41"
-          ],
-          "correct": 2,
-          "answer": "The trace equals \\( \\lambda_1 + \\lambda_2 + \\lambda_3 = 29 \\)."
-        },
-        {
-          "q": "A linear transformation \\( T: \\mathbb{R}^2 \\to \\mathbb{R}^2 \\) is defined by \\( T(\\mathbf{x}) = A\\mathbf{x} \\), where \\( A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\). If \\( \\mathbf{v} = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} \\), find \\( T(\\mathbf{v}) \\).",
-          "choices": [
-            "\\(\\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix}\\)",
-            "\\(\\begin{pmatrix} 3 \\\\ 7 \\end{pmatrix}\\)",
-            "\\(\\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}\\)",
-            "\\(\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix}\\)"
+            "-57",
+            "57",
+            "-54",
+            "-16"
           ],
           "correct": 0,
-          "answer": "To find \\( T(\\mathbf{v}) \\), we multiply the matrix \\( A \\) by the vector \\( \\mathbf{v} \\). \\( T(\\mathbf{v}) = A\\mathbf{v} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} \\). Performing the matrix-vector multiplication: \\( T(\\mathbf{v}) = \\begin{pmatrix} (2 \\times 1) + (1 \\times 2) \\\\ (1 \\times 1) + (3 \\times 2) \\end{pmatrix} = \\begin{pmatrix} 2 + 2 \\\\ 1 + 6 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix} \\). Thus, the correct answer is \\(\\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix}\\)."
+          "answer": "Expanding along the first row: \\( \\det(A)=2(-7)-(-3)(-9)+(-4)(4)=-57 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=2(-7)-(-3)(-9)+(-4)(4)=-57 \\)."
         },
         {
-          "q": "Consider the matrix \\( A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\). If a point \\( P=(x,y) \\) is transformed by \\( A \\) to \\( P'=(x',y') \\), such that \\( \\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = A \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\), what is the image of the point \\( (3,1) \\) under this transformation?",
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}0 & 3 & -1\\\\0 & 1 & -1\\\\1 & 3 & -1\\end{matrix}\\right] \\).",
           "choices": [
-            "(7, 6)",
-            "(6, 7)",
-            "(8, 5)",
-            "(5, 8)"
-          ],
-          "correct": 0,
-          "answer": "The transformation is defined by the matrix multiplication \\( \\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = A \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\). We are given the point \\( (3,1) \\), so \\( \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} \\) and the matrix \\( A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\). Performing the matrix multiplication:\n\n\\( \\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} (2 \\times 3) + (1 \\times 1) \\\\ (1 \\times 3) + (3 \\times 1) \\end{pmatrix} = \\begin{pmatrix} 6 + 1 \\\\ 3 + 3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ 6 \\end{pmatrix} \\)\n\nTherefore, the image of the point \\( (3,1) \\) is \\( (7,6) \\)."
-        },
-        {
-          "q": "Consider two vectors \\( \\mathbf{v}_1 = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\) and \\( \\mathbf{v}_2 = \\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix} \\). What is the dot product \\( \\mathbf{v}_1 \\cdot \\mathbf{v}_2 \\)?",
-          "choices": [
-            "1",
+            "-2",
             "0",
-            "-7",
-            "25"
+            "1",
+            "2"
+          ],
+          "correct": 0,
+          "answer": "Expanding along the first row: \\( \\det(A)=0(2)-(3)(1)+(-1)(-1)=-2 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=0(2)-(3)(1)+(-1)(-1)=-2 \\)."
+        },
+        {
+          "q": "Calculate \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}2 & 0 & -2\\\\-4 & -3 & -1\\\\-4 & 2 & 2\\end{matrix}\\right] \\).",
+          "choices": [
+            "32",
+            "35",
+            "-12",
+            "-32"
+          ],
+          "correct": 0,
+          "answer": "Expanding along the first row: \\( \\det(A)=2(-4)-(0)(-12)+(-2)(-20)=32 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=2(-4)-(0)(-12)+(-2)(-20)=32 \\)."
+        },
+        {
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}2 & 2 & -2\\\\-1 & -2 & -4\\\\3 & 3 & -4\\end{matrix}\\right] \\).",
+          "choices": [
+            "5",
+            "-2",
+            "2",
+            "16"
+          ],
+          "correct": 2,
+          "answer": "Expanding along the first row: \\( \\det(A)=2(20)-(2)(16)+(-2)(3)=2 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=2(20)-(2)(16)+(-2)(3)=2 \\)."
+        },
+        {
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}1 & 0 & -2\\\\3 & 4 & 1\\\\1 & 3 & 2\\end{matrix}\\right] \\).",
+          "choices": [
+            "-5",
+            "5",
+            "-2",
+            "8"
+          ],
+          "correct": 0,
+          "answer": "Expanding along the first row: \\( \\det(A)=1(5)-(0)(5)+(-2)(5)=-5 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=1(5)-(0)(5)+(-2)(5)=-5 \\)."
+        },
+        {
+          "q": "Calculate \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}1 & 2 & -2\\\\-4 & -4 & 3\\\\-1 & -3 & 3\\end{matrix}\\right] \\).",
+          "choices": [
+            "2",
+            "-1",
+            "-12",
+            "1"
           ],
           "correct": 1,
-          "answer": "\\( \\text{The dot product of two vectors } \\mathbf{v}_1 = \\begin{pmatrix} a \\\\ b \\end{pmatrix} \\text{ and } \\mathbf{v}_2 = \\begin{pmatrix} c \\\\ d \\end{pmatrix} \\text{ is given by } \\mathbf{v}_1 \\cdot \\mathbf{v}_2 = ac + bd. \\)\n\n\\( \\text{In this case, } \\mathbf{v}_1 = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\text{ and } \\mathbf{v}_2 = \\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}. \\)\n\n\\( \\text{Therefore, } \\mathbf{v}_1 \\cdot \\mathbf{v}_2 = (3)(-4) + (4)(3) = -12 + 12 = 0. \\)\n\n\\( \\text{A dot product of 0 indicates that the vectors are orthogonal.} \\)"
+          "answer": "Expanding along the first row: \\( \\det(A)=1(-3)-(2)(-9)+(-2)(8)=-1 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=1(-3)-(2)(-9)+(-2)(8)=-1 \\)."
         },
         {
-          "q": "Consider the following system of linear equations represented by the augmented matrix: \\[ \\begin{pmatrix} 1 & 2 & | & 5 \\\\ 2 & -1 & | & 0 \\end{pmatrix} \\]. Use row reduction to transform the matrix into row-echelon form and determine the unique solution \\( (x, y) \\) for the system. What is the value of \\( x \\)?",
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}4 & -2 & -4\\\\-3 & -2 & -1\\\\-3 & 3 & -1\\end{matrix}\\right] \\).",
           "choices": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
-          "correct": 0,
-          "answer": "We are given the augmented matrix: \\[ \\begin{pmatrix} 1 & 2 & | & 5 \\\\ 2 & -1 & | & 0 \\end{pmatrix} \\]\nTo transform this matrix into row-echelon form, we can perform the following row operation: \\( R_2 \\leftarrow R_2 - 2R_1 \\).\n\\[ \\begin{pmatrix} 1 & 2 & | & 5 \\\\ 2 - 2(1) & -1 - 2(2) & | & 0 - 2(5) \\end{pmatrix} \\]\n\\[ \\begin{pmatrix} 1 & 2 & | & 5 \\\\ 0 & -5 & | & -10 \\end{pmatrix} \\]\nNow, we can perform another row operation: \\( R_2 \\leftarrow R_2 / -5 \\).\n\\[ \\begin{pmatrix} 1 & 2 & | & 5 \\\\ 0 & 1 & | & 2 \\end{pmatrix} \\]\nThis matrix is now in row-echelon form. The corresponding system of equations is:\n\\( x + 2y = 5 \\)\n\\( y = 2 \\)\nSubstitute the value of \\( y \\) into the first equation:\n\\( x + 2(2) = 5 \\)\n\\( x + 4 = 5 \\)\n\\( x = 1 \\)\nTherefore, the unique solution is \\( (1, 2) \\), and the value of \\( x \\) is 1."
-        },
-        {
-          "q": "Consider the vector \\( \\mathbf{v} = \\begin{pmatrix} 5 \\\\ -12 \\end{pmatrix} \\). Calculate the magnitude of \\( \\mathbf{v} \\), denoted as \\( \\lVert\\mathbf{v}\\rVert \\).",
-          "choices": [
-            "13",
-            "17",
-            "7",
-            "169"
-          ],
-          "correct": 0,
-          "answer": "The magnitude of a vector \\( \\mathbf{v} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\) in \\( \\mathbb{R}^2 \\) is given by the formula \\( \\lVert\\mathbf{v}\\rVert = \\sqrt{x^2 + y^2} \\). For the given vector \\( \\mathbf{v} = \\begin{pmatrix} 5 \\\\ -12 \\end{pmatrix} \\), we have \\( x=5 \\) and \\( y=-12 \\). Therefore, \\( \\lVert\\mathbf{v}\\rVert = \\sqrt{(5)^2 + (-12)^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13 \\)."
-        },
-        {
-          "q": "Consider the vector \\( \\mathbf{v} = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\). If this vector is plotted on a standard \\( xy \\)-plane, it represents a directed line segment from the origin to the point \\( (3,4) \\). What is the geometric interpretation of the length of this vector?",
-          "choices": [
-            "The vector's direction in the xy-plane.",
-            "The angle the vector makes with the positive x-axis.",
-            "The distance of the point (3,4) from the origin.",
-            "The sum of the components of the vector."
+            "-80",
+            "83",
+            "80",
+            "8"
           ],
           "correct": 2,
-          "answer": "The length of a vector \\( \\mathbf{v} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} \\) is given by its magnitude, \\( \\lVert\\mathbf{v}\\rVert = \\sqrt{x^2 + y^2} \\). Geometrically, this corresponds to the distance from the origin \\( (0,0) \\) to the point \\( (x,y) \\) on the Cartesian plane, as described by the Pythagorean theorem. For \\( \\mathbf{v} = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\), the length is \\( \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5 \\). This value represents the distance of the point \\( (3,4) \\) from the origin."
+          "answer": "Expanding along the first row: \\( \\det(A)=4(5)-(-2)(0)+(-4)(-15)=80 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=4(5)-(-2)(0)+(-4)(-15)=80 \\)."
+        },
+        {
+          "q": "Find \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}0 & -2 & -4\\\\4 & 3 & -4\\\\2 & 1 & 3\\end{matrix}\\right] \\).",
+          "choices": [
+            "51",
+            "48",
+            "-48",
+            "0"
+          ],
+          "correct": 1,
+          "answer": "Expanding along the first row: \\( \\det(A)=0(13)-(-2)(20)+(-4)(-2)=48 \\).",
+          "explanation": "Expanding along the first row: \\( \\det(A)=0(13)-(-2)(20)+(-4)(-2)=48 \\)."
         },
         {
           "q": "Consider a parallelepiped in \\( \\mathbb{R}^3 \\) formed by the origin and the three vectors \\( \\mathbf{u} = \\begin{pmatrix} 2 \\ 1 \\ k \\end{pmatrix} \\), \\( \\mathbf{v} = \\begin{pmatrix} 1 \\ 3 \\ 0 \\end{pmatrix} \\), and \\( \\mathbf{w} = \\begin{pmatrix} 0 \\ 2 \\ 4 \\end{pmatrix} \\). The volume of this parallelepiped is given as 24 cubic units. Find the value of \\( k \\) if \\( k > 0 \\).",
@@ -256,61 +264,16 @@
           }
         },
         {
-          "q": "For \\( A=\\left[\\begin{matrix}-5 & 2\\\\5 & -5\\end{matrix}\\right] \\), find entry \\( (2A)_{22} \\).",
-          "answer": "Applying Matrices & Matrix Algebra principles, \\( (2A)_{22}=2(-5)=-10 \\). Therefore, the verified correct option is -10.",
+          "q": "Calculate \\( \\det(A) \\) for \\( A=\\left[\\begin{matrix}-2 & 0 & 2\\\\0 & 3 & 1\\\\-3 & -3 & 2\\end{matrix}\\right] \\).",
+          "answer": "Expanding along the first row: \\( \\det(A)=-2(9)-(0)(3)+(2)(9)=0 \\).",
           "choices": [
-            "-10",
-            "-5",
-            "10",
-            "-9"
+            "3",
+            "0",
+            "-12",
+            "1"
           ],
-          "correct": 0,
-          "figure": {
-            "type": "transformation_grid",
-            "title": "Linear Map of Basis Square",
-            "object": [
-              [
-                0,
-                0
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                1,
-                1
-              ],
-              [
-                0,
-                1
-              ]
-            ],
-            "image": [
-              [
-                0,
-                0
-              ],
-              [
-                -5,
-                5
-              ],
-              [
-                -3,
-                0
-              ],
-              [
-                2,
-                -5
-              ]
-            ],
-            "objectLabels": [
-              "O",
-              "e₁",
-              "e₁+e₂",
-              "e₂"
-            ]
-          }
+          "correct": 1,
+          "explanation": "Expanding along the first row: \\( \\det(A)=-2(9)-(0)(3)+(2)(9)=0 \\)."
         },
         {
           "q": "For \\( A=\\left[\\begin{matrix}2 & -3\\\\3 & -4\\end{matrix}\\right] \\), find entry \\( (-4A)_{21} \\).",

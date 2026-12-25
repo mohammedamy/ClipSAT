@@ -704,19 +704,19 @@
           "explanation": "Second-order Taylor uses both first and second partial derivatives."
         },
         {
-          "q": "Chain rule with two paths: \\(z=f(x,y)\\), \\(x=r\\cos\\theta\\), \\(y=r\\sin\\theta\\). \\(\\partial z/\\partial r=\\)",
+          "q": "Compute the maximum of \\( x+y+z \\) on the sphere \\( x^{2} + y^{2} + z^{2} = 27 \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "The gradient and directional derivatives",
           "choices": [
-            "\\(f_x\\cos\\theta+f_y\\sin\\theta\\)",
-            "\\(f_r\\)",
-            "\\(f_x r+f_y r\\)",
-            "\\(f_x\\sin\\theta-f_y\\cos\\theta\\)"
+            "\\( 81 \\)",
+            "\\( 9 \\)",
+            "\\( 3 \\sqrt{3} \\)",
+            "\\( 27 \\)"
           ],
-          "correct": 0,
-          "answer": "Chain rule: \\(z_r=f_x x_r+f_y y_r=f_x\\cos\\theta+f_y\\sin\\theta\\).",
-          "explanation": "Chain rule: \\(z_r=f_x x_r+f_y y_r=f_x\\cos\\theta+f_y\\sin\\theta\\)."
+          "correct": 1,
+          "answer": "\\( \\nabla f=\\lambda\\nabla g \\) gives \\( x=y=z \\), so \\( 3x^2=27 \\) and the maximum is \\( 3x=9 \\).",
+          "explanation": "\\( \\nabla f=\\lambda\\nabla g \\) gives \\( x=y=z \\), so \\( 3x^2=27 \\) and the maximum is \\( 3x=9 \\)."
         },
         {
           "q": "Classify the critical points of \\(f(x,y)=x^2-4x+y^3-12y\\):",
@@ -764,19 +764,19 @@
           "explanation": "Applying Partial Derivatives and Gradient principles, Clairaut: \\(f_{xy}=f_{yx}\\). Therefore, the verified correct option is \\(f_{yx}\\)."
         },
         {
-          "q": "Local extrema of \\(f\\) can occur only at critical points (interior) or on the:",
+          "q": "Find the directional derivative of \\( f{\\left(x,y \\right)} = \\ln{\\left(x^{2} + y^{2} \\right)} \\) at \\( \\left( -2, \\ 0\\right) \\) in the direction of \\( \\langle 4, -3 \\rangle \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Maximum rate of increase",
           "choices": [
-            "axes",
-            "level curves",
-            "boundary",
-            "Hessian eigenvalues"
+            "\\( -4 \\)",
+            "\\( - \\frac{4}{5} \\)",
+            "\\( 1 \\)",
+            "\\( \\frac{4}{5} \\)"
           ],
-          "correct": 2,
-          "answer": "Global extrema on closed bounded region: check interior critical points and boundary.",
-          "explanation": "Global extrema on closed bounded region: check interior critical points and boundary."
+          "correct": 1,
+          "answer": "\\( \\nabla f\\left( -2, \\ 0\\right)=\\langle -1, 0 \\rangle \\) and the unit vector is \\( \\langle \\frac{4}{5}, - \\frac{3}{5} \\rangle \\). \\( D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u=- \\frac{4}{5} \\).",
+          "explanation": "\\( \\nabla f\\left( -2, \\ 0\\right)=\\langle -1, 0 \\rangle \\) and the unit vector is \\( \\langle \\frac{4}{5}, - \\frac{3}{5} \\rangle \\). \\( D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u=- \\frac{4}{5} \\)."
         },
         {
           "q": "Find and classify all critical points of \\(f(x,y)=x^3-3x+y^3-3y\\):",
@@ -814,34 +814,34 @@
       "heading": "Part V — Multiple-Choice Questions (MCQs): Intermediate Exam Application (29–37)",
       "questions": [
         {
-          "q": "The second derivative test fails (\\(D=0\\)). This means the critical point is:",
+          "q": "Classify the critical point \\( \\left( -1, \\ 0\\right) \\) of \\( f{\\left(x,y \\right)} = x^{3} - 3 x + 2 y^{2} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "An applied optimization problem",
           "choices": [
-            "always a saddle",
-            "indeterminate without further analysis",
-            "always min",
-            "always max"
+            "local maximum",
+            "the test is inconclusive",
+            "local minimum",
+            "saddle point"
           ],
-          "correct": 1,
-          "answer": "\\(D=0\\): inconclusive — need higher-order analysis.",
-          "explanation": "\\(D=0\\): inconclusive — need higher-order analysis."
+          "correct": 3,
+          "answer": "\\( D=f_{xx}f_{yy}-f_{xy}^2=-24 \\) at the point, so it is a saddle point.",
+          "explanation": "\\( D=f_{xx}f_{yy}-f_{xy}^2=-24 \\) at the point, so it is a saddle point."
         },
         {
-          "q": "Implicit differentiation: \\(F(x,y)=0\\). Then \\(dy/dx=\\)",
+          "q": "If \\( z = \\ln{\\left(x^{2} + y^{2} \\right)} \\) with \\( x = t^{3} \\) and \\( y = 1 - t \\), find \\( \\dfrac{dz}{dt} \\) at \\( t = 1 \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Higher-order mixed partial derivatives",
           "choices": [
-            "\\(F_y/F_x\\)",
-            "\\(-F_x/F_y\\)",
-            "\\(F_x/F_y\\)",
-            "\\(-F_y/F_x\\)"
+            "\\( 2 \\)",
+            "\\( -6 \\)",
+            "\\( 6 \\)",
+            "\\( 7 \\)"
           ],
-          "correct": 1,
-          "answer": "Implicit function theorem: \\(dy/dx=-F_x/F_y\\).",
-          "explanation": "Implicit function theorem: \\(dy/dx=-F_x/F_y\\)."
+          "correct": 2,
+          "answer": "\\( \\dfrac{dz}{dt}=f_x\\dfrac{dx}{dt}+f_y\\dfrac{dy}{dt} \\). At \\( t = 1 \\): \\( 2\\cdot 3+0\\cdot -1=6 \\).",
+          "explanation": "\\( \\dfrac{dz}{dt}=f_x\\dfrac{dx}{dt}+f_y\\dfrac{dy}{dt} \\). At \\( t = 1 \\): \\( 2\\cdot 3+0\\cdot -1=6 \\)."
         },
         {
           "q": "Second-order Taylor for \\(f(x,y)=e^{x+y}\\) at \\((0,0)\\) up to second order:",
@@ -859,19 +859,19 @@
           "explanation": "\\(e^{x+y}\\approx1+(x+y)+\\frac{1}{2}(x+y)^2\\)."
         },
         {
-          "q": "Linear approximation: \\(f(x,y)\\approx f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\). This is accurate near:",
+          "q": "The equation \\( x y z = 4 \\) defines \\( z \\) implicitly near \\( \\left( 2, \\ -2, \\ -1\\right) \\). Find \\( \\partial z/\\partial x \\) there.",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "First and second partial derivatives",
           "choices": [
-            "\\((a,b)\\) if \\(f\\) is differentiable",
-            "far from \\((a,b)\\)",
-            "only when \\(f\\) is quadratic",
-            "when \\(abla f=0\\)"
+            "\\( \\frac{3}{2} \\)",
+            "\\( 1 \\)",
+            "\\( - \\frac{1}{2} \\)",
+            "\\( \\frac{1}{2} \\)"
           ],
-          "correct": 0,
-          "answer": "Linearisation is accurate near the point.",
-          "explanation": "Linearisation is accurate near the point."
+          "correct": 3,
+          "answer": "\\( \\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x}{F_z} \\) with \\( F_x=2 \\), \\( F_z=-4 \\): \\( \\frac{1}{2} \\).",
+          "explanation": "\\( \\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x}{F_z} \\) with \\( F_x=2 \\), \\( F_z=-4 \\): \\( \\frac{1}{2} \\)."
         },
         {
           "q": "If \\(D<0\\), the critical point is a:",
@@ -919,19 +919,19 @@
           "explanation": "Applying Partial Derivatives and Gradient principles, IFT derivative formula. Therefore, the verified correct option is \\(-(D_yF)^{-1}D_xF\\)."
         },
         {
-          "q": "\\(f(x,y)=xy\\): at origin, the second derivative test gives \\(D=f_{xx}f_{yy}-f_{xy}^2=0-1=-1<0\\Rightarrow\\)",
+          "q": "Use the linearization of \\( f{\\left(x,y \\right)} = - 3 x^{3} + 3 x y^{2} + 3 y \\) at \\( \\left( 1, \\ -2\\right) \\) to approximate \\( f\\left( \\frac{11}{10}, \\ -2\\right) \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "The chain rule for multivariable functions",
           "choices": [
-            "saddle point",
-            "local max",
-            "local min",
-            "inconclusive"
+            "\\( \\frac{21}{10} \\)",
+            "\\( \\frac{17}{5} \\)",
+            "\\( \\frac{33}{10} \\)",
+            "\\( 3 \\)"
           ],
-          "correct": 0,
-          "answer": "Applying Partial Derivatives and Gradient principles, \\(D<0\\Rightarrow\\) saddle. Therefore, the verified correct option is saddle point.",
-          "explanation": "Applying Partial Derivatives and Gradient principles, \\(D<0\\Rightarrow\\) saddle. Therefore, the verified correct option is saddle point."
+          "correct": 2,
+          "answer": "\\( L{\\left(x,y \\right)} = 3 x - 9 y - 18 \\); evaluating at \\( \\left( \\frac{11}{10}, \\ -2\\right) \\) gives \\( \\frac{33}{10} \\).",
+          "explanation": "\\( L{\\left(x,y \\right)} = 3 x - 9 y - 18 \\); evaluating at \\( \\left( \\frac{11}{10}, \\ -2\\right) \\) gives \\( \\frac{33}{10} \\)."
         },
         {
           "q": "Euler's theorem for homogeneous functions: if \\(f(tx,ty)=t^n f(x,y)\\), then \\(xf_x+yf_y=\\)",

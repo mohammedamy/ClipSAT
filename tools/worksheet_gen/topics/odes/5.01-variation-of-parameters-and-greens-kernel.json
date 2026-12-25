@@ -212,56 +212,40 @@
           "answer": "\\( y_1=e^{-x} \\), \\( y_2=e^{-3x} \\) (roots \\( -1,-3 \\)), \\( W=-2e^{-4x} \\). \\( u_1'=\\dfrac12\\Rightarrow u_1=\\dfrac{x}{2} \\); \\( u_2'=-\\dfrac{e^{2x}}{2}\\Rightarrow u_2=-\\dfrac{e^{2x}}{4} \\). So \\( y_p=u_1y_1+u_2y_2=\\Big(\\dfrac{x}{2}-\\dfrac14\\Big)e^{-x} \\)."
         },
         {
-          "q": "The second-order linear homogeneous ODE \\( F''(w) - 50F'(w) + 621F(w) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "From \\( \\lambda^2 - 50\\lambda + 621 = 0 \\), the sum of roots is \\( 50 \\).",
+          "q": "Find a particular solution of \\( y''+4y=-3\\sec2x \\) (on an interval where \\( \\sec2x \\) is continuous) using variation of parameters.",
+          "answer": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-\\frac{3x\\sin{\\left(2x\\right)}}{2}-\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{4} \\).",
           "choices": [
-            "31",
-            "73",
-            "50",
-            "53"
+            "\\( -3x\\sin{\\left(2x\\right)}-\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{2} \\)",
+            "\\( \\frac{3x\\sin{\\left(2x\\right)}}{2}+\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{4} \\)",
+            "\\( -\\frac{3x\\sin{\\left(2x\\right)}}{2}-\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{4} \\)",
+            "\\( -\\frac{3x\\sin{\\left(2x\\right)}}{4}-\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{8} \\)"
           ],
-          "correct": 2
+          "correct": 2,
+          "explanation": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-\\frac{3x\\sin{\\left(2x\\right)}}{2}-\\frac{3\\ln\\left|\\cos\\left(2x\\right)\\right|\\cos{\\left(2x\\right)}}{4} \\)."
         },
         {
-          "q": "Consider the second-order linear nonhomogeneous differential equation \\( y'' - y = \\sin x \\). If \\( y_p(x) = A \\cos x + B \\sin x \\) is a particular solution, find the values of the constants \\( A \\) and \\( B \\).",
-          "answer": "We are given the differential equation \\( y'' - y = \\sin x \\) and a proposed particular solution \\( y_p(x) = A \\cos x + B \\sin x \\). We need to find the derivatives of \\( y_p(x) \\) and substitute them into the differential equation.\n\nFirst derivative: \\( y_p'(x) = -A \\sin x + B \\cos x \\).\nSecond derivative: \\( y_p''(x) = -A \\cos x - B \\sin x \\).\n\nSubstitute these into the differential equation:\n\\( (-A \\cos x - B \\sin x) - (A \\cos x + B \\sin x) = \\sin x \\)\n\nCombine like terms:\n\\( (-A - A) \\cos x + (-B - B) \\sin x = \\sin x \\)\n\\( -2A \\cos x - 2B \\sin x = \\sin x \\)\n\nFor this equation to hold for all \\( x \\), the coefficients of \\( \\cos x \\) and \\( \\sin x \\) on both sides must be equal.\n\nComparing coefficients of \\( \\cos x \\): \\( -2A = 0 \\), which implies \\( A = 0 \\).\n\nComparing coefficients of \\( \\sin x \\): \\( -2B = 1 \\), which implies \\( B = -\\frac{1}{2} \\).\n\nTherefore, the values of the constants are \\( A = 0 \\) and \\( B = -\\frac{1}{2} \\).",
+          "q": "Find a particular solution of \\( y''+y=3\\sec x \\) (on an interval where \\( \\sec x \\) is continuous) using variation of parameters.",
+          "answer": "Homogeneous: \\( r^2+1=0 \\) has roots \\( r=0\\pm1i \\), so \\( y_1=\\cos x \\), \\( y_2=\\sin x \\), \\( W=1 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=3x\\sin{\\left(x\\right)}+3\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)} \\).",
           "choices": [
-            "\\( A = \\frac{1}{2}, B = 0 \\)",
-            "\\( A = 0, B = \\frac{1}{2} \\)",
-            "\\( A = -\\frac{1}{2}, B = 0 \\)",
-            "\\( A = 0, B = -\\frac{1}{2} \\)"
+            "\\( 3x\\sin{\\left(x\\right)}+3\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)} \\)",
+            "\\( 6x\\sin{\\left(x\\right)}+6\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)} \\)",
+            "\\( \\frac{3x\\sin{\\left(x\\right)}}{2}+\\frac{3\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)}}{2} \\)",
+            "\\( -3x\\sin{\\left(x\\right)}-3\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)} \\)"
+          ],
+          "correct": 0,
+          "explanation": "Homogeneous: \\( r^2+1=0 \\) has roots \\( r=0\\pm1i \\), so \\( y_1=\\cos x \\), \\( y_2=\\sin x \\), \\( W=1 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=3x\\sin{\\left(x\\right)}+3\\ln\\left|\\cos\\left(x\\right)\\right|\\cos{\\left(x\\right)} \\)."
+        },
+        {
+          "q": "Compute a particular solution of \\( y''+9y=4\\sec3x \\) (on an interval where \\( \\sec3x \\) is continuous) using variation of parameters.",
+          "answer": "Homogeneous: \\( r^2+9=0 \\) has roots \\( r=0\\pm3i \\), so \\( y_1=\\cos3x \\), \\( y_2=\\sin3x \\), \\( W=3 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=\\frac{4x\\sin{\\left(3x\\right)}}{3}+\\frac{4\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\).",
+          "choices": [
+            "\\( -\\frac{4x\\sin{\\left(3x\\right)}}{3}-\\frac{4\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\)",
+            "\\( \\frac{8x\\sin{\\left(3x\\right)}}{3}+\\frac{8\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\)",
+            "\\( \\frac{2x\\sin{\\left(3x\\right)}}{3}+\\frac{2\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\)",
+            "\\( \\frac{4x\\sin{\\left(3x\\right)}}{3}+\\frac{4\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\)"
           ],
           "correct": 3,
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 2,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          }
-        },
-        {
-          "q": "Consider the second-order linear non-homogeneous differential equation: \\(\\frac{d^2y}{dx^2} + 4y = \\sec(2x)\\). Suppose a particular solution is found using the method of variation of parameters. Let the fundamental set of solutions for the associated homogeneous equation be \\(y_1(x) = \\cos(2x)\\) and \\(y_2(x) = \\sin(2x)\\). If the particular solution is expressed in the form \\(y_p(x) = u_1(x)y_1(x) + u_2(x)y_2(x)\\), determine the value of \\(u_2'(x)\\).",
-          "answer": "The given differential equation is \\(\\frac{d^2y}{dx^2} + 4y = \\sec(2x)\\). The associated homogeneous equation is \\(\\frac{d^2y}{dx^2} + 4y = 0\\). The characteristic equation is \\(r^2 + 4 = 0\\), which has roots \\(r = \\pm 2i\\). Thus, the fundamental set of solutions for the homogeneous equation is \\(y_1(x) = \\cos(2x)\\) and \\(y_2(x) = \\sin(2x)\\).\n\nWe use the method of variation of parameters to find a particular solution of the form \\(y_p(x) = u_1(x)y_1(x) + u_2(x)y_2(x)\\).\n\nThe Wronskian of \\(y_1\\) and \\(y_2\\) is:\n\\(W(y_1, y_2)(x) = y_1y_2' - y_1'y_2 = \\cos(2x)(2\\cos(2x)) - (-\\sin(2x))(2\\sin(2x))\\)\n\\(W(y_1, y_2)(x) = 2\\cos^2(2x) + 2\\sin^2(2x) = 2(\\cos^2(2x) + \\sin^2(2x)) = 2\\).\n\nThe non-homogeneous term is \\(g(x) = \\sec(2x)\\).\n\nThe formulas for \\(u_1'(x)\\) and \\(u_2'(x)\\) are:\n\\(u_1'(x) = -\\frac{y_2(x)g(x)}{W(x)}\\)\n\\(u_2'(x) = \\frac{y_1(x)g(x)}{W(x)}\\)\n\nSubstituting the given functions:\n\\(u_2'(x) = \\frac{\\cos(2x) \\cdot \\sec(2x)}{2}\\)\n\\(u_2'(x) = \\frac{\\cos(2x)}{2\\cos(2x)}\\)\n\\(u_2'(x) = \\frac{1}{2}\\).\n\nThe value of \\(u_2'(x)\\) is \\(\\frac{1}{2}\\).",
-          "choices": [
-            "\\(\\frac{1}{4}\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{1}{2}\\sin(2x)\\)",
-            "\\(\\frac{1}{4}\\cos(2x)\\)"
-          ],
-          "correct": 1
+          "explanation": "Homogeneous: \\( r^2+9=0 \\) has roots \\( r=0\\pm3i \\), so \\( y_1=\\cos3x \\), \\( y_2=\\sin3x \\), \\( W=3 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=\\frac{4x\\sin{\\left(3x\\right)}}{3}+\\frac{4\\ln\\left|\\cos\\left(3x\\right)\\right|\\cos{\\left(3x\\right)}}{9} \\)."
         },
         {
           "q": "The separable initial value problem \\( \\dfrac{dF}{dw} = 12w \\) satisfies \\( F(0) = 9 \\). Determine the solution value \\( F(12) \\).",
@@ -305,15 +289,16 @@
           }
         },
         {
-          "q": "Find a particular solution of \\( y''-4y'+3y=6x+4 \\).",
-          "answer": "Homogeneous roots are \\( r=1,3 \\) (from \\( r^2-4r+3=0 \\)), and \\( r=0 \\) isn't among them, so no resonance: trial \\( y_p=Ax+B \\) gives \\( y_p'=A \\), \\( y_p''=0 \\). Substituting: \\( -4A+3(Ax+B)=3Ax+(3B-4A)=6x+4 \\). Matching: \\( 3A=6\\Rightarrow A=2 \\); \\( 3B-4A=4\\Rightarrow3B=4+8=12\\Rightarrow B=4 \\). So \\( y_p=2x+4 \\).",
+          "q": "Find a particular solution of \\( y''+4y=\\csc2x \\) (on an interval where \\( \\csc2x \\) is continuous) using variation of parameters.",
+          "answer": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-\\frac{x\\cos{\\left(2x\\right)}}{2}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{4} \\).",
           "choices": [
-            "\\( 2x-4 \\)",
-            "\\( 2x+2 \\)",
-            "\\( 2x+4 \\)",
-            "\\( 4x+4 \\)"
+            "\\( -x\\cos{\\left(2x\\right)}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{2} \\)",
+            "\\( \\frac{x\\cos{\\left(2x\\right)}}{2}-\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{4} \\)",
+            "\\( -\\frac{x\\cos{\\left(2x\\right)}}{2}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{4} \\)",
+            "\\( -\\frac{x\\cos{\\left(2x\\right)}}{4}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{8} \\)"
           ],
-          "correct": 2
+          "correct": 2,
+          "explanation": "Homogeneous: \\( r^2+4=0 \\) has roots \\( r=0\\pm2i \\), so \\( y_1=\\cos2x \\), \\( y_2=\\sin2x \\), \\( W=2 \\). Solving for \\( u_1,u_2 \\) and substituting back: \\( y_p=-\\frac{x\\cos{\\left(2x\\right)}}{2}+\\frac{\\log{\\left(\\sin{\\left(2x\\right)}\\right)}\\sin{\\left(2x\\right)}}{4} \\)."
         },
         {
           "q": "Solve \\( y''-3y'-4y=0 \\), \\( y(0)=-4 \\), \\( y'(0)=-1 \\). Find \\( y(1) \\).",

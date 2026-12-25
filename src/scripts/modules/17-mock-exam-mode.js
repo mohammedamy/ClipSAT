@@ -1307,10 +1307,12 @@
     var strictBase = _filterPoolForPaper(rawPool, paper);
     var domainFilter = paper && paper.domains;
     var pool = strictBase;
+    function _normDom(s) { return String(s || '').toLowerCase().replace(/[-_]+/g, ' '); }
     if (domainFilter && domainFilter.length) {
+      var normFilters = domainFilter.map(_normDom);
       var filtered = strictBase.filter(function (q) {
-        var d = ((q.domain || '') + ' ' + (q.text || q.q || '')).toLowerCase();
-        return domainFilter.some(function (f) { return d.indexOf(f.toLowerCase()) !== -1; });
+        var d = _normDom((q.domain || '') + ' ' + (q.topic_id || ''));
+        return normFilters.some(function (f) { return d.indexOf(f) !== -1; });
       });
       if (filtered.length >= Math.min(8, strictBase.length)) pool = filtered;
     }
@@ -1325,8 +1327,8 @@
       var pickedQc = _pickBalancedWithProgression(qcPool, qcPool, qcTarget, tracker, effProfile);
       return pickedNonQc.concat(pickedQc);
     }
-    // IMPORTANT: pass strictBase (already No-Calc / subtrack / course / tier filtered) as backfill source!
-    return _pickBalancedWithProgression(pool, strictBase, targetCount, tracker, effProfile);
+    // IMPORTANT: preserve domain-scoped pool as backfill source whenever it satisfies targetCount
+    return _pickBalancedWithProgression(pool, pool.length >= targetCount ? pool : strictBase, targetCount, tracker, effProfile);
   }
 
   function _isQuestionAnswered(idx) {

@@ -698,13 +698,13 @@
           "explanation": "Immediately after the \\(n\\)th dose, the amount is \\(100+100r+100r^2+\\cdots=\\frac{100}{1-0.25}=\\frac{100}{0.75}\\approx133.33\\) mg in the long run."
         },
         {
-          "q": "Level 1 · Foundations Find the exact sum of the infinite geometric series: \\(\\sum_{n=1}^\\infty 3 \\left( -\\frac{2}{5} \\right)^n\\)",
+          "q": "Find the sum \\( \\displaystyle \\sum_{n=0}^{\\infty} \\frac{\\left(-1\\right)^{n}}{n!} \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Series with factorial and combined terms",
           "cross_lesson": "8.01 Area Between Curves",
-          "answer": "Identify the first term and ratio: When \\(n = 1\\), \\(a = 3\\left(-\\frac{2}{5}\\right)^1 = -\\frac{6}{5}\\). The common ratio is \\(r = -\\frac{2}{5}\\). Since \\(|r| = \\frac{2}{5} < 1\\), the series converges. Using the sum formula \\(S = \\frac{a}{1 - r}\\): \\(S = \\frac{-6/5}{1 - (-2/5)} = \\frac{-6/5}{7/5} = -\\frac{6}{7}\\)",
-          "explanation": "Identify the first term and ratio: When \\(n = 1\\), \\(a = 3\\left(-\\frac{2}{5}\\right)^1 = -\\frac{6}{5}\\). The common ratio is \\(r = -\\frac{2}{5}\\). Since \\(|r| = \\frac{2}{5} < 1\\), the series converges. Using the sum formula \\(S = \\frac{a}{1 - r}\\): \\(S = \\frac{-6/5}{1 - (-2/5)} = \\frac{-6/5}{7/5} = -\\frac{6}{7}\\)"
+          "answer": "\\( e^{-1} \\) — Recognize a known Maclaurin series evaluated at \\( -1 \\): the sum is \\( e^{-1} \\).",
+          "explanation": "\\( e^{-1} \\) — Recognize a known Maclaurin series evaluated at \\( -1 \\): the sum is \\( e^{-1} \\)."
         },
         {
           "qtype": "MCQ",
@@ -720,13 +720,13 @@
           "correct": 3
         },
         {
-          "q": "Level 1 · FoundationsVerify that the Mean Value Theorem applies to \\(f(x) = x + \\frac{1}{x}\\) on \\([1, 4]\\), and find all values of \\(c\\) that satisfy the theorem.",
+          "q": "Calculate the sum \\( \\displaystyle \\sum_{n=1}^{\\infty} \\frac{1}{n \\left(n + 4\\right)} \\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Applications of infinite series",
           "cross_lesson": "8.03 Arc Length and Improper Integrals",
-          "answer": "Step 1 · Check Hypotheses: \\(f(x)\\) is continuous on \\([1, 4]\\) and differentiable on \\((1, 4)\\) since the only discontinuity \\(x = 0\\) lies outside \\([1, 4]\\). The hypotheses of MVT hold. Step 2 · Compute Average Rate of Change: \\(\\frac{f(4) - f(1)}{4 - 1} = \\frac{(4 + 1/4) - (1 + 1)}{3} = \\frac{17/4 - 2}{3} = \\frac{9/4}{3} = \\frac{3}{4}.\\) Step 3 · Solve \\(f'(c) = \\frac{3}{4}\\): \\(f'(x) = 1 - \\frac{1}{x^2} \\Rightarrow 1 - \\frac{1}{c^2} = \\frac{3}{4} \\Rightarrow \\frac{1}{c^2} = \\frac{1}{4} \\Rightarrow c^2 = 4 \\Rightarrow c = \\pm 2.\\) Since we require \\(c \\in (1, 4)\\), the certified value is \\(\\mathbf{c = 2}\\).",
-          "explanation": "Step 1 · Check Hypotheses: \\(f(x)\\) is continuous on \\([1, 4]\\) and differentiable on \\((1, 4)\\) since the only discontinuity \\(x = 0\\) lies outside \\([1, 4]\\). The hypotheses of MVT hold. Step 2 · Compute Average Rate of Change: \\(\\frac{f(4) - f(1)}{4 - 1} = \\frac{(4 + 1/4) - (1 + 1)}{3} = \\frac{17/4 - 2}{3} = \\frac{9/4}{3} = \\frac{3}{4}.\\) Step 3 · Solve \\(f'(c) = \\frac{3}{4}\\): \\(f'(x) = 1 - \\frac{1}{x^2} \\Rightarrow 1 - \\frac{1}{c^2} = \\frac{3}{4} \\Rightarrow \\frac{1}{c^2} = \\frac{1}{4} \\Rightarrow c^2 = 4 \\Rightarrow c = \\pm 2.\\) Since we require \\(c \\in (1, 4)\\), the certified value is \\(\\mathbf{c = 2}\\)."
+          "answer": "\\( \\frac{25}{48} \\) — Partial fractions: \\( \\frac{1}{n \\left(n + 4\\right)} = - \\frac{1}{4 \\left(n + 4\\right)} + \\frac{1}{4 n} \\). The series telescopes, leaving the first 4 surviving terms: \\( \\frac{25}{48} \\).",
+          "explanation": "\\( \\frac{25}{48} \\) — Partial fractions: \\( \\frac{1}{n \\left(n + 4\\right)} = - \\frac{1}{4 \\left(n + 4\\right)} + \\frac{1}{4 n} \\). The series telescopes, leaving the first 4 surviving terms: \\( \\frac{25}{48} \\)."
         }
       ]
     },
@@ -824,43 +824,19 @@
           "explanation": "The bound M is not unique (any larger M also works)."
         },
         {
-          "q": "Consider the region bounded by the curves \\(y = x^2\\) and \\(y = 4\\). This region is revolved around the line \\(y = 5\\) to form a solid. A cylindrical hole is drilled through the center of this solid, perpendicular to the axis of revolution. The radius of the cylindrical hole is \\(r\\). The volume of the material removed by the cylindrical hole is given by \\(V_{\\mathrm{hole}} = \\pi \\int_a^b (R(x)^2 - r^2) dx\\), where \\(R(x)\\) is the outer radius of the solid at a given \\(x\\) and \\(a, b\\) are the limits of integration. Find the value of \\(a\\) and \\(b\\), and the expression for \\(V_{\\mathrm{hole}}\\) in terms of \\(r\\). The question asks for the setup of the integral representing the volume of the material removed.",
+          "q": "Find the sum \\( \\displaystyle \\sum_{n=1}^{\\infty} \\frac{2^{- n}}{n} \\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Visualizing partial sums of a series",
           "choices": [
-            "Limits of integration are -2 and 2; \\(V_{\\mathrm{hole}} = \\pi \\int_{-2}^2 ((5 - x^2)^2 - r^2) dx\\)",
-            "Limits of integration are 0 and 4; \\(V_{\\mathrm{hole}} = \\pi \\int_{0}^4 ((4 - x^2)^2 - r^2) dx\\)",
-            "Limits of integration are 1 and 4; \\(V_{\\mathrm{hole}} = \\pi \\int_{1}^4 ((5 - x^2)^2 - r^2) dx\\)",
-            "Limits of integration are -2 and 2; \\(V_{\\mathrm{hole}} = \\pi \\int_{-2}^2 ((4 - x^2)^2 - r^2) dx\\)"
+            "\\( \\ln{\\left(4 \\right)} \\)",
+            "\\( \\ln{\\left(2 \\right)} \\)",
+            "\\( \\ln{\\left(2 \\right)} + 1 \\)",
+            "\\( \\frac{1}{\\ln{\\left(2 \\right)}} \\)"
           ],
-          "correct": 0,
-          "answer": "The region is bounded by \\(y = x^2\\) and \\(y = 4\\). To find the intersection points, we set \\(x^2 = 4\\), which gives \\(x = \\pm 2\\). These are our limits of integration, \\(a = -2\\) and \\(b = 2\\). The region is revolved around the line \\(y = 5\\). The outer radius \\(R(x)\\) is the distance from the axis of revolution (\\(y=5\\)) to the outer boundary of the region. The outer boundary is the curve \\(y = x^2\\). So, \\(R(x) = 5 - x^2\\). The inner radius of the cylindrical hole is given as \\(r\\). The volume of the material removed by the cylindrical hole is the integral of the area of the annular cross-section, which is \\(\\pi (R(x)^2 - r^2)\\). Therefore, \\(V_{\\mathrm{hole}} = \\pi \\int_{-2}^2 ((5 - x^2)^2 - r^2) dx\\).",
-          "explanation": "The region is bounded by \\(y = x^2\\) and \\(y = 4\\). To find the intersection points, we set \\(x^2 = 4\\), which gives \\(x = \\pm 2\\). These are our limits of integration, \\(a = -2\\) and \\(b = 2\\). The region is revolved around the line \\(y = 5\\). The outer radius \\(R(x)\\) is the distance from the axis of revolution (\\(y=5\\)) to the outer boundary of the region. The outer boundary is the curve \\(y = x^2\\). So, \\(R(x) = 5 - x^2\\). The inner radius of the cylindrical hole is given as \\(r\\). The volume of the material removed by the cylindrical hole is the integral of the area of the annular cross-section, which is \\(\\pi (R(x)^2 - r^2)\\). Therefore, \\(V_{\\mathrm{hole}} = \\pi \\int_{-2}^2 ((5 - x^2)^2 - r^2) dx\\).",
-          "figure": {
-            "type": "plot",
-            "fns": [
-              "x*x",
-              "4"
-            ],
-            "xmin": -3,
-            "xmax": 3,
-            "ymin": -1,
-            "ymax": 5,
-            "width": 230,
-            "point_labels": [
-              {
-                "x": -2,
-                "y": 4,
-                "label": "(-2, 4)"
-              },
-              {
-                "x": 2,
-                "y": 4,
-                "label": "(2, 4)"
-              }
-            ]
-          }
+          "correct": 1,
+          "answer": "Recognize a known Maclaurin series evaluated at \\( \\frac{1}{2} \\): the sum is \\( \\ln{\\left(2 \\right)} \\).",
+          "explanation": "Recognize a known Maclaurin series evaluated at \\( \\frac{1}{2} \\): the sum is \\( \\ln{\\left(2 \\right)} \\)."
         },
         {
           "qtype": "MCQ",
@@ -881,49 +857,49 @@
       "heading": "Part V — Multiple-Choice Questions (MCQs): Intermediate Exam Application (29–37)",
       "questions": [
         {
-          "q": "Consider the region \\(R\\) bounded by the curve \\(y = \\frac{1}{x^2+1}\\), the x-axis, and the vertical lines \\(x=0\\) and \\(x=1\\). A solid is formed by rotating \\(R\\) about the y-axis. Determine the volume of this solid using the method of cylindrical shells. Express your answer in terms of \\(\\pi\\).",
+          "q": "Find \\( \\displaystyle \\lim_{n \\to \\infty} n^{\\frac{1}{n}} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "The Squeeze Theorem for sequences",
           "choices": [
-            "\\(\\frac{\\pi}{2}\\)",
-            "\\(\\pi\\ln(2)\\)",
-            "\\(\\pi\\)",
-            "\\(\\frac{\\pi}{4}\\)"
+            "\\( 0 \\)",
+            "\\( 2 \\)",
+            "\\( 1 \\)",
+            "\\( \\infty \\)"
           ],
           "correct": 2,
-          "answer": "The region \\(R\\) is defined by \\(y = \\frac{1}{x^2+1}\\), \\(y=0\\), \\(x=0\\), and \\(x=1\\). We are rotating this region about the y-axis. Using the method of cylindrical shells, the volume \\(V\\) is given by the integral: \\(V = \\int_{a}^{b} 2\\pi x h(x) dx\\) where \\(x\\) is the radius of the cylindrical shell, and \\(h(x)\\) is the height of the shell. In this case, the radius of a cylindrical shell at a distance \\(x\\) from the y-axis is simply \\(x\\). The height of the shell is the value of the function \\(y = \\frac{1}{x^2+1}\\). The limits of integration are from \\(x=0\\) to \\(x=1\\), as these define the boundaries of the region along the x-axis. So, the volume integral is: \\(V = \\int_{0}^{1} 2\\pi x \\left(\\frac{1}{x^2+1}\\right) dx\\) To evaluate this integral, we can use a substitution. Let \\(u = x^2+1\\). Then \\(du = 2x dx\\). When \\(x=0\\), \\(u = 0^2+1 = 1\\). When \\(x=1\\), \\(u = 1^2+1 = 2\\). The integral becomes: \\(V = \\pi \\int_{1}^{2} \\frac{1}{u} du\\) Now, we integrate with respect to \\(u\\): \\(V = \\pi [\\ln|u|]_{1}^{2}\\) Evaluating the definite integral: \\(V = \\pi (\\ln(2) - \\ln(1))\\) Since \\(\\ln(1) = 0\\): \\(V = \\pi \\ln(2)\\) Therefore, the volume of the solid is \\(\\pi \\ln(2)\\).",
-          "explanation": "The region \\(R\\) is defined by \\(y = \\frac{1}{x^2+1}\\), \\(y=0\\), \\(x=0\\), and \\(x=1\\). We are rotating this region about the y-axis. Using the method of cylindrical shells, the volume \\(V\\) is given by the integral: \\(V = \\int_{a}^{b} 2\\pi x h(x) dx\\) where \\(x\\) is the radius of the cylindrical shell, and \\(h(x)\\) is the height of the shell. In this case, the radius of a cylindrical shell at a distance \\(x\\) from the y-axis is simply \\(x\\). The height of the shell is the value of the function \\(y = \\frac{1}{x^2+1}\\). The limits of integration are from \\(x=0\\) to \\(x=1\\), as these define the boundaries of the region along the x-axis. So, the volume integral is: \\(V = \\int_{0}^{1} 2\\pi x \\left(\\frac{1}{x^2+1}\\right) dx\\) To evaluate this integral, we can use a substitution. Let \\(u = x^2+1\\). Then \\(du = 2x dx\\). When \\(x=0\\), \\(u = 0^2+1 = 1\\). When \\(x=1\\), \\(u = 1^2+1 = 2\\). The integral becomes: \\(V = \\pi \\int_{1}^{2} \\frac{1}{u} du\\) Now, we integrate with respect to \\(u\\): \\(V = \\pi [\\ln|u|]_{1}^{2}\\) Evaluating the definite integral: \\(V = \\pi (\\ln(2) - \\ln(1))\\) Since \\(\\ln(1) = 0\\): \\(V = \\pi \\ln(2)\\) Therefore, the volume of the solid is \\(\\pi \\ln(2)\\)."
+          "answer": "Treat \\( n \\) as a real variable (dominant terms, standard limits or L'Hôpital). The limit is \\( 1 \\).",
+          "explanation": "Treat \\( n \\) as a real variable (dominant terms, standard limits or L'Hôpital). The limit is \\( 1 \\)."
         },
         {
-          "q": "Consider the arithmetic sequence with the first term \\(a_1 = 5\\) and a common difference \\(d = 3\\). What is the value of the 5th term, \\(a_5\\)?",
+          "q": "Use the degree-3 Maclaurin polynomial of \\( \\ln{\\left(x + 1 \\right)} \\) to approximate its value at \\( x = - \\frac{1}{2} \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Applications of infinite series",
           "choices": [
-            "17",
-            "20",
-            "15",
-            "23"
+            "\\( - \\frac{2}{3} \\)",
+            "\\( - \\frac{5}{8} \\)",
+            "\\( - \\frac{19}{24} \\)",
+            "\\( - \\frac{1}{6} \\)"
           ],
           "correct": 0,
-          "answer": "The formula for the nth term of an arithmetic sequence is given by \\(a_n = a_1 + (n-1)d\\), where \\(a_1\\) is the first term and \\(d\\) is the common difference. Given \\(a_1 = 5\\) and \\(d = 3\\), we want to find the 5th term, \\(a_5\\). Using the formula: \\(a_5 = a_1 + (5-1)d\\) \\(a_5 = 5 + (4)(3)\\) \\(a_5 = 5 + 12\\) \\(a_5 = 17\\) Therefore, the 5th term of the sequence is 17.",
-          "explanation": "The formula for the nth term of an arithmetic sequence is given by \\(a_n = a_1 + (n-1)d\\), where \\(a_1\\) is the first term and \\(d\\) is the common difference. Given \\(a_1 = 5\\) and \\(d = 3\\), we want to find the 5th term, \\(a_5\\). Using the formula: \\(a_5 = a_1 + (5-1)d\\) \\(a_5 = 5 + (4)(3)\\) \\(a_5 = 5 + 12\\) \\(a_5 = 17\\) Therefore, the 5th term of the sequence is 17."
+          "answer": "\\( T_3(x)=x - \\frac{1}{2} x^{2} + \\frac{1}{3} x^{3} \\); at \\( x = - \\frac{1}{2} \\) this gives \\( - \\frac{2}{3} \\).",
+          "explanation": "\\( T_3(x)=x - \\frac{1}{2} x^{2} + \\frac{1}{3} x^{3} \\); at \\( x = - \\frac{1}{2} \\) this gives \\( - \\frac{2}{3} \\)."
         },
         {
-          "q": "By the alternating series estimation theorem, what is the fewest number of terms of \\(\\sum_{n=0}^\\infty\\frac{(-1)^{n}}{n!}\\) needed to guarantee an error less than \\(\\frac{1}{10000}\\)?",
+          "q": "Find \\( \\displaystyle \\lim_{n \\to \\infty}\\left(\\frac{5 n^{2} + 3 n}{3 n^{2} - 5}\\right) \\).",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Sequence limits",
           "choices": [
-            "\\(8\\)",
-            "\\(9\\)",
-            "\\(7\\)",
-            "\\(10000\\)"
+            "\\( 0 \\)",
+            "\\( \\infty \\)",
+            "\\( \\frac{8}{3} \\)",
+            "\\( \\frac{5}{3} \\)"
           ],
-          "correct": 0,
-          "answer": "The error after summing up to \\(n=7\\) is at most the next term, \\(\\frac{1}{40320}\\) \\(<\\) \\(\\frac{1}{10000}\\), while stopping one term earlier leaves a bound \\(\\frac{1}{5040}\\) \\(\\geq\\) \\(\\frac{1}{10000}\\). So 8 terms are needed.",
-          "explanation": "The error after summing up to \\(n=7\\) is at most the next term, \\(\\frac{1}{40320}\\) \\(<\\) \\(\\frac{1}{10000}\\), while stopping one term earlier leaves a bound \\(\\frac{1}{5040}\\) \\(\\geq\\) \\(\\frac{1}{10000}\\). So 8 terms are needed."
+          "correct": 3,
+          "answer": "Treat \\( n \\) as a real variable (dominant terms, standard limits or L'Hôpital). The limit is \\( \\frac{5}{3} \\).",
+          "explanation": "Treat \\( n \\) as a real variable (dominant terms, standard limits or L'Hôpital). The limit is \\( \\frac{5}{3} \\)."
         },
         {
           "q": "A sequence \\(\\{a_n\\}\\) converges if \\(\\lim_{n\\rightarrow\\infty}a_n\\) exists and is:",
@@ -1099,19 +1075,19 @@
           "cross_lesson": "1.01 Precalculus Review for Calculus"
         },
         {
-          "q": "Find \\(\\sum_{n=1}^\\infty\\frac{1}{n(n+2)}\\) using partial fractions:",
+          "q": "A geometric progression \\( (A_{n}) \\) has initial term \\( A_1 = 20 \\) and common ratio \\( r = 2 \\). Determine the fifth term \\( A_5 \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Monotonic and bounded sequences",
           "choices": [
-            "\\(1\\)",
-            "\\(1/2\\)",
-            "\\(2/3\\)",
-            "\\(3/4\\)"
+            "340",
+            "322",
+            "320",
+            "318"
           ],
-          "correct": 3,
-          "answer": "\\(\\frac{1}{n(n+2)}=\\frac{1}{2}(\\frac{1}{n}-\\frac{1}{n+2})\\); telescopes to \\(\\frac{1}{2}(1+1/2)=3/4\\).",
-          "explanation": "\\(\\frac{1}{n(n+2)}=\\frac{1}{2}(\\frac{1}{n}-\\frac{1}{n+2})\\); telescopes to \\(\\frac{1}{2}(1+1/2)=3/4\\).",
+          "correct": 2,
+          "answer": "Using \\( A_5 = A_1 r^4 \\), we get \\( 20 \\times 16 = 320 \\).",
+          "explanation": "Using \\( A_5 = A_1 r^4 \\), we get \\( 20 \\times 16 = 320 \\).",
           "cross_lesson": "10.01 Calculus with Parametric and Polar Curves"
         },
         {

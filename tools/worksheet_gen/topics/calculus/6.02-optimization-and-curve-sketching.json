@@ -676,13 +676,13 @@
           }
         },
         {
-          "q": "Level 3 · Advanced / AP FRQLet \\(f(x)\\) be a function whose third derivative satisfies \\(|f'''(x)| \\leq 6\\) for all \\(x \\in [0, 0.4]\\). If the second-degree Taylor polynomial \\(P_2(x)\\) centered at \\(c = 0\\) is used to approximate \\(f(0.2)\\), find the maximum possible error in this approximation using the Lagrange Error Bound.",
+          "q": "The function \\( f(x)=|x|^{3/2}\\sin(1/x) \\) (defined \\(0\\) at \\(x=0\\)) is differentiable at \\(x=0\\) with \\(f'(0)=\\)",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Optimization with a fixed perimeter",
           "cross_lesson": "2.02 Continuity",
-          "answer": "Using the Lagrange Error Bound formula with \\(n = 2\\), \\(c = 0\\), \\(x = 0.2\\), and \\(M = 6\\): \\(|R_2(0.2)| \\leq \\frac{M}{(2+1)!}|x - c|^{2+1} = \\frac{6}{3!}|0.2 - 0|^3.\\) Since \\(3! = 6\\): \\(|R_2(0.2)| \\leq \\frac{6}{6}(0.2)^3 = 1 \\times 0.008 = \\mathbf{0.008} \\quad \\left( \\mathrm{or\\ } \\frac{1}{125} \\right).\\) The maximum truncation error is guaranteed to be no greater than 0.008.",
-          "explanation": "Using the Lagrange Error Bound formula with \\(n = 2\\), \\(c = 0\\), \\(x = 0.2\\), and \\(M = 6\\): \\(|R_2(0.2)| \\leq \\frac{M}{(2+1)!}|x - c|^{2+1} = \\frac{6}{3!}|0.2 - 0|^3.\\) Since \\(3! = 6\\): \\(|R_2(0.2)| \\leq \\frac{6}{6}(0.2)^3 = 1 \\times 0.008 = \\mathbf{0.008} \\quad \\left( \\mathrm{or\\ } \\frac{1}{125} \\right).\\) The maximum truncation error is guaranteed to be no greater than 0.008."
+          "answer": "0 — \\(|f'(0)|=\\lim|h|^{3/2}|\\sin(1/h)|/|h|=\\lim|h|^{1/2}|\\sin(1/h)|\\le|h|^{1/2}\\to0\\). So \\(f'(0)=0\\).",
+          "explanation": "0 — \\(|f'(0)|=\\lim|h|^{3/2}|\\sin(1/h)|/|h|=\\lim|h|^{1/2}|\\sin(1/h)|\\le|h|^{1/2}\\to0\\). So \\(f'(0)=0\\)."
         },
         {
           "q": "Circle centred at origin, radius 5:",
@@ -732,19 +732,19 @@
           "explanation": "Test fails; need higher derivatives or sign analysis."
         },
         {
-          "q": "Second Derivative Test: \\(f'(c)=0\\) and \\(f''(c)>0\\Rightarrow x=c\\) is a:",
+          "q": "Acceleration is the second derivative of position. If \\( x(t)=t^3-6t^2+9t \\), when is the particle at rest?",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Optimization applications",
           "choices": [
-            "local max",
-            "local min",
-            "inflection point",
-            "saddle point"
+            "\\(t=0,3\\)",
+            "\\(t=1,2\\)",
+            "\\(t=2\\)",
+            "\\(t=1,3\\)"
           ],
-          "correct": 1,
-          "answer": "\\(f''>0\\) at critical point \\(\\Rightarrow\\) local min.",
-          "explanation": "\\(f''>0\\) at critical point \\(\\Rightarrow\\) local min."
+          "correct": 3,
+          "answer": "\\(v(t)=x'(t)=3t^2-12t+9=3(t-1)(t-3)=0\\Rightarrow t=1,3\\).",
+          "explanation": "\\(v(t)=x'(t)=3t^2-12t+9=3(t-1)(t-3)=0\\Rightarrow t=1,3\\)."
         },
         {
           "q": "Use the Second Derivative Test to classify the critical points of \\(f(x) = 3x^3 -4x\\).",
@@ -845,19 +845,19 @@
           }
         },
         {
-          "q": "Which formula gives the length of a polar curve \\(r=f(\\theta)\\)?",
+          "q": "If \\( f'(a)=L\\ne0 \\), the linearization of \\( f \\) at \\( a \\) is \\( L(x)= \\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Optimization with a fixed perimeter",
           "choices": [
-            "\\(\\int_\\alpha^\\beta r\\,d\\theta\\)",
-            "\\(\\int_\\alpha^\\beta|dr/d\\theta|\\,d\\theta\\)",
-            "\\(\\int_\\alpha^\\beta r^2\\,d\\theta\\)",
-            "\\(\\int_\\alpha^\\beta\\sqrt{r^2+(dr/d\\theta)^2}\\,d\\theta\\)"
+            "\\(f(a)+f(x-a)\\)",
+            "\\(f(a)\\)",
+            "\\(f'(a)(x-a)\\)",
+            "\\(f(a)+f'(a)(x-a)\\)"
           ],
           "correct": 3,
-          "answer": "Applying Applications of Integration principles, Polar arc length formula. Therefore, the verified correct option is \\(\\int_\\alpha^\\beta\\sqrt{r^2+(dr/d\\theta)^2}\\,d\\theta\\).",
-          "explanation": "Applying Applications of Integration principles, Polar arc length formula. Therefore, the verified correct option is \\(\\int_\\alpha^\\beta\\sqrt{r^2+(dr/d\\theta)^2}\\,d\\theta\\)."
+          "answer": "Linear approximation: \\(L(x)=f(a)+f'(a)(x-a)\\).",
+          "explanation": "Linear approximation: \\(L(x)=f(a)+f'(a)(x-a)\\)."
         }
       ]
     },
@@ -925,19 +925,19 @@
           "explanation": "Min \\(D^2=x^2+(x^2+1)^2\\); \\(dD^2/dx=2x+4x(x^2+1)=0\\Rightarrow x=0\\) or \\(x^2=-3/4\\) (no real). At \\(x=0\\): \\(D=1\\)."
         },
         {
-          "q": "For polar curve \\(r=e^\\theta\\), \\(\\theta\\in[0,2\\pi]\\), the area swept is:",
+          "q": "\\( \\lim_{h\\to 0}\\dfrac{(x+h)^n-x^n}{h} \\) represents the derivative of:",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Curve sketching",
           "choices": [
-            "\\(e^{4\\pi}\\)",
-            "\\(\\frac{1}{2}(e^{4\\pi}-1)\\)",
-            "\\(\\frac{1}{4}(e^{4\\pi}-1)\\)",
-            "\\(\\pi e^{4\\pi}\\)"
+            "\\(h^n\\) at \\(x\\)",
+            "\\(x^n\\) at \\(x+h\\)",
+            "\\(x^n\\) at \\(x\\)",
+            "\\(nx^{n-1}\\) at \\(h\\)"
           ],
           "correct": 2,
-          "answer": "\\(A=\\frac{1}{2}\\int_0^{2\\pi}e^{2\\theta}d\\theta=\\frac{1}{4}[e^{2\\theta}]_0^{2\\pi}=\\frac{e^{4\\pi}-1}{4}\\).",
-          "explanation": "\\(A=\\frac{1}{2}\\int_0^{2\\pi}e^{2\\theta}d\\theta=\\frac{1}{4}[e^{2\\theta}]_0^{2\\pi}=\\frac{e^{4\\pi}-1}{4}\\)."
+          "answer": "This is the definition of the derivative \\((x^n)'=nx^{n-1}\\) evaluated at \\(x\\).",
+          "explanation": "This is the definition of the derivative \\((x^n)'=nx^{n-1}\\) evaluated at \\(x\\)."
         },
         {
           "q": "To find candidates for the global max/min of \\(f\\) on \\([a,b]\\), you check critical points and:",
@@ -1021,19 +1021,19 @@
           "cross_lesson": "3.01 The Derivative from First Principles"
         },
         {
-          "q": "The method of Lagrange multipliers finds constrained extrema using multiplier \\(\\lambda\\). The critical value of \\(\\lambda\\) itself:",
+          "q": "A smooth curve \\( C \\) is defined implicitly by \\( 9q^2 + y^2 = 2466 \\). Determine the quantity \\( -y\\dfrac{dy}{dq} \\) at \\( (15, 21) \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Critical points and the first/second derivative tests",
           "choices": [
-            "is the rate of change of the optimal value w.r.t. the constraint constant",
-            "gives the extremum value",
-            "is always zero",
-            "equals \\(| abla f|\\)"
+            "138",
+            "114",
+            "135",
+            "144"
           ],
-          "correct": 0,
-          "answer": "The Lagrange multiplier = sensitivity (shadow price).",
-          "explanation": "The Lagrange multiplier = sensitivity (shadow price).",
+          "correct": 2,
+          "answer": "Implicit differentiation gives \\( 18q + 2y\\frac{dy}{dq} = 0 \\implies -y\\frac{dy}{dq} = 9q = 135 \\).",
+          "explanation": "Implicit differentiation gives \\( 18q + 2y\\frac{dy}{dq} = 0 \\implies -y\\frac{dy}{dq} = 9q = 135 \\).",
           "cross_lesson": "3.02 Differentiation Rules: Power, Product, Quotient, Chain"
         },
         {
@@ -1085,19 +1085,19 @@
           "cross_lesson": "5.01 The Fundamental Theorem of Calculus"
         },
         {
-          "q": "Analytic function: uniqueness theorem — if \\(f,g\\) analytic on connected open set, and \\(f=g\\) on a sequence of points converging to an interior point, then \\(f=g\\):",
+          "q": "Consider the function \\( H(y) = \\dfrac{7(y^2 - 4)}{y - 2} \\) for \\( y \\neq 2 \\). Determine the limit \\( \\displaystyle\\lim_{y \\to 2} H(y) \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Minimizing distance and cost",
           "choices": [
-            "on the boundary only",
-            "at all integers",
-            "at a dense subset",
-            "everywhere on the domain"
+            "30",
+            "31",
+            "28",
+            "10"
           ],
-          "correct": 3,
-          "answer": "Identity theorem for analytic functions.",
-          "explanation": "Identity theorem for analytic functions.",
+          "correct": 2,
+          "answer": "Factoring gives \\( \\lim_{y \\to 2} 7(y + 2) = 28 \\).",
+          "explanation": "Factoring gives \\( \\lim_{y \\to 2} 7(y + 2) = 28 \\).",
           "cross_lesson": "6.01 Related Rates"
         },
         {

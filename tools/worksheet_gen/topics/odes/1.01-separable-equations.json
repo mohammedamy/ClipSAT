@@ -402,16 +402,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the second-order linear homogeneous differential equation \\( y'' - 5y' + 6y = 0 \\). If the auxiliary equation has roots \\( r_1 \\) and \\( r_2 \\), find the value of \\( r_1 + r_2 \\).",
-          "answer": "**Answer:** C. The given differential equation is \\( y'' - 5y' + 6y = 0 \\). The auxiliary equation for a second-order linear homogeneous differential equation of the form \\( ay'' + by' + cy = 0 \\) is \\( ar^2 + br + c = 0 \\). In this case, \\( a=1 \\), \\( b=-5 \\), and \\( c=6 \\). So the auxiliary equation is \\( r^2 - 5r + 6 = 0 \\). Let the roots of this quadratic equation be \\( r_1 \\) and \\( r_2 \\). According to Vieta's formulas, for a quadratic equation \\( ar^2 + br + c = 0 \\), the sum of the roots \\( r_1 + r_2 \\) is equal to \\( -\\frac{b}{a} \\). In our auxiliary equation \\( r^2 - 5r + 6 = 0 \\), \\( a=1 \\) and \\( b=-5 \\). Therefore, the sum of the roots is \\( r_1 + r_2 = - \\frac{-5}{1} = 5 \\).",
-          "explanation": "The given differential equation is \\( y'' - 5y' + 6y = 0 \\). The auxiliary equation for a second-order linear homogeneous differential equation of the form \\( ay'' + by' + cy = 0 \\) is \\( ar^2 + br + c = 0 \\). In this case, \\( a=1 \\), \\( b=-5 \\), and \\( c=6 \\). So the auxiliary equation is \\( r^2 - 5r + 6 = 0 \\). Let the roots of this quadratic equation be \\( r_1 \\) and \\( r_2 \\). According to Vieta's formulas, for a quadratic equation \\( ar^2 + br + c = 0 \\), the sum of the roots \\( r_1 + r_2 \\) is equal to \\( -\\frac{b}{a} \\). In our auxiliary equation \\( r^2 - 5r + 6 = 0 \\), \\( a=1 \\) and \\( b=-5 \\). Therefore, the sum of the roots is \\( r_1 + r_2 = - \\frac{-5}{1} = 5 \\).",
+          "q": "A tumor volume grows according to \\(\\frac{dV}{dt} = k V^{2/3}\\). Initially, \\(V(0) = 8\\text{ mm}^3\\), and after \\(3\\) days, \\(V(3) = 27\\text{ mm}^3\\). What is the volume \\(V(9)\\) in \\(\\text{mm}^3\\)?",
+          "answer": "Separable: \\(V^{-2/3}\\,dV = k\\,dt\\). Integrating yields \\(3V^{1/3} = kt + C\\). Using \\(V(0) = 8\\) gives \\(3(2) = 6 = C\\). Using \\(V(3) = 27\\) gives \\(3(3) = 9 = 3k + 6 \\implies 3k = 3 \\implies k = 1\\). Thus \\(3V^{1/3} = t + 6 \\implies V^{1/3} = \\frac{t + 6}{3}\\). At \\(t = 9\\), \\(V^{1/3} = \\frac{15}{3} = 5 \\implies V(9) = 5^3 = 125\\text{ mm}^3\\).",
+          "explanation": "Separable: \\(V^{-2/3}\\,dV = k\\,dt\\). Integrating yields \\(3V^{1/3} = kt + C\\). Using \\(V(0) = 8\\) gives \\(3(2) = 6 = C\\). Using \\(V(3) = 27\\) gives \\(3(3) = 9 = 3k + 6 \\implies 3k = 3 \\implies k = 1\\). Thus \\(3V^{1/3} = t + 6 \\implies V^{1/3} = \\frac{t + 6}{3}\\). At \\(t = 9\\), \\(V^{1/3} = \\frac{15}{3} = 5 \\implies V(9) = 5^3 = 125\\text{ mm}^3\\).",
           "choices": [
-            "-5",
-            "6",
-            "5",
-            "-6"
+            "\\(81\\)",
+            "\\(64\\)",
+            "\\(216\\)",
+            "\\(125\\)"
           ],
-          "correct": 2
+          "correct": 3
         },
         {
           "q": "Compute the first three Picard successive approximations \\(y_1(x), y_2(x), y_3(x)\\) for the initial value problem \\(\\frac{dy}{dx} = 2x(1 + y)\\) with \\(y(0) = 0\\), and identify the Taylor series of the exact solution.",
@@ -424,28 +424,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the separable differential equation \\( \\dfrac{dy}{dx} = 2x \\) with the initial condition \\( y(0) = 3 \\). Find the value of \\( y(2) \\).",
-          "answer": "**Answer:** C. The differential equation is \\( \\dfrac{dy}{dx} = 2x \\). This is a separable equation. We can rewrite it as \\( dy = 2x \\, dx \\). Integrating both sides gives \\( \\int dy = \\int 2x \\, dx \\), which results in \\( y = x^2 + C \\), where C is the constant of integration. We are given the initial condition \\( y(0) = 3 \\). Substituting these values into the general solution, we get \\( 3 = (0)^2 + C \\), so \\( C = 3 \\). Therefore, the particular solution is \\( y = x^2 + 3 \\). We need to find the value of \\( y(2) \\). Substituting \\( x = 2 \\) into the particular solution, we have \\( y(2) = (2)^2 + 3 = 4 + 3 = 7 \\).",
-          "explanation": "The differential equation is \\( \\dfrac{dy}{dx} = 2x \\). This is a separable equation. We can rewrite it as \\( dy = 2x \\, dx \\). Integrating both sides gives \\( \\int dy = \\int 2x \\, dx \\), which results in \\( y = x^2 + C \\), where C is the constant of integration. We are given the initial condition \\( y(0) = 3 \\). Substituting these values into the general solution, we get \\( 3 = (0)^2 + C \\), so \\( C = 3 \\). Therefore, the particular solution is \\( y = x^2 + 3 \\). We need to find the value of \\( y(2) \\). Substituting \\( x = 2 \\) into the particular solution, we have \\( y(2) = (2)^2 + 3 = 4 + 3 = 7 \\).",
-          "figure": {
-            "type": "slope_field",
-            "fn": "2*x",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ]
-          },
+          "q": "A charcoal sample from an ancient site registers \\(3.0\\) disintegrations per minute per gram (dpm/g). Fresh living wood registers \\(15.0\\) dpm/g. Given that the half-life of Carbon-14 is \\(5730\\) years, what is the age of the sample in years?",
+          "answer": "Separable: \\(R(t) = R_0 (1/2)^{t/5730}\\). Setting \\(R(t) = 3.0\\) and \\(R_0 = 15.0\\) yields \\(\\frac{3.0}{15.0} = \\frac{1}{5} = (1/2)^{t/5730}\\). Taking logarithms: \\(-\\ln 5 = -\\frac{t}{5730}\\ln 2 \\implies t = 5730 \\frac{\\ln 5}{\\ln 2}\\).",
+          "explanation": "Separable: \\(R(t) = R_0 (1/2)^{t/5730}\\). Setting \\(R(t) = 3.0\\) and \\(R_0 = 15.0\\) yields \\(\\frac{3.0}{15.0} = \\frac{1}{5} = (1/2)^{t/5730}\\). Taking logarithms: \\(-\\ln 5 = -\\frac{t}{5730}\\ln 2 \\implies t = 5730 \\frac{\\ln 5}{\\ln 2}\\).",
           "choices": [
-            "6",
-            "8",
-            "7",
-            "5"
+            "\\(2865 \\frac{\\ln 5}{\\ln 2}\\)",
+            "\\(5730 \\frac{\\ln 5}{\\ln 2}\\)",
+            "\\(5730 \\frac{\\ln 2}{\\ln 5}\\)",
+            "\\(5730 \\frac{\\ln 4}{\\ln 2}\\)"
           ],
-          "correct": 2
+          "correct": 1
         },
         {
           "q": "Consider the initial value problem \\(\\frac{dy}{dx} = 2xy\\) with \\(y(0) = 5\\). What is the value of \\(y(1)\\)? Show your complete algebraic work.",
@@ -463,74 +451,55 @@
       "questions": [
         {
           "qtype": "MCQ",
-          "q": "The second-order linear homogeneous ODE \\( u''(s) - 40u'(s) + 144u(s) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "**Answer:** C. From \\( \\lambda^2 - 40\\lambda + 144 = 0 \\), the sum of roots is \\( 40 \\).",
-          "explanation": "From \\( \\lambda^2 - 40\\lambda + 144 = 0 \\), the sum of roots is \\( 40 \\).",
+          "q": "Solve \\(\\frac{dy}{dx} = \\frac{\\sin x}{\\sin y}\\) with \\(y(0) = \\frac{\\pi}{3}\\) for \\(y \\in (0, \\pi)\\). What is the value of \\(y(\\pi/2)\\)?",
+          "answer": "Separable: \\(\\sin y\\,dy = \\sin x\\,dx\\). Integrating gives \\(-\\cos y = -\\cos x + C_1 \\implies \\cos y = \\cos x + C\\). Using \\(y(0) = \\pi/3\\) yields \\(\\cos(\\pi/3) = 1/2 = 1 + C \\implies C = -1/2\\). Thus \\(\\cos y = \\cos x - 1/2\\). At \\(x = \\pi/2\\), \\(\\cos y = 0 - 1/2 = -1/2\\). On \\((0, \\pi)\\), \\(y(\\pi/2) = \\arccos(-1/2) = \\frac{2\\pi}{3}\\).",
+          "explanation": "Separable: \\(\\sin y\\,dy = \\sin x\\,dx\\). Integrating gives \\(-\\cos y = -\\cos x + C_1 \\implies \\cos y = \\cos x + C\\). Using \\(y(0) = \\pi/3\\) yields \\(\\cos(\\pi/3) = 1/2 = 1 + C \\implies C = -1/2\\). Thus \\(\\cos y = \\cos x - 1/2\\). At \\(x = \\pi/2\\), \\(\\cos y = 0 - 1/2 = -1/2\\). On \\((0, \\pi)\\), \\(y(\\pi/2) = \\arccos(-1/2) = \\frac{2\\pi}{3}\\).",
           "choices": [
-            "44",
-            "43",
-            "40",
-            "24"
+            "\\(\\frac{5\\pi}{6}\\)",
+            "\\(\\frac{3\\pi}{4}\\)",
+            "\\(\\frac{2\\pi}{3}\\)",
+            "\\(\\frac{\\pi}{3}\\)"
           ],
           "correct": 2
         },
         {
           "qtype": "MCQ",
-          "q": "The Laplace transform of \\( u(s) = 170e^{19s} \\) is \\( v(s) = \\dfrac{170}{s - 19} \\) for \\( s > 19 \\). Determine the evaluated transform \\( v(20) \\).",
-          "answer": "**Answer:** C. Substituting \\( s = 20 \\) gives \\( \\frac{170}{20 - 19} = 170 \\).",
-          "explanation": "Substituting \\( s = 20 \\) gives \\( \\frac{170}{20 - 19} = 170 \\).",
+          "q": "Solve \\(\\frac{dy}{dx} = \\frac{x\\sqrt{1 + y^2}}{y(1 + x^2)}\\) with \\(y(0) = 1\\) for \\(y > 0\\). What is \\(y\\left(\\sqrt{e^2 - 1}\\right)\\)?",
+          "answer": "Separable: \\(\\frac{y}{\\sqrt{1 + y^2}}\\,dy = \\frac{x}{1 + x^2}\\,dx\\). Integrating gives \\(\\sqrt{1 + y^2} = \\frac{1}{2}\\ln(1 + x^2) + C\\). Using \\(y(0) = 1\\) yields \\(\\sqrt{2} = 0 + C \\implies C = \\sqrt{2}\\). Thus \\(\\sqrt{1 + y^2} = \\frac{1}{2}\\ln(1 + x^2) + \\sqrt{2}\\). At \\(x = \\sqrt{e^2 - 1}\\), \\(1 + x^2 = e^2\\), so \\(\\sqrt{1 + y^2} = \\frac{1}{2}(2) + \\sqrt{2} = 1 + \\sqrt{2}\\). Squaring gives \\(1 + y^2 = (1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2} \\implies y = \\sqrt{2 + 2\\sqrt{2}}\\).",
+          "explanation": "Separable: \\(\\frac{y}{\\sqrt{1 + y^2}}\\,dy = \\frac{x}{1 + x^2}\\,dx\\). Integrating gives \\(\\sqrt{1 + y^2} = \\frac{1}{2}\\ln(1 + x^2) + C\\). Using \\(y(0) = 1\\) yields \\(\\sqrt{2} = 0 + C \\implies C = \\sqrt{2}\\). Thus \\(\\sqrt{1 + y^2} = \\frac{1}{2}\\ln(1 + x^2) + \\sqrt{2}\\). At \\(x = \\sqrt{e^2 - 1}\\), \\(1 + x^2 = e^2\\), so \\(\\sqrt{1 + y^2} = \\frac{1}{2}(2) + \\sqrt{2} = 1 + \\sqrt{2}\\). Squaring gives \\(1 + y^2 = (1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2} \\implies y = \\sqrt{2 + 2\\sqrt{2}}\\).",
           "choices": [
-            "151",
-            "173",
-            "170",
-            "187"
+            "\\(\\sqrt{2 + 2\\sqrt{2}}\\)",
+            "\\(\\sqrt{2} + 2\\)",
+            "\\(\\sqrt{1 + 2\\sqrt{2}}\\)",
+            "\\(\\sqrt{3 + 2\\sqrt{2}}\\)"
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "qtype": "MCQ",
-          "q": "The separable initial value problem \\( \\dfrac{dU}{dv} = 28v \\) satisfies \\( U(0) = 9 \\). Determine the solution value \\( U(16) \\).",
-          "answer": "**Answer:** D. Integrating gives \\( U(v) = 14v^2 + 9 \\), so \\( U(16) = 3593 \\).",
-          "explanation": "Integrating gives \\( U(v) = 14v^2 + 9 \\), so \\( U(16) = 3593 \\).",
+          "q": "Find the orthogonal trajectory to the family of circles \\(x^2 + y^2 = r^2\\) passing through \\((2, 6)\\).",
+          "answer": "Separable: Differentiating \\(x^2 + y^2 = r^2\\) gives \\(2x + 2y y' = 0 \\implies y' = -\\frac{x}{y}\\). The orthogonal trajectories satisfy \\(\\frac{dy}{dx} = \\frac{y}{x}\\). Separating variables gives \\(\\frac{dy}{y} = \\frac{dx}{x} \\implies \\ln|y| = \\ln|x| + C \\implies y = kx\\). Since it passes through \\((2, 6)\\), \\(6 = k(2) \\implies k = 3\\), giving the line \\(y = 3x\\).",
+          "explanation": "Separable: Differentiating \\(x^2 + y^2 = r^2\\) gives \\(2x + 2y y' = 0 \\implies y' = -\\frac{x}{y}\\). The orthogonal trajectories satisfy \\(\\frac{dy}{dx} = \\frac{y}{x}\\). Separating variables gives \\(\\frac{dy}{y} = \\frac{dx}{x} \\implies \\ln|y| = \\ln|x| + C \\implies y = kx\\). Since it passes through \\((2, 6)\\), \\(6 = k(2) \\implies k = 3\\), giving the line \\(y = 3x\\).",
           "choices": [
-            "3584",
-            "3607",
-            "3596",
-            "3593"
+            "\\(x^2 - y^2 = -32\\)",
+            "\\(y = 3x\\)",
+            "\\(y = -3x\\)",
+            "\\(y = \\frac{1}{3}x\\)"
           ],
-          "correct": 3
+          "correct": 1
         },
         {
           "qtype": "MCQ",
-          "q": "The separable initial value problem \\( \\dfrac{dP}{dr} = 34r \\) satisfies \\( P(0) = 8 \\). Determine the solution value \\( P(7) \\).",
-          "answer": "**Answer:** C. Integrating gives \\( P(r) = 17r^2 + 8 \\), so \\( P(7) = 841 \\).",
-          "explanation": "Integrating gives \\( P(r) = 17r^2 + 8 \\), so \\( P(7) = 841 \\).",
-          "figure": {
-            "type": "slope_field",
-            "f": "x - y",
-            "xrange": [
-              -3,
-              3
-            ],
-            "yrange": [
-              -3,
-              3
-            ],
-            "curves": [
-              {
-                "x0": 0,
-                "y0": 1,
-                "color": "var(--fig-amber)"
-              }
-            ]
-          },
+          "q": "Solve \\(\\frac{dy}{dx} = \\frac{1 + x}{1 + y}\\) with \\(y(0) = -2\\) on the region \\(y < -1\\). What is the value of \\(y(3)\\)?",
+          "answer": "Separable: \\((1 + y)\\,dy = (1 + x)\\,dx\\). Integrating gives \\(\\frac{1}{2}(y + 1)^2 = \\frac{1}{2}(x + 1)^2 + C_1 \\implies (y + 1)^2 = (x + 1)^2 + C\\). Using \\(x = 0, y = -2\\) gives \\((-1)^2 = 1^2 + C \\implies C = 0\\). Thus \\((y + 1)^2 = (x + 1)^2\\). Since \\(y < -1\\), \\(y + 1 = -(x + 1) \\implies y(x) = -x - 2\\). At \\(x = 3\\), \\(y(3) = -3 - 2 = -5\\).",
+          "explanation": "Separable: \\((1 + y)\\,dy = (1 + x)\\,dx\\). Integrating gives \\(\\frac{1}{2}(y + 1)^2 = \\frac{1}{2}(x + 1)^2 + C_1 \\implies (y + 1)^2 = (x + 1)^2 + C\\). Using \\(x = 0, y = -2\\) gives \\((-1)^2 = 1^2 + C \\implies C = 0\\). Thus \\((y + 1)^2 = (x + 1)^2\\). Since \\(y < -1\\), \\(y + 1 = -(x + 1) \\implies y(x) = -x - 2\\). At \\(x = 3\\), \\(y(3) = -3 - 2 = -5\\).",
           "choices": [
-            "858",
-            "844",
-            "841",
-            "833"
+            "\\(3\\)",
+            "\\(-5\\)",
+            "\\(-4\\)",
+            "\\(-1 - \\sqrt{17}\\)"
           ],
-          "correct": 2
+          "correct": 1
         },
         {
           "qtype": "MCQ",
@@ -547,45 +516,16 @@
         },
         {
           "qtype": "MCQ",
-          "q": "Consider the separable differential equation \\( \\dfrac{dy}{dx} = ky \\) where \\( k \\) is a positive constant. A solution curve passes through the points \\( (0, 5) \\) and \\( (2, 20) \\). Determine the value of \\( k \\) and then find the value of \\( y \\) when \\( x = 3 \\).",
-          "answer": "**Answer:** C. The differential equation \\( \\dfrac{dy}{dx} = ky \\) is separable. Separating variables gives \\( \\frac{dy}{y} = k \\, dx \\). Integrating both sides, we get \\( \\int \\frac{dy}{y} = \\int k \\, dx \\), which yields \\( \\ln|y| = kx + C_1 \\). Exponentiating both sides gives \\( |y| = e^{kx+C_1} = e^{C_1}e^{kx} \\). Let \\( C = \\pm e^{C_1} \\), so \\( y = Ce^{kx} \\). \\n\\nWe are given that the solution curve passes through \\( (0, 5) \\). Substituting these values into \\( y = Ce^{kx} \\): \\( 5 = Ce^{k(0)} \\Rightarrow 5 = C \\). Thus, the particular solution is \\( y = 5e^{kx} \\). \\n\\nWe are also given that the solution curve passes through \\( (2, 20) \\). Substituting these values into \\( y = 5e^{kx} \\): \\( 20 = 5e^{k(2)} \\Rightarrow 4 = e^{2k} \\). Taking the natural logarithm of both sides: \\( \\ln 4 = \\ln(e^{2k}) \\Rightarrow \\ln 4 = 2k \\Rightarrow k = \\dfrac{\\ln 4}{2} = \\dfrac{2 \\ln 2}{2} = \\ln 2 \\). \\n\\nSo, the value of \\( k \\) is \\( \\ln 2 \\). The particular solution is \\( y = 5e^{(\\ln 2)x} = 5(e^{\\ln 2})^x = 5(2^x) \\). \\n\\nFinally, we need to find the value of \\( y \\) when \\( x = 3 \\). Substituting \\( x = 3 \\) into \\( y = 5(2^x) \\): \\( y(3) = 5(2^3) = 5(8) = 40 \\). \\n\\nTherefore, \\( k = \\ln 2 \\) and \\( y(3) = 40 \\).",
-          "explanation": "The differential equation \\( \\dfrac{dy}{dx} = ky \\) is separable. Separating variables gives \\( \\frac{dy}{y} = k \\, dx \\). Integrating both sides, we get \\( \\int \\frac{dy}{y} = \\int k \\, dx \\), which yields \\( \\ln|y| = kx + C_1 \\). Exponentiating both sides gives \\( |y| = e^{kx+C_1} = e^{C_1}e^{kx} \\). Let \\( C = \\pm e^{C_1} \\), so \\( y = Ce^{kx} \\). \\n\\nWe are given that the solution curve passes through \\( (0, 5) \\). Substituting these values into \\( y = Ce^{kx} \\): \\( 5 = Ce^{k(0)} \\Rightarrow 5 = C \\). Thus, the particular solution is \\( y = 5e^{kx} \\). \\n\\nWe are also given that the solution curve passes through \\( (2, 20) \\). Substituting these values into \\( y = 5e^{kx} \\): \\( 20 = 5e^{k(2)} \\Rightarrow 4 = e^{2k} \\). Taking the natural logarithm of both sides: \\( \\ln 4 = \\ln(e^{2k}) \\Rightarrow \\ln 4 = 2k \\Rightarrow k = \\dfrac{\\ln 4}{2} = \\dfrac{2 \\ln 2}{2} = \\ln 2 \\). \\n\\nSo, the value of \\( k \\) is \\( \\ln 2 \\). The particular solution is \\( y = 5e^{(\\ln 2)x} = 5(e^{\\ln 2})^x = 5(2^x) \\). \\n\\nFinally, we need to find the value of \\( y \\) when \\( x = 3 \\). Substituting \\( x = 3 \\) into \\( y = 5(2^x) \\): \\( y(3) = 5(2^3) = 5(8) = 40 \\). \\n\\nTherefore, \\( k = \\ln 2 \\) and \\( y(3) = 40 \\).",
-          "figure": {
-            "type": "fn",
-            "xrange": [
-              -2,
-              4
-            ],
-            "yrange": [
-              -2,
-              22
-            ],
-            "fns": [
-              {
-                "fn": "7.5*x + (5)",
-                "color": "var(--fig-indigo)"
-              }
-            ],
-            "points": [
-              {
-                "x": 0,
-                "y": 5,
-                "label": "(0, 5)"
-              },
-              {
-                "x": 2,
-                "y": 20,
-                "label": "(2, 20)"
-              }
-            ]
-          },
+          "q": "A draining liquid level satisfies \\(\\frac{dy}{dt} = -k \\sqrt{y}\\) for \\(y \\ge 0\\). If \\(y(0) = 16\\) and \\(y(2) = 4\\), at what time \\(t\\) does the liquid level reach \\(0\\)?",
+          "answer": "Separable: \\(y^{-1/2}\\,dy = -k\\,dt\\). Integrating yields \\(2\\sqrt{y} = -kt + C\\). At \\(t = 0\\), \\(2\\sqrt{16} = 8 = C\\). At \\(t = 2\\), \\(2\\sqrt{4} = 4 = -2k + 8 \\implies 2k = 4 \\implies k = 2\\). Thus \\(2\\sqrt{y} = 8 - 2t \\implies \\sqrt{y} = 4 - t\\). Setting \\(y = 0\\) gives \\(4 - t = 0 \\implies t = 4\\).",
+          "explanation": "Separable: \\(y^{-1/2}\\,dy = -k\\,dt\\). Integrating yields \\(2\\sqrt{y} = -kt + C\\). At \\(t = 0\\), \\(2\\sqrt{16} = 8 = C\\). At \\(t = 2\\), \\(2\\sqrt{4} = 4 = -2k + 8 \\implies 2k = 4 \\implies k = 2\\). Thus \\(2\\sqrt{y} = 8 - 2t \\implies \\sqrt{y} = 4 - t\\). Setting \\(y = 0\\) gives \\(4 - t = 0 \\implies t = 4\\).",
           "choices": [
-            "\\( k = \\ln 2, y(3) = 40 \\)",
-            "\\( k = 2 \\ln 2, y(3) = 40 \\)",
-            "\\( k = \\ln 4, y(3) = 80 \\)",
-            "\\( k = \\ln 2, y(3) = 20 \\sqrt{2} \\)"
+            "\\(4\\)",
+            "\\(6\\)",
+            "\\(8\\)",
+            "\\(3\\)"
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "qtype": "MCQ",
@@ -748,14 +688,14 @@
         },
         {
           "qtype": "MCQ",
-          "q": "The second-order linear homogeneous ODE \\( h''(u) - 42h'(u) + 272h(u) = 0 \\) has characteristic roots \\( \\lambda_1, \\lambda_2 \\). Determine the trace sum \\( \\lambda_1 + \\lambda_2 \\).",
-          "answer": "**Answer:** D. From \\( \\lambda^2 - 42\\lambda + 272 = 0 \\), the sum of roots is \\( 42 \\).",
-          "explanation": "From \\( \\lambda^2 - 42\\lambda + 272 = 0 \\), the sum of roots is \\( 42 \\).",
+          "q": "Solve \\(\\frac{dy}{dx} = \\frac{e^x}{y e^{y^2}}\\) with \\(y(0) = 1\\) for \\(y > 0\\). What is the value of \\(y(\\ln 2)\\)?",
+          "answer": "Separable: \\(y e^{y^2}\\,dy = e^x\\,dx\\). Integrating gives \\(\\frac{1}{2}e^{y^2} = e^x + C\\). Using \\(y(0) = 1\\) yields \\(\\frac{1}{2}e = 1 + C \\implies C = \\frac{1}{2}e - 1\\). Thus \\(\\frac{1}{2}e^{y^2} = e^x + \\frac{1}{2}e - 1 \\implies e^{y^2} = 2e^x + e - 2\\). At \\(x = \\ln 2\\), \\(e^x = 2\\), so \\(e^{y^2} = 2(2) + e - 2 = e + 2 \\implies y = \\sqrt{\\ln(e + 2)}\\).",
+          "explanation": "Separable: \\(y e^{y^2}\\,dy = e^x\\,dx\\). Integrating gives \\(\\frac{1}{2}e^{y^2} = e^x + C\\). Using \\(y(0) = 1\\) yields \\(\\frac{1}{2}e = 1 + C \\implies C = \\frac{1}{2}e - 1\\). Thus \\(\\frac{1}{2}e^{y^2} = e^x + \\frac{1}{2}e - 1 \\implies e^{y^2} = 2e^x + e - 2\\). At \\(x = \\ln 2\\), \\(e^x = 2\\), so \\(e^{y^2} = 2(2) + e - 2 = e + 2 \\implies y = \\sqrt{\\ln(e + 2)}\\).",
           "choices": [
-            "45",
-            "50",
-            "23",
-            "42"
+            "\\(\\ln(e + 2)\\)",
+            "\\(\\sqrt{\\ln(e + 4)}\\)",
+            "\\(\\sqrt{1 + \\ln 2}\\)",
+            "\\(\\sqrt{\\ln(e + 2)}\\)"
           ],
           "correct": 3
         },
@@ -790,19 +730,19 @@
           "explanation": "Separable: \\(\\frac{dy}{y} = -3\\,dt \\Rightarrow \\ln|y| = -3t + C \\Rightarrow y(t) = y(0)e^{-3t}\\). Using \\(y(0) = 50\\) yields \\(y(t) = 50e^{-3t}\\)."
         },
         {
-          "q": "Consider the differential equation \\(\\frac{dy}{dx} = kx(y^2 - 1)\\), where \\(k\\) is a positive constant. If the solution passing through \\((1, 2)\\) also passes through \\((2, 3)\\), determine the value of the constant \\(k\\).",
+          "q": "A thermometer initially reading \\(25^\\circ\\text{C}\\) is taken outside into air at constant temperature \\(T_m\\). After \\(1\\) minute it reads \\(15^\\circ\\text{C}\\), and after \\(2\\) minutes it reads \\(9^\\circ\\text{C}\\). Assuming Newton's Law of Cooling, what is the outdoor temperature \\(T_m\\)?",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Further practice: separable equations",
           "choices": [
-            "\\(\\frac{1}{4} \\ln\\left(\\frac{3}{2}\\right)\\)",
-            "\\(\\frac{1}{3} \\ln\\left(\\frac{2}{3}\\right)\\)",
-            "\\(\\frac{1}{4} \\ln\\left(\\frac{2}{3}\\right)\\)",
-            "\\(\\frac{1}{3} \\ln\\left(\\frac{3}{2}\\right)\\)"
+            "\\(0^\\circ\\text{C}\\)",
+            "\\(5^\\circ\\text{C}\\)",
+            "\\(-5^\\circ\\text{C}\\)",
+            "\\(3^\\circ\\text{C}\\)"
           ],
-          "correct": 2,
-          "answer": "The given differential equation is separable: \\(\\frac{dy}{y^2 - 1} = kx \\, dx\\). Integrating both sides: \\(\\int \\frac{dy}{y^2 - 1} = \\int kx \\, dx\\) Using partial fractions for the left side, \\(\\frac{1}{y^2 - 1} = \\frac{1}{2} \\left( \\frac{1}{y-1} - \\frac{1}{y+1} \\right)\\). So, \\(\\frac{1}{2} \\int \\left( \\frac{1}{y-1} - \\frac{1}{y+1} \\right) dy = \\frac{1}{2} \\ln\\left|\\frac{y-1}{y+1}\\right|\\). The right side integrates to \\(\\frac{1}{2} kx^2 + C_1\\). Thus, \\(\\frac{1}{2} \\ln\\left|\\frac{y-1}{y+1}\\right| = \\frac{1}{2} kx^2 + C_1\\), which simplifies to \\(\\ln\\left|\\frac{y-1}{y+1}\\right| = kx^2 + C\\), where \\(C = 2C_1\\). Exponentiating both sides gives \\(\\left|\\frac{y-1}{y+1}\\right| = e^{kx^2 + C} = e^C e^{kx^2}\\). Let \\(A = \\pm e^C\\), then \\(\\frac{y-1}{y+1} = Ae^{kx^2}\\). We are given that the solution passes through \\((1, 2)\\). Substitute these values: \\(\\frac{2-1}{2+1} = A e^{k(1)^2}\\) \\(\\frac{1}{3} = A e^k\\) So, \\(A = \\frac{1}{3} e^{-k}\\). Substitute \\(A\\) back into the general solution: \\(\\frac{y-1}{y+1} = \\frac{1}{3} e^{-k} e^{kx^2} = \\frac{1}{3} e^{k(x^2-1)}\\). We are also given that the solution passes through \\((2, 3)\\). Substitute these values: \\(\\frac{3-1}{3+1} = \\frac{1}{3} e^{k(2^2-1)}\\) \\(\\frac{2}{4} = \\frac{1}{3} e^{k(3)}\\) \\(\\frac{1}{2} = \\frac{1}{3} e^{3k}\\) Multiply by 3: \\(\\frac{3}{2} = e^{3k}\\). Take the natural logarithm of both sides: \\(\\ln\\left(\\frac{3}{2}\\right) = 3k\\) Solve for \\(k\\): \\(k = \\frac{1}{3} \\ln\\left(\\frac{3}{2}\\right)\\).",
-          "explanation": "The given differential equation is separable: \\(\\frac{dy}{y^2 - 1} = kx \\, dx\\). Integrating both sides: \\(\\int \\frac{dy}{y^2 - 1} = \\int kx \\, dx\\) Using partial fractions for the left side, \\(\\frac{1}{y^2 - 1} = \\frac{1}{2} \\left( \\frac{1}{y-1} - \\frac{1}{y+1} \\right)\\). So, \\(\\frac{1}{2} \\int \\left( \\frac{1}{y-1} - \\frac{1}{y+1} \\right) dy = \\frac{1}{2} \\ln\\left|\\frac{y-1}{y+1}\\right|\\). The right side integrates to \\(\\frac{1}{2} kx^2 + C_1\\). Thus, \\(\\frac{1}{2} \\ln\\left|\\frac{y-1}{y+1}\\right| = \\frac{1}{2} kx^2 + C_1\\), which simplifies to \\(\\ln\\left|\\frac{y-1}{y+1}\\right| = kx^2 + C\\), where \\(C = 2C_1\\). Exponentiating both sides gives \\(\\left|\\frac{y-1}{y+1}\\right| = e^{kx^2 + C} = e^C e^{kx^2}\\). Let \\(A = \\pm e^C\\), then \\(\\frac{y-1}{y+1} = Ae^{kx^2}\\). We are given that the solution passes through \\((1, 2)\\). Substitute these values: \\(\\frac{2-1}{2+1} = A e^{k(1)^2}\\) \\(\\frac{1}{3} = A e^k\\) So, \\(A = \\frac{1}{3} e^{-k}\\). Substitute \\(A\\) back into the general solution: \\(\\frac{y-1}{y+1} = \\frac{1}{3} e^{-k} e^{kx^2} = \\frac{1}{3} e^{k(x^2-1)}\\). We are also given that the solution passes through \\((2, 3)\\). Substitute these values: \\(\\frac{3-1}{3+1} = \\frac{1}{3} e^{k(2^2-1)}\\) \\(\\frac{2}{4} = \\frac{1}{3} e^{k(3)}\\) \\(\\frac{1}{2} = \\frac{1}{3} e^{3k}\\) Multiply by 3: \\(\\frac{3}{2} = e^{3k}\\). Take the natural logarithm of both sides: \\(\\ln\\left(\\frac{3}{2}\\right) = 3k\\) Solve for \\(k\\): \\(k = \\frac{1}{3} \\ln\\left(\\frac{3}{2}\\right)\\)."
+          "correct": 0,
+          "answer": "Separable: \\(T(t) - T_m = (25 - T_m)e^{-kt}\\). At \\(t = 1\\), \\(15 - T_m = (25 - T_m)e^{-k}\\). At \\(t = 2\\), \\(9 - T_m = (25 - T_m)e^{-2k}\\). Squaring the first ratio gives \\((15 - T_m)^2 = (25 - T_m)(9 - T_m) \\implies 225 - 30T_m + T_m^2 = 225 - 34T_m + T_m^2 \\implies 4T_m = 0 \\implies T_m = 0^\\circ\\text{C}\\).",
+          "explanation": "Separable: \\(T(t) - T_m = (25 - T_m)e^{-kt}\\). At \\(t = 1\\), \\(15 - T_m = (25 - T_m)e^{-k}\\). At \\(t = 2\\), \\(9 - T_m = (25 - T_m)e^{-2k}\\). Squaring the first ratio gives \\((15 - T_m)^2 = (25 - T_m)(9 - T_m) \\implies 225 - 30T_m + T_m^2 = 225 - 34T_m + T_m^2 \\implies 4T_m = 0 \\implies T_m = 0^\\circ\\text{C}\\)."
         }
       ]
     },

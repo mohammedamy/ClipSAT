@@ -30,20 +30,20 @@
           }
         },
         {
-          "q": "Solve the first-order linear differential equation \\(\\frac{dy}{dx} + \\frac{2}{x}y = 4x\\) for \\(x > 0\\), given the initial condition \\(y(1) = 2\\).",
+          "q": "Using a midpoint Riemann sum with 4 subintervals on \\([0,4]\\), approximate \\(\\displaystyle\\int_{0}^{4} (2x^2+4x+5)\\,dx\\).",
           "difficulty": "Foundational",
           "question_type": "FRQ",
           "target": "Free-Response Questions (FRQs): Intermediate Multi-Step Application (8–14)",
-          "answer": "1. Identify \\(P(x) = \\frac{2}{x}\\) and \\(Q(x) = 4x\\). 2. Calculate the integrating factor \\(\\mu(x)\\): \\(\\mu(x) = \\exp\\left( \\int \\frac{2}{x}\\,dx \\right) = e^{2\\ln x} = e^{\\ln(x^2)} = x^2.\\) 3. Multiply through by \\(x^2\\): \\(x^2\\frac{dy}{dx} + 2x y = 4x^3 \\Rightarrow \\frac{d}{dx}[x^2 y] = 4x^3.\\) 4. Integrate both sides: \\(x^2 y = \\int 4x^3\\,dx = x^4 + C.\\) 5. Apply \\(y(1) = 2\\): \\((1)^2(2) = 1^4 + C \\Rightarrow 2 = 1 + C \\Rightarrow C = 1.\\) 6. Explicit solution: \\(y = \\frac{x^4 + 1}{x^2} = x^2 + \\frac{1}{x^2}.\\)",
-          "explanation": "1. Identify \\(P(x) = \\frac{2}{x}\\) and \\(Q(x) = 4x\\). 2. Calculate the integrating factor \\(\\mu(x)\\): \\(\\mu(x) = \\exp\\left( \\int \\frac{2}{x}\\,dx \\right) = e^{2\\ln x} = e^{\\ln(x^2)} = x^2.\\) 3. Multiply through by \\(x^2\\): \\(x^2\\frac{dy}{dx} + 2x y = 4x^3 \\Rightarrow \\frac{d}{dx}[x^2 y] = 4x^3.\\) 4. Integrate both sides: \\(x^2 y = \\int 4x^3\\,dx = x^4 + C.\\) 5. Apply \\(y(1) = 2\\): \\((1)^2(2) = 1^4 + C \\Rightarrow 2 = 1 + C \\Rightarrow C = 1.\\) 6. Explicit solution: \\(y = \\frac{x^4 + 1}{x^2} = x^2 + \\frac{1}{x^2}.\\)"
+          "answer": "94 — Midpoints at \\(\\Delta x=1\\) intervals give \\(1(\\frac{15}{2}+\\frac{31}{2}+\\frac{55}{2}+\\frac{87}{2}) = 94\\).",
+          "explanation": "94 — Midpoints at \\(\\Delta x=1\\) intervals give \\(1(\\frac{15}{2}+\\frac{31}{2}+\\frac{55}{2}+\\frac{87}{2}) = 94\\)."
         },
         {
-          "q": "Solve the second-order homogeneous linear differential equation \\(y'' - 5y' + 6y = 0\\) satisfying initial conditions \\(y(0) = 1\\) and \\(y'(0) = 3\\).",
+          "q": "Using the Trapezoidal Rule with 2 subintervals on \\([0,4]\\), approximate \\(\\displaystyle\\int_{0}^{4} (x^2-2x)\\,dx\\).",
           "difficulty": "Foundational",
           "question_type": "FRQ",
           "target": "Free-Response Questions (FRQs): Challenging & Cross-Lesson Synthesis (15–20)",
-          "answer": "1. Write the characteristic equation: \\(m^2 - 5m + 6 = 0 \\Rightarrow (m - 2)(m - 3) = 0 \\Rightarrow m_1 = 2, \\; m_2 = 3.\\) 2. General solution: \\(y(x) = A e^{2x} + B e^{3x}.\\) 3. Derivative: \\(y'(x) = 2A e^{2x} + 3B e^{3x}.\\) 4. Apply initial conditions: \\(y(0) = 1 \\Rightarrow A + B = 1\\). \\(y'(0) = 3 \\Rightarrow 2A + 3B = 3\\). Multiply first equation by 2: \\(2A + 2B = 2\\). Subtract from second: \\(B = 1\\). Then \\(A = 1 - 1 = 0\\). Particular Solution: \\(y(x) = e^{3x}.\\)",
-          "explanation": "1. Write the characteristic equation: \\(m^2 - 5m + 6 = 0 \\Rightarrow (m - 2)(m - 3) = 0 \\Rightarrow m_1 = 2, \\; m_2 = 3.\\) 2. General solution: \\(y(x) = A e^{2x} + B e^{3x}.\\) 3. Derivative: \\(y'(x) = 2A e^{2x} + 3B e^{3x}.\\) 4. Apply initial conditions: \\(y(0) = 1 \\Rightarrow A + B = 1\\). \\(y'(0) = 3 \\Rightarrow 2A + 3B = 3\\). Multiply first equation by 2: \\(2A + 2B = 2\\). Subtract from second: \\(B = 1\\). Then \\(A = 1 - 1 = 0\\). Particular Solution: \\(y(x) = e^{3x}.\\)"
+          "answer": "8 — \\(T=\\dfrac{\\Delta x}{2}\\left[f(x_0)+2f(x_1)+f(x_2)\\right] = \\dfrac{2}{2}\\left[0+2(0)+8\\right] = 8\\)",
+          "explanation": "8 — \\(T=\\dfrac{\\Delta x}{2}\\left[f(x_0)+2f(x_1)+f(x_2)\\right] = \\dfrac{2}{2}\\left[0+2(0)+8\\right] = 8\\)"
         },
         {
           "qtype": "MCQ",
@@ -875,19 +875,19 @@
           }
         },
         {
-          "q": "A ladder \\(10\\) m long leans against a wall; the base slides away at \\(1\\) m/s. How fast is the top sliding down when the base is \\(6\\) m from the wall?",
+          "q": "Using a midpoint Riemann sum with 2 subintervals on \\([0,6]\\), approximate \\(\\displaystyle\\int_{0}^{6} (-2x^2+x)\\,dx\\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Free-Response Questions (FRQs): Challenging & Cross-Lesson Synthesis (15–20)",
           "choices": [
-            "\\(\\frac{3}{4}\\)",
-            "\\(-\\frac{3}{8}\\)",
-            "\\(-\\frac{3}{4}\\)",
-            "\\(-\\frac{3}{2}\\)"
+            "-117",
+            "-45",
+            "-112",
+            "-243"
           ],
-          "correct": 2,
-          "answer": "\\(x^2+y^2=10^2\\). At \\(x=6\\): \\(y=\\sqrt{10^2-6^2}=8\\). Differentiating: \\(2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=0\\Rightarrow\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}=-\\frac{3}{4}\\) m/s.",
-          "explanation": "\\(x^2+y^2=10^2\\). At \\(x=6\\): \\(y=\\sqrt{10^2-6^2}=8\\). Differentiating: \\(2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=0\\Rightarrow\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}=-\\frac{3}{4}\\) m/s.",
+          "correct": 0,
+          "answer": "Midpoints at \\(\\Delta x=3\\) intervals give \\(3(-3-36) = -117\\).",
+          "explanation": "Midpoints at \\(\\Delta x=3\\) intervals give \\(3(-3-36) = -117\\).",
           "cross_lesson": "8.02 Volumes by the Disc and Washer Methods"
         },
         {

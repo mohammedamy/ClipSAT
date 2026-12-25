@@ -239,34 +239,13 @@
           "explanation": "\\(A=\\frac{1}{2}\\int_0^{\\pi}16\\sin^2\\theta\\,d\\theta=8\\int_0^{\\pi}\\frac{1-\\cos2\\theta}{2}\\,d\\theta=4\\left[\\theta-\\frac{\\sin2\\theta}{2}\\right]_0^{\\pi}=4\\pi\\). This matches \\(\\pi r^2\\) for a circle of radius \\(2\\) (since \\(r=4\\sin\\theta\\) traces a circle of radius \\(2\\) centered at \\((0,2)\\)): \\(\\pi(2)^2=4\\pi\\) ✓."
         },
         {
-          "q": "In autonomous rover motion BC analysis #206, a twice-differentiable function \\(f\\) satisfies the exact table values above on \\([0, 2]\\).",
+          "q": "Using exact symbolic methods, Find the slope \\(\\dfrac{dy}{dx}\\) of the line tangent to the polar limaçon \\(r(\\theta) = 7 + 2\\cos\\theta\\) at \\(\\theta = \\dfrac{\\pi}{2}\\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Comparing polar area to rectangular area (conceptual)",
           "cross_lesson": "1.02 Partial Fractions and Improper Integrals",
-          "answer": "(a) \\([xf(x)]_0^2 - \\int_0^2 f = 2(5) - 5 = 5\\). (b) \\(\\lim_{b\\to\\infty}\\left[-\\frac{1}{3x^{3}}\\right]_1^b = \\frac{1}{3}\\). (c) Setting \\(x = 0\\) yields \\(3A = 6 \\implies A = 2\\). (d) \\(f(2) + 2f'(2) = 5 + 2(4) = 13\\).",
-          "explanation": "(a) \\([xf(x)]_0^2 - \\int_0^2 f = 2(5) - 5 = 5\\). (b) \\(\\lim_{b\\to\\infty}\\left[-\\frac{1}{3x^{3}}\\right]_1^b = \\frac{1}{3}\\). (c) Setting \\(x = 0\\) yields \\(3A = 6 \\implies A = 2\\). (d) \\(f(2) + 2f'(2) = 5 + 2(4) = 13\\).",
-          "figure": {
-            "type": "table",
-            "headers": [
-              "Quantity",
-              "\\(f(0)\\)",
-              "\\(f(2)\\)",
-              "\\(f'(2)\\)",
-              "\\(\\int_0^2 f(x)\\,dx\\)"
-            ],
-            "rows": [
-              [
-                "Value",
-                "3",
-                "5",
-                "4",
-                "5"
-              ]
-            ],
-            "orientation": "horizontal",
-            "caption": "Boundary conditions & integral table on [0, 2] (Model #206)"
-          }
+          "answer": "\\(\\frac{2}{7}\\) — Since \\(x = r\\cos\\theta\\) and \\(y = r\\sin\\theta\\), at \\(\\theta = \\pi/2\\) we have \\(r = 7, r' = -2\\), so \\(\\frac{dy}{dx} = \\frac{r'\\sin(\\pi/2) + r\\cos(\\pi/2)}{r'\\cos(\\pi/2) - r\\sin(\\pi/2)} = \\frac{-2}{-7} = \\frac{2}{7}\\).",
+          "explanation": "\\(\\frac{2}{7}\\) — Since \\(x = r\\cos\\theta\\) and \\(y = r\\sin\\theta\\), at \\(\\theta = \\pi/2\\) we have \\(r = 7, r' = -2\\), so \\(\\frac{dy}{dx} = \\frac{r'\\sin(\\pi/2) + r\\cos(\\pi/2)}{r'\\cos(\\pi/2) - r\\sin(\\pi/2)} = \\frac{-2}{-7} = \\frac{2}{7}\\)."
         },
         {
           "q": "A student claims the area between \\(r=1\\) and \\(r=2\\) (an annulus, full circle) is simply \\(\\frac{1}{2}\\int_0^{2\\pi}(2-1)^2\\,d\\theta\\). Explain the error and give the correct setup.",
@@ -278,13 +257,13 @@
           "explanation": "The error is subtracting the radii before squaring — the correct polar formula requires subtracting the SQUARED radii, not squaring the difference of radii. Correct setup: \\(A=\\frac{1}{2}\\int_0^{2\\pi}\\left(2^2-1^2\\right)d\\theta=\\frac{1}{2}\\int_0^{2\\pi}3\\,d\\theta=3\\pi\\) (matching \\(\\pi(2^2-1^2)=3\\pi\\) from the standard annulus-area formula)."
         },
         {
-          "q": "Level 1 · FoundationsConvert the Cartesian equation \\(x^2 + y^2 = 6y\\) into polar form, and identify the resulting geometric shape.",
+          "q": "Consider the stated mathematical configuration: Find the slope \\(\\dfrac{dy}{dx}\\) of the line tangent to the polar limaçon \\(r(\\theta) = 4 + 2\\cos\\theta\\) at \\(\\theta = \\dfrac{\\pi}{2}\\).",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Area of a full rose curve",
           "cross_lesson": "3.01 Parametric Equations",
-          "answer": "Substitute \\(x^2 + y^2 = r^2\\) and \\(y = r\\sin\\theta\\): \\(r^2 = 6r\\sin\\theta \\Rightarrow \\mathbf{r = 6\\sin\\theta}.\\) In Cartesian coordinates, \\(x^2 + (y^2 - 6y + 9) = 9 \\Rightarrow x^2 + (y - 3)^2 = 3^2\\), which is a circle with radius 3 centered at \\((0, 3)\\).",
-          "explanation": "Substitute \\(x^2 + y^2 = r^2\\) and \\(y = r\\sin\\theta\\): \\(r^2 = 6r\\sin\\theta \\Rightarrow \\mathbf{r = 6\\sin\\theta}.\\) In Cartesian coordinates, \\(x^2 + (y^2 - 6y + 9) = 9 \\Rightarrow x^2 + (y - 3)^2 = 3^2\\), which is a circle with radius 3 centered at \\((0, 3)\\)."
+          "answer": "\\(\\frac{1}{2}\\) — Since \\(x = r\\cos\\theta\\) and \\(y = r\\sin\\theta\\), at \\(\\theta = \\pi/2\\) we have \\(r = 4, r' = -2\\), so \\(\\frac{dy}{dx} = \\frac{r'\\sin(\\pi/2) + r\\cos(\\pi/2)}{r'\\cos(\\pi/2) - r\\sin(\\pi/2)} = \\frac{-2}{-4} = \\frac{1}{2}\\).",
+          "explanation": "\\(\\frac{1}{2}\\) — Since \\(x = r\\cos\\theta\\) and \\(y = r\\sin\\theta\\), at \\(\\theta = \\pi/2\\) we have \\(r = 4, r' = -2\\), so \\(\\frac{dy}{dx} = \\frac{r'\\sin(\\pi/2) + r\\cos(\\pi/2)}{r'\\cos(\\pi/2) - r\\sin(\\pi/2)} = \\frac{-2}{-4} = \\frac{1}{2}\\)."
         },
         {
           "qtype": "MCQ",
@@ -446,34 +425,34 @@
           }
         },
         {
-          "q": "Polar area between two curves \\(r_1(\\theta)\\leq r_2(\\theta)\\):",
+          "q": "Examine the relationship below: Let \\(R\\) be the polar sector region satisfying \\(3 \\le r \\le 7\\) and \\(0 \\le \\theta \\le \\dfrac{\\pi}{3}\\). If the area of \\(R\\) is \\(A\\), compute \\(\\dfrac{A}{\\pi}\\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Area of a full rose curve",
           "choices": [
-            "\\(\\frac{1}{2}\\int(r_2^2-r_1^2)d\\theta\\)",
-            "\\(\\frac{1}{2}\\int(r_2-r_1)^2d\\theta\\)",
-            "\\(\\int(r_2-r_1)d\\theta\\)",
-            "\\(\\pi(r_2^2-r_1^2)\\)"
+            "\\(\\frac{20}{3}\\)",
+            "\\(-\\frac{20}{3}\\)",
+            "\\(\\frac{40}{3}\\)",
+            "\\(\\frac{22}{3}\\)"
           ],
           "correct": 0,
-          "answer": "\\(A=\\frac{1}{2}\\int(r_2^2-r_1^2)d\\theta\\).",
-          "explanation": "\\(A=\\frac{1}{2}\\int(r_2^2-r_1^2)d\\theta\\)."
+          "answer": "\\(A = \\frac{1}{2}\\int_0^{\\pi/3} (7^2 - 3^2)\\,d\\theta = \\frac{40}{2}\\cdot \\frac{\\pi}{3}\\), so \\(A/\\pi = \\frac{20}{3}\\).",
+          "explanation": "\\(A = \\frac{1}{2}\\int_0^{\\pi/3} (7^2 - 3^2)\\,d\\theta = \\frac{40}{2}\\cdot \\frac{\\pi}{3}\\), so \\(A/\\pi = \\frac{20}{3}\\)."
         },
         {
-          "q": "Consider a region in the first quadrant bounded by the curve \\(y = 9 - x^2\\), the x-axis, and the y-axis. A rectangle is inscribed within this region such that one vertex is at the origin, two sides lie along the x and y axes, and the fourth vertex lies on the curve \\(y = 9 - x^2\\). If the area of this inscribed rectangle is maximized, determine the value of the definite integral that represents the volume of a solid formed by revolving the region bounded by the curve \\(y = 9 - x^2\\), the x-axis, and the y-axis about the y-axis.",
+          "q": "Solve the following problem in exact form: Let \\(R\\) be the polar sector region satisfying \\(3 \\le r \\le 4\\) and \\(0 \\le \\theta \\le \\dfrac{\\pi}{3}\\). If the area of \\(R\\) is \\(A\\), compute \\(\\dfrac{A}{\\pi}\\).",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Area inside a limaçon",
           "choices": [
-            "\\(\\frac{81\\pi}{2}\\)",
-            "\\(81\\pi\\)",
-            "\\(162\\pi\\)",
-            "\\(\\frac{243\\pi}{2}\\)"
+            "\\(-\\frac{7}{6}\\)",
+            "\\(\\frac{7}{6}\\)",
+            "\\(\\frac{7}{3}\\)",
+            "\\(\\frac{4}{3}\\)"
           ],
-          "correct": 0,
-          "answer": "Let the vertex of the inscribed rectangle on the curve be \\((x, y)\\). Since the vertex is on \\(y = 9 - x^2\\), and the rectangle is in the first quadrant, \\(x \\geq 0\\) and \\(y \\geq 0\\). The dimensions of the rectangle are \\(x\\) and \\(y\\). The area of the rectangle is \\(A = xy\\). Substituting \\(y = 9 - x^2\\), we get \\(A(x) = x(9 - x^2) = 9x - x^3\\) for $0 \\leq x \\leq 3\\(. To maximize the area, we find the derivative of \\)A(x)\\( with respect to \\)x\\( and set it to zero: \\)A'(x) = 9 - 3x^2\\( Setting \\)A'(x) = 0\\( gives \\)9 - 3x^2 = 0\\(, so \\)x^2 = 3\\(. Since \\)x \\geq 0\\(, \\)x = \\sqrt{3}\\(. The corresponding \\)y\\( value is \\)y = 9 - (\\sqrt{3})^2 = 9 - 3 = 6\\(. This confirms that the maximum area occurs when the vertex is at \\)(\\sqrt{3}, 6)\\(. The problem asks for the volume of the solid formed by revolving the region bounded by \\)y = 9 - x^2\\(, the x-axis, and the y-axis about the y-axis. This region is defined for \\)0 \\leq y \\leq 9\\( and \\)0 \\leq x \\leq \\sqrt{9-y}\\(. We use the disk method by integrating with respect to \\)y\\(: \\)V = \\int_{0}^{9} \\pi x^2 \\, dy\\( Since \\)y = 9 - x^2\\(, we have \\)x^2 = 9 - y\\(. So, \\)V = \\int_{0}^{9} \\pi (9 - y) \\, dy\\(. Now, we evaluate the integral: \\)V = \\pi \\left[ 9y - \\frac{y^2}{2} \\right]_{0}^{9}\\( \\)V = \\pi \\left( (9(9) - \\frac{9^2}{2}) - (9(0) - \\frac{0^2}{2}) \\right)\\( \\)V = \\pi \\left( 81 - \\frac{81}{2} \\right)\\( \\)V = \\pi \\left( \\frac{162 - 81}{2} \\right)\\( \\)V = \\frac{81\\pi}{2}$.",
-          "explanation": "Let the vertex of the inscribed rectangle on the curve be \\((x, y)\\). Since the vertex is on \\(y = 9 - x^2\\), and the rectangle is in the first quadrant, \\(x \\geq 0\\) and \\(y \\geq 0\\). The dimensions of the rectangle are \\(x\\) and \\(y\\). The area of the rectangle is \\(A = xy\\). Substituting \\(y = 9 - x^2\\), we get \\(A(x) = x(9 - x^2) = 9x - x^3\\) for $0 \\leq x \\leq 3\\(. To maximize the area, we find the derivative of \\)A(x)\\( with respect to \\)x\\( and set it to zero: \\)A'(x) = 9 - 3x^2\\( Setting \\)A'(x) = 0\\( gives \\)9 - 3x^2 = 0\\(, so \\)x^2 = 3\\(. Since \\)x \\geq 0\\(, \\)x = \\sqrt{3}\\(. The corresponding \\)y\\( value is \\)y = 9 - (\\sqrt{3})^2 = 9 - 3 = 6\\(. This confirms that the maximum area occurs when the vertex is at \\)(\\sqrt{3}, 6)\\(. The problem asks for the volume of the solid formed by revolving the region bounded by \\)y = 9 - x^2\\(, the x-axis, and the y-axis about the y-axis. This region is defined for \\)0 \\leq y \\leq 9\\( and \\)0 \\leq x \\leq \\sqrt{9-y}\\(. We use the disk method by integrating with respect to \\)y\\(: \\)V = \\int_{0}^{9} \\pi x^2 \\, dy\\( Since \\)y = 9 - x^2\\(, we have \\)x^2 = 9 - y\\(. So, \\)V = \\int_{0}^{9} \\pi (9 - y) \\, dy\\(. Now, we evaluate the integral: \\)V = \\pi \\left[ 9y - \\frac{y^2}{2} \\right]_{0}^{9}\\( \\)V = \\pi \\left( (9(9) - \\frac{9^2}{2}) - (9(0) - \\frac{0^2}{2}) \\right)\\( \\)V = \\pi \\left( 81 - \\frac{81}{2} \\right)\\( \\)V = \\pi \\left( \\frac{162 - 81}{2} \\right)\\( \\)V = \\frac{81\\pi}{2}$."
+          "correct": 1,
+          "answer": "\\(A = \\frac{1}{2}\\int_0^{\\pi/3} (4^2 - 3^2)\\,d\\theta = \\frac{7}{2}\\cdot \\frac{\\pi}{3}\\), so \\(A/\\pi = \\frac{7}{6}\\).",
+          "explanation": "\\(A = \\frac{1}{2}\\int_0^{\\pi/3} (4^2 - 3^2)\\,d\\theta = \\frac{7}{2}\\cdot \\frac{\\pi}{3}\\), so \\(A/\\pi = \\frac{7}{6}\\)."
         },
         {
           "qtype": "MCQ",

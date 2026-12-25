@@ -593,22 +593,22 @@
           "explanation": "By the Fundamental Theorem of Calculus, \\(f'(x) = 20x^2 + 24\\), giving \\(f'(12) = 2904\\)."
         },
         {
-          "q": "Level 1 · FoundationsFind all values of \\(c\\) in the open interval \\((-1, 2)\\) that satisfy the Mean Value Theorem for \\(f(x) = x^3 - 2x^2 + 1\\).",
+          "q": "Error function \\(\\text{erf}(x)=\\frac{2}{\\sqrt{\\pi}}\\int_0^xe^{-t^2}dt\\). Then \\(\\frac{d}{dx}[\\text{erf}(x)]=\\)",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "Comparison test for improper integrals",
           "cross_lesson": "6.02 Optimization and Curve Sketching",
-          "answer": "1. Check hypotheses: \\(f(x)\\) is a polynomial, continuous on \\([-1, 2]\\) and differentiable on \\((-1, 2)\\). 2. Calculate the average rate of change on \\([-1, 2]\\): \\(f(-1) = (-1)^3 - 2(-1)^2 + 1 = -1 - 2 + 1 = -2\\) \\(f(2) = 2^3 - 2(2)^2 + 1 = 8 - 8 + 1 = 1\\) \\(\\frac{f(2) - f(-1)}{2 - (-1)} = \\frac{1 - (-2)}{3} = \\frac{3}{3} = 1\\) 3. Set \\(f'(c) = 1\\): \\(f'(x) = 3x^2 - 4x \\Rightarrow 3c^2 - 4c = 1 \\Rightarrow 3c^2 - 4c - 1 = 0\\) Apply the quadratic formula: \\(c = \\frac{4 \\pm \\sqrt{(-4)^2 - 4(3)(-1)}}{2(3)} = \\frac{4 \\pm \\sqrt{16 + 12}}{6} = \\frac{4 \\pm \\sqrt{28}}{6} = \\frac{2 \\pm \\sqrt{7}}{3}\\) Evaluating approximations: \\(\\frac{2 + 2.646}{3} \\approx 1.549 \\in (-1, 2)\\) and \\(\\frac{2 - 2.646}{3} \\approx -0.215 \\in (-1, 2)\\). Both values lie strictly inside \\((-1, 2)\\): \\(\\mathbf{c = \\frac{2 - \\sqrt{7}}{3}} \\quad \\mathrm{and} \\quad \\mathbf{c = \\frac{2 + \\sqrt{7}}{3}}.\\)",
-          "explanation": "1. Check hypotheses: \\(f(x)\\) is a polynomial, continuous on \\([-1, 2]\\) and differentiable on \\((-1, 2)\\). 2. Calculate the average rate of change on \\([-1, 2]\\): \\(f(-1) = (-1)^3 - 2(-1)^2 + 1 = -1 - 2 + 1 = -2\\) \\(f(2) = 2^3 - 2(2)^2 + 1 = 8 - 8 + 1 = 1\\) \\(\\frac{f(2) - f(-1)}{2 - (-1)} = \\frac{1 - (-2)}{3} = \\frac{3}{3} = 1\\) 3. Set \\(f'(c) = 1\\): \\(f'(x) = 3x^2 - 4x \\Rightarrow 3c^2 - 4c = 1 \\Rightarrow 3c^2 - 4c - 1 = 0\\) Apply the quadratic formula: \\(c = \\frac{4 \\pm \\sqrt{(-4)^2 - 4(3)(-1)}}{2(3)} = \\frac{4 \\pm \\sqrt{16 + 12}}{6} = \\frac{4 \\pm \\sqrt{28}}{6} = \\frac{2 \\pm \\sqrt{7}}{3}\\) Evaluating approximations: \\(\\frac{2 + 2.646}{3} \\approx 1.549 \\in (-1, 2)\\) and \\(\\frac{2 - 2.646}{3} \\approx -0.215 \\in (-1, 2)\\). Both values lie strictly inside \\((-1, 2)\\): \\(\\mathbf{c = \\frac{2 - \\sqrt{7}}{3}} \\quad \\mathrm{and} \\quad \\mathbf{c = \\frac{2 + \\sqrt{7}}{3}}.\\)"
+          "answer": "\\(\\frac{2}{\\sqrt{\\pi}}e^{-x^2}\\) — FTC1: derivative of \\(\\text{erf}(x)=\\frac{2}{\\sqrt{\\pi}}e^{-x^2}\\).",
+          "explanation": "\\(\\frac{2}{\\sqrt{\\pi}}e^{-x^2}\\) — FTC1: derivative of \\(\\text{erf}(x)=\\frac{2}{\\sqrt{\\pi}}e^{-x^2}\\)."
         },
         {
-          "q": "A random variable \\(X\\) has distribution \\(\\mathrm{Po}(\\lambda)\\). A single observation of \\(X\\) is taken to test \\(H_0: \\lambda = 6\\) against \\(H_1: \\lambda < 6\\) at the 5% level. (a) Find the critical region. (b) State the actual significance level. (c) Find the probability of a Type II error if the true value of \\(\\lambda\\) is 3.",
+          "q": "\\(\\iint_D xe^{x^2+y^2}\\,dA\\) over \\([-1,1]\\times[0,1]\\) equals 0 because:",
           "difficulty": "Challenging",
           "question_type": "FRQ",
           "target": "A capstone arc-length application",
           "cross_lesson": "7.01 Integration by Substitution",
-          "answer": "(a) Under \\(H_0\\), \\(X \\sim \\mathrm{Po}(6)\\). Calculate cumulative probabilities: \\(P(X = 0) = e^{-6} \\approx 0.00248\\) \\(P(X \\leq 1) = e^{-6}(1 + 6) = 7e^{-6} \\approx 0.01735\\) \\(P(X \\leq 2) = e^{-6}(1 + 6 + 18) = 25e^{-6} \\approx 0.06197\\) Since \\(P(X \\leq 1) 0.05\\), the critical region is \\(X \\leq 1\\) (i.e. \\(X = 0\\) or \\(1\\)). (b) Actual significance level = \\(P(X \\leq 1 \\mid \\lambda = 6) = 7e^{-6} \\approx 0.0174\\) (or 1.74%). (c) Type II error occurs when we fail to reject \\(H_0\\) when \\(\\lambda = 3\\). We fail to reject when \\(X \\geq 2\\): \\(P(X \\geq 2 \\mid \\lambda = 3) = 1 - P(X \\leq 1 \\mid \\lambda = 3) = 1 - e^{-3}(1 + 3) = 1 - 4e^{-3} \\approx 1 - 0.1991 = 0.801\\mathrm{\\ (3\\ s.f.)}\\)",
-          "explanation": "(a) Under \\(H_0\\), \\(X \\sim \\mathrm{Po}(6)\\). Calculate cumulative probabilities: \\(P(X = 0) = e^{-6} \\approx 0.00248\\) \\(P(X \\leq 1) = e^{-6}(1 + 6) = 7e^{-6} \\approx 0.01735\\) \\(P(X \\leq 2) = e^{-6}(1 + 6 + 18) = 25e^{-6} \\approx 0.06197\\) Since \\(P(X \\leq 1) 0.05\\), the critical region is \\(X \\leq 1\\) (i.e. \\(X = 0\\) or \\(1\\)). (b) Actual significance level = \\(P(X \\leq 1 \\mid \\lambda = 6) = 7e^{-6} \\approx 0.0174\\) (or 1.74%). (c) Type II error occurs when we fail to reject \\(H_0\\) when \\(\\lambda = 3\\). We fail to reject when \\(X \\geq 2\\): \\(P(X \\geq 2 \\mid \\lambda = 3) = 1 - P(X \\leq 1 \\mid \\lambda = 3) = 1 - e^{-3}(1 + 3) = 1 - 4e^{-3} \\approx 1 - 0.1991 = 0.801\\mathrm{\\ (3\\ s.f.)}\\)"
+          "answer": "odd symmetry in \\(x\\) over symmetric interval — \\(xe^{x^2+y^2}\\) is odd in \\(x\\) on \\([-1,1]\\): integral vanishes.",
+          "explanation": "odd symmetry in \\(x\\) over symmetric interval — \\(xe^{x^2+y^2}\\) is odd in \\(x\\) on \\([-1,1]\\): integral vanishes."
         }
       ]
     },
@@ -631,19 +631,19 @@
           "explanation": "Comparison: dominated convergent integral converges."
         },
         {
-          "q": "If \\(f'(x)=(x-3)\\), on which interval is \\(f\\) increasing?",
+          "q": "\\(\\int_0^\\pi\\int_0^{\\sin\\theta}r\\,dr\\,d\\theta=\\)",
           "difficulty": "Foundational",
           "question_type": "MCQ",
           "target": "Improper integrals",
           "choices": [
-            "\\((3,\\infty)\\)",
-            "\\{3\\}",
-            "\\((-\\infty,\\infty)\\)",
-            "\\((-\\infty,3)\\)"
+            "\\(\\pi/4\\)",
+            "\\(\\pi/2\\)",
+            "\\(\\pi\\)",
+            "\\(1\\)"
           ],
           "correct": 0,
-          "answer": "Applying Application of Derivatives principles, \\(f'(x)>0\\) when \\(x-3>0\\), i.e. \\(x>3\\). Therefore, the verified correct option is \\((3,\\infty)\\).",
-          "explanation": "Applying Application of Derivatives principles, \\(f'(x)>0\\) when \\(x-3>0\\), i.e. \\(x>3\\). Therefore, the verified correct option is \\((3,\\infty)\\)."
+          "answer": "\\(\\int_0^\\pi\\sin^2\\theta/2\\,d\\theta=\\pi/4\\).",
+          "explanation": "\\(\\int_0^\\pi\\sin^2\\theta/2\\,d\\theta=\\pi/4\\)."
         },
         {
           "q": "Polar area inside \\(r=1+\\cos\\theta\\) and outside \\(r=1\\):",
@@ -741,19 +741,19 @@
       "heading": "Part V — Multiple-Choice Questions (MCQs): Intermediate Exam Application (29–37)",
       "questions": [
         {
-          "q": "Arc length of \\(r=2\\cos\\theta\\) (full circle, \\(0\\leq\\theta\\leq\\pi\\)):",
+          "q": "Using the polar trick: \\(\\left(\\int_{-\\infty}^\\infty e^{-x^2}dx\\right)^2=\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta=\\)",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Comparison test for improper integrals",
           "choices": [
-            "\\(\\pi\\)",
-            "\\(4\\)",
             "\\(\\pi/2\\)",
+            "\\(\\sqrt{\\pi}\\)",
+            "\\(\\pi\\)",
             "\\(2\\pi\\)"
           ],
-          "correct": 3,
-          "answer": "Circle radius 1 (centered at \\((1,0)\\)), circumference \\(=2\\pi\\).",
-          "explanation": "Circle radius 1 (centered at \\((1,0)\\)), circumference \\(=2\\pi\\)."
+          "correct": 2,
+          "answer": "\\(=2\\pi\\cdot1/2=\\pi\\Rightarrow\\int e^{-x^2}dx=\\sqrt{\\pi}\\).",
+          "explanation": "\\(=2\\pi\\cdot1/2=\\pi\\Rightarrow\\int e^{-x^2}dx=\\sqrt{\\pi}\\)."
         },
         {
           "q": "For the catenary \\(y=a\\cosh(x/a)\\), the arc length from \\(-L\\) to \\(L\\) is:",
@@ -861,19 +861,19 @@
           "explanation": "\\(L=\\int_0^1\\sqrt{1+1}dt=\\sqrt{2}\\)."
         },
         {
-          "q": "Probability: \\(f(x,y)=6xy\\) on \\(0\\leq x\\leq1,0\\leq y\\leq\\sqrt{1-x^2}\\) (quarter circle). \\(P(X+Y\\leq1)=\\)",
+          "q": "\\(\\int\\frac{dx}{\\sqrt{x^2+1}}=\\)",
           "difficulty": "Intermediate",
           "question_type": "MCQ",
           "target": "Visualizing an improper integral as a limiting area",
           "choices": [
-            "\\(\\frac{3}{4}\\)",
-            "\\(\\frac{1}{2}\\)",
-            "\\(\\frac{1}{4}\\)",
-            "\\(\\frac{2}{3}\\)"
+            "\\(\\sqrt{x^2+1}+C\\)",
+            "\\(\\arctan x+C\\)",
+            "\\(\\text{arcsinh}(x)+C=\\ln(x+\\sqrt{x^2+1})+C\\)",
+            "\\(x/\\sqrt{x^2+1}+C\\)"
           ],
           "correct": 2,
-          "answer": "Integrating over the triangle \\(x\\geq 0, y\\geq 0, x+y\\leq 1\\) gives \\(\\int_0^1 \\int_0^{1-x} 6xy\\,dy\\,dx = 3\\int_0^1 x(1-x)^2\\,dx = 3\\left(\\frac{1}{2}-\\frac{2}{3}+\\frac{1}{4}\\right) = \\frac{1}{4}\\).",
-          "explanation": "Integrating over the triangle \\(x\\geq 0, y\\geq 0, x+y\\leq 1\\) gives \\(\\int_0^1 \\int_0^{1-x} 6xy\\,dy\\,dx = 3\\int_0^1 x(1-x)^2\\,dx = 3\\left(\\frac{1}{2}-\\frac{2}{3}+\\frac{1}{4}\\right) = \\frac{1}{4}\\)."
+          "answer": "Applying Transcendental Functions principles, Standard: \\(\\text{arcsinh}(x)+C\\). Therefore, the verified correct option is \\(\\text{arcsinh}(x)+C=\\ln(x+\\sqrt{x^2+1})+C\\).",
+          "explanation": "Applying Transcendental Functions principles, Standard: \\(\\text{arcsinh}(x)+C\\). Therefore, the verified correct option is \\(\\text{arcsinh}(x)+C=\\ln(x+\\sqrt{x^2+1})+C\\)."
         }
       ]
     },
@@ -897,67 +897,67 @@
           "cross_lesson": "6.01 Related Rates"
         },
         {
-          "q": "A ladder \\(10\\) m long leans against a wall; the base slides away at \\(1\\) m/s. How fast is the top sliding down when the base is \\(6\\) m from the wall?",
+          "q": "\\(\\int_0^\\infty e^{-ax^2}dx=\\) for \\(a>0\\):",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Comparison test for improper integrals",
           "choices": [
-            "\\(\\frac{3}{4}\\)",
-            "\\(-\\frac{3}{8}\\)",
-            "\\(-\\frac{3}{4}\\)",
-            "\\(-\\frac{3}{2}\\)"
+            "\\(\\sqrt{\\pi/a}\\)",
+            "\\(\\pi/a\\)",
+            "\\(\\sqrt{\\pi/a}/2\\)",
+            "\\(1/a\\)"
           ],
           "correct": 2,
-          "answer": "\\(x^2+y^2=10^2\\). At \\(x=6\\): \\(y=\\sqrt{10^2-6^2}=8\\). Differentiating: \\(2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=0\\Rightarrow\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}=-\\frac{3}{4}\\) m/s.",
-          "explanation": "\\(x^2+y^2=10^2\\). At \\(x=6\\): \\(y=\\sqrt{10^2-6^2}=8\\). Differentiating: \\(2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=0\\Rightarrow\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}=-\\frac{3}{4}\\) m/s.",
+          "answer": "Applying Transcendental Functions principles, \\(=\\frac{1}{2}\\sqrt{\\pi/a}\\). Therefore, the verified correct option is \\(\\sqrt{\\pi/a}/2\\).",
+          "explanation": "Applying Transcendental Functions principles, \\(=\\frac{1}{2}\\sqrt{\\pi/a}\\). Therefore, the verified correct option is \\(\\sqrt{\\pi/a}/2\\).",
           "cross_lesson": "6.02 Optimization and Curve Sketching"
         },
         {
-          "q": "Evaluate \\(\\iiint_B (x^2+y^2+z^2)\\,dV\\) where \\(B\\) is the ball \\(x^{2} + y^{2} + z^{2} \\leq 1\\).",
+          "q": "Evaluate \\( \\int\\limits_{0}^{\\ln{\\left(5 \\right)}} \\sinh{\\left(x \\right)}\\, dx \\).",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "A capstone arc-length application",
           "choices": [
-            "\\(\\frac{4 \\pi}{5}\\)",
-            "\\(\\frac{4 \\pi}{3}\\)",
-            "\\(\\frac{2 \\pi}{5}\\)",
-            "\\(\\frac{8 \\pi}{5}\\)"
+            "\\( \\frac{13}{5} \\)",
+            "\\( \\frac{8}{5} \\)",
+            "\\( \\frac{16}{5} \\)",
+            "\\( \\frac{5}{2} \\)"
           ],
-          "correct": 0,
-          "answer": "In spherical coordinates the integrand is \\(\\rho^2\\), so \\(\\int_0^{2\\pi}\\int_0^{\\pi}\\int_0^{1}\\rho^4\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta=\\frac{4 \\pi}{5}\\).",
-          "explanation": "In spherical coordinates the integrand is \\(\\rho^2\\), so \\(\\int_0^{2\\pi}\\int_0^{\\pi}\\int_0^{1}\\rho^4\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta=\\frac{4 \\pi}{5}\\).",
+          "correct": 1,
+          "answer": "\\( \\tfrac{d}{dx}\\tanh x=\\operatorname{sech}^2x \\) for the derivative. Use \\( \\cosh u=\\tfrac{e^u+e^{-u}}{2} \\), \\( \\sinh u=\\tfrac{e^u-e^{-u}}{2} \\) with \\( e^{\\ln 5}=5 \\): the value is \\( \\frac{8}{5} \\).",
+          "explanation": "\\( \\tfrac{d}{dx}\\tanh x=\\operatorname{sech}^2x \\) for the derivative. Use \\( \\cosh u=\\tfrac{e^u+e^{-u}}{2} \\), \\( \\sinh u=\\tfrac{e^u-e^{-u}}{2} \\) with \\( e^{\\ln 5}=5 \\): the value is \\( \\frac{8}{5} \\).",
           "cross_lesson": "7.01 Integration by Substitution"
         },
         {
-          "q": "Variation of parameters for \\(y''+y=\\sec x\\): general solution involves \\(\\ln|\\sec x+\\tan x|\\). This appears because the particular integral of \\(\\int\\sin x\\sec x\\,dx=\\)",
+          "q": "The Gaussian integral \\(\\int_{-\\infty}^\\infty e^{-x^2}dx=\\)",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Arc length",
           "choices": [
-            "\\(\\tan x\\)",
-            "\\(\\ln|\\cos x|\\)",
-            "\\(-\\ln|\\cos x|\\)",
-            "\\(-\\cos x\\)"
+            "\\(\\sqrt{\\pi}\\)",
+            "\\(e\\)",
+            "\\(\\pi\\)",
+            "\\(1\\)"
           ],
-          "correct": 2,
-          "answer": "Applying Differential Equations principles, \\(\\int\\tan x\\,dx=-\\ln|\\cos x|\\). Therefore, the verified correct option is \\(-\\ln|\\cos x|\\).",
-          "explanation": "Applying Differential Equations principles, \\(\\int\\tan x\\,dx=-\\ln|\\cos x|\\). Therefore, the verified correct option is \\(-\\ln|\\cos x|\\).",
+          "correct": 0,
+          "answer": "Applying Transcendental Functions principles, Polar: \\(\\sqrt{\\pi}\\). Therefore, the verified correct option is \\(\\sqrt{\\pi}\\).",
+          "explanation": "Applying Transcendental Functions principles, Polar: \\(\\sqrt{\\pi}\\). Therefore, the verified correct option is \\(\\sqrt{\\pi}\\).",
           "cross_lesson": "7.02 Integration by Parts"
         },
         {
-          "q": "The Jacobian of the transformation \\(x=r\\cosh u, y=r\\sinh u\\) is \\(r\\) times:",
+          "q": "Volume of cone \\(z=\\sqrt{x^2+y^2}\\), \\(z\\le1\\) in cylindrical:",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "Improper integrals",
           "choices": [
-            "\\(\\cosh^2u-\\sinh^2u=1\\)",
-            "\\(\\cosh u+\\sinh u\\)",
-            "\\(\\sinh^2u\\)",
-            "\\(r^2\\)"
+            "\\(\\pi/3\\)",
+            "\\(2\\pi/3\\)",
+            "\\(\\pi\\)",
+            "\\(\\pi/2\\)"
           ],
           "correct": 0,
-          "answer": "Applying Multiple Integrals principles, \\(J=r(\\cosh^2u-\\sinh^2u)=r\\). Therefore, the verified correct option is \\(\\cosh^2u-\\sinh^2u=1\\).",
-          "explanation": "Applying Multiple Integrals principles, \\(J=r(\\cosh^2u-\\sinh^2u)=r\\). Therefore, the verified correct option is \\(\\cosh^2u-\\sinh^2u=1\\).",
+          "answer": "Applying Multiple Integrals principles, \\(V=2\\pi\\int_0^1(1-r)r\\,dr=\\pi/3\\). Therefore, the verified correct option is \\(\\pi/3\\).",
+          "explanation": "Applying Multiple Integrals principles, \\(V=2\\pi\\int_0^1(1-r)r\\,dr=\\pi/3\\). Therefore, the verified correct option is \\(\\pi/3\\).",
           "cross_lesson": "8.01 Area Between Curves"
         },
         {
@@ -993,19 +993,19 @@
           "cross_lesson": "9.01 Separable Differential Equations"
         },
         {
-          "q": "Use polar coordinates to evaluate \\(\\iint_R \\left(x^{2} + y^{2}\\right)^{3}\\,dA\\), where \\(R\\) is the disk \\(x^{2} + y^{2} \\leq 9\\).",
+          "q": "\\(\\int_{-1}^1\\int_{-\\sqrt{1-x^2}}^{\\sqrt{1-x^2}}dy\\,dx\\) gives the area of:",
           "difficulty": "Challenging",
           "question_type": "MCQ",
           "target": "The p-integral test",
           "choices": [
-            "\\(\\frac{6561}{4}\\)",
-            "\\(\\frac{6561 \\pi}{4}\\)",
-            "\\(\\frac{6561 \\pi}{2}\\)",
-            "\\(\\frac{6561 \\pi}{8}\\)"
+            "a rectangle",
+            "the unit disk",
+            "a square",
+            "a semicircle"
           ],
           "correct": 1,
-          "answer": "With \\(x=r\\cos\\theta,\\ y=r\\sin\\theta\\) and \\(dA=r\\,dr\\,d\\theta\\), the integral becomes elementary; its value is \\(\\frac{6561 \\pi}{4}\\).",
-          "explanation": "With \\(x=r\\cos\\theta,\\ y=r\\sin\\theta\\) and \\(dA=r\\,dr\\,d\\theta\\), the integral becomes elementary; its value is \\(\\frac{6561 \\pi}{4}\\).",
+          "answer": "Applying Multiple Integrals principles, Unit disk area \\(=\\pi\\). Therefore, the verified correct option is the unit disk.",
+          "explanation": "Applying Multiple Integrals principles, Unit disk area \\(=\\pi\\). Therefore, the verified correct option is the unit disk.",
           "cross_lesson": "1.01 Precalculus Review for Calculus"
         }
       ]
