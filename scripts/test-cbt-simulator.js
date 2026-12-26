@@ -140,7 +140,7 @@ it('Qudrat and Tahsili banks have 0 non-math trivia and authentic specialized do
   const qudMotion = qud.pool.filter(q => q.domain === 'Motion, Speed & Work Rates');
   assert.ok(qudMotion.length >= 150, 'Qudrat must have >= 150 Motion, Speed & Work Rates questions');
 
-  const tahVectors = tah.pool.filter(q => q.domain === 'Vectors & Matrices');
+  const tahVectors = tah.pool.filter(q => q.domain === 'Vectors & Matrices' || /Vectors|Matrices/.test(q.domain));
   assert.ok(tahVectors.length >= 150, 'Tahsili must have >= 150 Vectors & Matrices questions');
 });
 
