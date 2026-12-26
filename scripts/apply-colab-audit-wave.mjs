@@ -230,8 +230,12 @@ function syncDomainMetadata(item, prevDom, nextDom) {
   if (!nextDom || nextDom === prevDom) return;
   if (item.exam_archetype) {
     const ea = String(item.exam_archetype);
-    const dashIdx = ea.indexOf(' — ');
-    item.exam_archetype = dashIdx !== -1 ? `${nextDom}${ea.slice(dashIdx)}` : `${nextDom} — Standard Exam Practice`;
+    if (prevDom && ea.includes(prevDom)) {
+      item.exam_archetype = ea.split(prevDom).join(nextDom);
+    } else {
+      const dashIdx = ea.indexOf(' — ');
+      item.exam_archetype = dashIdx !== -1 ? `${nextDom}${ea.slice(dashIdx)}` : `${nextDom} — Standard Exam Practice`;
+    }
   }
   if (item.educational_aim && prevDom && String(item.educational_aim).includes(prevDom)) {
     item.educational_aim = String(item.educational_aim).split(prevDom).join(nextDom);
